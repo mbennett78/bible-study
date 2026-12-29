@@ -5,11 +5,26 @@
 // `starts` says where the first page of the older story starts now, when new pages come before it.
 import { GOLD_STATUE } from "./pages-old-testament.js";
 import { feast, pagesOf, seated } from "./pages-short-stories.js";
-import { moon, tent } from "./scenery.js";
+import { boat, moon, sail, tent, tower, waves } from "./scenery.js";
 
 const LEFT = { flip: true };
+const TOWER = tower(180, 172, 4);
 
 const MORE_SCENES = {
+  "MRK.5": { starts: { 25: 28, 41: 41 }, pages: [
+    [24, "Jesus goes with Jairus. A big crowd follows along and presses in all around Him.", "ancient_city_street", [["elder_red_sad", 60, 108], ["jesus", 138, 118], ["young_woman_standing_gold", 206, 106, LEFT], ["man_blue", 266, 108, LEFT], ["old_man_joyful", 322, 106, LEFT]]],
+    [25, "In the crowd is a woman who has been sick for twelve years. She has spent all her money on doctors, but she has only gotten worse.", "ancient_city_street", [["young_woman_crying_rust", 180, 114]]],
+    [30, "“Who touched My garments?” Jesus asks. He looks all around to see who it was.", "ancient_city_street", [["peter", 58, 108], ["jesus", 146, 120], ["man_blue", 226, 108, LEFT], ["young_woman_standing_rust", 300, 104, LEFT]]],
+    [33, "The woman is shaking. She comes and tells Him everything. “Daughter,” Jesus says, “your faith has healed you. Go in peace and be free of your affliction.”", "ancient_city_street", [["jesus", 120, 120], ["young_woman_standing_rust", 236, 108, LEFT]], { light: 120 }],
+    [39, "At the house everyone is crying loudly. “The child is not dead, but asleep,” Jesus tells them. They laugh at Him, so He sends them outside.", "home_room", [["girl_asleep", 96, 104, { y: 198, loop: "" }], ["jesus", 192, 118], ["old_woman_grieving", 262, 102, LEFT], ["man_blue_sad", 322, 106, LEFT]]],
+    [43, "Her mother and father are amazed! Then Jesus tells them to give her something to eat.", "home_room", [["jesus", 70, 118], ["girl_joyful", 160, 90], ["bread_on_table", 226, 78, { y: 196, loop: "" }], ["elder_red", 306, 110, LEFT]]],
+  ] },
+  "1SA.25": { pages: [
+    [2, "Nabal is a very rich man, with three thousand sheep and a thousand goats. He is not kind. But his wife, Abigail, is wise.", "green_pasture", [["reuben", 96, 114], ["young_woman_standing_plum", 178, 110], ["goat", 250, 70, { y: 190 }], ["lamb", 306, 56, { y: 194 }]]],
+    [14, "A servant runs to tell Abigail. “They were a wall around us, both day and night,” he says about David’s men.", "flat_roof_home", [["youth_rust", 146, 98], ["young_woman_standing_plum", 240, 112, LEFT]]],
+    [36, "Abigail goes home. Nabal is having a feast fit for a king, so she waits until morning to tell him what happened.", "home_night", [...seated(["man_blue", 96], ["reuben", 162], ["man_green", 228]), feast("feast_table", 164), ["young_woman_standing_plum", 328, 108, LEFT]]],
+    [39, "Not long after that, Nabal dies. Then David asks Abigail to be his wife, and she says yes.", "hill_country_olive_fig_trees", [["david", 134, 116], ["young_woman_joyful_plum", 230, 112, LEFT]]],
+  ] },
   "LUK.15": { starts: { 11: 13, 20: 21, 22: 24 }, pages: [
     [8, "He tells of a woman who has ten silver coins and loses one. She lights a lamp and sweeps the whole house until she finds it. Then she calls her friends to be glad with her.", "home_night", [["lamp_on_table", 92, 60, { y: 194, loop: "" }], ["young_woman_joyful_plum", 184, 112], ["old_woman_standing", 276, 106, LEFT]], { light: 150 }],
     [11, "“There was a man who had two sons,” Jesus says. The younger son asks for his share of all that his father owns. So the father divides it between them.", "home_room", [["man_green", 72, 110], ["elder_red_sad", 176, 116], ["youth_rust", 270, 100, LEFT]]],
@@ -43,10 +58,17 @@ const MORE_SCENES = {
     [18, "One says he must go and see a field that he bought. Another wants to try out his new oxen. Another has just gotten married. They all say, “Please excuse me.”", "hill_country_olive_fig_trees", [["man_green", 66, 110], ["ox", 158, 96], ["reuben", 246, 108], ["young_woman_joyful_gold", 306, 104, LEFT]]],
   ] },
   "GEN.4": { starts: { 1: 3 }, pages: [
+    [5, "Cain is so angry that his face falls.", "hills_dusk", [["james_son_of_zebedee", 112, 114, { mood: "blush" }], ["reuben", 262, 112, LEFT]]],
+    [9, "“I do not know!” Cain answers. “Am I my brother’s keeper?” But God knows what Cain has done.", "desert_dusk", [["james_son_of_zebedee", 180, 114]], { light: 180 }],
+    [13, "Now the ground will not grow food for Cain, and he must wander from place to place. Cain is afraid. So God puts a mark on him, to keep others from hurting him.", "desert_dusk", [["james_son_of_zebedee", 180, 114]]],
+    [16, "Cain goes away and lives in a land called Nod, east of Eden.", "wilderness_desert_road", [["james_son_of_zebedee", 236, 104]]],
     [1, "Adam and Eve have two sons, Cain and Abel. Cain grows food in the field, and Abel takes care of sheep.", "green_pasture", [["james_son_of_zebedee", 84, 112], ["vegetable_basket", 142, 52, { y: 194, loop: "" }], ["reuben", 236, 114, LEFT], ["lamb", 296, 58, { y: 194 }]]],
     [6, "God asks Cain why he is angry. He tells Cain to do what is right.", "hill_country_olive_fig_trees", [["james_son_of_zebedee", 180, 116]], { light: 180 }],
   ] },
-  "GEN.11": { starts: { 1: 4 }, pages: [
+  "GEN.11": { starts: { 1: 4, 5: 7 }, pages: [
+    [5, "The LORD comes down to see the city and the tower that the people are building.", "desert_road_dawn", [["stones_bare", 84, 70, { y: 194, loop: "" }], ["man_blue", 276, 108, LEFT], ["youth_rust", 326, 94, LEFT]], { light: 180, behind: TOWER }],
+    [8, "So they stop building. God sends them out to live all over the earth.", "wilderness_desert_road", [["man_green", 64, 108], ["young_woman_standing_gold", 124, 104], ["camel", 208, 96], ["joshua", 302, 110]]],
+    [9, "The city is called Babel, because that is where God mixed up the language of the whole world.", "desert_dusk", [["stones_bare", 262, 70, { y: 194, loop: "" }]], { behind: TOWER }],
     [1, "Everyone in the world speaks the same language.", "green_pasture", [["man_green", 70, 114], ["young_woman_joyful_gold", 146, 108], ["boy_standing", 210, 86], ["joshua", 286, 116, LEFT]]],
     [2, "They come to a wide plain, and they settle there.", "wilderness_desert_road", [["man_green", 176, 112], ["young_woman_standing_gold", 238, 106], ["camel", 312, 96]], { behind: tent(84, 170, 0.8) }],
     [3, "“Come, let us make bricks,” they say. They want to build a city, with a tower that reaches up to the sky.", "desert_road_dawn", [["joshua", 96, 116], ["stones_bare", 180, 78, { y: 194, loop: "" }], ["man_green", 268, 114, LEFT]]],
@@ -56,9 +78,17 @@ const MORE_SCENES = {
     [28, "Rebekah runs home and tells her family. Her brother Laban brings the servant to their house.", "home_room", [["rebekah", 84, 110], ["man_green", 186, 114, LEFT], ["elder_red", 284, 110, LEFT]]],
     [58, "“Will you go with this man?” they ask Rebekah. “I will go,” she says.", "home_room_2", [["old_woman_standing", 78, 108], ["man_green", 156, 114], ["rebekah", 262, 112, LEFT]]],
   ] },
-  "NUM.22": { pages: [
-    [20, "God lets Balaam go with them, but Balaam must do only what God tells him.", "home_night", [["elder_red", 180, 118]], { light: 180 }],
-    [35, "The angel tells Balaam to go on, but to say only what God tells him to say.", "wilderness_desert_road", [["donkey", 70, 92], ["elder_red", 158, 114], ["angel_standing", 266, 126, LEFT]]],
+  "NUM.22": { starts: { 21: 31 }, pages: [
+    [7, "The men come to Balaam with money. King Balak wants him to put a curse on God’s people.", "flat_roof_home", [["joshua", 112, 114], ["man_green", 222, 110, LEFT], ["man_blue", 294, 108, LEFT]]],
+    [12, "That night God tells Balaam, “Do not go with them. You are not to curse this people, for they are blessed.” So Balaam sends the men home.", "home_night", [["joshua", 180, 118]], { light: 180 }],
+    [15, "King Balak sends more men, and they are even more important. The king will make Balaam rich if he comes!", "flat_roof_home", [["joshua", 90, 114], ["judah", 192, 110, LEFT], ["man_green", 256, 108, LEFT], ["man_blue", 318, 106, LEFT]]],
+    [23, "In the morning Balaam sets out on his donkey. The angel of the LORD stands in the road with a sword. The donkey sees him and runs off into a field, but Balaam cannot see him. He hits his donkey.", "green_pasture", [["donkey", 122, 98], ["joshua", 226, 112, LEFT]]],
+    [25, "The angel stands between two walls. The donkey presses against the wall, and it hurts Balaam’s foot. He hits her again.", "hill_country_olive_fig_trees", [["donkey", 134, 98], ["joshua", 234, 112, LEFT]]],
+    [28, "The third time, the donkey lies down. Then God lets her talk! “What have I done to you that you have beaten me these three times?” she asks.", "wilderness_desert_road", [["donkey", 128, 104], ["joshua_sad", 240, 114, LEFT]]],
+    [34, "“I have sinned,” Balaam says to the angel. He did not know that the angel was there. The donkey had kept him safe.", "wilderness_desert_road", [["donkey", 66, 92], ["joshua_sad", 152, 112], ["angel_standing", 268, 126, LEFT]], { light: 268 }],
+    [36, "King Balak comes out to meet Balaam. But Balaam tells him that he can only say what God gives him to say.", "ancient_fortress_gate", [["king_red", 106, 120], ["joshua", 226, 112, LEFT]]],
+    [20, "God lets Balaam go with them, but Balaam must do only what God tells him.", "home_night", [["joshua", 180, 118]], { light: 180 }],
+    [35, "The angel tells Balaam to go on, but to say only what God tells him to say.", "wilderness_desert_road", [["donkey", 70, 92], ["joshua", 158, 114], ["angel_standing", 266, 126, LEFT]]],
   ] },
   "2SA.9": { pages: [
     [4, "“Where is he?” the king asks. He is far away, in a place called Lo-debar. So David sends for him and has him brought to Jerusalem.", "ancient_fortress_gate", [["man_blue", 112, 110], ["sick_man_sitting_begging", 222, 106, LEFT]]],
@@ -84,7 +114,9 @@ const MORE_SCENES = {
     [6, "They find the donkey and her colt, just as Jesus said, and they bring them to Him.", "ancient_city_street", [["peter", 72, 112], ["donkey", 158, 98], ["donkey_foal", 226, 74], ["john_apostle", 304, 110, LEFT]]],
     [10, "The whole city asks, “Who is this?” The crowds answer, “This is Jesus, the prophet from Nazareth in Galilee.”", "ancient_fortress_gate", [["elder_red", 62, 108], ["young_woman_joyful_gold", 134, 108], ["girl_joyful", 196, 86], ["old_man_joyful", 254, 108, LEFT], ["man_green", 318, 110, LEFT]]],
   ] },
-  "MRK.2": { pages: [
+  "MRK.2": { starts: { 3: 4, 5: 10 }, pages: [
+    [5, "Jesus sees how much they believe. “Son, your sins are forgiven,” He tells the man.", "home_room", [["jesus", 96, 120], ["sick_man_lying_on_mat", 200, 100, { flip: true, y: 196 }], ["elder_red", 300, 108, LEFT]], { light: 96 }],
+    [6, "Some teachers of the law are sitting there. They think to themselves, “Who can forgive sins but God alone?” Jesus knows just what they are thinking.", "home_room_2", [["zechariah_priest_neutral", 84, 112], ["elder_red", 158, 110], ["man_blue_angry", 222, 108], ["jesus", 304, 118, LEFT]]],
     [3, "Four men bring a man who cannot walk. But they cannot get to Jesus, because of the crowd.", "ancient_city_street", [["man_green_sad", 54, 108], ["young_man_troubled_gold", 116, 104], ["sick_man_lying_on_mat", 188, 92, { y: 196 }], ["man_blue_sad", 262, 108, LEFT], ["youth_rust_sad", 322, 98, LEFT]]],
     [12, "Everyone is amazed. They praise God, for they have never seen anything like this!", "flat_roof_home", [["old_man_joyful", 74, 110], ["sick_man_standing_joyful", 168, 112], ["young_woman_joyful_gold", 244, 108, LEFT], ["girl_joyful", 306, 86, LEFT]]],
   ] },
@@ -111,10 +143,21 @@ const MORE_SCENES = {
     [40, "Many people in her town believe in Jesus. They ask Him to stay, and He stays with them for two days.", "ancient_city_street", [["jesus", 88, 120], ["young_woman_standing_rust", 172, 108, LEFT], ["man_green", 242, 110, LEFT], ["young_woman_joyful_blue", 308, 106, LEFT]]],
     [42, "“We have heard for ourselves,” they tell the woman, “and we know that this man truly is the Savior of the world.”", "ancient_city_street", [["young_woman_standing_rust", 92, 108], ["man_green", 178, 110, LEFT], ["old_man_joyful", 248, 108, LEFT], ["girl_joyful", 314, 84, LEFT]]],
   ] },
-  "JHN.6": { pages: [
+  "JHN.6": { starts: { 10: 11, 11: 12, 12: 13 }, pages: [
+    [2, "A big crowd follows Jesus, because they have seen Him heal people who were sick. He goes up on a mountain and sits down with His disciples.", "hill_country_olive_fig_trees", [["jesus_sitting_talking", 172, 108], ["peter", 72, 108], ["andrew", 258, 108, LEFT], ["john_apostle", 320, 106, LEFT]]],
+    [5, "He looks up and sees all the people coming. “Where can we buy bread for these people to eat?” He asks Philip. Jesus already knows what He is going to do.", "hill_country_olive_fig_trees", [["jesus", 126, 120], ["philip_apostle", 232, 112, LEFT]]],
+    [7, "Philip thinks about how much it would cost. Even two hundred silver coins would not buy enough for everyone to have a little piece!", "hill_country_olive_fig_trees", [["philip_apostle", 180, 116]]],
+    [10, "“Have the people sit down,” Jesus says. There is plenty of soft grass. About five thousand men are there!", "green_pasture", [["jesus", 80, 120], ["boy_standing", 156, 82], ["bread_basket", 206, 46, { y: 194, loop: "" }], ["peter", 266, 110, LEFT], ["andrew", 324, 108, LEFT]]],
+    [14, "The people see what Jesus has done. “Truly this is the Prophet who is to come into the world,” they say.", "hill_country_olive_fig_trees", [["old_man_joyful", 66, 108], ["young_woman_joyful_gold", 134, 108], ["girl_joyful", 194, 86], ["man_green", 254, 108, LEFT], ["boy_standing", 312, 82, LEFT]]],
     [8, "Andrew tells Jesus about a boy with five loaves and two small fish. “But what difference will these make among so many?”", "hill_country_olive_fig_trees", [["jesus", 84, 120], ["andrew", 186, 114, LEFT], ["samuel_boy", 262, 88, LEFT], ["five_loaves_two_fish", 316, 52, { y: 196, loop: "" }]]],
   ] },
-  "JHN.9": { pages: [
+  "JHN.9": { starts: { 1: 6 }, pages: [
+    [1, "Jesus is walking along, and He sees a man who has been blind since the day he was born.", "ancient_city_street", [["jesus", 96, 118], ["peter", 38, 104], ["sick_man_sitting_begging", 246, 104, LEFT]]],
+    [2, "His disciples want to know why the man was born blind. It is not because anyone did wrong, Jesus tells them, “but this happened so that the works of God would be displayed in him.”", "ancient_city_street", [["peter", 70, 110], ["john_apostle", 134, 108], ["jesus", 236, 118, LEFT]]],
+    [11, "“The man they call Jesus made some mud and anointed my eyes,” he tells them. “So I went and washed and received my sight.”", "ancient_city_street", [["sick_man_standing_joyful", 130, 112], ["young_woman_standing_gold", 224, 106, LEFT], ["man_green", 294, 108, LEFT]]],
+    [15, "They take him to the leaders, and the leaders ask how he can see. “He put mud on my eyes, and I washed, and now I can see,” the man says.", "temple_courtyard", [["sick_man_standing_joyful", 106, 112], ["zechariah_priest_neutral", 214, 112, LEFT], ["man_blue", 290, 108, LEFT]]],
+    [18, "The leaders do not believe him, so they send for his mother and father. “We know he is our son, and we know he was born blind,” they say.", "stone_hall", [["elder_red", 78, 112], ["old_man_joyful", 218, 110, LEFT], ["old_woman_standing", 286, 104, LEFT]]],
+    [34, "The leaders are angry, and they throw him out. But Jesus hears about it, and He goes to find him.", "ancient_fortress_gate", [["sick_man_sitting_begging", 118, 104], ["jesus", 268, 116, LEFT]]],
     [8, "His neighbors can hardly believe it is the same man. “I am the one,” he keeps telling them.", "ancient_city_street", [["young_woman_standing_gold", 66, 106], ["man_green", 130, 110], ["sick_man_standing_joyful", 218, 112, LEFT], ["old_woman_standing", 304, 104, LEFT]]],
     [24, "The leaders ask him about it again and again. He says, “I was blind, but now I see!”", "stone_hall", [["elder_red", 70, 114], ["man_blue_angry", 140, 112], ["sick_man_standing_joyful", 260, 112, LEFT]]],
   ] },
@@ -134,12 +177,26 @@ const MORE_SCENES = {
     [8, "Saul gets up, but he cannot see. The men lead him by the hand to Damascus. For three days he does not eat or drink.", "wilderness_desert_road", [["man_green_sad", 112, 112], ["paul_sad", 184, 112], ["man_blue_sad", 258, 110, LEFT]]],
     [20, "Saul is baptized. Right away he begins to tell people that Jesus is the Son of God.", "ancient_city_street", [["paul", 96, 116], ["young_woman_standing_gold", 200, 106, LEFT], ["man_green", 262, 110, LEFT], ["boy_standing", 320, 84, LEFT]]],
   ] },
-  "ACT.12": { starts: { 1: 6, 12: 16 }, pages: [
+  "ACT.12": { starts: { 1: 7, 12: 16 }, pages: [
+    [6, "It is night. Peter is asleep between two soldiers, with chains on his hands. More guards watch the door.", "stone_hall", [["soldier_standing", 66, 114], ["peter_asleep", 180, 112, { y: 200, loop: "" }], ["soldier_standing", 296, 114, LEFT]], { dark: 0.4 }],
+    [9, "Peter follows the angel out. He thinks it must be a dream! They walk past one guard, and then another.", "stone_hall", [["angel_standing", 214, 124], ["peter", 122, 112]], { dark: 0.3, light: 214 }],
+    [10, "They come to the big iron gate, and it opens all by itself! They walk down the street, and then the angel is gone.", "ancient_city_street", [["peter", 170, 112]], { dark: 0.35 }],
+    [11, "Now Peter knows that it is real. “The Lord has sent His angel and rescued me,” he says.", "hills_night", [["peter", 180, 118]], { light: 180 }],
+    [14, "“Peter is standing at the gate!” Rhoda tells everyone. They do not believe her, but Peter keeps on knocking.", "home_night", [["servant_female_basket", 84, 106], ["mary", 196, 106, LEFT], ["man_green", 262, 108, LEFT], ["old_woman_standing", 322, 102, LEFT]]],
+    [17, "Peter waves his hand to ask them to be quiet. He tells them how the Lord brought him out of prison.", "home_night", [["peter", 102, 114], ["mary", 204, 106, LEFT], ["servant_female_basket", 264, 104, LEFT], ["man_green", 322, 106, LEFT]], { light: 102 }],
     [1, "King Herod puts Peter in prison, and many soldiers guard him.", "stone_hall", [["soldier_standing", 82, 116], ["peter_sad", 180, 108], ["soldier_standing", 278, 116, LEFT]], { dark: 0.3 }],
     [5, "Peter’s friends in the church keep praying to God for him.", "home_night", [["young_man_kneeling_rust", 92, 98], ["mary_sad", 180, 106], ["old_woman_standing", 272, 104, LEFT]]],
     [13, "Peter knocks at the gate of a house. A servant girl named Rhoda hears his voice. She is so happy that she forgets to let him in!", "home_night", [["servant_female_basket", 120, 104], ["peter", 266, 112, LEFT]]],
   ] },
-  "ACT.16": { pages: [
+  "ACT.16": { starts: { 1: 13, 16: 25, 32: 34 }, pages: [
+    [11, "Paul and his friends sail across the sea to tell more people about Jesus. They come to a city called Philippi.", "calm_sea", [["paul", 148, 104, { y: 166, shade: false }], ["silas", 214, 102, { y: 166, shade: false }]], { behind: sail(180, 140, 1.05), front: boat(180, 140, 1.05) + waves("calm_waves", 164) }],
+    [15, "Lydia and her family are baptized. “Come and stay at my house,” she tells Paul and his friends.", "flat_roof_home", [["young_woman_joyful_plum", 126, 110], ["paul", 224, 112, LEFT], ["silas", 294, 110, LEFT]]],
+    [18, "In the city there is a servant girl with a bad spirit that troubles her. Paul tells it to leave her in the name of Jesus Christ, and it does!", "ancient_city_street", [["paul", 116, 114], ["silas", 54, 108], ["young_woman_standing_gold", 236, 104, LEFT]], { light: 236 }],
+    [19, "The men who own her are angry, because now they cannot use her to make money. They drag Paul and Silas to the rulers.", "ancient_city_street", [["man_blue_angry", 66, 110], ["paul_sad", 142, 110], ["silas", 210, 108], ["soldier_standing", 294, 114, LEFT]]],
+    [23, "Paul and Silas are beaten and put in prison, even though they did nothing wrong. The jailer has to guard them.", "stone_hall", [["paul_sad", 116, 110], ["silas", 184, 108], ["joshua", 290, 114, LEFT]], { dark: 0.3, hush: true }],
+    [28, "The jailer thinks that everyone has run away. But Paul calls out, “Do not harm yourself! We are all here!”", "stone_hall", [["paul", 96, 114], ["silas", 162, 112], ["joshua_sad", 274, 114, LEFT]], { dark: 0.3 }],
+    [33, "That same night the jailer washes their sore backs. Then he and his whole family are baptized.", "home_night", [["joshua", 98, 114], ["water_pitcher", 160, 46, { y: 194, loop: "" }], ["paul", 220, 112, LEFT], ["silas", 288, 110, LEFT]]],
+    [40, "In the morning the rulers let Paul and Silas go free. They go back to Lydia’s house to cheer up the other believers.", "flat_roof_home", [["paul", 90, 112], ["silas", 154, 110], ["young_woman_joyful_plum", 244, 108, LEFT], ["man_green", 312, 106, LEFT]]],
     [30, "The jailer asks, “Sirs, what must I do to be saved?” They tell him, “Believe in the Lord Jesus and you will be saved, you and your household.”", "stone_hall", [["joshua_sad", 96, 114], ["paul", 214, 114, LEFT], ["silas", 292, 112, LEFT]], { dark: 0.2 }],
   ] },
 };

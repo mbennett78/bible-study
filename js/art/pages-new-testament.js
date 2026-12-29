@@ -396,7 +396,7 @@ const prison = (chapter) =>
     { from: 1, words: "Paul sits by a river and tells the women there about Jesus. Lydia, who sells purple cloth, listens and believes.", seconds: 11, parts: [backdrop("lydia_river")] },
     { from: 16, words: "Paul and Silas are locked in prison with their feet fastened. At midnight they pray and sing to God.", seconds: 11, parts: [backdrop("paul_silas_praying_in_prison")] },
     { from: 26, words: "The ground shakes, the doors open and the chains fall off. The jailer is afraid, but Paul tells him everyone is still here.", seconds: 12, parts: [backdrop("paul_silas_earthquake")] },
-    { from: 32, words: "The jailer believes in Jesus, and he feeds them at his home.", seconds: 10, parts: [backdrop("home_night"), someone("paul", 84, { ...air, size: 106 }), someone("silas", 146, { ...air, size: 104 }), someone("joshua", 246, { ...air, size: 106, flip: true }), paint(table(180, 198, 230)), someone("leah", 319, { size: 98, flip: true })] },
+    { from: 32, words: "The jailer believes in Jesus, and he feeds them at his home.", seconds: 10, parts: [backdrop("home_night"), ...atTable(["paul", 84], ["silas", 148], ["joshua", 214], ["young_woman_joyful_blue", 276])] },
   ]);
 
 // Many days of storm (Acts 27:20); an angel tells Paul that everyone will live (27:23-25). The ship
@@ -414,7 +414,7 @@ const jairus = (chapter) =>
   storybook(chapter, "jairus", "Jesus sets a troubled man free beside the sea. Then Jairus begs Jesus to help his little girl, who is very sick. Sad news comes that she has died. Jesus tells him not to be afraid. He takes her hand and tells her to get up, and she does. Then He asks them to give her something to eat.", [
     { from: 1, words: "Jesus sets a troubled man free, and the man wants to stay with Him. A herd of pigs rushes down into the sea.", seconds: 11, parts: [backdrop("pigs_and_restored_man")] },
     { from: 21, words: "Jairus begs Jesus to help his little girl, who is very sick.", seconds: 9, parts: [backdrop("sea_of_galilee"), someone("man_green", 320, { size: 92, flip: true }), someone("jesus", 236, { size: 114, flip: true }), someone("elder_red_sad", 132, { mood: "cry", size: 106 })] },
-    { from: 25, words: "On the way, a woman who has been ill for twelve years touches His cloak. “Daughter,” says Jesus, “your faith has healed you. Go in peace.”", seconds: 11, parts: [backdrop("woman_touches_cloak")] },
+    { from: 25, words: "“If only I touch His garments, I will be healed,” she keeps saying. She reaches out and touches His cloak, and right away she is well!", seconds: 11, parts: [backdrop("woman_touches_cloak")] },
     { from: 35, words: "Sad news comes that she has died. Jesus says to Jairus, “Do not be afraid; just believe.”", seconds: 9, parts: [backdrop("ancient_city_street"), someone("man_green_sad", 320, { size: 98, flip: true }), someone("elder_red_sad", 226, { mood: "cry", size: 106, flip: true }), someone("jesus", 126, { size: 114 })] },
     { from: 41, words: "Jesus takes her hand and says, “Little girl, I say to you, get up!” And she does!", seconds: 10, parts: [backdrop("jairus_daughter_restored")] },
   ]);
@@ -475,7 +475,7 @@ const roof = (chapter) =>
   storybook(chapter, "roof", "The house is so full that no one else can get in. Four friends open the roof and lower down a man who cannot walk. Jesus forgives his sins and tells him to get up, and the man walks.", [
     { from: 1, words: "So many people come to hear Jesus that the house is full.", seconds: 8, parts: [backdrop("home_room"), someone("young_man_standing", 112, { size: 94, y: 176 }), someone("elder_red", 304, { size: 96, y: 176, flip: true }), someone("jesus", 208, { size: 112 }), someone("young_woman_standing_gold", 44, { size: 98 }), someone("isaac", 150, { size: 76, y: 198 }), someone("man_blue", 325, { size: 100, flip: true }), someone("girl_standing", 266, { size: 74, y: 198, flip: true })] },
     { from: 3, words: "Four friends open the roof and lower down a man who cannot walk.", seconds: 12, parts: [backdrop("paralytic_lowered_roof")] },
-    { from: 5, words: "Jesus says, “Son, your sins are forgiven.” Then He says, “I tell you, get up, pick up your mat, and go home.” And the man does!", seconds: 11, parts: [backdrop("home_room"), someone("elder_red", 118, { size: 98, y: 176 }), someone("young_woman_standing_gold", 46, { size: 98 }), someone("jesus", 292, { size: 114, flip: true }), put("sick_man_lying_on_mat", 202, 194, 100, { mood: "pale", at: leaves(20, 30) }), someone("sick_man_standing_joyful", 202, { size: 108, at: shows(26, 36) })] },
+    { from: 5, words: "Then He says to the man, “I tell you, get up, pick up your mat, and go home.” And the man does!", seconds: 11, parts: [backdrop("home_room"), someone("elder_red", 118, { size: 98, y: 176 }), someone("young_woman_standing_gold", 46, { size: 98 }), someone("jesus", 292, { size: 114, flip: true }), put("sick_man_lying_on_mat", 202, 194, 100, { mood: "pale", at: leaves(20, 30) }), someone("sick_man_standing_joyful", 202, { size: 108, at: shows(26, 36) })] },
   ]);
 
 // Jesus is tempted in the wilderness, and answers with Scripture (Matthew 4:1-11). By the sea He calls
@@ -556,7 +556,7 @@ const eutychus = (chapter) =>
 // Neighbors can hardly believe it (9:8-9). Jesus finds him, and he believes (9:35-38).
 const blind = (chapter) =>
   storybook(chapter, "blind", "Jesus meets a man who has been blind since he was born. He puts mud on the man's eyes and tells him to wash in a pool. The man washes, and he can see! Later Jesus finds him, and he believes.", [
-    { from: 1, words: "Jesus meets a man who has been blind since he was born. He puts mud on the man’s eyes.", seconds: 9, parts: [backdrop("ancient_city_street"), someone("jesus", 108, { size: 114 }), put("sick_man_sitting_begging", 232, 192, 104, { loop: "breathe" })] },
+    { from: 1, words: "Jesus makes some mud and puts it on the man’s eyes.", seconds: 9, parts: [backdrop("ancient_city_street"), someone("jesus", 108, { size: 114 }), put("sick_man_sitting_begging", 232, 192, 104, { loop: "breathe" })] },
     { from: 7, words: "Jesus tells him, “Go, wash in the Pool of Siloam.” The man washes, and he can see!", seconds: 11, parts: [backdrop("man_born_blind_pool")] },
     { from: 35, words: "Jesus finds him again. The man says, “Lord, I believe,” and he worships Jesus.", seconds: 9, parts: [backdrop("temple_courtyard"), someone("jesus", 112, { size: 114 }), someone("young_man_kneeling_rust", 232, { size: 96, flip: true })] },
   ]);

@@ -756,7 +756,7 @@ const spies = (chapter) =>
 const balaam = (chapter) =>
   storybook(chapter, "balaam", "King Balak wants a man named Balaam to speak against God's people. On the road, Balaam's donkey sees the angel of the LORD and stops. God lets the donkey talk, and then Balaam sees the angel too.", [
     { from: 1, words: "King Balak is afraid of God’s people. He sends men to ask Balaam to speak against them.", seconds: 9, parts: [backdrop("stone_hall"), someone("king_red_angry", 104, { mood: "blush", size: 116 }), someone("elder_red", 232, { size: 104, flip: true }), someone("man_green", 296, { size: 102, flip: true })] },
-    { from: 21, words: "Balaam’s donkey sees the angel of the LORD in the road and will not go on. God lets the donkey speak! Then Balaam sees the angel too.", seconds: 13, parts: [backdrop("balaam_donkey_angel")] },
+    { from: 21, words: "Then God lets Balaam see the angel too, standing in the road with a sword. Balaam bows down to the ground.", seconds: 13, parts: [backdrop("balaam_donkey_angel")] },
   ]);
 
 // Belshazzar's feast with the temple cups (Daniel 5:1-4), the hand that writes on the wall (5:5-6), and
