@@ -35,7 +35,7 @@ export const FEATURES = [
   {
     id: "buddyvisits",
     label: "Study buddy says hi now and then",
-    hint: "Off unless you turn it on. He waves, does little tricks, and asks if you're wondering anything, a few times a day at most",
+    hint: "Off unless you turn it on. He waves, comes over, and asks if you're wondering anything, a few times a day at most",
     off: true,
   },
   { id: "mascot", label: "Corner friend", hint: "The lamb or donkey in the For kids look" },
@@ -121,8 +121,9 @@ function renderBuddyToggles() {
     `<label class="field">His size<select id="buddySize">${BUDDY_SIZES.map(([v, l]) => `<option value="${v}" ${v === (store.get("buddySize") || "") ? "selected" : ""}>${l}</option>`).join("")}</select></label>` +
     [
       ["buddy", "Show him on the screen"],
-      ["buddyvisits", "He says hi, does tricks and celebrates holidays now and then"],
+      ["buddylife", "He keeps busy quietly: fishing, reading, playing"],
       ["buddysleepy", "Keep him quieter: he naps more and plays less"],
+      ["buddyvisits", "He talks first: says hi and celebrates holidays now and then"],
       ...(canSpeak ? [["buddyvoice", "He talks out loud (uses the read-aloud voice)"]] : []),
     ]
       .map(

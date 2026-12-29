@@ -401,6 +401,7 @@ body[data-view="read"] .buddy:not(.buddy-inline):not(.dragging) { width: 64px; h
 body[data-view="read"] .buddy.tucked { opacity: .45; }
 
 /* Reading his own little Bible as he strolls along his margin. */
+.buddy.reading { padding: 0; border: 0; } /* the My reading boxes share this name (home.css); without this he shrinks */
 .buddy-book { display: none; }
 .buddy-book-page { fill: var(--surface); stroke: var(--accent); stroke-width: 1.6; stroke-linejoin: round; }
 .buddy-book-spine { stroke: var(--accent); stroke-width: 1.2; }
@@ -461,11 +462,6 @@ body[data-view="read"] .buddy.tucked { opacity: .45; }
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-graphics="simple"]) .buddy.writing .buddy-arm-r {
     animation: buddy-scribble .45s ease-in-out infinite alternate;
-  }
-  :root:not([data-graphics="simple"]) .buddy.pouting .buddy-body {
-    animation: buddy-huff .5s ease-in-out 3;
-    transform-origin: 26px 70px;
-    transform-box: view-box;
   }
 }
 @keyframes buddy-scribble { from { transform: rotate(-38deg); } to { transform: rotate(-30deg); } }
@@ -581,11 +577,6 @@ body[data-view="read"] .buddy.tucked { opacity: .45; }
 /* The passages that go with one of his saved answers. */
 .chat-refs { margin-top: .5em; white-space: normal; }
 .chat-refs > div { margin-top: .45em; }
-
-/* A little shiver in a scary story (still the same size, never bigger). */
-.buddy.scared .buddy-body, .buddy.scared svg { animation: buddy-shiver .18s linear 12; }
-@keyframes buddy-shiver { 25% { transform: translateX(-1px); } 75% { transform: translateX(1px); } }
-@media (prefers-reduced-motion: reduce) { .buddy.scared .buddy-body, .buddy.scared svg { animation: none; } }
 
 /* Buddy living his own life: his props (hidden until he uses them) */
 .buddy-pack, .buddy-table, .buddy-trash, .buddy-crumple, .buddy-cap, .buddy-pole, .buddy-utensils,
@@ -1394,10 +1385,10 @@ body[data-view="read"] .buddy.tucked { opacity: .45; }
   :root:not([data-graphics="simple"]) .buddy.f-cry .buddy-tear {
     animation: buddy-drip 1.1s ease-in infinite;
   }
-  :root:not([data-graphics="simple"]) .buddy.f-excited .buddy-body {
+  :root:not([data-graphics="simple"]) .buddy.f-excited:not(.sitting, .chair) .buddy-body {
     animation: buddy-hop .3s ease-out 4 alternate;
   }
-  :root:not([data-graphics="simple"]) .buddy.f-angry .buddy-body {
+  :root:not([data-graphics="simple"]) .buddy.f-angry:not(.sitting, .chair) .buddy-body {
     animation: buddy-stomp .18s ease-in-out 6 alternate;
   }
   :root:not([data-graphics="simple"]) .buddy.gifting.opened .buddy-gift-lid {
@@ -1683,3 +1674,77 @@ body[data-view="read"] .buddy.tucked { opacity: .45; }
 .buddy-pole .buddy-biteline { stroke: var(--muted); stroke-width: .7; }
 .buddy.fishing.cheering:not(.capped) .buddy-cap { display: none; }
 /* his fishing hat or bare head, not a ball cap, when he lands one */
+
+/* ---------- Strong feelings, with his whole body ----------
+   He stands up for these (feel() in js/buddy/buddy.js), so nothing here bounces him in his seat.
+   Scared: a step back, hands to his cheeks, knees knocking. Then he peeks out from between his
+   hands, and last a hand on his heart and a long breath. Mad: hands on his hips, looking away.
+   Crying: sitting, head down, wiping his eyes. The separate translate, rotate and scale
+   properties add to his pose instead of replacing it. */
+.buddy-hips, .buddy-heart { display: none; }
+.buddy-body, .buddy-legs-stand { transform-box: view-box; }
+.buddy:is(.scared, .relieved) .buddy-body { transform-origin: 26px 72px; transition: translate .5s ease-out, rotate .5s ease-out; }
+.buddy.scared .buddy-body { translate: -4px 1px; rotate: -5deg; }
+.buddy.scared .buddy-arm-r { transform: rotate(-101deg); transition: transform .3s ease-out; }
+.buddy.scared .buddy-arm-l { transform: rotate(101deg); transition: transform .3s ease-out; }
+.buddy.scared.peeking .buddy-arm-r { transform: rotate(-84deg); }
+.buddy.scared.peeking .buddy-arm-l { transform: rotate(84deg); }
+.buddy:is(.scared, .relieved) .buddy-smile { display: none; }
+.buddy.scared .buddy-brow { display: inline; }
+.buddy.scared.peeking .buddy-frown { display: inline; }
+.buddy.relieved .buddy-soft, .buddy.relieved .buddy-shut { display: inline; }
+.buddy.relieved .buddy-eye { display: none; }
+.buddy.relieved .buddy-heart { display: inline; }
+.buddy.relieved .buddy-arm-r { display: none; }
+.buddy.pouting .buddy-hips { display: inline; }
+.buddy.pouting :is(.buddy-arm-l, .buddy-arm-r) { display: none; }
+.buddy.pouting :is(.buddy-eye, .buddy-mad, .buddy-frown) { translate: -2.4px 0; }
+.buddy.teary :is(.buddy-head, .buddy-eye, .buddy-frown, .buddy-brow, .buddy-tear) { translate: 1px 2.5px; }
+.buddy.teary .buddy-arm-r { transform: rotate(-104deg); }
+.buddy.stretching :is(.buddy-arm-r, .buddy-arm-l) { transition: transform .5s ease-in-out; }
+.buddy.stretching .buddy-arm-r { transform: rotate(-105deg); }
+.buddy.stretching .buddy-arm-l { transform: rotate(105deg); }
+
+/* Beside the Bible text he's small, so the little picture goes above his head, not over his face. */
+body[data-view="read"] .buddy:not(.buddy-inline) .buddy-pop { top: -15px; font-size: .95rem; }
+/* The crumpled paper lies on the floor beside his desk. */
+.buddy.desk .buddy-crumple { translate: 0 9px; }
+
+/* A hike: off past the edge with his backpack on, and back again. */
+.buddy.outing {
+  transform: translateX(110px);
+  opacity: 0 !important;
+  transition: transform 3.4s linear, opacity 1.2s ease-in 2.2s;
+}
+.buddy.outing:not(.on-right) { transform: translateX(-110px); }
+/* Heading out, he faces the way he walks. */
+.buddy:is(.outing, .fishgo) .buddy-body { scale: -1 1; transform-origin: 26px 72px; }
+.buddy.homecoming { transition: transform 2.8s linear, opacity .8s ease-out; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-graphics="simple"]) .buddy.scared:not(.peeking) .buddy-legs-stand {
+    animation: buddy-knock .16s ease-in-out infinite alternate;
+  }
+  :root:not([data-graphics="simple"]) .buddy.peeking .buddy-eye { animation: buddy-glance 1.9s ease-in-out; }
+  :root:not([data-graphics="simple"]) .buddy.relieved .buddy-body { animation: buddy-breath 1.9s ease-in-out; }
+  :root:not([data-graphics="simple"]) .buddy.pouting .buddy-body {
+    animation: buddy-sulk 1.7s ease-in-out infinite;
+    transform-origin: 26px 72px;
+  }
+  :root:not([data-graphics="simple"]) .buddy.teary .buddy-arm-r {
+    animation: buddy-wipe .8s ease-in-out infinite alternate;
+  }
+}
+/* Sitting down: his knees bend as he lowers himself, then his legs go out in front. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-graphics="simple"]) .buddy.settling .buddy-legs-sit { display: none; }
+  :root:not([data-graphics="simple"]) .buddy.settling .buddy-legs-stand {
+    display: inline;
+    animation: buddy-rise-legs .45s ease-in reverse both;
+    transform-origin: 26px 54px;
+    transform-box: view-box;
+  }
+}
+@keyframes buddy-knock { from { scale: 1 1; } to { scale: .72 1.01; } }
+@keyframes buddy-breath { 0%, 100% { scale: 1; } 35% { scale: 1.03 1.05; } 75% { scale: 1.01 .97; } }
+@keyframes buddy-sulk { 0%, 100% { scale: 1; } 45% { scale: 1.02 1.03; } 70% { scale: 1.01 .98; } }
+@keyframes buddy-wipe { from { transform: rotate(-98deg); } to { transform: rotate(-114deg); } }
