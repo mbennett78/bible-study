@@ -12,6 +12,18 @@ export default {
     reflect: "Elisha asked, “Where now is the LORD, the God of Elijah?” Have you ever asked something like that?",
     extra: [{ about: "Growing older", ask: "What would you like to pass on, and to whom?" }],
   },
+  3: {
+    think: [
+      { about: "Waiting", ask: "What ditch could you dig now, before there's any sign of rain?" },
+      { about: "Music", ask: "What music helps you to be quiet enough to listen?" },
+    ],
+    title: "Dig the ditches first",
+    verse: "17",
+    quote: "You will not see wind or rain, but the valley will be filled with water",
+    read: "Three kings lead their armies through the desert, and the water runs out. One of them decides that God is against them. Jehoshaphat asks for a prophet. Elisha has someone play the harp, and then he tells them to dig ditches in the dry valley, without a cloud in sight. In the morning the water comes. The war itself ends in horror.",
+    reflect: "When trouble comes, do you think that God is against you, or do you ask Him?",
+    extra: [{ about: "With others", ask: "Elisha listened because Jehoshaphat was there. Whose presence has opened a door for you?" }],
+  },
   4: {
     think: [
       { about: "Money", ask: "Have you or someone in your family ever been in debt? What did it feel like?" },
@@ -64,6 +76,68 @@ export default {
     read: "The city is starving. Four men with leprosy have nothing to lose, so they walk to the enemy camp, and they find it empty. They eat, and they carry off silver and gold. Then they stop and look at each other. “We are not doing what is right.” They go back to tell everyone.",
     reflect: "The good news came from people no one wanted near. Whose voice might you be missing?",
     extra: [{ about: "In the news", ask: "What good news have you heard this week? Who needs to hear it?" }],
+  },
+  8: {
+    think: [
+      { about: "Everyday life", ask: "When did something happen at exactly the right moment?" },
+      { about: "Moving", ask: "What would you hope to find if you came home after seven years?" },
+    ],
+    title: "Seven years away",
+    verse: "6",
+    quote: "Restore all that was hers",
+    read: "The woman from Shunem has been away for seven years because of a famine, and she comes back to ask for her house. At that very moment Gehazi is telling the king how Elisha brought her son back to life. She gets everything back. Later Elisha looks at a man named Hazael and cries, because he can see what he'll do.",
+    reflect: "What would you ask God to restore?",
+    extra: [
+      { about: "Hard times", ask: "Hazael couldn't believe that he'd ever do such things. What keeps an ordinary person from becoming cruel?" },
+    ],
+  },
+  11: {
+    think: [
+      { about: "Family", ask: "Which aunt, uncle or neighbor made a difference in your life?" },
+      { about: "With others", ask: "Which child might need a safe place, and who in your town helps with that?" },
+    ],
+    title: "The boy in the temple",
+    verse: "2",
+    quote: "She put him and his nurse in a bedroom to hide him from Athaliah, and he was not killed.",
+    read: "Athaliah wants the throne, and she has the royal family killed, her own family. An aunt, Jehosheba, grabs one baby and hides him with his nurse. For six years he grows up in secret in the temple. Then the priest Jehoiada brings him out, and he's seven years old when he's crowned. God's promise to David hung on that one brave woman.",
+    reflect: "What small, brave thing could you do that nobody will hear about?",
+    extra: [{ about: "Waiting", ask: "What good thing might be growing in secret for a while?" }],
+  },
+  12: {
+    think: [
+      { about: "Money", ask: "How do you like money to be handled in your church, club or family?" },
+      { about: "Work", ask: "What would it take for people to say that about you: no need to check?" },
+    ],
+    title: "A box with a hole in the lid",
+    verse: "15",
+    quote: "because they acted with integrity.",
+    read: "The temple needs repairs. The money has been coming in for years, and nothing has been fixed. So Jehoiada takes a chest, makes a hole in the lid and puts it by the altar. Two people count the money together. The men who pay the workers are so honest that nobody has to check up on them. King Joash begins well, though his story ends sadly.",
+    reflect: "What have you meant to repair for years? What would be the first step?",
+    extra: [{ about: "With others", ask: "Joash did right as long as Jehoiada taught him. Whose guidance do you still need?" }],
+  },
+  13: {
+    think: [
+      { about: "Prayer", ask: "What did you stop asking for too soon?" },
+      { about: "Grief", ask: "The king wept over an old man who'd been a father to him. Who has been that to you?" },
+    ],
+    title: "Three arrows",
+    verse: "23",
+    quote: "But the LORD was gracious to Israel and had compassion on them",
+    read: "Elisha is dying, and the king weeps over him. Elisha lays his hands on the king's hands as he shoots an arrow out of the window. Then he tells him to strike the ground with the arrows. The king does it three times and stops. Elisha is upset: why did you stop so soon?",
+    reflect: "Where have you done just enough, when you could have given it everything?",
+    extra: [{ about: "Growing older", ask: "Elisha put his hands over the king's hands. Who has done that for you, and for whom could you do it?" }],
+  },
+  17: {
+    think: [
+      { about: "Everyday life", ask: "What do you run after, and what is it making of you?" },
+      { about: "Moving", ask: "These people lost their homes. What do you know about families who are forced to move today?" },
+    ],
+    title: "A little of everything",
+    verse: "33",
+    quote: "They worshiped the LORD, but they also served their own gods",
+    read: "The northern kingdom is gone. Assyria takes the people away, and the writer stops to say why. God had sent one prophet after another, and they wouldn't listen. They ran after worthless things and became worthless themselves. The new people who move in worship God and keep their old gods as well.",
+    reflect: "Where do you want God and something else, too?",
+    extra: [{ about: "Hard times", ask: "Which warning did you hear more than once before you listened?" }],
   },
   18: {
     think: [

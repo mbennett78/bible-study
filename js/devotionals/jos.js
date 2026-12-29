@@ -85,6 +85,18 @@ export default {
       },
     ],
   },
+  9: {
+    think: [
+      { about: "Everyday life", ask: "When did something look right, and you wished afterward that you'd asked first?" },
+      { about: "With others", ask: "They kept a promise they had been tricked into. Would you have?" },
+    ],
+    title: "They didn't ask",
+    verse: "14",
+    quote: "sampled their provisions, but did not seek the counsel of the LORD.",
+    read: "The people of Gibeon are afraid, so they dress up. They put on worn-out sandals, pack moldy bread, and say that they've come from very far away. Israel's men look the bread over, and they don't ask God. Three days after the treaty, they find out that these people live next door. They keep their word anyway.",
+    reflect: "Which decision would you like to ask God about before you make it?",
+    extra: [{ about: "The news", ask: "What helps you spot a trick today, in a phone call, an email or a story online?" }],
+  },
   14: {
     think: [
       { about: "Growing older", ask: "Whom do you know who is still going strong? What keeps them going?" },
@@ -96,6 +108,30 @@ export default {
     read: "Caleb has waited forty-five years. He was right when nearly everyone else was wrong, and he still had to walk through the desert with them. Now he's eighty-five. He asks for the hill country, where it won't be easy.",
     reflect: "What hill would you still like to climb?",
     extra: [{ about: "Work and rest", ask: "Caleb asked for something hard. When has something hard been good for you?" }],
+  },
+  20: {
+    think: [
+      { about: "Everyday life", ask: "Where is your safe place, or who is?" },
+      { about: "Hard times", ask: "How does someone live on after causing harm by accident? What do they need from others?" },
+    ],
+    title: "A place to run to",
+    verse: "4",
+    quote: "they are to bring him into the city and give him a place to live among them.",
+    read: "If someone kills another person by accident, the family may want revenge. So Israel sets apart six cities where that person can run. The elders listen at the gate, let them in and give them a place to live, until there's been a fair trial. It's for the foreigners among them, too.",
+    reflect: "What would it be like to run to God with something you didn't mean to do?",
+    extra: [{ about: "With others", ask: "How could your home or church be a place where people are heard before they're judged?" }],
+  },
+  21: {
+    think: [
+      { about: "Looking back", ask: "Which promise of God have you seen come true?" },
+      { about: "With others", ask: "The Levites lived scattered among everyone else. Who near you quietly helps people stay close to God?" },
+    ],
+    title: "Not one had failed",
+    verse: "45",
+    quote: "Not one of all the LORD’s good promises to the house of Israel had failed; everything was fulfilled.",
+    read: "The Levites have no land of their own, so the other tribes give them towns, forty-eight in all, spread across the whole country. It's a long list. Then come three short verses that look back at everything since Abraham. God gave them the land, and rest, and He kept every promise.",
+    reflect: "If you wrote one sentence about how God has treated you so far, what would it say?",
+    extra: [{ about: "Waiting", ask: "What helps you trust a promise that hasn't come true yet?" }],
   },
   22: {
     think: [

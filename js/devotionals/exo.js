@@ -82,6 +82,49 @@ export default {
       { about: "Everyday life", ask: "Moses felt he was “unskilled in speech”. What do you put off because you don't feel good enough at it?" },
     ],
   },
+  7: {
+    think: [
+      { about: "Growing older", ask: "What could someone begin at eighty? Whom do you know who did?" },
+      { about: "Everyday life", ask: "When have you walked away from a warning and not taken it to heart?" },
+    ],
+    title: "Eighty years old",
+    verse: "6",
+    quote: "So Moses and Aaron did just as the LORD had commanded them.",
+    read: "Moses is eighty and Aaron is eighty-three when they stand in front of Pharaoh. Aaron's staff becomes a serpent, and it swallows the others. The Nile turns to blood. Pharaoh walks back into his palace and doesn't take any of it to heart, while his people dig for water.",
+    reflect: "What has God asked you to do even though people may not listen?",
+    extra: [{ about: "The news", ask: "Pharaoh's people had to dig for water because of his choice. Who pays when leaders won't listen?" }],
+  },
+  8: {
+    think: [
+      { about: "Everyday life", ask: "What do you keep putting off until tomorrow, even though it bothers you today?" },
+      { about: "Hard times", ask: "What have you promised God in a bad moment? What happened to it afterward?" },
+    ],
+    title: "“Tomorrow,” said Pharaoh",
+    verse: "10",
+    quote: "so that you may know that there is no one like the LORD our God.",
+    read: "There are frogs in the beds and in the ovens. Moses asks Pharaoh when he'd like them gone, and Pharaoh says tomorrow. As soon as things are better, he changes his mind. Gnats come, and then flies. He makes promises while it hurts, and he forgets them once the trouble is over.",
+    reflect: "What would you like to do today and not tomorrow?",
+    extra: [
+      { about: "With others", ask: "Moses prayed for Pharaoh each time he was asked. How do you treat someone who has broken promises before?" },
+    ],
+  },
+  9: {
+    think: [
+      { about: "Nature", ask: "What's the worst storm you remember? Who warned you, and did you listen?" },
+      { about: "With others", ask: "How can you tell the difference between being sorry and wanting the trouble to stop?" },
+    ],
+    title: "Sorry until the storm is over",
+    verse: "29",
+    quote: "so that you may know that the earth is the LORD’s.",
+    read: "Before the hail comes, God tells people to bring everyone inside. Some of Pharaoh's own officials listen, and they hurry to do it. Others don't. In the storm, Pharaoh says that he has sinned. When the sky clears, he goes back to where he was.",
+    reflect: "Is there an apology you made that you haven't followed through on?",
+    extra: [
+      {
+        about: "Everyday life",
+        ask: "A few officials did what was wise while their leader didn't. When have you gone against the people around you?",
+      },
+    ],
+  },
   12: {
     think: [
       { about: "At the table", ask: "What meal in your family has a story behind it?" },
@@ -254,6 +297,30 @@ export default {
     read: "Moses had asked to see God's glory. What he's given is mostly words: a name, and what that name means. Israel will repeat this sentence for centuries, in psalms and prophets. It comes right after the worst thing they had done.",
     reflect: "Which of these words do you most need to be true?",
     extra: [{ about: "In your words", ask: "The first tablets were broken, and God wrote on new ones. What does a second chance look like to you?" }],
+  },
+  35: {
+    think: [
+      { about: "Work", ask: "What are your hands good at? Whom could you teach?" },
+      { about: "Money", ask: "How does it feel to give because you want to, and how does it feel when you have to?" },
+    ],
+    title: "Whoever has a willing heart",
+    verse: "21",
+    quote: "And everyone whose heart stirred him and whose spirit prompted him came and brought an offering to the LORD",
+    read: "The people are going to make a tent for God. Moses doesn't collect a tax. He asks anyone whose heart is willing. They bring jewelry, cloth, wood, oil and spices. Women spin yarn and goat hair. Bezalel and Oholiab have God-given skill for it, and they're able to teach others.",
+    reflect: "What is your heart stirred to do or give?",
+    extra: [{ about: "Church life", ask: "Whose skill makes your church a better place without many people noticing?" }],
+  },
+  36: {
+    think: [
+      { about: "Money", ask: "When did you last think, I have more than enough?" },
+      { about: "Work", ask: "What do you do carefully even though nobody will look closely?" },
+    ],
+    title: "More than enough",
+    verse: "7",
+    quote: "since what they already had was more than enough to perform all the work.",
+    read: "Every morning the people bring more. In the end the craftsmen leave their work to tell Moses that there's too much. So Moses sends word around the camp: please stop giving! Then comes a long, careful account of curtains, loops, clasps and frames. Somebody made every one of those loops.",
+    reflect: "What do you have more than enough of that someone else could use?",
+    extra: [{ about: "With others", ask: "What happens in a group when everyone brings something?" }],
   },
   40: {
     think: [

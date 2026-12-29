@@ -42,6 +42,47 @@ export default {
     ],
     more: [{ who: "Orange View Church of Christ", what: "Samuel", url: "https://followthebible.com/devotional/samuel-listening-for-god-s-voice" }],
   },
+  4: {
+    think: [
+      { about: "Everyday life", ask: "What do people hold on to for luck? How is trusting God different?" },
+      { about: "Grief", ask: "This family got terrible news in one day. Who has been there for you on a day like that?" },
+    ],
+    title: "The glory is gone?",
+    verse: "3",
+    quote: "Why has the LORD brought defeat on us before the Philistines today?",
+    read: "Israel loses a battle and asks a good question: why? They don't wait for an answer. They bring the ark, as if the box itself could save them. They lose again, and the ark is taken. Old Eli dies when he hears it. His daughter-in-law dies giving birth, and she says that the glory has gone. The next chapters show that God hasn't lost.",
+    reflect: "Is there a why you've asked without waiting for the answer?",
+    extra: [{ about: "Hard times", ask: "What looked like the end and turned out not to be?" }],
+  },
+  5: {
+    think: [
+      { about: "Everyday life", ask: "What do you keep propping up that keeps falling over?" },
+      { about: "With others", ask: "When have you tried to defend God? Did He need it?" },
+    ],
+    title: "The god who fell over",
+    verse: "3",
+    quote: "there was Dagon, fallen on his face before the ark of the LORD. So they took Dagon and returned him to his place.",
+    read: "The Philistines put the ark in their temple beside the statue of their god, Dagon. In the morning he's lying on his face, so they pick him up. The next morning he's down again, in pieces. People get sick, and one city after another says, not here. God didn't need an army to look after Himself.",
+    reflect: "What would happen if you stopped setting it back up?",
+    extra: [{ about: "Hard times", ask: "God seemed to have been beaten, and He wasn't. When has it looked that way to you?" }],
+  },
+  6: {
+    think: [
+      { about: "Everyday life", ask: "How do you tell the difference between chance and God's hand?" },
+      { about: "Nature", ask: "What have you seen an animal do that amazed you?" },
+    ],
+    title: "Two cows and a cart",
+    verse: "12",
+    quote: "And the cows headed straight up the road toward Beth-shemesh, staying on that one highway and lowing as they went",
+    read: "The Philistines want to know whether all this came from God or by chance. So they hitch the ark to two cows that have never pulled a cart, and they shut the calves away behind them. The cows ought to turn back to their young. They go straight on, lowing all the way, right to Israel.",
+    reflect: "The cows went on although they'd left something they loved. When have you had to do that?",
+    extra: [
+      {
+        about: "Prayer",
+        ask: "The people of Beth-shemesh didn't treat the ark with respect, and it went badly. What does respect for God look like for you?",
+      },
+    ],
+  },
   7: {
     think: [
       { about: "Looking back", ask: "How far have you come since this time last year?" },
@@ -97,6 +138,18 @@ export default {
     reflect: "What would you do if you were sure that God was with you?",
     extra: [{ about: "Work", ask: "How did you feel on your first day in a new role?" }],
   },
+  11: {
+    think: [
+      { about: "With others", ask: "Saul asked why the people were weeping. Whom could you ask?" },
+      { about: "Work", ask: "How do you treat people who didn't believe in you, once things go well?" },
+    ],
+    title: "The first thing he did as king",
+    verse: "13",
+    quote: "for today the LORD has worked salvation in Israel.",
+    read: "A cruel king threatens the town of Jabesh. Saul is coming in from the field behind his oxen when he hears people crying, and he asks why. God's Spirit fills him, and he brings help. After the victory, people want to punish the ones who hadn't wanted Saul as king. He won't have it. This is Saul at his best.",
+    reflect: "What has made you angry in a good way, so that you got up and helped?",
+    extra: [{ about: "Looking back", ask: "The people of Jabesh never forgot this (1 Samuel 31). Who helped you years ago?" }],
+  },
   12: {
     think: [
       { about: "Work", ask: "What would you like people to say about you when you leave a job?" },
@@ -108,6 +161,18 @@ export default {
     read: "Samuel hands over to the new king, and he asks if he has ever cheated anyone. Nobody can name a thing. He's honest that asking for a king was wrong, and the people are frightened. Then he tells them not to be afraid, and to keep following God. He'll keep on praying for them.",
     reflect: "If you've made a wrong turn, what could it look like to serve God from right here?",
     extra: [{ about: "With others", ask: "The people turned Samuel down, and he still prayed for them. Whom is it hard for you to pray for?" }],
+  },
+  14: {
+    think: [
+      { about: "With others", ask: "The armor-bearer said, “I am with you heart and soul.” To whom could you say that?" },
+      { about: "Work", ask: "Which rule have you seen that made everything harder for the people doing the work?" },
+    ],
+    title: "By many or by few",
+    verse: "6",
+    quote: "Nothing can hinder the LORD from saving, whether by many or by few.",
+    read: "Jonathan and the young man who carries his armor climb a cliff toward the enemy, just the two of them. “Perhaps the LORD will work on our behalf,” he says. Meanwhile his father, Saul, makes a rash rule: nobody may eat until evening. Jonathan hasn't heard it, and he tastes some honey. It nearly costs him his life, and the soldiers save him.",
+    reflect: "What might you try with a “perhaps”, without being sure of the outcome?",
+    extra: [{ about: "Family", ask: "Jonathan saw that his father was wrong. How can you say so and still love someone?" }],
   },
   15: {
     think: [
@@ -185,6 +250,30 @@ export default {
     reflect: "Is there a friend you haven't spoken with for a long time? What would you say?",
     extra: [{ about: "Everyday life", ask: "What goodbye do you still think about?" }],
   },
+  21: {
+    think: [
+      { about: "Hard times", ask: "What have you done out of fear that wasn't like you?" },
+      { about: "With others", ask: "The priest gave what he had. What do you have in the house for someone who's hungry?" },
+    ],
+    title: "Hungry and on the run",
+    verse: "4",
+    quote: "There is no common bread on hand",
+    read: "David is running from Saul, alone and hungry. He tells the priest a story that isn't true. The priest gives him the holy bread, because there isn't any other. Then he goes to the enemy's city, gets frightened and pretends to be mad. Jesus spoke of this bread when people cared more about a rule than about hungry men (Mark 2:25-26).",
+    reflect: "How does it help you that the Bible tells the truth about David's worst days?",
+    extra: [{ about: "A closer look", ask: "Read Mark 2:23-28. What did Jesus want people to see?" }],
+  },
+  22: {
+    think: [
+      { about: "With others", ask: "Who gathers around you when they're in trouble? Around whom do you gather?" },
+      { about: "Family", ask: "David looked after his parents in the middle of his own trouble. How do you care for yours, or for someone older?" },
+    ],
+    title: "The cave of Adullam",
+    verse: "23",
+    quote: "You will be safe with me.",
+    read: "David hides in a cave, and people who are in trouble, in debt or unhappy come to him, about four hundred of them. He finds a safe place for his father and mother. Then he hears that Saul has had the priests killed because one of them helped him. David doesn't excuse himself. He says that he's responsible, and he takes in the only one who got away.",
+    reflect: "Is there something for which you need to say, that was my responsibility?",
+    extra: [{ about: "Hard times", ask: "The guards refused a terrible order. What gives a person the courage to say no?" }],
+  },
   23: {
     think: [
       { about: "With others", ask: "Who has come to find you when you were low? What did they say or do?" },
@@ -233,6 +322,47 @@ export default {
     reflect: "What would you like to leave in God's hands?",
     extra: [{ about: "Work", ask: "A friend told David that this was his big chance. How do you tell a chance from a temptation?" }],
   },
+  27: {
+    think: [
+      { about: "Hard times", ask: "What do you tell yourself when you're worn out? Is it true?" },
+      { about: "Everyday life", ask: "Which lie needs another one to keep it going?" },
+    ],
+    title: "Tired of running",
+    verse: "1",
+    quote: "One of these days now I will be swept away by the hand of Saul.",
+    read: "God has kept David safe again and again, but David is worn out. He tells himself that Saul will get him in the end. So he goes to live with the enemy. There he does violent things, and he lies about where he's been. God isn't mentioned once in this chapter.",
+    reflect: "If a chapter of your life left God out, what would He say about it now?",
+    extra: [{ about: "With others", ask: "How can you tell when a strong person is close to giving up? What could you do?" }],
+  },
+  28: {
+    think: [
+      { about: "Everyday life", ask: "Where do people turn when they're desperate to know the future?" },
+      { about: "With others", ask: "When did a simple meal mean a great deal to you?" },
+    ],
+    title: "A meal on the last night",
+    verse: "15",
+    quote: "I am deeply distressed",
+    read: "Saul is terrified, and God is silent. He'd forbidden mediums, and now he goes to one in disguise, at night. Readers explain what happened there in different ways. The news is bad, and he collapses. The woman, who has every reason to fear him, sees that he hasn't eaten, and she cooks for him.",
+    reflect: "What do you do when God seems silent?",
+    extra: [{ about: "A closer look", ask: "Saul did what he had told others not to do. When have you broken your own rule?" }],
+  },
+  29: {
+    think: [
+      { about: "Work", ask: "Which closed door turned out to be a rescue?" },
+      { about: "Everyday life", ask: "How did you get out of a spot you'd put yourself in?" },
+    ],
+    title: "Sent home",
+    verse: "6",
+    quote: "I have found no fault in you from the day you came to me until this day.",
+    read: "The Philistines are going to war against Israel, and David is marching with them. It's an awful spot. If he fights, he fights his own people. The commanders don't trust him, and they send him back. David protests, and yet it's the way out he couldn't have found for himself.",
+    reflect: "What disappointment could you look at again, in case God was in it?",
+    extra: [
+      {
+        about: "With others",
+        ask: "Achish thought the world of David, and he didn't know the truth. How does it feel to be praised for something you know isn't so?",
+      },
+    ],
+  },
   30: {
     think: [
       { about: "Hard times", ask: "Where do you find strength when no one around you has any left?" },
@@ -252,5 +382,17 @@ export default {
         ask: "They stopped to feed a sick man who had been left behind, and he led them there. When did a kindness come back to you?",
       },
     ],
+  },
+  31: {
+    think: [
+      { about: "Grief", ask: "Who came to you when you lost someone? What did they do that helped?" },
+      { about: "Looking back", ask: "The people of Jabesh remembered Saul's best day. Of whom could you remember the best, and not the end?" },
+    ],
+    title: "They walked all night",
+    verse: "12",
+    quote: "all their men of valor set out, journeyed all night",
+    read: "Saul and his sons die on the mountain. Saul has been badly hurt, and in his fear he ends his own life. The enemy shames his body. Then the men of Jabesh hear of it, the town that Saul saved long ago. They walk all night to bring him and his sons home, and they bury them and fast.",
+    reflect: "If life ever feels too heavy to go on, whom would you call? Could you tell them today?",
+    extra: [{ about: "With others", ask: "Which family has lost someone and might need company tonight?" }],
   },
 };
