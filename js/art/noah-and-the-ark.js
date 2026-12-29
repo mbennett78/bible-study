@@ -181,7 +181,7 @@ export const comesToRest = () => {
   const floating = (t) => (t < LANDS ? [0, -7 * (1 - t / LANDS) + 1.6 * Math.sin(t * 2), 1, 1, 2.2 * Math.sin(t * 1.6) * (1 - t / LANDS)] : [0, 0]);
   return [
     together(
-      [backdrop("calm_sea"), paint(mountain), together(shutArk(180, 142, 118), { pace: "linear", around: [180, 142], at: move([...fromTo(0, LANDS, 28), CALM_SECONDS], floating) }), puff(CALM_SECONDS, [[142, 138, 6], [166, 141, 7], [196, 141, 7], [222, 138, 6]], [180, 141], [0, -5], 1.5, LANDS - 0.05, 1.5), paint(waves("calm_waves", 164), { loop: "drift", wait: 8 })],
+      [backdrop("calm_sea"), paint(mountain), together(shutArk(180, 142, 118), { pace: "linear", around: [180, 142], at: move([...fromTo(0, LANDS, 28), CALM_SECONDS], floating) }), puff(CALM_SECONDS, [[138, 141, 3], [143, 139, 5], [149, 141, 4], [211, 141, 4], [217, 139, 5], [222, 141, 3]], [180, 141], [0, -4], 1.3, LANDS - 0.05, 1.3), paint(waves("calm_waves", 164), { loop: "drift", wait: 8 })],
       shaking(CALM_SECONDS, LANDS, 1.6),
     ),
   ];
