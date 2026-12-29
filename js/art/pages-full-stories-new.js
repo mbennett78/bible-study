@@ -1,5 +1,6 @@
 // The New Testament part of the kids' storybooks told page by page. How an entry is written: pages-full-stories.js.
-import { shaded, table } from "./scenery.js";
+import { feast, seated } from "./pages-short-stories.js";
+import { shaded } from "./scenery.js";
 
 const LEFT = { flip: true };
 const criesLeft = { flip: true, mood: "cry" };
@@ -15,14 +16,14 @@ const SEVEN = [[60, 178], [120, 178], [180, 178], [240, 178], [90, 198], [154, 1
 export const NEW_TESTAMENT = {
   // Matthew
   "MAT.10": ["Jesus sends out the twelve", [
-    [1, "Jesus calls His twelve friends. He gives them power to heal people who are sick.", "hill_country_olive_fig_trees", [["andrew", 38, 100], ["peter", 90, 106], ["jesus", 180, 122], ["john_apostle", 252, 104, LEFT], ["philip_apostle", 300, 102, LEFT], ["matthew", 328, 100, LEFT]]],
-    [7, "He sends them to tell people, “The kingdom of heaven is near.” He says, “Freely you have received; freely give.”", "ancient_city_street", [["peter", 88, 110], ["andrew", 150, 106], ["old_woman_standing", 236, 106, LEFT], ["boy_standing", 290, 84, LEFT]]],
+    [1, "Jesus calls His twelve friends. He gives them power to heal people who are sick.", "hill_country_olive_fig_trees", [["andrew", 38, 100], ["peter_open", 90, 106], ["jesus", 180, 122], ["john_apostle", 252, 104, LEFT], ["philip_apostle", 300, 102, LEFT], ["matthew", 328, 100, LEFT]]],
+    [7, "He sends them to tell people, “The kingdom of heaven is near.” He says, “Freely you have received; freely give.”", "ancient_city_street", [["peter_open", 88, 110], ["andrew", 150, 106], ["old_woman_standing", 236, 106, LEFT], ["boy_standing", 290, 84, LEFT]]],
     [16, "Some people will not be kind to them. Jesus says, “Do not worry about how to respond or what to say. In that hour you will be given what to say.”", "hills_dusk", [["jesus_adult_solemn", 180, 122], ["james_son_of_zebedee", 88, 106], ["thomas", 272, 106, LEFT]]],
     [29, "The Father cares about every little sparrow. Jesus says, “So do not be afraid; you are worth more than many sparrows.”", "green_pasture", [["jesus", 156, 122], ["sparrow", 236, 28, { y: 188 }], ["sparrow", 282, 36, { y: 192 }]]],
     [42, "Jesus says that anyone who gives even a cup of cold water to one of these little ones, because he is His disciple, “will never lose his reward.”", "ancient_city_street", [["girl_standing", 128, 90], ["water_pitcher", 180, 48, { y: 194, loop: "" }], ["philip_apostle", 242, 108, LEFT]]],
   ]],
   "MAT.12": ["Jesus does good on the Sabbath", [
-    [1, "On the Sabbath, the day of rest, Jesus’ friends are hungry. They pick some grain to eat, and some leaders say that is wrong.", "green_pasture", [["wheat_and_barley", 40, 92, { y: 194, loop: "sway" }], ["peter", 106, 108], ["john_apostle", 160, 104], ["jesus", 226, 120], ["zechariah_priest_neutral", 312, 110, LEFT]]],
+    [1, "On the Sabbath, the day of rest, Jesus’ friends are hungry. They pick some grain to eat, and some leaders say that is wrong.", "green_pasture", [["wheat_and_barley", 40, 92, { y: 194, loop: "sway" }], ["peter_open", 106, 108], ["john_apostle", 160, 104], ["jesus", 226, 120], ["zechariah_priest_neutral", 312, 110, LEFT]]],
     [9, "Then Jesus sees a man whose hand does not work. People watch to see if He will heal on the Sabbath.", "stone_hall", [["jesus", 126, 122], ["young_man_troubled_blue", 212, 112, LEFT], ["zechariah_priest_neutral", 306, 112, LEFT]]],
     [11, "Jesus says that anyone would lift a sheep out of a pit on the Sabbath. “How much more valuable is a man than a sheep! Therefore it is lawful to do good on the Sabbath.”", "green_pasture", [["jesus_adult_solemn", 144, 122], ["lamb", 232, 62, { y: 192 }]]],
     [13, "Jesus says to the man, “Stretch out your hand.” He does, and it is well!", "stone_hall", [["jesus", 130, 122], ["young_man_standing_blue", 218, 112, LEFT]], { light: 218 }],
@@ -31,7 +32,7 @@ export const NEW_TESTAMENT = {
   "MAT.15": ["A mother’s great faith, and food for four thousand", [
     [1, "Some leaders ask why Jesus’ friends do not wash their hands the special way before they eat.", "ancient_city_street", [["zechariah_priest_neutral", 78, 114], ["elder_red", 146, 110], ["jesus", 244, 122, LEFT]]],
     [10, "Jesus says to the crowd, “A man is not defiled by what enters his mouth, but by what comes out of it.”", "ancient_city_street", [["jesus", 106, 122], ["man_green", 202, 110, LEFT], ["young_woman_standing_gold", 264, 106, LEFT], ["boy_standing", 318, 84, LEFT]]],
-    [21, "A mother from another country cries out for help. Her daughter is suffering very much.", "wilderness_desert_road", [["young_woman_crying_rust", 112, 110, { mood: "cry" }], ["jesus_adult_solemn", 218, 122, LEFT], ["peter", 290, 108, LEFT]]],
+    [21, "A mother from another country cries out for help. Her daughter is suffering very much.", "wilderness_desert_road", [["young_woman_crying_rust", 112, 110, { mood: "cry" }], ["jesus_adult_solemn", 218, 122, LEFT], ["peter_open", 290, 108, LEFT]]],
     [25, "She kneels in front of Jesus. “Lord, help me!” she says. She does not give up.", "wilderness_desert_road", [["young_woman_crying_rust", 142, 106, { mood: "cry" }], ["jesus_adult_solemn", 230, 122, LEFT]]],
     [28, "“O woman,” Jesus answers, “your faith is great! Let it be done for you as you desire.” Her daughter is healed from that very hour.", "home_room_2", [["young_woman_joyful_plum", 142, 112], ["girl_joyful", 220, 88, LEFT]], { light: 180 }],
     [29, "Beside the Sea of Galilee, big crowds bring people who cannot walk, see or talk. Jesus heals them.", "sea_of_galilee", [["jesus", 108, 122], ["sick_man_standing_joyful", 194, 110, LEFT], ["young_woman_joyful_gold", 258, 106, LEFT], ["old_man_joyful", 316, 106, LEFT]]],
@@ -41,17 +42,17 @@ export const NEW_TESTAMENT = {
   ]],
   "MAT.16": ["Peter says who Jesus is", [
     [13, "Jesus asks His friends, “Who do people say the Son of Man is?” They have heard many different answers.", "rocky_spring_oasis", [["jesus", 222, 122, LEFT], ["philip_apostle", 140, 108], ["john_apostle", 84, 104], ["andrew", 34, 100]]],
-    [15, "“But what about you?” Jesus asks. “Who do you say I am?” Peter answers, “You are the Christ, the Son of the living God.”", "rocky_spring_oasis", [["peter", 128, 118], ["jesus", 226, 122, LEFT]], { light: 226 }],
-    [21, "Jesus tells them that He will suffer and be killed, and that He will be raised on the third day.", "desert_dusk", [["jesus_adult_solemn", 180, 122], ["peter_sad", 88, 110], ["john_apostle_sorrow", 270, 106, LEFT]]],
-    [22, "Peter does not want this to happen, and says so. Jesus tells him, “For you do not have in mind the things of God, but the things of men.”", "desert_dusk", [["peter_sad", 124, 116], ["jesus_adult_solemn", 228, 122, LEFT]]],
-    [24, "Jesus says, “If anyone wants to come after Me, he must deny himself and take up his cross and follow Me.”", "hills_dusk", [["jesus_sitting_talking", 180, 118], ["peter", 78, 106], ["andrew", 276, 104, LEFT], ["matthew", 326, 100, LEFT]]],
+    [15, "“But what about you?” Jesus asks. “Who do you say I am?” Peter answers, “You are the Christ, the Son of the living God.”", "rocky_spring_oasis", [["peter_open", 128, 118], ["jesus", 226, 122, LEFT]], { light: 226 }],
+    [21, "Jesus tells them that He will suffer and be killed, and that He will be raised on the third day.", "desert_dusk", [["jesus_adult_solemn", 180, 122], ["peter_open_sad", 88, 110], ["john_apostle_sorrow", 270, 106, LEFT]]],
+    [22, "Peter does not want this to happen, and says so. Jesus tells him, “For you do not have in mind the things of God, but the things of men.”", "desert_dusk", [["peter_open_sad", 124, 116], ["jesus_adult_solemn", 228, 122, LEFT]]],
+    [24, "Jesus says, “If anyone wants to come after Me, he must deny himself and take up his cross and follow Me.”", "hills_dusk", [["jesus_sitting_talking", 180, 118], ["peter_open", 78, 106], ["andrew", 276, 104, LEFT], ["matthew", 326, 100, LEFT]]],
   ]],
   "MAT.20": ["The workers in the vineyard", [
     [1, "Jesus tells a story. Early in the morning a farmer hires workers for his vineyard, and they agree on a day’s pay.", "hill_country_olive_fig_trees", [["grapevine", 322, 62, { y: 82, shade: false, loop: "" }], ["old_man_joyful", 118, 116], ["man_blue", 216, 110, LEFT], ["young_man_standing", 282, 108, LEFT]]],
     [3, "All through the day he goes back and hires more. Even late in the afternoon he finds people with no work, and he sends them too.", "ancient_city_street", [["old_man_joyful", 112, 116], ["youth_rust", 214, 98, LEFT], ["man_green", 284, 108, LEFT]]],
     [8, "In the evening everyone gets the same pay. The ones who worked all day grumble.", "hills_dusk", [["old_man_joyful", 92, 114], ["youth_rust", 166, 96, LEFT], ["man_blue_angry", 250, 110, angryLeft], ["levi", 318, 108, LEFT]]],
     [13, "The farmer says he has been fair, and he may be generous with what is his. God is generous like that.", "hills_dusk", [["old_man_joyful", 132, 118], ["man_blue", 236, 110, LEFT]], { light: 132 }],
-    [26, "Jesus says, “Whoever wants to become great among you must be your servant.” He says that He “did not come to be served, but to serve.”", "desert_road_dawn", [["jesus", 180, 122], ["james_son_of_zebedee", 88, 108], ["john_apostle", 266, 106, LEFT], ["peter", 322, 106, LEFT]]],
+    [26, "Jesus says, “Whoever wants to become great among you must be your servant.” He says that He “did not come to be served, but to serve.”", "desert_road_dawn", [["jesus", 180, 122], ["james_son_of_zebedee", 88, 108], ["john_apostle", 266, 106, LEFT], ["peter_open", 322, 106, LEFT]]],
     [30, "Two blind men by the road call out to Jesus. He feels sorry for them and touches their eyes, and they can see!", "wilderness_desert_road", [["jesus", 116, 122], ["sick_man_standing_joyful", 206, 112, LEFT], ["young_man_joyful_rust", 278, 110, LEFT]]],
   ]],
   // Mark
@@ -60,12 +61,12 @@ export const NEW_TESTAMENT = {
     [4, "Jesus asks if it is right to do good on the Sabbath. They will not answer, and it makes Him sad.", "stone_hall", [["jesus_adult_solemn", 128, 122], ["zechariah_priest_neutral", 232, 114, LEFT], ["levi", 302, 108, LEFT]]],
     [5, "He says to the man, “Stretch out your hand.” The man does, and his hand is well!", "stone_hall", [["jesus", 130, 122], ["young_man_standing_blue", 222, 112, LEFT]], { light: 220 }],
     [7, "Big crowds come to the sea to find Jesus. He makes many people well.", "jesus_shore_crowds", []],
-    [13, "Jesus goes up on a mountain and chooses twelve apostles. They will be with Him, and He will send them out to preach.", "hills_dusk", [["jesus", 180, 124], ["peter", 44, 100], ["andrew", 88, 102], ["james_son_of_zebedee", 130, 104], ["john_apostle", 234, 104, LEFT], ["matthew", 280, 102, LEFT], ["thomas", 324, 100, LEFT]]],
+    [13, "Jesus goes up on a mountain and chooses twelve apostles. They will be with Him, and He will send them out to preach.", "hills_dusk", [["jesus", 180, 124], ["peter_open", 44, 100], ["andrew", 88, 102], ["james_son_of_zebedee", 130, 104], ["john_apostle", 234, 104, LEFT], ["matthew", 280, 102, LEFT], ["thomas", 324, 100, LEFT]]],
     [31, "One day a crowd is sitting around Jesus in a house. His mother and brothers are outside, asking for Him.", "flat_roof_home", [["mary", 124, 112], ["levi", 194, 110, LEFT], ["man_blue", 258, 108, LEFT]]],
     [34, "Jesus looks at the people around Him. “Here are My mother and My brothers!” He says. “For whoever does the will of God is My brother and sister and mother.”", "home_room", [["jesus", 180, 122], ["young_woman_standing_rust", 68, 104], ["girl_standing", 116, 82], ["man_green", 252, 106, LEFT], ["old_woman_standing", 312, 104, LEFT]], { light: 180 }],
   ]],
   "MRK.7": ["Jesus helps a little girl, and a man who cannot hear", [
-    [1, "Some leaders are upset because Jesus’ friends do not wash their hands the special way before they eat.", "ancient_city_street", [["zechariah_priest_neutral", 74, 114], ["elder_red", 138, 110], ["jesus", 230, 120, LEFT], ["peter", 306, 108, LEFT]]],
+    [1, "Some leaders are upset because Jesus’ friends do not wash their hands the special way before they eat.", "ancient_city_street", [["zechariah_priest_neutral", 74, 114], ["elder_red", 138, 110], ["jesus", 230, 120, LEFT], ["peter_open", 306, 108, LEFT]]],
     [14, "Jesus says that it is not food that makes a person unclean. “What comes out of a man, that is what defiles him.” Bad things come from inside, from the heart.", "ancient_city_street", [["jesus_adult_solemn", 122, 122], ["young_woman_standing_gold", 216, 108, LEFT], ["man_green", 280, 108, LEFT], ["girl_standing", 332, 80, LEFT]]],
     [24, "A mother from another country falls at Jesus’ feet. Her little girl is troubled by an evil spirit, and she begs Him to help.", "home_room", [["jesus", 124, 122], ["young_woman_crying_rust", 226, 108, criesLeft]]],
     [29, "She trusts Him. “Because of this answer, you may go,” Jesus tells her. At home she finds that her little girl is well!", "home_room_2", [["young_woman_joyful_plum", 142, 112], ["girl_joyful", 228, 84, LEFT]], { light: 228 }],
@@ -74,14 +75,14 @@ export const NEW_TESTAMENT = {
   ]],
   "MRK.8": ["Seven loaves feed four thousand", [
     [1, "A big crowd has been with Jesus for three days, and they have nothing left to eat. “I have compassion for this crowd,” He says.", "hill_country_olive_fig_trees", [["jesus", 126, 122], ["andrew", 218, 110, LEFT], ["philip_apostle", 282, 108, LEFT]]],
-    [5, "“How many loaves do you have?” Jesus asks. They have seven, and a few small fish.", "green_pasture", [["jesus", 112, 122], ["bread_basket", 178, 56, { y: 194, loop: "" }], ["peter", 246, 110, LEFT]]],
+    [5, "“How many loaves do you have?” Jesus asks. They have seven, and a few small fish.", "green_pasture", [["jesus", 112, 122], ["bread_basket", 178, 56, { y: 194, loop: "" }], ["peter_open", 246, 110, LEFT]]],
     [6, "Jesus thanks God and breaks the bread, and His friends pass it out to everyone.", "feeding_distribution_baskets", []],
     [8, "Everyone has enough, and seven baskets are left over! About four thousand people are there.", "green_pasture", [...SEVEN, ["andrew", 314, 110, LEFT]]],
     [22, "In Bethsaida, some people bring a blind man to Jesus. Jesus takes him by the hand and leads him out of the village.", "wilderness_desert_road", [["jesus", 214, 122], ["young_man_troubled_blue", 134, 112]]],
     [23, "Jesus touches the man’s eyes. At first people look like trees walking around! Jesus touches his eyes again, and he sees everything clearly.", "wilderness_desert_road", [["jesus", 126, 122], ["young_man_standing_blue", 218, 112, LEFT]], { light: 218 }],
-    [27, "“But what about you?” Jesus asks His friends. “Who do you say I am?” Peter answers, “You are the Christ.”", "rocky_spring_oasis", [["peter", 128, 118], ["jesus", 226, 122, LEFT]], { light: 226 }],
-    [31, "Jesus tells them that He must suffer and be killed, and after three days rise again.", "desert_dusk", [["jesus_adult_solemn", 180, 122], ["peter_sad", 88, 110], ["john_apostle_sorrow", 270, 106, LEFT]]],
-    [34, "Jesus says to the crowd, “If anyone wants to come after Me, he must deny himself and take up his cross and follow Me.”", "hills_dusk", [["jesus", 126, 122], ["peter", 218, 108, LEFT], ["young_woman_standing_gold", 280, 106, LEFT]]],
+    [27, "“But what about you?” Jesus asks His friends. “Who do you say I am?” Peter answers, “You are the Christ.”", "rocky_spring_oasis", [["peter_open", 128, 118], ["jesus", 226, 122, LEFT]], { light: 226 }],
+    [31, "Jesus tells them that He must suffer and be killed, and after three days rise again.", "desert_dusk", [["jesus_adult_solemn", 180, 122], ["peter_open_sad", 88, 110], ["john_apostle_sorrow", 270, 106, LEFT]]],
+    [34, "Jesus says to the crowd, “If anyone wants to come after Me, he must deny himself and take up his cross and follow Me.”", "hills_dusk", [["jesus", 126, 122], ["peter_open", 218, 108, LEFT], ["young_woman_standing_gold", 280, 106, LEFT]]],
   ]],
   // Luke
   "LUK.4": ["Jesus says no to the devil, and reads in His hometown", [
@@ -89,14 +90,15 @@ export const NEW_TESTAMENT = {
     [16, "In Nazareth, where He grew up, Jesus reads from the scroll of Isaiah: “The Spirit of the Lord is on Me, because He has anointed Me to preach good news to the poor.”", "stone_hall", [["scroll_on_reading_stand", 214, 84, { loop: "" }], ["jesus", 146, 124], ["elder_red", 48, 106], ["man_blue", 308, 106, LEFT]]],
     [21, "Jesus says, “Today this Scripture is fulfilled in your hearing.” At first the people speak well of Him.", "stone_hall", [["jesus", 116, 122], ["old_man_joyful", 208, 110, LEFT], ["man_green", 268, 108, LEFT], ["young_woman_standing_gold", 324, 106, LEFT]]],
     [28, "Then they get very angry. They push Him out of town to the edge of a hill, but He walks right through the crowd and leaves.", "desert_dusk", [["man_blue_angry", 84, 112, angry], ["levi", 146, 110], ["jesus_adult_solemn", 262, 122]]],
-    [38, "Peter’s mother-in-law has a high fever. Jesus tells the fever to go, and she gets up and takes care of everyone.", "home_room", [["jesus", 114, 120], ["old_woman_standing", 206, 112, { flip: true, mood: "mending" }], ["peter", 296, 110, LEFT]]],
-    [40, "As the sun goes down, people bring everyone who is sick. Jesus puts His hands on each one and heals them.", "hills_dusk", [["jesus", 176, 122], ["sick_man_standing_joyful", 88, 110], ["boy_standing", 246, 82, LEFT], ["young_woman_joyful_blue", 308, 108, LEFT]], { light: 176 }],
+    [38, "Peter’s mother-in-law is in bed with a high fever. They ask Jesus to help her.", "home_room", [["jesus_adult_solemn", 72, 120], ["old_woman_ill", 196, 150, { y: 200, loop: "" }], ["peter_open_sad", 316, 110, LEFT]]],
+    [39, "Jesus tells the fever to go, and it leaves her! She gets up right away and takes care of everyone.", "home_room", [["jesus", 104, 120], ["old_woman_standing", 206, 112, LEFT], ["bread_on_table", 262, 70, { y: 196, loop: "" }], ["peter_open", 322, 110, LEFT]]],
+    [40, "As the sun goes down, people bring everyone who is sick. Jesus puts His hands on each one and heals them.", "hills_dusk", [["jesus", 176, 122], ["sick_man_standing_joyful", 88, 110], ["sick_man_sitting_ill", 254, 100, LEFT], ["young_woman_joyful_blue", 326, 106, LEFT]], { light: 176 }],
   ]],
   "LUK.6": ["Love your enemies", [
-    [1, "On the Sabbath, Jesus’ friends pick some grain to eat. Some leaders do not like it. Jesus says, “The Son of Man is Lord of the Sabbath.”", "green_pasture", [["wheat_and_barley", 42, 92, { y: 194, loop: "sway" }], ["peter", 110, 108], ["jesus", 192, 122, LEFT], ["zechariah_priest_neutral", 288, 112, LEFT]]],
+    [1, "On the Sabbath, Jesus’ friends pick some grain to eat. Some leaders do not like it. Jesus says, “The Son of Man is Lord of the Sabbath.”", "green_pasture", [["wheat_and_barley", 42, 92, { y: 194, loop: "sway" }], ["peter_open", 110, 108], ["jesus", 192, 122, LEFT], ["zechariah_priest_neutral", 288, 112, LEFT]]],
     [6, "On another Sabbath, Jesus says to a man with a hurt hand, “Stretch out your hand.” The man does, and it is well!", "stone_hall", [["jesus", 130, 122], ["young_man_standing_blue", 222, 112, LEFT]], { light: 220 }],
     [12, "Jesus goes up on a mountain and prays to God all night long.", "hills_night", [["stars", 180, 60], ["jesus_praying", 180, 124]], { light: 180 }],
-    [13, "In the morning He chooses twelve of His followers and calls them apostles.", "hills_dusk", [["jesus", 180, 124], ["peter", 44, 100], ["andrew", 88, 102], ["james_son_of_zebedee", 130, 104], ["john_apostle", 234, 104, LEFT], ["matthew", 280, 102, LEFT], ["thomas", 324, 100, LEFT]]],
+    [13, "In the morning He chooses twelve of His followers and calls them apostles.", "hills_dusk", [["jesus", 180, 124], ["peter_open", 44, 100], ["andrew", 88, 102], ["james_son_of_zebedee", 130, 104], ["john_apostle", 234, 104, LEFT], ["matthew", 280, 102, LEFT], ["thomas", 324, 100, LEFT]]],
     [17, "A great crowd comes to hear Jesus and to be healed. He says, “Blessed are you who weep now, for you will laugh.”", "sermon_on_mount", []],
     [27, "“Love your enemies, do good to those who hate you, bless those who curse you, pray for those who mistreat you.”", "green_pasture", [["jesus", 180, 124]], { light: 180 }],
     [31, "“Do to others as you would have them do to you.”", "love_patient_kind", []],
@@ -122,14 +124,14 @@ export const NEW_TESTAMENT = {
   ]],
   "LUK.14": ["Everyone is invited", [
     [1, "Jesus goes to a leader’s house to eat on the Sabbath. A sick man is there, and Jesus heals him.", "home_room", [["jesus", 124, 120], ["sick_man_standing_joyful", 212, 110, LEFT], ["zechariah_priest_neutral", 304, 112, LEFT]]],
-    [7, "Some guests want the best seats. Jesus tells them to sit in the last place. He says, “The one who humbles himself will be exalted.”", "home_room", [["jesus", 88, 116], ["reuben", 176, 108, LEFT], ["elder_red", 248, 110, LEFT], ["man_green", 312, 106, LEFT]], { front: table(200, 198, 220) }],
-    [16, "In His story, a man gets a big dinner ready. But one guest after another is too busy to come.", "home_room_2", [["old_man_joyful", 80, 114], ["youth_rust_sad", 294, 98, LEFT]], { front: table(186, 198, 170) }],
+    [7, "Some guests want the best seats. Jesus tells them to sit in the last place. He says, “The one who humbles himself will be exalted.”", "home_room", [...seated(["jesus", 84], ["reuben", 148], ["elder_red", 212], ["man_green", 276]), feast()]],
+    [16, "In His story, a man gets a big dinner ready. But one guest after another is too busy to come.", "home_room_2", [["old_man_joyful", 122, 110, { y: 178, shade: false }], ["youth_rust_sad", 236, 96, { flip: true, y: 178, shade: false }], feast("feast_table_2")]],
     [21, "So he sends his servant to bring in people who are poor, and people who cannot see or walk.", "ancient_city_street", [["youth_rust", 118, 102], ["sick_man_sitting_begging", 216, 106, LEFT], ["old_woman_standing", 300, 108, LEFT]]],
-    [23, "There is still room, so he sends for even more. He wants his house to be full!", "home_room", [["old_man_joyful", 60, 110], ["sick_man_standing_joyful", 134, 106], ["young_woman_joyful_plum", 214, 108], ["samuel_boy", 306, 90, LEFT]], { front: table(180, 198, 220) }],
+    [23, "There is still room, so he sends for even more. He wants his house to be full!", "home_room", [...seated(["old_man_joyful", 82], ["sick_man_standing_joyful", 148], ["young_woman_joyful_plum", 214], ["samuel_boy", 274]), feast("feast_table_2")]],
   ]],
   "LUK.16": ["The rich man and Lazarus", [
     [19, "Jesus tells about a rich man who wears fine clothes and has a feast every day.", "palace_windows", [["young_man_standing_gold", 150, 118], ["vegetable_basket", 244, 64, { y: 194, loop: "" }]]],
-    [20, "At his gate lies a poor man named Lazarus. He is sick and hungry, and he would be glad to have the crumbs.", "ancient_city_street", [["young_man_standing_gold", 262, 114], ["sick_man_sitting_begging", 124, 112, { mood: "pale" }]]],
+    [20, "At his gate lies a poor man named Lazarus. He is sick and hungry, and he would be glad to have the crumbs.", "ancient_city_street", [["young_man_standing_gold", 262, 114], ["sick_man_lying_ill", 124, 112, { y: 196, loop: "" }]]],
     [22, "Lazarus dies, and angels carry him to Abraham’s side. There he is comforted.", "hills_dusk", [["abraham", 126, 120], ["sick_man_standing_joyful", 208, 112, LEFT], ["angel_standing", 300, 122, LEFT]], { light: 180 }],
     [23, "The rich man dies too, and he is in pain. A great space is between them, and no one can cross it.", "desert_night", [["young_man_troubled_gold", 180, 114]], { hush: true, dark: 0.25 }],
     [27, "He wants his brothers to be warned. Abraham says that they have God’s Word, and they should listen to it.", "home_night", [["scroll_on_reading_stand", 180, 62, { y: 194, loop: "" }], ["lamp_on_table", 262, 56, { y: 194, loop: "" }]], { light: 180 }],
@@ -146,7 +148,7 @@ export const NEW_TESTAMENT = {
     [1, "In the beginning was the Word, and the Word was with God, and the Word was God. Everything was made through Him.", "creation_day1_light", []],
     [14, "The Word became a person and lived with us. John tells us that this is Jesus Christ.", "jesus_birth_manger", []],
     [29, "John the Baptist sees Jesus coming. He says, look, the Lamb of God, who takes away the sin of the world!", "nile_bank", [["john_the_baptist", 116, 118], ["jesus", 238, 122, LEFT]], { light: 238 }],
-    [40, "Andrew follows Jesus. Then he hurries to find his brother, and he brings Peter to Him.", "nile_bank", [["jesus", 104, 122], ["andrew", 206, 110, LEFT], ["peter", 276, 110, LEFT]]],
+    [40, "Andrew follows Jesus. Then he hurries to find his brother, and he brings Peter to Him.", "nile_bank", [["jesus", 104, 122], ["andrew", 206, 110, LEFT], ["peter_open", 276, 110, LEFT]]],
     [45, "Philip tells his friend Nathanael about Jesus. Nathanael is not so sure, and Philip says to come and see.", "hill_country_olive_fig_trees", [["philip_apostle", 126, 114], ["reuben", 232, 112, LEFT]]],
     [47, "Jesus already knows all about him. He saw him under the fig tree! Nathanael says that Jesus is the Son of God.", "hill_country_olive_fig_trees", [["jesus", 126, 122], ["reuben", 224, 110, LEFT], ["philip_apostle", 292, 108, LEFT]]],
   ]],
@@ -169,36 +171,36 @@ export const NEW_TESTAMENT = {
     [27, "“My sheep listen to My voice; I know them, and they follow Me. I give them eternal life, and they will never perish.”", "hills_dusk", [["jesus", 214, 122], ["lamb", 142, 60, { y: 194 }], ["lamb", 82, 52, { y: 190 }]], { light: 200 }],
   ]],
   "JHN.14": ["A place for you", [
-    [1, "“Do not let your hearts be troubled,” Jesus tells His friends. “In My Father’s house are many rooms.” He is going there to prepare a place for them, and He will come back.", "home_night", [["jesus", 180, 124], ["thomas", 90, 108], ["philip_apostle", 266, 108, LEFT], ["peter", 36, 102], ["john_apostle", 324, 102, LEFT]]],
+    [1, "“Do not let your hearts be troubled,” Jesus tells His friends. “In My Father’s house are many rooms.” He is going there to prepare a place for them, and He will come back.", "home_night", [["jesus", 180, 124], ["thomas", 90, 108], ["philip_apostle", 266, 108, LEFT], ["peter_open", 36, 102], ["john_apostle", 324, 102, LEFT]]],
     [5, "Thomas asks how they can know the way. Jesus answers, “I am the way and the truth and the life. No one comes to the Father except through Me.”", "home_night", [["thomas", 122, 112], ["jesus", 230, 122, LEFT]], { light: 230 }],
     [8, "Philip asks to see the Father. Jesus says, “Anyone who has seen Me has seen the Father.”", "home_night", [["jesus", 126, 122], ["philip_apostle", 234, 112, LEFT]], { light: 126 }],
     [16, "“I will not leave you as orphans; I will come to you,” Jesus says. The Father will send the Holy Spirit to teach them all things.", "home_night", [["jesus", 180, 122], ["john_apostle", 94, 106], ["matthew", 268, 106, LEFT]]],
     [27, "“Peace I leave with you; My peace I give to you,” Jesus says. “Do not let your hearts be troubled; do not be afraid.”", "home_night", [["jesus", 180, 124]], { light: 180 }],
   ]],
   "JHN.15": ["The vine and the branches", [
-    [1, "Jesus says, “I am the true vine, and My Father is the keeper of the vineyard.”", "hill_country_olive_fig_trees", [["grapevine", 322, 62, { y: 82, shade: false, loop: "" }], ["jesus", 166, 122], ["peter", 78, 108]]],
+    [1, "Jesus says, “I am the true vine, and My Father is the keeper of the vineyard.”", "hill_country_olive_fig_trees", [["grapevine", 322, 62, { y: 82, shade: false, loop: "" }], ["jesus", 166, 122], ["peter_open", 78, 108]]],
     [5, "“I am the vine and you are the branches,” Jesus says. “The one who remains in Me, and I in him, will bear much fruit.”", "hill_country_olive_fig_trees", [["jesus", 180, 122], ["john_apostle", 92, 108], ["philip_apostle", 262, 106, LEFT], ["grapevine", 322, 62, { y: 82, shade: false, loop: "" }]]],
     [9, "“As the Father has loved Me, so have I loved you,” Jesus says. “This is My commandment, that you love one another as I have loved you.”", "hills_dusk", [["jesus", 180, 122], ["james_son_of_zebedee", 92, 108], ["john_apostle", 266, 106, LEFT]]],
     [13, "“Greater love has no one than this, that he lay down his life for his friends,” Jesus says. And He says, “I have called you friends.”", "hills_dusk", [["jesus_adult_solemn", 180, 124]], { light: 180 }],
-    [26, "Some people will not like them. But the Holy Spirit will come, and they will tell others about Jesus.", "hills_night", [["jesus", 140, 122], ["peter", 226, 108, LEFT], ["andrew", 282, 104, LEFT]]],
+    [26, "Some people will not like them. But the Holy Spirit will come, and they will tell others about Jesus.", "hills_night", [["jesus", 140, 122], ["peter_open", 226, 108, LEFT], ["andrew", 282, 104, LEFT]]],
   ]],
   "JHN.17": ["Jesus prays for us", [
     [1, "Jesus looks up to heaven and prays, “Father, the hour has come. Glorify Your Son, that Your Son may glorify You.”", "hills_night", [["jesus_praying", 180, 126]], { light: 180 }],
-    [9, "He prays for His friends. “Holy Father, protect them by Your name, the name You gave Me, so that they may be one as We are one.”", "hills_night", [["jesus_praying", 126, 122], ["peter", 226, 106, LEFT], ["john_apostle", 282, 104, LEFT], ["andrew", 328, 100, LEFT]], { light: 126 }],
+    [9, "He prays for His friends. “Holy Father, protect them by Your name, the name You gave Me, so that they may be one as We are one.”", "hills_night", [["jesus_praying", 126, 122], ["peter_open", 226, 106, LEFT], ["john_apostle", 282, 104, LEFT], ["andrew", 328, 100, LEFT]], { light: 126 }],
     [20, "He prays for everyone who will believe in Him one day, “that all of them may be one, as You, Father, are in Me, and I am in You.”", "hills_night", [["stars", 180, 60], ["jesus_praying", 180, 126]], { light: 180 }],
   ]],
   // Acts
   "ACT.4": ["Peter and John will not stop telling about Jesus", [
-    [1, "Peter and John tell everyone that Jesus is alive. The leaders are upset and lock them up for the night.", "temple_courtyard", [["peter", 104, 114], ["john_apostle", 166, 108], ["soldier_standing", 236, 114, LEFT], ["zechariah_priest_neutral", 308, 112, LEFT]]],
-    [7, "The next day they ask who made the lame man well. Filled with the Holy Spirit, Peter says that it was Jesus.", "stone_hall", [["peter", 100, 116], ["john_apostle", 164, 108], ["zechariah_priest_neutral", 256, 114, LEFT], ["elder_red", 316, 108, LEFT]], { light: 100 }],
-    [18, "The leaders tell them never to speak about Jesus again. Peter and John say that they cannot stop telling what they saw and heard.", "stone_hall", [["zechariah_startled", 92, 114], ["peter", 206, 116, LEFT], ["john_apostle", 272, 108, LEFT]]],
-    [23, "They go back to their friends, and all of them pray for courage. The place shakes, and the Holy Spirit fills them.", "home_room_2", [["young_man_kneeling_rust", 82, 98], ["peter", 160, 112], ["paul_praying", 238, 100, LEFT], ["young_woman_standing_blue", 304, 108, LEFT]], { light: 180 }],
-    [32, "The believers share everything they have, so nobody goes without. Barnabas sells a field and gives the money to help.", "home_room", [["peter", 66, 112], ["man_blue", 136, 110, LEFT], ["vegetable_basket", 184, 52, { y: 194, loop: "" }], ["old_woman_standing", 246, 106, LEFT], ["boy_standing", 312, 84, LEFT]]],
+    [1, "Peter and John tell everyone that Jesus is alive. The leaders are upset and lock them up for the night.", "temple_courtyard", [["peter_open", 104, 114], ["john_apostle", 166, 108], ["soldier_standing", 236, 114, LEFT], ["zechariah_priest_neutral", 308, 112, LEFT]]],
+    [7, "The next day they ask who made the lame man well. Filled with the Holy Spirit, Peter says that it was Jesus.", "stone_hall", [["peter_open", 100, 116], ["john_apostle", 164, 108], ["zechariah_priest_neutral", 256, 114, LEFT], ["elder_red", 316, 108, LEFT]], { light: 100 }],
+    [18, "The leaders tell them never to speak about Jesus again. Peter and John say that they cannot stop telling what they saw and heard.", "stone_hall", [["zechariah_startled", 92, 114], ["peter_open", 206, 116, LEFT], ["john_apostle", 272, 108, LEFT]]],
+    [23, "They go back to their friends, and all of them pray for courage. The place shakes, and the Holy Spirit fills them.", "home_room_2", [["young_man_kneeling_rust", 82, 98], ["peter_open", 160, 112], ["paul_praying", 238, 100, LEFT], ["young_woman_standing_blue", 304, 108, LEFT]], { light: 180 }],
+    [32, "The believers share everything they have, so nobody goes without. Barnabas sells a field and gives the money to help.", "home_room", [["peter_open", 66, 112], ["man_blue", 136, 110, LEFT], ["vegetable_basket", 184, 52, { y: 194, loop: "" }], ["old_woman_standing", 246, 106, LEFT], ["boy_standing", 312, 84, LEFT]]],
   ]],
   "ACT.6": ["Seven helpers are chosen", [
     [1, "More and more people believe in Jesus. But some of the widows are not getting their share of food each day.", "ancient_city_street", [["old_woman_grieving", 122, 108], ["old_woman_standing", 196, 110], ["man_green", 286, 110, LEFT]]],
-    [2, "The apostles ask the people to choose seven good, wise men to help. Stephen is one of them.", "ancient_city_street", [["peter", 70, 112], ["john_apostle", 128, 106], ["young_man_standing_gold", 214, 110, LEFT], ["philip_apostle", 276, 108, LEFT], ["man_blue", 330, 104, LEFT]]],
-    [6, "The apostles pray and lay their hands on them. Now everyone is cared for, and more people believe.", "home_room", [["peter", 104, 114], ["young_man_standing_gold", 180, 110, LEFT], ["old_woman_standing", 256, 108, LEFT], ["bread_on_table", 308, 58, { y: 194, loop: "" }]], { light: 180 }],
+    [2, "The apostles ask the people to choose seven good, wise men to help. Stephen is one of them.", "ancient_city_street", [["peter_open", 70, 112], ["john_apostle", 128, 106], ["young_man_standing_gold", 214, 110, LEFT], ["philip_apostle", 276, 108, LEFT], ["man_blue", 330, 104, LEFT]]],
+    [6, "The apostles pray and lay their hands on them. Now everyone is cared for, and more people believe.", "home_room", [["peter_open", 104, 114], ["young_man_standing_gold", 180, 110, LEFT], ["old_woman_standing", 256, 108, LEFT], ["bread_on_table", 308, 58, { y: 194, loop: "" }]], { light: 180 }],
     [8, "Stephen does wonderful things by God’s power. Some men tell lies about him and take him to the leaders.", "stone_hall", [["man_blue_angry", 72, 112], ["young_man_troubled_gold", 164, 112], ["zechariah_priest_neutral", 278, 114, LEFT]]],
     [15, "Everyone there looks at Stephen. His face is like the face of an angel.", "stone_hall", [["young_man_standing_gold", 180, 122], ["zechariah_startled", 300, 112, LEFT]], { light: 180 }],
   ]],
@@ -213,8 +215,8 @@ export const NEW_TESTAMENT = {
     [59, "Stephen asks the Lord Jesus to receive his spirit. He asks God to forgive the people who are hurting him, and then he dies.", "hills_dusk", [], { hush: true, light: 180 }],
   ]],
   "ACT.11": ["Jesus’ followers are called Christians", [
-    [1, "Peter tells the believers in Jerusalem how God sent him to people who are not Jewish.", "home_room_2", [["peter", 112, 116], ["elder_red", 212, 112, LEFT], ["man_green", 284, 108, LEFT]]],
-    [18, "They praise God. He gives new life to people from every nation!", "home_room_2", [["peter", 80, 114], ["old_man_joyful", 160, 110], ["silas", 238, 110, LEFT], ["young_woman_joyful_blue", 306, 108, LEFT]]],
+    [1, "Peter tells the believers in Jerusalem how God sent him to people who are not Jewish.", "home_room_2", [["peter_open", 112, 116], ["elder_red", 212, 112, LEFT], ["man_green", 284, 108, LEFT]]],
+    [18, "They praise God. He gives new life to people from every nation!", "home_room_2", [["peter_open", 80, 114], ["old_man_joyful", 160, 110], ["silas", 238, 110, LEFT], ["young_woman_joyful_blue", 306, 108, LEFT]]],
     [22, "In the city of Antioch, many people believe. Barnabas goes to see, and he is so glad that he cheers them on.", "ancient_city_street", [["man_blue", 104, 116], ["young_woman_joyful_gold", 196, 108, LEFT], ["youth_rust", 260, 96, LEFT], ["girl_joyful", 318, 82, LEFT]]],
     [25, "Barnabas goes to find Saul, who is also called Paul. They teach there for a whole year.", "ancient_city_street", [["man_blue", 72, 112], ["paul", 146, 116], ["young_man_standing", 236, 108, LEFT], ["young_woman_standing_gold", 302, 106, LEFT]]],
     [26, "In Antioch, Jesus’ followers are called Christians for the first time.", "ancient_city_street", [["old_man_joyful", 62, 108], ["young_woman_joyful_blue", 128, 108], ["young_man_joyful_rust", 200, 110], ["girl_joyful", 260, 82, LEFT], ["man_green", 318, 108, LEFT]]],
@@ -238,8 +240,8 @@ export const NEW_TESTAMENT = {
   ]],
   "ACT.15": ["Good news for everyone", [
     [1, "Some people say that believers who are not Jewish must keep the law of Moses to be saved. Paul and Barnabas do not agree.", "home_room_2", [["zechariah_priest_neutral", 86, 114], ["levi", 152, 110], ["paul", 242, 116, LEFT], ["man_blue", 310, 110, LEFT]]],
-    [6, "The leaders meet in Jerusalem. Peter says that we are all saved in the same way, through the grace of the Lord Jesus.", "home_room", [["peter", 124, 118], ["elder_red", 224, 112, LEFT], ["man_green", 294, 110, LEFT]], { light: 124 }],
-    [12, "Everyone is quiet while Barnabas and Paul tell about the wonders God has done.", "home_room", [["man_blue", 82, 112], ["paul", 152, 116], ["elder_red", 246, 112, LEFT], ["peter", 314, 110, LEFT]]],
+    [6, "The leaders meet in Jerusalem. Peter says that we are all saved in the same way, through the grace of the Lord Jesus.", "home_room", [["peter_open", 124, 118], ["elder_red", 224, 112, LEFT], ["man_green", 294, 110, LEFT]], { light: 124 }],
+    [12, "Everyone is quiet while Barnabas and Paul tell about the wonders God has done.", "home_room", [["man_blue", 82, 112], ["paul", 152, 116], ["elder_red", 246, 112, LEFT], ["peter_open", 314, 110, LEFT]]],
     [22, "James agrees, and they write a letter. Judas and Silas help take it to Antioch.", "home_room", [["reuben", 100, 114], ["scroll_on_reading_stand", 164, 62, { y: 194, loop: "" }], ["silas", 226, 112, LEFT], ["paul", 298, 114, LEFT]]],
     [30, "The people read the letter, and it makes them very glad.", "ancient_city_street", [["silas", 84, 112], ["young_woman_joyful_gold", 168, 108, LEFT], ["old_man_joyful", 236, 108, LEFT], ["girl_joyful", 296, 82, LEFT]]],
     [36, "Later, Paul and Barnabas do not agree about taking John Mark along. Barnabas and Mark sail to Cyprus, and Paul goes with Silas.", "sea_of_galilee", [["youth_rust", 62, 96], ["man_blue_sad", 126, 110, LEFT], ["paul_sad", 232, 114], ["silas", 302, 110]]],
@@ -304,9 +306,9 @@ export const NEW_TESTAMENT = {
     [32, "God raised Jesus from the dead! Some people laugh. Some want to hear more, and some believe, like Dionysius and a woman named Damaris.", "ancient_city_street", [["paul", 94, 114], ["old_man_joyful", 196, 110, LEFT], ["young_woman_joyful_plum", 266, 108, LEFT]]],
   ]],
   "ACT.28": ["Paul on Malta and in Rome", [
-    [1, "After the shipwreck, everyone is safe on an island called Malta. It is cold and raining, and the people there are very kind. They make a fire.", "desert_dusk", [["campfire", 180, 76, { y: 194 }], ["paul", 98, 112], ["old_man_joyful", 258, 110, LEFT]]],
+    [1, "After the shipwreck, everyone is safe on an island called Malta. It is cold and raining, and the people there are very kind. They make a fire.", "lake_dawn", [["campfire", 180, 76, { y: 194 }], ["paul", 98, 112], ["old_man_joyful", 258, 110, LEFT]], { wet: true }],
     [3, "A snake comes out of the sticks and bites Paul’s hand! He shakes it off into the fire, and he is not hurt.", "paul_malta_snake", []],
-    [7, "Publius, the leader of the island, welcomes them. His father is sick in bed. Paul prays, puts his hands on him, and he is well.", "home_room", [["sick_man_lying_on_mat", 232, 100, { y: 194, loop: "", mood: "pale" }], ["paul", 118, 114]], { light: 180 }],
+    [7, "Publius, the leader of the island, welcomes them. His father is sick in bed. Paul prays, puts his hands on him, and he is well.", "home_room", [["sick_man_ill", 236, 150, { flip: true, y: 200, loop: "" }], ["paul", 100, 114]], { light: 180 }],
     [9, "Then the other sick people on the island come, and they are made well too.", "flat_roof_home", [["paul", 92, 114], ["sick_man_standing_joyful", 186, 108, LEFT], ["young_woman_joyful_gold", 250, 106, LEFT], ["boy_standing", 304, 84, LEFT]]],
     [11, "Three months later they sail on. At last they come to Rome! Believers walk out to meet Paul, and he thanks God.", "wilderness_desert_road", [["paul", 104, 116], ["man_green", 204, 110, LEFT], ["young_woman_joyful_blue", 268, 106, LEFT]]],
     [16, "In Rome, Paul may live in a house by himself, with a soldier to guard him.", "home_room", [["paul", 134, 116], ["soldier_standing", 238, 116, LEFT]]],

@@ -6,9 +6,9 @@
 import { storybook } from "./picture-book.js";
 import { NEW_TESTAMENT } from "./pages-full-stories-new.js";
 import { PSALMS_AND_LETTERS } from "./pages-psalms-and-letters.js";
-import { pagesOf } from "./pages-short-stories.js";
+import { feast, pagesOf, seated } from "./pages-short-stories.js";
 import { WHOLE_PASSAGES } from "./pages-whole-passages.js";
-import { altar, cityWall, flames, shaded, table, tent } from "./scenery.js";
+import { altar, cityWall, dreamCloud, flames, shaded, table, tent, waves } from "./scenery.js";
 
 const LEFT = { flip: true };
 const cries = { mood: "cry" };
@@ -23,6 +23,9 @@ const WOOL = shaded(["#fffaf0", "#e2d2b4"], (fill) => `<path d="M196 184 q -8 -1
 const CLOUD_PILLAR = shaded([["#fff", 0.95], ["#fff", 0.7], ["#fff", 0]], (soft) => [[276, 14, 56, 30], [262, 40, 44, 30], [284, 62, 46, 32], [266, 90, 42, 32], [280, 116, 44, 30], [270, 140, 52, 24]].map(([x, y, rx, ry]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${soft}"/>`).join(""), { round: true });
 // A cloth with bread and a jug set out on the ground, for a shared meal.
 const CLOTH = `<path d="M128 176 h108 l 14 20 h-136 Z" fill="#e9d6ad" stroke="#5b3a1e" stroke-width="1.8" stroke-linejoin="round"/><path d="M121 186 h122" stroke="#b9713f" stroke-width="2" opacity=".6"/>`;
+
+// The wings on the lion in Daniel's dream (Daniel 7:4)
+const WINGS = shaded(["#f3dfb4", "#b98a4e", "#7b532c"], (fill) => `<g fill="${fill}" stroke="#5b3a1e" stroke-width="1.8" stroke-linejoin="round">${[-1, 1].map((side) => `<path transform="translate(180 128) scale(${side} 1)" d="M10 6 C 26 -34, 60 -62, 104 -66 C 100 -54, 96 -48, 90 -42 C 98 -42, 102 -42, 106 -44 C 100 -30, 92 -24, 84 -20 C 90 -18, 94 -18, 98 -18 C 90 -6, 80 0, 70 2 C 74 6, 78 6, 82 8 C 62 22, 34 24, 10 20 Z"/>`).join("")}</g>`);
 
 const OLD_TESTAMENT = {
   // Genesis
@@ -138,7 +141,7 @@ const OLD_TESTAMENT = {
     [11, "Joseph gives his family good land to live on, and food for everyone.", "nile_shore", [["joseph_egypt", 84, 114], ["wheat_and_barley", 150, 76, { y: 194, loop: "" }], ["jacob_older_staff", 226, 112, LEFT], ["girl_joyful", 282, 82, LEFT], ["lamb", 330, 50, { y: 194 }]]],
   ]],
   "GEN.48": ["Jacob blesses Joseph’s two sons", [
-    [1, "Joseph hears that his father is ill. He goes to see him, and takes his two boys, Manasseh and Ephraim.", "home_room", [["joseph_egypt", 78, 118], ["boy_standing", 152, 88], ["samuel_boy", 202, 84], ["jacob_older_staff", 284, 116, LEFT]]],
+    [1, "Joseph hears that his father is ill. He goes to see him, and takes his two boys, Manasseh and Ephraim.", "home_room", [["joseph_egypt_sad", 48, 116], ["boy_standing", 106, 86], ["samuel_boy", 154, 82], ["jacob_older_ill", 266, 158, { flip: true, y: 200, loop: "" }]]],
     [8, "Jacob hugs and kisses the boys. He never thought he would see Joseph again, and now he sees Joseph’s children too!", "home_room", [["jacob_older_staff", 232, 122, LEFT], ["boy_standing", 176, 88], ["samuel_boy", 128, 84], ["joseph_egypt", 52, 116]]],
     [14, "Jacob puts his right hand on the younger boy, Ephraim. Joseph thinks it is a mistake, but Jacob means to do it. He blesses them both.", "home_room", [["joseph_egypt", 66, 118], ["samuel_boy", 156, 86], ["jacob_older_staff", 218, 122, LEFT], ["boy_standing", 278, 88, LEFT]], { light: 210 }],
   ]],
@@ -147,7 +150,7 @@ const OLD_TESTAMENT = {
     [8, "He says that Judah is like a young lion, and that kings will come from Judah’s family.", "home_room_2", [["jacob_older_staff", 122, 120], ["judah", 234, 114, LEFT]], { light: 234 }],
     [22, "He says that Joseph is like a fruitful vine beside a spring. God has helped him through hard days.", "home_room_2", [["jacob_older_staff", 122, 120], ["joseph_egypt", 234, 118, LEFT]], { light: 234 }],
     [28, "He gives each son his own blessing. Then he asks to be buried with Abraham and Isaac, in the cave back home.", "home_room_2", [["jacob_older_staff", 120, 120], ["joseph_egypt_sad", 218, 116, LEFT], ["benjamin", 284, 100, LEFT]], { hush: true }],
-    [33, "When he has finished speaking, Jacob lies down and dies.", "home_night", [["joseph_egypt_sad", 128, 116, cries], ["man_blue_sad", 226, 108, LEFT]], { hush: true }],
+    [33, "When he has finished speaking, Jacob lies down and dies.", "home_night", [["joseph_egypt_sad", 60, 116, cries], ["jacob_older_ill", 184, 158, { y: 200, loop: "" }], ["man_blue_sad", 310, 108, LEFT]], { hush: true }],
   ]],
   "GEN.50": ["Joseph tells his brothers that God turned the wrong they did into good", [
     [1, "Jacob dies, and Joseph cries for him. The family takes him home to be buried, just as he asked.", "hills_dusk", [["joseph_egypt_sad", 122, 118, cries], ["judah", 210, 110, LEFT], ["man_green_sad", 284, 108, LEFT]], { hush: true }],
@@ -234,7 +237,7 @@ const OLD_TESTAMENT = {
   "NUM.12": ["Miriam becomes sick, and Moses prays for her", [
     [1, "Miriam and Aaron speak against their brother Moses. They are jealous, because God speaks to him.", "wilderness_desert_road", [["martha_concerned", 76, 114], ["man_green_sad", 148, 112], ["moses_staff_solemn", 270, 118, LEFT]], { behind: tent(330, 160, 0.6) }],
     [4, "God calls the three of them to His tent and comes down in a cloud. He says that Moses is His faithful servant.", "tabernacle_cloud", []],
-    [10, "Miriam’s skin turns white and she is sick. Aaron says he is sorry, and Moses cries out to God to heal her.", "wilderness_desert_road", [["martha_concerned", 104, 118, { mood: "pale" }], ["moses_kneeling_prayer", 214, 120], ["man_green_sad", 304, 108, LEFT]]],
+    [10, "Miriam’s skin turns white and she is sick. Aaron says he is sorry, and Moses cries out to God to heal her.", "wilderness_desert_road", [["martha_ill", 104, 118], ["moses_kneeling_prayer", 214, 120], ["man_green_sad", 304, 108, LEFT]]],
     [15, "Miriam stays outside the camp for seven days. Everyone waits for her, and then they travel on together.", "desert_road_dawn", [["moses_staff_solemn", 92, 116], ["young_woman_joyful_gold", 172, 112], ["man_green", 242, 110], ["girl_joyful", 306, 84]]],
   ]],
   "NUM.14": ["The people are afraid, but Joshua and Caleb trust God", [
@@ -408,7 +411,7 @@ const OLD_TESTAMENT = {
     [1, "The Philistines take the ark of God to the temple of their idol, Dagon.", "stone_hall", [["soldier_standing", 70, 112], ["ark_of_covenant_gold", 180, 112, { y: 186, loop: "" }], ["man_blue", 296, 108, LEFT]]],
     [3, "In the morning, the idol has fallen on its face in front of the ark. They set it up again.", "stone_hall", [["ark_of_covenant_gold", 130, 116, { y: 188, loop: "" }], ["stones_bare", 252, 92, { loop: "" }]]],
     [4, "The next morning it has fallen again, and this time it is broken!", "stone_hall", [["ark_of_covenant_gold", 124, 116, { y: 188, loop: "" }], ["stones_bare", 222, 80, { loop: "" }], ["man_blue_sad", 304, 108, LEFT]], { light: 124 }],
-    [6, "The people there get sick, and they are afraid. They send the ark from city to city.", "ancient_city_street", [["man_blue_sad", 100, 110, { mood: "pale" }], ["old_woman_grieving", 184, 104], ["man_green_sad", 270, 108, { flip: true, mood: "pale" }]]],
+    [6, "The people there get sick, and they are afraid. They send the ark from city to city.", "ancient_city_street", [["man_blue_ill", 100, 110], ["old_woman_grieving", 184, 104], ["man_green_ill", 270, 108, LEFT]]],
     [11, "At last they say to send the ark of God back to its own place.", "ancient_fortress_gate", [["elder_red", 112, 114], ["man_blue_sad", 206, 110, LEFT], ["levi", 276, 110, LEFT]]],
   ]],
   "1SA.6": ["The ark comes home", [
@@ -511,7 +514,7 @@ const OLD_TESTAMENT = {
     [16, "Saul cries out loud. He says that David has been good to him, even though he was bad to David. Then he goes home.", "hills_dusk", [["david", 110, 114], ["saul_sad", 246, 118, criesLeft]]],
   ]],
   "1SA.25": ["Abigail brings food and makes peace", [
-    [4, "David’s men have kept a rich man’s shepherds safe. They ask him for some food, but Nabal is rude and says no.", "hill_country_olive_fig_trees", [["youth_rust", 78, 98], ["man_blue", 142, 108], ["reuben", 262, 114, LEFT], ["lamb", 324, 48, { y: 194 }]]],
+    [4, "David’s men have kept a rich man’s shepherds safe. They ask him for some food, but Nabal is rude and says no.", "hill_country_olive_fig_trees", [["youth_rust", 78, 98], ["man_blue", 142, 108], ["reuben_angry", 262, 114, LEFT], ["lamb", 324, 48, { y: 194 }]]],
     [12, "David is angry. He takes four hundred men and sets off to fight Nabal.", "wilderness_desert_road", [["david_determined_sling", 118, 116], ["soldier_standing", 198, 108], ["man_blue", 266, 106]]],
     [18, "Nabal’s wife, Abigail, hurries. She loads donkeys with bread, figs, raisins and grain, and goes to meet David.", "wilderness_desert_road", [["young_woman_standing_plum", 126, 118], ["donkey", 222, 92, { y: 190 }], ["vegetable_basket", 292, 60, { y: 194, loop: "" }]]],
     [23, "She bows down and asks David not to do something he will be sorry for. She says the LORD will take care of him.", "wilderness_desert_road", [["david", 112, 116], ["young_woman_standing_plum", 224, 116, LEFT], ["bread_basket", 170, 48, { y: 194, loop: "" }], ["donkey_foal", 318, 82, { y: 184 }]]],
@@ -526,7 +529,7 @@ const OLD_TESTAMENT = {
   "1SA.30": ["David wins everyone back", [
     [1, "David and his men come home. Their town is burned, and their families have been taken away.", "desert_dusk", [["david_sad", 116, 114, cries], ["man_green_sad", 204, 108], ["man_blue_sad", 276, 108, LEFT]], { hush: true }],
     [6, "David finds strength in the LORD. He asks God what to do, and God says to go after them.", "desert_dusk", [["david", 180, 118]], { light: 180 }],
-    [11, "They find a sick, hungry servant in a field and give him food and water. He shows them the way.", "wilderness_desert_road", [["david", 104, 114], ["bread_basket", 160, 48, { y: 194, loop: "" }], ["sick_man_sitting_begging", 226, 106, { flip: true, mood: "mending" }]]],
+    [11, "They find a sick, hungry servant in a field and give him food and water. He shows them the way.", "wilderness_desert_road", [["david", 104, 114], ["bread_basket", 160, 48, { y: 194, loop: "" }], ["sick_man_sitting_ill", 226, 106, LEFT]]],
     [18, "David brings every single person home. Nobody is missing!", "wilderness_desert_road", [["david", 130, 118], ["young_woman_joyful_gold", 212, 110, LEFT], ["girl_joyful", 270, 86, LEFT], ["boy_standing", 316, 84, LEFT]]],
     [23, "Some men were too tired to go and stayed behind. David says that everyone will share the same.", "hill_country_olive_fig_trees", [["david", 112, 116], ["vegetable_basket", 172, 56, { y: 194, loop: "" }], ["man_green", 238, 108, LEFT], ["man_blue", 304, 106, LEFT]]],
   ]],
@@ -553,7 +556,7 @@ const OLD_TESTAMENT = {
     [1, "King David asks if anyone is left in Saul’s family. He wants to be kind to them, for his friend Jonathan’s sake.", "stone_hall", [["david_king_standing", 116, 122], ["elder_red", 236, 112, LEFT]]],
     [3, "Jonathan has a son named Mephibosheth, and he cannot walk. David sends for him.", "home_room_2", [["sick_man_sitting_begging", 142, 110], ["man_blue", 246, 112, LEFT]]],
     [6, "Mephibosheth bows down. David tells him not to be afraid, and gives him back his grandfather’s land.", "stone_hall", [["david_king_joyful", 112, 122], ["sick_man_sitting_begging", 224, 112, LEFT]]],
-    [11, "From then on Mephibosheth always eats at the king’s table, like one of the king’s own sons.", "stone_hall", [["david_king_joyful", 88, 118], ["youth_rust", 166, 100], ["girl_joyful", 226, 88, LEFT], ["young_man_joyful_rust", 288, 104, LEFT]], { front: table(184, 198, 240) }],
+    [11, "From then on Mephibosheth always eats at the king’s table, like one of the king’s own sons.", "stone_hall", [...seated(["david_king_joyful", 88], ["sick_man_standing_joyful", 154], ["youth_rust", 218], ["young_man_standing_gold", 276]), feast()]],
   ]],
   "1KI.1": ["Solomon is made king", [
     [5, "King David is very old. His son Adonijah says that he will be king, and he gives himself a party.", "hill_country_olive_fig_trees", [["young_man_standing_gold", 120, 116], ["man_blue", 220, 108, LEFT], ["levi", 288, 108, LEFT]]],
@@ -646,8 +649,8 @@ const OLD_TESTAMENT = {
     [35, "That night God stops the enemy army, and their king goes home. Jerusalem is safe.", "ancient_fortress_gate", [["king_red", 100, 116], ["young_woman_joyful_blue", 188, 108, LEFT], ["old_man_joyful", 256, 108, LEFT], ["girl_joyful", 316, 84, LEFT]]],
   ]],
   "2KI.20": ["God hears Hezekiah’s prayer and makes him well", [
-    [1, "King Hezekiah is so sick that he is about to die. Isaiah comes to tell him.", "palace_night", [["king_red_sad", 126, 118, { mood: "pale" }], ["elder_red_sad", 250, 114, LEFT]]],
-    [2, "Hezekiah turns his face to the wall. He prays, and he cries hard.", "palace_night", [["king_red_sad", 180, 122, criesLeft]], { light: 180 }],
+    [1, "King Hezekiah is so sick that he is about to die. Isaiah comes to tell him.", "palace_night", [["king_red_ill", 128, 176, { y: 200, loop: "" }], ["elder_red_sad", 278, 114, LEFT]]],
+    [2, "Hezekiah turns his face to the wall. He prays, and he cries hard.", "palace_night", [["king_red_ill", 180, 184, { flip: true, y: 200, loop: "" }]], { light: 180 }],
     [4, "Isaiah has not even left the palace when God sends him back. God has heard the prayer and seen the tears. He will make the king well.", "stone_hall", [["elder_red", 118, 118], ["king_red", 238, 120, { flip: true, mood: "mending" }]], { light: 238 }],
     [8, "Hezekiah asks for a sign, and God makes the shadow on the steps go backward!", "palace_windows", [["king_red", 122, 120], ["elder_red", 246, 114, LEFT]]],
   ]],
@@ -954,11 +957,17 @@ const OLD_TESTAMENT = {
     [34, "At last he looks up to heaven, and his mind comes back. He praises God, the King of heaven, and he gets his kingdom back.", "desert_road_dawn", [["nebuchadnezzar_awed", 180, 122]], { light: 180 }],
   ]],
   "DAN.7": ["Daniel’s dream", [
-    [1, "One night Daniel has a dream, and he writes it down.", "home_night", [["daniel_troubled", 158, 122], ["scroll_on_reading_stand", 226, 62, { y: 194, loop: "" }]]],
-    [2, "He sees a stormy sea, and four great beasts coming up out of it. Each one is different.", "storm_sea", [], { hush: true }],
-    [9, "Then he sees a throne like flames of fire, and thousands and thousands serving God.", "desert_night", [["stars", 180, 60]], { hush: true, light: 180 }],
-    [13, "One like a son of man comes with the clouds of heaven. All nations will serve Him, and His kingdom will never end.", "desert_road_dawn", [["white_cloud", 130, 60], ["white_cloud", 246, 60]], { hush: true, light: 180 }],
-    [15, "Daniel is troubled. Someone standing there tells him what it means: God’s people will have the kingdom forever.", "home_night", [["daniel_troubled", 126, 118], ["angel_standing", 240, 126, LEFT]], { light: 240 }],
+    [1, "It is night in Babylon. Belshazzar is king now. Daniel lies down on his bed and goes to sleep.", "home_night", [["daniel_asleep", 168, 169, { y: 200, loop: "breathe" }]]],
+    [2, "While he sleeps, Daniel has a dream. He sees a great sea at night. Wind blows from every side and stirs up the waves.", "home_night", [["daniel_asleep", 92, 158, { y: 200, loop: "breathe" }]], { behind: dreamCloud("storm_sea") }],
+    [3, "Four great beasts come up out of the sea. Each one is different from the others.", "storm_sea", [], { hush: true }],
+    [4, "The first one looks like a lion, but it has wings like an eagle!", "storm_sea", [["lion_fierce", 180, 112, { y: 178, shade: false }]], { behind: WINGS, front: waves("storm_waves", 146), hush: true }],
+    [5, "The next one looks like a bear. The third is like a leopard, with four wings and four heads. The last one is the scariest. It has iron teeth and ten horns.", "home_night", [["daniel_asleep", 92, 158, { y: 200, loop: "breathe" }]], { behind: dreamCloud("storm_sea"), dark: 0.25 }],
+    [9, "Then Daniel sees a throne like flames of fire. God is the judge over all of it. Thousands and thousands serve Him.", "desert_night", [["stars", 180, 60]], { hush: true, light: 180 }],
+    [13, "One like the Son of Man comes with the clouds of heaven.", "desert_road_dawn", [["white_cloud", 130, 60], ["white_cloud", 246, 60]], { hush: true, light: 180 }],
+    [14, "People from every nation will serve Him. His kingdom will never, ever end.", "desert_road_dawn", [["young_woman_joyful_blue", 72, 104], ["man_green", 142, 108], ["girl_joyful", 204, 84], ["old_man_joyful", 266, 106, LEFT], ["man_blue", 322, 104, LEFT]], { light: 180 }],
+    [15, "In the dream, Daniel is troubled by what he sees. He asks someone standing there what it all means.", "hills_night", [["daniel_troubled", 126, 118], ["angel_standing_serious", 240, 126, LEFT]], { light: 240 }],
+    [17, "The four beasts are four kings on the earth. But God’s people will be given the kingdom, and they will have it forever.", "hills_night", [["daniel_serious", 126, 118], ["angel_standing_serious", 240, 126, LEFT]], { light: 240 }],
+    [28, "Daniel’s face is pale, and he keeps thinking about his dream. He wrote it all down, so we can still read it today.", "home_night", [["daniel_pale", 158, 122], ["scroll_on_reading_stand", 226, 62, { y: 194, loop: "" }]]],
   ]],
   "HAG.1": ["Time to build God’s house", [
     [2, "The people live in nice houses, but God’s house is still broken down. They say that it is not time to build it yet.", "ancient_city_street", [["man_blue", 94, 110], ["young_woman_standing_gold", 162, 106], ["stones", 270, 116, { loop: "" }]]],

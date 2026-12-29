@@ -43,12 +43,12 @@ const by = (verse, words, scene) => [verse, words, ...commandments[scene]];
 export const LOVE_GOD = ["hills_dusk", [["girl_joyful", 104, 90], ["man_green", 170, 112], ["young_woman_joyful_gold", 240, 108, LEFT]], { light: 170 }];
 export const LOVE_NEIGHBOR = ["love_patient_kind", []];
 
-const HILLSIDE = ["green_pasture", [["jesus", 122, 120], ["peter", 208, 108, LEFT], ["girl_joyful", 262, 86, LEFT], ["man_blue", 316, 106, LEFT]]];
+const HILLSIDE = ["green_pasture", [["jesus", 122, 120], ["peter_open", 208, 108, LEFT], ["girl_joyful", 262, 86, LEFT], ["man_blue", 316, 106, LEFT]]];
 const child = (x, options) => ["girl_joyful", x, 90, options];
 
 // The Lord's Prayer (Matthew 6:9-13; Luke 11:2-4).
 const prayer = {
-  father: ["hills_dusk", [["jesus_praying", 180, 122], ["john_apostle", 84, 106], ["peter", 278, 108, LEFT]], { light: 180 }],
+  father: ["hills_dusk", [["jesus_praying", 180, 122], ["john_apostle", 84, 106], ["peter_open", 278, 108, LEFT]], { light: 180 }],
   kingdom: ["desert_road_dawn", [["young_man_kneeling_rust", 126, 98], child(212), ["old_man_joyful", 268, 108, LEFT]], { light: 180 }],
   bread: ["home_room", [["man_green", 92, 112], ["bread_on_table", 176, 74, { y: 196, loop: "" }], child(248, LEFT), ["young_woman_joyful_gold", 306, 106, LEFT]]],
   forgive: ["ancient_city_street", [["man_blue", 142, 112], ["youth_rust", 212, 98, LEFT]], { light: 180 }],
@@ -191,7 +191,7 @@ export const WHOLE_PASSAGES = {
     [40, "“All the Law and the Prophets hang on these two commandments.”", "temple_courtyard", [["jesus", 136, 122], ["zechariah_priest_neutral", 244, 114, LEFT]]],
   ]],
   "LUK.11": ["Jesus teaches His friends to pray", [
-    [1, "Jesus is praying. When He finishes, one of His disciples says, “Lord, teach us to pray.”", "hills_dusk", [["jesus_praying", 206, 120, LEFT], ["john_apostle", 108, 108], ["peter", 48, 106]]],
+    [1, "Jesus is praying. When He finishes, one of His disciples says, “Lord, teach us to pray.”", "hills_dusk", [["jesus_praying", 206, 120, LEFT], ["john_apostle", 108, 108], ["peter_open", 48, 106]]],
     [2, "“Father, hallowed be Your name.”", ...prayer.father],
     [2, "“Your kingdom come.”", ...prayer.kingdom],
     [3, "“Give us each day our daily bread.”", ...prayer.bread],

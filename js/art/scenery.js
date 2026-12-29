@@ -122,3 +122,12 @@ export const tower = (x, y, n = 5) => Array.from({ length: n }, (_, i) => {
   const w = 128 - i * 20;
   return shaded(["#b98450", "#e0b47c", "#a8713f"], (brick) => `<path d="M${x - w / 2} ${y - i * 24} v-24 h${w} v24 Z" fill="${brick}" ${line}/><path d="M${x - w / 2 + 2} ${y - i * 24 - 8} h${w - 4} m0 -8 h${4 - w}" stroke="#8f5f34" stroke-width="1.1" opacity=".55"/><path d="M${x - w / 2 + 2} ${y - i * 24 - 4} h${w - 4} M${x - w / 2 + 9} ${y - i * 24 - 12} h${w - 11} M${x - w / 2 + 2} ${y - i * 24 - 20} h${w - 4}" stroke="#8f5f34" stroke-width="8" stroke-dasharray="1.1 13" opacity=".55"/>`, { x2: 1, y2: 0 });
 }).join("");
+
+// What someone sees while they sleep: a painted place (img/kids/place_<name>.webp) inside a cloud, at
+// (x, y), with two small puffs leading down to the sleeper's head at `from`.
+export const dreamCloud = (place, x = 232, y = 66, from = [132, 140]) => {
+  const cloud = "M-78 26 C -104 24, -106 -8, -80 -14 C -82 -42, -44 -52, -28 -36 C -12 -58, 32 -56, 40 -34 C 66 -46, 92 -26, 82 -6 C 108 2, 100 32, 74 30 C 62 48, 26 50, 12 38 C -8 52, -46 48, -78 26 Z";
+  const id = `pbf${++used}`;
+  const puff = (t, r) => `<circle cx="${num(from[0] + (x - 50 - from[0]) * t)}" cy="${num(from[1] + (y + 40 - from[1]) * t)}" r="${r}" fill="#fff" opacity=".92"/>`;
+  return `<defs><clipPath id="${id}"><path transform="scale(.93)" d="${cloud}"/></clipPath></defs>${puff(0.15, 4)}${puff(0.55, 7)}<g transform="translate(${x} ${y})"><path d="${cloud}" fill="#fff" opacity=".95"/><image href="img/kids/place_${place}.webp" x="-104" y="-58" width="208" height="117" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/></g>`;
+};
