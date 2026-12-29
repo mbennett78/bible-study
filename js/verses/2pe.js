@@ -14,6 +14,7 @@ export default {
     { v: [12, 21], head: "Peter was there",
       text: "Peter knows that he will die soon. He didn't make up stories, because he saw Jesus shining on the mountain.",
       old: [
+        ["johnson", "\"There was no mistake or doubt about the gospel\"."],
         ["moody", "He called prophecy \"like a light shining in a dark place.\""],
       ],
     },
@@ -30,7 +31,9 @@ export default {
     },
     { v: [10, 22], head: "Empty promises",
       text: "These teachers are like wells with no water. They promise freedom, but they aren't free themselves.",
-      old: [],
+      old: [
+        ["johnson", "\"They promise much but disappoint.\""],
+      ],
     },
   ],
   3: [
@@ -49,6 +52,7 @@ export default {
     { v: [14, 18], head: "Keep growing",
       text: "Peter says that some of Paul's letters are hard to understand, so it's all right if you think so too. Keep growing in kindness and in knowing Jesus.",
       old: [
+        ["johnson", "\"The two kinds of growth must keep equal pace.\""],
         ["moody", "The Christian life should be \"advance, not decline.\""],
       ],
     },

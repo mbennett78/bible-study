@@ -13,7 +13,11 @@ export default {
     },
     { v: [13, 25], head: "Live like God's family",
       text: "God is good all the way through, and His children learn to be like Him. We were bought with something worth far more than gold.",
-      old: [],
+      agree: "God's children want to be like their Father, and He is holy.",
+      old: [
+        ["jfb", "\"Holiness is the natural fruit of redemption.\""],
+        ["johnson", "\"Obedient children will seek to please and to be like their father.\""],
+      ],
     },
   ],
   2: [
@@ -28,7 +32,11 @@ export default {
     },
     { v: [11, 17], head: "Good neighbors",
       text: "Some people told lies about Christians. Peter says that the best answer is to do good and to show respect to everyone.",
-      old: [],
+      agree: "A good life is the best answer when people say untrue things about us.",
+      old: [
+        ["jfb", "Others learn to respect God \"from the exemplary conduct of Christians themselves\"."],
+        ["johnson", "\"Let it be such as to refute slanders of their enemies.\""],
+      ],
     },
     { v: [18, 25], head: "In His steps",
       text: "Peter speaks to servants, and some of them had cruel masters. He doesn't say that cruelty is right. He says that Jesus was hurt unfairly too, and that He understands.",
@@ -72,6 +80,7 @@ export default {
     { v: [1, 6], head: "A new way to live",
       text: "Old friends may think it's strange that you've changed. That's all right.",
       old: [
+        ["mhenry", "He asks for \"sympathy and tenderness for Christ as a sufferer\"."],
         ["johnson", "\"The outside world think it strange that you do not engage in these sins longer.\""],
       ],
     },
@@ -85,7 +94,9 @@ export default {
     },
     { v: [12, 19], head: "Don't be surprised",
       text: "Being hurt for following Jesus isn't strange. He went through it too, and He will keep you.",
+      agree: "Christians shouldn't be surprised when following Jesus is hard.",
       old: [
+        ["johnson", "\"Christians, with the world against them, must expect to endure such things.\""],
         ["moody", "\"If the world has nothing to say against you, Christ will have little to say for you.\""],
       ],
     },
@@ -110,7 +121,10 @@ export default {
     },
     { v: [8, 14], head: "Stand firm",
       text: "The devil is like a lion looking for a meal, but he can be resisted. God will make you strong again.",
-      old: [],
+      old: [
+        ["johnson", "\"Wide awake and watchful.\""],
+        ["mhenry", "\"He is earnestly to be sought unto by continual prayer.\""],
+      ],
     },
   ],
 };

@@ -11,11 +11,16 @@ export default {
     { v: [11, 37], head: "Nathan and Bathsheba speak up",
       text: "Nathan and Bathsheba remind David that he promised the throne to Solomon. David keeps his word.",
       old: [
+        ["mhenry", "He says of Nathan and his news: \"He thought David was not so cold but this would warm him.\""],
         ["gill", "Nathan used \"all proper means to attain the end.\""],
       ],
     },
     { v: [38, 53], head: "Long live King Solomon!",
       text: "Solomon rides on David's own mule, and the crowd cheers so loudly that the ground shakes. Adonijah is afraid, and Solomon lets him go home.",
+      old: [
+        ["mhenry", "Solomon \"was not forced upon them, but cheerfully accepted by them.\""],
+        ["jfb", "\"The wicked and ambitious plot they had assembled to execute was dissipated.\""],
+      ],
     },
   ],
   2: [
@@ -30,6 +35,7 @@ export default {
     { v: [13, 46], head: "A hard beginning",
       text: "Solomon deals with the men who could take the kingdom away. Some lose their jobs, and some lose their lives. It was a rough time, and the Bible doesn't hide it.",
       old: [
+        ["clarke", "He says that Shimei's new home in the city \"certainly could have reduced him to no hardships.\""],
         ["moody", "\"God never forgets. One hundred and twenty years had elapsed since the sentence on Eli's house was pronounced.\""],
       ],
     },
@@ -45,7 +51,9 @@ export default {
     },
     { v: [16, 28], head: "Whose baby is it?",
       text: "Two women say that the same baby is theirs. Solomon finds the real mother, because she would rather give him up than see him hurt.",
+      agree: "The writers agree that Solomon's test was meant to bring out a mother's love.",
       old: [
+        ["clarke", "\"This was a proof of his sound judgment, penetration, and acquaintance with human nature\"."],
         ["moody", "\"Christ, the true lover of hearts, must have it all or none.\""],
       ],
     },
@@ -77,24 +85,34 @@ export default {
     },
     { v: [13, 18], head: "Many workers",
       text: "Thousands of men cut wood and stone. Solomon made people do this work, and later they were unhappy about it.",
-      old: [],
+      old: [
+        ["gill", "\"And he sent them to Lebanon, ten thousand a month by courses\""],
+        ["mhenry", "\"Great men ought to consider that their servants must rest as well as they.\""],
+      ],
     },
   ],
   6: [
     { v: [1, 13], head: "Building God's house",
       text: "The temple goes up quietly. The stones are cut far away, so nobody hears a hammer. God tells Solomon that listening to Him matters more than the building.",
-      old: [],
+      old: [
+        ["clarke", "He asks if the quiet is a picture of how \"the souls of men are to be prepared here for that place of blessedness\"."],
+        ["mhenry", "\"It was to be the temple of God of peace, and therefore no iron tool must be heard in it.\""],
+      ],
     },
     { v: [14, 38], head: "Gold everywhere",
       text: "The inside is covered with cedar and gold, with angels, palm trees and flowers. It takes seven years.",
-      old: [],
+      old: [
+        ["clarke", "\"It is impossible to calculate this expense, or the quantity of gold employed in this sacred building.\""],
+      ],
       today: [{ who: "Robert E. Black", say: "The big winged figures were a sign that God is present, and that He is holy.", url: "https://www.abiblecommentary.com/historyofkingsolomon.pdf" }],
     },
   ],
   7: [
     { v: [1, 12], head: "Solomon's own house",
       text: "Solomon's palace takes thirteen years. The temple came first.",
+      agree: "Both writers notice that Solomon put God's house ahead of his own.",
       old: [
+        ["mhenry", "Solomon \"began with the temple, built for God first, and then all his other buildings were comfortable.\""],
         ["gill", "It \"showed greater regard to the honour of God.\""],
       ],
     },
@@ -110,6 +128,7 @@ export default {
     { v: [1, 21], head: "God's glory fills the temple",
       text: "The ark is brought in, and a cloud fills the house. The priests can't even stand up to work. Solomon thanks God for keeping His promise.",
       old: [
+        ["mhenry", "\"Let children proceed in God's service where their parents left off.\""],
         ["gill", "\"All praise and glory, honour and blessing, be ascribed to the Lord.\""],
       ],
     },
@@ -123,6 +142,7 @@ export default {
     { v: [54, 66], head: "A happy party",
       text: "Solomon blesses the people, and not one of God's promises has failed. They all go home glad.",
       old: [
+        ["mhenry", "He says that Solomon gave thanks, \"for we must in every thing give thanks.\""],
         ["moody", "\"Unclaimed promises are like uncashed checks.\""],
       ],
     },
@@ -137,7 +157,10 @@ export default {
     },
     { v: [10, 28], head: "Towns, workers and ships",
       text: "Solomon gives Hiram some towns that he doesn't like. He builds cities and sends ships to bring back gold.",
-      old: [],
+      old: [
+        ["mhenry", "He says of Solomon: \"he was a wise builder, who sat down first, and counted the cost, and would not begin to build till he found himself able to finish.\""],
+        ["clarke", "\"Either Hiram did not accept them,\" or he later \"restored them to Solomon.\""],
+      ],
     },
   ],
   10: [
@@ -151,7 +174,10 @@ export default {
     },
     { v: [14, 29], head: "So much gold",
       text: "Solomon gets richer and richer. God had warned kings not to collect gold and horses (Deuteronomy 17), so this is a warning sign too.",
-      old: [],
+      old: [
+        ["clarke", "There was so much silver that Solomon \"destroyed its value by making it so exceedingly plenty.\""],
+        ["mhenry", "He remembers that Solomon, in Ecclesiastes, \"so much exposed the folly of hoarding\"."],
+      ],
     },
   ],
   11: [
@@ -166,6 +192,7 @@ export default {
     { v: [14, 43], head: "The kingdom will split",
       text: "Enemies rise up. A prophet tears a coat into twelve pieces and gives ten to a man named Jeroboam. God keeps one tribe for David's family, because He promised.",
       old: [
+        ["mhenry", "\"It was Solomon's wisdom, when he had work to do, to employ proper persons in it.\""],
         ["wesley", "He asks what many readers ask about Solomon: \"Did he repent before he died?\""],
       ],
     },
@@ -173,7 +200,9 @@ export default {
   12: [
     { v: [1, 24], head: "A foolish answer",
       text: "The people ask the new king, Rehoboam, to be easier on them. The older men say to be kind. He listens to his friends and says that he will be harder. Ten tribes leave.",
+      agree: "Both writers think the older men gave the king wise advice: speak kindly and serve the people.",
       old: [
+        ["clarke", "\"Properly speaking, a good and constitutional king is the servant of his people\"."],
         ["gill", "The older men told him \"to give them good words and kind promises.\""],
       ],
     },
@@ -213,7 +242,9 @@ export default {
     },
     { v: [21, 31], head: "Judah forgets God too",
       text: "Rehoboam's people worship idols. The king of Egypt takes the gold shields, and Rehoboam makes bronze ones instead.",
-      old: [],
+      old: [
+        ["mhenry", "\"Nothing less than the pouring out of the Spirit from on high will keep God's Israel in their allegiance to him.\""],
+      ],
       today: [{ who: "Robert E. Black", say: "When the king and the leaders were sorry, God was merciful to them again.", url: "https://www.abiblecommentary.com/theinvasionofisraelbyegypt.pdf" }],
     },
   ],
@@ -229,6 +260,7 @@ export default {
     { v: [25, 34], head: "Trouble in the north",
       text: "Jeroboam's son is king for two years, and then Baasha kills him and takes over.",
       old: [
+        ["mhenry", "What Ahijah said came true, \"for no word of God shall fall to the ground.\""],
         ["wesley", "\"That is right indeed which is so in God's eyes.\""],
       ],
     },
@@ -243,7 +275,11 @@ export default {
     },
     { v: [21, 34], head: "Ahab and Jezebel",
       text: "Omri builds the city of Samaria. His son Ahab marries Jezebel, builds a temple for Baal, and does more wrong than any king before him.",
-      old: [],
+      agree: "These kings led the people into worshiping idols.",
+      old: [
+        ["mhenry", "Ahab is introduced \"as the worst of all the kings\"."],
+        ["clarke", "Omri \"led the people to idolatry by precept and example.\""],
+      ],
     },
   ],
   17: [
@@ -338,6 +374,7 @@ export default {
     { v: [35, 43], head: "A message in disguise",
       text: "A prophet dresses up as a hurt soldier to show Ahab that he was wrong. Ahab goes home in a bad mood.",
       old: [
+        ["mhenry", "\"Good men can much more easily receive a wrongful blow than give one\"."],
         ["gill", "Ahab went home with a heavy heart, because \"the message of the prophet had spoiled the joy of his victory.\""],
       ],
     },
@@ -346,6 +383,7 @@ export default {
     { v: [1, 16], head: "Naboth's vineyard",
       text: "Ahab wants a man's garden, and he pouts when the man says no. Jezebel has people lie about Naboth, and he is killed for it.",
       old: [
+        ["mhenry", "Ahab wanted to own the vineyard outright. \"Nothing will please him unless he have an absolute property in it, he and his heirs for ever.\""],
         ["meyer", "\"God never overlooks one of His own.\""],
       ],
     },
@@ -371,11 +409,15 @@ export default {
     },
     { v: [29, 40], head: "An arrow finds Ahab",
       text: "Ahab wears a disguise, but an arrow hits him anyway. What the prophets said comes true.",
-      old: [],
+      old: [
+        ["clarke", "\"Probably he had heard of the orders given by Ben-hadad to his thirty-two captains.\""],
+        ["mhenry", "He knew that \"it must be the shepherd (so Micaiah had foretold)\" who would fall."],
+      ],
     },
     { v: [41, 53], head: "Two very different kings",
       text: "Jehoshaphat mostly does what is right. His ships break before they sail. Ahab's son is just like his father.",
       old: [
+        ["mhenry", "\"His confederacy with Ahab in war we have already found dangerous to him, and his confederacy with Ahaziah his son in trade sped no better.\""],
         ["spurgeon", "Jehoshaphat's ships were wrecked. Like him, \"we may be precious in the Lord's sight, although our schemes end in disappointment.\""],
       ],
     },

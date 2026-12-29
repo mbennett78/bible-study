@@ -30,6 +30,7 @@ export default {
     { v: [27, 30], head: "Stand together",
       text: "Live in a way that fits the good news. Don't be scared of the people who are against you. You aren't the only ones going through it.",
       old: [
+        ["jfb", "\"Suffering for Christ is not only not a mark of God's anger, but a gift of His grace.\""],
         ["johnson", "\"Whether absent, or present, he wishes to know that they are perfectly united.\""],
       ],
     },
@@ -105,6 +106,7 @@ export default {
     { v: [1, 3], head: "Two friends who weren't getting along",
       text: "Euodia and Syntyche had worked hard beside Paul. He doesn't take sides. He asks them to agree in the Lord, and he asks a friend to help.",
       old: [
+        ["jfb", "Paul speaks to them both \"as if he would admonish each separately, and with the utmost impartiality.\""],
         ["johnson", "\"They had zealously aided his labors at Philippi.\""],
       ],
     },
@@ -131,6 +133,7 @@ export default {
     { v: [14, 23], head: "Thank you for your gift",
       text: "They were the only church that helped him at first. Paul calls their gift a sweet smell to God, and he tells them that God will take care of what they need.",
       old: [
+        ["mhenry", "We should \"do what we can to help them.\""],
         ["johnson", "\"Those who sustained him were partners of his labors.\""],
       ],
     },

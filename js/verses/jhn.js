@@ -54,7 +54,9 @@ export default {
     },
     { v: [43, 51], head: "Can anything good come out of Nazareth?",
       text: "Nathanael has his doubts, and Philip doesn't argue. He says, \"Come and see.\" It turns out that Jesus had seen Nathanael first.",
+      agree: "Philip doesn't argue. He takes his friend to meet Jesus.",
       old: [
+        ["jfb", "\"Come and see\" is a \"noble remedy against preconceived opinions.\""],
         ["johnson", "\"Come and see,\" he says, is \"the best answer to the skeptic.\""],
       ],
     },
@@ -214,7 +216,9 @@ export default {
   6: [
     { v: [1, 15], head: "A boy's lunch",
       text: "Philip works out what it would cost to feed everyone. Andrew finds a boy with five small loaves and two fish, and doesn't see how it will help. Jesus gives thanks, and everybody eats until they are full.",
-      old: [],
+      old: [
+        ["johnson", "\"God does not allow wastefulness.\""],
+      ],
       today: [{ who: "David Jeremiah", say: "Jesus gave thanks for a small lunch before it fed a crowd. He often stopped to say thank you.", url: "https://www.davidjeremiah.org/magazine/article/thank-you-jesus-the-guide-of-gratitude-291" }],
     },
     { v: [16, 21], head: "It is I",
@@ -250,6 +254,7 @@ export default {
     { v: [52, 59], head: "My flesh and My blood",
       text: "These are startling words, and they shocked the people who heard them. Jesus is talking about taking His life into ours. Some Christians see the Lord's Supper here. Others see trusting in Him. Matthew 26 tells how churches understand the Supper.",
       old: [
+        ["johnson", "\"Appropriate these by faith.\""],
         ["gill", "He reads it as eating \"spiritually by faith.\""],
       ],
     },
@@ -339,7 +344,9 @@ export default {
     },
     { v: [48, 59], head: "Before Abraham was born, I am",
       text: "Jesus doesn't say \"I was.\" He says \"I am,\" the name God had given Moses at the burning bush. They understand Him, and they pick up stones.",
+      agree: "Jesus says more than that He is older than Abraham. He says I AM, and that has no beginning.",
       old: [
+        ["johnson", "\"It does not merely assert that he was before Abraham.\""],
         ["fourfold", "\"I am,\" he says, \"marks timeless existence.\""],
       ],
     },
@@ -355,7 +362,9 @@ export default {
     },
     { v: [6, 12], head: "Go and wash",
       text: "Jesus puts mud on his eyes and sends him to a pool. He goes before he can see any reason to. He comes back seeing. Background tells how that pool was found.",
+      agree: "The clay gave the man something to do in faith.",
       old: [
+        ["johnson", "\"It was Christ's rule to require an act of faith.\""],
         ["fourfold", "\"Jesus probably used the clay to aid the man's faith.\""],
       ],
     },
@@ -691,6 +700,7 @@ export default {
     { v: [19, 27], head: "The rooster crowed",
       text: "Inside, Jesus answers calmly, and someone hits Him. Outside, by the fire, Peter says it twice more.",
       old: [
+        ["gill", "He notices that \"no disciple of his was allowed to speak for him.\""],
         ["clarke", "To hit a prisoner like this \"was an outrage to all justice\"."],
       ],
     },

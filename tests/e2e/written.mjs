@@ -222,6 +222,37 @@ try {
     check(`${name}: no page errors`, !errors.length, errors.join(" | "));
     await ctx.close();
   }
+
+  // Before the first entry there's nothing to search or sort, and on a phone the writing box is wide.
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await ctx.route(/js\/config\.js/, (r) =>
+    r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }),
+  );
+  await ctx.addInitScript((s) => localStorage.setItem("bible-study:v1", JSON.stringify(s)), {
+    ...seed,
+    entries: {},
+    diary: {},
+    journal: {},
+  });
+  const page = await ctx.newPage();
+  await page.goto(site.url);
+  await page.waitForTimeout(600);
+  await page.evaluate(() => document.querySelector(".tabbar [data-view=notes]").click());
+  await page
+    .getByRole("button", { name: /New note/ })
+    .first()
+    .click();
+  check("with nothing written, only the new note shows", !(await page.isVisible(".written-sheet .wr-sort")));
+  await page.keyboard.press("Escape");
+  await page.evaluate(() => document.querySelector(".tabbar [data-view=journal]").click());
+  await page
+    .locator("#view-books")
+    .getByRole("button", { name: /Journal$/ })
+    .first()
+    .click();
+  const box = await page.locator(".ee-rich").first().boundingBox();
+  check("on a phone the writing box takes most of the width", box.width >= 280, String(box.width));
+  await ctx.close();
 } catch (e) {
   stopped = e;
 } finally {

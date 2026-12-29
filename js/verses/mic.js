@@ -59,7 +59,9 @@ export default {
     },
     { v: [9, 13], head: "Hard days first",
       text: "Before that, there'll be pain. The people will go to Babylon, and God will rescue them there.",
-      old: [],
+      old: [
+        ["gill", "\"The counsel of the Lord, that shall stand.\""],
+      ],
       today: [{ who: "Mark Copeland", say: "Micah comes back from the happy future to the hard days that are close.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_14.htm" }],
     },
   ],

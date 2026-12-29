@@ -3,11 +3,15 @@ export default {
   1: [
     { v: [1, 7], head: "A family becomes a nation",
       text: "Seventy people went to Egypt with Jacob. Many years later there are too many to count, just as God promised Abraham.",
-      old: [],
+      old: [
+        ["clarke", "\"The promise to Abraham had been literally fulfilled.\""],
+        ["mhenry", "He sees \"God's kindness to Israel, in multiplying them exceedingly\"."],
+      ],
     },
     { v: [8, 14], head: "A new king is afraid",
       text: "This Pharaoh doesn't know about Joseph. He's scared of so many Israelites, so he makes them slaves. The more he hurts them, the more they grow.",
       old: [
+        ["mhenry", "He says of Joseph, \"All that knew him loved him, and were kind to his relations for his sake\"."],
         ["moody", "\"All bad kings have feared the rise of manhood.\""],
       ],
     },
@@ -39,6 +43,7 @@ export default {
     { v: [16, 22], head: "A new home in Midian",
       text: "Moses helps some sisters at a well. He marries one of them, Zipporah, and becomes a shepherd.",
       old: [
+        ["jfb", "Moses met the family \"by an act of courtesy and courage\"."],
         ["mhenry", "This should \"encourage us to trust Providence, and to follow it.\""],
       ],
     },
@@ -77,6 +82,7 @@ export default {
     { v: [16, 22], head: "What will happen",
       text: "God tells Moses that Pharaoh will say no at first. In the end the people will go free, and they won't leave with empty hands.",
       old: [
+        ["clarke", "He says of Joseph that \"he desired that even his bones should be carried up out of Egypt.\""],
         ["mhenry", "\"With us saying and doing are two things, but they are not so with God.\""],
       ],
     },
@@ -99,11 +105,18 @@ export default {
     },
     { v: [18, 23], head: "On the way to Egypt",
       text: "Moses starts back with his family. God calls Israel His firstborn son.",
-      old: [],
+      old: [
+        ["mhenry", "\"Such favours we are to be thankful for to God, but not to boast of before men.\""],
+        ["gill", "Jethro \"wished him health and prosperity in his journey.\""],
+      ],
     },
     { v: [24, 26], head: "A strange night",
       text: "These verses are hard to understand. Moses hadn't circumcised his son, which was the sign of God's promise to Abraham. Zipporah acts quickly, and Moses lives.",
-      old: [],
+      agree: "The trouble came because Moses hadn't circumcised his son.",
+      old: [
+        ["jfb", "Moses \"seems to have felt his sickness as a merited chastisement for his sinful omission.\""],
+        ["mhenry", "He names \"the sin of Moses, which was neglecting to circumcise his son.\""],
+      ],
     },
     { v: [27, 31], head: "The people believe",
       text: "Aaron meets Moses, and they tell the leaders everything. When the people hear that God cares about them, they bow down and worship.",
@@ -125,12 +138,14 @@ export default {
     { v: [10, 21], head: "Bricks without straw",
       text: "The slaves have to find their own straw and still make just as many bricks. They blame Moses and Aaron.",
       old: [
+        ["jfb", "\"The greatest darkness is immediately before the dawn\"."],
         ["mhenry", "\"God's time to help is when things are at the worst.\""],
       ],
     },
     { v: [22, 23], head: "Moses asks why",
       text: "Moses did what God said, and things got worse. He tells God honestly how he feels.",
       old: [
+        ["mhenry", "Moses \"knew not how to reconcile the providence with the promise and the commission which he had received.\""],
         ["gill", "God \"has always wise reasons for what he does.\""],
       ],
     },
@@ -152,7 +167,11 @@ export default {
     },
     { v: [14, 27], head: "Moses and Aaron's family",
       text: "This family list shows where Moses and Aaron came from. They were real people from the tribe of Levi.",
-      old: [],
+      agree: "Moses tells his family's story without praising himself.",
+      old: [
+        ["mhenry", "\"He sought not his own praise, but wrote with a sincere regard to truth.\""],
+        ["jfb", "The details \"indicate the real modesty of Moses.\""],
+      ],
     },
     { v: [28, 30], head: "Moses is still unsure",
       text: "Moses says again that he can't speak well. God already has a plan for that.",
@@ -164,11 +183,16 @@ export default {
   7: [
     { v: [1, 7], head: "God tells Moses the plan",
       text: "Aaron will speak for Moses. Pharaoh won't listen, but Egypt will learn who the LORD is. Moses is 80 years old.",
-      old: [],
+      agree: "Moses acts with power that God lends him.",
+      old: [
+        ["clarke", "\"At thy word every plague shall come, and at thy command each shall be removed.\""],
+        ["gill", "He was \"clothed with power and authority from God to act under him\"."],
+      ],
     },
     { v: [8, 13], head: "The staff becomes a snake",
       text: "Pharaoh's magicians copy the sign, but Aaron's staff swallows theirs.",
       old: [
+        ["clarke", "\"It was as easy for God to change the rod into a crocodile, or any other creature\"."],
         ["moody", "\"The same sun that melts the ice hardens the clay.\""],
       ],
     },
@@ -184,6 +208,7 @@ export default {
     { v: [1, 15], head: "Frogs everywhere",
       text: "Frogs get into the beds and the ovens. Pharaoh asks for help and promises to let the people go. When the frogs are gone, he changes his mind.",
       old: [
+        ["jfb", "\"The miracle consisted in the reptiles leaving their marshes at the very time he commanded them.\""],
         ["moody", "He was \"Like the newsboy who only said his prayers at night.\""],
       ],
     },
@@ -197,18 +222,25 @@ export default {
     },
     { v: [20, 32], head: "Flies, but not in Goshen",
       text: "This time God keeps the flies away from the place where His people live. Pharaoh makes another promise and breaks it.",
-      old: [],
+      old: [
+        ["mhenry", "\"Those that would approve themselves God's faithful servants must not be afraid of the face of man.\""],
+      ],
       today: [{ who: "Wilbur Fields", say: "When God took the flies away, not even one was left. God finishes what He does.", url: "https://www.abiblecommentary.com/biblecommentaryexoduseight.pdf" }],
     },
   ],
   9: [
     { v: [1, 7], head: "The animals get sick",
       text: "Egypt's farm animals die, but Israel's are fine. Pharaoh checks, and he still says no.",
-      old: [],
+      agree: "Even this loss didn't change Pharaoh's mind.",
+      old: [
+        ["gill", "\"This did not make his heart relent.\""],
+        ["jfb", "\"His pride and obstinacy were in no degree subdued.\""],
+      ],
     },
     { v: [8, 12], head: "Sores",
       text: "Now even the magicians are too sick to stand in front of Moses.",
       old: [
+        ["mhenry", "\"It is ill jesting with God's judgments, and more dangerous than playing with fire.\""],
         ["moody", "\"The power of the magicians broke down at last.\""],
       ],
     },
@@ -232,6 +264,7 @@ export default {
     { v: [1, 20], head: "Locusts",
       text: "Locusts eat everything that the hail left. Pharaoh's own helpers beg him to give in. God wants parents to tell this story to their children and grandchildren.",
       old: [
+        ["mhenry", "\"Those that will not humble themselves God will humble.\""],
         ["gill", "Pharaoh \"had humbled himself for a moment, but then this did not continue.\""],
       ],
     },
@@ -270,7 +303,10 @@ export default {
     },
     { v: [29, 36], head: "The night they were set free",
       text: "There is great sadness in every Egyptian home. Pharaoh tells the people to go right away.",
-      old: [],
+      old: [
+        ["mhenry", "\"Prince and peasant stand upon the same level before God's judgments.\""],
+        ["jfb", "The Egyptians were made \"to feel something of what they had made His people feel.\""],
+      ],
     },
     { v: [37, 51], head: "Out of Egypt",
       text: "After 430 years the people leave. Others who want to go with them come along too. Anyone who joins God's people can share the meal.",
@@ -289,7 +325,9 @@ export default {
   13: [
     { v: [1, 16], head: "The firstborn belong to God",
       text: "God saved Israel's firstborn, so they are special to Him. The people eat bread without yeast each year to remember.",
-      old: [],
+      old: [
+        ["mhenry", "\"God, who is the first and best, should have the first and best\"."],
+      ],
       today: [{ who: "Wilbur Fields", say: "Hebrews 12:23 calls Christians God's firstborn, so all of us belong to Him.", url: "https://www.abiblecommentary.com/biblecommentaryexodusthirteen.pdf" }],
     },
     { v: [17, 22], head: "The long way around",
@@ -354,7 +392,10 @@ export default {
     },
     { v: [22, 30], head: "A day to rest",
       text: "On the sixth day there is twice as much, so nobody has to gather food on the seventh day. God is teaching them to rest and trust Him.",
-      old: [],
+      old: [
+        ["clarke", "\"By this series of miracles God showed his own power, presence, and goodness\"."],
+        ["mhenry", "\"None ever will be losers by serving God.\""],
+      ],
     },
     { v: [31, 36], head: "A jar to remember",
       text: "They keep some manna in a jar so that later families can see how God fed them. He fed them this way for forty years.",
@@ -410,7 +451,10 @@ export default {
     },
     { v: [9, 25], head: "God comes down on the mountain",
       text: "There is thunder, thick cloud, smoke and a loud trumpet. The people learn that God is holy, and that they can't be careless with Him.",
-      old: [],
+      old: [
+        ["clarke", "They were about to meet God, so \"every thing should be clean and pure about them.\""],
+        ["jfb", "\"The deepest impressions are made on the mind through the medium of the senses.\""],
+      ],
     },
   ],
   20: [
@@ -431,12 +475,15 @@ export default {
     },
     { v: [12, 17], head: "Loving other people",
       text: "Honor your parents. Don't murder, cheat on your husband or wife, steal, lie about people, or long for what belongs to them. Jesus said that all of God's law comes down to loving God and loving people.",
-      old: [],
+      old: [
+        ["clarke", "\"There is a degree of affectionate respect which is owing to parents, that no person else can properly claim.\""],
+      ],
       today: [{ who: "Wilbur Fields", say: "God didn't give Christians one day that they must rest by law, but we still need to take rest seriously.", url: "https://www.abiblecommentary.com/biblecommentaryexodustwenty.pdf" }],
     },
     { v: [18, 26], head: "The people are afraid",
       text: "They ask Moses to talk to God for them. God tells them to worship Him simply, with an altar of dirt or plain stones.",
       old: [
+        ["gill", "He takes Moses to mean, \"be not afraid of God with a slavish fear\"."],
         ["moody", "\"We have no steps to climb when we approach God.\""],
       ],
     },
@@ -444,16 +491,22 @@ export default {
   21: [
     { v: [1, 11], head: "Rules to protect servants",
       text: "Slavery was everywhere in the ancient world. These laws don't describe how God wants life to be, but they do put limits on it. A Hebrew servant goes free after six years, and a woman has rights that must be respected.",
-      old: [],
+      old: [
+        ["mhenry", "The laws about servants come first, \"commanding mercy and moderation towards them.\""],
+      ],
       today: [{ who: "Wilbur Fields", say: "We shouldn't picture these servants as being treated cruelly, because the law protected them.", url: "https://www.abiblecommentary.com/biblecommentaryexodustwentyone.pdf" }],
     },
     { v: [12, 27], head: "When someone is hurt",
       text: "A person's life matters to God. \"Eye for eye\" kept people from paying back more harm than they were given. Jesus later taught people not to pay back at all (Matthew 5:38-39).",
-      old: [],
+      old: [
+        ["clarke", "\"Before the cities of refuge were assigned, the altar of God was the common asylum.\""],
+        ["mhenry", "\"God, who by his providence gives and maintains life, thus by his law protects it.\""],
+      ],
     },
     { v: [28, 36], head: "Be careful with what you own",
       text: "If your ox is dangerous and you know it, you have to keep people safe from it. We are responsible for what our things and animals do.",
       old: [
+        ["mhenry", "\"We must take heed not only of doing that which will be hurtful, but of doing that which may be so.\""],
         ["moody", "The Ten Commandments show \"God's strict justice.\""],
       ],
     },
@@ -461,11 +514,17 @@ export default {
   22: [
     { v: [1, 15], head: "Make it right",
       text: "Someone who steals or breaks something has to pay it back. Saying sorry is good, and fixing it is part of being sorry.",
-      old: [],
+      old: [
+        ["clarke", "He explains why daylight mattered: the thief \"might be known and taken, and the restitution made\"."],
+        ["mhenry", "\"We should be more careful not to do wrong than not to suffer wrong.\""],
+      ],
     },
     { v: [16, 20], head: "Serious wrongs",
       text: "These laws protect young women and keep the people true to God. The punishments were for Israel at that time.",
-      old: [],
+      old: [
+        ["mhenry", "He says of the young woman's father, \"if he denied his consent, it must be no marriage.\""],
+        ["clarke", "The man \"must marry her, and give her a dowry, if her parents consented.\""],
+      ],
     },
     { v: [21, 31], head: "Be kind to people who need it",
       text: "Be good to strangers, widows and children without a father. If you lend to a poor person, don't be hard on them. God hears them when they cry out.",
@@ -486,6 +545,7 @@ export default {
     { v: [10, 19], head: "Rest and celebrate",
       text: "The land rests every seventh year, and people and animals rest every seventh day. Three times a year everyone celebrates with God.",
       old: [
+        ["gill", "This rest was \"to teach them to depend upon and trust in his providence\"."],
         ["clarke", "One reason for these holidays was \"to give them instruction.\""],
       ],
     },
@@ -508,6 +568,7 @@ export default {
     { v: [9, 18], head: "A meal with God",
       text: "The leaders see God's glory, and they eat and drink. Then Moses goes up into the cloud for forty days.",
       old: [
+        ["mhenry", "\"Nothing is described but that which was under his feet\"."],
         ["moody", "He called this \"The Old Testament Transfiguration.\""],
       ],
     },
@@ -523,24 +584,31 @@ export default {
     },
     { v: [10, 22], head: "The ark",
       text: "The ark is a gold-covered box that holds God's law. God says He will meet with Moses there, above the mercy seat.",
-      old: [],
+      old: [
+        ["clarke", "\"Christ was the true mercy-seat\"."],
+      ],
       today: [{ who: "Wilbur Fields", say: "Jesus does for us what the mercy seat did for Israel.", url: "https://www.abiblecommentary.com/biblecommentaryexodustwentyfive.pdf" }],
     },
     { v: [23, 30], head: "The table",
       text: "Twelve loaves of bread sit on this table all the time, one for each tribe.",
       old: [
+        ["gill", "\"As the sanctuary or tabernacle was an house for God to dwell in, he would have the proper furniture of an house\"."],
         ["mhenry", "\"In our Father's house there is bread enough and to spare, a loaf for every tribe.\""],
       ],
     },
     { v: [31, 40], head: "The lampstand",
       text: "This is a gold lamp with seven lights, shaped like an almond tree in bloom. God showed Moses just how to make it.",
-      old: [],
+      old: [
+        ["jfb", "\"It was so constructed as to be capable of being taken to pieces for facility in removal.\""],
+        ["mhenry", "\"A rich stately candlestick, all of pure gold, not hollow, but solid.\""],
+      ],
     },
   ],
   26: [
     { v: [1, 14], head: "The curtains",
       text: "Beautiful curtains hang inside, and tough skins cover the outside. From the outside it looks plain.",
       old: [
+        ["mhenry", "\"Those in whom God dwells must labour to be better than they seem to be.\""],
         ["moody", "The rams' skins \"would always remind them of the ram caught in the thicket.\""],
       ],
     },
@@ -570,11 +638,18 @@ export default {
     },
     { v: [9, 19], head: "The courtyard",
       text: "A fence of curtains goes around the tent, with one wide gate.",
-      old: [],
+      old: [
+        ["gill", "The court was \"one hundred cubits or fifty yards long, according to the common computation of a cubit\"."],
+        ["mhenry", "He is thankful that now \"there is room for all that in every place call on the name of Jesus Christ.\""],
+      ],
     },
     { v: [20, 21], head: "A light that stays on",
       text: "The people bring clear olive oil, and the priests take care of the lamp every night.",
-      old: [],
+      agree: "The priests looked after a light that burned through the night.",
+      old: [
+        ["mhenry", "\"The priests were to light the lamps, and to tend them.\""],
+        ["clarke", "He reports from Josephus that \"the whole of the seven lamps burned all the night.\""],
+      ],
     },
   ],
   28: [
@@ -630,16 +705,21 @@ export default {
     { v: [11, 16], head: "Everyone gives the same",
       text: "Rich and poor give the same small amount. Everybody counts the same to God.",
       old: [
+        ["mhenry", "\"The rich have as much need of Christ as the poor, and the poor are as welcome to him as the rich.\""],
         ["moody", "\"One ransom-price for all. So one Christ for all.\""],
       ],
     },
     { v: [17, 21], head: "A place to wash",
       text: "The priests have to wash their hands and feet before they serve.",
-      old: [],
+      old: [
+        ["mhenry", "\"This is the preparation we are to make for solemn ordinances.\""],
+        ["clarke", "He sees a picture in the washing: \"Their hands - all their works, their feet - all their goings, must be washed.\""],
+      ],
     },
     { v: [22, 38], head: "Oil and incense",
       text: "These special mixtures are only for God's tent. They aren't for everyday use.",
       old: [
+        ["clarke", "\"The call and unction of God alone can qualify the minister of the Gospel of Jesus Christ.\""],
         ["mhenry", "\"That which is God's peculiar must not be used as a common thing.\""],
       ],
     },
@@ -673,22 +753,31 @@ export default {
     { v: [7, 14], head: "Moses prays for them",
       text: "God is angry, and Moses begs Him to forgive. He reminds God of His promises.",
       old: [
+        ["mhenry", "\"Had Moses been of a narrow selfish spirit, he would have closed with this offer\"."],
         ["moody", "Moses pleaded \"only in the glory of God, the vindication of his holy name.\""],
       ],
     },
     { v: [15, 29], head: "Broken tablets",
       text: "Moses sees the calf and smashes the stone tablets. This is a hard story, and many people die. It shows how serious it was to break the promise they had just made.",
-      old: [],
+      old: [
+        ["mhenry", "\"Moses was the meekest man on the earth, and yet when he saw the calf, and the dancing, his anger waxed hot.\""],
+        ["jfb", "\"The zeal and courage of Moses was astonishing.\""],
+      ],
     },
     { v: [30, 35], head: "\"Please blot me out of the book\"",
       text: "Moses loves the people so much that he offers to lose his own place with God for them. God tells him to keep leading.",
-      old: [],
+      agree: "Moses loved the people enough to put himself in their place.",
+      old: [
+        ["clarke", "\"Moses could not survive the destruction of his people.\""],
+        ["jfb", "\"What warmth of affection did he evince for his brethren!\""],
+      ],
     },
   ],
   33: [
     { v: [1, 11], head: "Talking like friends",
       text: "Moses sets up a tent where he meets with God. The LORD speaks to him \"as a man speaks to his friend.\"",
       old: [
+        ["mhenry", "\"The greater the privileges we enjoy the greater is our danger if we do not improve them and live up to them.\""],
         ["gill", "God spoke to Moses \"Not by an angel, but he himself in person.\""],
       ],
     },
@@ -761,7 +850,10 @@ export default {
     },
     { v: [8, 38], head: "Building the tent",
       text: "The workers make the curtains, frames and veil just as God showed Moses.",
-      old: [],
+      old: [
+        ["mhenry", "\"While we are in this present state, we must get as near to God as we can.\""],
+        ["clarke", "Without all these details, \"we should not have known whether the work had ever been executed according to the directions given.\""],
+      ],
     },
   ],
   37: [
@@ -777,6 +869,7 @@ export default {
     { v: [1, 20], head: "The altar, basin and courtyard",
       text: "Some women give their bronze mirrors to make the basin for washing.",
       old: [
+        ["mhenry", "\"Let us never complain of the want of that which we may honour God by parting with.\""],
         ["moody", "The basin was \"made of mirrors.\""],
       ],
     },
@@ -789,7 +882,10 @@ export default {
   39: [
     { v: [1, 31], head: "Clothes for the priests",
       text: "Skilled workers make the priests' clothes. The chapter keeps saying that they did it \"just as the LORD had commanded Moses.\"",
-      old: [],
+      old: [
+        ["clarke", "\"The prospect of having God to dwell among them inflamed every heart\"."],
+        ["mhenry", "\"Holy garments were not made for men to sleep in, or to strut in, but to do service in.\""],
+      ],
     },
     { v: [32, 43], head: "The work is done",
       text: "Moses looks at everything. They did it right, and he blesses them.",

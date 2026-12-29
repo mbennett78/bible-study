@@ -19,7 +19,9 @@ export default {
     },
     { v: [19, 23], head: "Mordecai saves the king",
       text: "Mordecai hears about a plan to kill the king, and he tells Esther. It is written in a book and forgotten. It will matter later.",
-      old: [],
+      old: [
+        ["gill", "He passes on an old Jewish story that Mordecai, \"being skilled in languages, overheard them, and understood what they said.\""],
+      ],
       today: [{ who: "Paul T. Butler", say: "The king had everything written down so that he could hear about it later.", url: "https://www.abiblecommentary.com/biblecommentaryesther2.pdf" }],
     },
   ],
@@ -33,7 +35,10 @@ export default {
     },
     { v: [7, 15], head: "A terrible law",
       text: "Haman tricks the king into signing the law. Then the two of them sit down for a drink, and the whole city is upset.",
+      agree: "Haman got his way by not telling the king the truth.",
       old: [
+        ["clarke", "He \"would throw all the odium off himself, and put it on the king and his counsellors.\""],
+        ["mhenry", "He \"makes a false and malicious representation\" of the people."],
         ["gill", "Haman \"had an unlimited power to do what he pleased.\""],
       ],
     },
@@ -52,7 +57,10 @@ export default {
   5: [
     { v: [1, 8], head: "Will he see her?",
       text: "Esther walks in, and the king holds out his gold stick. She is safe. All she asks is for him and Haman to come to dinner.",
+      agree: "God had the king's heart in his hand.",
       old: [
+        ["mhenry", "\"God can turn the hearts of men, of great men.\""],
+        ["gill", "It \"no doubt was of God, who has the hearts of kings in his hand.\""],
         ["gill", "She waited \"for wise reasons.\""],
       ],
     },
@@ -96,6 +104,8 @@ export default {
     { v: [1, 19], head: "The day comes",
       text: "The Jews fight off the people who attack them. Many people die, and it isn't easy to read. The Bible says three times that they didn't take anything for themselves.",
       old: [
+        ["mhenry", "\"Many that fear not God will stand in awe of them.\""],
+        ["clarke", "\"None are ever too low for God to lift up, or too high for God to cast down.\""],
         ["gill", "Officials \"gave them all assistance in their power.\""],
       ],
     },

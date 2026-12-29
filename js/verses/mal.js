@@ -61,6 +61,9 @@ export default {
   4: [
     { v: [1, 3], head: "The sun comes up",
       text: "A day is coming like a hot oven. But for people who honor God, \"the Sun of righteousness\" will rise, \"with healing in its wings.\" They'll jump like calves let out of the barn.",
+      old: [
+        ["gill", "\"As the sun is a pure, clear, and lucid body, so is Christ, without the least spot of sin\"."],
+      ],
       today: [{ who: "Clinton R. Gill", say: "Christ is like the sun, which gives light and life to the whole earth.", url: "https://www.abiblecommentary.com/biblecommentaryonmicahtomalachi.pdf" }],
     },
     { v: [4, 6], head: "Elijah is coming",

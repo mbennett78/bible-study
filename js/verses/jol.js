@@ -35,7 +35,9 @@ export default {
     },
     { v: [18, 27], head: "I will give back the years",
       text: "God feels sorry for His people. He'll send rain and food, and He promises to give back the years that the locusts ate.",
-      old: [],
+      old: [
+        ["gill", "He says that one line here can also be read \"he hath given you the teacher of righteousness\"."],
+      ],
       today: [{ who: "Mark Copeland", say: "This part makes it sound as if the people did turn back, and God was keeping His word.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_03.htm" }],
     },
     { v: [28, 32], head: "God's Spirit for everyone",
@@ -69,6 +71,7 @@ export default {
     { v: [17, 21], head: "A fountain from God's house",
       text: "God will live with His people. The hills will drip with sweet juice, and a fountain will flow from His house.",
       old: [
+        ["gill", "\"Holiness will be predominant and universal among men.\""],
         ["gill", "he says that this fountain is \"the Gospel, the word of the Lord.\""],
       ],
     },

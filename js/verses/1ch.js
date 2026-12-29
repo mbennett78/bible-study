@@ -3,18 +3,25 @@ export default {
   1: [
     { v: [1, 27], head: "From Adam to Abraham",
       text: "This book was written for people who had lost almost everything. It starts with names, all the way back to Adam, to show them that they still belonged in God's story.",
-      old: [],
+      old: [
+        ["mhenry", "\"Adam was the common father of our flesh, Abraham the common father of the faithful.\""],
+      ],
       today: [{ who: "Robert E. Black", say: "Bringing up a child who loves God is one of the most important jobs there is.", url: "https://www.abiblecommentary.com/genealogyfromadamtodavid.pdf" }],
     },
     { v: [28, 54], head: "Abraham's bigger family",
       text: "Ishmael's and Esau's families are here too. God didn't forget them.",
-      old: [],
+      old: [
+        ["jfb", "He calls Ishmael's sons \"the heads of his twelve tribes.\""],
+        ["mhenry", "God keeps an account of his people and \"knows them by name\"."],
+      ],
     },
   ],
   2: [
     { v: [1, 55], head: "Judah's family",
       text: "The family of Judah comes first, because King David came from it. So did Jesus.",
-      old: [],
+      old: [
+        ["mhenry", "\"That four brothers should be eminent for wisdom and grace was a rare thing.\""],
+      ],
       today: [{ who: "Robert E. Black", say: "The list shows that the Messiah would come from David's family.", url: "https://www.abiblecommentary.com/genealogyfromadamtodavid.pdf" }],
     },
   ],
@@ -30,7 +37,10 @@ export default {
   4: [
     { v: [1, 8], head: "More names from Judah",
       text: "These families lived in many towns, and most of them were ordinary people.",
-      old: [],
+      old: [
+        ["clarke", "\"A genealogy of this tribe has already been given in the second chapter.\""],
+        ["jfb", "He says that \"sons of Judah\" here means \"the descendants,\" since most of these people came much later."],
+      ],
     },
     { v: [9, 10], head: "Jabez prays",
       text: "Jabez's name sounds like the word for pain. He asks God to bless him and keep him from harm, and God says yes.",
@@ -43,12 +53,16 @@ export default {
     { v: [11, 23], head: "Workers for the king",
       text: "Some of them made linen, and some made pots. Their work counted too.",
       old: [
+        ["mhenry", "\"Those that are craftsmen are not therefore to be looked upon as mean men.\""],
         ["spurgeon", "The potters didn't have a grand job, but \"they also were doing the king's work.\""],
       ],
     },
     { v: [24, 43], head: "Simeon's family",
       text: "Simeon's family was small. They looked for good grass for their sheep.",
-      old: [],
+      old: [
+        ["gill", "He describes the leaders named here as \"The principal men of them, heads of their fathers' houses\"."],
+        ["mhenry", "\"Those whom God increases ought to be thankful, though they see others that are more increased.\""],
+      ],
     },
   ],
   5: [
@@ -63,12 +77,15 @@ export default {
   6: [
     { v: [1, 53], head: "The family that took care of worship",
       text: "Levi's family has the longest list. They carried the tent, sang and made the offerings.",
-      old: [],
+      old: [
+        ["mhenry", "\"We should rejoice as much in the prolonging of our spiritual privileges as in the restoring of them.\""],
+      ],
       today: [{ who: "David Guzik", say: "Guzik says music was their ministry, a sacred service that deserved real devotion and hard work.", url: "https://enduringword.com/bible-commentary/1-chronicles-4/" }],
     },
     { v: [54, 81], head: "Where they lived",
       text: "The Levites had towns all over the land, so everyone had someone close by to teach them about God.",
       old: [
+        ["mhenry", "He gives one reason why the Levites lived all over the land: \"For the diffusing of the knowledge of himself and his law to all parts of the land of Israel.\""],
         ["gill", "Everyone had a job. Some were at the gates, and \"others had the care of the vessels.\""],
       ],
     },
@@ -102,7 +119,9 @@ export default {
     },
     { v: [35, 44], head: "Saul's family again",
       text: "This list gets us ready for the next chapter.",
-      old: [],
+      old: [
+        ["gill", "He calls this \"a repetition of the ancestors and posterity of Saul king of Israel\"."],
+      ],
     },
   ],
   10: [
@@ -117,7 +136,10 @@ export default {
   11: [
     { v: [1, 9], head: "David's city",
       text: "All Israel makes David king, and he takes Jerusalem. God is with him.",
-      old: [],
+      old: [
+        ["clarke", "He quotes an old Jewish retelling, which says that David was \"exercised in wisdom, prudent in counsel, and strong in virtue\"."],
+        ["jfb", "\"David built a new town to the north of the old one on Mount Zion.\""],
+      ],
     },
     { v: [10, 47], head: "David's brave men",
       text: "Three of them risk their lives to bring David a drink of water. He pours it out for God, because it cost them so much.",
@@ -168,6 +190,7 @@ export default {
     { v: [1, 24], head: "The right way this time",
       text: "David says that last time they didn't ask God how. Now the Levites carry the ark on their shoulders, and there is a choir and a band.",
       old: [
+        ["mhenry", "\"Wherever we build for ourselves, we must be sure to make room for God's ark, for a church in the house.\""],
         ["gill", "It was \"performed with all tokens of inward joy and gladness.\""],
       ],
     },
@@ -190,6 +213,7 @@ export default {
     { v: [37, 43], head: "Every day",
       text: "Some people stay to sing and serve every morning and evening. Everyone else goes home.",
       old: [
+        ["mhenry", "\"David returned to bless his house, resolving to keep up family worship still, which public worship must not supersede.\""],
         ["wesley", "\"Between common mirth and holy joy, there is a vast difference.\""],
       ],
     },
@@ -206,6 +230,7 @@ export default {
     { v: [16, 27], head: "David says thank you",
       text: "David asks who he is, that God would be so good to him.",
       old: [
+        ["mhenry", "\"What an example is this to us of humble, believing, fervent prayer!\""],
         ["wesley", "\"The Lord enable us all thus to seek him!\""],
       ],
     },
@@ -223,26 +248,36 @@ export default {
   19: [
     { v: [1, 19], head: "A mistake that started a war",
       text: "David sends men to be kind to a king whose father died. The king thinks that they are spies and shames them, and it turns into a war.",
-      old: [],
+      old: [
+        ["mhenry", "\"Religion teaches us to be civil and obliging to all, to honour all men, and to be ready to do all offices of kindness to those we live among\"."],
+      ],
       today: [{ who: "Robert E. Black", say: "David really meant to be kind. The king's helpers only guessed that he was up to something.", url: "https://www.abiblecommentary.com/israelsconflictwithammon.pdf" }],
     },
   ],
   20: [
     { v: [1, 8], head: "More battles",
       text: "Joab takes a city, and David's men fight some giants. The writer leaves out what David did to Uriah. It is in 2 Samuel 11.",
-      old: [],
+      old: [
+        ["mhenry", "\"We need not fear great men against us while we have the great God for us.\""],
+      ],
       today: [{ who: "Robert E. Black", say: "David was tempted, and he did wrong. Psalm 51 is what he prayed afterward.", url: "https://www.abiblecommentary.com/israelsconflictwithammon.pdf" }],
     },
   ],
   21: [
     { v: [1, 17], head: "A bad idea",
       text: "David counts his soldiers, and even Joab knows that it's wrong. Many people get sick. David says that it's his fault and asks God to have mercy on them.",
-      old: [],
+      old: [
+        ["mhenry", "\"The righteous judgments of God are to be observed and acknowledged even in the sins and unrighteousness of men.\""],
+      ],
       today: [{ who: "Robert E. Black", say: "David was sorry, and he begged God for mercy.", url: "https://www.abiblecommentary.com/militarycensusandplague.pdf" }],
     },
     { v: [18, 30], head: "He pays full price",
       text: "Ornan offers his land for free. David pays for it, because he won't give God something that cost him nothing. God answers with fire.",
-      old: [],
+      agree: "David was sorry, and God stopped the sickness.",
+      old: [
+        ["gill", "\"David saw that the Lord had answered him in the threshing floor.\""],
+        ["mhenry", "When David repented, God \"ordered the destroying angel to stay his hand and sheath his sword\"."],
+      ],
     },
   ],
   22: [
@@ -311,7 +346,10 @@ export default {
     },
     { v: [11, 21], head: "The plans",
       text: "David hands over the plans for the temple. He says to be brave and get to work, because God won't leave.",
-      old: [],
+      old: [
+        ["gill", "He likens it to how \"God showed to Moses the pattern of the tabernacle in the mount\"."],
+        ["mhenry", "David gave Solomon the plan so \"that he might know what to provide and might go by a certain rule.\""],
+      ],
     },
   ],
   29: [
@@ -327,7 +365,10 @@ export default {
     },
     { v: [21, 30], head: "A good long life",
       text: "Solomon is king now. David dies old and honored.",
-      old: [],
+      old: [
+        ["clarke", "\"David, at his death, had every thing that his heart could wish.\""],
+        ["mhenry", "\"In token of their joy in God, and communion with him, they feasted.\""],
+      ],
     },
   ],
 };
