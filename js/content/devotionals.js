@@ -11,16 +11,54 @@
 //                                       part of it, word for word from the Berean Standard Bible
 //     reflect: ask                      the question to end on
 //     extra: [{ about, ask, blip }]     the ones behind "More questions"
-//     more: [{ who, what, url }]        free studies to go further with. Links only: their words are
-//                                       not ours to copy
+//     more: [{ who, what, url }]        optional: other free studies to go further with. Links only: their
+//                                       words are not ours to copy. Every chapter also gets studyGuide()
 //   }
 // Keep it light, for one person or a group. The questions are our own, and never hint at a right answer
 // or take a side. A blip is our own short summary of a page we have read, with its date and a link.
 // Skip politics and tragedies, and replace a news blip once it feels old (tests/unit/devotionals.test.js
 // checks the rest).
 
-// The books that have at least one devotional.
-export const DEVOTIONAL_BOOKS = new Set(["GEN", "RUT", "PSA", "DAN", "LUK", "PHP"]);
+import { BOOK_BY_ID } from "../core/books.js";
+
+// The chapters that have a devotional, so a page can list them without loading every book.
+export const DEVOTIONAL_CHAPTERS = {
+  GEN: [1, 3, 12, 50],
+  EXO: [3, 14, 20],
+  JOS: [1],
+  RUT: [2],
+  "1SA": [17],
+  "1KI": [19],
+  NEH: [2],
+  EST: [4],
+  PSA: [1, 23, 51, 121, 139],
+  PRO: [3],
+  ECC: [3],
+  ISA: [40, 53],
+  JER: [29],
+  DAN: [6],
+  JON: [4],
+  MAT: [5, 6],
+  LUK: [10],
+  JHN: [3, 15],
+  ACT: [2],
+  ROM: [8, 12],
+  "1CO": [13],
+  EPH: [4],
+  PHP: [4],
+  HEB: [11],
+  JAS: [1],
+  REV: [21],
+};
+export const DEVOTIONAL_BOOKS = new Set(Object.keys(DEVOTIONAL_CHAPTERS));
+
+// A free study guide for one book of the Bible, to read or print, for one person or a group. Protos has one
+// for all 66 books, shows the main views where Christians differ, and allows linking and printing.
+export const studyGuide = (book) => ({
+  who: "Protos",
+  what: `${BOOK_BY_ID[book].name} study guide`,
+  url: `https://protos-app.com/study-guides/${BOOK_BY_ID[book].name.toLowerCase().replaceAll(" ", "-")}`,
+});
 
 const loaded = {}; // "RUT" -> its chapters, once the file has loaded
 
