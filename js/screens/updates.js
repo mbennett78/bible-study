@@ -6,6 +6,7 @@ import { showView, typingField } from "./navigation.js";
 import { reader } from "./read-aloud.js";
 import { sermonPlaying } from "./sermon-player.js";
 import { tourAt } from "./tour.js";
+import { filmPlaying } from "./video-tours.js";
 
 // After an hour with nobody using it, the app goes back to Home, and Read in the menu opens
 // their place. No "Welcome back" message on purpose: it got in the way.
@@ -42,7 +43,7 @@ function goHomeQuietly() {
 
 export function initUpdates() {
   watchAway({
-    inUse: () => reader.playing || sermonPlaying(),
+    inUse: () => reader.playing || sermonPlaying() || filmPlaying(),
     onQuiet: switchVersion,
     onHome: goHomeQuietly,
   });

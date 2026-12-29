@@ -222,6 +222,14 @@ const POPUPS = [
     ".tour-card",
     { outside: false },
   ], // people tap the things it points at
+  [
+    "a video tour",
+    async (p) => {
+      await view(p, "settings");
+      await tap(p, "[data-film=main]");
+    },
+    ".film-sheet",
+  ],
 ];
 // Can someone see and press a Close button right now?
 const closeSeen = (page, sel) =>

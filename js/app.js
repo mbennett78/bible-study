@@ -80,6 +80,7 @@ import {
 import { RESET_KEY, STARTER_KEY, askNewPassword, flag, initSignIn, showGate } from "./screens/sign-in.js";
 import { initStudySheet } from "./screens/study-sheet.js";
 import { initTour } from "./screens/tour.js";
+import { initVideoTours } from "./screens/video-tours.js";
 import { initTourOffer, offerTourAgain } from "./screens/tour-offer.js";
 import { initSermonPlayer } from "./screens/sermon-player.js";
 import { initUpdates } from "./screens/updates.js";
@@ -156,6 +157,7 @@ wireShareKey();
 setupAccountButton();
 inviteWelcome();
 initTour();
+initVideoTours();
 initTourOffer();
 initHelp();
 initSettingsLayout();

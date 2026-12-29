@@ -26,7 +26,7 @@ const SHELL = [
     "my-reading", "navigation", "note-paper", "note-passages", "open-passages", "page-spot", "organizer", "passage-picker", "place", "places",
     "popups", "print-chooser", "printing", "quick-check", "quick-menu", "read-aloud", "read-modes", "reader", "resolution", "resources",
     "scripture-links", "seasonal-prayers", "settings", "settings-layout", "setup", "sign-in", "split", "split-writing", "strongs",
-    "sermon-player", "songs", "story-book", "story-list", "story-pages", "story-picture", "study-devotionals", "study-paths", "study-sheet", "sunday-sermons", "tour", "tour-offer", "updates", "verse-tools", "word-study",
+    "sermon-player", "songs", "story-book", "story-list", "story-pages", "story-picture", "study-devotionals", "study-paths", "study-sheet", "sunday-sermons", "tour", "tour-offer", "updates", "verse-tools", "video-tours", "word-study",
   ]),
   ...inFolder("js/art", [
     "art", "christmas", "faces", "living-places", "moving-kit", "moving-new-testament", "moving-old-testament",
@@ -101,6 +101,8 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
+  // The video tours play straight from the website. They are too big to keep on a device.
+  if (/\/videos\/.*\.mp4$/.test(url.pathname)) return;
   e.respondWith(
     // "no-cache" asks the website every time instead of using the browser's 10-minute copy,
     // so a new version shows up on the very next open.
