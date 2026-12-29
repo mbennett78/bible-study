@@ -103,7 +103,7 @@ export default {
         ["gill", "\"His last sands were dropping.\""],
         ["moody", "He thought of eggshells left behind when the chicks hatch: \"They had accomplished their work.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "Paul knew that his life was nearly over, and he was at peace. He had finished his race and was looking forward to the Lord's welcome.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/2ti/2ti_04.htm" }],
+      today: [{ who: "David Jeremiah", say: "Near the end of his life Paul can say that he kept the faith. Jeremiah points to the crown waiting for him, one that never fades.", url: "https://www.davidjeremiah.org/magazine/article/who-knew-looking-back-at-a-path-of-faith-254" }, { who: "Mark Copeland", say: "Paul knew that his life was nearly over, and he was at peace. He had finished his race and was looking forward to the Lord's welcome.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/2ti/2ti_04.htm" }],
     },
     { v: [9, 18], head: "Please come soon",
       text: "Paul is cold and lonely. He asks for his coat, his books and his friends, and he wants Mark to come. People had left him, but the Lord stood by him. Background tells about the cloak and the books.",

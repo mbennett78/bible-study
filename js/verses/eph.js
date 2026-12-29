@@ -131,6 +131,7 @@ export default {
         ["gill", "Kindness shows in \"looking pleasantly on each other, speaking kindly to one another.\""],
         ["moody", "Be angry \"as Christ was, at nothing but sin.\""],
       ],
+      today: [{ who: "Bob Russell", say: "Christians answer a wrong with forgiveness, he says. That means letting go of revenge and working toward making things right.", url: "https://bobrussell.org/respond-to-personal-injustice/" }],
     },
   ],
   5: [

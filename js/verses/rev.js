@@ -395,7 +395,7 @@ export default {
         ["gill", "The people there \"will always do the will of God.\""],
         ["johnson", "\"Even the leaves are for the healing of the nations.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "The river and the tree of life show that God provides for His people. Best of all, they will see His face.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/rev/rev_22.htm" }],
+      today: [{ who: "David Jeremiah", say: "He lingers on what believers look forward to here: God's throne is among them, they serve Him, and they see His face.", url: "https://www.davidjeremiah.org/magazine/article/awakening-to-a-fresh-start-366" }, { who: "Mark Copeland", say: "The river and the tree of life show that God provides for His people. Best of all, they will see His face.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/rev/rev_22.htm" }],
     },
     { v: [6, 21], head: "Come",
       text: "Jesus says that He is coming soon. Anyone who is thirsty is invited, and it's free.",
