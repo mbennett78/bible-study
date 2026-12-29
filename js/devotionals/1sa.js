@@ -42,6 +42,30 @@ export default {
     ],
     more: [{ who: "Orange View Church of Christ", what: "Samuel", url: "https://followthebible.com/devotional/samuel-listening-for-god-s-voice" }],
   },
+  7: {
+    think: [
+      { about: "Looking back", ask: "How far have you come since this time last year?" },
+      { about: "Everyday life", ask: "What do you keep on a shelf or a wall to remind you of help that came?" },
+    ],
+    title: "This far",
+    verse: "12",
+    quote: "Thus far the LORD has helped us.",
+    read: "Twenty years have gone by, and the people are sad and looking for God. Samuel gathers the people, and they put away their idols and say that they're sorry. An enemy army comes while they're still praying, and God sends it running with thunder. Samuel sets up a stone and calls it Ebenezer, “stone of help.”",
+    reflect: "Finish this sentence: “Thus far, the LORD has helped me by...” What would you say?",
+    extra: [{ about: "Songs", ask: "An old hymn says, “Here I raise my Ebenezer.” Did you know what that meant?" }],
+  },
+  15: {
+    think: [
+      { about: "Everyday life", ask: "When did something “bleat” and give you away?" },
+      { about: "At work", ask: "Why is it so easy to say “they did it” and so hard to say “I did it”?" },
+    ],
+    title: "What are those sheep I hear?",
+    verse: "22",
+    quote: "obedience is better than sacrifice",
+    read: "This is a hard chapter about war, and people have wrestled with it for a long time. Inside it is a very human moment. Saul says that he did everything he was told, and Samuel asks why he can hear sheep. First Saul blames the soldiers. Later he admits that he was afraid of the people.",
+    reflect: "Whose opinion are you most afraid of? What does it make you do?",
+    extra: [{ about: "Hard questions", ask: "What do you do with parts of the Bible that trouble you? Whom can you talk to about them?" }],
+  },
   16: {
     think: [
       { about: "At work or school", ask: "When have you been overlooked? When have you overlooked someone?" },

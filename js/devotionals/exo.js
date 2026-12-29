@@ -68,6 +68,23 @@ export default {
     reflect: "What has God done that you never want to forget?",
     extra: [{ about: "Everyday life", ask: "If you had to leave tonight, what would you carry?" }],
   },
+  13: {
+    think: [
+      { about: "Everyday life", ask: "When did a detour turn out better than the plan?" },
+      { about: "Family", ask: "Parents were to explain the feast to their children. What story does your family tell again and again?" },
+    ],
+    title: "The long way around",
+    verse: "17",
+    quote: "God did not lead them along the road through the land of the Philistines, though it was shorter.",
+    read: "There was a shorter road out of Egypt. God didn't take them on it, because He knew that they'd meet war there and might want to turn back. He led them the long way, with a cloud by day and fire by night. They carried Joseph's bones, as they had promised.",
+    reflect: "Is there a “long way” in your life right now? What might it be sparing you?",
+    extra: [
+      {
+        about: "A closer look",
+        ask: "Joseph asked for that promise long before (Genesis 50:25). What promise are you keeping for someone who has died?",
+      },
+    ],
+  },
   14: {
     think: [
       { about: "Everyday life", ask: "When you feel trapped, are you more likely to rush, freeze or complain? What does that look like?" },
@@ -136,6 +153,18 @@ export default {
         ask: "Jethro listened to all the good news first (verse 9). Why might that matter when you have something hard to say?",
       },
     ],
+  },
+  19: {
+    think: [
+      { about: "Nature", ask: "When has something in nature made you feel very small?" },
+      { about: "Thanks", ask: "Looking back, when were you carried without knowing it?" },
+    ],
+    title: "On eagles' wings",
+    verse: "4",
+    quote: "I carried you on eagles’ wings and brought you to Myself.",
+    read: "In the third month after leaving Egypt, the people camp at the foot of a mountain. Before God gives them a single commandment, He reminds them of what He has already done for them. Then the mountain shakes, with thunder, smoke and a trumpet that gets louder and louder.",
+    reflect: "God said what He had done before He said what to do. Why might that order matter?",
+    extra: [{ about: "Getting ready", ask: "The people had three days to get ready. How do you get ready for something holy?" }],
   },
   20: {
     think: [

@@ -77,6 +77,54 @@ export default {
     reflect: "Whom do you hope to stand next to?",
     extra: [{ about: "Music", ask: "What do you think that much singing would sound like?" }],
   },
+  8: {
+    think: [
+      { about: "Prayer", ask: "Do you ever wonder if your prayers get there? What does this picture say to you?" },
+      { about: "Quiet time", ask: "How do you feel in a long silence? When did you last have one?" },
+    ],
+    title: "Silence in heaven",
+    verse: "4",
+    quote: "And the smoke of the incense, together with the prayers of the saints, rose up before God",
+    read: "After all the singing in heaven, it goes quiet for about half an hour. An angel offers incense along with the prayers of God's people, and they rise up to Him. Then the trumpets begin, and the visions are frightening. Christians understand them in different ways. But the prayers come first.",
+    reflect: "Which prayer have you been praying for a long time?",
+    extra: [{ about: "Nature", ask: "Trees, seas and rivers are hurt in this vision. What part of creation do you grieve for?" }],
+  },
+  11: {
+    think: [
+      { about: "Music", ask: "Have you heard the “Hallelujah” chorus? What is it like to know where the words come from?" },
+      { about: "In the news", ask: "Who gets in trouble today for telling the truth?" },
+    ],
+    title: "He will reign forever",
+    verse: "15",
+    quote: "The kingdom of the world has become the kingdom of our Lord and of His Christ, and He will reign forever and ever.",
+    read: "Two witnesses tell the truth and are killed for it, and people celebrate and send each other presents. Then God's breath brings them back to life. Christians have many ideas about who they are. At the end the last trumpet sounds, and voices in heaven sing words that Handel put in his “Messiah.”",
+    reflect: "Where would you most like to see God's kingdom come?",
+    extra: [{ about: "Hope", ask: "How does the end of the story change the way you see the middle?" }],
+  },
+  14: {
+    think: [
+      { about: "Hard times", ask: "Whom does verse 13 make you think of?" },
+      { about: "At work", ask: "What are you tired from? What kind of rest do you need?" },
+    ],
+    title: "Rest from their labors",
+    verse: "13",
+    quote: "they will rest from their labors, for their deeds will follow them.",
+    read: "This chapter moves from a new song to angels with warnings, and then to a harvest. It's a hard one, and Christians read it in different ways. In the middle a voice tells John to write something down. It's a blessing for people who have died trusting the Lord. They can rest now.",
+    reflect: "Which of your deeds would you like to follow you?",
+    extra: [{ about: "With others", ask: "These words are often read at funerals. What would you say to someone who hears them there?" }],
+  },
+  15: {
+    think: [
+      { about: "Hard times", ask: "What have you come through that you can look back on now?" },
+      { about: "Songs", ask: "Which song would you sing on the other side of a hard time?" },
+    ],
+    title: "A song by the sea",
+    verse: "3",
+    quote: "Great and wonderful are Your works, O Lord God Almighty!",
+    read: "John sees people who have come through something terrible. They're standing by a sea that looks like glass and fire, and they're singing. It's called the song of Moses and of the Lamb. Long before, Israel had also stood by a sea and sung when they were safe (Exodus 15).",
+    reflect: "“Just and true are Your ways.” When is that easy for you to say? When is it hard?",
+    extra: [{ about: "A closer look", ask: "Read Exodus 15:1 to 3. What do the two songs share?" }],
+  },
   19: {
     think: [
       { about: "Marriage and love", ask: "What is the happiest wedding you've ever been to?" },

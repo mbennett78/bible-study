@@ -1,5 +1,17 @@
 // Nehemiah: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  1: {
+    think: [
+      { about: "In the news", ask: "What news from far away has made you want to sit down and cry?" },
+      { about: "At work", ask: "Nehemiah was a cupbearer. How could your job, or your place in life, help someone?" },
+    ],
+    title: "He sat down and wept",
+    verse: "4",
+    quote: "When I heard these words, I sat down and wept.",
+    read: "Nehemiah has a good job in a palace, far from Jerusalem. He asks his brother, who has just come from there, how things are. The walls are broken down, and the people are in trouble. He cries, and he prays for days before he does anything. Then he asks God for help with one conversation.",
+    reflect: "What problem keeps coming back to your mind? Could that be a nudge?",
+    extra: [{ about: "Prayer", ask: "Which conversation could you pray about before you have it?" }],
+  },
   2: {
     think: [
       { about: "At work", ask: "Nehemiah looked over the broken walls at night before he told anyone. How do you get ready before you speak up?" },
@@ -30,6 +42,18 @@ export default {
         url: "https://followthebible.com/devotional/nehemiah-building-while-others-mock",
       },
     ],
+  },
+  6: {
+    think: [
+      { about: "Everyday life", ask: "What pulls you away from the work that matters to you?" },
+      { about: "With others", ask: "How do you answer a rumor about yourself? What does Nehemiah do?" },
+    ],
+    title: "I cannot come down",
+    verse: "3",
+    quote: "I am doing a great work and cannot come down.",
+    read: "The wall is almost done. Nehemiah's enemies ask him to a meeting, and he says no. They ask four times, and then they try rumors, and then a false friend who tells him to hide. He keeps working and he prays, “Strengthen my hands.” The wall is finished in fifty-two days.",
+    reflect: "What is your “great work” right now, even if it looks small to others?",
+    extra: [{ about: "At work", ask: "Is there something you need to say no to more than once?" }],
   },
   8: {
     think: [

@@ -91,6 +91,30 @@ export default {
       { who: "Orange View Church of Christ", what: "Noah", url: "https://followthebible.com/devotional/noah-obedience-in-the-face-of-ridicule" },
     ],
   },
+  7: {
+    think: [
+      { about: "Everyday life", ask: "How do you spend the last few days before something big?" },
+      { about: "Hard times", ask: "What have you had to ride out, with no way to speed it up?" },
+    ],
+    title: "Then the LORD shut him in",
+    verse: "16",
+    quote: "Then the LORD shut him in.",
+    read: "The ark is built, and the animals have come. God tells Noah that the rain will start in seven days, so there's a last week of getting ready. Then the family goes in, and it's God who closes the door. The rain falls for forty days, and the ark is lifted up on the water.",
+    reflect: "What door has closed behind you? Can you imagine that God closed it kindly?",
+    extra: [{ about: "Family", ask: "If your family were shut in together for months, what would each person bring?" }],
+  },
+  8: {
+    think: [
+      { about: "Waiting", ask: "The leaf was a small sign. What small sign has given you hope?" },
+      { about: "Nature", ask: "God promises seedtime and harvest, summer and winter. Which season do you love, and why?" },
+    ],
+    title: "But God remembered Noah",
+    verse: "1",
+    quote: "But God remembered Noah and all the animals and livestock that were with him in the ark.",
+    read: "The rain has stopped, but Noah can't leave yet. He sends out a raven, and then a dove. The dove comes back with nothing, and a week later it brings a fresh olive leaf. When Noah finally steps out, the first thing he does is build an altar.",
+    reflect: "What would you do first if a long, hard stretch ended today?",
+    extra: [{ about: "A closer look", ask: "The olive leaf is still a sign of peace. Where have you seen one?" }],
+  },
   9: {
     think: [
       { about: "Nature", ask: "When did you last stop to look at a rainbow? Who was with you?" },
@@ -161,6 +185,18 @@ export default {
       { about: "A closer look", ask: "She is told to go back, and that's hard to read. What questions would you like to ask about this chapter?" },
     ],
   },
+  17: {
+    think: [
+      { about: "Names", ask: "What does your name mean, and who gave it to you?" },
+      { about: "Growing older", ask: "What do people assume you're too old, or too young, to do?" },
+    ],
+    title: "A new name",
+    verse: "5",
+    quote: "No longer will you be called Abram, but your name will be Abraham, for I have made you a father of many nations.",
+    read: "Abram is ninety-nine, and God gives him a new name that means father of many. Sarai gets one, too. Abraham falls on his face and laughs, because he's nearly a hundred and she's ninety. God keeps the promise, and He names the baby Isaac, which means “he laughs.”",
+    reflect: "Is there a promise that sounds too good to you? Could you be honest with God about that?",
+    extra: [{ about: "Prayer", ask: "Abraham also prayed for Ishmael, and God said, “I have heard you” (verse 20). Which child will you pray for?" }],
+  },
   18: {
     think: [
       { about: "Everyday life", ask: "When has good news seemed too good to believe?" },
@@ -211,6 +247,18 @@ export default {
     read: "A servant has been sent to find a wife for Isaac, and he hardly knows how to begin. He stops at a well and prays about the next few minutes. He's looking for kindness: someone who will offer water to a stranger, and to ten thirsty camels, too.",
     reflect: "Looking back, when were you led without knowing it?",
     extra: [{ about: "At work", ask: "He won't eat until he has said why he came (verse 33). What helps you to stay with a job until it's done?" }],
+  },
+  25: {
+    think: [
+      { about: "Everyday life", ask: "What have you bought, said or agreed to because you were hungry or tired?" },
+      { about: "Family", ask: "What does it do to children when a parent has a favorite?" },
+    ],
+    title: "A bowl of stew",
+    verse: "32",
+    quote: "so what good is a birthright to me?",
+    read: "Twins are born, and they couldn't be more different. Esau loves the outdoors, and Jacob likes to stay at home. Each parent has a favorite. One day Esau comes in starving, and he trades away his birthright, his rights as the oldest son, for bread and lentil stew.",
+    reflect: "What do you have that is worth much more than it feels like on a bad day?",
+    extra: [{ about: "With others", ask: "Isaac and Ishmael buried their father together (verse 9). What has brought your family back together?" }],
   },
   27: {
     think: [
@@ -271,6 +319,18 @@ export default {
     read: "Jacob has had twenty years to imagine this meeting. He sends presents ahead and he bows seven times. Esau has four hundred men with him, and all he does is run. Then the two of them stand there and cry.",
     reflect: "What might it take for you to go first?",
     extra: [{ about: "A closer look", ask: "Jacob says that seeing his brother's face is like seeing the face of God. What do you think he means?" }],
+  },
+  35: {
+    think: [
+      { about: "Looking back", ask: "What place would you go back to, to say thank you?" },
+      { about: "Hard times", ask: "This chapter holds a birth and a death. When have joy and grief come to you together?" },
+    ],
+    title: "Back to Bethel",
+    verse: "3",
+    quote: "He has been with me wherever I have gone.",
+    read: "Years ago Jacob slept at Bethel with a stone under his head, on the run. Now God tells him to go back. He asks his household to leave their idols behind, and he builds an altar. On the road Rachel dies giving birth to Benjamin, and Jacob sets up a pillar at her grave.",
+    reflect: "What would you leave behind before you took that trip?",
+    extra: [{ about: "With others", ask: "Jacob marked Rachel's grave. How do you remember someone you love?" }],
   },
   37: {
     think: [
@@ -363,6 +423,18 @@ export default {
     read: "Joseph cries so loudly that the whole house hears him. His brothers can't say a word. He could have kept his secret and sent them away with their grain. Instead he says, “Please come near me.”",
     reflect: "Is there someone you'd like to say “please come near” to?",
     extra: [{ about: "Movies and books", ask: "What reunion scene always gets to you?" }],
+  },
+  46: {
+    think: [
+      { about: "Moving", ask: "What was hard about a move you've made? Who made it easier?" },
+      { about: "Family", ask: "Whom would you travel a long way to hug?" },
+    ],
+    title: "Do not be afraid to go",
+    verse: "3",
+    quote: "Do not be afraid to go down to Egypt, for I will make you into a great nation there.",
+    read: "Jacob is old, and he's moving to another country to see the son he had given up for dead. He stops on the way to worship, and God tells him not to be afraid. “I will go down with you.” Then Joseph comes out in his chariot, holds his father, and cries for a long time.",
+    reflect: "Where do you need to hear, “I will go down with you”?",
+    extra: [{ about: "Everyday life", ask: "Jacob's whole family came along. Who are the people you'd never move without?" }],
   },
   48: {
     think: [

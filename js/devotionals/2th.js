@@ -12,6 +12,18 @@ export default {
     reflect: "What good desire of yours would you like God to fulfill? (verse 11)",
     extra: [{ about: "With others", ask: "Whom do you brag about when they aren't in the room?" }],
   },
+  2: {
+    think: [
+      { about: "Online", ask: "How do you check a frightening message before you pass it on?" },
+      { about: "In the news", ask: "What rumor has upset you that turned out not to be true?" },
+    ],
+    title: "Do not be alarmed",
+    verse: "16",
+    quote: "who by grace has loved us and given us eternal comfort and good hope",
+    read: "A rumor has gone around that the Day of the Lord has already come, and people are shaken. Someone may even have sent a letter in Paul's name. He tells them not to be alarmed. Christians don't agree on every detail here. Paul ends with comfort, good hope and a strong heart.",
+    reflect: "What gives you “good hope” when the news is bad?",
+    extra: [{ about: "With others", ask: "Who is easily frightened? How could you help them to feel steady?" }],
+  },
   3: {
     think: [
       { about: "At work", ask: "What does honest work give you besides money?" },

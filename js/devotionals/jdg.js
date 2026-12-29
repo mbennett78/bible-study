@@ -39,4 +39,18 @@ export default {
     extra: [{ about: "With others", ask: "Three hundred people had to act together. When have you seen a few people do something big?" }],
     more: [{ who: "Orange View Church of Christ", what: "Gideon", url: "https://followthebible.com/devotional/gideon-strength-in-weakness" }],
   },
+  16: {
+    think: [
+      { about: "Everyday life", ask: "What warning sign have you noticed and walked past?" },
+      { about: "With others", ask: "How can you tell when someone who says they love you is using you?" },
+    ],
+    title: "Samson's last prayer",
+    verse: "28",
+    quote: "O Lord GOD, please remember me. Strengthen me, O God, just once more",
+    read: "Samson is the strongest man around, and he keeps walking into the same trap. Delilah asks him for his secret again and again, until he tells her. He loses his strength, his eyes and his freedom. In the prison his hair starts to grow, and at the end he prays.",
+    reflect: "Is there something you'd like to ask God for “just once more”?",
+    extra: [
+      { about: "Second chances", ask: "“The hair of his head began to grow back” (verse 22). Where do you see something starting to grow back?" },
+    ],
+  },
 };

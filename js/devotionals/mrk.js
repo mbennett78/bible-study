@@ -31,6 +31,18 @@ export default {
       { about: "Everyday life", ask: "Jesus eats with people whom others look down on (verses 15 to 17). Whose table would surprise your friends?" },
     ],
   },
+  3: {
+    think: [
+      { about: "Feelings", ask: "Jesus was angry and sad at once. When have you felt both?" },
+      { about: "Family", ask: "What is it like when your family doesn't understand what you're doing?" },
+    ],
+    title: "Stretch out your hand",
+    verse: "5",
+    quote: "Stretch out your hand.",
+    read: "Some people come to worship that day only to see if Jesus will break a rule. He asks them whether it's right to do good, and nobody will answer. Mark says that He was angry, and that He was sad. Then He heals the man. Later even His own family thinks that He's out of His mind.",
+    reflect: "What have you been keeping hidden that Jesus might ask you to hold out?",
+    extra: [{ about: "With others", ask: "When have you kept quiet and wished that you'd spoken up?" }],
+  },
   4: {
     think: [
       { about: "Everyday life", ask: "When has it seemed to you that God was asleep?" },
@@ -77,6 +89,18 @@ export default {
       },
     ],
   },
+  7: {
+    think: [
+      { about: "Health", ask: "What do you know about living with hearing loss? What helps, and what doesn't?" },
+      { about: "With others", ask: "Why do you think Jesus took him aside? Who might need a quiet word away from the crowd?" },
+    ],
+    title: "Be opened!",
+    verse: "37",
+    quote: "He has done all things well!",
+    read: "Friends bring a man who can't hear and can hardly speak. Jesus takes him away from the crowd, just the two of them. He touches his ears and his tongue, so that the man can feel what's happening. He looks up, He sighs, and He says one word: “Be opened!”",
+    reflect: "What in you would you like to hear Jesus say “Be opened” to?",
+    extra: [{ about: "Everyday life", ask: "Jesus says that it's what comes out of us that matters. What came out of you today?" }],
+  },
   8: {
     think: [
       { about: "Everyday life", ask: "What have you come to understand slowly, a little at a time?" },
@@ -119,6 +143,18 @@ export default {
     extra: [{ about: "Money", ask: "A rich man goes away sad. What would be hardest for you to give up?" }],
     more: [{ who: "Orange View Church of Christ", what: "Servants of all", url: "https://followthebible.com/devotional/servants-of-all" }],
   },
+  11: {
+    think: [
+      { about: "Everyday life", ask: "What have you lent that turned out to matter more than you knew?" },
+      { about: "With others", ask: "What makes a stranger feel welcome in a place of worship? What gets in the way?" },
+    ],
+    title: "A house of prayer",
+    verse: "17",
+    quote: "My house will be called a house of prayer for all the nations",
+    read: "On the first day Jesus rides in on a borrowed colt, and people throw down their coats. He looks around at everything and leaves. The next day He turns over the tables. The place where all nations were to pray had become a market. Then He talks to His friends about faith, prayer and forgiving.",
+    reflect: "If Jesus looked around at everything in your heart, what might He want to move?",
+    extra: [{ about: "Prayer", ask: "“If you hold anything against another, forgive it” (verse 25). Is there someone?" }],
+  },
   12: {
     think: [
       { about: "Money", ask: "What gift, small in size, has meant the most to you?" },
@@ -136,6 +172,18 @@ export default {
       },
     ],
   },
+  13: {
+    think: [
+      { about: "In the news", ask: "How do you stay awake to what's going on without being frightened by it?" },
+      { about: "Everyday life", ask: "What looked as if it would last forever, and didn't?" },
+    ],
+    title: "Keep watch",
+    verse: "31",
+    quote: "Heaven and earth will pass away, but My words will never pass away.",
+    read: "A disciple admires the huge temple stones, and Jesus says that they won't last. His friends want to know when. He tells them not to be alarmed and not to be fooled. Christians read these verses in different ways, but one thing is plain. Nobody knows the day, so stay awake.",
+    reflect: "If you're a servant with a job to do until the owner comes home, what is your job?",
+    extra: [{ about: "Thinking it through", ask: "How can you tell when someone is trying to scare you about the end of the world?" }],
+  },
   14: {
     think: [
       { about: "Everyday life", ask: "What does it mean to do what you could, and leave the rest?" },
@@ -147,6 +195,18 @@ export default {
     read: "A woman breaks open a jar that cost about a year's pay and pours it all out. People scold her. Jesus calls it beautiful. That same week one friend sells Him, three fall asleep, and Peter says that he doesn't know Him. When the rooster crows, Peter breaks down and weeps.",
     reflect: "What would you pour out for someone you love?",
     extra: [{ about: "Music", ask: "They sang a hymn before they went out into that night (verse 26). What song would you want with you?" }],
+  },
+  15: {
+    think: [
+      { about: "Hard times", ask: "Jesus cried, “Why have You forsaken Me?” What does it mean to you that He said that?" },
+      { about: "With others", ask: "The women couldn't fix it, but they stayed. When has somebody just stayed with you?" },
+    ],
+    title: "Truly this man",
+    verse: "39",
+    quote: "Truly this man was the Son of God!",
+    read: "Jesus hardly speaks in this chapter. Other people do the talking: the crowd shouts, and the soldiers make fun of Him. A stranger named Simon is made to carry His cross. Darkness falls. When He dies, it's a Roman officer who says who He is. The women who loved Him stay and watch.",
+    reflect: "Who are you in this story today?",
+    extra: [{ about: "Everyday life", ask: "Simon was only passing by. When have you had to carry something you didn't choose?" }],
   },
   16: {
     think: [

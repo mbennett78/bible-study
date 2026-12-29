@@ -1,5 +1,17 @@
 // Titus: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  1: {
+    think: [
+      { about: "At work", ask: "What job have you been given that somebody else left half done?" },
+      { about: "Everyday life", ask: "What is “unfinished” at home that you'd like to set in order?" },
+    ],
+    title: "Set things in order",
+    verse: "5",
+    quote: "that you would set in order what was unfinished",
+    read: "Titus has been left on the island of Crete with a hard job. People there are known for being difficult, and some teachers are in it for the money. Paul tells him to find good leaders in each town. They should be fair, kind to guests, and lovers of what is good.",
+    reflect: "Paul says that God cannot lie (verse 2). Which of His promises matters most to you?",
+    extra: [{ about: "With others", ask: "It isn't fair to judge a person by where they come from. When have you been surprised by someone?" }],
+  },
   2: {
     think: [
       { about: "Family", ask: "What did an older woman or man teach you that you still use at home?" },

@@ -12,6 +12,18 @@ export default {
     reflect: "Who encourages your faith, and do they know it?",
     extra: [{ about: "Thinking it through", ask: "If a friend asked you what the gospel is, what would you say in two sentences?" }],
   },
+  2: {
+    think: [
+      { about: "Everyday life", ask: "What annoys you most in other people? Do you ever do it?" },
+      { about: "With others", ask: "Has someone's kindness ever made you want to be better? What did they do?" },
+    ],
+    title: "God's kindness",
+    verse: "4",
+    quote: "God’s kindness leads you to repentance",
+    read: "Paul has been listing what's wrong with the world, and you can imagine his readers nodding. Then he turns and says, you too. When we judge someone, we often do the same thing ourselves. God doesn't have favorites. And what changes people, he says, is God's kindness.",
+    reflect: "Where has God been patient with you?",
+    extra: [{ about: "Thinking it through", ask: "Paul says that conscience speaks to everyone (verse 15). When have you heard yours?" }],
+  },
   3: {
     think: [
       { about: "Everyday life", ask: "How does it change a room when nobody has to pretend?" },
@@ -63,6 +75,18 @@ export default {
     reflect: "What would walking in newness look like this afternoon?",
     extra: [{ about: "Money", ask: "“Wages” and “gift” are both in verse 23. What is the difference between the two for you?" }],
   },
+  7: {
+    think: [
+      { about: "Everyday life", ask: "Which promise to yourself do you break the most often?" },
+      { about: "With others", ask: "How does it change the way you see others, if they're having this fight, too?" },
+    ],
+    title: "What I want to do, I do not do",
+    verse: "15",
+    quote: "For what I want to do, I do not do. But what I hate, I do.",
+    read: "Paul writes about a fight inside a person. I know what's good, he says, and I even love it, and then I go and do the opposite. Christians have different ideas about which time of life he means. Most of us know the feeling, though. He asks who will rescue him, and he has an answer.",
+    reflect: "Can you say verse 25 today: “Thanks be to God, through Jesus Christ our Lord”? What makes it easy or hard?",
+    extra: [{ about: "Health", ask: "What helps someone who is fighting a habit that is stronger than they are?" }],
+  },
   8: {
     think: [
       { about: "Everyday life", ask: "What would you add to Paul's list?" },
@@ -88,6 +112,18 @@ export default {
     reflect: "What does it mean to you to call on the name of the Lord?",
     extra: [{ about: "With others", ask: "What makes someone easy to listen to when they talk about faith?" }],
   },
+  11: {
+    think: [
+      { about: "Family", ask: "Who are your “roots,” the people whose faith or love holds you up?" },
+      { about: "Thinking it through", ask: "What about God is too deep for you to work out? Is that all right with you?" },
+    ],
+    title: "The root supports you",
+    verse: "33",
+    quote: "O, the depth of the riches of the wisdom and knowledge of God!",
+    read: "Paul has been thinking hard about his own people, Israel, whom he loves. He pictures an olive tree with wild branches joined on to it. Don't brag, he tells the new branches, because the root is holding you up. Christians explain this chapter in different ways. Paul himself ends in wonder.",
+    reflect: "Elijah thought that he was the only one left (verse 3). When have you thought that?",
+    extra: [{ about: "With others", ask: "How can we talk with respect about people whose faith is different from ours?" }],
+  },
   12: {
     think: [
       {
@@ -102,6 +138,18 @@ export default {
     read: "After eleven chapters of deep teaching, Paul turns to daily life in short, plain lines. Share. Be patient. Open your home. Live at peace, “if it is possible on your part.”",
     reflect: "Pick one short line from verses 9 to 18. What would it look like for you this week?",
     extra: [{ about: "At work or church", ask: "Paul says that we have different gifts. What do people come to you for?" }],
+  },
+  13: {
+    think: [
+      { about: "Money", ask: "How does it feel to be free of a debt?" },
+      { about: "In the news", ask: "How do you respect leaders you disagree with? Christians have thought hard about this. What do you think?" },
+    ],
+    title: "The debt of love",
+    verse: "8",
+    quote: "Be indebted to no one, except to one another in love.",
+    read: "Paul writes to people who live in the capital of an empire. Pay your taxes, he says, and give respect where it's due. Then he says that there's one debt we never finish paying, and it's love. All the commandments fit inside it. The night is almost over, so get dressed for the day.",
+    reflect: "To whom do you owe some love today?",
+    extra: [{ about: "Everyday life", ask: "If you got up and dressed yourself in one quality of Jesus, what would it be?" }],
   },
   14: {
     think: [
@@ -126,5 +174,17 @@ export default {
     read: "Paul has been writing about believers who don't agree: about food, about special days. He doesn't settle every question. He asks the strong to be patient with the weak, and he asks both of them to welcome each other.",
     reflect: "Who made room for you when you weren't sure you belonged?",
     extra: [{ about: "Everyday life", ask: "Paul ends with hope: that they “may overflow with hope” (verse 13). Who around you overflows with it?" }],
+  },
+  16: {
+    think: [
+      { about: "With others", ask: "If you wrote a list like this, who would be on it? What would you say about each one?" },
+      { about: "Family", ask: "Who has been a mother or a father to you, though they weren't yours?" },
+    ],
+    title: "Say hello for me",
+    verse: "13",
+    quote: "his mother, who has been a mother to me as well.",
+    read: "After the deepest letter he ever wrote, Paul says hello to his friends, one by one. There are men and women, and some of the names were common among slaves. There's Phoebe, whom he asks them to welcome, and somebody's mother who was a mother to him. Even the man who wrote it all down says hello.",
+    reflect: "What would you like Paul to write after your name?",
+    extra: [{ about: "At work", ask: "Tertius did the writing (verse 22). Who does good work that nobody notices?" }],
   },
 };

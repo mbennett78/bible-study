@@ -80,6 +80,18 @@ export default {
       },
     ],
   },
+  7: {
+    think: [
+      { about: "With others", ask: "What helps a person to forgive while it still hurts?" },
+      { about: "Family", ask: "If you told your family's story from the beginning, where would you see God in it?" },
+    ],
+    title: "Do not hold this against them",
+    verse: "60",
+    quote: "Lord, do not hold this sin against them.",
+    read: "Stephen is on trial, and he tells the whole story of his people: Abraham, Joseph, Moses. God kept meeting them in places that were far from any temple. His hearers are furious, and they kill him. He dies praying for them. A young man named Saul is looking after the coats.",
+    reflect: "Whom would it take a miracle for you to pray for?",
+    extra: [{ about: "A closer look", ask: "Saul becomes Paul (Acts 9). What might he have remembered about this day?" }],
+  },
   8: {
     think: [
       { about: "Reading", ask: "What part of the Bible do you wish that somebody would explain to you?" },
@@ -152,6 +164,18 @@ export default {
     reflect: "What work might you be set apart for?",
     extra: [{ about: "A closer look", ask: "David served God's purpose “in his own generation” (verse 36). What do you think yours needs?" }],
   },
+  14: {
+    think: [
+      { about: "In the news", ask: "Why do we put people on a pedestal, and then knock them down?" },
+      { about: "Nature", ask: "Paul calls rain and harvests a sign of God's goodness. What sign did you see this week?" },
+    ],
+    title: "Human like you",
+    verse: "15",
+    quote: "We too are only men, human like you.",
+    read: "In one town people decide that Paul and Barnabas are gods, and they bring bulls to sacrifice. Then others win the crowd over, and Paul is stoned and left for dead. He gets up and walks back into the city. To people who don't know the Bible, he talks about rain, crops, good food and happy hearts.",
+    reflect: "Whose praise or anger do you take too seriously?",
+    extra: [{ about: "With others", ask: "Friends gathered around Paul when he was down (verse 20). Who has gathered around you?" }],
+  },
   15: {
     think: [
       { about: "With others", ask: "What helps a group talk about something hard without breaking apart?" },
@@ -198,6 +222,30 @@ export default {
       },
     ],
   },
+  18: {
+    think: [
+      { about: "At work", ask: "Whom have you become friends with by working side by side?" },
+      { about: "With others", ask: "How would you like to be told when you've got something wrong?" },
+    ],
+    title: "Keep on speaking",
+    verse: "9",
+    quote: "Do not be afraid; keep on speaking; do not be silent.",
+    read: "Paul is in a new city, and he finds work making tents with a couple named Priscilla and Aquila. When things get hard, God tells him in the night to keep going. Later the couple meet a brilliant speaker who has something missing. They don't correct him in public. They take him home.",
+    reflect: "Where do you need to hear, “Do not be afraid; keep on”?",
+    extra: [{ about: "Everyday life", ask: "“I have many people in this city.” Who might be on your side that you don't know about?" }],
+  },
+  19: {
+    think: [
+      { about: "In the news", ask: "Where do you see people shouting without knowing why?" },
+      { about: "Money", ask: "What good change would be bad for somebody's business?" },
+    ],
+    title: "A city in an uproar",
+    verse: "32",
+    quote: "most of them did not even know why they were there.",
+    read: "Paul's message is changing Ephesus, and the people who sell silver shrines are losing money. They start an uproar. The crowd shouts the same words for two hours, and most of them don't know why they've come. It's a town clerk who calms them down and says to use the courts.",
+    reflect: "What helps you stay calm when everyone around you is upset?",
+    extra: [{ about: "Second chances", ask: "Some people brought out their magic books and gave them up. What have you let go of for good?" }],
+  },
   20: {
     think: [
       {
@@ -224,6 +272,83 @@ export default {
       },
     ],
   },
+  21: {
+    think: [
+      { about: "Family", ask: "When did someone you love choose something that frightened you?" },
+      { about: "With others", ask: "How do you know when to stop giving advice?" },
+    ],
+    title: "The Lord's will be done",
+    verse: "14",
+    quote: "The Lord’s will be done.",
+    read: "On the way to Jerusalem people keep warning Paul about trouble. Whole families, even the children, walk him to the beach and kneel in the sand to pray. His friends beg him not to go, and he says that they're breaking his heart. In the end they stop arguing, and they go with him.",
+    reflect: "What are you finding it hard to put into God's hands?",
+    extra: [{ about: "Everyday life", ask: "Which goodbye do you still remember? Where were you standing?" }],
+  },
+  22: {
+    think: [
+      { about: "With others", ask: "What makes people more willing to listen: an argument or a story?" },
+      { about: "Second chances", ask: "Which part of your story would you rather leave out? Could it help someone?" },
+    ],
+    title: "Paul tells his story",
+    verse: "15",
+    quote: "You will be His witness to everyone of what you have seen and heard.",
+    read: "Paul stands on some steps after a beating, and he asks to speak to the crowd that beat him. He calls them “brothers.” He doesn't argue. He tells them his own story, and he leaves in the worst parts. They listen until he says that God also cares about outsiders.",
+    reflect: "If you had three minutes to tell what you've “seen and heard” of God, how would you begin?",
+    extra: [{ about: "Everyday life", ask: "Ananias came and called his enemy “Brother Saul.” What can a word like that do?" }],
+  },
+  23: {
+    think: [
+      { about: "Young people", ask: "When have you seen a young person do something brave?" },
+      { about: "Family", ask: "Who in your family has shown up for you at the right moment?" },
+    ],
+    title: "Take courage",
+    verse: "11",
+    quote: "Take courage!",
+    read: "It's been a terrible day, and Paul is under guard. That night the Lord stands near him. The next morning more than forty men swear not to eat until they've killed him. Then somebody we've never heard of steps in: his sister's son. The young man hears about the plan, and he's brave enough to tell.",
+    reflect: "Where would it help you to think of the Lord standing near?",
+    extra: [
+      {
+        about: "Everyday life",
+        ask: "Paul was sharp with the high priest, and then he said that he was wrong (verse 5). How do you take back words?",
+      },
+    ],
+  },
+  24: {
+    think: [
+      { about: "Everyday life", ask: "What do you keep saying you'll do when you find the time?" },
+      { about: "Waiting", ask: "Paul lost two years to someone else's delay. What helps when you're stuck because of other people?" },
+    ],
+    title: "A better time",
+    verse: "25",
+    quote: "You may go for now. When I find the time, I will call for you.",
+    read: "The governor, Felix, likes to hear Paul talk. But when Paul speaks about doing right, self-control and judgment, he gets frightened and sends him away. He says that he'll find time later. He calls for Paul often, hoping for a bribe. Two years go by, and Paul is still in prison.",
+    reflect: "What makes you uncomfortable enough to change the subject?",
+    extra: [{ about: "At work", ask: "“I strive always to maintain a clear conscience” (verse 16). What does that take?" }],
+  },
+  25: {
+    think: [
+      { about: "In the news", ask: "Who is waiting a long time for justice? How could you remember them?" },
+      { about: "At work", ask: "When have you had to stand up for your rights? How did you do it without bitterness?" },
+    ],
+    title: "Nothing definite to write",
+    verse: "27",
+    quote: "For it seems unreasonable to me to send on a prisoner without specifying the charges against him.",
+    read: "There's a new governor, and Paul's case starts all over again. The charges are serious, and nobody can prove them. Paul knows his rights, and he uses them: he appeals to Caesar. Now the governor has a problem. He has to send a letter, and he can't say what this man did wrong.",
+    reflect: "God can seem quiet in a chapter like this. Where do you see Him?",
+    extra: [{ about: "With others", ask: "It's easy to say something bad about a person that we can't prove. How can we stop that?" }],
+  },
+  26: {
+    think: [
+      { about: "With others", ask: "How do you answer someone who says that you're crazy to believe?" },
+      { about: "Hard times", ask: "What good thing have you had even while you were “in chains”?" },
+    ],
+    title: "Except for these chains",
+    verse: "18",
+    quote: "to open their eyes, so that they may turn from darkness to light",
+    read: "Paul is in chains in front of a king, a governor and all their important guests. He says that he's glad to be there. He tells what happened to him on the road. The governor shouts that he's crazy. Paul answers politely. He wishes that everyone in the room could have what he has, except for the chains.",
+    reflect: "What do you wish that everybody you love could have?",
+    extra: [{ about: "Everyday life", ask: "“It was not done in a corner” (verse 26). What do you know about how the story of Jesus spread?" }],
+  },
   27: {
     think: [
       { about: "Hard times", ask: "Who has kept you steady when things were falling apart?" },
@@ -235,5 +360,20 @@ export default {
     read: "Paul is a prisoner on a ship, and nobody took his advice. Now the storm has gone on for two weeks and they've given up hope. Paul stands up and tells them that they'll all live. Then he does something very ordinary. He takes bread, gives thanks and eats, and the others eat too.",
     reflect: "What would you hold on to, if the ship went down?",
     extra: [{ about: "With others", ask: "Paul had been right, and people hadn't listened. How do you help someone after that?" }],
+  },
+  28: {
+    think: [
+      { about: "With others", ask: "When have strangers been kind to you far from home?" },
+      {
+        about: "Everyday life",
+        ask: "People said that Paul was a murderer, and then that he was a god. How fast do we change our minds about people?",
+      },
+    ],
+    title: "Unusual kindness",
+    verse: "2",
+    quote: "The islanders showed us extraordinary kindness.",
+    read: "They're cold and wet from the shipwreck, and strangers build them a fire. Paul helps by picking up sticks. At last he gets to Rome, and friends have walked out miles to meet him. He's under guard, but his door is open to all who come. The book ends there, without telling us the rest.",
+    reflect: "Who could walk out to meet you? Whom could you go to meet?",
+    extra: [{ about: "Thinking it through", ask: "Why do you think Luke stops the story with an open door?" }],
   },
 };
