@@ -22,7 +22,7 @@ import {
   setReadMode,
   showReadMode,
 } from "./reader.js";
-import { setRefDrawer } from "./resources.js";
+import { checkRefSide, setRefDrawer } from "./resources.js";
 import { leaveSplitWriting, drawWriting } from "./split-writing.js";
 import { createSplit, splitContent, viewsContent } from "./split.js";
 
@@ -136,6 +136,7 @@ function pickReadMode(mode) {
   keepingVerse(() => {
     setReadMode(mode);
     split.setOpen(mode === "split");
+    checkRefSide();
   });
   updateFollow();
 }
@@ -233,5 +234,6 @@ export function initReadModes() {
   document.addEventListener("look-changed", () => {
     showReadMode();
     split.setOpen(readingMode() === "split");
+    checkRefSide();
   });
 }

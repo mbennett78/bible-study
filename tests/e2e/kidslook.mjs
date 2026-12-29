@@ -166,6 +166,57 @@ async function visit(size, viewport) {
   say("every resource is back", (await page.locator(".ref-tile[data-tab]").count()) >= 12);
   await wear(page, "animated");
   say("and For kids is light again", (await page.locator(".ref-tile[data-tab]").count()) === 6);
+  // Bible only: fish swim above the words, and the corner friend stays in the margin
+  say("no fish strip on the Animated Bible page", !(await seen(".kids-fish svg")));
+  await page.evaluate(async () => (await import("./js/core/store.js")).store.set("graphics", "full"));
+  if (await seen("#refClose")) await page.click("#refClose");
+  await page.waitForTimeout(400);
+  await wear(page, "animated"); // the corner friend only comes out in Lively pictures
+  await page.evaluate(async () => (await import("./js/screens/celebrations.js")).updateMascot());
+  await page.click('[data-readmode="plain"]');
+  await page.waitForTimeout(300);
+  say(
+    "fish swim above the words in Bible only",
+    await page.evaluate(() => {
+      const [fish, text] = [".kids-fish svg", "#reader"].map((s) =>
+        document.querySelector(s).getBoundingClientRect(),
+      );
+      return fish.height > 25 && fish.height <= innerHeight * 0.21 && fish.bottom <= text.top;
+    }),
+  );
+  say(
+    "the corner friend stands clear of the words",
+    await page.evaluate(() => {
+      const [friend, text] = ["#friendSlot svg", "#reader"].map((x) =>
+        document.querySelector(x).getBoundingClientRect(),
+      );
+      return friend.width > 0 && friend.left >= text.right - 1 && friend.right <= innerWidth + 1; // it sways a little
+    }),
+  );
+  // Reference & Resources is in both ways of reading; the story books go with the Animated Bible
+  say("no Stories tab in Bible only", !(await seen("#storiesTab, .stories-btn")));
+  say("Reference & Resources is there in Bible only", await seen("#refTab, #refEdge"));
+  await openPanel();
+  say(
+    "and it opens to the kids' resources",
+    (await page.locator(".ref-tile[data-tab]:visible").count()) === 6,
+  );
+  await page.click("#refClose");
+  await page.waitForTimeout(400);
+  await page.click('[data-readmode="study"]');
+  await page.waitForTimeout(400);
+  say(
+    "Animated Bible has both tabs",
+    (await seen("#storiesTab, .stories-btn")) && (await seen("#refTab, #refEdge")),
+  );
+  say("and no fish", !(await seen(".kids-fish svg")));
+  // The other looks keep Bible only as it was
+  await page.click('[data-readmode="plain"]');
+  await wear(page, "chapel");
+  say(
+    "in another look, Bible only has no resources tab and no fish",
+    !(await seen("#refTab, #refEdge, .kids-fish svg")),
+  );
   say("no errors", !errors.length, errors.join());
   await ctx.close();
 }
