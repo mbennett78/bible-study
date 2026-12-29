@@ -110,6 +110,21 @@ html:has(#setup[open]) body > :not(dialog) { visibility: hidden; }
 
 /* ---------- Family sign-in screen ---------- */
 html.auth-wait body > *:not(#gate) { visibility: hidden !important; }
+/* On a slow connection the app says it's opening instead of showing an empty screen. */
+html.auth-wait body::after {
+  content: "Opening your Bible…";
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding-top: 110px;
+  background: url(../icons/icon.svg) center calc(50% - 30px) / 84px no-repeat;
+  color: var(--on-page);
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  animation: openingIn .4s ease-out .7s both; /* a quick start never shows it */
+}
+@keyframes openingIn { from { opacity: 0; } }
 .gate {
   position: fixed;
   inset: 0;
