@@ -49,7 +49,7 @@ const SCENES = [
   // Joshua to 2 Chronicles
   ["JOS.20", "Safe cities", "Later, when the people live in their own land, God tells Joshua that it is time to choose the safe cities.", "hills_dusk", [["joshua", 180, 118]], { light: 180 }],
   ["JDG.5", "Deborah sings", "Deborah and Barak sing a song to thank God for helping His people. Then the land has peace for forty years.", "hills_dusk", [["deborah_standing", 130, 110], ["joshua_armored_neutral", 250, 116, LEFT]]],
-  ["2SA.22", "David’s song of thanks", "God has saved King David from all his enemies. David sings, “The LORD is my rock, my fortress, and my deliverer.”", "hills_dusk", [["david_king_joyful", 150, 122], ["harp", 222, 62, { y: 190, loop: "" }]]],
+  ["2SA.22", "David’s song of thanks", "God has saved King David from all his enemies. David sings a song of thanks. The LORD is like a strong rock, he sings, and He saves him.", "hills_dusk", [["david_king_joyful", 150, 122], ["harp", 222, 62, { y: 190, loop: "" }]]],
   ["2CH.3", "Solomon starts the temple", "In Jerusalem, on Mount Moriah, Solomon begins to build a beautiful house for God.", "temple_courtyard", [["solomon", 100, 118], ["man_blue", 206, 108, LEFT], ["youth_rust", 270, 94, LEFT]]],
   // Ezra to Esther
   ["EST.10", "Mordecai helps his people", "Mordecai becomes second only to the king. He works for the good of his people and speaks up for them.", "palace_throne", [["king_red", 118, 122], ["man_green", 236, 116, LEFT]]],
