@@ -11,6 +11,56 @@ const LEFT = { flip: true };
 const TOWER = tower(180, 172, 4);
 
 const MORE_SCENES = {
+  "PSA.34": { starts: { 1: 8 }, pages: [
+    [1, "David praises the LORD at all times. He wants everyone to praise Him together.", "green_pasture", [["david", 112, 114], ["man_green", 194, 110, LEFT], ["young_woman_joyful_gold", 262, 108, LEFT], ["boy_standing", 318, 84, LEFT]]],
+    [4, "David was afraid. He prayed to the LORD, and the LORD answered him and took away his fears.", "hills_night", [["stars", 280, 56, { y: 72, shade: false, loop: "glow" }], ["david", 180, 114]], { light: 180 }],
+    [5, "When people look to God, their faces shine with joy.", "green_pasture", [["girl_joyful", 128, 94], ["old_man_joyful", 218, 112, LEFT]], { light: 180 }],
+    [7, "The angel of the LORD stays close around God’s people and keeps them safe.", "desert_night", [["young_woman_standing_plum", 102, 108], ["boy_standing", 160, 86], ["angel_standing", 254, 126, LEFT]], { light: 254 }],
+    [11, "Come, children, and listen, David says. Do not tell lies. Do good things, and try hard to make peace.", "hill_country_olive_fig_trees", [["david", 112, 114], ["girl_standing", 200, 88, LEFT], ["boy_standing", 256, 86, LEFT]]],
+    [18, "When your heart is broken, the LORD is close to you.", "home_night", [["young_woman_crying_plum", 134, 108], ["lamp_on_table", 226, 64, { y: 194, loop: "" }]], { light: 180 }],
+    [22, "The LORD saves the people who serve Him. They run to Him, and they are safe.", "ancient_fortress_gate", [["david", 180, 116]], { light: 180 }],
+  ] },
+  "HEB.13": { pages: [
+    [3, "Remember people who are in prison, as if you were there with them.", "stone_hall", [["young_man_troubled_blue", 118, 110], ["bread_basket", 184, 50, { y: 194, loop: "" }], ["old_woman_standing", 248, 106, LEFT]], { dark: 0.3 }],
+    [5, "Be happy with what you have. God has said, “Never will I leave you, never will I forsake you.”", "home_room", [["young_woman_joyful_gold", 118, 110], ["bread_on_table", 184, 62, { y: 194, loop: "" }], ["girl_joyful", 246, 86, LEFT]], { light: 184 }],
+    [8, "“Jesus Christ is the same yesterday and today and forever.”", "hills_dusk", [["jesus", 180, 124]], { light: 180 }],
+  ] },
+  "HEB.12": { pages: [
+    [12, "When you are tired, be strong and keep going. Help others who find it hard to walk.", "wilderness_desert_road", [["man_blue", 122, 112], ["sick_man_standing_worried", 192, 106, LEFT], ["girl_joyful", 252, 86, LEFT]]],
+    [14, "Try to be at peace with everyone.", "green_pasture", [["man_green", 112, 110], ["old_woman_standing", 182, 104], ["man_blue", 254, 110, LEFT]]],
+  ] },
+  "HEB.4": { starts: { 1: 15 }, pages: [
+    [16, "When we need help, we can pray to God and not be afraid. He is kind, and He will help us.", "home_night", [["young_man_kneeling_rust", 128, 104], ["lamp_on_table", 222, 64, { y: 194, loop: "" }]], { light: 222 }],
+  ] },
+  "1JN.3": { pages: [
+    [16, "How do we know what love is? “Jesus laid down His life for us,” John writes.", "hills_dusk", [["john_revelator_awe", 180, 116]], { light: 180 }],
+    [17, "If someone needs help and we have something to share, love means that we share it.", "ancient_city_street", [["young_woman_standing_gold", 108, 110], ["bread_basket", 174, 52, { y: 194, loop: "" }], ["sick_man_standing_joyful", 244, 106, LEFT]]],
+  ] },
+  "1JN.1": { starts: { 1: 5 }, pages: [
+    [1, "John was one of Jesus’ closest friends. He heard Jesus, he saw Him with his own eyes, and he touched Him with his own hands.", "lake_dawn", [["jesus", 134, 122], ["john_apostle", 226, 110, LEFT]]],
+    [4, "“We write these things so that our joy may be complete,” John writes.", "home_room_2", [["john_revelator_writing_scroll", 180, 116]], { light: 180 }],
+    [7, "When we walk in God’s light, we are friends with each other, and Jesus makes us clean from every sin.", "desert_road_dawn", [["man_blue", 82, 110], ["girl_joyful", 146, 86], ["young_woman_joyful_plum", 212, 108], ["old_man_joyful", 284, 110, LEFT]], { light: 180 }],
+    [9, "If we tell God about the wrong things we have done, He will forgive us. He always keeps His promise.", "hills_dusk", [["young_man_kneeling_rust", 180, 108]], { light: 180 }],
+  ] },
+  "EPH.5": { starts: { 1: 25 }, pages: [
+    [1, "We are God’s children, and He loves us. So we should try to be like Him, and love other people the way Jesus loves us.", "green_pasture", [["jesus", 180, 122], ["girl_joyful", 98, 88], ["boy_standing", 262, 86, LEFT]], { light: 180 }],
+    [8, "“Walk as children of light,” Paul writes. Be good, do what is right, and tell the truth.", "hills_night", [["girl_joyful", 118, 90], ["lamp_on_table", 180, 60, { y: 194, loop: "" }], ["boy_standing", 242, 88, LEFT]], { light: 180 }],
+    [19, "Sing songs to the Lord, and always thank God for everything.", "home_room", [["young_man_joyful_rust", 84, 110], ["harp", 158, 72, { y: 194, loop: "" }], ["girl_joyful", 226, 86, LEFT], ["young_woman_joyful_gold", 288, 108, LEFT]]],
+  ] },
+  "EPH.4": { starts: { 1: 32 }, pages: [
+    [1, "Paul is a prisoner when he writes this letter. He asks God’s people to live in a way that pleases God.", "stone_hall", [["paul", 122, 114], ["scroll_on_reading_stand", 196, 70, { y: 194, loop: "" }], ["soldier_standing", 278, 114, LEFT]], { dark: 0.2 }],
+    [2, "Be humble and gentle, Paul says. Be patient with each other, because you love each other.", "home_room", [["old_woman_standing", 128, 108], ["boy_standing", 210, 88, LEFT]]],
+    [25, "Do not tell lies. Tell the truth to one another.", "ancient_city_street", [["man_blue", 128, 112], ["man_green", 236, 112, LEFT]]],
+    [26, "“Do not let the sun set upon your anger,” Paul writes. Make up before the day is over.", "hills_dusk", [["boy_standing", 144, 92], ["girl_standing", 216, 90, LEFT]]],
+    [28, "Do not steal. Work with your own hands, and then you will have something to share.", "hill_country_olive_fig_trees", [["man_blue", 106, 112], ["vegetable_basket", 176, 58, { y: 194, loop: "" }], ["sick_man_standing_joyful", 248, 106, LEFT]]],
+    [29, "Use words that help people and build them up.", "green_pasture", [["girl_joyful", 138, 90], ["youth_rust", 214, 98, LEFT]], { light: 180 }],
+  ] },
+  "EPH.2": { starts: { 1: 8 }, pages: [
+    [4, "God is full of love and mercy. “Because of His great love for us,” Paul writes, God gives us new life with Jesus.", "hills_dusk", [["paul", 180, 118]], { light: 180 }],
+    [10, "God made us, and He has good things for us to do.", "flat_roof_home", [["young_woman_joyful_gold", 112, 108], ["bread_basket", 174, 50, { y: 194, loop: "" }], ["old_woman_standing", 236, 106, LEFT], ["girl_joyful", 294, 84, LEFT]]],
+    [14, "Some people used to be far apart, like people with a wall between them. Jesus brought them together and made peace.", "ancient_city_street", [["man_green", 102, 110], ["man_blue", 180, 110, LEFT], ["ethiopian_eunuch", 262, 112, LEFT]], { light: 180 }],
+    [19, "Now nobody has to be a stranger. We belong to God’s family!", "home_room_2", [["old_man_joyful", 66, 110], ["young_woman_joyful_plum", 132, 108], ["girl_joyful", 192, 84], ["young_man_joyful_rust", 254, 108, LEFT], ["old_woman_standing", 314, 104, LEFT]]],
+  ] },
   "JHN.16": { starts: { 1: 20 }, pages: [
     [5, "Jesus tells His friends that He is going back to the Father. Their hearts are full of sadness.", "home_night", [["jesus_adult_solemn", 104, 120], ["peter_open_sad", 200, 108, LEFT], ["james_son_of_zebedee_worried", 266, 108, LEFT]]],
     [7, "But Jesus will send them a Helper, the Holy Spirit. “He will guide you into all truth,” Jesus says.", "home_night", [["jesus", 180, 122]], { light: 180 }],
