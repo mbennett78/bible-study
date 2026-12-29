@@ -56,6 +56,7 @@ export const FACES = {
   old_woman_grieving: [50, 37, 65, 39],
   paul: [43, 39, 61, 36],
   peter: [43, 39, 62, 37],
+  peter_open: [43, 39, 62, 37],
   pharaoh_angry: [47, 34, 61, 34],
   rachel: [46, 42, 64, 37],
   rebekah: [49, 43, 67, 38],
