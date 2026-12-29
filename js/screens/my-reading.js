@@ -52,12 +52,15 @@ export function updateVisitLine() {
 }
 /* ---------- My reading: history & favorites ---------- */
 
+// The chapter the Keep reading button goes to.
+export function showKeepReading() {
+  const { book, chapter } = store.get("last");
+  $("#myBibleGoRef").textContent = `${BOOK_BY_ID[book]?.name || "John"} ${chapter || 1}`;
+}
+
 // Draws the My reading page, on whichever tab is open.
 export function renderMyStudy() {
-  {
-    const { book, chapter } = store.get("last");
-    $("#myBibleGoRef").textContent = `${BOOK_BY_ID[book]?.name || "John"} ${chapter || 1}`;
-  }
+  showKeepReading();
   document
     .querySelectorAll(".segments button")
     .forEach((b) => b.setAttribute("aria-selected", String(b.dataset.seg === segment)));
