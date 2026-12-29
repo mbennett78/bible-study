@@ -26,6 +26,21 @@ const inReach = (p, count) =>
 // Which video is on offer.
 const film = (p) =>
   p.$eval("#tourOffer[open] .offer-film", (i) => /(main|kids)-small/.exec(i.src)[1]).catch(() => null);
+// Where the tour is: its title, and whether the spot it points at is in the clear.
+const stop = async (p) => {
+  await p.waitForTimeout(450);
+  return p.evaluate(() => {
+    const [ring, card] = [".tour-ring", ".tour-card"].map((s) =>
+      document.querySelector(s).getBoundingClientRect(),
+    );
+    return {
+      title: document.querySelector("#tourTitle").textContent,
+      points: !document.querySelector(".tour").classList.contains("no-spot"),
+      fits: card.top >= 0 && card.bottom <= innerHeight,
+      clear: ring.top >= 0 && (ring.bottom <= card.top + 1 || ring.top >= card.bottom - 1),
+    };
+  });
+};
 const tap = (p, sel) => p.click(sel, { timeout: 5000 });
 const settle = (p) => p.waitForTimeout(500);
 
@@ -124,7 +139,27 @@ try {
         viewport.width >= 700 && viewport.height >= 500 ? "down the side" : "at the bottom",
       ),
     );
-    for (let i = 0; i < 6; i += 1) await tap(p, "#tourNext");
+    const stops = [];
+    for (let i = 0; i < 6; i += 1) {
+      stops.push(await stop(p));
+      await tap(p, "#tourNext");
+    }
+    says(
+      "every stop points at something and its card is on the screen",
+      stops.every((s) => s.points && s.fits),
+    );
+    says(
+      "just reading, then a study path, come right after the start",
+      /read your Bible/.test(stops[1].title) && /study path/.test(stops[2].title),
+    );
+    says(
+      "Read the Bible and the Create lessons switch aren't hidden by the card",
+      [1, 4].every((i) => stops[i].clear),
+    );
+    says(
+      "the tour doesn't change the buttons",
+      !(await p.locator('.tabbar [data-view="teaching"]').isVisible()),
+    );
     says("the tour ends on Home", (await p.getAttribute("body", "data-view")) === "home");
     await reopen(p);
     says("after Yes it never asks again", !(await asking(p)));

@@ -1,11 +1,10 @@
 // The welcome tour.
 import { $ } from "../core/dom.js";
-import { TALK_ICON } from "../core/icons.js";
 import { isKidsLook } from "./looks.js";
 import { goBackTo, railMode, showView, whereNow } from "./navigation.js";
 import { showStudyBible } from "./read-modes.js";
 import { checkRefSide } from "./resources.js";
-import { revealSetting } from "./settings-layout.js";
+import { closeSettingsGroups, revealSetting } from "./settings-layout.js";
 
 // It never opens by itself: only when someone taps "Take the tour" in Settings or ❓, or says yes when
 // asked after setup (tour-offer.js).
@@ -22,18 +21,19 @@ const TOUR = [
     },
   },
   {
-    view: "path",
-    at: ".path-cards.four, .path-switch",
+    view: "home",
+    at: "#homeBooks",
     icon: "📖",
-    title: "Your studies",
-    text: "Traditional Study reads straight through, Genesis to Revelation. The other three go through the whole Bible a different way. Each keeps your place.",
+    title: "Just read your Bible",
+    text: "At church or any time, tap here to pick a book and chapter. Bible only shows just the words.",
+    inView: true,
   },
   {
-    view: "read",
-    at: "#reader",
-    icon: "👆",
-    title: "Read and tap",
-    text: "Bible only shows just the words. Tap Study Bible, above the text, and you can tap any word to see what it means.",
+    view: "path",
+    at: ".path-cards.four, .path-switch",
+    icon: "🛤️",
+    title: "Or follow a study path",
+    text: "Bible study has four ways through the whole Bible. Pick one, and it keeps your place.",
   },
   {
     view: "read",
@@ -41,26 +41,29 @@ const TOUR = [
       return checkRefSide() ? "#refTab" : "#refEdge";
     },
     icon: "🔎",
-    title: "Reference & Resources",
+    title: "Go deeper",
     get text() {
       return isKidsLook()
         ? "Pull out this tab for songs, cartoons, maps and the story behind each chapter."
-        : "In Study Bible, pull out this tab for study helps on each chapter: the history and culture, the main views scholars hold, maps and more, like a study Bible.";
+        : "In Study Bible, pull out this tab for history, maps and scholars' views. Tap any word for its meaning.";
     },
   },
   {
-    view: "read",
-    at: "#partnerBox",
-    icon: TALK_ICON,
-    title: "Ask anything",
-    text: "Your Bible helper answers questions about any chapter, right here. Or tap your little friend on the side.",
+    view: "settings",
+    before: () => revealSetting($("#toolbarSwitches")),
+    at: '[data-toolbar="teaching"]',
+    wrap: "label",
+    inView: true,
+    icon: "🎛️",
+    title: "Choose your buttons",
+    text: "Take buttons off or put them back. Turn on Create lessons to teach a class. It's in Settings, under Appearance.",
   },
   {
     view: "home",
     at: "#helpBtn",
     icon: "❓",
     title: "Help any time",
-    text: "Not sure about something? Tap ❓ at the top of any screen for help with that screen, or to take this tour again.",
+    text: "Tap ❓ on any screen for help, or to take this tour again. Your little friend answers questions too.",
   },
 ];
 
@@ -102,14 +105,27 @@ function placeTour() {
     width: `${Math.min(r.width + pad * 2, window.innerWidth - 8)}px`,
     height: `${Math.max(bottom - top, 24)}px`,
   });
-  // Put the card on whichever side of the highlighted spot has more room.
-  if (top > vh * 0.45) {
+  // Put the card on whichever side of the highlighted spot has more room. A small spot goes where the
+  // card hides less of it.
+  const hiddenBelow = bottom - (vh - card.offsetHeight - 12),
+    hiddenAbove = card.offsetHeight + 12 - top;
+  const small = bottom - top < vh * 0.4;
+  if (small ? hiddenBelow > 0 && hiddenAbove < hiddenBelow : top > vh * 0.45) {
     card.style.top = "max(12px, env(safe-area-inset-top))";
     card.style.bottom = "auto";
   } else {
     card.style.top = "auto";
     card.style.bottom = "calc(12px + env(safe-area-inset-bottom))";
   }
+}
+
+// Moves the page so the thing pointed at sits between the top bar and the tour card.
+function bringAboveCard({ top, bottom }) {
+  const from = $(".topbar").offsetHeight,
+    to = window.innerHeight - tourEl.querySelector(".tour-card").offsetHeight - 24;
+  const middle = (top + bottom) / 2 - (from + to) / 2,
+    justClear = bottom - to; // on a small screen, touching the card is as good as it gets
+  window.scrollBy({ top: Math.max(middle, justClear), behavior: "instant" });
 }
 
 // Goes to a step: opens its page, then points.
@@ -134,8 +150,9 @@ function showTourStep(i) {
   const el = tourTarget(step);
   if (el) {
     const r = el.getBoundingClientRect();
+    if (step.inView) bringAboveCard(r);
     // Tall things: bring their top into view under the top bar, with the tour card below.
-    if (r.height > window.innerHeight * 0.4) {
+    else if (r.height > window.innerHeight * 0.4) {
       if (r.top < 70 || r.top > window.innerHeight * 0.3) {
         el.scrollIntoView({ block: "start" });
         window.scrollBy(0, -(($(".topbar")?.offsetHeight || 62) + 18));
@@ -169,6 +186,8 @@ function endTour() {
   tourEl.hidden = true;
   document.documentElement.classList.remove("touring");
   readTheirWay();
+  closeSettingsGroups(); // the tour opens one
+  $("#toolbarSwitches").closest(".set-part").open = false;
   if (tourFrom.setting) revealSetting(tourFrom.setting.querySelector(".set-part"));
   goBackTo(tourFrom);
 }

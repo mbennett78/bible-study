@@ -338,6 +338,7 @@ html.auth-wait body::after {
   padding: 18px 20px 16px;
   box-shadow: 0 12px 40px rgb(0 0 0 / .3);
 }
+.touring body { padding-bottom: 60vh; } /* room to bring the last thing on a page above the card */
 .tour.no-spot .tour-card { top: 50% !important; bottom: auto !important; transform: translate(-50%, -50%); }
 .tour-top { display: flex; align-items: center; gap: 10px; }
 .tour-icon {
