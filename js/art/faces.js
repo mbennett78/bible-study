@@ -42,6 +42,7 @@ export const FACES = {
   man_blue: [38, 28, 50, 27],
   man_blue_angry: [38, 28, 50, 27],
   man_green: [47, 29, 59, 28],
+  nicodemus: [47, 29, 59, 28],
   martha_concerned: [54, 32, 67, 30],
   mary: [44, 45, 65, 41],
   mary_grieving: [48, 43, 64, 43],
