@@ -103,10 +103,13 @@ export const STORY_BOOKS = [
   ["Paul, Priscilla and Aquila", "ACT 18"],
   ["Paul speaks to governors and a king", "ACT 24-26"],
   ["Paul’s shipwreck", "ACT 27-28"],
+  ["Paul writes about love and kindness", "EPH 2, EPH 4-5", 1],
   ["A letter full of joy", "PHP 1-4"],
   ["Paul writes to Timothy", "2TI 1, 2TI 3-4", 1],
   ["A letter about a friend", "PHM 1"],
+  ["Keep your eyes on Jesus", "HEB 4, HEB 12-13", 2],
   ["A letter from James", "JAS 1-3, JAS 5"],
+  ["John writes about God’s love", "1JN 1, 1JN 3-4"],
   ["The Lamb and the scroll", "REV 4-5, REV 7", 1],
   ["What John saw in heaven", "REV 1, REV 21-22"],
 ];
