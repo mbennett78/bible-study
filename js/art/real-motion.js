@@ -9,14 +9,15 @@ export const fromTo = (from, to, steps) => Array.from({ length: steps + 1 }, (_,
 // A timeline (see picture-book.js) for a page of `seconds`, from times in seconds.
 export const timeline = (seconds) => (times, look) => Object.fromEntries(times.map((t) => [`${+((t * 100) / seconds).toFixed(2)}`, look(t)]));
 
-// Puffs of dust, side by side: [x, y, size].
-const dust = (puffs) => {
+// Puffs of dust or spray, side by side: [x, y, size]. Their colors: edge, middle, light.
+const DUST = ["#b58d5e", "#e9cfa0", "#f6e4c0"];
+const cloud = (puffs, [edge, middle, light]) => {
   const round = (grow, color) => puffs.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r + grow}" fill="${color}"/>`).join("");
-  return round(1.5, "#b58d5e") + round(0, "#e9cfa0") + puffs.map(([x, y, r]) => `<circle cx="${x - r * 0.2}" cy="${y - r * 0.25}" r="${r * 0.62}" fill="#f6e4c0"/>`).join("");
+  return round(1.5, edge) + round(0, middle) + puffs.map(([x, y, r]) => `<circle cx="${x - r * 0.2}" cy="${y - r * 0.25}" r="${r * 0.62}" fill="${light}"/>`).join("");
 };
-// Dust that flies up from (x, y) at `start`, drifts by (dx, dy) as it grows `big`, and settles.
-export const puff = (seconds, puffs, [x, y], [dx, dy], big, start, long = 1.9) =>
-  paint(dust(puffs), {
+// A puff that flies up from (x, y) at `start`, drifts by (dx, dy) as it grows `big`, and settles.
+export const puff = (seconds, puffs, [x, y], [dx, dy], big, start, long = 1.9, colors = DUST) =>
+  paint(cloud(puffs, colors), {
     pace: "linear",
     around: [x, y],
     at: timeline(seconds)([0, ...fromTo(start, start + long, 14), seconds], (t) => {
@@ -25,6 +26,34 @@ export const puff = (seconds, puffs, [x, y], [dx, dy], big, start, long = 1.9) =
       return [dx * out, dy * out, t < start || s === 1 ? 0 : Math.min(1, s * 14) * (1 - s ** 2), 0.7 + (big - 0.7) * out];
     }),
   });
+
+// Drops of water thrown up from (x, y) at `start`: up, out, and down again, `high` at the most.
+const HANGS = 1.15; // seconds in the air, for the highest
+export const splash = (seconds, [x, y], start, { high = 70, wide = 80, drops = 16 } = {}) =>
+  Array.from({ length: drops }, (_, i) => {
+    const side = (i / (drops - 1)) * 2 - 1; // from the left to the right
+    const up = high * (1 - 0.6 * side * side) * (0.62 + 0.38 * ((i * 7) % 5) / 4);
+    const long = HANGS * Math.sqrt(up / high);
+    const from = start + 0.02 * ((i * 5) % 7);
+    const r = 1.6 + ((i * 3) % 4) * 0.8;
+    return paint(`<path d="M${x} ${y - r * 2} C ${x + r * 0.7} ${y - r}, ${x + r} ${y - r * 0.4}, ${x + r} ${y} A ${r} ${r} 0 1 1 ${x - r} ${y} C ${x - r} ${y - r * 0.4}, ${x - r * 0.7} ${y - r}, ${x} ${y - r * 2} Z" fill="#f3f7ee" stroke="#4f9fb4" stroke-width=".7"/>`, {
+      pace: "linear",
+      around: [x, y],
+      held: [0, 0, 0],
+      at: timeline(seconds)([0, from - MOMENT, ...fromTo(from, from + long, 10), from + long + MOMENT, seconds], (t) => {
+        const s = (t - from) / long;
+        return s < 0 || s > 1 ? [0, 0, 0] : [side * wide * s, -4 * up * s * (1 - s), 1];
+      }),
+    });
+  });
+// Foam where the water breaks: many small soft bubbles, low and close together.
+export const foam = (seconds, [x, y], start, wide = 40, drift = [0, -5]) => {
+  const bubbles = Array.from({ length: 22 }, (_, i) => {
+    const side = ((i * 13) % 22) / 10.5 - 1;
+    return [x + side * wide, y - ((i * 7) % 5) * wide * 0.035 * (1.2 - Math.abs(side)), wide * (0.05 + ((i * 5) % 4) * 0.018) * (1.25 - 0.6 * Math.abs(side))];
+  });
+  return puff(seconds, bubbles, [x, y], drift, 1.25, start, 1.7, ["#d9ecec", "#f3f7ee", "#ffffff"]);
+};
 
 // The whole scene shakes when something heavy lands at `when`. It is drawn a little larger, so its edges
 // never show.

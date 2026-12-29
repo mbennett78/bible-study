@@ -129,7 +129,13 @@ async function open(name, size, saved = {}, hiccup = false, during = null) {
   await page.mouse.move(size.width / 2, size.height / 2);
   await page.mouse.wheel(0, 400);
   await page.waitForTimeout(700);
-  const later = await where();
+  // The bar and the picture may still be gliding on a busy computer: look once both have stopped.
+  let later = await where();
+  for (let tries = 0, before; tries < 20 && JSON.stringify(before) !== JSON.stringify(later); tries++) {
+    before = later;
+    await page.waitForTimeout(150);
+    later = await where();
+  }
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name.replaceAll(" ", "-")}-scrolled.png` });
   check(`${name}: no page errors`, !errors.length, errors.join(" | "));
   if (hiccup) await page.waitForTimeout(2500);
