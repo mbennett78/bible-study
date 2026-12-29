@@ -182,6 +182,7 @@ export default {
         ["johnson", "\"The Lord holds all parties responsible for a Christian training of their children.\""],
         ["gill", "He says parents should not do it \"by unjust and, unreasonable commands.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "Paul gives fathers a gentle limit along with their authority. Begg calls raising children a long job that depends on God's grace, mistakes and all.", url: "https://www.truthforlife.org/devotionals/alistair-begg/7/9/2022/" }],
     },
     { v: [5, 9], head: "You both have the same Master",
       text: "Many people in that church were slaves, and slavery was cruel. Paul speaks to them as people who matter. Then he tells the masters to treat them the same way and to stop the threats, because God has no favorites. Paul describes the world they lived in. He isn't calling slavery good.",

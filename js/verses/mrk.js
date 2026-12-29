@@ -64,7 +64,7 @@ export default {
         ["moody", "\"Four men thought it worth while to bring one man to Christ.\""],
         ["fourfold", "To these friends \"it seemed a case of now or never.\""],
       ],
-      today: [{ who: "David Guzik", say: "Everyone could see that the man couldn't walk. Jesus also saw what he needed most, and gave him that first.", url: "https://enduringword.com/bible-commentary/mark-2/" }],
+      today: [{ who: "Alistair Begg", say: "People came to Jesus for healing. Begg says He dealt with forgiveness first because that is the greater need.", url: "https://www.truthforlife.org/resources/sermon/restored-and-forgiven/" }, { who: "David Guzik", say: "Everyone could see that the man couldn't walk. Jesus also saw what he needed most, and gave him that first.", url: "https://enduringword.com/bible-commentary/mark-2/" }],
     },
     { v: [6, 12], head: "Which is easier?",
       text: "Only God can forgive sins, the teachers think, and they are right. Jesus knows what they are thinking. He heals the man so that everyone can see what they can't see: He has the right to forgive.",

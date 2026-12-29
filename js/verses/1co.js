@@ -24,6 +24,7 @@ export default {
         ["johnson", "Paul preached \"Not merely Christ, but Christ Crucified; a Crucified Savior.\""],
         ["gill", "It is \"the doctrine of peace and reconciliation by the blood of his cross.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "God's plan to save people through the cross can look foolish, he says, and it is wiser than anything people could have come up with.", url: "https://www.truthforlife.org/resources/sermon/foolishness-god/" }],
     },
     { v: [26, 31], head: "God chose the nobodies",
       text: "Not many of them were rich or important. God picked them anyway. If we are going to brag, we can brag about Him.",
@@ -32,6 +33,7 @@ export default {
         ["mhenry", "God \"is a better judge than we what instruments and measures will best serve the purposes of his glory.\""],
         ["johnson", "These are \"people that the world would call nobodies.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "God chose people who were not impressive so that nobody could boast, he says.", url: "https://www.truthforlife.org/resources/sermon/jesus-christ-and-him-crucified/" }],
     },
   ],
   2: [
@@ -41,7 +43,7 @@ export default {
       old: [
         ["johnson", "Their faith was \"not produced by the triumphs of oratory or philosophy.\""],
       ],
-      today: [{ who: "David Guzik", say: "Paul kept it plain on purpose. He wanted their faith to rest on God's power.", url: "https://enduringword.com/bible-commentary/1-corinthians-2/" }],
+      today: [{ who: "Alistair Begg", say: "He says the center of the message is Christ crucified, not the preacher's cleverness or personality.", url: "https://www.truthforlife.org/resources/sermon/jesus-christ-and-him-crucified/" }, { who: "David Guzik", say: "Paul kept it plain on purpose. He wanted their faith to rest on God's power.", url: "https://enduringword.com/bible-commentary/1-corinthians-2/" }],
     },
     { v: [6, 9], head: "More than we can imagine",
       text: "Nobody has seen or heard or dreamed up what God has ready for the people who love Him.",

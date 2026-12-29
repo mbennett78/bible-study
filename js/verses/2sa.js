@@ -109,7 +109,7 @@ export default {
         ["meyer", "\"God has a reason in every No which He speaks.\""],
         ["gill", "God calls them \"my\" house, and \"my\" kingdom."],
       ],
-      today: [{ who: "Willard Winter", say: "When God says no, He has something better in mind for us.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
+      today: [{ who: "Alistair Begg", say: "God reminds David how far He has brought him, from the sheep to the throne. Remembering past help gives us confidence for what is ahead.", url: "https://www.truthforlife.org/devotionals/alistair-begg/8/16/2025/" }, { who: "Willard Winter", say: "When God says no, He has something better in mind for us.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
     },
     { v: [18, 29], head: "Who am I?",
       text: "David sits down in front of God and says thank you. He asks God to do just what He has promised.",

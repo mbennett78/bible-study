@@ -79,7 +79,7 @@ export default {
       old: [
         ["mhenry", "\"It is our own fault if we do not enjoy ourselves.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "Friends help each other work, get up again and stay strong.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ec/ec_04.htm" }],
+      today: [{ who: "Bob Russell", say: "He uses these verses to urge people not to go it alone. A good friend helps you up and keeps you honest.", url: "https://bobrussell.org/as-iron-sharpens-iron/" }, { who: "Mark Copeland", say: "Friends help each other work, get up again and stay strong.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ec/ec_04.htm" }],
     },
     { v: [13, 16], head: "People forget",
       text: "A poor child who is wise is better than an old king who won't listen. But crowds forget their heroes fast.",
