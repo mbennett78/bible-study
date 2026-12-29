@@ -45,6 +45,7 @@ function wireFindResults(out) {
       if (!BOOK_BY_ID[bk]) return;
       const from = parseInt(v, 10) || 1,
         to = parseInt(String(v || "").split("-")[1], 10) || (v ? from : from + 4);
+      const down = findSheet.scrollTop;
       if (findSheet.open) findSheet.close();
       // The verse shows right here, with ‹ Back to the results, ✕ to close, and the whole chapter
       // only if they want it (it opens in a tab beside their place).
@@ -59,7 +60,7 @@ function wireFindResults(out) {
         },
         () => {
           studySheet.close();
-          openFind();
+          openFind(down);
         },
         { icon: "🔍", open: "📖 Read the whole chapter" },
       );
@@ -121,14 +122,15 @@ export function wireWordSearch(root) {
 // The same finder in its own window, from My reading (and anywhere else that wants it).
 const findSheet = document.createElement("dialog");
 
-// Opens the Find a verse window.
-function openFind() {
+// Opens the Find a verse window, as far down its results as they were.
+function openFind(down = 0) {
   findSheet.innerHTML = `<div class="ws-head"><h2>🔍 Find a verse</h2><button type="button" class="ws-close" aria-label="Close">✕</button></div>${wordSearchHtml()}`;
   findSheet.querySelector(".ws-close").addEventListener("click", () => findSheet.close());
   wireWordSearch(findSheet);
   if (!findSheet.isConnected) document.body.append(findSheet);
   findSheet.showModal();
-  setTimeout(() => findSheet.querySelector("#wsInput")?.focus(), 60);
+  if (down) findSheet.scrollTop = down;
+  else setTimeout(() => findSheet.querySelector("#wsInput")?.focus(), 60);
 }
 
 // Connects the Find buttons. Runs once, when the app starts.
@@ -138,6 +140,6 @@ export function initFindVerse() {
   findSheet.addEventListener("click", (e) => {
     if (e.target === findSheet) findSheet.close();
   });
-  $("#findGo")?.addEventListener("click", openFind);
-  $("#findTop")?.addEventListener("click", openFind);
+  $("#findGo")?.addEventListener("click", () => openFind());
+  $("#findTop")?.addEventListener("click", () => openFind());
 }

@@ -189,7 +189,7 @@ function taps(e) {
     store.set("gentleStories", !store.get("gentleStories"));
     gentler();
   }
-  if (button.matches(".ws-close, [data-stories]")) sheet.close(); // All stories opens the library
+  if (button.matches(".ws-close, [data-stories]")) sheet.close(); // the library is behind it
 }
 
 function keys(e) {

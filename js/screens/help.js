@@ -80,7 +80,7 @@ const HELP = {
   settings: [
     "Settings",
     [
-      "Tap a button to open its page, or type what you want in Find a setting.",
+      "Tap a button to open its page, or type what you want in the Find box.",
       "Appearance has the looks, bigger words, and light or dark.",
       "Changes show right away. Tap Done to keep them.",
       "The full guide, which you can print, is under Help.",

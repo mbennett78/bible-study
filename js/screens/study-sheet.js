@@ -408,7 +408,15 @@ function openStudySheet(kind) {
 
 // A cross-reference read right in the window, with a way back and a way to open it beside your place.
 export async function showXref(r, back, { icon = "🔗", open = `📖 Open ${r.name} beside my place` } = {}) {
-  sheetBack = back;
+  // Opened from this window: Back puts the page it came from back, just as it was.
+  if (studySheet.open && !sheetBack) {
+    const page = [...studySheet.childNodes],
+      down = studySheet.querySelector(".ss-body").scrollTop;
+    sheetBack = () => {
+      studySheet.replaceChildren(...page);
+      studySheet.querySelector(".ss-body").scrollTop = down;
+    };
+  } else sheetBack = back;
   const body = sheetShell(
     icon,
     r.name,
