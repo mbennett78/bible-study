@@ -48,7 +48,8 @@
 }
 .story-book button:disabled { opacity: .45; }
 .sb-top .ws-close { width: auto; padding: 0 16px; font-size: 1rem; white-space: nowrap; }
-.sb-top [data-zoom] { padding: 0; font-size: 1.4rem; line-height: 1; }
+.sb-top [data-zoom] { padding: 0; line-height: 0; }
+.sb-top [data-zoom] svg { width: 26px; height: 26px; }
 .sb-stage { min-width: 0; text-align: center; }
 #storyArt { width: var(--pic); margin: 0 auto; }
 #storyArt .picture-book { margin: 0; }
@@ -83,19 +84,33 @@
   background: linear-gradient(135deg, #fffdf6 54%, transparent 55%);
   transform: rotate(45deg) skew(12deg, 12deg);
 }
-.sb-turn { position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; gap: clamp(8px, 3vw, 18px); }
-.sb-turn button { min-width: min(116px, 28vw); font-size: 1.08rem; }
+.sb-turn { position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; gap: clamp(4px, 2vw, 18px); }
+.sb-turn > button { flex: 0 1 116px; min-width: 60px; padding: 0 6px; font-size: 1.08rem; white-space: nowrap; }
 .sb-middle { display: grid; justify-items: center; gap: 2px; }
 #storyPage { min-width: 6.4em; font-weight: 600; }
 /* The speaker: big and round, for the smallest fingers. Its waves move while a page is read. */
 .story-book .sb-speak { width: 68px; height: 60px; padding: 0; border-radius: 30px; background: #ffd45e; color: #3a2a12; line-height: 0; }
 .sb-speak svg { width: 40px; height: 40px; }
-.story-book .sb-speak.on { box-shadow: 0 0 0 4px var(--cream); }
+.story-book .sb-speak:not(.on) { background: #cfd3d6; color: #39434b; }
+.sb-speak:not(.on) .sb-waves, .sb-speak.on .sb-x { display: none; }
+.story-book.reading .sb-speak.on { box-shadow: 0 0 0 4px var(--cream); }
+/* Quieter and louder, one on each side, with bars that show how loud it is */
+.sb-sound { display: flex; align-items: center; gap: clamp(4px, 2vw, 10px); }
+.story-book .sb-sound [data-louder] { flex: none; width: 50px; min-width: 50px; height: 50px; padding: 0; border-radius: 50%; line-height: 0; }
+.sb-sound [data-louder] svg { width: 32px; height: 32px; }
+.sb-bars { display: flex; align-items: flex-end; gap: 4px; height: 16px; }
+.sb-bars i { width: 9px; border-radius: 2px; background: rgb(255 253 246 / .28); }
+.sb-bars i.lit { background: #ffd45e; }
+.sb-bars i:nth-child(1) { height: 5px; }
+.sb-bars i:nth-child(2) { height: 8px; }
+.sb-bars i:nth-child(3) { height: 11px; }
+.sb-bars i:nth-child(4) { height: 13px; }
+.sb-bars i:nth-child(5) { height: 16px; }
 .story-book .sb-side .sb-listen:not(.sb-main) { display: inline-flex; align-items: center; gap: 8px; min-height: 56px; background: #ffd45e; color: #3a2a12; box-shadow: none; border-radius: 28px; font-size: 1.2rem; }
 .sb-listen svg { width: 32px; height: 32px; }
-.sb-speak.on .sb-waves { animation: sbSpeak .9s ease-in-out infinite alternate; }
+.reading .sb-speak.on .sb-waves { animation: sbSpeak .9s ease-in-out infinite alternate; }
 @keyframes sbSpeak { from { opacity: .25; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .sb-speak.on .sb-waves { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .reading .sb-speak.on .sb-waves { animation: none; } }
 .story-book.zoomed #storyPage { padding: 4px 8px; border-radius: 12px; background: rgb(38 51 61 / .85); }
 .story-book .sb-gentle { position: relative; z-index: 3; display: block; margin: 2px auto 0; background: none; color: inherit; font-size: .92em; font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
 .story-book .sb-gentle[hidden] { display: none; }
@@ -138,7 +153,9 @@
   .story-book[data-at="page"] .sb-stage > :not(.sb-card) { grid-column: 2; }
   .sb-words { margin-top: 58px; padding: 7px 14px 8px; font-size: 1.1rem; }
   .sb-turn { flex-wrap: wrap; gap: 4px 8px; }
-  .sb-middle { order: -1; flex-basis: 100%; grid-auto-flow: column; justify-content: center; align-items: center; gap: 8px; }
+  .sb-middle { order: -1; flex-basis: 100%; grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 4px 8px; }
+  .sb-sound { grid-column: 1 / -1; }
+  .sb-bars { justify-self: end; }
   .story-book:is([data-at="cover"], [data-at="end"]) .sb-card { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 18px; width: min(92vw, 170dvh); }
   .sb-side h2 { margin-top: 0; }
 }

@@ -5,7 +5,7 @@ import { storyBooks, storyChapter } from "../art/story-books.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 import { askAgain, isStill, openPage, showGentle, showPage } from "./story-picture.js";
-import { readStory, readyStory, stopStory, storyReading, whenReading } from "./story-voice.js";
+import { changeLevel, readStory, readyStory, stopStory, storyLevel, whenReading } from "./story-voice.js";
 
 const MOST = 3; // past this the paintings turn blurry
 const POP = [
@@ -57,7 +57,15 @@ function readyNext() {
   page?.querySelectorAll("img").forEach((img) => (new Image().src = img.getAttribute("src")));
 }
 
-const SPEAKER = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.8L13 19V5L7.8 9.5z" fill="currentColor"/><path class="sb-waves" d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+// A speaker, with sound waves (on) and an ✕ (off). The styles show one or the other.
+const speakerWith = (more) =>
+  `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.8L13 19V5L7.8 9.5z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${more}</g></svg>`;
+// A magnifying glass, for zoom, so it can't be taken for the sound.
+const glass = (more) =>
+  `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>${more}</svg>`;
+const WAVES = `<path class="sb-waves" d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/>`;
+const SPEAKER = speakerWith(WAVES);
+const ON_OFF = speakerWith(`${WAVES}<path class="sb-x" d="M16 9.2l5.6 5.6M21.6 9.2L16 14.8"/>`);
 
 const coverWords = () =>
   `<h2>${esc(book.title)}</h2><p>Covering ${esc(book.place)}</p><button type="button" class="sb-main" data-turn="1">Open the book ›</button><button type="button" class="sb-listen" data-listen>${SPEAKER}Read it to me</button>`;
@@ -85,8 +93,7 @@ function goTo(to) {
   if (to < 0 || to > book.pages.length + 1) return;
   at = to;
   show();
-  if (aloud) readPage();
-  else stopStory();
+  sound(aloud);
   // The button that was pressed may be gone: the keyboard goes on from the one that takes its place.
   if (!sheet.contains(document.activeElement) || !document.activeElement.offsetParent)
     [...sheet.querySelectorAll('.sb-main, .sb-turn [data-turn="1"]')].find((b) => b.offsetParent)?.focus();
@@ -105,17 +112,32 @@ function readPage(first = []) {
   if (at < last) readyStory(book.pages[at].words);
 }
 
-// The speaker button. It reads this page and every page after it; while it's reading, it goes quiet.
-function speaker() {
-  aloud = !storyReading();
-  if (aloud) readPage();
+// The speaker button turns the sound on or off. On, it reads this page and every page after it.
+function sound(on) {
+  aloud = on;
+  if (on) readPage();
   else stopStory();
+  showSound();
 }
 
-function showReading(on) {
+// The speaker shows whether the sound is on, and the bars how loud it is.
+function showSound() {
   const button = $("#storySpeak");
-  button.classList.toggle("on", on);
-  button.setAttribute("aria-label", on ? "Stop reading" : "Read this page to me");
+  button.classList.toggle("on", aloud);
+  button.setAttribute("aria-pressed", aloud);
+  const { now, most } = storyLevel();
+  sheet.querySelector("[data-louder='-1']").disabled = now === 1;
+  sheet.querySelector("[data-louder='1']").disabled = now === most && aloud;
+  const bars = $("#storyBars");
+  bars.innerHTML = Array.from({ length: most }, (_, i) => `<i class="${i < now ? "lit" : ""}"></i>`).join("");
+  bars.setAttribute("aria-label", `Sound ${now} of ${most}`);
+}
+
+// Quieter or louder. Asking for louder while the sound is off turns it on.
+function louder(by) {
+  changeLevel(by);
+  if (by > 0 && !aloud) sound(true);
+  else showSound();
 }
 
 // On a page with blood or death, a small button changes to a gentler picture.
@@ -219,11 +241,13 @@ function taps(e) {
     if (!at) aloud = false; // "Open the book": they read it themselves
     goTo(at + Number(turn));
   }
-  if (button.id === "storySpeak") speaker();
+  if (button.id === "storySpeak") sound(!aloud);
+  if (button.dataset.louder) louder(Number(button.dataset.louder));
   if ("listen" in button.dataset) {
     aloud = false;
     goTo(1);
     aloud = true;
+    showSound();
     readPage([`${book.title}.`]);
   }
   if (step) zoomTo(step === "in" ? zoom + 0.5 : zoom - 0.5);
@@ -245,18 +269,23 @@ function keys(e) {
 function build() {
   sheet = document.createElement("dialog");
   sheet.className = "story-book";
-  sheet.innerHTML = `<div class="sb-top"><p id="storyName"></p><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" class="ws-close">✕ Close</button></div>
+  sheet.innerHTML = `<div class="sb-top"><p id="storyName"></p><button type="button" data-zoom="out" aria-label="Zoom out">${glass(`<path d="M7.5 10.5h6"/>`)}</button><button type="button" data-zoom="in" aria-label="Zoom in">${glass(`<path d="M7.5 10.5h6M10.5 7.5v6"/>`)}</button><button type="button" class="ws-close">✕ Close</button></div>
     <div class="sb-stage"><div class="sb-card"><div id="storyArt"></div><div class="sb-side" id="storySide"></div></div>
     <p class="sb-words" id="storyWords" aria-live="polite"></p>
-    <div class="sb-turn"><button type="button" data-turn="-1">‹ Back</button><span class="sb-middle"><button type="button" class="sb-speak" id="storySpeak">${SPEAKER}</button><span id="storyPage"></span></span><button type="button" data-turn="1">Next ›</button></div>
+    <div class="sb-turn"><button type="button" data-turn="-1">‹ Back</button><span class="sb-middle"><span class="sb-sound"><button type="button" data-louder="-1" aria-label="Quieter">${speakerWith(`<path d="M16.5 12h6"/>`)}</button><button type="button" class="sb-speak" id="storySpeak" aria-label="Read to me">${ON_OFF}</button><button type="button" data-louder="1" aria-label="Louder">${speakerWith(`<path d="M16.5 12h6M19.5 9v6"/>`)}</button></span><span class="sb-bars" id="storyBars" role="img"></span><span id="storyPage"></span></span><button type="button" data-turn="1">Next ›</button></div>
     <button type="button" class="sb-gentle" id="storyGentle" hidden></button>
     <p class="sb-quote" id="storyQuote" hidden>Bible quotes are from the <a href="https://berean.bible" target="_blank" rel="noopener">Berean Standard Bible</a>.</p></div>`;
   document.body.append(sheet);
   askAgain(sheet);
   sheet.addEventListener("click", taps);
   sheet.addEventListener("keydown", keys);
-  whenReading(showReading);
-  showReading(false);
+  whenReading(
+    (on) => sheet.classList.toggle("reading", on),
+    () => {
+      aloud = false; // a phone call, or they left the app: one tap starts it again
+      showSound();
+    },
+  );
   sheet.addEventListener("close", () => {
     aloud = false;
     stopStory();
@@ -295,6 +324,8 @@ export function openBook(id) {
   sheet.setAttribute("aria-label", book.title);
   $("#storyName").textContent = book.title;
   at = 0;
+  aloud = false;
+  showSound();
   sheet.showModal();
   show();
   sheet.querySelector(".sb-main").focus();
