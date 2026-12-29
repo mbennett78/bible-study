@@ -308,9 +308,12 @@ const OLD_TESTAMENT = {
   ]],
   "JOS.7": ["Achan hides what he took", [
     [1, "God said not to take anything from Jericho for themselves. But a man named Achan does.", "desert_night", [["man_blue_sad", 126, 112]], { behind: tent(250, 172, 1) }],
+    [2, "Joshua sends men to look at the next town, called Ai. They come back and say it is small. Only a few soldiers need to go.", "wilderness_desert_road", [["joshua_armored_neutral", 98, 118], ["man_green", 212, 110, LEFT], ["youth_rust", 280, 96, LEFT]]],
     [4, "Israel loses its next battle, at a town called Ai. The people are very afraid.", "desert_dusk", [["soldier_standing", 90, 110], ["man_green_sad", 180, 108], ["youth_rust_sad", 256, 96, LEFT]], { hush: true }],
     [6, "Joshua falls down and prays. God tells him that somebody has stolen and lied.", "desert_dusk", [["joshua_armored_prayer", 180, 116]], { light: 180 }],
+    [16, "Early in the morning, Joshua has everyone come, family by family. At last there is only one man left. It is Achan.", "desert_road_dawn", [["joshua_armored_neutral", 72, 118], ["man_blue_sad", 176, 110, LEFT], ["elder_red_sad", 262, 106, LEFT], ["man_green", 322, 106, LEFT]]],
     [19, "Joshua asks Achan to tell the truth. He says that he hid a robe, silver and gold under his tent.", "desert_dusk", [["joshua_sad", 78, 116], ["man_blue_sad", 170, 108, LEFT]], { hush: true, behind: tent(276, 172, 0.8) }],
+    [22, "Joshua sends men running to the tent. There it all is, hidden in the ground.", "desert_dusk", [["youth_rust", 98, 98], ["man_green", 268, 110, LEFT]], { behind: tent(180, 172, 1.2), hush: true }],
     [24, "Achan is punished for the wrong he did. It is a very sad day.", "desert_dusk", [["stones", 180, 120, { loop: "" }]], { hush: true, dark: 0.15 }],
   ]],
   "JOS.9": ["A trick with old bread", [
@@ -350,7 +353,11 @@ const OLD_TESTAMENT = {
     [1, "A cruel king has hurt God’s people for twenty years. His army has nine hundred iron chariots. The people cry out to God.", "desert_dusk", [["soldier_standing", 62, 116], ["chariot", 150, 104, { loop: "" }], ["man_blue_sad", 254, 106, LEFT], ["girl_scared", 316, 84, LEFT]]],
     [4, "Deborah is a prophet and a judge. She sits under a palm tree, and people come to her for help.", "deborah_under_palm", []],
     [6, "She tells Barak that God wants him to lead the army. Barak will only go if she goes too, and Deborah says she will.", "hill_country_olive_fig_trees", [["deborah_standing", 122, 110], ["joshua_armored_neutral", 240, 118, LEFT]]],
+    [10, "Ten thousand men come with Barak, and Deborah goes with him. They go up on a mountain called Tabor.", "hill_country_olive_fig_trees", [["deborah_standing", 72, 110], ["joshua_armored_neutral", 146, 118], ["man_green", 216, 108], ["young_man_standing_gold", 272, 106], ["youth_rust", 324, 94]]],
+    [13, "Sisera, the captain of the king’s army, comes with all nine hundred of his chariots.", "desert_dusk", [["chariot", 98, 112, { loop: "" }], ["soldier_standing", 184, 116], ["chariot", 282, 112, { loop: "" }]]],
     [14, "The LORD goes ahead of them. The enemy army falls into confusion, and God’s people are free.", "hill_country_olive_fig_trees", [["joshua_armored_battle_ready", 120, 122], ["young_man_joyful_rust", 212, 108], ["man_green", 282, 108]], { light: 160 }],
+    [17, "Sisera runs away on foot, all by himself. He comes to the tent of a woman named Jael. She gives him milk to drink and covers him with a blanket.", "desert_dusk", [["young_woman_standing_plum", 122, 110], ["water_pitcher", 184, 44, { y: 194, loop: "" }], ["soldier_standing", 238, 112, LEFT]], { behind: tent(62, 170, 1.2) }],
+    [22, "Sisera dies there, by the hand of Jael. It happens just as Deborah said it would. Jael goes out to meet Barak and tells him.", "desert_dusk", [["young_woman_standing_plum", 130, 110], ["joshua_armored_neutral", 250, 118, LEFT]], { behind: tent(62, 170, 1.2), hush: true }],
   ]],
   "JDG.6": ["An angel visits Gideon, and God shows him signs", [
     [1, "Enemies keep taking the people’s food and animals. They hide in caves, and they cry out to God for help.", "desert_dusk", [["man_green_sad", 92, 110], ["girl_scared", 156, 84], ["young_woman_standing_blue", 226, 108, LEFT], ["youth_rust_sad", 304, 94, LEFT]]],

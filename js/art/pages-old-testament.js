@@ -462,7 +462,7 @@ const rachel = (chapter) =>
 // ground, thin as frost, and each one gathers enough (16:13-18).
 const manna = (chapter) =>
   storybook(chapter, "manna", "God's people are hungry in the desert. In the evening God sends quail, small birds to eat. In the morning small white flakes cover the ground. It is bread from God, and everyone gathers enough to eat.", [
-    { from: 1, words: "God’s people are hungry in the desert, and they grumble.", seconds: 8, parts: [backdrop("desert_dusk"), paint(tent(308, 168, 0.95)), someone("man_green_sad", 74, { size: 104 }), someone("moses_staff_solemn", 238, { flip: true, size: 108 }), someone("youth_rust_sad", 130, { size: 90 }), someone("ruth_sad", 182, { mood: "cry", size: 90 })] },
+    { from: 1, words: "God’s people are hungry in the desert, and they grumble.", seconds: 8, parts: [backdrop("desert_dusk"), paint(tent(308, 168, 0.95)), someone("man_green_sad", 74, { size: 104 }), someone("moses_staff_solemn", 238, { flip: true, size: 108 }), someone("youth_rust_sad", 130, { size: 90 }), someone("young_woman_worried_rust", 182, { size: 102 })] },
     { from: 13, words: "That evening God sends quail, and the birds cover the camp.", seconds: 10, parts: [backdrop("quail_evening")] },
     { from: 14, words: "In the morning, small white flakes cover the ground. It is bread from God, and everyone gathers enough to eat.", seconds: 12, parts: [backdrop("manna_morning")] },
   ]);
