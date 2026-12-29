@@ -155,6 +155,7 @@ function devotionalHtml(ref, d, { close, locked }) {
     <details class="dv-extra"><summary>${d.extra ? "More questions, if you'd like them" : "Go further"}</summary>${(d.extra || []).map(show).join("")}
       <p class="dv-more">${d.extra ? "<b>Go further:</b> " : ""}${[...(d.more || []), studyGuide(keyRef(chapterOf(ref)).book)].map((m) => `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.who)}: ${esc(m.what)} ↗</a>`).join(" · ")}</p>
       <p class="dv-bible">Bible quotes are from the <a href="https://berean.bible" target="_blank" rel="noopener">Berean Standard Bible</a>.</p></details>
+    <button type="button" class="small dv-lesson" data-add-lesson="devotional:${esc(ref)}">＋ Add to a lesson</button>
     <div class="dv-end">${locked ? "" : ENDING}</div>`;
 }
 

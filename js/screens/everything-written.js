@@ -29,7 +29,7 @@ import { fmtDate, keyRef } from "./my-reading.js";
 import { goPassage, passTabs } from "./open-passages.js";
 import { norm } from "./passage-picker.js";
 import { showRef } from "./resources.js";
-import { linkRefs } from "./scripture-links.js";
+import { linkedParagraphs } from "./scripture-links.js";
 
 /* ---------- Everything I've written: like a table of contents ----------
    One list of journal entries and notes by month, opened from the Journal and Notes pages. Tap a
@@ -401,12 +401,7 @@ function readWritten(where, key) {
   }
   const e = it.e,
     scroll = writtenSheet.scrollTop;
-  const para = (t) =>
-    linkRefs(esc(t))
-      .split(/\n{2,}/)
-      .map((p) => `<p>${p.replace(/\n/g, "<br>")}</p>`)
-      .join("");
-  const part = (label, t) => (t?.trim() ? `<h4 class="note-h">${label}</h4>${para(t)}` : "");
+  const part = (label, t) => (t?.trim() ? `<h4 class="note-h">${label}</h4>${linkedParagraphs(t)}` : "");
   const sub = [
     e.speaker,
     e.passage,
@@ -417,7 +412,7 @@ function readWritten(where, key) {
       <h2>${esc(e.title || (it.note ? defaultHeading(e) : where === "entries" ? entryLabel(e) : where === "diary" ? "My day" : keyRef(key).name))}</h2>
       ${sub.length ? `<p class="muted">${sub.map(esc).join(" · ")}</p>` : ""}
       ${(e.quotes || []).map((q, i) => quoteCardHtml(q, i, false)).join("")}
-      ${e.text ? `<div class="nf-${esc(e.font || "classic")}">${paraInk(e.text, e.pics, para)}</div>` : ""}
+      ${e.text ? `<div class="nf-${esc(e.font || "classic")}">${paraInk(e.text, e.pics, linkedParagraphs)}</div>` : ""}
       ${
         loosePics(e).length
           ? `<div class="ee-pics">${loosePics(e)
@@ -427,7 +422,7 @@ function readWritten(where, key) {
       }
       ${part("🙏 Prayer", e.prayer)}${part("❀ Thankful for", e.gratitude)}
       ${e.answered ? `<p class="muted">Answered ✓ ${esc(fmtDate(e.answered))}</p>` : ""}</article>
-    <div class="np-acts">${where === "diary" ? "" : `<button type="button" data-wr="change">✏️ Change</button>`}${where === "entries" ? `<button type="button" data-wr="print">🖨 Print</button>` : ""}<button type="button" class="np-del" data-wr="delete">🗑 Delete</button></div>
+    <div class="np-acts">${where === "diary" ? "" : `<button type="button" data-wr="change">✏️ Change</button>`}${where === "entries" ? `<button type="button" data-wr="print">🖨 Print</button><button type="button" data-add-lesson="note:${esc(key)}">＋ Add to a lesson</button>` : ""}<button type="button" class="np-del" data-wr="delete">🗑 Delete</button></div>
     <div class="wr-sure" role="group" aria-label="Are you sure?" hidden><p><b>Delete this?</b></p><div class="np-acts"><button type="button" data-wr="keep">Keep it</button><button type="button" class="np-del" data-sure="1" data-wr="yes">Yes, delete it</button></div></div>`;
   writtenSheet.scrollTop = 0;
   wireWrittenClose();

@@ -126,6 +126,14 @@ function goesWith(book, chapter) {
   return { near, themed, name: TOPICS.find(([id]) => id === topic)[1] };
 }
 
+// The songs to offer for a lesson on this chapter: its own, or some that go well with it.
+export function songsFor(book, chapter) {
+  const on = songsOn(book, chapter);
+  if (on.length) return on;
+  const { near, themed } = goesWith(book, chapter);
+  return [...new Set([...themed, ...near])];
+}
+
 // The songs on this chapter, or some that go well with it.
 function chapterHtml(book, chapter) {
   const on = songsOn(book, chapter),

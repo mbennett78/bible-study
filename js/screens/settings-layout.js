@@ -9,6 +9,7 @@ import { openPlace, placeFits } from "./app-places.js";
 import { whatLocks } from "./journal-lock.js";
 import { buddyName } from "./buddy-visits.js";
 import { showSavedLook } from "./settings.js";
+import { toolbarNow } from "./toolbar.js";
 
 /* ---------- The groups ---------- */
 // Each group's icon, and the line under its name saying what's inside.
@@ -90,6 +91,7 @@ const LOOK_KEYS = [
   "theme",
   "pageWidth",
   "focusRead",
+  "toolbarOff",
 ];
 let lookBefore = null;
 const lookNow = () => Object.fromEntries(LOOK_KEYS.map((k) => [k, store.get(k)]));
@@ -214,6 +216,7 @@ const CHOICES = {
   screen: () => `${picked("#theme")}, ${picked("#pageWidth").split(" (")[0].toLowerCase()} page`,
   pictures: () => pressed("#lookGraphics"),
   buttons: () => pressed("#lookButtons"),
+  toolbar: toolbarNow,
   version: () => picked("#myVersion"),
   aloud: () => `Voice: ${picked("#view-settings .voice-select")}`,
   helps: () => howMany("#wordTap", "#studyWords", "#followNotes"),

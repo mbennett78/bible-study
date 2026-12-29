@@ -47,6 +47,8 @@ const defaults = {
   savedAt: "",
   version: "NASB", // "NASB" | "ESV" | "B:<API.Bible id>" for an extra version
   extraBibles: [],
+  teachSize: 24, // how big the words are while teaching from a note, in pixels
+  toolbarOff: ["teaching"], // toolbar buttons that are hidden (js/screens/toolbar.js)
   noteFont: "classic", // the lettering last chosen for a note, used for the next one
   voiceName: "",
   aiPartner: "", // no longer used (the Bible helper is built in); kept so older saved data loads
