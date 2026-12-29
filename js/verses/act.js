@@ -520,6 +520,7 @@ export default {
         ["mcgacts", "\"Paul was often guided merely by the indications of Providence.\""],
         ["johnson", "\"Like Peter's vision at Joppa, it was a revelation.\""],
       ],
+      today: [{ who: "David Jeremiah", say: "Paul was turned away from Bithynia and then called to Macedonia. Jeremiah sees both God's no and God's yes in the same journey.", url: "https://www.davidjeremiah.org/magazine/article/keep-the-faith-when-your-prayers-seem-to-go-unanswered-329" }],
     },
     { v: [11, 15], head: "Lydia opens her home",
       text: "By a river they meet a group of women praying. Lydia runs a business selling purple cloth. The Lord opens her heart, and then she opens her house.",

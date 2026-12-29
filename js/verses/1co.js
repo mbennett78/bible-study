@@ -446,7 +446,7 @@ export default {
         ["johnson", "\"It shall be like Christ's glorious body.\""],
         ["mcgarvey", "\"Man may still be man, and yet be vastly improved.\""],
       ],
-      today: [{ who: "Tim Barnett", say: "A spiritual body is still a real body. Paul means a body made ready for life with God's Spirit.", url: "https://www.str.org/w/did-jesus-rise-physically-from-the-dead-" }],
+      today: [{ who: "Wes McAdams", say: "A spiritual body does not mean one that isn't physical, he says. It is a real body, raised and made alive by God's Spirit, that can never die.", url: "https://www.radicallychristian.com/p/what-is-the-gospel-the-dead-shall-be-made-alive" }, { who: "Tim Barnett", say: "A spiritual body is still a real body. Paul means a body made ready for life with God's Spirit.", url: "https://www.str.org/w/did-jesus-rise-physically-from-the-dead-" }],
     },
     { v: [50, 58], head: "Death has lost",
       text: "It will happen in the blink of an eye. We will all be changed, and nobody will ever die again. So keep going, because what you do for the Lord is never wasted.",

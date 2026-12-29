@@ -452,7 +452,7 @@ export default {
       old: [
         ["gill", "Every good thing that \"the Lord had spoken to the house of Israel.\""],
       ],
-      today: [{ who: "Max Lucado", say: "God gave Israel all he had sworn to give. Lucado takes it as an invitation to trust God for a settled heart and mind, not for real estate.", url: "https://maxlucado.com/listen/a-promised-land-life/" }, { who: "Max Lucado", say: "Joshua's story shows that God keeps His promises. When we could believe or doubt, he encourages us to believe.", url: "https://maxlucado.com/listen/choose-belief/" }],
+      today: [{ who: "Max Lucado", say: "Joshua's story shows that God keeps His promises. When we could believe or doubt, he encourages us to believe.", url: "https://maxlucado.com/listen/choose-belief/" }],
     },
   ],
   22: [
