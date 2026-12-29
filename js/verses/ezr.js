@@ -9,7 +9,10 @@ export default {
     },
     { v: [5, 11], head: "Packing up",
       text: "The neighbors give gifts for the trip. Cyrus gives back the gold and silver bowls that Babylon took from the temple.",
-      old: [],
+      agree: "God moved people to go, and others helped them.",
+      old: [
+        ["mhenry", "\"Those that accompanied them were such as God had inclined to go up.\""],
+      ],
       today: [{ who: "Ruben Ratzlaff", say: "Those who stayed behind helped to pay for those who went.", url: "https://www.abiblecommentary.com/biblecommentaryonezraone.pdf" }],
     },
   ],

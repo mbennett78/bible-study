@@ -10,7 +10,9 @@ export default {
     },
     { v: [20, 46], head: "The numbers",
       text: "Each tribe gives its total. It started with one family of seventy people, and now it's a nation.",
-      old: [],
+      old: [
+        ["mhenry", "\"What a great and good housekeeper is our God.\""],
+      ],
     },
     { v: [47, 54], head: "The Levites",
       text: "The tribe of Levi isn't counted with the army. Their job is to take care of God's tent.",
@@ -38,7 +40,9 @@ export default {
     },
     { v: [14, 39], head: "Three families, three jobs",
       text: "Each part of the Levite family has its own things to look after: the curtains, the furniture or the frames.",
-      old: [],
+      old: [
+        ["mhenry", "\"Every one knew his place.\""],
+      ],
     },
     { v: [40, 51], head: "One for one",
       text: "Every Levite takes the place of a firstborn son. There are 273 more sons than Levites, so money is given for them.",
@@ -94,16 +98,23 @@ export default {
   7: [
     { v: [1, 9], head: "Wagons for the work",
       text: "The leaders bring wagons and oxen. The families with heavy loads get them.",
-      old: [],
+      old: [
+        ["mhenry", "\"God wisely and graciously ordered the most strength to those that had the most work.\""],
+      ],
     },
     { v: [10, 88], head: "Twelve days of gifts",
       text: "Every tribe brings exactly the same gift, and the Bible writes each one down. God notices every gift.",
-      old: [],
+      agree: "Every tribe gave, and God was pleased with each gift.",
+      old: [
+        ["mhenry", "\"In works of piety and charity we ought to be generous according as our ability is.\""],
+      ],
       today: [{ who: "Brant Lee Doty", say: "Doty says the repeated list makes a point. Big tribe or small, rich or poor, all brought the same gift, because all were equal before God.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
     { v: [89, 89], head: "God speaks to Moses",
       text: "Moses hears God's voice from above the ark, between the two cherubim.",
+      agree: "God spoke with Moses, and Christians see this fully in Jesus.",
       old: [
+        ["clarke", "\"In and by whom God speaks unto man.\""],
         ["gill", "He thought of Jesus, who came \"to be made flesh, and dwell among men.\""],
       ],
     },
@@ -118,7 +129,9 @@ export default {
     },
     { v: [5, 26], head: "The Levites start work",
       text: "They wash, and the people lay hands on them. They serve from age 25 to 50, and after that they can still help.",
+      agree: "The Levites were set apart for God's work.",
       old: [
+        ["mhenry", "\"All that are employed for God must be dedicated to him.\""],
         ["gill", "They were \"in a special and peculiar manner devoted to his service.\""],
       ],
     },
@@ -131,7 +144,9 @@ export default {
     },
     { v: [15, 23], head: "Following the cloud",
       text: "When the cloud moves, they move. When it stays, they stay, even for a year.",
+      agree: "It's good to wait for God and to follow where He leads.",
       old: [
+        ["mhenry", "\"There is no time lost while we are waiting God's time.\""],
         ["gill", "They moved when God moved, and they stopped when He stopped. \"Happy are they who have God to be their guide.\""],
       ],
     },
@@ -157,13 +172,17 @@ export default {
     },
     { v: [10, 30], head: "Moses has had enough",
       text: "Moses tells God that the job is too heavy for him. God doesn't scold him. He gives him seventy helpers.",
+      agree: "Moses was worn out, and God was patient with him.",
       old: [
+        ["mhenry", "\"The best have their infirmities.\""],
         ["gill", "Moses complained to God, \"yet all is overlooked.\""],
       ],
     },
     { v: [31, 35], head: "Too much",
       text: "God sends birds, and people grab far more than they need. Many get sick and die.",
-      old: [],
+      old: [
+        ["clarke", "\"Many times our prayers and desires are such that, were they answered, our ruin would be inevitable.\""],
+      ],
     },
   ],
   12: [
@@ -205,7 +224,9 @@ export default {
     },
     { v: [11, 25], head: "Moses prays for them",
       text: "Moses reminds God of His own words: He is slow to anger and full of love. God forgives them.",
+      agree: "Moses asked God to forgive, because God is good.",
       old: [
+        ["mhenry", "\"God's honour lay nearer to his heart than any interests of his own.\""],
         ["gill", "Moses asked God to forgive them. \"Though the sin of this people was great, the mercy of God to pardon was greater.\""],
       ],
     },
@@ -288,7 +309,9 @@ export default {
     },
     { v: [14, 21], head: "Edom says no",
       text: "Edom comes from Jacob's brother Esau. They won't let their relatives pass through, so Israel goes around.",
-      old: [],
+      old: [
+        ["mhenry", "\"It is our wisdom and duty to be kind to those whom God is pleased to own.\""],
+      ],
     },
     { v: [22, 29], head: "Goodbye to Aaron",
       text: "Aaron dies on a mountain, and his son takes over his work. Everyone mourns for thirty days.",
@@ -309,7 +332,9 @@ export default {
     },
     { v: [10, 35], head: "Songs and battles",
       text: "They sing about a well, and they win battles against two kings, Sihon and Og.",
+      agree: "God gave them water, and they sang.",
       old: [
+        ["mhenry", "\"Before they prayed, God granted, and anticipated them with the blessings of his goodness.\""],
         ["gill", "They sang about it \"believing in the promise of God, that it would spring up.\""],
       ],
     },

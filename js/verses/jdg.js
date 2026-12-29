@@ -11,13 +11,17 @@ export default {
     },
     { v: [21, 36], head: "Half finished",
       text: "One tribe after another stops before the job is done. It doesn't seem to matter much yet, but it will.",
-      old: [],
+      old: [
+        ["mhenry", "\"Distrust of the power and promise of God lost them their advantages.\""],
+      ],
     },
   ],
   2: [
     { v: [1, 5], head: "God kept His side",
       text: "An angel tells the people that God never broke His promise. They were the ones who walked away, and they cry when they hear it.",
+      agree: "God had kept His promise.",
       old: [
+        ["clarke", "\"Nor did God ever break it.\""],
         ["gill", "God had kept His promise. If it was ever broken, \"it should not begin with him, it would be their own fault.\""],
       ],
     },
@@ -48,7 +52,9 @@ export default {
     },
     { v: [31, 31], head: "Shamgar",
       text: "He has one verse and a farm tool. It was enough, because God was helping.",
+      agree: "God can use a small and simple thing.",
       old: [
+        ["mhenry", "\"It is no matter how weak the weapon is if God direct and strengthen the arm.\""],
         ["gill", "Shamgar had a farmer's stick, and \"with no other weapon than this\" he beat the enemy."],
       ],
     },
@@ -63,7 +69,11 @@ export default {
     },
     { v: [11, 16], head: "Nine hundred chariots",
       text: "The enemy has iron chariots, and Israel doesn't. God wins the battle for them.",
-      old: [],
+      agree: "God won this battle.",
+      old: [
+        ["clarke", "\"God sent his angel and confounded them.\""],
+        ["mhenry", "\"God himself routs the enemy's army.\""],
+      ],
     },
     { v: [17, 24], head: "Jael",
       text: "The enemy general runs to Jael's tent, and he dies there. It is a hard story. It came out just as Deborah had said.",
@@ -73,11 +83,15 @@ export default {
   5: [
     { v: [1, 11], head: "A song to remember",
       text: "Deborah and Barak sing about what God did. Songs like this one helped people remember.",
-      old: [],
+      old: [
+        ["mhenry", "\"God is pleased to reckon himself glorified by our joy in him.\""],
+      ],
     },
     { v: [12, 23], head: "Who came to help",
       text: "The song thanks the tribes that came and is sad about the ones that stayed home.",
-      old: [],
+      old: [
+        ["mhenry", "\"God himself fought for them.\""],
+      ],
       today: [{ who: "Willard Winter", say: "Some tribes were glad to come, and others couldn't decide.", url: "https://www.abiblecommentary.com/judges5.pdf" }],
     },
     { v: [24, 31], head: "Like the sun",
@@ -90,7 +104,9 @@ export default {
   6: [
     { v: [1, 10], head: "Hiding in caves",
       text: "Enemies steal the food every year, and the people hide in caves. When they cry out, God first sends a prophet to tell them why.",
-      old: [],
+      old: [
+        ["clarke", "Prophets \"were raised up from time to time to declare the counsel of God.\""],
+      ],
     },
     { v: [11, 24], head: "Who, me?",
       text: "Gideon is hiding too. He asks why these bad things are happening, and he says that he is the smallest in his family. God says, \"I will be with you.\"",
@@ -135,13 +151,18 @@ export default {
     },
     { v: [22, 28], head: "Not a king",
       text: "The people want Gideon to be king, and he says that the LORD is their king. But then he makes something out of gold, and people start to worship it.",
+      agree: "Gideon said that the Lord was their king.",
       old: [
+        ["jfb", "\"The Lord alone was King of Israel.\""],
         ["gill", "Gideon said that the Lord would rule them. \"Their government was a theocracy.\""],
       ],
     },
     { v: [29, 35], head: "They forgot",
       text: "Gideon dies, and the people forget God and forget Gideon's family too.",
-      old: [],
+      agree: "The people forgot God, and they forgot Gideon too.",
+      old: [
+        ["mhenry", "\"No wonder if those who forget their God forget their friends.\""],
+      ],
       today: [{ who: "Willard Winter", say: "Not being thankful is a sad thing. They forgot everything that Gideon had done for them.", url: "https://www.abiblecommentary.com/judges8.pdf" }],
     },
   ],
@@ -165,6 +186,9 @@ export default {
     },
     { v: [6, 18], head: "We have sinned",
       text: "The people have left God again. This time they say so, and they throw away their idols. God can't bear to see them hurting.",
+      old: [
+        ["clarke", "\"God grieves for the miseries to which his creatures are reduced by their own sins.\""],
+      ],
       today: [{ who: "Willard Winter", say: "\"We have sinned\" may be the hardest words to say. They didn't only say it. They did something about it.", url: "https://www.abiblecommentary.com/judges10.pdf" }],
     },
   ],
@@ -176,7 +200,9 @@ export default {
     },
     { v: [12, 28], head: "Words before war",
       text: "Jephthah tries to talk first. He sends messages to the king and tells him the history of the land, but the king won't listen.",
-      old: [],
+      old: [
+        ["mhenry", "\"A sense of justice should guide and govern us in all our undertakings.\""],
+      ],
     },
     { v: [29, 40], head: "A promise he shouldn't have made",
       text: "Jephthah makes a promise to God that God never asked for, and it breaks his heart and his daughter's. The Bible doesn't praise it. Scholars and views tells how people read this.",
@@ -206,13 +232,16 @@ export default {
     },
     { v: [8, 14], head: "Teach us",
       text: "Her husband, Manoah, prays for help in raising the boy. God listens and sends the angel again.",
+      agree: "Manoah asked God to teach them how to bring up their son.",
       old: [
+        ["mhenry", "He puts the prayer this way: \"Lord, teach us how we may order our children.\""],
         ["gill", "Manoah prayed, \"let the man of God which thou didst send unto us\" come again."],
       ],
     },
     { v: [15, 25], head: "A wonderful name",
       text: "The angel says that his name is too wonderful to tell. Manoah is afraid, but his wife says that God has been good to them. Samson is born, and God blesses him.",
       old: [
+        ["mhenry", "\"God often sends in comfort to his people very seasonably.\""],
         ["gill", "Christ \"is wonderful in his person, as God and man.\""],
       ],
     },
@@ -221,6 +250,7 @@ export default {
     { v: [1, 9], head: "The lion",
       text: "Samson wants to marry a Philistine woman, and his parents are worried. On the way a lion attacks him, and God's Spirit makes him strong.",
       old: [
+        ["mhenry", "\"It is good thus to remind ourselves of God's former favours to us.\""],
         ["gill", "Samson did it \"with as much ease as if he had had only a kid to deal with.\""],
       ],
     },
@@ -255,7 +285,9 @@ export default {
     },
     { v: [23, 31], head: "One last prayer",
       text: "Samson is blind and in chains. He asks God to remember him, and God does. The New Testament lists him with people who had faith.",
+      agree: "God heard Samson's prayer.",
       old: [
+        ["jfb", "His prayer was \"approved and accepted of God.\""],
         ["gill", "Samson asked God to \"remember thy lovingkindness, formerly expressed to me.\""],
       ],
     },
@@ -263,7 +295,9 @@ export default {
   17: [
     { v: [1, 6], head: "A homemade religion",
       text: "Micah steals from his mother and gives the money back, and she has an idol made. They think that they are honoring God, but He never asked for this.",
+      agree: "They mixed the worship of God with things that He hadn't asked for.",
       old: [
+        ["jfb", "\"Their faith was blended with a sad amount of ignorance and delusion.\""],
         ["gill", "It was \"a mixture of the worship of God, and of the worship of images,\" and that isn't what God had asked for."],
       ],
     },
@@ -302,7 +336,9 @@ export default {
   20: [
     { v: [1, 17], head: "Everyone comes together",
       text: "All Israel meets to ask how this could happen. The tribe of Benjamin won't hand over the men who did it.",
-      old: [],
+      old: [
+        ["mhenry", "\"All methods of accommodation must be used before we go to war.\""],
+      ],
     },
     { v: [18, 28], head: "Crying and praying",
       text: "Israel loses two battles. The people cry, stop eating for a day and ask God if they should stop.",
@@ -332,7 +368,9 @@ export default {
     },
     { v: [25, 25], head: "No king",
       text: "Everyone did what seemed right to them. The book ends here, with people who need a good king. The next book tells about Ruth, whose family would give them one.",
+      agree: "Everyone did as they pleased.",
       old: [
+        ["mhenry", "\"Though God was their King, every man would be his own master, as if there was no king.\""],
         ["gill", "There was no king. Everyone did what they wanted, \"there being none to restrain him from it.\""],
       ],
     },

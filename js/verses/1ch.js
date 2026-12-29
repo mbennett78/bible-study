@@ -138,7 +138,9 @@ export default {
     },
     { v: [23, 40], head: "One heart",
       text: "Thousands of soldiers come, and the neighbors bring food on donkeys. Everybody is happy.",
+      agree: "Everyone agreed that David should be king.",
       old: [
+        ["mhenry", "\"This was their perfection, that they were of one heart.\""],
         ["gill", "They were \"quite hearty and sincere in fixing David on the throne.\""],
       ],
     },
@@ -155,7 +157,10 @@ export default {
   14: [
     { v: [1, 17], head: "David asks first",
       text: "David has a big family and a new house. When the Philistines attack, he asks God what to do, both times.",
-      old: [],
+      agree: "David asked God what to do.",
+      old: [
+        ["clarke", "He shares an old Jewish translation: \"David consulted the Word of the Lord.\""],
+      ],
       today: [{ who: "Robert E. Black", say: "David asked God what to do, just as he had other times.", url: "https://www.abiblecommentary.com/davidandthearkofthecovenant.pdf" }],
     },
   ],
@@ -192,7 +197,10 @@ export default {
   17: [
     { v: [1, 15], head: "A house for David",
       text: "David wants to build a house for God. God says that He will build David a family instead, and it will last forever.",
-      old: [],
+      agree: "God's promise to David comes true in Jesus.",
+      old: [
+        ["clarke", "\"David was a type of Christ; and concerning him the prophecy is literally true.\""],
+      ],
       today: [{ who: "Robert E. Black", say: "What we think and what God thinks aren't always the same. The promise began with Solomon and comes all the way true in Jesus.", url: "https://www.abiblecommentary.com/firstandsecondchronicles.pdf" }],
     },
     { v: [16, 27], head: "David says thank you",
@@ -205,7 +213,10 @@ export default {
   18: [
     { v: [1, 17], head: "David's wars",
       text: "David wins, and he gives the gold and silver to God. He is fair to all his people.",
-      old: [],
+      agree: "David gave what he had won to God.",
+      old: [
+        ["mhenry", "\"What God blesses us with we must honour him with.\""],
+      ],
       today: [{ who: "Robert E. Black", say: "David got very rich from these wars, and he gave all of it to God.", url: "https://www.abiblecommentary.com/firstandsecondchronicles.pdf" }],
     },
   ],

@@ -232,7 +232,10 @@ export default {
   15: [
     { v: [1, 7], head: "Azariah",
       text: "Azariah, also called Uzziah, is king for fifty-two years. He gets a skin disease and has to live alone.",
-      old: [],
+      agree: "The king did what only the priests were supposed to do.",
+      old: [
+        ["mhenry", "God corrected him \"for his presumptuous invasion of the priests' office.\""],
+      ],
       today: [{ who: "David Guzik", say: "Guzik says the king went into the temple proud and came out humbled.", url: "https://enduringword.com/bible-commentary/2-kings-15/" }],
     },
     { v: [8, 38], head: "Everything falls apart",
@@ -262,7 +265,9 @@ export default {
     },
     { v: [24, 41], head: "Mixed worship",
       text: "New people move in. They worship God and their own gods at the same time. This is where the Samaritans' story begins.",
+      agree: "The people tried to worship God and other gods too.",
       old: [
+        ["jfb", "\"Their religion was a strange medley or compound of the service of God and the service of idols.\""],
         ["gill", "\"None but he being the object of religious fear and divine worship.\""],
       ],
     },
@@ -318,6 +323,10 @@ export default {
   21: [
     { v: [1, 18], head: "The worst king",
       text: "Manasseh undoes all the good that his father did. He is king longer than anyone. 2 Chronicles 33 tells how he changed at the end.",
+      agree: "Manasseh did a lot of wrong, and later he was sorry.",
+      old: [
+        ["mhenry", "\"In the book of Chronicles we have an account of his troubles, and his repentance.\""],
+      ],
       today: [{ who: "David Guzik", say: "Guzik points readers to 2 Chronicles 33, which tells how Manasseh later turned back to God.", url: "https://enduringword.com/bible-commentary/2-kings-21/" }],
     },
     { v: [19, 26], head: "Amon",
@@ -337,7 +346,9 @@ export default {
     },
     { v: [14, 20], head: "Huldah",
       text: "The king's men go to a woman named Huldah, who speaks for God. She says that trouble is coming, but not while Josiah lives, because his heart is soft.",
+      agree: "God saw that the king was truly sorry.",
       old: [
+        ["mhenry", "\"She let him know what mercy God had in store for him.\""],
         ["gill", "God saw his \"inward contrition, sorrow.\""],
       ],
     },

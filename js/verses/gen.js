@@ -12,7 +12,11 @@ export default {
     },
     { v: [6, 25], head: "Making places and filling them",
       text: "God makes the sky, the sea and the land. Then He fills them with lights, fish, birds and animals, and He calls it good.",
-      old: [],
+      agree: "God made everything, and His work shows how great He is.",
+      old: [
+        ["clarke", "\"Light is one of the most astonishing productions of the creative skill and power of God.\""],
+        ["mhenry", "\"All these are the work of God's hands.\""],
+      ],
     },
     { v: [26, 31], head: "Made to be like God",
       text: "People are made in God's image, both men and women. That is why every person matters. God looks at all of it and says that it's very good.",
@@ -26,7 +30,10 @@ export default {
   2: [
     { v: [1, 3], head: "He rested from all His work",
       text: "God wasn't tired. He stopped because the work was done, and He made the seventh day special.",
-      old: [],
+      old: [
+        ["clarke", "\"God has spoken well of the Sabbath, and good to them who conscientiously observe it.\""],
+        ["mhenry", "God \"took a satisfaction in the work of his own hands.\""],
+      ],
     },
     { v: [4, 17], head: "A garden to look after",
       text: "God shapes the first man from the ground and breathes life into him. He gives him a beautiful garden, a job to do, and one rule.",
@@ -70,6 +77,7 @@ export default {
     { v: [20, 24], head: "God made them clothes",
       text: "They have to leave the garden, but God takes care of them first.",
       old: [
+        ["jfb", "God spoke these words \"in deep compassion.\""],
         ["moody", "\"Jesus opened a new and living way.\""],
       ],
     },
@@ -91,7 +99,9 @@ export default {
     },
     { v: [17, 26], head: "Music, tools and prayer",
       text: "Cain's family builds a city and makes music and metal tools. Adam and Eve have another son, named Seth, and people start to call on God's name.",
-      old: [],
+      old: [
+        ["clarke", "\"As the power to get wealth is from God, so also is the invention of useful arts.\""],
+      ],
     },
   ],
   5: [
@@ -127,6 +137,7 @@ export default {
     { v: [9, 22], head: "Build a boat",
       text: "God tells Noah to build a huge boat and says how to do it. Noah does all of it.",
       old: [
+        ["mhenry", "\"God looks down upon those with an eye of favour who sincerely look up to him with an eye of faith.\""],
         ["gill", "Noah didn't change the plan. \"He made the ark according to the pattern God gave him.\""],
       ],
     },
@@ -134,7 +145,9 @@ export default {
   7: [
     { v: [1, 16], head: "Come inside",
       text: "Noah's family and the animals go into the ark, and God shuts the door Himself.",
+      agree: "God looked after Noah and his family.",
       old: [
+        ["mhenry", "\"It is very comfortable to follow the calls of Providence, and to see God going before us in every step we take.\""],
         ["spurgeon", "\"Noah was shut in away from all the world by the hand of divine love.\""],
       ],
     },
@@ -166,7 +179,9 @@ export default {
   9: [
     { v: [1, 7], head: "A new start",
       text: "God blesses Noah's family. He says that every person's life is precious, because people are made in His image.",
-      old: [],
+      old: [
+        ["mhenry", "\"All God's promises of good flow from his purposes of love.\""],
+      ],
     },
     { v: [8, 17], head: "The rainbow promise",
       text: "God promises never to destroy the earth with a flood again. The rainbow is the sign of it.",
@@ -235,7 +250,10 @@ export default {
     },
     { v: [14, 18], head: "Look around",
       text: "After Lot leaves, God tells Abram to look in every direction, because all of it will belong to his family.",
-      old: [],
+      old: [
+        ["mhenry", "\"God often brings good out of evil.\""],
+        ["mhenry", "\"The same God that provides the inheritance provides the heirs.\""],
+      ],
     },
   ],
   14: [
@@ -262,13 +280,21 @@ export default {
     },
     { v: [7, 21], head: "God makes a covenant",
       text: "In those days two people who made a deal would walk between the pieces of an animal. Here only the fire of God passes through, because it is God who makes this promise.",
-      old: [],
+      agree: "God gave Abram a sign so that he could be sure.",
+      old: [
+        ["jfb", "\"God was pleased to give him a sign.\""],
+        ["mhenry", "\"God gives him a sign upon a sacrifice.\""],
+      ],
     },
   ],
   16: [
     { v: [1, 6], head: "Tired of waiting",
       text: "Sarai asks Abram to have a child with her servant Hagar. It leads to hurt feelings, and Hagar runs away.",
-      old: [],
+      agree: "Abram and Sarai tried to do it their own way, and it hurt people.",
+      old: [
+        ["jfb", "\"It was a wrong step.\""],
+        ["mhenry", "\"God's commands consult our comfort and honour much better than our own contrivances do.\""],
+      ],
     },
     { v: [7, 16], head: "The God who sees me",
       text: "God finds Hagar by a spring. She gives Him a name that means \"the God who sees.\"",
@@ -282,7 +308,10 @@ export default {
   17: [
     { v: [1, 14], head: "New names",
       text: "Abram becomes Abraham, which sounds like \"father of many.\" Circumcision is the sign of God's covenant with his family.",
+      agree: "This name of God tells us that He is strong and generous.",
       old: [
+        ["mhenry", "\"He is a God that is enough.\""],
+        ["clarke", "\"I am that God who pours out blessings, who gives them richly, abundantly, continually.\""],
         ["moody", "He noted God's name here: \"El Shaddai.\""],
       ],
     },
@@ -333,7 +362,9 @@ export default {
   20: [
     { v: [1, 7], head: "The same mistake again",
       text: "Abraham says again that Sarah is his sister, and a king takes her. God warns the king in a dream before anything happens.",
-      old: [],
+      old: [
+        ["mhenry", "\"It is God that restrains men from doing the ill they would do.\""],
+      ],
     },
     { v: [8, 18], head: "An honest king",
       text: "King Abimelech is upset, and he has a good reason. He gives Sarah back, and Abraham prays for him.",
@@ -362,13 +393,18 @@ export default {
     },
     { v: [22, 34], head: "A promise at the well",
       text: "Abraham and Abimelech agree to be fair to each other. The place is called Beersheba.",
-      old: [],
+      old: [
+        ["mhenry", "\"The interchanging of kind offices is the improving of love.\""],
+      ],
     },
   ],
   22: [
     { v: [1, 8], head: "The hardest test",
       text: "God asks Abraham to give up Isaac, the son he had waited for. This is a hard story. The first verse tells us that it is a test, and God stops it before Isaac is hurt.",
-      old: [],
+      agree: "Abraham trusted God in the hardest test of his life.",
+      old: [
+        ["mhenry", "\"Strong faith is often exercised with strong trials.\""],
+      ],
       today: [{ who: "David Guzik", say: "Guzik hears faith in Abraham's words to the young men, since he told them that both he and Isaac would come back.", url: "https://enduringword.com/bible-commentary/genesis-22/" }],
     },
     { v: [9, 19], head: "God provides",
@@ -402,7 +438,9 @@ export default {
     },
     { v: [10, 20], head: "The first piece of land",
       text: "Ephron politely offers the land for nothing, but Abraham pays the full price. It is the first part of the promised land that he owns.",
+      agree: "Abraham was fair, and he paid what was asked.",
       old: [
+        ["mhenry", "We ought \"to be fair, and open, and above-board, in our dealings.\""],
         ["gill", "\"He agreed at once to give him the sum proposed.\""],
       ],
     },
@@ -410,13 +448,16 @@ export default {
   24: [
     { v: [1, 27], head: "A prayer at the well",
       text: "Abraham's servant travels a long way to find a wife for Isaac. He asks God for a sign, and Rebekah comes before he has finished praying.",
+      agree: "Abraham's servant was a man who could be trusted.",
       old: [
+        ["jfb", "\"The servant appears worthy of the master he served.\""],
         ["moody", "He called this man \"A model servant.\""],
       ],
     },
     { v: [28, 61], head: "I will go",
       text: "The family asks Rebekah if she wants to go. She says yes.",
       old: [
+        ["clarke", "She said, in his words, \"It fully appears to be the will of God that it should be so, and I consent.\""],
         ["moody", "\"Decide for yourself.\""],
       ],
     },
@@ -436,7 +477,10 @@ export default {
     },
     { v: [19, 26], head: "Twins",
       text: "Rebekah's babies push each other even before they are born. Esau comes first, and Jacob is holding on to his heel.",
-      old: [],
+      agree: "Isaac prayed, and God answered him.",
+      old: [
+        ["mhenry", "\"God often outdoes our prayers, and gives more than we are able to ask or think.\""],
+      ],
       today: [{ who: "David Guzik", say: "Guzik observes that Isaac was the promised son, yet even he had to wait and pray for the promise to go on.", url: "https://enduringword.com/bible-commentary/genesis-25/" }],
     },
     { v: [27, 34], head: "A very expensive bowl of soup",
@@ -449,7 +493,9 @@ export default {
   26: [
     { v: [1, 11], head: "Like his father",
       text: "Isaac tells the same lie about his wife that Abraham told. God still keeps His promises to him.",
-      old: [],
+      old: [
+        ["mhenry", "We have \"an aptness\" to \"imitate even the weaknesses and infirmities of those we have a value for.\""],
+      ],
     },
     { v: [12, 25], head: "Isaac keeps digging",
       text: "People keep taking his wells, and Isaac moves on and digs another one. In the end there is room for everyone.",
@@ -461,7 +507,10 @@ export default {
     },
     { v: [26, 35], head: "Eating with old enemies",
       text: "The king who sent Isaac away comes to make peace, and Isaac makes him dinner.",
-      old: [],
+      old: [
+        ["clarke", "\"A good man has a right to expect God's blessing on his honest industry.\""],
+        ["mhenry", "\"Religion teaches us to be neighbourly.\""],
+      ],
     },
   ],
   27: [
@@ -497,18 +546,24 @@ export default {
   29: [
     { v: [1, 14], head: "Rachel at the well",
       text: "Jacob meets his cousin Rachel, moves a heavy stone, and waters her sheep.",
-      old: [],
+      old: [
+        ["mhenry", "\"It becomes us to speak civilly and respectfully to strangers.\""],
+      ],
       today: [{ who: "C. C. Crawford", say: "Jacob cried because he was so happy that his long trip was over.", url: "https://www.abiblecommentary.com/jacobinpaddenaram.pdf" }],
     },
     { v: [15, 30], head: "Now Jacob is tricked",
       text: "He works seven years to marry Rachel, and his uncle gives him Leah instead. Then he works seven more.",
+      agree: "Jacob loved Rachel, so the long years felt short.",
       old: [
+        ["jfb", "\"Even severe and difficult duties become light when love is the spring of action.\""],
         ["gill", "To Jacob, the years went by quickly. \"He thought that seven years' service was a trifle.\""],
       ],
     },
     { v: [31, 35], head: "God sees Leah",
       text: "Leah feels unloved, but God notices her. One of her sons is Judah, and King David and Jesus come from his family.",
-      old: [],
+      old: [
+        ["mhenry", "Leah \"thankfully acknowledges the kind providence of God.\""],
+      ],
     },
   ],
   30: [
@@ -521,24 +576,33 @@ export default {
     },
     { v: [25, 43], head: "Speckled sheep",
       text: "Laban tries to cheat, but Jacob's flock keeps growing. In the next chapter Jacob says that it was God who did it.",
-      old: [],
+      old: [
+        ["clarke", "\"Even with the little we know, how apt are we to be puffed up!\""],
+        ["mhenry", "\"Our rule is to do as we would be done by, not as we are done by.\""],
+      ],
     },
   ],
   31: [
     { v: [1, 21], head: "Time to go home",
       text: "God tells Jacob to go back. He leaves in secret, and Rachel takes her father's little idols.",
-      old: [],
+      agree: "God was leading Jacob home.",
+      old: [
+        ["mhenry", "\"He would not quit his place till God bade him.\""],
+      ],
       today: [{ who: "David Guzik", say: "Guzik says God had been getting Jacob ready for this moment, even if Jacob didn't notice.", url: "https://enduringword.com/bible-commentary/genesis-31/" }],
     },
     { v: [22, 42], head: "Laban catches up",
       text: "Laban is angry, but God warns him not to hurt Jacob. Jacob says what he has wanted to say for twenty years.",
       old: [
+        ["mhenry", "\"God sometimes appears wonderfully for the deliverance of his people when they are upon the very brink of ruin.\""],
         ["gill", "God saw \"what hardships he endured in Laban's service.\""],
       ],
     },
     { v: [43, 55], head: "A pile of stones",
       text: "They agree to leave each other alone, and they set up stones to mark the promise.",
+      agree: "God would watch over the promise they made.",
       old: [
+        ["mhenry", "\"God is Judge between contending parties, and he will judge righteously.\""],
         ["gill", "God would watch \"when being at a distance, they could not see each other.\""],
       ],
     },
@@ -573,7 +637,10 @@ export default {
     },
     { v: [12, 20], head: "Different roads",
       text: "The brothers go their own ways in peace. Jacob buys some land and builds an altar.",
-      old: [],
+      old: [
+        ["mhenry", "\"There may be those with whom we cannot fall in and yet with whom we need not fall out by the way.\""],
+        ["clarke", "\"When Jacob had got reconciled to God, God reconciled his brother to him.\""],
+      ],
     },
   ],
   34: [
@@ -592,7 +659,9 @@ export default {
   35: [
     { v: [1, 15], head: "Back to Bethel",
       text: "The family gets rid of its idols. Jacob goes back to the place of his dream, and God blesses him again.",
-      old: [],
+      old: [
+        ["mhenry", "\"As many as God loves he will remind of neglected duties.\""],
+      ],
       today: [{ who: "David Guzik", say: "Guzik says the best thing parents can do for their children is choose God's path themselves and lead by example.", url: "https://enduringword.com/bible-commentary/genesis-35/" }],
     },
     { v: [16, 29], head: "Saying goodbye",
@@ -706,7 +775,9 @@ export default {
   42: [
     { v: [1, 17], head: "The brothers come",
       text: "Joseph's brothers bow down in front of him and don't know who he is. It's his dream, coming true.",
-      old: [],
+      old: [
+        ["mhenry", "One place can help another, \"for we are all brethren.\""],
+      ],
     },
     { v: [18, 38], head: "Guilty hearts",
       text: "They still remember what they did more than twenty years before. Joseph has to turn away, because he is crying.",
@@ -722,6 +793,7 @@ export default {
     { v: [1, 14], head: "Judah steps up",
       text: "The food runs out. Judah promises to keep Benjamin safe, and Jacob finally lets him go.",
       old: [
+        ["mhenry", "About giving the money back: \"If we keep it when the oversight is discovered, it is kept by deceit.\""],
         ["gill", "God \"has the hearts of all men in his hands.\""],
       ],
     },
@@ -807,7 +879,9 @@ export default {
   48: [
     { v: [1, 12], head: "Two more sons",
       text: "Jacob treats Joseph's boys, Ephraim and Manasseh, as if they were his own sons.",
-      old: [],
+      old: [
+        ["mhenry", "\"Our comforts are then doubly sweet to us when we see them coming from God's hand.\""],
+      ],
     },
     { v: [13, 22], head: "He crossed his hands",
       text: "Jacob puts his right hand on the younger boy. He does it on purpose, and he was a younger son himself.",
@@ -820,7 +894,9 @@ export default {
   49: [
     { v: [1, 12], head: "Words for his sons",
       text: "Jacob speaks to each son. Judah's family will have the ruler's staff, and many Christians and Jews have seen a promise of the Messiah here.",
-      old: [],
+      old: [
+        ["mhenry", "\"Dying Jacob, at a great distance, saw Christ's day.\""],
+      ],
     },
     { v: [13, 28], head: "A blessing for each one",
       text: "Joseph is called a fruitful branch that grows over the wall.",
@@ -833,7 +909,11 @@ export default {
     },
     { v: [29, 33], head: "Jacob dies",
       text: "He asks to be buried with Abraham, Sarah, Isaac, Rebekah and Leah.",
-      old: [],
+      agree: "Jacob died at peace with God.",
+      old: [
+        ["clarke", "\"His last days were his brightest and his best.\""],
+        ["mhenry", "\"He freely resigned his spirit into the hand of God.\""],
+      ],
     },
   ],
   50: [

@@ -53,7 +53,9 @@ export default {
     },
     { v: [14, 21], head: "This is what Joel said",
       text: "Peter, who had been scared of a servant girl, stands up in front of thousands. He tells them that God had promised to pour out His Spirit on all kinds of people, young and old.",
-      old: [],
+      old: [
+        ["mhenry", "Peter \"now as courageously confesses him.\""],
+      ],
     },
     { v: [22, 36], head: "God raised Him up",
       text: "Peter tells them plainly who Jesus is, that He was killed, and that God raised Him. He explains it from the Psalms that they knew.",
@@ -153,7 +155,9 @@ export default {
     },
     { v: [12, 16], head: "Out in the streets",
       text: "People bring their sick friends out on beds and mats, and all of them are healed.",
-      old: [],
+      old: [
+        ["mhenry", "The apostles' power \"returned to its proper channel, which is that of mercy and grace.\""],
+      ],
     },
     { v: [17, 32], head: "We must obey God",
       text: "They are put in jail, and an angel lets them out. By morning they are teaching again. They say that they have to obey God rather than people.",
@@ -324,7 +328,11 @@ export default {
     },
     { v: [44, 48], head: "The Spirit came on them too",
       text: "Before Peter is done, the Holy Spirit comes on everybody listening. They are baptized that same day.",
-      old: [],
+      agree: "It was plain to everyone that God had done this.",
+      old: [
+        ["clarke", "\"It is no wonder, therefore, that they were amazed.\""],
+        ["mhenry", "\"God bore witness to what he said, and accompanied it with a divine power.\""],
+      ],
     },
   ],
   11: [
@@ -389,7 +397,11 @@ export default {
   13: [
     { v: [1, 3], head: "Sent out",
       text: "While the church in Antioch is worshiping, the Spirit asks for Barnabas and Saul. The church gives up two of its best people.",
-      old: [],
+      agree: "The church prayed, and then it sent them out to work.",
+      old: [
+        ["clarke", "\"They prayed, that God would bless and prosper them in their work.\""],
+        ["mhenry", "\"All that are separated to Christ as his ministers are separated to work.\""],
+      ],
     },
     { v: [4, 12], head: "The governor listens",
       text: "On Cyprus, a magician tries to stop the governor from hearing the good news. He doesn't manage it. From here on, Saul is called Paul.",
@@ -423,7 +435,9 @@ export default {
   14: [
     { v: [1, 7], head: "A divided city",
       text: "In Iconium some people believe and some are angry. Paul and Barnabas stay as long as they can.",
-      old: [],
+      old: [
+        ["mhenry", "\"They were strong in the Lord, and in the power of his might.\""],
+      ],
     },
     { v: [8, 18], head: "We are only human",
       text: "A man who couldn't walk is healed, and the crowd decides that Paul and Barnabas are gods. They are horrified. They tell the people about the God who sends rain and good food.",
@@ -580,7 +594,9 @@ export default {
     },
     { v: [18, 23], head: "On the road again",
       text: "Paul visits Ephesus for a short time, goes home, and then sets out to encourage the churches.",
-      old: [],
+      old: [
+        ["mhenry", "\"This is not the world we are to be together in.\""],
+      ],
     },
     { v: [24, 28], head: "They took him aside",
       text: "Apollos is a wonderful speaker, and he doesn't know the whole story yet. Priscilla and Aquila don't correct him in public. They invite him over.",
@@ -621,7 +637,9 @@ export default {
   20: [
     { v: [1, 6], head: "Traveling friends",
       text: "Paul goes from church to church, encouraging people. The list of friends with him comes from all over the map.",
-      old: [],
+      old: [
+        ["mhenry", "\"We cannot always stand to our purposes.\""],
+      ],
     },
     { v: [7, 12], head: "The boy who fell asleep in church",
       text: "It is Sunday, the room is warm and Paul talks until midnight. Eutychus drops off to sleep and falls from the third floor. Paul runs down to him, and he is alive.",

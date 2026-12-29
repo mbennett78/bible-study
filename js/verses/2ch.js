@@ -39,7 +39,10 @@ export default {
   5: [
     { v: [1, 14], head: "One sound",
       text: "The ark comes in. Singers and trumpets sound together as if they were one, and they sing that God is good. A cloud fills the house.",
-      old: [],
+      agree: "When everyone praised God together, His glory filled the temple.",
+      old: [
+        ["mhenry", "\"Where unity is the Lord commands the blessing.\""],
+      ],
       today: [{ who: "Robert E. Black", say: "It makes us think of the day in Acts 2 when everyone was together and the Holy Spirit came.", url: "https://www.abiblecommentary.com/thearkandthetemple.pdf" }],
     },
   ],
@@ -197,7 +200,9 @@ export default {
     },
     { v: [20, 37], head: "Singers in front",
       text: "He puts the singers in front of the soldiers. By the time they get there, the battle is over.",
+      agree: "They praised God first, and then He gave them the win.",
       old: [
+        ["mhenry", "\"When they did but begin the work of praise God perfected the work of their deliverance.\""],
         ["moody", "\"Praise first, then victory.\""],
       ],
     },
@@ -256,13 +261,18 @@ export default {
   26: [
     { v: [1, 15], head: "God helped him",
       text: "Uzziah is king at sixteen. He looks for God, and things go well. He builds towers and loves farming.",
+      agree: "Uzziah did well because God helped him.",
       old: [
+        ["mhenry", "\"Those only prosper whom God makes to prosper; for prosperity is his gift.\""],
         ["gill", "He won \"by the help of God.\""],
       ],
     },
     { v: [16, 23], head: "Then he got proud",
       text: "When he is strong, he thinks that he can do the priests' job. He gets a skin disease and has to live alone.",
-      old: [],
+      agree: "Uzziah's trouble was pride.",
+      old: [
+        ["mhenry", "\"Pride was at the bottom of his transgression.\""],
+      ],
       today: [{ who: "David Guzik", say: "Guzik sees Uzziah as an example of someone who handled hard times better than success.", url: "https://enduringword.com/bible-commentary/2-chronicles-26/" }],
     },
   ],
@@ -306,12 +316,17 @@ export default {
   30: [
     { v: [1, 12], head: "Everyone is invited",
       text: "Hezekiah sends letters to the north too. Some people laugh, and some come.",
-      old: [],
+      agree: "Everyone was invited to come back to God.",
+      old: [
+        ["mhenry", "\"Give him your hand, in token of giving him your heart.\""],
+      ],
       today: [{ who: "Robert E. Black", say: "The runners with the letters are like the people Jesus sent ahead to tell the towns that He was coming.", url: "https://www.abiblecommentary.com/hezekiahandthepassover.pdf" }],
     },
     { v: [13, 27], head: "God looks at the heart",
       text: "Many people haven't gotten ready the right way. Hezekiah prays for them, and God forgives them. They're so happy that they stay another week.",
+      agree: "God listened, and He forgave them.",
       old: [
+        ["clarke", "\"God accepted the fruits of that pious disposition which himself had infused.\""],
         ["spurgeon", "\"Prayer is an open door which none can shut.\""],
       ],
     },
@@ -360,7 +375,9 @@ export default {
   34: [
     { v: [1, 13], head: "A young king looks for God",
       text: "At sixteen Josiah starts to look for God. At twenty he starts to clean out the idols.",
+      agree: "Josiah looked for God while he was still young.",
       old: [
+        ["mhenry", "\"While he was young, about sixteen years old, he began to seek after God.\""],
         ["gill", "He began \"to pray unto him, to seek after the knowledge of him.\""],
       ],
     },
@@ -392,7 +409,10 @@ export default {
     },
     { v: [22, 23], head: "You can go home",
       text: "The book ends with good news. The king of Persia tells the people that they can go home and build the temple again.",
-      old: [],
+      agree: "God kept His word, and His people could go home.",
+      old: [
+        ["mhenry", "\"God will be found true to every word he has spoken.\""],
+      ],
       today: [{ who: "Robert E. Black", say: "It was God who brought Cyrus along at the right time.", url: "https://www.abiblecommentary.com/reformationofjosiah.pdf" }],
     },
   ],

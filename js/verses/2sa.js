@@ -18,7 +18,10 @@ export default {
   2: [
     { v: [1, 7], head: "King of Judah",
       text: "David asks God where to go. He becomes king of one tribe, and he thanks the men who buried Saul.",
-      old: [],
+      agree: "God led David to Hebron.",
+      old: [
+        ["mhenry", "\"By direction from God he went up to Hebron.\""],
+      ],
       today: [{ who: "Willard Winter", say: "David waited many years for this. God led him one step at a time.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
     },
     { v: [8, 32], head: "Two kings",
@@ -75,7 +78,9 @@ export default {
     },
     { v: [12, 23], head: "Dancing",
       text: "David tries again, the right way this time. He is so happy that he dances. His wife is ashamed of him, but he says that he did it for God.",
+      agree: "David was glad, and he gave God everything he had in worship.",
       old: [
+        ["mhenry", "\"All our might is little enough to be employed in holy duties.\""],
         ["gill", "Being chosen as king \"was a high honour conferred upon him, and required the utmost gratitude.\""],
       ],
     },
@@ -98,7 +103,9 @@ export default {
     },
     { v: [18, 29], head: "Who am I?",
       text: "David sits down in front of God and says thank you. He asks God to do just what He has promised.",
+      agree: "God's promises gave David reason to pray and to give thanks.",
       old: [
+        ["mhenry", "\"If that man, the Lord God, be ours, what can we ask or think of more?\""],
         ["spurgeon", "\"He loves to see His children bring them up to Him.\""],
       ],
     },
@@ -106,7 +113,9 @@ export default {
   8: [
     { v: [1, 14], head: "David wins",
       text: "God helps David everywhere he goes. The Bible doesn't hide how rough these wars were.",
+      agree: "God kept David safe in his battles.",
       old: [
+        ["mhenry", "\"It is through God that we do valiantly.\""],
         ["gill", "God \"covered his head in the day of battle.\""],
       ],
     },
@@ -162,7 +171,9 @@ export default {
     },
     { v: [15, 25], head: "David's little boy",
       text: "The baby gets sick and dies. David believes that he will go to him one day. Later Solomon is born, and God loves him.",
+      agree: "David hoped to be with his little boy again.",
       old: [
+        ["mhenry", "\"God calls those his children that are born unto him; and, if they be his, he will save them.\""],
         ["gill", "David hoped to go \"to heaven and eternal happiness, where his soul was.\""],
       ],
     },
@@ -300,7 +311,10 @@ export default {
   22: [
     { v: [1, 20], head: "My rock",
       text: "David sings about all the times that God saved him. God heard him and pulled him out of deep water. Psalm 18 is nearly the same song.",
-      old: [],
+      agree: "Looking back at God's help makes us thankful.",
+      old: [
+        ["mhenry", "\"Those that have received many signal mercies from God ought to give him the glory of them.\""],
+      ],
       today: [{ who: "Willard Winter", say: "When we look back, we can all find times when God helped us.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
     },
     { v: [21, 51], head: "My lamp",
@@ -326,7 +340,9 @@ export default {
   24: [
     { v: [1, 14], head: "Counting soldiers",
       text: "David wants to know how big his army is, and then he feels bad about it. He asks God to forgive him and trusts God to be kind.",
+      agree: "David was proud, and then he saw that he had done wrong.",
       old: [
+        ["jfb", "\"His eyes were not opened to the heinousness of his sin.\""],
         ["gill", "For months David hadn't felt that it was wrong. \"Now he began to see the pride and haughtiness of his heart.\""],
       ],
     },

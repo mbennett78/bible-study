@@ -14,7 +14,9 @@ export default {
   2: [
     { v: [1, 10], head: "The king asks why he's sad",
       text: "Nehemiah is scared. He says a quick prayer, and then he asks to go home and build. The king says yes.",
+      agree: "God changed the king's mind.",
       old: [
+        ["clarke", "Nehemiah \"attributes every thing to God.\""],
         ["gill", "It was \"the kind providence of God, which wrought on the heart of the king.\""],
       ],
     },
@@ -64,7 +66,9 @@ export default {
     },
     { v: [14, 19], head: "A governor who shares",
       text: "Nehemiah doesn't take the pay that he could have had. He feeds many people at his own table.",
+      agree: "Nehemiah was fair because he respected God.",
       old: [
+        ["mhenry", "He didn't take more \"because of the fear of God.\""],
         ["gill", "Nehemiah could have taken more from the people. He didn't, \"because the fear of God was upon his heart.\""],
       ],
     },
@@ -72,7 +76,9 @@ export default {
   6: [
     { v: [1, 14], head: "I can't come down",
       text: "His enemies ask for a meeting five times and spread lies about him. Nehemiah says that he is doing a great work and can't stop.",
+      agree: "Nehemiah kept working when others tried to scare him.",
       old: [
+        ["mhenry", "\"Every temptation to draw us from duty should quicken us so much the more to duty.\""],
         ["wesley", "He hears Nehemiah say, \"Shall I now dishonour God and religion?\""],
       ],
     },
@@ -87,7 +93,9 @@ export default {
   7: [
     { v: [1, 4], head: "Watching the gates",
       text: "Nehemiah puts his brother and another honest man in charge.",
+      agree: "Hananiah could be trusted because he feared God.",
       old: [
+        ["mhenry", "\"Those that fear God must evidence it by their being faithful to all men.\""],
         ["gill", "\"Hananiah was exemplary in his fear of God, few were equal to him.\""],
       ],
     },
