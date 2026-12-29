@@ -1,4 +1,4 @@
-// After setup, new people are offered a short video, once. When it's over, closed or skipped, they're asked
+// After setup, new people are offered the main video, then the kids' video, once. After those, they're asked
 // whether they'd like a tour. Later asks one more time, the next time the app opens. Yes, No, or a second
 // Later, and it never asks again.
 // Run: node tests/e2e/touroffer.mjs
@@ -23,6 +23,9 @@ const inReach = (p, count) =>
       }),
     count,
   );
+// Which video is on offer.
+const film = (p) =>
+  p.$eval("#tourOffer[open] .offer-film", (i) => /(main|kids)-small/.exec(i.src)[1]).catch(() => null);
 const tap = (p, sel) => p.click(sel, { timeout: 5000 });
 const settle = (p) => p.waitForTimeout(500);
 
@@ -73,10 +76,13 @@ try {
     let p = await open(viewport, null);
     says("nothing asks during setup", !(await asking(p)) && !(await offering(p)));
     await finishSetup(p);
-    says("finishing setup offers the video first", (await offering(p)) && !(await asking(p)));
-    says("Watch and Skip are on the screen", await inReach(p, 2));
+    says("finishing setup offers the main video first", (await offering(p)) && !(await asking(p)));
+    says("Watch, Skip and Skip all are on the screen", (await film(p)) === "main" && (await inReach(p, 3)));
     await tap(p, "[data-video-skip]");
-    says("Skip goes on to the tour question", (await asking(p)) && !(await watching(p)));
+    says("Skip goes on to the kids' video", (await film(p)) === "kids" && !(await asking(p)));
+    says("Watch and Skip are on the screen again", await inReach(p, 2));
+    await tap(p, "[data-video-skip]");
+    says("a second Skip goes on to the tour question", (await asking(p)) && !(await watching(p)));
     says("all three answers are on the screen", await inReach(p, 3));
     await tap(p, "[data-tour-later]");
     says("Later puts it away", !(await asking(p)));
@@ -99,14 +105,17 @@ try {
     await finishSetup(p);
     await tap(p, "[data-video-watch]");
     says("Watch plays the video", await watching(p));
-    says(
-      "the study Bible's video, for this look",
-      /main\.mp4/.test(await p.getAttribute(".film-sheet video", "src")),
-    );
+    says("the main video comes first", /main\.mp4/.test(await p.getAttribute(".film-sheet video", "src")));
     says("nothing else is in the way of it", !(await p.locator("#tourOffer[open]").count()));
     await tap(p, ".film-sheet .ws-close");
     await settle(p);
-    says("✕ on the video goes on to the tour question", (await asking(p)) && !(await watching(p)));
+    says("✕ on it goes on to the kids' video", (await film(p)) === "kids" && !(await watching(p)));
+    await tap(p, "[data-video-watch]");
+    says("which plays too", /kids\.mp4/.test(await p.getAttribute(".film-sheet video", "src")));
+    says("with no second button for the other one", !(await p.locator("[data-film-other]").count()));
+    await tap(p, "[data-film-done]");
+    await settle(p);
+    says("Done goes on to the tour question", (await asking(p)) && !(await watching(p)));
     await tap(p, "[data-tour-yes]");
     says("Yes starts the tour", await p.locator(".tour-card").isVisible());
     says(
@@ -124,14 +133,21 @@ try {
     // No, on the first question
     p = await open(viewport, null);
     await finishSetup(p);
-    await tap(p, "[data-video-watch]");
-    await tap(p, "[data-film-other]");
-    await tap(p, "[data-film-done]");
-    await settle(p);
-    says("Done, after the other video, goes on to the tour question", await asking(p));
+    await tap(p, "[data-video-skip]");
+    await tap(p, "[data-video-skip]");
     await tap(p, "[data-tour-no]");
     await reopen(p);
     says("after No it never asks again", !(await asking(p)));
+    await p.context().close();
+
+    // Straight in
+    p = await open(viewport, null);
+    await finishSetup(p);
+    await tap(p, "[data-skip-all]");
+    await settle(p);
+    says("Skip all and start leaves nothing in the way", !(await p.locator("dialog[open]").count()));
+    await reopen(p);
+    says("and nothing is asked again", !(await asking(p)) && !(await offering(p)));
     await p.context().close();
 
     // Closed with ✕ instead of an answer: the same as Later
@@ -139,7 +155,10 @@ try {
     await finishSetup(p);
     await tap(p, "#tourOffer .dlg-x");
     await settle(p);
-    says("closing the video's offer with ✕ goes on to the tour question", await asking(p));
+    says("closing the first offer with ✕ goes on to the kids' video", (await film(p)) === "kids");
+    await tap(p, "#tourOffer .dlg-x");
+    await settle(p);
+    says("closing that one goes on to the tour question", await asking(p));
     await tap(p, "#tourOffer .dlg-x");
     await reopen(p);
     says("closing it with ✕ asks once more", await asking(p));
@@ -149,18 +168,18 @@ try {
     await p.context().close();
   }
 
-  // The For kids look has its own video
+  // The For kids look is offered both too, and Escape works like ✕
   let p = await open({ width: 390, height: 844 }, { name: "Mary", style: "animated", lookPicked: true });
   if (!(await p.locator("#setup[open]").count())) await p.click("#homeSetupGo");
   await finishSetup(p);
+  check("For kids look: the main video first", (await film(p)) === "main");
   await tap(p, "[data-video-watch]");
-  check(
-    "For kids look: plays the kids' video",
-    /kids\.mp4/.test(await p.getAttribute(".film-sheet video", "src")),
-  );
   await p.keyboard.press("Escape");
   await settle(p);
-  check("For kids look: Escape goes on to the tour question", await asking(p));
+  check("For kids look: Escape goes on to the kids' video", (await film(p)) === "kids");
+  await p.keyboard.press("Escape");
+  await settle(p);
+  check("For kids look: and then to the tour question", await asking(p));
   await p.context().close();
 
   // The video won't load: closing it still goes on
@@ -172,7 +191,7 @@ try {
   check("no video: it says so", await p.isVisible("#filmTrouble"));
   await tap(p, "[data-film-done]");
   await settle(p);
-  check("no video: and goes on to the tour question", await asking(p));
+  check("no video: and goes on to the next one", (await film(p)) === "kids");
   await p.context().close();
 
   // No internet at all: straight to the tour question
@@ -182,7 +201,7 @@ try {
   check("no internet: only the tour question", (await asking(p)) && !(await offering(p)));
   await p.context().close();
 
-  // The app was put away while the video was on offer
+  // The app was put away while a video was on offer
   p = await open({ width: 390, height: 844 }, null);
   await finishSetup(p);
   await reopen(p);

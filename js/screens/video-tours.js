@@ -10,7 +10,8 @@ const FILMS = {
 const sheet = document.createElement("dialog");
 let afterwards = null; // what to do once the window is closed
 
-// Puts one film in the window and starts it. If the device won't start it by itself, its play button is right there.
+// Puts one film in the window and starts it. After setup, the other film is offered next anyway, so its button is left out.
+// If the device won't start it by itself, its play button is right there.
 function showFilm(which) {
   const other = which === "kids" ? "main" : "kids";
   sheet.innerHTML = `<div class="ws-head"><h2>${esc(FILMS[which])}</h2><button type="button" class="ws-close" aria-label="Close">✕</button></div>
@@ -18,7 +19,7 @@ function showFilm(which) {
     <div class="film-body">
       <video controls playsinline preload="metadata" poster="videos/${which}.jpg" src="videos/${which}.mp4" aria-label="${esc(FILMS[which])}, a short video tour. Its words are on the screen."></video>
       <div class="film-foot">
-        <button type="button" class="wb-new" data-film-other>▶ ${esc(FILMS[other])}</button>
+        ${afterwards ? "" : `<button type="button" class="wb-new" data-film-other>▶ ${esc(FILMS[other])}</button>`}
         <button type="button" class="big-btn" data-film-done>Done</button>
       </div>
     </div>`;
@@ -29,7 +30,7 @@ function showFilm(which) {
   });
   sheet.querySelector(".ws-close").addEventListener("click", () => sheet.close());
   sheet.querySelector("[data-film-done]").addEventListener("click", () => sheet.close());
-  sheet.querySelector("[data-film-other]").addEventListener("click", () => {
+  sheet.querySelector("[data-film-other]")?.addEventListener("click", () => {
     film.pause();
     showFilm(other);
   });

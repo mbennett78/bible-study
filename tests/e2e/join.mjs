@@ -92,8 +92,7 @@ try {
       await page.click("#setupNext");
       await page.waitForTimeout(150);
     }
-    await page.click("[data-video-skip]"); // the video and the tour, each offered once
-    await page.click("[data-tour-no]");
+    await page.click("[data-skip-all]"); // the videos and the tour, offered once
     direct.length = 0; // start the count once they're in
     await page.evaluate(() => {
       document.querySelector(".tour-skip")?.click();

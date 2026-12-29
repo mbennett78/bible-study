@@ -164,8 +164,7 @@ const runs = {
       await page.waitForTimeout(150);
     }
     check("a pick in setup shows right away", (await look(page)) === "chapel");
-    await page.click("[data-video-skip]"); // the video and the tour, each offered once
-    await page.click("[data-tour-no]");
+    await page.click("[data-skip-all]"); // the videos and the tour, offered once
     await reopen(page);
     check("and after closing and opening", (await look(page)) === "chapel");
     await pick(page, "classic");
