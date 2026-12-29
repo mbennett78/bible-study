@@ -67,7 +67,7 @@ export const APP_GUIDE = [
   },
   {
     keys: /\b(prepare|write|make|plan|start|type|create|find|teach|present|print|where)\b.*\b(bible class(es)?|class notes?|class outline|(my|a|the) (\w+ )?outlines?|(my|a|new|bible) lessons?)\b|teach from my notes|\blead(ing)? (a |my )?(bible )?class/,
-    say: "On the Lessons page, make a lesson for a class, devotional or sermon, then tap ▶ Present. It fills the screen in big words, so there's nothing to print, and every passage is a tap away. To keep Lessons on your toolbar, go to Settings, Appearance, Toolbar buttons, and turn on Create lessons.",
+    say: "On the Lessons page, make a lesson for a class, devotional or sermon, then tap ▶ Present. It fills the screen in big words, so there's nothing to print, and every passage is a tap away. To keep Lessons on your toolbar, go to Settings, Lessons and toolbar, and turn on Create lessons.",
     go: ["teaching", null],
     label: "Open Lessons",
     sure: true,
