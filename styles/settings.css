@@ -564,6 +564,7 @@ details.set-group[open] > summary { display: none; }
 .set-bar { container-type: inline-size; }
 @container (max-width: 25rem) { .set-bar .set-x span { display: none; } }
 @container (max-width: 15.5rem) { .set-bar .set-done-btn { display: none; } }
+.set-group .set-part a { color: var(--accent); }
 .set-group .set-part { scroll-margin-top: calc(var(--top-h, 60px) + 76px); }
 
 /* Inside a group: a few parts, each a titled bar that opens. The bar shows the current choice. */
