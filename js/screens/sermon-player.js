@@ -40,7 +40,7 @@ const playerUrl = (id, which, origin) =>
   })}`;
 
 // The address that plays one video.
-const oneVideoUrl = (code, origin) =>
+export const oneVideoUrl = (code, origin) =>
   `${YOUTUBE}/embed/${code}?${new URLSearchParams({ autoplay: "1", playsinline: "1", rel: "0", enablejsapi: "1", origin })}`;
 
 const box = () => $("#sermonPlayer");

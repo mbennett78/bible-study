@@ -154,6 +154,13 @@ export function linkRefs(html) {
   });
 }
 
+// Plain writing as paragraphs, made safe, with every reference in it a button.
+export const linkedParagraphs = (text) =>
+  linkRefs(esc(text))
+    .split(/\n{2,}/)
+    .map((p) => `<p>${p.replace(/\n/g, "<br>")}</p>`)
+    .join("");
+
 // A small window with the passage, so a note (or a class) can stay open underneath.
 const peekSheet = document.createElement("dialog");
 
@@ -206,7 +213,7 @@ export function initScriptureLinks() {
     "click",
     (e) => {
       const b = e.target.closest?.("[data-peek]");
-      if (!b) return;
+      if (!b || b.closest(".teach-sheet")) return; // while teaching, passages open right there (teaching-view.js)
       e.preventDefault();
       e.stopPropagation();
       refPeek(b.dataset.peek);

@@ -17,6 +17,7 @@ import { renderSetupCard } from "./setup.js";
 import { renderPath } from "./study-paths.js";
 import { closeSettingsGroups } from "./settings-layout.js";
 import { renderSermons } from "./sunday-sermons.js";
+import { keepLesson, renderTeaching } from "./teaching-page.js";
 
 // Shows one of the main pages. Step by step:
 //   1. Put away anything open, and save the reading place.
@@ -38,6 +39,7 @@ const NAMES = {
   path: "Bible study",
   journal: "Journal",
   notes: "My Notes",
+  teaching: "Lessons",
   sermons: "Sermons",
   settings: "Settings",
 };
@@ -132,6 +134,7 @@ function drawView(name, asLeft = false) {
   }
   document.querySelector(".written-sheet[open]")?.close();
   savePlace();
+  keepLesson();
   setRefDrawer(false);
   setBarsAway(false);
   // The Journal button opens straight onto the journal, without the rest of My reading above it.
@@ -170,6 +173,7 @@ function drawView(name, asLeft = false) {
   if (name === "books") showKeepReading();
   if (asLeft) return;
   if (name === "notes") renderNotesList();
+  if (name === "teaching") renderTeaching();
   if (name === "read") showPassageMood();
   if (name === "home") renderHome();
   if (name === "books") renderMyStudy();

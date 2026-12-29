@@ -5,6 +5,8 @@ export const NEWS = [
     id: "2026-12-26",
     title: "What's new this week",
     items: [
+      "🎓 Create lessons, an extra you can turn on: plan a Bible class, devotional or sermon, add copies of your notes, videos and songs, then tap ▶ Present for big, easy-to-read words with the Bible beside them.",
+      "🧰 Choose your toolbar: add or take off buttons in Settings, under Appearance, Toolbar buttons.",
       "🎉 Family game in Bible Spin: share a game code, and everyone plays the same questions on their own phone or tablet. Family duel now has Easy, Medium and Challenging too.",
       "🎨 Five new looks: Peacocks, Country Farms, Crosses, Woodland Trail and Rose Courtyard. They're in Settings, under Appearance.",
       "📖 For kids look: Bible stories now turn like a storybook. Tap Next, and the picture changes with the verses. More than 500 chapters have a story, and the last page leads to the next one. Tap Full screen, or pinch the picture, to zoom in and look around.",
