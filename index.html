@@ -83,7 +83,7 @@
     <!-- Jump, the open passages, and the three ways to read: this stays in view while reading and on
          the Bible study pages, like frozen rows. -->
     <div class="pass-bar" id="passBar" role="group" aria-label="Jump, open passages and how to read">
-      <!-- Only while reading a chapter picked on another page, such as My reading -->
+      <!-- Only while reading a chapter picked on another page, such as My history -->
       <button type="button" class="jump-btn way-back" id="wayBack" hidden><strong></strong></button>
       <button type="button" class="jump-btn" id="jumpBtn" aria-label="Jump to another passage"><svg class="jump-mark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.6L5 21V4.5a1 1 0 0 1 1-1z" fill="currentColor"/></svg><strong>Jump<span class="jump-more"> to another passage</span></strong></button>
       <div class="pass-tabs" id="passTabs"></div>
@@ -236,7 +236,7 @@
     <!-- Books / tracker -->
     <section id="view-books" class="view" aria-label="Books" hidden>
       <div id="studyScene"></div>
-      <h1>My reading</h1>
+      <h1>My history</h1>
       <p class="muted mybible-sub">Chapters you finish are checked off here.</p>
       <button class="mybible-go" id="myBibleGo"><span class="mbg-icon" aria-hidden="true">📖</span><span><strong>Keep reading</strong><small id="myBibleGoRef">John 1</small></span><span aria-hidden="true">›</span></button>
       <button class="mybible-go find-go" id="findGo"><span class="mbg-icon" aria-hidden="true">🔍</span><span><strong>Find a verse</strong><small>By what it's about, or the words you remember</small></span><span aria-hidden="true">›</span></button>
@@ -414,7 +414,7 @@
       <details class="card set-part">
         <summary><h2>My progress</h2><small data-now="progress">Reading pace and quiz scores</small></summary>
         <label class="switch-row"><span>One-year pace<small>Suggest today's reading to finish your path in a year, and adjust if you fall behind</small></span><input type="checkbox" id="modePace" role="switch"></label>
-        <label class="switch-row"><span>Keep my Bible knowledge record<small>After each quiz you always see your score. With this on, the app also keeps your scores so you can see how you're growing, in Bible study under My reading. Only you can see it. Turn it off for no record at all.</small></span><input type="checkbox" role="switch" id="knowledgeRecord"></label>
+        <label class="switch-row"><span>Keep my Bible knowledge record<small>After each quiz you always see your score. With this on, the app also keeps your scores so you can see how you're growing, in Bible study, under My study path, My history. Only you can see it. Turn it off for no record at all.</small></span><input type="checkbox" role="switch" id="knowledgeRecord"></label>
         <button type="button" class="small" id="clearKnowledge">Clear my knowledge record</button>
       </details>
 
@@ -538,8 +538,13 @@
       </details>
 
       <details class="card set-part tour-card-settings">
-        <summary><h2>Take the tour</h2><small>A short, friendly look around</small></summary>
+        <summary><h2 data-find="video movie demonstration show me how">Take the tour</h2><small>Step by step, or watch a short video</small></summary>
         <button type="button" class="big-btn" data-tour>🧭 Take the tour</button>
+        <p class="film-lead">Or watch a video, less than 2 minutes each:</p>
+        <div class="film-choices">
+          <button type="button" data-film="main"><img src="videos/main-small.jpg" alt="" loading="lazy" width="320" height="180"><span>▶ The study Bible</span></button>
+          <button type="button" data-film="kids"><img src="videos/kids-small.jpg" alt="" loading="lazy" width="320" height="180"><span>▶ Kids’ animated Bible</span></button>
+        </div>
       </details>
 
       <details class="card set-part news-settings">

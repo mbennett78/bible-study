@@ -15,7 +15,7 @@ import { openPicker } from "./passage-picker.js";
 import { openChapter, sanitize } from "./reader.js";
 import { seasonPrayerHtml } from "./seasonal-prayers.js";
 import { SETUP_STEPS, openSetup, setupSet, setupState } from "./setup.js";
-import { nextUnread, updatePathBits } from "./study-paths.js";
+import { nextUnread, renderPath, updatePathBits } from "./study-paths.js";
 
 /* ---------- Home: the four study paths ---------- */
 export const PATH_ICONS = {
@@ -66,6 +66,10 @@ export function wirePathCards(root) {
       renderMargin();
       const next = nextUnread(id);
       if ((wasActive || b.dataset.readNow) && next) {
+        if (!wasActive) {
+          renderPath(); // so ‹ Bible study comes back to the study they started
+          window.scrollTo(0, 0);
+        }
         goPassage(next.book, next.chapter);
       } else showView("path");
     }),

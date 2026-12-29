@@ -351,11 +351,12 @@ async function visit(size, viewport, look) {
       );
       return { was, chapter };
     };
-    await part("picked in My reading", async () => {
+    await part("picked in My history", async () => {
       await toVerse();
       const started = await place();
       const chapter = await p.textContent("#refLabel");
       await tap(p, ".tabbar [data-view=path]");
+      if (await p.locator("#myPath").count()) await tap(p, "#myPath > summary");
       await tap(p, "#toMyBible");
       await settle(p);
       await p.evaluate(() =>
@@ -364,10 +365,10 @@ async function visit(size, viewport, look) {
           .forEach((d) => (d.open = ["PSA", "ACT"].includes(d.dataset.book))),
       );
       await settle(p);
-      await picked("My reading", '#view-books [data-book=ACT] [data-ch="2"]', "My reading");
+      await picked("My history", '#view-books [data-book=ACT] [data-ch="2"]', "My history");
       await tap(p, "#view-books [data-seg=history]");
       await settle(p);
-      await picked("My reading's history", `#historyList [data-key="ACT.2"]`, "My reading");
+      await picked("My history's history", `#historyList [data-key="ACT.2"]`, "My history");
       // Marked as read on the way: the page is drawn again, and still at the same spot
       await tap(p, "#view-books [data-seg=progress]");
       await settle(p);
@@ -386,14 +387,14 @@ async function visit(size, viewport, look) {
       await settle(p, 700);
       const is = await page();
       say(
-        "My reading, after finishing the chapter: goes back to the same spot",
+        "My history, after finishing the chapter: goes back to the same spot",
         Math.abs(is.y - was.y) < 60 && is.open.join() === was.open.join(),
         JSON.stringify([was, is]),
       );
       // And on back, through Bible study, to the chapter they were reading first
       await tap(p, "#pageClose");
       await settle(p);
-      say("My reading: ✕ goes back to Bible study", (await page()).view === "view-path");
+      say("My history: ✕ goes back to Bible study", (await page()).view === "view-path");
       await tap(p, "#pageClose");
       await settle(p, 900);
       const now = await place();
@@ -411,17 +412,22 @@ async function visit(size, viewport, look) {
       await settle(p);
       if ((await page()).view !== "view-path") await tap(p, ".tabbar [data-view=path]");
       await settle(p);
+      await tap(p, "#myPath > summary");
       await tap(p, "#stageList .stage:nth-of-type(3) > summary");
       await settle(p, 600);
       await p.evaluate(
         () => (document.querySelectorAll("#stageList .stage")[2].querySelector(".reading").open = true),
       );
       await settle(p);
-      await picked("Bible study", "#stageList .stage:nth-of-type(3) .reading[open] [data-b]", "Bible study");
+      await picked(
+        "Bible study",
+        "#stageList .stage:nth-of-type(3) .reading[open] [data-b]",
+        "My study path",
+      );
       await picked(
         "Bible study, a second time",
         "#stageList .stage:nth-of-type(3) .reading[open] [data-b]",
-        "Bible study",
+        "My study path",
       );
       const row = p.locator("#stageList .stage:nth-of-type(3) .sd-row").first();
       await row.waitFor({ state: "attached" });
@@ -431,7 +437,7 @@ async function visit(size, viewport, look) {
         d.open = true;
       });
       await settle(p, 600);
-      if (await p.locator(".sd-read").count()) await picked("a devotional", ".sd-read", "Bible study");
+      if (await p.locator(".sd-read").count()) await picked("a devotional", ".sd-read", "My study path");
       // The Read button goes to the Bible itself
       await tap(p, ".tabbar [data-view=read]");
       await settle(p);
@@ -561,6 +567,27 @@ async function visit(size, viewport, look) {
       await tap(p, "#pageClose");
       await settle(p);
       say("the tour from Settings: ✕ still leaves Settings", (await place()).view !== "settings");
+    });
+    await part("a video tour", async () => {
+      await tap(p, "#gearBtn");
+      await tap(p, '[data-group="sg-help"] > summary');
+      await tap(p, ".tour-card-settings:not([open]) > summary").catch(() => {});
+      await settle(p);
+      const spot = () => p.$eval("[data-film=kids]", (b) => Math.round(b.getBoundingClientRect().y));
+      await p.locator("[data-film=kids]").scrollIntoViewIfNeeded();
+      const was = await spot();
+      await p.locator("[data-film=kids]").click();
+      await settle(p);
+      say("a video tour: opens", await p.isVisible(".film-sheet video"));
+      await p.click("[data-film-other]");
+      const now = await p.$eval(".film-sheet video", (v) => v.getAttribute("src"));
+      say("a video tour: the other one is one tap away", now === "videos/main.mp4");
+      await closeX(p);
+      await settle(p);
+      say("a video tour: closing it stops the video", !(await p.$(".film-sheet video")));
+      say("a video tour: and goes back to the same spot", Math.abs((await spot()) - was) < 4);
+      await tap(p, '[data-group="sg-help"] .set-x');
+      await settle(p);
     });
     await part("a page of Settings", async () => {
       await tap(p, "#gearBtn");

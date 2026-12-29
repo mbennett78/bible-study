@@ -56,8 +56,14 @@ async function run([label, viewport, uiScale]) {
 
   await page.goto(site.url);
   await page.waitForTimeout(700);
-  await view("path");
+  const openPath = async () => {
+    await view("path");
+    await page.click("#myPath > summary");
+  };
+  await openPath();
   const one = stage(0);
+  await one.locator("summary").first().click();
+  await page.waitForTimeout(300);
   says("no answers yet, so no list of them", !(await page.isVisible("#myAnswers")));
   says(
     "in a part: books, then Quick check, then the devotionals",
@@ -119,7 +125,7 @@ async function run([label, viewport, uiScale]) {
   // 3. Coming back later: after a restart, the answers are in the path
   await page.reload();
   await page.waitForTimeout(700);
-  await view("path");
+  await openPath();
   await page.click("#myAnswers > summary");
   const list = await page.textContent("#myAnswers");
   says("My answers has them after a restart", /Elm Street/.test(list) && /The garden/.test(list), list);
@@ -139,6 +145,7 @@ async function run([label, viewport, uiScale]) {
   for (const id of ["general", "audience", "themes", "chronological"]) {
     await page.click(`[data-switch=${id}]`);
     await page.waitForTimeout(150);
+    await page.click("#myPath > summary");
     await page.$$eval("#stageList .stage", (all) => all.forEach((s) => (s.open = true)));
     await page.waitForTimeout(500);
     says(
@@ -168,7 +175,8 @@ async function run([label, viewport, uiScale]) {
   });
   await page.reload();
   await page.waitForTimeout(700);
-  await view("path");
+  await openPath();
+  await one.locator("summary").first().click();
   await part.locator("summary").first().click();
   await part.locator(".dv-q").first().waitFor();
   says(

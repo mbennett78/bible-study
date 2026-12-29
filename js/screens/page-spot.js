@@ -1,5 +1,5 @@
 // Remembers exactly how a page was left, so coming back to it finds everything where it was: how far
-// down it was, which parts were unfolded, and which tab of My reading was open.
+// down it was, which parts were unfolded, and which tab of My history was open.
 import { $ } from "../core/dom.js";
 import { store } from "../core/store.js";
 import { segment, setSegment } from "./my-reading.js";
@@ -33,7 +33,7 @@ export function spotOn(name) {
 export const sameAsLeft = (spot) =>
   !store.get("journalLock") && spot.saw === whatItShows() && spot.segment === segment;
 
-// Chooses the tab of My reading that was open, before the page is drawn.
+// Chooses the tab of My history that was open, before the page is drawn.
 export const chooseSegment = (spot) => {
   if (spot.name === "books") setSegment(spot.segment);
 };

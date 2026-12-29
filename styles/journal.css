@@ -191,6 +191,7 @@ body.hide-journal.hide-diary .segments [data-seg="journal"] { display: none; }
 /* While the notes are locked, only the title and the number pad show. Before the first note, only
    ＋ New note and one line show. */
 #view-notes.is-empty .written-go { display: none; }
+#view-notes.is-few :is(.notes-find, .notes-filter, .notes-by) { display: none; }
 #view-notes:is(.is-locked, .is-empty) :is(.mybible-sub, .notes-find, .notes-filter, .notes-by, .notes-print-row, .np-plus, .np-kinds) { display: none; }
 .lock-what { font-weight: 700; margin: 14px 0 2px; }
 .kp-forgot { min-height: 44px; padding: 0 12px; font-size: 1.05rem; }
@@ -1214,7 +1215,7 @@ h4.note-h { font-family: var(--sans); font-size: 1.05em; margin: .8em 0 .2em; }
 .np-acts .np-del { color: #9b3b2e; }
 .np-acts .np-del[data-sure="1"] { background: #9b3b2e; color: #fff; border-color: #9b3b2e; }
 
-/* The Journal button: just the journal. My reading (books, history, saved) opens from Bible study. */
+/* The Journal button: just the journal. My history (books, history, saved) opens from Bible study. */
 body.journal-only #view-books > :is(h1, .mybible-sub, .mybible-go, .segments) { display: none; }
 
 /* Everything I've written: a table of contents of journal entries and notes */

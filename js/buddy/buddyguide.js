@@ -255,8 +255,8 @@ export const APP_GUIDE = [
     label: "Open Bible study",
   },
   {
-    keys: /left off|leave off|where (was|am) i|keep reading|last (chapter|time)|my bible|my reading/,
-    say: "The Read button and My reading both take you right back to where you left off.",
+    keys: /left off|leave off|where (was|am) i|keep reading|last (chapter|time)|my bible|my reading|my history/,
+    say: "The Read button and My history both take you right back to where you left off.",
     go: ["books", "#myBibleGo"],
     label: "Take me there",
   },
@@ -315,8 +315,8 @@ export const APP_GUIDE = [
     label: "Show me",
   },
   {
-    keys: /tour|show me around/,
-    say: "The tour is in Settings, under Help. It's short, and you can stop any time.",
+    keys: /tour|show me around|demonstration|\bdemo\b/,
+    say: "The tour is in Settings, under Help, with two short videos beside it. You can stop any time.",
     go: ["settings", ".tour-card-settings"],
     label: "Show me",
   },

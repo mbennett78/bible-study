@@ -285,8 +285,8 @@ export function setupAccountButton() {
       <h2>${esc(store.get("name") || "My account")}</h2>
       <p class="muted">Signed in as ${esc(signedInUser.email || "")}</p>
       ${whatLocks() && !journalLocked() && !notesLocked() ? `<button type="button" class="wb-new" id="acctLock">🔒 Lock my ${whatLocks()}</button>` : ""}
-      <button type="button" class="big-btn" id="acctOut">Sign out</button>
-      <button type="button" class="wb-new" id="acctStay">Stay signed in</button>
+      <button type="button" class="big-btn" id="acctStay">Stay signed in</button>
+      <button type="button" class="wb-new" id="acctOut">Sign out</button>
       <p class="muted small-print">Your reading, notes and journal are saved to your account and come back when you sign in again.</p>`;
     acctSheet.showModal();
     $("#acctStay").addEventListener("click", () => acctSheet.close());
