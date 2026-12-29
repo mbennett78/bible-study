@@ -94,7 +94,7 @@ export default {
     title: "Too embarrassed to ask",
     verse: "23",
     quote: "So we fasted and petitioned our God about this, and He granted our request.",
-    read: "Ezra has to take families and a great deal of silver and gold across dangerous country. He's told the king that God will look after them, so he's ashamed to ask for soldiers. They stop by a river, fast and pray for a safe trip. He also weighs the treasure carefully and hands it to people he trusts. They arrive safely.",
+    read: "Ezra has to take families and a great deal of silver and gold across dangerous country. He's told the king that God will look after them, so he's ashamed to ask for soldiers. They stop by a canal, fast and pray for a safe trip. He also weighs the treasure carefully and hands it to people he trusts. They arrive safely.",
     reflect: "Where have your words about trusting God been put to the test?",
     extra: [{ about: "With others", ask: "Nehemiah did accept soldiers from the king (Nehemiah 2:9). How can both choices be faith?" }],
   },

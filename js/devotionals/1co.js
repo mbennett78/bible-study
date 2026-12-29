@@ -116,7 +116,7 @@ export default {
     title: "Wait for one another",
     verse: "24",
     quote: "do this in remembrance of Me.",
-    read: "The first part is about head coverings, and churches understand it in different ways. The second part is about the Lord's Supper. Some people were eating everything before others came, and poor members went hungry. Paul reminds them of the night when Jesus took bread and gave thanks. So, he says, wait for one another.",
+    read: "The first part is about head coverings, and churches understand it in different ways. The second part is about the Lord's Supper. Some people went ahead without sharing, and others were left hungry. Paul reminds them of the night when Jesus took bread and gave thanks. So, he says, wait for one another.",
     reflect: "What would you like to remember about Jesus this week?",
     extra: [{ about: "Everyday life", ask: "How does eating together change the way people treat each other?" }],
   },

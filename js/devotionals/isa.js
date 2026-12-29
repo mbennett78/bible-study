@@ -319,7 +319,7 @@ export default {
     title: "Look to the rock",
     verse: "12",
     quote: "I, even I, am He who comforts you.",
-    read: "God tells discouraged people to look back at the rock they were cut from. Abraham was only one man when God called him, and look what came of it. The sky will wear out like a coat, but God's help won't. He asks them why they're so afraid of people, and He takes the bitter cup out of their hands.",
+    read: "God tells discouraged people to look back at the rock they were cut from. Abraham was only one man when God called him, and look what came of it. The earth will wear out like a coat, but God's help won't. He asks them why they're so afraid of people, and He takes the bitter cup out of their hands.",
     reflect: "What would it be like for God to take one bitter thing out of your hand?",
     extra: [{ about: "Work", ask: "Abraham started as one. What small beginning do you see around you?" }],
   },
