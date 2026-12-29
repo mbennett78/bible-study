@@ -12,6 +12,18 @@ export default {
     reflect: "If you want to know what God is like, where do you look first?",
     extra: [{ about: "In your words", ask: "How has God spoken to you, in one way or another?" }],
   },
+  2: {
+    think: [
+      { about: "Everyday life", ask: "What do people drift away from without meaning to?" },
+      { about: "Health", ask: "Who has helped you because they'd been through it, too?" },
+    ],
+    title: "He knows what it is like",
+    verse: "18",
+    quote: "Because He Himself suffered when He was tempted, He is able to help those who are being tempted.",
+    read: "The writer says to pay attention, so that we don't drift away. A boat doesn't have to do anything to drift. Then he writes about Jesus, who became like us in every way. He isn't ashamed to call people His brothers. He knows what it is to suffer, and He came to set us free from the fear of death.",
+    reflect: "What does it mean to you that Jesus isn't ashamed to call you family?",
+    extra: [{ about: "Hard times", ask: "How do you talk about death in your family? What helps?" }],
+  },
   4: {
     think: [
       { about: "Everyday life", ask: "Whom do you go to when you've made a mistake? What makes them safe?" },
@@ -24,6 +36,18 @@ export default {
     reflect: "What would you ask for, if you came with confidence?",
     extra: [{ about: "Reading", ask: "“The word of God is living and active” (verse 12). When has something you read seemed to read you?" }],
     more: [{ who: "Orange View Church of Christ", what: "Coming boldly", url: "https://followthebible.com/devotional/coming-boldly" }],
+  },
+  6: {
+    think: [
+      { about: "Everyday life", ask: "An anchor works where nobody can see it. What holds you?" },
+      { about: "With others", ask: "“He will not forget your work” (verse 10). What have you done that you thought nobody remembered?" },
+    ],
+    title: "An anchor for the soul",
+    verse: "19",
+    quote: "We have this hope as an anchor for the soul, firm and secure.",
+    read: "This chapter has a warning that readers have wrestled with for a long time, and Christians understand it in different ways. The writer goes right on to say that he expects better things of his friends. God won't forget the love they've shown. Then he gives them a picture to keep: hope is an anchor.",
+    reflect: "What is pulling at your boat right now?",
+    extra: [{ about: "A closer look", ask: "Early Christians carved anchors on tombs. Why do you think they chose that?" }],
   },
   10: {
     think: [

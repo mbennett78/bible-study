@@ -163,13 +163,33 @@ async function run([label, viewport]) {
   await page.click('#devotionInner [data-dv="close"]');
   says("✕ closes it", !(await page.$eval("#devotionBox", (d) => d.open)));
 
-  // 6. A chapter without one has no card; coming back, the answers are there. A half-typed one is kept.
+  // 6. The next chapter has its own card, without these answers. A chapter without one has no card.
+  //    Coming back, the answers are there. A half-typed one is kept.
   await page.click("#devotionBox summary");
   await q(2).locator("[data-dv-write]").click();
   await q(2).locator("textarea").pressSequentially("Kind");
   await go("#nextCh");
-  says("Ruth 3 has no card yet", !(await page.isVisible("#devotionBox")));
-  await go("#prevCh");
+  says(
+    "Ruth 3 has its own card, with nothing written in it",
+    (await page.isVisible("#devotionBox")) &&
+      (await page.$$eval("#devotionInner textarea", (all) => all.every((t) => !t.value))),
+  );
+  const bare = await page.evaluate(async () => {
+    const { DEVOTIONAL_CHAPTERS } = await import("/js/content/devotionals.js");
+    const { BOOKS } = await import("/js/core/books.js");
+    const { openChapter } = await import("/js/screens/reader.js");
+    for (const { id, chapters } of BOOKS)
+      for (let c = 1; c <= chapters; c++)
+        if (!DEVOTIONAL_CHAPTERS[id]?.includes(c)) {
+          await openChapter(id, c);
+          return `${id} ${c}`;
+        }
+    return "";
+  });
+  await page.waitForTimeout(700);
+  says(`a chapter without one (${bare}) has no card`, !bare || !(await page.isVisible("#devotionBox")));
+  await page.evaluate(() => import("/js/screens/reader.js").then((m) => m.openChapter("RUT", 2)));
+  await page.waitForTimeout(700);
   await page.click("#devotionBox summary");
   says(
     "back on Ruth 2 the answers are there, the half-typed one too",
