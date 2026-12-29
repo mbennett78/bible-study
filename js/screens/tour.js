@@ -2,11 +2,12 @@
 import { $ } from "../core/dom.js";
 import { TALK_ICON } from "../core/icons.js";
 import { isKidsLook } from "./looks.js";
-import { goBackTo, showView, whereNow } from "./navigation.js";
+import { goBackTo, railMode, showView, whereNow } from "./navigation.js";
 import { checkRefSide } from "./resources.js";
 import { revealSetting } from "./settings-layout.js";
 
-// It never opens by itself: only when someone taps "Take the tour" in Settings or ❓.
+// It never opens by itself: only when someone taps "Take the tour" in Settings or ❓, or says yes when
+// asked after setup (tour-offer.js).
 // "Skip" ends it any time.
 // Short on purpose: six stops. Everything else is in ❓ help on each screen.
 const TOUR = [
@@ -15,7 +16,9 @@ const TOUR = [
     at: ".tabbar",
     icon: "🧭",
     title: "Getting around",
-    text: "These buttons at the bottom take you anywhere. Home brings you back to the start.",
+    get text() {
+      return `These buttons ${railMode() ? "down the side" : "at the bottom"} take you anywhere. Home brings you back to the start.`;
+    },
   },
   {
     view: "path",
