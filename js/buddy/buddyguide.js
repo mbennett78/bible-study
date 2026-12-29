@@ -1,14 +1,137 @@
 // Buddy's own know-how, with no internet and no AI: where things are in the app, what day and season it is, and how long
 // they've been studying. Everything here is plain words and simple rules, so it always works.
 
-// "Where do I change the text size?" -> a short answer and the place to show them.
-// go: [view, selector] (the screen to open and the thing to point at), or "games".
+import { PLACES } from "../content/app-places.js";
+
+// "Where do I change the text size?" -> a short answer and the place to show them. The first that fits
+// is used, so a narrow one goes above a broad one.
+//   keys   what the question says
+//   go     [view, selector] (the screen to open and the thing to point at), "games", "place" (the
+//          verse they were reading), or null when there is nothing to open.
+//          The ways in js/content/app-places.js work too, such as "tap:#findTop"
+//   sure   the words can only be about the app, so he answers however the question is put
 export const APP_GUIDE = [
   {
-    keys: /text size|font|bigger (words|text|letters|print)|(words|text|letters|print) bigger|smaller (words|text|letters)|(words|text|letters|print) (are |is )?(too )?(small|big|tiny)|hard to (read|see)/,
-    say: "Text size is in Settings, under Appearance. Slide it bigger or smaller and the Bible changes right away.",
+    keys: /^(help[,.!]? )?(i('m| am) (lost|stuck)|i('ve| have)? (lost my (place|spot|verse|page|chapter)))( in (this|the) app)?[.!?]*$|^((how (do|can) i|i can'?t|i don'?t know how to|can you|please) )*(go|get|take me|find my way) back( (to (where i was|my (place|spot|verse|chapter|page|bible)|reading|the bible|the beginning))| from here)?[.!?]*$/,
+    say: "Nothing is lost. This button goes back to the verse you were reading, and so does Read in the menu. If you meant something besides the app, tell me more. I'm listening.",
+    go: "place",
+    label: "Take me to my verse",
+    sure: true,
+  },
+  {
+    keys: /^how (do|can) (i|you) (close|shut|get out of|exit|get rid of)( (this|it|that|the|a|window|page|pop-?up|video|box|chat|book|song))*[.!?]*$/,
+    say: "Tap the ✕ or Close at the top of whatever is open. You'll be right where you were before.",
+    go: null,
+    sure: true,
+  },
+  {
+    keys: /^(please )?(help me|i need (some )?help|can you help me|where('s| is) (the )?help|how (do|does|can|should) (i|this|it|you) (use |work)(this|it|the app|this app)?|i don'?t know how to (use|work) (this|it|the app|this app))( please)?[.!?]*$/,
+    say: 'I\'d love to help. Ask me things like "Where are my notes?" or "How do I print?" The ? at the top of any screen explains that screen, and the guide is in Settings, under Help. If it\'s about something else, just tell me.',
+    go: ["settings", "#quickGuideCard"],
+    label: "Open the guide",
+    sure: true,
+  },
+  {
+    keys: /\b(app|screen|page) (is |has |just )?(not working|isn'?t working|froze|frozen|stuck|blank|went blank|won'?t (load|open))/,
+    say: "Close the app all the way, then open it again from its icon. What you've written is saved. If that doesn't fix it, ask the person who gave you the app.",
+    go: null,
+    sure: true,
+  },
+  {
+    keys: /\bprint\w*\b.*\b(my|the|a|bible class) (\w+ )?(notes?|lesson|outline)\b|\b(notes?|lesson|outline)\b.*\bprint(ed|ing)?\b/,
+    say: "On the Notes page, tap 🖨 Print all my notes. To print only some, tap ☑ Choose what to print and pick any books and chapters. Just one? Tap the note, then 🖨 Print.",
+    go: ["notes", ".notes-print-row"],
+    label: "Show me",
+    sure: true,
+  },
+  {
+    keys: /^((how|where) (do|can) i|can i|i want to|i need to) print( (it|this|that|something|things|out|a|the|page|chapter|from here))*[.!?]*$/,
+    say: "You can print your notes and your journal. On the Notes page, tap 🖨 Print all my notes, or ☑ Choose what to print to pick books and chapters. For your journal, open Journal, then 📖 See my journal, and tap Print.",
+    go: ["notes", ".notes-print-row"],
+    label: "Open my notes",
+    sure: true,
+  },
+  {
+    keys: /\b(deleted|erased)\b.*\b(mistake|accident(ally)?|note|notes|entry|journal)\b|accidentally (deleted|erased)|^undo[.!?]*$/,
+    say: "Tap Undo. It shows right where the note was, just after you delete it. If Undo is gone and you once saved a backup file, you can restore it in Settings, under This device.",
+    go: ["notes", null],
+    label: "Open my notes",
+    sure: true,
+  },
+  {
+    keys: /\b(lost|can'?t find|cannot find|can'?t see|missing|disappeared|gone|where did)\b.*\bmy (\w+ )?(notes?|journal|writing|entries|entry)\b|\bmy (\w+ )?(notes|journal|entries|writing) (is|are|has|have)? ?(gone|missing|lost|disappeared)/,
+    say: "Let's find it. 📑 Everything I've written lists all your notes and journal entries by date, and you can search it. If something you wrote on another device isn't there, check that you're signed in with the same email on both.",
+    go: ["journal", ".written-go"],
+    label: "Show me",
+    sure: true,
+  },
+  {
+    keys: /\b(prepare|write|make|plan|start|type|create|find|teach|where)\b.*\b(bible class(es)?|class notes?|class outline|lesson (notes?|plan|outline))\b|teach from my notes/,
+    say: "For a class you're teaching, open Notes and tap 🏫 Bible class. It has a line for the lesson title and one for the teacher, then room for your outline. Your saved class notes are on the same page. Tap one to open it.",
+    go: ["notes", "[data-new-note=class]"],
+    label: "Show me",
+    sure: true,
+  },
+  {
+    keys: /^((how|where) (do|can) i )?(search|look up|find)( for)? (the bible|(a |bible )?(verses?|words?|passage)( in the bible)?)[.!?]*$/,
+    say: "Tap 🔍 at the top of any screen. Type what the verse is about, or a few words you remember.",
+    go: "tap:#findTop",
+    label: "Show me",
+    sure: true,
+  },
+  {
+    keys: /\b(video|song|sermon|music)s?\b.*\b(won'?t|doesn'?t|isn'?t|not) (play|work|load)/,
+    say: "Videos and songs need the internet, so check your signal and your volume first. If one still won't play, tap YouTube under it to open it there.",
+    go: null,
+    sure: true,
+  },
+  {
+    keys: /split ?screen|side by side|two (passages|chapters|pages|things) at (once|the same time)/,
+    say: "Tap Split screen above the Bible text. It puts notes, your journal or another passage beside what you're reading. Bible only turns it off again.",
+    go: ["read", "[data-readmode=split]"],
+    label: "Show me",
+    sure: true,
+  },
+  {
+    keys: /\b(how|where|can) .*\b(highlight|memorize|(share|compare|copy|save) (a |the |this |my )?(bible )?verses?)\b|verse picture/,
+    say: "Tap the little number beside a verse. You can highlight it, share it, compare Bible versions, add it to your notes or learn it by heart.",
+    go: ["read", null],
+    label: "Go to my chapter",
+    sure: true,
+  },
+  {
+    keys: /\b(mark|check)\b.*\b(chapters?|it|this)\b.*\b(off|done|read|complete|completed|finished)\b/,
+    say: "Tap Mark chapter completed, under the last verse. Tapped it by accident? There's an Undo.",
+    go: ["read", "#markRead"],
+    label: "Show me",
+    sure: true,
+  },
+  {
+    keys: /^(how|where) (do|can) i .*\b(next|last|previous|another|different|change|pick|choose|switch) (to )?(a |an |the |another |different |new )*(book|chapter)s?\b/,
+    say: "Tap the book name at the top to pick any book and chapter. The ‹ › arrows go to the last chapter and the next one.",
+    go: ["read", null],
+    label: "Go to my chapter",
+    sure: true,
+  },
+  {
+    keys: /(forg[oe]t|lost|reset|can't remember|don't remember) (my |the )?password/,
+    say: "On the sign-in screen, type your email and tap Forgot your password? A way back in comes to your email. If you're signed in here, you can also change it in Settings, under Account.",
+    go: ["settings", "#accountCard"],
+    label: "Show me",
+    sure: true,
+  },
+  {
+    keys: /without (the |any )?(internet|signal|wi-?fi|service)|\boffline\b|\bno (signal|internet|wi-?fi)\b/,
+    say: "Yes, you can keep reading. Chapters you opened recently, and the next two, are saved for when there's no signal. What you write saves on your device and catches up later.",
+    go: null,
+    sure: true,
+  },
+  {
+    keys: /text size|font|(can'?t|hard to) (see|read) (the |this |these )?(words|text|letters|print)|bigger (words|text|letters|print)|(words|text|letters|print) bigger|smaller (words|text|letters)|(words|text|letters|print) (are |is )?(too )?(small|big|tiny)|hard to (read|see)/,
+    say: "Tap A+ above the Bible text for bigger words, or A− for smaller. Text size is in Settings, under Appearance, too.",
     go: ["settings", "#textSize"],
     label: "Show me",
+    sure: true,
   },
   {
     keys: /bigger (buttons|labels)|buttons (are |is )?(too )?small/,
@@ -17,7 +140,7 @@ export const APP_GUIDE = [
     label: "Show me",
   },
   {
-    keys: /dark mode|night mode|darker|too bright|appearance|light mode/,
+    keys: /dark mode|night mode|darker|make it (dark|light)|too bright|appearance|light mode/,
     say: "Light or dark is under Appearance in Settings. Dark is easier on the eyes at night.",
     go: ["settings", "#theme"],
     label: "Show me",
@@ -29,7 +152,7 @@ export const APP_GUIDE = [
     label: "Show me",
   },
   {
-    keys: /\b(looks?(?! up)|theme|colou?rs?|style)\b|(christmas|easter|fall) look/,
+    keys: /\b(looks?(?! up)|theme|colou?rs?|style)\b|change (the |my )?(background|wallpaper)|(christmas|easter|fall) look/,
     say: "Pick a new look in Settings, under Appearance. Animated ones move, Portrait ones are calm paintings, Classic ones are in between, and Seasonal ones are at the end. Each one changes the colors and pictures, and you can switch back any time.",
     go: ["settings", "#lookCard"],
     label: "Show me",
@@ -41,8 +164,8 @@ export const APP_GUIDE = [
     label: "Show me",
   },
   {
-    keys: /read (it )?(aloud|out loud)|listen|hear (it|the bible|the chapter)|audio/,
-    say: "On any chapter, tap the ▶ Read aloud button near the top. The part being read lights up as it goes.",
+    keys: /read (it |this )?(aloud|out loud|to me)|(stop|quit|turn off).*reading|listen|hear (it|the bible|the chapter)|audio/,
+    say: "On any chapter, tap the ▶ Read aloud button near the top. The part being read lights up as it goes. Tap it again to stop.",
     go: ["read", "#playBtn"],
     label: "Show me",
   },
@@ -96,12 +219,12 @@ export const APP_GUIDE = [
   },
   {
     keys: /\bnotes?\b|research|comment on/,
-    say: "📝 Notes are for study. Write them under any chapter, or open Notes to see them all.",
+    say: "All your notes are on the Notes page, by date, by study, or by book and chapter. Tap ＋ New note there to write one, or the ＋ Note tab beside the Bible text. Tap a note to change, print or delete it.",
     go: ["notes", null],
     label: "Open my notes",
   },
   {
-    keys: /photo|camera|add a picture|attach/,
+    keys: /(add|put|attach|use|take|insert)\b.*(photo|picture|camera)|\battach/,
     say: "In Notes or Journal, tap 📷 Photo under the writing box. It opens your photos or your camera.",
     go: ["notes", null],
     label: "Open my notes",
@@ -113,7 +236,14 @@ export const APP_GUIDE = [
     label: "Let's play",
   },
   {
-    keys: /game|bible spin|trivia|quiz|play/,
+    keys: /bible spin|trivia/,
+    say: "Games is where Bible Spin lives. Spin the wheel, answer questions, and collect all seven jewels!",
+    go: "games",
+    label: "Let's play",
+    sure: true,
+  },
+  {
+    keys: /game|quiz|play(?!.*(song|hymn|music|video|sermon|radio))/,
     say: "Games is where Bible Spin lives. Spin the wheel, answer questions, and collect all seven jewels!",
     go: "games",
     label: "Let's play",
@@ -143,7 +273,7 @@ export const APP_GUIDE = [
     label: "Go to my chapter",
   },
   {
-    keys: /rename (you|buddy)|your name|call you|hide (you|buddy)|turn (you|buddy) off|quiet|too chatty|be quiet|move (you|buddy)/,
+    keys: /rename (you|buddy)|your name|call you|hide (you|buddy)|turn (you|buddy) off|turn off (you|buddy)|quiet|too chatty|be quiet|move (you|buddy)/,
     say: "You can rename me, make me quieter, or hide me in Settings, under Buddy. You can also drag me anywhere on the screen. I won't mind! 😊",
     go: ["settings", "#buddyCard"],
     label: "Show me",
@@ -210,21 +340,71 @@ const APP_Q =
 const NOT_APP =
   /\b(bethlehem|jerusalem|egypt|israel|jesus|god|lord|moses|paul|david|abraham|heaven|sin|baptism|church|verse mean|bible say)\b/i;
 
+// "Where are the songs?" is a question about a place in the app when nothing but the place's own words
+// is left after these.
+const ASK_PLACE =
+  /^(please )?(where('s| is| are)|(where|how) (do|can) i (find|see|get to|open|watch|hear|play|listen to|look at|search|go to)|i can('?t| ?not) find|show me|take me to|open|find|go to)\b/;
+const SMALL_WORDS = /\b(please|my|the|a|an|some|any|all|of|for|in|on|this|app|to|page|button)\b/g;
+
+// The place in the app a question asks for, from the same list the Find box in Settings uses. A place
+// with the words in its name comes before one that only lists them.
+function placeAsked(t, places) {
+  if (!ASK_PLACE.test(t)) return null;
+  const words =
+    t
+      .replace(ASK_PLACE, "")
+      .replace(SMALL_WORDS, " ")
+      .match(/[a-z]+/g) || [];
+  if (
+    words.length === 1 &&
+    /^(prayer|gratitude|meaning|explain|text|where|when|customs|live)$/.test(words[0])
+  )
+    return null; // too broad: more likely a question about life or the Bible
+  const has = (text) => {
+    const own = text.toLowerCase().match(/[a-z]+/g);
+    return words.every((w) => own.includes(w) || own.includes(`${w}s`) || own.includes(w.replace(/s$/, "")));
+  };
+  return words.length
+    ? places.find((p) => has(p.name)) || places.find((p) => has(`${p.name} ${p.words}`)) || null
+    : null;
+}
+
+// The way to a place, in words: "Songs: it's in the Reference & Resources tab beside any chapter."
+const wayTo = ({ name, where, go }) =>
+  go.startsWith("ref:")
+    ? `${name}: it's in the Reference & Resources tab beside any chapter.`
+    : where === name
+      ? `Tap ${name} in the menu.`
+      : `${name}: look under ${where.replace(", ", ", then ")}.`;
+
 // Finds the how-to that fits a question about using the app. Answers null when the question isn't
 // about the app, so the Bible helper can take it instead.
-export function guideAnswer(q) {
+//   1. Words that can only be about the app.
+//   2. A place in the app, by name (`places` leaves out any that the look being used doesn't have).
+//   3. The other how-tos, unless it sounds like a Bible question.
+export function guideAnswer(q, places = PLACES) {
   const t = String(q || "")
     .toLowerCase()
+    .replace(/[‘’]/g, "'")
     .trim();
   if (!t) return null;
   if (/^(help|what can you do|what can you help with|what do you do)\??$/.test(t)) {
     return {
-      say: 'I can answer Bible questions, play Bible Spin, and show you around. Try "Where is text size?" or "How do I lock my journal?"',
+      say: 'I can answer Bible questions, play Bible Spin, and show you around. Try "Where are my notes?" or "How do I print?"',
       go: null,
     };
   }
-  if (!APP_Q.test(t) || NOT_APP.test(t)) return null;
-  const hit = APP_GUIDE.find((g) => g.keys.test(t));
+  const how = APP_GUIDE.find((g) => g.keys.test(t));
+  if (!how?.sure) {
+    const place = placeAsked(t, places);
+    if (place)
+      return {
+        say: place.say || `${wayTo(place)} Or I can take you there.`,
+        go: place.go,
+        label: "Take me there",
+      };
+  }
+  const hit = how?.sure || (APP_Q.test(t) && !NOT_APP.test(t)) ? how : null;
   return hit ? { say: hit.say, go: hit.go, label: hit.label } : null;
 }
 
