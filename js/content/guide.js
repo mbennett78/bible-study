@@ -101,7 +101,7 @@ export const GUIDE = [
     "Sign in on any device and your reading, journal and notes follow you.",
     "The first time you tap a microphone button, your device asks to use the microphone. Tap Allow. It asks only once.",
     "Reading aloud and Buddy's voice need no permission. The app never asks for your location, contacts, camera or notifications.",
-    "Settings is a short list of buttons, or type what you want in Find a setting. Under Appearance you see each change right away: tap Done to keep it, or ✕ to be asked first. This guide is under Help.",
+    "Settings is a short list of buttons, or type what you want in the Find box, which also finds places in the app, like Songs or Maps. Under Appearance you see each change right away: tap Done to keep it, or ✕ to be asked first. This guide is under Help.",
     "Bigger words, bigger buttons and high contrast are under Appearance in Settings. On an iPad, Page width there makes the lines narrower or wider. Pick a look there too: they come in groups, Animated (moving scenes), Classic, Portrait (calm paintings) and Seasonal. The For kids look has storybook pictures that gently move, and they hold still if you choose Still pictures or your device has motion turned down.",
     "There is nothing to buy, ever. The app never sells anything.",
   ] },

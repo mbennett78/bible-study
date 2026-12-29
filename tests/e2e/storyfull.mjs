@@ -233,7 +233,10 @@ async function inABook() {
   await page.keyboard.press("Escape");
   await page.waitForTimeout(500);
   const shut = await now(page);
-  check("Escape closes the book", !shut.at && !shut.library);
+  check("Escape closes the book, back to the library it came from", !shut.at && shut.library);
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(300);
+  check("Escape again closes the library", !(await now(page)).library);
   const title = await page.title();
   check("The Bible is still where it was", title.startsWith("Daniel 6"), title);
   check("Book: no page errors", !errors.length, errors.join(" | "));
@@ -299,6 +302,7 @@ async function quotes() {
   await page.click(".sb-main");
   check("A page with a Bible quote names the Bible", await line.isVisible());
   await page.click(".story-book .ws-close");
+  await page.click(".story-list .ws-close");
   await openBook(page, "Jonah");
   await page.click(".sb-main");
   check("A page without one doesn't", !(await line.isVisible()));

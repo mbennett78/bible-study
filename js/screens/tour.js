@@ -1,8 +1,10 @@
 // The welcome tour.
 import { $ } from "../core/dom.js";
 import { TALK_ICON } from "../core/icons.js";
-import { showView } from "./navigation.js";
+import { isKidsLook } from "./looks.js";
+import { goBackTo, showView, whereNow } from "./navigation.js";
 import { checkRefSide } from "./resources.js";
+import { revealSetting } from "./settings-layout.js";
 
 // It never opens by itself: only when someone taps "Take the tour" in Settings or ❓.
 // "Skip" ends it any time.
@@ -36,14 +38,18 @@ const TOUR = [
     },
     icon: "🔎",
     title: "Reference & Resources",
-    text: "Pull out this tab for study helps on each chapter: the history and culture, the main views scholars hold, maps and more, like a study Bible.",
+    get text() {
+      return isKidsLook()
+        ? "Pull out this tab for songs, cartoons, maps and the story behind each chapter."
+        : "Pull out this tab for study helps on each chapter: the history and culture, the main views scholars hold, maps and more, like a study Bible.";
+    },
   },
   {
     view: "read",
     at: "#partnerBox",
     icon: TALK_ICON,
     title: "Ask anything",
-    text: "Your Bible helper answers questions about any chapter, right here. Or tap the little stick-figure friend on the side.",
+    text: "Your Bible helper answers questions about any chapter, right here. Or tap your little friend on the side.",
   },
   {
     view: "home",
@@ -55,6 +61,7 @@ const TOUR = [
 ];
 
 export let tourAt = -1;
+let tourFrom = null; // where they were when they started it
 const tourEl = document.createElement("div");
 
 // The thing on the page this step points at, if it's showing.
@@ -139,13 +146,15 @@ function showTourStep(i) {
 // Starts the tour from the beginning.
 export function startTour() {
   document.querySelectorAll("dialog[open]").forEach((d) => d.close());
+  tourFrom = { ...whereNow(), setting: document.querySelector("#view-settings .set-group[open]") };
   tourEl.hidden = false;
   document.documentElement.classList.add("touring");
   showTourStep(0);
 }
 
-// Ends the tour and goes back to normal.
+// Ends the tour, and goes back to where it was started from.
 function endTour() {
+  if (tourAt < 0) return;
   tourAt = -1;
   if ($("#quickMenu").classList.contains("tour-shown")) {
     $("#quickMenu").classList.remove("tour-shown");
@@ -153,7 +162,8 @@ function endTour() {
   }
   tourEl.hidden = true;
   document.documentElement.classList.remove("touring");
-  showView("home");
+  if (tourFrom.setting) revealSetting(tourFrom.setting.querySelector(".set-part"));
+  goBackTo(tourFrom);
 }
 
 // Builds the tour's card and buttons. Runs once, when the app starts.

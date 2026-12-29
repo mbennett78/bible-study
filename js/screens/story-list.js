@@ -1,5 +1,6 @@
 // The kids' story library: every story book in Bible order, with the best-known ones first and a box
-// to find one by name. It opens from any [data-stories] button, and tapping a story opens its book.
+// to find one by name. It opens from any [data-stories] button. Tapping a story opens its book on top, so
+// closing the book comes back to the same place in the library.
 import { storyBooks, storyChapter } from "../art/story-books.js";
 import { FAVORITES } from "../content/story-books.js";
 import { BOOKS } from "../core/books.js";
@@ -67,6 +68,7 @@ function fill(looking = "") {
 }
 
 function open() {
+  if (sheet.open) return; // it was there behind the book
   sheet.innerHTML = `<div class="ws-head"><h2>📖 Bible stories</h2><button type="button" class="ws-close" aria-label="Close">✕</button></div>
     <input type="search" class="sl-find" placeholder="Find a story" aria-label="Find a story" autocomplete="off">
     <div id="storyRows"></div>`;
@@ -87,8 +89,8 @@ export function initStoryList() {
   });
   sheet.addEventListener("click", (e) => {
     const story = e.target.closest("[data-story]")?.dataset.story;
-    if (story || e.target === sheet || e.target.closest(".ws-close")) sheet.close();
     if (story) openBook(story);
+    else if (e.target === sheet || e.target.closest(".ws-close")) sheet.close();
   });
   document.addEventListener("click", (e) => e.target.closest?.("[data-stories]") && open());
 }
