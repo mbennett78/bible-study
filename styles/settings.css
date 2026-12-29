@@ -267,6 +267,41 @@ html.auth-wait body::after {
 }
 .look-sw i:first-child { margin-left: 0; }
 
+/* The video tours, in Settings under Help */
+.film-lead { margin: 18px 0 8px; }
+.film-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.film-choices button {
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-weight: 700;
+}
+.film-choices img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.film-choices span { display: block; padding: 12px 8px; }
+.film-sheet { max-height: 100dvh; width: min(560px, 100vw); }
+.film-sheet h2 { font-size: 1.4rem; }
+.film-sheet video {
+  display: block;
+  margin: 10px auto 0;
+  max-width: 100%;
+  height: calc(100dvh - 215px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  border-radius: 14px;
+  background: #0b0f18;
+}
+.film-foot { display: flex; gap: 10px; margin-top: 12px; }
+.film-foot button { flex: 1; margin: 0; }
+/* A phone held sideways: the buttons go beside the film, so it can be as tall as the screen allows */
+@media (orientation: landscape) and (max-height: 500px) {
+  .film-body { display: flex; gap: 16px; align-items: center; }
+  .film-sheet video { height: calc(100dvh - 110px); margin: 0 auto; }
+  .film-foot { flex: 1; flex-direction: column; margin: 0; }
+}
+
 /* Welcome tour: a spotlight on one feature at a time, with big words and big buttons */
 .tour { position: fixed; inset: 0; z-index: 2000; }
 

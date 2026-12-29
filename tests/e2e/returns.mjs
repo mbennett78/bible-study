@@ -568,6 +568,27 @@ async function visit(size, viewport, look) {
       await settle(p);
       say("the tour from Settings: ✕ still leaves Settings", (await place()).view !== "settings");
     });
+    await part("a video tour", async () => {
+      await tap(p, "#gearBtn");
+      await tap(p, '[data-group="sg-help"] > summary');
+      await tap(p, ".tour-card-settings:not([open]) > summary").catch(() => {});
+      await settle(p);
+      const spot = () => p.$eval("[data-film=kids]", (b) => Math.round(b.getBoundingClientRect().y));
+      await p.locator("[data-film=kids]").scrollIntoViewIfNeeded();
+      const was = await spot();
+      await p.locator("[data-film=kids]").click();
+      await settle(p);
+      say("a video tour: opens", await p.isVisible(".film-sheet video"));
+      await p.click("[data-film-other]");
+      const now = await p.$eval(".film-sheet video", (v) => v.getAttribute("src"));
+      say("a video tour: the other one is one tap away", now === "videos/main.mp4");
+      await closeX(p);
+      await settle(p);
+      say("a video tour: closing it stops the video", !(await p.$(".film-sheet video")));
+      say("a video tour: and goes back to the same spot", Math.abs((await spot()) - was) < 4);
+      await tap(p, '[data-group="sg-help"] .set-x');
+      await settle(p);
+    });
     await part("a page of Settings", async () => {
       await tap(p, "#gearBtn");
       await settle(p);
