@@ -414,6 +414,15 @@ html.touring, html.touring body { overflow: hidden; }
 }
 
 #tourOffer h2 { padding: 0 46px; } /* clear of the ✕ */
+.offer-film { display: block; width: 100%; max-height: 26vh; margin: 10px 0; object-fit: cover; border-radius: 14px; }
+@media (max-width: 359.98px) { #tourOffer h2 { font-size: 1.3rem; } }
+@media (max-height: 599.98px) { .offer-film { max-height: 18vh; } }
+/* a phone held sideways: the buttons come first */
+@media (max-height: 479.98px) {
+  .offer-film { display: none; }
+  #tourOffer { padding: 14px 22px; }
+  #tourOffer :is(.big-btn, .wb-new) { min-height: 46px; margin-top: 8px; }
+}
 
 /* Changing an email or deleting an account */
 .acct-changes { margin: 14px 0; }
