@@ -125,6 +125,7 @@ export default {
         ["johnson", "\"The prescription is not of a beverage, but of a remedy for an invalid.\""],
         ["johnson", "\"The good deeds of others will not be fully revealed until judgment.\""],
       ],
+      today: [{ who: "David Guzik", say: "He takes \"double honor\" to include paying church leaders fairly. Charges against them need proof, and real wrongs must be faced.", url: "https://enduringword.com/bible-commentary/1-timothy-5/" }],
     },
   ],
   6: [

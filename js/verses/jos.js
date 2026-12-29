@@ -130,6 +130,7 @@ export default {
         ["mhenry", "\"If we persevere in the way of duty, we shall lose nothing by it in the long run.\""],
         ["mhenry", "\"By this faith the walls were thrown down.\""],
       ],
+      today: [{ who: "David Guzik", say: "Marching without a word showed the people how helpless they were, and it taught them to depend on God.", url: "https://enduringword.com/bible-commentary/joshua-6/" }],
     },
     { v: [22, 27], head: "Rahab is safe",
       text: "Joshua keeps the promise. Rahab and her whole family are brought out, and they live with Israel from then on.",
@@ -259,6 +260,7 @@ export default {
       old: [
         ["mhenry", "On Og's two cities: \"One perhaps was his summer seat and the other his winter seat.\""],
       ],
+      today: [{ who: "David Guzik", say: "The list may seem slow to us. For the families who got this land, it told them what was theirs.", url: "https://enduringword.com/bible-commentary/joshua-12/" }],
     },
     { v: [7, 24], head: "Thirty-one kings",
       text: "Each name is a place where God kept His word. The list helped Israel remember.",
@@ -288,6 +290,7 @@ export default {
       old: [
         ["gill", "Moses \"faithfully observed the orders and instructions the Lord gave him.\""],
       ],
+      today: [{ who: "David Guzik", say: "The Levites got cities to live in and a share of the offerings. Best of all, God Himself was their inheritance.", url: "https://enduringword.com/bible-commentary/joshua-13/" }],
     },
   ],
   14: [

@@ -362,6 +362,7 @@ export default {
       old: [
         ["mhenry", "\"Though he was bred up to the crook, he was well instructed in the arts of war.\""],
       ],
+      today: [{ who: "David Guzik", say: "David isn't saying that he never sinned. He knew that he stood before God because of God's great mercy.", url: "https://enduringword.com/bible-commentary/2-samuel-22/" }],
     },
   ],
   23: [

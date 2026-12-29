@@ -22,6 +22,7 @@ export default {
       old: [
         ["johnson", "The list ends with \"the great seventy years' captivity in Babylon\"."],
       ],
+      today: [{ who: "David Guzik", say: "Matthew leaves out a few kings here. Skipping names was common in old family lists.", url: "https://enduringword.com/bible-commentary/matthew-1/" }],
     },
     { v: [12, 17], head: "The quiet years",
       text: "After Babylon the names are mostly people we know nothing about. Then comes Joseph, a working man, and \"Mary, of whom was born Jesus.\" Matthew arranges the names in three groups of fourteen, which made the list easier to remember.",
@@ -1301,6 +1302,7 @@ export default {
       old: [
         ["johnson", "\"The believers will be in all countries.\""],
       ],
+      today: [{ who: "David Guzik", say: "It's hard to say exactly what the sign of the Son of Man is. It may simply mean Jesus' return, which everyone will see.", url: "https://enduringword.com/bible-commentary/matthew-24/" }],
     },
     { v: [32, 35], head: "My words will never pass away",
       text: "When the fig tree puts out leaves, summer is near. \"This generation\" is one of the most discussed phrases in the Gospels, and it is all right not to be sure. What He says next is plain: His words will outlast heaven and earth.",

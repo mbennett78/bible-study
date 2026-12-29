@@ -275,6 +275,7 @@ export default {
         ["mhenry", "\"God often brings good out of evil.\""],
         ["mhenry", "\"The same God that provides the inheritance provides the heirs.\""],
       ],
+      today: [{ who: "David Guzik", say: "God told Abram to walk through the land as if it were already his. That took faith.", url: "https://enduringword.com/bible-commentary/genesis-13/" }],
     },
   ],
   14: [
@@ -459,6 +460,7 @@ export default {
       old: [
         ["clarke", "From Buz, \"one of the friends of Job, is thought to have descended.\""],
       ],
+      today: [{ who: "David Guzik", say: "Abraham had left his brother Nahor behind when he moved away. These children were born back there.", url: "https://enduringword.com/bible-commentary/genesis-22/" }],
     },
   ],
   23: [
@@ -733,6 +735,7 @@ export default {
       old: [
         ["mhenry", "Anah looked after donkeys and later became a chief. \"An honourable descent should not keep men from an honest employment.\""],
       ],
+      today: [{ who: "David Guzik", say: "All these chiefs and kings show that Esau's family was blessed too, even though the covenant went to Jacob.", url: "https://enduringword.com/bible-commentary/genesis-36/" }],
     },
   ],
   37: [

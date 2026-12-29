@@ -71,6 +71,7 @@ export default {
         ["johnson", "\"God in his mercy spared him.\""],
         ["johnson", "\"Timothy was his convert, and showed him a tender reverence.\""],
       ],
+      today: [{ who: "David Guzik", say: "Paul sent his best. Timothy cared more about the people than about himself.", url: "https://enduringword.com/bible-commentary/philippians-2/" }],
     },
   ],
   3: [

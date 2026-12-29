@@ -494,6 +494,7 @@ export default {
       old: [
         ["mhenry", "\"Christ's mighty works were done in them, and they were all gracious works, works of mercy.\""],
       ],
+      today: [{ who: "David Guzik", say: "The more we hear of God's truth, the more we're accountable for what we do with it.", url: "https://enduringword.com/bible-commentary/luke-10/" }],
     },
     { v: [17, 20], head: "Your names are written in heaven",
       text: "They come back thrilled that even demons obeyed. Jesus gives them a better reason to be happy, and it is one that never changes.",

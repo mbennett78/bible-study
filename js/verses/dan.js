@@ -166,7 +166,7 @@ export default {
     { v: [9, 14], head: "One like a son of man",
       text: "God sits on a throne of fire. Someone \"like the Son of man\" comes with the clouds, and God gives Him a kingdom that never ends. Jesus used this name for Himself.",
       old: [],
-      today: [{ who: "Paul T. Butler", say: "\"Son of man\" shows that the king is one of us, and coming on the clouds shows that He's God. This may be why Jesus used the name so often.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
+      today: [{ who: "David Guzik", say: "Most readers take the Ancient of Days to be God the Father, because the Son of Man comes to Him. Jesus often called Himself the Son of Man.", url: "https://enduringword.com/bible-commentary/daniel-7/" }, { who: "Paul T. Butler", say: "\"Son of man\" shows that the king is one of us, and coming on the clouds shows that He's God. This may be why Jesus used the name so often.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
     { v: [15, 28], head: "God's people win",
       text: "Daniel feels troubled, and he asks what it means. One ruler will be very cruel for a while. In the end, God's people will share in the kingdom forever.",

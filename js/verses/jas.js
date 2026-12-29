@@ -95,6 +95,7 @@ export default {
       old: [
         ["johnson", "\"Wait, like the husbandmen for your harvest of joy.\""],
       ],
+      today: [{ who: "David Guzik", say: "A farmer doesn't give up because the crop isn't ready right away. Hard times shouldn't make us unkind to each other.", url: "https://enduringword.com/bible-commentary/james-5/" }],
     },
     { v: [13, 20], head: "Pray about everything",
       text: "Pray when you are sad, sing when you are happy, and ask others to pray when you are sick. Elijah was a person like us, and God answered him.",

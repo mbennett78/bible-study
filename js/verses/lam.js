@@ -15,6 +15,7 @@ export default {
       old: [
         ["gill", "she turns to \"a God of grace and mercy.\""],
       ],
+      today: [{ who: "David Guzik", say: "People in deep sorrow often feel that nobody around them understands. Jerusalem felt that way too.", url: "https://enduringword.com/bible-commentary/lamentations-1/" }],
     },
   ],
   2: [
@@ -31,6 +32,7 @@ export default {
       old: [
         ["gill", "Jeremiah \"had wept his eyes dry\"."],
       ],
+      today: [{ who: "David Guzik", say: "Jeremiah wasn't watching from far away. The pain of the city undid him.", url: "https://enduringword.com/bible-commentary/lamentations-2/" }],
     },
   ],
   3: [
@@ -75,6 +77,7 @@ export default {
       old: [
         ["gill", "gold \"may lose its brightness and glory.\""],
       ],
+      today: [{ who: "David Guzik", say: "The gold is a picture of the people. The best and brightest were taken away, and the poorest were left behind.", url: "https://enduringword.com/bible-commentary/lamentations-4/" }],
     },
     { v: [11, 20], head: "How did it happen?",
       text: "Nobody thought that an enemy could get through Jerusalem's gates. The song says that prophets and priests had done great wrong. They watched for a helper who never came.",
@@ -97,6 +100,7 @@ export default {
       old: [
         ["gill", "Nothing was left to be proud of. \"All their honour and glory as a nation were gone.\""],
       ],
+      today: [{ who: "David Guzik", say: "Jeremiah knew that God understood, but it still felt as if God had forgotten them.", url: "https://enduringword.com/bible-commentary/lamentations-5/" }],
     },
     { v: [19, 22], head: "Bring us back",
       text: "God's throne lasts forever. \"Restore us to Yourself, O LORD, so we may return.\" When Jewish people read this book aloud, they often repeat that line at the end, so that it finishes with hope.",

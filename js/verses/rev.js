@@ -299,6 +299,7 @@ export default {
       old: [
         ["johnson", "\"Her jewels and gold indicate enormous wealth.\""],
       ],
+      today: [{ who: "David Guzik", say: "The empty desert suits a vision of judgment, and the woman's fine clothes stand out against it.", url: "https://enduringword.com/bible-commentary/revelation-17/" }],
     },
     { v: [7, 18], head: "The Lamb will win",
       text: "The angel explains some of the picture, but not all of it. The most important part is plain. Jesus is Lord of lords.",

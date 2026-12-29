@@ -23,6 +23,7 @@ export default {
       old: [
         ["johnson", "\"The idea is Perfect in you the love of goodness and the work of faith.\""],
       ],
+      today: [{ who: "David Guzik", say: "These believers were having a hard time, so Paul prayed for them. Living worthy of God's calling takes God's grace.", url: "https://enduringword.com/bible-commentary/2-thessalonians-1/" }],
     },
   ],
   2: [
