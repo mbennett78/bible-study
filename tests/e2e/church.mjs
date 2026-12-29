@@ -146,6 +146,17 @@ try {
       sermonPlaying: () =>
         page.evaluate(() => import("/js/screens/sermon-player.js").then((m) => m.sermonPlaying())),
     };
+    const down = await page.evaluate(() => {
+      scrollTo(0, 90);
+      return scrollY;
+    });
+    await page.$eval('[data-watch="s"]', (b) => b.click());
+    await page.waitForTimeout(200);
+    await page.$eval("#sermonPlayer [data-do=close]", (b) => b.click());
+    check(
+      `${size}: closing it goes back down to the church they picked`,
+      (await page.evaluate(() => scrollY)) === down,
+    );
     await page.click('[data-watch="n"]');
     await page.waitForTimeout(300);
     check(

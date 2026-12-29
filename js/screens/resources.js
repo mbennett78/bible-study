@@ -98,6 +98,8 @@ const refScrim = Object.assign(document.createElement("div"), {
 });
 
 let drawerFrom = 0,
+  drawerDown = 0, // how far down the panel they were when it was put away
+  listDown = 0, // and how far down its list, before opening one of its pages
   refAt = ""; // the chapter it was put away on
 
 // Pulls the panel out, or puts it away. On wide screens it sits beside the text instead.
@@ -122,12 +124,18 @@ export function setRefDrawer(out) {
   // Back on the same chapter it opens where they were in it; on another chapter, at its list.
   const { book, chapter } = store.get("last"),
     here = `${book}.${chapter}`;
-  if (!out) refAt = here;
-  else if (refAt !== here && notesTab) {
-    notesTab = "";
-    renderNotes(book, chapter);
+  if (!out) {
+    refAt = here;
+    drawerDown = refDrawer.scrollTop;
+  } else if (refAt !== here) {
+    drawerDown = listDown = 0;
+    if (notesTab) {
+      notesTab = "";
+      renderNotes(book, chapter);
+    }
   }
   refDrawer.hidden = refScrim.hidden = !out;
+  if (out) refDrawer.scrollTop = drawerDown;
   document.body.classList.toggle("ref-drawer-out", out);
   nameTab(refEdge, out, "Reference & Resources");
   if (!out && !$("#view-read").hidden) {
@@ -181,6 +189,16 @@ function foldRef(folded) {
 export function showRef() {
   if (checkRefSide()) foldRef(false);
   else setRefDrawer(true);
+}
+
+// Opens the panel at one of its pages, such as "songs", for the chapter being read.
+export function showRefPage(page) {
+  const { book, chapter } = store.get("last");
+  notesTab = page;
+  refAt = `${book}.${chapter}`; // so the panel opens at this page, not at its list
+  drawerDown = 0;
+  renderNotes(book, chapter);
+  showRef();
 }
 
 // Opens the panel at its list for the chapter being read, such as from the Bible study page.
@@ -269,8 +287,10 @@ function wireRef(el, book, chapter) {
       teacherVideos ||= null; // if the list didn't load last time, try again
       if (["strongs", "words", "views", "sources", "history", "where"].includes(notesTab)) buddyNerd();
       const from = !b.dataset.tab && el.dataset.at;
+      const box = refDrawer.contains(el) ? refDrawer : el;
+      if (!el.dataset.at) listDown = box.scrollTop;
       renderNotes(book, chapter);
-      (refDrawer.contains(el) ? refDrawer : el).scrollTop = 0;
+      box.scrollTop = from ? listDown : 0; // the list is still where they left it
       // Keyboards and screen readers carry on from here: the way back, or the button they came from.
       el.querySelector(from ? `.ref-tile[data-tab="${from}"]` : ".ref-all")?.focus({ preventScroll: true });
     }),
@@ -385,12 +405,25 @@ export const videoLink = (code, name, inside) =>
   `<a href="${esc(videoUrl(code))}" data-video="${esc(code)}" data-name="${esc(name)}" target="_blank" rel="noopener">${inside}</a>`;
 
 // Plays a tapped video in the small window, and puts the panel away on a phone so the Bible shows.
+// Closing the video brings the panel back where it was, unless they went on reading in the meantime.
 export function playHere(e) {
   const link = e.target.closest("[data-video]");
   if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return; // those open a new tab, as usual
   e.preventDefault();
+  const wasOut = !refDrawer.hidden;
   setRefDrawer(false);
-  openTeacherVideo({ name: link.dataset.name, link: link.href, code: link.dataset.video });
+  const y = window.scrollY;
+  const back = () => {
+    const { book, chapter } = store.get("last");
+    const stayed = refAt === `${book}.${chapter}` && Math.abs(window.scrollY - y) < 40;
+    if (stayed && !$("#view-read").hidden) setRefDrawer(true);
+  };
+  openTeacherVideo({
+    name: link.dataset.name,
+    link: link.href,
+    code: link.dataset.video,
+    whenClosed: wasOut ? back : null,
+  });
 }
 
 // The links to one teacher's videos. Two with the same verses are told apart by their topic, their
