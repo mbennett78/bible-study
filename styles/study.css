@@ -542,7 +542,7 @@ body.plain-reading .reader .sw, body.no-study-words .reader .sw { text-decoratio
 .ref-group small { display: block; font-size: .85rem; font-weight: 500; }
 .ref-more { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 10px; }
 .ref-more > * { grid-column: span 2; }
-.ref-more > :last-child:nth-child(odd) { grid-column: 2 / span 2; }
+.ref-more > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 @media (max-width: 480px) {
   .ref-more .ref-tile {
     flex-direction: column;
@@ -1235,7 +1235,7 @@ body.split-side .sp-move-pic { background: linear-gradient(currentColor, current
 
 /* The page around it: only the Bible words, with room to scroll the last verse clear of the notes. */
 body.split-on .pull-tabs, body.split-on #pullTab, body.split-on #marginBtn { display: none; }
-body.split-on #view-read#view-read:not([hidden]) { display: block; padding-right: 0; }
+body.split-on #view-read#view-read:not([hidden]) { display: block; padding-right: 18px; }
 body.split-on[data-view="read"]:not(.split-side) main { padding-bottom: calc(var(--split) + 24px); }
 body.split-side .split-pane {
   left: auto;
