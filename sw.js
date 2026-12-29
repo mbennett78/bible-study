@@ -12,7 +12,7 @@ const SHELL = [
   "js/app.js", "js/config.js", "js/vendor/supabase.js",
   ...inFolder("styles", [
     "base", "navigation", "study", "maps", "settings", "reading", "looks", "print", "buddy", "games", "season-art", "home",
-    "pictures", "moving-stories", "picture-book", "story-book", "journal", "journal-book", "kids-look", "teaching", "layout",
+    "pictures", "moving-stories", "noah-and-the-ark", "picture-book", "story-book", "journal", "journal-book", "kids-look", "teaching", "layout",
   ], "css"),
   ...inFolder("styles/fonts", ["schoolbook-regular", "schoolbook-italic", "schoolbook-bold", "schoolbook-bolditalic", "kalam-regular", "kalam-bold"], "woff2"),
   ...inFolder("img/journal", ["cover", "grove", "border", "scroll", "rule"], "svg"),
@@ -30,7 +30,7 @@ const SHELL = [
   ]),
   ...inFolder("js/art", [
     "art", "christmas", "faces", "living-places", "moving-kit", "moving-new-testament", "moving-old-testament",
-    "goliath-falls", "jonah-at-sea", "lions-den", "moving-stories", "pages-full-stories", "pages-full-stories-new", "pages-more-scenes", "pages-new-testament", "pages-old-testament", "pages-psalms-and-letters", "pages-short-stories", "pages-whole-passages", "painting-motion", "picture-book", "real-motion", "red-sea", "scenery", "stickers", "tablets-break",
+    "goliath-falls", "jonah-at-sea", "lions-den", "moving-stories", "noah-and-the-ark", "pages-full-stories", "pages-full-stories-new", "pages-more-scenes", "pages-new-testament", "pages-old-testament", "pages-psalms-and-letters", "pages-short-stories", "pages-whole-passages", "painting-motion", "picture-book", "real-motion", "red-sea", "scenery", "stickers", "tablets-break",
     "story-books", "storybook", "versepic",
   ]),
   ...inFolder("js/buddy", [
