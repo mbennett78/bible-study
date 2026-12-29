@@ -18,6 +18,35 @@ export default {
       },
     ],
   },
+  4: {
+    think: [
+      { about: "At home", ask: "What thing in your house would make a visitor ask for the story?" },
+      { about: "Family", ask: "What story does your family tell again and again?" },
+    ],
+    title: "What do these stones mean?",
+    verse: "6",
+    quote: "In the future, when your children ask, ‘What do these stones mean to you?’",
+    read: "Twelve men each carry a stone out of the river, one for every tribe. The pile isn't meant to be pretty. It's meant to make a child ask a question, so that somebody gets to tell the story.",
+    reflect: "If you set up a stone for something God has done, what would it be?",
+    extra: [{ about: "In the world", ask: "What monument have you stood in front of that stayed with you?" }],
+  },
+  6: {
+    think: [
+      { about: "Everyday life", ask: "What have you kept doing when it didn't seem to change anything?" },
+      { about: "With others", ask: "Nobody was allowed to talk while they marched. What does silence do in a group?" },
+    ],
+    title: "Around and around",
+    verse: "20",
+    quote: "the people gave a great shout, and the wall collapsed.",
+    read: "For six days they walk around the city once and go back to camp, and nobody is to say a word. On the seventh day they go around seven times. It must have looked strange, from the wall and from the ground.",
+    reflect: "What wall in your life would you like to see come down?",
+    extra: [
+      {
+        about: "Hard questions",
+        ask: "People have wrestled with the destruction in this chapter for a very long time. What do you do with a hard part of the Bible?",
+      },
+    ],
+  },
   24: {
     think: [
       { about: "Family", ask: "What does your household stand for? How would a visitor be able to tell?" },

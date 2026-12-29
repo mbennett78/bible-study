@@ -45,6 +45,18 @@ export default {
     reflect: "Which of your words today would you like to be pleasing to God?",
     extra: [{ about: "Everyday life", ask: "David asks about faults he can't see in himself. How do you find out about yours?" }],
   },
+  22: {
+    think: [
+      { about: "Hard times", ask: "Does it surprise you that a question like this is in the Bible? Is it a comfort?" },
+      { about: "Prayer", ask: "What would you say to God if you didn't clean it up first?" },
+    ],
+    title: "Why?",
+    verse: "1",
+    quote: "My God, my God, why have You forsaken me?",
+    read: "Jesus said these words from the cross. The psalm begins in the dark and doesn't hurry out of it. By the end the one who is praying is telling others that God has listened to a “cry for help.” It's all one song.",
+    reflect: "Where are you in this psalm: near the start, in the middle or by the end?",
+    extra: [{ about: "Reading", ask: "Read Matthew 27 beside this psalm. What do you notice?" }],
+  },
   23: {
     think: [
       {
@@ -100,6 +112,30 @@ export default {
     extra: [{ about: "Everyday life", ask: "“Seek peace and pursue it” (verse 14). What is the difference between wanting peace and pursuing it?" }],
     more: [{ who: "Orange View Church of Christ", what: "Delivered by God", url: "https://followthebible.com/devotional/delivered-by-god" }],
   },
+  37: {
+    think: [
+      { about: "In the news", ask: "What do you fret about when you follow the news? What helps you to put it down?" },
+      { about: "Growing older", ask: "What bothers you less now than it did ten years ago?" },
+    ],
+    title: "Do not fret",
+    verse: "7",
+    quote: "Be still before the LORD and wait patiently for Him",
+    read: "David says that he was young and now he's old, and he has watched for a long time. His advice for people who are upset by the news of the day is short, and he gives it three times: “do not fret.”",
+    reflect: "What are you waiting for that you can't hurry?",
+    extra: [{ about: "Everyday life", ask: "“Delight yourself in the LORD” (verse 4). What delights you?" }],
+  },
+  42: {
+    think: [
+      { about: "Health", ask: "What do you say to yourself when you're low? Would you say it to a friend?" },
+      { about: "Memory", ask: "What happy time does your mind go back to?" },
+    ],
+    title: "Talking to yourself",
+    verse: "5",
+    quote: "Why are you downcast, O my soul? Why the unease within me?",
+    read: "The writer misses the days when he walked with the crowd to God's house. He is thirsty, like a deer. Then he does something many of us do: he talks to himself. He asks his own soul what's wrong, and reminds it to hope.",
+    reflect: "If you asked your soul this question today, what would it say?",
+    extra: [{ about: "Nature", ask: "What sound of water do you love? What does it do for you?" }],
+  },
   46: {
     think: [
       { about: "Everyday life", ask: "What is the noisiest part of your day? The quietest?" },
@@ -149,6 +185,18 @@ export default {
     reflect: "Who could you be a shelter for?",
     extra: [{ about: "Prayer", ask: "If you prayed this psalm for one person, who would it be?" }],
   },
+  100: {
+    think: [
+      { about: "Everyday life", ask: "What is the first thing you say when you come in a door?" },
+      { about: "Family", ask: "What was gratitude like in the house where you grew up?" },
+    ],
+    title: "Come in singing",
+    verse: "4",
+    quote: "Enter His gates with thanksgiving and His courts with praise; give thanks to Him and bless His name.",
+    read: "This is a very short psalm, only five verses, and people have sung it for centuries. It asks us to make a joyful noise. It doesn't say that the noise has to be good.",
+    reflect: "What three things would you give thanks for as you come in today?",
+    extra: [{ about: "With others", ask: "“We are His people, and the sheep of His pasture.” What does it mean to you to belong to someone?" }],
+  },
   103: {
     think: [
       { about: "Thanks", ask: "What would be on your list of kind deeds from this past year?" },
@@ -164,6 +212,19 @@ export default {
       { who: "Orange View Church of Christ", what: "A Father's compassion", url: "https://followthebible.com/devotional/a-father-s-compassion" },
     ],
   },
+  119: {
+    think: [
+      { about: "Everyday life", ask: "Would you rather see the whole road or just the next step?" },
+      { about: "Learning", ask: "What words do you know by heart? How did you come to learn them?" },
+    ],
+    title: "One step of light",
+    verse: "105",
+    quote: "Your word is a lamp to my feet and a light to my path.",
+    read: "This is the longest chapter in the Bible. In Hebrew it goes through the alphabet, eight verses to a letter. The lamp in this verse would have been a small clay one with oil in it. It lights the next step, not the whole road.",
+    reflect: "What is the next step that you can see?",
+    extra: [{ about: "At night", ask: "The writer thinks about God's words while others sleep. What do you think about when you can't?" }],
+    more: [{ who: "Orange View Church of Christ", what: "A lamp to my feet", url: "https://followthebible.com/devotional/a-lamp-to-my-feet" }],
+  },
   121: {
     think: [
       { about: "On the road", ask: "What is the longest or hardest trip you've taken? Who or what helped you?" },
@@ -175,6 +236,18 @@ export default {
     read: "This is one of the songs of ascents, often thought to be sung by people walking up to Jerusalem. It begins with a question, and it's full of ordinary travel: feet that slip, hot sun, dark nights, going out and coming in.",
     reflect: "The psalm says God does not sleep. What could you hand over to Him tonight?",
     extra: [{ about: "Family", ask: "Who prays for you when you travel, or worries until you call?" }],
+  },
+  130: {
+    think: [
+      { about: "At work", ask: "Have you ever worked or stayed up all night? What was the first light like?" },
+      { about: "Health", ask: "What have you waited for in a hospital, or beside a bed?" },
+    ],
+    title: "Waiting for morning",
+    verse: "6",
+    quote: "My soul waits for the Lord more than watchmen wait for the morning",
+    read: "A watchman can't make the sun come up. All he can do is stay awake and look toward the place where it will. He knows that it's coming. The psalm begins in “the depths” and it turns in that direction.",
+    reflect: "What morning are you waiting for?",
+    extra: [{ about: "Everyday life", ask: "“But with You there is forgiveness” (verse 4). What would you like to stop keeping a record of?" }],
   },
   139: {
     think: [

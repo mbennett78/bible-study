@@ -1,5 +1,17 @@
 // Job: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  2: {
+    think: [
+      { about: "With others", ask: "When you were hurting, what did someone do that helped, and what didn't?" },
+      { about: "Everyday life", ask: "Why is it so hard to sit with someone and not try to fix it?" },
+    ],
+    title: "Seven days without a word",
+    verse: "13",
+    quote: "but no one spoke a word to him because they saw how intense his suffering was.",
+    read: "Job's friends hear the news and come from their homes to be with him. They sit on the ground with him for a week and say nothing. Later they will say a great deal, and it won't help nearly as much.",
+    reflect: "Who could use your company more than your advice?",
+    extra: [{ about: "Hard questions", ask: "Job asks if we should accept only good from God, and not adversity. What would you answer?" }],
+  },
   38: {
     think: [
       { about: "Nature", ask: "What in nature makes you feel small, in a good way?" },
@@ -12,5 +24,17 @@ export default {
     reflect: "What question would you ask God if you knew He'd answer?",
     extra: [{ about: "A closer look", ask: "Pick one question from this chapter that you like. What do you like about it?" }],
     more: [{ who: "Orange View Church of Christ", what: "Job", url: "https://followthebible.com/devotional/job-when-faith-is-all-you-have" }],
+  },
+  42: {
+    think: [
+      { about: "Thinking it through", ask: "Would an explanation have been enough for Job? Would it be for you?" },
+      { about: "Everyday life", ask: "What do you know now that you had only heard about when you were younger?" },
+    ],
+    title: "Now my eyes have seen You",
+    verse: "5",
+    quote: "My ears had heard of You, but now my eyes have seen You.",
+    read: "Job never gets a list of reasons. He gets an answer of another kind: God has come and spoken with him. Then God tells the friends that they were wrong about Him, and asks Job to pray for them.",
+    reflect: "Is there someone who was wrong about you that you could pray for?",
+    extra: [{ about: "Family", ask: "Job gives his daughters an inheritance along with their brothers. What would you like to pass on?" }],
   },
 };

@@ -1,5 +1,29 @@
 // Exodus: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  1: {
+    think: [
+      { about: "At work", ask: "What would you refuse to do, even if your boss told you to?" },
+      { about: "History", ask: "Which quiet person in history do you wish more people knew by name?" },
+    ],
+    title: "Two women who said no",
+    verse: "17",
+    quote: "The midwives, however, feared God and did not do as the king of Egypt had instructed; they let the boys live.",
+    read: "The king of Egypt isn't named here, but two midwives are: Shiphrah and Puah. They have no army and no title. They're told to do something wrong by the most powerful man they know, and they don't do it.",
+    reflect: "Where might a small “no” from you protect somebody?",
+    extra: [{ about: "Nursing and care", ask: "Who was there on the day you were born? Has anyone told you the story?" }],
+  },
+  2: {
+    think: [
+      { about: "Family", ask: "What did someone do for you when you were too small to know it?" },
+      { about: "Everyday life", ask: "When have you had to let go of something and only watch?" },
+    ],
+    title: "A basket in the reeds",
+    verse: "3",
+    quote: "Then she placed the child in the basket and set it among the reeds along the bank of the Nile.",
+    read: "Moses is saved by one woman after another: a mother who hides him, a sister who watches, and a princess who feels sorry for a crying baby. None of them could see how the story would turn out.",
+    reflect: "Who has been a Miriam for you, standing at a distance to see what would happen?",
+    extra: [{ about: "With others", ask: "The princess was the enemy's daughter. When has help come from a side you didn't expect?" }],
+  },
   3: {
     think: [
       { about: "At work", ask: "When has someone asked you to do something you didn't feel ready for? What did you say?" },
@@ -19,6 +43,18 @@ export default {
         ask: "God says He has seen, heard and is aware of His people's suffering (verse 7). Which of those means the most to you?",
       },
     ],
+  },
+  12: {
+    think: [
+      { about: "At the table", ask: "What meal in your family has a story behind it?" },
+      { about: "Family", ask: "What do you hope the children in your life will ask you about?" },
+    ],
+    title: "A meal to remember",
+    verse: "14",
+    quote: "And this day will be a memorial for you, and you are to celebrate it as a feast to the LORD",
+    read: "They eat with their sandals on and a staff in hand, ready to go. God is already telling them how to remember this night, before it's even over. One day their children will ask what it means, and there will be an answer.",
+    reflect: "What has God done that you never want to forget?",
+    extra: [{ about: "Everyday life", ask: "If you had to leave tonight, what would you carry?" }],
   },
   14: {
     think: [
@@ -58,5 +94,17 @@ export default {
     read: "Before the first command there is a reminder. God tells the people who He is and what He has already done for them. They are out of Egypt before they hear a single rule.",
     reflect: "How does it change a rule when you know and trust the one who gave it?",
     extra: [{ about: "Family", ask: "What did your family teach you about right and wrong without ever saying it out loud?" }],
+  },
+  33: {
+    think: [
+      { about: "Everyday life", ask: "Would you rather have a good place alone, or a hard place with someone you love?" },
+      { about: "Friends", ask: "God speaks with Moses “as a man speaks to his friend.” What makes a friend easy to talk to?" },
+    ],
+    title: "Go with us",
+    verse: "14",
+    quote: "My Presence will go with you, and I will give you rest.",
+    read: "The people have failed badly. Moses is told that they may still have the land, but he asks for something more. If God isn't going along, he says, he'd rather not go. Then he asks to see God's glory.",
+    reflect: "Where are you headed that you wouldn't want to go alone?",
+    extra: [{ about: "Rest", ask: "What does rest look like for you when you still have a long way to go?" }],
   },
 };

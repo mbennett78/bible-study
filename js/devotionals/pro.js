@@ -29,6 +29,30 @@ export default {
       { about: "Food", ask: "Verse 17 prefers a dish of vegetables where there is love. What simple meal do you remember because of who was there?" },
     ],
   },
+  16: {
+    think: [
+      { about: "Everyday life", ask: "What plan of yours fell through and led to something better?" },
+      { about: "At work", ask: "“Pride goes before destruction.” Where have you seen that?" },
+    ],
+    title: "Plans in pencil",
+    verse: "9",
+    quote: "A man’s heart plans his course, but the LORD determines his steps.",
+    read: "These sayings go together well with a calendar. Plan, says the first verse, and the third, and the ninth. And hold the plan loosely. A little further on comes one about gray hair being a crown.",
+    reflect: "Which of your plans could you hold more loosely?",
+    extra: [{ about: "With others", ask: "“Pleasant words are a honeycomb.” Whose words have been that for you?" }],
+  },
+  27: {
+    think: [
+      { about: "Friends", ask: "Who tells you the truth when you'd rather not hear it?" },
+      { about: "Everyday life", ask: "A close neighbor is better than a brother far away, says verse 10. Who is that for you?" },
+    ],
+    title: "Iron and iron",
+    verse: "17",
+    quote: "As iron sharpens iron, so one man sharpens another.",
+    read: "Iron doesn't get sharp by lying next to something soft. The chapter also talks about the wounds of a friend, and about the neighbor who is loud too early in the morning. Solomon knew people.",
+    reflect: "Whom do you make better, and who does that for you?",
+    extra: [{ about: "In your words", ask: "What makes criticism feel like care, and what makes it feel like an attack?" }],
+  },
   31: {
     think: [
       { about: "Family", ask: "Which woman in your life comes to mind? What did her hands do?" },

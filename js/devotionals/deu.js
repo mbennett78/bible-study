@@ -17,4 +17,16 @@ export default {
       },
     ],
   },
+  31: {
+    think: [
+      { about: "Growing older", ask: "What would you like to hand on to someone younger?" },
+      { about: "At work", ask: "Have you ever had to step into a job after someone people loved? What was that like?" },
+    ],
+    title: "He goes before you",
+    verse: "8",
+    quote: "The LORD Himself goes before you; He will be with you. He will never leave you nor forsake you.",
+    read: "Moses is a hundred and twenty years old, and he won't be crossing the river. He hands everything over to Joshua in front of all the people, and he gives him these words to take along.",
+    reflect: "What is ahead of you that you wish someone would go through first?",
+    extra: [{ about: "Everyday life", ask: "What is hard about not getting to finish something yourself?" }],
+  },
 };

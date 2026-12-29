@@ -1,5 +1,17 @@
 // 1 Samuel: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  1: {
+    think: [
+      { about: "Everyday life", ask: "When have people misread you when you were hurting?" },
+      { about: "Prayer", ask: "Have you ever prayed without being able to say it aloud?" },
+    ],
+    title: "Poured out",
+    verse: "15",
+    quote: "I have poured out my soul before the LORD.",
+    read: "Hannah is teased at home, and her husband means well but doesn't quite understand. When she prays, only her lips move, and the priest thinks that she's drunk. She explains herself. He listens, and he changes what he says.",
+    reflect: "What would you pour out, if you knew that you'd be heard?",
+    extra: [{ about: "With others", ask: "Eli got it wrong, and then he got it right. When have you had to take back a first impression?" }],
+  },
   3: {
     think: [
       { about: "Everyday life", ask: "How do you know when to pay attention to something that keeps coming back to you?" },

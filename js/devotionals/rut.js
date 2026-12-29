@@ -41,4 +41,16 @@ export default {
     ],
     more: [{ who: "BibleProject", what: "Guide to Ruth", url: "https://bibleproject.com/guides/book-of-ruth/" }],
   },
+  4: {
+    think: [
+      { about: "Friends", ask: "The neighbors saw the good before Naomi said it. Who helps you to notice yours?" },
+      { about: "Family", ask: "Which marriage, meeting or move in your family had to happen for you to be here?" },
+    ],
+    title: "The end of an empty story",
+    verse: "15",
+    quote: "He will renew your life and sustain you in your old age.",
+    read: "Naomi came home saying that the LORD had brought her back empty. Now she has a baby in her arms, and her neighbors are the ones who tell her what they see. The last lines name the child's grandson, David.",
+    reflect: "What chapter of your life turned out to be the middle and not the end?",
+    extra: [{ about: "At work", ask: "Boaz settles things in the open, at the gate, with witnesses. Why does that matter?" }],
+  },
 };

@@ -44,6 +44,20 @@ export default {
     reflect: "What are you thirsty for that water can't fix?",
     extra: [{ about: "A closer look", ask: "She says that He told her everything she ever did, and she sounds glad. Why might that be good news?" }],
   },
+  6: {
+    think: [
+      { about: "Everyday life", ask: "When have you thought that what you had was too little to matter?" },
+      { about: "At the table", ask: "We never learn the boy's name. What do you think he told them at home?" },
+    ],
+    title: "A boy's lunch",
+    verse: "9",
+    quote: "But what difference will these make among so many?",
+    read: "Philip does the math, and it comes out badly. Andrew brings a boy with five small loaves and two fish, and nearly apologizes for it. Jesus gives thanks for what there is. Afterward there are twelve baskets left over.",
+    reflect: "What do you have in your basket today?",
+    extra: [
+      { about: "Thinking it through", ask: "Later many people leave, and Jesus asks the Twelve if they want to go, too. What has made you stay?" },
+    ],
+  },
   9: {
     think: [
       {
@@ -65,6 +79,19 @@ export default {
     reflect: "What is one thing that you do know?",
     extra: [{ about: "Music", ask: "John Newton put this man's words in “Amazing Grace.” What does that hymn bring to mind for you?" }],
   },
+  10: {
+    think: [
+      { about: "Everyday life", ask: "Whose voice would you know anywhere?" },
+      { about: "In the world", ask: "There are many voices in a day. How do you tell which ones to follow?" },
+    ],
+    title: "He knows them",
+    verse: "11",
+    quote: "I am the good shepherd. The good shepherd lays down His life for the sheep.",
+    read: "In that part of the world, several flocks may spend the night in one pen. In the morning each shepherd calls, and his own sheep come to his voice. Jesus says that He calls His sheep by name.",
+    reflect: "When have you felt known by name?",
+    extra: [{ about: "Animals", ask: "What have you learned about trust from an animal?" }],
+    more: [{ who: "Orange View Church of Christ", what: "The good shepherd", url: "https://followthebible.com/devotional/the-good-shepherd" }],
+  },
   11: {
     think: [
       { about: "Hard times", ask: "What have you wanted to say that starts with “if You had been here”?" },
@@ -81,6 +108,35 @@ export default {
         ask: "After Lazarus comes out, Jesus asks the people there to unwrap him. How have others helped you after something hard?",
       },
     ],
+  },
+  13: {
+    think: [
+      { about: "At home", ask: "What is the job at your house that nobody wants? Who does it?" },
+      { about: "Everyday life", ask: "Peter doesn't want to be served. Is it hard for you to let someone help you?" },
+    ],
+    title: "The towel",
+    verse: "14",
+    quote: "So if I, your Lord and Teacher, have washed your feet, you also should wash one another’s feet.",
+    read: "It was a servant's job, and nobody in the room had offered. Jesus gets up from supper, ties a towel around His waist and kneels down. He washes the feet of the friend who will deny Him, and the one who will betray Him.",
+    reflect: "Whose feet could you wash this week, in your own way?",
+    extra: [
+      {
+        about: "With others",
+        ask: "“By this everyone will know.” If people judged by how your church or family treats each other, what would they think?",
+      },
+    ],
+  },
+  14: {
+    think: [
+      { about: "Everyday life", ask: "When have you been the one brave enough to say, “I don't understand”?" },
+      { about: "Home", ask: "Jesus says that He's going to prepare a place. What makes a place feel ready for you?" },
+    ],
+    title: "We don't know the way",
+    verse: "27",
+    quote: "Peace I leave with you; My peace I give to you.",
+    read: "The friends around the table are frightened, and they keep asking things. Thomas says plainly that they don't know the way. Jesus doesn't hand him a map. He says, “I am the way and the truth and the life.”",
+    reflect: "What is troubling your heart tonight?",
+    extra: [{ about: "In your words", ask: "How is the peace He gives different from the way the world gives it?" }],
   },
   15: {
     think: [
@@ -110,5 +166,19 @@ export default {
     read: "Mary thinks that He's the gardener until He says her name. The disciples have the doors locked. Thomas wants to see and touch for himself, and a week later Jesus comes to him with exactly what he asked for.",
     reflect: "What helps you to trust something you can't see?",
     extra: [{ about: "Grief", ask: "Mary stayed when the others went home. What do we find when we stay?" }],
+  },
+  21: {
+    think: [
+      { about: "Everyday life", ask: "How do you go back to someone after you've let them down?" },
+      { about: "At the table", ask: "What good talk have you had over breakfast?" },
+    ],
+    title: "Breakfast on the shore",
+    verse: "12",
+    quote: "Come, have breakfast",
+    read: "Peter had said three times that he didn't know Jesus. Now there's a charcoal fire again, and fish and bread. Jesus asks him three times, “Do you love Me?” He doesn't bring up that night. He gives Peter something to do.",
+    reflect: "If He asked you the same question, what would you say?",
+    extra: [
+      { about: "With others", ask: "Peter looks at John and asks, “Lord, what about him?” When do you compare your road with someone else's?" },
+    ],
   },
 };

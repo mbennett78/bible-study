@@ -15,4 +15,16 @@ export default {
     reflect: "Is there something it's time to begin? Something it's time to let go of?",
     extra: [{ about: "Family", ask: "What season of your family's life do you miss the most?" }],
   },
+  4: {
+    think: [
+      { about: "At work", ask: "Whom are you working so hard for? When did you last ask?" },
+      { about: "Health", ask: "Who would notice if you fell?" },
+    ],
+    title: "Two are better",
+    verse: "10",
+    quote: "For if one falls down, his companion can lift him up",
+    read: "The Teacher watches people work. He sees a man all alone who never stops, and never asks whom he's doing it for. Then he thinks about two people: at work, on a cold night, in a fight. It's one of the most practical passages on friendship anywhere.",
+    reflect: "Who has fallen lately that you could help up?",
+    extra: [{ about: "Everyday life", ask: "“A cord of three strands is not quickly broken.” What are the strands in your life?" }],
+  },
 };

@@ -1,5 +1,19 @@
 // Luke: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  1: {
+    think: [
+      { about: "Everyday life", ask: "What news has turned your plans upside down?" },
+      { about: "Friends", ask: "Mary hurried to Elizabeth. Whom do you go to first with big news?" },
+    ],
+    title: "According to your word",
+    verse: "38",
+    quote: "May it happen to me according to your word.",
+    read: "The angel tells an old priest that he'll have a son, and he asks how he can be sure. The angel tells a young woman something stranger still, and she asks how it can be. Then two mothers meet, one old and one young, and there's singing.",
+    reflect: "What would it take for you to say, “May it happen to me”?",
+    extra: [
+      { about: "In the world", ask: "Mary's song is about the hungry being filled and the humble lifted up. What would you put in a song today?" },
+    ],
+  },
   2: {
     think: [
       { about: "Everyday life", ask: "Are you more like the shepherds or like Mary when something wonderful happens?" },
@@ -72,6 +86,32 @@ export default {
         what: "The younger brother",
         url: "https://followthebible.com/devotional/the-prodigal-son-the-younger-brother",
       },
+    ],
+  },
+  19: {
+    think: [
+      { about: "At work", ask: "How do people feel about the job you do? Does it bother you?" },
+      { about: "Money", ask: "Zacchaeus offers to pay back four times what he took. What does a real apology need?" },
+    ],
+    title: "Up a tree",
+    verse: "5",
+    quote: "Zacchaeus, hurry down, for I must stay at your house today.",
+    read: "Zacchaeus is rich, short and not at all popular. He climbs a tree to see over the crowd. Jesus stops under it, calls him by name and invites Himself to dinner. The crowd grumbles. Zacchaeus starts giving his money away.",
+    reflect: "Who is up a tree near you, hoping that nobody sees them?",
+    extra: [{ about: "Family", ask: "If Jesus were coming to your house today, what would you hurry to do?" }],
+  },
+  23: {
+    think: [
+      { about: "Everyday life", ask: "Whom do you want to be remembered by? For what?" },
+      { about: "Hard questions", ask: "“Father, forgive them, for they do not know what they are doing.” What would it take to say that?" },
+    ],
+    title: "Remember me",
+    verse: "42",
+    quote: "Jesus, remember me when You come into Your kingdom!",
+    read: "Two men are dying beside Him. One makes fun of Him, like the crowd. The other asks for something small: to be remembered. The answer is much bigger than the question, and it starts with “today.”",
+    reflect: "What do you hear in the word “today”?",
+    extra: [
+      { about: "With others", ask: "The women stayed and watched from a distance when nothing could be done. When has just being there mattered?" },
     ],
   },
   24: {

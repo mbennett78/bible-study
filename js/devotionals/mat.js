@@ -1,5 +1,22 @@
 // Matthew: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  2: {
+    think: [
+      { about: "Everyday life", ask: "When have you known the answer and still not gone?" },
+      { about: "In the world", ask: "Mary, Joseph and the child have to flee to another country at night. Whom does that make you think of?" },
+    ],
+    title: "Home by another road",
+    verse: "10",
+    quote: "When they saw the star, they rejoiced with great delight.",
+    read: "Travelers from far away see something in the sky, and they go. The king's own scholars know the right town from Scripture, but Matthew doesn't say that any of them went to look. The visitors bring gifts, and then they go home by a different way.",
+    reflect: "What would you bring?",
+    extra: [
+      {
+        about: "Traditions",
+        ask: "The Bible doesn't say how many wise men there were. What else about Christmas did you learn from songs and pictures?",
+      },
+    ],
+  },
   5: {
     think: [
       { about: "Everyday life", ask: "Which of the blessings in verses 3 to 12 surprises you the most?" },
@@ -46,6 +63,18 @@ export default {
       { who: "Orange View Church of Christ", what: "Built on the rock", url: "https://followthebible.com/devotional/built-on-the-rock-2026-06-30" },
     ],
   },
+  11: {
+    think: [
+      { about: "Health", ask: "What kind of tired are you: body, mind or heart?" },
+      { about: "Thinking it through", ask: "John had been so sure, and then he wondered. What do you do with a doubt?" },
+    ],
+    title: "Come and rest",
+    verse: "28",
+    quote: "Come to Me, all you who are weary and burdened, and I will give you rest.",
+    read: "John the Baptist is in prison, and he sends to ask if Jesus is really the One. Jesus isn't angry at the question. He tells the messengers what they can go back and say they saw. Then He invites everyone who is tired.",
+    reflect: "What are you carrying that you could set down tonight?",
+    extra: [{ about: "Everyday life", ask: "A yoke lets two pull together. Who helps you to pull?" }],
+  },
   13: {
     think: [
       { about: "Nature", ask: "What have you planted, in soil or in someone's life, that took a long time to show?" },
@@ -58,6 +87,20 @@ export default {
     reflect: "What small thing might be the start of something bigger?",
     extra: [{ about: "In your words", ask: "If Jesus told a parable today using something in your house, what might it be?" }],
     more: [{ who: "Orange View Church of Christ", what: "The sower", url: "https://followthebible.com/devotional/the-sower" }],
+  },
+  14: {
+    think: [
+      { about: "Everyday life", ask: "When have you stepped out before you felt ready?" },
+      { about: "Prayer", ask: "What is the shortest prayer you've ever prayed?" },
+    ],
+    title: "Out of the boat",
+    verse: "31",
+    quote: "Immediately Jesus reached out His hand and took hold of Peter.",
+    read: "People remember that Peter sank. He's also the one who got out of the boat. He was fine until he saw the wind. His prayer is three words long, “Lord, save me!” and the hand is there at once.",
+    reflect: "What wind takes your eyes off where you're going?",
+    extra: [
+      { about: "At the table", ask: "Earlier that day He fed a crowd with five loaves and two fish. What small thing have you seen go a long way?" },
+    ],
   },
   18: {
     think: [
@@ -101,6 +144,23 @@ export default {
     extra: [{ about: "At work", ask: "In the story of the talents, one man buried what he was given because he was afraid. What have you buried?" }],
     more: [
       { who: "Orange View Church of Christ", what: "The sheep and the goats", url: "https://followthebible.com/devotional/the-sheep-and-the-goats" },
+    ],
+  },
+  26: {
+    think: [
+      { about: "Friends", ask: "Who has stayed awake for you?" },
+      { about: "Prayer", ask: "Jesus asks for the cup to pass, and also for God's will. How do you pray when you want both?" },
+    ],
+    title: "Keep watch with Me",
+    verse: "41",
+    quote: "For the spirit is willing, but the body is weak.",
+    read: "On the hardest night of His life, Jesus asks three friends to stay awake with Him. They want to. They fall asleep. He comes back three times, and He seems to understand. Then He gets up and goes to meet what's coming.",
+    reflect: "Where is your spirit willing and your body weak?",
+    extra: [
+      {
+        about: "Everyday life",
+        ask: "A woman pours out costly perfume and is scolded for it, and Jesus calls it beautiful. What have you given that others called a waste?",
+      },
     ],
   },
   28: {
