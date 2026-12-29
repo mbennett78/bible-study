@@ -87,7 +87,7 @@ try {
     check(
       "seven buttons fit the bar on a small phone, finger size, with no words cut off",
       await page.$$eval(
-        ".tabbar button:not(.rail-only)",
+        ".tabbar button:not(.rail-only):not([hidden])",
         (a) =>
           a.length === 7 &&
           a.every(

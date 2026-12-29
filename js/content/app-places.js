@@ -31,6 +31,12 @@ export const PLACES = [
     go: "path",
   },
   {
+    name: "Teach a Bible class",
+    words: "teaching lesson outline sermon devotional present presentation preach lead class",
+    where: "Lessons",
+    go: "teaching",
+  },
+  {
     name: "Bible study",
     words: "plan traditional chronological theme audience path studies",
     where: "Bible study",

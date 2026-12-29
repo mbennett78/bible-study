@@ -58,6 +58,10 @@
 | `js/screens/everything-written.js` | My notes and Everything I've written: the list, and the box for a quick new note |
 | `js/screens/note-passages.js`, `js/screens/delete-line.js` | Which passages a note is about, and the 🗑, swipe and Undo that every list shares |
 | `js/screens/print-chooser.js`, `js/screens/note-paper.js` | Choosing which notes and journal entries to print, and how they look on paper |
+| `js/screens/teaching-page.js`, `js/screens/lesson-parts.js` | The Lessons page: lessons for a class, devotional or sermon, kept apart from notes. Only references are saved, never the verses |
+| `js/screens/add-to-lesson.js` | Adding copies of notes, devotionals, study notes, videos, songs and verses to a lesson |
+| `js/screens/teaching-view.js` | Present: a lesson filling the screen, with passages and videos in a split screen |
+| `js/screens/toolbar.js` | Which buttons show on the toolbar |
 | `js/screens/journal-book.js` | See my journal: the journal as a book of pages, handwritten or typed, on the screen and on paper |
 | `js/screens/completed.js` | Checking a chapter off as completed, the sign at the top, and Undo |
 | `js/screens/split.js` | The split screen beside the Bible text |

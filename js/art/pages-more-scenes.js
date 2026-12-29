@@ -11,6 +11,12 @@ const LEFT = { flip: true };
 const TOWER = tower(180, 172, 4);
 
 const MORE_SCENES = {
+  "1SA.17": { pages: [
+    [17, "David’s father sends him to the army with grain and bread for his brothers. David gets up early and goes.", "desert_road_dawn", [["david", 128, 112], ["grain_basket", 198, 58, { y: 194, loop: "" }], ["bread_basket", 250, 50, { y: 194, loop: "" }]]],
+    [23, "David is talking with his brothers when Goliath shouts again. The soldiers run away. They are so scared!", "ancient_battle_armies_distance", [["david_determined_sling", 70, 100], ["man_blue_sad", 128, 98], ["man_green_sad", 180, 98], ["goliath", 294, 160, { y: 190, flip: true }]]],
+    [34, "David has fought lions and bears to save his father’s lambs. The LORD kept him safe then, and He will keep him safe now.", "green_pasture", [["lamb", 60, 54, { y: 194 }], ["david_determined_sling", 130, 112], ["lion_fierce", 268, 108, { y: 194 }]]],
+    [38, "Saul puts his own armor and bronze helmet on David. But David is not used to them, and he cannot walk! So he takes them off.", "wilderness_desert_road", [["david_determined_sling", 118, 104], ["saul_sad", 216, 120, LEFT]], { behind: tent(312, 170, 0.9) }],
+  ] },
   "PSA.34": { starts: { 1: 8 }, pages: [
     [1, "David praises the LORD at all times. He wants everyone to praise Him together.", "green_pasture", [["david", 112, 114], ["man_green", 194, 110, LEFT], ["young_woman_joyful_gold", 262, 108, LEFT], ["boy_standing", 318, 84, LEFT]]],
     [4, "David was afraid. He prayed to the LORD, and the LORD answered him and took away his fears.", "hills_night", [["stars", 280, 56, { y: 72, shade: false, loop: "glow" }], ["david", 180, 114]], { light: 180 }],

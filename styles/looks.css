@@ -886,7 +886,7 @@ div.season-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%
   & .view:has(.scene-band, .nat-scene) { --veil: 1; --top-copy: 0 0; }
   /* A sideways screen is too short for both copies on these two pages, so they keep only the bottom one. */
   @media (min-width: 700px) and (orientation: landscape) {
-    & :is(#view-notes, #view-sermons) { --veil: 1; --top-copy: 0 0; --melt-top: 0px; --melt: min((100vw - var(--sides)) * var(--tall, .66), 85vh); }
+    & :is(#view-notes, #view-teaching, #view-sermons) { --veil: 1; --top-copy: 0 0; --melt-top: 0px; --melt: min((100vw - var(--sides)) * var(--tall, .66), 85vh); }
   }
   /* Words written right on the picture get a soft glow of the page color, so they stay easy to read. */
   & .view > :is(h1, .muted) { text-shadow: 0 0 3px var(--bg), 0 0 8px var(--bg), 0 0 14px var(--bg); }
