@@ -1,4 +1,4 @@
-// My reading: progress, favorites, visit history and finished read-throughs.
+// My history: progress, favorites, visit history and finished read-throughs.
 import { headerScene } from "../art/art.js";
 import { BOOK_BY_ID } from "../core/books.js";
 import { $, esc } from "../core/dom.js";
@@ -15,7 +15,7 @@ import { drawSavedSongs } from "./songs.js";
 import { renderPath, renderProgress } from "./study-paths.js";
 import { renderVerseMarks } from "./verse-tools.js";
 
-// Journal has its own button in the menu: it opens My reading on its Journal page. My reading
+// Journal has its own button in the menu: it opens My history on its Journal page. My history
 // itself (books, history, saved) opens from the Bible study page.
 export let segment = "progress";
 
@@ -50,7 +50,7 @@ export function updateVisitLine() {
       ? `First studied ${fmtDate(v.dates[0])}`
       : `Visited ${v.count} times · previous visit ${fmtDate(prev)}`;
 }
-/* ---------- My reading: history & favorites ---------- */
+/* ---------- My history: history & favorites ---------- */
 
 // The chapter the Keep reading button goes to.
 export function showKeepReading() {
@@ -58,7 +58,7 @@ export function showKeepReading() {
   $("#myBibleGoRef").textContent = `${BOOK_BY_ID[book]?.name || "John"} ${chapter || 1}`;
 }
 
-// Draws the My reading page, on whichever tab is open.
+// Draws the My history page, on whichever tab is open.
 export function renderMyStudy() {
   showKeepReading();
   document
@@ -167,12 +167,12 @@ function showArchive(id) {
   window.scrollTo(0, 0);
 }
 
-// Chooses which tab of My reading is showing.
+// Chooses which tab of My history is showing.
 export const setSegment = (value) => {
   segment = value;
 };
 
-// Connects the buttons on the My reading page. Runs once, when the app starts.
+// Connects the buttons on the My history page. Runs once, when the app starts.
 export function initMyReading() {
   $("#favBtn").addEventListener("click", () => {
     const { book, chapter } = store.get("last");

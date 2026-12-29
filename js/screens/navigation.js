@@ -14,7 +14,7 @@ import { samePlace } from "./read-modes.js";
 import { markReadMode } from "./reader.js";
 import { setRefDrawer } from "./resources.js";
 import { renderSetupCard } from "./setup.js";
-import { renderPath } from "./study-paths.js";
+import { goToYoureOn, inStudyPath, renderPath } from "./study-paths.js";
 import { closeSettingsGroups } from "./settings-layout.js";
 import { renderSermons } from "./sunday-sermons.js";
 import { keepLesson, renderTeaching } from "./teaching-page.js";
@@ -35,7 +35,7 @@ let trail = [], // [{ name: "read", y: 1200, passage }, { name: "notes", y: 0, .
   pageNow = "";
 
 const NAMES = {
-  books: "My reading",
+  books: "My history",
   path: "Bible study",
   journal: "Journal",
   notes: "My Notes",
@@ -51,7 +51,7 @@ const NAMES = {
 //   To a page already on the trail: back to that point. From the Bible text, that chapter is the way back.
 function rememberPage(name, fresh) {
   if (name !== pageNow && pageNow) {
-    const left = spotOn(pageNow),
+    const left = { ...spotOn(pageNow), inPath: pageNow === "path" && inStudyPath() },
       reading = trail.map((p) => p.name).lastIndexOf("read"),
       before = trail.findIndex((p) => p.name === name);
     if (name === "home" || (name === "read" && pageNow === "home")) trail = [];
@@ -70,14 +70,31 @@ function rememberPage(name, fresh) {
   showWayBack();
 }
 
-// While reading a chapter picked on another page: "‹ My reading", first in the row under the header.
+// The way back, first in the row under the header. It always says where it goes:
+//   While reading a chapter picked on another page: "‹ My history". From down in My study path it's
+//     "‹ My study path".
+//   Down in My study path, or on My history: "‹ Bible study", to the study they're on.
 function showWayBack() {
-  const to = pageNow === "read" && NAMES[trail.at(-1)?.name],
-    button = $("#wayBack");
+  const button = $("#wayBack"),
+    from = trail.at(-1),
+    studying = Boolean(store.get("activePath"));
+  let to = "";
+  if (pageNow === "read") to = from?.inPath ? "My study path" : NAMES[from?.name];
+  else if (studying && (pageNow === "books" || (pageNow === "path" && inStudyPath()))) to = NAMES.path;
   button.hidden = !to;
   if (!to) return;
   button.querySelector("strong").textContent = `‹ ${to}`;
   button.setAttribute("aria-label", `Back to ${to}`);
+}
+
+// What the way back does: from a chapter, to the page before; from anywhere else, to the study they're on.
+function goWayBack() {
+  if (pageNow === "read") {
+    closePage();
+    return;
+  }
+  if (pageNow !== "path") showView("path");
+  goToYoureOn();
 }
 
 // Where someone is now, for something that leads them around the app and then brings them back.
@@ -137,7 +154,7 @@ function drawView(name, asLeft = false) {
   keepLesson();
   setRefDrawer(false);
   setBarsAway(false);
-  // The Journal button opens straight onto the journal, without the rest of My reading above it.
+  // The Journal button opens straight onto the journal, without the rest of My history above it.
   if (name === "journal") {
     setSegment("journal");
     drawView("books", asLeft);
@@ -188,7 +205,7 @@ function drawView(name, asLeft = false) {
 
 // Lights up the menu button for the page that's open.
 export function markNav(name) {
-  if (name === "books") name = "path"; // My reading lives under Bible study
+  if (name === "books") name = "path"; // My history lives under Bible study
   document.querySelectorAll(".tabbar button, #gearBtn").forEach((b) => {
     if (b.dataset.view === name) b.setAttribute("aria-current", "page");
     else b.removeAttribute("aria-current");
@@ -327,13 +344,15 @@ export function initNavigation() {
     showPlainBar();
   });
   showPlainBar();
-  $("#wayBack").addEventListener("click", closePage);
+  $("#wayBack").addEventListener("click", goWayBack);
+  $("#pathView").addEventListener("toggle", showWayBack, true); // folding My study path up or down
   placeClose();
   oneLineBar.addEventListener("change", placeClose);
   // Scrolling down hides the bars; scrolling back up brings them out.
   window.addEventListener(
     "scroll",
     () => {
+      if (pageNow === "path") showWayBack();
       const y = window.scrollY,
         dy = y - lastY;
       lastY = y;

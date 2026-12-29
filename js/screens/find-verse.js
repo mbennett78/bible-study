@@ -119,7 +119,7 @@ export function wireWordSearch(root) {
   });
 }
 
-// The same finder in its own window, from My reading (and anywhere else that wants it).
+// The same finder in its own window, from My history (and anywhere else that wants it).
 const findSheet = document.createElement("dialog");
 
 // Opens the Find a verse window, as far down its results as they were.
