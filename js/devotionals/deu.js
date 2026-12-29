@@ -1,0 +1,20 @@
+// Deuteronomy: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
+export default {
+  6: {
+    think: [
+      { about: "At home", ask: "What is written, hung or framed on the walls of your home? What does it say about you?" },
+      { about: "Everyday life", ask: "Heart, soul, strength: which do you find easiest to give?" },
+    ],
+    title: "All of it",
+    verse: "5",
+    quote: "And you shall love the LORD your God with all your heart and with all your soul and with all your strength.",
+    read: "Many Jewish people still say these words in the morning and at night, and Jesus called them the greatest commandment. The verses that follow put them in ordinary places: at home, on the road, on the doorpost.",
+    reflect: "What would it look like to love God with your strength today?",
+    extra: [
+      {
+        about: "Looking ahead",
+        ask: "God warns them about forgetting Him once life is comfortable (verses 10 to 12). When is it easiest for you to forget?",
+      },
+    ],
+  },
+};
