@@ -154,6 +154,23 @@ try {
       `${label}: ❓ opens help for this screen`,
       /Help: Reading/.test(await page.textContent(".help-sheet")),
     );
+    // Every page has tips of its own, never Home's by mistake.
+    const others = [];
+    for (const [view, title] of [
+      ["notes", "Notes"],
+      ["journal", "Journal"],
+      ["sermons", "Sermons"],
+      ["path", "Bible study"],
+    ]) {
+      await page.evaluate((v) => {
+        document.querySelector("#helpClose")?.click();
+        document.querySelector(`.tabbar [data-view=${v}]`).click();
+        document.querySelector("#helpBtn").click();
+      }, view);
+      const head = await page.textContent(".help-sheet h2");
+      if (head !== `Help: ${title}`) others.push(`${view}: ${head}`);
+    }
+    check("each page has its own Help", others.length === 0, others.join(", "));
     await click("#helpTour");
     await page.waitForTimeout(400);
     check(`${label}: help's tour button starts the tour`, await page.$eval(".tour", (t) => !t.hidden));
