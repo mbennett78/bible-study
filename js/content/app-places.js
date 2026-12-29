@@ -10,6 +10,12 @@ export const PLACES = [
   { name: "Journal", words: "diary prayer gratitude write entry", where: "Journal", go: "journal" },
   { name: "My notes", words: "write study note", where: "Notes", go: "notes" },
   {
+    name: "Teach a Bible class",
+    words: "teaching lesson outline sermon devotional present presentation preach lead class",
+    where: "Teaching",
+    go: "teaching",
+  },
+  {
     name: "Bible study",
     words: "plan traditional chronological theme audience path studies",
     where: "Bible study",

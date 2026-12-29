@@ -37,6 +37,7 @@
   <link rel="stylesheet" href="styles/journal.css">
   <link rel="stylesheet" href="styles/journal-book.css">
   <link rel="stylesheet" href="styles/kids-look.css">
+  <link rel="stylesheet" href="styles/teaching.css">
   <link rel="stylesheet" href="styles/layout.css">
   <script src="js/config.js"></script>
 </head>
@@ -290,6 +291,12 @@
       </div>
     </section>
 
+    <!-- Teaching: outlines for a class, a devotional or a sermon (js/screens/teaching-page.js) -->
+    <section id="view-teaching" class="view" aria-label="Teaching" hidden>
+      <h1>Teaching</h1>
+      <div id="teachingPage"></div>
+    </section>
+
     <!-- Study Path -->
     <section id="view-path" class="view" aria-label="Study Path" hidden>
       <div id="pathView"></div>
@@ -362,6 +369,12 @@
       <details class="card set-part">
         <summary><h2>Button color</h2><small data-now="buttons">The big buttons</small></summary>
         <div class="qm-chips btn-colors" id="lookButtons"></div>
+      </details>
+
+      <details class="card set-part">
+        <summary><h2 data-find="menu bar bottom tabs icons add remove teaching">Toolbar buttons</h2><small data-now="toolbar">Choose which ones show</small></summary>
+        <p class="muted">Home, Read and Settings always stay.</p>
+        <div id="toolbarSwitches"></div>
       </details>
 
       <!-- Reading: what happens on the Read page -->
@@ -677,6 +690,10 @@
     <button data-view="notes">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h7l4 4v12H7z M14 4v4h4 M10 12h5M10 15h5M10 18h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
       <span>Notes</span>
+    </button>
+    <button data-view="teaching" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v9H5z M8.5 8h7M8.5 11h4 M12 14v2.5M8 20l4-3.5 4 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Teaching</span>
     </button>
     <button data-view="sermons" aria-label="Sermons">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v5M10 4.5h4M6 20v-7.5l6-5 6 5V20zM10 20v-4a2 2 0 0 1 4 0v4M3.5 20v-4.5L6 14M20.5 20v-4.5L18 14M2.5 20h19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>

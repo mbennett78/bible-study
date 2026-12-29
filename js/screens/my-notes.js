@@ -22,7 +22,7 @@ import { fmtDate, keyRef } from "./my-reading.js";
 import { printEntries } from "./note-paper.js";
 import { chaptersOf, drawPassagePick, isPicked, passageOrder, pickedWords } from "./note-passages.js";
 import { norm } from "./passage-picker.js";
-import { linkRefs, refButton, scanRefs } from "./scripture-links.js";
+import { linkedParagraphs, refButton, scanRefs } from "./scripture-links.js";
 
 // What to call a note that has no title.
 export function defaultHeading(e) {
@@ -33,6 +33,11 @@ export function defaultHeading(e) {
   if (e.ref) return `Notes on ${keyRef(e.ref).name}`;
   return e.created ? `Note, ${fmtDate(e.created)}` : "A short heading, like Sunday school outline";
 }
+
+// Opens a note big and clear, for presenting (js/screens/teaching-view.js). Notes for a Bible class always
+// show it; other notes show it when they're tapped.
+export const teachButton = (id) =>
+  `<button type="button" class="teach-go" data-teach="${esc(id)}">▶ Present</button>`;
 
 let notesFilter = "all",
   notesBy = "date",
@@ -96,12 +101,6 @@ export function renderNotesList(justSaved = null) {
   let lastDay = "";
   // Show by date (newest first), by Bible study, or by passage (in Bible order).
   const by = notesBy;
-  // Each note in full, as it looks printed: the words with their formatting, verses and pictures.
-  const para = (t) =>
-    linkRefs(esc(t))
-      .split(/\n{2,}/)
-      .map((p) => `<p>${p.replace(/\n/g, "<br>")}</p>`)
-      .join("");
   const groupOf = (e) =>
     by === "study"
       ? e.kind === "study" && PATH_BY_ID[e.path]
@@ -117,6 +116,7 @@ export function renderNotesList(justSaved = null) {
     );
   if (by === "passage")
     list.sort((a, b) => order(a) - order(b) || String(b.created).localeCompare(String(a.created)));
+  // Each note in full, as it looks printed: the words with their formatting, verses and pictures.
   el.innerHTML = list
     .map((e) => {
       const d = groupOf(e);
@@ -126,7 +126,7 @@ export function renderNotesList(justSaved = null) {
           : "";
       lastDay = d;
       const k = KIND[e.kind];
-      const body = e.text?.trim() ? paraInk(e.text, e.pics, para) : "";
+      const body = e.text?.trim() ? paraInk(e.text, e.pics, linkedParagraphs) : "";
       const open = e.id === tappedNote;
       const refs = scanRefs(`${e.passage || ""}`).concat(
         e.ref && e.kind !== "church" && e.kind !== "class"
@@ -145,7 +145,8 @@ export function renderNotesList(justSaved = null) {
               .join("")}</div>`
           : ""
       }
-      <div class="np-acts" ${open ? "" : "hidden"}><button type="button" data-change="${e.id}">✏️ Change</button><button type="button" class="np-del" data-del="${e.id}">🗑 Delete</button><button type="button" data-print1="${e.id}">🖨 Print</button></div>
+      ${e.kind === "class" ? teachButton(e.id) : ""}
+      <div class="np-acts" ${open ? "" : "hidden"}>${e.kind === "class" ? "" : teachButton(e.id)}<button type="button" data-change="${e.id}">✏️ Change</button><button type="button" class="np-del" data-del="${e.id}">🗑 Delete</button><button type="button" data-print1="${e.id}">🖨 Print</button></div>
     </article>`;
     })
     .join("");

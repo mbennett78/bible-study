@@ -145,6 +145,7 @@ function devotionalHtml(ref, d, { close, locked }) {
       : ""
   }
     <p class="muted dv-say">On your own or with others. Think it over, talk about it, or write. Skip any you like.</p>
+    <button type="button" class="teach-go" data-teach-devotional="${esc(ref)}">▶ Present</button>
     ${locked ? `<div data-dv-lock></div>` : ""}
     ${d.think.map(show).join("")}
     <div class="dv-read"><h3>${esc(d.title)}</h3>

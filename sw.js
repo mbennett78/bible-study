@@ -12,7 +12,7 @@ const SHELL = [
   "js/app.js", "js/config.js", "js/vendor/supabase.js",
   ...inFolder("styles", [
     "base", "navigation", "study", "maps", "settings", "reading", "looks", "print", "buddy", "games", "season-art", "home",
-    "pictures", "moving-stories", "picture-book", "story-book", "journal", "journal-book", "kids-look", "layout",
+    "pictures", "moving-stories", "picture-book", "story-book", "journal", "journal-book", "kids-look", "teaching", "layout",
   ], "css"),
   ...inFolder("styles/fonts", ["schoolbook-regular", "schoolbook-italic", "schoolbook-bold", "schoolbook-bolditalic", "kalam-regular", "kalam-bold"], "woff2"),
   ...inFolder("img/journal", ["cover", "grove", "border", "scroll", "rule"], "svg"),
@@ -23,10 +23,10 @@ const SHELL = [
     "account", "account-changes", "app-places", "appearance", "bible-keys", "bible-versions", "buddy-chat", "buddy-visits", "celebrations", "completed",
     "delete-line", "devotional", "drawers", "entry-editor", "everything-written", "find-verse", "follow-along", "games", "heart", "help", "home",
     "ink", "install", "invite", "journal", "journal-book", "journal-lock", "kids-look", "lively", "looks", "maps", "microphone", "my-notes",
-    "my-reading", "navigation", "note-paper", "note-passages", "open-passages", "organizer", "passage-picker", "place", "places",
+    "my-reading", "navigation", "note-paper", "note-passages", "open-passages", "organizer", "outline", "passage-picker", "place", "places",
     "popups", "print-chooser", "printing", "quick-check", "quick-menu", "read-aloud", "read-modes", "reader", "resolution", "resources",
     "scripture-links", "seasonal-prayers", "settings", "settings-layout", "setup", "sign-in", "split", "split-writing", "strongs",
-    "sermon-player", "songs", "story-book", "story-list", "story-pages", "story-picture", "study-devotionals", "study-paths", "study-sheet", "sunday-sermons", "tour", "updates", "verse-tools", "word-study",
+    "sermon-player", "songs", "story-book", "story-list", "story-pages", "story-picture", "study-devotionals", "study-paths", "study-sheet", "sunday-sermons", "teaching-page", "teaching-view", "toolbar", "tour", "updates", "verse-tools", "word-study",
   ]),
   ...inFolder("js/art", [
     "art", "christmas", "faces", "living-places", "moving-kit", "moving-new-testament", "moving-old-testament",

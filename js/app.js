@@ -79,6 +79,9 @@ import {
 } from "./screens/setup.js";
 import { RESET_KEY, STARTER_KEY, askNewPassword, flag, initSignIn, showGate } from "./screens/sign-in.js";
 import { initStudySheet } from "./screens/study-sheet.js";
+import { initTeachingPage } from "./screens/teaching-page.js";
+import { initTeachingView, resumeTeaching } from "./screens/teaching-view.js";
+import { initToolbar } from "./screens/toolbar.js";
 import { initTour } from "./screens/tour.js";
 import { initSermonPlayer } from "./screens/sermon-player.js";
 import { initUpdates } from "./screens/updates.js";
@@ -106,6 +109,8 @@ initPrintChooser();
 initEverythingWritten();
 initScriptureLinks();
 initMyNotes();
+initTeachingPage();
+initTeachingView();
 initQuickCheck();
 initDevotional();
 initCelebrations();
@@ -122,6 +127,7 @@ initAccount();
 initAccountChanges();
 initInvite();
 initPopups();
+initToolbar();
 
 let toldFull = 0;
 onStorageFull(() => {
@@ -164,6 +170,7 @@ initLively();
 initStoryPages();
 initGameAlerts();
 afterSignIn();
+resumeTeaching();
 
 // Signs the person in, then brings in the family's Bible versions and their own saved progress.
 async function startAccount() {

@@ -77,6 +77,12 @@ export const APP_GUIDE = [
     label: "Show me",
   },
   {
+    keys: /teach.*(from|class|lesson|notes?)|(present|show).*(my )?(lesson|outline|class notes)|lead(ing)? (a |my )?(bible )?class/,
+    say: "On the Teaching page, make an outline for a class, devotional or sermon, then tap ▶ Present. It fills the screen in big words, with every passage a tap away. To keep a Teaching button on your toolbar, go to Settings, Appearance, Toolbar buttons.",
+    go: ["teaching", null],
+    label: "Open Teaching",
+  },
+  {
     keys: /table of contents|(find|see|sort|list|delete).*(my |old |past )(notes|entries|journal)|everything i('ve| have)? wr(ote|itten)/,
     say: "Tap 📑 Everything I've written, on the Journal or Notes page. It lists it all by date. Tap one to read it, change it or delete it.",
     go: ["journal", ".written-go"],
