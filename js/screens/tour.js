@@ -44,8 +44,8 @@ const TOUR = [
     title: "Go deeper",
     get text() {
       return isKidsLook()
-        ? "Pull out this tab for songs, cartoons, maps and the story behind each chapter."
-        : "In Study Bible, pull out this tab for history, maps and scholars' views. Tap any word for its meaning.";
+        ? "Pull out Reference & Resources for songs, cartoons, maps and the story behind each chapter."
+        : "In Study Bible, pull out Reference & Resources for history, maps and scholars' views. Tap any word for its meaning.";
     },
   },
   {
