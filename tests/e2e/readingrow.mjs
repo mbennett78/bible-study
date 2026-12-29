@@ -1,5 +1,5 @@
-// Under the header: Jump, the open passages, and Bible only, Study Bible and Split screen stay in reach while reading
-// and on the Bible study pages, on every screen size.
+// Under the header: Jump, the open passages, and Bible only, Study Bible and Split screen stay in reach while
+// reading, on every screen size. The Bible study pages keep Jump and the open passages.
 // Run: node tests/e2e/readingrow.mjs
 import { chromium, serve, check, finish } from "./harness.mjs";
 
@@ -140,27 +140,24 @@ try {
 
       await view("path");
       await page.waitForTimeout(400);
-      check(`${label}: Bible study has them too`, (await inReach("#jumpBtn")) && (await allInReach()));
-      check(`${label}: with none lit, as no chapter is open`, (await lit()) === "");
+      const waysHidden = () => page.$eval(".read-mode", (e) => e.offsetHeight === 0);
+      check(
+        `${label}: Bible study has Jump and the open passages, and leaves the ways to read to the chapter`,
+        (await inReach("#jumpBtn")) &&
+          (await page.isVisible("#passTabs .is-on .pt-go")) &&
+          (await waysHidden()),
+      );
       await page.evaluate(() => scrollTo(0, 400));
       await page.waitForTimeout(500);
-      check(
-        `${label}: and they stay while scrolling there`,
-        (await inReach("#jumpBtn")) && (await allInReach()),
-      );
-      await page.click(mode("split"));
+      check(`${label}: and they stay while scrolling there`, await inReach("#jumpBtn"));
+      await page.click("#passTabs .is-on .pt-go");
       await page.waitForTimeout(900);
       const back = await verseTop();
-      check(`${label}: from Bible study, Split screen goes back to the reading`, await isSplit());
-      check(`${label}: at the verse they left`, Math.abs(back - before) <= 1, `${before} then ${back}`);
-      await view("path");
-      await page.waitForTimeout(400);
-      await page.click(mode("study"));
-      await page.waitForTimeout(900);
       check(
-        `${label}: and Study Bible goes back without the split screen`,
-        (await lit()) === "study" && !(await isSplit()),
+        `${label}: the open passage goes back to the reading, the way they were reading`,
+        (await lit()) === "study" && !(await isSplit()) && (await allInReach()),
       );
+      check(`${label}: at the verse they left`, Math.abs(back - before) <= 1, `${before} then ${back}`);
 
       await view("path");
       await page.waitForTimeout(400);

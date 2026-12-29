@@ -147,7 +147,7 @@ try {
     await page.click("#pathView [data-undo-done]");
     check(
       `${label}: with its own Undo`,
-      /Continue: Genesis 1/.test(await page.textContent("#continuePath")) && !(await path()).length,
+      /Start reading: Genesis 1/.test(await page.textContent("#continuePath")) && !(await path()).length,
     );
     check(
       `${label}: nothing runs off the side`,

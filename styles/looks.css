@@ -972,7 +972,6 @@ div.season-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%
 }
 @media (max-width: 699.98px) {
   .topbar::after { display: none; }
-  .topbar .top-ref .ref-button { text-shadow: none !important; } /* dark words on a white button */
   .pass-bar { z-index: 0; }
   .pass-bar::before { display: block; }
 }
