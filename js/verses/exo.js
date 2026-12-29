@@ -38,7 +38,7 @@ export default {
       old: [
         ["moody", "\"Rashness makes work for repentance.\""],
       ],
-      today: [{ who: "Wilbur Fields", say: "Moses had to learn that God would free Israel in God's own way. It took him forty years with the sheep to learn it.", url: "https://www.abiblecommentary.com/biblecommentaryexodustwo.pdf" }],
+      today: [{ who: "Chuck Swindoll", say: "Moses ran ahead with his own plan and it fell apart. Swindoll says it is better to pray and wait for the Lord to show the next step.", url: "https://insight.org/resources/daily-devotional/individual/heat-but-no-light2" }, { who: "Wilbur Fields", say: "Moses had to learn that God would free Israel in God's own way. It took him forty years with the sheep to learn it.", url: "https://www.abiblecommentary.com/biblecommentaryexodustwo.pdf" }],
     },
     { v: [16, 22], head: "A new home in Midian",
       text: "Moses helps some sisters at a well. He marries one of them, Zipporah, and becomes a shepherd.",
@@ -390,7 +390,7 @@ export default {
       old: [
         ["moody", "\"Seek the heavenly manna in the morning of your life.\""],
       ],
-      today: [{ who: "Wilbur Fields", say: "Manna points us to Jesus, the living bread from heaven (John 6:51). It also reminds us to pray for our daily bread.", url: "https://www.abiblecommentary.com/biblecommentaryexodussixteen.pdf" }],
+      today: [{ who: "Alistair Begg", say: "Manna came one day at a time. Begg says God was teaching His people to trust the One who provides more than the supply itself.", url: "https://www.truthforlife.org/devotionals/alistair-begg/2/5/2026/" }, { who: "Wilbur Fields", say: "Manna points us to Jesus, the living bread from heaven (John 6:51). It also reminds us to pray for our daily bread.", url: "https://www.abiblecommentary.com/biblecommentaryexodussixteen.pdf" }],
     },
     { v: [22, 30], head: "A day to rest",
       text: "On the sixth day there is twice as much, so nobody has to gather food on the seventh day. God is teaching them to rest and trust Him.",

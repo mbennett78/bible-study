@@ -70,7 +70,7 @@ export default {
         ["fourfold", "Mary's words \"will prove of untold profit to us if we obey them.\""],
         ["gill", "Mary \"even believed, that the thing she moved for would be done.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "Jesus did not keep away from ordinary life. He came to a wedding as a guest, and His first sign there was meant to help people believe.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/jn/jn2_1.htm" }],
+      today: [{ who: "Max Lucado", say: "Running out of wine was a small problem as problems go, and Mary still brought it to Jesus. Lucado says we can bring Him needs of every size.", url: "https://maxlucado.com/listen/take-your-needs-to-jesus/" }, { who: "Mark Copeland", say: "Jesus did not keep away from ordinary life. He came to a wedding as a guest, and His first sign there was meant to help people believe.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/jn/jn2_1.htm" }],
     },
     { v: [13, 17], head: "My Father's house",
       text: "Jesus finds a market in the temple and drives it out. He cares about the place where people come to meet with God.",

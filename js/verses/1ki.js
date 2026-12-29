@@ -47,7 +47,7 @@ export default {
         ["gill", "Solomon had \"a heart full of gratitude for the great things he had done for him.\""],
         ["wesley", "\"Solomon, that was a wise man, trembles at the undertaking.\""],
       ],
-      today: [{ who: "Robert E. Black", say: "Solomon could have thought only of himself, but he was thinking about other people.", url: "https://www.abiblecommentary.com/historyofkingsolomon.pdf" }],
+      today: [{ who: "Ray Comfort", say: "People become wise by admitting that they aren't, he says. Solomon's prayer starts right there.", url: "https://livingwaters.com/comfort-in-trouble/" }, { who: "Robert E. Black", say: "Solomon could have thought only of himself, but he was thinking about other people.", url: "https://www.abiblecommentary.com/historyofkingsolomon.pdf" }],
     },
     { v: [16, 28], head: "Whose baby is it?",
       text: "Two women say that the same baby is theirs. Solomon finds the real mother, because she would rather give him up than see him hurt.",

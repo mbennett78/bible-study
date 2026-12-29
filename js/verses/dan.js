@@ -125,7 +125,7 @@ export default {
         ["wesley", "He puts the writing on the wall this way: \"thou hast made light of God, and the Lord makes light of thee.\""],
         ["spurgeon", "\"It is well frequently to weigh ourselves in the scale of God's Word.\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "Daniel turned the gifts down first. He wanted it to be clear that he'd tell the truth no matter what.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
+      today: [{ who: "Alistair Begg", say: "He sets Belshazzar's pride beside the humility that Nebuchadnezzar learned. The only safe place from God, he says, is with God.", url: "https://www.truthforlife.org/resources/sermon/finger-god/" }, { who: "Paul T. Butler", say: "Daniel turned the gifts down first. He wanted it to be clear that he'd tell the truth no matter what.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
   ],
   6: [

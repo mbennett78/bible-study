@@ -28,7 +28,7 @@ export default {
         ["johnson", "\"Instead, they worked at Thessalonica with their own hands for a support.\""],
         ["gill", "They were \"harmless and modest, and disinterested.\""],
       ],
-      today: [{ who: "David Guzik", say: "Paul was like a nursing mother, who only wants to give to her child. He wasn't there to get anything from them.", url: "https://enduringword.com/bible-commentary/1-thessalonians-2/" }],
+      today: [{ who: "Chuck Swindoll", say: "Paul encouraged people the way a father encourages his children. Swindoll says good leaders do the same, and tired people are refreshed by it.", url: "https://insight.org/resources/church-leaders/affirming-leaders" }, { who: "David Guzik", say: "Paul was like a nursing mother, who only wants to give to her child. He wasn't there to get anything from them.", url: "https://enduringword.com/bible-commentary/1-thessalonians-2/" }],
     },
     { v: [13, 16], head: "They kept believing when it got hard",
       text: "Their own neighbors were being cruel to them, just as had happened to the churches in Judea. Paul was Jewish, and so were Jesus and the first believers. He is upset with certain people who were stopping the good news. He isn't talking about all Jewish people, and he loved them deeply (Romans 9:1-5).",
