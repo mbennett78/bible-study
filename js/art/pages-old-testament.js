@@ -690,7 +690,7 @@ const ravens = (chapter) =>
 // tablets (32:15), throws them down in anger (32:19), and goes back up to pray for the people (32:30-32).
 const calf = (chapter) =>
   storybook(chapter, "calf", "While Moses is on the mountain with God, the people make a gold calf and worship it. Moses comes down with the two stone tablets. When he sees the calf, he throws the tablets down, and they break. Then he goes back up to ask God to forgive the people.", [
-    { from: 1, words: "While Moses is on the mountain, the people make a gold calf and worship it. Moses starts down with two stone tablets.", seconds: 10, parts: [backdrop("moses_descends_with_tablets")] },
+    { from: 1, words: "Moses starts down the mountain. He is carrying two stone tablets with God’s own writing on them.", seconds: 10, parts: [backdrop("moses_descends_with_tablets")] },
     { from: 19, words: "When Moses sees the calf, he is angry. He throws the tablets down, and they break.", seconds: 9, parts: [backdrop("moses_releases_tablets_at_mountain_base")] },
     { from: 21, words: "The people have done a great wrong.", seconds: 8, parts: [backdrop("moses_broken_tablets_on_ground")] },
     { from: 30, words: "Moses goes back up to ask God to forgive them.", seconds: 9, parts: [backdrop("moses_ascends_sinai")] },
@@ -701,8 +701,8 @@ const calf = (chapter) =>
 const rooftop = (chapter) =>
   storybook(chapter, "rooftop", "King David sees Bathsheba, another man’s wife, and takes her for himself. Then he sends her husband Uriah into the worst of the fighting, and Uriah dies. What David has done is wrong in the LORD’s sight.", [
     { from: 1, words: "From his roof King David sees Bathsheba. She is another man’s wife, but David takes her for himself.", seconds: 10, parts: [backdrop("david_bathsheba_distant")] },
-    { from: 6, words: "To hide what he did, David has her husband Uriah sent to the worst of the fighting.", seconds: 10, parts: [backdrop("ancient_battle_armies_distance"), someone("soldier_standing", 180, { size: 108 })] },
-    { from: 17, words: "Uriah dies. What David has done is wrong in the LORD’s sight.", seconds: 10, parts: [backdrop("ancient_battle_empty_aftermath")] },
+    { from: 14, words: "Then David does something even worse. He has Uriah sent to the worst of the fighting.", seconds: 10, parts: [backdrop("ancient_battle_armies_distance"), someone("soldier_standing", 180, { size: 108 })] },
+    { from: 27, words: "What David has done is wrong in the LORD’s sight.", seconds: 10, parts: [backdrop("ancient_battle_empty_aftermath")] },
   ]);
 
 // Ezekiel's vision: a valley of dry bones (Ezekiel 37:1-2), told to live (37:4-10), a promise that
