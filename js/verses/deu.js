@@ -3,7 +3,9 @@ export default {
   1: [
     { v: [1, 8], head: "Moses tells the story",
       text: "Israel is about to go into the land, and Moses is old. He wants the children to know what happened, so he goes back to the beginning.",
-      old: [],
+      old: [
+        ["mhenry", "\"He gave them this rehearsal and exhortation purely by divine direction\"."],
+      ],
       today: [{ who: "Bruce Oberst", say: "God is a patient teacher. Sometimes He takes us over the same lesson again until we have really learned it.", url: "https://www.abiblecommentary.com/commentaryondeuteronomyone.pdf" }],
     },
     { v: [9, 18], head: "Fair judges",
@@ -78,6 +80,7 @@ export default {
     { v: [32, 49], head: "Has anything like this ever happened?",
       text: "Moses asks if any other people ever heard God speak from fire. God did it because He loved them.",
       old: [
+        ["mhenry", "\"He bids them enquire of former days and distant places\"."],
         ["clarke", "God \"came, not to destroy, but to save.\""],
       ],
     },
@@ -93,6 +96,7 @@ export default {
     { v: [22, 33], head: "\"If only\"",
       text: "The people promise to obey. God wishes that their hearts would always feel this way, because then it would go well for them.",
       old: [
+        ["mhenry", "\"They spoke it to Moses, but God took notice of it\"."],
         ["gill", "God was \"approving of those things they spoke.\""],
       ],
     },
@@ -126,12 +130,15 @@ export default {
     { v: [1, 11], head: "Why God chose them",
       text: "God didn't choose Israel for being big or strong. He chose them because He loved them.",
       old: [
+        ["clarke", "\"He intended to make a full discovery of his goodness to the world\"."],
         ["gill", "God didn't choose Israel for its size. \"He loved them, and therefore he chose them.\""],
       ],
     },
     { v: [12, 26], head: "Little by little",
       text: "God will help them to win the land, a bit at a time. They're not to keep the idols, or even the gold on them. For more about these wars, see the note on Numbers 31.",
-      old: [],
+      old: [
+        ["mhenry", "\"Let us be constant in our duty, and we cannot question the constancy of God's mercy.\""],
+      ],
       today: [{ who: "Bruce Oberst", say: "The hardest battles for us are inside, against the wrong things we do.", url: "https://www.abiblecommentary.com/commentaryondeuteronomyseven.pdf" }],
     },
   ],
@@ -174,6 +181,7 @@ export default {
     { v: [1, 11], head: "New tablets",
       text: "God writes the Ten Commandments again. He is giving them another chance.",
       old: [
+        ["gill", "\"Though they were hewn by Moses, the writing on them was the Lord's\"."],
         ["mhenry", "\"The written word is as truly the word of God as that which he spoke to his servants the prophets.\""],
       ],
     },
@@ -213,7 +221,9 @@ export default {
     },
     { v: [15, 32], head: "Eating at home",
       text: "They can eat meat at home too. They're not to worship God in the way other nations worship idols.",
-      old: [],
+      old: [
+        ["mhenry", "They were told \"to feast upon their hallowed things before the Lord, with holy joy.\""],
+      ],
       today: [{ who: "Bruce Oberst", say: "God's house was very dear to people who loved Him.", url: "https://www.abiblecommentary.com/commentaryondeuteronomynine.pdf" }],
     },
   ],
@@ -237,6 +247,7 @@ export default {
     { v: [22, 29], head: "A party with God",
       text: "Part of each harvest paid for a big meal with God. Every third year the food went to people in need.",
       old: [
+        ["clarke", "He says that the owners set apart \"a second tithe, which they ate before the Lord the first and second year\"."],
         ["mhenry", "\"God has a particular care for widows and fatherless.\""],
       ],
     },
@@ -271,6 +282,7 @@ export default {
     { v: [18, 22], head: "Be fair",
       text: "\"Pursue justice, and justice alone.\" A judge can't take a gift to change his mind.",
       old: [
+        ["clarke", "\"When they found any thing amiss, they brought the person offending before the magistrate\"."],
         ["gill", "Judges were to rule \"according to the laws of God, and the rules of justice and equity.\""],
       ],
     },
@@ -296,7 +308,9 @@ export default {
   18: [
     { v: [1, 14], head: "Don't look for secret powers",
       text: "The Levites live on the gifts of the people. God's people don't need fortune-tellers or people who talk to the dead.",
-      old: [],
+      old: [
+        ["clarke", "\"The Lord is their inheritance - He is the portion of their souls\"."],
+      ],
       today: [{ who: "Bruce Oberst", say: "It's hard to say that we trust God completely while we look for answers in those places.", url: "https://www.abiblecommentary.com/commentaryondeuteronomyfourteen.pdf" }],
     },
     { v: [15, 22], head: "A prophet like Moses",
@@ -342,6 +356,7 @@ export default {
     { v: [10, 20], head: "Offer peace first",
       text: "Israel has to offer peace before a fight. Fruit trees aren't to be cut down. The rules about Canaan are hard to read, and there is more about them at Numbers 31.",
       old: [
+        ["jfb", "People who made peace \"would be brought to the knowledge of Israel's God and of Israel's worship\"."],
         ["mhenry", "\"We may live to want what we carelessly waste.\""],
       ],
     },
@@ -350,6 +365,7 @@ export default {
     { v: [1, 14], head: "When nobody knows who did it",
       text: "If someone is found dead, the nearest town has to take it seriously. A woman taken in war is given time to cry and can't be sold as a slave.",
       old: [
+        ["clarke", "A captured woman could become a wife, but the soldier \"was not permitted to use her under any inferior character.\""],
         ["mhenry", "\"Those that escaped punishment from men will lie under the righteous judgment of God.\""],
       ],
     },
@@ -380,6 +396,7 @@ export default {
     { v: [1, 14], head: "Who can join in",
       text: "Some people couldn't join the gathering, but others could after a while. Later in the Bible, God welcomes many of the same people (Isaiah 56:3-7), and Ruth came from Moab.",
       old: [
+        ["jfb", "He looks back at the nations that tried \"to seduce them from their allegiance to God.\""],
         ["gill", "God turned Balaam's curse into a blessing, \"for whom the Lord loves they are blessed.\""],
       ],
     },
@@ -410,12 +427,15 @@ export default {
     { v: [1, 10], head: "Limits and family duty",
       text: "Punishment has a limit, so that nobody is shamed. Let an ox eat while it works. A brother can help to keep a family name alive, which matters in the story of Ruth.",
       old: [
+        ["mhenry", "He says that the limit was there to keep the person \"from seeming vile to his brethren\"."],
         ["gill", "The law about the ox \"was not made for the creatures only, but for men also.\""],
       ],
     },
     { v: [11, 19], head: "Honest weights",
       text: "Don't cheat people with tricky scales. Remember what Amalek did to the tired people at the back of the line.",
-      old: [],
+      old: [
+        ["mhenry", "\"The way to have our days lengthened, and to prosper, is to be just and fair in all our dealings\"."],
+      ],
       today: [{ who: "Bruce Oberst", say: "If you even keep unfair weights around the house, you'll be tempted to use them.", url: "https://www.abiblecommentary.com/commentaryondeuteronomynineteen.pdf" }],
     },
   ],
@@ -430,6 +450,7 @@ export default {
     { v: [12, 19], head: "God's treasure",
       text: "Every third year they share with people in need. Then God and the people promise themselves to each other.",
       old: [
+        ["clarke", "\"Thus the covenant is made and ratified between God and his followers.\""],
         ["gill", "They said \"that the Lord was their God, and him only.\""],
       ],
     },
@@ -445,6 +466,7 @@ export default {
     { v: [11, 26], head: "\"Amen\"",
       text: "Two groups stand on two mountains. The people say \"Amen\" to warnings about secret wrongs, such as cheating a blind person.",
       old: [
+        ["gill", "He thinks that the blessings were \"delivered in the same form, and respecting the same things as the curses, only just the reverse of them\"."],
         ["mhenry", "He thinks that if this scene \"would not make a deep impression upon them\", nothing would."],
       ],
     },
@@ -453,6 +475,7 @@ export default {
     { v: [1, 14], head: "Blessings",
       text: "If they follow God, there will be good things in the city, in the field, at home and on the road.",
       old: [
+        ["mhenry", "\"That obedience pleases best which comes from a principle of delight in God's goodness.\""],
         ["gill", "The land \"abounded with all good things.\""],
       ],
     },
@@ -474,7 +497,9 @@ export default {
     },
     { v: [16, 29], head: "What we know and don't know",
       text: "Moses warns them again. Then he says that some things belong only to God, and that what He has told us is for us and our children.",
-      old: [],
+      old: [
+        ["clarke", "He says that this covenant \"is an additional institution to the ten words given on Horeb\"."],
+      ],
       today: [{ who: "Bruce Oberst", say: "He asks a good question: if God already knew what they would do, could they still choose?", url: "https://www.abiblecommentary.com/commentaryondeuteronomytwentytwo.pdf" }],
     },
   ],
@@ -482,6 +507,7 @@ export default {
     { v: [1, 10], head: "God will bring you home",
       text: "Even if they're scattered to the ends of the earth, God will gather them. He will change their hearts so that they can love Him.",
       old: [
+        ["mhenry", "\"True penitents may take great encouragement from the compassions and tender mercies of our God\"."],
         ["gill", "God would change their hearts. He says that \"the graces of the Spirit will be implanted in them.\""],
       ],
     },
@@ -505,6 +531,7 @@ export default {
     { v: [14, 30], head: "A song to remember",
       text: "God knows that the people will turn away. He gives Moses a song, because songs are hard to forget.",
       old: [
+        ["jfb", "\"God was pleased to confirm his appointment by the visible symbols of His presence and approval.\""],
         ["mhenry", "\"Though we read the word in private, we must not think it needless to hear it read in public.\""],
       ],
     },
@@ -525,7 +552,9 @@ export default {
     },
     { v: [44, 52], head: "Up the mountain",
       text: "Moses says that these words are \"your life.\" Then God tells him to climb Mount Nebo.",
-      old: [],
+      old: [
+        ["jfb", "\"Notwithstanding so severe a disappointment, not a murmur of complaint escapes his lips.\""],
+      ],
       today: [{ who: "Bruce Oberst", say: "Even a man as great as Moses didn't always get it right, and people still aren't sure just what he did wrong.", url: "https://www.abiblecommentary.com/commentaryondeuteronomytwentyfour.pdf" }],
     },
   ],
@@ -533,6 +562,7 @@ export default {
     { v: [1, 25], head: "A blessing for each tribe",
       text: "Before he dies, Moses blesses the people like a father. Each tribe hears its own words.",
       old: [
+        ["mhenry", "\"Though Reuben had lost the honour of his birthright, yet Moses begins with him\"."],
         ["gill", "God's people are \"in the hands of Christ, as dear to him as his right hand.\""],
       ],
     },
@@ -554,7 +584,9 @@ export default {
     },
     { v: [9, 12], head: "Nobody like him",
       text: "Joshua leads now. The LORD had known Moses \"face to face.\"",
-      old: [],
+      old: [
+        ["clarke", "God let Moses come \"to the closest familiarity and greatest friendship with himself.\""],
+      ],
       today: [{ who: "Bruce Oberst", say: "The closer Moses got to God, the braver and stronger he became inside.", url: "https://www.abiblecommentary.com/commentaryondeuteronomytwentyfour.pdf" }],
     },
   ],

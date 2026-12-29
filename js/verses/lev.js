@@ -20,12 +20,15 @@ export default {
   2: [
     { v: [1, 10], head: "Bread and grain",
       text: "Not every gift is an animal. People can bring flour, oil or bread, which is part of their everyday work.",
-      old: [],
+      old: [
+        ["mhenry", "\"Oil was to them then in their food what butter is now to us.\""],
+      ],
       today: [{ who: "Don DeWelt", say: "Even taking care of ordinary needs, like food, can be holy to God.", url: "https://www.abiblecommentary.com/lawsofleviticalsacrifice.pdf" }],
     },
     { v: [11, 16], head: "Always add salt",
       text: "Salt goes on every offering. It keeps food from spoiling, so it was a sign of a promise that lasts.",
       old: [
+        ["jfb", "\"Nothing sweet or sour was to be offered.\""],
         ["mhenry", "\"Whatever was brought for an offering to God must be the best in its kind.\""],
       ],
     },
@@ -44,6 +47,7 @@ export default {
     { v: [1, 12], head: "When a priest makes a mistake",
       text: "People can do wrong without meaning to, even leaders. God gives them a way to make it right.",
       old: [
+        ["clarke", "A priest's sin could do great harm, \"because the people might be thereby led into sin.\""],
         ["gill", "Some sins \"were done through error and mistake.\""],
       ],
     },
@@ -75,6 +79,7 @@ export default {
     { v: [14, 19], head: "Pay back a little extra",
       text: "If you take something that belongs to God, you give it back and add a fifth.",
       old: [
+        ["mhenry", "\"In doubtful cases we should take and keep the safer side.\""],
         ["clarke", "The person had to \"make restitution for the wrong he had done\"."],
       ],
     },
@@ -98,6 +103,7 @@ export default {
     { v: [14, 30], head: "Rules for the priests",
       text: "The priests eat a part of some offerings, and they treat them with care.",
       old: [
+        ["mhenry", "\"It is the will of God that his ministers should be well provided for\"."],
         ["clarke", "\"Our gratitude for the innumerable mercies of God should be perpetual.\""],
       ],
     },
@@ -127,12 +133,15 @@ export default {
     { v: [1, 13], head: "Aaron becomes a priest",
       text: "Moses washes Aaron and his sons, dresses them and pours oil on Aaron's head. Everyone is there to see it.",
       old: [
+        ["mhenry", "\"All that minister about holy things must have an eye to God's command as their rule and warrant\"."],
         ["gill", "The oil showed \"that he was set apart and devoted to the sacred office of the priesthood.\""],
       ],
     },
     { v: [14, 36], head: "Seven days",
       text: "They stay by the tent for a week. The chapter keeps saying that they did just what God told them.",
-      old: [],
+      old: [
+        ["jfb", "The ram was \"a token of their entire dedication to the service of God.\""],
+      ],
       today: [{ who: "Don DeWelt", say: "We often need to come back to God, tell Him what we did wrong and be made clean again.", url: "https://www.abiblecommentary.com/historicalsectionofleviticus.pdf" }],
     },
   ],
@@ -146,7 +155,9 @@ export default {
     },
     { v: [22, 24], head: "God's glory",
       text: "Aaron blesses the people, and God's glory appears. They shout for joy and bow down.",
-      old: [],
+      old: [
+        ["mhenry", "\"God's manifestations of himself, of his glory and grace, are commonly given in answer to prayer.\""],
+      ],
       today: [{ who: "Don DeWelt", say: "He shares an older writer's thought: God gave the sacrifice because He already loved us.", url: "https://www.abiblecommentary.com/historicalsectionofleviticus.pdf" }],
     },
   ],
@@ -222,6 +233,7 @@ export default {
     { v: [33, 57], head: "Trouble in a house",
       text: "A house with mold is checked, scraped and cleaned, and torn down only if nothing else works.",
       old: [
+        ["gill", "He thinks that this trouble in the walls wasn't natural, \"but was from the immediate hand of God\"."],
         ["mhenry", "He draws a lesson for homes: \"the same care should we take to reform whatever is amiss in our families\"."],
       ],
     },
@@ -229,7 +241,9 @@ export default {
   15: [
     { v: [1, 33], head: "Washing and waiting",
       text: "These rules are about the body. None of this is a sin. A person washes, waits, and is clean again. A woman who had been sick this way for twelve years touched Jesus' coat, and He called her \"Daughter\" (Mark 5:34).",
-      old: [],
+      old: [
+        ["mhenry", "He says that we don't have to work out every detail. \"It is enough if we observe the general intention\"."],
+      ],
       today: [{ who: "Don DeWelt", say: "Jesus is our great High Priest. He sees us when we're still far away, and He runs to meet us.", url: "https://www.abiblecommentary.com/lawsofpurityinleviticus.pdf" }],
     },
   ],
@@ -237,6 +251,7 @@ export default {
     { v: [1, 19], head: "One day each year",
       text: "Once a year Aaron goes behind the curtain, into the most holy place. He takes off his fancy clothes and wears plain white.",
       old: [
+        ["mhenry", "The high priest came \"not in the robes of his own peculiar glory, but the linen garments of our mortality\"."],
         ["gill", "He sees the inner room as a picture of heaven. For now, \"only faith, hope, and love, enter within the vail.\""],
       ],
     },
@@ -271,6 +286,7 @@ export default {
     { v: [10, 16], head: "Life is in the blood",
       text: "Blood stands for life, so it's treated with great respect.",
       old: [
+        ["mhenry", "\"The blood then made atonement figuratively, now the blood of Christ makes atonement really and effectually\"."],
         ["gill", "The sacrifices were given \"to atone for them.\""],
       ],
     },
@@ -286,7 +302,9 @@ export default {
     },
     { v: [6, 30], head: "Rules that protect families",
       text: "These rules are about family and sex. They set boundaries so that home can be a safe place, and they say no to giving children to an idol.",
-      old: [],
+      old: [
+        ["mhenry", "\"Our heavenly Father, in kindness to us, requires of us that we keep ourselves clean\"."],
+      ],
       today: [{ who: "Don DeWelt", say: "Home can be a happy place, and God tells us how. When we've made mistakes, His kindness covers them.", url: "https://www.abiblecommentary.com/holinessandthenationofisrael.pdf" }],
     },
   ],
@@ -347,12 +365,15 @@ export default {
     { v: [1, 15], head: "Rules for priests",
       text: "The priests have extra rules, because they serve close to God. The high priest has the most.",
       old: [
+        ["mhenry", "\"We must honour those whom our God puts honour upon.\""],
         ["gill", "The priests stood close to God for everyone else. \"He ought to be holy that drew nigh to God.\""],
       ],
     },
     { v: [16, 24], head: "Priests with a disability",
       text: "A priest with a disability didn't serve at the altar, but he still ate God's holy food with the others. Jesus later welcomed people who couldn't see or walk, and He healed them in the temple (Matthew 21:14).",
-      old: [],
+      old: [
+        ["clarke", "He says of anyone who serves Jesus, \"let nothing in his person, carriage, or doctrine, be unworthy of the personage he represents.\""],
+      ],
       today: [{ who: "Don DeWelt", say: "Jesus is the priest who gave up His own life for us.", url: "https://www.abiblecommentary.com/theholinessofoldtestamentpriestsandofferings.pdf" }],
     },
   ],
@@ -384,6 +405,7 @@ export default {
     { v: [9, 22], head: "The first of the harvest",
       text: "People bring God the first part of the harvest. Fifty days later comes the Feast of Weeks, also called Pentecost. They leave the corners of the field for people who need food.",
       old: [
+        ["jfb", "The loaves were \"offered unto the Lord by the priest in name of the whole nation.\""],
         ["moody", "\"Pentecost — Descent of the Holy Spirit.\""],
       ],
     },
@@ -442,6 +464,7 @@ export default {
     { v: [39, 55], head: "God's own servants",
       text: "Israelites aren't to treat each other as slaves, because God already bought them out of Egypt. The laws about people from other nations are harder for us to read. Later, many of the Christians who worked to end slavery found their reasons in the Bible too.",
       old: [
+        ["clarke", "\"The Israelite might redeem himself, or one of his kindred might redeem him\"."],
         ["mhenry", "\"God does not make his servants slaves, and therefore their brethren must not.\""],
       ],
     },

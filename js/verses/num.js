@@ -11,6 +11,7 @@ export default {
     { v: [20, 46], head: "The numbers",
       text: "Each tribe gives its total. It started with one family of seventy people, and now it's a nation.",
       old: [
+        ["clarke", "The numbers show \"God's admirable providence and blessing in multiplying them so\"."],
         ["mhenry", "\"What a great and good housekeeper is our God.\""],
       ],
     },
@@ -57,6 +58,7 @@ export default {
     { v: [1, 20], head: "Carrying the holy things",
       text: "When the camp moves, the priests cover everything first. The Levites carry it on poles and never touch it.",
       old: [
+        ["mhenry", "\"Wherever we go, we must see to it that we take our religion along with us\"."],
         ["gill", "They weren't to \"make use of wagons to carry them.\""],
       ],
     },
@@ -107,6 +109,7 @@ export default {
     { v: [1, 9], head: "Wagons for the work",
       text: "The leaders bring wagons and oxen. The families with heavy loads get them.",
       old: [
+        ["jfb", "The wagons \"bore some resemblance to our covered wagons.\""],
         ["mhenry", "\"God wisely and graciously ordered the most strength to those that had the most work.\""],
       ],
     },
@@ -147,7 +150,9 @@ export default {
   9: [
     { v: [1, 14], head: "A second chance for Passover",
       text: "Some men missed Passover through no fault of their own. Moses asks God, and God gives them another day, one month later.",
-      old: [],
+      old: [
+        ["mhenry", "\"We have no such oracle to consult as Moses had, but we must have recourse to the law and the testimony\"."],
+      ],
       today: [{ who: "Brant Lee Doty", say: "The Bible doesn't always tell us God's reasons, so we should be careful about saying we know them.", url: "https://www.abiblecommentary.com/assortedlawsandinstructions.pdf" }],
     },
     { v: [15, 23], head: "Following the cloud",
@@ -163,6 +168,7 @@ export default {
     { v: [1, 10], head: "Silver trumpets",
       text: "Two trumpets call the people to gather, to move, to fight and to celebrate.",
       old: [
+        ["jfb", "The trumpets were \"reserved to the priests alone, as the Lord's ministers\"."],
         ["mhenry", "Even here Moses waited for God's directions, though \"his own reason might teach him the conveniency of trumpets\"."],
       ],
     },
@@ -177,7 +183,9 @@ export default {
   11: [
     { v: [1, 9], head: "Tired of manna",
       text: "The people miss fish, melons and onions, and they cry about it.",
-      old: [],
+      old: [
+        ["clarke", "\"They had God among them, and miracles of goodness were continually wrought in their behalf.\""],
+      ],
       today: [{ who: "Brant Lee Doty", say: "These people are a lot like us.", url: "https://www.abiblecommentary.com/fromsinaitohazeroth.pdf" }],
     },
     { v: [10, 30], head: "Moses has had enough",
@@ -191,6 +199,7 @@ export default {
     { v: [31, 35], head: "Too much",
       text: "God sends birds, and people grab far more than they need. Many get sick and die.",
       old: [
+        ["mhenry", "\"What we inordinately desire, if we obtain it (we have reason to fear), will be some way or other a grief\"."],
         ["clarke", "\"Many times our prayers and desires are such that, were they answered, our ruin would be inevitable.\""],
       ],
     },
@@ -232,7 +241,9 @@ export default {
   14: [
     { v: [1, 10], head: "They want to go back",
       text: "The people cry all night. Joshua and Caleb beg them to trust God, and the crowd wants to throw stones at them.",
-      old: [],
+      old: [
+        ["mhenry", "\"We are uneasy at that which is, complain of our place and lot, and we would shift\"."],
+      ],
       today: [{ who: "Brant Lee Doty", say: "They said they were worried about their children, but they were really afraid for themselves.", url: "https://www.abiblecommentary.com/thepromisedlandreviewandrejected.pdf" }],
     },
     { v: [11, 25], head: "Moses prays for them",
@@ -277,11 +288,15 @@ export default {
   16: [
     { v: [1, 35], head: "Korah wants more",
       text: "Korah says that everybody is holy, so why should Moses be in charge? God shows whom He chose, and the ground opens up.",
+      old: [
+        ["jfb", "Moses \"proposed a test which would afford a decisive evidence\"."],
+      ],
       today: [{ who: "Brant Lee Doty", say: "Doty says Moses and Aaron prayed this because they knew God sees every heart and wouldn't let the innocent suffer with the guilty.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
     { v: [36, 50], head: "Aaron runs to help",
       text: "The people blame Moses, and a sickness starts. Aaron runs into the middle of the crowd to save them.",
       old: [
+        ["mhenry", "Aaron, \"forgetting his age and gravity, he ran into the midst of the congregation to help them.\""],
         ["gill", "It stopped \"where Aaron stood and offered his incense, and made atonement.\""],
       ],
     },
@@ -305,7 +320,9 @@ export default {
     },
     { v: [21, 32], head: "The Levites give too",
       text: "The people give a tenth to the Levites, and then the Levites give a tenth of that to God.",
-      old: [],
+      old: [
+        ["mhenry", "\"The Levites were to give God his dues out of their tithes, as well as the Israelites out of their increase.\""],
+      ],
       today: [{ who: "Brant Lee Doty", say: "Doty notes that Paul uses this same idea when he says those who preach the gospel should be able to live by it.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
   ],
@@ -335,6 +352,7 @@ export default {
     { v: [22, 29], head: "Goodbye to Aaron",
       text: "Aaron dies on a mountain, and his son takes over his work. Everyone mourns for thirty days.",
       old: [
+        ["jfb", "His climb \"was to afford him a last look of the camp and a distant prospect of the promised land.\""],
         ["gill", "His son took \"the office of high priest in his father's room.\""],
       ],
     },
@@ -361,7 +379,9 @@ export default {
   22: [
     { v: [1, 20], head: "A king hires Balaam",
       text: "King Balak is afraid of Israel. He offers Balaam a lot of money to curse them, and God says no.",
-      old: [],
+      old: [
+        ["mhenry", "\"When we enter into a parley with temptations we are in great danger of being overcome by them.\""],
+      ],
       today: [{ who: "Brant Lee Doty", say: "Balak probably thought that Balaam only wanted more money.", url: "https://www.abiblecommentary.com/thestoryofbalaam.pdf" }],
     },
     { v: [21, 41], head: "The donkey who saw",
@@ -383,6 +403,7 @@ export default {
     { v: [13, 30], head: "God keeps His word",
       text: "Balak tries another place, but God doesn't lie or change His mind. When He says something, He does it.",
       old: [
+        ["clarke", "The words about God not lying seem to answer Balak's idea \"that God could change his mind.\""],
         ["gill", "People change their minds and break promises. But \"he is God, that cannot lie.\""],
       ],
     },
@@ -390,12 +411,15 @@ export default {
   24: [
     { v: [1, 14], head: "One more try",
       text: "Balaam sees the tents of Israel and blesses them again. Balak is furious.",
-      old: [],
+      old: [
+        ["gill", "His eyes were opened \"by the spirit of prophecy coming on him, whereby he saw and foretold things to come.\""],
+      ],
       today: [{ who: "Brant Lee Doty", say: "Doty explains Balaam's open eyes as a God-given vision, letting him see what people can't normally see.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
     { v: [15, 25], head: "A star",
       text: "Balaam sees a king who will come one day, \"but not now.\" Many Jewish and Christian readers have seen a promise of the Messiah here.",
       old: [
+        ["jfb", "He reads the ruler from Jacob as \"David, and particularly Christ.\""],
         ["gill", "Many readers have seen Jesus in this star. He writes that \"the whole undoubtedly agrees with Christ.\""],
       ],
     },
@@ -430,6 +454,7 @@ export default {
     { v: [1, 11], head: "Five brave sisters",
       text: "Their father died without a son, so they ask for his land. God says that they're right, and He makes it a law.",
       old: [
+        ["mhenry", "The sisters had \"a strong faith in the power and promise of God concerning the giving of the land of Canaan to Israel.\""],
         ["moody", "\"The first movement for women's rights.\""],
       ],
     },
@@ -452,6 +477,7 @@ export default {
     { v: [16, 31], head: "Spring holidays",
       text: "These are the offerings for Passover and the Feast of Weeks.",
       old: [
+        ["mhenry", "\"When God sows plentifully upon us he expects to reap accordingly from us.\""],
         ["gill", "God speaks of \"his acceptance of them.\""],
       ],
     },
@@ -459,7 +485,9 @@ export default {
   29: [
     { v: [1, 11], head: "Trumpets and a serious day",
       text: "The seventh month starts with trumpets. On the tenth day the people stop and tell God they're sorry.",
-      old: [],
+      old: [
+        ["mhenry", "\"The intention of divine institutions is well answered when one religious service helps to fit us for another\"."],
+      ],
       today: [{ who: "Brant Lee Doty", say: "Doty explains that this day opened the civil year and took its name from the blowing of rams' horns.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
     { v: [12, 40], head: "Eight days of joy",
@@ -551,6 +579,7 @@ export default {
     { v: [9, 34], head: "Safe cities",
       text: "If someone kills a person by accident, there are six cities where he can be safe until there is a fair trial.",
       old: [
+        ["jfb", "A safe city \"was within a day's journey of all parts of the land\"."],
         ["gill", "There \"was plenty of water, and a multitude of people.\""],
       ],
     },

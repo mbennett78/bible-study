@@ -28,6 +28,7 @@ export default {
     { v: [6, 10], head: "A new generation",
       text: "Joshua's friends grow old and die. Their children don't know God, or what He did for Israel.",
       old: [
+        ["jfb", "He says that this part was put here \"to give the reader the reasons\" for the angel's words."],
         ["mhenry", "He looks back on how the people kept \"the faith and fear of God's holy name as long as Joshua lived\"."],
       ],
     },
@@ -114,6 +115,7 @@ export default {
     { v: [1, 10], head: "Hiding in caves",
       text: "Enemies steal the food every year, and the people hide in caves. When they cry out, God first sends a prophet to tell them why.",
       old: [
+        ["mhenry", "\"Let us take occasion from this to bless God for our national peace and tranquillity\"."],
         ["clarke", "Prophets \"were raised up from time to time to declare the counsel of God.\""],
       ],
     },
@@ -127,6 +129,7 @@ export default {
     { v: [25, 40], head: "Wool on the ground",
       text: "Gideon is still unsure, so he asks for a sign, and then for another one. God is kind and gives him both.",
       old: [
+        ["mhenry", "\"We put ourselves in the way of divine visits when we employ ourselves in honest business.\""],
         ["moody", "\"Gideon's power came through humiliation.\""],
       ],
     },
@@ -178,12 +181,15 @@ export default {
   9: [
     { v: [1, 21], head: "The king of the trees",
       text: "Gideon's son Abimelech kills his brothers to become king. Only the youngest, Jotham, gets away. He tells a story about trees that pick a thornbush to be their king.",
-      old: [],
+      old: [
+        ["mhenry", "\"God was not consulted whether they should have any king at all, much less who it should be\"."],
+      ],
       today: [{ who: "Willard Winter", say: "Gideon said no to being king because he loved his people. Abimelech loved himself.", url: "https://www.abiblecommentary.com/judges9.pdf" }],
     },
     { v: [22, 57], head: "How it ended",
       text: "The people who helped Abimelech turn on him, and a lot of people are hurt. He dies when a woman drops a stone from a tower.",
       old: [
+        ["jfb", "\"His reign did not, probably at first, extend beyond Shechem\"."],
         ["moody", "Weak things made strong: a \"Piece of millstone.\""],
       ],
     },
@@ -207,12 +213,15 @@ export default {
   11: [
     { v: [1, 11], head: "The one they sent away",
       text: "Jephthah's brothers made him leave home. Now they are in trouble, and they ask him to come back and lead them.",
-      old: [],
+      old: [
+        ["jfb", "\"His own high and energetic character rendered him early a person of note.\""],
+      ],
       today: [{ who: "Willard Winter", say: "He was sent away, and later he was the one they needed.", url: "https://www.abiblecommentary.com/judges11.pdf" }],
     },
     { v: [12, 28], head: "Words before war",
       text: "Jephthah tries to talk first. He sends messages to the king and tells him the history of the land, but the king won't listen.",
       old: [
+        ["clarke", "\"He wished the Ammonites to explain their own motives for undertaking a war against Israel\"."],
         ["mhenry", "\"A sense of justice should guide and govern us in all our undertakings.\""],
       ],
     },

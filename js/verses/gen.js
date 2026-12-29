@@ -71,6 +71,7 @@ export default {
     { v: [14, 19], head: "Hard things, and a promise",
       text: "Life will be hard now. But God promises that a child of the woman will crush the snake one day, and Christians see Jesus in that promise.",
       old: [
+        ["jfb", "\"From being a model of grace and elegance in form,\" he says, the snake \"has become the type\" of what is low."],
         ["moody", "Thorns are \"the curse of man, the crown of Christ.\""],
       ],
     },
@@ -86,6 +87,7 @@ export default {
     { v: [1, 8], head: "Two brothers",
       text: "Cain is angry because God is pleased with Abel's gift. God warns him that sin is waiting at the door, but Cain doesn't listen, and he kills his brother.",
       old: [
+        ["mhenry", "\"The great difference was this, that Abel offered in faith, and Cain did not.\""],
         ["gill", "\"God is to be served with the best we have.\""],
       ],
     },
@@ -108,6 +110,7 @@ export default {
     { v: [1, 20], head: "A long family list",
       text: "This list goes from Adam toward Noah and keeps saying \"and he died.\" Even so, each life was a gift from God.",
       old: [
+        ["clarke", "The words about God's likeness come again \"to keep man in remembrance of the heights of glory\"."],
         ["moody", "\"The best part of human history is never written.\""],
       ],
     },
@@ -153,7 +156,9 @@ export default {
     },
     { v: [17, 24], head: "Water everywhere",
       text: "The water covers everything, but the people in the ark are safe.",
-      old: [],
+      old: [
+        ["clarke", "\"Such animals only as could not live in the water were preserved in the ark.\""],
+      ],
       today: [{ who: "C. C. Crawford", say: "We never learn the names of Noah's wife or his sons' wives, but they showed their trust in God by what they did.", url: "https://www.abiblecommentary.com/theworldundertheflood.pdf" }],
     },
   ],
@@ -180,6 +185,7 @@ export default {
     { v: [1, 7], head: "A new start",
       text: "God blesses Noah's family. He says that every person's life is precious, because people are made in His image.",
       old: [
+        ["clarke", "\"It is by his providence alone that man is supported and preserved.\""],
         ["mhenry", "\"All God's promises of good flow from his purposes of love.\""],
       ],
     },
@@ -202,7 +208,9 @@ export default {
   10: [
     { v: [1, 20], head: "Families of the world",
       text: "This is a list of nations that came from Noah's sons Japheth and Ham. Many of them show up later in the Bible, such as Egypt and Babylon.",
-      old: [],
+      old: [
+        ["jfb", "Nimrod \"early distinguished himself by his daring and successful prowess in hunting\"."],
+      ],
       today: [{ who: "Bob Utley", say: "Utley suggests the three sons aren't listed by age. The family line that leads to the Messiah is simply named first.", url: "https://archive.org/details/HowItAllBeganGenesis1-11" }],
     },
     { v: [21, 32], head: "Shem's family",
@@ -380,6 +388,7 @@ export default {
     { v: [1, 7], head: "The same mistake again",
       text: "Abraham says again that Sarah is his sister, and a king takes her. God warns the king in a dream before anything happens.",
       old: [
+        ["clarke", "\"Persons who were not of the family of Abraham had the knowledge of the true God.\""],
         ["mhenry", "\"It is God that restrains men from doing the ill they would do.\""],
       ],
     },
@@ -411,6 +420,7 @@ export default {
     { v: [22, 34], head: "A promise at the well",
       text: "Abraham and Abimelech agree to be fair to each other. The place is called Beersheba.",
       old: [
+        ["gill", "He thinks that these neighbors saw how strong Abraham was becoming, and wanted \"securing an interest in him and in his favour.\""],
         ["mhenry", "\"The interchanging of kind offices is the improving of love.\""],
       ],
     },
@@ -546,6 +556,7 @@ export default {
     { v: [30, 46], head: "Esau cries",
       text: "Esau begs for a blessing too. He is so angry that Jacob has to run away.",
       old: [
+        ["mhenry", "Esau \"made his father's tent to ring with his grief\"."],
         ["gill", "He cried \"as loud as he possibly could.\""],
       ],
     },
@@ -588,6 +599,7 @@ export default {
     { v: [31, 35], head: "God sees Leah",
       text: "Leah feels unloved, but God notices her. One of her sons is Judah, and King David and Jesus come from his family.",
       old: [
+        ["clarke", "Hated here \"simply signifies a less degree of love\"."],
         ["mhenry", "Leah \"thankfully acknowledges the kind providence of God.\""],
       ],
     },
@@ -672,12 +684,15 @@ export default {
   34: [
     { v: [1, 24], head: "Dinah is hurt",
       text: "A man does a terrible thing to Jacob's daughter Dinah. It wasn't her fault. Her brothers make a plan to trick his town.",
-      old: [],
+      old: [
+        ["jfb", "\"Jacob, as a father and a good man, must have been deeply distressed.\""],
+      ],
       today: [{ who: "David Guzik", say: "Guzik says Hamor and Shechem probably thought their offer was a generous one.", url: "https://enduringword.com/bible-commentary/genesis-34/" }],
     },
     { v: [25, 31], head: "Too much revenge",
       text: "Two of her brothers kill the men of the town. Being angry was right, but what they did was cruel, and Jacob is upset.",
       old: [
+        ["jfb", "\"All his sons had not been engaged in the massacre.\""],
         ["gill", "Jacob wondered \"what course to take to wipe off the scandal.\""],
       ],
     },
@@ -735,7 +750,9 @@ export default {
   38: [
     { v: [1, 11], head: "A broken promise",
       text: "Tamar's husband dies, and then his brother does too. Judah promises that someone in the family will take care of her, and he doesn't do it.",
-      old: [],
+      old: [
+        ["mhenry", "He thinks that Judah \"also married his sons too young\"."],
+      ],
       today: [{ who: "David Guzik", say: "Guzik is clear that none of this was Tamar's fault.", url: "https://enduringword.com/bible-commentary/genesis-38/" }],
     },
     { v: [12, 30], head: "Judah tells the truth",
@@ -804,6 +821,7 @@ export default {
     { v: [1, 17], head: "The brothers come",
       text: "Joseph's brothers bow down in front of him and don't know who he is. It's his dream, coming true.",
       old: [
+        ["clarke", "Joseph spoke roughly only \"to cover that warmth of affection which he felt towards them\"."],
         ["mhenry", "One place can help another, \"for we are all brethren.\""],
       ],
     },
@@ -837,7 +855,9 @@ export default {
   44: [
     { v: [1, 17], head: "The silver cup",
       text: "Joseph has his cup hidden in Benjamin's bag. He wants to know if his brothers will leave Benjamin the way they left him.",
-      old: [],
+      old: [
+        ["mhenry", "Joseph was good to his brothers, \"but he also exercises them with further trials.\""],
+      ],
       today: [{ who: "David Guzik", say: "Guzik notices how the brothers have changed. They aren't glad to be rid of Benjamin. They are horrified.", url: "https://enduringword.com/bible-commentary/genesis-44/" }],
     },
     { v: [18, 34], head: "Take me instead",
@@ -911,6 +931,7 @@ export default {
     { v: [27, 31], head: "Take me home",
       text: "Jacob asks to be buried in Canaan with his family.",
       old: [
+        ["mhenry", "\"Now Jacob's care, as he saw the day approaching, was about his burial, not the pomp of it\"."],
         ["jfb", "Only one of his last wishes is told, \"but that one reveals his whole character.\""],
       ],
     },
@@ -919,6 +940,7 @@ export default {
     { v: [1, 12], head: "Two more sons",
       text: "Jacob treats Joseph's boys, Ephraim and Manasseh, as if they were his own sons.",
       old: [
+        ["jfb", "\"It was the intention of the aged patriarch to adopt Joseph\"."],
         ["mhenry", "\"Our comforts are then doubly sweet to us when we see them coming from God's hand.\""],
       ],
     },
@@ -934,6 +956,7 @@ export default {
     { v: [1, 12], head: "Words for his sons",
       text: "Jacob speaks to each son. Judah's family will have the ruler's staff, and many Christians and Jews have seen a promise of the Messiah here.",
       old: [
+        ["jfb", "\"It is not to the sayings of the dying saint, so much as of the inspired prophet, that attention is called in this chapter.\""],
         ["mhenry", "\"Dying Jacob, at a great distance, saw Christ's day.\""],
       ],
     },
