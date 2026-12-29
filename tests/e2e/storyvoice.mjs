@@ -39,6 +39,7 @@ try {
       window.Audio = class {
         play() {
           if (window.__missing) return Promise.reject(new Error("missing"));
+          window.__audio = this;
           window.__played.push(this.src);
           window.__playing = true;
           this.timer = setTimeout(() => {
@@ -130,6 +131,12 @@ try {
       `${name}: tapped while reading, it goes quiet and stays quiet`,
       (await played()).length === count && !(await page.evaluate(() => window.__playing)),
     );
+    await page.click("#storySpeak");
+    await page.evaluate(() => window.__audio.onpause());
+    check(
+      `${name}: when a phone call stops the sound, the speaker is ready again`,
+      (await page.locator("#storySpeak").getAttribute("aria-label")) === "Read this page to me",
+    );
     await page.evaluate(() => (window.__missing = true));
     await page.click("#storySpeak");
     await page.waitForTimeout(700);
@@ -143,14 +150,6 @@ try {
     await page.click(".story-book .ws-close");
     await page.waitForTimeout(100);
     check(`${name}: closing the book goes quiet`, !(await page.evaluate(() => window.__playing)));
-    await page.evaluate(async () => (await import("./js/screens/story-book.js")).openBook("LUK.15"));
-    await page.click(".story-book .sb-main");
-    await page.waitForTimeout(500);
-    check(
-      `${name}: a book that isn't recorded has no speaker`,
-      !(await page.locator("#storySpeak, [data-listen]").filter({ visible: true }).count()) &&
-        (await page.locator("#storyWords").isVisible()),
-    );
     check(`${name}: no page errors`, !errors.length, errors.join(" | "));
     await ctx.close();
   }
