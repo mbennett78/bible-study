@@ -10,53 +10,80 @@ const HELP = {
   home: [
     "Home",
     [
-      "Read the Bible opens the book tiles: tap a book, then a chapter.",
+      "Read the Bible: tap a book, then a chapter.",
+      "Read, in the menu, goes back to where you left off.",
       'The verse of the day is new each day. Tap "Choose what shows" to add a psalm and proverb, a question or a prayer.',
-      "Tap Read in the menu to go back to where you left off.",
-      "Bible study in the menu has the four studies. Journal, Notes and Games are there too.",
-      "On a phone, Settings is the ⚙️ at the top. On an iPad, it's in the side menu.",
+      "On a phone, Settings is the ⚙️ at the top. On an iPad or computer, it's in the side menu.",
     ],
   ],
   read: [
     "Reading",
     [
-      "Tap the book name at the top to pick a book, chapter and verse. The ‹ › arrows go to the last or next chapter.",
-      "Tap Read aloud to hear the chapter. The part being read is highlighted. A− and A+ beside it make the words smaller or larger.",
-      "Tap any word for its meaning and the Hebrew or Greek.",
-      "The four buttons above the text open Setting the stage, Background, Cross-references, and When and where (with the map). ✕ always brings you back.",
-      "The row under the header stays in view while you read: Jump, your open passages, and three ways to read: Bible only, Study Bible and Split screen. Tap one any time; you stay at your verse. Your spot is saved whenever you go to another passage. Tap a name to go back to the same verse.",
-      "Split screen opens on Verse by verse. Tap Bible only, Study Bible or ✕ to close it. Tap that name to read another open passage there instead, so you see both at once. The small picture button beside ✕ moves it below the text or to the right.",
-      "Tap Mark completed under the last verse when you finish a chapter. Undo is right there, and at the top of the chapter.",
-      "Two tabs on the right edge pull out: Reference & Resources, and My Bible, the book list that shows what you've finished, started and not read yet. Tap a tab again to put it away and have more room to read.",
-      "Reference & Resources starts with Background and history, the maps, and Setting the stage. Under them are Verse by verse, Scholars and views, Cross-references, Key words, Strong's, your notes, Find a verse, Sources and Print. ‹ All resources, at the top, always takes you back to the list.",
+      "The book name at the top picks a book, chapter and verse. The ‹ › arrows go to the last or next chapter.",
+      "Bible only shows just the words. Study Bible adds the study buttons. Split screen puts notes, or another passage, beside the text.",
+      "Tap any word for its meaning. Tap a verse number to highlight, share or compare it.",
+      "Jump opens another passage and keeps your place in this one.",
+      "The tabs on the right edge open the study helps, your book list and a quick note.",
+      "Mark completed is under the last verse.",
+    ],
+  ],
+  // Read in the For kids look, which has pictures instead of the study tools
+  kids: [
+    "Reading",
+    [
+      "The book name at the top picks a book and chapter. The ‹ › arrows go to the last or next chapter.",
+      "Animated Bible shows the pictures. Bible only shows just the words.",
+      "Tap Stories on the right edge for all the picture stories.",
+      "Tap Read aloud to hear the words.",
     ],
   ],
   books: [
     "My reading",
     [
-      "Tap Keep reading to go back to where you were, or tap any book and then a chapter to read it.",
-      "Books shows how much of each book you've read.",
-      "History shows chapters you've visited. Favorites are chapters you starred.",
-      "Journal holds your daily journal and every chapter journal, with prayers and thanks.",
+      "Keep reading goes back to where you were.",
+      "Books shows how much of each book you've read. Tap one, then a chapter.",
+      "History has the chapters you've visited, and Favorites the ones you starred.",
     ],
   ],
   path: [
     "Bible study",
     [
-      "Pick one of the four studies at the top. Tap My reading to see what you've read, your history and your saved verses.",
-      "Your current study, section by section. Tap a chapter to read it.",
-      "Switch studies at the top any time. Each one keeps its own place.",
+      "Pick one of the four studies. Each one keeps its own place, so you can switch any time.",
+      "Tap a chapter to read it.",
+      "My reading shows what you've read, your history and your saved verses.",
+    ],
+  ],
+  notes: [
+    "Notes",
+    [
+      "＋ New note starts one. While you read, the ＋ Note tab does the same.",
+      "Tap a note to change, print or delete it.",
+      "You can lock your notes with a passcode in Settings, under Privacy.",
+    ],
+  ],
+  journal: [
+    "Journal",
+    [
+      "＋ Journal is for your day, prayers and thanks. ＋ Notes is for study.",
+      "See my journal opens it like a book. Everything I've written lists it all by date.",
+      "You can lock your journal with a passcode in Settings, under Privacy.",
+    ],
+  ],
+  sermons: [
+    "Sermons",
+    [
+      "Tap a church to watch its newest video.",
+      "Tap ☆ to keep up to four churches at the top.",
+      "Read my Bible while I watch keeps the video playing in a small window.",
     ],
   ],
   settings: [
     "Settings",
     [
-      "Settings is sorted into color buttons. Tap one, then tap the part you want. Each part shows what it's set to now.",
-      "Appearance: change the look, make the words or buttons bigger, and pick a light or dark screen.",
-      "Reading: your Bible version, read aloud, and tap-a-word.",
-      "Account: your password, name and privacy passcode.",
-      "Buddy: rename him, quiet him or hide him, and choose how he answers.",
-      "Help: the guides, which can be printed, and the tour.",
+      "Tap a button to open its page, or type what you want in Find a setting.",
+      "Appearance has the looks, bigger words, and light or dark.",
+      "Changes show right away. Tap Done to keep them.",
+      "The full guide, which you can print, is under Help.",
     ],
   ],
 };
@@ -64,8 +91,10 @@ const helpSheet = document.createElement("dialog");
 
 // The ? button: tips for the screen that's open, and a button for the tour.
 function openHelp() {
-  const view = document.body.dataset.view || "home";
-  const [title, tips] = HELP[view] || HELP.home;
+  let page = document.body.dataset.view || "home";
+  if (document.body.classList.contains("journal-only")) page = "journal"; // it shares a page with My reading
+  if (page === "read" && document.documentElement.dataset.style === "animated") page = "kids";
+  const [title, tips] = HELP[page] || HELP.home;
   helpSheet.innerHTML = `<div class="wb-icon" aria-hidden="true">❓</div><h2>Help: ${esc(title)}</h2>
     <ul class="help-tips">${tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
     <button type="button" class="big-btn" id="helpTour">🧭 Take the tour</button>
