@@ -157,7 +157,7 @@ try {
       return saved.noteFont === "georgia" && Object.values(saved.entries).some((e) => e.font === "georgia");
     }),
   );
-  check("the rest appears with the first note", await fresh.isVisible("#chooseNotes"));
+  check("the rest appears with the first note", await fresh.isVisible("#printNotes"));
   check("no page errors", errors.length === 0, errors.join(" | "));
 } catch (e) {
   stopped = e;

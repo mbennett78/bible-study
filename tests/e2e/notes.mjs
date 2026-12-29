@@ -117,6 +117,19 @@ try {
   );
   await page.click(".tabbar [data-view=notes]");
   await page.waitForTimeout(400);
+  check("with one note, the page shows it without ways to sort", !(await page.isVisible("#notesSearch")));
+  const fillers = (gone) =>
+    page.evaluate(async (gone) => {
+      const { store } = await import("./js/core/store.js");
+      for (const id of ["x1", "x2"])
+        if (gone) store.deleteEntry(id);
+        else store.saveEntry(id, { kind: "note", text: "Rest.", created: "2026-11-20T10:00:00Z" });
+      document.querySelector(".tabbar [data-view=home]").click();
+      document.querySelector(".tabbar [data-view=notes]").click();
+    }, gone);
+  await fillers(false);
+  await page.waitForTimeout(300);
+  check("with three, search and sorting are there", await page.isVisible("#notesSearch"));
   await page.fill("#notesSearch", "so loved");
   await page.waitForTimeout(200);
   check("search finds words in a table", (await page.textContent("#notesList")).includes("Wednesday class"));
@@ -125,6 +138,8 @@ try {
   check("search with no match says so", (await page.textContent("#notesList")).includes("No notes match"));
   await page.fill("#notesSearch", "");
   await page.waitForTimeout(200);
+  await fillers(true);
+  await page.waitForTimeout(300);
   await page.evaluate(() => {
     window.print = () => {
       window.__printed = document.querySelector("#printBook").innerHTML;

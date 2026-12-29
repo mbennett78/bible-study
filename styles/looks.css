@@ -967,7 +967,12 @@ div.season-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%
   :root:not([data-graphics="none"]) body.past-picture:not(.plain-bar) {
     & .topbar::after, & .pass-bar::before { opacity: 1; }
     & .topbar .icon-btn { color: var(--on-page); }
-    & .topbar :is(.step-btn, .ref-button, .top-title) { text-shadow: 0 0 4px var(--page-deep), 0 0 9px var(--page-deep); }
+  }
+}
+/* A glow for the words up there. On phones the picture stays under them, and the book's name is on a white button. */
+@media (min-width: 700px) and (min-height: 500px) {
+  :root:not([data-graphics="none"]) body.past-picture:not(.plain-bar) .topbar :is(.step-btn, .ref-button, .top-title) {
+    text-shadow: 0 0 4px var(--page-deep), 0 0 9px var(--page-deep);
   }
 }
 @media (max-width: 699.98px) {
