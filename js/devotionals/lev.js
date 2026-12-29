@@ -1,5 +1,17 @@
 // Leviticus: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  16: {
+    think: [
+      { about: "Everyday life", ask: "What do you still carry, even though it has been forgiven?" },
+      { about: "Church life", ask: "The whole people stopped working for this day. When do you stop to think about your life?" },
+    ],
+    title: "Carried far away",
+    verse: "30",
+    quote: "on this day atonement will be made for you to cleanse you, and you will be clean from all your sins before the LORD.",
+    read: "Once a year comes a day like no other. The high priest takes off his usual splendor and wears plain linen. He lays his hands on a live goat, says aloud what the people have done wrong, and has it led away into the wilderness. They can see it go. Christians read Hebrews 9 beside this chapter.",
+    reflect: "What would you like to watch being carried far away?",
+    extra: [{ about: "History", ask: "Jewish people still keep this day, as Yom Kippur. What do you know about it, or whom could you ask?" }],
+  },
   19: {
     think: [
       { about: "Money", ask: "Farmers left the edges of the field for people in need. What could the edges be in your budget or your week?" },

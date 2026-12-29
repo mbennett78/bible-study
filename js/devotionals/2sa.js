@@ -12,6 +12,18 @@ export default {
     reflect: "What would you put in a song or a few lines about a friend you've lost?",
     extra: [{ about: "Everyday life", ask: "David asked that the song be taught to others. What would you like your family to remember?" }],
   },
+  2: {
+    think: [
+      { about: "With others", ask: "Who could blow the horn to stop in a quarrel you know about?" },
+      { about: "Family", ask: "These were relatives and neighbors. What makes fights in families so bitter?" },
+    ],
+    title: "Must it go on forever?",
+    verse: "26",
+    quote: "Must the sword devour forever? Do you not realize that this will only end in bitterness?",
+    read: "David is king in Hebron, and Saul's son is king in the north. One of the first things David does is thank the men who buried Saul. Then the two armies meet at a pool. What starts as a contest turns into a battle, and Joab loses a brother. Abner calls out from a hill to ask how long this will last, and Joab blows the horn to stop.",
+    reflect: "Is there something you keep chasing that you've been warned about?",
+    extra: [{ about: "Thanks", ask: "David thanked people who'd been loyal to someone else. Whom could you thank like that?" }],
+  },
   5: {
     think: [
       { about: "Waiting", ask: "What took much longer than you expected, and what did you learn on the way?" },
@@ -65,6 +77,18 @@ export default {
     reflect: "How do you take it when somebody is kind to you and you can't pay it back?",
     extra: [{ about: "Everyday life", ask: "David went looking for someone to help. How would you start if you did the same?" }],
   },
+  10: {
+    think: [
+      { about: "With others", ask: "When did someone take your kindness the wrong way? What did you do?" },
+      { about: "Everyday life", ask: "Whose advice makes you suspicious of people? Is it fair?" },
+    ],
+    title: "Kindness taken the wrong way",
+    verse: "12",
+    quote: "Be strong and let us fight bravely for our people and for the cities of our God.",
+    read: "A neighboring king has died, and David sends men to comfort his son. The son's advisers say that they must be spies. He shames them and sends them home, and it leads to a war nobody needed. David cares for his men first: stay in Jericho until your beards have grown. Joab and his brother agree to help whichever of them is in trouble.",
+    reflect: "Who has let you hide for a while until you could face people again?",
+    extra: [{ about: "Family", ask: "Joab and Abishai promised to come to each other's rescue. With whom do you have an agreement like that?" }],
+  },
   12: {
     think: [
       { about: "With others", ask: "Why do you think that Nathan told a story first?" },
@@ -77,6 +101,18 @@ export default {
     reflect: "Who in your life could tell you the truth, and how would you want them to do it?",
     extra: [{ about: "Movies and books", ask: "Has a story ever changed the way you saw yourself?" }],
   },
+  14: {
+    think: [
+      { about: "Family", ask: "Who lives nearby, and yet you don't see each other's faces?" },
+      { about: "Hard times", ask: "What is it like to be allowed back, but not really welcome?" },
+    ],
+    title: "A way back for the banished",
+    verse: "14",
+    quote: "He devises ways that the banished one may not be cast out from Him.",
+    read: "David misses his son Absalom, who has killed his brother and run away. Joab sends a wise woman with a story, and it opens the king's eyes. Absalom may come home, but for two years his father won't see him. In the end Absalom sets a field on fire to get some attention.",
+    reflect: "The woman says that God looks for ways to bring people back. Where have you seen that?",
+    extra: [{ about: "Everyday life", ask: "What might someone be trying to say when they do something as loud as setting a field on fire?" }],
+  },
   15: {
     think: [
       { about: "Family", ask: "What is hardest when the hurt comes from inside the family?" },
@@ -88,6 +124,30 @@ export default {
     read: "Absalom spends years winning people over at the city gate, and then he takes the kingdom from his own father. David leaves Jerusalem barefoot and in tears. He tells Ittai, who has only just come, that he's free to go. Ittai won't leave him. David sends the ark back to the city and leaves the outcome with God.",
     reflect: "What would it be like to say to God, let Him do what seems good to Him?",
     extra: [{ about: "Everyday life", ask: "Absalom told people just what they wanted to hear. How do you tell real care from flattery?" }],
+  },
+  16: {
+    think: [
+      { about: "Everyday life", ask: "What do you do when somebody shouts at you, in person or online?" },
+      { about: "With others", ask: "David believed one side of a story. About whom have you heard only one side?" },
+    ],
+    title: "Stones and curses",
+    verse: "12",
+    quote: "Perhaps the LORD will see my affliction and repay me with good for the cursing I receive today.",
+    read: "David is running from his own son. A man called Shimei walks along the hill beside him, throwing stones and calling him names. One of David's men offers to kill him. David says no, let him be. Perhaps God will bring good out of it. Earlier, though, he had believed a servant's story about Mephibosheth too quickly.",
+    reflect: "Is there any truth in a harsh thing someone has said to you? What would you leave to God?",
+    extra: [{ about: "Hard times", ask: "He arrived exhausted, and there he rested. Where do you go to be refreshed?" }],
+  },
+  17: {
+    think: [
+      { about: "With others", ask: "What do you bring when somebody is worn out?" },
+      { about: "Work", ask: "How do you take it when your good advice isn't followed? Who could you talk to if it felt like the end?" },
+    ],
+    title: "Beans, blankets and honey",
+    verse: "29",
+    quote: "The people have become hungry, exhausted, and thirsty in the wilderness.",
+    read: "Absalom gets two pieces of advice, and he takes the one that sounds grander. A servant girl, two young men and a woman with a well help David get away. Ahithophel, whose advice is turned down, takes his own life. At the end, three men bring David beds, bowls, bread, honey and cheese, because they've seen that everyone is worn out.",
+    reflect: "Who has been there with the beds and beans in your life?",
+    extra: [{ about: "Everyday life", ask: "Which advice do you like: the kind that flatters you or the kind that works?" }],
   },
   18: {
     think: [
@@ -113,6 +173,35 @@ export default {
     reflect: "David let an old insult go. Which one would you be glad to put down?",
     extra: [{ about: "Family", ask: "Mephibosheth cared more about the person than the property. Where have you seen that?" }],
   },
+  21: {
+    think: [
+      { about: "Grief", ask: "How does a mother's love show itself when there's nothing left to do?" },
+      { about: "The news", ask: "Where do mothers today keep watch so that their children won't be forgotten?" },
+    ],
+    title: "Rizpah on the rock",
+    verse: "10",
+    quote: "she did not allow the birds of the air to rest on them by day, nor the beasts of the field by night.",
+    read: "This is a hard chapter. Saul had broken an old promise and killed people from Gibeon, and seven men of his family die for it. Two are Rizpah's sons. She spreads out sackcloth on a rock and guards their bodies, day and night, until the rain comes. The king hears about it, and at last he gives Saul, Jonathan and these men a proper burial.",
+    reflect: "What would you say to Rizpah, or just do beside her?",
+    extra: [
+      {
+        about: "With others",
+        ask: "She said nothing, as far as we know, and it moved a king. When has someone's quiet faithfulness changed your mind?",
+      },
+    ],
+  },
+  22: {
+    think: [
+      { about: "Looking back", ask: "From what deep water have you been pulled out?" },
+      { about: "Music", ask: "What would you sing if everything you're afraid of were behind you?" },
+    ],
+    title: "He lights up my darkness",
+    verse: "29",
+    quote: "For You, O LORD, are my lamp; the LORD lights up my darkness.",
+    read: "David sings this when he's finally safe, and it's nearly the same as Psalm 18. He remembers the waves going over his head and how he called for help. God came down through the clouds and pulled him out of deep water. He calls God a rock, a shield and a lamp. He says that God's gentleness lifted him up.",
+    reflect: "Rock, shield, lamp: which one do you need God to be today?",
+    extra: [{ about: "Family", ask: "Whose gentleness has made you stronger?" }],
+  },
   23: {
     think: [
       { about: "Everyday life", ask: "What taste or smell takes you straight home?" },
@@ -126,5 +215,17 @@ export default {
     extra: [
       { about: "A closer look", ask: "David had Uriah killed (2 Samuel 11), and his name is still here. Why might it matter that it was kept?" },
     ],
+  },
+  24: {
+    think: [
+      { about: "Money", ask: "What have you given that really cost you something?" },
+      { about: "Work", ask: "Joab asked him why he'd want to do such a thing. Who asks you that kind of question?" },
+    ],
+    title: "What costs me nothing",
+    verse: "24",
+    quote: "for I will not offer to the LORD my God burnt offerings that cost me nothing.",
+    read: "David has his soldiers counted, though Joab warns him not to. Afterward he feels it in his conscience, and he says that he's been foolish. A plague comes, and David begs God to let it fall on him and not on the people. Araunah offers him a place for an altar, oxen and all, for free. David insists on paying.",
+    reflect: "What do you count to feel safe: money, followers, days, something else?",
+    extra: [{ about: "Everyday life", ask: "How does your conscience let you know that something isn't right?" }],
   },
 };

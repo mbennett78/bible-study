@@ -362,6 +362,18 @@ export default {
     reflect: "Who near you may feel like Leah?",
     extra: [{ about: "A closer look", ask: "Jesus comes from the family of Judah, Leah's son. What do you make of that?" }],
   },
+  30: {
+    think: [
+      { about: "Family", ask: "Where have you seen brothers or sisters compete? What was each of them really longing for?" },
+      { about: "Waiting", ask: "What do people say to someone who's longing for a child? What would be kinder?" },
+    ],
+    title: "Two sisters who both hurt",
+    verse: "22",
+    quote: "Then God remembered Rachel. He listened to her and opened her womb,",
+    read: "Rachel has Jacob's love and no children. Leah has children and longs for his love. Each envies what the other has, and their servants are drawn into it. Even the babies' names tell of the struggle. God listens to Leah, and in time He listens to Rachel, who has Joseph.",
+    reflect: "Whose life do you compare yours with? What might be hard about theirs?",
+    extra: [{ about: "Work", ask: "Jacob tells Laban that he'd like to provide for his own household. How do you know when it's time to move on?" }],
+  },
   31: {
     think: [
       { about: "Work", ask: "How do you know when it's time to leave a job or a place?" },
