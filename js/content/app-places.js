@@ -101,7 +101,7 @@ export const PLACES = [
   {
     name: "Story books",
     words: "kids children stories animated library picture",
-    where: "Read, Stories",
+    where: "Home or Read, Stories",
     go: "tap:#storiesTab",
     kids: true,
   },

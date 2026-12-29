@@ -59,6 +59,24 @@ async function visit(size, viewport) {
   };
   await page.goto(site.url);
   await page.waitForTimeout(800);
+
+  // Home has the Stories tab, clear of everything on the page
+  say("Home has the Stories tab", (await seen("#storiesTab")) === 1);
+  say(
+    "and it covers no button there",
+    await page.evaluate(() => {
+      const { left } = document.querySelector("#storiesTab").getBoundingClientRect();
+      return [...document.querySelectorAll("#view-home :is(button, a)")].every(
+        (b) => b.getBoundingClientRect().right <= left + 1,
+      );
+    }),
+  );
+  await page.click("#storiesTab");
+  await page.click(".story-list .ws-close");
+  say(
+    "closing the stories is back on Home",
+    (await page.evaluate(() => document.body.dataset.view)) === "home" && !(await seen(".story-list")),
+  );
   await page.click(".tabbar [data-view=read]");
   await page.waitForTimeout(900);
 
@@ -202,8 +220,8 @@ async function visit(size, viewport) {
       ); // it sways a little
     }),
   );
-  // Reference & Resources is in both ways of reading; the story books go with the Animated Bible
-  say("no Stories tab in Bible only", !(await seen("#storiesTab, .stories-btn")));
+  // Stories and Reference & Resources are in both ways of reading
+  say("the Stories tab is there in Bible only", (await seen("#storiesTab, .stories-btn")) === 1);
   say("Reference & Resources is there in Bible only", await seen("#refTab, #refEdge"));
   await openPanel();
   say(

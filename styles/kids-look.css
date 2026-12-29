@@ -4,10 +4,9 @@
 #storiesTab { display: none; }
 :root[data-style="animated"] {
   /* The pull-out tabs: Stories, and no ＋ Note */
-  body:is([data-view="read"], [data-view="path"]) #storiesTab { display: flex; }
+  body:is([data-view="home"], [data-view="read"], [data-view="path"]) #storiesTab { display: flex; }
   body[data-view] #noteTab, .note-btn { display: none; }
-  /* The story books go with the Animated Bible; Reference & Resources is there in Bible only too */
-  body[data-view="read"].plain-reading #storiesTab { display: none; }
+  /* In Bible only, Reference & Resources is there too, under Stories */
   body[data-view="read"] #refEdge { display: flex; }
   /* The way of reading: no split screen */
   [data-readmode="split"] { display: none; }
@@ -36,17 +35,20 @@ body[data-view="read"] .mascot .friend { width: 44px; height: 36px; }
 #storiesTab { min-height: 0; }
 #storiesTab .po-arrow::before { content: "📖"; font-size: 1.15rem; }
 @media not ((min-width: 700px) and (min-height: 500px)) { #storiesTab { min-height: 0; padding: 8px 0 10px; gap: 4px; } }
+/* On Home it's slimmer, so it stays beside the buttons and never over them. Its spot for a finger is still 44px. */
+body[data-view="home"] #storiesTab:not(.is-out) { width: 30px; }
+body[data-view="home"] #storiesTab::after { content: ""; position: absolute; inset: 0 0 0 -14px; }
+@media not ((min-width: 700px) and (min-height: 500px)) { body[data-view="home"] #storiesTab:not(.is-out) { width: 25px; } }
 /* Short phones, or a browser with its bars showing: no picture, so it stays above the bottom menu */
 @media (max-width: 699.98px) and (max-height: 690px) {
   #storiesTab { padding: 5px 0; }
   #storiesTab .po-arrow { display: none; }
 }
-/* Phones held sideways have no room for a third tab: it's a button in the row under the header */
+/* Phones held sideways have no room for a third tab beside the Bible: there it's a button in the row under the header */
 .pass-bar .stories-btn { display: none; padding: 4px 14px; }
 @media (max-height: 430px) {
-  :root[data-style="animated"] body[data-view] #storiesTab { display: none; }
+  :root[data-style="animated"] body:not([data-view="home"]) #storiesTab { display: none; }
   :root[data-style="animated"] .pass-bar .stories-btn { display: inline-flex; }
-  :root[data-style="animated"] body[data-view="read"].plain-reading .stories-btn { display: none; }
 }
 
 .lib-shelf.kids-on { padding: 12px 12px 0; }
