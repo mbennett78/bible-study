@@ -108,7 +108,7 @@ const ladder = (chapter) =>
       paint(beam(206, 150), { at: shows(10, 35) }),
       paint(`<path d="M150 176 L 196 0 M262 176 L 216 0 ${Array.from({ length: 9 }, (_, i) => `M${153 + i * 4.8} ${166 - i * 18} H ${259 - i * 4.8}`).join(" ")}" stroke="#ffe9a8" stroke-width="5" stroke-linecap="round" fill="none"/>`, { at: shows(12, 38) }),
       put("angel_flying", 194, 104, 58, { ...air, loop: "float", at: { "0-20": [6, 60, 0], "40": [0, 40, 1], "100": [4, -20, 1] } }), put("angel_flying", 222, 88, 48, { ...air, flip: true, loop: "float", wait: 2, at: { "0-25": [-4, -40, 0], "45": [0, -20, 1], "100": [0, 50, 1] } }),
-      put("stones", 34, 190, 46), put("jacob_asleep", 88, 199, 108, { loop: "breathe" }),
+      put("stones", 34, 190, 46), put("jacob_asleep", 88, 199, 147, { loop: "breathe" }),
     ] },
   ]);
 
@@ -235,7 +235,7 @@ const hannah = (chapter) =>
 // ready to listen (3:10).
 const samuel = (chapter) =>
   storybook(chapter, "samuel", "In the night, young Samuel hears someone call his name. He runs to Eli, but Eli did not call. It is God who calls, and Samuel listens.", [
-    { from: 1, words: "Young Samuel lies down to sleep in the night.", seconds: 7, parts: [backdrop("home_night"), put("lamp_on_table", 306, 194, 54), put("samuel_boy_asleep", 170, 200, 128, { loop: "breathe" })] },
+    { from: 1, words: "Young Samuel lies down to sleep in the night.", seconds: 7, parts: [backdrop("home_night"), put("lamp_on_table", 306, 194, 54), put("samuel_boy_asleep", 170, 200, 174, { loop: "breathe" })] },
     { from: 4, words: "Someone calls his name! He runs to Eli, but Eli did not call.", seconds: 8, parts: [backdrop("home_night"), put("lamp_on_table", 48, 194, 54), someone("elder_red", 266, { flip: true }), someone("samuel_boy", 150, { size: 92 })] },
     { from: 10, words: "It is God who calls, and Samuel listens.", seconds: 11, parts: [backdrop("home_night"), paint(beam(180, 190), { at: shows(10, 45) }), put("lamp_on_table", 306, 194, 54), someone("samuel_boy", 180, { size: 114 })] },
   ]);
@@ -252,7 +252,7 @@ const anointing = (chapter) =>
 // Solomon asks God, in a dream, for a heart that knows right from wrong (3:5-9), and wakes (3:15).
 const solomon = (chapter) =>
   storybook(chapter, "solomon", "Young King Solomon dreams at night. He asks God for wisdom to care for the people well. God is pleased.", [
-    { from: 1, words: "God speaks to King Solomon in a dream, and Solomon asks for wisdom.", seconds: 12, parts: [backdrop("palace_night"), paint(beam(200, 190), { at: shows(20, 60) }), put("solomon_asleep", 196, 200, 136, { loop: "breathe" }), put("lamp_on_table", 318, 188, 62)] },
+    { from: 1, words: "God speaks to King Solomon in a dream, and Solomon asks for wisdom.", seconds: 12, parts: [backdrop("palace_night"), paint(beam(200, 190), { at: shows(20, 60) }), put("solomon_asleep", 196, 200, 185, { loop: "breathe" }), put("lamp_on_table", 318, 188, 62)] },
     { from: 15, words: "Solomon wakes up. God has made him very wise.", seconds: 10, parts: [backdrop("stone_hall"), someone("solomon", 190, { size: 122 }), someone("man_green", 296, { flip: true, size: 98 }), put("scroll_on_reading_stand", 118, 194, 64)] },
   ]);
 
@@ -683,7 +683,7 @@ const ravens = (chapter) =>
     ] },
     { from: 8, words: "At the town gate he meets a widow. She has only a little flour and oil left for herself and her son.", seconds: 10, parts: [backdrop("ancient_fortress_gate"), someone("elijah", 88, { size: 114 }), someone("young_woman_crying_plum", 226, { mood: "cry", size: 104, flip: true }), someone("samuel_boy_sad", 312, { size: 76 })] },
     { from: 14, words: "She makes bread for Elijah first. God keeps the flour and the oil from running out.", seconds: 11, parts: [backdrop("home_room"), someone("elijah", 74, { size: 112, y: 182 }), someone("samuel_boy", 204, { size: 82, y: 172 }), someone("young_woman_joyful_plum", 302, { size: 108, y: 176 }), paint(table(160, 200, 150)), put("water_pitcher", 220, 178, 44)] },
-    { from: 17, words: "Her son becomes ill and dies. Elijah prays, and God gives the boy his life back.", seconds: 13, parts: [backdrop("home_room_2"), paint(beam(206, 170), { at: shows(40, 60) }), someone("elijah_prayer", 84, { size: 108 }), put("samuel_boy_asleep", 214, 200, 112, { at: leaves(56, 66) }), someone("samuel_boy", 206, { size: 82, at: shows(56, 66) })] },
+    { from: 17, words: "Her son becomes ill and dies. Elijah prays, and God gives the boy his life back.", seconds: 13, parts: [backdrop("home_room_2"), paint(beam(206, 170), { at: shows(40, 60) }), someone("elijah_prayer", 84, { size: 108 }), put("samuel_boy_ill", 214, 200, 152, { at: leaves(56, 66) }), someone("samuel_boy", 206, { size: 82, at: shows(56, 66) })] },
   ]);
 
 // The people make a gold calf while Moses is on the mountain (Exodus 32:1-6). He comes down with the

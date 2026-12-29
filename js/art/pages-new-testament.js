@@ -3,7 +3,7 @@
 import { backdrop, onePicture, paint, pictureBook, put, someone, storybook } from "./picture-book.js";
 import { drawScene } from "./pages-short-stories.js";
 import { LOVE_GOD, LOVE_NEIGHBOR } from "./pages-whole-passages.js";
-import { WOOD, beam, boat, cityWall, moon, rain, sail, shaded, shadow, starlight, sun, table, waves } from "./scenery.js";
+import { WOOD, beam, boat, moon, rain, sail, shaded, shadow, starlight, sun, table, waves } from "./scenery.js";
 
 // Changes used often: appearing, fading away. People stand in their places and never slide.
 const shows = (start, end) => ({ [`0-${start}`]: [0, 0, 0], [`${end}-100`]: [0, 0, 1] });
@@ -35,7 +35,7 @@ const josephsDream = (chapter) =>
   storybook(chapter, "dream", "Joseph is worried. While he sleeps, an angel tells him not to be afraid to take Mary as his wife. Then baby Jesus is born, and Joseph gives Him His name.", [
     { from: 1, words: "In a dream, an angel tells Joseph not to be afraid to take Mary as his wife.", seconds: 11, parts: [
       backdrop("home_night"), paint(beam(250, 160), { at: shows(15, 40) }),
-      put("joseph_asleep", 118, 200, 116), put("angel_standing", 250, 160, 110, { ...air, at: shows(15, 45) }), put("lamp_on_table", 330, 192, 54),
+      put("joseph_asleep", 118, 200, 158), put("angel_standing", 250, 160, 110, { ...air, at: shows(15, 45) }), put("lamp_on_table", 330, 192, 54),
     ] },
     { from: 24, words: "Baby Jesus is born, and Joseph gives Him His name.", seconds: 11, parts: [backdrop("jesus_birth_manger")] },
   ]);
@@ -363,7 +363,7 @@ const damascus = (chapter) =>
 const freed = (chapter) =>
   storybook(chapter, "freed", "Peter sleeps in a dark prison. An angel comes in a bright light and wakes him, and he walks out free. His friends, who were praying for him, are amazed to see him.", [
     { from: 1, words: "Peter is chained in prison. An angel comes in a bright light, the chains fall off, and he walks out.", seconds: 12, parts: [backdrop("peter_angel_freed_prison")] },
-    { from: 12, words: "His friends have been praying for him, and they are amazed to see him.", seconds: 11, parts: [backdrop("home_night"), someone("mary", 120, { size: 104 }), someone("rebekah", 60, { size: 108 }), someone("man_green", 190, { size: 102 }), someone("peter_open", 288, { flip: true })] },
+    { from: 12, words: "His friends have been praying for him, and they are amazed to see him.", seconds: 11, parts: [backdrop("home_night"), someone("mary", 120, { size: 104 }), someone("young_woman_joyful_gold", 60, { size: 108 }), someone("man_green", 190, { size: 102 }), someone("peter_open", 288, { flip: true })] },
   ]);
 
 // Mary weeps, and Jesus weeps too (John 11:32-35). He calls Lazarus, who comes out still wrapped in
@@ -422,11 +422,10 @@ const jairus = (chapter) =>
 // Jesus rests by Jacob's well and asks a Samaritan woman for a drink (John 4:6-7). He tells her about
 // living water (4:14). She leaves her jar and tells the town, and they come (4:28-30). An
 // official believes Jesus, and his son is healed from far away (4:46-53).
-const WELL = `<path d="M146 192 v-34 q 38 -12 76 0 v34 q -38 12 -76 0 Z" fill="#b5a692" stroke="#5b3a1e" stroke-width="2.2"/><ellipse cx="184" cy="158" rx="38" ry="9" fill="#4f7f97" stroke="#5b3a1e" stroke-width="2.2"/><path d="M148 174 q 36 12 72 0 M166 164 v12 M202 164 v12 M184 180 v14" fill="none" stroke="#7d6f5e" stroke-width="2"/>`;
 const well = (chapter) =>
   storybook(chapter, "well", "Jesus is tired and rests beside a well. A woman comes for water, and He asks her for a drink. He tells her about living water that lasts forever. She leaves her jar and hurries to tell everyone, and they come to see Him. Later a father asks Jesus to heal his son, who is ill in another town. Jesus says the boy will live, and that very hour he gets better.", [
     { from: 1, words: "Jesus is tired and rests beside a well. “Give Me a drink,” He says to a woman. He tells her, “But whoever drinks the water I give him will never thirst.”", seconds: 12, parts: [backdrop("woman_at_jacobs_well")] },
-    { from: 28, words: "She leaves her jar and hurries to tell everyone, and they come to see Him.", seconds: 11, parts: [backdrop("hills_dusk"), paint(cityWall(330, 146, 100, 48)), someone("jesus", 76, { size: 108 }), paint(`<g transform="translate(-40 0)">${WELL}</g>`), put("water_pitcher", 196, 198, 40), someone("young_woman_standing_rust", 240, { size: 108 }), someone("man_blue", 296, { flip: true, size: 98, y: 180 }), someone("youth_rust", 338, { flip: true, size: 92, y: 184, wait: 1 })] },
+    { from: 28, words: "She leaves her jar and hurries to tell everyone, and they come to see Him.", seconds: 11, parts: [backdrop("hills_dusk"), someone("jesus", 76, { size: 108 }), put("cistern", 146, 194, 76), put("water_pitcher", 196, 198, 40), someone("young_woman_standing_rust", 240, { size: 108 }), someone("man_blue", 296, { flip: true, size: 98, y: 180 }), someone("youth_rust", 338, { flip: true, size: 92, y: 184, wait: 1 })] },
     { from: 46, words: "In Cana, a royal official begs Jesus to come and heal his son, who is close to death in Capernaum.", seconds: 10, parts: [backdrop("official_pleads_for_son")] },
     { from: 50, words: "“Go,” says Jesus. “Your son will live.” The father believes Him and starts for home. The boy got well at that very hour, and the whole household believed.", seconds: 11, parts: [backdrop("official_son_recovers")] },
   ]);
@@ -508,7 +507,7 @@ const mercy = (chapter) =>
 // tells him to pick up his mat and walk (5:8-9).
 const bethesda = (chapter) =>
   storybook(chapter, "bethesda", "A man who has been ill for thirty-eight years lies near a pool in Jerusalem. Jesus tells him to get up, and he is well.", [
-    { from: 1, words: "Near a pool in Jerusalem lies a man who has been ill for thirty-eight years.", seconds: 9, parts: [backdrop("ancient_fortress_gate"), someone("jesus", 84, { size: 112 }), put("sick_man_lying_on_mat", 224, 192, 118, { mood: "pale" })] },
+    { from: 1, words: "Near a pool in Jerusalem lies a man who has been ill for thirty-eight years.", seconds: 9, parts: [backdrop("ancient_fortress_gate"), someone("jesus", 84, { size: 112 }), put("sick_man_lying_ill", 224, 192, 118)] },
     { from: 8, words: "Jesus tells him, “Get up, pick up your mat, and walk.” At once the man is well!", seconds: 11, parts: [backdrop("pool_of_bethesda")] },
   ]);
 

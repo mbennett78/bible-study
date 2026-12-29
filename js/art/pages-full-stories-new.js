@@ -90,8 +90,9 @@ export const NEW_TESTAMENT = {
     [16, "In Nazareth, where He grew up, Jesus reads from the scroll of Isaiah: “The Spirit of the Lord is on Me, because He has anointed Me to preach good news to the poor.”", "stone_hall", [["scroll_on_reading_stand", 214, 84, { loop: "" }], ["jesus", 146, 124], ["elder_red", 48, 106], ["man_blue", 308, 106, LEFT]]],
     [21, "Jesus says, “Today this Scripture is fulfilled in your hearing.” At first the people speak well of Him.", "stone_hall", [["jesus", 116, 122], ["old_man_joyful", 208, 110, LEFT], ["man_green", 268, 108, LEFT], ["young_woman_standing_gold", 324, 106, LEFT]]],
     [28, "Then they get very angry. They push Him out of town to the edge of a hill, but He walks right through the crowd and leaves.", "desert_dusk", [["man_blue_angry", 84, 112, angry], ["levi", 146, 110], ["jesus_adult_solemn", 262, 122]]],
-    [38, "Peter’s mother-in-law has a high fever. Jesus tells the fever to go, and she gets up and takes care of everyone.", "home_room", [["jesus", 114, 120], ["old_woman_standing", 206, 112, { flip: true, mood: "mending" }], ["peter_open", 296, 110, LEFT]]],
-    [40, "As the sun goes down, people bring everyone who is sick. Jesus puts His hands on each one and heals them.", "hills_dusk", [["jesus", 176, 122], ["sick_man_standing_joyful", 88, 110], ["boy_standing", 246, 82, LEFT], ["young_woman_joyful_blue", 308, 108, LEFT]], { light: 176 }],
+    [38, "Peter’s mother-in-law is in bed with a high fever. They ask Jesus to help her.", "home_room", [["jesus_adult_solemn", 72, 120], ["old_woman_ill", 196, 150, { y: 200, loop: "" }], ["peter_open_sad", 316, 110, LEFT]]],
+    [39, "Jesus tells the fever to go, and it leaves her! She gets up right away and takes care of everyone.", "home_room", [["jesus", 104, 120], ["old_woman_standing", 206, 112, LEFT], ["bread_on_table", 262, 70, { y: 196, loop: "" }], ["peter_open", 322, 110, LEFT]]],
+    [40, "As the sun goes down, people bring everyone who is sick. Jesus puts His hands on each one and heals them.", "hills_dusk", [["jesus", 176, 122], ["sick_man_standing_joyful", 88, 110], ["sick_man_sitting_ill", 254, 100, LEFT], ["young_woman_joyful_blue", 326, 106, LEFT]], { light: 176 }],
   ]],
   "LUK.6": ["Love your enemies", [
     [1, "On the Sabbath, Jesus’ friends pick some grain to eat. Some leaders do not like it. Jesus says, “The Son of Man is Lord of the Sabbath.”", "green_pasture", [["wheat_and_barley", 42, 92, { y: 194, loop: "sway" }], ["peter_open", 110, 108], ["jesus", 192, 122, LEFT], ["zechariah_priest_neutral", 288, 112, LEFT]]],
@@ -130,7 +131,7 @@ export const NEW_TESTAMENT = {
   ]],
   "LUK.16": ["The rich man and Lazarus", [
     [19, "Jesus tells about a rich man who wears fine clothes and has a feast every day.", "palace_windows", [["young_man_standing_gold", 150, 118], ["vegetable_basket", 244, 64, { y: 194, loop: "" }]]],
-    [20, "At his gate lies a poor man named Lazarus. He is sick and hungry, and he would be glad to have the crumbs.", "ancient_city_street", [["young_man_standing_gold", 262, 114], ["sick_man_sitting_begging", 124, 112, { mood: "pale" }]]],
+    [20, "At his gate lies a poor man named Lazarus. He is sick and hungry, and he would be glad to have the crumbs.", "ancient_city_street", [["young_man_standing_gold", 262, 114], ["sick_man_lying_ill", 124, 112, { y: 196, loop: "" }]]],
     [22, "Lazarus dies, and angels carry him to Abraham’s side. There he is comforted.", "hills_dusk", [["abraham", 126, 120], ["sick_man_standing_joyful", 208, 112, LEFT], ["angel_standing", 300, 122, LEFT]], { light: 180 }],
     [23, "The rich man dies too, and he is in pain. A great space is between them, and no one can cross it.", "desert_night", [["young_man_troubled_gold", 180, 114]], { hush: true, dark: 0.25 }],
     [27, "He wants his brothers to be warned. Abraham says that they have God’s Word, and they should listen to it.", "home_night", [["scroll_on_reading_stand", 180, 62, { y: 194, loop: "" }], ["lamp_on_table", 262, 56, { y: 194, loop: "" }]], { light: 180 }],
@@ -305,9 +306,9 @@ export const NEW_TESTAMENT = {
     [32, "God raised Jesus from the dead! Some people laugh. Some want to hear more, and some believe, like Dionysius and a woman named Damaris.", "ancient_city_street", [["paul", 94, 114], ["old_man_joyful", 196, 110, LEFT], ["young_woman_joyful_plum", 266, 108, LEFT]]],
   ]],
   "ACT.28": ["Paul on Malta and in Rome", [
-    [1, "After the shipwreck, everyone is safe on an island called Malta. It is cold and raining, and the people there are very kind. They make a fire.", "desert_dusk", [["campfire", 180, 76, { y: 194 }], ["paul", 98, 112], ["old_man_joyful", 258, 110, LEFT]]],
+    [1, "After the shipwreck, everyone is safe on an island called Malta. It is cold and raining, and the people there are very kind. They make a fire.", "lake_dawn", [["campfire", 180, 76, { y: 194 }], ["paul", 98, 112], ["old_man_joyful", 258, 110, LEFT]], { wet: true }],
     [3, "A snake comes out of the sticks and bites Paul’s hand! He shakes it off into the fire, and he is not hurt.", "paul_malta_snake", []],
-    [7, "Publius, the leader of the island, welcomes them. His father is sick in bed. Paul prays, puts his hands on him, and he is well.", "home_room", [["sick_man_lying_on_mat", 232, 100, { y: 194, loop: "", mood: "pale" }], ["paul", 118, 114]], { light: 180 }],
+    [7, "Publius, the leader of the island, welcomes them. His father is sick in bed. Paul prays, puts his hands on him, and he is well.", "home_room", [["sick_man_ill", 236, 150, { flip: true, y: 200, loop: "" }], ["paul", 100, 114]], { light: 180 }],
     [9, "Then the other sick people on the island come, and they are made well too.", "flat_roof_home", [["paul", 92, 114], ["sick_man_standing_joyful", 186, 108, LEFT], ["young_woman_joyful_gold", 250, 106, LEFT], ["boy_standing", 304, 84, LEFT]]],
     [11, "Three months later they sail on. At last they come to Rome! Believers walk out to meet Paul, and he thanks God.", "wilderness_desert_road", [["paul", 104, 116], ["man_green", 204, 110, LEFT], ["young_woman_joyful_blue", 268, 106, LEFT]]],
     [16, "In Rome, Paul may live in a house by himself, with a soldier to guard him.", "home_room", [["paul", 134, 116], ["soldier_standing", 238, 116, LEFT]]],
