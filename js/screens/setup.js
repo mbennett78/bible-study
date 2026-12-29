@@ -20,6 +20,7 @@ import { setBuddyName } from "./quick-menu.js";
 import { openChapter } from "./reader.js";
 import { RESET_KEY, STARTER_KEY, flag, passwordProblem } from "./sign-in.js";
 import { updatePathBits } from "./study-paths.js";
+import { offerTour } from "./tour-offer.js";
 
 /* ---------- First-time setup (and "Set up app" in Settings) ---------- */
 // Shown once, the first time someone opens the app: name, their own password (in place of
@@ -94,14 +95,16 @@ export function openSetup(at = 0) {
   if (!$("#setup").open) $("#setup").showModal();
 }
 
-// Finishes setup, or skips it for now, and goes Home.
+// Finishes setup, or skips it for now, and goes Home. The first time it's finished, asks about a tour.
 function closeSetup(finished) {
+  const firstTime = finished && !store.get("setup").done;
   if (finished) setupSet({ done: true, look: true });
   else setupSet({ skipped: true });
   $("#setup").close();
   renderSetupCard();
   showView("home");
   setupAccountButton();
+  if (firstTime) offerTour();
 }
 
 // One dot for each step.
