@@ -23,7 +23,7 @@ export default {
       old: [
         ["gill", "such a person has \"a life of peace, joy.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "God's answer is that we live by trusting Him while we wait.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_18.htm" }],
+      today: [{ who: "Alistair Begg", say: "One person trusts his own wisdom, and the other simply trusts God because God has spoken. Begg says we lean toward the first and need humility for the second.", url: "https://www.truthforlife.org/devotionals/alistair-begg/7/14/2025/" }, { who: "Mark Copeland", say: "God's answer is that we live by trusting Him while we wait.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_18.htm" }],
     },
     { v: [5, 20], head: "Five warnings",
       text: "God warns people who steal, cheat, hurt others, shame others and worship idols. One day the earth will be full of knowing Him, as the sea is full of water. \"Let all the earth be silent before Him.\"",
