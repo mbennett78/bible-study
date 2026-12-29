@@ -254,7 +254,7 @@ const walking = (seconds, parts, places, { step = 0.52, hop = 3.4, inside = "", 
 };
 // The foot of the ramp and the doorway of the ark at (x, y).
 const ramp = (x, y, size) => { const at = spot(x, y, size); return { foot: at([186, 250]), door: at([157, 206]) }; };
-// Two of a kind go up the ramp and in, out of the left side of the scene.
+// Two of a kind come from the left, go up the ramp and in. (Every animal is painted facing right, but the camel.)
 const goIn = (seconds, name, size, starts, ark, held) => {
   const { foot: [fx, fy], door: [dx, dy] } = ark;
   const x = -size;
@@ -262,7 +262,7 @@ const goIn = (seconds, name, size, starts, ark, held) => {
   const near = Math.min(1, 62 / size);
   return walking(
     seconds,
-    [0, 1].map((n) => put(name, x + n * size * 0.62, y + n * 5, size, { loop: "", wait: n * 2 })),
+    [0, 1].map((n) => put(name, x + n * size * 0.62, y + n * 5, size, { loop: "", wait: n * 2, flip: name === "camel" })),
     [[starts, x, y], [starts + 6.6, fx - size * 0.3, fy + 14, near], [starts + 8.6, dx, dy + 6, near * 0.42]],
     { inside: "end", held: held && [held[0] - x, held[1] - y, 1, held[2] || 1] },
   );
@@ -401,7 +401,7 @@ export const everyoneOut = () => {
     walking(PARADE_SECONDS, (two ? [0, 1] : [0]).map((n) => put(name, dx - n * size * 0.5, dy + n * 4, size, { flip })), [[starts, dx, dy, 0.3], [starts + 1.4, fx - 8, fy + 8, 0.66], [starts + 5.4, x, y, 1]], { inside: "start", held: [x - dx, y - dy, 1, 1] });
   return [
     backdrop("green_pasture"), put("noahs_ark", ...place),
-    out("horse", 72, 4.6, 40, 160), out("camel", 80, 6.6, 122, 162),
+    out("horse", 72, 4.6, 40, 160), out("camel", 80, 6.6, 122, 162, true, false),
     out("noah_relieved_joy", 108, 0.3, 176, 186, false, false), out("old_woman_standing", 94, 1.7, 222, 190, false, false), out("man_green", 98, 3, 128, 192, false),
     out("fox", 48, 8.6, 60, 194), out("lamb", 44, 10.4, 196, 200), out("goat", 50, 12, 90, 200),
     flying("dove", PARADE_SECONDS, 36, [[0, 280, 60], [2, 280, 60], [8, -50, 30], [18, -50, 30]], true),
