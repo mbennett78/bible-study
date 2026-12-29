@@ -21,6 +21,7 @@ const sources = {
   cam_dan_8: { text: "Cambridge Bible for Schools and Colleges on Daniel 8, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/daniel/8.htm" },
   cam_dan_10: { text: "Cambridge Bible for Schools and Colleges on Daniel 10, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/daniel/10.htm" },
   cam_dan_11: { text: "Cambridge Bible for Schools and Colleges on Daniel 11, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/daniel/11.htm" },
+  web_danscrolls: { text: "Gerhard Hasel, New Light on the Book of Daniel from the Dead Sea Scrolls, Associates for Biblical Research", url: "https://biblearchaeology.org/?p=69886" },
 };
 
 export default makeBook({ lang: "Hebrew and Aramaic", sources, use: ["baldwinD", "miller"] }, {
@@ -140,7 +141,10 @@ export default makeBook({ lang: "Hebrew and Aramaic", sources, use: ["baldwinD",
       ["7:14", "His dominion is an everlasting dominion", "He is given authority, glory and a kingdom; all peoples serve Him. His rule will never pass away or be destroyed."],
       ["7:27", "Given to the people, the saints of the Most High", "In the end the kingdom and its greatness are given to the holy people of the Most High. God's people share in His everlasting kingdom."],
     ],
-    bg: [["One like a Son of Man", "Daniel sees \"One like the Son of Man\" coming with the clouds to the Ancient of Days and receiving an everlasting kingdom (7:13-14). \"Son of Man\" was Jesus' favorite name for Himself, and at His trial He quoted this verse (Mark 14:62).", "strong", ["baldwinD", "goldingayD"]]],
+    bg: [
+      ["One like a Son of Man", "Daniel sees \"One like the Son of Man\" coming with the clouds to the Ancient of Days and receiving an everlasting kingdom (7:13-14). \"Son of Man\" was Jesus' favorite name for Himself, and at His trial He quoted this verse (Mark 14:62).", "strong", ["baldwinD", "goldingayD"]],
+      ["Daniel among the Dead Sea Scrolls", "Pieces of eight copies of Daniel were found in the caves by the Dead Sea. The oldest is from the late 100s BC. The words are very close to the Hebrew Bible used today. The scrolls even switch between two languages in the same places. Chapters 2 to 7 are mostly in Aramaic, and Hebrew comes back in chapter 8.", "strong", ["web_danscrolls"]],
+    ],
     w: [["אֱנָשׁ", "enash", "H606", "man, mankind", "In Aramaic, bar enash, \"son of man,\" simply means a human being. Yet this human figure comes on the clouds, which in Scripture is how God travels (Psalm 104:3).", ["halot", "miller"]]],
     refs: [["MRK.14", "Mark 14:61-62", "You will see the Son of Man coming with the clouds"], ["REV.1", "Revelation 1:13-14", "One like the Son of Man"], ["REV.13", "Revelation 13:1-2", "A beast from the sea"]],
   },

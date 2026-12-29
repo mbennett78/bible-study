@@ -58,6 +58,7 @@ const sources = {
   cam_mat_24: { text: "Cambridge Bible for Schools and Colleges on Matthew 24, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/matthew/24.htm" },
   cam_jhn_2: { text: "Cambridge Bible for Schools and Colleges on John 2, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/john/2.htm" },
   web_pilate: { text: "Pilate stone, Wikipedia", url: "https://en.wikipedia.org/wiki/Pilate_stone" },
+  web_hillel: { text: "Hillel, My Jewish Learning", url: "https://www.myjewishlearning.com/article/hillel/" },
 };
 
 export default makeBook({ lang: "Greek", sources, use: ["france", "carson"] }, {
@@ -127,6 +128,7 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "carson"] }, {
     ],
     bg: [
       ["How teachers usually taught", "Scribes built their teaching on what earlier rabbis had said, quoting one respected teacher after another. Jesus said, \"I say to you.\" That is why the crowd was amazed that He taught \"as one who had authority, and not as their scribes\" (7:29).", "good", ["cam_mat_7", "bar_mat_7"]],
+      ["A teacher called Hillel", "Hillel was a well-loved Jewish teacher who died when Jesus was very young. Jewish writings tell of a man who asked him to teach the whole Law while the man stood on one foot. Hillel said, \"That which is hateful to you do not do to another,\" and then told him to go and study. Jesus also put the whole Law into one short saying (7:12).", "good", ["web_hillel"]],
     ],
     refs: [["LUK.6", "Luke 6:37-49", "The same teaching"], ["JAS.1", "James 1:22", "Doers of the word"], ["ROM.2", "Romans 2:1", "You who judge do the same"], ["GAL.5", "Galatians 5:22-23", "The fruit of the Spirit"]],
   },
