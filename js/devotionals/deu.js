@@ -12,6 +12,18 @@ export default {
     reflect: "What has God done for you that you don't want to forget?",
     extra: [{ about: "Hope", ask: "“You will find Him if you seek Him with all your heart” (verse 29). What does that kind of looking look like?" }],
   },
+  5: {
+    think: [
+      { about: "Work", ask: "What does a real day of rest look like for you?" },
+      { about: "With others", ask: "Whose rest depends on you? What could you take off their plate?" },
+    ],
+    title: "Remember to rest",
+    verse: "15",
+    quote: "Remember that you were a slave in the land of Egypt",
+    read: "Moses is old, and he goes over the Ten Commandments again for the children of the people who left Egypt. When he reaches the Sabbath, he gives a reason: you were slaves once, so let everyone rest, your workers and your animals, too. Slaves don't get a day off. Free people can give one.",
+    reflect: "Which of these commandments speaks to your week right now?",
+    extra: [{ about: "Family", ask: "Moses taught these again to a new generation. What did you have to hear more than once?" }],
+  },
   6: {
     think: [
       { about: "At home", ask: "What is written, hung or framed on the walls of your home? What does it say about you?" },
@@ -28,6 +40,18 @@ export default {
         ask: "God warns them about forgetting Him once life is comfortable (verses 10 to 12). When is it easiest for you to forget?",
       },
     ],
+  },
+  7: {
+    think: [
+      { about: "Everyday life", ask: "Where have you made progress little by little?" },
+      { about: "With others", ask: "How does it change you to be loved for no special reason?" },
+    ],
+    title: "Not because you were many",
+    verse: "8",
+    quote: "But because the LORD loved you and kept the oath He swore to your fathers",
+    read: "This chapter speaks of war with the nations in the land, and many readers find that hard. In the middle, Moses tells the people why God chose them. It wasn't their size, because they were the smallest. He loved them, and He keeps His word. The land will come to them “little by little.”",
+    reflect: "What would you like to ask God about the hard parts of this chapter?",
+    extra: [{ about: "Hard times", ask: "Moses told them to remember what God had done when they were afraid. What memory steadies you?" }],
   },
   8: {
     think: [
@@ -52,6 +76,54 @@ export default {
     read: "Moses broke the first stone tablets, and God wrote them a second time. Then Moses says simply what God wants: respect, love, and a whole heart. He says that God cares for orphans, widows and foreigners. The people are to love the foreigner, because they know how that feels.",
     reflect: "Moses says that God's commands are “for your own good.” Which one has been good for you?",
     extra: [{ about: "Everyday life", ask: "Who is new where you live, work or worship? What would help them?" }],
+  },
+  11: {
+    think: [
+      { about: "Family", ask: "When do the best talks happen in your family: in the car, at the table, at bedtime?" },
+      { about: "Everyday life", ask: "What words do you keep where you'll see them every day?" },
+    ],
+    title: "When you sit and when you walk",
+    verse: "19",
+    quote: "Teach them to your children, speaking about them when you sit at home and when you walk along the road",
+    read: "Moses tells the people to love God and to keep His words in their hearts and minds. They're to talk about them at home, on the road, at bedtime and in the morning. The new land isn't watered by hand as Egypt was. It drinks rain from heaven, and God's eyes are always on it.",
+    reflect: "Rain can't be ordered. What do you have to trust God for this season?",
+    extra: [{ about: "With others", ask: "Who taught you about God without giving a lesson?" }],
+  },
+  15: {
+    think: [
+      { about: "Money", ask: "What makes it hard to give when you aren't sure you'll get it back?" },
+      { about: "With others", ask: "Who opened a hand to you when you needed it?" },
+    ],
+    title: "An open hand",
+    verse: "8",
+    quote: "Instead, you are to open your hand to him and freely loan him whatever he needs.",
+    read: "Every seven years, debts between neighbors were canceled. Moses knew what people would think: the year is close, so I won't lend now. He warns them about that. A servant who goes free isn't to leave empty-handed, either. You were slaves once, he says, and God set you free.",
+    reflect: "Is your hand open or closed right now? What would help it open?",
+    extra: [{ about: "Work", ask: "When people leave a job, what helps them make a good start?" }],
+  },
+  24: {
+    think: [
+      { about: "Work", ask: "Have you ever waited on a paycheck? What did that teach you?" },
+      { about: "Everyday life", ask: "What could you leave a little of, on purpose, for someone else?" },
+    ],
+    title: "Leave some behind",
+    verse: "19",
+    quote: "It is to be left for the foreigner, the fatherless, and the widow",
+    read: "Many small laws in this chapter protect people with little. Don't take a millstone as security, because it's how someone eats. Give a poor man his cloak back by sunset. Pay workers the same day. If you forget a sheaf in the field, leave it for someone who needs it.",
+    reflect: "God asks people to remember when they were the ones in need. What do you remember?",
+    extra: [{ about: "A closer look", ask: "Ruth fed her family on this law (Ruth 2). Who depends on rules like these today?" }],
+  },
+  26: {
+    think: [
+      { about: "Family", ask: "How would you tell your family's story in four sentences?" },
+      { about: "Thanks", ask: "What would you put in your basket this year?" },
+    ],
+    title: "Tell where you came from",
+    verse: "5",
+    quote: "My father was a wandering Aramean",
+    read: "When the first harvest comes in, each family is to fill a basket and bring it to God. Then they tell their story aloud: we were few, we were mistreated, we cried out, and He brought us here. After that they're to rejoice, together with the Levite and the foreigner who live among them.",
+    reflect: "Where in your own story did you call out, and what came next?",
+    extra: [{ about: "With others", ask: "Who should be at your table when you celebrate?" }],
   },
   30: {
     think: [
@@ -79,6 +151,18 @@ export default {
     read: "Moses is a hundred and twenty years old, and he won't be crossing the river. He hands everything over to Joshua in front of all the people, and he gives him these words to take along.",
     reflect: "What is ahead of you that you wish someone would go through first?",
     extra: [{ about: "Everyday life", ask: "What is hard about not getting to finish something yourself?" }],
+  },
+  33: {
+    think: [
+      { about: "Family", ask: "What blessing would you give each person in your family? Would they all be the same?" },
+      { about: "Hard times", ask: "When have you felt held up by something you couldn't see?" },
+    ],
+    title: "Everlasting arms",
+    verse: "27",
+    quote: "The eternal God is your dwelling place, and underneath are the everlasting arms.",
+    read: "Moses knows that he won't cross the Jordan with them, and he uses his last words to bless them, tribe by tribe. Each blessing is different. Benjamin may rest safe on God's shoulders, and Asher may find that his strength matches his days. At the end, Moses tells them whose arms are holding them.",
+    reflect: "What would you like to rest from, in those arms, tonight?",
+    extra: [{ about: "Growing older", ask: "“May your strength match your days.” What strength do you need for this day only?" }],
   },
   34: {
     think: [

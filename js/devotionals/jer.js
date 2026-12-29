@@ -36,6 +36,35 @@ export default {
     reflect: "What shape has your life taken that you didn't plan?",
     extra: [{ about: "Learning", ask: "God taught Jeremiah by sending him to look at someone's work. Where have you learned by watching?" }],
   },
+  20: {
+    think: [
+      { about: "Hard times", ask: "Have you gone from hope to despair in one day? What helped you through it?" },
+      { about: "Work", ask: "What would you keep doing even if people laughed?" },
+    ],
+    title: "A fire in my bones",
+    verse: "9",
+    quote: "His message becomes a fire burning in my heart, shut up in my bones",
+    read: "Jeremiah is beaten and locked in the stocks for saying what God told him to say. When he's let out, he tells God exactly how he feels. Everyone laughs at him, and he'd like to stop. But he can't hold it in. In one breath he sings to God, and in the next he wishes he hadn't been born.",
+    reflect: "What could you tell God without cleaning it up first?",
+    extra: [
+      {
+        about: "With others",
+        ask: "Jeremiah felt that his friends were waiting for him to fall. If you feel that low, who is a safe person to tell?",
+      },
+    ],
+  },
+  23: {
+    think: [
+      { about: "Everyday life", ask: "How do you check whether something you hear is true?" },
+      { about: "With others", ask: "Who has looked after you the way a good shepherd would?" },
+    ],
+    title: "Straw and grain",
+    verse: "24",
+    quote: "Do I not fill the heavens and the earth?",
+    read: "God is angry with shepherds who scatter the sheep, and He says that He'll gather them Himself. He promises a good king, a righteous Branch from David's family. Then He speaks about prophets who tell people what they want to hear. He didn't send them, and He tells the difference: “what is straw compared to grain?”",
+    reflect: "Is it good news to you that there's nowhere God isn't? Why, or why not?",
+    extra: [{ about: "A closer look", ask: "Many Christians read verses 5 and 6 as being about Jesus. What kind of king do they describe?" }],
+  },
   29: {
     think: [
       { about: "Where you live", ask: "Have you ever lived somewhere you didn't want to be? What made it better?" },
@@ -72,5 +101,43 @@ export default {
     read: "It's the worst time to buy land. The enemy is outside the walls, and Jeremiah is under arrest. But his cousin offers him a field, and God tells him to take it. He weighs out the silver, signs the deed, and has it kept in a clay jar so that it will last. He's saying that this isn't the end.",
     reflect: "“Is anything too difficult for Me?” (verse 27). What would you name?",
     extra: [{ about: "Everyday life", ask: "What could you do now that would say, there is a future here?" }],
+  },
+  33: {
+    think: [
+      { about: "Music", ask: "Which sound tells you that things are all right again?" },
+      { about: "Hard times", ask: "What would you like to hear again in your home or your town?" },
+    ],
+    title: "Call to Me",
+    verse: "3",
+    quote: "Call to Me, and I will answer and show you great and unsearchable things you do not know.",
+    read: "Jeremiah is still locked up, and the city is under attack. God tells him to call, and He'll answer. He doesn't hide how bad it will be. Then He talks about healing, and about sounds that will be heard again in the empty streets: a bride and groom, and people giving thanks.",
+    reflect: "What would you ask, if you called right now?",
+    extra: [{ about: "Nature", ask: "God says that His promise is as sure as day and night. How could tomorrow's sunrise remind you of that?" }],
+  },
+  36: {
+    think: [
+      { about: "Work", ask: "When did you have to do a big piece of work all over again?" },
+      { about: "Everyday life", ask: "What do you tend to do with a message you don't want to hear?" },
+    ],
+    title: "The king who burned the book",
+    verse: "28",
+    quote: "Take another scroll and rewrite on it the very words that were on the original scroll",
+    read: "Jeremiah can't go to the temple, so he has Baruch write down God's words and read them aloud. The scroll reaches the king. As it's read to him, he cuts it off, piece by piece, and throws it in the fire. God tells Jeremiah to take another scroll and start again.",
+    reflect: "What keeps the Bible worth coming back to, for you?",
+    extra: [{ about: "With others", ask: "Baruch did the writing and took the risk, too. Who is a Baruch in your life?" }],
+  },
+  38: {
+    think: [
+      { about: "With others", ask: "Ebed-melech thought of the rags. What small, thoughtful thing has someone done for you?" },
+      { about: "Work", ask: "The king was afraid of what others would do. When has fear of people changed your choice?" },
+    ],
+    title: "Old rags and ropes",
+    verse: "12",
+    quote: "Put these worn-out rags and clothes under your arms to pad the ropes.",
+    read: "Officials lower Jeremiah into a muddy cistern and leave him there. The king says that he can't stop them. Ebed-melech, a Cushite who works in the palace, goes to the king and speaks up. He comes back with thirty men, and he thinks to bring old rags, so that the ropes won't hurt.",
+    reflect: "Who is stuck in the mud right now, and what could you do to help pull them out?",
+    extra: [
+      { about: "A closer look", ask: "God sends Ebed-melech a promise in Jeremiah 39:15-18. What does it say about how God sees quiet courage?" },
+    ],
   },
 };

@@ -109,6 +109,18 @@ export default {
     ],
     more: [{ who: "BibleProject", what: "Guide to Daniel", url: "https://bibleproject.com/guides/book-of-daniel/" }],
   },
+  7: {
+    think: [
+      { about: "The news", ask: "When the world looks like a stormy sea, what helps you stay steady?" },
+      { about: "History", ask: "Which powers in history once seemed as if they'd last forever?" },
+    ],
+    title: "The books were opened",
+    verse: "14",
+    quote: "His dominion is an everlasting dominion that will not pass away",
+    read: "Daniel has a dream that frightens him: four beasts rise out of a stormy sea, each stranger than the last. Then the scene changes. Thrones are set up, and the Ancient of Days takes His seat. One like the Son of Man comes with the clouds and is given a kingdom that won't end. Christians understand the details in different ways.",
+    reflect: "What does it mean to you that the last word belongs to God?",
+    extra: [{ about: "A closer look", ask: "Jesus often called Himself the Son of Man (see Mark 14:62). What does this chapter add to that name?" }],
+  },
   9: {
     think: [
       { about: "Bible reading", ask: "When has something you read in the Bible sent you straight to prayer?" },
@@ -120,5 +132,29 @@ export default {
     read: "Daniel is reading Jeremiah, and he sees that Jerusalem was to lie in ruins for seventy years. So he prays. He's a good man, but he says “we,” not “they.” We have sinned, he says. While he's still speaking, an angel comes. Christians understand the message about the weeks in different ways.",
     reflect: "What would you ask for if it depended on God's kindness, and not on your record?",
     extra: [{ about: "With others", ask: "The angel told Daniel that he was “highly precious” (verse 23). Who needs to hear that from you?" }],
+  },
+  10: {
+    think: [
+      { about: "Prayer", ask: "What have you prayed about for weeks or longer?" },
+      { about: "Hard times", ask: "How does it change the wait to know that you were heard on day one?" },
+    ],
+    title: "Heard from the first day",
+    verse: "12",
+    quote: "for from the first day that you purposed to understand and to humble yourself before your God, your words were heard",
+    read: "Daniel mourns and goes without rich food for three weeks, and nothing seems to happen. Then a shining messenger comes, and Daniel can hardly stand. He's told that he was heard on the very first day. The messenger touches him, calls him “highly precious” and tells him to be strong. There's more in this chapter than Daniel, or we, can fully explain.",
+    reflect: "Could you let God call you highly precious today? What makes that hard or easy?",
+    extra: [{ about: "With others", ask: "A hand and a kind word gave Daniel strength. Who could use that from you?" }],
+  },
+  12: {
+    think: [
+      { about: "Everyday life", ask: "What have you made peace with not understanding?" },
+      { about: "With others", ask: "Verse 3 speaks of people who shine like stars. Who has been a light like that for you?" },
+    ],
+    title: "Go on your way",
+    verse: "13",
+    quote: "But as for you, go on your way until the end.",
+    read: "Daniel is told about a time of trouble, and about many who sleep in the dust and will wake. He hears it, and he says honestly that he doesn't understand. He isn't given a full answer. He's told to go on his way, that he'll rest, and that he'll rise at the end. Christians read the numbers here in different ways.",
+    reflect: "What does it look like to go on your way today, with your questions?",
+    extra: [{ about: "Grief", ask: "What hope do you hear in verse 2, and what would you like to ask about it?" }],
   },
 };
