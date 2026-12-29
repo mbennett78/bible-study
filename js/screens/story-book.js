@@ -5,6 +5,8 @@ import { storyBooks, storyChapter } from "../art/story-books.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 import { askAgain, isStill, openPage, showGentle, showPage } from "./story-picture.js";
+import { hasRecording } from "../core/recordings.js";
+import { readStory, readyStory, stopStory, storyReading, whenReading } from "./story-voice.js";
 
 const MOST = 3; // past this the paintings turn blurry
 const POP = [
@@ -16,6 +18,7 @@ let sheet = null;
 let book = null;
 let at = 0; // 0 is the cover, then the pages, and after the last page The End
 let shown = ""; // the chapter whose picture is on the page
+let aloud = false; // "Read it to me": every page is read as it opens
 let zoom = 1;
 let [panX, panY] = [0, 0];
 
@@ -54,8 +57,10 @@ function readyNext() {
     });
 }
 
+const SPEAKER = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.8L13 19V5L7.8 9.5z" fill="currentColor"/><path class="sb-waves" d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+
 const coverWords = () =>
-  `<h2>${esc(book.title)}</h2><p>Covering ${esc(book.place)}</p><button type="button" class="sb-main" data-turn="1">Open the book ›</button>`;
+  `<h2>${esc(book.title)}</h2><p>Covering ${esc(book.place)}</p><button type="button" class="sb-main" data-turn="1">Open the book ›</button>${hasRecording(book.id) ? `<button type="button" class="sb-listen" data-listen>${SPEAKER}Read it to me</button>` : ""}`;
 const endWords = () =>
   `<h2>The End</h2><p>${esc(book.title)}<br>${esc(book.place)}</p><button type="button" class="sb-main" data-stories>📖 All stories</button><button type="button" data-again>Read it again</button>`;
 
@@ -80,9 +85,37 @@ function goTo(to) {
   if (to < 0 || to > book.pages.length + 1) return;
   at = to;
   show();
+  if (aloud) readPage();
+  else stopStory();
   // The button that was pressed may be gone: the keyboard goes on from the one that takes its place.
   if (!sheet.contains(document.activeElement) || !document.activeElement.offsetParent)
     [...sheet.querySelectorAll('.sb-main, .sb-turn [data-turn="1"]')].find((b) => b.offsetParent)?.focus();
+}
+
+/* ---------- Reading out loud ---------- */
+
+// Reads the page that's open, and gets the next one ready.
+function readPage(first = []) {
+  const last = book.pages.length;
+  if (at === 0) {
+    stopStory();
+    return;
+  }
+  readStory([...first, at > last ? "The End." : book.pages[at - 1].words]);
+  if (at < last) readyStory(book.pages[at].words);
+}
+
+// The speaker button. It reads this page and every page after it; while it's reading, it goes quiet.
+function speaker() {
+  aloud = !storyReading();
+  if (aloud) readPage();
+  else stopStory();
+}
+
+function showReading(on) {
+  const button = $("#storySpeak");
+  button.classList.toggle("on", on);
+  button.setAttribute("aria-label", on ? "Stop reading" : "Read this page to me");
 }
 
 // On a page with blood or death, a small button changes to a gentler picture.
@@ -182,7 +215,17 @@ function taps(e) {
   const button = e.target.closest("button");
   if (!button) return;
   const { turn, zoom: step } = button.dataset;
-  if (turn) goTo(at + Number(turn));
+  if (turn) {
+    if (!at) aloud = false; // "Open the book": they read it themselves
+    goTo(at + Number(turn));
+  }
+  if (button.id === "storySpeak") speaker();
+  if ("listen" in button.dataset) {
+    aloud = false;
+    goTo(1);
+    aloud = true;
+    readPage([`${book.title}.`]);
+  }
   if (step) zoomTo(step === "in" ? zoom + 0.5 : zoom - 0.5);
   if ("again" in button.dataset) goTo(1);
   if (button.id === "storyGentle") {
@@ -205,14 +248,18 @@ function build() {
   sheet.innerHTML = `<div class="sb-top"><p id="storyName"></p><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" class="ws-close">✕ Close</button></div>
     <div class="sb-stage"><div class="sb-card"><div id="storyArt"></div><div class="sb-side" id="storySide"></div></div>
     <p class="sb-words" id="storyWords" aria-live="polite"></p>
-    <div class="sb-turn"><button type="button" data-turn="-1">‹ Back</button><span id="storyPage"></span><button type="button" data-turn="1">Next ›</button></div>
+    <div class="sb-turn"><button type="button" data-turn="-1">‹ Back</button><span class="sb-middle"><button type="button" class="sb-speak" id="storySpeak">${SPEAKER}</button><span id="storyPage"></span></span><button type="button" data-turn="1">Next ›</button></div>
     <button type="button" class="sb-gentle" id="storyGentle" hidden></button>
     <p class="sb-quote" id="storyQuote" hidden>Bible quotes are from the <a href="https://berean.bible" target="_blank" rel="noopener">Berean Standard Bible</a>.</p></div>`;
   document.body.append(sheet);
   askAgain(sheet);
   sheet.addEventListener("click", taps);
   sheet.addEventListener("keydown", keys);
+  whenReading(showReading);
+  showReading(false);
   sheet.addEventListener("close", () => {
+    aloud = false;
+    stopStory();
     $("#storyArt").innerHTML = ""; // nothing keeps moving behind the Bible
     shown = "";
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -242,6 +289,7 @@ export function openBook(id) {
   if (!sheet) build();
   sheet.setAttribute("aria-label", book.title);
   $("#storyName").textContent = book.title;
+  $("#storySpeak").hidden = !hasRecording(id);
   at = 0;
   sheet.showModal();
   show();
