@@ -233,7 +233,7 @@ export default {
         ["mcgarvey", "\"Let each man give as his own heart prompts him.\""],
         ["gill", "It should come from the heart, \"not as directed and forced by others.\""],
       ],
-      today: [{ who: "David Guzik", say: "God wants us to give gladly, because that is how He gives. It makes the giver happy too.", url: "https://enduringword.com/bible-commentary/2-corinthians-9/" }],
+      today: [{ who: "Alistair Begg", say: "He says sowing and reaping is a general truth meant to stir cheerful giving, not a formula for getting rich. God supplies people so that they can give more.", url: "https://www.truthforlife.org/devotionals/alistair-begg/10/2/2025/" }, { who: "David Guzik", say: "God wants us to give gladly, because that is how He gives. It makes the giver happy too.", url: "https://enduringword.com/bible-commentary/2-corinthians-9/" }],
     },
     { v: [10, 15], head: "Thank You",
       text: "Help sent to hungry people turns into thank-you prayers to God. And the best gift of all is the one God gave us.",

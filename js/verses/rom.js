@@ -887,7 +887,7 @@ export default {
         ["johnson", "\"Sometimes it is impossible.\" But \"we are to be peacemakers.\""],
         ["ironside", "It is \"to act upon\" these verses, trusting that God will work things out for good."],
       ],
-      today: [{ who: "Alistair Begg", say: "More evil never beats evil. Jesus overcame it with good at the cross, and His Spirit helps us do the same.", url: "https://www.truthforlife.org/devotionals/alistair-begg/6/30/2026/" }],
+      today: [{ who: "Bob Russell", say: "He draws on Joseph's story here: let go of the urge to get even, work toward peace, and leave justice in God's hands.", url: "https://bobrussell.org/respond-to-personal-injustice/" }, { who: "Alistair Begg", say: "More evil never beats evil. Jesus overcame it with good at the cross, and His Spirit helps us do the same.", url: "https://www.truthforlife.org/devotionals/alistair-begg/6/30/2026/" }],
     },
   ],
   13: [

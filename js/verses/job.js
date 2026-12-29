@@ -14,7 +14,7 @@ export default {
       old: [
         ["wesley", "Job lost almost everything. But \"in God we have a constant and sufficient help.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "The question in these chapters is whether anyone loves God for who He is, and not just for the good things He gives.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/job/job_02.htm" }],
+      today: [{ who: "Ray Comfort", say: "Job has lost nearly everything and still blesses the Lord. Comfort counts him among the most thankful people in the Bible.", url: "https://livingwaters.com/the-seven-most-thankful-people-in-the-bible/" }, { who: "Mark Copeland", say: "The question in these chapters is whether anyone loves God for who He is, and not just for the good things He gives.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/job/job_02.htm" }],
     },
   ],
   2: [

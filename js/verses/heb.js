@@ -257,6 +257,7 @@ export default {
         ["jfb", "\"We may come boldly with loving confidence, not with slavish fear.\""],
         ["gill", "When others are weak, \"make allowance for them.\""],
       ],
+      today: [{ who: "Wes McAdams", say: "He reads forsaking the assembly as walking away from Jesus and the church, not as missing a service now and then. The point is to encourage each other so that no one leaves.", url: "https://www.radicallychristian.com/p/hebrews-1025-re-examined-dont-forsake-the-assembly" }],
     },
     { v: [26, 31], head: "Don't throw it away",
       text: "This is another strong warning. Turning away from Jesus on purpose is serious, because there is no other sacrifice to turn to.",

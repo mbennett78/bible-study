@@ -680,7 +680,7 @@ export default {
         ["gill", "He ran \"to show the greatness of his affection.\""],
         ["moody", "Esau said that he had enough, \"the first man who ever said so.\""],
       ],
-      today: [{ who: "David Guzik", say: "Guzik sees these generous gifts as Jacob's way of telling Esau he was sorry.", url: "https://enduringword.com/bible-commentary/genesis-33/" }],
+      today: [{ who: "Max Lucado", say: "Jacob braced for Esau's four hundred men and was met with an embrace. Lucado sees God keeping the promise he made at Bethel to stay with Jacob.", url: "https://maxlucado.com/listen/god-kept-his-promise/" }, { who: "David Guzik", say: "Guzik sees these generous gifts as Jacob's way of telling Esau he was sorry.", url: "https://enduringword.com/bible-commentary/genesis-33/" }],
     },
     { v: [12, 20], head: "Different roads",
       text: "The brothers go their own ways in peace. Jacob buys some land and builds an altar.",

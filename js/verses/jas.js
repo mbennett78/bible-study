@@ -56,6 +56,7 @@ export default {
         ["gill", "Everybody makes mistakes. \"No man lives without sin.\""],
         ["moody", "\"His heart cannot be pure whose tongue is not clean.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "Our speech shows what is in our hearts, he says. Words that are honest, thoughtful and gentle depend on the Spirit's work inside us.", url: "https://www.truthforlife.org/devotionals/alistair-begg/2/27/2024/" }],
     },
     { v: [13, 18], head: "Two kinds of smart",
       text: "One kind of wisdom is jealous and pushy. God's kind is gentle, fair and full of kindness.",

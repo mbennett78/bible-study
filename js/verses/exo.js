@@ -71,7 +71,7 @@ export default {
         ["mhenry", "\"Even the secret sorrows of God's people are known to him.\""],
         ["moody", "God could have used an angel, \"but he uses men to speak to men.\""],
       ],
-      today: [{ who: "Alistair Begg", say: "Moses felt that he wasn't good enough. God answered with a promise to be with him, and with His own name.", url: "https://www.truthforlife.org/resources/sermon/above-all-things-exodus-3/" }],
+      today: [{ who: "David Jeremiah", say: "Moses was terrified when God called him, yet later he stood before Pharaoh. Jeremiah uses him to show courage growing out of God's presence.", url: "https://www.davidjeremiah.org/magazine/article/bravery-our-external-response-248" }, { who: "Alistair Begg", say: "Moses felt that he wasn't good enough. God answered with a promise to be with him, and with His own name.", url: "https://www.truthforlife.org/resources/sermon/above-all-things-exodus-3/" }],
     },
     { v: [13, 15], head: "God tells His name",
       text: "God says, \"I AM WHO I AM.\" He has always been, and He always will be. He is also the God of Abraham, Isaac and Jacob, who keeps His promises.",

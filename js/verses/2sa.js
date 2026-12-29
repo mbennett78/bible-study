@@ -181,7 +181,7 @@ export default {
         ["gill", "God would \"never more bring it against him.\""],
         ["meyer", "Our sorry words are met by \"a love which, whilst it hates sin, has never ceased to yearn.\""],
       ],
-      today: [{ who: "Willard Winter", say: "David was ready to punish someone else before he saw his own sin.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
+      today: [{ who: "Bob Russell", say: "He points to David after Nathan's visit: real repentance admits the wrong without conditions, and God forgives and restores the person who turns back.", url: "https://bobrussell.org/true-repentance/" }, { who: "Willard Winter", say: "David was ready to punish someone else before he saw his own sin.", url: "https://www.abiblecommentary.com/biblecommentarysecondsamuel.pdf" }],
     },
     { v: [15, 25], head: "David's little boy",
       text: "The baby gets sick and dies. David believes that he will go to him one day. Later Solomon is born, and God loves him.",

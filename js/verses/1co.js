@@ -161,7 +161,7 @@ export default {
         ["mcgarvey", "\"Since our bodies belong to God, they should be used to glorify him.\""],
         ["gill", "The Spirit \"takes possession of his whole person, soul and body.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "What we do with our bodies matters, because they belong to the Lord, His Spirit lives in us, and He will raise them one day.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1co/1co_06.htm" }],
+      today: [{ who: "Wes McAdams", say: "He keeps this verse to Paul's own subject, sexual sin. Using it against tattoos, diet or lack of exercise goes further than Paul did, he says.", url: "https://www.radicallychristian.com/p/1-corinthians-619-re-examined-your-body-is-a-temple" }, { who: "Mark Copeland", say: "What we do with our bodies matters, because they belong to the Lord, His Spirit lives in us, and He will raise them one day.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1co/1co_06.htm" }],
     },
   ],
   7: [
@@ -312,7 +312,7 @@ export default {
         ["mcgarvey", "\"The Lord's Supper is a spiritual feast.\""],
         ["johnson", "\"Let all wait, and let all eat and partake of the Lord's supper together.\""],
       ],
-      today: [{ who: "David Guzik", say: "Paul's words about looking at ourselves aren't there to keep us away from the table. They help us come the right way.", url: "https://enduringword.com/bible-commentary/1-corinthians-11/" }],
+      today: [{ who: "Wes McAdams", say: "He says Paul is speaking of the manner in which the Supper is taken, not of how worthy a person feels. Sorrow over sin is no reason to stay away.", url: "https://www.radicallychristian.com/p/should-you-take-the-lords-supper-if-you-feel-unworthy" }, { who: "David Guzik", say: "Paul's words about looking at ourselves aren't there to keep us away from the table. They help us come the right way.", url: "https://enduringword.com/bible-commentary/1-corinthians-11/" }],
     },
   ],
   12: [
