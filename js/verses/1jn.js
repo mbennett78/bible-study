@@ -32,12 +32,17 @@ export default {
     },
     { v: [7, 17], head: "Love is the light",
       text: "If you hate someone, it's like walking around in the dark. Things in this world don't last, but doing what God wants does.",
-      old: [],
+      agree: "This command isn't new, but Jesus showed people what it means.",
+      old: [
+        ["johnson", "\"It was first taught them by Christ.\""],
+      ],
       today: [{ who: "Mark Copeland", say: "The command to love is old, because they had heard it from the start. It is also new, because Jesus showed what love really looks like.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1jn/1jn_04.htm" }],
     },
     { v: [18, 29], head: "Stay with Him",
       text: "Some people had left and were teaching that Jesus isn't the Christ. John tells his friends to stay with what they first heard.",
-      old: [],
+      old: [
+        ["johnson", "\"John writes to them as those who know the truth.\""],
+      ],
     },
   ],
   3: [
@@ -58,14 +63,19 @@ export default {
     },
     { v: [13, 24], head: "Love that does something",
       text: "Jesus gave His life for us. So don't only say that you love people. Help them.",
-      old: [],
+      agree: "Love is more than words. It helps people who need help.",
+      old: [
+        ["johnson", "\"Our love must not show itself in empty professions.\""],
+      ],
       today: [{ who: "Mark Copeland", say: "John defines love by what Jesus did, and then brings it close to home. Love is something we do, not only something we say.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1jn/1jn_12.htm" }],
     },
   ],
   4: [
     { v: [1, 6], head: "Check what you hear",
       text: "Not everyone who says they speak for God really does. The test is what they say about Jesus.",
+      agree: "Don't believe everything that you hear. Check whether it says the truth about Jesus.",
       old: [
+        ["mhenry", "\"He gives a test whereby the disciples may try these pretending spirits.\""],
         ["johnson", "\"Test the spirit that moves teachers and see whether it be of God.\""],
       ],
     },

@@ -40,12 +40,17 @@ export default {
     { v: [8, 11], head: "Smyrna: be faithful",
       text: "These Christians were poor and in danger, and Jesus has nothing bad to say to them. Background tells about a brave man from this church.",
       old: [
+        ["johnson", "They were \"rich in faith, hope and fruits.\""],
         ["gill", "\"Suffering times are trying times.\""],
       ],
     },
     { v: [12, 29], head: "Pergamum and Thyatira",
       text: "Both churches loved Jesus, but some of the people were mixing in worship of other gods. He asks them to come back.",
-      old: [],
+      agree: "Jesus praises both churches for what they did well before He says what is wrong.",
+      old: [
+        ["mhenry", "\"He commends their stedfastness.\""],
+        ["johnson", "\"Instead of retrograding, their works grew more excellent.\""],
+      ],
     },
   ],
   3: [
@@ -66,6 +71,7 @@ export default {
     { v: [14, 22], head: "Laodicea: a knock at the door",
       text: "This rich church thought it didn't need anything. Jesus stands at the door and knocks, because He loves them.",
       old: [
+        ["johnson", "\"The language implies that Christ is near. If they will open the door by repentance he is ready to enter and bless.\""],
         ["moody", "\"The latch of the door is on the inside.\""],
       ],
     },
@@ -95,6 +101,7 @@ export default {
     { v: [8, 14], head: "Everyone sings",
       text: "People from every nation are there, and all of creation joins in.",
       old: [
+        ["mhenry", "\"Prayer and praise should always go together.\""],
         ["johnson", "\"The countless multitudes of angels also unite in the praises of the Lamb.\""],
       ],
     },
@@ -102,7 +109,9 @@ export default {
   6: [
     { v: [1, 8], head: "Four horses",
       text: "The horses are pictures of fighting, hunger and death. These things are real, but they don't get to be in charge.",
+      agree: "The scales in the rider's hand mean that food is running short.",
       old: [
+        ["jfb", "A picture of \"the bread being doled out by weight.\""],
         ["johnson", "\"The balances used for weighing food are a symbol of scarcity and famine.\""],
       ],
     },
@@ -117,7 +126,11 @@ export default {
   7: [
     { v: [1, 8], head: "God knows His own",
       text: "God puts His mark on His people, the way you write your name on something you want to keep.",
-      old: [],
+      agree: "God knows who belongs to Him, and He takes care of them before trouble comes.",
+      old: [
+        ["johnson", "\"The seal was a mark of ownership.\""],
+        ["mhenry", "\"He first establishes them, and then he tries them.\""],
+      ],
     },
     { v: [9, 17], head: "More people than anyone could count",
       text: "They come from every country and language. The Lamb is their shepherd, and God wipes away every tear.",
@@ -141,19 +154,24 @@ export default {
     },
     { v: [6, 13], head: "Trumpets",
       text: "Trumpets were used as a warning. These pictures sound like the plagues in Egypt, when God was setting His people free.",
-      old: [],
+      old: [
+        ["mhenry", "\"God gives warning to men of his judgments before he sends them.\""],
+      ],
     },
   ],
   9: [
     { v: [1, 12], head: "Strange locusts",
       text: "This is one of the scariest pictures in the book. God sets a limit on it, and His own people are kept safe.",
       old: [
+        ["mhenry", "The power is \"limited in point of time\"."],
         ["johnson", "\"The destroying locusts symbolize destroying armies.\""],
       ],
     },
     { v: [13, 21], head: "They still wouldn't turn",
       text: "After all the warnings, people held on to their idols.",
-      old: [],
+      old: [
+        ["johnson", "\"It is implied that these woes were sent as judgments.\""],
+      ],
       today: [{ who: "David Guzik", say: "People are quick to forget what God is trying to teach them.", url: "https://enduringword.com/bible-commentary/revelation-9/" }],
     },
   ],
@@ -184,13 +202,16 @@ export default {
     },
     { v: [15, 19], head: "He will rule forever",
       text: "The last trumpet is a happy one. The whole world belongs to God and to Jesus.",
-      old: [],
+      old: [
+        ["johnson", "\"The mystery of God has been finished.\""],
+      ],
     },
   ],
   12: [
     { v: [1, 6], head: "A mother, a baby and a dragon",
       text: "This tells the whole story in one picture. Evil tried to stop Jesus, and it failed.",
       old: [
+        ["mhenry", "\"Care was taken of the mother as well as of the child.\""],
         ["johnson", "\"A woman is used as a symbol many times in the Scriptures.\""],
       ],
     },
@@ -235,7 +256,9 @@ export default {
     },
     { v: [14, 20], head: "Harvest time",
       text: "Harvest is a picture of the day when God sorts out right from wrong.",
-      old: [],
+      old: [
+        ["johnson", "\"The harvest of souls is ended forever.\""],
+      ],
     },
   ],
   15: [
@@ -331,6 +354,7 @@ export default {
     { v: [11, 15], head: "The books are opened",
       text: "Everyone stands in front of God, and He is fair to each person. Those who belong to Jesus have their names in the book of life.",
       old: [
+        ["mhenry", "\"There is a book of remembrance with him both for good and bad.\""],
         ["johnson", "\"The book of life in which the names of the saints are recorded.\""],
       ],
     },

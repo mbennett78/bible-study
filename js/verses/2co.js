@@ -158,6 +158,7 @@ export default {
     { v: [14, 18], head: "Going the same way",
       text: "Two animals in one yoke have to pull in the same direction. Paul tells believers to be careful about the ties that would pull them away from God. God says, \"I will be a father to you.\"",
       old: [
+        ["mhenry", "\"Those relations that are our choice must be chosen by rule.\""],
         ["johnson", "\"Saints should choose Christian alliances and associations.\""],
       ],
     },

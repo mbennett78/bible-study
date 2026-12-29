@@ -175,6 +175,7 @@ export default {
     { v: [10, 16], head: "God has called us to peace",
       text: "Keep your marriage if you can, he says, even if only one of you believes. If the other one leaves, you aren't bound. For how Christians understand divorce, see Scholars and views in Matthew 19.",
       old: [
+        ["mhenry", "He calls marriage \"a compact for life, by God's appointment.\""],
         ["johnson", "\"If strife must prevail to prevent separation, let the other go.\""],
       ],
     },
@@ -227,6 +228,7 @@ export default {
     { v: [15, 18], head: "He did it for free",
       text: "Paul had every right to be paid, and in Corinth he wouldn't take it. Nobody could say that he was in it for the money.",
       old: [
+        ["johnson", "\"He preached because he was Christ's servant.\""],
         ["mcgarvey", "\"He gloried in the salvation of souls and in the honoring of Christ.\""],
       ],
     },
@@ -263,7 +265,9 @@ export default {
     },
     { v: [14, 22], head: "One loaf",
       text: "At the Lord's table we share in Christ, and since we eat from one loaf we are one family. You can't do that and worship idols too. For how Christians understand this meal, see Scholars and views in Matthew 26.",
+      agree: "Sharing the Lord's Supper makes us one with Jesus and with each other.",
       old: [
+        ["johnson", "\"We Christians, though many, are all one body.\""],
         ["mcgarvey", "\"Paul had no conception of a divided church.\""],
       ],
     },
@@ -389,6 +393,7 @@ export default {
     { v: [20, 25], head: "Think like grown-ups",
       text: "Paul thinks about visitors. Would someone new know what was going on? If they can understand it, they may find God.",
       old: [
+        ["johnson", "\"Use manly good sense and judgment in the church.\""],
         ["mcgarvey", "\"Paul supposes the case of one who dropped into the meeting out of curiosity.\""],
       ],
     },
@@ -464,7 +469,10 @@ export default {
     },
     { v: [5, 12], head: "An open door",
       text: "Paul would love to visit, but good things are happening in Ephesus. He asks them to be nice to Timothy, who was young and maybe a little shy.",
+      agree: "Paul stays in Ephesus because God has opened a door there, even though it isn't easy.",
       old: [
+        ["mhenry", "\"Many were prepared to receive the gospel at Ephesus, and God gave him great success.\""],
+        ["jfb", "\"Wise men are on the watch for, and avail themselves of, opportunities.\""],
         ["johnson", "\"Paul asks that he be kindly received.\""],
       ],
     },

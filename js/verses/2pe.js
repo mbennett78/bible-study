@@ -30,7 +30,9 @@ export default {
     },
     { v: [10, 22], head: "Empty promises",
       text: "These teachers are like wells with no water. They promise freedom, but they aren't free themselves.",
-      old: [],
+      old: [
+        ["johnson", "\"They promise much but disappoint.\""],
+      ],
     },
   ],
   3: [

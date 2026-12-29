@@ -12,7 +12,9 @@ export default {
     },
     { v: [8, 14], head: "Don't be ashamed",
       text: "Paul is in chains, and he isn't embarrassed about it. He knows who he has trusted, and he knows that God will take care of what he gave Him.",
+      agree: "Paul suffers, but he isn't ashamed, because he trusts God.",
       old: [
+        ["mhenry", "\"Good men often suffer many things for the best cause in the world.\""],
         ["johnson", "\"He leaves all in God's hands with perfect confidence.\""],
       ],
     },
@@ -45,6 +47,7 @@ export default {
     { v: [14, 19], head: "Handle it with care",
       text: "Be like a good worker who is careful with the Bible. Arguing about words doesn't help anyone. The Lord knows who belongs to Him.",
       old: [
+        ["jfb", "\"God's part and man's part are marked out.\""],
         ["johnson", "\"The first cheers with the assurance that the Lord knows his own, and will not forget them.\""],
       ],
     },
@@ -60,6 +63,7 @@ export default {
     { v: [1, 9], head: "Hard times",
       text: "Paul says that some people will love themselves and money more than God. They will look religious on the outside. He wants Timothy to be able to tell. Background tells who Jannes and Jambres were.",
       old: [
+        ["mhenry", "\"Self-love will make the times perilous.\""],
         ["johnson", "\"Such men probably exist in all ages.\""],
       ],
     },
@@ -86,6 +90,7 @@ export default {
     { v: [1, 5], head: "Keep telling them",
       text: "Tell people the good news when it is easy and when it isn't. Be patient about it. Some people would rather hear only what they like.",
       old: [
+        ["mhenry", "\"We must do it in season, that is, let slip no opportunity.\""],
         ["johnson", "\"Preach the gospel and look after the churches.\""],
       ],
     },
@@ -110,6 +115,7 @@ export default {
     { v: [19, 22], head: "Come before winter",
       text: "Paul names his friends one more time. The last thing we hear from him is grace.",
       old: [
+        ["mhenry", "\"We need no more to make us happy than to have the Lord Jesus Christ with our spirits.\""],
         ["johnson", "\"He could not come in the winter because navigation was suspended.\""],
       ],
     },

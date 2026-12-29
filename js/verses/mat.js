@@ -89,6 +89,7 @@ export default {
     { v: [16, 18], head: "Rachel weeping",
       text: "Herod orders the little boys of Bethlehem killed. It was a small town, but every one of them was somebody's child. Matthew doesn't explain the grief away. He lets the mothers weep, in the words of Jeremiah 31:15, a chapter that goes on to promise hope.",
       old: [
+        ["clarke", "\"In Bethlehem, the mothers lamented bitterly their children.\""],
         ["johnson", "\"The prophet describes Rachel, the mother of two great tribes, as weeping and refusing to be comforted.\""],
       ],
     },
@@ -111,7 +112,9 @@ export default {
     },
     { v: [4, 6], head: "Camel's hair and locusts",
       text: "John dressed like the prophet Elijah (2 Kings 1:8) and ate what the desert gave him. People came from all over the country to admit their sins and be baptized in the river. Background tells what Josephus wrote about John.",
+      agree: "John dressed the way the old prophets did, and Elijah above all.",
       old: [
+        ["jfb", "\"This dress and diet\" would \"recall the stern days of Elijah.\""],
         ["johnson", "A garment of camel's hair \"was recognized as a garb of the prophets\"."],
       ],
     },
@@ -125,7 +128,10 @@ export default {
     },
     { v: [11, 12], head: "One mightier is coming",
       text: "Taking off a master's sandals was a servant's job, and John feels unworthy even of that. He can baptize with water. The One who is coming will give the Holy Spirit.",
+      agree: "John baptizes with water, but Jesus gives the Holy Spirit. John wants people to look at Jesus and not at him.",
       old: [
+        ["mhenry", "John was \"willing to be abased, so that Christ may be magnified\"."],
+        ["johnson", "\"The King could send the Holy Spirit, and give a mightier baptism.\""],
         ["gill", "He has John say, \"I can administer, and have administered the outward ordinance to you,\" but the inward grace is God's to give."],
       ],
     },
@@ -144,6 +150,7 @@ export default {
     { v: [16, 17], head: "The Father, the Son and the Spirit",
       text: "Jesus comes up from the water, the Spirit comes down like a dove, and a voice says, \"This is My beloved Son.\" It is one of the clearest places in the Bible where Father, Son and Spirit are all seen together. The Father is pleased with Him before He has preached a single sermon.",
       old: [
+        ["johnson", "\"Three times God speaks from heaven in connection with the ministry of Christ.\""],
         ["spurgeon", "\"The wings of the dove are as soft as they are swift.\""],
       ],
     },
@@ -203,6 +210,7 @@ export default {
     { v: [1, 2], head: "He sat down to teach",
       text: "A rabbi sat down when he taught, so this means that class has started. The next three chapters are often called the Sermon on the Mount. They show what life looks like when God is King. Background shows the hillside.",
       old: [
+        ["johnson", "This sermon \"is to the New Dispensation what the law given from Sinai was to the Old.\""],
         ["mhenry", "People followed Jesus \"for love and learning.\""],
       ],
     },
@@ -242,13 +250,17 @@ export default {
     },
     { v: [21, 26], head: "Anger, and making it right",
       text: "Murder starts long before anyone is hurt, in contempt and name calling. So Jesus says to deal with it early. Even if you are in the middle of worship, go and make peace first.",
+      agree: "Jesus goes deeper than the law against killing. He cares about the anger in our hearts, too.",
       old: [
+        ["johnson", "\"It takes a new, a deeper, a more spiritual shape and meaning.\""],
         ["mhenry", "\"It is our wisdom to do this quickly.\""],
       ],
     },
     { v: [27, 30], head: "Guarding the heart",
       text: "Jesus takes faithfulness all the way back to what we choose to dwell on. The words about an eye and a hand are strong picture language. They mean: take sin seriously, and cut off what leads you to it.",
+      agree: "Jesus looks at the heart and not only at what we do. He tells us to stop sin where it starts.",
       old: [
+        ["johnson", "\"It is our duty to keep the heart pure.\""],
         ["fourfold", "\"He cuts off sin at its lowest root.\""],
       ],
     },
@@ -260,7 +272,9 @@ export default {
     },
     { v: [33, 37], head: "Let your yes be yes",
       text: "People had a whole system of oaths, some binding and some not. Jesus wants His followers to be so honest that nobody needs them to swear.",
+      agree: "Our word should be good without an oath. God's people tell the truth all the time.",
       old: [
+        ["mhenry", "\"We must in a special manner avoid promissory oaths.\""],
         ["johnson", "\"Christ does not forbid judicial oaths,\" but \"all profanity and idle oaths.\""],
       ],
     },
@@ -319,6 +333,7 @@ export default {
     { v: [16, 18], head: "Fasting without the show",
       text: "Some people left their faces unwashed so that everyone would know they were fasting. Jesus says to wash your face and look normal. It is between you and your Father.",
       old: [
+        ["johnson", "\"Our self-denial must be for the eyes of God, not of men.\""],
         ["mhenry", "Fasting is \"a means to dispose us for other duties.\""],
       ],
     },
@@ -360,6 +375,7 @@ export default {
     { v: [6, 6], head: "Pearls",
       text: "This balances the verses before it. We shouldn't condemn people, but we can be wise about when to share something precious, and with whom.",
       old: [
+        ["mhenry", "\"Good counsel and reproof are a holy thing, and a pearl.\""],
         ["fourfold", "A Christian \"must not be censoriously judicial, but he should be discriminatingly judicious.\""],
       ],
     },
@@ -417,7 +433,9 @@ export default {
     },
     { v: [28, 29], head: "He taught with authority",
       text: "The scribes quoted earlier teachers. Jesus said, \"I say to you.\" The crowds had never heard anyone speak like that.",
+      agree: "People could hear that Jesus was different. He spoke for God, and He didn't have to lean on other teachers.",
       old: [
+        ["jfb", "\"The consciousness of divine authority, as Lawgiver, Expounder and Judge,\" shone \"through His teaching.\""],
         ["johnson", "He spoke \"not as a man, with human doubts and limitations.\""],
       ],
     },
@@ -465,6 +483,7 @@ export default {
     { v: [28, 34], head: "Two men set free",
       text: "Jesus crosses to the mostly non-Jewish side of the lake and meets two men so tormented that no one dared pass by. He sets them free. The town cares more about its pigs and asks Him to leave, and He goes. He doesn't force Himself on anyone.",
       old: [
+        ["johnson", "They asked Him to leave \"partly from awe of one with such power\"."],
         ["mhenry", "Jesus \"has not only all power in heaven and earth and all deep places, but has the keys of hell too.\""],
       ],
     },
@@ -504,7 +523,9 @@ export default {
     },
     { v: [27, 34], head: "Blind men see",
       text: "Two blind men call Jesus \"Son of David,\" a title for the promised King. They saw something that many people with good eyes missed. Then a man who couldn't speak begins to talk. Some are amazed, and some are suspicious.",
+      agree: "The two men asked for help because they believed that Jesus could give it.",
       old: [
+        ["johnson", "\"Faith is the hand which takes what God offers.\""],
         ["mhenry", "The two men prayed \"both for one another, Have mercy on us.\""],
       ],
     },
@@ -542,7 +563,9 @@ export default {
     },
     { v: [24, 31], head: "Worth more than sparrows",
       text: "Sparrows were the cheapest food in the market, two for a small coin. God notices when even one of them falls, and He has counted the hairs on your head. So three times in this chapter Jesus says, \"Do not be afraid.\"",
+      agree: "God takes care of the smallest birds, and He cares much more about His people. They don't need to be afraid.",
       old: [
+        ["clarke", "\"Nothing is more astonishing than the care and concern of God for his followers.\""],
         ["johnson", "\"So cheap as to be offered in pairs for an insignificant coin, but God notes the fall of one.\""],
       ],
     },
@@ -557,7 +580,9 @@ export default {
     },
     { v: [40, 42], head: "A cup of cold water",
       text: "After all the hard words comes something anyone can do. A small kindness to someone who belongs to Jesus is remembered in heaven.",
+      agree: "Whatever is done for one of Jesus' followers, even something very small, matters to God.",
       old: [
+        ["johnson", "A cup of water is \"the smallest act of kindness.\""],
         ["clarke", "\"Under a just and merciful God\" there is \"every good action rewarded.\""],
       ],
     },
@@ -667,12 +692,15 @@ export default {
     { v: [43, 45], head: "An empty house",
       text: "Cleaning up our lives is good, but an empty house doesn't stay empty. Something better needs to move in.",
       old: [
+        ["clarke", "\"Empty of the former inhabitant, and ready to receive a new one.\""],
         ["moody", "\"If godly sorrow takes possession of the house, it will quickly shut sin out.\""],
       ],
     },
     { v: [46, 50], head: "A bigger family",
       text: "Jesus isn't turning away His mother and brothers. He is opening the family up. Anyone who does His Father's will belongs in it.",
+      agree: "Anyone who does what God wants belongs to Jesus' family.",
       old: [
+        ["johnson", "\"His real relatives are those bound to him by spiritual ties.\""],
         ["mhenry", "\"All obedient believers are near akin to Jesus Christ.\""],
       ],
     },
@@ -681,18 +709,21 @@ export default {
     { v: [1, 9], head: "A farmer went out",
       text: "Jesus sits in a boat, and the shore works like a theater. Parables are everyday stories with something more inside. In this one the same seed falls on four kinds of ground. Background shows how a field was planted by hand.",
       old: [
+        ["johnson", "Jesus taught many parables, \"of which only samples are preserved\"."],
         ["fourfold", "A parable places \"a narrative describing an ordinary event in natural life beside an implied spiritual narrative.\""],
       ],
     },
     { v: [10, 17], head: "Why stories?",
       text: "A story lets people take in as much as they are ready for. Those who want to know more come and ask, as the disciples did. Those who have stopped listening hear only a story about seeds.",
       old: [
+        ["mhenry", "\"The nearer we draw to Christ, and the more we converse with him, the better acquainted we shall be with gospel mysteries.\""],
         ["johnson", "He calls these \"truths that the uninstructed multitude are not yet prepared for.\""],
       ],
     },
     { v: [18, 23], head: "Four kinds of hearts",
       text: "The path is a hard heart, the rocky ground a shallow one, and the thorny ground a crowded one. The good soil hears, understands and grows. Soil can change, so it is worth asking what mine is like today.",
       old: [
+        ["johnson", "\"Four kinds of human hearts are described.\""],
         ["moody", "He calls real understanding of God's Word in the heart \"the result of the Spirit's dealing.\""],
       ],
     },
@@ -735,6 +766,7 @@ export default {
     { v: [47, 52], head: "The net, and old and new treasures",
       text: "A net brings in every kind of fish, and the sorting comes later. Then Jesus compares a good teacher to someone who brings out old things and new. The Old Testament and the New belong together.",
       old: [
+        ["johnson", "\"The fishermen cannot stop to sort while they are drawing\" the net. \"Nor can the preachers of the gospel always distinguish.\""],
         ["fourfold", "\"Old lessons must be clothed in new garments.\""],
       ],
     },
@@ -793,7 +825,9 @@ export default {
   15: [
     { v: [1, 9], head: "Washed hands, faraway hearts",
       text: "This washing wasn't about germs. It was a tradition added to God's law. Some people even used a religious promise as an excuse not to help their aging parents. Jesus quotes Isaiah: lips can be close to God while the heart is far away.",
+      agree: "Keeping human rules is no use if our hearts are far from God.",
       old: [
+        ["clarke", "\"The true worship of God consists in the union of the heart to him.\""],
         ["johnson", "\"The essential of true worship is that the heart be wholly given to God.\""],
       ],
     },
@@ -894,6 +928,7 @@ export default {
     { v: [9, 13], head: "Elijah already came",
       text: "The scribes taught from Malachi 4:5 that Elijah would come first. Jesus says he did, in John the Baptist, and hardly anyone noticed. He asks them to keep the vision quiet until He has risen.",
       old: [
+        ["johnson", "\"John the Baptist, who came in the spirit and power of Elijah.\""],
         ["fourfold", "\"The people were not ready for the publication of such an event.\""],
       ],
     },
@@ -907,6 +942,7 @@ export default {
     { v: [22, 23], head: "He tells them again",
       text: "This is the second time Jesus says He will be killed and raised. They hear the sad part, and it breaks their hearts. They miss the part about the third day.",
       old: [
+        ["johnson", "\"There is only grief now, but no remonstrance\", which means that nobody argues."],
         ["clarke", "Jesus died \"to be an atonement for the sin of the world.\""],
       ],
     },
@@ -930,7 +966,9 @@ export default {
     },
     { v: [6, 9], head: "Protect the little ones",
       text: "Jesus uses the strongest words He has for anyone who harms a child or leads a new believer into wrong. A millstone was so big that a donkey had to turn it. God is fiercely on the side of the little ones.",
+      agree: "Jesus cares deeply about children and new believers, and He warns people not to lead them into sin.",
       old: [
+        ["johnson", "The words mean \"cause to stumble, or to go astray.\""],
         ["mhenry", "\"He that touches them, touches the apple of God's eye.\""],
       ],
     },
@@ -1036,13 +1074,16 @@ export default {
     { v: [1, 7], head: "Hired all day long",
       text: "The owner of a vineyard goes out again and again, from sunrise until an hour before sunset. Those still waiting at the end of the day were the ones nobody had wanted. He hired them too. Background shows how a working day was counted.",
       old: [
+        ["johnson", "\"These persons were idle, because they had no opportunity to work.\""],
         ["mhenry", "\"God, by his gospel, is hiring labourers into his vineyard.\""],
       ],
     },
     { v: [8, 16], head: "Is it wrong to be generous?",
       text: "Everyone gets a full day's pay, enough to feed a family. It seems unfair only if we picture ourselves as the ones who came first. God's gifts aren't wages. Someone who comes to Him late in life is just as welcome.",
+      agree: "God is generous. What He gives isn't measured by who worked the longest.",
       old: [
-        ["johnson", "He applies it first to Israel, who \"had been called first by God,\" and then to the nations, who were called later."],
+        ["johnson", "\"God does not measure our reward by the length, but by the faithfulness of service.\""],
+        ["gill", "It is \"not a reward of debt, but of grace.\""],
       ],
     },
     { v: [17, 19], head: "On the way to Jerusalem",
@@ -1092,6 +1133,7 @@ export default {
     { v: [12, 17], head: "A house of prayer",
       text: "The buying and selling was probably going on in the only part of the temple where people from other nations could pray. Jesus clears it out, and then the blind and the lame come in to Him and are healed. The children keep singing.",
       old: [
+        ["johnson", "\"He went into the temple, not as a worshiper, but as its Lord.\""],
         ["mhenry", "\"Christ has a tenderness for the lambs of his flock.\""],
       ],
     },
@@ -1150,7 +1192,9 @@ export default {
     },
     { v: [23, 33], head: "The God of the living",
       text: "The Sadducees didn't believe anyone would rise from the dead, and they told a silly story to prove it. Jesus points to what God said to Moses: \"I am the God of Abraham,\" not \"I was.\" Those who belong to God are alive to Him.",
+      agree: "God is still the God of Abraham, Isaac and Jacob, and He has the power to raise the dead.",
       old: [
+        ["mhenry", "\"His power far exceeds the power of nature.\""],
         ["johnson", "\"The present tense shows that he is still the God of the departed.\""],
       ],
     },
@@ -1175,7 +1219,9 @@ export default {
   23: [
     { v: [1, 12], head: "Practice what you preach",
       text: "Jesus respects the Law these men teach. The trouble is that they don't live it, and they love being noticed. He wants no one-upping among His people, because we are all brothers and sisters. This chapter is about pride, not about being Jewish. Background shows how many Pharisees were sincere.",
+      agree: "Jesus teaches us to be humble. The great person is the one who serves.",
       old: [
+        ["mhenry", "He calls humility \"the first lesson in the school of Christ\"."],
         ["johnson", "Let the one who wants to be great \"seek to become the servant of all.\""],
       ],
     },
@@ -1240,7 +1286,9 @@ export default {
     },
     { v: [23, 28], head: "Don't chase rumors",
       text: "If someone says that Jesus has come back secretly, don't believe it. When He comes it will be like lightning across the whole sky. Nobody will miss it.",
+      agree: "Jesus warns people not to believe every claim that He has come. When He really comes, everyone will know.",
       old: [
+        ["johnson", "\"There will be no doubt about Christ's coming when he does come.\""],
         ["mhenry", "\"There is not a greater enemy to true faith than vain credulity.\""],
       ],
     },
@@ -1267,7 +1315,10 @@ export default {
     },
     { v: [45, 51], head: "Found doing what He asked",
       text: "What does being ready look like? It looks like a servant quietly giving everyone their meals on time. Ordinary faithfulness is what He wants to find.",
-      old: [],
+      agree: "A good servant takes care of others and keeps doing what the master asked until He comes.",
+      old: [
+        ["clarke", "A servant \"must be scrupulously faithful and exact in fulfilling the commands of his Master.\""],
+      ],
       today: [{ who: "Harold Fowler", say: "He sees these stories building on each other. This one is about caring for the other people in the house while we wait for Jesus.", url: "https://archive.org/details/GospelOfMatthewV4" }],
     },
   ],
@@ -1315,6 +1366,7 @@ export default {
     { v: [41, 46], head: "The ones who didn't notice",
       text: "The others didn't do anything cruel. They saw someone in need and walked past. It is a serious ending, and Jesus tells it now, while there is time to look around us.",
       old: [
+        ["jfb", "\"I asked relief, but ye had none to give Me.\""],
         ["clarke", "\"It is want of faith which in general produces hard-heartedness to the poor.\""],
       ],
     },
@@ -1338,12 +1390,16 @@ export default {
     { v: [14, 16], head: "Thirty pieces of silver",
       text: "Judas had walked with Jesus for years. Thirty pieces of silver was the price for a slave in Exodus 21:32. It is one of the saddest trades in the Bible.",
       old: [
+        ["gill", "\"Thirty shekels of silver were the price of a servant.\""],
         ["clarke", "\"How deceitful\" is \"the love of money!\""],
       ],
     },
     { v: [17, 25], head: "Surely not I, Lord?",
       text: "Around the Passover table Jesus says that one of them will betray Him. Each one asks, \"Surely not I?\" That is a humble question. Even now He is giving Judas a chance to turn back.",
-      old: [],
+      agree: "The disciples didn't point at each other. Each one asked about himself.",
+      old: [
+        ["johnson", "\"Each asks the personal question, Is it I?\""],
+      ],
       today: [{ who: "Harold Fowler", say: "The disciples each asked, \"Surely not I?\" He connects that question with the Lord's table, where people still stop and look honestly at themselves.", url: "https://archive.org/details/GospelOfMatthewV4" }],
     },
     { v: [26, 30], head: "Bread and cup",
@@ -1421,6 +1477,7 @@ export default {
     { v: [19, 26], head: "Barabbas goes free",
       text: "A guilty man walks away and an innocent man takes his place. Pilate washes his hands, but water can't do that. Verse 25 has been used cruelly against Jewish people, and that is wrong. Jesus, His mother and His first followers were all Jewish, and He died asking forgiveness for those who did it (Luke 23:34).",
       old: [
+        ["clarke", "\"Pilate knew Christ was innocent\" and \"should have prevented his death\"."],
         ["mhenry", "\"The upright is a ransom for the transgressors, the just for the unjust.\""],
       ],
     },
@@ -1494,18 +1551,22 @@ export default {
     { v: [8, 10], head: "Fear and great joy",
       text: "They run, frightened and happy at once, and Jesus meets them on the way. They hold on to His feet, so He is no ghost. He calls the friends who ran away \"My brothers.\"",
       old: [
+        ["jfb", "\"How natural this combination of feelings!\""],
         ["clarke", "\"Christ bestows his graces and consolations by degrees.\""],
       ],
     },
     { v: [11, 15], head: "A story to cover it up",
       text: "The guards are paid to say that the body was stolen while they slept. If they were asleep, how did they know? Even the people against Him agreed that the tomb was empty.",
+      agree: "The soldiers' story doesn't hold up. If they were asleep, they couldn't know who came.",
       old: [
+        ["clarke", "\"If they were asleep, how could they possibly know that it was the disciples that stole him?\""],
         ["johnson", "\"If they had gone to sleep they could testify nothing.\""],
       ],
     },
     { v: [16, 17], head: "Some were doubtful",
       text: "They see Him and worship, \"but some doubted.\" Matthew doesn't hide it, and Jesus doesn't send those people away. He comes closer, and He gives them the same job as everyone else.",
       old: [
+        ["johnson", "\"The story that he had risen seemed so incredible, that there were those assembled on this occasion who had been doubters.\""],
         ["mhenry", "It was \"a long journey to go for one sight of Christ, but it was worth while.\""],
       ],
     },

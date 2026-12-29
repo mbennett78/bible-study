@@ -32,7 +32,9 @@ export default {
     },
     { v: [13, 16], head: "They kept believing when it got hard",
       text: "Their own neighbors were being cruel to them, just as had happened to the churches in Judea. Paul was Jewish, and so were Jesus and the first believers. He is upset with certain people who were stopping the good news. He isn't talking about all Jewish people, and he loved them deeply (Romans 9:1-5).",
+      agree: "They took the message as God's own word, and it changed how they lived.",
       old: [
+        ["mhenry", "\"By its wonderful effects\" it \"evidences itself to be the word of God.\""],
         ["johnson", "\"The word, received into the heart, is the good seed of the kingdom.\""],
       ],
     },

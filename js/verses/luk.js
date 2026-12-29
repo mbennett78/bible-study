@@ -4,6 +4,7 @@ export default {
     { v: [1, 4], head: "So you can be sure",
       text: "Luke tells us how he worked. He talked with eyewitnesses, checked everything carefully and wrote it in order, so that a man named Theophilus could know the truth of what he had been taught.",
       old: [
+        ["mhenry", "\"There is a certainty in the gospel of Christ, there is that therein which we may build upon.\""],
         ["johnson", "\"The name means A lover of God.\""],
       ],
     },
@@ -18,6 +19,7 @@ export default {
     { v: [18, 25], head: "Nine quiet months",
       text: "Zacharias asks for proof and is told he won't speak until it happens. He goes home in silence, and God keeps His word anyway. Elizabeth says the Lord has looked on her with favor.",
       old: [
+        ["jfb", "\"Mary believed what was far harder without a sign.\""],
         ["fourfold", "It was \"a sign; and also a punishment for having sought a sign.\""],
       ],
     },
@@ -100,6 +102,7 @@ export default {
     { v: [21, 24], head: "Two small birds",
       text: "Mary and Joseph do everything God's law asks. Their gift is a pair of birds, which was the offering for people who couldn't afford a lamb (Leviticus 12:8).",
       old: [
+        ["johnson", "One of the birds \"might be substituted for the lamb\" when a family was poor."],
         ["clarke", "\"Jesus sanctified the state of poverty.\""],
       ],
     },
@@ -169,7 +172,10 @@ export default {
     },
     { v: [23, 38], head: "All the way back to Adam",
       text: "Matthew's list starts with Abraham. Luke's goes back to Adam, and then to God. Jesus belongs to the whole human family. Background tells why the two lists are different.",
+      agree: "Luke goes all the way back to Adam, because Jesus came for everyone.",
       old: [
+        ["mhenry", "Jesus came to \"bring the sons of Adam to be, through him, the sons of God.\""],
+        ["clarke", "Luke \"wrote his history for the instruction of the Gentiles\"."],
         ["gill", "Adam was not born but \"created by God, in a supernatural manner.\""],
       ],
     },
@@ -195,12 +201,15 @@ export default {
     { v: [22, 30], head: "Not in my town",
       text: "They like His words until He reminds them that God had helped a foreign widow and a foreign soldier. Then they want to throw Him off a cliff. Jesus walks away through the crowd.",
       old: [
+        ["mhenry", "\"We may well wonder that he should speak such words.\""],
         ["johnson", "He passed through \"with a majesty that overawed them.\""],
       ],
     },
     { v: [31, 37], head: "With authority",
       text: "In Capernaum an evil spirit knows exactly who Jesus is. Jesus tells it to be quiet and come out, and the man isn't hurt at all.",
+      agree: "Jesus' words had real power, and people felt it.",
       old: [
+        ["gill", "\"Such power went along with the word, that it reached their hearts.\""],
         ["mhenry", "\"There was a commanding force in it, and a working power went along with it to the conscience of men.\""],
       ],
     },
@@ -255,7 +264,10 @@ export default {
     },
     { v: [33, 39], head: "New wine",
       text: "When a wedding is on, nobody fasts. Jesus is bringing something so new that it can't just be sewn onto the old. He is kind about it, too: people who are used to old wine need time.",
+      agree: "The new wine is the new thing Jesus was bringing. It needed something new to hold it.",
       old: [
+        ["johnson", "Fasting \"ought not to be form, but to have a meaning.\""],
+        ["jfb", "The new wine is \"the evangelical freedom which Christ was introducing\"."],
         ["mhenry", "\"It was a wonder of his grace that he proportioned their exercises to their strength.\""],
       ],
     },
@@ -329,7 +341,9 @@ export default {
     },
     { v: [18, 23], head: "Are You the One?",
       text: "John is in prison, and he is wondering. Jesus doesn't scold him. He tells John's friends to report what they have seen, and it is what Isaiah had promised.",
+      agree: "Jesus let what He did answer John's question.",
       old: [
+        ["gill", "The healings and the good news \"both were proofs of his being the Messiah\"."],
         ["mhenry", "\"Christ left it to his own works to praise him.\""],
       ],
     },
@@ -413,6 +427,7 @@ export default {
     { v: [18, 22], head: "Who do you say I am?",
       text: "Jesus has been praying. Peter answers, \"The Christ of God.\" Right away Jesus tells them that He is going to suffer, die and be raised.",
       old: [
+        ["johnson", "\"Only Luke informs us of this\", that Jesus was praying when He asked the question."],
         ["mhenry", "\"Those we give instructions to we should put up prayers for and with.\""],
       ],
     },
@@ -434,6 +449,7 @@ export default {
     { v: [37, 45], head: "At the foot of the mountain",
       text: "Down below, a father is begging for help for his only son. Jesus heals the boy and gives him back to his dad. Then He speaks about the cross again, and they are afraid to ask.",
       old: [
+        ["jfb", "He sees \"the divine grandeur of Christ rising upon them daily.\""],
         ["mhenry", "\"Let us bring ourselves and our children to Christ.\""],
       ],
     },
@@ -464,7 +480,10 @@ export default {
   10: [
     { v: [1, 12], head: "Lambs among wolves",
       text: "Jesus sends out seventy more, in pairs, with a blessing to give at every door: \"Peace to this house.\" Some old copies say seventy-two.",
+      agree: "Jesus wanted His messengers to bring peace to every home that would welcome it.",
       old: [
+        ["gill", "\"First say, peace be to this house.\""],
+        ["jfb", "A son of peace is someone \"inwardly prepared to embrace your message of peace.\""],
         ["mhenry", "\"When the kingdom of God comes nigh us, it concerns us to go forth to meet it.\""],
       ],
     },
@@ -599,7 +618,9 @@ export default {
     },
     { v: [54, 59], head: "Read the signs",
       text: "We can all tell when it is going to rain. Jesus wants us to notice what God is doing now, and to make things right while there is time.",
+      agree: "Now is the time to make things right with God. It isn't something to put off.",
       old: [
+        ["gill", "He calls it \"the accepted time, and day of salvation\"."],
         ["mhenry", "\"Let us do thus in the affairs of our souls.\""],
       ],
     },
@@ -647,6 +668,7 @@ export default {
     { v: [31, 35], head: "As a hen gathers her chicks",
       text: "Jesus is warned that Herod wants to kill Him, and He keeps right on. He is going to a city that will turn Him away, and He longs to hold it close.",
       old: [
+        ["johnson", "\"Their object was to frighten Jesus away.\""],
         ["fourfold", "\"With such beautiful imagery does Jesus set forth his tender love.\""],
       ],
     },
@@ -655,12 +677,14 @@ export default {
     { v: [1, 6], head: "At dinner on the Sabbath",
       text: "A man with swelling is standing in front of Jesus while everyone watches. He heals him, and says that any of them would pull a child or an ox out of a well that day.",
       old: [
+        ["johnson", "Jesus \"asked them a question which they declined to answer\"."],
         ["mhenry", "\"It is a happy thing to be where Christ is.\""],
       ],
     },
     { v: [7, 11], head: "Take the last place",
       text: "The guests are after the best seats. Jesus says to pick the lowest one, and let someone else invite you up.",
       old: [
+        ["johnson", "\"Certain seats were considered the most honorable.\""],
         ["moody", "\"Where humility is the corner-stone, glory shall be the top-stone.\""],
       ],
     },
@@ -768,7 +792,9 @@ export default {
   17: [
     { v: [1, 4], head: "If he returns to you",
       text: "Look after people whose faith is young. If someone wrongs you, talk to them about it, and forgive them. If it happens seven times in a day, forgive seven times.",
+      agree: "When someone is truly sorry, we are to forgive, and to keep on forgiving.",
       old: [
+        ["mhenry", "Try \"to show that they have forgiven an injury\"."],
         ["johnson", "\"Kind rebuke, as well as forgiveness, is a duty.\""],
       ],
     },
@@ -834,6 +860,7 @@ export default {
     { v: [18, 30], head: "What is impossible with people",
       text: "A rich ruler has kept the rules since he was a boy, and one thing still has hold of him. He goes away sad. It is hard, Jesus says, but God can do what we can't.",
       old: [
+        ["jfb", "\"To part with his riches would have cost him a pang more.\""],
         ["moody", "\"I thank God I am not to have all my good things in this life.\""],
       ],
     },
@@ -875,6 +902,7 @@ export default {
     { v: [28, 40], head: "The stones will cry out",
       text: "Jesus rides into Jerusalem on a borrowed colt, and His followers can't keep quiet. Told to hush them, He says that if they did, the stones would shout.",
       old: [
+        ["jfb", "\"Hitherto the Lord had discouraged all demonstrations in His favor.\""],
         ["mhenry", "\"Was he so forward to suffer and die for us, and shall we draw back?\""],
       ],
     },
@@ -898,12 +926,16 @@ export default {
     { v: [1, 8], head: "By what authority?",
       text: "The leaders ask who gave Him the right. Jesus asks them about John, and they work out which answer is safest. In the end they say that they don't know.",
       old: [
+        ["mhenry", "\"Christ's miracles plainly showed by what authority he did these things.\""],
         ["jfb", "\"What dignity and composure does our Lord display.\""],
       ],
     },
     { v: [9, 19], head: "The son they threw out",
       text: "Farm workers beat every messenger, and then they kill the owner's son. Jesus is telling them what they are about to do. The stone they throw away will hold up the whole building.",
+      agree: "The son in the story is Jesus, God's own Son.",
       old: [
+        ["gill", "\"The Lord Jesus Christ, the Son of God\" was \"the delight of his heart\"."],
+        ["jfb", "He sees Jesus \"severing Himself from all merely human messengers\"."],
         ["fourfold", "His look was like \"that of a parent surprised at the outspoken rebellion of his children.\""],
       ],
     },
@@ -917,7 +949,9 @@ export default {
     },
     { v: [27, 40], head: "He is God of the living",
       text: "Some leaders who don't believe in rising again tell a silly story to prove it. Jesus answers from Moses. Abraham, Isaac and Jacob are alive to God.",
+      agree: "Abraham, Isaac and Jacob had died, but they are alive to God.",
       old: [
+        ["mhenry", "\"They were then in being in another world.\""],
         ["gill", "\"Though they are dead to men, they are not to God.\""],
       ],
     },
@@ -965,6 +999,7 @@ export default {
     { v: [34, 38], head: "Keep your heart light",
       text: "Too much partying can weigh a heart down, and so can too much worry. Stay awake, and pray.",
       old: [
+        ["johnson", "\"The Lord taught in the temple by day.\""],
         ["mhenry", "\"Our caution against sin, and our care of our own souls, must be constant.\""],
       ],
     },
@@ -1029,19 +1064,24 @@ export default {
     },
     { v: [47, 53], head: "He healed his ear",
       text: "Judas comes with a kiss. Someone swings a sword and cuts off a servant's ear. In the middle of being arrested, Jesus touches the man and heals him.",
+      agree: "Even while He was being arrested, Jesus healed one of the men who came for Him.",
       old: [
+        ["gill", "\"He touched his ear and healed him.\""],
         ["mhenry", "\"Those who render good for evil do as Christ did.\""],
       ],
     },
     { v: [54, 62], head: "The Lord looked at Peter",
       text: "Three times Peter says he doesn't know Jesus. A rooster crows, and Jesus turns and looks at him. Peter goes out and cries. He remembers that Jesus had known, and had prayed for him anyway.",
+      agree: "One look from Jesus brought Peter back to himself.",
       old: [
+        ["mhenry", "\"When Peter disowned Christ, yet Christ did not disown him.\""],
         ["moody", "\"One look from Christ undid all the devil's work.\""],
       ],
     },
     { v: [63, 71], head: "Are You then the Son of God?",
       text: "They blindfold Him and hit Him and make fun of Him. In the morning the council asks who He is. He tells them the truth, and He knows what it will cost Him.",
       old: [
+        ["johnson", "\"He had already answered in the night and been condemned.\""],
         ["mhenry", "\"We are not told that he said any thing, but bore every thing.\""],
       ],
     },
@@ -1049,7 +1089,9 @@ export default {
   23: [
     { v: [1, 12], head: "Pilate and Herod",
       text: "Pilate can't find anything wrong with Jesus, so he sends Him to Herod. Herod wants to see a trick. Jesus doesn't say a word. The two rulers become friends that day.",
-      old: [],
+      old: [
+        ["johnson", "\"Pilate was a better man than Herod. Though he yielded weakly to the clamor, he was not a trifler.\""],
+      ],
       today: [{ who: "T. R. Applebury", say: "A Roman governor would not care much about a question of Jewish belief. That is why the leaders brought Pilate a different charge.", url: "https://archive.org/details/GospelOfLukeBibleStudyTextbookSeries" }],
     },
     { v: [13, 25], head: "Barabbas goes free",
@@ -1096,6 +1138,7 @@ export default {
     { v: [44, 49], head: "Into Your hands",
       text: "The sky goes dark and the temple curtain tears. Jesus prays a line from Psalm 31:5 and gives His life. A Roman officer sees it and praises God.",
       old: [
+        ["mhenry", "\"Christ died with scripture in his mouth.\""],
         ["fourfold", "\"He yielded up his spirit voluntarily.\""],
       ],
     },

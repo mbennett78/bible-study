@@ -79,7 +79,9 @@ export default {
   4: [
     { v: [1, 11], head: "A rest for God's people",
       text: "God rested on the seventh day. Joshua brought the people into the land, but there is an even better rest that God still offers.",
+      agree: "The rest in the promised land was a picture of a better rest with God.",
       old: [
+        ["jfb", "\"God's heavenly rest, of which Canaan is the type.\""],
         ["johnson", "\"So when our rest comes, weary toil, trials and sufferings will be over.\""],
       ],
     },
@@ -207,6 +209,7 @@ export default {
     { v: [1, 10], head: "Inside the tent",
       text: "The tent had two rooms. Only the high priest could go into the second one, and only on one day each year. Background tells more about that day.",
       old: [
+        ["jfb", "The inner room was \"appropriated to God and not accessible to men.\""],
         ["johnson", "\"The second veil separated the holy place from the tabernacle which is called the Holiest of all.\""],
       ],
     },
@@ -239,7 +242,9 @@ export default {
     },
     { v: [11, 18], head: "He sat down",
       text: "The priests stood up every day, because their work was never done. Jesus gave one offering and then sat down, because it was finished.",
+      agree: "Jesus gave Himself one time, and that was enough. That is why He could sit down.",
       old: [
+        ["gill", "\"They offered theirs often, every day, he but once.\""],
         ["johnson", "\"It is thus God perfects the sanctified, by forgiving all their sins.\""],
       ],
     },

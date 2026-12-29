@@ -34,6 +34,7 @@ export default {
     { v: [29, 34], head: "The whole city at the door",
       text: "Peter's mother-in-law is in bed with a fever. Jesus takes her hand and helps her up. When the Sabbath ends at sunset, everyone who is sick comes to the house.",
       old: [
+        ["gill", "\"In gratitude to her Saviour and physician, she assisted in preparing food for him and his disciples.\""],
         ["mhenry", "\"Wherever Christ comes, he comes to do good.\""],
       ],
     },
@@ -67,7 +68,9 @@ export default {
     },
     { v: [6, 12], head: "Which is easier?",
       text: "Only God can forgive sins, the teachers think, and they are right. Jesus knows what they are thinking. He heals the man so that everyone can see what they can't see: He has the right to forgive.",
+      agree: "Jesus healed the man so that everyone could see that He can forgive sins, too.",
       old: [
+        ["jfb", "\"Who can forgive sins but God only?\" In asking it, \"they expressed a great truth.\""],
         ["mhenry", "\"When we see what he does in healing souls, we must own that we never saw the like.\""],
       ],
     },
@@ -81,7 +84,9 @@ export default {
     },
     { v: [18, 22], head: "The groom is here",
       text: "No one fasts at a wedding. The time for sadness will come when the groom is taken away, which is a quiet hint of the cross. New wine needs new skins, because Jesus is not just a patch on the old life.",
+      agree: "Jesus is the groom. While He is there, it is a time for joy.",
       old: [
+        ["gill", "\"He was the bridegroom, as John their master had called him.\""],
         ["mhenry", "\"Christ and his disciples were but newly married, the bridegroom was yet with them.\""],
       ],
     },
@@ -106,6 +111,7 @@ export default {
     { v: [7, 12], head: "A boat standing by",
       text: "People come from every direction, some of them from places outside Israel. The crowd is so large that Jesus keeps a boat ready so He won't be crushed.",
       old: [
+        ["clarke", "There are always \"pious souls who earnestly seek and follow him.\""],
         ["mhenry", "\"The consideration of the great things Christ has done, should engage us to come to him.\""],
       ],
     },
@@ -120,12 +126,15 @@ export default {
     { v: [20, 27], head: "They thought He had lost His mind",
       text: "Jesus is so busy that He can't even eat, and His own family is worried about Him. Others say something worse, that His power is from the devil. He answers calmly: a house that fights itself will fall.",
       old: [
+        ["johnson", "\"The multitudes were so eager to hear, or be healed, and Jesus so ready to bless them, that there was no time for meals.\""],
         ["fourfold", "His family \"foresaw the conflict\" and were afraid for Him."],
       ],
     },
     { v: [28, 30], head: "The unforgivable sin",
       text: "Every sin can be forgiven, Jesus says first. The one He warns about is calling the Holy Spirit's good work evil, and Mark tells us why He said it. If this verse worries you, that care itself is a good sign. Scholars and views says more.",
+      agree: "This wasn't a small slip. The scribes saw what the Holy Spirit was doing and called it evil.",
       old: [
+        ["johnson", "\"Jesus did mighty works in the power of the Holy Spirit, and they ascribed the power to an unclean spirit.\""],
         ["moody", "\"Not a sin of ignorance or presumption, but of defiance.\""],
       ],
     },
@@ -163,6 +172,7 @@ export default {
     { v: [21, 25], head: "A lamp belongs on a stand",
       text: "No one lights a lamp and puts it under a bed. What is hidden now will be seen. Whatever we do with what we hear, we will get more of the same.",
       old: [
+        ["johnson", "\"Our ears should be deaf to evil counsel.\""],
         ["mhenry", "\"Gifts and graces multiply by being exercised.\""],
       ],
     },
@@ -204,7 +214,9 @@ export default {
     },
     { v: [14, 20], head: "Go home and tell them",
       text: "They find him sitting quietly, dressed, and himself again. The town asks Jesus to leave, and the man begs to go with Him. Instead Jesus gives him a job: go home to your people and tell them how kind God has been.",
+      agree: "Jesus left the man there with a job to do. He could tell his own people what had happened to him.",
       old: [
+        ["johnson", "\"The first preacher of Christ there was one who could testify of his power.\""],
         ["gill", "Jesus \"had work for him to do in those parts.\""],
       ],
     },
@@ -249,12 +261,14 @@ export default {
     { v: [7, 13], head: "Two by two",
       text: "Jesus sends the Twelve in pairs, so nobody goes alone. They take a staff and not much else. They will have to trust God and the kindness of strangers.",
       old: [
+        ["johnson", "\"Oil was a symbol of the Divine grace.\""],
         ["mhenry", "Jesus wanted them \"to associate, and both lend and borrow help.\""],
       ],
     },
     { v: [14, 29], head: "Herod and John",
       text: "Herod liked to listen to John and knew he was a good man, and he still had him killed because of a promise made at a party. Knowing what is right isn't the same as doing it.",
       old: [
+        ["johnson", "Herod \"was in awe of him as a holy man\"."],
         ["moody", "\"Had he feared God, he would have done everything.\""],
       ],
     },
@@ -310,7 +324,9 @@ export default {
     },
     { v: [14, 23], head: "From the inside",
       text: "It isn't what goes in that spoils a person. It is what grows in the heart. Mark adds that this is how Jesus made all foods clean. Verse 16 isn't in the oldest copies, so some Bibles put it in a note.",
+      agree: "What makes a person unclean starts inside, in the heart.",
       old: [
+        ["gill", "\"It is sin in the heart, and what proceeds from it.\""],
         ["mhenry", "\"Our care must therefore be, to wash our heart from wickedness.\""],
       ],
     },
@@ -364,6 +380,7 @@ export default {
     { v: [31, 33], head: "The road He chose",
       text: "Jesus says plainly that He must suffer, die and rise. Peter pulls Him aside to argue. He loves Jesus, but he wants the crown without the cross.",
       old: [
+        ["clarke", "Jesus spoke \"with great plainness\"."],
         ["mhenry", "\"Peter showed more love than discretion.\""],
       ],
     },
@@ -460,6 +477,7 @@ export default {
     { v: [32, 34], head: "Walking ahead of them",
       text: "Jesus is out in front on the road to Jerusalem, and those behind Him are afraid. He tells them everything that will happen. He knows, and He goes anyway.",
       old: [
+        ["johnson", "\"They held back in dismay.\""],
         ["mhenry", "\"To hearten them, therefore, Christ went before them.\""],
       ],
     },
@@ -483,7 +501,9 @@ export default {
   11: [
     { v: [1, 11], head: "A borrowed colt",
       text: "Jesus rides into Jerusalem on a colt no one has ridden. People shout \"Hosanna,\" which means \"save us.\" Then, in a very quiet ending, He looks around the temple and goes back to Bethany for the night.",
+      agree: "The colt was borrowed. Jesus didn't take it.",
       old: [
+        ["clarke", "\"Our Lord did not beg, but borrow, the colt.\""],
         ["mhenry", "Christians shouldn't be too proud \"to go a borrowing, for our Master did not.\""],
       ],
     },
@@ -529,6 +549,7 @@ export default {
     { v: [13, 17], head: "Whose picture is this?",
       text: "The coin has Caesar's face on it, so give it back to him. People have God's image on them. Give Him yourself.",
       old: [
+        ["jfb", "His answer is unmatched \"for fulness, brevity, clearness, weight!\""],
         ["mhenry", "The coin had \"the emperor's image on one side, and his superscription on the reverse\"."],
       ],
     },
@@ -570,6 +591,7 @@ export default {
     { v: [1, 4], head: "What wonderful stones",
       text: "A disciple admires the temple, as anyone would. Jesus says it will all come down, and forty years later it did. Four friends ask Him about it privately, looking across at it from the Mount of Olives.",
       old: [
+        ["gill", "The temple \"was a very beautiful building\", and \"its stones were of a very great magnitude\"."],
         ["mhenry", "\"How little Christ values external pomp, where there is not real purity.\""],
       ],
     },
@@ -583,16 +605,23 @@ export default {
     { v: [14, 23], head: "Get away quickly",
       text: "In that day people should leave the city without going back for a coat. Jesus thinks of pregnant women and nursing mothers, and of how hard it would be in winter. Background tells about those who did leave.",
       old: [
+        ["johnson", "\"The flight was neither in the winter, nor on the Sabbath day.\""],
         ["mhenry", "\"God will keep them, but they must keep themselves.\""],
       ],
     },
     { v: [24, 27], head: "The Son of Man in the clouds",
       text: "After the dark, He comes with power and glory, and He gathers His own from the ends of the earth. Christians understand the timing differently. Scholars and views explains how.",
-      old: [],
+      old: [
+        ["mhenry", "\"He shall come with great power and glory.\""],
+        ["jfb", "He says this finds \"its highest interpretation in the Second Personal Coming of Christ\", though he takes the nearer meaning to be the fall of Jerusalem."],
+      ],
     },
     { v: [28, 32], head: "My words will never pass away",
       text: "Learn from the fig tree: leaves mean that summer is close. Yet the day itself is known only to the Father. Jesus tells us what we can know and what we don't need to know.",
+      agree: "Nobody on earth knows the day or the hour.",
       old: [
+        ["mhenry", "\"It is not a question fit to be asked.\""],
+        ["johnson", "\"He voluntarily subjected himself to limitations.\""],
         ["gill", "He applies it to the fall of Jerusalem, and notes that even those who lived through it \"are not agreed about the particular day.\""],
       ],
     },
@@ -619,6 +648,7 @@ export default {
     { v: [10, 11], head: "Judas goes to them",
       text: "Right next to her gift Mark puts Judas, who goes to see what he can get. One gave all she could for Jesus, and the other sold Him.",
       old: [
+        ["gill", "They met so that \"it might be done more secretly\"."],
         ["mhenry", "\"He had what he aimed at, when they promised to give him money.\""],
       ],
     },
@@ -638,8 +668,10 @@ export default {
     },
     { v: [27, 31], head: "Even if all fall away",
       text: "Jesus says that they will all run, and that He will meet them in Galilee afterward. Peter is sure he is the exception. So were the rest of them.",
+      agree: "Jesus knew that they would all run, and He still welcomed them at His table.",
       old: [
-        ["mhenry", "It is natural for us \"to think well of ourselves, and trust to our own hearts.\""],
+        ["mhenry", "\"Christ knew this before, and yet welcomed them at his table.\""],
+        ["gill", "\"Christ is meant by the shepherd, and the apostles by the sheep.\""],
       ],
     },
     { v: [32, 42], head: "Abba! Father!",
@@ -659,6 +691,7 @@ export default {
     { v: [53, 65], head: "I am",
       text: "The witnesses can't get their stories straight. Then the high priest asks Jesus if He is the Christ, the Son of the Blessed One. All through Mark He has kept it quiet. Now He says, \"I am.\"",
       old: [
+        ["mhenry", "\"Great diligence was used to procure\" false witnesses."],
         ["jfb", "\"If even two of them had been agreed, it would have been greedily enough laid hold of.\""],
       ],
     },

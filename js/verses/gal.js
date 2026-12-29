@@ -111,7 +111,9 @@ export default {
     },
     { v: [21, 31], head: "Children of the promise",
       text: "Paul uses the story of Hagar and Sarah as a picture. One son came by human planning, and one came because God had promised. We belong to the promise. He is talking about rules and grace. He isn't saying that God stopped loving Hagar, or the Jewish people (Genesis 21:17-20, Romans 11:28-29).",
+      agree: "Isaac was born because God promised it. God's children live by His promise, too.",
       old: [
+        ["clarke", "Isaac's birth \"was the effect of an especial promise of God\"."],
         ["johnson", "\"The two women and their children were types.\""],
       ],
     },

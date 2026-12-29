@@ -84,11 +84,17 @@ export default {
   5: [
     { v: [1, 6], head: "Pay people fairly",
       text: "Some rich farmers were cheating their workers. God heard the workers cry out.",
-      old: [],
+      agree: "God hears workers who have been cheated out of their pay.",
+      old: [
+        ["johnson", "One of the two sins is \"the improper use of wealth\"."],
+        ["gill", "\"His ears are open to their cries.\""],
+      ],
     },
     { v: [7, 12], head: "Wait like a farmer",
       text: "A farmer waits for the rain and for the crops to grow. We can wait for Jesus like that. Let your yes mean yes.",
-      old: [],
+      old: [
+        ["johnson", "\"Wait, like the husbandmen for your harvest of joy.\""],
+      ],
     },
     { v: [13, 20], head: "Pray about everything",
       text: "Pray when you are sad, sing when you are happy, and ask others to pray when you are sick. Elijah was a person like us, and God answered him.",
