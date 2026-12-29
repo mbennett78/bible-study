@@ -136,7 +136,11 @@
 
 /* ---------- The library ---------- */
 .story-list { width: min(40rem, 100vw); }
-.sl-find { position: sticky; top: var(--sl-head, 62px); z-index: 2; width: 100%; min-height: 48px; margin: 6px 0 4px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--card, #fff); color: inherit; font: inherit; }
+.sl-top { position: sticky; top: calc(var(--sl-head, 62px) - 1px); z-index: 2; margin: 0 -4px; padding: 6px 4px 8px; background: var(--card, #fff); }
+.sl-find { width: 100%; min-height: 48px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 14px; background: none; color: inherit; font: inherit; }
+.sl-parts { display: flex; gap: 6px; margin-top: 8px; }
+.sl-parts button { flex: 1 1 auto; min-height: 44px; padding: 4px 8px; border: 1.5px solid var(--line); border-radius: 12px; background: none; color: inherit; font: inherit; font-size: .95rem; font-weight: 700; line-height: 1.15; }
+.sl-parts [aria-pressed="true"] { border-color: #2c6f7b; background: #2c6f7b; color: #fffdf6; }
 .story-list h3 { margin: 16px 2px 6px; font-family: var(--serif); font-size: 1.3rem; }
 .sl-covers { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
 .sl-cover { display: flex; flex-direction: column; padding: 7px 7px 9px 13px; border: 0; border-radius: 5px 14px 14px 5px; background: linear-gradient(90deg, #1f5560 0 5px, #174049 5px 6px, #2c6f7b 6px); color: #fffdf6; font: inherit; font-weight: 700; line-height: 1.2; text-align: center; }
@@ -149,6 +153,9 @@
 .sl-book[open] summary::before { transform: rotate(90deg); }
 .sl-count { flex: none; margin-left: auto; color: var(--muted); font-size: .85em; font-weight: 400; }
 .sl-story { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 6px 12px; border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; font-size: 1.05rem; text-align: left; }
+.sl-small { flex: none; width: 104px; aspect-ratio: 9 / 5; overflow: hidden; border-radius: 8px; background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.sl-small .picture-book { width: 100%; margin: 0; border-radius: 8px; }
+.sl-small .picture-book * { animation: none !important; }
 .sl-story small { display: block; color: var(--muted); font-size: .84em; font-weight: 400; }
 .sl-story[aria-current] { background: color-mix(in srgb, var(--accent) 14%, transparent); font-weight: 700; }
 @media (hover: hover) { .sl-story:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); } }
