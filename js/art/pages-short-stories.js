@@ -8,6 +8,11 @@ import { beam, moon, rain, shaded, starlight, sun } from "./scenery.js";
 
 const LEFT = { flip: true };
 
+// A meal the way people ate then: a low table with bread, fruit and clay cups of wine, and everyone
+// seated on the floor behind it.
+export const feast = (table = "feast_table", x = 180) => [table, x, 270, { y: 207, loop: "", shade: false }];
+export const seated = (...people) => people.map(([name, x, options]) => [name, x, 108, { y: 178, shade: false, ...options }]);
+
 // The tall fire that led God's people at night (Exodus 13:21)
 const FIRE_PILLAR = shaded([["#ffe9a0", 0.2], "#ffb545", "#f0762e"], (fire) => `<ellipse cx="266" cy="146" rx="62" ry="16" fill="#ffb545" opacity=".16"/><path d="M244 146 C 226 110, 256 92, 242 60 C 236 40, 252 22, 262 0 H 282 C 296 24, 282 42, 290 66 C 298 92, 280 110, 292 146 Z" fill="${fire}"/><path d="M256 144 C 248 112, 268 96, 260 66 C 262 50, 270 40, 272 24 C 284 48, 272 62, 278 84 C 284 108, 270 118, 280 144 Z" fill="#fff0b0" opacity=".75"/>`);
 

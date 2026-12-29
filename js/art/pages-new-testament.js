@@ -24,12 +24,18 @@ const annunciation = (chapter) =>
     { from: 57, words: "Elizabeth’s baby is born. Zechariah writes that his name is John, and then he can talk again.", seconds: 11, parts: [backdrop("home_room"), someone("zechariah_writing_tablet", 98, { size: 114, at: leaves(55, 62) }), someone("zechariah_thankful", 98, { size: 114, at: shows(53, 60) }), someone("elizabeth_prayerful_gratitude", 268, { size: 112 }), put("baby_basket", 182, 198, 74, { loop: "sway" })] },
   ]);
 
+// People seated on the floor behind a low table with bread, fruit and clay cups.
+const atTable = (...people) => [
+  ...people.map(([name, x, options]) => someone(name, x, { size: 108, y: 178, shade: false, ...options })),
+  put("feast_table", 180, 207, 270, { shade: false }),
+];
+
 // An angel speaks to Joseph in a dream (1:20-23). Jesus is born, and Joseph names Him (1:24-25).
 const josephsDream = (chapter) =>
   storybook(chapter, "dream", "Joseph is worried. While he sleeps, an angel tells him not to be afraid to take Mary as his wife. Then baby Jesus is born, and Joseph gives Him His name.", [
     { from: 1, words: "In a dream, an angel tells Joseph not to be afraid to take Mary as his wife.", seconds: 11, parts: [
       backdrop("home_night"), paint(beam(250, 160), { at: shows(15, 40) }),
-      someone("joseph_sad", 120, { asleep: true, size: 112 }), put("angel_standing", 250, 160, 110, { ...air, at: shows(15, 45) }), put("lamp_on_table", 330, 192, 54),
+      put("joseph_asleep", 118, 200, 116), put("angel_standing", 250, 160, 110, { ...air, at: shows(15, 45) }), put("lamp_on_table", 330, 192, 54),
     ] },
     { from: 24, words: "Baby Jesus is born, and Joseph gives Him His name.", seconds: 11, parts: [backdrop("jesus_birth_manger")] },
   ]);
@@ -53,7 +59,7 @@ const magi = (chapter) =>
   storybook(chapter, "magi", "Wise men from the east ride their camels, following a star. They find the child Jesus with His mother Mary, bow down and give Him gold, frankincense and myrrh. Then by night Joseph takes Mary and Jesus safely to Egypt.", [
     { from: 1, words: "Wise men from the east follow a star to find the new King.", seconds: 10, parts: [
       backdrop("hills_night"), paint(starlight(18, 60) + sun(296, 40, 5, "#fff3c4"), { loop: "glow" }),
-      ...[["solomon", 262, 0], ["man_blue", 160, 0.4], ["elder_red", 58, 0.8]].flatMap(([who, x, wait]) => [put("camel", x - 38, 188, 82, { flip: true, loop: "breathe", wait }), someone(who, x, { size: 98, wait })]),
+      ...[["joshua", 262, 0], ["man_blue", 160, 0.4], ["elder_red", 58, 0.8]].flatMap(([who, x, wait]) => [put("camel", x - 38, 188, 82, { flip: true, loop: "breathe", wait }), someone(who, x, { size: 98, wait })]),
     ] },
     { from: 9, words: "They find Jesus with His mother Mary. They bow down and give Him gold, frankincense and myrrh.", seconds: 12, parts: [backdrop("wise_men_visit_young_jesus_house")] },
     { from: 13, words: "At night, Joseph takes Mary and Jesus away to Egypt, where they will be safe.", seconds: 10, parts: [
@@ -189,8 +195,8 @@ const children = (chapter) =>
 const zacchaeus = (chapter) =>
   storybook(chapter, "zacchaeus", "Zacchaeus is too short to see over the crowd, so he climbs a tree. Jesus looks up and says He is coming to his house. Zacchaeus is glad, and he promises to give back what he took.", [
     { from: 1, words: "Zacchaeus wants to see Jesus, but he is too short to see over the crowd.", seconds: 9, parts: [backdrop("ancient_city_street"), someone("man_green", 250, { size: 106 }), someone("elder_red", 312, { size: 106, flip: true }), someone("young_woman_standing_gold", 194, { size: 98 }), someone("zacchaeus_standing_upward_gaze", 100, { size: 84 })] },
-    { from: 4, words: "He runs ahead and climbs a tree. Jesus looks up and says, “Zacchaeus, hurry down, for I must stay at your house today.”", seconds: 11, parts: [backdrop("ancient_city_street"), put("zacchaeus_perched_sycamore", 268, 190, 172), someone("jesus", 116, { size: 112 }), someone("man_green", 38, { size: 98 })] },
-    { from: 6, words: "Zacchaeus is glad, and he promises to pay back anyone he cheated. Jesus says, “For the Son of Man came to seek and to save the lost.”", seconds: 10, parts: [backdrop("home_room"), someone("jesus", 92, { size: 112 }), someone("zacchaeus_joyful", 270, { flip: true, size: 92 }), paint(table(180, 192, 104))] },
+    { from: 4, words: "He climbs up to see. When Jesus comes to the tree, He looks up and says, “Zacchaeus, hurry down, for I must stay at your house today.”", seconds: 11, parts: [backdrop("ancient_city_street"), put("zacchaeus_perched_sycamore", 268, 190, 172), someone("jesus", 116, { size: 112 }), someone("man_green", 38, { size: 98 })] },
+    { from: 6, words: "“Today salvation has come to this house,” Jesus tells him. “For the Son of Man came to seek and to save the lost.”", seconds: 10, parts: [backdrop("home_room"), ...atTable(["peter", 86], ["jesus", 150], ["zacchaeus_joyful", 252, { flip: true, size: 96 }])] },
   ]);
 
 // A hurt man is passed by twice; a Samaritan stops, cares for him and takes him to an inn (Luke 10:30-35).
@@ -210,10 +216,10 @@ const samaritan = (chapter) =>
 const prodigal = (chapter) =>
   storybook(chapter, "prodigal", "A son leaves home and wastes all his money. He is hungry, alone and sorry, and he starts home. His father sees him far away, runs to him and hugs him, and the family celebrates.", [
     { from: 1, words: "Jesus tells of a shepherd who has a hundred sheep and loses one. He looks until he finds it, and carries it home with joy.", seconds: 11, parts: [backdrop("lost_sheep")] },
-    { from: 11, words: "Jesus tells a story. A son takes his share of the money, goes far away and wastes it all.", seconds: 8, parts: [backdrop("wilderness_desert_road"), someone("elder_red_sad", 60, { size: 108 }), someone("youth_rust", 250, { size: 98 })] },
+    { from: 11, words: "The younger son goes far away to another country, and he wastes it all.", seconds: 8, parts: [backdrop("wilderness_desert_road"), someone("elder_red_sad", 60, { size: 108 }), someone("youth_rust", 250, { size: 98 })] },
     { from: 14, words: "Now he has nothing. He feeds pigs, and he is so hungry that their food looks good to him.", seconds: 9, parts: [backdrop("desert_dusk"), put("pig_adult", 66, 178, 80, { loop: "breathe" }), put("pig_adult", 300, 182, 86, { flip: true, loop: "breathe", wait: 2 }), someone("youth_rust_sad", 178, { mood: "cry", size: 104 }), put("piglet", 116, 198, 54, { loop: "breathe", wait: 1 }), put("piglet", 246, 199, 50, { flip: true, loop: "breathe", wait: 3 })] },
-    { from: 20, words: "The son goes home. His father sees him far away, runs to him and hugs him.", seconds: 11, parts: [backdrop("prodigal_son_returning")] },
-    { from: 22, words: "The family celebrates, for the son who was lost has come home.", seconds: 9, parts: [backdrop("home_room"), someone("elder_red", 128, { size: 112 }), someone("youth_rust", 204, { size: 98 }), paint(table(284, 192, 120)), someone("ruth", 310, { flip: true, size: 104 })] },
+    { from: 20, words: "His father sees him while he is still far away. He runs to his son, hugs him and kisses him.", seconds: 11, parts: [backdrop("prodigal_son_returning")] },
+    { from: 22, words: "They have a feast and celebrate! “He was lost and is found!” his father says.", seconds: 9, parts: [backdrop("home_room"), ...atTable(["man_blue", 84], ["elder_red", 148], ["youth_rust", 212], ["young_woman_joyful_plum", 274])] },
   ]);
 
 // The good shepherd cares for His sheep (John 10:11-14).
@@ -364,8 +370,8 @@ const freed = (chapter) =>
 // linen, and he is unwrapped (11:43-44).
 const lazarus = (chapter) =>
   storybook(chapter, "lazarus", "Lazarus has died, and his sisters are very sad. Jesus cries too. Then He calls Lazarus out of the tomb. He comes out wrapped in linen, alive, and they unwrap him.", [
-    { from: 1, words: "Lazarus has died, and his sisters are very sad. Jesus tells Martha, “I am the resurrection and the life.” Then He cries too.", seconds: 10, parts: [backdrop("tomb_closed"), someone("jesus_weeping", 186, { mood: "cry", size: 124, y: 190 }), someone("mary_of_bethany_grieving", 104, { mood: "cry", size: 112 }), someone("martha_concerned", 42, { size: 112 })] },
-    { from: 38, words: "Jesus thanks His Father. Then He calls in a loud voice, “Lazarus, come out!” Lazarus comes out alive, still wrapped in linen!", seconds: 12, parts: [backdrop("lazarus_raised")] },
+    { from: 1, words: "Then Jesus cries too. “See how He loved him!” the people say.", seconds: 10, parts: [backdrop("tomb_closed"), someone("jesus_weeping", 186, { mood: "cry", size: 124, y: 190 }), someone("mary_of_bethany_grieving", 104, { mood: "cry", size: 112 }), someone("martha_concerned", 42, { size: 112 })] },
+    { from: 38, words: "Then He calls in a loud voice, “Lazarus, come out!” Lazarus comes out alive, still wrapped in linen!", seconds: 12, parts: [backdrop("lazarus_raised")] },
     { from: 45, words: "They have unwrapped him. His sisters have their brother back, and many people believe in Jesus.", seconds: 10, parts: [backdrop("flat_roof_home"), someone("jesus", 76, { size: 112 }), someone("lazarus_alive_joyful", 180, { size: 114 }), put("martha_serving", 262, 188, 112, { flip: true }), someone("mary_of_bethany_listening", 322, { size: 108, flip: true })] },
   ]);
 

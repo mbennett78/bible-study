@@ -1,5 +1,6 @@
 // The New Testament part of the kids' storybooks told page by page. How an entry is written: pages-full-stories.js.
-import { shaded, table } from "./scenery.js";
+import { feast, seated } from "./pages-short-stories.js";
+import { shaded } from "./scenery.js";
 
 const LEFT = { flip: true };
 const criesLeft = { flip: true, mood: "cry" };
@@ -122,10 +123,10 @@ export const NEW_TESTAMENT = {
   ]],
   "LUK.14": ["Everyone is invited", [
     [1, "Jesus goes to a leader’s house to eat on the Sabbath. A sick man is there, and Jesus heals him.", "home_room", [["jesus", 124, 120], ["sick_man_standing_joyful", 212, 110, LEFT], ["zechariah_priest_neutral", 304, 112, LEFT]]],
-    [7, "Some guests want the best seats. Jesus tells them to sit in the last place. He says, “The one who humbles himself will be exalted.”", "home_room", [["jesus", 88, 116], ["reuben", 176, 108, LEFT], ["elder_red", 248, 110, LEFT], ["man_green", 312, 106, LEFT]], { front: table(200, 198, 220) }],
-    [16, "In His story, a man gets a big dinner ready. But one guest after another is too busy to come.", "home_room_2", [["old_man_joyful", 80, 114], ["youth_rust_sad", 294, 98, LEFT]], { front: table(186, 198, 170) }],
+    [7, "Some guests want the best seats. Jesus tells them to sit in the last place. He says, “The one who humbles himself will be exalted.”", "home_room", [...seated(["jesus", 84], ["reuben", 148], ["elder_red", 212], ["man_green", 276]), feast()]],
+    [16, "In His story, a man gets a big dinner ready. But one guest after another is too busy to come.", "home_room_2", [["old_man_joyful", 122, 110, { y: 178, shade: false }], ["youth_rust_sad", 236, 96, { flip: true, y: 178, shade: false }], feast("feast_table_2")]],
     [21, "So he sends his servant to bring in people who are poor, and people who cannot see or walk.", "ancient_city_street", [["youth_rust", 118, 102], ["sick_man_sitting_begging", 216, 106, LEFT], ["old_woman_standing", 300, 108, LEFT]]],
-    [23, "There is still room, so he sends for even more. He wants his house to be full!", "home_room", [["old_man_joyful", 60, 110], ["sick_man_standing_joyful", 134, 106], ["young_woman_joyful_plum", 214, 108], ["samuel_boy", 306, 90, LEFT]], { front: table(180, 198, 220) }],
+    [23, "There is still room, so he sends for even more. He wants his house to be full!", "home_room", [...seated(["old_man_joyful", 82], ["sick_man_standing_joyful", 148], ["young_woman_joyful_plum", 214], ["samuel_boy", 274]), feast("feast_table_2")]],
   ]],
   "LUK.16": ["The rich man and Lazarus", [
     [19, "Jesus tells about a rich man who wears fine clothes and has a feast every day.", "palace_windows", [["young_man_standing_gold", 150, 118], ["vegetable_basket", 244, 64, { y: 194, loop: "" }]]],
