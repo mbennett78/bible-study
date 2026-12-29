@@ -11,5 +11,5 @@ for (const book of storyBooks()) {
 }
 const list = Object.fromEntries([...said].map((words) => [recordingName(words), words]));
 if (Object.keys(list).length !== said.size) throw new Error("Two pages share a file name");
-writeFileSync(new URL("story-words.json", import.meta.url), JSON.stringify(list, null, 0));
+writeFileSync(new URL("story-words.json", import.meta.url), `${JSON.stringify(list, null, 2)}\n`);
 console.log(said.size, "recordings");

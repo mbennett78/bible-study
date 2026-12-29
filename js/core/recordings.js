@@ -16,3 +16,9 @@ export function recordingName(words) {
 }
 
 export const storyRecording = (words) => `voices/stories/${recordingName(words)}.m4a`;
+
+// The books of the Bible whose story books are all recorded. The speaker shows only on these.
+const RECORDED = ["GEN", "DAN", "JON"];
+
+// Whether a story book, named like "JON.1", can be read out loud.
+export const hasRecording = (id) => RECORDED.includes(id.split(".")[0]);

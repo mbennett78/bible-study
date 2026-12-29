@@ -64,7 +64,7 @@ export const onApple =
 // iPhones and iPads mute the reading voice in Silent Mode. Someone who taps Read aloud wants to
 // hear it, so ask to be treated like a video, which plays either way. Older versions only switch
 // over once a sound plays, so a blink of silence is played too.
-function openSpeaker() {
+export function openSpeaker() {
   if (!onApple) return;
   try {
     if (navigator.audioSession) {
@@ -78,7 +78,7 @@ function openSpeaker() {
 }
 
 // Hands the speaker back, so game sounds follow Silent Mode and the microphone can listen.
-function closeSpeaker() {
+export function closeSpeaker() {
   if (navigator.audioSession?.type === "playback") navigator.audioSession.type = "auto";
 }
 
