@@ -12,7 +12,7 @@ import { tear } from "./scenery.js";
 const POSES = new Set(["daniel_worried", "goliath", "lion_fierce", "lion_calm"]);
 // These hold two: eyes open, eyes closed. So does every worried or sad face, "<name>_sad".
 const TWO_POSES = new Set([
-  "man_green_angry", "nicodemus", "abraham", "adam", "angel", "camel", "cow", "daniel", "daniel_afraid", "daniel_joyful", "daniel_kneeling", "daniel_standing", "daniel_troubled", "david", "deborah", "donkey", "donkey_worried", "donkey_foal", "elder_red", "elijah", "elisha", "esther", "ethiopian_eunuch", "eve", "goat", "horse", "isaac", "jacob", "jesus", "jesus_boy", "jesus_manger", "job", "job_kneeling", "john_the_baptist", "jonah", "joseph", "joseph_colorful_coat", "joseph_egypt", "joshua", "joshua_angry", "king_red", "king_red_angry", "lamb", "leah", "lion", "man_blue", "man_blue_angry", "man_green", "mary", "mary_magdalene", "mordecai_royal", "moses", "noah", "paul", "peter", "peter_open", "queen_of_sheba", "rachel", "rebekah", "ruth", "samuel_boy", "sarah", "saul_angry", "solomon", "timothy", "whale", "youth_rust",
+  "man_green_angry", "isaiah", "nicodemus", "abraham", "adam", "angel", "camel", "cow", "daniel", "daniel_afraid", "daniel_joyful", "daniel_kneeling", "daniel_standing", "daniel_troubled", "david", "deborah", "donkey", "donkey_worried", "donkey_foal", "elder_red", "elijah", "elisha", "esther", "ethiopian_eunuch", "eve", "goat", "horse", "isaac", "jacob", "jesus", "jesus_boy", "jesus_manger", "job", "job_kneeling", "john_the_baptist", "jonah", "joseph", "joseph_colorful_coat", "joseph_egypt", "joshua", "joshua_angry", "king_red", "king_red_angry", "lamb", "leah", "lion", "man_blue", "man_blue_angry", "man_green", "mary", "mary_magdalene", "mordecai_royal", "moses", "noah", "paul", "peter", "peter_open", "queen_of_sheba", "rachel", "rebekah", "ruth", "samuel_boy", "sarah", "saul_angry", "solomon", "timothy", "whale", "youth_rust",
 ]);
 // Drawn from the waist up, so they stand at the very front, cut off by the edge of the scene.
 const HALF = new Set(["deborah", "hannah", "leah", "mary_magdalene", "miriam", "naomi", "rachel", "rebekah", "ruth", "sarah"]);
@@ -26,7 +26,9 @@ const pose = ([x = 0, y = 0, opacity = 1, scale = 1, turn = 0]) =>
 // Options: flip (face the other way), loop (a small movement of its own, see picture-book.css),
 // wait (seconds before it, so a crowd doesn't move as one), still (hold the first pose), shade
 // asleep (hold the closed eyes), shade (false for things in the air), wide (for the 480 x 400 places), and at: a timeline through the
-// page, { "percent" or "from-to": [x, y, opacity, scale, turn] }.
+// page, { "percent" or "from-to": [x, y, opacity, scale, turn] }. With it: around ([x, y], the point it turns
+// about; the feet unless given), pace ("linear" for one steady move drawn in many small steps) and held (how it
+// looks when pictures are kept still, if not the way it ends).
 // mood: "cry" (a small tear), "blush" (angry or embarrassed), "pale" (sick) or "mending" (pale at first,
 // then well). Always faint; js/art/faces.js says where the cheeks are.
 export const put = (name, x, y, size, options = {}) => ({ name, x, y, size, ...options });
@@ -43,9 +45,12 @@ export const changes = (name, later, x, at = 40, { mood, ...options } = {}) => [
 ];
 // Something drawn in code, the size of the whole scene: a hill, a wall, a beam of light.
 export const paint = (svg, options = {}) => ({ svg, ...options });
+// Parts that move as one, such as a whole scene that shakes. within: shows them only inside this shape,
+// [[x, y], ...], so people can go behind a hill.
+export const together = (parts, options = {}) => ({ group: parts, ...options });
 // A painted place that fills the scene behind everyone (img/kids/place_<name>.webp).
 // hush: a sad scene, held completely still. at: a second look of the place, fading in over the first.
-export const backdrop = (place, { hush = false, at } = {}) => ({ place, hush, at });
+export const backdrop = (place, { hush = false, ...options } = {}) => ({ place, hush, ...options });
 
 function cheeks(name, mood) {
   const face = FACES[name.replace("_sad", "")];
@@ -78,17 +83,20 @@ const scene = (svg, loop) => `<svg class="pb-move${loop ? ` do-${loop}` : ""}" v
 // place in the whole loop, in percent, and runs says how the moves play.
 function drawParts(id, parts, addCss, { start = 0, share = 100, runs, when = "" }) {
   return parts.map((item, i) => {
+    const group = item.group && drawParts(`${id}-${i}`, item.group, addCss, { start, share, runs, when }).join("");
     const place = item.place && `<img class="pb-place${item.hush ? " hush" : ""}" src="img/kids/place_${item.place}.webp" alt="" loading="lazy" decoding="async">`;
     if (place && !item.at) return place + (LIVING_PLACES[item.place]?.() || []).map(([svg, loop]) => scene(svg, loop)).join("");
-      const { box = "", art, shade } = place ? { art: place } : item.svg ? { art: scene(item.svg, item.loop) } : picture(item);
+      const { box = "", art, shade } = group ? { art: group } : place ? { art: place } : item.svg ? { art: scene(item.svg, item.loop) } : picture(item);
       const times = Object.entries(item.at || {}).sort(([a], [b]) => parseFloat(a) - parseFloat(b));
       if (times.length) {
         const during = (range) => range.split("-").map((n) => `${num(start + (share * n) / 100)}%`).join(", ");
         addCss(`@keyframes ${id}-${i} { ${times.map(([range, at]) => `${during(range)} { ${pose(at)} }`).join(" ")} }\n`);
-        addCss(`[data-graphics="full"] ${when}.${id}-${i} { animation: ${id}-${i} ${runs}; }\n`);
+        addCss(`[data-graphics="full"] ${when}.${id}-${i} { animation: ${id}-${i} ${item.pace ? runs.replace("ease-in-out", item.pace) : runs}; }\n`);
       }
-      const end = times.length ? pose(times.at(-1)[1]) : "";
-      return `<div class="pb-part ${id}-${i}${shade ? " shade" : ""}" style="${box}${end}">${art}</div>`;
+      const end = times.length ? pose(item.held || times.at(-1)[1]) : "";
+      const about = item.around ? ` transform-origin: ${num(item.around[0] / 3.6)}% ${num(item.around[1] / 2)}%;` : "";
+      const inside = item.within ? ` clip-path: polygon(${item.within.map(([x, y]) => `${num(x / 3.6)}% ${num(y / 2)}%`).join(", ")});` : "";
+      return `<div class="pb-part ${id}-${i}${shade ? " shade" : ""}" style="${box}${end}${about}${inside}">${art}</div>`;
     });
 }
 

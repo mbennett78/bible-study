@@ -1,7 +1,8 @@
 // The kids' picture books for the Old Testament. Tools: js/art/picture-book.js and scenery.js.
 // Each page follows its passage, in order. God is never drawn as a person.
 import { backdrop, onePicture, paint, pictureBook, put, someone, storybook } from "./picture-book.js";
-import { WOOD, altar, beam, fallenGiant, flames, grain, house, moon, rain, sail, shaded, shadow, starlight, table, tent, tower, waves } from "./scenery.js";
+import { FALL_SECONDS, THROW_SECONDS, giantIsDown, stoneHits } from "./goliath-falls.js";
+import { WOOD, altar, beam, flames, grain, house, moon, rain, sail, shaded, shadow, starlight, table, tent, tower, waves } from "./scenery.js";
 
 // Changes used often: appearing, fading away. People stand in their places and never slide.
 const from = (dx, by = 45) => ({ "0": [dx], [`${by}-100`]: [0] });
@@ -607,8 +608,8 @@ const giant = (chapter) =>
     { from: 31, words: "David tells King Saul that the Lord will keep him safe.", seconds: 9, parts: [backdrop("wilderness_desert_road"), paint(tent(312, 170, 0.9)), someone("saul_talking", 98, { size: 122 }), someone("david_determined_sling", 204, { size: 100, flip: true })] },
     { from: 40, words: "David picks five smooth stones from the stream.", seconds: 7, parts: [backdrop("rocky_spring_oasis"), someone("david_determined_sling", 120, { size: 116 }), paint([150, 162, 174, 156, 168].map((x, i) => `<ellipse cx="${x}" cy="${184 + (i > 2 ? 7 : 0)}" rx="5.4" ry="4" fill="#b9b3a8" stroke="#5b3a1e" stroke-width="1.4"/>`).join(""))] },
     { from: 41, words: "Goliath comes closer with his spear and shield. David says he comes in the name of the LORD.", seconds: 10, parts: [backdrop("david_faces_goliath")] },
-    { from: 48, words: "David runs to meet him and slings a stone. It hits Goliath on the forehead!", seconds: 12, parts: [valley(), someone("goliath", 280, { size: 168, y: 192, flip: true, at: { "0-54": [0, 0, 1], "55-100": [0, 0, 0] } }), someone("goliath_surprised", 280, { size: 168, y: 192, flip: true, at: { "0-52": [0, 0, 0], "53-100": [0, 0, 1] } }), someone("david_braced_sling", 96, { size: 112 }), paint(`<circle cx="128" cy="140" r="5" fill="#8f897f" stroke="#5b3a1e" stroke-width="1.4"/>`, { at: { "0-39": [0, 0, 0], "40": [0, 0, 1], "52-100": [151, -82, 1] } })] },
-    { from: 49, words: "Down goes the giant! Goliath falls facedown on the ground.", seconds: 9, parts: [valley(), paint(fallenGiant(248, 190)), someone("david_determined_sling", 96, { size: 112 })] },
+    { from: 48, words: "David runs to meet him and slings a stone. It hits Goliath on the forehead!", seconds: THROW_SECONDS, parts: stoneHits() },
+    { from: 49, words: "Down goes the giant! Goliath falls facedown on the ground.", seconds: FALL_SECONDS, parts: giantIsDown() },
     { from: 52, words: "God’s people shout. God has saved them!", seconds: 8, parts: [valley(), someone("david", 180, { size: 114 }), someone("man_green", 92, { size: 104 }), someone("man_blue", 268, { size: 102, flip: true }), someone("youth_rust", 326, { size: 90, flip: true })] },
   ], 4);
 

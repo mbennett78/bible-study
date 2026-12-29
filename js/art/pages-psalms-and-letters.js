@@ -82,7 +82,7 @@ export const PSALMS_AND_LETTERS = {
     [6, "“Let everything that has breath praise the LORD! Hallelujah!”", "creation_day6_animals_people", []],
   ]],
   "ISA.40": ["Like a shepherd", [
-    [1, "Isaiah tells God’s message: “‘Comfort, comfort My people,’ says your God.”", "hills_dusk", [["elder_red", 180, 120]], { light: 180 }],
+    [1, "Isaiah tells God’s message: “‘Comfort, comfort My people,’ says your God.”", "hills_dusk", [["isaiah", 180, 120]], { light: 180 }],
     [3, "“A voice of one calling: ‘Prepare the way for the LORD in the wilderness; make a straight highway for our God in the desert.’”", "wilderness_desert_road", []],
     [8, "“The grass withers and the flowers fall, but the word of our God stands forever.”", "green_pasture", [["wildflowers", 86, 84, { y: 196, loop: "sway" }], ["scroll_on_reading_stand", 180, 76, BESIDE], ["wildflowers", 276, 84, { y: 196, loop: "sway" }]], { light: 180 }],
     [9, "“Go up on a high mountain, O Zion, herald of good news.” Say, “Here is your God!”", "hill_country_olive_fig_trees", [["young_man_joyful_rust", 180, 116]], { light: 180 }],

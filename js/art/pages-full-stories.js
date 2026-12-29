@@ -793,13 +793,13 @@ const OLD_TESTAMENT = {
   "2KI.19": ["Hezekiah prays, and God saves the city", [
     [1, "A huge army is outside Jerusalem. King Hezekiah is very troubled, and he goes to God’s house.", "ancient_fortress_gate", [["king_red_sad", 112, 118], ["man_green_sad", 194, 108, LEFT], ["soldier_standing", 292, 112, LEFT]]],
     [14, "Hezekiah gets a letter with threats in it. He spreads it out in front of the LORD and prays for help.", "hezekiah_prays_letter", []],
-    [20, "The prophet Isaiah sends a message: God has heard your prayer, and He will save this city.", "stone_hall", [["elder_red", 112, 118], ["king_red", 238, 120, { flip: true }]], { light: 180 }],
+    [20, "The prophet Isaiah sends a message: God has heard your prayer, and He will save this city.", "stone_hall", [["isaiah", 112, 118], ["king_red", 238, 120, { flip: true }]], { light: 180 }],
     [35, "That night God stops the enemy army, and their king goes home. Jerusalem is safe.", "ancient_fortress_gate", [["king_red", 100, 116], ["young_woman_joyful_blue", 188, 108, LEFT], ["old_man_joyful", 256, 108, LEFT], ["girl_joyful", 316, 84, LEFT]]],
   ]],
   "2KI.20": ["God hears Hezekiah’s prayer and makes him well", [
-    [1, "King Hezekiah is so sick that he is about to die. Isaiah comes to tell him.", "palace_night", [["king_red_ill", 128, 176, { y: 200, loop: "" }], ["elder_red_sad", 278, 114, LEFT]]],
+    [1, "King Hezekiah is so sick that he is about to die. Isaiah comes to tell him.", "palace_night", [["king_red_ill", 128, 176, { y: 200, loop: "" }], ["isaiah_sad", 278, 114, LEFT]]],
     [2, "Hezekiah turns his face to the wall. He prays, and he cries hard.", "palace_night", [["king_red_ill", 180, 184, { flip: true, y: 200, loop: "" }]], { light: 180 }],
-    [4, "Isaiah has not even left the palace when God sends him back. God has heard the prayer and seen the tears. He will make the king well.", "stone_hall", [["elder_red", 118, 118], ["king_red", 238, 120, { flip: true, mood: "mending" }]], { light: 238 }],
+    [4, "Isaiah has not even left the palace when God sends him back. God has heard the prayer and seen the tears. He will make the king well.", "stone_hall", [["isaiah", 118, 118], ["king_red", 238, 120, { flip: true, mood: "mending" }]], { light: 238 }],
     [8, "Hezekiah asks for a sign, and God makes the shadow on the steps go backward!", "palace_windows", [["king_red", 122, 120], ["elder_red", 246, 114, LEFT]]],
   ]],
   "2KI.25": ["Far away from home", [

@@ -5,12 +5,158 @@
 // `starts` says where the first page of the older story starts now, when new pages come before it.
 import { GOLD_STATUE } from "./pages-old-testament.js";
 import { feast, pagesOf, seated } from "./pages-short-stories.js";
-import { altar, boat, moon, sail, starlight, tent, tower, waves } from "./scenery.js";
+import { altar, boat, flames, rain, moon, sail, starlight, tent, tower, waves } from "./scenery.js";
 
 const LEFT = { flip: true };
 const TOWER = tower(180, 172, 4);
 
 const MORE_SCENES = {
+  "2PE.1": { pages: [
+    [5, "Peter asks them to keep growing. They can learn more, and be good, patient and kind. And they can love one another.", "green_pasture", [["young_woman_joyful_gold", 110, 106], ["boy_standing", 170, 84], ["old_man_joyful", 244, 108, LEFT]]],
+    [12, "Peter knows that he will die soon. He wants them to remember these things always.", "hills_dusk", [["peter_open", 112, 118], ["young_woman_standing_rust", 212, 106, LEFT], ["youth_rust", 272, 94, LEFT]]],
+    [16, "This is not a made-up story, he tells them. Peter was on the mountain, and he saw how great Jesus is with his own eyes!", "transfiguration", []],
+    [18, "Peter heard a voice from heaven too. “This is My beloved Son, in whom I am well pleased.”", "hill_country_olive_fig_trees", [["peter_open", 180, 120]], { light: 180 }],
+    [19, "God’s words are like a lamp that shines in a dark place, until the morning comes.", "home_night", [["girl_standing", 130, 86], ["lamp_on_table", 184, 62, { y: 194, loop: "" }], ["old_woman_standing", 240, 104, LEFT]], { light: 184 }],
+    [21, "The prophets did not think up their messages. They spoke from God, and the Holy Spirit led them.", "hills_dusk", [["isaiah", 180, 120]], { light: 180 }],
+  ] },
+  "REV.3": { starts: { 1: 20 }, pages: [
+    [8, "Jesus tells the church in Philadelphia, “I have placed before you an open door, which no one can shut.” They are not very strong, but they have stayed true to Him.", "flat_roof_home", [["young_man_joyful_rust", 124, 108], ["old_woman_standing", 192, 104], ["girl_joyful", 250, 86, LEFT]], { light: 180 }],
+    [11, "“I am coming soon,” Jesus tells them. “Hold fast to what you have.”", "hills_dusk", [["jesus", 180, 122]], { light: 180 }],
+    [17, "The people in Laodicea think that they are rich and do not need anything. But they need Jesus, and He loves them enough to tell them.", "home_room_2", [["young_man_standing_gold", 110, 108], ["feast_table_2", 188, 120, { y: 204, loop: "", shade: false }], ["young_woman_standing_gold", 268, 106, LEFT]]],
+  ] },
+  "REV.2": { pages: [
+    [4, "Jesus tells the church in Ephesus that He has seen their hard work. But they do not love Him the way they did at first. He asks them to come back.", "ancient_city_street", [["man_blue_sad", 122, 110], ["young_woman_worried_plum", 204, 106], ["old_woman_standing", 270, 104, LEFT]]],
+    [10, "The church in Smyrna is poor, and people hurt them. “Do not fear what you are about to suffer,” Jesus says.", "home_night", [["young_man_troubled_blue", 104, 108], ["girl_scared", 164, 84], ["mary_sad", 226, 106, LEFT], ["man_green_sad", 290, 108, LEFT]], { light: 180 }],
+  ] },
+  "1PE.5": { starts: { 1: 7 }, pages: [
+    [1, "Peter writes to the leaders of the church. He saw what happened to Jesus with his own eyes.", "home_room", [["peter_open", 114, 114], ["scroll_on_reading_stand", 186, 66, { y: 194, loop: "" }]], { light: 114 }],
+    [2, "Take care of God’s people, he says, the way a good shepherd takes care of his sheep.", "green_pasture", [["man_green", 120, 112], ["lamb", 184, 54, { y: 194 }], ["lamb", 232, 50, { y: 190 }], ["lamb", 280, 54, { y: 195 }]]],
+    [5, "“God opposes the proud, but gives grace to the humble.” So be humble, and listen to people who are older than you.", "flat_roof_home", [["old_woman_standing", 122, 104], ["youth_rust", 206, 98, LEFT], ["girl_standing", 260, 84, LEFT]]],
+    [8, "Stay awake and be careful, Peter says. The devil is like a roaring lion, looking for someone to hurt.", "desert_night", [["lion_fierce", 270, 116, { y: 194 }], ["peter_open", 102, 112]], { dark: 0.1 }],
+    [9, "But stand strong and trust God. Other believers all over the world are doing the same.", "desert_road_dawn", [["man_blue", 92, 110], ["young_woman_standing_plum", 156, 106], ["ethiopian_eunuch", 224, 112, LEFT], ["old_man_joyful", 292, 106, LEFT]], { light: 180 }],
+    [10, "God is very kind. After the hard times, He Himself will make you strong again.", "hills_dusk", [["old_woman_standing", 124, 104], ["young_man_joyful_rust", 192, 108], ["boy_standing", 252, 84, LEFT]], { light: 180 }],
+  ] },
+  "1TI.4": { starts: { 1: 12 }, pages: [
+    [7, "Paul writes to Timothy, who is like a son to him. Learn to live for God, he says. It is like training to be strong.", "home_room", [["paul", 108, 114], ["scroll_on_reading_stand", 176, 66, { y: 194, loop: "" }]], { light: 108 }],
+    [8, "It is good to exercise your body. But living for God helps you in every way, now and forever.", "wilderness_desert_road", [["timothy", 180, 114]], { light: 180 }],
+    [13, "Read the Scriptures out loud to the people, and teach them.", "home_room_2", [["timothy", 92, 112], ["scroll_on_reading_stand", 154, 66, { y: 194, loop: "" }], ["old_woman_standing", 228, 104, LEFT], ["man_blue", 290, 108, LEFT]]],
+    [14, "God has given you a gift, Timothy. Do not forget to use it!", "upper_room_windows", [["timothy", 180, 116], ["old_man_joyful", 92, 108], ["man_green", 272, 110, LEFT]], { light: 180 }],
+    [15, "Work hard at these things, and everyone will see how you are growing.", "ancient_city_street", [["timothy", 116, 112], ["girl_joyful", 204, 86, LEFT], ["young_man_joyful_rust", 268, 108, LEFT]]],
+  ] },
+  "2CO.9": { starts: { 1: 7 }, pages: [
+    [1, "Some believers far away need help. Paul writes to the church in Corinth about sharing with them.", "home_room_2", [["paul", 112, 114], ["scroll_on_reading_stand", 184, 66, { y: 194, loop: "" }]], { light: 112 }],
+    [6, "A farmer who plants only a few seeds gets only a little grain. A farmer who plants many seeds gets a lot!", "green_pasture", [["wheat_and_barley", 60, 92, { y: 194, loop: "sway" }], ["man_blue", 134, 110], ["grain_basket", 198, 56, { y: 194, loop: "" }], ["wheat_and_barley", 262, 92, { y: 194, loop: "sway" }], ["wheat_and_barley", 322, 92, { y: 194, loop: "sway" }]]],
+    [8, "God gives us all that we need, so that we can do many good things.", "home_room", [["young_woman_joyful_gold", 100, 106], ["bread_basket", 164, 52, { y: 194, loop: "" }], ["vegetable_basket", 222, 52, { y: 194, loop: "" }], ["girl_joyful", 278, 86, LEFT]]],
+    [12, "The people who get the gift will be so happy that they will thank God.", "flat_roof_home", [["sick_man_standing_joyful", 100, 106], ["old_man_joyful", 170, 106], ["bread_basket", 226, 50, { y: 194, loop: "" }], ["young_woman_joyful_plum", 286, 106, LEFT]], { light: 180 }],
+    [15, "“Thanks be to God for His indescribable gift!” Paul writes.", "hills_dusk", [["paul", 180, 118]], { light: 180 }],
+  ] },
+  "GAL.6": { starts: { 1: 2 }, pages: [
+    [1, "Paul says that when someone does wrong, we should help them come back, and be gentle about it.", "hills_dusk", [["youth_rust_sad", 142, 98], ["old_man_joyful", 222, 108, LEFT]]],
+    [4, "Do your own work as well as you can. You do not have to be better than somebody else.", "home_room", [["girl_standing", 126, 88], ["blanket", 182, 50, { y: 194, loop: "" }], ["boy_standing", 238, 88, LEFT]]],
+    [7, "“Whatever a man sows, he will reap in return,” Paul writes. Good seeds grow into good things.", "hill_country_olive_fig_trees", [["grain_basket", 116, 54, { y: 194, loop: "" }], ["man_blue", 184, 110], ["wheat_and_barley", 268, 92, { y: 194, loop: "sway" }]]],
+    [9, "Do not get tired of doing good. If we do not give up, the harvest will come!", "green_pasture", [["wheat_and_barley", 56, 92, { y: 194, loop: "sway" }], ["young_woman_joyful_gold", 128, 106], ["vegetable_basket", 190, 54, { y: 194, loop: "" }], ["young_man_joyful_rust", 252, 108, LEFT], ["wheat_and_barley", 322, 92, { y: 194, loop: "sway" }]]],
+    [10, "So whenever we can, let us do good to everyone.", "ancient_city_street", [["servant_male_jug", 104, 108], ["old_woman_standing", 178, 104, LEFT], ["girl_joyful", 236, 86], ["sick_man_standing_joyful", 294, 106, LEFT]]],
+  ] },
+  "1TH.5": { starts: { 1: 16 }, pages: [
+    [5, "Paul tells his friends that they are children of the light. They belong to the day!", "desert_road_dawn", [["paul", 96, 114], ["young_woman_joyful_blue", 196, 106, LEFT], ["boy_standing", 246, 84, LEFT], ["man_blue", 304, 108, LEFT]], { light: 180 }],
+    [11, "Cheer each other up, he says, and help each other grow strong.", "green_pasture", [["old_woman_standing", 144, 104], ["girl_joyful", 212, 88, LEFT]], { light: 180 }],
+    [14, "Help people who are weak. Be patient with everyone.", "ancient_city_street", [["man_green", 122, 110], ["sick_man_standing_worried", 208, 106, LEFT]]],
+    [15, "If someone is mean to you, do not be mean back. Do good things for everyone.", "flat_roof_home", [["boy_standing", 122, 88], ["bread_basket", 178, 48, { y: 194, loop: "" }], ["youth_rust", 238, 98, LEFT]]],
+    [17, "“Pray without ceasing,” Paul writes. You can talk to God any time, day or night.", "home_night", [["young_man_kneeling_rust", 180, 106]], { light: 180 }],
+    [24, "God is the One who calls you. He always keeps His promises, and He will do it.", "hills_dusk", [["paul", 180, 118]], { light: 180 }],
+  ] },
+  "COL.4": { starts: { 1: 3 }, pages: [
+    [2, "Keep on praying, Paul tells them, and always say thank you to God.", "home_room", [["young_man_kneeling_rust", 126, 102], ["old_woman_standing", 214, 104, LEFT], ["girl_standing", 266, 84, LEFT]]],
+    [6, "Let your words always be kind, Paul says. Then you will know how to answer everyone.", "ancient_city_street", [["young_woman_joyful_plum", 132, 106], ["man_green", 230, 110, LEFT]]],
+    [7, "Two friends, Tychicus and Onesimus, carry the letter to Colossae and tell everyone the news about Paul.", "wilderness_desert_road", [["philip_evangelist_scroll", 138, 110], ["young_man_standing", 216, 108]]],
+    [16, "The letter is read out loud to the whole church. Then they send it on, so that another church can hear it too.", "home_room_2", [["philip_evangelist_scroll", 84, 110], ["old_man_joyful", 176, 106, LEFT], ["young_woman_joyful_gold", 236, 106, LEFT], ["boy_standing", 292, 84, LEFT]]],
+  ] },
+  "COL.3": { starts: { 1: 20 }, pages: [
+    [12, "Put on kindness, Paul writes. Put on gentleness and patience too, just like you put on your clothes.", "home_room", [["young_woman_standing_gold", 124, 108], ["blanket", 184, 50, { y: 194, loop: "" }], ["girl_standing", 238, 88, LEFT]]],
+    [13, "“Forgive as the Lord forgave you,” he tells them.", "green_pasture", [["youth_rust", 142, 98], ["boy_standing", 216, 90, LEFT]], { light: 180 }],
+    [16, "Sing to God, and thank Him from your heart.", "home_night", [["young_man_joyful_rust", 86, 108], ["harp", 152, 66, { y: 194, loop: "" }], ["young_woman_joyful_blue", 220, 106, LEFT], ["girl_joyful", 280, 86, LEFT]], { light: 180 }],
+    [23, "Whatever you do, work at it with your whole heart, because you are doing it for the Lord.", "green_pasture", [["wheat_and_barley", 62, 92, { y: 194, loop: "sway" }], ["servant_female_basket", 138, 108], ["grain_basket", 200, 54, { y: 194, loop: "" }], ["man_blue", 268, 110, LEFT]]],
+  ] },
+  "COL.1": { starts: { 1: 16 }, pages: [
+    [1, "Paul and Timothy write a letter to the believers in a town called Colossae.", "home_room_2", [["paul", 116, 114], ["scroll_on_reading_stand", 184, 66, { y: 194, loop: "" }], ["timothy", 254, 108, LEFT]]],
+    [9, "Paul has never stopped praying for them. He asks God to help them understand what He wants.", "home_night", [["paul_praying", 180, 114]], { light: 180 }],
+    [13, "God has brought us out of the dark, Paul says, and into the kingdom of the Son He loves.", "desert_road_dawn", [["old_woman_standing", 118, 104], ["young_man_joyful_rust", 184, 108], ["girl_joyful", 244, 86, LEFT]], { light: 180 }],
+  ] },
+  "2SA.22": { pages: [
+    [5, "David remembers how afraid he was. It felt like big, wild waves going over him.", "storm_sea", [["david_sad", 180, 108, { y: 172, shade: false }]], { front: waves("storm_waves", 150) }],
+    [7, "“In my distress I called upon the LORD,” David sings. And God heard his voice!", "hills_night", [["david_king_kneeling_sorry", 180, 110]], { light: 180 }],
+    [17, "“He drew me out of deep waters,” David sings. God held on to him and kept him safe.", "lake_dawn", [["david_king_joyful", 180, 118]], { light: 180 }],
+    [29, "“For You, O LORD, are my lamp; the LORD lights up my darkness.”", "palace_night", [["david_king_standing", 130, 118], ["lamp_on_table", 224, 66, { y: 194, loop: "" }]], { light: 224 }],
+    [34, "God helps David to stand strong, like a deer that can climb the high hills and not fall.", "hill_country_olive_fig_trees", [["david_king_standing", 180, 120]]],
+    [50, "“I will sing praises to Your name,” David sings.", "palace_windows", [["david_king_joyful", 132, 120], ["harp", 200, 66, { y: 192, loop: "" }], ["girl_joyful", 256, 86, LEFT], ["man_blue", 312, 106, LEFT]]],
+  ] },
+  "JOS.20": { pages: [
+    [4, "Someone who runs to a safe city stops at the gate. He tells the leaders what happened, and they let him in.", "ancient_fortress_gate", [["young_man_troubled_gold", 112, 108], ["elder_red", 208, 114, LEFT], ["old_man_joyful", 280, 106, LEFT]]],
+    [6, "They give him a place to live. One day he will be able to go back to his own home.", "home_room", [["young_man_standing_gold", 116, 108], ["bread_basket", 178, 50, { y: 194, loop: "" }], ["old_woman_standing", 242, 104, LEFT]]],
+    [7, "The people choose three cities on one side of the Jordan River and three on the other side.", "sea_of_galilee", [["joshua", 116, 116], ["man_blue", 206, 110, LEFT], ["man_green", 276, 110, LEFT]]],
+  ] },
+  "NUM.35": { starts: { 1: 9 }, pages: [
+    [12, "He will be safe there until the people have listened to what happened and judged it fairly.", "ancient_fortress_gate", [["young_man_troubled_blue", 116, 108], ["elder_red", 212, 114, LEFT]]],
+    [15, "The safe cities are for everyone, even for people who come from far away.", "ancient_city_street", [["man_blue", 100, 110], ["ethiopian_eunuch", 190, 112], ["old_woman_standing", 270, 104, LEFT]]],
+  ] },
+  "GEN.23": { pages: [
+    [3, "Abraham goes to the people who live there. He asks them for a place where he can bury Sarah.", "ancient_city_street", [["abraham", 100, 118], ["man_green", 214, 110, LEFT], ["man_blue", 284, 110, LEFT]]],
+    [7, "The people are kind to him. Abraham bows down to them. He asks if he may buy the cave at the end of Ephron’s field.", "ancient_fortress_gate", [["abraham_praying", 118, 104], ["man_blue", 214, 110, LEFT], ["elder_red", 284, 112, LEFT]]],
+    [11, "Ephron says that he will give Abraham the field and the cave. But Abraham wants to pay the full price.", "ancient_fortress_gate", [["abraham", 112, 118], ["elder_red", 226, 114, LEFT], ["man_green", 300, 108, LEFT]]],
+    [16, "Abraham weighs out four hundred pieces of silver for Ephron, while everyone watches.", "ancient_city_street", [["abraham", 92, 118], ["elder_red", 248, 114, LEFT], ["man_blue", 316, 106, LEFT]], { front: scales(170, 190) }],
+    [17, "Now the field belongs to Abraham, with its cave and all its trees.", "hill_country_olive_fig_trees", [["abraham", 180, 118]]],
+    [19, "Abraham buries Sarah in the cave. It is in the land that God had promised to them.", "tomb_closed", [["abraham_sad", 96, 118]], { hush: true }],
+  ] },
+  "1CO.15": { starts: { 1: 3 }, pages: [
+    [1, "Paul writes to his friends in Corinth. He wants them to remember the good news he told them.", "home_room_2", [["paul", 106, 114], ["scroll_on_reading_stand", 176, 66, { y: 194, loop: "" }]], { light: 106 }],
+    [5, "First Jesus showed Himself to Peter, and then to His twelve closest friends.", "upper_room_windows", [["jesus", 180, 120], ["peter_open", 92, 108], ["john_apostle", 258, 106, LEFT], ["andrew", 318, 106, LEFT]], { light: 180 }],
+    [6, "After that, more than five hundred people saw Him, all at one time!", "green_pasture", [["jesus", 180, 122], ["man_blue", 36, 100], ["young_woman_joyful_gold", 84, 98], ["man_green", 130, 100], ["old_man_joyful", 236, 98, LEFT], ["young_woman_joyful_plum", 282, 98, LEFT], ["young_man_joyful_rust", 328, 100, LEFT]], { light: 180 }],
+    [8, "Last of all, Paul saw Him too. Paul used to hurt God’s people, but God was kind to him and changed his life.", "wilderness_desert_road", [["paul", 180, 118]], { light: 180 }],
+    [37, "Plant a little seed in the ground, and something new comes up. Paul says it will be like that when God raises His people.", "hill_country_olive_fig_trees", [["wheat_and_barley", 78, 94, { y: 194, loop: "sway" }], ["grain_basket", 146, 56, { y: 194, loop: "" }], ["man_blue", 214, 110, LEFT]]],
+    [52, "One day the last trumpet will sound. God will raise His people, and they will never die again.", "desert_road_dawn", [["old_man_joyful", 92, 106], ["young_woman_joyful_blue", 154, 106], ["girl_joyful", 210, 86], ["young_man_joyful_rust", 270, 108, LEFT]], { light: 180 }],
+    [57, "“Thanks be to God, who gives us the victory through our Lord Jesus Christ!” Paul writes.", "hills_dusk", [["paul", 180, 118]], { light: 180 }],
+    [58, "So be strong, he tells them, and keep working for the Lord. What you do for Him matters.", "ancient_city_street", [["servant_male_jug", 104, 108], ["old_woman_standing", 180, 104, LEFT], ["bread_basket", 232, 50, { y: 194, loop: "" }], ["servant_female_basket", 292, 106, LEFT]]],
+  ] },
+  "ROM.8": { starts: { 1: 38 }, pages: [
+    [14, "Paul writes to the believers in Rome. God’s Spirit leads them, he says, and they are God’s children.", "home_room", [["paul", 104, 114], ["scroll_on_reading_stand", 172, 66, { y: 194, loop: "" }]], { light: 104 }],
+    [15, "They do not have to be afraid. They can call God “Abba! Father!”", "hills_dusk", [["boy_standing", 118, 88], ["young_woman_joyful_gold", 184, 106], ["girl_joyful", 246, 86, LEFT]], { light: 180 }],
+    [25, "Sometimes life is hard, and it hurts. But God has promised something wonderful, so we wait and we hope.", "desert_dusk", [["old_woman_grieving", 128, 104], ["young_man_troubled_blue", 214, 108, LEFT]]],
+    [26, "Sometimes we do not know what to pray. The Spirit helps us, and He prays for us.", "home_night", [["young_man_kneeling_rust", 128, 104], ["lamp_on_table", 232, 64, { y: 194, loop: "" }]], { light: 128 }],
+    [28, "“God works all things together for the good of those who love Him,” Paul writes. Even hard things!", "green_pasture", [["old_woman_standing", 116, 104], ["young_man_joyful_rust", 184, 108], ["boy_standing", 246, 84, LEFT]], { light: 180 }],
+    [32, "God loves us so much that He gave His own Son for us all.", "hills_dusk", [["jesus", 180, 122]], { light: 180 }],
+    [35, "Can trouble or danger or being hungry take us away from the love of Jesus? No!", "storm_sea", [["paul", 180, 108, { y: 172, shade: false }]], { dark: 0.1, front: boat(180, 158, 1) + waves("storm_waves", 172) }],
+  ] },
+  "ISA.55": { pages: [
+    [3, "God asks His people to come close and listen to Him, so that they can truly live.", "hills_dusk", [["isaiah", 100, 116], ["boy_standing", 194, 86, LEFT], ["young_woman_standing_rust", 246, 106, LEFT], ["old_man_joyful", 308, 106, LEFT]], { light: 210 }],
+    [6, "Look for the LORD, Isaiah says. Call to Him, because He is near.", "hills_night", [["young_man_kneeling_rust", 180, 106]], { light: 180 }],
+    [7, "Has someone done wrong? They can turn back to God. He is kind, and He forgives.", "desert_road_dawn", [["youth_rust", 180, 104]], { light: 180 }],
+    [9, "The sky is so high above the earth! God’s ways are higher than our ways, and His thoughts are higher than our thoughts.", "hills_night", [["boy_standing", 140, 90], ["girl_standing", 212, 88, LEFT]], { behind: starlight(34, 80) }],
+    [10, "Rain and snow water the ground, and then seeds grow into food. God’s word does its work too, just as He wants it to.", "green_pasture", [["wheat_and_barley", 86, 92, { y: 194, loop: "sway" }], ["man_blue", 180, 110], ["wheat_and_barley", 274, 92, { y: 194, loop: "sway" }]], { dark: 0.2, front: rain }],
+    [12, "“You will indeed go out with joy and be led forth in peace,” God says. It will be as if the mountains sing and the trees clap their hands!", "hill_country_olive_fig_trees", [["young_man_joyful_rust", 88, 108], ["girl_joyful", 148, 86], ["young_woman_joyful_gold", 212, 106], ["old_man_joyful", 280, 106]]],
+  ] },
+  "ISA.43": { starts: { 1: 2 }, pages: [
+    [1, "God has a message for His people, and Isaiah tells it. “I have called you by your name; you are Mine!”", "hills_dusk", [["isaiah", 92, 116], ["young_woman_standing_blue", 196, 106, LEFT], ["girl_standing", 246, 84, LEFT], ["man_blue", 304, 108, LEFT]], { light: 210 }],
+    [4, "“You are precious and honored in My sight,” God tells them. He loves them.", "green_pasture", [["young_woman_joyful_blue", 116, 106], ["girl_joyful", 176, 86], ["old_man_joyful", 244, 108, LEFT]], { light: 180 }],
+    [5, "God will bring His children home from the east and the west, from the north and the south.", "wilderness_desert_road", [["man_green", 76, 108], ["boy_standing", 132, 84], ["donkey", 200, 92], ["young_woman_joyful_plum", 272, 106]]],
+    [10, "God’s people are His witnesses. They can tell everyone that He is the only God.", "ancient_city_street", [["man_blue", 112, 112], ["young_man_joyful_rust", 206, 108, LEFT], ["old_woman_standing", 272, 104, LEFT]]],
+    [19, "“Behold, I am about to do something new,” God says. He will make a path in the wilderness and streams in the dry desert!", "rocky_spring_oasis", [["fox", 266, 56, { y: 194 }], ["man_blue", 166, 108]]],
+  ] },
+  "ISA.11": { starts: { 1: 6 }, pages: [
+    [1, "Isaiah says that a new King will come from the family of Jesse, King David’s father. He will be like a green branch growing from an old stump.", "hill_country_olive_fig_trees", [["isaiah", 106, 116]], { behind: stump(240, 188) }],
+    [2, "The Spirit of the LORD will rest on Him. He will be wise and strong, and He will love to obey God.", "hills_dusk", [["isaiah", 180, 120]], { light: 180 }],
+    [4, "He will be fair to people who are poor, and He will stand up for people nobody notices.", "ancient_city_street", [["sick_man_standing_worried", 104, 106], ["old_woman_standing", 178, 104], ["girl_standing", 236, 84, LEFT]], { light: 170 }],
+    [9, "Nobody will hurt anyone there. Everyone will know the LORD, and the earth will be full of that, just as the sea is full of water.", "sea_of_galilee", [["young_man_joyful_rust", 104, 108], ["girl_joyful", 164, 86], ["lamb", 212, 50, { y: 194 }], ["old_woman_standing", 268, 104, LEFT]]],
+  ] },
+  "ISA.9": { starts: { 1: 6 }, pages: [
+    [2, "Isaiah gives God’s people good news. “The people walking in darkness have seen a great light,” he says.", "desert_night", [["man_blue", 92, 108], ["young_woman_standing_blue", 154, 106], ["girl_standing", 206, 84], ["old_man_joyful", 266, 106, LEFT]], { light: 180 }],
+    [3, "Everyone will be glad, the way people are glad when the harvest comes in!", "green_pasture", [["wheat_and_barley", 46, 92, { y: 194, loop: "sway" }], ["young_man_joyful_rust", 112, 108], ["grain_basket", 170, 54, { y: 194, loop: "" }], ["girl_joyful", 218, 86, LEFT], ["young_woman_joyful_gold", 276, 106, LEFT], ["wheat_and_barley", 330, 92, { y: 194, loop: "sway" }]]],
+    [7, "His peace will never end. He will be a good King forever, and He will always do what is right.", "hills_dusk", [["isaiah", 104, 116], ["old_woman_standing", 194, 104, LEFT], ["boy_standing", 244, 84, LEFT], ["man_green", 300, 108, LEFT]], { light: 104 }],
+  ] },
+  "ISA.6": { pages: [
+    [5, "Isaiah is afraid. He knows that he and his people have said wrong things, and now he has seen the King, the LORD.", "ancient_temple_interior", [["isaiah_sad", 180, 118]], { dark: 0.2 }],
+    [7, "A seraph takes a glowing coal from the altar and touches Isaiah’s mouth with it. “Your sin is atoned for,” it says. God has taken his sin away.", "ancient_temple_interior", [["isaiah", 116, 116], ["seraph", 200, 96, { y: 128, shade: false, loop: "" }]], { behind: altar(300, 190, 0.9) + flames(300, 147, 0.5), front: coal(137, 117), light: 170 }],
+    [8, "God asks whom He should send with His message. Isaiah says, “Here am I. Send me!”", "temple_courtyard", [["isaiah", 180, 120]], { light: 180 }],
+  ] },
   "1SA.17": { pages: [
     [17, "David’s father sends him to the army with grain and bread for his brothers. David gets up early and goes.", "desert_road_dawn", [["david", 128, 112], ["grain_basket", 198, 58, { y: 194, loop: "" }], ["bread_basket", 250, 50, { y: 194, loop: "" }]]],
     [23, "David is talking with his brothers when Goliath shouts again. The soldiers run away. They are so scared!", "ancient_battle_armies_distance", [["david_determined_sling", 70, 100], ["man_blue_sad", 128, 98], ["man_green_sad", 180, 98], ["goliath", 294, 160, { y: 190, flip: true }]]],
@@ -792,6 +938,23 @@ const MORE_SCENES = {
     [30, "The jailer asks, “Sirs, what must I do to be saved?” They tell him, “Believe in the Lord Jesus and you will be saved, you and your household.”", "stone_hall", [["joshua_sad", 96, 114], ["paul", 214, 114, LEFT], ["silas", 292, 112, LEFT]], { dark: 0.2 }],
   ] },
 };
+
+// The glowing coal from the altar, held in tongs from the right (Isaiah 6:6-7).
+function coal(x, y) {
+  return `<g transform="translate(${x} ${y})"><path d="M2 -2 L 54 -22 M4 4 L 56 -17" fill="none" stroke="#5b3a1e" stroke-width="3.4" stroke-linecap="round"/><path d="M2 -2 L 54 -22 M4 4 L 56 -17" fill="none" stroke="#d9a441" stroke-width="1.6" stroke-linecap="round"/><circle r="12" fill="#ff9a3c" opacity=".35"/><circle r="5" fill="#ff7a2a" stroke="#8a2f12" stroke-width="1.4"/></g>`;
+}
+
+// Scales to weigh silver (Genesis 23:16)
+function scales(x, y) {
+  const pan = (at, drop) => `<path d="M${at} ${-52 + drop} L ${at - 14} ${-26 + drop} M${at} ${-52 + drop} L ${at + 14} ${-26 + drop}" stroke="#5b3a1e" stroke-width="1.3"/><path d="M${at - 16} ${-26 + drop} h32 q -4 11, -16 11 q -12 0, -16 -11 Z" fill="#c9993f" stroke="#5b3a1e" stroke-width="1.6" stroke-linejoin="round"/>`;
+  const silver = [[-32, -27], [-25, -28], [-28, -32]].map(([a, b]) => `<ellipse cx="${a}" cy="${b + 3}" rx="4.4" ry="3" fill="#dfe3e8" stroke="#6f7681" stroke-width="1.1"/>`).join("");
+  return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="2" rx="26" ry="4" fill="#3a2414" opacity=".25"/>${silver}${pan(-28, 3)}${pan(28, 0)}<path d="M-28 -49 L 28 -52 M0 -54 V -2" stroke="#7a5230" stroke-width="3.6" stroke-linecap="round"/><path d="M-16 2 C -14 -6, 14 -6, 16 2 Z" fill="#7a5230" stroke="#5b3a1e" stroke-width="1.6"/><circle cx="0" cy="-56" r="4" fill="#c9993f" stroke="#5b3a1e" stroke-width="1.4"/></g>`;
+}
+
+// The branch from the stump of Jesse (Isaiah 11:1)
+function stump(x, y) {
+  return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="1" rx="46" ry="6" fill="#3a2414" opacity=".25"/><path d="M-44 2 C -30 -2, -27 -12, -26 -38 H 26 C 27 -12, 30 -2, 44 2 C 26 6, 14 0, 0 5 C -14 0, -26 6, -44 2 Z" fill="#8a6242" stroke="#5b3a1e" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="0" cy="-38" rx="26" ry="8" fill="#d9b483" stroke="#5b3a1e" stroke-width="1.8"/><path d="M-15 -38 a15 4.4 0 1 0 30 0 a15 4.4 0 1 0 -30 0 M-6 -38 a6 1.8 0 1 0 12 0 a6 1.8 0 1 0 -12 0" fill="none" stroke="#a87b4e" stroke-width="1.2"/><path d="M-14 -26 V -8 M2 -26 V -6 M15 -24 V -10" stroke="#6a452c" stroke-width="1.6" stroke-linecap="round"/><path d="M8 -36 C 12 -56, 8 -66, 14 -84" fill="none" stroke="#5d7d3a" stroke-width="3.4" stroke-linecap="round"/><path d="M11 -56 C 22 -68, 32 -64, 34 -60 C 28 -52, 18 -50, 11 -56 Z M10 -66 C -2 -76, -12 -72, -14 -68 C -8 -60, 2 -58, 10 -66 Z M14 -82 C 8 -94, 14 -102, 18 -104 C 24 -98, 22 -88, 14 -82 Z" fill="#8bb04e" stroke="#4a6a2c" stroke-width="1.6" stroke-linejoin="round"/></g>`;
+}
 
 // For one chapter: where its first pages start now, and the pages that join it.
 export const moreScenes = (chapter) => {
