@@ -146,7 +146,7 @@ function pickReadMode(mode) {
 //   On a Bible study page: goes back to the chapter being read, that way.
 function tapReadMode(mode) {
   pickReadMode(mode);
-  if ($("#view-read").hidden) goToPlace();
+  if ($("#view-read").hidden) goToPlace({ fresh: true });
 }
 
 // The next passage chosen goes beside this one.

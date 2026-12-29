@@ -18,7 +18,7 @@ export const NEWS = [
       "📝 Quick notes: tap the ＋ Note tab beside the Bible text and start typing. A small 📝 shows on chapters you have notes on.",
       "🗂️ Sort or print your notes by date or by book and chapter, or show just one book. Tap 🗑 or swipe left to delete, with Undo.",
       "📖 See my journal opens your journal like a book, handwritten or typed. Pick Olive Grove or Traditional, turn the pages, and print the same pages on paper.",
-      "✕ Every page has a Close button that takes you back to where you were.",
+      "✕ Every page has a Close button that takes you back to where you were. A chapter you open from My reading, Bible study or a note has a button back to it too.",
       "🔒 You can lock your notes with a passcode, your journal, or both. It's off until you turn it on in Settings, under Privacy.",
       "✉️ Change your email, sign out on all your devices, or delete your account, all in Settings, under Account.",
       "📱 Easy steps for putting the app on your Home Screen, so it keeps you signed in. They're in Settings, under This device.",

@@ -357,13 +357,17 @@ export default {
       old: [
         ["mcgarvey", "It would be a smaller work to undo Adam's one sin than to undo \"the more than a million sins\" that followed."],
         ["ironside", "Christ \"offers the gift of life by grace to all who will believe.\""],
-      ] },
+      ],
+      today: [{ who: "David Guzik", say: "He says the gift is not like the wrong that Adam did. Adam's act brought death, and Jesus brings grace and life.", url: "https://enduringword.com/bible-commentary/romans-5/" }],
+    },
     { v: [18, 19], head: "Two men, two stories", text: "Paul sums it up. One man disobeyed, and it hurt everyone. One Man obeyed, all the way to the cross, and He opened the way to life. Every person belongs to the first story. Everyone is invited into the second.",
       agree: "Because of Christ, forgiveness is offered to everyone.",
       old: [
         ["ironside", "\"By one accomplished act of righteousness on the cross there comes an offer to all.\""],
         ["johnson", "He sees here \"the opportunity of forgiveness of personal sins through the gospel.\""],
-      ] },
+      ],
+      today: [{ who: "David Guzik", say: "Adam and Jesus each stand for many people, he says. The gift Jesus offers has to be received by faith.", url: "https://enduringword.com/bible-commentary/romans-5/" }],
+    },
     { v: [20, 21], head: "Grace goes further than sin", text: "The Law showed how deep the trouble went. But wherever sin grew, grace grew more. Paul pictures two rulers. Sin once sat on the throne and gave out death. Now grace is on the throne and gives eternal life through Jesus.",
       agree: "God's grace is greater than our sin.",
       old: [
@@ -451,18 +455,24 @@ export default {
       old: [
         ["johnson", "The law \"reigned only over the living.\""],
         ["mcgarvey", "\"Law rules the living, and not the dead.\""],
-      ] },
+      ],
+      today: [{ who: "David Guzik", say: "Death ends what the law can require. He says Paul uses marriage as a picture to explain this.", url: "https://enduringword.com/bible-commentary/romans-7/" }],
+    },
     { v: [4, 6], head: "Joined to Someone new", text: "Because believers died with Christ, they now belong to Him, the One who rose. Serving God is no longer like following a rule book from the outside. The Spirit works on the inside, and good fruit grows.",
       agree: "Belonging to Christ makes us want to serve God.",
       old: [
         ["johnson", "\"It is not a bondage, but a free, willing service.\""],
         ["ironside", "As the heart looks to Christ, \"that is produced in the life in which God can delight.\""],
-      ] },
+      ],
+      today: [{ who: "David Guzik", say: "Christians died with Christ, he says. They are free now to serve God in a new way, by the Spirit.", url: "https://enduringword.com/bible-commentary/romans-7/" }],
+    },
     { v: [7, 12], head: "The Law is good", text: "Is the Law bad, then? Not at all. Paul picks the command about coveting, wanting what someone else has, because no one can see it from the outside. The Law shone a light into his heart. But when we hear \"do not,\" something in us often wants it more. The fault is in us, not in God's good Law.",
       old: [
         ["johnson", "\"Adam and Eve would hardly have desired the forbidden fruit had it not been forbidden.\""],
         ["ironside", "The Law \"is a great detector of sin.\""],
-      ] },
+      ],
+      today: [{ who: "David Guzik", say: "The law isn't the problem, he says. It is good, and it shows us our sin the way it really is.", url: "https://enduringword.com/bible-commentary/romans-7/" }],
+    },
     { v: [13, 13], head: "Sin shown for what it is", text: "Sin is so harmful that it can take something good, like God's Law, and use it to hurt us. Seeing that clearly is a gift, even when it is not pleasant. It sends us looking for help.",
       old: [
         ["spurgeon", "\"Beware of light thoughts of sin.\" Small sins can grow, little by little."],
@@ -489,7 +499,9 @@ export default {
       },
       old: [
         ["johnson", "\"How often we resolve to do better,\" and then fail when temptation comes."],
-      ] },
+      ],
+      today: [{ who: "David Guzik", say: "He says nobody can keep God's law by trying harder. That is why the struggle feels so hopeless here.", url: "https://enduringword.com/bible-commentary/romans-7/" }],
+    },
     { v: [21, 23], head: "The fight inside", text: "Paul finds two pulls at work. Deep inside he loves God's ways. Another pull keeps dragging him back. Feeling that fight does not mean God has left you. It shows that part of you wants what is right.",
       agree: "Paul loved God's law, even when he struggled to keep it.",
       old: [
@@ -822,13 +834,17 @@ export default {
       old: [
         ["johnson", "\"The whole law pointed to Christ.\" He adds, \"Even mistaken zeal is better than indifference.\""],
         ["ironside", "\"He longs and prays that they may be saved.\""],
-      ] },
+      ],
+      today: [{ who: "David Guzik", say: "Paul longs for his own people to be saved. Guzik notices that Paul gives them credit for how much they care about God.", url: "https://enduringword.com/bible-commentary/romans-10/" }],
+    },
     { v: [5, 8], head: "Closer than you think", text: "Moses told Israel that God's word was not far away, up in the sky or across the sea. It was near (Deuteronomy 30:11-14). Paul says the same about Jesus. We do not have to climb up to God. He has already come down to us, and He has already risen.",
       agree: "We don't have to go and find Christ. He has already come near.",
       old: [
         ["ironside", "\"Christ has already come down. He has died. God has raised Him from the dead.\""],
         ["johnson", "\"The gospel is at hand.\""],
-      ] },
+      ],
+      today: [{ who: "David Guzik", say: "Nobody has to climb up to heaven to find Christ, he says. The message is already near, and people can trust it.", url: "https://enduringword.com/bible-commentary/romans-10/" }],
+    },
     { v: [9, 10], head: "Say it and believe it", text: "\"Jesus is Lord\" may be the oldest Christian statement of faith. In Rome, people said that Caesar was lord, so saying this out loud took courage. What the heart believes, the mouth will want to say.",
       sides: {
         ask: "When someone says yes to Jesus, what does that look like?",
@@ -855,7 +871,9 @@ export default {
       old: [
         ["ironside", "\"'Whosoever' includes the whole world.\""],
         ["johnson", "The promise \"is not limited to the Jewish race.\""],
-      ] },
+      ],
+      today: [{ who: "David Guzik", say: "The same Lord is over everyone and is generous to all who call on Him. It makes no difference where they come from, he says.", url: "https://enduringword.com/bible-commentary/romans-10/" }],
+    },
     { v: [14, 17], head: "Someone has to tell them", text: "Paul works backward, one step at a time. People call on Jesus because they believe. They believe because they heard. They heard because someone told them. In a world without phones or newspapers, news came by a runner on foot, so even the messenger's feet were beautiful (Isaiah 52:7).",
       old: [
         ["johnson", "\"There could be no faith in the Lord unless they had heard of him.\""],
@@ -1012,13 +1030,17 @@ export default {
         ["mcgarvey", "\"The object of each was the same; that is, to serve God.\""],
         ["spurgeon", "We are here to \"live earnest, useful, holy lives.\""],
         ["ironside", "\"Whether we will or no we are constantly affecting others for good or ill.\""],
-      ] },
+      ],
+      today: [{ who: "David Guzik", say: "Christians may disagree about special days. He says each one should be sure in their own mind and do it to honor the Lord.", url: "https://enduringword.com/bible-commentary/romans-14/" }],
+    },
     { v: [10, 12], head: "Leave the judging to God", text: "Every one of us will stand before God. That is a good reason to stop grading other believers. He is the Judge, He knows the whole story, and we do not.",
       agree: "Judging people is God's job.",
       old: [
         ["johnson", "\"We should leave judgment to God.\""],
         ["ironside", "\"Till then we can afford to wait.\""],
-      ] },
+      ],
+      today: [{ who: "David Guzik", say: "Each of us will answer to God, he says. So we can leave our brother in God's hands.", url: "https://enduringword.com/bible-commentary/romans-14/" }],
+    },
     { v: [13, 18], head: "Love more than being right", text: "Paul agrees that the food itself is fine. But if my freedom trips someone else, love will gladly give it up for a while. God's kingdom is about much bigger things: doing right, peace, and joy in the Holy Spirit.",
       agree: "It's better to give something up than to hurt someone else's faith.",
       old: [
@@ -1031,7 +1053,9 @@ export default {
       old: [
         ["johnson", "\"Deny yourself rather than offend a brother.\""],
         ["ironside", "\"Every right-thinking person appreciates sincerity.\""],
-      ] },
+      ],
+      today: [{ who: "David Guzik", say: "Go after peace and build each other up. He says freedom is never worth tripping someone else.", url: "https://enduringword.com/bible-commentary/romans-14/" }],
+    },
   ],
   15: [
     { v: [1, 6], head: "Follow Christ's example", text: "Strong people do not use their strength to get their own way. They help carry others, because Jesus did not please Himself. Paul adds that the Old Testament was written to give us hope, and he prays that they will praise God together, with one voice.",

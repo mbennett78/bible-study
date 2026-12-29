@@ -74,6 +74,7 @@ export default {
         ["jfb", "\"From being a model of grace and elegance in form,\" he says, the snake \"has become the type\" of what is low."],
         ["moody", "Thorns are \"the curse of man, the crown of Christ.\""],
       ],
+      today: [{ who: "David Guzik", say: "Sin brings painful results here, and hope comes with them. He reads verse 15 as the first promise of a Savior, who would be hurt and would still defeat Satan.", url: "https://enduringword.com/bible-commentary/genesis-3/" }],
     },
     { v: [20, 24], head: "God made them clothes",
       text: "They have to leave the garden, but God takes care of them first.",
@@ -81,6 +82,7 @@ export default {
         ["jfb", "God spoke these words \"in deep compassion.\""],
         ["moody", "\"Jesus opened a new and living way.\""],
       ],
+      today: [{ who: "David Guzik", say: "He sees mercy even in the leaving. God gave them clothes, and He kept them from living forever in their broken state.", url: "https://enduringword.com/bible-commentary/genesis-3/" }],
     },
   ],
   4: [
@@ -310,6 +312,7 @@ export default {
         ["jfb", "\"God was pleased to give him a sign.\""],
         ["mhenry", "\"God gives him a sign upon a sacrifice.\""],
       ],
+      today: [{ who: "David Guzik", say: "Only God passed between the pieces while Abram watched. He says that means the promise rests on God's faithfulness and not on Abram's.", url: "https://enduringword.com/bible-commentary/genesis-15/" }],
     },
   ],
   16: [

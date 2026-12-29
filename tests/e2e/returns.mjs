@@ -37,6 +37,13 @@ const base = {
   name: "Ann",
   last: { book: "JHN", chapter: 3, v: 1 },
   entries: NOTES,
+  journal: {
+    "ROM.8": {
+      text: "Nothing can separate us.",
+      created: "2026-12-01T12:00:00Z",
+      updated: "2026-12-01T12:00:00Z",
+    },
+  },
 };
 const SIZES = [
   ["phone", { width: 390, height: 844 }],
@@ -286,6 +293,253 @@ async function visit(size, viewport, look) {
         Math.abs(is.at - was.at) < 4,
         JSON.stringify([was, is]),
       );
+    });
+    // A chapter picked on another page: one tap goes back to that page, just as it was.
+    const page = () =>
+      p.evaluate(() => {
+        const view = document.querySelector(".view:not([hidden])");
+        return {
+          view: view.id,
+          title: document.querySelector("#topTitle").textContent,
+          y: Math.round(scrollY),
+          tab: view.querySelector(".segments [aria-selected=true]")?.dataset.seg,
+          open: [...view.querySelectorAll("details[open]")].map(
+            (d) => d.querySelector("summary strong, summary span, summary h2")?.textContent,
+          ),
+        };
+      });
+    const picked = async (name, link, words) => {
+      const list = p.locator(link).last();
+      await list.scrollIntoViewIfNeeded();
+      await settle(p, 200);
+      const was = await page();
+      await list.evaluate((b) => b.click());
+      await settle(p, 900);
+      const chapter = await p.textContent("#refLabel");
+      const back = p.locator("#wayBack");
+      say(
+        `${name}: opens the Bible, with a way back`,
+        (await page()).view === "view-read" && (await back.isVisible()),
+      );
+      say(
+        `${name}: it says where it goes`,
+        (await back.textContent()).trim() === `‹ ${words}`,
+        await back.textContent(),
+      );
+      const at = await back.boundingBox();
+      say(
+        `${name}: it's big enough and on the screen`,
+        at.height >= 40 && at.width >= 44 && at.x >= 0 && at.y >= 0 && at.x + at.width <= viewport.width,
+        JSON.stringify(at),
+      );
+      await p.evaluate(() => window.scrollTo(0, 900));
+      await settle(p);
+      say(
+        `${name}: it's still in reach further down`,
+        await back.evaluate((b) => {
+          const r = b.getBoundingClientRect();
+          return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest("#wayBack") === b;
+        }),
+      );
+      await back.click();
+      await settle(p, 700);
+      const is = await page();
+      say(
+        `${name}: goes back to the same spot`,
+        JSON.stringify(is) === JSON.stringify(was),
+        JSON.stringify([was, is]),
+      );
+      return { was, chapter };
+    };
+    await part("picked in My reading", async () => {
+      await toVerse();
+      const started = await place();
+      const chapter = await p.textContent("#refLabel");
+      await tap(p, ".tabbar [data-view=path]");
+      await tap(p, "#toMyBible");
+      await settle(p);
+      await p.evaluate(() =>
+        document
+          .querySelectorAll("#view-books [data-book]")
+          .forEach((d) => (d.open = ["PSA", "ACT"].includes(d.dataset.book))),
+      );
+      await settle(p);
+      await picked("My reading", '#view-books [data-book=ACT] [data-ch="2"]', "My reading");
+      await tap(p, "#view-books [data-seg=history]");
+      await settle(p);
+      await picked("My reading's history", `#historyList [data-key="ACT.2"]`, "My reading");
+      // Marked as read on the way: the page is drawn again, and still at the same spot
+      await tap(p, "#view-books [data-seg=progress]");
+      await settle(p);
+      const link = p.locator('#view-books [data-book=PSA] [data-ch="23"]');
+      if (!(await p.$eval("#view-books [data-book=PSA]", (d) => d.open)))
+        await p.$eval("#view-books [data-book=PSA]", (d) => (d.open = true));
+      await settle(p);
+      await link.scrollIntoViewIfNeeded();
+      await settle(p, 200);
+      const was = await page();
+      await link.evaluate((b) => b.click());
+      await settle(p, 700);
+      await tap(p, "#markRead, #doneBtn, .mark-read:not(#pathDone)");
+      await settle(p, 700);
+      await tap(p, "#wayBack");
+      await settle(p, 700);
+      const is = await page();
+      say(
+        "My reading, after finishing the chapter: goes back to the same spot",
+        Math.abs(is.y - was.y) < 60 && is.open.join() === was.open.join(),
+        JSON.stringify([was, is]),
+      );
+      // And on back, through Bible study, to the chapter they were reading first
+      await tap(p, "#pageClose");
+      await settle(p);
+      say("My reading: ✕ goes back to Bible study", (await page()).view === "view-path");
+      await tap(p, "#pageClose");
+      await settle(p, 900);
+      const now = await place();
+      say(
+        "Bible study: ✕ goes back to the first chapter, at the same verse",
+        (await p.textContent("#refLabel")) === chapter && Math.abs(now.at - started.at) < 90,
+        JSON.stringify([started, now, chapter, await p.textContent("#refLabel")]),
+      );
+      say("and there's nothing left to go back to", !(await p.isVisible("#wayBack")));
+    });
+    await part("picked in Bible study", async () => {
+      await p.evaluate(() => document.querySelector(".tabbar [data-view=path]").click());
+      await settle(p);
+      if (await p.locator("#pathView [data-start]").count()) await tap(p, "#pathView [data-start]");
+      await settle(p);
+      if ((await page()).view !== "view-path") await tap(p, ".tabbar [data-view=path]");
+      await settle(p);
+      await tap(p, "#stageList .stage:nth-of-type(3) > summary");
+      await settle(p, 600);
+      await p.evaluate(
+        () => (document.querySelectorAll("#stageList .stage")[2].querySelector(".reading").open = true),
+      );
+      await settle(p);
+      await picked("Bible study", "#stageList .stage:nth-of-type(3) .reading[open] [data-b]", "Bible study");
+      await picked(
+        "Bible study, a second time",
+        "#stageList .stage:nth-of-type(3) .reading[open] [data-b]",
+        "Bible study",
+      );
+      const row = p.locator("#stageList .stage:nth-of-type(3) .sd-row").first();
+      await row.waitFor({ state: "attached" });
+      await row.evaluate((d) => {
+        const more = d.closest(".sd-more");
+        if (more) more.open = true;
+        d.open = true;
+      });
+      await settle(p, 600);
+      if (await p.locator(".sd-read").count()) await picked("a devotional", ".sd-read", "Bible study");
+      // The Read button goes to the Bible itself
+      await tap(p, ".tabbar [data-view=read]");
+      await settle(p);
+      say("the Read button has nothing to go back to", !(await p.isVisible("#wayBack")));
+    });
+    await part("picked in My Notes", async () => {
+      await tap(p, ".tabbar [data-view=notes]");
+      await settle(p);
+      await p.evaluate(() => window.scrollTo(0, 300));
+      await settle(p);
+      if (!(await p.locator("#view-notes [data-peek]").count())) {
+        await tap(p, "#view-notes [data-written]");
+        await settle(p);
+        await p.locator(inWindow("[data-wr], .wr-row, .wr-item")).nth(3).locator("button").first().click();
+        await settle(p);
+      }
+      await p.locator("[data-peek] >> visible=true").first().click();
+      await settle(p, 700);
+      const y = await p.evaluate(() => scrollY);
+      await tap(p, "[data-peek-go]");
+      await settle(p, 900);
+      say(
+        "a passage in a note: has a way back",
+        (await p.textContent("#wayBack")).trim() === "‹ My Notes" && (await p.isVisible("#wayBack")),
+      );
+      await tap(p, "#wayBack");
+      await settle(p, 700);
+      const now = await p.evaluate(() => scrollY);
+      say(
+        "a passage in a note: goes back to the same spot",
+        (await page()).view === "view-notes" && Math.abs(now - y) < 4,
+        `${y} then ${now}`,
+      );
+    });
+    await part("picked in the Journal", async () => {
+      await tap(p, ".tabbar [data-view=journal]");
+      await settle(p);
+      const link = p
+        .locator("#journalList [data-key], #view-books [data-seg-panel=journal] [data-key]")
+        .first();
+      await link.scrollIntoViewIfNeeded();
+      await settle(p);
+      const y = await p.evaluate(() => scrollY);
+      await link.evaluate((b) => b.click());
+      await settle(p, 900);
+      say(
+        "a chapter in the Journal: has a way back",
+        (await p.textContent("#wayBack")).trim() === "‹ Journal" && (await p.isVisible("#wayBack")),
+      );
+      await tap(p, "#wayBack");
+      await settle(p, 700);
+      const now = await page();
+      say(
+        "a chapter in the Journal: goes back to the same spot",
+        now.title === "Journal" && Math.abs(now.y - y) < 4,
+        `${y} then ${JSON.stringify(now)}`,
+      );
+    });
+    await part("picked while reading", async () => {
+      await toVerse();
+      const was = await place(),
+        first = await p.textContent("#refLabel");
+      await tap(p, "[data-sheet=xref]");
+      await settle(p, 800);
+      await p.evaluate(() =>
+        document.querySelectorAll(".study-sheet details").forEach((d) => (d.open = true)),
+      );
+      await tap(p, ".study-sheet .xref, .study-sheet [data-xs]");
+      await settle(p, 700);
+      await tap(p, "[data-ss-tab]");
+      await settle(p, 900);
+      const before = p.locator("#passTabs .pt:not(.is-on) .pt-go", { hasText: first }).first();
+      const r = await before.boundingBox();
+      say(
+        "a cross-reference: the chapter they left is one tap away, on the screen",
+        r && r.x >= 0 && r.x + r.width / 2 < viewport.width,
+        JSON.stringify(r),
+      );
+      await before.click();
+      await settle(p, 900);
+      const is = await place();
+      say(
+        "a cross-reference: and it opens at the same verse",
+        (await p.textContent("#refLabel")) === first && Math.abs(is.at - was.at) < viewport.height / 3,
+        JSON.stringify([was, is]),
+      );
+    });
+    await part("picked in Settings", async () => {
+      await tap(p, "#gearBtn");
+      await settle(p);
+      await p.fill("#setFind, .set-find input, #view-settings input[type=search]", "songs");
+      await settle(p);
+      await p
+        .locator("#view-settings [data-place], #view-settings .sf-place, .set-found button")
+        .first()
+        .click();
+      await settle(p, 900);
+      if (await p.isVisible("#refClose")) await tap(p, "#refClose");
+      await settle(p);
+      say(
+        "a place found in Settings: has a way back",
+        (await p.textContent("#wayBack")).includes("Settings") && (await p.isVisible("#wayBack")),
+      );
+      await tap(p, "#wayBack");
+      await settle(p);
+      say("a place found in Settings: goes back there", (await page()).view === "view-settings");
+      await tap(p, "#pageClose");
+      await settle(p);
     });
     await part("the tour from Settings", async () => {
       await tap(p, "#gearBtn");

@@ -51,15 +51,15 @@ export function savePlace() {
 
 let placeTimer = 0;
 
-// The Read button, and every "keep reading": back to the chapter and verse.
-export function goToPlace() {
+// The Read button, and every "keep reading": back to the chapter and verse. `fresh` is explained at showView.
+export function goToPlace({ fresh = false } = {}) {
   if (!$("#view-read").hidden) {
     setBarsAway(false);
     return;
   } // already reading: stay put
   const last = store.get("last"),
     p = store.get("place") || last;
-  showView("read");
+  showView("read", { fresh });
   placeVerse = p.v || 1;
   if (p.book !== last.book || p.chapter !== last.chapter) {
     keepOldTab(p);
