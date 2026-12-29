@@ -5,12 +5,76 @@
 // `starts` says where the first page of the older story starts now, when new pages come before it.
 import { GOLD_STATUE } from "./pages-old-testament.js";
 import { feast, pagesOf, seated } from "./pages-short-stories.js";
-import { boat, moon, sail, tent, tower, waves } from "./scenery.js";
+import { altar, boat, moon, sail, starlight, tent, tower, waves } from "./scenery.js";
 
 const LEFT = { flip: true };
 const TOWER = tower(180, 172, 4);
 
 const MORE_SCENES = {
+  "GEN.22": { pages: [
+    [4, "On the third day, Abraham sees the place far away. “Stay here with the donkey,” he tells his servants. “The boy and I will go over there to worship, and then we will return to you.”", "hill_country_olive_fig_trees", [["man_blue", 46, 104], ["donkey", 118, 84], ["youth_rust", 184, 94], ["abraham", 252, 116, LEFT], ["boy_standing", 316, 84, LEFT]]],
+    [15, "The angel calls to Abraham again. God will bless him. His family will be as many as the stars in the sky and the sand by the sea.", "hills_night", [["abraham", 150, 118], ["boy_standing", 218, 86]], { front: starlight(34, 80) }],
+    [18, "“And through your offspring all nations of the earth will be blessed, because you have obeyed My voice,” God says.", "hill_country_olive_fig_trees", [["abraham_praying", 180, 110]], { light: 180 }],
+    [19, "Abraham goes back to his servants, and they set out for home together.", "wilderness_desert_road", [["abraham", 88, 116], ["boy_standing", 154, 86], ["donkey", 222, 84], ["man_blue", 286, 104], ["youth_rust", 332, 92]]],
+  ] },
+  "EXO.16": { pages: [
+    [4, "“Behold, I will rain down bread from heaven for you,” the LORD tells Moses. Each day the people can go out and gather enough for that day.", "wilderness_desert_road", [["moses_staff_solemn", 180, 120]], { light: 180, behind: tent(312, 168, 0.9) }],
+    [15, "“What is it?” the people ask each other. They have never seen it before! Moses tells them, “It is the bread that the LORD has given you to eat.”", "wilderness_desert_road", [["moses_staff_solemn", 84, 118], ["young_woman_standing_gold", 182, 108, LEFT], ["man_green", 252, 108, LEFT], ["girl_standing", 314, 84, LEFT]], { behind: tent(330, 160, 0.8) }],
+    [19, "Moses tells them not to keep any until morning. Some people do it anyway, and it goes bad and smells! Moses is upset with them.", "desert_road_dawn", [["moses_staff_solemn", 88, 118], ["bread_basket", 172, 48, { y: 194, loop: "" }], ["man_blue_sad", 240, 108, LEFT], ["youth_rust_sad", 306, 94, LEFT]]],
+    [22, "On the sixth day they gather twice as much. The seventh day is the Sabbath, a day to rest. This time the bread stays good until morning!", "wilderness_desert_road", [["young_woman_joyful_blue", 92, 108], ["bread_basket", 152, 50, { y: 194, loop: "" }], ["bread_basket", 200, 50, { y: 194, loop: "" }], ["man_green", 262, 110, LEFT], ["girl_joyful", 322, 82, LEFT]], { behind: tent(50, 166, 0.9) }],
+    [31, "They call the bread manna. It is white, and it tastes like wafers made with honey.", "wilderness_desert_road", [["girl_joyful", 112, 88], ["flatbread_plate", 176, 52, { y: 194, loop: "" }], ["boy_standing", 238, 84, LEFT], ["old_woman_standing", 302, 106, LEFT]], { behind: tent(60, 166, 0.9) }],
+    [35, "God gives His people manna for forty years, until they come to the land where they will live.", "desert_road_dawn", [["moses_staff_solemn", 70, 118], ["elder_red", 148, 106], ["young_woman_standing_blue", 214, 106], ["boy_standing", 270, 82], ["man_green", 322, 104]], { light: 180 }],
+  ] },
+  "EXO.17": { starts: { 1: 5 }, pages: [
+    [2, "The people travel on, but there is no water to drink. “Give us water to drink,” they tell Moses. They are thirsty and upset.", "desert_dusk", [["moses_staff_solemn", 78, 118], ["man_blue_angry", 180, 108, LEFT], ["young_woman_worried_rust", 248, 106, LEFT], ["youth_rust_sad", 312, 94, LEFT]]],
+    [4, "Moses cries out to the LORD, “What should I do with these people?”", "desert_dusk", [["moses_kneeling_prayer", 180, 112]], { light: 180 }],
+    [15, "The battle is won. Moses builds an altar and names it The LORD Is My Banner.", "desert_road_dawn", [["moses_staff_solemn", 100, 118], ["joshua_armored_neutral", 288, 116, LEFT]], { behind: altar(194, 188, 1), light: 194 }],
+  ] },
+  "2KI.23": { pages: [
+    [1, "King Josiah calls all the people together, from the smallest to the greatest. They go up to God’s temple.", "temple_courtyard", [["solomon", 74, 118], ["elder_red", 146, 108], ["young_woman_standing_blue", 212, 106, LEFT], ["boy_standing", 266, 82, LEFT], ["man_green", 320, 108, LEFT]]],
+    [2, "The king reads all the words of the scroll out loud, so everyone can hear God’s Word.", "temple_courtyard", [["elder_red", 46, 102], ["solomon", 128, 118], ["scroll_on_reading_stand", 190, 66, { y: 194, loop: "" }], ["old_woman_standing", 256, 104, LEFT], ["girl_standing", 312, 82, LEFT]]],
+    [3, "He promises to follow the LORD with all his heart and all his soul. All the people promise too.", "temple_courtyard", [["solomon", 100, 118], ["man_green", 190, 108, LEFT], ["young_woman_standing_gold", 254, 106, LEFT], ["youth_rust", 314, 94, LEFT]], { light: 100 }],
+    [4, "Then Josiah clears the false gods out of the temple, and out of the whole land.", "stone_hall", [["solomon", 92, 118], ["man_blue", 192, 108], ["stones_bare", 246, 58, { y: 194, loop: "" }], ["elder_red", 308, 108, LEFT]]],
+    [21, "He tells everyone to keep the Passover, just as it is written in the scroll. There has not been a Passover like it for hundreds of years!", "home_night", [...seated(["man_blue", 96], ["young_woman_joyful_blue", 162], ["old_man_joyful", 228]), feast("feast_table", 164), ["girl_joyful", 316, 84, LEFT]]],
+    [25, "There was never another king like Josiah, who turned to the LORD with all his heart, all his soul and all his strength.", "temple_courtyard", [["solomon", 180, 122]], { light: 180 }],
+  ] },
+  "MAT.14": { starts: { 13: 19, 22: 25, 28: 29 }, pages: [
+    [13, "When Jesus hears about John, He goes away in a boat to a quiet place. But the crowds follow Him on foot. He cares about them, and He heals the ones who are sick.", "sea_of_galilee", [["jesus_adult_solemn", 98, 120], ["sick_man_sitting_ill", 184, 98, LEFT], ["old_woman_grieving", 250, 104, LEFT], ["man_green_sad", 312, 106, LEFT]]],
+    [15, "It is getting late, and nobody has eaten. The disciples want to send the people away to buy food. “You give them something to eat,” Jesus says.", "hills_dusk", [["jesus", 98, 120], ["peter_open", 194, 112, LEFT], ["andrew", 258, 108, LEFT], ["john_apostle", 316, 106, LEFT]]],
+    [20, "Everyone eats until they are full. The disciples pick up twelve baskets of leftovers!", "feeding_twelve_baskets_leftovers", []],
+    [23, "Jesus sends the disciples ahead in the boat. Then He goes up on the mountain by Himself to pray.", "hills_night", [["jesus_praying", 180, 112]], { light: 180, front: starlight(26, 70) }],
+    [24, "Out on the lake, the wind is strong. The waves push against the little boat, and it is far from land.", "storm_sea", [["peter_open_sad", 148, 100, { y: 166, shade: false }], ["john_apostle_sorrow", 214, 98, { y: 166, shade: false }]], { behind: sail(180, 140, 1.05), front: boat(180, 140, 1.05) + waves("storm_waves", 164) }],
+    [28, "“Lord, if it is You,” Peter says, “command me to come to You on the water.”", "storm_sea", [["peter_open", 122, 104, { y: 166, shade: false }], ["jesus", 298, 112, { flip: true, y: 180, shade: false }]], { behind: sail(100, 140, 1), front: boat(100, 140, 1) + waves("storm_waves", 172), light: 298 }],
+    [32, "They climb into the boat, and the wind stops.", "calm_sea", [["peter_open", 132, 100, { y: 166, shade: false }], ["jesus", 196, 108, { y: 166, shade: false }], ["john_apostle", 246, 92, { flip: true, y: 164, shade: false }]], { behind: sail(180, 140, 1.15), front: boat(180, 140, 1.15) + waves("calm_waves", 166), dark: 0.25 }],
+    [33, "Everyone in the boat worships Jesus. “Truly You are the Son of God!” they say.", "calm_sea", [["john_apostle", 120, 92, { y: 164, shade: false }], ["jesus", 180, 110, { y: 166, shade: false }], ["peter_open", 240, 98, { flip: true, y: 166, shade: false }]], { behind: sail(180, 140, 1.15), front: boat(180, 140, 1.15) + waves("calm_waves", 166), dark: 0.25, light: 180 }],
+  ] },
+  "MAT.28": { pages: [
+    [5, "“Do not be afraid,” the angel tells the women. “He is not here; He has risen, just as He said! Come, see the place where He lay.”", "empty_tomb_sunrise", [["mary_magdalene_awe", 54, 108], ["young_woman_standing_blue", 118, 104], ["angel_standing", 290, 122, LEFT]], { light: 290 }],
+    [8, "The women hurry away to tell the disciples. They are afraid, and full of joy too!", "desert_road_dawn", [["young_woman_worried_rust", 146, 110], ["young_woman_joyful_blue", 220, 110]]],
+    [11, "Some of the guards tell the leaders all that happened. The leaders give them money to say that the disciples took Jesus’ body in the night. But that is not true.", "stone_hall", [["zechariah_priest_neutral", 82, 114], ["elder_red", 152, 108], ["roman_tomb_guard_a_alert", 240, 110, LEFT], ["roman_tomb_guard_b_alert", 306, 110, LEFT]], { dark: 0.15 }],
+  ] },
+  "MRK.10": { starts: { 46: 49 }, pages: [
+    [46, "A blind man named Bartimaeus sits beside the road. He hears that Jesus is coming, and he cries out, “Jesus, Son of David, have mercy on me!”", "ancient_fortress_gate", [["sick_man_sitting_begging", 180, 112]]],
+    [15, "“Anyone who does not receive the kingdom of God like a little child will never enter it,” Jesus says. He takes the children in His arms and blesses them.", "flat_roof_home", [["boy_standing", 96, 84], ["jesus", 176, 120], ["girl_joyful", 250, 84, LEFT], ["young_woman_standing_blue", 312, 106, LEFT]], { light: 176 }],
+    [23, "It is hard for a rich man to enter God’s kingdom, Jesus says. It is easier for a camel to go through the eye of a needle!", "wilderness_desert_road", [["jesus", 92, 120], ["camel", 186, 106], ["peter_open", 262, 110, LEFT], ["andrew", 322, 106, LEFT]]],
+    [26, "“Who then can be saved?” the disciples ask. Jesus answers, “All things are possible with God.”", "wilderness_desert_road", [["jesus", 104, 120], ["peter_open", 206, 112, LEFT], ["john_apostle", 268, 108, LEFT], ["andrew", 324, 106, LEFT]], { light: 104 }],
+    [48, "People tell Bartimaeus to be quiet. But he shouts even louder, “Son of David, have mercy on me!”", "ancient_fortress_gate", [["man_blue_angry", 62, 108], ["elder_red", 126, 106], ["sick_man_sitting_begging", 240, 108, LEFT]]],
+    [50, "Bartimaeus throws off his cloak, jumps up and comes to Jesus. “Rabboni,” he says, “let me see again.”", "ancient_fortress_gate", [["jesus", 116, 120], ["sick_man_standing_worried", 236, 110, LEFT]]],
+  ] },
+  "LUK.18": { starts: { 35: 40 }, pages: [
+    [35, "A blind man sits beside the road. He hears that Jesus is passing by, and he calls out, “Jesus, Son of David, have mercy on me!”", "ancient_fortress_gate", [["sick_man_sitting_begging", 180, 112]]],
+    [17, "“Anyone who does not receive the kingdom of God like a little child will never enter it,” Jesus says.", "flat_roof_home", [["boy_standing", 96, 84], ["jesus", 176, 120], ["girl_joyful", 250, 84, LEFT], ["young_woman_standing_blue", 312, 106, LEFT]], { light: 176 }],
+    [24, "It is hard for the rich to enter God’s kingdom, Jesus says. It is easier for a camel to go through the eye of a needle!", "wilderness_desert_road", [["jesus", 92, 120], ["camel", 186, 106], ["peter_open", 262, 110, LEFT], ["andrew", 322, 106, LEFT]]],
+    [26, "“Who then can be saved?” the people ask. Jesus says, “What is impossible with man is possible with God.”", "wilderness_desert_road", [["jesus", 104, 120], ["man_green", 206, 112, LEFT], ["young_woman_standing_gold", 268, 106, LEFT], ["peter_open", 326, 106, LEFT]], { light: 104 }],
+    [39, "People tell the blind man to be quiet. But he calls out even louder, “Son of David, have mercy on me!”", "ancient_fortress_gate", [["man_blue_angry", 62, 108], ["elder_red", 126, 106], ["sick_man_sitting_begging", 240, 108, LEFT]]],
+    [41, "“What do you want Me to do for you?” Jesus asks. “Lord,” he says, “let me see again.”", "ancient_fortress_gate", [["jesus", 116, 120], ["sick_man_standing_worried", 236, 110, LEFT]]],
+    [43, "Everyone who sees it praises God!", "ancient_city_street", [["jesus", 82, 120], ["sick_man_standing_joyful", 160, 108], ["young_woman_joyful_gold", 226, 108, LEFT], ["old_man_joyful", 284, 106, LEFT], ["girl_joyful", 332, 82, LEFT]], { light: 160 }],
+  ] },
+  "LUK.17": { starts: { 11: 12 }, pages: [
+    [11, "Jesus is on His way to Jerusalem. He walks along between two lands, Samaria and Galilee, and He comes to a village.", "wilderness_desert_road", [["jesus", 128, 120], ["peter_open", 206, 110], ["john_apostle", 270, 108]]],
+    [16, "This man is from Samaria. People from Jesus’ land and people from Samaria did not usually get along, but he is the one who comes back to say thank You.", "lake_dawn", [["jesus", 120, 120], ["young_man_kneeling_rust", 238, 100, LEFT]], { light: 120 }],
+    [18, "“Was no one found except this foreigner to return and give glory to God?” Jesus asks.", "lake_dawn", [["peter_open", 52, 106], ["john_apostle", 110, 104], ["jesus_adult_solemn", 186, 118], ["young_man_kneeling_rust", 286, 98, LEFT]]],
+  ] },
   "MRK.5": { starts: { 25: 28, 41: 41 }, pages: [
     [24, "Jesus goes with Jairus. A big crowd follows along and presses in all around Him.", "ancient_city_street", [["elder_red_sad", 60, 108], ["jesus", 138, 118], ["young_woman_standing_gold", 206, 106, LEFT], ["man_blue", 266, 108, LEFT], ["old_man_joyful", 322, 106, LEFT]]],
     [25, "In the crowd is a woman who has been sick for twelve years. She has spent all her money on doctors, but she has only gotten worse.", "ancient_city_street", [["young_woman_ill_rust", 180, 114]]],
@@ -97,6 +161,8 @@ const MORE_SCENES = {
     [12, "Mephibosheth has a little son of his own, named Mica.", "flat_roof_home", [["sick_man_sitting_begging", 178, 108], ["boy_standing", 262, 74, LEFT]]],
   ] },
   "2KI.22": { starts: { 1: 8 }, pages: [
+    [13, "Josiah wants to know what God says about it. So he sends his men to Huldah, a prophet who lives in Jerusalem.", "flat_roof_home", [["elder_red", 82, 108], ["man_blue", 148, 108], ["old_woman_standing", 250, 112, LEFT]]],
+    [18, "Huldah sends back God’s message. Trouble is coming, because the people left God. But God saw the king’s tears and his tender heart, and He heard him. Josiah will not have to see that sad time.", "stone_hall", [["elder_red", 96, 110], ["solomon", 234, 120, LEFT]], { light: 234 }],
     [1, "Josiah becomes king when he is only eight years old. He does what is right in God’s eyes.", "palace_throne", [["boy_standing", 180, 104]]],
     [3, "When Josiah has grown up, he has God’s temple repaired.", "temple_courtyard", [["solomon", 84, 118], ["man_blue", 204, 110, LEFT], ["stones_bare", 256, 60, { y: 194, loop: "" }], ["youth_rust", 306, 96, LEFT]]],
   ] },
@@ -111,6 +177,10 @@ const MORE_SCENES = {
     [30, "The king gives the three friends even more important work to do in Babylon.", "palace_throne", [["nebuchadnezzar_awed", 88, 120], ["shadrach_joyful", 196, 104], ["meshach_joyful", 256, 104], ["abednego_joyful", 316, 104]]],
   ] },
   "MAT.21": { pages: [
+    [4, "Long ago, a prophet wrote about this day: “See, your King comes to you, gentle and riding on a donkey.”", "hills_dusk", [["donkey", 150, 100], ["donkey_foal", 236, 76]], { light: 180 }],
+    [14, "People who are blind and people who cannot walk come to Jesus in the temple, and He heals them.", "temple_courtyard", [["jesus", 104, 120], ["sick_man_standing_joyful", 190, 108], ["old_man_joyful", 252, 106, LEFT], ["sick_man_sitting_begging", 316, 94, LEFT]], { light: 104 }],
+    [15, "Children shout in the temple, “Hosanna to the Son of David!” The leaders are angry. But Jesus is glad that children praise Him.", "temple_courtyard", [["girl_joyful", 52, 84], ["boy_standing", 104, 82], ["jesus", 178, 120], ["man_blue_angry", 262, 108, LEFT], ["zechariah_priest_neutral", 322, 108, LEFT]]],
+    [17, "Then Jesus goes out of the city to a town called Bethany, and He stays there for the night.", "hills_night", [["jesus", 132, 118], ["peter_open", 210, 108], ["john_apostle", 272, 106]], { front: starlight(26, 70) }],
     [6, "They find the donkey and her colt, just as Jesus said, and they bring them to Him.", "ancient_city_street", [["peter_open", 72, 112], ["donkey", 158, 98], ["donkey_foal", 226, 74], ["john_apostle", 304, 110, LEFT]]],
     [10, "The whole city asks, “Who is this?” The crowds answer, “This is Jesus, the prophet from Nazareth in Galilee.”", "ancient_fortress_gate", [["elder_red", 62, 108], ["young_woman_joyful_gold", 134, 108], ["girl_joyful", 196, 86], ["old_man_joyful", 254, 108, LEFT], ["man_green", 318, 110, LEFT]]],
   ] },

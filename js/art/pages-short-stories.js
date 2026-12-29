@@ -48,7 +48,7 @@ const SCENES = [
   ["DEU.33", "Moses blesses each tribe", "Before he dies, Moses blesses the tribes of Israel one by one.", "hills_dusk", [["moses_staff_solemn", 100, 120], ["man_green", 200, 108, LEFT], ["man_blue", 258, 106, LEFT], ["young_man_standing_gold", 314, 108, LEFT]], { light: 100 }],
   // Joshua to 2 Chronicles
   ["JOS.20", "Safe cities", "Joshua and the people choose six cities where someone can run and be safe until a fair judge hears what happened.", "ancient_fortress_gate", [["joshua", 100, 116], ["elder_red", 200, 114, LEFT]]],
-  ["JDG.5", "Deborah sings", "Deborah and Barak sing a song to thank God for helping His people.", "hills_dusk", [["deborah_standing", 130, 110], ["joshua_armored_neutral", 250, 116, LEFT]]],
+  ["JDG.5", "Deborah sings", "Deborah and Barak sing a song to thank God for helping His people. Then the land has peace for forty years.", "hills_dusk", [["deborah_standing", 130, 110], ["joshua_armored_neutral", 250, 116, LEFT]]],
   ["2SA.22", "David’s song of thanks", "God has saved David from all his enemies. David sings that the LORD is his rock, his fortress and the One who rescues him.", "hills_dusk", [["david_king_joyful", 150, 122], ["harp", 222, 62, { y: 190, loop: "" }]]],
   ["2CH.3", "Solomon starts the temple", "In Jerusalem, on Mount Moriah, Solomon begins to build a beautiful house for God.", "temple_courtyard", [["solomon", 100, 118], ["man_blue", 206, 108, LEFT], ["youth_rust", 270, 94, LEFT]]],
   // Ezra to Esther
