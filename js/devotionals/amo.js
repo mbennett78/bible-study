@@ -12,4 +12,28 @@ export default {
     reflect: "What could help justice to flow where you live, even a little?",
     extra: [{ about: "Thinking it through", ask: "God cares about worship and about fairness. How are they connected?" }],
   },
+  7: {
+    think: [
+      { about: "At work", ask: "What have you been asked to do that you never trained for?" },
+      { about: "Prayer", ask: "For whom could you say, “Please forgive, please stop”?" },
+    ],
+    title: "I was not a prophet",
+    verse: "15",
+    quote: "But the LORD took me from following the flock and said to me, ‘Go, prophesy to My people Israel.’",
+    read: "Amos sees trouble coming, and twice he begs God to stop, because Israel “is so small.” Then he sees a plumb line, the string and weight that shows if a wall is straight. A priest tells him to go home. Amos says that he never planned this. He looked after animals and fig trees, and God sent him.",
+    reflect: "What do you use to check whether your life is straight?",
+    extra: [{ about: "With others", ask: "Have you ever been told to keep quiet about something true? What did you do?" }],
+  },
+  9: {
+    think: [
+      { about: "Everyday life", ask: "What have you mended that you might have thrown away?" },
+      { about: "Nature", ask: "What would you plant if you knew that you'd be there to eat from it?" },
+    ],
+    title: "Repairing the fallen tent",
+    verse: "11",
+    quote: "In that day I will restore the fallen tent of David. I will repair its gaps, restore its ruins",
+    read: "Most of Amos is a warning, and this last chapter starts with one, too. Then in the final verses the weather changes. God is going to mend what fell down. The harvest will be so big that the planting starts before the picking is done. People will plant gardens and eat what they grow.",
+    reflect: "What has “gaps” in your life that you'd like God to repair?",
+    extra: [{ about: "Hope", ask: "Why might a book of warnings end with a garden?" }],
+  },
 };

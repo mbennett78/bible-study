@@ -61,4 +61,16 @@ export default {
     reflect: "What would it be like to have something “remembered no more”?",
     extra: [{ about: "Thinking it through", ask: "What is the difference between a rule on paper and one in your heart?" }],
   },
+  32: {
+    think: [
+      { about: "Money", ask: "Have you ever spent money on something because you had hope?" },
+      { about: "Prayer", ask: "Jeremiah obeys, and then he tells God that he's puzzled. Do you pray about what you don't understand?" },
+    ],
+    title: "Jeremiah buys a field",
+    verse: "15",
+    quote: "Houses, fields, and vineyards will again be bought in this land.",
+    read: "It's the worst time to buy land. The enemy is outside the walls, and Jeremiah is under arrest. But his cousin offers him a field, and God tells him to take it. He weighs out the silver, signs the deed, and has it kept in a clay jar so that it will last. He's saying that this isn't the end.",
+    reflect: "“Is anything too difficult for Me?” (verse 27). What would you name?",
+    extra: [{ about: "Everyday life", ask: "What could you do now that would say, there is a future here?" }],
+  },
 };

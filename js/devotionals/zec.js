@@ -12,4 +12,16 @@ export default {
     reflect: "What small thing would you like to begin?",
     extra: [{ about: "In your words", ask: "What does “not by might nor by power” look like on an ordinary Tuesday?" }],
   },
+  9: {
+    think: [
+      { about: "With others", ask: "Who is the humblest important person you've met?" },
+      { about: "In the news", ask: "What would you like a leader to be like?" },
+    ],
+    title: "A king on a donkey",
+    verse: "9",
+    quote: "See, your King comes to you, righteous and victorious, humble and riding on a donkey",
+    read: "Conquering kings rode war horses. Zechariah tells the people to shout for joy, because their king is coming on a young donkey. He'll take away the chariots and the bows and speak peace to the nations. Jesus rode into Jerusalem this way (Matthew 21:5). Zechariah also calls the people “prisoners of hope.”",
+    reflect: "What would it be like to be a “prisoner of hope,” someone hope won't let go of?",
+    extra: [{ about: "A closer look", ask: "Read Matthew 21:1 to 11. What did people do when He came?" }],
+  },
 };

@@ -1,5 +1,17 @@
 // 2 Kings: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  2: {
+    think: [
+      { about: "With others", ask: "Who stayed with you when they could have gone home?" },
+      { about: "Hard times", ask: "What have you “picked up” from someone who is gone: a habit, a tool, a way of speaking?" },
+    ],
+    title: "I will not leave you",
+    verse: "2",
+    quote: "As surely as the LORD lives and as you yourself live, I will not leave you.",
+    read: "Elijah's last day has come. Three times he tells Elisha to stay behind, and three times Elisha says that he won't leave. Then come fire and a whirlwind, and Elijah is gone. Elisha tears his clothes, and then he picks up the cloak that his teacher left and walks back to the river.",
+    reflect: "Elisha asked, “Where now is the LORD, the God of Elijah?” Have you ever asked something like that?",
+    extra: [{ about: "Growing older", ask: "What would you like to pass on, and to whom?" }],
+  },
   4: {
     think: [
       { about: "Money", ask: "Have you or someone in your family ever been in debt? What did it feel like?" },
@@ -41,6 +53,18 @@ export default {
       },
     ],
   },
+  7: {
+    think: [
+      { about: "With others", ask: "What good thing have you found that you should tell someone about?" },
+      { about: "Everyday life", ask: "Have you ever stopped in the middle of something and thought, this isn't right?" },
+    ],
+    title: "A day of good news",
+    verse: "9",
+    quote: "Today is a day of good news. If we are silent",
+    read: "The city is starving. Four men with leprosy have nothing to lose, so they walk to the enemy camp, and they find it empty. They eat, and they carry off silver and gold. Then they stop and look at each other. “We are not doing what is right.” They go back to tell everyone.",
+    reflect: "The good news came from people no one wanted near. Whose voice might you be missing?",
+    extra: [{ about: "In the news", ask: "What good news have you heard this week? Who needs to hear it?" }],
+  },
   20: {
     think: [
       {
@@ -61,6 +85,18 @@ export default {
     read: "Hezekiah is told that he is going to die. He turns his face to the wall, prays and weeps. Isaiah hasn't even left the courtyard when he's sent back with this answer.",
     reflect: "If you were given fifteen more years, what would you do differently?",
     extra: [{ about: "A closer look", ask: "Hezekiah shows visitors everything he owns. What do we like to show off, and why?" }],
+  },
+  22: {
+    think: [
+      { about: "Everyday life", ask: "What have you found while cleaning out a drawer or an attic that stopped you?" },
+      { about: "Bible reading", ask: "Which part of the Bible have you lost track of, or never opened?" },
+    ],
+    title: "A book in the temple",
+    verse: "8",
+    quote: "I have found the Book of the Law in the house of the LORD!",
+    read: "Josiah became king when he was eight. At about twenty-six he has the temple repaired, and the high priest finds a book there that seems to have been forgotten. When Josiah hears it, he tears his clothes. He sends to ask what God says, and the answer comes from a prophet named Huldah.",
+    reflect: "God noticed that Josiah's heart was tender (verse 19). What keeps a heart tender?",
+    extra: [{ about: "At work", ask: "The workers were so honest that nobody checked their accounts (verse 7). Whom do you trust like that?" }],
   },
   25: {
     think: [

@@ -17,4 +17,16 @@ export default {
       },
     ],
   },
+  3: {
+    think: [
+      { about: "In the news", ask: "Children are still bought and sold today. How could you help, or pray?" },
+      { about: "Hard times", ask: "Where, or with whom, do you feel safe?" },
+    ],
+    title: "A place to be safe",
+    verse: "16",
+    quote: "But the LORD will be a refuge for His people, a stronghold for the people of Israel.",
+    read: "Joel sees God calling the nations to account for the way they treated people. They had sold children for a drink of wine, and God hasn't forgotten one of them. The sky goes dark, and the earth shakes. In the middle of it He is a safe place, and at the end water flows in a dry valley.",
+    reflect: "Does it comfort you, or worry you, that God remembers what people have done?",
+    extra: [{ about: "A closer look", ask: "Compare verse 10 with Isaiah 2:4. What do you notice about the plowshares?" }],
+  },
 };

@@ -1,5 +1,29 @@
 // Daniel: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  1: {
+    think: [
+      { about: "At work", ask: "When have you had to say, “I can't do that”? How did you say it?" },
+      { about: "Young people", ask: "What helps a person stay themselves in a new place?" },
+    ],
+    title: "Daniel makes up his mind",
+    verse: "8",
+    quote: "But Daniel made up his mind that he would not defile himself with the king’s food or wine.",
+    read: "Daniel is young, and he's been taken far from home. He gets a new language, a new school and a new name. He works hard at all of it, but he draws a line at the king's food. Then he doesn't make a scene. He asks politely, and he suggests a ten-day test.",
+    reflect: "What have you made up your mind about, ahead of time?",
+    extra: [{ about: "With others", ask: "Daniel had three friends beside him. Who stands with you?" }],
+  },
+  2: {
+    think: [
+      { about: "With others", ask: "Whom do you ask to pray with you when it's urgent?" },
+      { about: "At work", ask: "How do you stay calm when someone powerful isn't?" },
+    ],
+    title: "A God who reveals mysteries",
+    verse: "28",
+    quote: "But there is a God in heaven who reveals mysteries",
+    read: "The king can't sleep, and he wants someone to tell him what he dreamed. No one can, so he orders all his wise men killed. Daniel asks for time. Then he goes home and asks his friends to pray. When the answer comes in the night, he thanks God first, before he tells the king.",
+    reflect: "What problem have you got that no one on earth can solve?",
+    extra: [{ about: "Thanks", ask: "What answered prayer have you forgotten to say thank you for?" }],
+  },
   3: {
     think: [
       { about: "At work or school", ask: "What is it like to be the only one standing when everyone else is bowing?" },
@@ -17,6 +41,20 @@ export default {
         what: "The furnace",
         url: "https://followthebible.com/devotional/shadrach-meshach-and-abednego-the-furnace",
       },
+    ],
+  },
+  4: {
+    think: [
+      { about: "Everyday life", ask: "What do you say “I built this” about? Who helped?" },
+      { about: "Health", ask: "What would you like people to understand about an illness of the mind?" },
+    ],
+    title: "The king who lost everything",
+    verse: "37",
+    quote: "And He is able to humble those who walk in pride.",
+    read: "A king tells this story about himself. He stood on his roof and said, look what I have built. Before he finished the sentence, he lost it all, even his mind, and he lived outdoors like an animal. Then he looked up, and his reason came back. He ends by praising God.",
+    reflect: "What changed when the king looked up?",
+    extra: [
+      { about: "With others", ask: "Daniel was sorry for the king, even though he had bad news for him. How do you tell someone a hard truth?" },
     ],
   },
   5: {
@@ -70,5 +108,17 @@ export default {
       { about: "Thanks", ask: "Daniel gave thanks on a frightening day. What could you give thanks for today?" },
     ],
     more: [{ who: "BibleProject", what: "Guide to Daniel", url: "https://bibleproject.com/guides/book-of-daniel/" }],
+  },
+  9: {
+    think: [
+      { about: "Bible reading", ask: "When has something you read in the Bible sent you straight to prayer?" },
+      { about: "In the news", ask: "What would it sound like to say “we” about your country, and not “they”?" },
+    ],
+    title: "A prayer for his people",
+    verse: "18",
+    quote: "For we are not presenting our petitions before You because of our righteous acts, but because of Your great compassion.",
+    read: "Daniel is reading Jeremiah, and he sees that Jerusalem was to lie in ruins for seventy years. So he prays. He's a good man, but he says “we,” not “they.” We have sinned, he says. While he's still speaking, an angel comes. Christians understand the message about the weeks in different ways.",
+    reflect: "What would you ask for if it depended on God's kindness, and not on your record?",
+    extra: [{ about: "With others", ask: "The angel told Daniel that he was “highly precious” (verse 23). Who needs to hear that from you?" }],
   },
 };

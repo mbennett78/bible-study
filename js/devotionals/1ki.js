@@ -27,6 +27,18 @@ export default {
     reflect: "Where do you go to pray? What makes it a good place?",
     extra: [{ about: "In your words", ask: "“Know the hearts of all men” (verse 39). Is it a comfort to you, or not, that God knows yours?" }],
   },
+  12: {
+    think: [
+      { about: "At work", ask: "What is the best thing a boss ever did for you when you were worn out?" },
+      { about: "With others", ask: "Whom do you ask for advice? Do they ever disagree with you?" },
+    ],
+    title: "Bad advice",
+    verse: "7",
+    quote: "respond by speaking kind words to them",
+    read: "The people ask their new king for one thing: a lighter load. The older men tell Rehoboam to serve them and speak kindly. His friends tell him to sound tough. He listens to his friends, and in one conversation he loses most of the kingdom.",
+    reflect: "Whose load could you make lighter this week?",
+    extra: [{ about: "Everyday life", ask: "When has a harsh answer cost you more than you expected?" }],
+  },
   17: {
     think: [
       { about: "Money", ask: "When have you shared something you weren't sure you could spare?" },
