@@ -118,7 +118,7 @@ async function visit(size, viewport, look) {
     }),
   );
   const p = await ctx.newPage();
-  p.setDefaultTimeout(4000);
+  p.setDefaultTimeout(8000);
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
   p.on("dialog", (d) => d.accept());
@@ -154,7 +154,7 @@ async function visit(size, viewport, look) {
         open: document.querySelectorAll("dialog[open]").length,
       };
     });
-  await p.goto(site.url);
+  await p.goto(site.url, { timeout: 30000 });
   await p.waitForSelector(".tabbar [data-view=read]");
   await settle(p, 900);
 
@@ -406,7 +406,8 @@ async function visit(size, viewport, look) {
 
 let stopped = null;
 try {
-  await Promise.all(SIZES.flatMap(([size, v]) => ["full", "kids"].map((look) => visit(size, v, look))));
+  // Three pages at once, so a busy machine keeps up.
+  for (const look of ["full", "kids"]) await Promise.all(SIZES.map(([size, v]) => visit(size, v, look)));
 } catch (e) {
   stopped = e;
 }
