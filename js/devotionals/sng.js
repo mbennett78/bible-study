@@ -17,6 +17,18 @@ export default {
       },
     ],
   },
+  3: {
+    think: [
+      { about: "Family", ask: "How did you, or your parents, meet the person you or they married?" },
+      { about: "Waiting", ask: "“Do not arouse or awaken love until the time is right.” What would you tell a young person about that?" },
+    ],
+    title: "I found the one I love",
+    verse: "4",
+    quote: "I found the one I love.",
+    read: "A woman lies awake, missing the man she loves. She gets up and looks for him all over the city, and she asks the watchmen. When she finds him, she holds on and won't let go. She also tells her friends not to hurry love before its time. Then a royal wedding procession comes in from the wilderness.",
+    reflect: "Whom would you go out and look for in the middle of the night?",
+    extra: [{ about: "With others", ask: "Whom are you missing? How could you let them know?" }],
+  },
   8: {
     think: [
       { about: "Family", ask: "Which couple has shown you what lasting love looks like?" },

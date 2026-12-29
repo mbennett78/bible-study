@@ -12,6 +12,20 @@ export default {
     reflect: "“Come now, let us reason together.” What would you like to talk over with God?",
     extra: [{ about: "In the news", ask: "Whose cause could you plead (verse 17)? Where would you start?" }],
   },
+  2: {
+    think: [
+      { about: "The news", ask: "Where in the world would you most like to see this happen?" },
+      { about: "Family", ask: "What could be turned from a weapon into a tool in your home, such as words?" },
+    ],
+    title: "Swords into plowshares",
+    verse: "4",
+    quote: "They will beat their swords into plowshares and their spears into pruning hooks.",
+    read: "Isaiah sees a day when people from every nation will come to learn from God. He'll settle their arguments. They'll turn weapons into garden tools, and nobody will train for war. Then Isaiah looks at his own time, with its silver, horses and idols, and says that pride will be brought low.",
+    reflect: "“Let us walk in the light of the LORD.” What would one step look like today?",
+    extra: [
+      { about: "History", ask: "These words are carved on a wall across from the United Nations in New York. Why do you think people chose them?" },
+    ],
+  },
   6: {
     think: [
       { about: "Everyday life", ask: "When have you volunteered before you knew what the job was?" },
@@ -84,6 +98,42 @@ export default {
     reflect: "Where do you need “peace, peace” today?",
     extra: [{ about: "Hope", ask: "What does the hope in verse 19 mean to you?" }],
   },
+  30: {
+    think: [
+      { about: "Everyday life", ask: "Whom do you call first when you're scared?" },
+      { about: "With others", ask: "Do you have someone who tells you the truth, and not only what you'd like to hear?" },
+    ],
+    title: "This is the way",
+    verse: "21",
+    quote: "This is the way. Walk in it.",
+    read: "Judah is afraid, and it sends for help to Egypt without asking God. People even tell the prophets to say only nice things. God says that their strength would have been in rest and quiet trust, but they wouldn't have it. And still He's waiting to be kind to them. They'll hear a voice behind them, telling them which way to go.",
+    reflect: "What would “quiet confidence” look like in the thing that worries you most?",
+    extra: [{ about: "Prayer", ask: "Which decision would you like to hear a voice about?" }],
+  },
+  32: {
+    think: [
+      { about: "With others", ask: "Who has been a shelter from the wind for you?" },
+      { about: "The news", ask: "Why are people who aren't noble so often admired?" },
+    ],
+    title: "A shelter from the wind",
+    verse: "17",
+    quote: "The work of righteousness will be peace; the service of righteousness will be quiet confidence forever.",
+    read: "Isaiah describes a time when people in charge are like a shelter in a storm, or like water in a dry place. A fool won't be called noble any more. He warns people who feel too comfortable that it won't last. Then he speaks of God's Spirit being poured out, and of homes that are safe and quiet.",
+    reflect: "For whom could you be a shady place this week?",
+    extra: [{ about: "Family", ask: "What makes a home feel peaceful?" }],
+  },
+  33: {
+    think: [
+      { about: "Everyday life", ask: "What do you need strength for each morning?" },
+      { about: "Work", ask: "What would it cost to refuse every kind of dishonest gain?" },
+    ],
+    title: "Our strength every morning",
+    verse: "2",
+    quote: "Be our strength every morning and our salvation in time of trouble.",
+    read: "Someone who destroys others is coming. The roads are empty, and promises have been broken. In the middle of it is a short prayer: be our strength every morning. Isaiah says who can stand near God, people who are honest and who turn down a bribe. At the end he sees Jerusalem as a quiet place, like a tent that never has to be moved.",
+    reflect: "Could you pray verse 2 before you get up tomorrow?",
+    extra: [{ about: "Moving", ask: "What would it mean to you never to have to move again?" }],
+  },
   35: {
     think: [
       { about: "Nature", ask: "Have you ever seen something bloom in a dry place?" },
@@ -95,6 +145,42 @@ export default {
     read: "Everything dry comes to life. The desert blooms, weak knees get steady, and people who couldn't walk jump like deer. There's a safe road home, and everyone on it is singing. Isaiah wrote it for people with “anxious hearts,” and he tells them to be strong and not afraid.",
     reflect: "Who has an anxious heart near you? What could you say to them?",
     extra: [{ about: "Songs", ask: "What do you sing, or listen to, on the way home?" }],
+  },
+  37: {
+    think: [
+      { about: "Everyday life", ask: "Which message made your stomach drop? What did you do first?" },
+      { about: "Prayer", ask: "Hezekiah asked for help so that others would know God. How would that change what you ask for?" },
+    ],
+    title: "You alone are God",
+    verse: "20",
+    quote: "save us from his hand, so that all the kingdoms of the earth may know that You alone, O LORD, are God.",
+    read: "The king of Assyria sends Hezekiah a letter: don't trust your God, because no other god has stopped me. Hezekiah takes it to the temple and spreads it out before God. He says what's true: Assyria really is that strong. He also says who God is. Isaiah sends word that God has heard, and Jerusalem is saved.",
+    reflect: "What would you like to spread out before God tonight?",
+    extra: [{ about: "With others", ask: "Hezekiah sent for Isaiah. Whom do you send for?" }],
+  },
+  38: {
+    think: [
+      { about: "Health", ask: "Have you, or someone you love, had bad news from a doctor? What helped?" },
+      { about: "Grief", ask: "Not everyone who prays this gets more years. How do you hold on to God then?" },
+    ],
+    title: "Fifteen more years",
+    verse: "5",
+    quote: "I have heard your prayer; I have seen your tears.",
+    read: "Hezekiah is told that he's going to die. He turns his face to the wall, prays and cries. God tells Isaiah to go back: He's heard the prayer, and He's giving him fifteen more years. Isaiah also has them put a fig paste on the boil. Hezekiah writes a poem about it. He was frightened, and now every day is a gift.",
+    reflect: "What would you do with fifteen more years? What could you begin now?",
+    extra: [{ about: "A closer look", ask: "God healed him, and there was medicine, too. How do prayer and doctors go together for you?" }],
+  },
+  39: {
+    think: [
+      { about: "Everyday life", ask: "What do you like to show visitors? What might they come away with?" },
+      { about: "Family", ask: "What are we doing now that children will have to pay for, or be glad about, later?" },
+    ],
+    title: "Showing off the treasure",
+    verse: "4",
+    quote: "There is nothing among my treasures that I did not show them.",
+    read: "Visitors come from faraway Babylon with a gift, because Hezekiah has been ill. He's pleased, and he shows them everything he has. Isaiah asks what they saw, and says that one day it'll all be carried off to Babylon. Hezekiah comforts himself that there'll be peace in his own lifetime.",
+    reflect: "What would you like people to see when they visit you?",
+    extra: [{ about: "Money", ask: "When is it wiser to keep quiet about what you have?" }],
   },
   40: {
     think: [
@@ -148,6 +234,59 @@ export default {
     ],
     more: [{ who: "Orange View Church of Christ", what: "He knows your name", url: "https://followthebible.com/devotional/he-knows-your-name" }],
   },
+  44: {
+    think: [
+      { about: "Everyday life", ask: "What do people put their hope in that they made themselves?" },
+      { about: "Family", ask: "What blessing would you ask for the children and grandchildren who come after you?" },
+    ],
+    title: "I will never forget you",
+    verse: "21",
+    quote: "O Israel, I will never forget you.",
+    read: "God promises water for thirsty ground and His Spirit for the children to come. Then Isaiah tells a story that's almost funny. A man cuts down a tree. With half of it he cooks his dinner and warms his hands. From the other half he carves a god, and he asks it to save him. The real God made us, and He doesn't forget us.",
+    reflect: "God says that He's swept away sins like a mist. Which one do you still carry around?",
+    extra: [{ about: "Nature", ask: "What does dry ground look like after rain? Where do you need some?" }],
+  },
+  45: {
+    think: [
+      { about: "With others", ask: "Who helped you without knowing that God was using them?" },
+      { about: "Hard times", ask: "Verse 15 calls Him a God who hides Himself. When has that felt true?" },
+    ],
+    title: "Called by name",
+    verse: "4",
+    quote: "I call you by name; I have given you a title of honor, though you have not known Me.",
+    read: "God speaks to Cyrus, a foreign king who doesn't know Him, and says that He'll use him to send His people home. It's a surprise, and some people object. God answers that clay doesn't question the potter. Then He invites everyone, from every end of the earth, to turn to Him and be saved.",
+    reflect: "How does it feel that God might know someone well who doesn't know Him yet?",
+    extra: [
+      {
+        about: "History",
+        ask: "A clay cylinder in the British Museum tells how Cyrus let captured peoples go home. What do finds like that add for you?",
+      },
+    ],
+  },
+  46: {
+    think: [
+      { about: "Growing older", ask: "What do you worry about when you think of getting old? What do you look forward to?" },
+      { about: "Everyday life", ask: "What are you carrying that was supposed to carry you?" },
+    ],
+    title: "Carried, even when you are gray",
+    verse: "4",
+    quote: "Even to your old age, I will be the same, and I will bear you up when you turn gray.",
+    read: "The idols of Babylon are loaded onto tired animals. They can't carry anybody. They have to be carried. God says that with Him it's the other way around: He's carried His people since before they were born, and He'll go on until their hair is gray, and after that.",
+    reflect: "When have you felt carried?",
+    extra: [{ about: "Family", ask: "Which older person could you help carry something, or simply visit?" }],
+  },
+  48: {
+    think: [
+      { about: "Hard times", ask: "What has a hard time burned away in you? What was left?" },
+      { about: "Nature", ask: "Which river do you know well? How is peace like it?" },
+    ],
+    title: "Peace like a river",
+    verse: "18",
+    quote: "If only you had paid attention to My commandments, your peace would have been like a river",
+    read: "God's people use His name, but they don't mean it. He knows how stubborn they are. He says that He's tested them in a hard time, like metal in a furnace. You can hear that He's sad about it: if only you had listened, your peace would have been like a river. And then He tells them that it's time to leave Babylon with a shout of joy.",
+    reflect: "What is one thing you know God has been trying to teach you?",
+    extra: [{ about: "Looking back", ask: "“If only.” What do you say that about, and what could you still do?" }],
+  },
   49: {
     think: [
       { about: "Everyday life", ask: "What do you write down so that you won't forget it?" },
@@ -159,6 +298,30 @@ export default {
     read: "Zion says that God has forgotten her. He answers with a question: can a mother forget her baby? And even if she could, He says, “I will not forget you!” Then He holds out His hands and shows her what is written there.",
     reflect: "What does it do for you to picture your name on God's hands?",
     extra: [{ about: "With others", ask: "Who might be feeling forgotten? How could you let them know they aren't?" }],
+  },
+  50: {
+    think: [
+      { about: "With others", ask: "Which one sentence has kept you going? Who said it?" },
+      { about: "Everyday life", ask: "Whom or what do you listen to first in the morning?" },
+    ],
+    title: "A word for the weary",
+    verse: "4",
+    quote: "to sustain the weary with a word. He awakens Me morning by morning",
+    read: "A servant of God is speaking. Every morning he listens first, and then he knows what to say to someone who's worn out. He's beaten and spat on, and he doesn't turn back, because God is helping him. Many Christians see Jesus here. The chapter ends with advice for anyone who walks in the dark: lean on God.",
+    reflect: "Who near you is tired, and what word could you give them today?",
+    extra: [{ about: "Hard times", ask: "What does it look like to lean on God when you can't see the way?" }],
+  },
+  51: {
+    think: [
+      { about: "Family", ask: "Which rock were you cut from? What did you get from them?" },
+      { about: "Everyday life", ask: "Whose opinion or anger are you afraid of?" },
+    ],
+    title: "Look to the rock",
+    verse: "12",
+    quote: "I, even I, am He who comforts you.",
+    read: "God tells discouraged people to look back at the rock they were cut from. Abraham was only one man when God called him, and look what came of it. The sky will wear out like a coat, but God's help won't. He asks them why they're so afraid of people, and He takes the bitter cup out of their hands.",
+    reflect: "What would it be like for God to take one bitter thing out of your hand?",
+    extra: [{ about: "Work", ask: "Abraham started as one. What small beginning do you see around you?" }],
   },
   52: {
     think: [
@@ -211,6 +374,18 @@ export default {
       { who: "Orange View Church of Christ", what: "God's plans are higher", url: "https://followthebible.com/devotional/god-s-plans-are-higher" },
     ],
   },
+  57: {
+    think: [
+      { about: "Hard times", ask: "When you feel low, do you think of God as far away or close by?" },
+      { about: "With others", ask: "The first verse says that good people die and no one takes it to heart. Whose life would you like to remember?" },
+    ],
+    title: "Near to the humble",
+    verse: "15",
+    quote: "I dwell in a high and holy place, and with the oppressed and humble in spirit",
+    read: "It's a hard chapter, with strong words about idols and cruelty. Near the end comes a surprise. God lives in a high and holy place, and He also lives with people who are crushed. He won't be angry forever. He has seen how they've behaved, and He says that He'll heal them.",
+    reflect: "What in you would you like God to revive?",
+    extra: [{ about: "Everyday life", ask: "Verse 20 describes a sea that can't be still. What makes you restless?" }],
+  },
   58: {
     think: [
       { about: "Everyday life", ask: "What could you go without so that somebody else could have it?" },
@@ -222,6 +397,18 @@ export default {
     read: "The people go without food, and they wonder why God doesn't notice. He says that they were still fighting, and still pushing their workers. The fast that He'd like is another kind: share your bread, bring in the homeless, don't turn away from your own family.",
     reflect: "“You will be like a well-watered garden” (verse 11). What waters you?",
     extra: [{ about: "With others", ask: "Is it harder to be kind to strangers or to your own relatives? Why?" }],
+  },
+  59: {
+    think: [
+      { about: "The news", ask: "Where do you think truth has stumbled?" },
+      { about: "Everyday life", ask: "What builds a wall between you and people, or between you and God?" },
+    ],
+    title: "Not too short to save",
+    verse: "1",
+    quote: "Surely the arm of the LORD is not too short to save, nor His ear too dull to hear.",
+    read: "People wonder why God doesn't help. Isaiah says that it isn't because He can't. Their own lies and cruelty have built a wall. Truth has tripped in the street, and honesty can't get in. Then the people say so themselves. And because there's nobody to step in, God does it Himself.",
+    reflect: "What would you like to be honest about today?",
+    extra: [{ about: "With others", ask: "God was amazed that no one spoke up. For whom could you?" }],
   },
   60: {
     think: [
@@ -246,5 +433,65 @@ export default {
     read: "In Luke 4, Jesus stands up in His hometown and reads from this page. It's a list of people He came for: the poor, the brokenhearted, captives, prisoners, those who mourn. At the end the mourners have become oaks.",
     reflect: "What ashes would you like to trade?",
     extra: [{ about: "Nature", ask: "Oaks take many years to grow. What in you has grown slowly and stands firm?" }],
+  },
+  62: {
+    think: [
+      { about: "Names", ask: "Which name were you called that wasn't true? Which one would you choose?" },
+      { about: "Prayer", ask: "What would you keep asking God about without giving Him any rest?" },
+    ],
+    title: "A new name",
+    verse: "4",
+    quote: "for the LORD will take delight in you",
+    read: "The city had been called Forsaken and Desolate. God gives it new names. Hephzibah means my delight is in her, and Beulah means married. He's as happy about His people as a groom on his wedding day. He even tells them to keep on asking, and not to give Him any rest until it's done.",
+    reflect: "Can you imagine God being delighted with you? What gets in the way?",
+    extra: [{ about: "Family", ask: "How does someone's face look when they're truly glad about you? Who has looked at you like that?" }],
+  },
+  63: {
+    think: [
+      { about: "Hard times", ask: "What does it mean to you that God feels it when His people hurt?" },
+      { about: "With others", ask: "Who has hurt along with you? How did you know?" },
+    ],
+    title: "In all their distress",
+    verse: "9",
+    quote: "In all their distress, He too was afflicted",
+    read: "It opens with a frightening picture of God as a warrior. Then Isaiah starts to remember God's kindness. When the people hurt, He hurt, too. He lifted them up and carried them. They turned against Him, and now they miss Him. They ask where He is, and they call Him Father.",
+    reflect: "Which kindness of God would you begin with, if you were telling the story?",
+    extra: [{ about: "Family", ask: "What does the word father bring up for you? What do you wish it meant?" }],
+  },
+  64: {
+    think: [
+      { about: "Work", ask: "What have you made with your hands? How did you feel about it?" },
+      { about: "Hard times", ask: "If God came down today, what would you ask Him to do first?" },
+    ],
+    title: "We are the clay",
+    verse: "8",
+    quote: "we are the clay, and You are the potter; we are all the work of Your hand.",
+    read: "Oh, that You would tear open the sky and come down! That's how this prayer begins. The people know that they've gone wrong, and that even their best deeds don't look clean. The temple is burned. Still, they say, You're our Father, we're the clay, and You're the potter. Please don't be silent.",
+    reflect: "What might God be shaping in you right now?",
+    extra: [{ about: "Nature", ask: "“We all wither like a leaf.” What do you feel in the fall?" }],
+  },
+  65: {
+    think: [
+      { about: "Everyday life", ask: "When did an answer come before you'd finished asking?" },
+      { about: "Work", ask: "What would you build or plant if you knew that you'd get to enjoy it?" },
+    ],
+    title: "Before they call",
+    verse: "24",
+    quote: "Even before they call, I will answer, and while they are still speaking, I will hear.",
+    read: "God has been holding out His hands all day to people who don't want Him. Some even say, keep away, I'm holier than you. Then He describes what He's going to make: new heavens and a new earth. There's no more crying. People live in the houses they build and eat what they plant, and the wolf eats beside the lamb.",
+    reflect: "Which part of this new world do you look forward to most?",
+    extra: [{ about: "With others", ask: "What does it look like when someone acts holier than others? What does God think of it here?" }],
+  },
+  66: {
+    think: [
+      { about: "Family", ask: "How were you comforted when you were small, and by whom?" },
+      { about: "With others", ask: "Who needs that kind of comfort now, even though they're grown up?" },
+    ],
+    title: "As a mother comforts",
+    verse: "13",
+    quote: "As a mother comforts her son, so will I comfort you",
+    read: "Heaven is God's throne, and He doesn't need a house. He looks for someone who's humble and who takes His word seriously. He'll comfort His people as a mother does, with peace like a river. This last chapter of Isaiah ends with every nation coming to worship, and with a sober warning.",
+    reflect: "What would you like to be comforted about?",
+    extra: [{ about: "Church life", ask: "If God doesn't need a building, what are our church buildings good for?" }],
   },
 };

@@ -60,6 +60,18 @@ export default {
     reflect: "“I will not be mastered by anything” (verse 12). What has too much control over you?",
     extra: [{ about: "Second chances", ask: "“That is what some of you were” (verse 11). What does that past tense mean to you?" }],
   },
+  7: {
+    think: [
+      { about: "Family", ask: "What is good about being married, and what is good about being single? Which do people talk about less?" },
+      { about: "Everyday life", ask: "What do you keep waiting for before you feel that your life can start?" },
+    ],
+    title: "Called to live in peace",
+    verse: "17",
+    quote: "each one should lead the life that the Lord has assigned to him",
+    read: "The church has written to Paul with questions about marriage. He says that being married is good, and so is being single, and each has its own gift. He's careful to say when something comes from the Lord and when it's his own judgment. In the middle he tells them that God has called them to live in peace. Christians apply parts of this chapter in different ways.",
+    reflect: "What can you do for God just where you are?",
+    extra: [{ about: "With others", ask: "How could your church, or your family, make single people feel more at home?" }],
+  },
   8: {
     think: [
       { about: "With others", ask: "When have you been right in a way that hurt somebody?" },
@@ -96,6 +108,18 @@ export default {
     reflect: "Does it help you to know that others face the same thing?",
     extra: [{ about: "Food", ask: "“Whether you eat or drink or whatever you do” (verse 31). How could a meal be for the glory of God?" }],
   },
+  11: {
+    think: [
+      { about: "Church life", ask: "What do you think about during the Lord's Supper?" },
+      { about: "With others", ask: "Who tends to come late, or last, or with nothing? How can you wait for them?" },
+    ],
+    title: "Wait for one another",
+    verse: "24",
+    quote: "do this in remembrance of Me.",
+    read: "The first part is about head coverings, and churches understand it in different ways. The second part is about the Lord's Supper. Some people were eating everything before others came, and poor members went hungry. Paul reminds them of the night when Jesus took bread and gave thanks. So, he says, wait for one another.",
+    reflect: "What would you like to remember about Jesus this week?",
+    extra: [{ about: "Everyday life", ask: "How does eating together change the way people treat each other?" }],
+  },
   12: {
     think: [
       { about: "At work", ask: "Whose job is never noticed until it isn't done?" },
@@ -120,6 +144,18 @@ export default {
     read: "We often hear this chapter at weddings. Paul wrote it to a church that was quarreling over who had the best gifts. Everything he says about love is something you can do on a hard day.",
     reflect: "Who has loved you this way?",
     extra: [{ about: "Looking ahead", ask: "“Now I know in part” (verse 12). What do you hope to understand someday?" }],
+  },
+  14: {
+    think: [
+      { about: "Church life", ask: "What helps a visitor understand what's going on in your church?" },
+      { about: "With others", ask: "Who has said something that built you up? What was it?" },
+    ],
+    title: "So that everyone is built up",
+    verse: "26",
+    quote: "All of these must be done to build up the church.",
+    read: "Paul compares speaking to music: if the notes aren't clear, nobody knows the tune. He'd like people to say things that strengthen, encourage and comfort, and he wants a visitor to be able to follow. Christians differ about tongues, and about verses 34 and 35. The aim he gives for all of it is to build people up in peace.",
+    reflect: "Before you speak today, could you ask whether it will strengthen, encourage or comfort?",
+    extra: [{ about: "Everyday life", ask: "Where do people talk without being understood: at work, at the doctor's, at home?" }],
   },
   15: {
     think: [

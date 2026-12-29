@@ -24,6 +24,18 @@ export default {
     reflect: "What is something broken near you that you'd like to help mend?",
     extra: [{ about: "With others", ask: "The people answer, “Let us start rebuilding.” What have you built or fixed together with other people?" }],
   },
+  3: {
+    think: [
+      { about: "With others", ask: "Who works next to you? What would you miss if they weren't there?" },
+      { about: "Everyday life", ask: "What needs repair right in front of your own house?" },
+    ],
+    title: "Next to him",
+    verse: "28",
+    quote: "each of the priests made repairs in front of his own house.",
+    read: "It looks like a list of names, and it's a wonderful one. Priests, goldsmiths, a perfume maker, rulers and one man's daughters all work on the wall, side by side. “Next to him” comes up again and again. Many of them fix the part in front of their own house. Some important men won't help, and the work goes on without them.",
+    reflect: "What small section could you take care of, without trying to do the whole wall?",
+    extra: [{ about: "Work", ask: "What job have you done that had nothing to do with your training?" }],
+  },
   4: {
     think: [
       { about: "At work", ask: "What have you nearly quit when you were halfway through?" },
@@ -67,6 +79,18 @@ export default {
     reflect: "What is your “great work” right now, even if it looks small to others?",
     extra: [{ about: "At work", ask: "Is there something you need to say no to more than once?" }],
   },
+  7: {
+    think: [
+      { about: "Everyday life", ask: "Finishing the wall wasn't the end. What came after something you thought was finished?" },
+      { about: "Work", ask: "Hananiah was chosen because he was faithful. What do you look for in someone you put in charge?" },
+    ],
+    title: "A big city with few people",
+    verse: "2",
+    quote: "he was a faithful man who feared God more than most.",
+    read: "The wall is done, but the city is mostly empty, and the houses aren't rebuilt. Nehemiah puts good people in charge and sets guards, some of them at their own homes. Then he finds the list of the families who first came back. The names and numbers go on and on. Each one was somebody who came home.",
+    reflect: "How does it feel to think that God knows your name in a very long list?",
+    extra: [{ about: "Family", ask: "What list or record holds the names of your family?" }],
+  },
   8: {
     think: [
       { about: "Reading", ask: "Who has helped you to understand something in the Bible?" },
@@ -90,5 +114,29 @@ export default {
     read: "The people gather to listen, confess and worship, for a good part of the day. The Levites pray through the whole story, from creation to Abram to the wilderness. They don't leave out the bad parts. Again and again, the people turned away, and again and again God didn't leave them.",
     reflect: "What does “slow to anger” mean to you, when you think about God?",
     extra: [{ about: "Thanks", ask: "Their clothes didn't wear out in forty years. What small daily thing could you thank God for?" }],
+  },
+  12: {
+    think: [
+      { about: "Music", ask: "When have you sung or made music with a lot of people? What was it like?" },
+      { about: "Thanks", ask: "What have you finished that deserves a party?" },
+    ],
+    title: "Heard from far away",
+    verse: "43",
+    quote: "The women and children also rejoiced, so that the joy of Jerusalem was heard from afar.",
+    read: "It's time to dedicate the wall. Singers and musicians come in from the villages. Nehemiah sends two big choirs along the top of the wall in opposite directions, and they meet at the house of God. They're walking on the wall that people had laughed at. People far away can hear how happy they are.",
+    reflect: "What would you like people to hear coming from your home?",
+    extra: [{ about: "With others", ask: "Children were part of the celebration. How do you include them in the big moments?" }],
+  },
+  13: {
+    think: [
+      { about: "Everyday life", ask: "Which good habit slips as soon as nobody's watching?" },
+      { about: "Church life", ask: "The singers had to go back to their fields. How are the people who serve your church taken care of?" },
+    ],
+    title: "While I was away",
+    verse: "31",
+    quote: "Remember me, O my God, with favor.",
+    read: "Nehemiah goes away for a while, and when he comes back, things have slipped. An old opponent has a room in the temple. The singers haven't been given their food, so they've gone home to farm. People are doing business on the Sabbath. Nehemiah gets angry, sometimes very angry, and starts setting things right again.",
+    reflect: "What would you like God to remember about you?",
+    extra: [{ about: "Work", ask: "What do you think of the way Nehemiah handled it? What would you have done the same, or differently?" }],
   },
 };

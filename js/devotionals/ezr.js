@@ -36,4 +36,66 @@ export default {
     reflect: "What new beginning also makes you miss something?",
     extra: [{ about: "With others", ask: "How do you make room for both when people feel differently about the same day?" }],
   },
+  4: {
+    think: [
+      { about: "Work", ask: "What good thing did you start and then have to stop?" },
+      { about: "Hard times", ask: "What discourages you most: people, paperwork, money, time?" },
+    ],
+    title: "The work was stopped",
+    verse: "4",
+    quote: "Then the people of the land set out to discourage the people of Judah and make them afraid to build.",
+    read: "The people have come home and started to rebuild the temple. Neighbors offer to help, and the leaders say no. After that, the neighbors work hard to discourage them, for years. Letters go to the king, saying that the city has always been trouble. At last an order comes, and the building stops.",
+    reflect: "Is there something God may not be finished with, even if it's at a standstill?",
+    extra: [{ about: "With others", ask: "When is it right to turn down help? How can you do that without making an enemy?" }],
+  },
+  5: {
+    think: [
+      { about: "Work", ask: "Whose encouragement got you going again?" },
+      { about: "Everyday life", ask: "How do you answer when somebody official starts asking questions?" },
+    ],
+    title: "The eye of their God",
+    verse: "5",
+    quote: "But the eye of their God was on the elders of the Jews, so that they were not stopped",
+    read: "The building has stood still for years. Then two prophets, Haggai and Zechariah, speak up, and the people start again, with the prophets helping. The governor comes to ask who gave them permission. They answer him honestly, even about what their fathers did wrong. He writes to the king, and he lets them go on building while they wait.",
+    reflect: "What would it change to know that God has His eye on you while you work?",
+    extra: [
+      { about: "Looking back", ask: "They were honest about their fathers' mistakes. What did you learn from the mistakes of people before you?" },
+    ],
+  },
+  6: {
+    think: [
+      { about: "Everyday life", ask: "When did help come from someone you had thought of as an opponent?" },
+      { about: "Work", ask: "How do you celebrate when something is finished at last?" },
+    ],
+    title: "Finished, with joy",
+    verse: "22",
+    quote: "because the LORD had made them joyful",
+    read: "King Darius has the archives searched, and the old order from Cyrus turns up in another city. Not only may the people build, but the king will pay for it. The very governor who had questioned them now helps. The temple is finished, and they celebrate with joy. Others who want to seek God are welcome at the Passover, too.",
+    reflect: "What are you still waiting to see finished?",
+    extra: [{ about: "History", ask: "An old scroll changed everything. Which old letter or paper matters in your family?" }],
+  },
+  7: {
+    think: [
+      { about: "Family", ask: "Who taught you by the way they lived?" },
+      { about: "Everyday life", ask: "Studying, doing, teaching: which comes most easily to you, and which is hardest?" },
+    ],
+    title: "Study it, do it, teach it",
+    verse: "10",
+    quote: "For Ezra had set his heart to study the Law of the LORD, to practice it, and to teach its statutes and ordinances in Israel.",
+    read: "Ezra is a scribe who knows God's law very well. The order in verse 10 is worth noticing: he studies it, he lives it, and then he teaches it. The king sends him to Jerusalem with silver, gold and a letter. Ezra thanks God for this kindness, and he takes courage.",
+    reflect: "What have you set your heart on? How would people know?",
+    extra: [{ about: "Work", ask: "Ezra took courage because of God's help. What would you try if you had a bit more courage?" }],
+  },
+  8: {
+    think: [
+      { about: "Travel", ask: "How do you pray before a trip? Who waits to hear that you've arrived?" },
+      { about: "Money", ask: "Ezra had everything weighed and written down. Why is that kind of care good for everyone?" },
+    ],
+    title: "Too embarrassed to ask",
+    verse: "23",
+    quote: "So we fasted and petitioned our God about this, and He granted our request.",
+    read: "Ezra has to take families and a great deal of silver and gold across dangerous country. He's told the king that God will look after them, so he's ashamed to ask for soldiers. They stop by a river, fast and pray for a safe trip. He also weighs the treasure carefully and hands it to people he trusts. They arrive safely.",
+    reflect: "Where have your words about trusting God been put to the test?",
+    extra: [{ about: "With others", ask: "Nehemiah did accept soldiers from the king (Nehemiah 2:9). How can both choices be faith?" }],
+  },
 };
