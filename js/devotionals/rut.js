@@ -41,6 +41,18 @@ export default {
     ],
     more: [{ who: "BibleProject", what: "Guide to Ruth", url: "https://bibleproject.com/guides/book-of-ruth/" }],
   },
+  3: {
+    think: [
+      { about: "Everyday life", ask: "What do people in your town know about you?" },
+      { about: "Marriage and love", ask: "How do you know when someone can be trusted with something delicate?" },
+    ],
+    title: "Do not be afraid",
+    verse: "11",
+    quote: "all my fellow townspeople know that you are a woman of noble character.",
+    read: "Naomi is thinking about somebody else's future again, and it's Ruth's. Ruth goes at night to ask Boaz for his protection. It takes courage, and it could go badly. He speaks gently to her, and he sends her home with her shawl full of barley. Then the two women have to wait.",
+    reflect: "What would you ask for, if you were as brave as Ruth?",
+    extra: [{ about: "Family", ask: "Naomi says to wait. What helps you to wait after you've done all that you can?" }],
+  },
   4: {
     think: [
       { about: "Friends", ask: "The neighbors saw the good before Naomi said it. Who helps you to notice yours?" },

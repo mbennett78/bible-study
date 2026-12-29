@@ -12,6 +12,18 @@ export default {
     reflect: "What have you been through that could help somebody else?",
     extra: [{ about: "Prayer", ask: "“You help us by your prayers” (verse 11). Whom are you helping that way?" }],
   },
+  3: {
+    think: [
+      { about: "Everyday life", ask: "If your life were a letter, what would people read in the first line?" },
+      { about: "At work", ask: "Whom would you gladly write a recommendation for? What would you say?" },
+    ],
+    title: "A letter from Christ",
+    verse: "3",
+    quote: "written not with ink but with the Spirit of the living God",
+    read: "Some people carry letters of recommendation. Paul says that he doesn't need one, because the people themselves are his letter. Anyone can read them. Then he remembers Moses, whose face shone, and he says that all of us, with nothing covering our faces, are being changed little by little.",
+    reflect: "How are you different from the way you were ten years ago?",
+    extra: [{ about: "With others", ask: "What do people hide behind? What helps them put it down?" }],
+  },
   4: {
     think: [
       { about: "Everyday life", ask: "What plain thing do you own that holds something precious?" },
@@ -41,6 +53,18 @@ export default {
       { about: "With others", ask: "An ambassador speaks for someone else. If people knew God only through you, what would they think He's like?" },
     ],
     more: [{ who: "Orange View Church of Christ", what: "A new creation", url: "https://followthebible.com/devotional/a-new-creation" }],
+  },
+  8: {
+    think: [
+      { about: "Money", ask: "Have you ever been helped by someone who had less than you?" },
+      { about: "Everyday life", ask: "The Corinthians started well and hadn't finished. What have you started that deserves to be finished?" },
+    ],
+    title: "More than they were able",
+    verse: "3",
+    quote: "they gave according to their ability and even beyond it.",
+    read: "The churches in Macedonia are poor and having a hard time, and they beg to be allowed to help. Paul tells the Corinthians about them. He doesn't give an order. He talks about Jesus, who was rich and became poor. And he says that a gift is measured by what someone has, and not by what they don't have.",
+    reflect: "What do you have enough of right now that someone else is short of?",
+    extra: [{ about: "At work", ask: "Paul is careful that nobody can question how the money is handled. Why does that matter?" }],
   },
   9: {
     think: [

@@ -60,6 +60,40 @@ export default {
       },
     ],
   },
+  6: {
+    think: [
+      { about: "Health", ask: "When did you last eat a meal without hurrying?" },
+      { about: "At work", ask: "How do you know that you need a rest? Who tells you?" },
+    ],
+    title: "Rest for a while",
+    verse: "31",
+    quote: "Come with Me privately to a solitary place, and let us rest for a while.",
+    read: "The disciples come back with a great deal to tell, and Jesus sees that they haven't even had time to eat. He tells them to come and rest. When they get there the crowd is waiting. He looks at the people and sees sheep without a shepherd, and He feels for them.",
+    reflect: "What would a “solitary place” be for you this week?",
+    extra: [
+      {
+        about: "Hard choices",
+        ask: "Herod did what he knew was wrong because his guests were watching (verse 26). When is it hardest to change your mind in front of people?",
+      },
+    ],
+  },
+  8: {
+    think: [
+      { about: "Everyday life", ask: "What have you come to understand slowly, a little at a time?" },
+      { about: "With others", ask: "When someone sees only part of the picture, how can you be patient with them?" },
+    ],
+    title: "Trees walking around",
+    verse: "24",
+    quote: "I can see the people, but they look like trees walking around.",
+    read: "Jesus takes a blind man by the hand and leads him out of the village. The man's sight comes back in two steps, and at first everything is a blur. In the same chapter the disciples are only beginning to see who Jesus is. Peter gets it right, and a moment later he gets it wrong.",
+    reflect: "“Who do you say I am?” How would you answer Him today?",
+    extra: [
+      {
+        about: "Money",
+        ask: "“What does it profit a man to gain the whole world, yet forfeit his soul?” (verse 36). What is too high a price for success?",
+      },
+    ],
+  },
   9: {
     think: [
       { about: "Thinking it through", ask: "Can someone believe and doubt at the same time? Have you?" },
@@ -99,6 +133,35 @@ export default {
       {
         about: "Thinking it through",
         ask: "Heart, soul, mind and strength (verse 30): which of these comes easiest when you love God? Which is hardest?",
+      },
+    ],
+  },
+  14: {
+    think: [
+      { about: "Everyday life", ask: "What does it mean to do what you could, and leave the rest?" },
+      { about: "With others", ask: "Peter was so sure of himself. When have you surprised yourself by letting someone down?" },
+    ],
+    title: "She has done what she could",
+    verse: "8",
+    quote: "She has done what she could",
+    read: "A woman breaks open a jar that cost about a year's pay and pours it all out. People scold her. Jesus calls it beautiful. That same week one friend sells Him, three fall asleep, and Peter says that he doesn't know Him. When the rooster crows, Peter breaks down and weeps.",
+    reflect: "What would you pour out for someone you love?",
+    extra: [{ about: "Music", ask: "They sang a hymn before they went out into that night (verse 26). What song would you want with you?" }],
+  },
+  16: {
+    think: [
+      { about: "Everyday life", ask: "What have you worried about on the way that was already taken care of?" },
+      { about: "With others", ask: "How might Peter have felt when he heard his own name?" },
+    ],
+    title: "Who will roll away the stone?",
+    verse: "3",
+    quote: "Who will roll away the stone from the entrance of the tomb?",
+    read: "The women buy spices and set out at sunrise, and they don't know how they'll get in. They go anyway. When they look up, the stone has already been moved. The message they're given has one friend's name in it, the one who had said that he didn't know Jesus: “tell His disciples and Peter.”",
+    reflect: "What stone do you wonder about?",
+    extra: [
+      {
+        about: "A closer look",
+        ask: "Many Bibles have a note that some of the oldest copies end at verse 8. How does the story feel if you stop there?",
       },
     ],
   },

@@ -29,6 +29,20 @@ export default {
       },
     ],
   },
+  3: {
+    think: [
+      { about: "Family", ask: "Did someone tell you that they were proud of you? What did it mean, or what would it have meant?" },
+      { about: "Everyday life", ask: "John speaks plainly, and people walk a long way to hear it. Why might they?" },
+    ],
+    title: "My beloved Son",
+    verse: "17",
+    quote: "This is My beloved Son, in whom I am well pleased!",
+    read: "John is in the wilderness, dressed in camel's hair, telling people to turn around. Crowds come to him. Then Jesus comes too, and John thinks that it ought to be the other way around. When Jesus comes up out of the water, a voice from heaven says how much He is loved.",
+    reflect: "What would you like to turn around from, or turn toward?",
+    extra: [
+      { about: "A closer look", ask: "In Matthew, Jesus hasn't preached or healed anyone yet when He hears these words. Why might that matter?" },
+    ],
+  },
   4: {
     think: [
       { about: "Health", ask: "When are you most easily tempted: hungry, tired, lonely or bored?" },
@@ -87,6 +101,18 @@ export default {
       { who: "Orange View Church of Christ", what: "Built on the rock", url: "https://followthebible.com/devotional/built-on-the-rock-2026-06-30" },
     ],
   },
+  8: {
+    think: [
+      { about: "At work", ask: "The officer speaks up for someone who works for him. Who has done that for you?" },
+      { about: "Health", ask: "What does it mean to be touched when you're sick?" },
+    ],
+    title: "Just say the word",
+    verse: "8",
+    quote: "But just say the word, and my servant will be healed.",
+    read: "People come to Jesus one after another. A man with leprosy is touched, perhaps for the first time in years. A Roman officer asks for help, not for himself but for his servant, and Jesus is amazed at his faith. He touches the hand of Peter's mother-in-law and her fever is gone, and later He calms a storm.",
+    reflect: "“Lord, if You are willing.” What would you say next?",
+    extra: [{ about: "With others", ask: "Jesus finds great faith in an outsider. Where have you found it unexpectedly?" }],
+  },
   9: {
     think: [
       { about: "At work", ask: "If someone wrote about you at work on an ordinary day, what would they see?" },
@@ -98,6 +124,18 @@ export default {
     read: "Matthew is at his tax booth on an ordinary working day. People didn't like tax collectors. He gets up and goes, and the next thing we hear is that there's a dinner at his house and it's full of people like him. Some religious people don't care for it.",
     reflect: "“I desire mercy, not sacrifice” (verse 13). Where could you choose mercy this week?",
     extra: [{ about: "With others", ask: "Two blind men, a sick woman and a grieving father all come to Him. What do they have in common?" }],
+  },
+  10: {
+    think: [
+      { about: "Nature", ask: "What small creature have you stopped to watch lately?" },
+      { about: "At work", ask: "How do you keep going after a door is closed in your face?" },
+    ],
+    title: "More than many sparrows",
+    verse: "31",
+    quote: "you are worth more than many sparrows.",
+    read: "Jesus is sending His twelve friends out for the first time, and He's honest about it. Some doors will be closed. Some people will be against them. Three times He tells them not to be afraid. He points to sparrows, two for a penny, and says that not one of them falls without the Father.",
+    reflect: "What would you do differently if you really believed you were worth that much?",
+    extra: [{ about: "With others", ask: "Even a cup of cold water counts (verse 42). What small thing could you give today?" }],
   },
   11: {
     think: [
@@ -137,6 +175,18 @@ export default {
     extra: [
       { about: "At the table", ask: "Earlier that day He fed a crowd with five loaves and two fish. What small thing have you seen go a long way?" },
     ],
+  },
+  17: {
+    think: [
+      { about: "Everyday life", ask: "What moment did you wish you could stay in?" },
+      { about: "Family", ask: "The father says, “Lord, have mercy on my son.” For whom have you prayed that way?" },
+    ],
+    title: "They saw no one except Jesus",
+    verse: "7",
+    quote: "Do not be afraid.",
+    read: "On a mountain three friends see Jesus shining like the sun. Peter wants to put up shelters and stay. Then comes the cloud and the voice, and they're facedown on the ground. Jesus walks over and touches them. At the bottom of the mountain a worried father is waiting for help.",
+    reflect: "What do you bring back down with you after a good moment?",
+    extra: [{ about: "Nature", ask: "A mustard seed is tiny (verse 20). What small faith do you have today?" }],
   },
   18: {
     think: [
@@ -188,6 +238,30 @@ export default {
     reflect: "When were you the one who came late and was paid in full?",
     extra: [{ about: "Everyday life", ask: "How does comparing change the way you feel about what you have?" }],
   },
+  21: {
+    think: [
+      { about: "Everyday life", ask: "How would you answer the city's question in your own words?" },
+      { about: "Family", ask: "One son says no and then goes. The other says yes and doesn't. Which one are you more like?" },
+    ],
+    title: "The whole city was stirred",
+    verse: "10",
+    quote: "Who is this?",
+    read: "Jesus rides into Jerusalem on a borrowed donkey, and people put their cloaks on the road for Him. The next stop is the temple, where He turns over tables. Then the blind and the lame come to Him there, and children are shouting. Some people are happy that day, and some are furious.",
+    reflect: "What would you lay down on the road for Him?",
+    extra: [{ about: "With others", ask: "The children were too loud for some people. What have you learned from a child's noise?" }],
+  },
+  24: {
+    think: [
+      { about: "In the news", ask: "What news makes you wonder how it will all end?" },
+      { about: "Everyday life", ask: "How do you get ready for something when you don't know the date?" },
+    ],
+    title: "My words will never pass away",
+    verse: "35",
+    quote: "Heaven and earth will pass away, but My words will never pass away.",
+    read: "The disciples ask when it will all happen, and what the sign will be. Jesus tells them about wars and earthquakes, and about people who will claim too much. Careful readers put the pieces together in different ways. He says plainly that nobody knows the day. He asks them to be found doing their work.",
+    reflect: "If He came today, what would you like to be found doing?",
+    extra: [{ about: "With others", ask: "“The love of most will grow cold” (verse 12). What keeps yours warm?" }],
+  },
   25: {
     think: [
       { about: "Everyday life", ask: "When has a small kindness meant more to you than the person knew?" },
@@ -222,6 +296,18 @@ export default {
         ask: "A woman pours out costly perfume and is scolded for it, and Jesus calls it beautiful. What have you given that others called a waste?",
       },
     ],
+  },
+  27: {
+    think: [
+      { about: "Everyday life", ask: "Whom in this chapter do you find yourself watching? Why?" },
+      { about: "With others", ask: "Pilate's wife sent him a warning. When did you know that something was wrong, and what did you do?" },
+    ],
+    title: "From a distance",
+    verse: "55",
+    quote: "And many women were there, watching from a distance.",
+    read: "This is the longest day. Judas says that he has sinned, and the priests shrug it off. Pilate washes his hands. Simon from Cyrene is made to carry the cross. A Roman officer says what others wouldn't. The women who had followed Jesus from Galilee can't stop it, and they don't leave.",
+    reflect: "What would you like to say to Jesus here?",
+    extra: [{ about: "A closer look", ask: "Joseph gives his own new tomb. What is something you would find hard to give?" }],
   },
   28: {
     think: [

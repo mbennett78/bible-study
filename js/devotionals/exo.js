@@ -80,6 +80,20 @@ export default {
     reflect: "How do you tell the difference between a time to be still and a time to move?",
     extra: [{ about: "With others", ask: "Who has stayed calm for you when you couldn't?" }],
   },
+  15: {
+    think: [
+      { about: "Music", ask: "What song would you sing if you'd just come through something hard?" },
+      { about: "Everyday life", ask: "How long does a good feeling last for you after things go well?" },
+    ],
+    title: "Singing on the other side",
+    verse: "2",
+    quote: "The LORD is my strength and my song",
+    read: "They've come through the sea, and the first thing they do is sing. Miriam takes a tambourine, and the women go out dancing after her. Three days later there's no water that they can drink, and the people are grumbling. Both of these are in the same chapter.",
+    reflect: "What has God brought you through that you haven't thanked Him for?",
+    extra: [
+      { about: "Nature", ask: "After the bitter water they come to twelve springs and seventy palm trees. Where is your Elim, your place to rest?" },
+    ],
+  },
   16: {
     think: [
       { about: "Food", ask: "What meal have you been most thankful for in your life?" },
