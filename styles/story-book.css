@@ -1,0 +1,154 @@
+/* The kids' story library (js/screens/story-list.js) and its books (js/screens/story-book.js) */
+
+/* ---------- A book, in full screen ---------- */
+.story-book {
+  --cream: #fffdf6;
+  --ink: #2c2118;
+  /* all the width that leaves room for up to three lines of words and the buttons */
+  --pic: min(100vw, 180dvh - 430px - 1.8 * (var(--top-clear) + env(safe-area-inset-bottom)));
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: calc(60px + var(--top-clear)) env(safe-area-inset-right) calc(8px + env(safe-area-inset-bottom)) env(safe-area-inset-left);
+  overflow: hidden;
+  border: 0;
+  background: #26333d;
+  color: var(--cream);
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.story-book[open] { display: grid; align-items: center; }
+.sb-top {
+  position: absolute;
+  z-index: 4;
+  top: calc(8px + var(--top-clear));
+  right: calc(10px + env(safe-area-inset-right));
+  left: calc(14px + env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#storyName { flex: 1; min-width: 0; margin: 0; overflow: hidden; font: 700 1.1rem/1.2 var(--serif); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.story-book button {
+  min-width: 46px;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 23px;
+  background: var(--cream);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+}
+.story-book button:disabled { opacity: .45; }
+.sb-top .ws-close { width: auto; padding: 0 16px; font-size: 1rem; white-space: nowrap; }
+.sb-top [data-zoom] { padding: 0; font-size: 1.4rem; line-height: 1; }
+.sb-stage { min-width: 0; text-align: center; }
+#storyArt { width: var(--pic); margin: 0 auto; }
+#storyArt .picture-book { margin: 0; }
+.story-book.zoomed #storyArt { cursor: grab; }
+.sb-side { display: none; }
+
+/* The words, in a bubble that belongs to the picture, big enough for a child who is learning to read */
+.sb-words {
+  position: relative;
+  z-index: 3;
+  width: fit-content;
+  max-width: min(94vw, 34em);
+  margin: 12px auto;
+  padding: 9px 20px 11px;
+  border: 3px solid #4a3423;
+  border-radius: 26px;
+  background: var(--cream);
+  color: var(--ink);
+  font: 600 clamp(1.25rem, 2.9vh, 1.85rem) / 1.32 var(--serif);
+  text-wrap: balance;
+}
+.sb-words::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 13px);
+  top: -15px;
+  width: 22px;
+  height: 22px;
+  border: solid #4a3423;
+  border-width: 3px 0 0 3px;
+  border-radius: 5px 0 0;
+  background: linear-gradient(135deg, #fffdf6 54%, transparent 55%);
+  transform: rotate(45deg) skew(12deg, 12deg);
+}
+.sb-turn { position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; gap: clamp(8px, 3vw, 18px); }
+.sb-turn button { min-width: min(116px, 28vw); font-size: 1.08rem; }
+#storyPage { min-width: 6.4em; font-weight: 600; }
+.story-book.zoomed #storyPage { padding: 4px 8px; border-radius: 12px; background: rgb(38 51 61 / .85); }
+.story-book .sb-gentle { position: relative; z-index: 3; display: block; margin: 2px auto 0; background: none; color: inherit; font-size: .92em; font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
+.story-book .sb-gentle[hidden] { display: none; }
+.sb-quote { margin: 6px 12px 0; font: italic .78rem var(--serif); }
+.sb-quote a { color: inherit; }
+
+/* The picture from the Bible page, by itself */
+.story-book[data-at="look"] { --pic: min(100vw, 180dvh - 130px - 1.8 * (var(--top-clear) + env(safe-area-inset-bottom))); }
+.story-book[data-at="look"] :is(.sb-words, .sb-turn, .sb-gentle, .sb-quote) { display: none; }
+.story-book[data-at="look"] #storyName { visibility: hidden; }
+
+/* The cover, and The End: a closed book, with its spine on the left */
+.story-book:is([data-at="cover"], [data-at="end"]) :is(#storyName, [data-zoom], .sb-words, .sb-turn, .sb-gentle, .sb-quote) { display: none; }
+.story-book:is([data-at="cover"], [data-at="end"]) .sb-top { justify-content: flex-end; }
+.story-book:is([data-at="cover"], [data-at="end"]) .sb-card {
+  --pic: 100%;
+  width: min(92vw, 118dvh - 330px - 1.2 * var(--top-clear), 760px);
+  margin: 0 auto;
+  padding: clamp(12px, 3vw, 24px) clamp(12px, 3vw, 24px) clamp(14px, 3vw, 24px) clamp(26px, 5vw, 44px);
+  border-radius: 8px 22px 22px 8px;
+  background: linear-gradient(90deg, #1f5560 0 2.6%, #174049 2.6% 3.2%, #2c6f7b 3.2%);
+  box-shadow: 0 14px 40px rgb(0 0 0 / .45), inset 0 0 0 2px rgb(255 253 246 / .22);
+}
+.story-book:is([data-at="cover"], [data-at="end"]) #storyArt .picture-book { box-shadow: 0 0 0 4px var(--cream); }
+.story-book:is([data-at="cover"], [data-at="end"]) .sb-side { display: block; }
+.sb-side h2 { margin: 18px 0 4px; color: var(--cream); font: 700 clamp(1.7rem, 5.4vmin, 3rem) / 1.12 var(--serif); text-wrap: balance; }
+.sb-side p { margin: 0 0 16px; font-size: 1.15rem; }
+.sb-side button { margin: 3px 5px; padding: 0 24px; font-size: 1.12rem; }
+.sb-side button:not(.sb-main) { background: none; color: inherit; box-shadow: inset 0 0 0 2px var(--cream); }
+
+/* A phone on its side: the picture on the left, with the words and buttons beside it */
+@media (orientation: landscape) and (max-height: 560px) {
+  .story-book { padding-top: calc(8px + env(safe-area-inset-top)); }
+  .sb-top { left: auto; width: calc(100vw - var(--side) - 24px); }
+  .story-book { --side: min(100vw - 270px - env(safe-area-inset-left) - env(safe-area-inset-right), 180dvh - 30px); --pic: 100%; }
+  .story-book[data-at="page"] #storyName { display: none; }
+  .story-book[data-at="page"] .sb-top { justify-content: center; }
+  .story-book[data-at="page"] .sb-stage { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); align-items: center; column-gap: 14px; }
+  .story-book[data-at="page"] .sb-stage > .sb-card { grid-row: 1 / span 4; }
+  .story-book[data-at="page"] .sb-stage > :not(.sb-card) { grid-column: 2; }
+  .sb-words { margin-top: 58px; padding: 7px 14px 8px; font-size: 1.1rem; }
+  .sb-turn { flex-wrap: wrap; gap: 4px 8px; }
+  #storyPage { order: -1; flex-basis: 100%; }
+  .story-book:is([data-at="cover"], [data-at="end"]) .sb-card { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 18px; width: min(92vw, 170dvh); }
+  .sb-side h2 { margin-top: 0; }
+}
+:root[data-graphics="none"] #storyArt { display: none; } /* Text only: the words alone */
+
+/* ---------- The library ---------- */
+.story-list { width: min(40rem, 100vw); }
+.sl-find { position: sticky; top: var(--sl-head, 62px); z-index: 2; width: 100%; min-height: 48px; margin: 6px 0 4px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--card, #fff); color: inherit; font: inherit; }
+.story-list h3 { margin: 16px 2px 6px; font-family: var(--serif); font-size: 1.3rem; }
+.sl-covers { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.sl-cover { display: flex; flex-direction: column; padding: 7px 7px 9px 13px; border: 0; border-radius: 5px 14px 14px 5px; background: linear-gradient(90deg, #1f5560 0 5px, #174049 5px 6px, #2c6f7b 6px); color: #fffdf6; font: inherit; font-weight: 700; line-height: 1.2; text-align: center; }
+.sl-cover .picture-book { width: 100%; margin: 0 0 7px; border-radius: 8px; }
+.sl-cover .picture-book * { animation: none !important; }
+.sl-cover > span { margin: auto; }
+.sl-book { border-bottom: 1px solid var(--line); }
+.sl-book summary { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 6px; font-size: 1.12rem; font-weight: 700; cursor: pointer; }
+.sl-book summary::before { content: "›"; width: .8em; color: var(--accent); font-size: 1.4em; transition: transform .15s; }
+.sl-book[open] summary::before { transform: rotate(90deg); }
+.sl-count { flex: none; margin-left: auto; color: var(--muted); font-size: .85em; font-weight: 400; }
+.sl-story { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 6px 12px; border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; font-size: 1.05rem; text-align: left; }
+.sl-story small { display: block; color: var(--muted); font-size: .84em; font-weight: 400; }
+.sl-story[aria-current] { background: color-mix(in srgb, var(--accent) 14%, transparent); font-weight: 700; }
+@media (hover: hover) { .sl-story:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); } }

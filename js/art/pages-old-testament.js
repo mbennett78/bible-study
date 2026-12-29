@@ -1,7 +1,7 @@
 // The kids' picture books for the Old Testament. Tools: js/art/picture-book.js and scenery.js.
 // Each page follows its passage, in order. God is never drawn as a person.
 import { backdrop, onePicture, paint, pictureBook, put, someone, storybook } from "./picture-book.js";
-import { WOOD, altar, beam, flames, grain, house, moon, rain, shaded, shadow, starlight, table, tent, tower, waves } from "./scenery.js";
+import { WOOD, altar, beam, flames, grain, house, moon, rain, sail, shaded, shadow, starlight, table, tent, tower, waves } from "./scenery.js";
 
 // Changes used often: appearing, fading away. People stand in their places and never slide.
 const from = (dx, by = 45) => ({ "0": [dx], [`${by}-100`]: [0] });
@@ -271,9 +271,16 @@ const elijah = (chapter) =>
 // dry land (2:10) he goes to Nineveh, and the people turn from doing wrong (3:3-10).
 const jonah = (chapter) =>
   storybook(chapter, "jonah", "Jonah runs away from God on a ship, and a storm comes. A great fish swallows him, and inside it he prays. God brings him back to land, and Jonah tells the city of Nineveh to turn back to God. They listen.", [
-    { from: { "JON.1": 1 }, words: "Jonah runs away from God on a ship, and a great storm comes.", seconds: 9, parts: [
+    { from: { "JON.1": 1 }, words: "God tells Jonah to go to the big city of Nineveh. The people there are doing wrong.", seconds: 9, parts: [backdrop("hills_dusk"), paint(beam(180, 170)), someone("jonah", 180, { size: 118 })] },
+    { from: { "JON.1": 3 }, words: "But Jonah runs away from God. He finds a ship that is going the other way, and he gets on it.", seconds: 10, parts: [
+      backdrop("calm_sea"), paint(sail(184, 140, 0.9)), put("jonah_worried", 146, 158, 88, { ...air, loop: "breathe" }), put("man_blue", 220, 158, 84, { ...air, flip: true, loop: "breathe" }), paint(ship(), { loop: "float" }), paint(waves("calm_waves", 162), { loop: "drift", wait: 8 }),
+    ] },
+    { from: { "JON.1": 4 }, words: "God sends a great storm. The sailors are afraid, and Jonah knows it is because he ran away.", seconds: 9, parts: [
       backdrop("storm_sea"), paint(rain, { loop: "rain" }),
       put("jonah_worried", 150, 158, 86, { ...air, loop: "float" }), put("man_blue_sad", 214, 158, 80, { ...air, loop: "float" }), paint(ship(), { loop: "float" }), paint(waves("storm_waves", 162), { loop: "drift", wait: 8 }),
+    ] },
+    { from: { "JON.1": 12 }, words: "Jonah tells the sailors to throw him into the sea. They do, and the sea grows calm.", seconds: 10, parts: [
+      backdrop("calm_sea"), put("man_blue_sad", 140, 146, 78, { ...air, loop: "breathe" }), put("man_green_sad", 214, 146, 78, { ...air, flip: true, loop: "breathe" }), paint(`<g transform="translate(0 -12)">${ship()}</g>`, { loop: "float" }), put("jonah_worried", 304, 196, 70, { ...air, loop: "float" }), paint(waves("calm_waves", 160), { loop: "drift", wait: 8 }),
     ] },
     { from: { "JON.1": 17 }, words: "The LORD sends a great fish, and it swallows Jonah.", seconds: 9, parts: [backdrop("jonah_great_fish")] },
     { from: { "JON.2": 1 }, words: "Inside the fish, Jonah prays to God. He is there for three days and three nights.", seconds: 10, parts: [backdrop("jonah_prays_in_fish")] },
@@ -561,7 +568,7 @@ const jobHappy = () =>
   ]);
 
 // The king's gold statue (3:1)
-const GOLD_STATUE = shaded(["#ffeaa0", "#e6b23a", "#8f6114"], (gold) => `<g stroke="#6f4a10" stroke-width="1.6" stroke-linejoin="round" fill="${gold}"><path d="M34 182 v-9 h62 v9 Z M41 173 v-10 h48 v10 Z"/><path d="M50 163 C 51 140, 51 128, 49 112 H 81 C 79 128, 79 140, 80 163 Z"/><path d="M42 92 C 42 80, 54 76, 65 76 C 76 76, 88 80, 88 92 C 88 104, 82 114, 65 114 C 48 114, 42 104, 42 92 Z"/><path d="M53 58 C 53 46, 77 46, 77 58 V 66 C 77 80, 53 80, 53 66 Z"/><path d="M50 57 C 50 36, 80 36, 80 57 Z"/></g><path d="M46 100 C 56 90, 74 90, 84 100 M50 106 C 60 98, 70 98, 80 106 M57 116 V 162 M65 116 V 162 M73 116 V 162 M50 57 H 80 M59 65 h3 M68 65 h3 M61 71 h8" fill="none" stroke="#6f4a10" stroke-width="1.2" stroke-linecap="round" opacity=".7"/><path d="M53 84 C 50 88, 49 92, 49 97 M54 120 V 158 M58 44 C 55 47, 54 50, 54 54" fill="none" stroke="#fff6cf" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>`, { x2: 1, y2: 0.3 });
+export const GOLD_STATUE = shaded(["#ffeaa0", "#e6b23a", "#8f6114"], (gold) => `<g stroke="#6f4a10" stroke-width="1.6" stroke-linejoin="round" fill="${gold}"><path d="M34 182 v-9 h62 v9 Z M41 173 v-10 h48 v10 Z"/><path d="M50 163 C 51 140, 51 128, 49 112 H 81 C 79 128, 79 140, 80 163 Z"/><path d="M42 92 C 42 80, 54 76, 65 76 C 76 76, 88 80, 88 92 C 88 104, 82 114, 65 114 C 48 114, 42 104, 42 92 Z"/><path d="M53 58 C 53 46, 77 46, 77 58 V 66 C 77 80, 53 80, 53 66 Z"/><path d="M50 57 C 50 36, 80 36, 80 57 Z"/></g><path d="M46 100 C 56 90, 74 90, 84 100 M50 106 C 60 98, 70 98, 80 106 M57 116 V 162 M65 116 V 162 M73 116 V 162 M50 57 H 80 M59 65 h3 M68 65 h3 M61 71 h8" fill="none" stroke="#6f4a10" stroke-width="1.2" stroke-linecap="round" opacity=".7"/><path d="M53 84 C 50 88, 49 92, 49 97 M54 120 V 158 M58 44 C 55 47, 54 50, 54 54" fill="none" stroke="#fff6cf" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>`, { x2: 1, y2: 0.3 });
 
 // The king is furious that three men will not bow (3:13-19). In the fire he sees four, walking and
 // unharmed (3:24-25). They come out without a singed hair (3:26-27).

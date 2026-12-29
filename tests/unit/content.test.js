@@ -329,8 +329,9 @@ test("every chapter has Verse by verse, Scholars and views, and Background notes
   }
 });
 
-// Jesus' own words are quoted in the Gospel stories, from the Berean Standard Bible.
-const mayQuote = (chapter) => /^(MAT|MRK|LUK|JHN)\./.test(chapter);
+// Jesus' own words are quoted in the Gospel stories, and psalms and letters are told in their own words,
+// all from the Berean Standard Bible.
+const mayQuote = (chapter) => /^(MAT|MRK|LUK|JHN|PSA|ISA|PHP|1JN|JOB)\./.test(chapter);
 
 test("the kids' one-scene stories are complete: a real chapter, every picture, short words", async () => {
   const { existsSync } = await import("node:fs");
@@ -354,8 +355,9 @@ test("the kids' full storybooks are complete: pages in verse order, every pictur
   const { FULL_STORIES } = await import("../../js/art/pages-full-stories.js");
   const { SHORT_STORIES } = await import("../../js/art/pages-short-stories.js");
   const { WHOLE_PASSAGES } = await import("../../js/art/pages-whole-passages.js");
+  const { PSALMS_AND_LETTERS } = await import("../../js/art/pages-psalms-and-letters.js");
   for (const [chapter, story] of Object.entries(FULL_STORIES)) {
-    const whole = chapter in WHOLE_PASSAGES; // in the Bible's own words, so a long verse has several pages
+    const whole = chapter in WHOLE_PASSAGES || chapter in PSALMS_AND_LETTERS; // in the Bible's own words, so a long verse has several pages
     const [book, number] = chapter.split(".");
     assert.ok(Number(number) >= 1 && Number(number) <= BOOK_BY_ID[book]?.chapters, chapter);
     assert.ok(!SHORT_STORIES[chapter], `${chapter}: told only once`);

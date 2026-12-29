@@ -95,7 +95,7 @@ function hopInBook(book, x, y) {
   const box = book.getBoundingClientRect();
   const star = document.createElement("span");
   star.className = "pb-tapstar";
-  const zoom = box.width / book.offsetWidth || 1; // in full screen (js/screens/story-full.js)
+  const zoom = box.width / book.offsetWidth || 1; // zoomed in a story book (js/screens/story-book.js)
   star.style.cssText = `left:${(x - box.left) / zoom}px;top:${(y - box.top) / zoom}px`;
   book.append(star);
   setTimeout(() => star.remove(), 900);
