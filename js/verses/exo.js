@@ -4,6 +4,7 @@ export default {
     { v: [1, 7], head: "A family becomes a nation",
       text: "Seventy people went to Egypt with Jacob. Many years later there are too many to count, just as God promised Abraham.",
       old: [
+        ["clarke", "\"The promise to Abraham had been literally fulfilled.\""],
         ["mhenry", "He sees \"God's kindness to Israel, in multiplying them exceedingly\"."],
       ],
     },
@@ -42,6 +43,7 @@ export default {
     { v: [16, 22], head: "A new home in Midian",
       text: "Moses helps some sisters at a well. He marries one of them, Zipporah, and becomes a shepherd.",
       old: [
+        ["jfb", "Moses met the family \"by an act of courtesy and courage\"."],
         ["mhenry", "This should \"encourage us to trust Providence, and to follow it.\""],
       ],
     },
@@ -136,6 +138,7 @@ export default {
     { v: [10, 21], head: "Bricks without straw",
       text: "The slaves have to find their own straw and still make just as many bricks. They blame Moses and Aaron.",
       old: [
+        ["jfb", "\"The greatest darkness is immediately before the dawn\"."],
         ["mhenry", "\"God's time to help is when things are at the worst.\""],
       ],
     },
@@ -596,6 +599,7 @@ export default {
     { v: [31, 40], head: "The lampstand",
       text: "This is a gold lamp with seven lights, shaped like an almond tree in bloom. God showed Moses just how to make it.",
       old: [
+        ["jfb", "\"It was so constructed as to be capable of being taken to pieces for facility in removal.\""],
         ["mhenry", "\"A rich stately candlestick, all of pure gold, not hollow, but solid.\""],
       ],
     },

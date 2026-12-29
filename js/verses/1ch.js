@@ -11,6 +11,7 @@ export default {
     { v: [28, 54], head: "Abraham's bigger family",
       text: "Ishmael's and Esau's families are here too. God didn't forget them.",
       old: [
+        ["jfb", "He calls Ishmael's sons \"the heads of his twelve tribes.\""],
         ["mhenry", "God keeps an account of his people and \"knows them by name\"."],
       ],
     },
@@ -37,6 +38,7 @@ export default {
     { v: [1, 8], head: "More names from Judah",
       text: "These families lived in many towns, and most of them were ordinary people.",
       old: [
+        ["clarke", "\"A genealogy of this tribe has already been given in the second chapter.\""],
         ["jfb", "He says that \"sons of Judah\" here means \"the descendants,\" since most of these people came much later."],
       ],
     },

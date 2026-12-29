@@ -26,6 +26,7 @@ export default {
     { v: [13, 15], head: "Peace to you",
       text: "John hopes to come soon. He says hello to each friend by name.",
       old: [
+        ["gill", "Some things are better said in person. John wanted to talk \"freely and familiarly\" about them."],
         ["johnson", "\"Friends\" is \"an uncommon title in the New Testament\"."],
       ],
     },

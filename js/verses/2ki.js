@@ -52,6 +52,7 @@ export default {
     { v: [21, 27], head: "A terrible end",
       text: "Israel wins, but the king of Moab does something awful to his own son. The army goes home. The Bible doesn't explain any more.",
       old: [
+        ["mhenry", "\"What we wish we readily believe.\""],
         ["wesley", "\"It is good being with those who have God's favour.\""],
       ],
     },
@@ -126,6 +127,7 @@ export default {
     { v: [24, 33], head: "A very bad time",
       text: "An army keeps food out of the city until the people are starving. Terrible things happen, and the king blames Elisha.",
       old: [
+        ["mhenry", "\"Though he cannot help her, he is willing to hear her\"."],
         ["clarke", "\"The king was in deep mourning for the distresses of the people.\""],
       ],
     },
@@ -405,6 +407,7 @@ export default {
     { v: [29, 37], head: "Josiah dies",
       text: "Josiah is killed in a battle. The kings after him go back to the old ways.",
       old: [
+        ["clarke", "\"The change of the name was to show Nechoh's supremacy\"."],
         ["mhenry", "Josiah \"had no clear call to engage in this war\"."],
       ],
     },

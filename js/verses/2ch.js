@@ -113,7 +113,9 @@ export default {
   10: [
     { v: [1, 19], head: "The wrong advice",
       text: "The people ask Rehoboam to make their work lighter. He listens to his young friends and says no, and the kingdom breaks in two.",
-      old: [],
+      old: [
+        ["clarke", "\"Through his folly he lost his kingdom.\""],
+      ],
       today: [{ who: "Robert E. Black", say: "The older men told him to be kind and to think of the people. It was good advice, and he didn't take it.", url: "https://www.abiblecommentary.com/thequeenofsheba.pdf" }],
     },
   ],

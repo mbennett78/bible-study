@@ -18,6 +18,7 @@ export default {
     { v: [47, 54], head: "The Levites",
       text: "The tribe of Levi isn't counted with the army. Their job is to take care of God's tent.",
       old: [
+        ["jfb", "The Levites \"were obliged to keep a register of their own.\""],
         ["moody", "He thought of our own family list: \"Children of God by faith.\""],
       ],
     },
@@ -42,6 +43,7 @@ export default {
     { v: [14, 39], head: "Three families, three jobs",
       text: "Each part of the Levite family has its own things to look after: the curtains, the furniture or the frames.",
       old: [
+        ["jfb", "\"The Levites were appointed to a work on which they entered as soon as they were capable of instruction.\""],
         ["mhenry", "\"Every one knew his place.\""],
       ],
     },
@@ -495,6 +497,7 @@ export default {
     { v: [12, 40], head: "Eight days of joy",
       text: "The Feast of Booths has more offerings than any other week of the year.",
       old: [
+        ["clarke", "\"On each succeeding day one bullock less, till on the seventh day there were only seven, making in all seventy.\""],
         ["moody", "He called the feast days a picture of \"Christ's indwelling in the Christian.\""],
       ],
     },
@@ -541,6 +544,7 @@ export default {
     { v: [28, 42], head: "They get their land",
       text: "Moses agrees, and they build towns there for their families.",
       old: [
+        ["clarke", "\"Those who conquered the cities called them after their own names.\""],
         ["mhenry", "Moses \"gave it to them for a possession.\""],
       ],
     },

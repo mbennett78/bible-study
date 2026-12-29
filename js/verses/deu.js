@@ -388,6 +388,7 @@ export default {
     { v: [13, 30], head: "Marriage laws",
       text: "These laws come from a very different time, and some are hard to read. They punish a man who lies about his wife or who attacks a woman, and they say plainly that she did nothing wrong (22:26).",
       old: [
+        ["jfb", "He thinks that these rules \"might be imperatively needful in the then situation of the Israelites\"."],
         ["mhenry", "\"The nearer any are in relation to us the greater sin it is to belie them and blemish their reputation.\""],
       ],
     },
@@ -412,6 +413,7 @@ export default {
     { v: [1, 5], head: "Marriage and divorce",
       text: "If a man sent his wife away, he had to give her a written paper. Jesus says that this law was given because hearts were hard (Matthew 19:8). A new husband gets a year at home.",
       old: [
+        ["jfb", "Writing the paper \"would afford time for reflection and repentance\"."],
         ["mhenry", "\"It was not sufficient to say that he did not like her, or that he liked another better.\""],
       ],
     },
@@ -547,6 +549,7 @@ export default {
     { v: [15, 43], head: "They forgot",
       text: "The people got comfortable and forgot the Rock who made them. God is sad and angry, and in the end He has mercy.",
       old: [
+        ["jfb", "He explains that Jeshurun \"is a poetical name for Israel.\""],
         ["mhenry", "\"There is nothing got by forgetting God.\""],
       ],
     },

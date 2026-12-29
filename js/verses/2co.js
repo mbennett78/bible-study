@@ -184,6 +184,7 @@ export default {
     { v: [14, 16], head: "I knew you would",
       text: "Paul had told Titus how good these people were, and they didn't let him down.",
       old: [
+        ["clarke", "He says of Titus: \"He loved them because they so loved the apostle\"."],
         ["mcgarvey", "Paul had told Titus \"he would find the Corinthians true and loyal.\""],
       ],
     },

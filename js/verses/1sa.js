@@ -281,6 +281,7 @@ export default {
     { v: [32, 35], head: "Samuel is sad",
       text: "Samuel never goes to see Saul again, but he cries for him.",
       old: [
+        ["clarke", "\"What Samuel did here he did in his magisterial capacity\"."],
         ["mhenry", "\"Samuel mourns day and night for him.\""],
       ],
     },

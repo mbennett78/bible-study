@@ -91,7 +91,9 @@ export default {
     },
     { v: [18, 22], head: "A family that changed the world",
       text: "The baby is King David's grandfather. Many years later, Jesus was born into this same family, in the same town.",
-      old: [],
+      old: [
+        ["jfb", "\"It is evident that whole generations are omitted\"."],
+      ],
       today: [{ who: "Willard Winter", say: "The women of Bethlehem were happy when this baby was born. The greatest joy came when God's Son was born there.", url: "https://www.abiblecommentary.com/biblecommentaryonruthfour.pdf" }],
     },
   ],

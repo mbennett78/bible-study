@@ -575,6 +575,7 @@ export default {
     { v: [1, 16], head: "A song for Egypt",
       text: "Egypt's king thinks that he's a lion, but he's more like a monster splashing in muddy water. God will catch him in a net. The song says that the lights in the sky will go dark.",
       old: [
+        ["jfb", "He takes the sea monster to be \"the crocodile of the Nile.\""],
         ["gill", "other nations would hear of it \"with fear and dread, with consternation and amazement.\""],
       ],
     },

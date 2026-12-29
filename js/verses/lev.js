@@ -112,6 +112,7 @@ export default {
     { v: [1, 10], head: "The guilt offering",
       text: "The priests who serve get a share of the offerings. This is how they are fed.",
       old: [
+        ["jfb", "He thinks that eating \"at a common table\" would help the priests feel like brothers."],
         ["mhenry", "\"The more diligent we are in the services of religion the more we shall reap of the advantages of it.\""],
       ],
     },
@@ -416,6 +417,7 @@ export default {
     { v: [23, 32], head: "Trumpets and the Day of Atonement",
       text: "Trumpets call everyone together, and then comes the most serious day of the year.",
       old: [
+        ["jfb", "He calls it a day when \"the sins of the whole year were expiated.\""],
         ["mhenry", "\"On that day God spoke peace unto his people.\""],
       ],
     },

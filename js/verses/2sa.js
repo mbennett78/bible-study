@@ -194,6 +194,7 @@ export default {
     { v: [26, 31], head: "The war ends",
       text: "Joab wins the long war and lets David finish it.",
       old: [
+        ["jfb", "Joab waited for David because taking the city was \"an honor reserved for the king himself.\""],
         ["mhenry", "He sees it as a sign \"that God did not deal with David according to his sins.\""],
       ],
     },

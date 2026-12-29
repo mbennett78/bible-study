@@ -12,6 +12,7 @@ export default {
     { v: [21, 36], head: "Half finished",
       text: "One tribe after another stops before the job is done. It doesn't seem to matter much yet, but it will.",
       old: [
+        ["jfb", "\"Israelites and natives must have been closely intermingled.\""],
         ["mhenry", "\"Distrust of the power and promise of God lost them their advantages.\""],
       ],
     },
@@ -410,6 +411,7 @@ export default {
     { v: [16, 24], head: "Making it worse",
       text: "The people try to fix one wrong by doing another, and young women are taken from their homes. The Bible doesn't say that this was right.",
       old: [
+        ["clarke", "\"What this feast was is not known\"."],
         ["mhenry", "When it was over, \"they quietly departed in God's peace, every man to his family.\""],
       ],
     },

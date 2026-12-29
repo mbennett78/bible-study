@@ -688,6 +688,7 @@ export default {
     { v: [43, 52], head: "Everyone left Him",
       text: "Judas comes with a crowd and a kiss. In the confusion a young man runs off without his clothes. Many have wondered if that was Mark himself. Background tells more.",
       old: [
+        ["clarke", "\"This circumstance is not related by any other of the evangelists.\""],
         ["mhenry", "Judas was \"abusing the freedom Christ used to allow his disciples\"."],
       ],
     },

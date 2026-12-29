@@ -41,6 +41,7 @@ export default {
     { v: [18, 29], head: "Stay with Him",
       text: "Some people had left and were teaching that Jesus isn't the Christ. John tells his friends to stay with what they first heard.",
       old: [
+        ["gill", "He says of the name Christ that believers get their name from it: \"from whence he is called Christ, and they Christians.\""],
         ["johnson", "\"John writes to them as those who know the truth.\""],
       ],
     },
@@ -57,7 +58,9 @@ export default {
     },
     { v: [4, 12], head: "A changed life",
       text: "People who belong to God don't make a habit of doing wrong. John isn't saying that they never slip, because he has just told us what to do when we sin.",
+      agree: "This is about going on and on in sin as a way of life.",
       old: [
+        ["gill", "\"As a tree is known by its fruits, so is a good man by his good works\"."],
         ["johnson", "\"Whosoever sinneth, that is, sins habitually.\""],
       ],
     },
@@ -109,6 +112,7 @@ export default {
     { v: [6, 12], head: "God's own word about Jesus",
       text: "The Spirit, the water and the blood all point to Jesus. Whoever has Him has life.",
       old: [
+        ["gill", "He says of Jesus that he \"declared himself to be the Son of God, and proved himself to be so by his works and miracles\"."],
         ["johnson", "\"He hath the witness in his changed heart and life.\""],
       ],
     },

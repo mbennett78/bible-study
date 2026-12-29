@@ -126,6 +126,7 @@ export default {
     { v: [25, 32], head: "Noah is born",
       text: "Noah's father hopes that this baby will bring people some rest from hard work.",
       old: [
+        ["clarke", "\"This is the longest life mentioned in Scripture, and probably the longest ever lived\"."],
         ["gill", "Noah would \"be a public good in his day and generation.\""],
       ],
     },
@@ -280,6 +281,7 @@ export default {
     { v: [1, 16], head: "Abram rescues Lot",
       text: "Four kings carry off the people of Sodom, and Lot too. Abram goes after them and brings everyone home.",
       old: [
+        ["jfb", "\"This chapter presents Abram in the unexpected character of a warrior.\""],
         ["mhenry", "\"There was a great deal of bravery in the enterprise itself.\""],
       ],
     },
@@ -367,6 +369,7 @@ export default {
     { v: [1, 14], head: "A dangerous city",
       text: "Two angels come to Sodom, and a crowd tries to hurt them. The angels tell Lot to take his family and leave.",
       old: [
+        ["mhenry", "\"Lot was solicitous to protect them, and now they take effectual care for his safety\"."],
         ["jfb", "He thinks that Lot \"was gradually drawn in\" to the life of the city."],
       ],
     },
@@ -520,6 +523,7 @@ export default {
     { v: [27, 34], head: "A very expensive bowl of soup",
       text: "Esau is so hungry that he trades away his rights as the oldest son. Jacob wasn't being kind either.",
       old: [
+        ["jfb", "The boys were \"opposite to each other in character, manners, and habits.\""],
         ["moody", "\"There was never any food, except the forbidden fruit, so dearly bought as this broth.\""],
       ],
     },

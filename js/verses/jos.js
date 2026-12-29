@@ -176,6 +176,7 @@ export default {
     { v: [24, 29], head: "The battle ends",
       text: "The city falls, and it is left in ruins. The Bible tells about the war plainly, and it can be hard to read.",
       old: [
+        ["clarke", "He says of Joshua: \"He was not only the general, but the standard-bearer\"."],
         ["gill", "Joshua's hand stayed up \"just as the hand of Moses was held up\" in the fight with Amalek."],
       ],
     },
@@ -325,6 +326,7 @@ export default {
     { v: [20, 62], head: "Towns and more towns",
       text: "These are real places where real families lived. Bethlehem's hills are in this part of the land.",
       old: [
+        ["jfb", "\"One gets the best idea of the relative situation of these cities by looking at the map.\""],
         ["mhenry", "Bethlehem isn't on this list. \"Christ came to give honour to the places he was related to, not to receive honour from them.\""],
       ],
     },
@@ -364,6 +366,7 @@ export default {
     { v: [7, 13], head: "Manasseh's land",
       text: "Half of Manasseh settles on this side of the river. They don't push out the people who already live there.",
       old: [
+        ["clarke", "\"In several cases the tribes were intermingled\"."],
         ["jfb", "He puts the unfinished work down to \"indolence, a love of ease.\""],
       ],
     },
@@ -386,6 +389,7 @@ export default {
     { v: [11, 28], head: "Benjamin's land",
       text: "Benjamin gets a small piece in the middle, and Jerusalem is on its list.",
       old: [
+        ["jfb", "\"The prophecy of Moses respecting the inheritance of Benjamin was remarkably accomplished.\""],
         ["clarke", "He says of Jebusi, \"It is evident that it was the ancient name of Jerusalem.\""],
       ],
     },
