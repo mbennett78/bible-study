@@ -27,7 +27,7 @@ async function finishSetup(page) {
     await page.click("#setupNext");
     await page.waitForTimeout(150);
   }
-  await page.click("[data-tour-no]"); // the question about a tour, asked once
+  await page.click("[data-skip-all]"); // the videos and the tour, offered once
 }
 
 let stopped = null;
