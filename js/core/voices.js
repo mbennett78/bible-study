@@ -1,6 +1,6 @@
 // The natural voices, male and female: chapters of the Berean Standard Bible, recorded ahead of time.
 // The sound files are too many for this website, so they have a website of their own.
-export const VOICES_SITE = "https://voices.example";
+export const VOICES_SITE = "https://mbennett78.github.io/bible-voices";
 
 // The voices to choose from: what the app calls each one, and its folder.
 const VOICES = { male: "am_michael", female: "af_heart" };
