@@ -64,6 +64,7 @@ export function renderNotesList(justSaved = null) {
   const all = openEntries().filter((e) => NOTE_KINDS.includes(e.kind));
   const list = shownNotes();
   $("#view-notes").classList.toggle("is-empty", !all.length); // before the first note, only ＋ New note shows
+  $("#view-notes").classList.toggle("is-few", all.length < 3 && list.length === all.length); // the notes themselves, not ways to sort them
 
   $("#notesFilter").innerHTML = [["all", "All"], ...NOTE_FILTERS.map((k) => [k, NOTE_LABEL[k]])]
     .map(

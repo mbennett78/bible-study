@@ -75,7 +75,10 @@ export function check(name, ok, detail = "") {
 }
 export function finish(error) {
   if (error) {
-    console.log(`FAIL the test stopped early: ${error.message.split("\n")[0]}`);
+    // The browser's own account of the step says what was in the way; a stuck click repeats it many times.
+    const steps = error.message.split("\n");
+    console.log(`FAIL the test stopped early: ${steps.slice(0, 20).join("\n     ")}`);
+    console.log(`     ${error.stack.split("\n").find((line) => /tests\/e2e\/.*\.mjs/.test(line)) || ""}`);
     failures++;
   }
   console.log(failures ? `\n${failures} of ${checks} check(s) failed` : `\nAll ${checks} checks passed`);
