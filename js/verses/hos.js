@@ -174,7 +174,7 @@ export default {
         ["spurgeon", "\"He draws us to exercise a more simple faith in Him.\""],
         ["wesley", "Matthew uses this verse about Jesus. \"The history of Israel's coming out was a type of Christ's future coming out of Egypt.\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "We see the tender heart of God here. He's a loving Father whose children have hurt Him.", url: "https://www.abiblecommentary.com/commentaryonthebookofhosea.htm" }],
+      today: [{ who: "Alistair Begg", say: "Israel was God's son and kept wandering off. Begg follows Matthew in seeing Jesus as the Son who obeyed.", url: "https://www.truthforlife.org/devotionals/alistair-begg/3/29/2024/" }, { who: "Paul T. Butler", say: "We see the tender heart of God here. He's a loving Father whose children have hurt Him.", url: "https://www.abiblecommentary.com/commentaryonthebookofhosea.htm" }],
     },
     { v: [8, 12], head: "How could I give you up?",
       text: "God can't bear to let them go. \"I am God, and not man.\" He'll bring His children home.",

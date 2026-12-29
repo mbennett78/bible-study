@@ -378,6 +378,8 @@ html.touring, html.touring body { overflow: hidden; }
   font-weight: 600;
 }
 
+#tourOffer h2 { padding: 0 46px; } /* clear of the ✕ */
+
 /* Changing an email or deleting an account */
 .acct-changes { margin: 14px 0; }
 .acct-out { display: flex; flex-wrap: wrap; gap: 10px; }
