@@ -25,8 +25,7 @@ export const BUDDY_SVG = `<svg class="buddy-svg" viewBox="0 0 72 84" aria-hidden
   <g class="buddy-pillow"><path d="M55 84.6q-1-5.4 3.4-6.2q9-1.2 18 0q4.4.8 3.4 6.2q-12.4 1.2-24.8 0z"/><path class="buddy-pillow-crease" d="M60 81.6q7.4-.8 14.8 0"/></g>
   <g class="buddy-body">
     <g class="buddy-packpole"><path d="M19 46L6.5 7"/><path class="buddy-fishline" d="M6.5 7q-2 3-1.2 7"/><circle class="buddy-bobber" cx="5.3" cy="15" r="1.6"/></g>
-    <g class="buddy-pack"><rect x="13.5" y="33" width="9.5" height="14" rx="3.2"/><path d="M15.5 38h5.5"/></g>
-    <g class="buddy-table"><path class="buddy-table-top" d="M37 59h26"/><path class="buddy-table-leg" d="M41 59v14M59 59v14"/><ellipse class="buddy-plate" cx="46" cy="57.6" rx="5.4" ry="1.4"/><ellipse class="buddy-bread" cx="45.5" cy="55.9" rx="3.6" ry="2"/><circle class="buddy-apple" cx="53.5" cy="56" r="2.3"/><path class="buddy-cup" d="M57 51.5h4l-.6 6h-2.8z"/></g>
+    <g class="buddy-pack"><rect x="15.6" y="33" width="9.5" height="14" rx="3.2"/><path d="M17.6 40h5.5"/><path class="buddy-strap" d="M22 34.6q7.6-.4 7.2 7.6q-.4 2.4-3.4 3"/></g>
     <g class="buddy-trash"><path d="M50 48h10l-1.5 11h-7z"/><path d="M49 48h12"/></g>
     <g class="buddy-crumple"><circle cx="44" cy="58" r="2.3"/><circle cx="49" cy="59" r="1.9"/><circle cx="40" cy="59.3" r="1.6"/></g>
     <g class="buddy-chair"><path d="M15.5 34v34M14 55.5h17M29.5 55.5v12.5"/></g>
@@ -47,6 +46,9 @@ export const BUDDY_SVG = `<svg class="buddy-svg" viewBox="0 0 72 84" aria-hidden
     <g class="buddy-arm-l"><path class="buddy-line" d="M26 38l-10 9"/></g>
     <g class="buddy-arm-r"><path class="buddy-line" d="M26 38l10 9"/><g class="buddy-flower"><path class="buddy-stem" d="M36 47.5L43.5 36"/><path class="buddy-leaf" d="M39.6 42q3.4-.4 4.2 1.8q-3 .9-4.2-1.8z"/><circle cx="44" cy="32.6" r="2.3"/><circle cx="47.2" cy="35" r="2.3"/><circle cx="46" cy="38.6" r="2.3"/><circle cx="42" cy="38.4" r="2.3"/><circle cx="40.8" cy="34.8" r="2.3"/><circle class="buddy-flower-mid" cx="43.9" cy="35.9" r="1.9"/></g></g>
     <g class="buddy-legs-stand"><path class="buddy-line" d="M26 54l-8 18M26 54l8 18"/></g>
+    <g class="buddy-hips"><path class="buddy-line" d="M26 38L36.5 43.5L28.6 50M26 38L15.5 43.5L23.4 50"/></g>
+    <g class="buddy-prayhands"><path class="buddy-line" d="M26 38L32 46.4L37 36.6M26 38L34.6 45L38.4 37"/></g>
+    <g class="buddy-heart"><path class="buddy-line" d="M26 38L36 44.6L27.6 42.6"/></g>
     <g class="buddy-readhold"><path class="buddy-line" d="M26 38L15.5 48.6L18.2 51.6M26 38L36.5 48.6L33.8 51.6"/></g>
     <g class="buddy-book"><path class="buddy-book-page" d="M17 44.5l9 2.2l9-2.2v9l-9 2.2l-9-2.2z"/><path class="buddy-book-spine" d="M26 46.7v9"/></g>
     <path class="buddy-book-flip" d="M26 46.7l9-2.2v9l-9 2.2z"/><g class="buddy-thumbs"><circle cx="18.2" cy="50.4" r="1.9"/><circle cx="33.8" cy="50.4" r="1.9"/></g>
@@ -58,16 +60,16 @@ export const BUDDY_SVG = `<svg class="buddy-svg" viewBox="0 0 72 84" aria-hidden
     <g class="buddy-bowl"><circle cx="37" cy="48.5" r="3.4"/><circle cx="36.2" cy="47.4" r=".55"/><circle cx="37.6" cy="47.2" r=".55"/><circle cx="37" cy="48.6" r=".55"/></g>
     <g class="buddy-pins">${[57, 62, 67].map((x, i) => `<g class="buddy-pin pin${i + 1}" style="transform-origin:${x}px 72px"><path d="M${x - 1.6} 72q-.6-4 .5-6.2q-1-1.6 0-3.2q.6-.9 1.1-.9q.5 0 1.1.9q1 1.6 0 3.2q1.1 2.2.5 6.2z"/><path class="buddy-pin-band" d="M${x - 1} 66.6h2"/></g>`).join("")}</g>
     <g class="buddy-carrypole"><path d="M33 51L54 22"/><path class="buddy-fishline" d="M54 22q1.6 4 .8 8"/><circle class="buddy-bobber" cx="54.8" cy="31" r="1.8"/></g>
-    <g class="buddy-catch"><path class="buddy-catchline" d="M58 25.6V30.4"/><path class="buddy-hook buddy-catchhook" d="M58 30.4v3.6q0 2.2-2 2.2t-1.9-1.8M54.1 34.4l-.4-1.9 1.6.9"/><g class="buddy-fish"><path d="M58 30.2q3.9 4.8 0 11.1q-3.9-6.3 0-11.1z"/><path class="buddy-fish-tail" d="M58 40.5l-3.3 4.2h6.6z"/><circle class="buddy-fish-eye" cx="59" cy="33.4" r=".8"/><path class="buddy-fish-fin" d="M60 35.6l2.2 1.2-2.2 1"/></g></g>
+    <g class="buddy-catch"><clipPath id="buddyRodTip"><rect x="50" y="25.6" width="16" height="60"/></clipPath><g clip-path="url(#buddyRodTip)"><path class="buddy-catchline" d="M58 -20V30.4"/></g><path class="buddy-hook buddy-catchhook" d="M58 30.4v3.6q0 2.2-2 2.2t-1.9-1.8M54.1 34.4l-.4-1.9 1.6.9"/><g class="buddy-fish"><path d="M58 30.2q3.9 4.8 0 11.1q-3.9-6.3 0-11.1z"/><path class="buddy-fish-tail" d="M58 40.5l-3.3 4.2h6.6z"/><circle class="buddy-fish-eye" cx="59" cy="33.4" r=".8"/><path class="buddy-fish-fin" d="M60 35.6l2.2 1.2-2.2 1"/></g></g>
     <g class="buddy-pole"><path class="buddy-rod" d="M36 47L58 19"/><path class="buddy-rod-bent" d="M36 47Q50 25 59.4 25.6"/><g class="buddy-reel"><circle cx="40.6" cy="41.4" r="2.3"/><path class="buddy-reel-handle" d="M40.6 41.4l2.4 1.6"/></g><path class="buddy-biteline" d="M59.4 25.6L61.2 60.6"/><g class="buddy-tackle"><path class="buddy-fishline" d="M58 19Q63 36 61 56.4"/><circle class="buddy-bobber" cx="61" cy="57.6" r="2.1"/><path class="buddy-hook buddy-linehook" d="M61 59.7v3.4q0 2.1-1.9 2.1t-1.8-1.7M57.3 63.5l-.4-1.8 1.5.8"/></g></g>
     <g class="buddy-castfly"><path class="buddy-castline" pathLength="100" d="M58 19Q72 -6 61 57.6"/><g class="buddy-flytackle"><circle class="buddy-bobber" cx="61" cy="57.6" r="2.1"/><path class="buddy-hook" d="M61 59.7v3.4q0 2.1-1.9 2.1t-1.8-1.7M57.3 63.5l-.4-1.8 1.5.8"/></g></g>
     <g class="buddy-splash"><ellipse cx="61" cy="59" rx="3" ry=".9"/><ellipse class="sp2" cx="61" cy="59" rx="5.5" ry="1.6"/><path class="sp-drops" d="M58.6 56.9l-1.4-2.6M61 56.3v-3M63.4 56.9l1.4-2.6"/></g>
-    <g class="buddy-utensils"><path d="M36 47l2.5-6.5M37.4 40.2l.6-2.2M38.6 40.6l.6-2.2M39.8 41l.6-2.2"/><path d="M16 47l-2.2-6.3"/><ellipse cx="13.4" cy="39.6" rx="1.4" ry="2"/></g>
     <g class="buddy-balls"><circle class="bb1" cx="16" cy="40" r="2.4"/><circle class="bb2" cx="26" cy="36" r="2.4"/><circle class="bb3" cx="36" cy="40" r="2.4"/></g>
     <g class="buddy-bball"><circle cx="38" cy="58" r="3.6"/><path d="M34.4 58h7.2M38 54.4v7.2"/></g>
     <g class="buddy-legs-chair"><path class="buddy-line" d="M26 54h10.5v13.5h3"/></g>
     <g class="buddy-desk"><path d="M32 48h30M40 48v20M59 48v20"/></g>
     <g class="buddy-deskwork"><path class="buddy-desk-paper" d="M36 47.2h15.5l-2.4-3.4h-11z"/><path class="buddy-paper-lines" d="M39.5 45.1h8M38.5 46.3h7"/><path class="buddy-line" d="M26 38l5 7.6l6.5 1.4"/><g class="buddy-desk-hand"><path class="buddy-line" d="M26 38l7.5 6.6l7.5.4"/><path class="buddy-pencil" d="M41.4 44.6l5-6.4"/><path class="buddy-pencil-tip" d="M41.4 44.6l-.6 1.6 1.4-.9z"/></g></g>
+    <g class="buddy-meal"><ellipse class="buddy-plate" cx="44.5" cy="45.9" rx="5.6" ry="1.3"/><ellipse class="buddy-bread" cx="45.6" cy="44.4" rx="3.2" ry="1.7"/><circle class="buddy-apple" cx="53.4" cy="44.3" r="2.3"/><path class="buddy-cup" d="M57 40h4l-.6 6.4h-2.8z"/><path class="buddy-line" d="M26 38l4.6 7.4l5.6 1"/><g class="buddy-eat-arm"><path class="buddy-line" d="M26 38L33.5 44"/><g class="buddy-eat-hand"><path class="buddy-line" d="M33.5 44L41 44.2"/><ellipse class="buddy-bread" cx="43" cy="43" rx="2.4" ry="1.7"/></g></g></g>
     <g class="buddy-legs-knees"><path class="buddy-line" d="M26 54l-11 5l9.5 11M26 54l-9 7.5l9 8.5"/></g>
     <path class="buddy-tangle" d="M56 20q4 1 2 4t-3-1t4 3t-1 4q-3-2 1-3"/>
     <g class="buddy-legs-sit"><path class="buddy-line" d="M26 54l15 2l4 2M26 54l11-5l4 9"/></g>
@@ -77,26 +79,7 @@ export const BUDDY_SVG = `<svg class="buddy-svg" viewBox="0 0 72 84" aria-hidden
 const SPOT_KEY = "bible-study:buddy-spot2"; // 2: on iPad he starts in the side menu
 // His little tricks while nobody needs him, and when he naps.
 const TRICK_EVERY_MS = 25000;
-const NAP_AFTER_MS = 150000;
-
-const TRICKS = [
-  "cartwheel",
-  "stroll",
-  "pondering",
-  "yay",
-  "reading",
-  "pondering",
-  "reading",
-  "stroll",
-  "yay",
-  "reading",
-  "cartwheel",
-  "swing",
-  "whistle",
-  "lean",
-  "swing",
-  "lean",
-];
+const NAP_AFTER_MS = 300000;
 
 // Quiet things he does while he sits and waits: swinging his feet, whistling, leaning back.
 const IDLES = { swing: 4200, whistle: 2800, lean: 4200 };
@@ -108,6 +91,16 @@ const lateNow = () => {
 };
 
 const LATE_NAP_MS = 45000;
+
+// His quiet life in the corner: no words, just something to do, with a good rest in between.
+// The calm ones are all he does beside the Bible text, where he moves least.
+const REST_MS = [14000, 30000]; // sitting still between two things: at least, and up to this much more
+const REST_READING_MS = [45000, 60000];
+const CALM_LIFE = ["read", "read", "fish-sit", "doze", "wait", "think", "write"];
+const QUIET_LIFE = [
+  ...["fish-go", "fish-catch", "fish-sit", "read", "read", "doze", "writeTidy", "wait", "think", "stars"],
+  ...["pray", "whistle", "stroll", "eat", "hike", "ball"],
+];
 const SIT_AFTER_MS = 12000;
 // Keeps a number between lo and hi.
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -132,6 +125,18 @@ const YES_LINES = [
 
 let careTimer = 0,
   nerdTimer = 0;
+
+// Every class that shows him in the middle of something (styles/buddy.css draws each one).
+const SCENE_CLASSES = `
+  bite reeling landed nofish tangle fishhat bucketfish fishgo fishback glancing mood-soft
+  mood-focus flowering bowling throwing chair desk jumping roping dancing spinning laughing
+  praying bowing tossing hugging eating exercising fishing hiking juggling dribbling nerdy
+  reading writing pondering cartwheel yay waving excited cheering strolling walking tripping
+  dozing crumpled tidying packed capped outing homecoming stargazing knees swing whistle lean
+  drowsy carrying geared scared peeking relieved pouting teary stretching caring rising settling
+`
+  .trim()
+  .split(/\s+/);
 
 // Things people can ask him to do ("jump rope!", "dance", "do a cartwheel"). Each is a real
 // little animation; the chat answers with a line from `say`. The AI helper can ask for one
@@ -180,10 +185,10 @@ export const BUDDY_ACTIONS = {
     say: ["Reading time! 📖 I love this part.", "Let me read my little Bible with you. 📖"],
   },
   think: { ms: 5000, pop: "💭", say: ["Hmm, let me think... 🤔", "*thinking hard* 💭"] },
-  write: { ms: 7000, pop: "✏️", say: ["Taking notes! ✏️", "Writing this down so I remember. ✏️"] },
+  write: { ms: 7000, pop: "", say: ["Taking notes! ✏️", "Writing this down so I remember. ✏️"] },
   eat: {
-    ms: 7000,
-    pop: "🍞",
+    ms: 10600,
+    pop: "",
     say: [
       "Snack time! 🍞🍎 Mmm, bread and an apple.",
       "Yum! *munch munch* Want some? 🍎",
@@ -201,7 +206,7 @@ export const BUDDY_ACTIONS = {
   },
   fish: {
     ms: 9000,
-    pop: "🎣",
+    pop: "",
     say: [
       "Gone fishing! 🎣 Like Peter by the Sea of Galilee.",
       "Shh... I think I've got a bite! 🎣",
@@ -210,12 +215,12 @@ export const BUDDY_ACTIONS = {
   },
   hike: {
     ms: 6000,
-    pop: "🎒",
+    pop: "",
     say: ["Backpack on! Let's go hiking! 🎒", "Off to explore! 🥾", "Climbing a mountain, like Moses! ⛰️"],
   },
   juggle: {
     ms: 4500,
-    pop: "🤹",
+    pop: "",
     say: ["Juggling! 🤹 One, two, three... don't drop it!", "Look, three balls at once! 🤹"],
   },
   basketball: {
@@ -306,10 +311,12 @@ export function seat(x, where, ms) {
   else x.classList.add("chair", ...(where === "desk" ? ["desk"] : []));
   clearTimeout(x._seatT);
   x._seatT = setTimeout(() => {
-    if (x.classList.contains("chair")) {
-      x.classList.remove("chair", "desk");
-      x.classList.add("sitting");
-    }
+    if (!x.classList.contains("chair")) return;
+    x.classList.remove("chair", "desk"); // he gets up first, then sits on the ground
+    x._seatT = setTimeout(() => {
+      x.classList.add("sitting", "settling");
+      setTimeout(() => x.classList.remove("settling"), 700);
+    }, 900);
   }, ms);
 }
 
@@ -327,6 +334,7 @@ export function createBuddy({
   sayOutLoud = null,
   sleepy = () => false,
   chatty = () => true,
+  lively = () => true,
   userName = () => "",
 }) {
   const el = document.createElement("button");
@@ -431,7 +439,7 @@ export function createBuddy({
     say.classList.toggle("below", below);
   }
   // On a phone he rests over the page's edge. Until someone picks a place for him, he steps up
-  // or down when he'd be sitting on a small button or on a button's words.
+  // or down when he'd be sitting on a small button or on the words of a button or the verse of the day.
   function stepAside(fresh = false) {
     if (fresh && !saved && !drag) {
       wanderY = null;
@@ -450,7 +458,7 @@ export function createBuddy({
       x = el.classList.contains("on-right") ? el.offsetLeft : b.left + 4;
     const spots = [];
     for (const t of document.querySelectorAll(
-      ".view:not([hidden]) :is(button, a[href], input, select, summary)",
+      ".view:not([hidden]) :is(button, a[href], input, select, summary, .dy-text)",
     )) {
       const r = t.getBoundingClientRect();
       if (!r.width || r.bottom < b.top || r.top > b.bottom) continue;
@@ -458,7 +466,7 @@ export function createBuddy({
         spots.push([r, 1]);
         continue;
       }
-      spots.push([r, 0.2]); // the empty part of a wide button matters less than its words
+      if (!t.matches(".dy-text")) spots.push([r, 0.2]); // the empty part of a wide button matters less than its words
       const range = document.createRange(),
         walk = document.createTreeWalker(t, NodeFilter.SHOW_TEXT);
       while (walk.nextNode())
@@ -499,16 +507,26 @@ export function createBuddy({
 
   // He stands while he's busy (chatting, visiting, cheering), then sits back down.
   let sitTimer = 0,
-    keepStanding = false;
+    keepStanding = false,
+    trickUntil = 0; // busy with something of his own until then
   const sitSoon = (ms = SIT_AFTER_MS) => {
     clearTimeout(sitTimer);
     sitTimer = setTimeout(() => {
-      if (!keepStanding) el.classList.add("sitting");
+      if (keepStanding) return;
+      if (Date.now() < trickUntil)
+        sitSoon(trickUntil - Date.now() + 1500); // in the middle of something: he finishes it first
+      else sitDown();
     }, ms);
+  };
+  // He lowers himself to the ground, instead of dropping there.
+  const sitDown = () => {
+    if (el.matches(".sitting, .chair, .sleeping")) return;
+    el.classList.add("sitting", "settling");
+    setTimeout(() => el.classList.remove("settling"), 700);
   };
   // He gets up, and sits back down a little later.
   const wake = () => {
-    el.classList.remove("sitting");
+    standUp();
     sitSoon();
   };
   let holdUntil = Date.now() + 3000; // stays out while he's greeting, celebrating or answering
@@ -517,21 +535,53 @@ export function createBuddy({
   };
   // He gets up before he jumps or cheers: from sitting he stands first, never hops straight up.
   const HOPS = /^(excited|cheering|jumping|yay|cartwheel|dancing|spinning|roping)$/;
+  // Whatever he was in the middle of stops here, props and all, so two things never show at once.
+  // later() is a setTimeout that only runs if he's still doing the same thing.
+  let scene = 0;
+  const later = (fn, ms) => {
+    const now = scene;
+    setTimeout(() => now === scene && fn(), ms);
+  };
+  const stopScene = () => {
+    scene++;
+    trickUntil = 0;
+    clearTimeout(el._seatT);
+    el.classList.remove(...SCENE_CLASSES, "thinking");
+    pop.classList.remove("on", "snore", "search");
+  };
+  let wokeAt = 0; // when he last woke up
   const standUp = (x = el) => {
     if (!x.classList.contains("sitting")) return 0;
+    // Woken by a tap: he gets up from his pillow in one slow move.
+    if (x === el && Date.now() - wokeAt < 200) {
+      x.classList.remove("sitting");
+      return still() ? 0 : 900;
+    }
     x.classList.remove("sitting", "settling", "rising");
     void x.offsetWidth;
     x.classList.add("rising");
-    setTimeout(() => x.classList.remove("rising"), 600);
-    return matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      document.documentElement.dataset.graphics === "simple"
-      ? 0
-      : 520;
+    setTimeout(() => x.classList.remove("rising"), 700);
+    return still() ? 0 : 700;
+  };
+  // Gets him into place before he starts something, and says how long that takes: on his feet, on
+  // the ground, or up and over to his chair or desk (for `ms`).
+  const getReady = (where, ms) => {
+    if (where === "stand") return standUp();
+    if (where === "ground") {
+      if (el.classList.contains("sitting")) return 0;
+      sitDown();
+      return 700;
+    }
+    const rise = standUp();
+    later(() => seat(el, where, ms), rise);
+    return rise + 700;
   };
   // Plays one movement for a moment, standing up first if he needs to.
   const play = (cls, ms) => {
     const wait = HOPS.test(cls) ? standUp() : 0;
-    wake();
+    if (cls === "waving")
+      sitSoon(); // he can wave from where he sits
+    else wake();
     hold(Math.max(ms + wait, 3000));
     el.classList.remove("tucked");
     setTimeout(() => {
@@ -648,6 +698,7 @@ export function createBuddy({
   });
   // He was tapped: he perks up, and the chat opens.
   function tapped() {
+    stopScene();
     rouse();
     endVisit();
     play("excited", 1400);
@@ -709,6 +760,7 @@ export function createBuddy({
     noBtn.textContent = "Not now";
     if (el.hidden || drag || !say.hidden) return false;
     rouse();
+    stopScene();
     el.classList.remove("tucked", "sitting");
     el.classList.add("walking", "visiting");
     hold(ms + 1500);
@@ -729,8 +781,7 @@ export function createBuddy({
 
   // Little things he does on his own: cartwheels, a stroll, a think, a "Yay!", and a nap on
   // the ground when nobody has touched the app for a while. Any tap or key wakes him.
-  let lastActive = Date.now(),
-    trickUntil = 0;
+  let lastActive = Date.now();
   // True when he should keep still.
   const still = () =>
     matchMedia("(prefers-reduced-motion: reduce)").matches ||
@@ -757,60 +808,65 @@ export function createBuddy({
   // Does one of his little tricks, if he's free.
   function trick(name) {
     if (busy() || el.classList.contains("sleeping")) return false;
+    stopScene();
     if (IDLES[name]) {
-      trickUntil = Date.now() + IDLES[name] + 400;
-      el.classList.add("sitting", name);
-      if (name === "whistle") popUp("♪ ♫", IDLES[name]);
-      setTimeout(() => el.classList.remove(name), IDLES[name]);
-      return true;
-    }
-    const ms = { cartwheel: 1700, stroll: 3200, pondering: 5000, yay: 2000, reading: 9000 }[name] || 2000;
-    const rise = HOPS.test(name) ? standUp() : 0;
-    trickUntil = Date.now() + ms + 400 + rise;
-    el.classList.remove("tucked", "sitting");
-    if (rise) {
-      setTimeout(() => {
+      const wait = getReady("ground"),
+        ms = IDLES[name];
+      trickUntil = Date.now() + wait + ms + 400;
+      later(() => {
         el.classList.add(name);
-        setTimeout(() => el.classList.remove(name), ms);
-      }, rise);
+        if (name === "whistle") popUp("♪ ♫", ms);
+      }, wait);
+      later(() => el.classList.remove(name), wait + ms);
       return true;
     }
-    if (name === "reading") {
-      // He sits down with his own little Bible: in his chair or on the ground.
-      el.classList.add("reading");
-      seat(el, pick(["chair", "ground", "chair"]), ms);
-      setTimeout(() => el.classList.remove("reading"), ms);
-      if (Math.random() < 0.5)
-        setTimeout(() => {
-          if (el.classList.contains("reading")) popUp(pick(["💡", "💕", "🙂"]), 2200);
-        }, 6400);
-    } else if (name === "stroll") {
-      el.classList.add("walking", "strolling");
-      setTimeout(() => el.classList.remove("strolling"), 1500);
-      setTimeout(() => el.classList.remove("walking"), ms);
+    const ms = { cartwheel: 1700, stroll: 3600, pondering: 6000, yay: 2000, reading: 26000 }[name] || 2000;
+    if (name === "reading") return read(ms);
+    const rise = getReady("stand");
+    trickUntil = Date.now() + ms + 400 + rise;
+    el.classList.remove("tucked");
+    if (name === "stroll") {
+      later(() => el.classList.add("walking", "strolling"), rise);
+      later(() => el.classList.remove("strolling"), rise + 1800);
+      later(() => el.classList.remove("walking"), rise + ms);
     } else {
-      el.classList.add(name);
-      setTimeout(() => el.classList.remove(name), ms);
+      later(() => el.classList.add(name), rise);
+      later(() => el.classList.remove(name), ms + rise);
       // Now and then a cartwheel doesn't go so well: he lands on his bottom and cries a little.
       if (name === "cartwheel" && Math.random() < 0.15) {
         trickUntil += 2000;
-        setTimeout(() => {
-          el.classList.add("tripping");
-          face("cry", 2000);
-          popUp("😢", 1800);
-        }, ms - 200);
-        setTimeout(() => el.classList.remove("tripping"), ms + 1500);
+        later(
+          () => {
+            el.classList.add("tripping");
+            face("cry", 2000);
+            popUp("😢", 1800);
+          },
+          ms + rise - 200,
+        );
+        later(() => el.classList.remove("tripping"), ms + rise + 1500);
       }
     }
-    if (name === "yay") popUp("Yay!", ms);
+    if (name === "yay") popUp(chatty() ? "Yay!" : "🎉", ms);
     // Thinking: a question mark, then the lightbulb of a good idea.
     if (name === "pondering") {
-      popUp("?", 2600);
-      setTimeout(() => {
-        if (el.classList.contains("pondering")) popUp("💡", ms - 2700);
-      }, 2700);
+      later(() => popUp("?", 2600), rise);
+      later(() => popUp("💡", 2200), rise + 3400);
     }
-    sitSoon(ms + 2500);
+    sitSoon(ms + rise + 1200);
+    return true;
+  }
+  // Reading his own little Bible, in his chair or on the ground, now and then with his glasses on.
+  // He gets settled, opens the book, reads a good while, puts it away and only then gets up.
+  function read(ms) {
+    const where = pick(["chair", "ground", "chair"]),
+      open = getReady(where, ms + 1900);
+    trickUntil = Date.now() + open + ms + 3200;
+    el.classList.remove("tucked");
+    if (Math.random() < 0.5) later(() => el.classList.add("nerdy"), open);
+    later(() => el.classList.add("reading"), open + 300);
+    if (Math.random() < 0.5) later(() => popUp(pick(["💡", "💕", "🙂"]), 2200), open + 9000);
+    later(() => el.classList.remove("reading"), open + ms);
+    later(() => el.classList.remove("nerdy"), open + ms + 500);
     return true;
   }
   // A little picture over his head for a few seconds: a cloud for a sad passage, hearts
@@ -832,25 +888,59 @@ export function createBuddy({
   };
   function mood(kind, ms = 6000) {
     if (el.hidden || el.classList.contains("sleeping") || pop.classList.contains("search")) return false;
+    if (["scared", "mad", "cry"].includes(kind)) return feel(kind, ms);
+    if (kind === "sad") stopScene(); // he puts down his ball or his pole
     popUp(MOODS[kind] || kind, ms);
+    trickUntil = Math.max(trickUntil, Date.now() + ms); // and starts nothing new until it passes
     if (kind === "sad") {
       el.classList.add("caring");
       setTimeout(() => el.classList.remove("caring"), ms);
     }
+    return true;
+  }
+  // A strong feeling is a small scene with his whole body, and then it passes.
+  //   Scared: he puts down what he was doing, gets up, takes a step back with his hands to his
+  //     cheeks and his knees knocking, peeks out, lets out a long breath, and sits down again.
+  //   Mad: up on his feet, hands on his hips, looking away, until he shrugs it off.
+  //   Crying: he stays sitting, head down, and wipes his eyes.
+  function feel(kind, ms) {
+    if (drag) return false;
+    stopScene();
+    el.classList.remove("tucked");
+    popUp(MOODS[kind], Math.min(ms, 3400));
+    if (kind === "cry") {
+      trickUntil = Date.now() + Math.min(ms, 3500);
+      el.classList.add("teary");
+      if (!keepStanding) sitDown();
+      later(() => el.classList.remove("teary"), Math.min(ms, 3500));
+      return true;
+    }
+    const cls = kind === "mad" ? "pouting" : "scared",
+      lasts = kind === "mad" ? Math.min(ms, 3500) : ms;
+    clearTimeout(sitTimer);
+    trickUntil = Date.now() + lasts;
+    if (kind === "scared") face("shocked", lasts * 0.45);
+    const fromChair = el.classList.contains("sitting") ? 0 : 350; // his book or pole is put down first
+    later(() => el.classList.add(cls), standUp() || fromChair);
     if (kind === "scared") {
-      el.classList.add("caring", "scared");
-      setTimeout(() => el.classList.remove("caring", "scared"), ms);
+      later(() => el.classList.add("peeking"), lasts * 0.45);
+      later(() => {
+        el.classList.remove("scared", "peeking");
+        el.classList.add("relieved");
+        popUp("😮‍💨", 1800);
+      }, lasts * 0.72);
     }
-    if (kind === "mad" || kind === "cry") {
-      el.classList.remove("tucked");
-      el.classList.add(kind === "mad" ? "pouting" : "teary");
-      setTimeout(() => el.classList.remove("pouting", "teary"), Math.min(ms, 3500));
-    }
+    later(() => {
+      el.classList.remove(cls, "relieved");
+      sitSoon(300);
+    }, lasts);
     return true;
   }
   // Falls asleep.
   function nap(force = false) {
     if ((!force && busy()) || el.classList.contains("sleeping")) return;
+    stopScene();
+    clearTimeout(sitTimer);
     el.classList.remove("sitting", "tucked", "thinking", "talking");
     el.classList.add("sleeping");
     pop.textContent = "z z z";
@@ -861,78 +951,63 @@ export function createBuddy({
     if (!el.classList.contains("sleeping")) return;
     el.classList.remove("sleeping");
     pop.classList.remove("on", "snore");
+    wokeAt = Date.now();
     el.classList.add("sitting");
   }
+  const stretch = () => {
+    later(() => el.classList.add("stretching"), 900);
+    later(() => el.classList.remove("stretching"), 2900);
+  };
   const active = () => {
     lastActive = Date.now();
     if (el.classList.contains("sleeping")) {
       rouse();
-      trick("yay");
+      // Beside the Bible, or when he keeps to himself, he only stretches.
+      if (chatty() && document.body.dataset.view !== "read") trick("yay");
+      else stretch();
     }
   };
   addEventListener("pointerdown", active, { passive: true });
   addEventListener("keydown", active);
+  // Nobody has touched the app for a while (sooner on a tired day): time for a nap.
+  const napTime = () => {
+    const tired = lateNow() || sleepy() || moodNow === "sleepy" || moodNow === "grumpy";
+    return Date.now() - lastActive > (tired ? LATE_NAP_MS : NAP_AFTER_MS);
+  };
   setInterval(() => {
     if (still()) return;
-    if (
-      Date.now() - lastActive >
-      (lateNow() || sleepy() || moodNow === "sleepy" || moodNow === "grumpy" ? LATE_NAP_MS : NAP_AFTER_MS)
-    ) {
+    if (napTime()) {
       nap();
       return;
     }
-    if (!chatty()) return; // he sits quietly until someone taps him
-    if (lateNow() && Math.random() < 0.3) {
-      if (!busy()) mood("sleepy", 2600);
-      return;
-    }
-    if (moodNow === "grumpy" && Math.random() < 0.25) {
-      if (!busy()) popUp(pick(["😤", "😒", "😮‍💨"]), 2400);
-      return;
-    }
-    if (moodNow === "sleepy" && Math.random() < 0.3) {
-      if (!busy()) mood("sleepy", 2600);
-      return;
-    }
-    if (Math.random() < (sleepy() ? 0.15 : 0.55)) trick(pick(TRICKS));
+    // He yawns when he's tired and grumbles on a grumpy day, but not beside the Bible text.
+    if (!lively() || busy() || document.body.dataset.view === "read") return;
+    if ((lateNow() || moodNow === "sleepy") && Math.random() < 0.3) mood("sleepy", 2600);
+    else if (moodNow === "grumpy" && Math.random() < 0.25) popUp(pick(["😤", "😒", "😮‍💨"]), 2400);
   }, TRICK_EVERY_MS);
 
+  // His quiet life: he does one thing, sits a while, then finds another. Never a word.
+  // He holds still while a window is open over him, and while someone is typing.
+  let restUntil = Date.now() + 9000,
+    lately = [];
+  setInterval(() => {
+    if (busy()) {
+      const [least, more] = document.body.dataset.view === "read" ? REST_READING_MS : REST_MS;
+      restUntil = Date.now() + (least + Math.random() * more) * (sleepy() ? 3 : 1);
+      return;
+    }
+    if (Date.now() < restUntil || !lively() || still() || napTime() || el.classList.contains("sleeping"))
+      return;
+    if (document.querySelector("dialog[open]") || document.documentElement.matches(".touring, .auth-wait"))
+      return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "")) return;
+    const calm = document.body.dataset.view === "read" || sleepy();
+    const what = pick((calm ? CALM_LIFE : QUIET_LIFE).filter((x) => !lately.includes(x)));
+    lately = [...lately.slice(-3), what];
+    life(what);
+  }, 2000);
+
   // Asked to do something: he does it right away, even while the chat is open.
-  const ACT_CLASSES = [
-    "bite",
-    "reeling",
-    "landed",
-    "nofish",
-    "tangle",
-    "fishhat",
-    "bucketfish",
-    "fishgo",
-    "fishback",
-    "glancing",
-    "mood-soft",
-    "mood-focus",
-    "flowering",
-    "bowling",
-    "throwing",
-    "chair",
-    "desk",
-    "jumping",
-    "roping",
-    "dancing",
-    "spinning",
-    "laughing",
-    "praying",
-    "bowing",
-    "tossing",
-    "hugging",
-    "eating",
-    "exercising",
-    "fishing",
-    "hiking",
-    "juggling",
-    "dribbling",
-    "nerdy",
-  ];
   function act(name, also = null) {
     if (name === "trick") name = pick(["cartwheel", "jumprope", "dance", "spin", "ball", "jump"]);
     const a = BUDDY_ACTIONS[name];
@@ -952,23 +1027,16 @@ export function createBuddy({
       return name;
     }
     const ms = a.ms;
-    const hopCls = {
-      jump: "jumping",
-      jumprope: "roping",
-      dance: "dancing",
-      spin: "spinning",
-      cartwheel: "cartwheel",
-      cheer: "cheering",
-    }[name];
-    let rise = 0;
-    if (hopCls)
-      both((x) => {
-        rise = Math.max(rise, standUp(x));
-      });
-    trickUntil = Date.now() + ms + 400 + rise;
-    hold(ms + 400 + rise);
-    el.classList.remove("tucked", "sitting");
-    both((x) => x.classList.remove("sitting", ...ACT_CLASSES));
+    stopScene();
+    if (also) also.classList.remove(...SCENE_CLASSES);
+    // He reads, writes, eats and fishes sitting down; for the rest he gets up first.
+    const place = { read: pick(["chair", "ground"]), write: "desk", eat: "desk", fish: "ground" }[name];
+    const wait = getReady(place || "stand", ms + 700);
+    if (also && !place) standUp(also);
+    if (also && place) seat(also, place, ms);
+    trickUntil = Date.now() + ms + 400 + wait;
+    hold(ms + 400 + wait);
+    el.classList.remove("tucked");
     const cls = {
       jump: "jumping",
       jumprope: "roping",
@@ -1000,30 +1068,26 @@ export function createBuddy({
       both((x) => {
         void x.offsetWidth;
         x.classList.add(cls);
-        setTimeout(() => x.classList.remove(cls), ms);
+        later(() => x.classList.remove(cls), ms);
       });
-    if (rise) setTimeout(start, rise);
+    if (wait) later(start, wait);
     else start();
-    if (name === "eat" || name === "fish") both((x) => x.classList.add("sitting"));
     // Asked to go fishing, half the time he gets a bite and reels one in.
     if (name === "fish" && Math.random() < 0.5) {
-      setTimeout(() => both((x) => x.classList.add("bite")), 2600);
-      setTimeout(
+      later(() => both((x) => x.classList.add("bite")), wait + 2600);
+      later(
         () =>
           both((x) => {
             x.classList.remove("bite");
             x.classList.add("reeling");
           }),
-        4000,
+        wait + 4000,
       );
-      setTimeout(() => popUp("🐟", 2400), 6600);
-      setTimeout(() => both((x) => x.classList.remove("bite", "reeling")), ms);
+      later(() => popUp("🐟", 2400), wait + 6600);
+      later(() => both((x) => x.classList.remove("bite", "reeling")), wait + ms);
     }
-    // He sits down to read or write, like a real reader: in his chair, on the ground, or at his desk.
-    if (name === "read" || name === "write")
-      both((x) => seat(x, name === "write" ? "desk" : pick(["chair", "ground"]), ms));
     if (a.pop) popUp(a.pop, Math.min(ms, 3000));
-    if (!keepStanding) sitSoon(ms + 2500);
+    if (!keepStanding) sitSoon(ms + wait + 1200);
     return name;
   }
 
@@ -1032,96 +1096,69 @@ export function createBuddy({
   // tidying it into the trash, searching for something, juggling, eating, hiking or fishing.
   const SEEN_KEY = "bible-study:buddy-seen",
     AWAY_MS = 20 * 60 * 1000;
-  const LIFE = [
-    "nap",
-    "read",
-    "doze",
-    "writeTidy",
-    "search",
-    "juggle",
-    "jumprope",
-    "eat",
-    "hike",
-    "fish",
-    "basketball",
-    "exercise",
-    "read",
-    "writeTidy",
-    "fish",
-    "wait",
-    "think",
-    "wait",
-    "stars",
-    "pray",
-    "stars",
-  ];
   // Fishing is a little story across visits: sometimes you catch him heading off with his pole,
   // sometimes he's already sitting there waiting for a bite, and sometimes he hooks one and reels it in.
   function fishing(stage = pick(["go", "sit", "catch", "catch"])) {
     if (busy() || el.classList.contains("sleeping")) return null;
-    el.classList.remove("tucked", "sitting", "fishing", "bite", "reeling", "landed", "nofish", "tangle");
+    stopScene();
+    el.classList.remove("tucked");
     // A cast up over his head into the pond. Sometimes the line tangles (grr), sometimes a fish
     // bites and gets away (aww), and sometimes he lands one (he's thrilled).
     const cast = (ms, catchIt) => {
       el.classList.add(
-        "sitting",
         "fishing",
         ...(Math.random() < 0.5 && !el.classList.contains("capped") ? ["fishhat"] : []),
       );
-      trickUntil = Date.now() + ms;
+      trickUntil = Date.now() + ms + 1500;
       if (!catchIt && Math.random() < 0.25) {
-        setTimeout(() => {
+        later(() => {
           el.classList.add("tangle");
           face("angry", 2200);
           popUp("😤", 2200);
         }, 1900);
-        setTimeout(() => {
+        later(() => {
           el.classList.remove("tangle");
           face("wow", 900);
         }, 4600);
       }
       if (catchIt) {
         const lost = Math.random() < 0.3;
-        setTimeout(() => {
+        later(() => {
           el.classList.add("bite");
           face("shocked", 1400);
         }, 3200);
-        setTimeout(() => {
+        later(() => {
           el.classList.remove("bite");
           el.classList.add("reeling");
           if (lost) el.classList.add("nofish");
         }, 4800);
-        setTimeout(() => {
+        later(() => {
           if (lost) {
             // A little pout... then he perks right back up.
             const mad = Math.random() < 0.5;
             face(mad ? "angry" : "sad", 2400);
             popUp(mad ? "😤" : "😢", 2200);
-            setTimeout(() => {
+            later(() => {
               el.classList.remove("reeling", "nofish");
-              popUp(pick(["💪", "🙂", "Next time!"]), 1800);
+              popUp(pick(["💪", "🙂", "🎣"]), 1800);
             }, 2600);
           } else {
             // Landed! He stands up first, holds the fish up high, and then he cheers.
             el.classList.add("landed");
-            face("excited", 3200);
+            later(() => face("excited", 2600), standUp());
             popUp(pick(["🐟!", "🎉🐟", "🐟"]), 2600);
-            play("cheering", 1800);
-            if (chatty() && Math.random() < 0.4 && say.hidden) {
-              speak(pick(["I got one! 🐟", "Look, I caught one! 🐟", "Woohoo, a fish! 🎣"]), false);
-              clearTimeout(visitTimer);
-              visitTimer = setTimeout(goBack, 3000);
-            }
             // Into the bucket it goes, and he sits back down: a tail pokes out for the rest of his fishing.
-            setTimeout(() => {
-              el.classList.remove("reeling", "landed");
-              el.classList.add("bucketfish", "settling", "sitting");
-              setTimeout(() => el.classList.remove("settling"), 500);
-            }, 3000);
+            later(() => {
+              sitDown();
+              later(() => {
+                el.classList.remove("reeling", "landed");
+                el.classList.add("bucketfish");
+              }, 900);
+            }, 3400);
           }
         }, 7200);
       }
-      setTimeout(
+      later(
         () =>
           el.classList.remove(
             "fishing",
@@ -1137,41 +1174,53 @@ export function createBuddy({
       );
     };
     if (stage === "go") {
-      // Off he goes with his pole over his shoulder or strapped to his backpack (cap on, some
-      // days)... sometimes he trips on the way... and a little later he's sitting by the pond.
-      trickUntil = Date.now() + 17000;
+      // He gets up, puts his pole over his shoulder or on his backpack (cap on, some days), and
+      // walks off. A moment later he comes back, sits down by the pond and casts.
+      const rise = getReady("stand"),
+        catchIt = Math.random() < 0.5,
+        fishFor = catchIt ? 20000 : 18000;
+      trickUntil = Date.now() + rise + 9800 + fishFor;
       const gear = [Math.random() < 0.5 && "packed", Math.random() < 0.4 && "capped"].filter(Boolean);
-      el.classList.add("walking", "fishgo", ...gear);
-      popUp("🎣", 2600);
-      if (Math.random() < 0.2) {
-        setTimeout(() => {
-          el.classList.add("tripping");
-          face("cry", 2000);
-          popUp("😢", 1800);
-        }, 1100);
-        setTimeout(() => el.classList.remove("tripping"), 2300);
-      }
-      const catchIt = Math.random() < 0.5;
-      setTimeout(() => {
-        el.classList.add("fishback");
-        el.classList.remove("walking", "fishgo", "packed");
-        cast(catchIt ? 13000 : 10000, catchIt);
-      }, 3600);
-      setTimeout(() => el.classList.remove("fishback", "capped"), catchIt ? 16600 : 13600);
-    } else cast(stage === "catch" ? 13000 : 10000, stage === "catch");
+      later(() => {
+        el.classList.add("carrying", ...gear);
+      }, rise);
+      later(() => el.classList.add("outing", "walking"), rise + 900);
+      later(() => {
+        el.classList.remove("outing");
+        el.classList.add("homecoming");
+      }, rise + 5300);
+      later(() => el.classList.remove("walking", "homecoming"), rise + 8200);
+      later(() => {
+        el.classList.remove("carrying", "packed"); // down goes his pack
+        sitDown();
+      }, rise + 8600);
+      later(() => cast(fishFor, catchIt), rise + 9500);
+      later(() => el.classList.remove("capped"), rise + 9500 + fishFor + 600);
+    } else
+      later(
+        () => cast(stage === "catch" ? 20000 : 18000, stage === "catch"),
+        Math.max(1, getReady("ground")),
+      );
+    trickUntil = Math.max(trickUntil, Date.now() + 22000);
     return "fish-" + stage;
   }
   // Lying back to look at the stars and the moon (evenings), knees up or legs out.
   function stars(ms = 12000) {
     if (busy() || el.classList.contains("sleeping")) return null;
-    el.classList.remove("tucked", "sitting");
-    el.classList.add("stargazing", ...(Math.random() < 0.5 ? ["knees"] : []));
-    trickUntil = Date.now() + ms;
-    if (Math.random() < 0.5) setTimeout(() => popUp(pick(["✨", "🌙", "⭐"]), 2200), 4000);
-    setTimeout(() => {
+    stopScene();
+    clearTimeout(sitTimer);
+    el.classList.remove("tucked");
+    const wait = getReady("ground");
+    trickUntil = Date.now() + wait + ms + 1500;
+    later(() => {
+      el.classList.remove("sitting", "settling");
+      el.classList.add("stargazing", ...(Math.random() < 0.5 ? ["knees"] : []));
+    }, wait);
+    if (Math.random() < 0.5) later(() => popUp(pick(["✨", "🌙", "⭐"]), 2200), wait + 4000);
+    later(() => {
       el.classList.remove("stargazing", "knees");
       el.classList.add("sitting");
-    }, ms);
+    }, wait + ms);
     return "stars";
   }
 
@@ -1425,51 +1474,59 @@ export function createBuddy({
   setInterval(() => {
     if (document.visibilityState === "visible") specialDay(false);
   }, 30000);
-  function life(what = pick(LIFE)) {
+  function life(what = pick(QUIET_LIFE)) {
     if (el.hidden || still() || drag || !say.hidden) return null;
     if (what === "nap") {
       nap(true);
       return what;
     }
-    if (what === "read" || what === "doze") {
-      if (!trick("reading")) return null;
-      if (what === "doze") {
-        el.classList.add("dozing");
-        setTimeout(() => {
-          if (el.classList.contains("dozing")) {
-            pop.textContent = "z z";
-            pop.classList.add("on", "snore");
-          }
-        }, 3000);
-        setTimeout(() => {
-          el.classList.remove("dozing");
-          pop.classList.remove("on", "snore");
-        }, 9000);
-      } else if (Math.random() < 0.5)
-        (el.classList.add("nerdy"), setTimeout(() => el.classList.remove("nerdy"), 9000));
+    if (what === "read") return trick("reading") ? what : null;
+    if (IDLES[what] || what === "stroll" || what === "cartwheel") return trick(what) ? what : null;
+    if (/^(doze|writeTidy|wait|pray|search|hike)$/.test(what)) {
+      if (busy() || el.classList.contains("sleeping")) return null;
+      stopScene();
+      el.classList.remove("tucked");
+    }
+    // A short nap: a yawn, down onto his pillow, and up again with a stretch.
+    if (what === "doze") {
+      const wait = getReady("ground");
+      trickUntil = Date.now() + wait + 20000;
+      later(() => {
+        el.classList.add("drowsy");
+        popUp("🥱", 1800);
+      }, wait);
+      later(() => {
+        nap(true);
+        trickUntil = Date.now() + 18000;
+        later(() => {
+          rouse();
+          stretch();
+        }, 15000);
+      }, wait + 2200);
       return what;
     }
+    // Writing at his desk, with crumpled paper on the floor. When he's done he puts his pencil
+    // down, gets up, and tidies the paper into the trash.
     if (what === "writeTidy") {
-      trickUntil = 0;
-      el.classList.remove("tucked", "reading");
-      el.classList.add("sitting", "writing", "crumpled");
-      trickUntil = Date.now() + 9000;
-      setTimeout(() => {
-        el.classList.remove("writing");
+      const wait = getReady("desk", 15000);
+      trickUntil = Date.now() + wait + 21200;
+      later(() => el.classList.add("writing"), wait + 300);
+      later(() => el.classList.add("crumpled"), wait + 6000);
+      later(() => el.classList.remove("writing"), wait + 13500);
+      later(() => {
         el.classList.add("tidying");
-        popUp("🗑️", 1800);
-      }, 6000);
-      setTimeout(() => el.classList.remove("crumpled", "tidying"), 8200);
+      }, wait + 16800);
+      later(() => el.classList.remove("crumpled", "tidying"), wait + 20300);
       return what;
     }
     if (what === "fish") return fishing();
     if (/^fish-(go|sit|catch)$/.test(what)) return fishing(what.slice(5));
     // Just sitting and waiting for someone to talk to: a soft smile, looking around now and then.
     if (what === "wait") {
-      el.classList.remove("tucked");
-      el.classList.add("sitting", "mood-soft", "glancing");
-      trickUntil = Date.now() + 9000;
-      setTimeout(() => el.classList.remove("mood-soft", "glancing"), 9000);
+      const wait = getReady("ground");
+      later(() => el.classList.add("mood-soft", "glancing"), wait);
+      trickUntil = Date.now() + wait + 9000;
+      later(() => el.classList.remove("mood-soft", "glancing"), wait + 9000);
       return what;
     }
     if (what === "think") return trick("pondering") ? what : null;
@@ -1478,25 +1535,45 @@ export function createBuddy({
       return h >= 19 || h < 5 ? stars() : trick("pondering") ? "think" : null;
     }
     if (what === "pray") {
-      el.classList.remove("tucked");
-      el.classList.add("praying", "sitting");
-      trickUntil = Date.now() + 6000;
-      setTimeout(() => el.classList.remove("praying"), 6000);
+      const wait = getReady("ground");
+      later(() => el.classList.add("praying"), wait);
+      trickUntil = Date.now() + wait + 9000;
+      later(() => el.classList.remove("praying"), wait + 8500);
+      return what;
+    }
+    // He puts his cap and backpack on, hikes off past the edge, and comes back a moment later.
+    if (what === "hike") {
+      const rise = getReady("stand");
+      later(() => {
+        el.classList.add("geared");
+      }, rise);
+      trickUntil = Date.now() + rise + 11000;
+      later(() => el.classList.add("hiking", "outing"), rise + 1100);
+      later(() => {
+        el.classList.remove("outing");
+        el.classList.add("homecoming");
+      }, rise + 5700);
+      later(() => el.classList.remove("hiking", "homecoming"), rise + 8700);
+      later(() => {
+        el.classList.remove("geared");
+        sitSoon(900);
+      }, rise + 9500);
       return what;
     }
     if (what === "search") {
-      el.classList.remove("tucked");
       el.classList.add("thinking");
       pop.textContent = "🔍";
       pop.classList.add("on", "search");
-      setTimeout(() => {
+      later(() => {
         el.classList.remove("thinking");
         pop.classList.remove("search");
         popUp("💡", 1800);
+        sitSoon(2200);
       }, 4500);
       trickUntil = Date.now() + 6500;
       return what;
     }
+    if (busy() || el.classList.contains("sleeping")) return null;
     return act(what);
   }
   const seen = () => {
@@ -1518,7 +1595,7 @@ export function createBuddy({
       gone = Date.now() - was;
     markSeen();
     setTimeout(() => specialDay(true), 4000);
-    if (!chatty()) return;
+    if (!chatty() || !lively()) return;
     if (was && gone > AWAY_MS && !special()) setTimeout(() => life(), 2500);
     else if (was && gone > 2 * 60 * 1000)
       setTimeout(() => {
@@ -1551,7 +1628,7 @@ export function createBuddy({
   // distracts from the words. He's still there to tap.
   const tuck = (on) => {
     el.classList.toggle("tucked", on);
-    if (on && !keepStanding) el.classList.add("sitting");
+    if (on && !keepStanding && Date.now() > trickUntil) sitDown();
   };
   let restTimer = 0;
   addEventListener(
@@ -1599,6 +1676,7 @@ export function createBuddy({
     love() {
       if (el.hidden) return;
       rouse();
+      stopScene();
       cheerUp();
       el.classList.remove("tucked");
       play("yay", 2000);
@@ -1608,6 +1686,7 @@ export function createBuddy({
     celebrate(text, icon = "party") {
       if (el.hidden) return;
       rouse();
+      stopScene();
       el.classList.remove("tucked");
       play("cheering", 2600);
       popUp(MOODS[icon] || icon, 3200);
@@ -1632,6 +1711,7 @@ export function createBuddy({
     chatting(on) {
       keepStanding = on;
       if (on) {
+        el.classList.remove("rising", "settling");
         el.classList.remove("sitting", "tucked");
       } else sitSoon(3000);
     },
@@ -1675,11 +1755,12 @@ export function createBuddy({
     // They're writing: he pulls out his own paper and pencil for a bit.
     writing(ms = 7000) {
       if (el.hidden || drag || busy() || el.classList.contains("sleeping")) return false;
-      el.classList.remove("tucked", "reading");
-      el.classList.add("writing");
-      seat(el, "desk", ms);
-      trickUntil = Date.now() + ms;
-      setTimeout(() => el.classList.remove("writing"), ms);
+      stopScene();
+      el.classList.remove("tucked");
+      const wait = getReady("desk", ms + 1500);
+      later(() => el.classList.add("writing"), wait + 300);
+      trickUntil = Date.now() + wait + ms + 2500;
+      later(() => el.classList.remove("writing"), wait + ms);
       return true;
     },
     nap,
@@ -1694,9 +1775,17 @@ export function createBuddy({
     // Keeping you company: he writes in his own journal while you're in yours, and reads along
     // while you read (sometimes with glasses on, sometimes dozing off on his book).
     mirror(view) {
-      if (el.hidden || still() || busy() || el.classList.contains("sleeping") || Math.random() < 0.4) return;
+      if (
+        el.hidden ||
+        still() ||
+        !lively() ||
+        busy() ||
+        el.classList.contains("sleeping") ||
+        Math.random() < 0.4
+      )
+        return;
       if (view === "journal" || view === "notes") this.writing(9000);
-      else if (view === "read") life(Math.random() < 0.25 ? "doze" : "read");
+      else if (view === "read") life("read");
     },
     sleeping: () => el.classList.contains("sleeping"),
     // Looking something up: his magnifying glass while he thinks, and a lightbulb when he's got it.
