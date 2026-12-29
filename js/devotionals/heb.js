@@ -1,5 +1,17 @@
 // Hebrews: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  1: {
+    think: [
+      { about: "Everyday life", ask: "Whom do people say that you're like? In what way?" },
+      { about: "Thinking it through", ask: "How would you explain “radiance” to a child?" },
+    ],
+    title: "In these last days",
+    verse: "3",
+    quote: "The Son is the radiance of God’s glory and the exact representation of His nature",
+    read: "There's no greeting here, and no name. The writer goes straight to it: God used to speak in many ways, and now He has spoken by His Son. Seven quotations from the Old Testament follow, one right after another.",
+    reflect: "If you want to know what God is like, where do you look first?",
+    extra: [{ about: "In your words", ask: "How has God spoken to you, in one way or another?" }],
+  },
   4: {
     think: [
       { about: "Everyday life", ask: "Whom do you go to when you've made a mistake? What makes them safe?" },
@@ -12,6 +24,18 @@ export default {
     reflect: "What would you ask for, if you came with confidence?",
     extra: [{ about: "Reading", ask: "“The word of God is living and active” (verse 12). When has something you read seemed to read you?" }],
     more: [{ who: "Orange View Church of Christ", what: "Coming boldly", url: "https://followthebible.com/devotional/coming-boldly" }],
+  },
+  10: {
+    think: [
+      { about: "With others", ask: "Who would notice if you stopped coming?" },
+      { about: "Everyday life", ask: "What have you done because somebody nudged you in a good direction?" },
+    ],
+    title: "Don't give up meeting",
+    verse: "24",
+    quote: "And let us consider how to spur one another on to love and good deeds.",
+    read: "The writer has explained at length that Christ's one sacrifice is enough. So what do we do now? Three times he says “let us”: draw near, hold on and think about each other. Don't stop meeting together, he says, and encourage one another.",
+    reflect: "Whom could you encourage before today is over?",
+    extra: [{ about: "Health", ask: "When you've been away from people for a while, what makes it hard to come back?" }],
   },
   11: {
     think: [

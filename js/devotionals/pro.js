@@ -53,6 +53,30 @@ export default {
     reflect: "Which of your plans could you hold more loosely?",
     extra: [{ about: "With others", ask: "“Pleasant words are a honeycomb.” Whose words have been that for you?" }],
   },
+  17: {
+    think: [
+      { about: "Health", ask: "What always makes you laugh?" },
+      { about: "With others", ask: "To start a quarrel is to release a flood, says verse 14. How do you stop one early?" },
+    ],
+    title: "Good medicine",
+    verse: "22",
+    quote: "A joyful heart is good medicine, but a broken spirit dries up the bones.",
+    read: "Some of these sayings make people smile: better to meet a bear robbed of her cubs than a fool. Others go deep. “A friend loves at all times.” Grandchildren are called a crown, and quiet is called wise.",
+    reflect: "Whose heart could you make lighter today?",
+    extra: [{ about: "Friends", ask: "Who has loved you “at all times”?" }],
+  },
+  22: {
+    think: [
+      { about: "Parents", ask: "What did someone teach you as a child that you still do?" },
+      { about: "Thinking it through", ask: "Is a proverb a promise, or a picture of how things usually go? What do you think?" },
+    ],
+    title: "Which way to go",
+    verse: "6",
+    quote: "Train up a child in the way he should go, and when he is old he will not depart from it.",
+    read: "A good name is worth more than money, this chapter begins. Then come rich and poor, children and borrowers, angry friends, people who are good at their work. Many parents have held on to verse 6, some with joy and some with tears.",
+    reflect: "What would you like your name to mean to people?",
+    extra: [{ about: "At work", ask: "“Do you see a man skilled in his work?” (verse 29). Whose skill do you admire?" }],
+  },
   27: {
     think: [
       { about: "Friends", ask: "Who tells you the truth when you'd rather not hear it?" },

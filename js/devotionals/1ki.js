@@ -15,6 +15,18 @@ export default {
     reflect: "What would you ask for if you thought only about the people who depend on you?",
     extra: [{ about: "Prayer", ask: "What do you ask God for most often?" }],
   },
+  8: {
+    think: [
+      { about: "Places", ask: "What building has made you feel that God was near?" },
+      { about: "With others", ask: "Solomon prays for the stranger, too. Who isn't in the room when your church or family prays?" },
+    ],
+    title: "Too small a house",
+    verse: "27",
+    quote: "Even heaven, the highest heaven, cannot contain You, much less this temple I have built.",
+    read: "It took Solomon seven years to build the temple, and on the day it opens he says out loud that God can't fit in it. Then he prays for everybody who will ever come: the guilty, the hungry, soldiers, even foreigners from far away.",
+    reflect: "Where do you go to pray? What makes it a good place?",
+    extra: [{ about: "In your words", ask: "“Know the hearts of all men” (verse 39). Is it a comfort to you, or not, that God knows yours?" }],
+  },
   17: {
     think: [
       { about: "Money", ask: "When have you shared something you weren't sure you could spare?" },

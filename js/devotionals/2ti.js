@@ -12,6 +12,18 @@ export default {
     reflect: "What would you do this week if you were less afraid?",
     extra: [{ about: "Friends", ask: "Paul remembers Onesiphorus, who searched hard until he found him. Who has gone out of their way for you?" }],
   },
+  3: {
+    think: [
+      { about: "Family", ask: "Who first read you a Bible story? Which one was it?" },
+      { about: "Learning", ask: "“God-breathed” is Paul's word for Scripture (verse 16). What do you think he means by it?" },
+    ],
+    title: "Since you were a child",
+    verse: "15",
+    quote: "From infancy you have known the Holy Scriptures",
+    read: "Paul says that hard times will come, and that some people will only pretend to be good. He tells Timothy to go on with what he learned, and to remember who taught him. For Timothy that was his mother and his grandmother.",
+    reflect: "What have you learned that you'd like to continue in?",
+    extra: [{ about: "With others", ask: "Whom are you teaching without knowing it?" }],
+  },
   4: {
     think: [
       { about: "Growing older", ask: "What do you hope to be able to say at the end?" },

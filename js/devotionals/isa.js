@@ -24,6 +24,18 @@ export default {
     reflect: "Where have you seen a light in a dark place?",
     extra: [{ about: "Family", ask: "How does a new baby change a house?" }],
   },
+  11: {
+    think: [
+      { about: "Nature", ask: "Have you ever seen something grow from a stump, or from a crack in the pavement?" },
+      { about: "In the world", ask: "What two groups would you love to see sitting down together?" },
+    ],
+    title: "The wolf and the lamb",
+    verse: "6",
+    quote: "The wolf will live with the lamb, and the leopard will lie down with the goat",
+    read: "A tree has been cut down, and a green shoot comes up from the stump. Isaiah sees a king who doesn't judge by what he sees with his eyes, and a world where nothing hurts anything else. A little child is leading them all.",
+    reflect: "What looks cut down in your life that may still have roots?",
+    extra: [{ about: "Art", ask: "This scene has been painted many times. How would you paint it?" }],
+  },
   40: {
     think: [
       { about: "Health", ask: "What has been tiring you out lately? Is it your body, your mind or your heart?" },
@@ -78,6 +90,18 @@ export default {
     more: [
       { who: "Orange View Church of Christ", what: "God's plans are higher", url: "https://followthebible.com/devotional/god-s-plans-are-higher" },
     ],
+  },
+  58: {
+    think: [
+      { about: "Everyday life", ask: "What could you go without so that somebody else could have it?" },
+      { about: "At work", ask: "How are people treated where you work when the boss isn't looking?" },
+    ],
+    title: "The fast I have chosen",
+    verse: "6",
+    quote: "to set the oppressed free and tear off every yoke?",
+    read: "The people go without food, and they wonder why God doesn't notice. He says that they were still fighting, and still pushing their workers. The fast that He'd like is another kind: share your bread, bring in the homeless, don't turn away from your own family.",
+    reflect: "“You will be like a well-watered garden” (verse 11). What waters you?",
+    extra: [{ about: "With others", ask: "Is it harder to be kind to strangers or to your own relatives? Why?" }],
   },
   61: {
     think: [

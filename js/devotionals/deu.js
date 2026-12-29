@@ -17,6 +17,18 @@ export default {
       },
     ],
   },
+  8: {
+    think: [
+      { about: "Money", ask: "Is it easier for you to remember God when you have a lot, or a little?" },
+      { about: "Memory", ask: "“Your clothing did not wear out.” What small thing lasted when you needed it to?" },
+    ],
+    title: "When life is good",
+    verse: "2",
+    quote: "Remember that these forty years the LORD your God led you all the way in the wilderness",
+    read: "Moses isn't as worried about the desert as he is about the good land after it. When the houses are fine and there's plenty to eat, he says, people begin to think that they did it all themselves. So he tells them to remember.",
+    reflect: "What good thing in your life did you not earn?",
+    extra: [{ about: "At the table", ask: "He says to eat, be satisfied and bless the LORD (verse 10). How do you give thanks at your table?" }],
+  },
   30: {
     think: [
       { about: "Everyday life", ask: "When have you looked far away for something that was close to home?" },

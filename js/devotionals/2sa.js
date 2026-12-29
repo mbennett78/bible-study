@@ -1,5 +1,22 @@
 // 2 Samuel: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  7: {
+    think: [
+      { about: "Everyday life", ask: "When has a “no” turned out to be a gift?" },
+      { about: "Family", ask: "What do you hope your family will be known for a hundred years from now?" },
+    ],
+    title: "Not you, but I will",
+    verse: "18",
+    quote: "Who am I, O Lord GOD, and what is my house, that You have brought me this far?",
+    read: "David wants to build God a house. It's a good idea, and even the prophet says yes. That night God says no. He'll build David a house instead, a family that lasts. David goes in and sits down, and he can hardly find the words.",
+    reflect: "“You have brought me this far.” How far is that?",
+    extra: [
+      {
+        about: "Thinking it through",
+        ask: "Christians see Jesus in the promise of a throne that lasts forever. What do you notice in verses 12 to 16?",
+      },
+    ],
+  },
   9: {
     think: [
       { about: "At the table", ask: "Who isn't at your table who could be?" },
