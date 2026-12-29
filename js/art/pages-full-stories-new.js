@@ -17,9 +17,15 @@ export const NEW_TESTAMENT = {
   // Matthew
   "MAT.10": ["Jesus sends out the twelve", [
     [1, "Jesus calls His twelve friends. He gives them power to heal people who are sick.", "hill_country_olive_fig_trees", [["andrew", 38, 100], ["peter_open", 90, 106], ["jesus", 180, 122], ["john_apostle", 252, 104, LEFT], ["philip_apostle", 300, 102, LEFT], ["matthew", 328, 100, LEFT]]],
+    [2, "Their names are Peter, Andrew, James, John, Philip, Bartholomew, Thomas, Matthew, another James, Thaddaeus, Simon, and Judas, who later turned against Jesus.", "green_pasture", [["peter_open", 36, 104], ["andrew", 86, 102], ["james_son_of_zebedee", 134, 104], ["john_apostle", 182, 102], ["philip_apostle", 230, 102, LEFT], ["thomas", 278, 102, LEFT], ["matthew", 326, 102, LEFT]]],
     [7, "He sends them to tell people, “The kingdom of heaven is near.” He says, “Freely you have received; freely give.”", "ancient_city_street", [["peter_open", 88, 110], ["andrew", 150, 106], ["old_woman_standing", 236, 106, LEFT], ["boy_standing", 290, 84, LEFT]]],
+    [9, "They do not need to take money, a bag or extra clothes. God will take care of them through the people they meet.", "wilderness_desert_road", [["jesus", 104, 122], ["james_son_of_zebedee", 210, 108, LEFT], ["thomas", 278, 106, LEFT]]],
+    [12, "“As you enter the home, greet its occupants,” Jesus says. If people will not listen, they should go on to the next town.", "flat_roof_home", [["philip_apostle", 100, 108], ["matthew", 160, 106], ["old_woman_standing", 262, 106, LEFT]]],
     [16, "Some people will not be kind to them. Jesus says, “Do not worry about how to respond or what to say. In that hour you will be given what to say.”", "hills_dusk", [["jesus_adult_solemn", 180, 122], ["james_son_of_zebedee", 88, 106], ["thomas", 272, 106, LEFT]]],
     [29, "The Father cares about every little sparrow. Jesus says, “So do not be afraid; you are worth more than many sparrows.”", "green_pasture", [["jesus", 156, 122], ["sparrow", 236, 28, { y: 188 }], ["sparrow", 282, 36, { y: 192 }]]],
+    [30, "“And even the very hairs of your head are all numbered,” Jesus says.", "green_pasture", [["jesus", 134, 122], ["girl_joyful", 222, 86, LEFT], ["boy_standing", 280, 84, LEFT]], { light: 180 }],
+    [32, "“Everyone who confesses Me before men, I will also confess him before My Father in heaven,” Jesus says.", "hills_dusk", [["jesus", 180, 122], ["andrew", 88, 106], ["peter_open", 272, 108, LEFT]]],
+    [40, "“He who receives you receives Me,” Jesus tells His friends, “and he who receives Me receives the One who sent Me.”", "home_room", [["jesus", 180, 122], ["matthew", 92, 106], ["thomas", 268, 106, LEFT]]],
     [42, "Jesus says that anyone who gives even a cup of cold water to one of these little ones, because he is His disciple, “will never lose his reward.”", "ancient_city_street", [["girl_standing", 128, 90], ["water_pitcher", 180, 48, { y: 194, loop: "" }], ["philip_apostle", 242, 108, LEFT]]],
   ]],
   "MAT.12": ["Jesus does good on the Sabbath", [
@@ -42,10 +48,16 @@ export const NEW_TESTAMENT = {
   ]],
   "MAT.16": ["Peter says who Jesus is", [
     [13, "Jesus asks His friends, “Who do people say the Son of Man is?” They have heard many different answers.", "rocky_spring_oasis", [["jesus", 222, 122, LEFT], ["philip_apostle", 140, 108], ["john_apostle", 84, 104], ["andrew", 34, 100]]],
+    [14, "“Some say John the Baptist; others say Elijah; and still others, Jeremiah or one of the prophets,” they tell Him.", "rocky_spring_oasis", [["andrew", 46, 104], ["john_apostle", 106, 106], ["philip_apostle", 166, 108], ["jesus", 262, 122, LEFT]]],
     [15, "“But what about you?” Jesus asks. “Who do you say I am?” Peter answers, “You are the Christ, the Son of the living God.”", "rocky_spring_oasis", [["peter_open", 128, 118], ["jesus", 226, 122, LEFT]], { light: 226 }],
+    [17, "Jesus says, “Blessed are you, Simon son of Jonah! For this was not revealed to you by flesh and blood, but by My Father in heaven.”", "rocky_spring_oasis", [["jesus", 128, 122], ["peter_open", 232, 114, LEFT]], { light: 180 }],
+    [18, "“And I tell you that you are Peter, and on this rock I will build My church,” Jesus says.", "rocky_spring_oasis", [["jesus", 180, 122]]],
+    [20, "Jesus tells His disciples not to tell anyone yet that He is the Christ.", "hills_dusk", [["jesus", 98, 122], ["peter_open", 194, 110, LEFT], ["john_apostle", 256, 106, LEFT], ["andrew", 314, 104, LEFT]]],
     [21, "Jesus tells them that He will suffer and be killed, and that He will be raised on the third day.", "desert_dusk", [["jesus_adult_solemn", 180, 122], ["peter_open_sad", 88, 110], ["john_apostle_sorrow", 270, 106, LEFT]]],
     [22, "Peter does not want this to happen, and says so. Jesus tells him, “For you do not have in mind the things of God, but the things of men.”", "desert_dusk", [["peter_open_sad", 124, 116], ["jesus_adult_solemn", 228, 122, LEFT]]],
     [24, "Jesus says, “If anyone wants to come after Me, he must deny himself and take up his cross and follow Me.”", "hills_dusk", [["jesus_sitting_talking", 180, 118], ["peter_open", 78, 106], ["andrew", 276, 104, LEFT], ["matthew", 326, 100, LEFT]]],
+    [26, "“What will it profit a man if he gains the whole world, yet forfeits his soul?” Jesus asks.", "hills_dusk", [["jesus_adult_solemn", 180, 122], ["philip_apostle", 88, 106], ["john_apostle", 270, 106, LEFT]]],
+    [27, "Jesus says that He will come again in His Father’s glory, with His angels.", "desert_road_dawn", [["jesus", 180, 124]], { light: 180 }],
   ]],
   "MAT.20": ["The workers in the vineyard", [
     [1, "Jesus tells a story. Early in the morning a farmer hires workers for his vineyard, and they agree on a day’s pay.", "hill_country_olive_fig_trees", [["grapevine", 322, 62, { y: 82, shade: false, loop: "" }], ["old_man_joyful", 118, 116], ["man_blue", 216, 110, LEFT], ["young_man_standing", 282, 108, LEFT]]],
@@ -179,9 +191,15 @@ export const NEW_TESTAMENT = {
   ]],
   "JHN.15": ["The vine and the branches", [
     [1, "Jesus says, “I am the true vine, and My Father is the keeper of the vineyard.”", "hill_country_olive_fig_trees", [["grapevine", 322, 62, { y: 82, shade: false, loop: "" }], ["jesus", 166, 122], ["peter_open", 78, 108]]],
+    [2, "The keeper of a vineyard takes care of the branches. He trims the good ones so they will grow even more fruit.", "hill_country_olive_fig_trees", [["grapevine", 322, 62, { y: 82, shade: false, loop: "" }], ["old_man_joyful", 180, 114]]],
+    [4, "“Remain in Me, and I will remain in you,” Jesus says. A branch cannot grow grapes all by itself. It has to stay on the vine.", "hill_country_olive_fig_trees", [["jesus", 128, 122], ["andrew", 226, 108, LEFT], ["grapevine", 322, 62, { y: 82, shade: false, loop: "" }]]],
     [5, "“I am the vine and you are the branches,” Jesus says. “The one who remains in Me, and I in him, will bear much fruit.”", "hill_country_olive_fig_trees", [["jesus", 180, 122], ["john_apostle", 92, 108], ["philip_apostle", 262, 106, LEFT], ["grapevine", 322, 62, { y: 82, shade: false, loop: "" }]]],
+    [7, "“If you remain in Me and My words remain in you, ask whatever you wish, and it will be done for you,” Jesus says.", "hills_dusk", [["jesus", 126, 122], ["peter_open", 224, 110, LEFT], ["thomas", 290, 106, LEFT]]],
     [9, "“As the Father has loved Me, so have I loved you,” Jesus says. “This is My commandment, that you love one another as I have loved you.”", "hills_dusk", [["jesus", 180, 122], ["james_son_of_zebedee", 92, 108], ["john_apostle", 266, 106, LEFT]]],
+    [11, "“I have told you these things so that My joy may be in you and your joy may be complete.”", "desert_road_dawn", [["jesus", 180, 122], ["philip_apostle", 90, 106], ["matthew", 270, 106, LEFT]], { light: 180 }],
     [13, "“Greater love has no one than this, that he lay down his life for his friends,” Jesus says. And He says, “I have called you friends.”", "hills_dusk", [["jesus_adult_solemn", 180, 124]], { light: 180 }],
+    [16, "“You did not choose Me, but I chose you,” Jesus says. “And I appointed you to go and bear fruit.”", "hills_dusk", [["jesus", 180, 122], ["andrew", 92, 108], ["james_son_of_zebedee", 266, 108, LEFT]]],
+    [17, "“This is My command to you: Love one another.”", "hills_dusk", [["john_apostle", 48, 104], ["peter_open", 106, 106], ["jesus", 180, 122], ["thomas", 252, 106, LEFT], ["andrew", 310, 104, LEFT]], { light: 180 }],
     [26, "Some people will not like them. But the Holy Spirit will come, and they will tell others about Jesus.", "hills_night", [["jesus", 140, 122], ["peter_open", 226, 108, LEFT], ["andrew", 282, 104, LEFT]]],
   ]],
   "JHN.17": ["Jesus prays for us", [

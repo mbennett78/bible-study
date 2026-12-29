@@ -11,6 +11,32 @@ const LEFT = { flip: true };
 const TOWER = tower(180, 172, 4);
 
 const MORE_SCENES = {
+  "2SA.12": { pages: [
+    [2, "Nathan’s story begins. There was a rich man who had a great many sheep and cows.", "green_pasture", [["king_red", 92, 114], ["cow", 186, 84, { y: 186 }], ["lamb", 252, 56, { y: 192 }], ["lamb", 314, 60, { y: 196, flip: true }]]],
+    [3, "The poor man had only one little lamb. It grew up with his children. It ate his food, drank from his cup and slept in his arms.", "home_room", [["man_green", 102, 112], ["lamb", 176, 58, { y: 194 }], ["girl_joyful", 246, 84, LEFT], ["boy_standing", 304, 82, LEFT]]],
+    [4, "One day a visitor came. The rich man did not use one of his own sheep for dinner. He took the poor man’s little lamb!", "hills_dusk", [["king_red", 92, 116], ["lamb", 164, 58, { y: 194 }], ["man_green_sad", 256, 108, LEFT], ["girl_scared", 316, 82, LEFT]]],
+    [5, "David is very angry. “The man who did this deserves to die!” he says. “He must pay for the lamb four times over.”", "palace_throne", [["david_king_standing", 126, 118, { mood: "blush" }], ["elder_red", 246, 112, LEFT]]],
+    [7, "“You are that man!” Nathan tells David. God had given him so much, but David took Uriah’s wife.", "palace_throne", [["elder_red_sad", 124, 116], ["david_king_kneeling_sorry", 240, 108, LEFT]], { hush: true }],
+    [16, "Their baby gets very sick. David lies on the ground, begs God for the boy and will not eat. But on the seventh day the baby dies.", "palace_night", [["david_king_kneeling_sorry", 180, 112]], { hush: true, dark: 0.15 }],
+    [20, "David gets up, washes, and goes to God’s house to worship. “I will go to him,” he says about his little boy, “but he will not return to me.”", "temple_courtyard", [["david_king_standing", 180, 118]], { light: 180 }],
+    [24, "Later God gives David and Bathsheba another son. They name him Solomon, and the LORD loves him.", "home_room", [["david_king_standing", 116, 118], ["baby_basket", 182, 60, { y: 194, loop: "" }], ["young_woman_joyful_plum", 248, 110, LEFT]], { light: 182 }],
+  ] },
+  "2SA.11": { pages: [
+    [6, "Now Bathsheba is going to have David’s baby. David wants to hide what he did, so he sends for her husband, Uriah, a soldier in his army.", "palace_night", [["david_king_standing", 110, 118], ["soldier_standing", 240, 116, LEFT]]],
+    [9, "But Uriah will not go home to rest while the other soldiers are sleeping in tents. He sleeps at the palace door.", "palace_night", [["soldier_standing", 180, 116]], { dark: 0.2 }],
+    [18, "Uriah dies in the battle, and Bathsheba cries for him. Later David brings her to his house, and she becomes his wife. They have a baby boy.", "home_night", [["young_woman_crying_plum", 180, 110, { mood: "cry" }]], { hush: true }],
+  ] },
+  "EXO.32": { starts: { 1: 15 }, pages: [
+    [1, "Moses has been on the mountain for a long time. The people get tired of waiting. “Come, make us gods who will go before us,” they tell Aaron.", "wilderness_desert_road", [["man_blue_angry", 60, 108], ["young_woman_worried_rust", 128, 104], ["man_green", 192, 108], ["elder_red_sad", 290, 114, LEFT]], { behind: tent(318, 166, 0.8) }],
+    [2, "Aaron tells them to bring him their gold earrings. Everyone takes them off and gives them to him.", "wilderness_desert_road", [["elder_red_sad", 92, 114], ["young_woman_standing_gold", 190, 106, LEFT], ["youth_rust", 254, 94, LEFT], ["man_blue", 314, 108, LEFT]]],
+    [4, "Aaron makes the gold into a calf. The people say that this is the god who brought them out of Egypt! But it is only a thing they made.", "wilderness_desert_road", [["elder_red_sad", 62, 110], ["gold_calf", 172, 104, { y: 194, loop: "" }], ["man_green", 268, 106, LEFT], ["young_woman_standing_gold", 324, 104, LEFT]]],
+    [6, "The next day they bring gifts to the calf. They eat and drink and dance around it.", "wilderness_desert_road", [["young_man_joyful_rust", 56, 104], ["young_woman_joyful_gold", 114, 102], ["gold_calf", 188, 100, { y: 194, loop: "" }], ["young_man_joyful_rust", 262, 104, LEFT], ["young_woman_joyful_blue", 318, 102, LEFT]]],
+    [7, "God sees what they are doing, and He is angry. He tells Moses to go down at once.", "desert_dusk", [["mount_sinai", 262, 180, { y: 172, loop: "" }], ["moses_staff_solemn", 110, 118]], { light: 110 }],
+    [11, "Moses begs God to forgive the people. He asks God to remember His promise to Abraham, Isaac and Israel. And God does not destroy them.", "desert_dusk", [["moses_kneeling_prayer", 180, 114]], { light: 180 }],
+    [17, "Joshua hears shouting in the camp. He thinks it is a battle! But Moses says, “I hear the sound of singing!”", "desert_dusk", [["joshua", 124, 114], ["moses_staff_solemn", 226, 118, LEFT]]],
+    [20, "Moses burns the gold calf in the fire and grinds it into powder.", "desert_dusk", [["moses_staff_solemn", 92, 118], ["campfire", 180, 66, { y: 194 }], ["man_blue_sad", 262, 108, LEFT], ["youth_rust_sad", 318, 92, LEFT]]],
+    [21, "Moses asks Aaron why he let the people do this. Aaron says, “And when I threw it into the fire, out came this calf!” But that is not the whole truth.", "desert_dusk", [["moses_staff_solemn", 120, 118], ["elder_red_sad", 240, 114, LEFT]]],
+  ] },
   "GEN.22": { pages: [
     [4, "On the third day, Abraham sees the place far away. “Stay here with the donkey,” he tells his servants. “The boy and I will go over there to worship, and then we will return to you.”", "hill_country_olive_fig_trees", [["man_blue", 46, 104], ["donkey", 118, 84], ["youth_rust", 184, 94], ["abraham", 252, 116, LEFT], ["boy_standing", 316, 84, LEFT]]],
     [15, "The angel calls to Abraham again. God will bless him. His family will be as many as the stars in the sky and the sand by the sea.", "hills_night", [["abraham", 150, 118], ["boy_standing", 218, 86]], { front: starlight(34, 80) }],
