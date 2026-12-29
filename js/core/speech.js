@@ -83,7 +83,7 @@ export function closeSpeaker() {
 }
 
 // A twentieth of a second of silence, as a small sound file.
-function silentClip() {
+export function silentClip() {
   const size = 400;
   const wav = new DataView(new ArrayBuffer(44 + size));
   const word = (at, text) => [...text].forEach((c, i) => wav.setUint8(at + i, c.charCodeAt(0)));
@@ -619,7 +619,7 @@ let voiceReady = false; // a tap has already let the app talk
 
 // Says one short piece of text aloud (an answer from the study buddy), in the chosen voice.
 //   unasked: true when nobody tapped to hear it, so it stays quiet in Silent Mode.
-export function sayAloud(text, { voiceName = "", rate = 1, pitch = 1, unasked = false, onDone } = {}) {
+export function sayAloud(text, { voiceName = "", rate = 1, pitch = 1, volume = 1, unasked = false, onDone } = {}) {
   if (!canSpeak) {
     onDone?.();
     return;
@@ -627,7 +627,7 @@ export function sayAloud(text, { voiceName = "", rate = 1, pitch = 1, unasked = 
   voiceReady = true;
   stopSaying();
   if (!unasked) openSpeaker();
-  say(text, { voiceName, rate, pitch }, () => {
+  say(text, { voiceName, rate, pitch, volume }, () => {
     closeSpeaker();
     onDone?.();
   });

@@ -1,8 +1,13 @@
 // The kids' story books read out loud: "Read it to me" on the cover, each page as it's turned, and
-// one big speaker button. A page without a recording uses the device's own voice.
+// one big speaker button, with quieter and louder beside it. A page without a recording uses the device's own voice.
 // Run: node tests/e2e/storyvoice.mjs
 import { chromium, serve, check, finish } from "./harness.mjs";
+import { wavFile } from "../../js/core/loudness.js";
 
+const RATE = 44100;
+const TONE = Buffer.from(
+  wavFile(Float32Array.from({ length: RATE / 2 }, (_, i) => 0.3 * Math.sin((i * 440 * 2 * Math.PI) / RATE))),
+);
 const SHOTS = process.env.SHOTS; // a folder to save pictures in
 const site = await serve();
 const browser = await chromium.launch();
@@ -19,6 +24,8 @@ try {
       r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }),
     );
     await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: "<p>Words.</p>" } } }));
+    // Every recording is a plain tone, so the test can measure how loud it's played.
+    await ctx.route(/voices\/stories\//, (r) => r.fulfill({ contentType: "audio/wav", body: TONE }));
     // Pretend sound: a recording "ends" after half a second, unless the test says it's missing.
     await ctx.addInitScript(() => {
       localStorage.setItem(
@@ -33,6 +40,13 @@ try {
           last: { book: "JON", chapter: 1 },
         }),
       );
+      window.__blobs = {}; // each quieter or louder copy, by its address
+      const make = URL.createObjectURL.bind(URL);
+      URL.createObjectURL = (blob) => {
+        const url = make(blob);
+        window.__blobs[url] = blob;
+        return url;
+      };
       window.__played = [];
       window.__said = [];
       window.__missing = false;
@@ -120,23 +134,68 @@ try {
       `${name}: turning early goes straight to the new page`,
       (await played()).slice(2).join() === files.slice(2, 4).join(),
     );
-    await page.click("#storySpeak");
-    await page.waitForTimeout(100);
-    check(`${name}: the speaker reads the page again`, (await played()).at(-1) === files[3]);
+    const on = () => page.locator("#storySpeak").getAttribute("aria-pressed");
+    check(`${name}: after a page is read, the sound still shows as on`, (await on()) === "true");
     await page.click("#storySpeak");
     const count = (await played()).length;
     await page.click('.sb-turn [data-turn="1"]');
     await page.waitForTimeout(300);
     check(
-      `${name}: tapped while reading, it goes quiet and stays quiet`,
-      (await played()).length === count && !(await page.evaluate(() => window.__playing)),
+      `${name}: the speaker turns the sound off, and it stays off`,
+      (await played()).length === count &&
+        !(await page.evaluate(() => window.__playing)) &&
+        (await on()) === "false",
     );
     await page.click("#storySpeak");
+    await page.waitForTimeout(100);
+    check(`${name}: tapped again, it reads this page`, (await played()).at(-1) === files[4]);
     await page.evaluate(() => window.__audio.onpause());
+    check(`${name}: when a phone call stops the sound, the speaker is ready again`, (await on()) === "false");
+
+    // Quieter and louder: the sound itself changes, because iPhones ignore a page's volume setting.
+    const step = (by) => page.locator(`[data-louder="${by}"]`);
+    const bars = () => page.locator("#storyBars .lit").count();
+    // How strong the sound being played is, next to the recording's own strength.
+    const strength = () =>
+      page.evaluate(async () => {
+        const wav = new DataView(await window.__blobs[window.__audio.src].arrayBuffer());
+        let sum = 0;
+        for (let i = 44; i < wav.byteLength; i += 2) sum += (wav.getInt16(i, true) / 32768) ** 2;
+        return Math.sqrt(sum / ((wav.byteLength - 44) / 2)) / (0.3 / Math.SQRT2);
+      });
+    for (const by of [-1, 1]) {
+      const b = await step(by).boundingBox();
+      check(
+        `${name}: ${by < 0 ? "quieter" : "louder"} is big and on the screen`,
+        b.width >= 48 && b.height >= 48 && b.x >= 0 && b.x + b.width <= width && b.y + b.height <= height,
+        JSON.stringify(b),
+      );
+    }
+    check(`${name}: it starts at 4 of 5`, (await bars()) === 4);
+    await step(1).click();
+    await page.waitForTimeout(350);
     check(
-      `${name}: when a phone call stops the sound, the speaker is ready again`,
-      (await page.locator("#storySpeak").getAttribute("aria-label")) === "Read this page to me",
+      `${name}: louder turns the sound on, and it is louder`,
+      (await on()) === "true" && (await bars()) === 5 && (await strength()) > 1.5,
+      String(await strength()),
     );
+    for (let i = 0; i < 4; i++) await step(-1).click();
+    await page.click("#storySpeak");
+    await page.click("#storySpeak");
+    await page.waitForTimeout(350);
+    const soft = await strength();
+    check(
+      `${name}: quieter goes down to a whisper, never to nothing`,
+      (await bars()) === 1 && soft > 0.08 && soft < 0.16 && (await step(-1).isDisabled()),
+      String(soft),
+    );
+    if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name.replaceAll(" ", "-")}-quiet.png` });
+    check(
+      `${name}: the choice is remembered`,
+      (await page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")).storyVolume)) === 0,
+    );
+    for (let i = 0; i < 3; i++) await step(1).click();
+    await page.click("#storySpeak");
     await page.evaluate(() => (window.__missing = true));
     await page.click("#storySpeak");
     await page.waitForTimeout(700);

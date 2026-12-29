@@ -114,6 +114,7 @@ const defaults = {
   setup: { done: false, skipped: false }, // first-time setup
   graphics: "", // Pictures: "" (nobody chose: For kids, Crosses and Fish Basket move, the rest are still) | "lively" | "simple" (still) | "none". An old "full" also means nobody chose.
   startedPlain: false, // reading opens on Bible only because they're new, not because they picked it
+  storyVolume: 3, // how loud the story books read, 0 to 4; each device has its own
   gentleStories: false, // kids' storybooks: show the gentler picture on pages with blood or death
   show: {}, // features someone has switched off, e.g. { trivia: false }
   owner: "", // the signed-in account this saved data belongs to
@@ -266,6 +267,7 @@ const DEVICE_KEYS = [
   "versionsDefaulted",
   "familySyncedAt",
   "voiceName",
+  "storyVolume",
   "theme",
 ];
 
@@ -279,6 +281,7 @@ const keptOnRestore = () => ({
 
 // Combined piece by piece in mergeFrom, or true only of this device.
 const SYNCED_APART = [
+  "storyVolume",
   "welcomedBack",
   "dataVersion",
   "savedAt",

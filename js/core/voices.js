@@ -6,7 +6,11 @@ export const VOICES_SITE = "https://mbennett78.github.io/bible-voices";
 const VOICES = { male: "am_michael", female: "af_heart" };
 
 // The books that are recorded in both voices.
-const RECORDED = new Set(["MAT", "MRK", "LUK", "JHN"]);
+const RECORDED = new Set(
+  "MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV".split(
+    " ",
+  ),
+);
 
 // The version these voices read. It's in the public domain, so an app may record it.
 export const BEREAN = "BSB";
