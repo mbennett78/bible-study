@@ -10,6 +10,8 @@ import { keepingVerse, nameTab, pullTab, pullTabs, setMargin } from "./drawers.j
 import { wireWordSearch, wordSearchHtml } from "./find-verse.js";
 import { journalLocked, notesLocked, openEntries } from "./journal-lock.js";
 import { JOURNAL_BOXES, NOTE_KINDS, renderJournal } from "./journal.js";
+import { KIDS_GROUPS, KIDS_MAIN, kidsVideoNames, kidsVideosHtml, pageFits } from "./kids-look.js";
+import { isKidsLook } from "./looks.js";
 import { keyRef } from "./my-reading.js";
 import { setBarsAway, setLastY } from "./navigation.js";
 import { openPassageTab } from "./open-passages.js";
@@ -223,25 +225,32 @@ const REF_TONE = {
   ...Object.fromEntries(REF_GROUPS.flatMap(([, , ids, tone]) => ids.map((id) => [id, tone]))),
 };
 
+// What a button and its page are called. Two have a simpler name in the For kids look.
+const KIDS_NAMES = { songs: "Songs for kids", watch: "Videos for kids" };
+const tileName = (id) => (isKidsLook() && KIDS_NAMES[id]) || REF_TILES[id][1];
+
 // The panel's first page: a button for each kind of resource, in labeled boxes.
 function refListHtml(has, subs) {
+  const [mainIds, groups] = isKidsLook() ? [KIDS_MAIN, KIDS_GROUPS] : [REF_MAIN, REF_GROUPS];
   const tile = (id, main) =>
-    `<button type="button" class="ref-tile${main ? " is-main" : ""}" data-tab="${id}"${REF_TONE[id] ? ` data-tone="${REF_TONE[id]}"` : ""}><span class="rt-icon" aria-hidden="true">${REF_TILES[id][0]}</span><span class="rt-words"><span class="rt-label">${esc(REF_TILES[id][1])}</span>${subs[id] ? `<span class="rt-sub">${esc(subs[id])}</span>` : ""}</span></button>`;
-  return `<nav class="ref-tiles" aria-label="Reference and Resources"><div class="ref-main">${REF_MAIN.map((id) => tile(id, true)).join("")}</div>
-${REF_GROUPS.map(
-  ([name, about, ids, tone]) =>
-    `<section class="ref-box" data-tone="${tone}" aria-label="${name}"><h3 class="ref-group">${name} <small>${about}</small></h3><div class="ref-more">${ids
-      .filter(has)
-      .map((id) => tile(id))
-      .join(
-        "",
-      )}${ids.includes("mine") ? `<button type="button" class="ref-tile" data-tone="${tone}" data-print-notes><span class="rt-icon" aria-hidden="true">🖨</span><span class="rt-words"><span class="rt-label">Print</span></span></button>` : ""}</div></section>`,
-).join("")}</nav>`;
+    `<button type="button" class="ref-tile${main ? " is-main" : ""}" data-tab="${id}"${REF_TONE[id] ? ` data-tone="${REF_TONE[id]}"` : ""}><span class="rt-icon" aria-hidden="true">${REF_TILES[id][0]}</span><span class="rt-words"><span class="rt-label">${esc(tileName(id))}</span>${subs[id] ? `<span class="rt-sub">${esc(subs[id])}</span>` : ""}</span></button>`;
+  return `<nav class="ref-tiles" aria-label="Reference and Resources"><div class="ref-main">${mainIds.map((id) => tile(id, true)).join("")}</div>
+${groups
+  .map(
+    ([name, about, ids, tone]) =>
+      `<section class="ref-box" data-tone="${tone}" aria-label="${name}"><h3 class="ref-group">${name}${about ? ` <small>${about}</small>` : ""}</h3><div class="ref-more">${ids
+        .filter(has)
+        .map((id) => tile(id))
+        .join(
+          "",
+        )}${ids.includes("mine") ? `<button type="button" class="ref-tile" data-tone="${tone}" data-print-notes><span class="rt-icon" aria-hidden="true">🖨</span><span class="rt-words"><span class="rt-label">Print</span></span></button>` : ""}</div></section>`,
+  )
+  .join("")}</nav>`;
 }
 
 // Always at the top of the panel, however far down someone reads: the way back to the list, and Close.
 function refHead(book, chapter) {
-  return `<div class="ref-head">${notesTab ? `<button type="button" class="ref-all" data-tab="">‹ All resources</button>` : `<div><h2>Reference &amp; Resources</h2><p class="muted small-print">Study helps for ${esc(refName({ book, chapter }))}</p></div>`}<button type="button" class="quiet-link close-x" id="refClose" aria-label="Close Reference and Resources">✕ Close</button></div>`;
+  return `<div class="ref-head">${notesTab ? `<button type="button" class="ref-all" data-tab="">‹ All resources</button>` : `<div><h2>Reference &amp; Resources</h2><p class="muted small-print">${isKidsLook() ? "For" : "Study helps for"} ${esc(refName({ book, chapter }))}</p></div>`}<button type="button" class="quiet-link close-x" id="refClose" aria-label="Close Reference and Resources">✕ Close</button></div>`;
 }
 
 // Connects everything on the page of the panel that was just drawn.
@@ -349,7 +358,7 @@ const someNames = (names) =>
 // Only names are shown: nothing comes from YouTube until someone opens a video there.
 export function showWatchCard(book, chapter) {
   const card = $("#watchBtn"),
-    on = teachersOn(book, chapter);
+    on = isKidsLook() ? { names: kidsVideoNames(book, chapter) } : teachersOn(book, chapter);
   card.hidden = !on?.names.length;
   if (card.hidden) return;
   $("#watchTitle").textContent = `Videos on ${on.whole ? BOOK_BY_ID[book].name : refName({ book, chapter })}`;
@@ -531,9 +540,10 @@ export function renderNotes(book, chapter) {
   const sec = (id) => n?.sections.find((x) => x.id === id);
   const secFor = (id) => (id === "words" ? n?.sections.find((x) => x.lang) : sec(id));
   const has = (id) =>
-    SHEETS[id] ||
-    ["strongs", "search", "mine", "watch", "songs"].includes(id) ||
-    Boolean(id === "sources" ? n : secFor(id));
+    pageFits(id) &&
+    (SHEETS[id] ||
+      ["strongs", "search", "mine", "watch", "songs"].includes(id) ||
+      Boolean(id === "sources" ? n : secFor(id)));
   // Notes still on their way keep the open page; it fills in when they arrive.
   const waiting = notesTab && !n && !has(notesTab);
   if (notesTab && !waiting && !has(notesTab)) notesTab = "";
@@ -542,9 +552,9 @@ export function renderNotes(book, chapter) {
   if (!notesTab) {
     const era = eraFor(book, chapter),
       past = sec("history")?.items || [];
-    const watch = teachersOn(book, chapter);
+    const watch = isKidsLook() ? kidsVideoNames(book, chapter) : teachersOn(book, chapter)?.names;
     const subs = {
-      watch: watch?.names.length ? someNames(watch.names) : "Today's teachers",
+      watch: watch?.length ? someNames(watch) : isKidsLook() ? "Bible cartoons" : "Today's teachers",
       songs: songsHint(book, chapter),
       history: past.length
         ? `${past[0].head}${past.length > 1 ? `, and ${past.length - 1} more` : ""}`
@@ -554,12 +564,12 @@ export function renderNotes(book, chapter) {
       mine: notesLocked() ? "Locked" : mineN ? `${mineN} note${mineN === 1 ? "" : "s"}` : "",
     };
     el.innerHTML = `${refHead(book, chapter)}${refListHtml(has, subs)}${n ? "" : waitingHtml(book)}
-      ${openInHtml(book, chapter)}`;
+      ${isKidsLook() ? "" : openInHtml(book, chapter)}`;
     wireRef(el, book, chapter);
     return;
   }
   const panel = (about, body) => `${refHead(book, chapter)}
-    <div class="notes-panel" id="refPanel"><h2 class="ref-panel-title"${REF_TONE[notesTab] ? ` data-tone="${REF_TONE[notesTab]}"` : ""}><span aria-hidden="true">${REF_TILES[notesTab][0]}</span> <span>${esc(REF_TILES[notesTab][1])} <small>${esc(refName({ book, chapter }))}</small></span></h2>${!about ? "" : about.length < 100 ? `<p class="notes-about">${esc(about)}</p>` : `<details class="about-fold"><summary>What is this?</summary><p>${esc(about)}</p></details>`}${body}</div>
+    <div class="notes-panel" id="refPanel"><h2 class="ref-panel-title"${REF_TONE[notesTab] ? ` data-tone="${REF_TONE[notesTab]}"` : ""}><span aria-hidden="true">${REF_TILES[notesTab][0]}</span> <span>${esc(tileName(notesTab))} <small>${esc(refName({ book, chapter }))}</small></span></h2>${!about ? "" : about.length < 100 ? `<p class="notes-about">${esc(about)}</p>` : `<details class="about-fold"><summary>What is this?</summary><p>${esc(about)}</p></details>`}${body}</div>
     <button type="button" class="ref-back" data-tab="">‹ Back to all resources</button>`;
   if (waiting) {
     el.innerHTML = panel("", waitingHtml(book));
@@ -574,9 +584,11 @@ export function renderNotes(book, chapter) {
           `<div id="strongsPanel"><p class="muted small-print">Loading the concordance…</p></div>`,
         mine: () => mineHtml(book, chapter),
         watch: () =>
-          teacherVideos === null
-            ? `<p class="notes-wait" role="status" data-videos-wait>Getting the list of videos…</p>`
-            : libraryHtml(book, chapter),
+          isKidsLook()
+            ? kidsVideosHtml(book, chapter)
+            : teacherVideos === null
+              ? `<p class="notes-wait" role="status" data-videos-wait>Getting the list of videos…</p>`
+              : libraryHtml(book, chapter),
         songs: () => songsHtml(book, chapter),
         search: wordSearchHtml,
       }[notesTab];
@@ -645,7 +657,9 @@ export function renderNotes(book, chapter) {
   }
   el.innerHTML = panel(
     notesTab === "verses" && sec("verses").foot
-      ? "A plain explanation of every verse in this chapter, in order. Tap a line with an arrow to hear from preachers and teachers of many churches."
+      ? isKidsLook()
+        ? "What each part of the chapter means, in plain words."
+        : "A plain explanation of every verse in this chapter, in order. Tap a line with an arrow to hear from preachers and teachers of many churches."
       : notesTab === "views"
         ? "" // each part has its own line
         : ABOUT[notesTab],
@@ -719,5 +733,9 @@ export function initResources() {
     (refDrawer.contains($("#studyNotes")) ? refDrawer : $("#studyNotes")).scrollTop = 0;
   });
   loadVideosWhenQuiet();
+  document.addEventListener("look-changed", () => {
+    const { book, chapter } = store.get("last");
+    if ($("#studyNotes").childElementCount) renderNotes(book, chapter); // already drawn once
+  });
   new ResizeObserver(checkRefSide).observe($("#view-read"));
 }

@@ -1,0 +1,36 @@
+/* The For kids look, for children under 12: what steps aside, and the Stories tab.
+   Everything here is only hidden. It's all still there in every other look. */
+
+#storiesTab { display: none; }
+:root[data-style="animated"] {
+  /* The pull-out tabs: Stories, and no ＋ Note */
+  body:is([data-view="read"], [data-view="path"]) #storiesTab { display: flex; }
+  body[data-view] #noteTab, .note-btn { display: none; }
+  /* The way of reading: no split screen */
+  [data-readmode="split"] { display: none; }
+  /* Reference & Resources: one button to a row */
+  .ref-more > :is(*, :last-child:nth-child(odd)) { grid-column: 1 / -1; }
+  /* Around the chapter: Quick check, the videos and Buddy's helper stay */
+  #studyBtns, #bookIntro, #visitLine, #devotionBox, #journalBox, #myNotesHere { display: none; }
+  /* In the notes and windows: no Hebrew, Greek or teachers' views, and nothing to write */
+  :is(.ws-lang, .vs-orig, .reader .word-tip, [data-act="note"], [data-fl="note"]) { display: none; }
+  .full-note :is(.sp-sides, details:not(.sp-sources), h4) { display: none; }
+  .reader .sw { text-decoration: none; }
+}
+#storiesTab { min-height: 0; }
+#storiesTab .po-arrow::before { content: "📖"; font-size: 1.15rem; }
+@media not ((min-width: 700px) and (min-height: 500px)) { #storiesTab { min-height: 0; padding: 8px 0 10px; gap: 4px; } }
+/* Short phones, or a browser with its bars showing: no picture, so it stays above the bottom menu */
+@media (max-width: 699.98px) and (max-height: 690px) {
+  #storiesTab { padding: 5px 0; }
+  #storiesTab .po-arrow { display: none; }
+}
+/* Phones held sideways have no room for a third tab: it's a button in the row under the header */
+.pass-bar .stories-btn { display: none; padding: 4px 14px; }
+@media (max-height: 430px) {
+  :root[data-style="animated"] body[data-view] #storiesTab { display: none; }
+  :root[data-style="animated"] .pass-bar .stories-btn { display: inline-flex; }
+}
+
+.lib-shelf.kids-on { padding: 12px 12px 0; }
+.kids-on .lib-videos { grid-template-columns: 1fr; }

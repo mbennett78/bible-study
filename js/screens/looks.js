@@ -185,6 +185,9 @@ export function isStill(style = store.get("style")) {
   ].includes(style);
 }
 
+// The For kids look has its own, lighter app around the Bible text (js/screens/kids-look.js).
+export const isKidsLook = () => store.get("style") === "animated";
+
 // The only looks that move without being asked: Crosses, Fish Basket and For kids.
 const STARTS_LIVELY = ["classic", "classic2", "animated"];
 

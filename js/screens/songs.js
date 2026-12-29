@@ -7,7 +7,7 @@ import { STATIONS, SONGS, THEMES, TOPICS } from "../content/songs.js";
 import { BOOK_BY_ID } from "../core/books.js";
 import { esc } from "../core/dom.js";
 import { store } from "../core/store.js";
-import { shownLook } from "./appearance.js";
+import { isKidsLook } from "./looks.js";
 import { openPassageTab } from "./open-passages.js";
 import { refName } from "./reader.js";
 import { videoLink } from "./resources.js";
@@ -32,15 +32,23 @@ const isOn = (song, book, chapter) =>
     return p.book === book && (!chapter || p.chapter === chapter);
   });
 
-// The songs on a chapter. In the kids' look the children's songs come first.
-const songsOn = (book, chapter) => {
-  const list = SONGS.filter((s) => isOn(s, book, chapter));
-  return shownLook() === "kids" ? list.sort((a, b) => Boolean(b.kids) - Boolean(a.kids)) : list;
-};
+// The hymns and praise songs children often know too. The For kids look has these and the songs
+// marked "kids", and no others.
+const GENTLE = [
+  "bright", "amazing", "count", "howgreat", "joy", "sheaves", "silentnight", "fathersworld", "trustobey", "friend",
+  "deer", "givethanks", "seekye", "thyword",
+]; // prettier-ignore
+
+// Every song that fits the look being used.
+const songsHere = () => (isKidsLook() ? SONGS.filter((s) => s.kids || GENTLE.includes(s.id)) : SONGS);
+
+// The songs on a chapter.
+const songsOn = (book, chapter) => songsHere().filter((s) => isOn(s, book, chapter));
 
 // The line under the button that opens this page: the chapter's first song, or what else is here.
 export function songsHint(book, chapter) {
   const on = songsOn(book, chapter);
+  if (!on.length && isKidsLook()) return "Sing along";
   if (!on.length) return "Songs that go with this chapter, and radio";
   return on.length > 1 ? `${on[0].title}, and ${on.length - 1} more` : on[0].title;
 }
@@ -66,7 +74,7 @@ function wordsHtml(song) {
   if (song.words)
     return `<details class="song-words" data-words="${song.id}"><summary>Words</summary><div></div></details>`;
   const find = encodeURIComponent(`${song.find || song.title} lyrics`);
-  return song.kids
+  return song.kids || isKidsLook()
     ? ""
     : `<p class="song-out">${out(`https://www.google.com/search?q=${find}`, "Find the words")}</p>`;
 }
@@ -93,7 +101,7 @@ function songRow(song, open) {
     <div class="song-verses">${verses.join("")}</div>
     <div class="song-listen">${listen.join("")}</div>
     ${wordsHtml(song)}
-    ${song.kids ? `<details class="song-grownups"><summary>For grown-ups: listen or buy</summary>${stores}</details>` : `<p class="muted small-print song-buy">Listen or buy</p>${stores}`}
+    ${song.kids || isKidsLook() ? `<details class="song-grownups"><summary>For grown-ups: listen or buy</summary>${stores}</details>` : `<p class="muted small-print song-buy">Listen or buy</p>${stores}`}
     </details><button type="button" class="song-heart" data-song="${song.id}" aria-pressed="${loved}" aria-label="Favorite: ${esc(song.title)}">${loved ? "♥" : "♡"}</button></li>`;
 }
 
@@ -157,8 +165,24 @@ const radioHtml = () =>
       `<li><a href="${esc(url)}" target="_blank" rel="noopener"><span><strong>${esc(name)}</strong><small>${esc(plays)}</small></span><span class="lib-topic">Listen ↗</span></a></li>`,
   ).join("")}</ul></details>`;
 
+// The For kids look has one simple page: songs on this chapter, then songs for kids, then hymns.
+function kidsHtml(book, chapter) {
+  const on = songsOn(book, chapter),
+    rest = songsHere().filter((s) => !on.includes(s));
+  return `${on.length ? songBox(`Songs from ${refName({ book, chapter })}`, on) : ""}
+    ${songBox(
+      "Songs for kids",
+      rest.filter((s) => s.kids),
+    )}
+    ${songBox(
+      "Songs to sing together",
+      rest.filter((s) => !s.kids),
+    )}`;
+}
+
 // The whole page: four choices at the top, the songs, then the radio.
 export function songsHtml(book, chapter) {
+  if (isKidsLook()) return kidsHtml(book, chapter);
   const choices = [
     ["chapter", refName({ book, chapter })],
     ["topic", "By topic"],

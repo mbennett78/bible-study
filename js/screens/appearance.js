@@ -78,6 +78,7 @@ export function applyAppearance(style = store.get("style")) {
   const shown = store.get("show") || {};
   for (const f of FEATURES) document.body.classList.toggle(`hide-${f.id}`, shown[f.id] === false);
 
+  const newLook = root.dataset.style !== style;
   root.dataset.style = style;
   if (isStill(style)) root.dataset.still = "1";
   else delete root.dataset.still;
@@ -101,4 +102,6 @@ export function applyAppearance(style = store.get("style")) {
   applyContrast();
   applyButtonColor();
   updateMascot();
+  // The For kids look has fewer parts, so the panel and the reading bar are drawn again.
+  if (newLook) document.dispatchEvent(new Event("look-changed"));
 }
