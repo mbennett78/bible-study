@@ -26,7 +26,10 @@ export default {
   2: [
     { v: [1, 9], head: "Look for it like treasure",
       text: "If you listen, ask questions and search for wisdom the way you'd hunt for hidden treasure, God will give it to you.",
-      old: [],
+      agree: "Wisdom is something to keep looking for and to hold on to.",
+      old: [
+        ["mhenry", "\"We must not only receive, but retain, the word of God, and lodge it in our hearts.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "Learning grows with us. A child listens and remembers, a young person starts to understand, and a grown-up keeps searching.", url: "https://www.abiblecommentary.com/commentaryonproverbs2.pdf" }],
     },
     { v: [10, 22], head: "Wisdom keeps you safe",
@@ -67,7 +70,9 @@ export default {
   4: [
     { v: [1, 9], head: "What my father taught me",
       text: "Solomon learned this from his own dad, David, and now he passes it on. Getting wisdom is the most important thing.",
-      old: [],
+      old: [
+        ["clarke", "This is how \"he ensured their attention, and made his way to their heart.\""],
+      ],
     },
     { v: [10, 19], head: "Two paths",
       text: "One path gets brighter and brighter, like the sun coming up. The other is so dark that people trip and don't even know what they tripped on.",
@@ -80,7 +85,11 @@ export default {
     },
     { v: [20, 27], head: "Guard your heart",
       text: "Take care of what goes into your heart, because everything you say and do comes out of it.",
-      old: [],
+      agree: "What is in the heart shows in everything else.",
+      old: [
+        ["jfb", "\"A life of integrity requires attention to heart, speech, eyes, and conduct.\""],
+        ["clarke", "\"If the heart be pure and holy, all its purposes will be just and good.\""],
+      ],
     },
   ],
   5: [
@@ -101,12 +110,15 @@ export default {
     { v: [1, 5], head: "Be careful what you promise",
       text: "Don't promise to pay for somebody else's debt if you can't. If you already did, be humble and try to fix it right away.",
       old: [
+        ["mhenry", "\"It is better to humble ourselves for an accommodation than to ruin ourselves by our stiffness.\""],
         ["wesley", "A promise like that could \"expose thee to the payment of the debt.\""],
       ],
     },
     { v: [6, 11], head: "Go watch an ant",
       text: "Ants work hard, and nobody has to tell them to. They store up food before they need it.",
-      old: [],
+      old: [
+        ["mhenry", "\"We must take pains, and labour in our business.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "An ant doesn't need a boss to make it work.", url: "https://www.abiblecommentary.com/commentaryonproverbs6.pdf" }],
     },
     { v: [12, 19], head: "Things God hates",
@@ -118,7 +130,9 @@ export default {
     },
     { v: [20, 35], head: "A light to walk by",
       text: "Remember what your father and mother taught you. It will guide you by day and watch over you at night. It will also keep you from breaking up someone's marriage, which is like carrying fire in your lap.",
+      agree: "God's word shows us how to live.",
       old: [
+        ["mhenry", "\"We must look upon the word of God both as a light\" and \"as a law.\""],
         ["moody", "\"Shall lead — shall keep — shall talk.\""],
       ],
     },
@@ -152,6 +166,7 @@ export default {
     { v: [32, 36], head: "Find me and live",
       text: "Whoever finds wisdom finds life. The happy person is the one who listens and waits by her door every day.",
       old: [
+        ["mhenry", "\"We must be diligent hearers of the word.\""],
         ["moody", "\"Willing, watching, waiting.\""],
       ],
     },
@@ -173,7 +188,9 @@ export default {
   10: [
     { v: [1, 5], head: "Hard work helps",
       text: "This is where the short sayings begin. A wise child makes the whole family happy. People who work hard usually do better than people who sleep through the harvest.",
+      agree: "Working hard and being honest are good for people.",
       old: [
+        ["mhenry", "\"That which is honestly got will turn to a good account.\""],
         ["wesley", "He \"improved the opportunities of doing good to himself and others.\""],
       ],
     },
@@ -184,7 +201,9 @@ export default {
     },
     { v: [15, 21], head: "Think before you talk",
       text: "The more we talk, the easier it is to say something wrong. Kind and honest words are like silver.",
-      old: [],
+      old: [
+        ["mhenry", "\"Taking pains is really the way to make ourselves and our families easy.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "People who never stop talking miss the times when they should be listening.", url: "https://www.abiblecommentary.com/commentaryonproverbs10.pdf" }],
     },
     { v: [22, 32], head: "What lasts",
@@ -223,12 +242,16 @@ export default {
   12: [
     { v: [1, 11], head: "Willing to learn",
       text: "It's wise to be glad when someone corrects you. A good person takes care of their animals, and somebody who works their land will have food.",
-      old: [],
+      old: [
+        ["mhenry", "\"We mistake if we imagine that thoughts are free.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "This is a good saying for farmers. Children should learn never to hurt an animal.", url: "https://www.abiblecommentary.com/commentaryonproverbs12.pdf" }],
     },
     { v: [12, 19], head: "Words can hurt or heal",
       text: "Careless words can cut like a sword. A wise person's words help people get better. The truth lasts, and lies don't.",
-      old: [],
+      old: [
+        ["mhenry", "\"While we are teaching others we may ourselves learn.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "Almost everyone has been hurt by words that someone said without thinking.", url: "https://www.abiblecommentary.com/commentaryonproverbs12.pdf" }],
     },
     { v: [20, 28], head: "A kind word",
@@ -266,7 +289,9 @@ export default {
   14: [
     { v: [1, 9], head: "Building or tearing down",
       text: "A wise woman builds up her family, and a foolish one tears it down. A barn with no oxen stays clean, but you won't get much work done.",
-      old: [],
+      old: [
+        ["mhenry", "\"Much increase is by the strength of the ox.\""],
+      ],
     },
     { v: [10, 18], head: "It looked right",
       text: "Only you know everything that's in your heart. Some paths look right but end badly, so a careful person thinks about where they're going.",
@@ -277,12 +302,16 @@ export default {
     },
     { v: [19, 27], head: "Be kind to people in need",
       text: "Being kind to someone poor makes you happy. Respecting God gives you a safe place to run to, and so do His words.",
-      old: [],
+      old: [
+        ["mhenry", "People with money \"will have a great opportunity of honouring God and doing good in the world.\""],
+      ],
       today: [{ who: "Mark Copeland", say: "Every day can be a new start, because God forgives.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/pr/pr_07.htm" }],
     },
     { v: [28, 35], head: "Slow to get mad",
       text: "A person who doesn't get angry quickly is very wise. How we treat someone poor shows what we think of the God who made them. Doing right makes a whole country better.",
+      agree: "People who trust God have hope, even when they die.",
       old: [
+        ["mhenry", "\"Though they have pain, and some dread of death, yet they have hope.\""],
         ["gill", "A good person who dies has hope because \"he dies in Christ, in the faith of him.\""],
       ],
     },
@@ -308,7 +337,9 @@ export default {
     },
     { v: [25, 33], head: "Think first",
       text: "God looks after widows and hears the prayers of people who love Him. A good person thinks about how to answer. Being humble comes before being honored.",
+      agree: "God wants us to be humble.",
       old: [
+        ["clarke", "\"The Lord hates pride.\""],
         ["spurgeon", "\"If we empty our hearts of self God will fill them with His love.\""],
       ],
     },
@@ -365,7 +396,9 @@ export default {
     },
     { v: [23, 28], head: "Knowing when to be quiet",
       text: "Judges must not take money to be unfair. A wise person doesn't use a lot of words. Even a fool can look smart by being quiet!",
-      old: [],
+      old: [
+        ["mhenry", "\"A cool head with a warm heart is an admirable composition.\""],
+      ],
     },
   ],
   18: [
@@ -382,13 +415,17 @@ export default {
     },
     { v: [16, 21], head: "Hear both sides",
       text: "The first person to tell a story sounds right, until you hear from the other one. It's hard to win back a friend you've hurt. Our words can help or hurt a lot.",
+      agree: "It's a good thing to feel at peace inside.",
       old: [
+        ["mhenry", "\"Our comfort depends very much upon the testimony of our own consciences.\""],
         ["gill", "A good person has \"the peace of conscience he feels within.\""],
       ],
     },
     { v: [22, 24], head: "Closer than a brother",
       text: "A good husband or wife is a gift from God. And there is a friend who sticks closer than a brother. Many Christians think of Jesus here.",
+      agree: "Many Christians think of Jesus as the friend who stays closest.",
       old: [
+        ["mhenry", "\"Christ is a friend to all believers that sticks closer than a brother.\""],
         ["moody", "\"We have not to hold on to Christ; he sticks to us.\""],
       ],
     },
@@ -397,6 +434,7 @@ export default {
     { v: [1, 7], head: "Poor and honest",
       text: "It's better to be poor and honest than to tell lies. Sometimes people make a bad choice and then get mad at God about it. Rich people seem to have lots of friends, and that isn't fair to people who are poor.",
       old: [
+        ["mhenry", "\"How earnest then should we be for the favour of God.\""],
         ["gill", "A poor person can be \"a truly gracious good man, honest, sincere.\""],
       ],
     },
@@ -407,7 +445,10 @@ export default {
     },
     { v: [16, 23], head: "Lending to God",
       text: "When you give to somebody poor, it's as if you were lending to God, and He'll pay you back. We make many plans, but what God wants is what lasts.",
-      old: [],
+      agree: "Helping people in need matters to God.",
+      old: [
+        ["clarke", "\"God makes himself debtor for every thing that is given to the poor!\""],
+      ],
       today: [{ who: "Donald Hunt", say: "Caring means that you stop what you're doing and help.", url: "https://www.abiblecommentary.com/commentaryonproverbs19.pdf" }],
     },
     { v: [24, 29], head: "Too lazy to eat",
@@ -432,23 +473,32 @@ export default {
     },
     { v: [8, 14], head: "Who can say it?",
       text: "Nobody can say, \"I have kept my heart pure; I am cleansed from my sin?\" Even a child shows what they're like by what they do. God made our ears and our eyes.",
-      old: [],
+      agree: "Nobody can make their own heart clean.",
+      old: [
+        ["mhenry", "\"We cannot say, We have made our hearts clean.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "We can't wash away our own sin. We need God's mercy.", url: "https://www.abiblecommentary.com/commentaryonproverbs20.pdf" }],
     },
     { v: [15, 21], head: "Honest gain",
       text: "Wise words are worth more than jewels. Things you get by cheating may taste sweet, but then it's like having a mouth full of gravel.",
       old: [
+        ["mhenry", "\"There is gold in many a man's pocket that has no grace in his heart.\""],
         ["gill", "It tastes sweet at first. \"Sin promises pleasure, profit, honour, liberty, peace.\""],
       ],
     },
     { v: [22, 30], head: "Don't get even",
       text: "Don't say, \"I will avenge this evil!\" Wait for God to help you. He sees deep inside us, like a lamp in a dark room. Young people are strong, and older people have beautiful gray hair.",
+      old: [
+        ["mhenry", "\"We have a necessary and constant dependence upon God.\""],
+      ],
     },
   ],
   21: [
     { v: [1, 8], head: "What God wants most",
       text: "God can guide even a king, the way a farmer guides water. He looks at our hearts. He'd rather have us be fair and kind than bring Him gifts.",
-      old: [],
+      old: [
+        ["mhenry", "\"Whatever our judgment is concerning ourselves, the Lord ponders the heart.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "Some people are careful about church but not careful about doing right. This saying is for them.", url: "https://www.abiblecommentary.com/commentaryonproverbs21.pdf" }],
     },
     { v: [9, 19], head: "Listening to people who need help",
@@ -459,18 +509,25 @@ export default {
     { v: [20, 26], head: "Keep your words safe",
       text: "Wise people save some of what they have. A person who watches what they say stays out of trouble. A lazy person wants things all day long, while a good person gives.",
       old: [
+        ["mhenry", "\"By a constant watchfulness over our words we shall prevent abundance of mischiefs.\""],
         ["gill", "Life with God comes from \"the grace and mercy of God.\""],
       ],
     },
     { v: [27, 31], head: "God gives the win",
       text: "Bringing God a gift doesn't work if you plan to keep doing wrong. An army can get its horses ready, but winning is up to God.",
-      old: [],
+      agree: "God is the one who gives the win.",
+      old: [
+        ["clarke", "People may praise a man for it, but those who look closely \"see that it came from God.\""],
+        ["mhenry", "\"There can be no success without God.\""],
+      ],
     },
   ],
   22: [
     { v: [1, 5], head: "A good name",
       text: "It's better for people to trust you than for you to be rich. God made rich people and poor people. A smart person sees trouble coming and gets out of the way.",
-      old: [],
+      old: [
+        ["mhenry", "\"All stand upon the same level before God.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "Having lots of things and no friends would be very lonely.", url: "https://www.abiblecommentary.com/commentaryonproverbs22.pdf" }],
     },
     { v: [6, 16], head: "Start when they're little",
@@ -484,19 +541,25 @@ export default {
     },
     { v: [17, 29], head: "Thirty wise sayings",
       text: "A new part starts here. Don't take from the poor, because God will stand up for them. Don't be best friends with someone who is always mad, or you may learn to act that way. People notice good work.",
-      old: [],
+      old: [
+        ["mhenry", "\"The ear will not serve without the heart.\""],
+      ],
       today: [{ who: "Mark Copeland", say: "Get good at what you do. Somebody will notice.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/pr/pr_06.htm" }],
     },
   ],
   23: [
     { v: [1, 8], head: "Money can fly away",
       text: "Watch your manners when you eat with someone important. Don't wear yourself out trying to get rich, because money can grow wings and fly away like an eagle.",
-      old: [],
+      agree: "Money doesn't last.",
+      old: [
+        ["mhenry", "\"The more we cause our eyes to fly upon them the more likely they are to fly away from us.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "Getting rich and staying rich can bring many tired years.", url: "https://www.abiblecommentary.com/commentaryonproverbs23.pdf" }],
     },
     { v: [9, 18], head: "God stands up for orphans",
       text: "Moving a boundary stone was a way to steal land from children who had no father. God will defend them. Parents should correct their children because they want them to live. Don't wish that you were like people who do wrong.",
       old: [
+        ["clarke", "\"God takes up, vindicates, and avenges their cause.\""],
         ["gill", "Fearing God \"is attended with faith and trust in the Lord.\""],
       ],
     },
@@ -517,16 +580,21 @@ export default {
     { v: [1, 9], head: "Building with wisdom",
       text: "You need wisdom to build a house and a family. Being wise makes you stronger than having big muscles.",
       old: [
+        ["mhenry", "\"In our spiritual conflicts we need wisdom.\""],
         ["gill", "Wisdom goes with \"the work of grace in his heart.\""],
       ],
     },
     { v: [10, 14], head: "Speak up",
       text: "If someone is in danger, help them. We can't say, \"We did not know about this,\" because God knows. Wisdom is sweet, like honey.",
-      old: [],
+      old: [
+        ["mhenry", "\"Be of good courage therefore, and God shall strengthen thy heart.\""],
+      ],
     },
     { v: [15, 22], head: "Seven times down",
       text: "A good person may fall down seven times, and they get back up every time. Don't be happy when somebody you don't like gets hurt.",
-      old: [],
+      old: [
+        ["mhenry", "\"Even that which grieves us must not fret us.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "David cried when Saul died, and Saul had been trying to kill him.", url: "https://www.abiblecommentary.com/commentaryonproverbs24.pdf" }],
     },
     { v: [23, 29], head: "Be fair",
@@ -537,6 +605,7 @@ export default {
     { v: [30, 34], head: "The lazy man's field",
       text: "Solomon walks by a field full of weeds with a broken wall. He learns something from it. A little nap, and another little nap, and soon it's all gone.",
       old: [
+        ["mhenry", "\"Our souls are our fields and vineyards, which we are every one of us to take care of.\""],
         ["spurgeon", "\"Yet by these littles the day ebbs out.\""],
       ],
     },
@@ -556,7 +625,9 @@ export default {
     },
     { v: [16, 20], head: "Not too much",
       text: "Too much honey will make you sick, and too many visits will wear out your neighbor. When someone is sad, don't sing happy songs at them. Be sad with them.",
-      old: [],
+      old: [
+        ["mhenry", "He says it is out of place to be \"singing songs to a heavy heart.\""],
+      ],
       today: [{ who: "Mark Copeland", say: "Don't stay too long when you visit a friend.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/pr/pr_05.htm" }],
     },
     { v: [21, 28], head: "Feed your enemy",
@@ -575,7 +646,9 @@ export default {
     },
     { v: [13, 16], head: "More about being lazy",
       text: "The lazy man says there's a lion in the street, so he can't go to work. He rolls over in bed like a door on its hinge.",
-      old: [],
+      old: [
+        ["mhenry", "\"A conceit of the sufficiency of our attainments is a great enemy to our improvement.\""],
+      ],
     },
     { v: [17, 22], head: "Put out the fire",
       text: "Getting into somebody else's fight is like grabbing a dog by the ears. Hurting someone and then saying \"I was only joking!\" isn't funny. When there's no more wood, a fire goes out, and when there's no more gossip, a fight stops.",
@@ -600,7 +673,9 @@ export default {
     },
     { v: [11, 18], head: "Iron sharpens iron",
       text: "Good friends make each other better, the way one piece of iron sharpens another. If you take care of a fig tree, you get to eat the figs.",
-      old: [],
+      old: [
+        ["mhenry", "\"We do well for ourselves when we provide for hereafter.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "We become more like the people we spend time with.", url: "https://www.abiblecommentary.com/commentaryonproverbs27.pdf" }],
     },
     { v: [19, 22], head: "Like looking in water",
@@ -633,7 +708,9 @@ export default {
     },
     { v: [19, 28], head: "Trust God, and share",
       text: "Hard work is better than trying to get rich fast. Someone who tells you the truth is a better friend than someone who only says nice things. People who share with the poor will have what they need.",
-      old: [],
+      old: [
+        ["mhenry", "\"None live so easily, so pleasantly, as those who live by faith.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "We'll always be able to find someone who needs our help.", url: "https://www.abiblecommentary.com/commentaryonproverbs28.pdf" }],
     },
   ],
@@ -665,12 +742,17 @@ export default {
   30: [
     { v: [1, 6], head: "Agur's words",
       text: "We don't know much about Agur. He says he isn't very smart, and he asks who could go up to heaven and hold the wind in His hands. Every word that God says is true.",
-      old: [],
+      agree: "Agur knew how little he knew, and that God had to teach him.",
+      old: [
+        ["mhenry", "\"It becomes us to have low thoughts of ourselves.\""],
+      ],
       today: [{ who: "Donald Hunt", say: "We can be thankful that God tells us about Himself, because we couldn't find it all out alone.", url: "https://www.abiblecommentary.com/commentaryonproverbs30.pdf" }],
     },
     { v: [7, 10], head: "Not too much, not too little",
       text: "Agur asks God for just two things. He wants help to never lie, and he wants enough to live on, not too much and not too little.",
+      agree: "Being close to God is better than having a lot.",
       old: [
+        ["clarke", "\"Let me not set my heart on any thing that is not solid, true, durable, and eternal.\""],
         ["spurgeon", "\"The happiest state of a Christian is the holiest state.\""],
       ],
     },

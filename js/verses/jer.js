@@ -43,7 +43,9 @@ export default {
     },
     { v: [14, 28], head: "Asking everyone but God",
       text: "They ran to Egypt and Assyria for help. They tell a piece of wood, \"You are my father.\" But when trouble comes, they still call God to save them.",
+      agree: "Nothing else can fill the place of God.",
       old: [
+        ["mhenry", "\"Those that leave God wander endlessly.\""],
         ["spurgeon", "\"Do the trifles, the songs, the honours, the merriment of this earth content thee after that?\""],
       ],
     },
@@ -88,11 +90,16 @@ export default {
     },
     { v: [5, 18], head: "An army like a lion",
       text: "A trumpet warns everyone to run to the strong cities. An army is coming from the north, like a lion or a hot desert wind.",
-      old: [],
+      old: [
+        ["mhenry", "\"God's usual method is to warn before he wounds.\""],
+      ],
       today: [{ who: "Jack P. Lewis", say: "For a few weeks each spring and fall, the wind there comes from the east or south. It's miserable, and in spring it often hurts the plants.", url: "https://archive.org/details/BibleStudyTextbookSeriesTheWorldAndLiteratureOfTheOldTestament" }],
     },
     { v: [19, 31], head: "Jeremiah's heart is pounding",
       text: "Jeremiah hurts all over when he thinks about what's coming. He sees the land empty and dark, as if the world had been un-made. Still, God says that He won't make a full end.",
+      old: [
+        ["mhenry", "Jeremiah's words are \"enough to melt a heart of stone into compassion.\""],
+      ],
       today: [{ who: "Thomas H. Olbricht", say: "Jeremiah describes the world God made as if it were being undone.", url: "https://archive.org/details/BibleStudyTextbookSeriesTheWorldAndLiteratureOfTheOldTestament" }],
     },
   ],
@@ -106,7 +113,9 @@ export default {
     },
     { v: [10, 19], head: "It won't happen to us",
       text: "People say that God won't do anything. God says that a nation from far away will come and eat up their crops. But even then He won't finish them off.",
-      old: [],
+      old: [
+        ["jfb", "\"Not even in those days of judgments, will God utterly exterminate His people.\""],
+      ],
       today: [{ who: "Bob Utley", say: "Some prophets really did speak for God, and Jeremiah was one of them.", url: "https://freebiblecommentary.org/old_testament_studies/VOL13AOT/VOL13AOT.html" }],
     },
     { v: [20, 31], head: "Sand can stop the sea",
@@ -202,7 +211,9 @@ export default {
     },
     { v: [23, 26], head: "What to be proud of",
       text: "Don't brag about being smart, strong or rich. If you want to be glad about something, be glad that you know God, who loves kindness and fairness. Paul repeats this in 1 Corinthians 1.",
+      agree: "Knowing God is worth more than anything else we could be proud of.",
       old: [
+        ["clarke", "\"He who has God's mercy for his portion may well exult.\""],
         ["gill", "the best wisdom is \"a spiritual and saving knowledge of God in Christ.\""],
       ],
     },
@@ -220,6 +231,7 @@ export default {
     { v: [17, 22], head: "The tent is torn down",
       text: "Jerusalem speaks like a mother whose tent has fallen and whose children are gone. A great noise is coming from the north.",
       old: [
+        ["mhenry", "\"In mournful times it becomes us to be of a mournful spirit.\""],
         ["gill", "such a wound \"causes grief, is very painful.\""],
       ],
     },
@@ -242,6 +254,7 @@ export default {
     { v: [9, 17], head: "As many gods as streets",
       text: "The people have as many gods as they have towns. God once called them a beautiful green olive tree, but now a fire is coming.",
       old: [
+        ["mhenry", "\"It is God only that is a friend at need, a present powerful help in time of trouble.\""],
         ["wesley", "God warned that the fire would \"break thy branches.\""],
       ],
     },
@@ -295,7 +308,9 @@ export default {
     },
     { v: [18, 27], head: "Can a leopard change its spots?",
       text: "The king and his mother will lose their crowns. A leopard can't change its spots, and these people have done wrong for so long that they can't seem to stop.",
-      old: [],
+      old: [
+        ["clarke", "\"What is impossible to man is possible to God.\""],
+      ],
       today: [{ who: "F. Furman Kearley", say: "The young king Jehoiachin and his mother were taken away to Babylon in 597 BC, after he'd ruled for only about three months.", url: "https://archive.org/details/BibleStudyTextbookSeriesTheWorldAndLiteratureOfTheOldTestament" }],
     },
   ],
@@ -316,7 +331,9 @@ export default {
     },
     { v: [17, 22], head: "We wait for You",
       text: "Jeremiah cries day and night. He asks God not to forget His promise, because no idol can make it rain.",
+      agree: "Rain comes from God, and not from idols.",
       old: [
+        ["clarke", "\"It was the prerogative of the true God to give rain.\""],
         ["wesley", "\"The scripture constantly gives God the honour of giving rain.\""],
       ],
     },
@@ -329,7 +346,9 @@ export default {
     },
     { v: [10, 14], head: "Everyone is mad at me",
       text: "Jeremiah wishes that he'd never been born, because everyone argues with him. God tells him that things will go well for him in the end.",
+      agree: "God answered Jeremiah to comfort him.",
       old: [
+        ["mhenry", "\"God assures him that he should weather the storm and be made easy at last.\""],
         ["gill", "these words were \"spoken for his comfort and encouragement.\""],
       ],
     },
@@ -377,6 +396,7 @@ export default {
     { v: [19, 27], head: "A day of rest",
       text: "Jeremiah stands at the city gates and asks people to keep the Sabbath as a day of rest instead of a work day. If they will, the city will be full of life.",
       old: [
+        ["mhenry", "\"They shall have both occasion and hearts to bring sacrifices of praise to God.\""],
         ["gill", "then kings would rule there \"in great glory, peace.\""],
       ],
     },
@@ -441,6 +461,7 @@ export default {
     { v: [14, 18], head: "A very dark day",
       text: "Right after singing, Jeremiah feels so low that he wishes he had never been born. The Bible doesn't hide how sad he was. God didn't leave him. If you ever feel that way, tell someone you trust.",
       old: [
+        ["mhenry", "\"It is not recorded for our imitation, and yet we may learn good lessons from it.\""],
         ["meyerjer", "\"He poured into the ear of God every thought as it passed through his soul.\""],
       ],
     },
@@ -467,6 +488,7 @@ export default {
     { v: [13, 23], head: "A palace built on unfairness",
       text: "King Jehoiakim builds himself a big house and doesn't pay his workers. His father Josiah helped the poor, and God says, \"Is this not what it means to know Me?\"",
       old: [
+        ["jfb", "\"God will repay in justice those who will not in justice pay those whom they employ.\""],
         ["gill", "the king's \"heart was meditating, contriving.\""],
       ],
     },
@@ -487,7 +509,10 @@ export default {
     },
     { v: [9, 22], head: "Prophets who weren't sent",
       text: "Jeremiah's heart is broken over prophets who lie and live badly. They ran, but God didn't send them. If they had listened to Him, they would've helped people turn around.",
-      old: [],
+      agree: "These false messages hurt Jeremiah deeply.",
+      old: [
+        ["mhenry", "\"His heart was under oppression with grief and vexation.\""],
+      ],
       today: [{ who: "Bob Utley", say: "Jeremiah felt God's message in his whole body. It really hurt him to carry it.", url: "https://freebiblecommentary.org/old_testament_studies/VOL13AOT/VOL13AOT.html" }],
     },
     { v: [23, 32], head: "Fire and a hammer",
@@ -557,7 +582,10 @@ export default {
   27: [
     { v: [1, 11], head: "A yoke on his neck",
       text: "Jeremiah wears a yoke, the heavy wooden bar that oxen wear. It shows that the nations will have to serve Babylon for a while. If they accept it, they'll get to stay in their own lands.",
-      old: [],
+      agree: "God rules over the kingdoms of the world.",
+      old: [
+        ["mhenry", "\"God asserts his own indisputable right to dispose of kingdoms as he pleases.\""],
+      ],
       today: [{ who: "Bob Utley", say: "God is in charge of history, and He can use even a king who doesn't know Him.", url: "https://freebiblecommentary.org/old_testament_studies/VOL13AOT/VOL13AOT.html" }],
     },
     { v: [12, 22], head: "Don't believe them",
@@ -580,6 +608,7 @@ export default {
     { v: [10, 17], head: "From wood to iron",
       text: "Hananiah breaks Jeremiah's wooden yoke. God says that an iron one will take its place. Hananiah taught people to trust a lie, and he dies that same year.",
       old: [
+        ["clarke", "\"God, in mercy, gave him about two months, in which he might prepare to meet his Judge.\""],
         ["wesley", "Hananiah died within two months. \"So dangerous a thing it is for ministers to teach people contrary to the revealed will of God.\""],
       ],
     },
@@ -644,12 +673,15 @@ export default {
     },
     { v: [15, 22], head: "Rachel's tears",
       text: "Rachel, a mother of Israel, is pictured crying for her children. God tells her to dry her eyes, because they'll come home. Matthew 2 uses the sad part of this when it tells about Bethlehem.",
-      old: [],
+      old: [
+        ["clarke", "\"Every penitent is sure to find mercy at the hand of God.\""],
+      ],
       today: [{ who: "Jack P. Lewis", say: "Ramah was a town just north of Jerusalem.", url: "https://archive.org/details/BibleStudyTextbookSeriesTheWorldAndLiteratureOfTheOldTestament" }],
     },
     { v: [23, 30], head: "Each person counts",
       text: "God will fill tired people. Children won't be blamed for what their parents did, because each person will answer for themselves.",
       old: [
+        ["mhenry", "\"In the love and favour of God the weary soul shall find rest and the sorrowful soul joy.\""],
         ["gill", "he compares a believer to a garden where \"the graces of the Spirit\" are planted."],
       ],
     },
@@ -716,6 +748,7 @@ export default {
     { v: [1, 7], head: "A message for Zedekiah",
       text: "Jeremiah tells the king that the city will be taken. He'll go to Babylon, but he'll die in peace and people will mourn for him.",
       old: [
+        ["clarke", "\"Jeremiah feared God, and had no other fear.\""],
         ["gill", "the message was \"containing in it mercy, as well as judgment.\""],
       ],
     },
@@ -760,7 +793,9 @@ export default {
     },
     { v: [20, 26], head: "The king burns the scroll",
       text: "It's winter, and the king is sitting by a fire. As the scroll is read, he cuts off pieces with a knife and burns them. He isn't sorry at all.",
-      old: [],
+      old: [
+        ["clarke", "The king did it \"to show his contempt for God's words.\""],
+      ],
       today: [{ who: "Bob Utley", say: "This king had grown up with good teachers, but his heart turned away.", url: "https://freebiblecommentary.org/old_testament_studies/VOL13AOT/VOL13AOT.html" }],
     },
     { v: [27, 32], head: "Start again",
@@ -1026,6 +1061,7 @@ export default {
     { v: [15, 33], head: "The one who made the world",
       text: "God made the earth with His wisdom, and idols can't breathe. Babylon was a hammer in His hand, but it went too far.",
       old: [
+        ["clarke", "\"The omnipotence of God is particularly manifested in the works of creation.\""],
         ["meyerjer", "\"Where God has built up his kingdom, the devil has always counterfeited it by some travesty of his own.\""],
       ],
     },
@@ -1051,7 +1087,9 @@ export default {
     },
     { v: [12, 30], head: "The temple is burned",
       text: "The temple, the palace and the houses are burned. The bronze pillars are broken up, and the gold dishes are carried off. Thousands of people are taken away.",
-      old: [],
+      old: [
+        ["mhenry", "\"The world we live in is a changing world.\""],
+      ],
       today: [{ who: "F. Furman Kearley", say: "Jeremiah saw Babylon carry people away at least five different times.", url: "https://archive.org/details/BibleStudyTextbookSeriesTheWorldAndLiteratureOfTheOldTestament" }],
     },
     { v: [31, 34], head: "A kind word at the end",

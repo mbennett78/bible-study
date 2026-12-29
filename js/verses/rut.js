@@ -75,7 +75,9 @@ export default {
     },
     { v: [13, 17], head: "Naomi holds a baby",
       text: "Ruth and Boaz have a son, and Naomi's arms are full again. Her friends say that Ruth is better than seven sons.",
+      agree: "God gave this family a place in a much bigger story.",
       old: [
+        ["mhenry", "Ruth is \"brought in among the ancestors of David and Christ, which was the greatest honour.\""],
         ["gill", "Naomi had come home with empty hands. But \"now she is not left without a relation, a kinsman, and a redeemer.\""],
       ],
     },

@@ -3,7 +3,11 @@ export default {
   1: [
     { v: [1, 8], head: "A sad family dinner",
       text: "Hannah wants a baby very much and doesn't have one. The other wife in the family is mean to her about it, year after year.",
-      old: [],
+      agree: "Elkanah loved Hannah, and he wanted to cheer her up.",
+      old: [
+        ["clarke", "Her gift \"was intended as a proof of his especial love to her.\""],
+        ["mhenry", "\"He studied to show his love so much the more because she was afflicted.\""],
+      ],
     },
     { v: [9, 18], head: "Hannah tells God everything",
       text: "Hannah cries and prays without making a sound. Eli the priest thinks that she has been drinking, but then he blesses her, and she isn't so sad.",
@@ -14,7 +18,9 @@ export default {
     },
     { v: [19, 28], head: "Asked of God",
       text: "God remembers Hannah, and Samuel is born. She keeps her promise and brings him to serve God.",
+      agree: "Hannah prayed for Samuel, and she gave him to God.",
       old: [
+        ["mhenry", "She came \"with a grateful acknowledgement of God's goodness in answer to prayer.\""],
         ["spurgeon", "\"That which we win by prayer we should dedicate to God.\""],
       ],
     },
@@ -22,7 +28,9 @@ export default {
   2: [
     { v: [1, 11], head: "Hannah's song",
       text: "Hannah sings because God lifts up people who are low. Mary's song in Luke 1 sounds a lot like hers.",
+      agree: "Hannah was full of thanks because God had answered her.",
       old: [
+        ["mhenry", "\"In every address to God we must express a grateful regard to him as our benefactor.\""],
         ["moody", "\"The heart is at rest after answered prayer.\""],
       ],
     },
@@ -50,6 +58,7 @@ export default {
     { v: [11, 21], head: "A hard thing to say",
       text: "The first message is bad news for Eli, and Samuel is afraid to tell him. He does, and Eli takes it well. Soon everyone knows that Samuel speaks for God.",
       old: [
+        ["clarke", "The Lord was \"teaching him, and filling him with grace and holiness.\""],
         ["gill", "Samuel was \"a faithful prophet of God.\""],
       ],
     },
@@ -57,12 +66,17 @@ export default {
   4: [
     { v: [1, 11], head: "A box can't save them",
       text: "Israel loses a battle, so they bring the ark, as if it were a good luck charm. They lose again, and the ark is taken.",
-      old: [],
+      agree: "Carrying the ark into battle was not the same as trusting God.",
+      old: [
+        ["mhenry", "\"Instead of honouring God by what they did, they really affronted him.\""],
+      ],
       today: [{ who: "Willard Winter", say: "The ark was only a sign that God was with them. God can't be kept in a box.", url: "https://www.abiblecommentary.com/biblecommentaryfirstsamuelfour.pdf" }],
     },
     { v: [12, 22], head: "A sad day",
       text: "Eli hears the news and dies. His son's wife names her baby Ichabod, because she thinks that God's glory is gone.",
+      agree: "The ark was a sign that God was with them, so losing it broke their hearts.",
       old: [
+        ["mhenry", "\"If God go, the glory goes, and all good goes.\""],
         ["gill", "The ark was \"the symbol of his presence.\""],
       ],
     },
@@ -93,6 +107,7 @@ export default {
     { v: [13, 21], head: "Home again",
       text: "The people are happy to see the ark. But some of them treat it carelessly, and people die. They learn that God is holy.",
       old: [
+        ["mhenry", "\"God visits industrious men with his favours.\""],
         ["gill", "They were \"acknowledging their imperfection, sin, and guilt.\""],
       ],
     },
@@ -124,13 +139,17 @@ export default {
     },
     { v: [10, 22], head: "Be careful what you ask for",
       text: "Samuel warns them that a king will take their sons, daughters, fields and animals. They still say yes, and God lets them have a king.",
-      old: [],
+      old: [
+        ["clarke", "Samuel \"laid the whole business before God.\""],
+      ],
     },
   ],
   9: [
     { v: [1, 14], head: "Lost donkeys",
       text: "Saul goes to look for his father's donkeys. He can't find them, so he goes to ask a man of God.",
+      agree: "Saul was only looking for donkeys when he found out that he would be king.",
       old: [
+        ["mhenry", "\"Promotion comes not by chance nor human probabilities, but God is the Judge.\""],
         ["moody", "\"Saul went out after asses and found a nation of them ready to make him king.\""],
       ],
     },
@@ -151,7 +170,10 @@ export default {
     },
     { v: [17, 27], head: "Hiding with the bags",
       text: "Saul is chosen in front of everyone, and he is hiding! Some people cheer, and some complain, but he keeps quiet.",
-      old: [],
+      agree: "God had touched the hearts of the people who went with Saul.",
+      old: [
+        ["mhenry", "\"Whatever good there is in us, or is done by us, at any time, it must be ascribed to the grace of God.\""],
+      ],
       today: [{ who: "Willard Winter", say: "Some people were against Saul, but God had touched the hearts of others, and they went with him.", url: "https://www.abiblecommentary.com/abiblecommentaryonfirstsamuelten.pdf" }],
     },
   ],
@@ -186,6 +208,10 @@ export default {
   13: [
     { v: [1, 14], head: "Saul can't wait",
       text: "Saul's soldiers are leaving, and Samuel is late. Saul gets scared and does the priest's job himself. Samuel says that God wants a king after His own heart.",
+      agree: "Saul didn't wait as he had been told.",
+      old: [
+        ["mhenry", "This teaches \"how necessary it is that we wait on our God continually.\""],
+      ],
       today: [{ who: "Willard Winter", say: "Saul waited until the last day, but not until it was over.", url: "https://www.abiblecommentary.com/commentaryonfirstsamuel13.pdf" }],
     },
     { v: [15, 23], head: "Hardly any swords",
@@ -207,6 +233,7 @@ export default {
     { v: [24, 46], head: "A foolish rule",
       text: "Saul says that nobody may eat until evening. Jonathan doesn't know, and he eats some honey. The people won't let him be punished.",
       old: [
+        ["mhenry", "\"Daily work cannot be done without daily bread.\""],
         ["gill", "The people were \"expressing their firm resolution to stand by him, and preserve his life.\""],
       ],
     },
@@ -218,7 +245,9 @@ export default {
   15: [
     { v: [1, 9], head: "Only part of it",
       text: "God gives Saul a job, and Saul does only the part he likes. The war against Amalek is hard to read about. Joshua 6 tells how Christians think about wars like this.",
+      agree: "Saul obeyed only part of what God said.",
       old: [
+        ["jfb", "Saul's own view \"was his rule, not the command of God.\""],
         ["meyer", "\"We are prepared to obey the Divine commands up to a certain point, and there we stay.\""],
       ],
     },
@@ -232,7 +261,9 @@ export default {
     },
     { v: [32, 35], head: "Samuel is sad",
       text: "Samuel never goes to see Saul again, but he cries for him.",
-      old: [],
+      old: [
+        ["mhenry", "\"Samuel mourns day and night for him.\""],
+      ],
     },
   ],
   16: [
@@ -252,7 +283,9 @@ export default {
   17: [
     { v: [1, 30], head: "A giant and a delivery boy",
       text: "Goliath shouts at Israel for forty days, and everyone is scared. David comes with bread and cheese for his brothers and asks why nobody will fight.",
+      agree: "David cared about God's honor.",
       old: [
+        ["mhenry", "David wanted \"to assert the honour of God and Israel.\""],
         ["meyer", "\"The living God was a reality to him.\""],
       ],
     },
@@ -282,11 +315,16 @@ export default {
     },
     { v: [5, 16], head: "A jealous king",
       text: "The women sing that David did more than Saul, and Saul can't stand it. He throws a spear at David.",
-      old: [],
+      old: [
+        ["mhenry", "\"Those are truly great and to be reverenced that have God with them.\""],
+      ],
     },
     { v: [17, 30], head: "A wedding and a trick",
       text: "Saul hopes that the enemy will kill David. It doesn't work. David marries Michal, Saul's daughter, who loves him.",
-      old: [],
+      agree: "Saul was cruel, and David behaved well.",
+      old: [
+        ["mhenry", "\"God will own and bless those that behave themselves wisely.\""],
+      ],
       today: [{ who: "Willard Winter", say: "Two wrongs don't make a right. Saul was cruel, but David didn't pay him back.", url: "https://www.abiblecommentary.com/commentaryonfirstsamuel18.pdf" }],
     },
   ],
@@ -294,12 +332,15 @@ export default {
     { v: [1, 17], head: "Help from Saul's own family",
       text: "Jonathan speaks up for David. Later Michal helps him climb out of a window at night.",
       old: [
+        ["mhenry", "David \"had learned to render good for evil, and to trust God with his safety.\""],
         ["gill", "David had faced the giant \"unarmed, only with his sling and stones.\""],
       ],
     },
     { v: [18, 24], head: "Safe with Samuel",
       text: "David runs to Samuel. Everyone Saul sends to catch him ends up praising God, and so does Saul.",
-      old: [],
+      old: [
+        ["mhenry", "\"God has many ways of preserving his people.\""],
+      ],
       today: [{ who: "Willard Winter", say: "When David needed a friend, Samuel was there.", url: "https://www.abiblecommentary.com/biblecommentaryfirstsamuel19.pdf" }],
     },
   ],
@@ -349,7 +390,9 @@ export default {
   23: [
     { v: [1, 14], head: "David asks God first",
       text: "David asks God if he should help a town, and he saves it. Then he asks if the people there will give him to Saul, and God says yes, so he leaves.",
+      agree: "David asked God before he acted.",
       old: [
+        ["mhenry", "He was \"willing to enquire of the Lord concerning it.\""],
         ["gill", "David wanted \"to inquire of the Lord what was his mind and will in this matter.\""],
       ],
     },
@@ -364,7 +407,9 @@ export default {
   24: [
     { v: [1, 7], head: "In the cave",
       text: "Saul walks into the very cave where David is hiding. David could kill him, but he only cuts off a corner of his robe, and he feels bad even about that.",
+      agree: "David would not hurt the king, even when he had the chance.",
       old: [
+        ["clarke", "\"He is the Lord's anointed, and therefore sacred as to his person in the Lord's sight.\""],
         ["meyer", "\"He refused to admit the specious argument that opportunity meant permission.\""],
       ],
     },
@@ -379,7 +424,9 @@ export default {
   25: [
     { v: [1, 13], head: "A rude answer",
       text: "Samuel dies, and everyone is sad. David asks a rich man named Nabal for food, and Nabal insults him. David is so angry that he takes his sword.",
-      old: [],
+      old: [
+        ["mhenry", "\"We mistake if we think we are absolute lords of what we have.\""],
+      ],
     },
     { v: [14, 35], head: "Abigail",
       text: "Nabal's wife, Abigail, hurries out with food and kind words. She keeps David from doing something he would be sorry for, and he thanks God for her.",
@@ -391,13 +438,17 @@ export default {
     },
     { v: [36, 44], head: "God took care of it",
       text: "Nabal dies a few days later. David is glad that he didn't hurt anyone. Later he marries Abigail.",
-      old: [],
+      old: [
+        ["mhenry", "\"Joy in God makes the heart always light.\""],
+      ],
     },
   ],
   26: [
     { v: [1, 12], head: "The spear and the water jug",
       text: "David creeps into Saul's camp at night. He could end it all, but he won't. He takes Saul's spear and water jug and leaves.",
-      old: [],
+      old: [
+        ["mhenry", "David knew that, \"if he left it to him to avenge him, he would do it in due time.\""],
+      ],
     },
     { v: [13, 25], head: "I was wrong",
       text: "David shouts from far away, and Saul says that he has been foolish. They go their own ways and don't meet again.",
@@ -411,7 +462,9 @@ export default {
   27: [
     { v: [1, 4], head: "David gets tired",
       text: "David is worn out and thinks that Saul will get him one day. He goes to live with the Philistines.",
+      agree: "David was tired and afraid, even though God had always kept him safe.",
       old: [
+        ["mhenry", "\"Long trials are in danger of tiring the faith and patience even of very good men.\""],
         ["spurgeon", "\"On no one occasion had the Lord deserted His servant.\""],
       ],
     },
@@ -452,7 +505,9 @@ export default {
     },
     { v: [21, 31], head: "Everyone shares",
       text: "Some men were too tired to fight and stayed with the bags. David says that they get the same share as everyone else.",
+      agree: "Those who stayed behind should share too.",
       old: [
+        ["mhenry", "\"What God gives us he designs we should do good with.\""],
         ["gill", "The tired men deserved a share, because \"it was not want of will in them\" that they stayed behind."],
       ],
     },

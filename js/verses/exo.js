@@ -38,11 +38,15 @@ export default {
     },
     { v: [16, 22], head: "A new home in Midian",
       text: "Moses helps some sisters at a well. He marries one of them, Zipporah, and becomes a shepherd.",
-      old: [],
+      old: [
+        ["mhenry", "This should \"encourage us to trust Providence, and to follow it.\""],
+      ],
     },
     { v: [23, 25], head: "God hears them",
       text: "The people cry out, and God hears, remembers and cares. He is about to act.",
+      agree: "God heard His people, and He cared.",
       old: [
+        ["mhenry", "\"It is a good sign that God is coming towards us with deliverance when he inclines and enables us to cry to him for it.\""],
         ["gill", "God looked on them \"With an eye of pity and compassion.\""],
       ],
     },
@@ -50,12 +54,16 @@ export default {
   3: [
     { v: [1, 6], head: "The bush that didn't burn up",
       text: "Moses sees a bush on fire, but it isn't burning up. God calls him by name. The ground is holy because God is there.",
-      old: [],
+      old: [
+        ["mhenry", "\"Retirement is a good friend to our communion with God.\""],
+      ],
       today: [{ who: "Chuck Swindoll", say: "Moses stopped and turned aside to look. We can get stuck in our routines and miss what God is trying to say.", url: "https://insight.org/resources/daily-devotional/individual/turn-aside-to-see" }],
     },
     { v: [7, 12], head: "God sends Moses",
       text: "God has seen His people's pain, and He is sending Moses to help. Moses asks, \"Who am I?\" God answers, \"I will be with you.\"",
+      agree: "God knew that His people were hurting, and He sent a person to help them.",
       old: [
+        ["mhenry", "\"Even the secret sorrows of God's people are known to him.\""],
         ["moody", "God could have used an angel, \"but he uses men to speak to men.\""],
       ],
     },
@@ -68,13 +76,16 @@ export default {
     },
     { v: [16, 22], head: "What will happen",
       text: "God tells Moses that Pharaoh will say no at first. In the end the people will go free, and they won't leave with empty hands.",
-      old: [],
+      old: [
+        ["mhenry", "\"With us saying and doing are two things, but they are not so with God.\""],
+      ],
     },
   ],
   4: [
     { v: [1, 9], head: "Three signs",
       text: "Moses worries that nobody will believe him. God gives him signs to show: a staff that becomes a snake, a sick hand made well, and water turned to blood.",
       old: [
+        ["mhenry", "\"The most fit for service are the least forward.\""],
         ["moody", "\"We are not told to be successful, but to be obedient.\""],
       ],
     },
@@ -96,7 +107,11 @@ export default {
     },
     { v: [27, 31], head: "The people believe",
       text: "Aaron meets Moses, and they tell the leaders everything. When the people hear that God cares about them, they bow down and worship.",
-      old: [],
+      agree: "The brothers were glad to be together again.",
+      old: [
+        ["jfb", "\"After a separation of forty years, their meeting would be mutually happy.\""],
+        ["mhenry", "\"The providence of God is to be acknowledged in the comfortable meeting of relations and friends.\""],
+      ],
     },
   ],
   5: [
@@ -109,7 +124,9 @@ export default {
     },
     { v: [10, 21], head: "Bricks without straw",
       text: "The slaves have to find their own straw and still make just as many bricks. They blame Moses and Aaron.",
-      old: [],
+      old: [
+        ["mhenry", "\"God's time to help is when things are at the worst.\""],
+      ],
     },
     { v: [22, 23], head: "Moses asks why",
       text: "Moses did what God said, and things got worse. He tells God honestly how he feels.",
@@ -129,6 +146,7 @@ export default {
     { v: [9, 13], head: "Too sad to listen",
       text: "The people are so tired and hurt that they can't take in the good news. God still sends Moses.",
       old: [
+        ["mhenry", "\"With God all things are possible.\""],
         ["gill", "They had \"trouble of mind and grief of heart.\""],
       ],
     },
@@ -138,7 +156,9 @@ export default {
     },
     { v: [28, 30], head: "Moses is still unsure",
       text: "Moses says again that he can't speak well. God already has a plan for that.",
-      old: [],
+      old: [
+        ["mhenry", "\"His strength is made perfect in our weakness.\""],
+      ],
     },
   ],
   7: [
@@ -169,7 +189,9 @@ export default {
     },
     { v: [16, 19], head: "Tiny bugs",
       text: "The magicians can't copy this one. They tell Pharaoh that it's the finger of God.",
+      agree: "Even the magicians could tell that God was doing this.",
       old: [
+        ["clarke", "\"The power and skill of God are here evident.\""],
         ["gill", "The magicians had to give up. \"They own the effects of a superior power.\""],
       ],
     },
@@ -192,12 +214,16 @@ export default {
     },
     { v: [13, 26], head: "A terrible hailstorm",
       text: "God gives a warning first, and the Egyptians who listen bring their workers and animals inside. God wants the whole earth to know His name.",
-      old: [],
+      old: [
+        ["clarke", "\"In the midst of judgment, God remembered mercy.\""],
+      ],
       today: [{ who: "Wilbur Fields", say: "We can still tell people about the great things God did in Egypt, so that His name is honored everywhere.", url: "https://www.abiblecommentary.com/biblecommentaryexodusnine.pdf" }],
     },
     { v: [27, 35], head: "\"I have sinned\"",
       text: "Pharaoh says that he was wrong. When the storm stops, he goes right back to his old ways.",
+      agree: "Pharaoh said that he was sorry, but he didn't change.",
       old: [
+        ["clarke", "\"Who could have imagined that after such an acknowledgment and confession, Pharaoh should have again hardened his heart?\""],
         ["gill", "Pharaoh's words came \"from the fright he was in.\""],
       ],
     },
@@ -237,7 +263,10 @@ export default {
     },
     { v: [14, 28], head: "A meal to remember",
       text: "God wants them to eat this meal every year. When the children ask what it means, their parents can tell them the story.",
-      old: [],
+      old: [
+        ["clarke", "It was \"to keep up a remembrance\" of the \"justice and mercy, of God.\""],
+        ["mhenry", "\"When he speaks, we must bow our heads and worship.\""],
+      ],
     },
     { v: [29, 36], head: "The night they were set free",
       text: "There is great sadness in every Egyptian home. Pharaoh tells the people to go right away.",
@@ -265,7 +294,9 @@ export default {
     },
     { v: [17, 22], head: "The long way around",
       text: "God doesn't take them on the short road, because they would meet war there and want to turn back. He leads them with a pillar of cloud by day and fire by night.",
+      agree: "God's way is the best way, even when it's longer.",
       old: [
+        ["mhenry", "\"God's way is the right way, though it seem about.\""],
         ["moody", "He says that \"the only way to walk is to follow the cloud of glory.\""],
       ],
     },
@@ -344,7 +375,9 @@ export default {
     },
     { v: [8, 16], head: "Friends hold up his arms",
       text: "The Amalekites attack. Israel does well while Moses holds up his hands, but he gets tired. Aaron and Hur help him until the sun goes down.",
+      agree: "The people fought, but God gave them the win.",
       old: [
+        ["mhenry", "He imagines Moses asking, \"Is not the battle the Lord's?\""],
         ["gill", "The altar's name means \"the Lord is my banner.\""],
       ],
     },
@@ -352,7 +385,10 @@ export default {
   18: [
     { v: [1, 12], head: "A family visit",
       text: "Jethro brings Moses' wife and sons to him. He's happy to hear what God has done, and he worships God.",
-      old: [],
+      agree: "Jethro came from another nation, and he was glad about what God had done.",
+      old: [
+        ["mhenry", "\"Here was a Midianite rejoicing.\""],
+      ],
       today: [{ who: "Wilbur Fields", say: "God promised Abraham that all nations would be blessed. Jethro, who came from another nation, is a part of that.", url: "https://www.abiblecommentary.com/biblecommentaryexoduseighteen.pdf" }],
     },
     { v: [13, 27], head: "Good advice",
@@ -449,11 +485,14 @@ export default {
     },
     { v: [10, 19], head: "Rest and celebrate",
       text: "The land rests every seventh year, and people and animals rest every seventh day. Three times a year everyone celebrates with God.",
-      old: [],
+      old: [
+        ["clarke", "One reason for these holidays was \"to give them instruction.\""],
+      ],
     },
     { v: [20, 33], head: "An angel to guide them",
       text: "God sends His angel ahead of them to keep them safe. He will bring them into the land little by little.",
       old: [
+        ["mhenry", "\"The wisdom of God is to be observed in the gradual advances of the church.\""],
         ["gill", "He believed this angel was the Lord \"who saved, redeemed, bore, and carried them all the days of old.\""],
       ],
     },
@@ -489,7 +528,9 @@ export default {
     },
     { v: [23, 30], head: "The table",
       text: "Twelve loaves of bread sit on this table all the time, one for each tribe.",
-      old: [],
+      old: [
+        ["mhenry", "\"In our Father's house there is bread enough and to spare, a loaf for every tribe.\""],
+      ],
     },
     { v: [31, 40], head: "The lampstand",
       text: "This is a gold lamp with seven lights, shaped like an almond tree in bloom. God showed Moses just how to make it.",
@@ -506,6 +547,7 @@ export default {
     { v: [15, 30], head: "The frames",
       text: "Boards covered in gold stand in silver bases. The whole thing can be taken apart and carried.",
       old: [
+        ["mhenry", "\"God took care to have every thing strong, as well as fine, in his tabernacle.\""],
         ["moody", "\"Christians stand on the redemption of Christ.\""],
       ],
     },
@@ -538,7 +580,9 @@ export default {
   28: [
     { v: [1, 14], head: "Special clothes",
       text: "Aaron and his sons will be priests. Aaron wears the names of the twelve tribes on his shoulders.",
+      agree: "The priest's clothes make Christians think of Jesus.",
       old: [
+        ["mhenry", "Jesus is \"girt with strength for the work of our salvation.\""],
         ["moody", "\"Aaron bore the names of the twelve tribes on his shoulders. So Christ bears the church.\""],
       ],
     },
@@ -551,7 +595,11 @@ export default {
     },
     { v: [31, 43], head: "Bells and a gold sign",
       text: "Little bells ring as Aaron walks. A gold plate on his forehead says \"Holy to the LORD.\"",
-      old: [],
+      agree: "The priests had to be holy, because God is holy.",
+      old: [
+        ["clarke", "Aaron \"was the representative of a holy God.\""],
+        ["mhenry", "\"Aaron must hereby be reminded that God is holy, and that his priests must be holy.\""],
+      ],
     },
   ],
   29: [
@@ -564,7 +612,9 @@ export default {
     },
     { v: [38, 46], head: "Every morning and evening",
       text: "A lamb is offered at the start and the end of each day. God says, \"I will dwell among the Israelites and be their God.\"",
+      agree: "God wants to live with His people and to be their God.",
       old: [
+        ["clarke", "\"Thus then God dwells among men that they may know him.\""],
         ["gill", "God is \"their covenant God, their King and their God.\""],
       ],
     },
@@ -589,7 +639,9 @@ export default {
     },
     { v: [22, 38], head: "Oil and incense",
       text: "These special mixtures are only for God's tent. They aren't for everyday use.",
-      old: [],
+      old: [
+        ["mhenry", "\"That which is God's peculiar must not be used as a common thing.\""],
+      ],
     },
   ],
   31: [
@@ -603,7 +655,11 @@ export default {
     },
     { v: [12, 18], head: "Remember to rest",
       text: "Even while they build for God, they still have to rest on the seventh day. God gives Moses the two stone tablets.",
-      old: [],
+      agree: "God wrote the tablets, and He showed people how to rest.",
+      old: [
+        ["clarke", "\"This writing was properly and literally the writing of God himself.\""],
+        ["mhenry", "\"God's own example is the great reason.\""],
+      ],
     },
   ],
   32: [
@@ -654,11 +710,16 @@ export default {
     },
     { v: [10, 28], head: "Starting over",
       text: "God gives them another chance and makes the covenant again. He tells them to stay away from idols.",
-      old: [],
+      old: [
+        ["clarke", "\"They who have God for their protector have a sure refuge.\""],
+        ["mhenry", "\"If there be quarrels, we must bear all the blame; if there be peace, God must have all the glory.\""],
+      ],
     },
     { v: [29, 35], head: "His face shines",
       text: "Moses has been with God, and his face glows. He doesn't even know it.",
+      agree: "Moses had been with God, and people could see it in his face.",
       old: [
+        ["mhenry", "\"It was the effect of his sight of God.\""],
         ["moody", "\"The face is often a better witness than the lips.\""],
       ],
     },
@@ -666,7 +727,9 @@ export default {
   35: [
     { v: [1, 19], head: "An invitation to help",
       text: "Moses starts with the day of rest. Then he invites everyone who wants to give or help.",
-      old: [],
+      old: [
+        ["mhenry", "\"God loves a cheerful giver.\""],
+      ],
       today: [{ who: "David Guzik", say: "Guzik notes that the idea of this offering came from God's command. It wasn't a clever way for Moses to raise money.", url: "https://enduringword.com/bible-commentary/exodus-35/" }],
     },
     { v: [20, 29], head: "Everyone brings something",
@@ -679,7 +742,10 @@ export default {
     },
     { v: [30, 35], head: "Bezalel and Oholiab",
       text: "God gives them skill, and He helps them to teach others.",
+      agree: "God gave these workers what they needed for the job.",
       old: [
+        ["clarke", "God could have done it without them, \"but he condescended to employ him.\""],
+        ["mhenry", "\"Those whom God called by name to this service he filled with the Spirit of God, to qualify them for it.\""],
         ["moody", "They had willing hearts, wise hearts and a \"Heart to teach.\""],
       ],
     },
@@ -737,7 +803,10 @@ export default {
   40: [
     { v: [1, 33], head: "Setting up the tent",
       text: "It has been almost a year since they left Egypt. Moses puts everything in its place.",
-      old: [],
+      old: [
+        ["clarke", "\"The people had a mind to work.\""],
+        ["mhenry", "\"When a new year begins, we should think of serving God more and better than we did the year before.\""],
+      ],
     },
     { v: [34, 38], head: "God moves in",
       text: "The cloud covers the tent, and God's glory fills it. The book began with slaves crying out, and it ends with God living among them.",

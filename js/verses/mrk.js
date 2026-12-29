@@ -24,12 +24,15 @@ export default {
     { v: [21, 28], head: "A voice with authority",
       text: "On the Sabbath Jesus teaches in the synagogue at Capernaum. A troubled man cries out, and Jesus frees him with a few words. People had never heard teaching that could do that. Background describes this synagogue.",
       old: [
+        ["clarke", "His authority was \"from God, to do what he was doing.\""],
         ["moody", "\"There is an awful possibility of being 'astonished,' without being convinced.\""],
       ],
     },
     { v: [29, 34], head: "The whole city at the door",
       text: "Peter's mother-in-law is in bed with a fever. Jesus takes her hand and helps her up. When the Sabbath ends at sunset, everyone who is sick comes to the house.",
-      old: [],
+      old: [
+        ["mhenry", "\"Wherever Christ comes, he comes to do good.\""],
+      ],
     },
     { v: [35, 39], head: "Up before dawn",
       text: "After a day like that, Jesus gets up while it is still dark and finds a quiet place to pray. Everyone is looking for Him. He listens to His Father first, and then He knows where to go next.",
@@ -61,7 +64,9 @@ export default {
     },
     { v: [6, 12], head: "Which is easier?",
       text: "Only God can forgive sins, the teachers think, and they are right. Jesus knows what they are thinking. He heals the man so that everyone can see what they can't see: He has the right to forgive.",
-      old: [],
+      old: [
+        ["mhenry", "\"When we see what he does in healing souls, we must own that we never saw the like.\""],
+      ],
     },
     { v: [13, 17], head: "Dinner at Levi's house",
       text: "Levi, also called Matthew, sat in a tax booth by the lake. Jesus calls him and then eats with his friends. When people complain, He says that a doctor goes to the sick. It is a good place for anyone who knows they need help.",
@@ -95,7 +100,9 @@ export default {
     },
     { v: [7, 12], head: "A boat standing by",
       text: "People come from every direction, some of them from places outside Israel. The crowd is so large that Jesus keeps a boat ready so He won't be crushed.",
-      old: [],
+      old: [
+        ["mhenry", "\"The consideration of the great things Christ has done, should engage us to come to him.\""],
+      ],
     },
     { v: [13, 19], head: "With Him, then sent",
       text: "Jesus chooses twelve for two reasons: \"to accompany Him,\" and so that He could send them out. Being with Him comes first.",
@@ -141,7 +148,9 @@ export default {
     },
     { v: [21, 25], head: "A lamp belongs on a stand",
       text: "No one lights a lamp and puts it under a bed. What is hidden now will be seen. Whatever we do with what we hear, we will get more of the same.",
-      old: [],
+      old: [
+        ["mhenry", "\"Gifts and graces multiply by being exercised.\""],
+      ],
     },
     { v: [26, 29], head: "It grows while he sleeps",
       text: "Only Mark tells this story. The farmer plants, goes to bed, gets up, and the seed grows without his knowing how. We do our small part, and God does the growing.",
@@ -153,7 +162,11 @@ export default {
     },
     { v: [30, 34], head: "The smallest seed",
       text: "A mustard seed is hardly bigger than a speck, and it grows into a plant that birds can shelter under. God often starts like that. Afterward Jesus explains everything to His friends.",
-      old: [],
+      agree: "God's work starts small, and Jesus explains it simply.",
+      old: [
+        ["clarke", "\"How amiable is this carefulness of Jesus!\""],
+        ["mhenry", "\"The work of grace is small in its beginnings, but comes to be great and considerable at last.\""],
+      ],
     },
     { v: [35, 41], head: "Silence! Be still!",
       text: "The storm is so bad that fishermen are afraid. Jesus is asleep on a cushion, a small detail that sounds like someone who was there. They ask, \"don't You care that we are perishing?\" He does, and the sea goes quiet. Background tells about storms on this lake.",
@@ -221,7 +234,9 @@ export default {
     },
     { v: [7, 13], head: "Two by two",
       text: "Jesus sends the Twelve in pairs, so nobody goes alone. They take a staff and not much else. They will have to trust God and the kindness of strangers.",
-      old: [],
+      old: [
+        ["mhenry", "Jesus wanted them \"to associate, and both lend and borrow help.\""],
+      ],
     },
     { v: [14, 29], head: "Herod and John",
       text: "Herod liked to listen to John and knew he was a good man, and he still had him killed because of a promise made at a party. Knowing what is right isn't the same as doing it.",
@@ -273,7 +288,9 @@ export default {
     },
     { v: [14, 23], head: "From the inside",
       text: "It isn't what goes in that spoils a person. It is what grows in the heart. Mark adds that this is how Jesus made all foods clean. Verse 16 isn't in the oldest copies, so some Bibles put it in a note.",
-      old: [],
+      old: [
+        ["mhenry", "\"Our care must therefore be, to wash our heart from wickedness.\""],
+      ],
     },
     { v: [24, 30], head: "A clever, trusting mother",
       text: "She isn't Jewish, and she has no claim on Him, and she doesn't argue about it. She only asks for a crumb. Jesus is glad of her answer, and her little girl is well when she gets home.",
@@ -295,7 +312,9 @@ export default {
   8: [
     { v: [1, 10], head: "Bread for four thousand",
       text: "This time the crowd has been with Him three days, probably in an area where many weren't Jewish. He worries about them fainting on the way home. Seven loaves are enough.",
-      old: [],
+      old: [
+        ["mhenry", "\"Christ knows and considers our frame.\""],
+      ],
       today: [{ who: "David Guzik", say: "This time Jesus asked the disciples to give up their own food. They handed Him the little they had, and He fed the crowd with it.", url: "https://enduringword.com/bible-commentary/mark-8/" }],
     },
     { v: [11, 21], head: "Do you not yet understand?",
@@ -318,7 +337,9 @@ export default {
     },
     { v: [31, 33], head: "The road He chose",
       text: "Jesus says plainly that He must suffer, die and rise. Peter pulls Him aside to argue. He loves Jesus, but he wants the crown without the cross.",
-      old: [],
+      old: [
+        ["mhenry", "\"Peter showed more love than discretion.\""],
+      ],
     },
     { v: [34, 38], head: "What is a life worth?",
       text: "Taking up a cross meant giving up control of your own life. It sounds like losing. Jesus promises that it is how we find life.",
@@ -397,7 +418,9 @@ export default {
     },
     { v: [32, 34], head: "Walking ahead of them",
       text: "Jesus is out in front on the road to Jerusalem, and those behind Him are afraid. He tells them everything that will happen. He knows, and He goes anyway.",
-      old: [],
+      old: [
+        ["mhenry", "\"To hearten them, therefore, Christ went before them.\""],
+      ],
     },
     { v: [35, 45], head: "Not to be served, but to serve",
       text: "James and John want the best seats. Jesus asks if they can drink His cup. Then He explains His whole life in one sentence: He came to serve, \"and to give His life as a ransom for many.\"",
@@ -411,6 +434,7 @@ export default {
     { v: [46, 52], head: "What do you want Me to do for you?",
       text: "Bartimaeus is blind and begging, and he shouts louder when he is told to hush. Jesus stops. He asks the same question He had asked James and John. Bartimaeus knows exactly what he needs. Background describes the road from Jericho.",
       old: [
+        ["mhenry", "\"Christ encouraged him to hope that he should find mercy.\""],
         ["gill", "He hears Bartimaeus call Jesus the \"great master in Israel, and Lord, of the whole world.\""],
       ],
     },
@@ -418,7 +442,9 @@ export default {
   11: [
     { v: [1, 11], head: "A borrowed colt",
       text: "Jesus rides into Jerusalem on a colt no one has ridden. People shout \"Hosanna,\" which means \"save us.\" Then, in a very quiet ending, He looks around the temple and goes back to Bethany for the night.",
-      old: [],
+      old: [
+        ["mhenry", "Christians shouldn't be too proud \"to go a borrowing, for our Master did not.\""],
+      ],
     },
     { v: [12, 14], head: "Leaves but no figs",
       text: "It wasn't the season for figs, and the tree looked as if it had some. Mark puts this story on both sides of the temple story, so that each explains the other. Background tells about the figs.",
@@ -481,7 +507,9 @@ export default {
   13: [
     { v: [1, 4], head: "What wonderful stones",
       text: "A disciple admires the temple, as anyone would. Jesus says it will all come down, and forty years later it did. Four friends ask Him about it privately, looking across at it from the Mount of Olives.",
-      old: [],
+      old: [
+        ["mhenry", "\"How little Christ values external pomp, where there is not real purity.\""],
+      ],
     },
     { v: [5, 13], head: "Do not be frightened",
       text: "Jesus tells them ahead of time so that they won't be fooled or panic. When they are put on trial for Him, the Holy Spirit will help them speak. This was first of all for them, and it has comforted many believers since.",
@@ -492,7 +520,9 @@ export default {
     },
     { v: [14, 23], head: "Get away quickly",
       text: "In that day people should leave the city without going back for a coat. Jesus thinks of pregnant women and nursing mothers, and of how hard it would be in winter. Background tells about those who did leave.",
-      old: [],
+      old: [
+        ["mhenry", "\"God will keep them, but they must keep themselves.\""],
+      ],
     },
     { v: [24, 27], head: "The Son of Man in the clouds",
       text: "After the dark, He comes with power and glory, and He gathers His own from the ends of the earth. Christians understand the timing differently. Scholars and views explains how.",
@@ -535,12 +565,15 @@ export default {
     { v: [22, 26], head: "This is My body",
       text: "During the Passover meal, which remembered how God set Israel free, Jesus gives bread and wine a new meaning. His blood is \"this is My blood of the covenant, which is poured out for many.\" Matthew 26 has more on how Christians understand these words.",
       old: [
+        ["mhenry", "\"How comfortable is this to poor repenting sinners, that the blood of Christ is shed for many!\""],
         ["fourfold", "Jesus \"makes the cup the symbol of that blood.\""],
       ],
     },
     { v: [27, 31], head: "Even if all fall away",
       text: "Jesus says that they will all run, and that He will meet them in Galilee afterward. Peter is sure he is the exception. So were the rest of them.",
-      old: [],
+      old: [
+        ["mhenry", "It is natural for us \"to think well of ourselves, and trust to our own hearts.\""],
+      ],
     },
     { v: [32, 42], head: "Abba! Father!",
       text: "In the garden Jesus says \"Abba,\" a warm family word for Father. He asks for another way, honestly, and then trusts. His friends can't keep their eyes open.",
@@ -561,6 +594,7 @@ export default {
     { v: [66, 72], head: "Peter broke down",
       text: "Peter had followed at a distance and was warming himself by the fire. Three times he says that he doesn't know Jesus. When the rooster crows he remembers, and he weeps. Mark may have heard this from Peter himself, who didn't hide it.",
       old: [
+        ["mhenry", "\"It is not a transient thought of that which is humbling, that will suffice, but we must dwell upon it.\""],
         ["fourfold", "He \"remembered the loving tenderness of Jesus.\""],
       ],
     },
@@ -568,7 +602,9 @@ export default {
   15: [
     { v: [1, 15], head: "The crowd's choice",
       text: "Pilate knows that the leaders are jealous. He offers to free Jesus, and the crowd asks for Barabbas. Pilate wanted to please them, so he let a guilty man go and handed over an innocent one.",
-      old: [],
+      old: [
+        ["mhenry", "\"Christ was bound, to make bonds easy to us.\""],
+      ],
     },
     { v: [16, 20], head: "Hail, King",
       text: "Purple cloth, a crown of thorns, and soldiers laughing. They thought it was a joke, and they were bowing to the real King.",
@@ -591,6 +627,7 @@ export default {
     { v: [40, 47], head: "They watched from a distance",
       text: "The women who had cared for Him in Galilee stay to the end. Joseph of Arimathea \"boldly went to Pilate\" and asks for the body. Two of the women see where He is laid, and so they know where to come on Sunday.",
       old: [
+        ["mhenry", "\"Every circumstance of Christ's dying was marvellous.\""],
         ["gill", "Joseph was waiting \"for the coming and kingdom of the Messiah.\""],
       ],
     },
@@ -599,6 +636,7 @@ export default {
     { v: [1, 4], head: "Who will roll the stone away?",
       text: "Three women come at sunrise with spices. They are worried about the stone, and they go anyway. When they look up, it has already been moved. Background tells about stones like this.",
       old: [
+        ["mhenry", "\"The respect which others have showed to Christ's name, should not hinder us from showing our respect to it.\""],
         ["gill", "The sight was a \"matter of rejoicing to them.\""],
       ],
     },

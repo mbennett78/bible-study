@@ -60,7 +60,9 @@ export default {
     },
     { v: [21, 34], head: "Peace and wise words",
       text: "Families sit safely under their own vines and fig trees. Solomon writes songs and wise sayings, and he knows about plants and animals.",
+      agree: "Solomon was known for being wise, even more than for being rich.",
       old: [
+        ["mhenry", "\"Solomon's wisdom was more his glory than his wealth.\""],
         ["gill", "People came \"chiefly for his wisdom.\""],
       ],
     },
@@ -193,7 +195,9 @@ export default {
     },
     { v: [11, 34], head: "A lie from an old prophet",
       text: "God had told the man not to stop to eat. An old prophet lies to him, and he stops, and a lion kills him. It's a strange, sad story about sticking with what God said.",
+      agree: "It's hard to know what the old prophet was thinking.",
       old: [
+        ["mhenry", "\"Whether he had any good design in fetching back the man of God is not certain.\""],
         ["gill", "About the old prophet, \"it is hard to say what he was, a good man or a bad man.\""],
       ],
     },
@@ -201,7 +205,9 @@ export default {
   14: [
     { v: [1, 20], head: "A mother in disguise",
       text: "Jeroboam's wife dresses up to fool a blind prophet, but God has told him who she is. Her little boy will die, and he was the one in the family who loved God.",
+      agree: "God saw something good in this boy.",
       old: [
+        ["clarke", "\"God respects even a little good, because it is a seed from himself.\""],
         ["gill", "God saw some good in this boy. There were \"seeds of piety and religion sown in his heart.\""],
       ],
     },
@@ -259,7 +265,9 @@ export default {
     },
     { v: [17, 24], head: "A boy lives again",
       text: "The widow's son dies. Elijah prays three times, and God gives the boy back.",
+      agree: "God showed His power when the boy lived again.",
       old: [
+        ["clarke", "\"The power of God became highly manifest in the resurrection of the child.\""],
         ["gill", "It \"was a wonderful instance of divine power and goodness.\""],
       ],
     },

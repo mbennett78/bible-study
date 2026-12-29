@@ -11,7 +11,9 @@ export default {
     },
     { v: [10, 18], head: "Everyone helps",
       text: "Some tribes already have their land, but they go along to help the others. They want for Joshua what God gave Moses.",
+      agree: "The people were ready to follow Joshua, because God was with him.",
       old: [
+        ["mhenry", "\"Those that we have reason to think have favour from God should have honour and respect from us.\""],
         ["gill", "They would obey \"in all things that were according to the laws and will of God.\""],
       ],
     },
@@ -38,17 +40,23 @@ export default {
   3: [
     { v: [1, 6], head: "Follow the ark",
       text: "The people have never gone this way before. They are told to keep their eyes on the ark and follow it.",
-      old: [],
+      old: [
+        ["mhenry", "\"If God be ours, we need not fear any evil.\""],
+      ],
     },
     { v: [7, 13], head: "God is with Joshua",
       text: "God will show the people that He is with Joshua, just as He was with Moses.",
+      agree: "God showed everyone that He was with Joshua, as He had been with Moses.",
       old: [
+        ["mhenry", "\"Those are truly great with whom God is and whom he employs and owns in his service.\""],
         ["gill", "God had been with Moses at the Red Sea, and \"this would be a like token of it with Joshua.\""],
       ],
     },
     { v: [14, 17], head: "Feet in the water",
       text: "The river is flooding, and the priests step in first. Then the water stops, and everyone walks across on dry ground.",
-      old: [],
+      old: [
+        ["clarke", "\"The same God who is over all is rich in mercy to all that call upon him.\""],
+      ],
       today: [{ who: "Willard Winter", say: "The priests had to step into the water before it moved. Sometimes God asks us to do something before we can see how it will work out.", url: "https://www.abiblecommentary.com/biblecommentaryonjoshuathree.pdf" }],
     },
   ],
@@ -68,7 +76,11 @@ export default {
     },
     { v: [19, 24], head: "So everyone will know",
       text: "Joshua sets up the stones at Gilgal. They are there so that the whole earth can know how strong God is.",
-      old: [],
+      agree: "The stones were there to teach people about God.",
+      old: [
+        ["clarke", "Of our children he says, \"we should lead them unto God by means of his word and ordinances.\""],
+        ["mhenry", "\"Later mercies should bring to remembrance former mercies.\""],
+      ],
     },
   ],
   5: [
@@ -103,7 +115,10 @@ export default {
     },
     { v: [8, 21], head: "The walls fall",
       text: "They walk around once a day for six days, and seven times on the last day. Then they shout, and the walls come down. It is a hard story to read, and Scholars and views tells how Christians think about it.",
-      old: [],
+      old: [
+        ["mhenry", "\"If we persevere in the way of duty, we shall lose nothing by it in the long run.\""],
+        ["mhenry", "\"By this faith the walls were thrown down.\""],
+      ],
     },
     { v: [22, 27], head: "Rahab is safe",
       text: "Joshua keeps the promise. Rahab and her whole family are brought out, and they live with Israel from then on.",
@@ -114,11 +129,16 @@ export default {
   7: [
     { v: [1, 9], head: "A lost battle",
       text: "Israel loses at a small town called Ai. Joshua falls on his face and asks God why. He doesn't know yet that someone took things from Jericho.",
-      old: [],
+      old: [
+        ["jfb", "Joshua did not understand what had gone wrong, but \"he owned the hand of God.\""],
+        ["mhenry", "\"God knows what he does, though we do not.\""],
+      ],
     },
     { v: [10, 15], head: "Get up",
       text: "God tells Joshua to get up. Something is wrong in the camp, and it has to be made right.",
+      agree: "God told them that something wrong had been done, and that they had to deal with it.",
       old: [
+        ["clarke", "\"It is impossible that God should turn against his people, if they had not turned away from him.\""],
         ["gill", "Only one man had done it, but \"there was sin committed among them, and it must be discovered.\""],
       ],
     },
@@ -144,7 +164,10 @@ export default {
     },
     { v: [30, 35], head: "Everyone hears God's words",
       text: "Joshua builds an altar and reads the whole law out loud. Men, women, children and visitors all get to hear it.",
-      old: [],
+      agree: "After the win, they stopped to thank God.",
+      old: [
+        ["mhenry", "\"It was fit that God should have the praise of them.\""],
+      ],
       today: [{ who: "Willard Winter", say: "After the victory, Joshua stopped to worship and to give God the thanks.", url: "https://www.abiblecommentary.com/biblecommentaryonjoshuaeight.pdf" }],
     },
   ],
@@ -158,7 +181,9 @@ export default {
     },
     { v: [16, 27], head: "A promise is a promise",
       text: "Israel finds out the truth three days later. The leaders keep their word anyway, and the people of Gibeon live and work among them.",
+      agree: "A promise should be kept.",
       old: [
+        ["mhenry", "\"Oaths are not to be jested with.\""],
         ["gill", "Israel had been tricked, but a promise is a promise. \"An oath is a solemn sacred thing, and not to be broken.\""],
       ],
     },
@@ -166,7 +191,9 @@ export default {
   10: [
     { v: [1, 11], head: "Help for Gibeon",
       text: "Five kings attack Gibeon, so Joshua marches all night to help. Israel had made them a promise, and it still counts.",
-      old: [],
+      old: [
+        ["jfb", "Joshua seems \"to have asked the counsel of God\" before he set out."],
+      ],
     },
     { v: [12, 15], head: "The day the sun stood still",
       text: "Joshua prays out loud in front of everyone, and God listens. The Bible says there was never another day like it.",
@@ -187,7 +214,9 @@ export default {
   11: [
     { v: [1, 15], head: "The north",
       text: "A huge army comes with horses and chariots. God tells Joshua not to be afraid of them. Joshua does everything that God told Moses.",
+      agree: "God gave Joshua courage before the battle.",
       old: [
+        ["mhenry", "\"God proportions our trials to our strength and our strength to our trials.\""],
         ["gill", "God \"appeared and spoke to him for his encouragement.\""],
       ],
     },
@@ -213,7 +242,9 @@ export default {
   13: [
     { v: [1, 7], head: "There is still more to do",
       text: "Joshua is old, and there is still land left. God says that He will take care of it, and He tells Joshua to share out the land.",
-      old: [],
+      old: [
+        ["mhenry", "\"God considers the frame of his people, and would not have them burdened with work above their strength.\""],
+      ],
       today: [{ who: "Willard Winter", say: "It may look slow to us, but no promise of God has ever failed.", url: "https://www.abiblecommentary.com/biblecommentaryonjoshuathirteen.pdf" }],
     },
     { v: [8, 32], head: "Land across the river",
@@ -230,7 +261,11 @@ export default {
   14: [
     { v: [1, 5], head: "Sharing the land",
       text: "The land is shared by drawing lots, so nobody can say that it was unfair.",
-      old: [],
+      agree: "God had told them how to share the land.",
+      old: [
+        ["clarke", "He says, \"we discern the finger of God in it.\""],
+        ["mhenry", "\"God had given Moses directions how this distribution should be made.\""],
+      ],
     },
     { v: [6, 15], head: "Caleb at eighty-five",
       text: "Caleb trusted God when he was forty, and he still does. He asks for the hard part, the hill country where the giants live.",
@@ -248,6 +283,7 @@ export default {
     { v: [13, 19], head: "A daughter asks for water",
       text: "Caleb gives his daughter dry land, so she asks for springs too. He gladly gives them to her.",
       old: [
+        ["jfb", "This was \"the reward of his trust in God.\""],
         ["gill", "Caleb's daughter asked for a field with water, and \"he seems to have given more than she requested.\""],
       ],
     },
@@ -284,7 +320,9 @@ export default {
     },
     { v: [14, 18], head: "We need more room",
       text: "Joseph's family says that they need more land. Joshua tells them to clear the forest and use what they have.",
-      old: [],
+      old: [
+        ["mhenry", "\"What can be insuperable to faith and holy resolution?\""],
+      ],
       today: [{ who: "Willard Winter", say: "\"Stir what you have,\" a waitress once told a preacher who wanted more sugar. Use what God has already given you.", url: "https://www.abiblecommentary.com/biblecommentaryonjoshuaseventeen.pdf" }],
     },
   ],
@@ -301,7 +339,9 @@ export default {
   19: [
     { v: [1, 9], head: "Simeon shares with Judah",
       text: "Judah had more land than it needed, so Simeon's towns are inside Judah's borders.",
+      agree: "Judah had plenty, and it shared.",
       old: [
+        ["mhenry", "\"We must look on the things of others, and not on our own only.\""],
         ["gill", "Judah shared its land with Simeon, because it had \"more land than they could cultivate.\""],
       ],
     },
@@ -327,7 +367,10 @@ export default {
     },
     { v: [7, 9], head: "Six cities",
       text: "There are three on each side of the river, so nobody is too far away. They are for Israel and for visitors too.",
-      old: [],
+      agree: "The safe cities make Christians think of Jesus.",
+      old: [
+        ["mhenry", "\"Kedesh signifies holy, and our refuge is the holy Jesus.\""],
+      ],
       today: [{ who: "Willard Winter", say: "It's hard for a Christian to read this without thinking of running to Jesus.", url: "https://www.abiblecommentary.com/abiblecommentaryonjoshuatwenty.pdf" }],
     },
   ],
@@ -350,12 +393,15 @@ export default {
     { v: [1, 9], head: "Going home",
       text: "The eastern tribes kept their word and helped until the end. Joshua blesses them and sends them home.",
       old: [
+        ["clarke", "They were to love God with \"all their affections and passions sanctified and united to him.\""],
         ["gill", "Love is what makes for \"hearty, sincere, and cheerful obedience.\""],
       ],
     },
     { v: [10, 20], head: "A big altar",
       text: "The eastern tribes build an altar by the river. The others think that they are turning away from God, and they almost go to war.",
-      old: [],
+      old: [
+        ["mhenry", "\"God does, and men should, overlook the weakness of an honest zeal.\""],
+      ],
       today: [{ who: "Willard Winter", say: "It's good to care about what's right, but it's easy to judge too soon.", url: "https://www.abiblecommentary.com/abiblecommentaryonjoshuatwentytwo.pdf" }],
     },
     { v: [21, 34], head: "It was all a mistake",
@@ -368,6 +414,10 @@ export default {
   23: [
     { v: [1, 13], head: "Hold on to God",
       text: "Joshua is old now, and he calls everyone together. He tells them to love God and stay close to Him.",
+      agree: "Joshua asked the people to remember what God had done, and to stay close to Him.",
+      old: [
+        ["mhenry", "\"Joshua reminds them of what God had done for them.\""],
+      ],
       today: [{ who: "Willard Winter", say: "A little time spent remembering the good things God has done helps us stay close to Him.", url: "https://www.abiblecommentary.com/abiblecommentaryonjoshuatwentythree.pdf" }],
     },
     { v: [14, 16], head: "Every promise came true",
@@ -380,7 +430,9 @@ export default {
   24: [
     { v: [1, 13], head: "The whole story",
       text: "God tells the story from Abraham until now. Again and again He tells them what He did for them. They live in houses that they didn't build.",
-      old: [],
+      old: [
+        ["mhenry", "This is \"a history of the great things God had done for his people.\""],
+      ],
     },
     { v: [14, 28], head: "Choose today",
       text: "Joshua asks the people to choose who they will serve. He has already chosen for himself and his family. The people say that they will serve the LORD too.",
@@ -392,7 +444,9 @@ export default {
     },
     { v: [29, 33], head: "Three graves",
       text: "Joshua dies at 110. Joseph's bones, carried all the way from Egypt, are buried at last in the land that God promised.",
-      old: [],
+      old: [
+        ["jfb", "He says that the \"brief but noble\" words about Joshua are these: \"the servant of the Lord.\""],
+      ],
     },
   ],
 };

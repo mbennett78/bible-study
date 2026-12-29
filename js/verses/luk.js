@@ -99,7 +99,9 @@ export default {
     },
     { v: [21, 24], head: "Two small birds",
       text: "Mary and Joseph do everything God's law asks. Their gift is a pair of birds, which was the offering for people who couldn't afford a lamb (Leviticus 12:8).",
-      old: [],
+      old: [
+        ["clarke", "\"Jesus sanctified the state of poverty.\""],
+      ],
     },
     { v: [25, 35], head: "Simeon can go in peace",
       text: "Simeon has waited his whole life for this. He holds the baby and says that his own eyes have seen God's salvation, for Israel and for all nations. Then he gently warns Mary that her heart will be hurt too.",
@@ -121,6 +123,7 @@ export default {
     { v: [39, 40], head: "He grew",
       text: "Jesus grew up in a small town the way children do, getting stronger and wiser. God the Son truly became one of us.",
       old: [
+        ["clarke", "\"The reader should never forget that Jesus was perfect man, as well as God.\""],
         ["johnson", "He was \"a child that grew in heart, in intellect, in size, in grace.\""],
       ],
     },
@@ -151,7 +154,10 @@ export default {
     },
     { v: [15, 20], head: "One who is mightier",
       text: "People wonder if John is the Messiah. He says that he isn't fit to untie the sandals of the One who is coming. John tells the truth to a king, too, and goes to prison for it.",
-      old: [],
+      old: [
+        ["mhenry", "\"When we press duty upon people, we must direct them to Christ.\""],
+        ["jfb", "\"Beautiful spirit, distinguishing this servant of Christ throughout!\""],
+      ],
     },
     { v: [21, 22], head: "While He was praying",
       text: "Jesus is baptized with everyone else, and as He prays, heaven opens. The Spirit comes and the Father says, \"You are My beloved Son.\" Matthew 3 has more about why Jesus was baptized.",
@@ -198,11 +204,18 @@ export default {
     },
     { v: [38, 41], head: "He laid His hands on each one",
       text: "Peter's mother-in-law is healed and gets right up to look after everybody. At sunset the whole town brings its sick. Jesus doesn't wave at the crowd. He touches each person.",
-      old: [],
+      old: [
+        ["mhenry", "\"We must study to be grateful to those that have prayed for us.\""],
+        ["clarke", "\"As soon as Peter began to follow Christ, his family began to benefit by it.\""],
+      ],
     },
     { v: [42, 44], head: "To the other cities also",
       text: "Jesus slips away to a quiet place. People want to keep Him, but the good news is for the next town too.",
-      old: [],
+      agree: "People loved being with Jesus.",
+      old: [
+        ["clarke", "\"The people had tasted the good word of God, and now they cleave to Christ with their whole heart.\""],
+        ["mhenry", "\"A desert is no desert if we be with Christ there.\""],
+      ],
     },
   ],
   5: [
@@ -218,6 +231,7 @@ export default {
     { v: [12, 16], head: "I am willing",
       text: "A man covered with leprosy is sure that Jesus can. He isn't sure that Jesus wants to. Jesus touches him and says, \"I am willing.\" Then He goes off alone to pray.",
       old: [
+        ["mhenry", "\"We shall find him all-sufficient, and able to heal and cleanse us.\""],
         ["gill", "He went that He \"might have an opportunity for private prayer to God.\""],
       ],
     },
@@ -239,13 +253,17 @@ export default {
     },
     { v: [33, 39], head: "New wine",
       text: "When a wedding is on, nobody fasts. Jesus is bringing something so new that it can't just be sewn onto the old. He is kind about it, too: people who are used to old wine need time.",
-      old: [],
+      old: [
+        ["mhenry", "\"It was a wonder of his grace that he proportioned their exercises to their strength.\""],
+      ],
     },
   ],
   6: [
     { v: [1, 11], head: "A day for doing good",
       text: "Twice Jesus is watched on the Sabbath, once over a handful of grain and once over a man's withered hand. He asks whether it is a day to do good or to do harm. Then He heals him.",
-      old: [],
+      old: [
+        ["mhenry", "\"How well is it for us that men are not to be our judges, and that Christ will be our Advocate!\""],
+      ],
       today: [{ who: "T. R. Applebury", say: "It was as simple as that: the man stretched out his hand, and it was well. The Sabbath was a good day for doing good.", url: "https://archive.org/details/GospelOfLukeBibleStudyTextbookSeries" }],
     },
     { v: [12, 16], head: "All night in prayer",
@@ -309,7 +327,9 @@ export default {
     },
     { v: [18, 23], head: "Are You the One?",
       text: "John is in prison, and he is wondering. Jesus doesn't scold him. He tells John's friends to report what they have seen, and it is what Isaiah had promised.",
-      old: [],
+      old: [
+        ["mhenry", "\"Christ left it to his own works to praise him.\""],
+      ],
     },
     { v: [24, 35], head: "More than a prophet",
       text: "When John's friends have gone, Jesus praises him. Some people had said that John was too strict and that Jesus was too friendly. Nothing was going to please them.",
@@ -327,7 +347,11 @@ export default {
   8: [
     { v: [1, 3], head: "The women who traveled with Him",
       text: "Mary Magdalene, Joanna, Susanna and many others go with Jesus and help pay the way. Background says more about them.",
-      old: [],
+      agree: "Jesus gave up a lot, and He let His friends help Him.",
+      old: [
+        ["jfb", "\"That they bring Thee their poor offerings we wonder not.\""],
+        ["mhenry", "\"Though he was rich, yet for our sakes he became poor.\""],
+      ],
     },
     { v: [4, 15], head: "Four kinds of soil",
       text: "The seed is the same each time. The difference is the ground. A good heart hears the word, holds on to it and keeps going.",
@@ -369,15 +393,22 @@ export default {
     },
     { v: [10, 17], head: "You give them something to eat",
       text: "The disciples say to send the crowd away. Jesus says to feed them. They hand Him the little they have, and there is more left over than they started with.",
-      old: [],
+      agree: "Jesus takes care of people who come to Him.",
+      old: [
+        ["clarke", "\"Jesus is the same to the present moment.\""],
+        ["mhenry", "\"Though they came unseasonably, yet Christ gave them what they came for.\""],
+      ],
     },
     { v: [18, 22], head: "Who do you say I am?",
       text: "Jesus has been praying. Peter answers, \"The Christ of God.\" Right away Jesus tells them that He is going to suffer, die and be raised.",
-      old: [],
+      old: [
+        ["mhenry", "\"Those we give instructions to we should put up prayers for and with.\""],
+      ],
     },
     { v: [23, 27], head: "Daily",
       text: "Luke is the one who adds the word \"daily.\" Following Jesus isn't one brave moment. It is choosing Him again each morning.",
       old: [
+        ["mhenry", "\"We must prefer the salvation and happiness of our souls before any secular concern whatsoever.\""],
         ["fourfold", "\"The cross is a symbol for duty which is to be performed.\""],
       ],
     },
@@ -391,7 +422,9 @@ export default {
     },
     { v: [37, 45], head: "At the foot of the mountain",
       text: "Down below, a father is begging for help for his only son. Jesus heals the boy and gives him back to his dad. Then He speaks about the cross again, and they are afraid to ask.",
-      old: [],
+      old: [
+        ["mhenry", "\"Let us bring ourselves and our children to Christ.\""],
+      ],
     },
     { v: [46, 50], head: "Whoever is not against you is for you",
       text: "They argue about who is the greatest, so Jesus stands a child beside Him. They want to stop someone who isn't in their group, and He says not to. It is a good word for Christians of every church.",
@@ -412,6 +445,7 @@ export default {
     { v: [57, 62], head: "Hand to the plow",
       text: "Three people want to follow Jesus, and each has something that comes first. He is honest with them about the cost.",
       old: [
+        ["mhenry", "\"We may well be content to fare as Christ did.\""],
         ["johnson", "\"The plowman must look ahead instead of back.\""],
       ],
     },
@@ -419,7 +453,9 @@ export default {
   10: [
     { v: [1, 12], head: "Lambs among wolves",
       text: "Jesus sends out seventy more, in pairs, with a blessing to give at every door: \"Peace to this house.\" Some old copies say seventy-two.",
-      old: [],
+      old: [
+        ["mhenry", "\"When the kingdom of God comes nigh us, it concerns us to go forth to meet it.\""],
+      ],
     },
     { v: [13, 16], head: "The one who listens to you",
       text: "Towns that saw the most were not changed by it. Jesus is sad and stern about that. Listening to His messengers is listening to Him.",
@@ -536,7 +572,9 @@ export default {
     },
     { v: [54, 59], head: "Read the signs",
       text: "We can all tell when it is going to rain. Jesus wants us to notice what God is doing now, and to make things right while there is time.",
-      old: [],
+      old: [
+        ["mhenry", "\"Let us do thus in the affairs of our souls.\""],
+      ],
     },
   ],
   13: [
@@ -558,7 +596,9 @@ export default {
     },
     { v: [10, 17], head: "She stood up straight",
       text: "A woman has been bent over for eighteen years. Jesus sees her, calls her over and calls her a daughter of Abraham. When someone objects to the day, He reminds them that they would water a donkey.",
+      agree: "Jesus did this woman real good.",
       old: [
+        ["clarke", "\"Her soul partook of the good done to her body.\""],
         ["fourfold", "\"He had blessed the woman instead of an ox.\""],
       ],
     },
@@ -583,7 +623,9 @@ export default {
   14: [
     { v: [1, 6], head: "At dinner on the Sabbath",
       text: "A man with swelling is standing in front of Jesus while everyone watches. He heals him, and says that any of them would pull a child or an ox out of a well that day.",
-      old: [],
+      old: [
+        ["mhenry", "\"It is a happy thing to be where Christ is.\""],
+      ],
     },
     { v: [7, 11], head: "Take the last place",
       text: "The guests are after the best seats. Jesus says to pick the lowest one, and let someone else invite you up.",
@@ -594,6 +636,7 @@ export default {
     { v: [12, 14], head: "Guests who can't pay you back",
       text: "It is easy to invite people who will invite us. Jesus says to invite those who can't. God will take care of the rest.",
       old: [
+        ["mhenry", "The kindness that \"Christ's gospel gives to the poor should engage us to be charitable to them.\""],
         ["johnson", "\"To give dinners for the sake of earthly reward is worldly.\""],
       ],
     },
@@ -744,7 +787,11 @@ export default {
     },
     { v: [15, 17], head: "Even the babies",
       text: "People are bringing babies for Jesus to touch. The disciples try to stop it, and He calls the children to Him. We all come into God's kingdom the way they do, with empty hands.",
-      old: [],
+      agree: "Jesus was kind to children.",
+      old: [
+        ["jfb", "\"What words are these from the lips of Christ!\""],
+        ["mhenry", "\"One gracious touch of Christ's will make our children happy.\""],
+      ],
     },
     { v: [18, 30], head: "What is impossible with people",
       text: "A rich ruler has kept the rules since he was a boy, and one thing still has hold of him. He goes away sad. It is hard, Jesus says, but God can do what we can't.",
@@ -759,6 +806,7 @@ export default {
     { v: [35, 43], head: "What do you want Me to do for you?",
       text: "A blind man by the road shouts for Jesus. People tell him to be quiet, so he shouts louder. Jesus stops and asks him what he wants.",
       old: [
+        ["jfb", "Jesus asked the question \"to draw out their faith in Him.\""],
         ["mhenry", "\"Christ has more tenderness and compassion for distressed supplicants than any of his followers have.\""],
       ],
     },
@@ -780,7 +828,9 @@ export default {
     },
     { v: [28, 40], head: "The stones will cry out",
       text: "Jesus rides into Jerusalem on a borrowed colt, and His followers can't keep quiet. Told to hush them, He says that if they did, the stones would shout.",
-      old: [],
+      old: [
+        ["mhenry", "\"Was he so forward to suffer and die for us, and shall we draw back?\""],
+      ],
     },
     { v: [41, 44], head: "He wept over the city",
       text: "Everyone is cheering, and Jesus is crying. He can see what is coming to Jerusalem, and it breaks His heart.",
@@ -798,7 +848,9 @@ export default {
   20: [
     { v: [1, 8], head: "By what authority?",
       text: "The leaders ask who gave Him the right. Jesus asks them about John, and they work out which answer is safest. In the end they say that they don't know.",
-      old: [],
+      old: [
+        ["jfb", "\"What dignity and composure does our Lord display.\""],
+      ],
     },
     { v: [9, 19], head: "The son they threw out",
       text: "Farm workers beat every messenger, and then they kill the owner's son. Jesus is telling them what they are about to do. The stone they throw away will hold up the whole building.",
@@ -855,7 +907,9 @@ export default {
     },
     { v: [34, 38], head: "Keep your heart light",
       text: "Too much partying can weigh a heart down, and so can too much worry. Stay awake, and pray.",
-      old: [],
+      old: [
+        ["mhenry", "\"Our caution against sin, and our care of our own souls, must be constant.\""],
+      ],
     },
   ],
   22: [
@@ -870,6 +924,7 @@ export default {
     { v: [14, 23], head: "Given for you",
       text: "Jesus has been longing to eat this meal with them. He gives them bread and a cup, and says, \"This is My body, given for you; do this in remembrance of Me.\" Matthew 26 tells how different churches understand it.",
       old: [
+        ["clarke", "\"Such love did the holy Jesus bear to the human race.\""],
         ["gill", "He \"gave it to his disciples, bidding them drink of it.\""],
       ],
     },
@@ -901,12 +956,15 @@ export default {
     { v: [39, 46], head: "Not My will, but Yours",
       text: "Jesus kneels and asks His Father if there is another way. An angel gives Him strength. His sweat is like drops of blood. Then He gets up and goes. Some old copies don't have verses 43 and 44.",
       old: [
+        ["mhenry", "\"There appeared to him an angel from heaven, strengthening him.\""],
         ["johnson", "It \"portrays, as language could not, the agony of our Lord's struggle.\""],
       ],
     },
     { v: [47, 53], head: "He healed his ear",
       text: "Judas comes with a kiss. Someone swings a sword and cuts off a servant's ear. In the middle of being arrested, Jesus touches the man and heals him.",
-      old: [],
+      old: [
+        ["mhenry", "\"Those who render good for evil do as Christ did.\""],
+      ],
     },
     { v: [54, 62], head: "The Lord looked at Peter",
       text: "Three times Peter says he doesn't know Jesus. A rooster crows, and Jesus turns and looks at him. Peter goes out and cries. He remembers that Jesus had known, and had prayed for him anyway.",
@@ -1004,7 +1062,11 @@ export default {
     },
     { v: [44, 49], head: "You are witnesses",
       text: "He opens their minds to understand the Scriptures. The news of forgiveness is for all nations, starting right there in Jerusalem. First they are to wait for the Holy Spirit.",
-      old: [],
+      agree: "Jesus helps people to understand the Bible.",
+      old: [
+        ["clarke", "\"God wills the salvation of All.\""],
+        ["mhenry", "\"The Spirit in the word and the Spirit in the heart say the same thing.\""],
+      ],
     },
     { v: [50, 53], head: "He lifted up His hands",
       text: "The last time they see Him, He is blessing them. They go back with great joy. Luke ends his book where it began, with people worshiping in the temple.",
