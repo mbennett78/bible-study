@@ -8,6 +8,7 @@ export default {
         ["clarke", "Her gift \"was intended as a proof of his especial love to her.\""],
         ["mhenry", "\"He studied to show his love so much the more because she was afflicted.\""],
       ],
+      today: [{ who: "David Guzik", say: "Hannah's sorrow was a real trial, and God was working through it, he says. Guzik also points out how much pain came from having two wives in one home.", url: "https://enduringword.com/bible-commentary/1-samuel-1/" }],
     },
     { v: [9, 18], head: "Hannah tells God everything",
       text: "Hannah cries and prays without making a sound. Eli the priest thinks that she has been drinking, but then he blesses her, and she isn't so sad.",
@@ -23,6 +24,7 @@ export default {
         ["mhenry", "She came \"with a grateful acknowledgement of God's goodness in answer to prayer.\""],
         ["spurgeon", "\"That which we win by prayer we should dedicate to God.\""],
       ],
+      today: [{ who: "David Guzik", say: "Hannah trusted God's promise while she waited. When Samuel came, she kept her word and gave him to God, even though it cost her a great deal.", url: "https://enduringword.com/bible-commentary/1-samuel-1/" }],
     },
   ],
   2: [
@@ -48,6 +50,7 @@ export default {
         ["clarke", "He lists what was coming, with \"the capture of the ark\" and \"the death of his wicked sons\"."],
         ["mhenry", "God had trusted Eli's family \"with honourable work, to offer on God's altar\"."],
       ],
+      today: [{ who: "David Guzik", say: "Eli had honored his sons above God. Guzik connects the promised faithful priest with Samuel, then Zadok, and in the end Jesus.", url: "https://enduringword.com/bible-commentary/1-samuel-2/" }],
     },
   ],
   3: [
