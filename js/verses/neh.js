@@ -43,6 +43,8 @@ export default {
     { v: [1, 6], head: "A fox could knock it down!",
       text: "Enemies make fun of the wall. Nehemiah prays, and the people keep building, because they really want to.",
       old: [
+        ["clarke", "\"Where the heart is engaged, the work of God goes on well.\""],
+        ["mhenry", "Nehemiah \"did not upbraid them with their weakness, but looked up to God by prayer.\""],
         ["gill", "The wall went up fast. \"Their heart was in it, they had a good will to it.\""],
       ],
     },
@@ -101,7 +103,11 @@ export default {
     },
     { v: [5, 73], head: "The list again",
       text: "This is almost the same list as in Ezra 2. Nehemiah wants to know who belongs to which family.",
-      old: [],
+      agree: "Nehemiah gave God the credit for the idea.",
+      old: [
+        ["clarke", "\"If he purposed any good, it was because God put it into his heart.\""],
+        ["gill", "He \"always ascribed it to God\"."],
+      ],
       today: [{ who: "Ruben Ratzlaff", say: "The list was already about ninety years old, and it helped him to find out who their families were.", url: "https://www.abiblecommentary.com/biblecommentarynehemiahseven.pdf" }],
     },
   ],
@@ -174,6 +180,8 @@ export default {
     { v: [1, 14], head: "A guest who shouldn't be there",
       text: "Nehemiah has been away. When he comes back, an enemy has a room in the temple! He throws the man's furniture out.",
       old: [
+        ["mhenry", "\"If he had been there, the high priest durst not have done such a thing.\""],
+        ["clarke", "The high priest \"was very unfaithful to the high charge which he had received.\""],
         ["gill", "It was the city \"on whose prosperity his heart was so much set.\""],
       ],
     },

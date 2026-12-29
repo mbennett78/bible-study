@@ -4,6 +4,8 @@ export default {
     { v: [1, 12], head: "A good man",
       text: "Job loves God, takes care of his family and does what is right. Satan says that Job is only good because God gives him things. Job never hears about this conversation, but we do.",
       old: [
+        ["jfb", "He notices \"the love and harmony of the members of the family\"."],
+        ["mhenry", "\"All days, every day, he offered up his sacrifices.\""],
         ["moody", "\"The more one grows in grace, the meaner he is in his own eyes.\""],
       ],
     },
@@ -26,14 +28,21 @@ export default {
     },
     { v: [11, 13], head: "Seven quiet days",
       text: "Three friends come. They cry and sit on the ground with him for a week, and nobody says a word. It's the best thing they do in the whole book.",
-      old: [],
+      old: [
+        ["clarke", "\"They could not reconcile his present situation with any thing they had met with.\""],
+        ["mhenry", "\"His friends concerned themselves for him, and endeavoured to comfort him.\""],
+      ],
       today: [{ who: "Mark Copeland", say: "They were so shocked by how much he was hurting that they had nothing to say.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/job/job_02.htm" }],
     },
   ],
   3: [
     { v: [1, 26], head: "I wish I'd never been born",
       text: "Job finally talks, and it is very sad. He wants to know why people have to keep living when it hurts so much. God lets him say it, and it's in the Bible. If you ever feel this way, tell someone you trust right away.",
-      old: [],
+      agree: "Job is sorry that he was born, but he doesn't turn against God.",
+      old: [
+        ["jfb", "\"Job cursed his birthday, but not his God.\""],
+        ["mhenry", "\"Job cursed his day, but he did not curse his God.\""],
+      ],
       today: [{ who: "Mark Copeland", say: "Jeremiah was a good man who loved God, and he once felt like this too.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/job/job_03.htm" }],
     },
   ],
@@ -61,7 +70,10 @@ export default {
   6: [
     { v: [1, 13], head: "It's too heavy",
       text: "Job says that if his sadness could be put on a scale, it would weigh more than all the sand by the sea.",
+      agree: "Job has a real reason to complain.",
       old: [
+        ["jfb", "\"If he complains, it is not without cause.\""],
+        ["mhenry", "\"He had just cause to complain as he did of his troubles.\""],
         ["gill", "His words \"were uttered to give vent to his sorrow and grief.\""],
       ],
     },
@@ -96,7 +108,10 @@ export default {
   9: [
     { v: [1, 24], head: "How can I argue with God?",
       text: "Job knows that God is wise and strong. God made the stars! How could a person ever win an argument with Him?",
+      agree: "Nobody can win an argument with God.",
       old: [
+        ["jfb", "\"God confounds the ablest arguer by His wisdom.\""],
+        ["clarke", "\"It is of no use to contend with God.\""],
         ["gill", "If God answered him, Job says, \"it must be purely for his mercy's sake.\""],
       ],
     },
@@ -151,6 +166,8 @@ export default {
     { v: [20, 28], head: "Two things to ask",
       text: "Job asks God to stop scaring him, and to talk with him.",
       old: [
+        ["mhenry", "\"Job enquires after his sins, and begs to have them discovered to him.\""],
+        ["clarke", "\"How can a man stand in a court of justice and plead for his life, when under grievous bodily affliction?\""],
         ["spurgeon", "We see how big sin is \"by the greatness of the remedy provided.\""],
       ],
     },
@@ -217,7 +234,10 @@ export default {
   19: [
     { v: [1, 22], head: "Everybody has left",
       text: "Job's family and friends stay away from him. Children laugh at him. He begs his friends to be kind.",
+      agree: "Job has lost the honor that he used to have.",
       old: [
+        ["jfb", "He pictures \"a deposed king, deprived of his robes and crown\"."],
+        ["clarke", "\"I have lost all my honor and respect.\""],
         ["gill", "He asked them to \"put on bowels of mercy and kindness.\""],
       ],
     },

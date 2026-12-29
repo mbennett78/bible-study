@@ -17,6 +17,10 @@ export default {
     },
     { v: [17, 21], head: "Ten times wiser",
       text: "God gives the four friends learning and wisdom. The king finds that they're ten times better than all his wise men.",
+      agree: "Their wisdom was a gift from God.",
+      old: [
+        ["gill", "God gave them so much \"to answer some purposes of his.\""],
+      ],
       today: [{ who: "Paul T. Butler", say: "Being wise was a gift from God, and the four friends worked hard at their lessons too.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
   ],
@@ -47,6 +51,9 @@ export default {
     },
     { v: [46, 49], head: "The king is amazed",
       text: "The king says that Daniel's God is the God of gods. He gives Daniel a big job, and Daniel remembers his friends.",
+      old: [
+        ["gill", "He told the king that \"this knowledge was not of himself, but of God, to whom the glory ought to be given.\""],
+      ],
       today: [{ who: "Paul T. Butler", say: "The king was honoring Daniel's God, but he hadn't stopped believing in his own.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
   ],

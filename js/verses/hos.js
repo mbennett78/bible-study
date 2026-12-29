@@ -99,7 +99,9 @@ export default {
   7: [
     { v: [1, 7], head: "Hot like an oven",
       text: "God wants to heal them, but they keep doing wrong and think that He won't notice. Their plans burn like an oven all night.",
-      old: [],
+      old: [
+        ["gill", "Forgetting God after his kindness \"was an instance of great ingratitude to the Lord.\""],
+      ],
       today: [{ who: "Mark Copeland", say: "He finds it sad that people act as if God doesn't see.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_10.htm" }],
     },
     { v: [8, 16], head: "A pancake nobody turned",
@@ -137,6 +139,7 @@ export default {
     { v: [10, 17], head: "Grapes in the desert",
       text: "God remembers finding Israel. It was like finding grapes in the desert. But they left Him for idols, and now they'll wander. There are sad words here about families losing children.",
       old: [
+        ["gill", "He says that the grapes aren't praise for Israel, \"because of any goodness in them\"."],
         ["wesley", "God felt like a traveler who finds grapes in the desert. \"Such love did God bear to Israel.\""],
       ],
     },
@@ -213,6 +216,7 @@ export default {
     { v: [1, 3], head: "Say you are sorry",
       text: "Hosea gives them the words to say: forgive us, armies can't save us, and we won't call idols our gods anymore. In God, children without parents find someone who cares.",
       old: [
+        ["gill", "He asks for \"not mere words without the heart, but such as come from it\"."],
         ["wesley", "they look to God, \"who hath power, mercy, and wisdom to help.\""],
       ],
     },

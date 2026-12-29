@@ -11,7 +11,9 @@ export default {
     },
     { v: [3, 15], head: "The neighbors",
       text: "God speaks to the countries around Israel one by one. They've been cruel in war, sold people as slaves and broken promises.",
-      old: [],
+      old: [
+        ["gill", "He explains that each fire here means \"war made in the midst of it, by which it should be depopulated.\""],
+      ],
       today: [{ who: "Mark Copeland", say: "God cares how every nation treats people, and not only His own.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_06.htm" }],
     },
   ],
@@ -40,14 +42,18 @@ export default {
     },
     { v: [9, 15], head: "Big houses won't help",
       text: "The people have filled their fine houses with things taken from others. Those houses will fall.",
-      old: [],
+      old: [
+        ["gill", "A shepherd kept what the lion left \"to show to his master that it had been seized and torn by a beast of prey.\""],
+      ],
       today: [{ who: "Bob Utley", say: "Israel was meant to show other nations what God is like. The nations changed Israel instead.", url: "https://archive.org/details/EighthCenturyMinorProphetsAmosHoseaJonahMicah" }],
     },
   ],
   4: [
     { v: [1, 5], head: "More for me",
       text: "Rich women in Samaria are hard on the poor and keep asking for more. The people love their religious meetings, but not God.",
-      old: [],
+      old: [
+        ["gill", "They were like well-fed cattle that \"broke down their fences\"."],
+      ],
       today: [{ who: "Bob Utley", say: "It was as if they were saying, \"Bring us more to drink.\"", url: "https://archive.org/details/EighthCenturyMinorProphetsAmosHoseaJonahMicah" }],
     },
     { v: [6, 13], head: "Yet you did not come back",
