@@ -7,11 +7,11 @@ import { OPENS_SECONDS, RETURNS_SECONDS, WOBBLE_SECONDS, chariotsHurry, seaOpens
 import { CARGO_SECONDS, OVERBOARD_SECONDS, STORM_SECONDS, cargo, jonahAndSailors, jonahOverboard, rowing, ship } from "./jonah-at-sea.js";
 import { DAY_SECONDS, DUST_SECONDS, GROW_SECONDS, LAND_SECONDS, LEAP_SECONDS, LIGHT_SECONDS, SWORD_SECONDS, dayAndNight, dustToMan, fishAndBirds, guardedGarden, landRises, lightComes, plantsGrow, theyLeave } from "./in-the-beginning.js";
 import { DEN_SECONDS, daniel } from "./lions-den.js";
+import { RIVER_SECONDS, amongTheReeds, heIsCrying, makingTheBasket, princessSees, sisterWatches } from "./moses-basket.js";
 import { BREAK_SECONDS, tabletsBreak } from "./tablets-break.js";
 import { FIRE_PILLAR, altar, beam, dreamCloud, flames, grain, house, moon, rain, sail, shaded, shadow, starlight, table, tent, tower, waves } from "./scenery.js";
 
 // Changes used often: appearing, fading away. People stand in their places and never slide.
-const from = (dx, by = 45) => ({ "0": [dx], [`${by}-100`]: [0] });
 const shows = (start, end) => ({ [`0-${start}`]: [0, 0, 0], [`${end}-100`]: [0, 0, 1] });
 const leaves = (start, end) => ({ [`0-${start}`]: [0, 0, 1], [`${end}-100`]: [0, 0, 0] });
 const air = { shade: false };
@@ -188,17 +188,23 @@ const joseph = (chapter) =>
 // daughter finds him crying and is sorry for him (2:5-6), and his own mother nurses him (2:8-9).
 const babyMoses = (chapter) =>
   storybook(chapter, "basket", "A mother sets her baby in a basket among the reeds, sad to let him go, while his sister watches. The king's daughter finds the baby. His own mother gets to care for him.", [
-    { from: 1, words: "A mother sets her baby in a basket among the reeds, and his sister watches.", seconds: 9, parts: [
-      backdrop("nile_bank"), put("girl_standing", 322, 184, 84, { ...air, flip: true, loop: "breathe" }), put("papyrus_reeds", 300, 186, 66, { loop: "sway", wait: 1 }), put("papyrus_reeds", 340, 192, 72, { loop: "sway", wait: 3 }),
-      put("papyrus_reeds", 170, 132, 60, { ...air, loop: "sway", wait: 2 }), put("baby_moses_in_reed_basket", 216, 132, 66, { ...air, loop: "float" }), put("papyrus_reeds", 262, 136, 58, { ...air, loop: "sway" }), someone("young_woman_crying_plum", 92, { mood: "cry", size: 110 }),
+    { from: 1, words: "A Hebrew mother has a beautiful baby boy. Pharaoh wants to hurt the baby boys, so she hides him for three months. Shh!", seconds: 10, parts: [
+      backdrop("home_night"), someone("young_woman_worried_plum", 126, { size: 118 }), put("baby_basket", 208, 197, 80, { loop: "breathe" }), someone("girl_standing", 284, { size: 90, flip: true }),
     ] },
-    { from: 5, words: "Pharaoh’s daughter finds the baby crying, and she feels sorry for him.", seconds: 9, parts: [
-      backdrop("nile_shore"), put("palm_tree", 334, 158, 124, { loop: "sway" }), put("papyrus_reeds", 92, 116, 62, { ...air, loop: "sway" }), put("papyrus_reeds", 196, 118, 56, { ...air, loop: "sway", wait: 2 }),
-      put("baby_moses_in_reed_basket", 146, 122, 74, { ...air, loop: "float", at: from(-60, 60) }), someone("esther", 250, { flip: true, size: 130 }), put("papyrus_reeds", 36, 194, 84, { loop: "sway", wait: 1 }),
+    { from: 3, words: "Soon he is too big to hide. So she takes a basket made of reeds and covers it with tar, to keep the water out.", seconds: 10, parts: makingTheBasket() },
+    { from: 3, words: "She lays her baby in the basket and sets it among the reeds by the river.", seconds: RIVER_SECONDS, parts: amongTheReeds() },
+    { from: 4, words: "His sister stands a little way off and watches. What will happen to him?", seconds: RIVER_SECONDS, parts: sisterWatches() },
+    { from: 5, words: "Pharaoh’s daughter comes down to the river to bathe. She sees the basket in the reeds, and she sends her servant to get it.", seconds: RIVER_SECONDS, parts: princessSees() },
+    { from: 6, words: "She opens it, and there is a baby, and he is crying! She feels sorry for him. “This is one of the Hebrew children,” she says.", seconds: RIVER_SECONDS, parts: heIsCrying() },
+    { from: 7, words: "His sister has an idea! She asks if she should find a Hebrew woman to feed the baby. “Go ahead,” Pharaoh’s daughter tells her.", seconds: 10, parts: [
+      backdrop("nile_bank"), put("palm_tree", 340, 156, 126, { loop: "sway" }), someone("esther", 116, { size: 124 }), put("baby_basket", 184, 197, 76, { loop: "breathe" }), someone("girl_joyful", 252, { size: 96, flip: true }),
     ] },
-    { from: 7, words: "His own mother gets to take care of him.", seconds: 11, parts: [
+    { from: 8, words: "The girl runs and gets the baby’s own mother! Now she can take care of him, and Pharaoh’s daughter will even pay her.", seconds: 11, parts: [
       backdrop("nile_bank"), put("palm_tree", 340, 156, 126, { loop: "sway" }), put("palm_tree", 296, 142, 92, { loop: "sway", wait: 3 }),
       someone("esther", 96, { size: 122 }), someone("girl_joyful", 316, { size: 96, flip: true }), someone("young_woman_joyful_plum", 236, { flip: true, size: 110 }), put("baby_basket", 166, 197, 76, { loop: "breathe" }),
+    ] },
+    { from: 10, words: "When he is older, his mother brings him to Pharaoh’s daughter, and he becomes her son. She names him Moses. “I drew him out of the water,” she says.", seconds: 11, parts: [
+      backdrop("egypt_hall"), someone("young_woman_standing_plum", 88, { size: 112 }), someone("samuel_boy", 164, { size: 74, y: 192 }), someone("esther", 246, { size: 124, flip: true }),
     ] },
   ]);
 

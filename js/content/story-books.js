@@ -22,7 +22,7 @@ export const STORY_BOOKS = [
   ["Joseph forgives his brothers", "GEN 42-45"],
   ["Jacob’s family moves to Egypt", "GEN 46-47"],
   ["Jacob blesses his sons", "GEN 48-50"],
-  ["The story of baby Moses", "EXO 1-2", 6],
+  ["The story of baby Moses", "EXO 1-2", 8],
   ["Moses and the burning bush", "EXO 3-4"],
   ["The story of Moses and Pharaoh", "EXO 5-12"],
   ["Crossing the Red Sea", "EXO 13-15", 12],
