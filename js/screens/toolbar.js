@@ -13,7 +13,8 @@ const BUTTONS = [
   ["games", "Games", "Bible Spin and quizzes"],
   ["teaching", "Create lessons", "An extra: plan and present a Bible class, devotional or sermon"],
 ];
-const isOff = (id) => (store.get("toolbarOff") || []).includes(id);
+// Has this button been taken off? By its page's name, or "games".
+export const isOff = (id) => (store.get("toolbarOff") || []).includes(id);
 const buttonFor = (id) =>
   $(id === "games" ? ".tabbar [data-open-games]" : `.tabbar button[data-view="${id}"]`);
 

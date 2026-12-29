@@ -38,7 +38,7 @@ export const APP_GUIDE = [
     sure: true,
   },
   {
-    keys: /\bprint\w*\b.*\b(my|the|a|bible class) (\w+ )?(notes?|lesson|outline)\b|\b(notes?|lesson|outline)\b.*\bprint(ed|ing)?\b/,
+    keys: /\bprint\w*\b.*\b(my|the|a|bible class) (\w+ )?(notes?)\b|\b(notes?)\b.*\bprint(ed|ing)?\b/,
     say: "On the Notes page, tap 🖨 Print all my notes. To print only some, tap ☑ Choose what to print and pick any books and chapters. Just one? Tap the note, then 🖨 Print.",
     go: ["notes", ".notes-print-row"],
     label: "Show me",
@@ -66,10 +66,10 @@ export const APP_GUIDE = [
     sure: true,
   },
   {
-    keys: /\b(prepare|write|make|plan|start|type|create|find|teach|where)\b.*\b(bible class(es)?|class notes?|class outline|lesson (notes?|plan|outline))\b|teach from my notes/,
-    say: "For a class you're teaching, open Notes and tap 🏫 Bible class. It has a line for the lesson title and one for the teacher, then room for your outline. Your saved class notes are on the same page. Tap one to open it.",
-    go: ["notes", "[data-new-note=class]"],
-    label: "Show me",
+    keys: /\b(prepare|write|make|plan|start|type|create|find|teach|present|print|where)\b.*\b(bible class(es)?|class notes?|class outline|(my|a|the) (\w+ )?outlines?|(my|a|new|bible) lessons?)\b|teach from my notes|\blead(ing)? (a |my )?(bible )?class/,
+    say: "On the Lessons page, make a lesson for a class, devotional or sermon, then tap ▶ Present. It fills the screen in big words, so there's nothing to print, and every passage is a tap away. To keep Lessons on your toolbar, go to Settings, Appearance, Toolbar buttons, and turn on Create lessons.",
+    go: ["teaching", null],
+    label: "Open Lessons",
     sure: true,
   },
   {
@@ -198,12 +198,6 @@ export const APP_GUIDE = [
     say: "Tap 📖 See my journal on the Journal page. It opens like a book, handwritten or typed, and Print puts the same pages on paper.",
     go: ["journal", "[data-see-journal]"],
     label: "Show me",
-  },
-  {
-    keys: /teach.*(from|class|lesson|notes?)|(present|show).*(my )?(lesson|outline|class notes)|lead(ing)? (a |my )?(bible )?class/,
-    say: "On the Lessons page, make a lesson for a class, devotional or sermon, then tap ▶ Present. It fills the screen in big words, with every passage a tap away. To keep Lessons on your toolbar, go to Settings, Appearance, Toolbar buttons, and turn on Create lessons.",
-    go: ["teaching", null],
-    label: "Open Lessons",
   },
   {
     keys: /table of contents|(find|see|sort|list|delete).*(my |old |past )(notes|entries|journal)|everything i('ve| have)? wr(ote|itten)/,
