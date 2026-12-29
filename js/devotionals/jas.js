@@ -17,6 +17,18 @@ export default {
       },
     ],
   },
+  2: {
+    think: [
+      { about: "With others", ask: "Who gets the good seat where you work, go to school or worship?" },
+      { about: "Everyday life", ask: "When did somebody do something instead of only saying something kind?" },
+    ],
+    title: "The best seat",
+    verse: "17",
+    quote: "So too, faith by itself, if it does not result in action, is dead.",
+    read: "James describes two visitors, one with a gold ring and one in shabby clothes, and what happens when they look for a seat. Then he imagines telling someone who's cold and hungry to stay warm and well fed, and doing nothing.",
+    reflect: "What does your faith make you want to do this week?",
+    extra: [{ about: "Thinking it through", ask: "Read Ephesians 2:8 to 10 beside this chapter. How would you put Paul and James together?" }],
+  },
   3: {
     think: [
       { about: "Everyday life", ask: "What is something small that somebody said that changed your direction?" },

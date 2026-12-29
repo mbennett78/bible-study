@@ -1,5 +1,17 @@
 // Judges: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  4: {
+    think: [
+      { about: "At work", ask: "Whose presence makes you braver?" },
+      { about: "Everyday life", ask: "Was Barak being wise, or was he afraid? Could it be both?" },
+    ],
+    title: "If you go with me",
+    verse: "8",
+    quote: "If you will go with me, I will go; but if you will not go with me, I will not go.",
+    read: "People come to Deborah under her palm tree to have their arguments settled. When she calls Barak to lead an army, he won't go without her. She goes. It takes three brave people to win this day, and two of them are women.",
+    reflect: "Who may need you to say, “I will certainly go with you”?",
+    extra: [{ about: "With others", ask: "Where do people in your life go when they need something settled fairly?" }],
+  },
   7: {
     think: [
       { about: "At work", ask: "When have you had to do a job with less than you thought you needed?" },

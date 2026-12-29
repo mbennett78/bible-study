@@ -1,5 +1,17 @@
 // 2 Samuel: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  9: {
+    think: [
+      { about: "At the table", ask: "Who isn't at your table who could be?" },
+      { about: "Friends", ask: "What promise to a friend are you still keeping?" },
+    ],
+    title: "A place at the table",
+    verse: "7",
+    quote: "and you will always eat at my table.",
+    read: "David asks if anyone is left from Saul's family. He isn't looking for revenge. He's looking for someone to be kind to, because of a promise to a friend. He finds Mephibosheth, who can't walk and who expects the worst.",
+    reflect: "How do you take it when somebody is kind to you and you can't pay it back?",
+    extra: [{ about: "Everyday life", ask: "David went looking for someone to help. How would you start if you did the same?" }],
+  },
   12: {
     think: [
       { about: "With others", ask: "Why do you think that Nathan told a story first?" },

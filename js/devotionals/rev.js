@@ -24,4 +24,16 @@ export default {
     reflect: "“Behold, I make all things new.” What do you long to see made new?",
     extra: [{ about: "Art and music", ask: "How have you seen heaven pictured in songs, paintings or movies? How does John's picture compare?" }],
   },
+  22: {
+    think: [
+      { about: "In the world", ask: "“The leaves of the tree are for the healing of the nations.” Which place would you like to see healed?" },
+      { about: "Reading", ask: "What do you notice when you put Genesis 2 and this chapter side by side?" },
+    ],
+    title: "Come",
+    verse: "17",
+    quote: "And let the one who is thirsty come, and the one who desires the water of life drink freely.",
+    read: "The Bible begins in a garden with a tree and a river, and it ends with a tree and a river, too. The leaves of this one are for healing. One of the last words in the book is an invitation, and it is said again and again: “Come.”",
+    reflect: "What would you like to bring when you come?",
+    extra: [{ about: "Everyday life", ask: "What have you read all the way to the end? How did it feel to finish?" }],
+  },
 };

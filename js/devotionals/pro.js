@@ -15,6 +15,18 @@ export default {
     reflect: "What are you trying to figure out all on your own right now?",
     extra: [{ about: "With others", ask: "Verse 27 says not to hold back good when it's in your power to do it. What good is in your power today?" }],
   },
+  4: {
+    think: [
+      { about: "Family", ask: "What advice did you get from a parent or grandparent that you'd pass on?" },
+      { about: "Online", ask: "What do you let into your heart in a day? What would you like to let in less?" },
+    ],
+    title: "First light",
+    verse: "18",
+    quote: "The path of the righteous is like the first gleam of dawn, shining brighter and brighter until midday.",
+    read: "A father is talking to his children about what his own father told him. He says to guard your heart, because everything you do flows from it. He says that a good path doesn't start out bright. It gets lighter as you go.",
+    reflect: "What is clearer to you now than it was five years ago?",
+    extra: [{ about: "Everyday life", ask: "“Make a level path for your feet” (verse 26). What would make your days a little more level?" }],
+  },
   15: {
     think: [
       { about: "At home", ask: "When has someone's calm voice changed the whole room?" },
@@ -28,6 +40,30 @@ export default {
     extra: [
       { about: "Food", ask: "Verse 17 prefers a dish of vegetables where there is love. What simple meal do you remember because of who was there?" },
     ],
+  },
+  16: {
+    think: [
+      { about: "Everyday life", ask: "What plan of yours fell through and led to something better?" },
+      { about: "At work", ask: "“Pride goes before destruction.” Where have you seen that?" },
+    ],
+    title: "Plans in pencil",
+    verse: "9",
+    quote: "A man’s heart plans his course, but the LORD determines his steps.",
+    read: "These sayings go together well with a calendar. Plan, says the first verse, and the third, and the ninth. And hold the plan loosely. A little further on comes one about gray hair being a crown.",
+    reflect: "Which of your plans could you hold more loosely?",
+    extra: [{ about: "With others", ask: "“Pleasant words are a honeycomb.” Whose words have been that for you?" }],
+  },
+  27: {
+    think: [
+      { about: "Friends", ask: "Who tells you the truth when you'd rather not hear it?" },
+      { about: "Everyday life", ask: "A close neighbor is better than a brother far away, says verse 10. Who is that for you?" },
+    ],
+    title: "Iron and iron",
+    verse: "17",
+    quote: "As iron sharpens iron, so one man sharpens another.",
+    read: "Iron doesn't get sharp by lying next to something soft. The chapter also talks about the wounds of a friend, and about the neighbor who is loud too early in the morning. Solomon knew people.",
+    reflect: "Whom do you make better, and who does that for you?",
+    extra: [{ about: "In your words", ask: "What makes criticism feel like care, and what makes it feel like an attack?" }],
   },
   31: {
     think: [
