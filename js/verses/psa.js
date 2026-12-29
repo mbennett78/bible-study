@@ -103,7 +103,7 @@ export default {
         ["spurgeon", "\"We are never safe, save when the Lord is with us.\""],
         ["gill", "People who are hurting may feel forgotten, but they aren't. \"This prayer for the humble is a prayer of faith.\""],
       ],
-      today: [{ who: "Bob Utley", say: "Faithful people in a hard world have always asked why God seems far away. The feeling is real, even when He is near.", url: "https://archive.org/details/Psalms1150" }],
+      today: [{ who: "Alistair Begg", say: "God sees the trouble of His people and will settle every wrong in the end. Begg says that gives hope while the suffering is still going on.", url: "https://www.truthforlife.org/devotionals/alistair-begg/5/2/2025/" }, { who: "Bob Utley", say: "Faithful people in a hard world have always asked why God seems far away. The feeling is real, even when He is near.", url: "https://archive.org/details/Psalms1150" }],
     },
   ],
   11: [
@@ -1142,7 +1142,7 @@ export default {
         ["spurgeon", "\"Our happy God should be worshipped by a happy people.\""],
         ["rotherham", "\"He made us, and His are we.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "Read it slowly, as if you were singing it, and make its thanks your own.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ps/ps_04.htm" }],
+      today: [{ who: "Alistair Begg", say: "Thanksgiving rests on who God is, he says, not on how we feel. He made us, we belong to Him, and His love lasts.", url: "https://www.truthforlife.org/resources/sermon/a-psalm-for-giving-thanks/" }, { who: "Mark Copeland", say: "Read it slowly, as if you were singing it, and make its thanks your own.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ps/ps_04.htm" }],
     },
   ],
   101: [

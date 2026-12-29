@@ -37,6 +37,7 @@ export default {
         ["clarke", "\"Jesus Christ took on him the nature of man.\""],
         ["johnson", "\"He took our nature and suffered.\""],
       ],
+      today: [{ who: "Wes McAdams", say: "People were meant to rule the earth and lost that place through sin. He says Jesus has already taken it up, and will share it with those who follow Him.", url: "https://www.radicallychristian.com/p/salvation-and-creation" }],
     },
     { v: [14, 18], head: "He knows what it's like",
       text: "Jesus shared our life and even our death, so that we don't have to be afraid of dying. He was tempted too, so He can help.",
@@ -45,7 +46,7 @@ export default {
         ["spurgeon", "\"It is a dark room which you are going through, but Jesus went through it before.\""],
         ["johnson", "\"Christ makes himself the brother of the saved.\""],
       ],
-      today: [{ who: "Wes McAdams", say: "Jesus became fully human and even lay in a grave. That is why He can be our high priest.", url: "https://www.radicallychristian.com/p/what-is-the-gospel-christ-was-buried" }],
+      today: [{ who: "David Jeremiah", say: "Christ broke the power of death, he says, so His people don't have to live in fear of it.", url: "https://www.davidjeremiah.org/magazine/article/the-hope-we-find-in-bible-prophecy-263" }, { who: "Wes McAdams", say: "Jesus became fully human and even lay in a grave. That is why He can be our high priest.", url: "https://www.radicallychristian.com/p/what-is-the-gospel-christ-was-buried" }],
     },
   ],
   3: [

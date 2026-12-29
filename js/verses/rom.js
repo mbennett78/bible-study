@@ -822,7 +822,9 @@ export default {
       old: [
         ["ironside", "Paul \"would not have the Gentiles for a moment think that he had lost his interest in Israel.\""],
         ["johnson", "The good news spread faster, to \"Gentiles as well as Jews.\""],
-      ] },
+      ],
+      today: [{ who: "Mark Scott", say: "Israel's stumbling opened the way for the Gentiles, he says. That leaves no room for pride on either side, and God's call to Israel still stands.", url: "https://christianstandard.com/2022/03/march-20-holy-root-holy-branches/" }],
+    },
     { v: [17, 24], head: "One olive tree", text: "Olive trees grew all around the lands Paul knew. Farmers joined branches from one tree onto another. Paul says Gentile believers are like wild branches joined onto Israel's tree. So there is no room to feel proud, because the root holds up the branch. And God can put the broken branches back.",
       agree: "Jews and Gentiles who believe share the same root, so nobody should be proud.",
       old: [

@@ -70,7 +70,7 @@ export default {
       old: [
         ["johnson", "\"Our love must not show itself in empty professions.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "John defines love by what Jesus did, and then brings it close to home. Love is something we do, not only something we say.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1jn/1jn_12.htm" }],
+      today: [{ who: "Wes McAdams", say: "He points out that John ties love to action. To love people is to see what they need and help.", url: "https://www.radicallychristian.com/p/how-to-love-one-another-do-good-to-people" }, { who: "Mark Copeland", say: "John defines love by what Jesus did, and then brings it close to home. Love is something we do, not only something we say.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/1jn/1jn_12.htm" }],
     },
   ],
   4: [

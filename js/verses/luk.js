@@ -306,6 +306,7 @@ export default {
         ["mhenry", "\"We must do good to them that do evil to us.\""],
         ["fourfold", "\"God is our model.\""],
       ],
+      today: [{ who: "Wes McAdams", say: "Love in the Bible is something you do more than something you feel, he says. Loving an enemy means actively doing that person good.", url: "https://www.radicallychristian.com/p/how-to-love-one-another-do-good-to-people" }],
     },
     { v: [37, 42], head: "The log and the speck",
       text: "Go easy on other people, and give generously. It comes back like a full measure of grain spilling into your lap. Before helping with someone's speck, see to your own log.",
@@ -331,7 +332,7 @@ export default {
       old: [
         ["gill", "He speaks of the man's \"great humility and modesty, and the strength of his faith.\""],
       ],
-      today: [{ who: "T. R. Applebury", say: "The officer understood orders, and he believed that Jesus could give one to a sickness. Jesus was amazed to find such faith in someone from outside Israel.", url: "https://archive.org/details/GospelOfLukeBibleStudyTextbookSeries" }],
+      today: [{ who: "Alistair Begg", say: "Jesus did more than notice sickness, he says. He had the power to heal it, and His compassion teaches us to show mercy in places where nobody expects it.", url: "https://www.truthforlife.org/resources/sermon/jesus-an-example-of-compassion/" }, { who: "T. R. Applebury", say: "The officer understood orders, and he believed that Jesus could give one to a sickness. Jesus was amazed to find such faith in someone from outside Israel.", url: "https://archive.org/details/GospelOfLukeBibleStudyTextbookSeries" }],
     },
     { v: [11, 17], head: "Do not weep",
       text: "A widow is walking behind her only son's coffin. Nobody asks Jesus for anything. He sees her, and His heart goes out to her. Then He gives her boy back.",

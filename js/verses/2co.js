@@ -126,6 +126,7 @@ export default {
         ["johnson", "It means \"the affections, the motives, the thoughts, the hopes, the whole life.\""],
         ["mcgarvey", "\"Paul's life was devoted to Christ, and to man for Christ's sake.\""],
       ],
+      today: [{ who: "David Jeremiah", say: "The words that matter most to him here are that Christ died for all. That is the reason believers live for Him.", url: "https://www.davidjeremiah.org/magazine/article/awakening-to-a-fresh-start-366" }],
     },
     { v: [18, 21], head: "Come back to God",
       text: "God made peace with us through Jesus, and He sends us out to tell people. An ambassador speaks for his king. Paul says \"we implore you.\"",

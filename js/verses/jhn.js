@@ -377,7 +377,7 @@ export default {
         ["gill", "He was \"the man who had been blind.\""],
         ["fourfold", "He could say \"that there was no sham or deception about his eyesight.\""],
       ],
-      today: [{ who: "Max Lucado", say: "John gives this healing forty-one verses. What Jesus did for the man's eyes, Lucado says, He wants to do for every person's spiritual sight.", url: "https://maxlucado.com/listen/was-blind-but-now-i-see/" }],
+      today: [{ who: "Alistair Begg", say: "The leaders were held back by their rules and the parents by fear. He urges people to look at the evidence about Jesus for themselves.", url: "https://www.truthforlife.org/resources/sermon/why-dont-you-ask-him/" }, { who: "Max Lucado", say: "John gives this healing forty-one verses. What Jesus did for the man's eyes, Lucado says, He wants to do for every person's spiritual sight.", url: "https://maxlucado.com/listen/was-blind-but-now-i-see/" }],
     },
     { v: [35, 41], head: "Jesus found him",
       text: "They have thrown him out, so Jesus goes and finds him. Now he sees who it is that helped him, and he worships.",
