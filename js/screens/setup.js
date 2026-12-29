@@ -91,7 +91,10 @@ export function keyGuideHtml(inSettings = false) {
 // Opens setup at a step.
 export function openSetup(at = 0) {
   setupAt = at;
-  if (!(store.get("setup") || {}).shown) setupSet({ shown: true });
+  if (!(store.get("setup") || {}).shown) {
+    if (setupState() !== "done") store.set("welcomedBack", true); // someone new: nothing to welcome them back to
+    setupSet({ shown: true });
+  }
   renderSetup();
   if (!$("#setup").open) $("#setup").showModal();
 }

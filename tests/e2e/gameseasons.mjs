@@ -16,7 +16,10 @@ async function openGames(day, viewport, reducedMotion = "no-preference") {
   await ctx.addInitScript((today) => {
     window.__today = `${today}T12:00:00`;
     const quest = { coins: 100, sound: false };
-    localStorage.setItem("bible-study:v1", JSON.stringify({ setup: { done: true }, name: "Mary", quest }));
+    localStorage.setItem(
+      "bible-study:v1",
+      JSON.stringify({ setup: { done: true }, welcomedBack: true, name: "Mary", quest }),
+    );
   }, day);
   const page = await ctx.newPage();
   page.errors = [];
