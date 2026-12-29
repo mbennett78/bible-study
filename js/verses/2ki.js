@@ -88,7 +88,7 @@ export default {
         ["moody", "\"Naaman had two diseases — pride and leprosy.\""],
         ["gill", "Elisha may have been \"employed in prayer for the cure.\""],
       ],
-      today: [{ who: "David Guzik", say: "Guzik says this girl cared enough to speak up, and had enough faith to believe Naaman could be healed.", url: "https://enduringword.com/bible-commentary/2-kings-5/" }],
+      today: [{ who: "Alistair Begg", say: "Naaman was rich and important, and none of it could make him well. Only God can heal what is wrong inside us.", url: "https://www.truthforlife.org/devotionals/alistair-begg/7/14/2022/" }, { who: "David Guzik", say: "Guzik says this girl cared enough to speak up, and had enough faith to believe Naaman could be healed.", url: "https://enduringword.com/bible-commentary/2-kings-5/" }],
     },
     { v: [15, 19], head: "Now I know",
       text: "Naaman believes in the God of Israel. Elisha won't take any money.",

@@ -137,7 +137,7 @@ export default {
       old: [
         ["moody", "\"There are good men in the worst of times.\""],
       ],
-      today: [{ who: "Bob Utley", say: "Utley says the Hebrew words here are strong ones. They show how deeply God was grieved.", url: "https://archive.org/details/HowItAllBeganGenesis1-11" }],
+      today: [{ who: "Alistair Begg", say: "Noah was an ordinary person who needed God's grace. That grace is what moved him to walk with God.", url: "https://www.truthforlife.org/devotionals/alistair-begg/8/27/2024/" }, { who: "Bob Utley", say: "Utley says the Hebrew words here are strong ones. They show how deeply God was grieved.", url: "https://archive.org/details/HowItAllBeganGenesis1-11" }],
     },
     { v: [9, 22], head: "Build a boat",
       text: "God tells Noah to build a huge boat and says how to do it. Noah does all of it.",
@@ -275,6 +275,7 @@ export default {
         ["mhenry", "\"God often brings good out of evil.\""],
         ["mhenry", "\"The same God that provides the inheritance provides the heirs.\""],
       ],
+      today: [{ who: "David Guzik", say: "God told Abram to walk through the land as if it were already his. That took faith.", url: "https://enduringword.com/bible-commentary/genesis-13/" }],
     },
   ],
   14: [
@@ -459,6 +460,7 @@ export default {
       old: [
         ["clarke", "From Buz, \"one of the friends of Job, is thought to have descended.\""],
       ],
+      today: [{ who: "David Guzik", say: "Abraham had left his brother Nahor behind when he moved away. These children were born back there.", url: "https://enduringword.com/bible-commentary/genesis-22/" }],
     },
   ],
   23: [
@@ -733,6 +735,7 @@ export default {
       old: [
         ["mhenry", "Anah looked after donkeys and later became a chief. \"An honourable descent should not keep men from an honest employment.\""],
       ],
+      today: [{ who: "David Guzik", say: "All these chiefs and kings show that Esau's family was blessed too, even though the covenant went to Jacob.", url: "https://enduringword.com/bible-commentary/genesis-36/" }],
     },
   ],
   37: [

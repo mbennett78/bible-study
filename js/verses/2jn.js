@@ -22,6 +22,7 @@ export default {
       old: [
         ["johnson", "\"Let not these deceivers lead you astray.\""],
       ],
+      today: [{ who: "David Guzik", say: "John isn't talking about every mistake, only about teaching that pretends to be Christian and isn't. We can still care about the people caught in it.", url: "https://enduringword.com/bible-commentary/2-john-1/" }],
     },
     { v: [12, 13], head: "I'd rather see you",
       text: "John has more to say, but he wants to say it face to face.",

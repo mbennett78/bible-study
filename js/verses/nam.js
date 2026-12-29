@@ -13,7 +13,7 @@ export default {
     { v: [9, 15], head: "Good news on the mountains",
       text: "Nineveh won't hurt God's people again. A runner comes over the hills with a message of peace.",
       old: [],
-      today: [{ who: "Mark Copeland", say: "God would bring Nineveh to an end, and Judah could have its holidays in peace again.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_17.htm" }],
+      today: [{ who: "David Guzik", say: "God breaks the yoke here. Only He can break the power of the things that hold us.", url: "https://enduringword.com/bible-commentary/nahum-1/" }, { who: "Mark Copeland", say: "God would bring Nineveh to an end, and Judah could have its holidays in peace again.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_17.htm" }],
     },
   ],
   2: [

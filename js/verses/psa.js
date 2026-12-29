@@ -391,7 +391,7 @@ export default {
         ["spurgeon", "\"Never did a sore heart look in vain to the good Physician.\""],
         ["rotherham", "When David was young and watching his father's sheep, his time \"was given to devout meditation.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "Peter used this psalm to teach Christians how to treat one another.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ps/ps_07.htm" }],
+      today: [{ who: "Max Lucado", say: "It's easier to be honest with God about what we've done wrong when we trust that He is good.", url: "https://maxlucado.com/listen/taste-and-see/" }, { who: "Mark Copeland", say: "Peter used this psalm to teach Christians how to treat one another.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ps/ps_07.htm" }],
     },
   ],
   35: [

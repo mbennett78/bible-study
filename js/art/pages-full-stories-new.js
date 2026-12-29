@@ -226,8 +226,12 @@ export const NEW_TESTAMENT = {
   ]],
   "JHN.17": ["Jesus prays for us", [
     [1, "Jesus looks up to heaven and prays, “Father, the hour has come. Glorify Your Son, that Your Son may glorify You.”", "hills_night", [["jesus_praying", 180, 126]], { light: 180 }],
+    [3, "“Now this is eternal life, that they may know You, the only true God, and Jesus Christ, whom You have sent.”", "hills_night", [["stars", 180, 60], ["jesus", 180, 124]], { light: 180 }],
     [9, "He prays for His friends. “Holy Father, protect them by Your name, the name You gave Me, so that they may be one as We are one.”", "hills_night", [["jesus_praying", 126, 122], ["peter_open", 226, 106, LEFT], ["john_apostle", 282, 104, LEFT], ["andrew", 328, 100, LEFT]], { light: 126 }],
+    [13, "He asks God to give His friends joy, “so that they may have My joy fulfilled within them.”", "hills_night", [["jesus_praying", 112, 122], ["philip_apostle", 222, 108, LEFT], ["john_apostle", 288, 106, LEFT]], { light: 112 }],
+    [15, "He does not ask God to take them out of the world, but to keep them safe from the evil one.", "hills_night", [["peter_open", 78, 110], ["jesus_praying", 180, 122], ["james_son_of_zebedee", 284, 110, LEFT]], { light: 180 }],
     [20, "He prays for everyone who will believe in Him one day, “that all of them may be one, as You, Father, are in Me, and I am in You.”", "hills_night", [["stars", 180, 60], ["jesus_praying", 180, 126]], { light: 180 }],
+    [24, "“Father, I want those You have given Me to be with Me where I am,” Jesus prays.", "hills_night", [["peter_open", 64, 108], ["john_apostle", 118, 106], ["jesus", 196, 122], ["andrew", 284, 108, LEFT]], { light: 180 }],
   ]],
   // Acts
   "ACT.4": ["Peter and John will not stop telling about Jesus", [

@@ -22,6 +22,7 @@ export default {
       old: [
         ["johnson", "Demetrius may have been \"a member of the same church as Diotrephes, whose example is contrasted.\""],
       ],
+      today: [{ who: "David Guzik", say: "The trouble with Diotrephes was pride. Gaius, who welcomed people humbly, is just the opposite.", url: "https://enduringword.com/bible-commentary/3-john-1/" }],
     },
     { v: [13, 15], head: "Peace to you",
       text: "John hopes to come soon. He says hello to each friend by name.",

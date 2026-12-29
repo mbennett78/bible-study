@@ -66,12 +66,14 @@ export default {
       old: [
         ["gill", "He wants good works to be \"the employment and business of men's lives\"."],
       ],
+      today: [{ who: "David Guzik", say: "Some arguments are simply useless. Titus should keep his attention on God's word.", url: "https://enduringword.com/bible-commentary/titus-3/" }],
     },
     { v: [12, 15], head: "Help them on their way",
       text: "Paul makes his winter plans, and he asks Titus to be sure that two travelers have what they need.",
       old: [
         ["johnson", "\"It was the custom of the churches to help the early evangelists forward on their journeys.\""],
       ],
+      today: [{ who: "David Guzik", say: "The names at the end of a letter are easy to skip, but they show that Paul had real friends and cared about them.", url: "https://enduringword.com/bible-commentary/titus-3/" }],
     },
   ],
 };

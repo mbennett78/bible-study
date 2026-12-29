@@ -490,6 +490,7 @@ export default {
       old: [
         ["mhenry", "He notes the way back that was always open: \"God had provided sacrifices for those.\""],
       ],
+      today: [{ who: "David Guzik", say: "Even in this hard list, God never says that He will leave Israel for good.", url: "https://enduringword.com/bible-commentary/leviticus-26/" }],
     },
     { v: [40, 46], head: "God doesn't give up",
       text: "Even then, if they tell Him they're sorry, He will remember His promise.",

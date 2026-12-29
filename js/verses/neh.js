@@ -8,7 +8,7 @@ export default {
         ["gill", "Knowing what God is like \"animates and encourages good men in prayer.\""],
         ["moody", "Nehemiah did \"not cease at the end of his work\" to pray."],
       ],
-      today: [{ who: "Ruben Ratzlaff", say: "In his prayer Nehemiah remembered how great and kind God had been, and he said that he was sorry too.", url: "https://www.abiblecommentary.com/biblecommentaryfirstchapterofnehemiah.pdf" }],
+      today: [{ who: "Alistair Begg", say: "Nehemiah was sad, then he prayed, and then he acted. His plan came out of his prayers.", url: "https://www.truthforlife.org/resources/sermon/establishing-a-vision/" }, { who: "Ruben Ratzlaff", say: "In his prayer Nehemiah remembered how great and kind God had been, and he said that he was sorry too.", url: "https://www.abiblecommentary.com/biblecommentaryfirstchapterofnehemiah.pdf" }],
     },
   ],
   2: [
@@ -19,6 +19,7 @@ export default {
         ["clarke", "Nehemiah \"attributes every thing to God.\""],
         ["gill", "It was \"the kind providence of God, which wrought on the heart of the king.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "Praying didn't take the place of planning. Nehemiah's prayers shaped his plans.", url: "https://www.truthforlife.org/resources/sermon/nehemiah-goes-into-action/" }],
     },
     { v: [11, 20], head: "A ride in the dark",
       text: "Nehemiah looks at the broken walls at night, before he tells anybody his plan. Then everyone says, \"Let us start rebuilding.\"",

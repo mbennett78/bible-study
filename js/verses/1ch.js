@@ -122,6 +122,7 @@ export default {
       old: [
         ["gill", "He calls this \"a repetition of the ancestors and posterity of Saul king of Israel\"."],
       ],
+      today: [{ who: "David Guzik", say: "Saul's family is listed again for emphasis. God didn't wipe it out.", url: "https://enduringword.com/bible-commentary/1-chronicles-9/" }],
     },
   ],
   10: [

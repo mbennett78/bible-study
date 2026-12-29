@@ -6,12 +6,14 @@ export default {
       old: [
         ["johnson", "\"Those invited who have accepted are styled the called.\""],
       ],
+      today: [{ who: "David Guzik", say: "Jude's letter is like a sermon. It says things that believers need to hear, even when they'd rather not.", url: "https://enduringword.com/bible-commentary/jude-1/" }],
     },
     { v: [5, 16], head: "Clouds without rain",
       text: "Jude tells old stories of people who turned away from God. He says that the false teachers are like clouds that never give any rain.",
       old: [
         ["gill", "\"These false teachers looked like clouds, that promised rain\"."],
       ],
+      today: [{ who: "David Guzik", say: "Jude knew that he wasn't telling them anything new. He was reminding them.", url: "https://enduringword.com/bible-commentary/jude-1/" }],
     },
     { v: [17, 23], head: "Keep yourselves in God's love",
       text: "Pray, wait for Jesus, and be kind to people who have doubts.",
@@ -20,7 +22,7 @@ export default {
         ["gill", "We don't have to grow alone. \"It becomes the saints to build up one another.\""],
         ["gill", "Some people have doubts, and \"compassion is to be shown.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "Jude has said some hard things about false teachers. Then he turns to his \"beloved\" readers with gentle instructions: remember, build, pray, and stay in God's love.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ju/ju_05.htm" }],
+      today: [{ who: "David Guzik", say: "Jude doesn't tell us to attack the people who cause trouble. He tells us to keep growing ourselves.", url: "https://enduringword.com/bible-commentary/jude-1/" }, { who: "Mark Copeland", say: "Jude has said some hard things about false teachers. Then he turns to his \"beloved\" readers with gentle instructions: remember, build, pray, and stay in God's love.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ju/ju_05.htm" }],
     },
     { v: [24, 25], head: "He can keep you from falling",
       text: "Jude ends with praise. God is strong enough to hold us up and to bring us home with joy.",
