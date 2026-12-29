@@ -22,6 +22,7 @@ export default {
       old: [
         ["johnson", "The list ends with \"the great seventy years' captivity in Babylon\"."],
       ],
+      today: [{ who: "David Guzik", say: "Matthew leaves out a few kings here. Skipping names was common in old family lists.", url: "https://enduringword.com/bible-commentary/matthew-1/" }],
     },
     { v: [12, 17], head: "The quiet years",
       text: "After Babylon the names are mostly people we know nothing about. Then comes Joseph, a working man, and \"Mary, of whom was born Jesus.\" Matthew arranges the names in three groups of fourteen, which made the list easier to remember.",
@@ -505,7 +506,7 @@ export default {
         ["moody", "He calls it \"a great victory to win a promising business man.\""],
         ["johnson", "\"Kind hearts and helpful deeds are more pleasing to God\" than sacrifices."],
       ],
-      today: [{ who: "David Guzik", say: "He notes how much people looked down on tax collectors, and how Matthew used his table to help his old friends meet Jesus.", url: "https://enduringword.com/bible-commentary/matthew-9/" }],
+      today: [{ who: "Max Lucado", say: "People didn't think much of Matthew, but Jesus still said, \"Follow Me.\" He says it to people with a bad name today too.", url: "https://maxlucado.com/listen/matthew/" }, { who: "David Guzik", say: "He notes how much people looked down on tax collectors, and how Matthew used his table to help his old friends meet Jesus.", url: "https://enduringword.com/bible-commentary/matthew-9/" }],
     },
     { v: [14, 17], head: "New wine",
       text: "John's followers wonder why Jesus' friends don't fast. He answers that no one fasts at a wedding while the groom is there. New wine would burst an old, stiff wineskin. What Jesus brings is too big to be a patch on the old.",
@@ -1206,7 +1207,7 @@ export default {
         ["fourfold", "\"Love is the cure for sin, for we can not sin against those whom we truly love.\""],
         ["gill", "\"Christ reduces all to two, love to God, and love to the neighbour.\""],
       ],
-      today: [{ who: "Harold Fowler", say: "God has no needs that we could fill. The people around us do, so loving them is a way of loving Him.", url: "https://archive.org/details/GospelOfMatthewV4" }],
+      today: [{ who: "Alistair Begg", say: "Love doesn't replace God's commands. It gives us the reason to keep them.", url: "https://www.truthforlife.org/resources/sermon/great-and-first-commandment/" }, { who: "Harold Fowler", say: "God has no needs that we could fill. The people around us do, so loving them is a way of loving Him.", url: "https://archive.org/details/GospelOfMatthewV4" }],
     },
     { v: [41, 46], head: "Whose son is He?",
       text: "Now Jesus asks a question. In Psalm 110 David calls the Messiah \"my Lord.\" How can He be David's son and David's Lord? The answer is standing in front of them, and no one dares to say it.",
@@ -1301,6 +1302,7 @@ export default {
       old: [
         ["johnson", "\"The believers will be in all countries.\""],
       ],
+      today: [{ who: "David Guzik", say: "It's hard to say exactly what the sign of the Son of Man is. It may simply mean Jesus' return, which everyone will see.", url: "https://enduringword.com/bible-commentary/matthew-24/" }],
     },
     { v: [32, 35], head: "My words will never pass away",
       text: "When the fig tree puts out leaves, summer is near. \"This generation\" is one of the most discussed phrases in the Gospels, and it is all right not to be sure. What He says next is plain: His words will outlast heaven and earth.",

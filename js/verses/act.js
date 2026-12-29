@@ -426,7 +426,7 @@ export default {
         ["johnson", "\"He will do for you what the law could never do.\""],
         ["mcgacts", "He spoke like \"one who knows what he is about to say.\""],
       ],
-      today: [{ who: "David Guzik", say: "To be forgiven is to have the debt cleared. To be justified is even more, because God puts something good on our account.", url: "https://enduringword.com/bible-commentary/acts-13/" }],
+      today: [{ who: "Max Lucado", say: "David failed many times, and God still called him this. That gives the rest of us hope.", url: "https://maxlucado.com/listen/a-man-after-gods-own-heart/" }, { who: "David Guzik", say: "To be forgiven is to have the debt cleared. To be justified is even more, because God puts something good on our account.", url: "https://enduringword.com/bible-commentary/acts-13/" }],
     },
     { v: [42, 52], head: "A light for the nations",
       text: "Nearly the whole city comes the next week. Some are jealous and some are thrilled. Even when Paul and Barnabas are run out of town, the new believers are full of joy.",
@@ -552,6 +552,7 @@ export default {
         ["moody", "\"Believing on Jesus\" is \"a great deal more than believing about Jesus.\""],
         ["gill", "To believe in Jesus is \"to rely upon him, and trust in him.\""],
       ],
+      today: [{ who: "Max Lucado", say: "Paul and Silas didn't know if they would get out, but they were sure of God. We can choose to praise instead of panic.", url: "https://maxlucado.com/listen/a-midnight-song/" }],
     },
   ],
   17: [

@@ -71,6 +71,7 @@ export default {
         ["mhenry", "\"Even the secret sorrows of God's people are known to him.\""],
         ["moody", "God could have used an angel, \"but he uses men to speak to men.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "Moses felt that he wasn't good enough. God answered with a promise to be with him, and with His own name.", url: "https://www.truthforlife.org/resources/sermon/above-all-things-exodus-3/" }],
     },
     { v: [13, 15], head: "God tells His name",
       text: "God says, \"I AM WHO I AM.\" He has always been, and He always will be. He is also the God of Abraham, Isaac and Jacob, who keeps His promises.",
@@ -178,6 +179,7 @@ export default {
       old: [
         ["mhenry", "\"His strength is made perfect in our weakness.\""],
       ],
+      today: [{ who: "David Guzik", say: "Moses had been let down once, so now he held back. God is able to deal with whatever makes us feel that we can't be used.", url: "https://enduringword.com/bible-commentary/exodus-6/" }],
     },
   ],
   7: [
@@ -486,6 +488,7 @@ export default {
         ["gill", "He takes Moses to mean, \"be not afraid of God with a slavish fear\"."],
         ["moody", "\"We have no steps to climb when we approach God.\""],
       ],
+      today: [{ who: "Chuck Swindoll", say: "God put His words in writing for His people. It's easy to forget what a gift that is.", url: "https://insight.org/resources/daily-devotional/individual/written-instructions" }],
     },
   ],
   21: [
@@ -771,6 +774,7 @@ export default {
         ["clarke", "\"Moses could not survive the destruction of his people.\""],
         ["jfb", "\"What warmth of affection did he evince for his brethren!\""],
       ],
+      today: [{ who: "Alistair Begg", say: "Moses stood between God and the people and begged for them. It makes us think of Jesus, who does that for us.", url: "https://www.truthforlife.org/devotionals/alistair-begg/7/1/2026/" }],
     },
   ],
   33: [
@@ -876,7 +880,7 @@ export default {
     { v: [21, 31], head: "Counting it all",
       text: "They keep an honest list of all the gold, silver and bronze. Being careful with gifts is a way to be faithful.",
       old: [],
-      today: [{ who: "Wilbur Fields", say: "The tent was beautiful, but the people who made it lived very simply.", url: "https://www.abiblecommentary.com/biblecommentaryexodusthirtyeight.pdf" }],
+      today: [{ who: "David Guzik", say: "It was a big job to keep track of everything, and the Levites seem to have done it well.", url: "https://enduringword.com/bible-commentary/exodus-38/" }, { who: "Wilbur Fields", say: "The tent was beautiful, but the people who made it lived very simply.", url: "https://www.abiblecommentary.com/biblecommentaryexodusthirtyeight.pdf" }],
     },
   ],
   39: [

@@ -77,7 +77,7 @@ export default {
         ["johnson", "\"All, both Jew and Gentile alike, can come boldly to God.\""],
         ["moody", "He wrote down this story: \"My master's treasure-house has no bottom.\""],
       ],
-      today: [{ who: "Wes McAdams", say: "The secret is that people from every nation now share the promise that God made to Israel.", url: "https://www.radicallychristian.com/p/revealing-the-mystery-of-the-gospel-what-i-noticed-when-i-read-ephesians" }],
+      today: [{ who: "David Guzik", say: "Paul was in a Roman jail, but he called himself a prisoner of Jesus, because Jesus was the Lord of his life.", url: "https://enduringword.com/bible-commentary/ephesians-3/" }, { who: "Wes McAdams", say: "The secret is that people from every nation now share the promise that God made to Israel.", url: "https://www.radicallychristian.com/p/revealing-the-mystery-of-the-gospel-what-i-noticed-when-i-read-ephesians" }],
     },
     { v: [14, 19], head: "Wide, long, high and deep",
       text: "Paul gets down on his knees. He prays that Christ will feel at home in their hearts, and that they will know a love too big to measure.",

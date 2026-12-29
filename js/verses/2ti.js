@@ -24,6 +24,7 @@ export default {
         ["johnson", "\"In spite of Paul's chain, he often visited and cheered him.\""],
         ["johnson", "He \"sought him at great pains and found him.\""],
       ],
+      today: [{ who: "David Guzik", say: "Rome had many prisons, so it was probably hard for Onesiphorus to find Paul. He did it anyway.", url: "https://enduringword.com/bible-commentary/2-timothy-1/" }],
     },
   ],
   2: [

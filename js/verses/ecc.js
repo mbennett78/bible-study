@@ -55,7 +55,7 @@ export default {
       old: [
         ["gill", "God is \"faithful and true, cannot deny himself.\""],
       ],
-      today: [{ who: "Mark Copeland", say: "God made us curious so that we'd keep looking until we find Him.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ec/ec_04.htm" }],
+      today: [{ who: "Alistair Begg", say: "We're restless because God made us for forever. Nothing here can fill us up completely.", url: "https://www.truthforlife.org/resources/sermon/eternity-my-mind/" }, { who: "Mark Copeland", say: "God made us curious so that we'd keep looking until we find Him.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ec/ec_04.htm" }],
     },
     { v: [16, 22], head: "When it isn't fair",
       text: "Sometimes there is wrong even in a courtroom. God will judge what's right. People die just as animals do, and the Preacher asks who can see what comes next. Later he says that our spirit goes back to God (12:7).",

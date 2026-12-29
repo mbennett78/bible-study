@@ -744,11 +744,15 @@ export default {
     { v: [25, 29], head: "Not My people, now My people", text: "Paul quotes Hosea and Isaiah. Hosea told of people who were \"not My people\" being called sons of the living God. Isaiah said that even in the worst of times some of Israel would be kept safe. God had been talking about this for centuries.",
       old: [
         ["ironside", "\"This is nothing new in God's ways with men.\""],
-      ] },
+      ],
+      today: [{ who: "David Guzik", say: "Hosea said that God's judgment wouldn't last forever, and Isaiah said that God always keeps a remnant.", url: "https://enduringword.com/bible-commentary/romans-9/" }],
+    },
     { v: [30, 33], head: "The stone in the path", text: "Many Gentiles who were not even looking for God found Him by faith. Many in Israel worked very hard at the Law and missed Jesus. He was like a stone in the road. You can trip over it, or you can build your life on it.",
       old: [
         ["ironside", "People stumbled over \"a lowly Christ when they were expecting a triumphant King.\" He \"saves the soul that trusts Him.\""],
-      ] },
+      ],
+      today: [{ who: "David Guzik", say: "Paul looks at the human side here. Israel is responsible for not seeking to be made right with God by faith.", url: "https://enduringword.com/bible-commentary/romans-9/" }],
+    },
   ],
   10: [
     { v: [1, 4], head: "Eager, but looking the wrong way", text: "Paul prays for his people. He knows how much they care about God, because he was once the same. But a person can work very hard and still go the wrong way. \"Christ is the end of the law\" means He is what it was always leading to.",
@@ -792,11 +796,15 @@ export default {
     { v: [14, 17], head: "Someone has to tell them", text: "Paul works backward, one step at a time. People call on Jesus because they believe. They believe because they heard. They heard because someone told them. In a world without phones or newspapers, news came by a runner on foot, so even the messenger's feet were beautiful (Isaiah 52:7).",
       old: [
         ["johnson", "\"There could be no faith in the Lord unless they had heard of him.\""],
-      ] },
+      ],
+      today: [{ who: "David Guzik", say: "God's usual way of bringing people to Jesus is through someone who tells them the good news.", url: "https://enduringword.com/bible-commentary/romans-10/" }],
+    },
     { v: [18, 21], head: "Hands held out all day", text: "Had Israel heard? Yes, and Moses and Isaiah had even said that other nations would come in. The chapter ends with a tender picture from Isaiah 65:2. God stands with His hands held out, all day long.",
       old: [
         ["johnson", "It is like \"a parent, with hands extended, appealing to a wayward child.\""],
-      ] },
+      ],
+      today: [{ who: "David Guzik", say: "Israel had heard the message, and those who have heard have more to answer for.", url: "https://enduringword.com/bible-commentary/romans-10/" }],
+    },
   ],
   11: [
     { v: [1, 6], head: "God has not given up on Israel", text: "Has God turned His back on His people? \"May it never be!\" Paul himself was Jewish. He remembers Elijah, who thought he was the only one left, until God told him about seven thousand others (1 Kings 19). There are often more people who love God than we can see.",

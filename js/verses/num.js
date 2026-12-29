@@ -270,6 +270,7 @@ export default {
       old: [
         ["mhenry", "He says that it was right for God's table to be \"furnished with bread as well as flesh\"."],
       ],
+      today: [{ who: "David Guzik", say: "This comes right after the people refused to go in. God still talks about when they get there, so He hadn't given up on them.", url: "https://enduringword.com/bible-commentary/numbers-15/" }],
     },
     { v: [22, 36], head: "By accident and on purpose",
       text: "There is forgiveness for mistakes. Then comes a hard story about a man who broke the Sabbath.",

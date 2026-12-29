@@ -4,7 +4,7 @@ export default {
     { v: [1, 7], head: "God is coming down",
       text: "Micah lives in a small town in Judah. He sees God coming, and the hills melt like wax. Samaria will fall because of its idols.",
       old: [],
-      today: [{ who: "Bob Utley", say: "God did this so that His children might come back to Him.", url: "https://archive.org/details/EighthCenturyMinorProphetsAmosHoseaJonahMicah" }],
+      today: [{ who: "David Guzik", say: "Micah was like Amos, a man from the country whom God sent to speak to the cities.", url: "https://enduringword.com/bible-commentary/micah-1/" }, { who: "Bob Utley", say: "God did this so that His children might come back to Him.", url: "https://archive.org/details/EighthCenturyMinorProphetsAmosHoseaJonahMicah" }],
     },
     { v: [8, 16], head: "Micah cries",
       text: "Micah is so sad that he cries out loud. He names town after town. In Hebrew, many of the names are plays on words.",

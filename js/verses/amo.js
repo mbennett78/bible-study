@@ -21,7 +21,7 @@ export default {
     { v: [1, 5], head: "Moab and Judah",
       text: "Moab is next, and then Judah, where God's temple is. They knew God's law and turned away from it.",
       old: [],
-      today: [{ who: "Bob Utley", say: "Belonging to the family of Israel didn't make anyone right with God by itself. God looks for faith, and for people who turn to Him and obey.", url: "https://archive.org/details/EighthCenturyMinorProphetsAmosHoseaJonahMicah" }],
+      today: [{ who: "David Guzik", say: "Judah had God's law, so more was expected of Judah than of the nations around it.", url: "https://enduringword.com/bible-commentary/amos-2/" }, { who: "Bob Utley", say: "Belonging to the family of Israel didn't make anyone right with God by itself. God looks for faith, and for people who turn to Him and obey.", url: "https://archive.org/details/EighthCenturyMinorProphetsAmosHoseaJonahMicah" }],
     },
     { v: [6, 16], head: "And you, Israel",
       text: "Now it's Israel's turn. People there sell the poor for a pair of shoes. God had rescued them from Egypt, and they've forgotten.",

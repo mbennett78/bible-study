@@ -14,7 +14,7 @@ export default {
       old: [
         ["meyer", "\"God's greatest gifts to man come through travail.\""],
       ],
-      today: [{ who: "Willard Winter", say: "Some problems are too big for us alone. Hannah took hers to God.", url: "https://www.abiblecommentary.com/biblecommentaryfirstsamuelone.pdf" }],
+      today: [{ who: "Alistair Begg", say: "Hannah could have let bitterness grow. She took her sadness to God in prayer, and she found peace.", url: "https://www.truthforlife.org/devotionals/alistair-begg/1/26/2026/" }, { who: "Willard Winter", say: "Some problems are too big for us alone. Hannah took hers to God.", url: "https://www.abiblecommentary.com/biblecommentaryfirstsamuelone.pdf" }],
     },
     { v: [19, 28], head: "Asked of God",
       text: "God remembers Hannah, and Samuel is born. She keeps her promise and brings him to serve God.",

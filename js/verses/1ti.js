@@ -90,6 +90,7 @@ export default {
         ["mhenry", "\"Those who would be godly must exercise themselves unto godliness.\""],
         ["johnson", "\"Let Christians display the same assiduity in training for godliness.\""],
       ],
+      today: [{ who: "Wes McAdams", say: "Godliness takes training, the way a sport does. It starts in the heart and shows in how we serve people.", url: "https://www.radicallychristian.com/p/the-art-of-godliness" }],
     },
     { v: [11, 16], head: "You're not too young",
       text: "Don't let anyone look down on you for being young. Show them how it's done by how you talk, love and live. Read the Bible out loud to people, and don't let your gift go to waste.",
@@ -125,6 +126,7 @@ export default {
         ["johnson", "\"The prescription is not of a beverage, but of a remedy for an invalid.\""],
         ["johnson", "\"The good deeds of others will not be fully revealed until judgment.\""],
       ],
+      today: [{ who: "David Guzik", say: "He takes \"double honor\" to include paying church leaders fairly. Charges against them need proof, and real wrongs must be faced.", url: "https://enduringword.com/bible-commentary/1-timothy-5/" }],
     },
   ],
   6: [

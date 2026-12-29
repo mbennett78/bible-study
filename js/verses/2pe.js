@@ -34,6 +34,7 @@ export default {
       old: [
         ["johnson", "\"They promise much but disappoint.\""],
       ],
+      today: [{ who: "David Guzik", say: "The more God has shown us, the more we have to answer for.", url: "https://enduringword.com/bible-commentary/2-peter-2/" }],
     },
   ],
   3: [

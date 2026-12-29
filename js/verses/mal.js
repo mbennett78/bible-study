@@ -26,7 +26,7 @@ export default {
     { v: [10, 17], head: "Keep your promises",
       text: "Some men were leaving the wives they'd married when they were young. God saw how much it hurt, and He cares about promises. People who've been through this can know that God cares about them too.",
       old: [],
-      today: [{ who: "Mark Copeland", say: "God had been there when they made their promise to each other.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_25.htm" }],
+      today: [{ who: "David Guzik", say: "These verses show how God feels about marriage. It is a solemn promise, and breaking it does real harm.", url: "https://enduringword.com/bible-commentary/malachi-2/" }, { who: "Mark Copeland", say: "God had been there when they made their promise to each other.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_25.htm" }],
     },
   ],
   3: [

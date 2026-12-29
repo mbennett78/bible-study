@@ -494,6 +494,7 @@ export default {
       old: [
         ["mhenry", "\"Christ's mighty works were done in them, and they were all gracious works, works of mercy.\""],
       ],
+      today: [{ who: "David Guzik", say: "The more we hear of God's truth, the more we're accountable for what we do with it.", url: "https://enduringword.com/bible-commentary/luke-10/" }],
     },
     { v: [17, 20], head: "Your names are written in heaven",
       text: "They come back thrilled that even demons obeyed. Jesus gives them a better reason to be happy, and it is one that never changes.",
@@ -814,6 +815,7 @@ export default {
         ["johnson", "\"His faith had added to it another grace, that of love.\""],
         ["moody", "He sees a picture of sin, and says that it is \"healed through faith in Jesus.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "This is about more than good manners. One man looked past the gift and saw who Jesus is.", url: "https://www.truthforlife.org/resources/sermon/a-thankful-samaritan/" }],
     },
     { v: [20, 21], head: "The kingdom is here",
       text: "They want a date. Jesus says that God's kingdom is \"in your midst.\" Some Bibles say \"within you.\" Either way, the King was standing right in front of them.",

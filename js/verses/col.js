@@ -16,6 +16,7 @@ export default {
         ["mhenry", "He prays that they may be \"knowing intelligent Christians\"."],
         ["johnson", "\"Nothing requires more grace than patience and long-suffering under wrong.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "We can thank God for who He is, and not only for what He gives. That kind of thanks lasts through hard times.", url: "https://www.truthforlife.org/devotionals/alistair-begg/3/20/2020/" }],
     },
     { v: [15, 20], head: "Jesus comes first",
       text: "If you want to know what God is like, look at Jesus. Everything was made through Him and for Him, and He holds it all together. He made peace by His cross.",
@@ -64,6 +65,7 @@ export default {
         ["johnson", "\"The body, or substance, which casts the shadow is Christ.\""],
         ["johnson", "\"They have no efficacy in overcoming the lusts of the flesh.\""],
       ],
+      today: [{ who: "David Guzik", say: "Christians are free to keep special days and food rules if they like, but rules can't change the heart.", url: "https://enduringword.com/bible-commentary/colossians-2/" }],
     },
   ],
   3: [
@@ -82,7 +84,7 @@ export default {
         ["johnson", "\"The new man has a new heart, new thoughts, a new life.\""],
         ["johnson", "\"In Christ there can be no distinction of race, or of caste.\""],
       ],
-      today: [{ who: "Thomas H. Olbricht", say: "Paul lists old habits to put to death, and Olbricht points out that greed is treated as a kind of idol worship.", url: "https://digitalcommons.pepperdine.edu/leaven/vol15/iss2/5" }],
+      today: [{ who: "David Guzik", say: "Jesus wouldn't walk in these things, so if we belong to Him, we won't either.", url: "https://enduringword.com/bible-commentary/colossians-3/" }, { who: "Thomas H. Olbricht", say: "Paul lists old habits to put to death, and Olbricht points out that greed is treated as a kind of idol worship.", url: "https://digitalcommons.pepperdine.edu/leaven/vol15/iss2/5" }],
     },
     { v: [12, 17], head: "Put on love",
       text: "Put on kindness, humility and patience, like getting dressed in the morning. Forgive each other. Love goes on over everything else. Sing, and be thankful. For how churches see singing with instruments, look at Ephesians 5.",
@@ -118,6 +120,7 @@ export default {
         ["johnson", "Epaphras \"continues to labor fervently for you in his prayers.\""],
         ["johnson", "\"Be willing to suffer for the gospel even as I do.\""],
       ],
+      today: [{ who: "David Guzik", say: "Paul and Mark had once parted ways. God's grace softened Paul, and here he speaks up for Mark.", url: "https://enduringword.com/bible-commentary/colossians-4/" }],
     },
   ],
 };

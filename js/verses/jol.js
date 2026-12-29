@@ -59,7 +59,7 @@ export default {
     { v: [1, 8], head: "God remembers what was done",
       text: "Nations had stolen from God's people and sold their children. God saw it. What they did will come back on them.",
       old: [],
-      today: [{ who: "Bob Utley", say: "Evil plans often come back on the people who made them.", url: "https://archive.org/details/ThePost-exilicProphetsObadiahJoelHaggaiMalachi" }],
+      today: [{ who: "David Guzik", say: "When God's people are treated badly, He takes it personally. Part of this came true when they returned from Babylon.", url: "https://enduringword.com/bible-commentary/joel-3/" }, { who: "Bob Utley", say: "Evil plans often come back on the people who made them.", url: "https://archive.org/details/ThePost-exilicProphetsObadiahJoelHaggaiMalachi" }],
     },
     { v: [9, 16], head: "The valley of decision",
       text: "The nations gather for a battle, and God is the judge. The earth shakes. But for God's people He's a safe place to hide.",
@@ -74,6 +74,7 @@ export default {
         ["gill", "\"Holiness will be predominant and universal among men.\""],
         ["gill", "he says that this fountain is \"the Gospel, the word of the Lord.\""],
       ],
+      today: [{ who: "David Guzik", say: "The book starts with a terrible swarm of locusts and ends with a promise that God will restore His people.", url: "https://enduringword.com/bible-commentary/joel-3/" }],
     },
   ],
 };
