@@ -427,6 +427,7 @@ export default {
         ["mhenry", "\"Those who are most humble and self-denying, do most resemble Christ.\""],
         ["fourfold", "Pride turns \"love into envy, humility into pride, generosity into selfishness.\""],
       ],
+      today: [{ who: "David Jeremiah", say: "Among the turned-around strengths Jeremiah lists is this one: whoever wants to be first takes the last place and serves everyone.", url: "https://www.davidjeremiah.org/magazine/article/last-in-lineand-other-unlikely-strengths-241" }],
     },
     { v: [38, 41], head: "He is not one of us",
       text: "John wants to stop a man who is helping people in Jesus' name, because he isn't part of their group. Jesus says to leave him alone. \"Whoever is not against us is for us.\" It is a good word for Christians from different churches.",

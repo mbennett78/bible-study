@@ -155,7 +155,7 @@ export default {
       old: [
         ["clarke", "He puts Isaiah's fear into words: \"They are holy; I am not so.\""],
       ],
-      today: [{ who: "Paul T. Butler", say: "Isaiah told the truth about himself, and God answered with grace.", url: "https://www.abiblecommentary.com/commentaryonisaiah6.pdf" }],
+      today: [{ who: "Max Lucado", say: "A glimpse of God's holiness ends all boasting, he says. God's mercy then makes Isaiah clean, and the man who was undone volunteers to go.", url: "https://maxlucado.com/listen/isaiah/" }, { who: "Paul T. Butler", say: "Isaiah told the truth about himself, and God answered with grace.", url: "https://www.abiblecommentary.com/commentaryonisaiah6.pdf" }],
     },
     { v: [8, 13], head: "Here am I; send me",
       text: "God asks, \"Whom shall I send?\" Isaiah says, \"Here am I; send me.\" It'll be a hard job, because most people won't listen. But a small piece will be left, like a tree stump that can grow again.",

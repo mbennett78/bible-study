@@ -71,7 +71,7 @@ export default {
         ["mhenry", "\"Even the secret sorrows of God's people are known to him.\""],
         ["moody", "God could have used an angel, \"but he uses men to speak to men.\""],
       ],
-      today: [{ who: "Alistair Begg", say: "Moses felt that he wasn't good enough. God answered with a promise to be with him, and with His own name.", url: "https://www.truthforlife.org/resources/sermon/above-all-things-exodus-3/" }],
+      today: [{ who: "David Jeremiah", say: "Moses was terrified when God called him, yet later he stood before Pharaoh. Jeremiah uses him to show courage growing out of God's presence.", url: "https://www.davidjeremiah.org/magazine/article/bravery-our-external-response-248" }, { who: "Alistair Begg", say: "Moses felt that he wasn't good enough. God answered with a promise to be with him, and with His own name.", url: "https://www.truthforlife.org/resources/sermon/above-all-things-exodus-3/" }],
     },
     { v: [13, 15], head: "God tells His name",
       text: "God says, \"I AM WHO I AM.\" He has always been, and He always will be. He is also the God of Abraham, Isaac and Jacob, who keeps His promises.",
@@ -102,7 +102,7 @@ export default {
       old: [
         ["gill", "God \"did not reject him from his service as he might have done.\""],
       ],
-      today: [{ who: "Wilbur Fields", say: "When we feel weak, it can be easier to see that the power is God's.", url: "https://www.abiblecommentary.com/biblecommentaryexodusfour.pdf" }],
+      today: [{ who: "David Jeremiah", say: "Moses says that he isn't a good speaker, and God promises to give him the words. Jeremiah uses this to encourage people who are afraid to speak up for God.", url: "https://www.davidjeremiah.org/magazine/article/your-voice-living-out-loud-278" }, { who: "Wilbur Fields", say: "When we feel weak, it can be easier to see that the power is God's.", url: "https://www.abiblecommentary.com/biblecommentaryexodusfour.pdf" }],
     },
     { v: [18, 23], head: "On the way to Egypt",
       text: "Moses starts back with his family. God calls Israel His firstborn son.",
@@ -355,7 +355,7 @@ export default {
         ["moody", "\"Faith seems to be as feeble as a wall of waters.\""],
         ["gill", "The people \"believed his promises, and the fulfilment of them.\""],
       ],
-      today: [{ who: "Wes McAdams", say: "Exodus is about God rescuing slaves and making them His own holy people. It is a picture of the good news.", url: "https://www.radicallychristian.com/p/the-most-important-thing-i-noticed-when-i-read-exodus-today" }],
+      today: [{ who: "David Jeremiah", say: "No one could have guessed that God would open a road through the sea. Jeremiah says God is able to act for His people in ways that have never been seen before.", url: "https://www.davidjeremiah.org/magazine/article/i-didnt-see-that-coming-236" }, { who: "Wes McAdams", say: "Exodus is about God rescuing slaves and making them His own holy people. It is a picture of the good news.", url: "https://www.radicallychristian.com/p/the-most-important-thing-i-noticed-when-i-read-exodus-today" }],
     },
   ],
   15: [

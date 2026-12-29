@@ -822,7 +822,9 @@ export default {
       old: [
         ["ironside", "Paul \"would not have the Gentiles for a moment think that he had lost his interest in Israel.\""],
         ["johnson", "The good news spread faster, to \"Gentiles as well as Jews.\""],
-      ] },
+      ],
+      today: [{ who: "Mark Scott", say: "Israel's stumbling opened the way for the Gentiles, he says. That leaves no room for pride on either side, and God's call to Israel still stands.", url: "https://christianstandard.com/2022/03/march-20-holy-root-holy-branches/" }],
+    },
     { v: [17, 24], head: "One olive tree", text: "Olive trees grew all around the lands Paul knew. Farmers joined branches from one tree onto another. Paul says Gentile believers are like wild branches joined onto Israel's tree. So there is no room to feel proud, because the root holds up the branch. And God can put the broken branches back.",
       agree: "Jews and Gentiles who believe share the same root, so nobody should be proud.",
       old: [
@@ -887,7 +889,7 @@ export default {
         ["johnson", "\"Sometimes it is impossible.\" But \"we are to be peacemakers.\""],
         ["ironside", "It is \"to act upon\" these verses, trusting that God will work things out for good."],
       ],
-      today: [{ who: "Alistair Begg", say: "More evil never beats evil. Jesus overcame it with good at the cross, and His Spirit helps us do the same.", url: "https://www.truthforlife.org/devotionals/alistair-begg/6/30/2026/" }],
+      today: [{ who: "Bob Russell", say: "He draws on Joseph's story here: let go of the urge to get even, work toward peace, and leave justice in God's hands.", url: "https://bobrussell.org/respond-to-personal-injustice/" }, { who: "Alistair Begg", say: "More evil never beats evil. Jesus overcame it with good at the cross, and His Spirit helps us do the same.", url: "https://www.truthforlife.org/devotionals/alistair-begg/6/30/2026/" }],
     },
   ],
   13: [

@@ -212,7 +212,7 @@ export default {
       old: [
         ["gill", "Moses \"himself would pass it by without taking notice of it.\""],
       ],
-      today: [{ who: "Brant Lee Doty", say: "Doty notes that readers explain this line in different ways. God may have told Moses to write it, or someone may have added it later.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
+      today: [{ who: "David Jeremiah", say: "Moses led a nation and was known for meekness. Jeremiah lists that among the strengths people don't expect.", url: "https://www.davidjeremiah.org/magazine/article/last-in-lineand-other-unlikely-strengths-241" }, { who: "Brant Lee Doty", say: "Doty notes that readers explain this line in different ways. God may have told Moses to write it, or someone may have added it later.", url: "https://archive.org/details/BibleStudyTextbookSeriesNumbers" }],
     },
     { v: [4, 16], head: "Moses prays for his sister",
       text: "Miriam becomes sick, and Moses begs God to heal her. The whole camp waits seven days for her.",
@@ -370,7 +370,7 @@ export default {
         ["moody", "God \"did not remove the fiery serpents, but provided a remedy.\""],
         ["gill", "God told Moses that \"everyone that is bitten, when he looketh upon it, shall live.\""],
       ],
-      today: [{ who: "Brant Lee Doty", say: "It took trust to do something so simple. The snake on the pole points us to Jesus.", url: "https://www.abiblecommentary.com/kadeshtoheshbon.pdf" }],
+      today: [{ who: "Wes McAdams", say: "He connects the bronze serpent, lifted up so that the bitten could be healed, with what Jesus says about Himself in John 3:14-15.", url: "https://www.radicallychristian.com/p/a-few-things-i-noticed-when-i-read-numbers-today" }, { who: "Brant Lee Doty", say: "It took trust to do something so simple. The snake on the pole points us to Jesus.", url: "https://www.abiblecommentary.com/kadeshtoheshbon.pdf" }],
     },
     { v: [10, 35], head: "Songs and battles",
       text: "They sing about a well, and they win battles against two kings, Sihon and Og.",

@@ -129,7 +129,7 @@ export default {
         ["johnson", "\"He had Christ, and to him Christ was all in all.\""],
         ["moody", "\"Let your riches consist, not in the largeness of your possessions, but in the fewness of your wants.\""],
       ],
-      today: [{ who: "Alistair Begg", say: "Paul's contentment didn't depend on what he had or how things were going. It rested on Jesus being enough.", url: "https://www.truthforlife.org/devotionals/alistair-begg/1/4/2026/" }],
+      today: [{ who: "Bob Russell", say: "Discontent comes from measuring ourselves against other people, he says. Contentment is found in Christ, so be faithful where God has put you.", url: "https://bobrussell.org/learning-to-be-content-even-in-a-new-car/" }, { who: "Alistair Begg", say: "Paul's contentment didn't depend on what he had or how things were going. It rested on Jesus being enough.", url: "https://www.truthforlife.org/devotionals/alistair-begg/1/4/2026/" }],
     },
     { v: [14, 23], head: "Thank you for your gift",
       text: "They were the only church that helped him at first. Paul calls their gift a sweet smell to God, and he tells them that God will take care of what they need.",

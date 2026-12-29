@@ -125,6 +125,7 @@ export default {
         ["johnson", "\"Always be thankful for God's benefits, and always express your thanks.\""],
         ["gill", "Thank Him \"for food and raiment, and all the mercies of life.\""],
       ],
+      today: [{ who: "Alistair Begg", say: "Doing good to everyone can sound impossibly broad. He takes it as a call to be generous without limit, because God has been that generous with us.", url: "https://www.truthforlife.org/devotionals/alistair-begg/10/18/2023/" }],
     },
     { v: [23, 28], head: "He will do it",
       text: "God Himself will finish making you holy. He called you, and He keeps His word.",
