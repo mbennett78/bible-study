@@ -1,5 +1,17 @@
 // 1 Peter: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  1: {
+    think: [
+      { about: "In your words", ask: "What makes a hope living, and not just wishful?" },
+      { about: "Everyday life", ask: "Have you ever lived somewhere that you felt like a stranger?" },
+    ],
+    title: "A living hope",
+    verse: "3",
+    quote: "He has given us new birth into a living hope through the resurrection of Jesus Christ from the dead",
+    read: "Peter writes to people scattered over many places, living as strangers. They have troubles. He talks about gold in a fire, and says that their faith is worth more. “Though you have not seen Him, you love Him,” he tells them.",
+    reflect: "What has a hard time burned away, and what was left?",
+    extra: [{ about: "Thinking it through", ask: "Peter had seen Jesus, and his readers hadn't. How can someone love a person they've never seen?" }],
+  },
   3: {
     think: [
       { about: "Thinking it through", ask: "If someone asked you why you have hope, what would you say?" },

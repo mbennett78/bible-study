@@ -174,6 +174,18 @@ export default {
       { who: "Orange View Church of Christ", what: "Abraham and Isaac", url: "https://followthebible.com/devotional/abraham-the-offering-of-isaac" },
     ],
   },
+  24: {
+    think: [
+      { about: "Everyday life", ask: "How do you ask God about a decision? What do you look for?" },
+      { about: "Marriage and love", ask: "If you were choosing a friend or a partner for someone you love, what would you watch for?" },
+    ],
+    title: "Before he had finished praying",
+    verse: "27",
+    quote: "As for me, the LORD has led me on the journey",
+    read: "A servant has been sent to find a wife for Isaac, and he hardly knows how to begin. He stops at a well and prays about the next few minutes. He's looking for kindness: someone who will offer water to a stranger, and to ten thirsty camels, too.",
+    reflect: "Looking back, when were you led without knowing it?",
+    extra: [{ about: "At work", ask: "He won't eat until he has said why he came (verse 33). What helps you to stay with a job until it's done?" }],
+  },
   28: {
     think: [
       { about: "Places", ask: "What ordinary place means more to you than anyone would guess?" },
@@ -185,6 +197,18 @@ export default {
     read: "Jacob has cheated his brother, and he's running away. He sleeps on the ground with a stone under his head. That is where he dreams of a stairway, and where God makes him a promise. Nothing about the place looked special.",
     reflect: "Where might God be right now that you haven't noticed?",
     extra: [{ about: "Rest", ask: "Have you ever dreamed something that stayed with you? What was it?" }],
+  },
+  29: {
+    think: [
+      { about: "Everyday life", ask: "When has hard work gone by quickly because of whom it was for?" },
+      { about: "Family", ask: "What does it do to a person to be compared with a brother or a sister?" },
+    ],
+    title: "Only a few days",
+    verse: "20",
+    quote: "yet it seemed but a few days because of his love for her.",
+    read: "Jacob once fooled his father in the dark, and now his uncle fools him. Two sisters are caught in the middle, and one of them knows that she isn't loved. Leah names her sons out of her sadness. The fourth she names Judah, and she says, “This time I will praise the LORD.”",
+    reflect: "Who near you may feel like Leah?",
+    extra: [{ about: "A closer look", ask: "Jesus comes from the family of Judah, Leah's son. What do you make of that?" }],
   },
   32: {
     think: [
@@ -233,6 +257,20 @@ export default {
     read: "Joseph does the right thing, and he goes to jail for it. The chapter says more than once that the LORD was with him: in a rich man's house, and again behind bars. His address changes. That doesn't.",
     reflect: "What would you do well, even if nobody ever knew?",
     extra: [{ about: "Thinking it through", ask: "If God was with Joseph, why was he in prison? What would you say to someone who asked that?" }],
+  },
+  41: {
+    think: [
+      { about: "Money", ask: "What do you put aside in good years? What is it for?" },
+      { about: "At work", ask: "Who gives credit to others where you work? How does it change the place?" },
+    ],
+    title: "From the pit to the palace",
+    verse: "16",
+    quote: "but God will give Pharaoh a sound answer.",
+    read: "Joseph has waited two more years in prison, forgotten by a man who had promised to remember him. Then in one morning he's shaved, dressed and standing before a king. He doesn't take the credit. He does have a plan for the hungry years.",
+    reflect: "What are you waiting for that seems to have been forgotten?",
+    extra: [
+      { about: "Family", ask: "Joseph names his son Manasseh because God had helped him to forget his hardship. What would you be glad to forget?" },
+    ],
   },
   45: {
     think: [

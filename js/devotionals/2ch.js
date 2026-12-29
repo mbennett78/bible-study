@@ -1,5 +1,17 @@
 // 2 Chronicles: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  7: {
+    think: [
+      { about: "In your words", ask: "Which of those four steps comes hardest to you?" },
+      { about: "Everyday life", ask: "God talks about hard times while things are going well. Whom do you talk with about “what if”?" },
+    ],
+    title: "If My people",
+    verse: "14",
+    quote: "then I will hear from heaven, forgive their sin, and heal their land.",
+    read: "The feast is over, and everyone has gone home happy. God comes to Solomon at night and speaks about the days that won't be so good. He makes the way back plain: humble yourselves, pray, seek Me, turn around.",
+    reflect: "What needs healing where you live?",
+    extra: [{ about: "Thinking it through", ask: "God said this to Israel about the temple. How do you think it speaks to people today?" }],
+  },
   20: {
     think: [
       { about: "At work", ask: "How do you feel about a leader who says, “I don't know what to do”?" },

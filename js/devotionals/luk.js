@@ -26,6 +26,39 @@ export default {
     reflect: "What are you still turning over in your heart?",
     extra: [{ about: "Growing older", ask: "Simeon and Anna had waited for many years (verses 25 to 38). What have you waited a long time to see?" }],
   },
+  4: {
+    think: [
+      { about: "Family", ask: "Why is it sometimes hardest to be heard by the people who have known you longest?" },
+      { about: "Everyday life", ask: "Have you ever changed your mind about someone in a single afternoon?" },
+    ],
+    title: "Too close to home",
+    verse: "18",
+    quote: "He has anointed Me to preach good news to the poor.",
+    read: "Jesus goes back to the town where He grew up, and everybody knows Him. He reads from Isaiah and sits down. At first they're pleased. Then He says something they don't like, and by the end they want to push Him off a cliff.",
+    reflect: "Which part of what He read is good news to you?",
+    extra: [{ about: "Rest", ask: "Later that chapter He goes off to a quiet place, and the crowd finds Him. Where can't anyone find you?" }],
+  },
+  5: {
+    think: [
+      {
+        about: "What was found",
+        blip: {
+          text: "Three small lamps from the time of Jesus, fishing weights and pieces of stone dishes turned up at el-Araj, by the Sea of Galilee. Some archaeologists think that it's Bethsaida, Peter's hometown.",
+          from: "BiblePlaces",
+          date: "December 2026",
+          url: "https://www.bibleplaces.com/blog/2026/12/top-10-discoveries-of-2026/",
+        },
+        ask: "What is it like to picture these people in a real place, with a lamp and a net?",
+      },
+      { about: "At work", ask: "When have you done something one more time, although you were sure it wouldn't work?" },
+    ],
+    title: "One more try",
+    verse: "5",
+    quote: "But because You say so, I will let down the nets.",
+    read: "They've fished all night, and there's nothing. The nets are already washed. Then a carpenter tells the fishermen to go out again in broad daylight. Simon does it, mostly because of who's asking. Afterward he falls on his knees.",
+    reflect: "What would you try again if He asked you?",
+    extra: [{ about: "Everyday life", ask: "Peter says, “Go away from me, Lord” (verse 8). Why would he say that just when things went well?" }],
+  },
   7: {
     think: [
       { about: "With others", ask: "What is the difference between looking at someone and seeing them?" },
@@ -76,6 +109,18 @@ export default {
       { about: "A harder one", ask: "Is there someone you find it hard to think of as a neighbor? What might one small kindness be?" },
     ],
     more: [{ who: "BibleProject", what: "Guide to Luke", url: "https://bibleproject.com/guides/book-of-luke/" }],
+  },
+  12: {
+    think: [
+      { about: "Money", ask: "What does enough look like? Would you know it if you had it?" },
+      { about: "Family", ask: "Why do families fight over what's left behind? What could prevent it?" },
+    ],
+    title: "Worth more than sparrows",
+    verse: "7",
+    quote: "you are worth more than many sparrows.",
+    read: "Two brothers want Jesus to settle a quarrel over money. He tells them about a farmer whose barns weren't big enough. Then He talks to His friends about birds and wildflowers, and He says “do not be afraid, little flock.”",
+    reflect: "What would you do tomorrow if you weren't worried?",
+    extra: [{ about: "Nature", ask: "What bird do you see most often? What could it teach you?" }],
   },
   15: {
     think: [
@@ -150,6 +195,18 @@ export default {
     read: "Zacchaeus is rich, short and not at all popular. He climbs a tree to see over the crowd. Jesus stops under it, calls him by name and invites Himself to dinner. The crowd grumbles. Zacchaeus starts giving his money away.",
     reflect: "Who is up a tree near you, hoping that nobody sees them?",
     extra: [{ about: "Family", ask: "If Jesus were coming to your house today, what would you hurry to do?" }],
+  },
+  22: {
+    think: [
+      { about: "At the table", ask: "What meal brings a person back to your mind?" },
+      { about: "Thinking it through", ask: "Churches do this in different ways and on different days. What does it mean to you?" },
+    ],
+    title: "Do this",
+    verse: "19",
+    quote: "This is My body, given for you; do this in remembrance of Me.",
+    read: "It's the same meal that Israel had shared since the night they left Egypt, and Jesus gives it a new meaning. His friends are at the table, and one of them will betray Him. Before the night is over they'll be arguing about who is greatest.",
+    reflect: "What do you most want to remember about Him?",
+    extra: [{ about: "Friends", ask: "“I have prayed for you, Simon” (verse 32). What would it mean to hear that with your own name in it?" }],
   },
   23: {
     think: [

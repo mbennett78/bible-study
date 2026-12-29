@@ -42,4 +42,16 @@ export default {
     extra: [{ about: "With others", ask: "James says that wisdom from above is peace-loving and gentle (verse 17). Who sounds like that to you?" }],
     more: [{ who: "Orange View Church of Christ", what: "Taming the tongue", url: "https://followthebible.com/devotional/taming-the-tongue" }],
   },
+  5: {
+    think: [
+      { about: "Health", ask: "When you're sick, do you call someone or keep it to yourself?" },
+      { about: "With others", ask: "“Confess your sins to each other.” What would make that feel safe?" },
+    ],
+    title: "Pray for each other",
+    verse: "16",
+    quote: "The prayer of a righteous man has great power to prevail.",
+    read: "James ends as he began, with practical things. Are you suffering? Pray. Are you happy? Sing. Are you sick? Call for people to come. He says to be patient, like a farmer who can't hurry the rain. He says that Elijah was a person just like us.",
+    reflect: "Who needs your prayers by name tonight?",
+    extra: [{ about: "Everyday life", ask: "What rain are you waiting for?" }],
+  },
 };

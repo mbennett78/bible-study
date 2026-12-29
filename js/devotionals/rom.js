@@ -1,5 +1,17 @@
 // Romans: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  1: {
+    think: [
+      { about: "Everyday life", ask: "What do you find it hard to talk about, though it matters to you?" },
+      { about: "Nature", ask: "God's qualities can be seen in what He has made, says verse 20. What have you learned about Him outdoors?" },
+    ],
+    title: "Not ashamed",
+    verse: "16",
+    quote: "I am not ashamed of the gospel, because it is the power of God for salvation to everyone who believes",
+    read: "Paul hasn't been to Rome yet, and he's writing ahead. He tells them that he's hoping to be encouraged by their faith, and not only to encourage them. Then he says plainly what the letter will be about.",
+    reflect: "Who encourages your faith, and do they know it?",
+    extra: [{ about: "Thinking it through", ask: "If a friend asked you what the gospel is, what would you say in two sentences?" }],
+  },
   5: {
     think: [
       { about: "Everyday life", ask: "Who is the most patient person you know? What do you suppose they've been through?" },

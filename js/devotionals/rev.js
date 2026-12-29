@@ -12,6 +12,18 @@ export default {
     reflect: "If a letter came to your church or your family, what might it praise? What might it ask?",
     extra: [{ about: "Art", ask: "A famous painting of this verse shows a door with no handle on the outside. What do you make of that?" }],
   },
+  7: {
+    think: [
+      { about: "In the world", ask: "Where have you been with people who spoke many languages?" },
+      { about: "Hard times", ask: "“Never again will they hunger, and never will they thirst” (verse 16). Whom do you think of when you read that?" },
+    ],
+    title: "Too many to count",
+    verse: "9",
+    quote: "from every nation and tribe and people and tongue, standing before the throne and before the Lamb.",
+    read: "Between two frightening scenes, John is shown a crowd. He can't count them. They come from everywhere, and they've been through a great deal. At the end the Lamb is their shepherd, and God wipes away their tears.",
+    reflect: "Whom do you hope to stand next to?",
+    extra: [{ about: "Music", ask: "What do you think that much singing would sound like?" }],
+  },
   21: {
     think: [
       { about: "Everyday life", ask: "What would you be most glad to see gone?" },

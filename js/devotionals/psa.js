@@ -99,6 +99,18 @@ export default {
       { who: "BibleProject", what: "What does Psalm 23 mean?", url: "https://bibleproject.com/articles/what-does-psalm-23-lord-my-shepherd-mean/" },
     ],
   },
+  24: {
+    think: [
+      { about: "Nature", ask: "What piece of the earth do you love best? How do you look after it?" },
+      { about: "Everyday life", ask: "“Clean hands and a pure heart” (verse 4). Which is easier to see from the outside?" },
+    ],
+    title: "Whose world?",
+    verse: "1",
+    quote: "The earth is the LORD’s, and the fullness thereof, the world and all who dwell therein.",
+    read: "The psalm begins with the whole earth, and then it climbs a hill to a pair of gates. The gates are told to lift up their heads. Many people think that it was sung by two groups, one asking the question and one answering: “Who is this King of glory?”",
+    reflect: "If it all belongs to God, what does that change about your day?",
+    extra: [{ about: "Music", ask: "What makes you want to open the doors and let the music out?" }],
+  },
   27: {
     think: [
       { about: "Everyday life", ask: "If you could ask for only one thing, what would it be?" },
@@ -148,6 +160,18 @@ export default {
     reflect: "What are you waiting for that you can't hurry?",
     extra: [{ about: "Everyday life", ask: "“Delight yourself in the LORD” (verse 4). What delights you?" }],
   },
+  40: {
+    think: [
+      { about: "Everyday life", ask: "How patient are you when you wait? What do the people around you say?" },
+      { about: "Health", ask: "What does it feel like to stand on something solid again after a bad time?" },
+    ],
+    title: "Out of the mud",
+    verse: "1",
+    quote: "I waited patiently for the LORD; He inclined to me and heard my cry.",
+    read: "David was in a pit, in the mud, and God pulled him out and set his feet on a rock. Then he had a new song. You might think that the psalm would end there. It doesn't. By the end he needs help again, and he asks for it.",
+    reflect: "Does it help you to know that David had to ask more than once?",
+    extra: [{ about: "Memory", ask: "“Many, O LORD my God, are the wonders You have done” (verse 5). What would be first on your list?" }],
+  },
   42: {
     think: [
       { about: "Health", ask: "What do you say to yourself when you're low? Would you say it to a friend?" },
@@ -185,6 +209,42 @@ export default {
     reflect: "Is there something you'd like to set down and start fresh from?",
     extra: [{ about: "With others", ask: "What helps you believe someone who says they're sorry?" }],
   },
+  62: {
+    think: [
+      { about: "Everyday life", ask: "What do you lean on when you're pushed?" },
+      { about: "Money", ask: "“If your riches increase, do not set your heart upon them” (verse 10). How can someone tell if they have?" },
+    ],
+    title: "Quiet inside",
+    verse: "1",
+    quote: "In God alone my soul finds rest; my salvation comes from Him.",
+    read: "People are leaning on David as if he were a wall about to fall over. They say nice things to his face. He keeps coming back to one word, “alone.” He tells his own soul to rest, and then he tells everyone else to pour out their hearts.",
+    reflect: "When is your soul quiet? What helps it get there?",
+    extra: [{ about: "With others", ask: "Who is somebody you can pour out your heart to?" }],
+  },
+  73: {
+    think: [
+      { about: "Online", ask: "Whose life looks better than yours from the outside? What don't you see?" },
+      { about: "Thinking it through", ask: "Why do you think that a doubt like this was kept in the songbook?" },
+    ],
+    title: "I nearly slipped",
+    verse: "26",
+    quote: "My flesh and my heart may fail, but God is the strength of my heart and my portion forever.",
+    read: "Asaph leads the singing, and he admits that he almost gave up. He had been looking at people who do wrong and seem to do very well. It bothered him until he went into God's house. He doesn't get rich there. He gets a longer view.",
+    reflect: "What place helps you to see things in their right size?",
+    extra: [{ about: "Everyday life", ask: "“You hold my right hand” (verse 23). Who held your hand when you were small?" }],
+  },
+  84: {
+    think: [
+      { about: "Everyday life", ask: "Who opens doors for people where you go? Do you know their name?" },
+      { about: "Nature", ask: "Where have you seen a bird build a nest in a funny place?" },
+    ],
+    title: "A doorkeeper",
+    verse: "10",
+    quote: "I would rather be a doorkeeper in the house of my God than dwell in the tents of the wicked.",
+    read: "The singer misses God's house so much that he envies the birds that nest there. He thinks of people on their way to it, walking through a dry valley and turning it into a place of springs.",
+    reflect: "What dry place have you walked through that turned out to have water?",
+    extra: [{ about: "Places", ask: "What house, not your own, have you loved the most?" }],
+  },
   90: {
     think: [
       { about: "Everyday life", ask: "If you counted your days, what would you do more of? Less of?" },
@@ -208,6 +268,27 @@ export default {
     read: "People have carried this psalm into wars, hospitals and long nights. It's full of pictures of shelter. In the wilderness the devil quotes it to Jesus, who won't use it to test God (Matthew 4:5-7).",
     reflect: "Who could you be a shelter for?",
     extra: [{ about: "Prayer", ask: "If you prayed this psalm for one person, who would it be?" }],
+  },
+  96: {
+    think: [
+      {
+        about: "What a study found",
+        blip: {
+          text: "A Finnish study of 100 adults found that people who had sung in choirs for years had stronger links between parts of the brain, and did better on memory tests. It shows a connection, the report says, and not a cause.",
+          from: "NordiskPost",
+          date: "April 2026",
+          url: "https://www.nordiskpost.com/2026/04/05/finnish-research-suggests-choir-singing-may-support-brain-health/",
+        },
+        ask: "When did you last sing with other people? What was it like?",
+      },
+      { about: "Nature", ask: "“Then all the trees of the forest will sing for joy.” Where do you hear creation singing?" },
+    ],
+    title: "A new song",
+    verse: "1",
+    quote: "Sing to the LORD a new song; sing to the LORD, all the earth.",
+    read: "Everybody is invited to this one: the nations, the sea, the fields and the trees. The song is new, and the reason for it is old. It calls people to bring an offering, and to tell the good news from day to day.",
+    reflect: "What new thing would you like to sing about?",
+    extra: [{ about: "Music", ask: "Do you like the old songs or the new ones better? What does each do that the other can't?" }],
   },
   100: {
     think: [
@@ -235,6 +316,33 @@ export default {
     more: [
       { who: "Orange View Church of Christ", what: "A Father's compassion", url: "https://followthebible.com/devotional/a-father-s-compassion" },
     ],
+  },
+  104: {
+    think: [
+      { about: "Nature", ask: "Which animal makes you laugh, or makes you wonder?" },
+      {
+        about: "Work and rest",
+        ask: "“Man goes forth to his work and to his labor until evening” (verse 23). How do you know when it's evening for you?",
+      },
+    ],
+    title: "The earth is full",
+    verse: "24",
+    quote: "How many are Your works, O LORD! In wisdom You have made them all",
+    read: "This psalm walks through the world like someone on a long hike: springs, wild donkeys, storks in the fir trees, lions at night, people going out to work in the morning. Even the great sea creature is there, just to play.",
+    reflect: "What did you see today that you could say thank you for?",
+    extra: [{ about: "Science", ask: "What have you learned about nature that made it more wonderful to you, not less?" }],
+  },
+  107: {
+    think: [
+      { about: "Everyday life", ask: "Which of the four would be your story?" },
+      { about: "Travel", ask: "What is the worst storm you've ever been in?" },
+    ],
+    title: "To a whisper",
+    verse: "29",
+    quote: "He calmed the storm to a whisper, and the waves of the sea were hushed.",
+    read: "There are four stories here: people lost in the desert, people in prison, people who are sick and people at sea. Each time they cry out, and each time they're rescued. After every one comes the same line about giving thanks.",
+    reflect: "Whom would you like to tell what God has done for you?",
+    extra: [{ about: "With others", ask: "“Let the redeemed of the LORD say so” (verse 2). Is it easy or hard for you to say so?" }],
   },
   118: {
     think: [
@@ -273,6 +381,30 @@ export default {
     reflect: "The psalm says God does not sleep. What could you hand over to Him tonight?",
     extra: [{ about: "Family", ask: "Who prays for you when you travel, or worries until you call?" }],
   },
+  126: {
+    think: [
+      { about: "Everyday life", ask: "What have you kept on doing even while you were sad?" },
+      { about: "Family", ask: "When did your family laugh so hard that you still talk about it?" },
+    ],
+    title: "Sowing in tears",
+    verse: "5",
+    quote: "Those who sow in tears will reap with shouts of joy.",
+    read: "They came home from exile, and it was like a dream. They laughed out loud. The rest of the psalm is a prayer that it might happen again. A farmer goes out crying, with seed in his bag. He goes out anyway.",
+    reflect: "What have you planted that hasn't come up yet?",
+    extra: [{ about: "In your words", ask: "What would you say to somebody who's still in the crying part?" }],
+  },
+  127: {
+    think: [
+      { about: "At work", ask: "What keeps you up at night? Could it wait for the morning?" },
+      { about: "Family", ask: "Who built the home you grew up in, not counting the walls?" },
+    ],
+    title: "Unless the LORD builds",
+    verse: "1",
+    quote: "Unless the LORD builds the house, its builders labor in vain",
+    read: "This one is for people who get up early and stay up late. It's credited to Solomon, who built more than almost anybody. The LORD gives sleep to those He loves, it says. Then it turns to children, and calls them a gift.",
+    reflect: "What are you building? Who is building it with you?",
+    extra: [{ about: "Rest", ask: "Is it hard for you to stop working? What are you afraid would happen?" }],
+  },
   130: {
     think: [
       { about: "At work", ask: "Have you ever worked or stayed up all night? What was the first light like?" },
@@ -284,6 +416,18 @@ export default {
     read: "A watchman can't make the sun come up. All he can do is stay awake and look toward the place where it will. He knows that it's coming. The psalm begins in “the depths” and it turns in that direction.",
     reflect: "What morning are you waiting for?",
     extra: [{ about: "Everyday life", ask: "“But with You there is forgiveness” (verse 4). What would you like to stop keeping a record of?" }],
+  },
+  133: {
+    think: [
+      { about: "Family", ask: "What is it like when your family is all in one place?" },
+      { about: "With others", ask: "What helps people who disagree to live in harmony? What gets in the way?" },
+    ],
+    title: "Together",
+    verse: "1",
+    quote: "Behold, how good and pleasant it is when brothers live together in harmony!",
+    read: "It's only three verses, and people sang it on the road to Jerusalem, whole families and villages walking along together. Anyone who has taken a long trip with relatives knows why they might need this song.",
+    reflect: "With whom would you like to be on better terms?",
+    extra: [{ about: "Travel", ask: "What is your best story from a family trip?" }],
   },
   139: {
     think: [
