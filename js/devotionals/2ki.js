@@ -65,6 +65,40 @@ export default {
     reflect: "The good news came from people no one wanted near. Whose voice might you be missing?",
     extra: [{ about: "In the news", ask: "What good news have you heard this week? Who needs to hear it?" }],
   },
+  18: {
+    think: [
+      { about: "Everyday life", ask: "Which voices make you afraid: the news, a person, your own thoughts at night?" },
+      { about: "Hard times", ask: "What do you say to someone who asks why trouble came if you trust God?" },
+    ],
+    title: "Loud voices at the wall",
+    verse: "5",
+    quote: "Hezekiah trusted in the LORD, the God of Israel.",
+    read: "Hezekiah is a good king, and still trouble comes. The Assyrian army has taken the cities around him, and its spokesman stands at the wall of Jerusalem. He talks loudly, in the people's own language, so that everyone will hear and be afraid. He makes fun of their trust in God. The officials ask him to speak in Aramaic instead.",
+    reflect: "What is the basis of your confidence, on a day like today?",
+    extra: [
+      {
+        about: "A closer look",
+        ask: "Hezekiah broke the bronze snake because people had begun to worship it. What good thing can take too big a place?",
+      },
+    ],
+  },
+  19: {
+    think: [
+      { about: "Everyday life", ask: "Which letter, bill or message would you like to spread out before God?" },
+      { about: "Prayer", ask: "Hezekiah also asked others to pray. Whom could you ask?" },
+    ],
+    title: "He spread it out before the LORD",
+    verse: "14",
+    quote: "went up to the house of the LORD and spread it out before the LORD.",
+    read: "A threatening letter arrives. Hezekiah reads it, walks up to the temple and lays it open in front of God. He says plainly that the danger is real, and he asks for help. God answers through Isaiah that the city will be saved. The Assyrian king goes home without shooting an arrow into it.",
+    reflect: "What would you say as you laid it down?",
+    extra: [
+      {
+        about: "History",
+        ask: "A clay prism from Assyria tells of shutting Hezekiah up like a caged bird, but not of taking the city. Why do you think records like that matter to people?",
+      },
+    ],
+  },
   20: {
     think: [
       {
@@ -97,6 +131,18 @@ export default {
     read: "Josiah became king when he was eight. At about twenty-six he has the temple repaired, and the high priest finds a book there that seems to have been forgotten. When Josiah hears it, he tears his clothes. He sends to ask what God says, and the answer comes from a prophet named Huldah.",
     reflect: "God noticed that Josiah's heart was tender (verse 19). What keeps a heart tender?",
     extra: [{ about: "At work", ask: "The workers were so honest that nobody checked their accounts (verse 7). Whom do you trust like that?" }],
+  },
+  23: {
+    think: [
+      { about: "Everyday life", ask: "What have you put up with for so long that you hardly see it any more?" },
+      { about: "Family", ask: "What pattern would you like to be the one to change?" },
+    ],
+    title: "All his heart",
+    verse: "3",
+    quote: "to keep His commandments, decrees, and statutes with all his heart and all his soul",
+    read: "Josiah has heard the book that was found in the temple. He gathers everyone, great and small, and reads it to them himself. Then he makes a promise before God, and he starts to clear out the idols, one place after another. Some had been there since Solomon's time.",
+    reflect: "What does doing something with all your heart look like in an ordinary week?",
+    extra: [{ about: "With others", ask: "Josiah read it to everyone. What do you like to read or listen to with other people?" }],
   },
   25: {
     think: [
