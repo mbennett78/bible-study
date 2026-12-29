@@ -242,7 +242,16 @@ const watchPicture = () => {
     ? scene.getBoundingClientRect().bottom <= document.querySelector(".topbar").getBoundingClientRect().bottom
     : window.scrollY > PICTURE_ON_READ;
   document.body.classList.toggle("past-picture", past);
+  showPlainBar();
 };
+
+// The full screen button beside the open passages: puts the look's picture away, or brings it back.
+// The choice is saved, so it stays that way the next time.
+function showPlainBar() {
+  const plain = store.get("plainBar") === true;
+  document.body.classList.toggle("plain-bar", plain);
+  $("#plainBar").setAttribute("aria-pressed", String(plain));
+}
 
 // Connects the menu, and keeps it in place as the page scrolls or turns.
 // Runs once, when the app starts.
@@ -254,6 +263,11 @@ export function initNavigation() {
     );
   $("#gearBtn").addEventListener("click", () => showView("settings"));
   $("#pageClose").addEventListener("click", closePage);
+  $("#plainBar").addEventListener("click", () => {
+    store.set("plainBar", store.get("plainBar") !== true);
+    showPlainBar();
+  });
+  showPlainBar();
   placeClose();
   oneLineBar.addEventListener("change", placeClose);
   // Scrolling down hides the bars; scrolling back up brings them out.

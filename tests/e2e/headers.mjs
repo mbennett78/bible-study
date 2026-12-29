@@ -214,7 +214,8 @@ try {
     const page = await ctx.newPage();
     await page.goto(site.url);
     await page.waitForTimeout(500);
-    const wrong = [];
+    const wrong = [],
+      stuck = [];
     for (const view of ["path", "read"]) {
       await page.evaluate((v) => document.querySelector(`.tabbar [data-view=${v}]`).click(), view);
       const bar = () =>
@@ -237,7 +238,30 @@ try {
       const after = await bar();
       if (before.on || after.on !== shows || after.tall !== before.tall)
         wrong.push(`${view} ${JSON.stringify([before, after])}`);
+      // The full screen button puts the picture and the painted sides away, even after opening the
+      // app again, and a second tap brings them back.
+      if (!shows) {
+        if (await page.isVisible("#plainBar")) stuck.push(`${view}: a button with nothing to put away`);
+        continue;
+      }
+      const sides = () =>
+        page.evaluate(() => getComputedStyle(document.querySelector("main")).backgroundImage);
+      await page.click("#plainBar");
+      await page.waitForTimeout(400);
+      const away = await bar();
+      if (away.on || away.tall !== before.tall || (await sides()).includes("url("))
+        stuck.push(`${view}: not put away`);
+      if (!(await page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")).plainBar)))
+        stuck.push(`${view}: not saved`);
+      await page.click("#plainBar");
+      await page.waitForTimeout(400);
+      if (!(await bar()).on) stuck.push(`${view}: didn't come back`);
     }
+    check(
+      `${label}: full screen puts the picture away and brings it back`,
+      stuck.length === 0,
+      stuck.join(", "),
+    );
     check(
       shows
         ? `${label}: scrolled down, the bar shows a little of the picture and is no taller`
