@@ -624,7 +624,7 @@ const MORE_SCENES = {
     [8, "In another town, a kind woman asks Elisha to come in for a meal. After that, he stops there every time he passes by.", "home_room", [["young_woman_joyful_plum", 88, 110], ["bread_on_table", 180, 56, { y: 196, loop: "" }], ["elisha", 272, 116, LEFT]]],
     [10, "She and her husband make a little room for him upstairs. It has a bed, a table, a chair and a lamp.", "home_room_2", [["young_woman_joyful_plum", 84, 110], ["old_man_joyful", 152, 110], ["lamp_on_table", 256, 72, { y: 196, loop: "" }]]],
     [16, "Elisha wants to thank her. “At this time next year, you will hold a son in your arms,” he says. She can hardly believe it!", "home_room_2", [["elisha", 112, 118], ["young_woman_standing_plum", 236, 112, LEFT]]],
-    [17, "The next year she has a baby boy, just as Elisha said.", "home_room", [["old_man_joyful", 94, 112], ["baby_basket", 180, 76, { y: 198, loop: "" }], ["young_woman_joyful_plum", 262, 112, LEFT]]],
+    [17, "The next year she has a baby boy, just as Elisha said.", "home_room", [["old_man_joyful", 94, 112], ["baby_in_basket", 180, 76, { y: 198, loop: "" }], ["young_woman_joyful_plum", 262, 112, LEFT]]],
     [18, "The boy grows. One day he is out in the field with his father, and his head hurts very badly.", "green_pasture", [["wheat_and_barley", 48, 92, { y: 194, loop: "sway" }], ["old_man_worried", 138, 112], ["samuel_boy_sad", 216, 84, LEFT], ["wheat_and_barley", 310, 92, { y: 194, loop: "sway" }]]],
     [20, "A servant carries him to his mother. She holds him on her lap until noon, and then he dies.", "home_room", [["young_woman_crying_plum", 88, 112], ["samuel_boy_ill", 224, 134, { y: 198, loop: "" }]], { hush: true }],
     [25, "She hurries on a donkey all the way to Elisha, and she holds on to his feet. He can see how sad she is.", "hill_country_olive_fig_trees", [["donkey", 56, 88], ["young_woman_crying_plum", 146, 110], ["elisha_sad", 246, 116, LEFT], ["youth_rust_sad", 312, 98, LEFT]]],
@@ -663,7 +663,7 @@ const MORE_SCENES = {
     [7, "“You are that man!” Nathan tells David. God had given him so much, but David took Uriah’s wife.", "palace_throne", [["elder_red_sad", 124, 116], ["david_king_kneeling_sorry", 240, 108, LEFT]], { hush: true }],
     [16, "Their baby gets very sick. David lies on the ground, begs God for the boy and will not eat. But on the seventh day the baby dies.", "palace_night", [["david_king_kneeling_sorry", 180, 112]], { hush: true, dark: 0.15 }],
     [20, "David gets up, washes, and goes to God’s house to worship. “I will go to him,” he says about his little boy, “but he will not return to me.”", "temple_courtyard", [["david_king_standing", 180, 118]], { light: 180 }],
-    [24, "Later God gives David and Bathsheba another son. They name him Solomon, and the LORD loves him.", "home_room", [["david_king_standing", 116, 118], ["baby_basket", 182, 60, { y: 194, loop: "" }], ["young_woman_joyful_plum", 248, 110, LEFT]], { light: 182 }],
+    [24, "Later God gives David and Bathsheba another son. They name him Solomon, and the LORD loves him.", "home_room", [["david_king_standing", 116, 118], ["baby_in_basket", 182, 60, { y: 194, loop: "" }], ["young_woman_joyful_plum", 248, 110, LEFT]], { light: 182 }],
   ] },
   "2SA.11": { pages: [
     [6, "Now Bathsheba is going to have David’s baby. David wants to hide what he did, so he sends for her husband, Uriah, a soldier in his army.", "palace_night", [["david_king_standing", 110, 118], ["soldier_standing", 240, 116, LEFT]]],

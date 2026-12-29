@@ -8,6 +8,7 @@ import { CARGO_SECONDS, OVERBOARD_SECONDS, STORM_SECONDS, cargo, jonahAndSailors
 import { DAY_SECONDS, DUST_SECONDS, GROW_SECONDS, LAND_SECONDS, LEAP_SECONDS, LIGHT_SECONDS, SWORD_SECONDS, dayAndNight, dustToMan, fishAndBirds, guardedGarden, landRises, lightComes, plantsGrow, theyLeave } from "./in-the-beginning.js";
 import { DEN_SECONDS, daniel } from "./lions-den.js";
 import { RIVER_SECONDS, amongTheReeds, heIsCrying, makingTheBasket, princessSees, sisterWatches } from "./moses-basket.js";
+import { samsonStory } from "./samson.js";
 import { BREAK_SECONDS, tabletsBreak } from "./tablets-break.js";
 import { FIRE_PILLAR, altar, beam, dreamCloud, flames, grain, house, moon, rain, sail, shaded, shadow, starlight, table, tent, tower, waves } from "./scenery.js";
 
@@ -175,7 +176,7 @@ const joseph = (chapter) =>
 const babyMoses = (chapter) =>
   storybook(chapter, "basket", "A mother sets her baby in a basket among the reeds, sad to let him go, while his sister watches. The king's daughter finds the baby. His own mother gets to care for him.", [
     { from: 1, words: "A Hebrew mother has a beautiful baby boy. Pharaoh wants to hurt the baby boys, so she hides him for three months. Shh!", seconds: 10, parts: [
-      backdrop("home_night"), someone("young_woman_worried_plum", 126, { size: 118 }), put("baby_basket", 208, 197, 80, { loop: "breathe" }), someone("girl_standing", 284, { size: 90, flip: true }),
+      backdrop("home_night"), someone("young_woman_worried_plum", 126, { size: 118 }), put("baby_in_basket", 208, 197, 80, { loop: "breathe" }), someone("girl_standing", 284, { size: 90, flip: true }),
     ] },
     { from: 3, words: "Soon he is too big to hide. So she takes a basket made of reeds and covers it with tar, to keep the water out.", seconds: 10, parts: makingTheBasket() },
     { from: 3, words: "She lays her baby in the basket and sets it among the reeds by the river.", seconds: RIVER_SECONDS, parts: amongTheReeds() },
@@ -183,11 +184,11 @@ const babyMoses = (chapter) =>
     { from: 5, words: "Pharaoh’s daughter comes down to the river to bathe. She sees the basket in the reeds, and she sends her servant to get it.", seconds: RIVER_SECONDS, parts: princessSees() },
     { from: 6, words: "She opens it, and there is a baby, and he is crying! She feels sorry for him. “This is one of the Hebrew children,” she says.", seconds: RIVER_SECONDS, parts: heIsCrying() },
     { from: 7, words: "His sister has an idea! She asks if she should find a Hebrew woman to feed the baby. “Go ahead,” Pharaoh’s daughter tells her.", seconds: 10, parts: [
-      backdrop("nile_bank"), put("palm_tree", 340, 156, 126, { loop: "sway" }), someone("esther", 116, { size: 124 }), put("baby_basket", 184, 197, 76, { loop: "breathe" }), someone("girl_joyful", 252, { size: 96, flip: true }),
+      backdrop("nile_bank"), put("palm_tree", 340, 156, 126, { loop: "sway" }), someone("esther", 116, { size: 124 }), put("baby_in_basket", 184, 197, 76, { loop: "breathe" }), someone("girl_joyful", 252, { size: 96, flip: true }),
     ] },
     { from: 8, words: "The girl runs and gets the baby’s own mother! Now she can take care of him, and Pharaoh’s daughter will even pay her.", seconds: 11, parts: [
       backdrop("nile_bank"), put("palm_tree", 340, 156, 126, { loop: "sway" }), put("palm_tree", 296, 142, 92, { loop: "sway", wait: 3 }),
-      someone("esther", 96, { size: 122 }), someone("girl_joyful", 316, { size: 96, flip: true }), someone("young_woman_joyful_plum", 236, { flip: true, size: 110 }), put("baby_basket", 166, 197, 76, { loop: "breathe" }),
+      someone("esther", 96, { size: 122 }), someone("girl_joyful", 316, { size: 96, flip: true }), someone("young_woman_joyful_plum", 236, { flip: true, size: 110 }), put("baby_in_basket", 166, 197, 76, { loop: "breathe" }),
     ] },
     { from: 10, words: "When he is older, his mother brings him to Pharaoh’s daughter, and he becomes her son. She names him Moses. “I drew him out of the water,” she says.", seconds: 11, parts: [
       backdrop("egypt_hall"), someone("young_woman_standing_plum", 88, { size: 112 }), someone("samuel_boy", 164, { size: 74, y: 192 }), someone("esther", 246, { size: 124, flip: true }),
@@ -274,7 +275,7 @@ const walls = (chapter) =>
 const hannah = (chapter) =>
   storybook(chapter, "hannah", "Hannah is very sad. She prays to God for a child, and Eli the priest tells her to go in peace. Then God gives her a baby boy, Samuel.", [
     { from: 1, words: "Hannah is very sad. She cries and prays to God for a child.", seconds: 11, parts: [backdrop("ancient_temple_interior"), someone("hannah_sad", 206, { mood: "cry", size: 138 }), someone("elder_red", 88, { size: 104 })] },
-    { from: 19, words: "God gives her a baby boy, and she names him Samuel.", seconds: 11, parts: [backdrop("home_room"), someone("hannah", 146, { size: 138 }), put("baby_basket", 234, 200, 82, { at: shows(3, 18) })] },
+    { from: 19, words: "God gives her a baby boy, and she names him Samuel.", seconds: 11, parts: [backdrop("home_room"), someone("hannah", 146, { size: 138 }), put("baby_in_basket", 234, 200, 82, { at: shows(3, 18) })] },
   ]);
 
 // Samuel hears his name in the night and runs to Eli three times (3:3-8). Then he answers the Lord,
@@ -728,7 +729,7 @@ const moriah = (chapter) =>
 // The twins grow up (25:27). Esau comes in tired and hungry and trades his birthright for stew (25:29-34).
 const stew = (chapter) =>
   storybook(chapter, "stew", "Isaac and Rebekah have twin boys, Esau and Jacob. Esau loves to hunt, and Jacob stays by the tents. One day Esau is so hungry that he trades his birthright to Jacob for some stew.", [
-    { from: 1, words: "Isaac and Rebekah have twin boys, Esau and Jacob.", seconds: 9, parts: [backdrop("wilderness_desert_road"), paint(tent(180, 172, 1.7)), someone("man_blue", 96, { size: 110 }), someone("rebekah_joyful", 264, { size: 110, flip: true }), put("baby_basket", 158, 197, 62, { loop: "sway" }), put("baby_basket", 208, 198, 62, { wait: 2 })] },
+    { from: 1, words: "Isaac and Rebekah have twin boys, Esau and Jacob.", seconds: 9, parts: [backdrop("wilderness_desert_road"), paint(tent(180, 172, 1.7)), someone("man_blue", 96, { size: 110 }), someone("rebekah_joyful", 264, { size: 110, flip: true }), put("baby_in_basket", 158, 197, 62, { loop: "sway" }), put("baby_in_basket", 208, 198, 62, { wait: 2 })] },
     { from: 29, words: "Esau comes home tired and very hungry. He trades his birthright to Jacob for a bowl of stew.", seconds: 11, parts: [backdrop("esau_sells_birthright")] },
   ]);
 
@@ -740,20 +741,6 @@ const vegetables = (chapter) =>
     { from: 8, words: "Daniel does not want the king’s food. He asks for vegetables and water for ten days.", seconds: 11, parts: [backdrop("palace_windows"), someone("daniel_vegetables_and_water", 118, { size: 118 }), put("vegetable_basket", 204, 197, 54), someone("shadrach_calm", 256, { size: 100, flip: true }), someone("meshach_calm", 316, { size: 100, flip: true })] },
     { from: 17, words: "God gives them wisdom. The king talks with them and finds no one else like them.", seconds: 11, parts: [backdrop("palace_throne"), someone("nebuchadnezzar_awed", 62, { size: 122 }), someone("daniel_relief", 148, { size: 108 }), ...[["shadrach_joyful", 212], ["meshach_joyful", 270], ["abednego_joyful", 328]].map(([n, x], i) => someone(n, x, { size: 98, wait: i * 2, flip: true }))] },
   ]);
-
-// Samson: the angel's promise and his birth (Judges 13:2-5, 24), his strength (14:5-6), his hair is
-// cut and his strength is gone (16:17-21), and his last prayer (16:28).
-const samson = (chapter) =>
-  storybook(chapter, "samson", "An angel promises a baby boy who will be set apart for God. Samson grows up, and God makes him very strong. His enemies trick him and cut his hair, and his strength is gone. He prays, and God makes him strong once more.", [
-    { from: { "JDG.13": 1 }, words: "The angel of the LORD tells a husband and wife that they will have a son, set apart for God.", seconds: 10, parts: [backdrop("hill_country_olive_fig_trees"), paint(beam(262, 170), { at: shows(5, 25) }), put("angel_standing", 262, 180, 112, { ...air, at: shows(5, 25) }), someone("man_blue", 58, { size: 106 }), someone("young_woman_standing_gold", 140, { size: 104 })] },
-    { from: { "JDG.13": 24 }, words: "Baby Samson is born. He grows up, and the LORD blesses him.", seconds: 9, parts: [backdrop("home_room"), someone("man_blue", 92, { size: 108 }), someone("young_woman_joyful_gold", 268, { size: 108, flip: true }), put("baby_basket", 180, 198, 78, { loop: "sway" })] },
-    { from: { "JDG.14": 1, "JDG.15": 1, "JDG.16": 1 }, words: "God makes Samson very strong. His enemies want to find out why.", seconds: 9, parts: [backdrop("hill_country_olive_fig_trees"), put("stones", 60, 188, 80), someone("samson_strong", 180, { size: 122 })] },
-    { from: { "JDG.16": 4 }, words: "Delilah asks him again and again for the secret of his strength, and at last he tells her.", seconds: 9, parts: [backdrop("home_room_2"), someone("delilah", 112, { size: 114 }), someone("samson_strong", 246, { size: 122, flip: true })] },
-    { from: { "JDG.16": 18 }, words: "While Samson sleeps, his hair is cut. His strength is gone, and his enemies take him away to prison.", seconds: 11, parts: [backdrop("lions_den"), paint(shadow(0.42)), someone("samson_weak", 180, { size: 114 }), put("chain_shackles", 268, 192, 56)] },
-    { from: { "JDG.16": 28 }, words: "Samson prays to the LORD to remember him and make him strong once more.", seconds: 11, parts: [backdrop("stone_hall"), paint(beam(180, 110), { at: shows(20, 45) }), someone("samson_praying", 180, { size: 118 })] },
-    { from: { "JDG.16": 29 }, words: "He pushes the two great pillars with all his might, and the building falls.", seconds: 9, parts: [backdrop("samson_pillars")] },
-    { from: { "JDG.16": 31 }, words: "Samson has died, and so have his enemies. His family comes and takes him home to be buried.", seconds: 9, parts: [backdrop("samson_temple_ruins")] },
-  ], 2);
 
 // David brings the ark to Jerusalem and dances before the Lord (2 Samuel 6:12-15).
 const kingDavid = (chapter) =>
@@ -971,7 +958,7 @@ export const OLD_TESTAMENT_PAGES = {
   isaac: { caption: "God keeps Isaac safe", draw: moriah },
   stew: { caption: "Esau trades his birthright for stew", draw: stew },
   vegetables: { caption: "Daniel and his friends ask for vegetables", draw: vegetables },
-  samson: { caption: "God makes Samson strong", draw: samson },
+  samson: { caption: "God makes Samson strong", draw: samsonStory },
   kingdavid: { caption: "David dances before the Lord", draw: kingDavid },
   nathan: { caption: "David tells God he is sorry", draw: nathan },
   stars: { caption: "God promises Abram a family as many as the stars", draw: stars },

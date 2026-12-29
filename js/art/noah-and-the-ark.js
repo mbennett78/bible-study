@@ -1,7 +1,7 @@
 // Noah's ark (Genesis 6-8), from the first boards to the mountain: it is built from the bottom up, the
 // door shuts, the water lifts it off the ground, the storm tosses it, and it comes to rest again.
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
-import { MOMENT, flying, fromTo, puff, shaking, splash, timeline } from "./real-motion.js";
+import { MOMENT, flying, fromTo, puff, shaking, splash, timeline, walking } from "./real-motion.js";
 import { moon, rain, shaded, starlight, tent, waves } from "./scenery.js";
 
 export const BUILD_SECONDS = 14;
@@ -233,25 +233,6 @@ export const FOOD_SECONDS = 11;
 export const ROOF_SECONDS = 10;
 export const SPRINGS_SECONDS = 11;
 export const WAIT_SECONDS = 14;
-
-// Parts that walk along a line of places [time, x, y, size], as one. The first is where they stand now;
-// they step while they go from one place to the next, and rest when two places are the same.
-// inside: they come out of a door (at the start) or go into one (at the end), so they show only between.
-const walking = (seconds, parts, places, { step = 0.52, hop = 3.4, inside = "", held } = {}) => {
-  const [, sx, sy] = places[0];
-  const where = (t) => {
-    const next = places.findIndex(([when]) => when >= t);
-    const i = next < 0 ? places.length - 1 : Math.max(1, next);
-    const [[t0, x0, y0, s0 = 1], [t1, x1, y1, s1 = 1]] = [places[i - 1], places[i]];
-    const s = Math.min(1, Math.max(0, (t - t0) / (t1 - t0 || 1)));
-    const size = s0 + (s1 - s0) * s;
-    const goes = x0 !== x1 || y0 !== y1;
-    const beat = (t / step) * Math.PI;
-    const shows = (inside === "end" && t > places.at(-1)[0] - 0.05) || (inside === "start" && t < places[0][0] + 0.05) ? 0 : 1;
-    return [x0 + (x1 - x0) * s - sx, y0 + (y1 - y0) * s - sy - (goes ? hop * size * Math.abs(Math.sin(beat)) : 0), shows, size, goes ? 2.6 * Math.sin(beat) : 0];
-  };
-  return together(parts, { pace: "linear", around: [sx, sy], held: held || where(seconds * 0.45), at: timeline(seconds)(fromTo(0, seconds, Math.round(seconds * 9)), where) });
-};
 // The foot of the ramp and the doorway of the ark at (x, y).
 const ramp = (x, y, size) => { const at = spot(x, y, size); return { foot: at([186, 250]), door: at([157, 206]) }; };
 // Two of a kind come from the left, go up the ramp and in. (Every animal is painted facing right, but the camel.)

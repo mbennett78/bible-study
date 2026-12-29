@@ -59,7 +59,7 @@ const OLD_TESTAMENT = {
     [10, "The angel makes her a promise. Her family will grow so big that nobody can count them all.", "rocky_spring_oasis", [["young_woman_standing_plum", 126, 114], ["angel_standing", 246, 128, LEFT]], { light: 246 }],
     [11, "She will have a son, and she must name him Ishmael. The LORD has heard her crying.", "rocky_spring_oasis", [["young_woman_joyful_plum", 126, 114], ["angel_standing", 246, 128, LEFT]], { light: 180 }],
     [13, "Hagar gives the LORD a special name. She calls Him the God who sees her.", "rocky_spring_oasis", [["young_woman_joyful_plum", 180, 122]], { light: 180 }],
-    [15, "Hagar goes home, and her baby boy is born. Abram names him Ishmael.", "hills_dusk", [["abraham", 110, 118], ["young_woman_joyful_plum", 222, 112, LEFT], ["baby_basket", 168, 66, { y: 196, loop: "" }]]],
+    [15, "Hagar goes home, and her baby boy is born. Abram names him Ishmael.", "hills_dusk", [["abraham", 110, 118], ["young_woman_joyful_plum", 222, 112, LEFT], ["baby_in_basket", 168, 66, { y: 196, loop: "" }]]],
   ]],
   "GEN.17": ["God gives Abraham a new name", [
     [1, "Abram is ninety-nine years old. God speaks to him, and Abram bows down to the ground.", "hills_dusk", [["abraham_praying", 180, 124]], { light: 180 }],
@@ -85,7 +85,7 @@ const OLD_TESTAMENT = {
     [14, "The king gives Sarah back, with sheep and cows, and says they may live anywhere in his land.", "green_pasture", [["king_red", 84, 118], ["abraham", 174, 114, LEFT], ["sarah_older_neutral", 238, 108, LEFT], ["cow", 316, 80, { y: 180, flip: true }]]],
     [16, "The king also gives a thousand pieces of silver. It shows everyone that Sarah did nothing wrong.", "palace_windows", [["king_red", 112, 120], ["sarah_older_neutral", 216, 112, LEFT], ["abraham", 288, 114, LEFT]]],
     [17, "Abraham prays for the king and his family, and God makes them well.", "hills_dusk", [["abraham_praying", 180, 122]], { light: 180 }],
-    [18, "Now the women in the king’s family can have babies again.", "home_room", [["young_woman_joyful_gold", 128, 112], ["baby_basket", 196, 62, { y: 196, loop: "" }], ["old_woman_standing", 262, 104, LEFT]]],
+    [18, "Now the women in the king’s family can have babies again.", "home_room", [["young_woman_joyful_gold", 128, 112], ["baby_in_basket", 196, 62, { y: 196, loop: "" }], ["old_woman_standing", 262, 104, LEFT]]],
   ]],
   "GEN.26": ["Isaac keeps digging wells, and he makes peace", [
     [1, "There is not enough food in the land. Isaac and his family go to Gerar, where Abimelech is king.", "desert_road_dawn", [["isaac", 128, 116], ["young_woman_standing_blue", 206, 108], ["lamb", 274, 52, { y: 194 }]]],
@@ -103,7 +103,7 @@ const OLD_TESTAMENT = {
   ]],
   "GEN.30": ["Jacob’s family and flocks grow", [
     [1, "Rachel is very sad. Her sister Leah has children, and she does not.", "hills_dusk", [["young_woman_crying_plum", 180, 114, cries]], { behind: tent(296, 170, 0.85) }],
-    [22, "God remembers Rachel. She has a baby boy, and she names him Joseph.", "home_room", [["jacob", 104, 118], ["young_woman_joyful_plum", 224, 112, LEFT], ["baby_basket", 166, 66, { y: 196, loop: "" }]], { light: 166 }],
+    [22, "God remembers Rachel. She has a baby boy, and she names him Joseph.", "home_room", [["jacob", 104, 118], ["young_woman_joyful_plum", 224, 112, LEFT], ["baby_in_basket", 166, 66, { y: 196, loop: "" }]], { light: 166 }],
     [25, "Jacob wants to take his family home. Laban asks him to stay, for God has blessed him because of Jacob.", "flat_roof_home", [["jacob", 176, 116], ["elder_red", 282, 114, LEFT]]],
     [32, "For his pay, Jacob asks only for the spotted and speckled goats and the dark lambs.", "green_pasture", [["jacob", 110, 116], ["goat", 190, 74], ["lamb", 246, 60, { y: 196 }], ["goat", 306, 66, { y: 188, flip: true }]]],
     [43, "Soon Jacob has very large flocks, and camels and donkeys too.", "green_pasture", [["jacob", 160, 118], ["camel", 66, 100], ["donkey", 246, 84, { y: 188 }], ["goat", 316, 64, { y: 194, flip: true }]]],
@@ -131,7 +131,7 @@ const OLD_TESTAMENT = {
     [9, "God blesses him and says that his new name is Israel. Nations and kings will come from his family.", "hills_night", [["stars", 180, 60], ["jacob", 180, 124]], { light: 180 }],
     [12, "God promises to give this land to Jacob, and to his children and grandchildren after him.", "green_pasture", [["jacob", 180, 120]], { light: 180 }],
     [14, "Jacob sets up a stone to mark the place where God talked with him. He calls that place Bethel.", "desert_dusk", [["stones", 232, 72, { y: 196, loop: "" }], ["jacob", 134, 118]]],
-    [16, "On the way, Rachel has a baby boy, Benjamin. But Rachel dies, and Jacob is very sad.", "desert_dusk", [["jacob_sad", 136, 116, cries], ["baby_basket", 224, 70, { y: 196, loop: "" }]], { hush: true }],
+    [16, "On the way, Rachel has a baby boy, Benjamin. But Rachel dies, and Jacob is very sad.", "desert_dusk", [["jacob_sad", 136, 116, cries], ["baby_in_basket", 224, 70, { y: 196, loop: "" }]], { hush: true }],
     [20, "Jacob sets up a stone where Rachel is buried, so that she will be remembered.", "desert_dusk", [["stones", 230, 72, { y: 196, loop: "" }], ["jacob_sad", 132, 116]], { hush: true }],
     [27, "Jacob comes home to his old father, Isaac.", "hill_country_olive_fig_trees", [["jacob", 124, 118], ["elder_red", 230, 114, LEFT]]],
   ]],
@@ -195,7 +195,7 @@ const OLD_TESTAMENT = {
     [8, "A new king does not know about Joseph. He is afraid because God’s people are so many.", "egypt_hall", [["pharaoh_troubled", 232, 124, LEFT], ["elder_red", 118, 112]]],
     [11, "He makes them slaves, and they have to work very hard with clay and bricks.", "wilderness_desert_road", [["stones", 60, 92, { loop: "" }], ["man_blue_sad", 138, 108], ["youth_rust_sad", 206, 96], ["man_green_sad", 278, 108, LEFT], ["stones", 330, 70, { loop: "" }]]],
     [15, "Pharaoh gives a terrible order: the baby boys must not live. But two midwives, Shiphrah and Puah, honor God, and they do not obey him.", "egypt_hall", [["pharaoh_angry", 290, 122, angryLeft], ["young_woman_standing_blue", 92, 112], ["young_woman_standing_gold", 160, 112]]],
-    [20, "The babies live! God is good to the midwives and gives them families of their own.", "home_room", [["young_woman_joyful_blue", 116, 114], ["baby_basket", 180, 78, { y: 198, loop: "" }], ["young_woman_joyful_gold", 246, 112, LEFT]]],
+    [20, "The babies live! God is good to the midwives and gives them families of their own.", "home_room", [["young_woman_joyful_blue", 116, 114], ["baby_in_basket", 180, 78, { y: 198, loop: "" }], ["young_woman_joyful_gold", 246, 112, LEFT]]],
   ]],
   "EXO.4": ["God gives Moses signs, and Aaron comes to help him", [
     [1, "Moses is afraid that nobody will believe him. God tells him to throw down his staff, and it becomes a snake!", "wilderness_desert_road", [["moses_staff_raised", 126, 124], ["serpent", 244, 78, { y: 190 }]]],
@@ -499,9 +499,9 @@ const OLD_TESTAMENT = {
   ]],
   "RUT.4": ["Ruth and Boaz have a baby, and Naomi holds him", [
     [1, "Boaz goes to the town gate and talks with the elders. He promises to care for Ruth and for Naomi’s family.", "ancient_fortress_gate", [["man_green", 110, 118], ["elder_red", 212, 112, LEFT], ["old_man_joyful", 274, 108, LEFT], ["man_blue", 328, 106, LEFT]]],
-    [13, "Boaz and Ruth are married, and the LORD gives them a baby boy.", "home_room", [["man_green", 262, 118, LEFT], ["young_woman_joyful_blue", 122, 110], ["baby_basket", 194, 72, { y: 198, loop: "" }]]],
+    [13, "Boaz and Ruth are married, and the LORD gives them a baby boy.", "home_room", [["man_green", 262, 118, LEFT], ["young_woman_joyful_blue", 122, 110], ["baby_in_basket", 194, 72, { y: 198, loop: "" }]]],
     [16, "Naomi holds the baby close and takes care of him. She was so sad, and now her neighbors are glad with her.", "home_room", [["sarah_infant_isaac", 170, 122], ["young_woman_joyful_blue", 74, 108], ["young_woman_joyful_gold", 268, 108, LEFT]]],
-    [17, "They name him Obed. When he grows up, he will be the grandfather of King David.", "hills_dusk", [["young_woman_joyful_blue", 104, 110], ["baby_basket", 178, 74, { y: 198, loop: "" }], ["man_green", 252, 116, LEFT]], { light: 178 }],
+    [17, "They name him Obed. When he grows up, he will be the grandfather of King David.", "hills_dusk", [["young_woman_joyful_blue", 104, 110], ["baby_in_basket", 178, 74, { y: 198, loop: "" }], ["man_green", 252, 116, LEFT]], { light: 178 }],
   ]],
   // David and the kings
   "1SA.2": ["Hannah thanks God, and brings Samuel a little robe each year", [
@@ -795,7 +795,7 @@ const OLD_TESTAMENT = {
     [9, "They say that it is not right to keep good news to themselves. They hurry back, and soon there is food for everyone.", "ancient_fortress_gate", [["young_man_joyful_rust", 86, 112], ["man_green", 148, 106], ["man_blue", 210, 106], ["old_man_joyful", 272, 108]]],
   ]],
   "2KI.11": ["Little Joash is hidden, and he becomes king at seven", [
-    [1, "Cruel Queen Athaliah wants to get rid of the king’s whole family. Baby Joash’s aunt takes him away and hides him.", "palace_night", [["young_woman_standing_blue", 152, 118], ["baby_basket", 220, 74, { y: 198, loop: "" }]]],
+    [1, "Cruel Queen Athaliah wants to get rid of the king’s whole family. Baby Joash’s aunt takes him away and hides him.", "palace_night", [["young_woman_standing_blue", 152, 118], ["baby_in_basket", 220, 74, { y: 198, loop: "" }]]],
     [3, "For six years Joash is hidden in God’s temple, where he is safe.", "ancient_temple_interior", [["young_woman_standing_blue", 116, 114], ["samuel_boy", 192, 86], ["elder_red", 272, 114, LEFT]]],
     [12, "When Joash is seven, Jehoiada the priest puts the crown on him. Everyone claps and shouts for the king!", "ancient_temple_interior", [["elder_red", 118, 118], ["samuel_boy", 190, 96], ["soldier_standing", 292, 118, LEFT]]],
     [17, "The priest and the people promise to belong to the LORD, and the city is at peace.", "ancient_city_street", [["elder_red", 72, 112], ["samuel_boy", 144, 90], ["young_woman_joyful_gold", 214, 106, LEFT], ["old_man_joyful", 278, 106, LEFT], ["girl_joyful", 328, 80, LEFT]]],
