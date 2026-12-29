@@ -26,7 +26,8 @@ const pose = ([x = 0, y = 0, opacity = 1, scale = 1, turn = 0]) =>
 // Options: flip (face the other way), loop (a small movement of its own, see picture-book.css),
 // wait (seconds before it, so a crowd doesn't move as one), still (hold the first pose), shade
 // asleep (hold the closed eyes), shade (false for things in the air), wide (for the 480 x 400 places), and at: a timeline through the
-// page, { "percent" or "from-to": [x, y, opacity, scale, turn] }.
+// page, { "percent" or "from-to": [x, y, opacity, scale, turn] }. With it: around ([x, y], the point it turns
+// about; the feet unless given) and pace ("linear" for one steady move drawn in many small steps).
 // mood: "cry" (a small tear), "blush" (angry or embarrassed), "pale" (sick) or "mending" (pale at first,
 // then well). Always faint; js/art/faces.js says where the cheeks are.
 export const put = (name, x, y, size, options = {}) => ({ name, x, y, size, ...options });
@@ -85,10 +86,11 @@ function drawParts(id, parts, addCss, { start = 0, share = 100, runs, when = "" 
       if (times.length) {
         const during = (range) => range.split("-").map((n) => `${num(start + (share * n) / 100)}%`).join(", ");
         addCss(`@keyframes ${id}-${i} { ${times.map(([range, at]) => `${during(range)} { ${pose(at)} }`).join(" ")} }\n`);
-        addCss(`[data-graphics="full"] ${when}.${id}-${i} { animation: ${id}-${i} ${runs}; }\n`);
+        addCss(`[data-graphics="full"] ${when}.${id}-${i} { animation: ${id}-${i} ${item.pace ? runs.replace("ease-in-out", item.pace) : runs}; }\n`);
       }
       const end = times.length ? pose(times.at(-1)[1]) : "";
-      return `<div class="pb-part ${id}-${i}${shade ? " shade" : ""}" style="${box}${end}">${art}</div>`;
+      const about = item.around ? ` transform-origin: ${num(item.around[0] / 3.6)}% ${num(item.around[1] / 2)}%;` : "";
+      return `<div class="pb-part ${id}-${i}${shade ? " shade" : ""}" style="${box}${end}${about}">${art}</div>`;
     });
 }
 
