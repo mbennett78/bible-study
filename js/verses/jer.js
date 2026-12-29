@@ -77,6 +77,7 @@ export default {
     { v: [19, 25], head: "We're coming",
       text: "The people are crying on the hills. God says that He'll heal them. They answer, \"Here we are. We come to You,\" and they tell Him that they're sorry.",
       old: [
+        ["mhenry", "\"Sin is the perverting of our way, it is turning aside to crooked ways and perverting that which is right.\""],
         ["meyerjer", "\"None\" of our wrongs, he says, can make God stop loving us."],
       ],
     },
@@ -85,6 +86,7 @@ export default {
     { v: [1, 4], head: "Break up the hard ground",
       text: "God asks His people to come back for real. A farmer has to break up hard ground before he plants, and their hearts have gotten hard.",
       old: [
+        ["clarke", "\"Put away every thing that has a tendency to grieve the Spirit of God\"."],
         ["gill", "those who come to Christ by faith \"find spiritual rest for their souls now.\""],
       ],
     },
@@ -121,6 +123,7 @@ export default {
     { v: [20, 31], head: "Sand can stop the sea",
       text: "God set the sand as a line that the ocean can't cross. The sea obeys Him, but His people don't. They cheat orphans, and they like it when prophets lie to them.",
       old: [
+        ["clarke", "\"God appoints a harvest time, and in his good providence he generally gives harvest weather.\""],
         ["mhenry", "\"The revolting heart will produce a revolting life.\""],
       ],
     },
@@ -129,6 +132,7 @@ export default {
     { v: [1, 8], head: "Danger from the north",
       text: "Trumpets sound and smoke signals go up. Enemies are getting ready to surround Jerusalem. God is warning her because He doesn't want to leave her.",
       old: [
+        ["mhenry", "\"It is in vain to contend with God's judgments.\""],
         ["wesley", "the enemy was \"extraordinarily stirred up by God.\""],
       ],
     },
@@ -150,6 +154,7 @@ export default {
     { v: [22, 30], head: "Metal that won't come clean",
       text: "A cruel army is on the way. Jeremiah's job is like testing metal. He heats it and heats it, but the bad parts won't come out.",
       old: [
+        ["mhenry", "\"Let this remind us, when we travel the roads in safety and there is none to make us afraid, to bless God for our share in the public tranquillity.\""],
         ["gill", "the people \"shake and tremble like men that have a palsy, through fear and dread.\""],
       ],
     },
@@ -211,6 +216,7 @@ export default {
     { v: [10, 22], head: "A sad song",
       text: "Birds have flown away, and the land is burned up. God asks why, and the answer is that they left His teaching. Women who sing at funerals are called to teach everyone a sad song.",
       old: [
+        ["jfb", "\"Jeremiah breaks in upon Jehovah's threats of wrath with lamentation for his desolated country.\""],
         ["meyerjer", "speaking of hard things \"should be after hours of solitary prayer, weeping.\""],
       ],
     },
@@ -285,6 +291,7 @@ export default {
     { v: [7, 13], head: "God is sad too",
       text: "God speaks of giving up \"the beloved of My soul.\" It hurts Him to see His land ruined.",
       old: [
+        ["clarke", "The way to have these troubles taken away \"is to repent of their sins, and turn to God with all their hearts.\""],
         ["gill", "God's care for them looked different for a while, but \"the love of God to his chosen in Christ is unchangeable.\""],
       ],
     },
@@ -308,6 +315,7 @@ export default {
     { v: [12, 17], head: "Tears in secret",
       text: "Jeremiah begs them to honor God before it gets dark. If they won't listen, he'll cry where nobody can see him.",
       old: [
+        ["clarke", "\"Confess your sins and turn to him, that these sore evils may be averted.\""],
         ["gill", "Jeremiah cried because God wasn't being honored. \"Nothing lies nearer the heart of a good man than the glory of God.\""],
       ],
     },
@@ -346,7 +354,9 @@ export default {
   15: [
     { v: [1, 9], head: "Even Moses couldn't change it",
       text: "God says that even if Moses and Samuel prayed, it wouldn't change what's coming. The people have gone too far and won't turn around.",
-      old: [],
+      old: [
+        ["jfb", "Manasseh \"was now dead, but the effects of his sins still remained.\""],
+      ],
       today: [{ who: "Bob Utley", say: "Praying for others matters, but those people also have to want to turn back to God.", url: "https://freebiblecommentary.org/old_testament_studies/VOL13AOT/VOL13AOT.html" }],
     },
     { v: [10, 14], head: "Everyone is mad at me",
@@ -442,6 +452,7 @@ export default {
     { v: [1, 9], head: "The valley of trouble",
       text: "Jeremiah buys a clay jar and takes some leaders to a valley where terrible things had been done to children. He warns them that hungry, frightening days are coming.",
       old: [
+        ["mhenry", "\"The word of the Lord is not bound to any one place\"."],
         ["gill", "it had never been right, \"and it is marvellous it should ever enter into the heart of man.\""],
       ],
     },
@@ -456,7 +467,9 @@ export default {
   20: [
     { v: [1, 6], head: "Locked in the stocks",
       text: "A temple officer named Pashur hits Jeremiah and locks him in the stocks overnight. Jeremiah doesn't back down.",
-      old: [],
+      old: [
+        ["gill", "\"This was very ill treatment of a prophet, a prophet of the Lord, and one that was a priest too\"."],
+      ],
       today: [{ who: "Bob Utley", say: "People were treating him as if he were a false prophet, and that hurt him badly.", url: "https://freebiblecommentary.org/old_testament_studies/VOL13AOT/VOL13AOT.html" }],
     },
     { v: [7, 13], head: "A fire in his bones",
@@ -485,7 +498,9 @@ export default {
     },
     { v: [11, 14], head: "Be fair every morning",
       text: "God still tells the royal family what He wants: be fair, and rescue people who've been robbed.",
-      old: [],
+      old: [
+        ["mhenry", "\"He reminds them that they are the house of David, and therefore should tread in his steps, who executed judgment and justice to his people.\""],
+      ],
       today: [{ who: "Bob Utley", say: "Even now God seems to leave the door open for the leaders to change.", url: "https://freebiblecommentary.org/old_testament_studies/VOL13AOT/VOL13AOT.html" }],
     },
   ],
@@ -505,7 +520,9 @@ export default {
     },
     { v: [24, 30], head: "A king with no throne",
       text: "Even if Jehoiachin, called Coniah here, were a ring on God's finger, God would take it off. None of his children will be king after him.",
-      old: [],
+      old: [
+        ["jfb", "\"But none of his direct posterity ever came to the throne.\""],
+      ],
       today: [{ who: "F. Furman Kearley", say: "Records from Babylon show that this king and five other royal princes were given food there.", url: "https://archive.org/details/BibleStudyTextbookSeriesTheWorldAndLiteratureOfTheOldTestament" }],
     },
   ],
@@ -553,6 +570,7 @@ export default {
     { v: [8, 10], head: "Bad figs",
       text: "The bad figs are the king and the leaders who think that they're the lucky ones because they stayed.",
       old: [
+        ["clarke", "He says of the good figs: \"The first received their captivity as a correction, and turned to God\"."],
         ["meyerjer", "\"What hope was there that the distant future would not repeat the bitter story of the past ?\""],
       ],
     },
@@ -567,12 +585,15 @@ export default {
     },
     { v: [15, 29], head: "A bitter cup",
       text: "God gives Jeremiah a cup that stands for trouble, and every nation has to drink from it. It starts with Jerusalem.",
-      old: [],
+      old: [
+        ["mhenry", "\"Jeremiah must take the cup at God's hand, and compel the nations to drink it.\""],
+      ],
       today: [{ who: "Bob Utley", say: "God loves all the nations and wants all of them to know Him.", url: "https://freebiblecommentary.org/old_testament_studies/VOL13AOT/VOL13AOT.html" }],
     },
     { v: [30, 38], head: "A roar like a lion",
       text: "God's voice is like a lion's roar. The leaders who should have been shepherds have nowhere to run.",
       old: [
+        ["mhenry", "\"We have here judgment beginning at the house of God, but not ending there.\""],
         ["jfb", "\"God shows the whole world\" that his judgment is right."],
       ],
     },
@@ -581,17 +602,21 @@ export default {
     { v: [1, 9], head: "You must die!",
       text: "Jeremiah says in the temple that it could be destroyed. The priests and prophets grab him and shout that he has to die.",
       old: [
+        ["mhenry", "\"This was not the first time he had given them warning to this effect\"."],
         ["gill", "he told them that they \"needed repentance and reformation.\""],
       ],
     },
     { v: [10, 19], head: "Someone remembers",
       text: "Jeremiah calmly says that God sent him. Then some older men remember that the prophet Micah said the same thing a hundred years before. King Hezekiah listened to him, and the city was saved.",
-      old: [],
+      old: [
+        ["clarke", "He puts Jeremiah's answer this way: \"My commission is from him, and my words are his own.\""],
+      ],
       today: [{ who: "Bob Utley", say: "Micah's warning was really a call to turn back to God.", url: "https://freebiblecommentary.org/old_testament_studies/VOL13AOT/VOL13AOT.html" }],
     },
     { v: [20, 24], head: "One friend",
       text: "A prophet named Uriah was killed for saying the same thing. But a man named Ahikam stands up for Jeremiah and saves his life.",
       old: [
+        ["clarke", "\"It was probably by his influence that Jeremiah did not share the same fate with Urijah.\""],
         ["gill", "Ahikam \"used all his power, authority\" to help him."],
       ],
     },
@@ -648,7 +673,9 @@ export default {
     },
     { v: [15, 32], head: "People who spoiled the message",
       text: "Some prophets in Babylon lied, and one named Shemaiah wrote letters to get Jeremiah locked up. God said that none of them spoke for Him.",
-      old: [],
+      old: [
+        ["mhenry", "\"The most secret sins are known to God\"."],
+      ],
       today: [{ who: "Bob Utley", say: "Ezekiel 13 shows that there were other false prophets in Babylon too.", url: "https://freebiblecommentary.org/old_testament_studies/VOL13AOT/VOL13AOT.html" }],
     },
   ],
@@ -805,6 +832,7 @@ export default {
     { v: [11, 19], head: "Go and hide",
       text: "Some leaders hear the scroll and are afraid. They say that the king has to hear it, and they tell Jeremiah and Baruch to hide.",
       old: [
+        ["clarke", "\"As they believed the prophecy was from God, they wished to save both the prophet and his scribe\"."],
         ["meyerjer", "\"Thus does God hide his faithful servants in the hollow of his hand.\""],
       ],
     },
@@ -902,6 +930,7 @@ export default {
     { v: [11, 18], head: "Rescued, but afraid",
       text: "A captain named Johanan rescues the people whom Ishmael took. Now they're afraid that Babylon will blame them, so they start toward Egypt.",
       old: [
+        ["jfb", "\"David, in reward for Barzillai's loyalty, took Chimham his son under his patronage\"."],
         ["gill", "they \"had committed themselves to their care and protection.\""],
       ],
     },
@@ -951,6 +980,7 @@ export default {
     { v: [15, 30], head: "We won't listen",
       text: "The people say that life was better when they burned incense to the queen of heaven. Jeremiah answers that this very thing is why their home is gone.",
       old: [
+        ["mhenry", "\"Prophets may be run down, but God cannot\"."],
         ["meyerjer", "\"Through all these dark and painful experiences, the soul of Jeremiah quieted itself as a weaned babe.\""],
       ],
     },
@@ -1002,12 +1032,14 @@ export default {
     { v: [1, 10], head: "Moab must run",
       text: "Town after town in Moab falls. God tells people to run for their lives.",
       old: [
+        ["jfb", "He notes that Isaiah's prophecy \"refers to the devastation of Moab by the Assyrian king, Shalmaneser\"."],
         ["gill", "Moab's trouble included \"their pride, vanity.\""],
       ],
     },
     { v: [11, 28], head: "Never poured out",
       text: "Moab has always had it easy, like wine that's never been poured from one jar to another. It has never had to change. Now it will.",
       old: [
+        ["clarke", "\"Moab had been very little molested by war since he was a nation\"."],
         ["gill", "they boasted \"of the strength of their bodies.\""],
       ],
     },
@@ -1023,12 +1055,14 @@ export default {
     { v: [1, 6], head: "Ammon",
       text: "Ammon had moved into land that belonged to the tribe of Gad. It trusted in its money. God will drive it out, and later bring its people back.",
       old: [
+        ["clarke", "He says that Jeremiah \"intimates that God will preserve the descendants of Israel, and will bring them back to their forfeited inheritances.\""],
         ["wesley", "\"God had given that country of Gilead to Manasseh, Reuben, and Gad.\""],
       ],
     },
     { v: [7, 22], head: "Edom",
       text: "Edom lived up in the rocky cliffs and felt safe there, like an eagle in its nest. God says that He'll bring it down. In the middle of that He says to leave the orphans and widows with Him.",
       old: [
+        ["mhenry", "\"It is some comfort if he have a friend to leave his family with, whom he can confide in\"."],
         ["clarke", "\"Widows and orphans are the peculiar care of God.\""],
       ],
     },

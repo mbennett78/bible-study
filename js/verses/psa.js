@@ -358,6 +358,7 @@ export default {
     { v: [9, 24], head: "My days are Yours",
       text: "He is worn out, and even his friends stay away. He says that his whole life is in God's hands.",
       old: [
+        ["clarke", "\"Hitherto thou hast been my Helper, and thou art my God\"."],
         ["spurgeon", "\"When we are so bewildered as not to know our own state, he knows us altogether.\""],
       ],
     },
@@ -578,6 +579,7 @@ export default {
     { v: [16, 23], head: "Saying it and doing it",
       text: "Some people talk about God's rules and then steal and lie. God says that He won't stay quiet about it.",
       old: [
+        ["jfb", "\"God, no longer (even in appearance) disregarding such, exposes their sins\"."],
         ["spurgeon", "\"O that we may be graciously enabled to love God, and live up to our profession!\""],
       ],
     },
@@ -1012,6 +1014,7 @@ export default {
     { v: [1, 37], head: "A promise to David",
       text: "God promised David that his family would always have the throne. The writer sings about how faithful God is.",
       old: [
+        ["mhenry", "God's mercy is \"like a house in the building up, and shall still continue our rest for ever, like a house built up.\""],
         ["spurgeon", "He says that we can keep on singing, because \"he blesses us with eternal mercies.\""],
       ],
     },
@@ -1157,6 +1160,7 @@ export default {
     { v: [1, 11], head: "Like a lonely bird",
       text: "The writer is sick and can't eat. He feels like one bird by itself on a roof.",
       old: [
+        ["mhenry", "\"Here is a prayer put into the hands of the afflicted: let them set, not their hands, but their hearts to it, and present it to God.\""],
         ["spurgeon", "God doesn't look down on our prayers. \"He will incline his ear to hear, his heart to consider, and his hand to help.\""],
       ],
     },
@@ -1392,6 +1396,7 @@ export default {
     { v: [73, 96], head: "You made me",
       text: "God's hands made him. People are lying about him, and he's worn out from waiting. God's word stays the same.",
       old: [
+        ["clarke", "\"They who are truly religious will be glad\"."],
         ["moody", "He asks what we need to be saved from, and he answers: \"from sin, error, enemies, carelessness, temptation, self.\""],
       ],
     },
@@ -1406,12 +1411,14 @@ export default {
     { v: [121, 144], head: "I love it more than gold",
       text: "He cries because people don't keep God's word. Even a child can learn from it.",
       old: [
+        ["clarke", "God's word \"makes our path straight, shows what is even and right, and points us onward to peace, truth, and happiness.\""],
         ["moody", "\"I weep because Love goes about unloved.\""],
       ],
     },
     { v: [145, 176], head: "Come and find me",
       text: "He prays before the sun comes up and seven times a day. At the very end he says that he's like a lost sheep, and he asks God to look for him.",
       old: [
+        ["clarke", "\"The whole soul of the psalmist was engaged in this good work.\""],
         ["spurgeon", "God thinks of us first. \"When God in favour thinks upon us, we are sure to think of him.\""],
       ],
     },

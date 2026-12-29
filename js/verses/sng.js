@@ -27,6 +27,7 @@ export default {
     { v: [8, 13], head: "Spring is here",
       text: "He comes running over the hills to see her. Winter is gone, the flowers are out and the birds are singing.",
       old: [
+        ["gill", "He hears Christ coming here, and says his becoming human \"was matter of wonder\"."],
         ["spurgeon", "\"Sweet is the season of spring.\""],
       ],
     },
@@ -96,7 +97,9 @@ export default {
   6: [
     { v: [1, 3], head: "I am his",
       text: "Her friends offer to help her look for him. She knows where he is, in his garden. \"I belong to my beloved and he belongs to me.\"",
-      old: [],
+      old: [
+        ["gill", "He says the friends were \"desirous of knowing more of him and of being better acquainted with him\"."],
+      ],
     },
     { v: [4, 10], head: "The only one",
       text: "There may be many queens, but for him she's the only one. She's as bright as the moon and the sun.",
@@ -122,6 +125,7 @@ export default {
     { v: [10, 13], head: "Let's go together",
       text: "\"I belong to my beloved.\" She asks him to go out to the country with her and see the vines in the morning.",
       old: [
+        ["gill", "\"As she received all from him, she devotes all to him\"."],
         ["spurgeon", "\"It is blessed working when Jesus is at our side!\""],
       ],
     },

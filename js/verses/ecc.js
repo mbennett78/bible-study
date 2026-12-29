@@ -21,12 +21,15 @@ export default {
   2: [
     { v: [1, 11], head: "He tried everything",
       text: "He tried parties, big houses, gardens, gold and music. He could have anything he wanted. When he looked back at it all, it felt like chasing the wind.",
-      old: [],
+      old: [
+        ["mhenry", "\"Nothing is more ungrateful than singing songs to a heavy heart.\""],
+      ],
       today: [{ who: "Mark Copeland", say: "He had more than anyone, and it still wasn't enough.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ec/ec_03.htm" }],
     },
     { v: [12, 23], head: "Who gets it all?",
       text: "It's better to be wise than foolish, but everybody dies someday. Then somebody else gets everything you worked for. That made him very sad.",
       old: [
+        ["jfb", "\"Disappointed in one experiment after another, he is weary of life.\""],
         ["gill", "Wise and foolish people both die, but not in the same way. \"The good man dies in Christ, he dies in faith, has hope in his death.\""],
       ],
     },
@@ -67,17 +70,21 @@ export default {
     { v: [1, 6], head: "Nobody to comfort them",
       text: "He saw people being hurt, and nobody was there to comfort them. It made him so sad that he thought it would be better never to be born. If you ever feel that way, tell someone you trust. He also saw people working hard only to have more than their neighbor.",
       old: [
+        ["mhenry", "\"Wise men will consider these oppressions, and contrive to do something for the relief of those that are oppressed.\""],
         ["gill", "Good work should be done \"from love to God, in faith.\""],
       ],
     },
     { v: [7, 12], head: "Two are better than one",
       text: "Being all alone is hard. If you fall, a friend can help you up. If it's cold, you can keep each other warm. A rope with three strands is hard to break.",
-      old: [],
+      old: [
+        ["mhenry", "\"It is our own fault if we do not enjoy ourselves.\""],
+      ],
       today: [{ who: "Mark Copeland", say: "Friends help each other work, get up again and stay strong.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ec/ec_04.htm" }],
     },
     { v: [13, 16], head: "People forget",
       text: "A poor child who is wise is better than an old king who won't listen. But crowds forget their heroes fast.",
       old: [
+        ["mhenry", "\"Wisdom and virtue will gain men honour even under the disadvantages of youth and poverty.\""],
         ["gill", "Joseph was young, \"poor and friendless, but wise.\""],
       ],
     },
@@ -144,7 +151,9 @@ export default {
     },
     { v: [23, 29], head: "Hard to figure out",
       text: "He looked for wise people and could hardly find any. His words about women sound harsh. Many readers think that he's talking about the people he'd known himself, since Solomon had many wives who led him away from God. God made people good, and we went our own way.",
-      old: [],
+      old: [
+        ["mhenry", "\"He owns and laments the deficiencies of his wisdom.\""],
+      ],
       today: [{ who: "Mark Copeland", say: "A thousand wives and concubines wasn't a fair group to judge by!", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ec/ec_07.htm" }],
     },
   ],
@@ -217,7 +226,9 @@ export default {
     },
     { v: [7, 10], head: "Enjoy being young",
       text: "The sunshine feels good! Be happy while you're young, and remember that God cares about how you live.",
-      old: [],
+      old: [
+        ["mhenry", "\"It is pleasant by it to see other things, the many agreeable prospects this world gives us.\""],
+      ],
       today: [{ who: "Mark Copeland", say: "God gave young people lots of energy, and He's glad when they use it for good things.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ec/ec_10.htm" }],
     },
   ],
@@ -232,7 +243,9 @@ export default {
     },
     { v: [9, 12], head: "Words like nails",
       text: "The Preacher worked hard to find the right words and to tell the truth. Wise words can poke us to get moving, and they can hold us steady like nails.",
-      old: [],
+      old: [
+        ["mhenry", "\"What good will acceptable words do us if they be not upright and words of truth?\""],
+      ],
       today: [{ who: "Mark Copeland", say: "Nobody can read every book, so choose good teachers.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ec/ec_11.htm" }],
     },
     { v: [13, 14], head: "The end of the matter",

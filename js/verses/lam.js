@@ -86,6 +86,7 @@ export default {
     { v: [21, 22], head: "It will end",
       text: "Edom laughed at Jerusalem, but its turn will come. And Jerusalem's time away from home will be over one day.",
       old: [
+        ["gill", "\"When God pardons sins, he is said to cover them\"."],
         ["wesley", "he says to Edom, \"but thy joy shall be but for a little time.\""],
       ],
     },
