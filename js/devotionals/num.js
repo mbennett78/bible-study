@@ -21,6 +21,30 @@ export default {
     reflect: "Whom could you say these words over today?",
     extra: [{ about: "In your words", ask: "What does it mean to have someone's face shine when they see you?" }],
   },
+  9: {
+    think: [
+      { about: "Waiting", ask: "Are you better at staying or at going? Which one do you need now?" },
+      { about: "Grief", ask: "These men had been touched by death and were afraid of being left out. How can people in grief be included?" },
+    ],
+    title: "When the cloud moved",
+    verse: "18",
+    quote: "As long as the cloud remained over the tabernacle, they remained encamped.",
+    read: "Some men can't keep the Passover because they've been near a dead body. They ask why they should miss out, and God gives them another date. Then we hear about the cloud. When it lifts, the people go. When it stays, they stay, for one night, for a month or for longer. They never know ahead of time.",
+    reflect: "How do you know when it's time to move, and when it's time to wait?",
+    extra: [{ about: "Moving", ask: "What would you pack if you might leave any morning?" }],
+  },
+  10: {
+    think: [
+      { about: "With others", ask: "Whom could you ask to come along? What could they see that you can't?" },
+      { about: "Moving", ask: "What did you feel the last time you left a place for good?" },
+    ],
+    title: "Come with us",
+    verse: "29",
+    quote: "Come with us, and we will treat you well, for the LORD has promised good things to Israel.",
+    read: "Leaving Mount Sinai, the trumpets sound and the camp sets out, every tribe in its place. Moses asks his relative Hobab to come along. He says no, he's going home. Moses asks again: you know this wilderness, and you could be our eyes. God's cloud leads them, and Moses still asks a person for help.",
+    reflect: "Moses had a prayer for setting out and one for coming to rest. What would yours be?",
+    extra: [{ about: "Family", ask: "How is everyone given a place when your family goes somewhere?" }],
+  },
   11: {
     think: [
       { about: "Work", ask: "What are you carrying that was never meant for one person?" },
@@ -69,6 +93,18 @@ export default {
     reflect: "What would you do next if you weren't afraid?",
     extra: [{ about: "Prayer", ask: "Moses prays for the people who are complaining about him. Whom would that be for you?" }],
   },
+  17: {
+    think: [
+      { about: "Nature", ask: "What have you seen grow where you didn't expect anything?" },
+      { about: "With others", ask: "What helps to end an argument that has gone on for too long?" },
+    ],
+    title: "Almonds on a dry stick",
+    verse: "8",
+    quote: "had sprouted, put forth buds, blossomed, and produced almonds.",
+    read: "People have been arguing about who should be priest. God doesn't settle it with more arguing. Twelve leaders each hand over a staff with a name on it, and the staffs are left in the tent overnight. In the morning one of them, Aaron's, has buds, flowers and almonds. A dead stick is alive.",
+    reflect: "What in your life looks like a dry stick right now?",
+    extra: [{ about: "Church life", ask: "How can you tell that someone's work for God is bearing fruit?" }],
+  },
   20: {
     think: [
       { about: "Feelings", ask: "What is usually underneath it when you snap at people?" },
@@ -106,6 +142,30 @@ export default {
     extra: [
       { about: "Money", ask: "Balaam said that a house full of silver couldn't change his answer. What offer would be hard for you to refuse?" },
     ],
+  },
+  23: {
+    think: [
+      { about: "Everyday life", ask: "Balak tried another view to get another answer. When have you asked again until you heard what you wanted?" },
+      { about: "With others", ask: "Who has said something good about you when somebody expected the opposite?" },
+    ],
+    title: "He can't be hired to curse",
+    verse: "19",
+    quote: "Does He speak and not act? Does He promise and not fulfill?",
+    read: "King Balak has brought Balaam to curse Israel. They build seven altars, and Balaam opens his mouth, and out comes a blessing. Balak takes him to another hilltop, where the view is different, and it happens again. Balaam says that he can only say what God puts in his mouth.",
+    reflect: "Which promise of God would you like to hold on to?",
+    extra: [{ about: "Work", ask: "What would you refuse to say, even if someone paid you?" }],
+  },
+  24: {
+    think: [
+      { about: "Nature", ask: "What do you think about when you look at the stars?" },
+      { about: "Family", ask: "If someone looked down on your home from a hill, what would you like them to say about it?" },
+    ],
+    title: "A star will come",
+    verse: "17",
+    quote: "I see him, but not now; I behold him, but not near.",
+    read: "Balaam looks out over the tents and says how lovely they are, like gardens beside a stream. Balak is furious and sends him home without his reward. Before he goes, Balaam speaks of a star that will come from Jacob. Many Christians have heard Jesus in those words, and others think of King David.",
+    reflect: "What are you hoping for that isn't here yet?",
+    extra: [{ about: "Work", ask: "Balaam lost his pay for what he said. When has it cost you something to be honest?" }],
   },
   27: {
     think: [

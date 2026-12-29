@@ -65,6 +65,18 @@ export default {
     reflect: "What good thing in your life did you not earn?",
     extra: [{ about: "At the table", ask: "He says to eat, be satisfied and bless the LORD (verse 10). How do you give thanks at your table?" }],
   },
+  9: {
+    think: [
+      { about: "Everyday life", ask: "What good thing in your life could you never have earned?" },
+      { about: "Prayer", ask: "Who has prayed for you when you were at your worst?" },
+    ],
+    title: "Not because you were so good",
+    verse: "6",
+    quote: "it is not because of your righteousness that the LORD your God is giving you this good land to possess",
+    read: "Moses knows what the people may say to themselves once they're in the new land: we earned this. He tells them three times that it isn't so. He reminds them of the golden calf, and of how he lay on the ground before God for forty days, asking Him not to give up on them.",
+    reflect: "How would today look if you saw it all as a gift?",
+    extra: [{ about: "Family", ask: "Which embarrassing story does your family tell, and what does it teach you?" }],
+  },
   10: {
     think: [
       { about: "Second chances", ask: "When did someone let you start over with a clean copy?" },
@@ -125,6 +137,20 @@ export default {
     reflect: "Where in your own story did you call out, and what came next?",
     extra: [{ about: "With others", ask: "Who should be at your table when you celebrate?" }],
   },
+  29: {
+    think: [
+      { about: "Everyday life", ask: "Which question might stay a secret for as long as you live? Can you be at peace with that?" },
+      { about: "Thanks", ask: "What has lasted much longer than you expected, like those sandals?" },
+    ],
+    title: "Secret things",
+    verse: "29",
+    quote: "The secret things belong to the LORD our God, but the things revealed belong to us and to our children forever",
+    read: "Everyone is standing there: leaders, children, women, and the foreigners who cut the wood and draw the water. God makes His promise with all of them, and with people who aren't there yet. He reminds them that their sandals lasted for forty years. Some things only He knows, and some He has told us.",
+    reflect: "What do you already know that God wants? Where could you start?",
+    extra: [
+      { about: "With others", ask: "Woodcutters and water carriers stood beside the leaders. Who gets left out of the important moments today?" },
+    ],
+  },
   30: {
     think: [
       { about: "Everyday life", ask: "When have you looked far away for something that was close to home?" },
@@ -151,6 +177,18 @@ export default {
     read: "Moses is a hundred and twenty years old, and he won't be crossing the river. He hands everything over to Joshua in front of all the people, and he gives him these words to take along.",
     reflect: "What is ahead of you that you wish someone would go through first?",
     extra: [{ about: "Everyday life", ask: "What is hard about not getting to finish something yourself?" }],
+  },
+  32: {
+    think: [
+      { about: "Music", ask: "Which song has taught you something you've never forgotten?" },
+      { about: "Hard times", ask: "Do you find it easier to remember God in good times or in bad ones? Why?" },
+    ],
+    title: "Like an eagle over its nest",
+    verse: "11",
+    quote: "As an eagle stirs up its nest and hovers over its young, He spread His wings to catch them",
+    read: "Moses teaches the people a song. God is a rock, he sings, and a father. He found them in a howling wilderness and carried them as an eagle carries its young. When life got good, they forgot Him. The song has hard words, and it ends with mercy. Then God tells Moses to climb a mountain and look at the land.",
+    reflect: "When did you feel stirred out of the nest, and who caught you?",
+    extra: [{ about: "Family", ask: "“Ask your father, and he will tell you.” What would you like to ask an older person while you can?" }],
   },
   33: {
     think: [

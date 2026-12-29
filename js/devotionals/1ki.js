@@ -1,5 +1,29 @@
 // 1 Kings: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  1: {
+    think: [
+      { about: "Family", ask: "What makes it hard to correct someone you love? What happens when nobody does?" },
+      { about: "Growing older", ask: "How can older people be kept in the picture when decisions are made about the family?" },
+    ],
+    title: "He never asked him why",
+    verse: "6",
+    quote: "His father had never once reprimanded him",
+    read: "David is old and always cold. His son Adonijah decides that he'll be king, and he throws a party. The Bible says that his father had never questioned anything he did. Nathan and Bathsheba go to David, and he keeps the promise he'd made: Solomon will be king. The other party is over in a minute.",
+    reflect: "Is there an old promise that you should keep now, while you can?",
+    extra: [{ about: "Work", ask: "Who wasn't invited, and what did that tell you?" }],
+  },
+  2: {
+    think: [
+      { about: "Family", ask: "What would you like to tell the next generation, if you could say only one thing?" },
+      { about: "Looking back", ask: "Whose kindness would you want your family to remember when you're gone?" },
+    ],
+    title: "Last words",
+    verse: "3",
+    quote: "so that you may prosper in all you do and wherever you turn",
+    read: "David tells his son to be strong and to walk in God's ways. He tells him to be kind to a family that once helped him. He also hands him some old scores to settle, and Solomon settles them with the sword. The last words of a great man have both in them, faith and grudges.",
+    reflect: "Which old grudge should end with you and not be passed on?",
+    extra: [{ about: "Everyday life", ask: "What good advice did someone give you near the end of their life?" }],
+  },
   3: {
     think: [
       { about: "At work", ask: "What part of your job do you still not feel ready for?" },
@@ -14,6 +38,18 @@ export default {
     read: "Solomon says he is only a little child who doesn't know how to go out or come in. He asks for help to do his job well. God is pleased that he didn't ask for a long life, for riches, or for his enemies to die.",
     reflect: "What would you ask for if you thought only about the people who depend on you?",
     extra: [{ about: "Prayer", ask: "What do you ask God for most often?" }],
+  },
+  5: {
+    think: [
+      { about: "With others", ask: "Which friendship did you inherit from your parents?" },
+      { about: "Work", ask: "Solomon said that nobody could cut timber like the Sidonians. Whose skill do you admire and need?" },
+    ],
+    title: "Cedars from a friend",
+    verse: "7",
+    quote: "Blessed be the LORD this day! He has given David a wise son over this great people!",
+    read: "Solomon wants to build the temple, and he needs wood. Hiram, king of Tyre, was a friend of his father. He sends cedars down the coast on rafts, and Solomon sends wheat and oil. It's a beautiful piece of teamwork. The chapter also says that thousands of men were made to work on it. Later, that would cause anger (1 Kings 12).",
+    reflect: "What are you building, and who should be part of it?",
+    extra: [{ about: "The news", ask: "Who does the hard work behind something beautiful, and how are they treated?" }],
   },
   8: {
     think: [
@@ -44,6 +80,18 @@ export default {
       },
     ],
   },
+  11: {
+    think: [
+      { about: "Everyday life", ask: "What has slowly changed in you over the years, for better or for worse?" },
+      { about: "Growing older", ask: "What helps a person finish well?" },
+    ],
+    title: "When his heart turned",
+    verse: "4",
+    quote: "he was not wholeheartedly devoted to the LORD his God",
+    read: "Solomon had asked God for wisdom, and God had come to him twice. It doesn't end the way it began. He marries hundreds of women, builds shrines for their gods, and his heart slowly turns. Nobody loses their way in one day. A prophet tears a new cloak into twelve pieces to show what will become of the kingdom.",
+    reflect: "What has a hold on your heart that you hadn't planned on?",
+    extra: [{ about: "Family", ask: "How do the people closest to us shape what we love?" }],
+  },
   12: {
     think: [
       { about: "At work", ask: "What is the best thing a boss ever did for you when you were worn out?" },
@@ -55,6 +103,18 @@ export default {
     read: "The people ask their new king for one thing: a lighter load. The older men tell Rehoboam to serve them and speak kindly. His friends tell him to sound tough. He listens to his friends, and in one conversation he loses most of the kingdom.",
     reflect: "Whose load could you make lighter this week?",
     extra: [{ about: "Everyday life", ask: "When has a harsh answer cost you more than you expected?" }],
+  },
+  13: {
+    think: [
+      { about: "Church life", ask: "How do you check it when someone says, God told me to tell you?" },
+      { about: "Everyday life", ask: "Is it harder for you to say no to a king or to a friendly old man?" },
+    ],
+    title: "An angel told me so",
+    verse: "18",
+    quote: "The old prophet was lying to him",
+    read: "A man of God speaks bravely to a king, prays for him, and turns down a reward. God has told him not to eat there. Then an old prophet says that an angel has given him a different message. It isn't true, and the man believes him. It costs him his life. It's a strange, sad story, and even the old prophet mourns.",
+    reflect: "What has God already made clear to you, whatever anyone else may say?",
+    extra: [{ about: "With others", ask: "Has someone misled you by using God's name? What has helped you since?" }],
   },
   17: {
     think: [
@@ -101,6 +161,18 @@ export default {
       },
     ],
   },
+  20: {
+    think: [
+      { about: "Everyday life", ask: "About what have you boasted too early?" },
+      { about: "Hard times", ask: "Where do you find it easier to believe in God, on the hills or in the valleys?" },
+    ],
+    title: "God of the hills and the valleys",
+    verse: "11",
+    quote: "The one putting on his armor should not boast like one taking it off.",
+    read: "The king of Aram has a huge army and an even bigger mouth. He's drinking in his tent when a small group from Israel drives him off. His men say that Israel's God must be a god of the hills, so next time they'll fight on flat ground. They lose there, too. Ahab wins, and then he doesn't do what God wanted.",
+    reflect: "Is there a part of your life that you think of as outside God's reach?",
+    extra: [{ about: "With others", ask: "Ahab went home sullen and angry when someone told him the truth. How do you take it?" }],
+  },
   21: {
     think: [
       { about: "Everyday life", ask: "How do you act when you hear “no”? How would your family describe it?" },
@@ -112,5 +184,17 @@ export default {
     read: "King Ahab wants Naboth's vineyard for a vegetable garden. Naboth says no, because it belonged to his family. Ahab goes to bed sulking and won't eat. Jezebel has Naboth falsely accused and killed, and Ahab goes to take the land. God sends Elijah to meet him there. When Ahab humbles himself, God notices that, too.",
     reflect: "What do you own that you wouldn't sell at any price? Why?",
     extra: [{ about: "With others", ask: "God saw what happened to Naboth. Who needs someone to notice what was done to them?" }],
+  },
+  22: {
+    think: [
+      { about: "Work", ask: "When has everyone in the room agreed, and you thought, this isn't right?" },
+      { about: "The news", ask: "Where do you get news that you don't like to hear? Why does that matter?" },
+    ],
+    title: "The one who said no",
+    verse: "14",
+    quote: "As surely as the LORD lives, I will speak whatever the LORD tells me.",
+    read: "Four hundred prophets tell King Ahab what he'd like to hear. There's one more, Micaiah, and Ahab can't stand him, because he never has good news. A messenger tells him to say the same as everyone else. He tells the truth and is put in prison. Ahab goes to war in disguise, and an arrow finds him anyway.",
+    reflect: "Whom do you avoid because they tell you the truth?",
+    extra: [{ about: "With others", ask: "Jehoshaphat kept asking whether there was someone else to ask. When has a second opinion helped you?" }],
   },
 };
