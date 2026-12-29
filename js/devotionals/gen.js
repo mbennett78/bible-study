@@ -36,6 +36,54 @@ export default {
       { about: "Rest", ask: "Each day here has an evening and a morning. What would you change about the rhythm of your own days?" },
     ],
     more: [{ who: "BibleProject", what: "Guide to Genesis", url: "https://bibleproject.com/guides/book-of-genesis/" }],
+    parts: [
+      {
+        verses: "1-5",
+        title: "Before anything else",
+        quote: "Now the earth was formless and void, and darkness was over the surface of the deep.",
+        read: "The Bible doesn't explain where God came from. He is simply there. The earth is dark and shapeless, and His Spirit is already near it. He speaks, and there is light. The first thing He calls good is the light.",
+        asks: [
+          "What in your life feels shapeless right now? What do you make of God being near before anything is in order?",
+          "Light comes before the sun is named. Where have you seen a little light arrive before the problem was solved?",
+        ],
+      },
+      {
+        verses: "6-13",
+        title: "Room to live",
+        quote: "Let the waters under the sky be gathered into one place, so that the dry land may appear.",
+        read: "Here God mostly makes room. He separates water from water and sea from land. Only then do plants grow, and they come carrying seed, ready for a next year that hasn't happened yet.",
+        asks: [
+          "God makes space before He fills it. Where does your week need some empty space?",
+          "What have you planted, in a garden or in a person, that you may not see fully grown?",
+        ],
+      },
+      {
+        verses: "14-25",
+        title: "Everything alive",
+        quote: "Let the waters teem with living creatures, and let birds fly above the earth in the open expanse of the sky.",
+        read: "Sun, moon, fish, birds, cattle and crawling things all get their turn. The sea creatures and birds are the first to be blessed. And the stars, which fill the whole sky, get one short sentence.",
+        asks: [
+          "Which living thing makes you stop and look? What do you notice about its Maker when you do?",
+          "What did you love about the natural world as a child? When did you last spend time with it?",
+        ],
+      },
+      {
+        verses: "26-31",
+        title: "Given something to look after",
+        quote: "Behold, I have given you every seed-bearing plant on the face of all the earth",
+        read: "People are made in God's image, blessed, and given work to do in the world He made. They're given food, too, and nobody has earned it yet. God looks at all of it together, and this time the word is “very good.”",
+        asks: [
+          "What has been put in your care: a person, a job, a home, a piece of land? How is it doing?",
+          "The food here is simply given. What have you been given that you didn't earn?",
+        ],
+      },
+    ],
+    today: {
+      title: "And the stars as well",
+      read: "Whoever first heard this chapter could step outside at night and see thousands of stars. Many of us can't. In 2016 scientists put together a world map of light at night. It showed that about a third of the people on earth can no longer see the Milky Way, and in the United States about 8 in 10 can't. “We've got whole generations of people in the United States who have never seen the Milky Way,” said Chris Elvidge, one of the scientists.\nThe stars are still there. National parks such as Yellowstone are among the places dark enough to see them well.",
+      from: [{ who: "CIRES, University of Colorado Boulder, 2016", url: "https://cires.colorado.edu/news/milky-way-now-hidden-one-third-humanity" }],
+      ask: "What good thing is still there in your life, but hard to see because of everything that is lit up in front of it?",
+    },
   },
   2: {
     think: [
