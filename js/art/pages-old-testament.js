@@ -595,13 +595,13 @@ const writing = (chapter) =>
   storybook(chapter, "writing", "King Belshazzar gives a great feast and drinks from the cups of God's temple. The fingers of a hand write on the wall, and the king is frightened. Daniel tells him what the writing means.", [
     { from: 1, words: "King Belshazzar gives a great feast. They drink from gold cups that were taken from God’s temple.", seconds: 9, parts: [backdrop("persian_palace_room"), someone("man_green", 84, { ...air, y: 182, size: 102, hops: true }), someone("elder_red", 180, { ...air, y: 180, size: 102 }), someone("man_blue", 276, { ...air, y: 182, size: 102, flip: true, talks: true }), paint(table(180, 198, 290))] },
     { from: 5, words: "The fingers of a hand write on the wall! The king is so frightened that his knees knock together. They send for Daniel.", seconds: 12, parts: [backdrop("writing_on_wall")] },
-    { from: 17, words: "Daniel tells the king the truth. The king was proud and did not honor God, and now his kingdom will be given to others.", seconds: 10, parts: [backdrop("persian_palace_room"), someone("daniel_serious", 180, { size: 122, talks: true })] },
+    { from: 17, words: "Daniel tells the king the truth. He was proud and did not honor God, so his kingdom will go to others. That same night, it does!", seconds: 10, parts: [backdrop("persian_palace_room"), someone("daniel_serious", 180, { size: 122, talks: true })] },
   ]);
 
 // Jeremiah watches a potter shape clay (Jeremiah 18:1-4), and God speaks to him about His people (18:5-6).
 const potter = (chapter) =>
   storybook(chapter, "potter", "Jeremiah watches a potter shape a clay jar. It goes wrong, so the potter makes it into a new one. God says His people are like clay in His hand.", [
-    { from: 1, words: "God sends Jeremiah to watch a potter. A clay jar goes wrong, so the potter shapes it into a new one.", seconds: 11, parts: [backdrop("jeremiah_potter")] },
+    { from: 1, words: "Jeremiah watches the potter work at his wheel. A clay jar goes wrong, so the potter shapes it into a new one.", seconds: 11, parts: [backdrop("jeremiah_potter")] },
     { from: 5, words: "God says His people are like that clay in the potter’s hand.", seconds: 10, parts: [backdrop("jeremiah_potter")] },
   ]);
 
@@ -613,7 +613,7 @@ const offering = (chapter) =>
 const tabernacle = onePicture("The tabernacle stands finished in the desert, and a bright cloud covers it.", "The tabernacle, a tent for worshiping God, is finished. A cloud covers it, and the glory of the LORD fills it.", "tabernacle_cloud");
 const bronze = onePicture("Moses holds up a bronze snake on a pole, and the people look at it.", "Snakes bite the people, and they are sorry for what they said. God tells Moses to put a bronze snake on a pole. Everyone who looks at it lives.", "bronze_serpent_pole");
 const nebo = onePicture("Moses stands on a mountain and looks out over the land God promised.", "God shows Moses the whole land He promised to His people. Moses sees it from the mountain, and there he dies.", "moses_promised_land", { hush: true });
-const temple = onePicture("The ark is in the new temple, and a bright cloud fills it while King Solomon and the priests watch.", "The priests bring the ark into the new temple. A cloud fills it, for the glory of the LORD is there.", "solomon_temple_cloud");
+const temple = onePicture("The ark is in the new temple, and a bright cloud fills it while King Solomon and the priests watch.", "The temple is finished! The priests bring the ark into it. A cloud fills it, for the glory of the LORD is there.", "solomon_temple_cloud");
 const sheba = onePicture("The queen of Sheba brings gifts to King Solomon and asks him questions.", "The queen of Sheba comes a long way to ask King Solomon hard questions. He answers them all, and she praises God.", "queen_sheba_visits_solomon");
 const hezekiah = onePicture("King Hezekiah kneels in the temple with a letter spread out in front of him.", "King Hezekiah gets a letter with threats in it. He spreads it out before the LORD and prays, and God saves the city.", "hezekiah_prays_letter");
 const seraphs = onePicture("In the temple, Isaiah sees a bright throne, smoke, and seraphs with six wings.", "Isaiah sees a vision of the LORD’s glory. Seraphs, each with six wings, call to one another that the LORD is holy.", "isaiah_temple_seraphs");
