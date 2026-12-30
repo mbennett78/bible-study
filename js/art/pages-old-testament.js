@@ -1,5 +1,6 @@
 // The kids' picture books for the Old Testament. Tools: js/art/picture-book.js and scenery.js.
 // Each page follows its passage, in order. God is never drawn as a person.
+import { RISES, towerRises } from "./tower-of-babel.js";
 import { DESERT_ROAD, downTheRoad } from "./on-the-road.js";
 import { backdrop, onePicture, paint, pictureBook, put, someone, storybook, together } from "./picture-book.js";
 import { FALL_SECONDS, THROW_SECONDS, giantIsDown, stoneHits } from "./goliath-falls.js";
@@ -115,7 +116,7 @@ const noah = (chapter) =>
 // God shows Abram the stars: so many will his children be (15:5).
 const stars = (chapter) =>
   storybook(chapter, "stars", "Abram stands outside his tent at night and looks up. The sky fills with more stars than anyone could count.", [
-    { from: 1, words: "Abram talks with God in the night. He has no children of his own.", seconds: 7, parts: [backdrop("hills_dusk"), paint(tent(276, 174, 1.1)), someone("abraham_sad", 128)] },
+    { from: 1, words: "Abram talks with God in the night. He has no children of his own.", seconds: 7, parts: [backdrop("hills_dusk"), paint(tent(276, 174, 1.1)), someone("abraham_sad", 128, { talks: true })] },
     { from: 5, words: "God shows him the stars. That is how big Abram’s family will be!", seconds: 12, parts: [backdrop("abraham_stars_descendants")] },
   ]);
 
@@ -125,7 +126,7 @@ const isaacBorn = (chapter) =>
     { from: 1, words: "Abraham and Sarah are very old, and they have waited a long time for God’s promise.", seconds: 7, parts: [backdrop("hills_dusk"), paint(tent(282, 178, 1.15)), put("olive_tree", 40, 164, 96, { loop: "sway" }), someone("abraham_sad", 118), someone("sarah_older_neutral", 196)] },
     { from: 3, words: "At last baby Isaac is here, and Sarah laughs with joy.", seconds: 13, parts: [
       backdrop("green_pasture"),
-      someone("abraham", 92, { size: 114 }), someone("sarah_infant_isaac", 268, { flip: true, size: 122 }),
+      someone("abraham", 92, { size: 114, hops: true }), someone("sarah_infant_isaac", 268, { flip: true, size: 122 }),
       put("lamb", 332, 196, 44, { loop: "breathe" }),
     ] },
     { from: 14, words: "Hagar and her son Ishmael are sent away into the desert. Their water is gone, and Hagar cries.", seconds: 9, parts: [backdrop("wilderness_desert_road"), someone("young_woman_crying_rust", 158, { mood: "cry", size: 108 }), someone("boy_scared", 216, { size: 82, flip: true })] },
@@ -209,13 +210,13 @@ const jordan = (chapter) =>
   storybook(chapter, "jordan", "The Jordan River is full to its banks. Priests step in carrying the ark of the covenant, the water stops, and all the people walk across on dry ground.", [
     { from: 1, words: "The river is in the way. The priests go first, carrying the ark of the covenant.", seconds: 8, parts: [
       backdrop("nile_shore"),
-      someone("man_blue", 66, { y: 190, size: 100 }), someone("elder_red", 206, { y: 190, size: 100 }), put("ark_of_the_covenant", 136, 182, 84, { ...air }), someone("joshua_armored_neutral", 288, { y: 192, size: 106, flip: true }),
+      someone("man_blue", 66, { y: 190, size: 100, comes: -1 }), someone("elder_red", 206, { y: 190, size: 100, comes: -1 }), put("ark_of_the_covenant", 136, 182, 84, { ...air, comes: -1 }), someone("joshua_armored_neutral", 288, { y: 192, size: 106, flip: true }),
     ] },
     { from: 14, words: "When the priests step in, the water stops flowing.", seconds: 10, parts: [backdrop("jordan_crossing_ark")] },
     { from: 17, words: "The priests stand still in the middle, and all the people cross on dry ground.", seconds: 14, parts: [
       backdrop("wilderness_desert_road"), put("parted_sea_right_wall", 330, 192, 150, { ...air, wide: true }),
       someone("man_blue", 116, { y: 150, size: 76 }), someone("elder_red", 226, { y: 150, size: 76 }), put("ark_of_the_covenant", 172, 146, 64, air),
-      someone("joshua_armored_neutral", 60, { size: 96 }), someone("youth_rust", 128, { size: 84 }), someone("young_woman_standing_gold", 196, { size: 88 }), put("lamb", 244, 197, 42, { loop: "breathe" }),
+      someone("joshua_armored_neutral", 60, { size: 96 }), someone("youth_rust", 128, { size: 84, goes: 1 }), someone("young_woman_standing_gold", 196, { size: 88, goes: 1 }), put("lamb", 244, 197, 42, { loop: "breathe", goes: 1 }),
     ] },
   ]);
 
@@ -319,9 +320,9 @@ const rainbow = (chapter) =>
 // (11:4-9).
 const babel = (chapter) =>
   storybook(chapter, "babel", "People build a tall tower to make themselves famous. God mixes up their language, and they cannot understand one another. They stop building and go off in every direction.", [
-    { from: 1, words: "People build a tall tower to make themselves famous.", seconds: 9, parts: [backdrop("wilderness_desert_road"), paint(tower(190, 170, 4)), someone("man_green", 62, { size: 98 }), someone("joshua", 306, { size: 98, flip: true }), put("stones", 122, 196, 40)] },
+    { from: 1, words: "People build a tall tower to make themselves famous.", seconds: RISES, parts: towerRises() },
     { from: 5, words: "God mixes up their language. They cannot understand one another, and they scatter in every direction.", seconds: 12, parts: [
-      backdrop("desert_dusk"), paint(tower(190, 170, 5)),
+      backdrop("desert_dusk"), paint(tower(184, 174, 4)),
       ...[["man_green_sad", 60, false], ["youth_rust_sad", 116, false], ["joshua_sad", 252, true], ["young_woman_worried_rust", 312, true]].map(([n, x, flip]) => someone(n, x, { flip: !flip, size: 92 })),
       ...[[92, "△ ○"], [168, "□ ~"], [246, "◇ +"], [306, "∩ ∴"]].map(([x, t], i) => paint(`<path d="M${x - 24} 46 q 0 -16 24 -16 t 24 16 t -24 16 q -4 0 -8 -1 l -8 10 l 1 -13 q -9 -4 -9 -12" fill="#fff" stroke="#5b3a1e" stroke-width="1.8"/><text x="${x}" y="52" font-size="17" text-anchor="middle" fill="#5b3a1e">${t}</text>`, { at: { "0-6": [0, 0, 0], [`${12 + i * 4}-34`]: [0, 0, 1], "42-100": [0, 0, 0] } })),
     ] },
@@ -339,7 +340,7 @@ const rachel = (chapter) =>
 // ground, thin as frost, and each one gathers enough (16:13-18).
 const manna = (chapter) =>
   storybook(chapter, "manna", "God's people are hungry in the desert. In the evening God sends quail, small birds to eat. In the morning small white flakes cover the ground. It is bread from God, and everyone gathers enough to eat.", [
-    { from: 1, words: "God’s people are hungry in the desert, and they grumble.", seconds: 8, parts: [backdrop("desert_dusk"), paint(tent(308, 168, 0.95)), someone("man_green_sad", 74, { size: 104 }), someone("moses_staff_solemn", 238, { flip: true, size: 108 }), someone("youth_rust_sad", 130, { size: 90 }), someone("young_woman_worried_rust", 182, { size: 102 })] },
+    { from: 1, words: "God’s people are hungry in the desert, and they grumble.", seconds: 8, parts: [backdrop("desert_dusk"), paint(tent(308, 168, 0.95)), someone("man_green_sad", 74, { size: 104, talks: true }), someone("moses_staff_solemn", 238, { flip: true, size: 108 }), someone("youth_rust_sad", 130, { size: 90, talks: true, start: 3 }), someone("young_woman_worried_rust", 182, { size: 102 })] },
     { from: 13, words: "That evening God sends quail, and the birds cover the camp.", seconds: 10, parts: [backdrop("quail_evening")] },
     { from: 14, words: "In the morning, small white flakes cover the ground. It is bread from God, and everyone gathers enough to eat.", seconds: 12, parts: [backdrop("manna_morning")] },
   ]);
@@ -412,10 +413,10 @@ const jobHappy = () =>
 // pitches his tent (Genesis 12:1-8).
 const abram = (chapter) =>
   storybook(chapter, "abram", "God tells Abram to leave his home and go to a land He will show him. Abram sets out with Sarai, his nephew Lot and all they have. In the new land he builds an altar to the Lord.", [
-    { from: 1, words: "God tells Abram to leave his home and go to a land He will show him.", seconds: 8, parts: [backdrop("flat_roof_home"), paint(beam(130, 170), { at: shows(12, 40) }), someone("abraham", 130, { size: 116 })] },
+    { from: 1, words: "God tells Abram to leave his home and go to a land He will show him.", seconds: 8, parts: [backdrop("flat_roof_home"), paint(beam(130, 170), { at: shows(12, 40) }), someone("abraham", 130, { size: 116, bows: true })] },
     { from: 4, words: "Abram sets out with Sarai, his nephew Lot and all they have.", seconds: 13, parts: downTheRoad(13, DESERT_ROAD, [["camel", 52, 108, 190], ["sheep", 118, 46, 199], ["sarah_older_neutral", 166, 104], ["timothy", 226, 98], ["abraham", 292, 114]], { hop: 1.5 }) },
     { from: 6, words: "They come to the land of Canaan. God promises to give this land to Abram’s family.", seconds: 11, parts: [backdrop("abraham_promised_land")] },
-    { from: 8, words: "Abram builds an altar to the Lord.", seconds: 11, parts: [backdrop("hills_dusk"), put("olive_tree", 40, 164, 118, { loop: "sway" }), paint(tent(306, 172, 0.95)), paint(altar(196, 188, 1)), paint(beam(150, 150), { at: shows(15, 40) }), someone("abraham", 116, { size: 112 }), someone("sarah_older_neutral", 268, { size: 96 })] },
+    { from: 8, words: "Abram builds an altar to the Lord.", seconds: 11, parts: [backdrop("hills_dusk"), put("olive_tree", 40, 164, 118, { loop: "sway" }), paint(tent(306, 172, 0.95)), paint(altar(196, 188, 1)), paint(beam(150, 150), { at: shows(15, 40) }), someone("abraham", 116, { size: 112, bows: true }), someone("sarah_older_neutral", 268, { size: 96 })] },
   ]);
 
 // Goliath shouts, and Israel is afraid (1 Samuel 17:8-11, 24). David brings food and hears him
@@ -445,8 +446,8 @@ const giant = (chapter) =>
 // Three visitors come to Abraham's tent; Sarah hears that she will have a son, and laughs (18:1-15).
 const visitors = (chapter) =>
   storybook(chapter, "visitors", "Three visitors come to Abraham's tent, and he brings them food. Sarah listens at the door and hears that she will have a son. She laughs, for she is very old. But nothing is too hard for God.", [
-    { from: 1, words: "Three visitors come to Abraham’s tent, and he hurries to bring them food.", seconds: 10, parts: [backdrop("wilderness_desert_road"), paint(tent(52, 172, 1.1)), someone("abraham", 120, { size: 108 }), put("bread_basket", 166, 196, 48), someone("man_blue", 212, { size: 100, flip: true }), someone("man_green", 262, { size: 102, flip: true }), someone("asher", 312, { size: 100, flip: true })] },
-    { from: 9, words: "Sarah hears that she will have a son, and she laughs to herself. She is very old! But nothing is too hard for the Lord.", seconds: 10, parts: [backdrop("wilderness_desert_road"), paint(tent(116, 182, 2)), someone("sarah_older_surprised", 116, { size: 116 }), someone("abraham", 240, { size: 106 }), someone("asher", 308, { size: 100, flip: true })] },
+    { from: 1, words: "Three visitors come to Abraham’s tent, and he hurries to bring them food.", seconds: 10, parts: [backdrop("wilderness_desert_road"), paint(tent(52, 172, 1.1)), someone("abraham", 120, { size: 108, bows: true }), put("bread_basket", 166, 196, 48), someone("man_blue", 212, { size: 100, flip: true, comes: 1 }), someone("man_green", 262, { size: 102, flip: true, comes: 1 }), someone("asher", 312, { size: 100, flip: true, comes: 1 })] },
+    { from: 9, words: "Sarah hears that she will have a son, and she laughs to herself. She is very old! But nothing is too hard for the Lord.", seconds: 10, parts: [backdrop("wilderness_desert_road"), paint(tent(124, 180, 1.9)), someone("sarah_older_surprised", 94, { size: 116, start: 3 }), someone("abraham", 240, { size: 106, talks: true }), someone("asher", 308, { size: 100, flip: true, talks: true })] },
   ]);
 
 // Abraham and Isaac go up the mountain (22:1-8). The angel stops Abraham, and Isaac is not harmed
@@ -585,16 +586,16 @@ const rock = (chapter) =>
 // Caleb is not (13:27-31).
 const spies = (chapter) =>
   storybook(chapter, "spies", "Moses sends twelve men to look over the land God promised. They come back with a bunch of grapes so big that two men carry it. Many of them are afraid of the people there, but Caleb is not.", [
-    { from: 1, words: "Moses sends twelve men to look over the land that God promised.", seconds: 9, parts: [backdrop("wilderness_desert_road"), put("wilderness_tents", 44, 158, 90, air), someone("moses_staff_solemn", 112, { size: 116 }), ...[["joshua", 206], ["man_green", 264], ["man_blue", 320]].map(([n, x]) => someone(n, x, { size: 98 }))] },
+    { from: 1, words: "Moses sends twelve men to look over the land that God promised.", seconds: 9, parts: [backdrop("wilderness_desert_road"), put("wilderness_tents", 44, 158, 90, air), someone("moses_staff_solemn", 112, { size: 116 }), ...[["joshua", 206], ["man_green", 264], ["man_blue", 320]].map(([n, x]) => someone(n, x, { size: 98, goes: 1 }))] },
     { from: 21, words: "The land is good! They bring back figs, pomegranates, and grapes so big that two men carry them on a pole.", seconds: 11, parts: [backdrop("spies_giant_grapes")] },
-    { from: 27, words: "The people who live there are strong, and most of the men are afraid. But Caleb says they can do it.", seconds: 10, parts: [backdrop("wilderness_desert_road"), someone("moses_staff_solemn", 60, { size: 114 }), someone("man_green", 146, { size: 106 }), ...[["man_blue_sad", 232], ["youth_rust_sad", 284], ["elder_red_sad", 320]].map(([n, x]) => someone(n, x, { size: 98, flip: true }))] },
+    { from: 27, words: "The people who live there are strong, and most of the men are afraid. But Caleb says they can do it.", seconds: 10, parts: [backdrop("wilderness_desert_road"), someone("moses_staff_solemn", 60, { size: 114 }), someone("man_green", 146, { size: 106, talks: true }), ...[["man_blue_sad", 232], ["youth_rust_sad", 284], ["elder_red_sad", 320]].map(([n, x]) => someone(n, x, { size: 98, flip: true }))] },
   ]);
 
 // King Balak sends for Balaam (Numbers 22:4-7). His donkey sees the angel of the LORD, and at last Balaam does
 // too (22:21-35).
 const balaam = (chapter) =>
   storybook(chapter, "balaam", "King Balak wants a man named Balaam to speak against God's people. On the road, Balaam's donkey sees the angel of the LORD and stops. God lets the donkey talk, and then Balaam sees the angel too.", [
-    { from: 1, words: "King Balak is afraid of God’s people. He sends men to ask Balaam to speak against them.", seconds: 9, parts: [backdrop("stone_hall"), someone("king_red_angry", 104, { mood: "blush", size: 116 }), someone("elder_red", 232, { size: 104, flip: true }), someone("man_green", 296, { size: 102, flip: true })] },
+    { from: 1, words: "King Balak is afraid of God’s people. He sends men to ask Balaam to speak against them.", seconds: 9, parts: [backdrop("stone_hall"), someone("king_red_angry", 104, { mood: "blush", size: 116, talks: true }), someone("elder_red", 232, { size: 104, flip: true, goes: 1 }), someone("man_green", 296, { size: 102, flip: true, goes: 1 })] },
     { from: 21, words: "Then God lets Balaam see the angel too, standing in the road with a sword. Balaam bows down to the ground.", seconds: 13, parts: [backdrop("balaam_donkey_angel")] },
   ]);
 

@@ -3,6 +3,7 @@
 // someone reads. Phones fetch only the pictures of the story on the screen, when it comes near.
 // styles/picture-book.css does the moving; without it, the book rests open at one still page.
 
+import { actTogether } from "./acting.js";
 import { FACES } from "./faces.js";
 import { LIVING_PLACES } from "./living-places.js";
 import { tear } from "./scenery.js";
@@ -165,7 +166,7 @@ export function storybook(chapter, name, label, pages, rest) {
   const sheets = here.map((page, p) => {
     const id = `${name}-${p}`;
     const runs = `${page.seconds || 8}s ease-in-out both`;
-    const draw = (parts, name) => drawParts(name, parts, (line) => (css += line), { runs, when: ".now " }).join("");
+    const draw = (parts, name) => drawParts(name, actTogether(parts, page.seconds || 8), (line) => (css += line), { runs, when: ".now " }).join("");
     const inside = page.gentle
       ? `<div class="pb-told">${draw(page.parts, id)}</div><div class="pb-gentle">${draw(page.gentle, `${id}g`)}</div>`
       : draw(page.parts, id);
