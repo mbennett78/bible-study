@@ -49,6 +49,7 @@
   background: radial-gradient(closest-side, rgb(60 40 20 / .34), transparent);
 }
 
+.do-wings-up, .do-wings-down { opacity: 0; } /* held still, a bird glides */
 @media (prefers-reduced-motion: no-preference) {
   /* Looking, a blink, talking, a blink */
   [data-graphics="full"] .poses:not(.held, .asleep) img { animation: pbPoses 7s step-end var(--wait) infinite; }
@@ -68,6 +69,10 @@
   [data-graphics="full"] .do-stir { animation: pbStir 6s ease-in-out infinite; }
   [data-graphics="full"] .do-swing { transform-origin: 50% 6%; animation: pbSway 5s ease-in-out infinite; }
   [data-graphics="full"] .do-nod { animation: pbNod 9s ease-in-out infinite; }
+  /* A bird's three drawings take turns, so its wings beat. */
+  [data-graphics="full"] .do-wings-up, [data-graphics="full"] .do-wings-out, [data-graphics="full"] .do-wings-down { animation: pbWingsUp .6s step-end infinite; }
+  [data-graphics="full"] .do-wings-out { animation-name: pbWingsOut; }
+  [data-graphics="full"] .do-wings-down { animation-name: pbWingsDown; }
   [data-graphics="full"] .do-glow { animation: pbGlow 5s ease-in-out infinite; }
   [data-graphics="full"] .do-rain { animation: pbRain 1.4s linear infinite; }
   [data-graphics="full"] .do-twinkle { animation: pbTwinkle 3s ease-in-out infinite; }
@@ -235,3 +240,6 @@ body.split-on #passageArt.pinned, :root[data-graphics="none"] #passageArt.pinned
   animation: sbTapStar .9s ease-out forwards;
   pointer-events: none;
 }
+@keyframes pbWingsUp { 0% { opacity: 1; } 25%, 100% { opacity: 0; } }
+@keyframes pbWingsOut { 0%, 50% { opacity: 0; } 25%, 75% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes pbWingsDown { 0%, 75%, 100% { opacity: 0; } 50% { opacity: 1; } }

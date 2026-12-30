@@ -1,6 +1,6 @@
 // Joseph (Genesis 37 and 39 to 41): the coat, the dreams, the pit, the prison, and Pharaoh's palace.
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
-import { flying, MOMENT, strides, timeline, walking } from "./real-motion.js";
+import { flying, MOMENT, onFoot, strides, timeline, walking } from "./real-motion.js";
 import { beam, dreamCloud, dreamEdge, shaded, shine, starlight } from "./scenery.js";
 
 const LEFT = { flip: true };
@@ -81,8 +81,8 @@ const hereHeComes = () => at("hill_country_olive_fig_trees",
 const PASS = 13;
 const camelsCome = () => at("wilderness_desert_road",
   someone("reuben_angry", 34, { size: 104 }), someone("levi", 84, { size: 104 }),
-  ...[[196, 100], [286, 104]].map(([x, size], i) =>
-    walking(PASS, [put("camel", x + 220, 190, size, still)], [[0.4 + i * 0.5, x + 220, 190], [8.5 + i * 0.5, x, 190]], { step: 0.75, hop: 1.4, held: [-220, 0] }),
+  ...[[216, 100], [306, 104]].map(([x, size], i) =>
+    walking(PASS, onFoot(PASS, "camel", x + 220, 190, size, [0.4 + i * 0.5, 8.5 + i * 0.5], LEFT), [[0.4 + i * 0.5, x + 220, 190], [8.5 + i * 0.5, x, 190]], { step: 0.75, hop: 1.4, held: [-220, 0] }),
   ),
   walking(PASS, [put("man_blue", 370, 194, 104, { ...LEFT, ...still })], [[0.4, 370, 194], [8.2, 146, 194]], { step: 0.6, hop: 1.8, held: [-224, 0] }),
 );
@@ -124,8 +124,8 @@ const BIRDS = 12;
 const breadDream = () => at("ancient_city_street", dusk,
   someone("man_green", 180, { size: 94 }),
   ...[[104, 48], [84, 44], [64, 40]].map(([y, size]) => put("bread_basket", 177, y, size, { ...air, ...still })),
-  flying("raven_flying", BIRDS, 44, [[0.4, 40, 72], [3, 136, 56], [BIRDS, 140, 54]]),
-  flying("raven_flying", BIRDS, 44, [[1.4, 330, 78], [4.4, 220, 52], [BIRDS, 216, 54]], true),
+  flying("raven", BIRDS, 44, [[0.4, 40, 72], [3, 136, 56], [BIRDS, 140, 54]]),
+  flying("raven", BIRDS, 44, [[1.4, 330, 78], [4.4, 220, 52], [BIRDS, 216, 54]], true),
   paint(dreamEdge),
 );
 
@@ -166,9 +166,15 @@ const thinCows = () => at("nile_bank", dusk,
   reedBed, paint(dreamEdge),
 );
 const NIGHT = 11;
+// Stars between the pillars, and light on the water.
+const NIGHT_STARS = [[50, 24], [57, 36], [60, 22], [87, 30], [95, 41], [88, 54]];
+const GLINTS = [[204, 48], [236, 56], [272, 46], [300, 62], [254, 70]];
 const pharaohSleeps = () => at("palace_night",
   put("pharaoh_asleep", 112, 200, 170, { loop: "breathe" }),
-  paint(dreamCloud("nile_bank", 240, 66, [66, 116]), { held: [0, 0, 1], at: timeline(NIGHT)([0, 2, 4, NIGHT], (t) => [0, 0, t < 3 ? 0 : 1]) }),
+  ...NIGHT_STARS.map(([x, y], i) => paint(`<circle cx="${x}" cy="${y}" r="${1 + (i % 3) * 0.3}" fill="#fff8dc"/>`, { loop: "twinkle", wait: i * 0.7 })),
+  // The river glistens in his dream.
+  together([paint(dreamCloud("nile_bank", 240, 66, [66, 116])), ...GLINTS.map(([x, y], i) => paint(`<path d="M${x - 7} ${y} q 7 -2.4 14 0 q -7 2 -14 0 Z" fill="#fff"/>`, { loop: "twinkle", wait: i * 0.8 }))],
+    { held: [0, 0, 1], at: timeline(NIGHT)([0, 2, 4, NIGHT], (t) => [0, 0, t < 3 ? 0 : 1]) }),
 );
 
 // One stalk with seven heads of grain: [x, y, turn] of each head.
@@ -206,10 +212,10 @@ const sevenAndSeven = () => at("egypt_hall",
 
 const RIDE = 11;
 const rides = () => {
-  const roll = [[0.4, 0, 0], [8, 196, 0]];
+  const roll = [[0.4, 0, 0], [8, 178, 0]];
   return at("ancient_city_street",
-    someone("man_blue", 318, { size: 100, ...LEFT }), someone("young_woman_joyful_gold", 278, { size: 96, ...LEFT }),
-    walking(RIDE, [put("joseph_egypt", -72, 172, 92, { ...air, ...still }), put("chariot", -68, 192, 96, still), put("horse", 8, 192, 92, still)], roll, { step: 0.34, hop: 1.5, inside: true, held: [196, 0] }),
+    someone("man_blue", 332, { size: 100, ...LEFT }), someone("young_woman_joyful_gold", 296, { size: 96, ...LEFT }),
+    walking(RIDE, [put("joseph_egypt", -72, 172, 92, { ...air, ...still }), put("chariot", -68, 192, 96, still), ...onFoot(RIDE, "horse", 8, 192, 92, [roll[0][0], roll.at(-1)[0]], { step: 0.24 })], roll, { step: 0.34, hop: 1.5, inside: true, held: [178, 0] }),
   );
 };
 

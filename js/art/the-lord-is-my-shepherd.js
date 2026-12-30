@@ -1,7 +1,7 @@
 // Psalm 23, all of it, a line to a page. David, who kept his father's sheep, walks through the psalm with
 // his own small flock. The Lord Himself is never drawn: only light. The words are in pages-whole-passages.js.
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
-import { fromTo, timeline, walking } from "./real-motion.js";
+import { fromTo, onFoot, timeline, walking } from "./real-motion.js";
 import { beam, shadow, shaded, shine, starlight } from "./scenery.js";
 
 const air = { shade: false };
@@ -16,7 +16,7 @@ const flock = (seconds, from, to, { size = 114, y = 190, sheep = FLOCK, end = 1,
   const stay = held ?? [along, up, 1, end];
   return [
     ...sheep.map(([behind, low, big], i) =>
-      walking(seconds, [put("lamb", from + behind, low, big)], [[start + 0.3 * (i + 1), from + behind, low], [stop + 0.3 * (i + 1), to + behind * end, low + up]].map((p, k) => [...p, k ? end : 1]), { step: 0.3 + i * 0.03, hop: 2.6, held: [to + behind * end - from - behind, stay[1], 1, end] }),
+      walking(seconds, onFoot(seconds, "sheep", from + behind, low, big * 1.04, [start + 0.3 * (i + 1), stop + 0.3 * (i + 1)]), [[start + 0.3 * (i + 1), from + behind, low], [stop + 0.3 * (i + 1), to + behind * end, low + up]].map((p, k) => [...p, k ? end : 1]), { step: 0.56 + i * 0.03, hop: 0.9, held: [to + behind * end - from - behind, stay[1], 1, end] }),
     ),
     walking(seconds, [put("david", from, y, size)], [[start, from, y, 1], [stop, to, y + up, end]], { step: 0.52, held: stay }),
   ];
@@ -86,7 +86,7 @@ export const SHEPHERD = {
   shepherd: scene(11, backdrop("green_pasture"), ...flock(11, 40, 236, { size: 116 })),
   pastures: scene(11, backdrop("green_pasture"), someone("david", 288, { size: 110, ...LEFT }), ...settles(11, 208, 178, 56, 1, LEFT), ...settles(11, 142, 186, 66, 2.2), ...settles(11, 62, 182, 58, 3.4)),
   waters: scene(11, backdrop("rocky_spring_oasis"), ...glints, ...flock(11, 20, 196, { size: 110, sheep: FLOCK.slice(0, 2) })),
-  soul: scene(10, backdrop("hills_dusk"), paint(beam(180, 180)), someone("david", 206, { size: 124 }), walking(10, [put("lamb", 40, 196, 64)], [[0.4, 40, 196], [4.4, 138, 196]], { step: 0.3, hop: 2.6, held: [98, 0] })),
+  soul: scene(10, backdrop("hills_dusk"), paint(beam(180, 180)), someone("david", 206, { size: 124 }), walking(10, onFoot(10, "sheep", 40, 196, 66, [0.4, 4.4]), [[0.4, 40, 196], [4.4, 138, 196]], { step: 0.3, hop: 2.6, held: [98, 0] })),
   paths: scene(12, backdrop("wilderness_desert_road"), ...flock(12, 110, 262, { size: 112, end: 0.5, up: -66 })),
   valley: scene(12, backdrop("dark_valley"), paint(shadow(0.2)), ...flock(12, 30, 206, { size: 110, sheep: FLOCK.slice(0, 2) })),
   withMe: scene(11, backdrop("dark_valley"), paint(beam(186, 210), { at: shows(5, 45) }), paint(shine(186, 130, 110, "#ffeeb8", 0.7), { at: shows(5, 45) }), someone("david", 186, { size: 118 }), put("lamb", 116, 196, 60, { loop: "breathe" }), put("lamb", 254, 197, 54, { ...LEFT, loop: "breathe", wait: 2 })),

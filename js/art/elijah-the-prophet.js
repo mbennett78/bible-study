@@ -1,7 +1,7 @@
 // Elijah (1 Kings 17 to 19 and 2 Kings 2): the ravens, the widow's flour, fire on Mount Carmel, the still, small voice,
 // and the chariot of fire.
 import { backdrop, changes, paint, put, someone, storybook, together } from "./picture-book.js";
-import { MOMENT, flying, foam, fromTo, puff, shaking, splash, timeline, walking } from "./real-motion.js";
+import { flying, foam, fromTo, MOMENT, onFoot, puff, shaking, splash, timeline, walking } from "./real-motion.js";
 import { half, part, smooth } from "./red-sea.js";
 import { altar, beam, lick, rain, shaded, shadow, shine } from "./scenery.js";
 
@@ -20,7 +20,7 @@ const seen = (seconds, from, to = seconds + 1) => ({
 const BRINGS = 12;
 const LOAF = `<path d="M-9 0 C -9 -7, 9 -7, 9 0 C 9 4, -9 4, -9 0 Z" fill="#d9a35c" stroke="${INK}" stroke-width="1.4"/><path d="M-4 -4 l2 4 M1 -5 l2 4" stroke="#8a5a2c" stroke-width="1.2"/>`;
 const ravenWithBread = (size, places, flip) => [
-  flying("raven_flying", BRINGS, size, places, flip),
+  flying("raven", BRINGS, size, places, flip),
 ];
 const ravensCome = () => at("rocky_spring_oasis",
   someone("elijah_awe", 118, { size: 116 }),
@@ -126,7 +126,7 @@ const littleCloud = () => at("sea_of_galilee",
 const RUNS = 12;
 const rainComes = () => at(CARMEL,
   paint(shadow(0.42)),
-  walking(RUNS, [put("king_red", -154, 172, 92, { ...air, ...still }), put("chariot", -150, 192, 96, still), put("horse", -74, 192, 92, still)], [[0.6, -154, 172], [9.4, 74, 172]], { step: 0.34, hop: 1.5, held: [214, 0] }),
+  walking(RUNS, [put("king_red", -154, 172, 92, { ...air, ...still }), put("chariot", -150, 192, 96, still), ...onFoot(RUNS, "horse", -74, 192, 92, [0.6, 9.4], { step: 0.24 })], [[0.6, -154, 172], [9.4, 74, 172]], { step: 0.34, hop: 1.5, held: [214, 0] }),
   walking(RUNS, [put("elijah_staff_serious", 20, 194, 112, still)], [[0.4, 20, 194], [9, 288, 194]], { step: 0.26, hop: 5, held: [262, 0] }),
   paint(rain, { loop: "rain" }), paint(rain, { loop: "rain", wait: 0.4 }),
 );

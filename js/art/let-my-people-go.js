@@ -1,6 +1,6 @@
 // Moses and Pharaoh (Exodus 5 to 12): the troubles that come to Egypt, the first Passover, and the way out.
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
-import { MOMENT, fromTo, puff, splash, timeline, walking } from "./real-motion.js";
+import { fromTo, MOMENT, onFoot, puff, splash, timeline, walking } from "./real-motion.js";
 import { beam, shadow, shine, table } from "./scenery.js";
 
 const LEFT = { flip: true };
@@ -159,12 +159,12 @@ const lightInside = () => at("home_room",
 const NIGHT = `<path d="M24 34 H 86 V 120 H 24 Z" fill="#22305e"/><circle cx="66" cy="54" r="8" fill="#f4f0dc"/><g fill="#fff6cf"><circle cx="36" cy="48" r="1.2"/><circle cx="48" cy="70" r="1"/><circle cx="34" cy="86" r="1.2"/><circle cx="76" cy="84" r="1"/></g>`;
 /* ---------- Out of Egypt ---------- */
 const MARCH = 14;
-const CROWD = [["boy_standing", -46, 196, 80], ["donkey", -96, 194, 90], ["young_woman_joyful_gold", -150, 194, 106], ["lamb", -188, 196, 50], ["man_blue", -236, 194, 110], ["girl_joyful", -280, 196, 80], ["goat", -316, 196, 54], ["old_man_joyful", -362, 194, 106]];
+const CROWD = [["boy_standing", -46, 196, 80], ["donkey", -96, 194, 90], ["young_woman_joyful_gold", -150, 194, 106], ["sheep", -188, 196, 52], ["man_blue", -236, 194, 110], ["girl_joyful", -280, 196, 80], ["goat", -316, 196, 54], ["old_man_joyful", -362, 194, 106]];
 const BACK = [["cow", -70, 162, 62], ["young_man_joyful_rust", -120, 162, 84], ["young_woman_joyful_plum", -166, 162, 82], ["ox", -218, 162, 62], ["man_green", -262, 162, 84], ["camel", -318, 162, 84]];
 const marchOut = () => at("desert_road_dawn",
   paint(beam(300, 200, "#ffe2a4"), { loop: "glow" }),
   ...[...BACK, ["elder_red", 26, 194, 112], ...CROWD].map(([name, x, y, size], i) =>
-    walking(MARCH, [put(name, x + 60, y, size, { ...still, flip: name === "camel" })], [[0.2, x + 60, y], [13.4, x + 332, y]], { step: 0.5 + (i % 4) * 0.05, hop: 1.9, held: [200, 0] })),
+    walking(MARCH, onFoot(MARCH, name, x + 60, y, size, [0.2, 13.4]), [[0.2, x + 60, y], [13.4, x + 332, y]], { step: 0.5 + (i % 4) * 0.05, hop: 1.9, held: [200, 0] })),
   walking(MARCH, [put("moses_staff_solemn", 146, 194, 120, still)], [[0.2, 146, 194], [13.4, 418, 194]], { step: 0.6, hop: 1.7, held: [140, 0] }),
 );
 
