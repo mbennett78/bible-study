@@ -69,4 +69,7 @@ export const BOOKS = [
 ].map(([id, name, chapters], i) => ({ id, name, chapters, testament: i < 39 ? "OT" : "NT" }));
 
 export const BOOK_BY_ID = Object.fromEntries(BOOKS.map((b) => [b.id, b]));
+// A chapter's name the way people say it: "John 3", and "Psalm 23" for one of the Psalms.
+export const chapterName = (book, chapter) =>
+  `${book === "PSA" ? "Psalm" : BOOK_BY_ID[book].name} ${chapter}`;
 export const TOTAL_CHAPTERS = BOOKS.reduce((n, b) => n + b.chapters, 0); // 1189
