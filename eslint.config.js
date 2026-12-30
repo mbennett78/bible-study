@@ -16,7 +16,7 @@ export default [
       "no-empty": ["error", { allowEmptyCatch: true }],
     },
   },
-  { files: ["js/config.js", "sw.js"], languageOptions: { sourceType: "script" } },
+  { files: ["js/config.js", "js/opening.js", "sw.js"], languageOptions: { sourceType: "script" } },
   {
     files: ["tests/**/*.{js,mjs}", "tools/**/*.mjs", "eslint.config.js"],
     languageOptions: {
