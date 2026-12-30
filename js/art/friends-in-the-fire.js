@@ -43,8 +43,10 @@ const tellsThem = () => plain(
   statue(52, 172, 0.9),
   someone("man_green", 134, { size: 114 }),
   put("harp", 214, 190, 62, { ...air, loop: "breathe" }),
-  paint(horn(250, 164), { loop: "breathe" }),
-  paint(flute(300, 122, -24), { loop: "breathe" }),
+  // The horn and the flute lie on a stand.
+  paint(`<path d="M250 168 V 194 M340 168 V 194" stroke="#7a4c28" stroke-width="7"/><path d="M240 158 H 350 V 169 H 240 Z" fill="#b97f49" stroke="#4f3216" stroke-width="1.8"/>`),
+  paint(horn(244, 134)),
+  paint(flute(322, 155, 0)),
   ...music(11, [[214, 122, 0.8], [292, 132, 1.8], [316, 104, 2.8], [232, 116, 4.4], [284, 126, 5.4], [330, 100, 6.4]]),
 );
 
