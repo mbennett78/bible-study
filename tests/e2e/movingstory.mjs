@@ -214,7 +214,7 @@ try {
     ["EST", 5, "Esther"],
     ["JOB", 2, "friends"],
     ["JOB", 38, "storm"],
-    ["JOB", 42, "more than"],
+    ["JOB", 42, "blesses Job"],
     ["DAN", 3, "furnace"],
     ["DAN", 6, "Daniel"],
     ["JON", 2, "Jonah"],
