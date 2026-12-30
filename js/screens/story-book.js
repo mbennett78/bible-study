@@ -310,6 +310,28 @@ function taps(e) {
   if (button.matches(".ws-close, [data-stories]")) sheet.close(); // the library is behind it
 }
 
+// A finger on a button is answered the moment it lifts, without waiting for the "click" a phone sends
+// later: a busy page can hold that back or drop it, and Next, Back and Close must always work.
+function answerFingers() {
+  let pressed = null;
+  sheet.addEventListener(
+    "touchstart",
+    (e) => (pressed = e.touches.length === 1 ? e.target.closest("button") : null),
+    { passive: true },
+  );
+  sheet.addEventListener("touchcancel", () => (pressed = null));
+  sheet.addEventListener("touchend", (e) => {
+    const button = pressed;
+    pressed = null;
+    if (!button || button.disabled || e.touches.length) return;
+    const { clientX: x, clientY: y } = e.changedTouches[0];
+    const r = button.getBoundingClientRect();
+    if (x < r.left || x > r.right || y < r.top || y > r.bottom) return; // it slid off: they changed their mind
+    e.preventDefault(); // no click follows, so nothing is pressed twice
+    taps({ target: button });
+  });
+}
+
 function keys(e) {
   if (book && e.key === "ArrowRight") goTo(at + 1);
   if (book && e.key === "ArrowLeft") goTo(at - 1);
@@ -329,6 +351,7 @@ function build() {
   document.body.append(sheet);
   askAgain(sheet);
   sheet.addEventListener("click", taps);
+  answerFingers();
   sheet.addEventListener("keydown", keys);
   whenReading(
     (on) => sheet.classList.toggle("reading", on),
