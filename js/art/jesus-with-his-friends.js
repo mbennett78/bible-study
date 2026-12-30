@@ -1,6 +1,6 @@
 // After Jesus rises: Peter and John run to the tomb, Mary Magdalene sees Jesus, and He comes to His friends
 // behind locked doors (John 20). Then the great catch of fish, and breakfast on the shore (John 21).
-import { backdrop, paint, put, someone, storybook } from "./picture-book.js";
+import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { MOMENT, fromTo, splash, timeline, walking } from "./real-motion.js";
 import { boat, cave, sail, shadow, shine, waves } from "./scenery.js";
 
@@ -87,7 +87,9 @@ const netOfFish = (x, y, w = 58, h = 26) => [
 ];
 
 const shore = (people) => [backdrop("lake_dawn"), ...people];
-const farBoat = (x = 250) => [put("peter", x - 24, 90, 46, { ...air, loop: "breathe" }), put("john_apostle", x + 18, 90, 44, { ...air, ...LEFT, loop: "breathe" }), paint(boat(x, 79, 0.56), { loop: "float" })];
+const farBoat = (x = 250) => [put("peter", x - 24, 90, 46, { ...air, loop: "breathe" }), put("john_apostle", x + 18, 90, 44, { ...air, ...LEFT, loop: "breathe" }), together([paint(boat(x, 79, 0.56))], { held: [0, 0, 1, 1, 0, 98], at: timeline(11)([0, 11], () => [0, 0, 1, 1, 0, 98]) }),
+  // The water comes up its side.
+  paint(`<path d="M${x - 50} 98 q 12 -3 25 0 t 25 0 t 25 0 t 25 0 M${x - 62} 102 q 10 -2 20 0 M${x + 34} 103 q 12 -2 26 0" fill="none" stroke="#e6f4fb" stroke-width="1.5" stroke-linecap="round"/>`, { loop: "drift" })];
 const fire = (x, y = 194) => [paint(shine(x, y - 22, 46, "#ffcf7a", 0.7), { loop: "ember" }), put("campfire", x, y, 44, { ...air, loop: "flicker" })];
 
 // Peter jumps into the sea and comes up again, on his way to Jesus.

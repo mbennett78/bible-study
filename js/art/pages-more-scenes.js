@@ -852,11 +852,6 @@ const MORE_SCENES = {
     [39, "The tomb is a cave with a stone across it. “Take away the stone,” Jesus says.", "tomb_closed", [["jesus_adult_solemn", 84, 118], ["martha_concerned", 158, 106]]],
     [41, "So they take away the stone. Jesus looks up and says, “Father, I thank You that You have heard Me.”", "tomb_open_without_stone", [["jesus_praying", 96, 118], ["mary_of_bethany_listening", 170, 98]], { light: 96 }],
   ] },
-  "ACT.9": { starts: { 1: 3 }, pages: [
-    [1, "Saul wants to put people who follow Jesus in prison. He sets out for the city of Damascus.", "ancient_fortress_gate", [["paul_sad", 144, 116], ["soldier_standing", 236, 112]]],
-    [8, "Saul gets up, but he cannot see. The men lead him by the hand to Damascus. For three days he does not eat or drink.", "wilderness_desert_road", [["man_green_sad", 112, 112], ["paul_sad", 184, 112], ["man_blue_sad", 258, 110, LEFT]]],
-    [20, "Saul is baptized. Right away he begins to tell people that Jesus is the Son of God.", "ancient_city_street", [["paul", 96, 116], ["young_woman_standing_gold", 200, 106, LEFT], ["man_green", 262, 110, LEFT], ["boy_standing", 320, 84, LEFT]]],
-  ] },
   "ACT.12": { starts: { 1: 7, 12: 16 }, pages: [
     [6, "It is night. Peter is asleep between two soldiers, with chains on his hands. More guards watch the door.", "stone_hall", [["soldier_standing", 66, 114], ["peter_asleep", 180, 152, { y: 200, loop: "" }], ["soldier_standing", 296, 114, LEFT]], { dark: 0.4 }],
     [9, "Peter follows the angel out. He thinks it must be a dream! They walk past one guard, and then another.", "stone_hall", [["angel_standing", 214, 124], ["peter_open", 122, 112]], { dark: 0.3, light: 214 }],
