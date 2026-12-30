@@ -120,7 +120,7 @@ const defaults = {
   show: {}, // features someone has switched off, e.g. { trivia: false }
   owner: "", // the signed-in account this saved data belongs to
   ownerEmail: "", // that account's email, so its writing can be found if the account is ever made again
-  archives: [], // past walks: { id, pathId, started, ended, reads, finished }
+  archives: [], // saved studies: { id, pathId, started, ended, reads, answersKept }
 };
 
 const REVISIT_GAP_MS = 30 * 60 * 1000; // reopening within 30 minutes counts as the same visit
@@ -600,8 +600,10 @@ export const store = {
     };
     save();
   },
-  // Saves the current walk through a path to the archive and starts it fresh.
-  archivePath(pathId) {
+  // Saves this time through a study and starts it fresh. "written" lists the devotional entries that belong
+  // to it (js/screens/study-devotionals.js works that out): each answer moves to an entry of its own that
+  // names the saved study, so the new round starts blank and nothing written is ever lost.
+  archivePath(pathId, written = []) {
     const reads = state.pathRead[pathId] || {};
     const entry = {
       id: `${pathId}-${Date.now()}`,
@@ -609,7 +611,16 @@ export const store = {
       started: state.pathStarted[pathId] || new Date().toISOString(),
       ended: new Date().toISOString(),
       reads,
+      answersKept: true, // studies saved before Dec 30, 2026 don't have this
     };
+    const entries = { ...(state.entries || {}) };
+    for (const id of written) {
+      const e = entries[id];
+      if (!e || e.deleted) continue;
+      if (e.text) entries[`${id}-${entry.id}`] = { ...e, walk: entry.id };
+      entries[id] = { deleted: true, updated: entry.ended };
+    }
+    state.entries = entries;
     state.archives = [entry, ...state.archives];
     state.pathRead = { ...state.pathRead, [pathId]: {} };
     // Un-marked everywhere, or the next backup would bring this walk back.

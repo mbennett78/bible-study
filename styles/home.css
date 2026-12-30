@@ -41,7 +41,7 @@
 }
 .mascot .bubble { flex: 0 1 auto; }
 
-/* Archive of past walks */
+/* Saved studies */
 .archive { margin-top: 24px; }
 .archive h2 { font-family: var(--serif); font-weight: 500; font-size: 1.15rem; }
 .archive-row {
