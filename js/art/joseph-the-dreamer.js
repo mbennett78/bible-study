@@ -166,9 +166,15 @@ const thinCows = () => at("nile_bank", dusk,
   reedBed, paint(dreamEdge),
 );
 const NIGHT = 11;
+// Stars between the pillars, and light on the water.
+const NIGHT_STARS = [[50, 24], [57, 36], [60, 22], [87, 30], [95, 41], [88, 54]];
+const GLINTS = [[204, 48], [236, 56], [272, 46], [300, 62], [254, 70]];
 const pharaohSleeps = () => at("palace_night",
   put("pharaoh_asleep", 112, 200, 170, { loop: "breathe" }),
-  paint(dreamCloud("nile_bank", 240, 66, [66, 116]), { held: [0, 0, 1], at: timeline(NIGHT)([0, 2, 4, NIGHT], (t) => [0, 0, t < 3 ? 0 : 1]) }),
+  ...NIGHT_STARS.map(([x, y], i) => paint(`<circle cx="${x}" cy="${y}" r="${1 + (i % 3) * 0.3}" fill="#fff8dc"/>`, { loop: "twinkle", wait: i * 0.7 })),
+  // The river glistens in his dream.
+  together([paint(dreamCloud("nile_bank", 240, 66, [66, 116])), ...GLINTS.map(([x, y], i) => paint(`<path d="M${x - 7} ${y} q 7 -2.4 14 0 q -7 2 -14 0 Z" fill="#fff"/>`, { loop: "twinkle", wait: i * 0.8 }))],
+    { held: [0, 0, 1], at: timeline(NIGHT)([0, 2, 4, NIGHT], (t) => [0, 0, t < 3 ? 0 : 1]) }),
 );
 
 // One stalk with seven heads of grain: [x, y, turn] of each head.
