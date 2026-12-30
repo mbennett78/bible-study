@@ -7,6 +7,9 @@
 //
 // A fuller study adds, each folded to a line:
 //   parts: [{ at, verses, title, quote, read, asks }]   three or four passages to open and read, two questions each
+//   focus: { heading, at, verses, title, quote, read,   the path's own way of looking ("Inside the scene"), shown
+//     asks: [[label, question]], live,                  first: one passage and three or four questions, with one
+//     outside: { before, title, read, from } }          outside piece just above the question it is `before`
 //   then: { title, read, from }                         what the world was like back then, with its sources
 //   today: { title, read, from, ask }                   how it meets later history, art, work or life now
 //   live: { try, pray }                                 one thing to do and one to pray about, both optional
@@ -65,6 +68,44 @@ export const PART_ORDER = {
 
 export const PARTS = {
   beginnings: {
+    focus: {
+      heading: "Along the way",
+      at: "GEN.12",
+      verses: "1-9",
+      title: "Called to go",
+      quote: "Leave your country, your kindred, and your father’s household, and go to the land I will show you.",
+      read: "This is where the story narrows from the whole world to one family. In Abram's world, most of a person's safety came from family and land. He's asked to walk away from both with a promise in his hands. He goes at the pace of people and animals, and stops along the way to build altars.",
+      asks: [
+        ["A way in", "Abram is told to leave three things in verse 1. Which would be the hardest for you, and why?"],
+        [
+          "Then and now",
+          "Salopek ends up mailing back a key, and Abram leaves his father's household. What do you think each of them gains by going slowly, and what does each give up?",
+        ],
+        [
+          "Connect it",
+          "Jacob leaves home, too, but in trouble (Genesis 28:10–15). Compare what God promises each of them. What is the same, and what do you make of that?",
+        ],
+        [
+          "Pull it together",
+          "Think of Noah, Abram, Jacob and Joseph. How would you finish the sentence “To walk with God is…”, and which verse would you point to?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "Three miles an hour",
+        read: "In January 2013 the writer Paul Salopek set out from Ethiopia to walk about 24,000 miles across the world. He writes that at three miles an hour, time itself starts to feel different. He carried the key to a house on another continent, and in the end he mailed it back.",
+        from: [
+          {
+            who: "Paul Salopek, “Walking Lessons,” National Geographic's Out of Eden Walk, January 2022",
+            url: "https://outofedenwalk.nationalgeographic.org/2022-01-walking-lessons/",
+          },
+        ],
+      },
+      live: {
+        try: "Walk somewhere this week that you'd usually drive. Notice what you see at that speed.",
+        pray: "Tell God about a step you haven't taken yet, and what makes it hard to take.",
+      },
+    },
     at: "GEN.28",
     think: [
       { about: "Beginnings", ask: "What beginning in your own life do you think about most?" },
@@ -417,6 +458,42 @@ export const PARTS = {
     reflect: "How would today look different if you kept the end of the story in mind?",
   },
   law: {
+    focus: {
+      heading: "Look closely",
+      at: "GEN.18",
+      verses: "1-15",
+      title: "The laugh inside the tent",
+      quote: "Is anything too difficult for the LORD?",
+      read: "It's the hottest part of the day, and Abraham is sitting down. Then he runs, he hurries, and he tells everyone to be quick. He offers a bit of bread and brings out a feast. Behind him, inside the tent, Sarah hears a promise she has waited for most of her life, and she laughs to herself.",
+      asks: [
+        ["What does it say?", "Make two short lists: what Abraham does, and what Sarah does. What do you notice when you put them side by side?"],
+        [
+          "What does it mean?",
+          "Abraham laughed at this promise, too (Genesis 17:17). Which of these two writers do you think fits his laugh, and which fits Sarah's? What in the text supports you?",
+        ],
+        [
+          "Connect it",
+          "“Is anything too difficult for the LORD?” Which story in these five books would you use to answer? Is there one that makes the question harder?",
+        ],
+        [
+          "Pull it together",
+          "The baby will be named Isaac, which means “he laughs.” With that in mind, how would you describe the way God treats Sarah here?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "Two readers, one laugh",
+        read: "The writer and minister Frederick Buechner hears joy in this laughter: the promise was better than anything these two had dared to dream. An essay in Christianity Today hears disbelief, and an honest picture of how hard faith can be.",
+        from: [
+          { who: "Frederick Buechner, “Sarah,” from Peculiar Treasures", url: "https://www.frederickbuechner.com/quote-of-the-day/2024/10/24/sarah" },
+          { who: "“Laughing with Sarah,” Christianity Today, March 1992", url: "https://christianitytoday.com/1992/03/laughing-with-sarah" },
+        ],
+      },
+      live: {
+        try: "Welcome someone this week with a little more than they expect.",
+        pray: "Tell God about something you've stopped hoping for. You can laugh, or cry, or both.",
+      },
+    },
     at: "DEU.6",
     think: [
       { about: "At home", ask: "Where do the best talks happen in your family: the car, the kitchen, bedtime?" },
@@ -565,6 +642,38 @@ export const PARTS = {
     reflect: "Whom could you cheer on this week, and how?",
   },
   "new-creation": {
+    focus: {
+      heading: "The whole person",
+      at: "GEN.3",
+      verses: "7-13",
+      title: "Coming out of hiding",
+      quote: "I was afraid because I was naked; so I hid myself.",
+      read: "Something has gone wrong in the garden, and it shows everywhere: in their bodies, which they cover, in their fear, and in the distance between them and God. God comes and asks where they are. Many years later, on a beach, Jesus makes breakfast for a friend who has failed Him.",
+      asks: [
+        [
+          "A way in",
+          "What do Adam and Eve do, one step after another, once their eyes are opened? Which of those steps do you know from your own life?",
+        ],
+        ["Think it through", "Which of the two, guilt or shame, do you hear in Adam's answer, if either? Which words make you think so?"],
+        ["Connect it", "Read John 21:7–17. Peter jumps into the water to get to Jesus, and Adam hides. What might explain the difference?"],
+        ["Pull it together", "Put the two scenes side by side. What would you say a person needs, in body, mind and soul, to come out of hiding?"],
+      ],
+      live: {
+        try: "Think of one small thing you've been avoiding telling someone. Say it this week, in one plain sentence.",
+        pray: "Imagine God asking you, “Where are you?” Answer Him as honestly as you can.",
+      },
+      outside: {
+        before: 2,
+        title: "Guilt, shame and what comes next",
+        read: "Psychologist June Tangney studies two feelings that are easy to mix up. Guilt is about something we did, and tends to make people want to confess and put it right. Shame is about who we are, and tends to make people deny it or blame someone else.",
+        from: [
+          {
+            who: "June Tangney on Speaking of Psychology, American Psychological Association, September 2023",
+            url: "https://www.apa.org/news/podcasts/speaking-of-psychology/guilt-shame",
+          },
+        ],
+      },
+    },
     at: "JHN.1",
     think: [
       { about: "Nature", ask: "What place outdoors makes you stop and look?" },
@@ -789,6 +898,44 @@ export const PARTS = {
     reflect: "What words have encouraged you when you were grieving?",
   },
   formed: {
+    focus: {
+      heading: "Inside the scene",
+      at: "GEN.3",
+      verses: "1-13",
+      title: "Under the tree",
+      quote: "Did God really say, ‘You must not eat from any tree in the garden?’",
+      read: "You're in the garden, close enough to hear. The serpent is talking, and Eve is looking at the tree. Adam is right there with her. She may have felt curious, or left out. He may have been unsure, or he may not have wanted to speak up. Stay until they have both answered God.",
+      asks: [
+        ["A way in", "If you could whisper one sentence before anyone takes a bite, who would hear it, and what would it be?"],
+        [
+          "Think it through",
+          "Compare what God said in Genesis 2:16–17 with how the serpent and then Eve repeat it. What changes each time? Why might it matter?",
+        ],
+        [
+          "Change places",
+          "Tell verses 12 and 13 twice, once as Adam and once as Eve. What can you know from the text, what are you guessing, and what would you want to ask each of them?",
+        ],
+        [
+          "Pull it together",
+          "Read on to verse 21. What does God do that nobody asked Him to do? What does the scene show you about Him, and which verse is your evidence?",
+        ],
+      ],
+      outside: {
+        before: 3,
+        title: "Ask, don't guess",
+        read: "Psychologist Nicholas Epley tells of a study of 104 couples. Those told to imagine their partner's point of view were a little worse at predicting the partner's answers. Those allowed to ask got much closer. The people who only imagined it didn't know they were off.",
+        from: [
+          {
+            who: "Nicholas Epley, from his book Mindwise, in Behavioral Scientist, April 2014",
+            url: "https://behavioralscientist.org/be-mindwise-perspective-taking-vs-perspective-getting/",
+          },
+        ],
+      },
+      live: {
+        try: "Before you decide what someone meant this week, ask them. Listen to the whole answer.",
+        pray: "Ask God to help you see one person the way they are, and not the way you've guessed.",
+      },
+    },
     at: "LEV.19",
     think: [
       { about: "The first readers", ask: "If you had just come out of slavery, which part would you want to hear again?" },
