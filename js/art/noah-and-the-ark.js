@@ -411,7 +411,8 @@ export const everyoneOut = () => {
   const out = (name, size, starts, x, y, two = true, flip = true) =>
     walking(PARADE_SECONDS, pair(PARADE_SECONDS, name, size, two ? 2 : 1, (n) => [dx - n * size * 0.6, dy + n * 4], [starts, starts + 5.4], flip), [[starts, dx, dy, 0.3], [starts + 1.4, fx - 8, fy + 8, 0.66], [starts + 5.4, x, y, 1]], { inside: "start", ...gait(name), held: [x - dx, y - dy, 1, 1] });
   return [
-    backdrop("after_flood"), put("noahs_ark", ...place),
+    backdrop("after_flood"), // the cover is still off (8:13)
+    together([put("noahs_ark", ...place)], { within: [[-20, 262], [-20, 102], ...ROOF_LINE, [276, 109], [276, 262]].map(spot(...place)) }),
     out("horse", 66, 8, 62, 150),
     out("camel", 74, 9.6, 58, 184),
     out("noah_relieved_joy", 108, 0.3, 196, 186, false, false),
