@@ -4,6 +4,7 @@
 //   page: [first verse, words, painted place, people and things, options], drawn like a one-scene story
 //   (js/art/pages-short-stories.js)
 import { storybook } from "./picture-book.js";
+import { CLIMBS, ESCAPES, FALLS, ROLLS, SHOOTS, STATUE_IN_BED, TEARS, arrowSign, cart, cowsBringTheArk, downFromTheWindow, guardsCall, idol, idolFalls, lookUpTheCliff, robeTears, secretPlan, upTheCliff } from "./days-of-samuel.js";
 import { NEW_TESTAMENT } from "./pages-full-stories-new.js";
 import { PSALMS_AND_LETTERS } from "./pages-psalms-and-letters.js";
 import { estherGoesIn, estherIsCrowned, feastOfJoy, goodNewsRides, hamanHurriesHome, mordecaiComesOut, mordecaiRides, mordecaiWalksBy, ridersCarryLetters, scepterHeldOut, vashtiIsSentFor } from "./queen-esther.js";
@@ -22,14 +23,6 @@ const angryLeft = { flip: true, mood: "blush" };
 const RED_CORD = `<path d="M92 90 C 88 104, 97 116, 91 130 C 87 140, 94 146, 92 154" fill="none" stroke="#5e1712" stroke-width="5" stroke-linecap="round"/><path d="M92 90 C 88 104, 97 116, 91 130 C 87 140, 94 146, 92 154" fill="none" stroke="#c5342b" stroke-width="3.4" stroke-linecap="round"/>`;
 // The tall cloud that led God's people by day (Exodus 13:21).
 const CLOUD_PILLAR = shaded([["#fff", 0.95], ["#fff", 0.7], ["#fff", 0]], (soft) => [[276, 14, 56, 30], [262, 40, 44, 30], [284, 62, 46, 32], [266, 90, 42, 32], [280, 116, 44, 30], [270, 140, 52, 24]].map(([x, y, rx, ry]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${soft}"/>`).join(""), { round: true });
-// The new cart the Philistines made for the ark (1 Samuel 6:7), with its floor in the middle of x and a pole to the cows.
-const cart = (x) => shaded(["#d3a262", "#a06d36", "#7a4e24"], (wood) => `<g stroke="#5b3a1a" stroke-width="2" stroke-linejoin="round"><path d="M${x + 50} 163 L${x + 128} 158 l0 5 L${x + 50} 169 Z" fill="${wood}"/><path d="M${x - 58} 157 h116 v11 h-116 Z" fill="${wood}"/>${[-34, 34].map((side) => `<circle cx="${x + side}" cy="172" r="17" fill="${wood}"/><circle cx="${x + side}" cy="172" r="11.5" fill="none" stroke-width="1.2"/><path d="M${x + side - 12} 172 h24 M${x + side} 160 v24" stroke-width="2.4"/><circle cx="${x + side}" cy="172" r="3.6" fill="#5b3a1a"/>`).join("")}</g>`);
-// Dagon's stone statue, face down on the floor. The second morning its head and hands have broken off (1 Samuel 5:3-4).
-const idol = (x, { broken = false } = {}) => shaded(["#cfc7b8", "#a89e8d", "#7d7466"], (stone) => {
-  const head = broken ? `translate(${x - 74} 184) rotate(-24)` : `translate(${x - 47} 177) rotate(8)`;
-  const hand = (hx, hy) => `<ellipse cx="${hx}" cy="${hy}" rx="7" ry="5"/>`;
-  return `<g fill="${stone}" stroke="#4f473c" stroke-width="2" stroke-linejoin="round"><path d="M${x + 52} 160 h16 v34 h-16 Z"/><path d="M${x - 34} 172 C ${x - 26} 158, ${x + 18} 160, ${x + 54} 166 V190 C ${x + 18} 194, ${x - 26} 195, ${x - 34} 188 Z"/><path d="M${x - 24} 180 C ${x - 36} 184, ${x - 40} 190, ${x - 36} 193 L${x - 6} 193 C ${x - 4} 186, ${x - 14} 180, ${x - 24} 180 Z"/>${broken ? hand(x - 48, 192) + hand(x + 6, 197) : hand(x - 38, 192)}<g transform="${head}"><circle r="15"/><path d="M-13 -7 C -12 -24, 12 -24, 13 -7 Z"/><path d="M8 4 C 16 8, 16 16, 6 18 C -2 18, -8 14, -9 10 Z"/><path d="M-9 4 q 4 3 8 0" fill="none" stroke-width="1.6"/></g></g><path d="M${x + 14} 166 l5 9 l-3 7 M${x + 34} 168 l-4 10" fill="none" stroke="#4f473c" stroke-width="1.4"/>`;
-});
 // A cloth with bread and a jug set out on the ground, for a shared meal.
 const CLOTH = `<path d="M128 176 h108 l 14 20 h-136 Z" fill="#e9d6ad" stroke="#5b3a1e" stroke-width="1.8" stroke-linejoin="round"/><path d="M121 186 h122" stroke="#b9713f" stroke-width="2" opacity=".6"/>`;
 
@@ -440,24 +433,24 @@ const OLD_TESTAMENT = {
   // Ruth
   // David and the kings
   "1SA.4": ["The ark is taken", [
-    [1, "Israel loses a battle with the Philistines. The leaders decide to bring the ark of God to the camp.", "desert_dusk", [["elder_red_sad", 110, 114], ["man_green_sad", 184, 108], ["soldier_standing", 270, 112, LEFT]]],
-    [5, "When the ark comes, everyone shouts so loudly that the ground shakes.", "wilderness_desert_road", [["ark_of_covenant_gold", 180, 110, { y: 184, loop: "" }], ["young_man_joyful_rust", 72, 110], ["old_man_joyful", 292, 108, LEFT]]],
-    [10, "But Israel loses again, and the Philistines take the ark away.", "ancient_battle_empty_aftermath", [["man_green_sad", 128, 110], ["youth_rust_sad", 226, 96, LEFT]], { hush: true }],
-    [13, "Old Eli waits by the road, worried about the ark. A man runs up and tells him the terrible news.", "ancient_fortress_gate", [["elder_red_sad", 122, 116], ["youth_rust_sad", 228, 98, LEFT]], { hush: true }],
-    [18, "When Eli hears that the ark is gone, he falls back and dies. He had led Israel for forty years.", "desert_dusk", [["man_blue_sad", 124, 108], ["young_woman_crying_rust", 226, 108, criesLeft]], { hush: true }],
+    [1, "Israel loses a battle with the Philistines. The leaders decide to bring the ark of God to the camp.", "desert_dusk", [["elder_red_sad", 110, 114, { talks: true }], ["man_green_sad", 184, 108], ["soldier_standing", 270, 112, { ...LEFT, comes: 1 }]]],
+    [5, "When the ark comes, everyone shouts so loudly that the ground shakes.", "wilderness_desert_road", [["ark_of_covenant_gold", 180, 110, { y: 184, loop: "" }], ["young_man_joyful_rust", 72, 110, { hops: true }], ["old_man_joyful", 292, 108, { ...LEFT, hops: true, start: 1.5 }]]],
+    [10, "But Israel loses again, and the Philistines take the ark away.", "ancient_battle_empty_aftermath", [["man_green_sad", 128, 110, { goes: -1 }], ["youth_rust_sad", 226, 96, { ...LEFT, goes: -1 }]], { hush: true }],
+    [13, "Old Eli waits by the road, worried about the ark. A man runs up and tells him the terrible news.", "ancient_fortress_gate", [["elder_red_sad", 122, 116], ["youth_rust_sad", 228, 98, { ...LEFT, comes: 1 }]], { hush: true }],
+    [18, "When Eli hears that the ark is gone, he falls back and dies. He had led Israel for forty years.", "desert_dusk", [["man_blue_sad", 124, 108, { bows: true }], ["young_woman_crying_rust", 226, 108, criesLeft]], { hush: true }],
   ]],
   "1SA.5": ["The idol falls down", [
-    [1, "The Philistines take the ark of God to the temple of their idol, Dagon.", "stone_hall", [["soldier_standing", 70, 112], ["ark_of_covenant_gold", 180, 112, { y: 186, loop: "" }], ["man_blue", 296, 108, LEFT]]],
-    [3, "In the morning, the idol has fallen on its face in front of the ark. They set it up again.", "stone_hall", [["ark_of_covenant_gold", 116, 116, { y: 188, loop: "" }]], { behind: idol(256) }],
-    [4, "The next morning it has fallen again, and this time it is broken!", "stone_hall", [["ark_of_covenant_gold", 78, 112, { y: 186, loop: "" }], ["man_blue_sad", 324, 108, LEFT]], { behind: idol(232, { broken: true }), light: 78 }],
-    [6, "The people there get sick, and they are afraid. They send the ark from city to city.", "ancient_city_street", [["man_blue_ill", 100, 110], ["old_woman_grieving", 184, 104], ["man_green_ill", 270, 108, LEFT]]],
-    [11, "At last they say to send the ark of God back to its own place.", "ancient_fortress_gate", [["elder_red", 112, 114], ["man_blue_sad", 206, 110, LEFT], ["levi", 276, 110, LEFT]]],
+    [1, "The Philistines take the ark of God to the temple of their idol, Dagon.", "stone_hall", [["soldier_standing", 70, 112, { comes: -1 }], ["ark_of_covenant_gold", 180, 112, { y: 186, loop: "" }], ["man_blue", 296, 108, { ...LEFT, talks: true }]]],
+    [3, "In the morning, the idol has fallen on its face in front of the ark. They set it up again.", { seconds: FALLS, parts: idolFalls() }],
+    [4, "The next morning it has fallen again, and this time it is broken!", "stone_hall", [["ark_of_covenant_gold", 78, 112, { y: 186, loop: "" }], ["man_blue_sad", 324, 108, { ...LEFT, shakes: true }]], { behind: idol(232, { broken: true }), light: 78 }],
+    [6, "The people there get sick, and they are afraid. They send the ark from city to city.", "ancient_city_street", [["man_blue_ill", 100, 110, { bows: true }], ["old_woman_grieving", 184, 104, { bows: true }], ["man_green_ill", 270, 108, LEFT]]],
+    [11, "At last they say to send the ark of God back to its own place.", "ancient_fortress_gate", [["elder_red", 112, 114, { talks: true }], ["man_blue_sad", 206, 110, LEFT], ["levi", 276, 110, { ...LEFT, talks: true, start: 4 }]]],
   ]],
   "1SA.6": ["The ark comes home", [
-    [1, "The ark has been with the Philistines for seven months. They ask how to send it back.", "stone_hall", [["elder_red", 104, 114], ["levi", 176, 110], ["man_blue", 262, 108, LEFT]]],
-    [7, "They put it on a new cart, with gifts of gold. Two mother cows will pull it, with nobody to lead them.", "ancient_fortress_gate", [["ark_of_covenant_gold", 96, 84, { y: 159, loop: "", shade: false }], ["cow", 222, 92, { y: 182 }], ["cow", 280, 96, { y: 194 }]], { behind: cart(96) }],
-    [12, "The cows go straight down the road to Israel. They do not turn to the right or to the left.", "wilderness_desert_road", [["ark_of_covenant_gold", 104, 84, { y: 159, loop: "", shade: false }], ["cow", 230, 92, { y: 182 }], ["cow", 288, 96, { y: 194 }]], { behind: cart(104) }],
-    [13, "People working in the wheat field look up and see the ark. They are full of joy!", "green_pasture", [["ark_of_covenant_gold", 180, 80, { y: 159, loop: "", shade: false }], ["wheat_and_barley", 36, 80, { y: 194, loop: "sway" }], ["young_man_joyful_rust", 98, 108], ["young_woman_joyful_gold", 264, 106, LEFT], ["old_man_joyful", 324, 104, LEFT]], { behind: cart(180) }],
+    [1, "The ark has been with the Philistines for seven months. They ask how to send it back.", "stone_hall", [["elder_red", 104, 114, { talks: true }], ["levi", 176, 110], ["man_blue", 262, 108, { ...LEFT, talks: true, start: 3 }]]],
+    [7, "They put it on a new cart, with gifts of gold. Two mother cows will pull it, with nobody to lead them.", "ancient_fortress_gate", [["ark_of_covenant_gold", 96, 84, { y: 159, loop: "", shade: false }], ["cow_walk_a", 222, 92, { y: 182 }], ["cow_walk_a", 280, 96, { y: 194 }]], { behind: cart(96) }],
+    [12, "The cows go straight down the road to Israel. They do not turn to the right or to the left.", { seconds: ROLLS, parts: cowsBringTheArk() }],
+    [13, "People working in the wheat field look up and see the ark. They are full of joy!", "green_pasture", [["ark_of_covenant_gold", 180, 80, { y: 159, loop: "", shade: false }], ["wheat_and_barley", 36, 80, { y: 194, loop: "sway" }], ["young_man_joyful_rust", 98, 108, { hops: true }], ["young_woman_joyful_gold", 264, 106, { ...LEFT, hops: true, start: 2 }], ["old_man_joyful", 324, 104, { ...LEFT, hops: true, start: 1.4 }]], { behind: cart(180) }],
   ]],
   "1SA.7": ["A stone to say God helped us", [
     [3, "Samuel tells the people to put away their false gods and serve only the LORD, and they do.", "village_road", [["elder_red", 102, 118], ["man_green", 206, 108, LEFT], ["young_woman_standing_gold", 268, 106, LEFT], ["youth_rust", 322, 92, LEFT]]],
@@ -467,87 +460,87 @@ const OLD_TESTAMENT = {
   ]],
   "1SA.8": ["The people ask for a king", [
     [1, "Samuel is old, and his sons are not honest like him.", "village_road", [["elder_red_sad", 124, 118], ["levi", 224, 110, LEFT], ["asher", 294, 108, LEFT]]],
-    [4, "The elders ask for a king, so that they can be like all the other nations.", "village_road", [["elder_red_sad", 96, 118], ["man_green", 196, 106, LEFT], ["man_blue", 250, 106, LEFT], ["young_woman_standing_rust", 318, 110, LEFT]]],
+    [4, "The elders ask for a king, so that they can be like all the other nations.", "village_road", [["elder_red_sad", 96, 118], ["man_green", 196, 106, { ...LEFT, comes: 1 }], ["man_blue", 250, 106, { ...LEFT, comes: 1 }], ["young_woman_standing_rust", 318, 110, { ...LEFT, comes: 1 }]]],
     [6, "Samuel is troubled, and he prays. God says that it is not Samuel they are turning away from, but God.", "hills_dusk", [["elder_red_sad", 180, 122]], { light: 180 }],
-    [10, "Samuel warns them. A king will take their sons, their fields and their animals.", "village_road", [["elder_red", 112, 118], ["man_green_sad", 216, 108, LEFT], ["man_blue", 286, 106, LEFT]]],
-    [19, "But the people will not listen. God tells Samuel to give them a king.", "village_road", [["elder_red_sad", 98, 118], ["man_blue_angry", 200, 108, LEFT], ["levi", 264, 108, LEFT], ["youth_rust", 320, 92, LEFT]]],
+    [10, "Samuel warns them. A king will take their sons, their fields and their animals.", "village_road", [["elder_red", 112, 118, { talks: true }], ["man_green_sad", 216, 108, LEFT], ["man_blue", 286, 106, LEFT]]],
+    [19, "But the people will not listen. God tells Samuel to give them a king.", "village_road", [["elder_red_sad", 98, 118], ["man_blue_angry", 200, 108, { ...LEFT, talks: true }], ["levi", 264, 108, { ...LEFT, talks: true, start: 3 }], ["youth_rust", 320, 92, LEFT]]],
   ]],
   "1SA.9": ["Saul looks for lost donkeys and meets Samuel", [
-    [1, "A man named Saul is tall and handsome. His father’s donkeys are lost, so he goes with a servant to find them.", "wilderness_desert_road", [["young_man_standing_blue", 144, 124], ["youth_rust", 72, 94], ["stones", 286, 76, { loop: "" }]]],
-    [5, "They look and look, but they cannot find them. The servant says that a man of God lives in the next town, and he can help.", "hill_country_olive_fig_trees", [["youth_rust", 118, 98], ["young_man_standing_blue", 214, 122, LEFT]]],
-    [15, "God has told Samuel that this is the man who will lead His people.", "ancient_fortress_gate", [["elder_red", 104, 118], ["young_man_standing_blue", 212, 122, LEFT], ["youth_rust", 280, 94, LEFT]]],
-    [19, "Samuel says that the donkeys have been found. Then he gives Saul the best seat at a big meal.", "home_room", [["elder_red", 76, 112], ["young_man_standing_blue", 160, 116], ["man_blue", 238, 106, LEFT], ["youth_rust", 300, 92, LEFT]], { front: table(180, 198, 230) }],
+    [1, "A man named Saul is tall and handsome. His father’s donkeys are lost, so he goes with a servant to find them.", "wilderness_desert_road", [["young_man_standing_blue", 144, 124, { comes: -1 }], ["youth_rust", 72, 94, { comes: -1 }], ["stones", 286, 76, { loop: "" }]]],
+    [5, "They look and look, but they cannot find them. The servant says that a man of God lives in the next town, and he can help.", "hill_country_olive_fig_trees", [["youth_rust", 118, 98, { talks: true }], ["young_man_standing_blue", 214, 122, LEFT]]],
+    [15, "God has told Samuel that this is the man who will lead His people.", "ancient_fortress_gate", [["elder_red", 104, 118], ["young_man_standing_blue", 212, 122, { ...LEFT, comes: 1 }], ["youth_rust", 280, 94, { ...LEFT, comes: 1 }]]],
+    [19, "Samuel says that the donkeys have been found. Then he gives Saul the best seat at a big meal.", "home_room", [["elder_red", 76, 112, { talks: true }], ["young_man_standing_blue", 160, 116], ["man_blue", 238, 106, LEFT], ["youth_rust", 300, 92, LEFT]], { front: table(180, 198, 230) }],
   ]],
   "1SA.10": ["Saul becomes the first king of Israel", [
-    [1, "Samuel pours oil on Saul’s head. God has chosen him to lead His people.", "hills_dusk", [["elder_red", 128, 118], ["young_man_kneeling_rust", 226, 114, LEFT]], { light: 226 }],
-    [9, "God changes Saul’s heart. The Spirit of God comes on him, and he speaks God’s words with the prophets.", "hill_country_olive_fig_trees", [["young_man_joyful_rust", 176, 118], ["harp", 246, 56, { y: 192, loop: "" }], ["man_green", 300, 108, LEFT], ["elisha", 66, 108]]],
-    [17, "Samuel calls the people together to show them their king. But where is Saul? He is hiding among the baggage!", "wilderness_desert_road", [["elder_red", 62, 114], ["man_blue", 140, 106, LEFT], ["young_man_standing_blue", 276, 108], ["vegetable_basket", 246, 66, { y: 196, loop: "" }], ["servant_male_jug", 204, 98]], { behind: tent(318, 170, 0.8) }],
-    [23, "Saul stands up, taller than everyone else. The people shout for their king!", "ancient_city_street", [["young_man_standing_blue", 180, 134], ["old_man_joyful", 96, 104], ["young_woman_joyful_gold", 264, 104, LEFT], ["girl_joyful", 322, 82, LEFT]]],
+    [1, "Samuel pours oil on Saul’s head. God has chosen him to lead His people.", "hills_dusk", [["elder_red", 128, 118, { bows: true }], ["young_man_kneeling_rust", 226, 114, LEFT]], { light: 226 }],
+    [9, "God changes Saul’s heart. The Spirit of God comes on him, and he speaks God’s words with the prophets.", "hill_country_olive_fig_trees", [["young_man_joyful_rust", 176, 118, { hops: true }], ["harp", 246, 56, { y: 192, loop: "" }], ["man_green", 300, 108, LEFT], ["elisha", 66, 108]]],
+    [17, "Samuel calls the people together to show them their king. But where is Saul? He is hiding among the baggage!", "wilderness_desert_road", [["elder_red", 62, 114, { talks: true }], ["man_blue", 140, 106, { ...LEFT, talks: true, start: 3 }], ["young_man_standing_blue", 276, 108], ["vegetable_basket", 246, 66, { y: 196, loop: "" }], ["servant_male_jug", 204, 98]], { behind: tent(318, 170, 0.8) }],
+    [23, "Saul stands up, taller than everyone else. The people shout for their king!", "ancient_city_street", [["young_man_standing_blue", 180, 134], ["old_man_joyful", 96, 104, { hops: true }], ["young_woman_joyful_gold", 264, 104, { ...LEFT, hops: true }], ["girl_joyful", 322, 82, { ...LEFT, hops: true, start: 2 }]]],
   ]],
   "1SA.12": ["Samuel says goodbye", [
-    [1, "Samuel is old, with gray hair. He asks if he ever cheated anyone, and the people say no.", "hill_country_olive_fig_trees", [["elder_red", 104, 120], ["man_blue", 210, 108, LEFT], ["young_woman_standing_gold", 272, 108, LEFT], ["youth_rust", 324, 92, LEFT]]],
-    [6, "He tells them all that God has done, ever since He brought their families out of Egypt.", "hill_country_olive_fig_trees", [["elder_red", 180, 122]]],
-    [13, "Now the people have a king, just as they asked. If they and their king follow the LORD, all will be well.", "hill_country_olive_fig_trees", [["elder_red", 104, 120], ["saul_talking", 206, 118, LEFT], ["man_blue", 290, 106, LEFT]]],
+    [1, "Samuel is old, with gray hair. He asks if he ever cheated anyone, and the people say no.", "hill_country_olive_fig_trees", [["elder_red", 104, 120, { talks: true }], ["man_blue", 210, 108, LEFT], ["young_woman_standing_gold", 272, 108, LEFT], ["youth_rust", 324, 92, LEFT]]],
+    [6, "He tells them all that God has done, ever since He brought their families out of Egypt.", "hill_country_olive_fig_trees", [["elder_red", 180, 122, { talks: true }]]],
+    [13, "Now the people have a king, just as they asked. If they and their king follow the LORD, all will be well.", "hill_country_olive_fig_trees", [["elder_red", 104, 120, { talks: true }], ["saul_talking", 206, 118, { ...LEFT, bows: true }], ["man_blue", 290, 106, LEFT]]],
     [17, "It is time for the wheat harvest, when it does not rain. Samuel prays, and God sends thunder and rain!", "green_pasture", [["elder_red", 150, 118], ["wheat_and_barley", 268, 88, { y: 194, loop: "" }]], { dark: 0.3, wet: true }],
-    [19, "The people are afraid. They know it was wrong to ask for a king, and they beg Samuel to pray for them.", "green_pasture", [["elder_red", 90, 118], ["man_blue_sad", 194, 108, LEFT], ["young_woman_worried_rust", 256, 106, LEFT], ["man_green_sad", 316, 108, LEFT]], { dark: 0.25 }],
-    [20, "Samuel tells the people not to be afraid. They should serve God with all their heart, and he will never stop praying for them.", "hills_dusk", [["elder_red", 120, 120], ["man_blue", 220, 108, LEFT], ["young_woman_standing_gold", 284, 106, LEFT]], { light: 120 }],
+    [19, "The people are afraid. They know it was wrong to ask for a king, and they beg Samuel to pray for them.", "green_pasture", [["elder_red", 90, 118], ["man_blue_sad", 194, 108, { ...LEFT, shakes: true }], ["young_woman_worried_rust", 256, 106, { ...LEFT, shakes: true }], ["man_green_sad", 316, 108, { ...LEFT, bows: true }]], { dark: 0.25 }],
+    [20, "Samuel tells the people not to be afraid. They should serve God with all their heart, and he will never stop praying for them.", "hills_dusk", [["elder_red", 120, 120, { talks: true }], ["man_blue", 220, 108, LEFT], ["young_woman_standing_gold", 284, 106, LEFT]], { light: 120 }],
   ]],
   "1SA.13": ["Saul does not wait", [
-    [5, "A huge Philistine army comes. The people of Israel are so afraid that they hide in caves and behind rocks.", "desert_dusk", [["stones", 238, 124, { loop: "" }], ["man_green_sad", 142, 106], ["youth_rust_sad", 80, 94]]],
-    [7, "King Saul stays at a place called Gilgal. The soldiers with him are shaking with fear.", "hills_dusk", [["saul_sad", 96, 120], ["man_blue_sad", 200, 108, LEFT], ["youth_rust_sad", 264, 94, LEFT], ["man_green_sad", 322, 106, LEFT]]],
-    [8, "Samuel told Saul to wait for him. Saul waits seven days, and his men begin to leave.", "hills_dusk", [["saul_sad", 120, 120], ["soldier_standing", 236, 110], ["soldier_standing", 304, 106]]],
+    [5, "A huge Philistine army comes. The people of Israel are so afraid that they hide in caves and behind rocks.", "desert_dusk", [["stones", 238, 124, { loop: "" }], ["man_green_sad", 142, 106, { goes: 1 }], ["youth_rust_sad", 80, 94, { goes: 1 }]]],
+    [7, "King Saul stays at a place called Gilgal. The soldiers with him are shaking with fear.", "hills_dusk", [["saul_sad", 96, 120], ["man_blue_sad", 200, 108, { ...LEFT, shakes: true }], ["youth_rust_sad", 264, 94, { ...LEFT, shakes: true }], ["man_green_sad", 322, 106, { ...LEFT, shakes: true }]]],
+    [8, "Samuel told Saul to wait for him. Saul waits seven days, and his men begin to leave.", "hills_dusk", [["saul_sad", 120, 120], ["soldier_standing", 236, 110, { goes: 1 }], ["soldier_standing", 304, 106, { goes: 1 }]]],
     [9, "Saul will not wait any longer. He makes the offering himself, and that was not his job.", "hills_dusk", [["saul_talking", 110, 120]], { behind: altar(228, 184, 1) }],
-    [10, "Just as he finishes, Samuel comes! Saul goes out to meet him.", "hills_dusk", [["elder_red_sad", 92, 116], ["saul_sad", 284, 118, LEFT]], { behind: altar(192, 184, 0.9) }],
-    [11, "Samuel asks Saul what he has done. Saul makes excuses. His men were leaving, Samuel was not there, and the enemy was coming.", "hills_dusk", [["elder_red_sad", 104, 116], ["saul_talking", 244, 120, LEFT]]],
-    [13, "Samuel says that was foolish. Saul did not keep the LORD’s command, so his family will not go on being kings.", "hills_dusk", [["elder_red_sad", 122, 118], ["saul_sad", 236, 120, LEFT]], { hush: true }],
+    [10, "Just as he finishes, Samuel comes! Saul goes out to meet him.", "hills_dusk", [["elder_red_sad", 92, 116, { comes: -1 }], ["saul_sad", 284, 118, LEFT]], { behind: altar(192, 184, 0.9) }],
+    [11, "Samuel asks Saul what he has done. Saul makes excuses. His men were leaving, Samuel was not there, and the enemy was coming.", "hills_dusk", [["elder_red_sad", 104, 116], ["saul_talking", 244, 120, { ...LEFT, talks: true }]]],
+    [13, "Samuel says that was foolish. Saul did not keep the LORD’s command, so his family will not go on being kings.", "hills_dusk", [["elder_red_sad", 122, 118, { talks: true }], ["saul_sad", 236, 120, { ...LEFT, bows: true }]], { hush: true }],
     [14, "God will look for another king, a man after His own heart.", "hills_dusk", [["elder_red", 180, 120]], { light: 180 }],
     [15, "Then Samuel leaves. Saul counts his soldiers, and only about six hundred are left.", "desert_dusk", [["saul_sad", 88, 120], ["soldier_standing", 190, 112, LEFT], ["man_blue", 256, 106, LEFT], ["man_green", 314, 106, LEFT]]],
   ]],
   "1SA.14": ["Jonathan trusts God", [
-    [1, "Saul’s son Jonathan and his young helper go to look at the enemy. They do not tell his father.", "wilderness_desert_road", [["young_man_standing_blue", 130, 114], ["youth_rust", 204, 98, LEFT]]],
-    [4, "There is a steep cliff on each side of the way they must go. The enemy soldiers are up at the top.", "desert_road_dawn", [["stones", 60, 130, { loop: "" }], ["stones", 306, 130, { loop: "" }], ["young_man_standing_blue", 150, 112], ["youth_rust", 208, 96]]],
-    [6, "Jonathan says that God can save by many or by few. His helper says that he is with him.", "wilderness_desert_road", [["young_man_standing_blue", 126, 116], ["youth_rust", 218, 98, LEFT]], { light: 170 }],
-    [8, "Jonathan has a plan. If the soldiers call them to come up, that will be the sign that God is giving them the win.", "wilderness_desert_road", [["young_man_standing_blue", 130, 116], ["youth_rust", 224, 98, LEFT]]],
-    [11, "The enemy soldiers see them and laugh. They call down to Jonathan to come on up!", "desert_road_dawn", [["youth_rust", 58, 96], ["young_man_standing_blue", 118, 112], ["soldier_standing", 246, 108, LEFT], ["soldier_standing", 310, 108, LEFT]]],
-    [13, "They climb up the cliff on their hands and feet. God makes the ground shake, and the whole enemy army panics!", "desert_road_dawn", [["soldier_standing", 258, 104, { flip: true }], ["soldier_standing", 310, 100], ["young_man_standing_blue", 124, 114], ["youth_rust", 62, 96]]],
-    [24, "King Saul makes a hard rule that day. Nobody may eat anything until evening. His men are tired and hungry.", "hills_dusk", [["saul_angry", 92, 120], ["soldier_standing", 192, 112, LEFT], ["man_blue_sad", 254, 108, LEFT], ["youth_rust_sad", 314, 94, LEFT]]],
-    [27, "Jonathan is hungry and eats some honey. He did not know that his father had said nobody may eat that day.", "hill_country_olive_fig_trees", [["young_man_standing_blue", 150, 118], ["soldier_standing", 250, 110, LEFT]]],
-    [29, "A soldier tells Jonathan about the rule. Jonathan says it was not a good one. The honey made him feel strong again!", "hill_country_olive_fig_trees", [["young_man_standing_blue", 132, 118], ["man_green_sad", 244, 110, LEFT]]],
-    [43, "Saul finds out. Jonathan tells the truth. He only tasted a little honey on the end of his staff.", "hills_dusk", [["saul_angry", 116, 120], ["young_man_troubled_blue", 238, 114, LEFT]]],
-    [45, "Saul wants to punish him, but the people speak up. God used Jonathan to help them, so they save his life.", "hills_dusk", [["saul_angry", 88, 120], ["young_man_troubled_blue", 184, 112, LEFT], ["man_green", 260, 108, LEFT], ["man_blue", 318, 106, LEFT]]],
+    [1, "Saul’s son Jonathan and his young helper go to look at the enemy. They do not tell his father.", "wilderness_desert_road", [["young_man_standing_blue", 130, 114, { comes: -1 }], ["youth_rust", 76, 98, { comes: -1 }]]],
+    [4, "There is a steep cliff on each side of the way they must go. The enemy soldiers are up at the top.", { seconds: 9, parts: lookUpTheCliff() }],
+    [6, "Jonathan says that God can save by many or by few. His helper says that he is with him.", "wilderness_desert_road", [["young_man_standing_blue", 126, 116, { talks: true }], ["youth_rust", 218, 98, LEFT]], { light: 170 }],
+    [8, "Jonathan has a plan. If the soldiers call them to come up, that will be the sign that God is giving them the win.", "wilderness_desert_road", [["young_man_standing_blue", 130, 116, { talks: true }], ["youth_rust", 224, 98, { ...LEFT, bows: true, start: 4 }]]],
+    [11, "The enemy soldiers see them and laugh. They call down to Jonathan to come on up!", { seconds: 9, parts: guardsCall() }],
+    [13, "They climb up the cliff on their hands and feet. God makes the ground shake, and the whole enemy army panics!", { seconds: CLIMBS, parts: upTheCliff() }],
+    [24, "King Saul makes a hard rule that day. Nobody may eat anything until evening. His men are tired and hungry.", "hills_dusk", [["saul_angry", 92, 120, { talks: true }], ["soldier_standing", 192, 112, LEFT], ["man_blue_sad", 254, 108, LEFT], ["youth_rust_sad", 314, 94, LEFT]]],
+    [27, "Jonathan is hungry and eats some honey. He did not know that his father had said nobody may eat that day.", "hill_country_olive_fig_trees", [["young_man_standing_blue", 150, 118, { bows: true }], ["soldier_standing", 250, 110, LEFT]]],
+    [29, "A soldier tells Jonathan about the rule. Jonathan says it was not a good one. The honey made him feel strong again!", "hill_country_olive_fig_trees", [["young_man_standing_blue", 132, 118, { talks: true, start: 4 }], ["man_green_sad", 244, 110, { ...LEFT, talks: true }]]],
+    [43, "Saul finds out. Jonathan tells the truth. He only tasted a little honey on the end of his staff.", "hills_dusk", [["saul_angry", 116, 120], ["young_man_troubled_blue", 238, 114, { ...LEFT, talks: true }]]],
+    [45, "Saul wants to punish him, but the people speak up. God used Jonathan to help them, so they save his life.", "hills_dusk", [["saul_angry", 88, 120], ["young_man_troubled_blue", 184, 112, LEFT], ["man_green", 260, 108, { ...LEFT, talks: true }], ["man_blue", 318, 106, { ...LEFT, talks: true, start: 3 }]]],
   ]],
   "1SA.15": ["Saul does not listen", [
-    [1, "God gives King Saul a job to do. Samuel tells him to do all of it.", "stone_hall", [["elder_red", 122, 118], ["saul_talking", 236, 122, LEFT]]],
-    [5, "Saul leads his army out to fight the Amalekites, who had hurt God’s people long ago. Saul wins the battle.", "desert_dusk", [["saul_talking", 104, 122], ["soldier_standing", 204, 114], ["soldier_standing", 266, 112], ["man_green", 324, 106]]],
+    [1, "God gives King Saul a job to do. Samuel tells him to do all of it.", "stone_hall", [["elder_red", 122, 118, { talks: true }], ["saul_talking", 236, 122, LEFT]]],
+    [5, "Saul leads his army out to fight the Amalekites, who had hurt God’s people long ago. Saul wins the battle.", "desert_dusk", [["saul_talking", 104, 122, { goes: 1 }], ["soldier_standing", 204, 114, { goes: 1 }], ["soldier_standing", 266, 112, { goes: 1 }], ["man_green", 324, 106, { goes: 1 }]]],
     [9, "Saul does only part of it. He keeps the best sheep and cows for himself and his men.", "green_pasture", [["saul_talking", 110, 120], ["cow", 220, 88, { y: 182 }], ["lamb", 296, 58, { y: 192 }]]],
     [10, "God tells Samuel that Saul has not obeyed Him. Samuel is so upset that he cries out to the LORD all night long.", "hills_night", [["elder_red_sad", 180, 118]], { light: 180 }],
-    [12, "Early in the morning Samuel goes to find Saul. People tell him that Saul has put up a monument to himself!", "desert_road_dawn", [["elder_red", 112, 116], ["man_blue", 226, 108, LEFT], ["youth_rust", 288, 94, LEFT]]],
-    [13, "Saul says that he did it all. Samuel asks why he hears sheep and cows!", "hills_dusk", [["elder_red_sad", 118, 118], ["saul_talking", 232, 122, LEFT], ["lamb", 314, 58, { y: 186 }]]],
-    [15, "Saul says the soldiers kept the best animals to give to God. But that is not what God told him to do.", "hills_dusk", [["elder_red_sad", 66, 116], ["saul_talking", 164, 120, LEFT], ["cow", 246, 82, { y: 186 }], ["lamb", 316, 56, { y: 192 }]]],
-    [22, "Samuel says that listening to God is better than any gift. Saul will not always be king.", "hills_dusk", [["elder_red_sad", 122, 118], ["saul_sad", 236, 120, LEFT]]],
-    [24, "Saul says at last that he has sinned. He was afraid of what the people would say, so he listened to them.", "hills_dusk", [["saul_sad", 180, 122]], { hush: true }],
-    [27, "Samuel turns to go. Saul grabs the edge of his robe, and it tears! Samuel says that God has torn the kingdom away from Saul that same way.", "hills_dusk", [["saul_sad", 128, 120], ["elder_red_sad", 214, 116]]],
-    [35, "Samuel goes home. He is very sad about Saul.", "hills_dusk", [["elder_red_sad", 180, 122, cries]], { hush: true }],
+    [12, "Early in the morning Samuel goes to find Saul. People tell him that Saul has put up a monument to himself!", "desert_road_dawn", [["elder_red", 112, 116, { comes: -1 }], ["man_blue", 226, 108, { ...LEFT, talks: true, start: 4 }], ["youth_rust", 288, 94, LEFT]]],
+    [13, "Saul says that he did it all. Samuel asks why he hears sheep and cows!", "hills_dusk", [["elder_red_sad", 118, 118], ["saul_talking", 232, 122, { ...LEFT, talks: true }], ["lamb", 314, 58, { y: 186 }]]],
+    [15, "Saul says the soldiers kept the best animals to give to God. But that is not what God told him to do.", "hills_dusk", [["elder_red_sad", 66, 116], ["saul_talking", 164, 120, { ...LEFT, talks: true }], ["cow", 246, 82, { y: 186 }], ["lamb", 316, 56, { y: 192 }]]],
+    [22, "Samuel says that listening to God is better than any gift. Saul will not always be king.", "hills_dusk", [["elder_red_sad", 122, 118, { talks: true }], ["saul_sad", 236, 120, { ...LEFT, bows: true }]]],
+    [24, "Saul says at last that he has sinned. He was afraid of what the people would say, so he listened to them.", "hills_dusk", [["saul_sad", 180, 122, { bows: true }]], { hush: true }],
+    [27, "Samuel turns to go. Saul grabs the edge of his robe, and it tears! Samuel says that God has torn the kingdom away from Saul that same way.", { seconds: TEARS, parts: robeTears() }],
+    [35, "Samuel goes home. He is very sad about Saul.", "hills_dusk", [["elder_red_sad", 180, 122, { ...cries, goes: -1 }]], { hush: true }],
   ]],
   "1SA.18": ["Jonathan is David’s friend, and King Saul grows jealous", [
     [1, "Jonathan loves David as much as he loves himself. He gives David his own robe, his sword, his bow and his belt.", "david_jonathan_friendship", []],
-    [6, "David wins his battles, and the women come out singing and dancing. They praise David even more than King Saul.", "ancient_fortress_gate", [["young_woman_joyful_blue", 74, 108], ["young_woman_joyful_gold", 140, 106], ["girl_joyful", 194, 84], ["david", 274, 114, LEFT]]],
-    [8, "Saul is angry and jealous. From then on he watches David closely.", "stone_hall", [["saul_angry", 116, 122, { mood: "blush" }], ["david", 250, 108, LEFT]]],
+    [6, "David wins his battles, and the women come out singing and dancing. They praise David even more than King Saul.", "ancient_fortress_gate", [["young_woman_joyful_blue", 74, 108, { hops: true }], ["young_woman_joyful_gold", 140, 106, { hops: true, start: 1.4 }], ["girl_joyful", 194, 84, { hops: true, start: 2 }], ["david", 274, 114, { ...LEFT, comes: 1 }]]],
+    [8, "Saul is angry and jealous. From then on he watches David closely.", "stone_hall", [["saul_angry", 116, 122, { mood: "blush" }], ["david", 250, 108, { ...LEFT, bows: true }]]],
     [10, "One day, while David is playing the harp, Saul throws a spear at him. David gets out of the way, two times!", "stone_hall", [["saul_sad_on_throne", 96, 122], ["david", 274, 112, { flip: true, becomes: "david_sad" }]]],
     [28, "Saul is afraid of David, because he can see that the LORD is with him.", "hills_dusk", [["david", 180, 122]], { light: 180 }],
   ]],
   "1SA.19": ["Michal helps David escape", [
-    [1, "Saul wants to kill David. Jonathan tells his father that David has done only good, and Saul promises not to hurt him.", "stone_hall", [["saul_talking", 112, 122], ["young_man_standing_blue", 232, 114, LEFT]]],
-    [9, "But one night Saul throws his spear at David again. David gets out of the way and runs.", "palace_night", [["saul_angry", 102, 120, angry], ["david_frightened", 268, 110, LEFT]]],
-    [11, "David’s wife, Michal, tells him to go right away. She lets him down through a window, and he gets away.", "home_night", [["young_woman_standing_rust", 156, 118], ["david", 92, 104]]],
-    [13, "She puts a statue in his bed, with goat hair on its head and a cover over it. Saul’s men think that it is David!", "home_night", [["young_woman_standing_rust", 126, 116], ["soldier_standing", 238, 114, LEFT]]],
-    [18, "David runs to Samuel and tells him everything.", "hill_country_olive_fig_trees", [["elder_red", 118, 118], ["david", 226, 112, LEFT]]],
+    [1, "Saul wants to kill David. Jonathan tells his father that David has done only good, and Saul promises not to hurt him.", "stone_hall", [["saul_talking", 112, 122], ["young_man_standing_blue", 232, 114, { ...LEFT, talks: true }]]],
+    [9, "But one night Saul throws his spear at David again. David gets out of the way and runs.", "palace_night", [["saul_angry", 102, 120, angry], ["david_frightened", 268, 110, { ...LEFT, goes: 1, start: 2.6 }]]],
+    [11, "David’s wife, Michal, tells him to go right away. She lets him down through a window, and he gets away.", { seconds: ESCAPES, parts: downFromTheWindow() }],
+    [13, "She puts a statue in his bed, with goat hair on its head and a cover over it. Saul’s men think that it is David!", "home_night", [["young_woman_standing_rust", 214, 116], ["soldier_standing", 306, 114, { ...LEFT, comes: 1, start: 2 }]], { behind: STATUE_IN_BED }],
+    [18, "David runs to Samuel and tells him everything.", "hill_country_olive_fig_trees", [["elder_red", 118, 118], ["david", 226, 112, { ...LEFT, comes: 1 }]]],
   ]],
   "1SA.20": ["Jonathan warns his friend David with a secret sign", [
-    [1, "David asks Jonathan why King Saul wants to hurt him. Jonathan promises to help.", "hills_dusk", [["david", 126, 114], ["young_man_standing_blue", 224, 116, LEFT]]],
-    [18, "They plan a secret sign. Jonathan will shoot arrows near the big stone where David is hiding.", "green_pasture", [["young_man_standing_blue", 106, 116], ["stones", 266, 112, { loop: "" }], ["david", 324, 92, LEFT]]],
-    [27, "Saul is very angry with Jonathan for helping David. Now Jonathan knows that David is in danger.", "stone_hall", [["saul_angry", 116, 122, { mood: "blush" }], ["young_man_troubled_blue", 244, 114, LEFT]]],
-    [35, "Jonathan shoots an arrow past the boy who helps him, and calls out that it is farther on. That is the sign to run.", "green_pasture", [["young_man_standing_blue", 88, 116], ["boy_standing", 194, 82], ["stones", 300, 104, { loop: "" }]]],
+    [1, "David asks Jonathan why King Saul wants to hurt him. Jonathan promises to help.", "hills_dusk", [["david", 126, 114, { talks: true }], ["young_man_standing_blue", 224, 116, { ...LEFT, talks: true, start: 4 }]]],
+    [18, "They plan a secret sign. Jonathan will shoot arrows near the big stone where David is hiding.", { seconds: 9, parts: secretPlan() }],
+    [27, "Saul is very angry with Jonathan for helping David. Now Jonathan knows that David is in danger.", "stone_hall", [["saul_angry", 116, 122, { mood: "blush", talks: true }], ["young_man_troubled_blue", 244, 114, LEFT]]],
+    [35, "Jonathan shoots an arrow past the boy who helps him, and calls out that it is farther on. That is the sign to run.", { seconds: SHOOTS, parts: arrowSign() }],
     [41, "The two friends hug and cry. They promise to be friends always, and David goes away.", "green_pasture", [["young_man_troubled_blue", 128, 114, { mood: "cry" }], ["david", 214, 112, { flip: true, becomes: "david_sad", mood: "cry" }], ["stones", 308, 84, { loop: "" }]]],
   ]],
   "1SA.21": ["Holy bread for David", [
