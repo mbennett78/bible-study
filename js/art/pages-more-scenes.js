@@ -157,7 +157,7 @@ const MORE_SCENES = {
     [8, "God asks whom He should send with His message. Isaiah says, “Here am I. Send me!”", "temple_courtyard", [["isaiah", 180, 120]], { light: 180 }],
   ] },
   "1SA.17": { pages: [
-    [15, "David’s three oldest brothers are in the army. David is the youngest. He goes back and forth, from King Saul to his father’s sheep." "david_calls_his_sheep", []],
+    [15, "David’s three oldest brothers are in the army. David is the youngest. He goes back and forth, from King Saul to his father’s sheep.", "david_calls_his_sheep", []],
     [23, "David is talking with his brothers when Goliath shouts again. The soldiers run away. They are so scared!", "ancient_battle_armies_distance", [["david_determined_sling", 70, 100], ["man_blue_sad", 128, 98], ["man_green_sad", 180, 98], ["goliath", 294, 160, { y: 190, flip: true }]]],
     [26, "David asks the soldiers about Goliath. Who is he, to “defy the armies of the living God”?", "wilderness_desert_road", [["david_determined_sling", 96, 100], ["campfire", 158, 50, { y: 195, loop: "flicker" }], ["soldier_standing", 216, 114, LEFT], ["youth_rust", 268, 98, LEFT], ["man_green_sad", 322, 106, LEFT]]],
     [28, "Eliab, David’s oldest brother, is angry with him for coming. But David only asked a question.", "wilderness_desert_road", [["man_blue_angry", 124, 116, { mood: "blush" }], ["david_sad", 220, 98, LEFT]], { behind: tent(312, 170, 0.9) }],
