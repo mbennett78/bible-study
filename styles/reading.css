@@ -196,6 +196,13 @@ body.drive-open { overflow: hidden; }
 }
 .listen-play svg { width: 20px; height: 20px; }
 .listen-ctl { display: flex; align-items: center; gap: 6px; font-size: .82rem; color: var(--accent); }
+.listen-ctl[hidden] { display: none; }
+/* After a natural voice finishes a chapter: one big button for the next one */
+.read-on { display: block; width: 100%; min-height: 64px; margin: 18px 0 6px; border: 0; border-radius: 18px; background: var(--accent); color: var(--bg); font: 700 1.25rem var(--sans); }
+.read-on[hidden] { display: none; }
+.voice-pick { flex-basis: 100%; }
+.voice-pick button { min-height: 44px; padding: 8px 20px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font: 600 .95rem var(--sans); }
+.voice-pick button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--bg); }
 .listen-ctl input[type="range"] { width: 92px; accent-color: var(--accent); }
 .listen-ctl svg { width: 18px; height: 18px; }
 .listen-note { font-size: .78rem; color: var(--muted); }
