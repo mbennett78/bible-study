@@ -872,14 +872,6 @@ const MORE_SCENES = {
     [40, "Many people in her town believe in Jesus. They ask Him to stay, and He stays with them for two days.", "ancient_city_street", [["jesus", 88, 120], ["young_woman_standing_rust", 172, 108, LEFT], ["man_green", 242, 110, LEFT], ["young_woman_joyful_blue", 308, 106, LEFT]]],
     [42, "“We have heard for ourselves,” they tell the woman, “and we know that this man truly is the Savior of the world.”", "ancient_city_street", [["young_woman_standing_rust", 92, 108], ["man_green", 178, 110, LEFT], ["old_man_joyful", 248, 108, LEFT], ["girl_joyful", 314, 84, LEFT]]],
   ] },
-  "JHN.6": { starts: { 1: 9, 10: 11, 11: 12, 12: 13 }, pages: [
-    [2, "A big crowd follows Jesus, because they have seen Him heal people who were sick. He goes up on a mountain and sits down with His disciples.", "hill_country_olive_fig_trees", [["jesus_sitting_talking", 172, 108], ["peter_open", 72, 108], ["andrew", 258, 108, LEFT], ["john_apostle", 320, 106, LEFT]]],
-    [5, "He looks up and sees all the people coming. “Where can we buy bread for these people to eat?” He asks Philip. Jesus already knows what He is going to do.", "hill_country_olive_fig_trees", [["jesus", 126, 120], ["philip_apostle", 232, 112, LEFT]]],
-    [7, "Philip thinks about how much it would cost. Even two hundred silver coins would not buy enough for everyone to have a little piece!", "hill_country_olive_fig_trees", [["philip_apostle_worried", 180, 116]]],
-    [10, "“Have the people sit down,” Jesus says. There is plenty of soft grass. About five thousand men are there!", "green_pasture", [["jesus", 80, 120], ["boy_standing", 156, 82], ["bread_basket", 206, 46, { y: 194, loop: "" }], ["peter_open", 266, 110, LEFT], ["andrew", 324, 108, LEFT]]],
-    [14, "The people see what Jesus has done. “Truly this is the Prophet who is to come into the world,” they say.", "hill_country_olive_fig_trees", [["old_man_joyful", 66, 108], ["young_woman_joyful_gold", 134, 108], ["girl_joyful", 194, 86], ["man_green", 254, 108, LEFT], ["boy_standing", 312, 82, LEFT]]],
-    [8, "Andrew tells Jesus about a boy with five loaves and two small fish. “But what difference will these make among so many?”", "hill_country_olive_fig_trees", [["jesus", 84, 120], ["andrew", 186, 114, LEFT], ["samuel_boy", 262, 88, LEFT], ["five_loaves_two_fish", 316, 52, { y: 196, loop: "" }]]],
-  ] },
   "JHN.9": { starts: { 1: 6 }, pages: [
     [1, "Jesus is walking along, and He sees a man who has been blind since the day he was born.", "ancient_city_street", [["jesus", 96, 118], ["peter_open", 38, 104], ["sick_man_sitting_begging", 246, 104, LEFT]]],
     [2, "His disciples want to know why the man was born blind. It is not because anyone did wrong, Jesus tells them, “but this happened so that the works of God would be displayed in him.”", "ancient_city_street", [["peter_open", 70, 110], ["john_apostle", 134, 108], ["jesus", 236, 118, LEFT]]],

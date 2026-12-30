@@ -148,6 +148,54 @@ export default {
         ask: "“Where your treasure is, there your heart will be also” (verse 21). What does the way you spend your time say you treasure?",
       },
     ],
+    parts: [
+      {
+        verses: "1-4",
+        title: "Quiet giving",
+        quote: "But when you give to the needy, do not let your left hand know what your right hand is doing",
+        read: "Jesus takes it for granted that His listeners will give. His question is who it's for. Someone who gives to be noticed gets noticed, and that is the end of it. He offers something else: a Father who sees what nobody else does.",
+        asks: [
+          "What good thing have you done that almost no one knows about? How did it feel to keep it quiet?",
+          "Have you ever been helped by someone who didn't want to be thanked?",
+        ],
+      },
+      {
+        verses: "5-15",
+        title: "A short prayer",
+        quote: "for your Father knows what you need before you ask Him.",
+        read: "The prayer Jesus gives takes less than a minute to say. It starts with God, comes down to bread, and then to forgiving. Only one line gets an explanation afterward, the one about forgiving other people. It's a serious one.",
+        asks: [
+          "If you say this prayer often, which line do you hurry past? What happens when you slow down there?",
+          "Who comes to mind at “as we also have forgiven our debtors”? What would a first step be?",
+        ],
+      },
+      {
+        verses: "16-24",
+        title: "Where the treasure is",
+        quote: "You cannot serve both God and money.",
+        read: "Moths, rust and thieves: Jesus names the ways that good things get away from us. He isn't surprised that we have treasure. He says to look at where it is, because our heart will follow it there.",
+        asks: [
+          "What did you once want very badly that is now in a closet or a landfill?",
+          "How can you tell whether you have money or money has you?",
+        ],
+      },
+      {
+        verses: "25-34",
+        title: "Birds and lilies",
+        quote: "Who of you by worrying can add a single hour to his life?",
+        read: "Jesus says it to people who really did wonder about food and clothes. He doesn't call their needs silly. “Your heavenly Father knows that you need them.” Then He makes tomorrow smaller, and hands back just today.",
+        asks: [
+          "Which of today's worries really belongs to tomorrow?",
+          "Jesus says to look at the birds. What would you see if you watched something outside for five minutes?",
+        ],
+      },
+    ],
+    today: {
+      title: "Writing the worries down",
+      read: "Two researchers at Penn State, Lucas LaFreniere and Michelle Newman, asked 29 students who worried a great deal to write their worries down several times a day for ten days. Then they kept track of what happened over the next month. About 91 out of 100 of the worries never came true.\nIt was a small study, and some of the worries did come true. Jesus didn't promise that they wouldn't. “Today has enough trouble of its own,” He said. If worry is taking over your days, telling a doctor or someone you trust is a good step, too.",
+      from: [{ who: "LaFreniere and Newman, Behavior Therapy, 2020", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7233480" }],
+      ask: "What were you worried about a year ago? How did it turn out?",
+    },
   },
   7: {
     think: [
