@@ -135,12 +135,6 @@ const OLD_TESTAMENT = {
     [20, "Jacob sets up a stone where Rachel is buried, so that she will be remembered.", "desert_dusk", [["stones", 230, 72, { y: 196, loop: "" }], ["jacob_sad", 132, 116]], { hush: true }],
     [27, "Jacob comes home to his old father, Isaac.", "hill_country_olive_fig_trees", [["jacob", 124, 118], ["elder_red", 230, 114, LEFT]]],
   ]],
-  "GEN.40": ["In prison, Joseph listens to two men tell their dreams", [
-    [1, "Joseph is in prison in Egypt. Pharaoh’s cupbearer and his baker are put there too.", "stone_hall", [["boy_standing", 98, 112], ["man_blue_sad", 206, 110, LEFT], ["man_green_sad", 276, 110, LEFT]], { dark: 0.42 }],
-    [5, "One night each of them has a strange dream. Joseph sees that they are sad. He says that God can tell what dreams mean.", "joseph_interprets_prison_dreams", []],
-    [20, "Three days later it all happens just as Joseph said. The cupbearer goes back to work for Pharaoh.", "egypt_hall", [["man_blue", 112, 112], ["pharaoh_talking", 250, 122, LEFT]]],
-    [23, "Joseph had asked the cupbearer to remember him. But he forgets, and Joseph has to wait.", "stone_hall", [["boy_standing", 180, 116]], { dark: 0.42 }],
-  ]],
   "GEN.42": ["Joseph’s brothers come to Egypt for food, and they do not know who he is", [
     [1, "There is no food at home. Jacob sends ten of his sons to Egypt to buy grain. Benjamin, the youngest, stays with him.", "hills_dusk", [["jacob_older_staff", 96, 116], ["benjamin", 46, 88], ["judah", 196, 106], ["reuben", 262, 106], ["levi", 322, 104]]],
     [6, "The brothers bow down before the governor of Egypt. It is Joseph! He knows them, but they do not know him.", "joseph_brothers_first_trip", []],
