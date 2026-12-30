@@ -120,7 +120,7 @@ const defaults = {
   show: {}, // features someone has switched off, e.g. { trivia: false }
   owner: "", // the signed-in account this saved data belongs to
   ownerEmail: "", // that account's email, so its writing can be found if the account is ever made again
-  archives: [], // past walks: { id, pathId, started, ended, reads, finished }
+  archives: [], // saved studies: { id, pathId, started, ended, reads, answersKept }
 };
 
 const REVISIT_GAP_MS = 30 * 60 * 1000; // reopening within 30 minutes counts as the same visit
@@ -600,8 +600,10 @@ export const store = {
     };
     save();
   },
-  // Saves the current walk through a path to the archive and starts it fresh.
-  archivePath(pathId) {
+  // Saves this time through a study and starts it fresh. "written" lists the devotional entries that belong
+  // to it (js/screens/study-devotionals.js works that out): each answer moves to an entry of its own that
+  // names the saved study, so the new round starts blank and nothing written is ever lost.
+  archivePath(pathId, written = []) {
     const reads = state.pathRead[pathId] || {};
     const entry = {
       id: `${pathId}-${Date.now()}`,
@@ -609,7 +611,16 @@ export const store = {
       started: state.pathStarted[pathId] || new Date().toISOString(),
       ended: new Date().toISOString(),
       reads,
+      answersKept: true, // studies saved before Dec 30, 2026 don't have this
     };
+    const entries = { ...(state.entries || {}) };
+    for (const id of written) {
+      const e = entries[id];
+      if (!e || e.deleted) continue;
+      if (e.text) entries[`${id}-${entry.id}`] = { ...e, walk: entry.id };
+      entries[id] = { deleted: true, updated: entry.ended, movedTo: `${id}-${entry.id}` };
+    }
+    state.entries = entries;
     state.archives = [entry, ...state.archives];
     state.pathRead = { ...state.pathRead, [pathId]: {} };
     // Un-marked everywhere, or the next backup would bring this walk back.
@@ -694,7 +705,16 @@ export const store = {
     state.pathStarted = { ...(data.pathStarted || {}), ...state.pathStarted };
     state.journal = byNewer(state.journal, data.journal);
     state.diary = byNewer(state.diary, data.diary);
-    state.entries = byNewer(state.entries, data.entries);
+    const mine = state.entries || {},
+      theirs = data.entries || {};
+    state.entries = byNewer(mine, theirs);
+    // An answer changed on one device while another saved its study: the saved study gets the later words.
+    for (const [id, e] of Object.entries(state.entries)) {
+      const kept = state.entries[e.movedTo];
+      if (!kept?.walk || kept.deleted) continue;
+      const late = [mine[id], theirs[id]].find((x) => x?.text && !x.deleted && x.updated > kept.updated);
+      if (late) state.entries[e.movedTo] = { ...kept, text: late.text, updated: late.updated };
+    }
     const ids = new Set(state.archives.map((a) => a.id));
     state.archives = [...state.archives, ...(data.archives || []).filter((a) => !ids.has(a.id))];
     // The fuller knowledge record wins, unless it's from before one of them was cleared.

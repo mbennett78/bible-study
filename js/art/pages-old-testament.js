@@ -18,6 +18,8 @@ import { joseph } from "./joseph-the-dreamer.js";
 import { wallsOfJericho } from "./walls-of-jericho.js";
 import { danielAndTheLions } from "./daniel-and-the-lions.js";
 import { davidIsChosen } from "./david-is-chosen.js";
+import { ruthAndBoaz } from "./ruth-and-boaz.js";
+import { naamanInTheRiver } from "./naaman-in-the-river.js";
 import { RIVER_SECONDS, amongTheReeds, heIsCrying, makingTheBasket, princessSees, sisterWatches } from "./moses-basket.js";
 import { samsonStory } from "./samson.js";
 import { BREAK_SECONDS, tabletsBreak } from "./tablets-break.js";
@@ -395,20 +397,6 @@ const oil = (chapter) =>
     ] },
   ]);
 
-// Naaman goes away angry, his servants talk with him, and he dips seven times (5:9-14).
-// The painted river again, over whoever stands in it, and rings on the water around them
-const RIVER_WATER = `<image href="img/kids/place_nile_bank.webp" width="360" height="202.67" y="-1.33" style="clip-path: inset(51% 26% 34% 36%)"/>`;
-const RIPPLES = `<g fill="none" stroke="#eaf7fb" stroke-linecap="round"><path d="M168 103 q 28 9 56 0" stroke-width="2" opacity=".9"/><path d="M156 105 q 40 15 80 0" stroke-width="1.6" opacity=".65"/><path d="M144 108 q 52 18 104 0" stroke-width="1.2" opacity=".4"/></g>`;
-const naaman = () =>
-  pictureBook("naaman", "Naaman is sick, and he is upset when Elisha sends word to wash in the Jordan River. His servants talk with him. He dips in the water seven times and is healed.", [
-    { seconds: 9, parts: [backdrop("flat_roof_home"), put("horse", 40, 180, 90, { loop: "breathe" }), someone("joshua_sad", 196, { mood: "blush", size: 110, flip: true }), someone("youth_rust", 116, { size: 92 }), someone("man_blue", 286, { size: 88, flip: true, y: 180 })] },
-    { seconds: 21, parts: [
-      backdrop("nile_bank"),
-      put("joshua_sad", 196, 130, 78, { ...air, at: leaves(62, 70) }), put("joshua", 196, 130, 78, { ...air, at: shows(62, 70) }), paint(RIVER_WATER), paint(RIPPLES),
-      someone("youth_rust", 66, { size: 96 }), someone("man_blue", 306, { size: 100, flip: true }),
-    ] },
-  ]);
-
 // The painted city wall with pieces of it broken down
 const BROKEN_WALL = `<image href="img/kids/place_ancient_fortress_gate.webp" width="360" height="202.67" y="-1.33" style="clip-path: polygon(0 40%, 6% 38%, 9% 43%, 14% 41%, 17% 49%, 21% 47%, 24% 54%, 30% 53%, 33% 46%, 37% 44%, 41% 37%, 46% 35%, 49% 22%, 54% 20%, 58% 30%, 62% 33%, 66% 45%, 72% 47%, 77% 44%, 80% 34%, 84% 30%, 88% 21%, 92% 23%, 95% 38%, 100% 41%, 100% 60%, 0 60%)"/>`;
 
@@ -732,6 +720,7 @@ export const OLD_TESTAMENT_PAGES = {
   jordan: { caption: "God’s people cross the Jordan on dry ground", draw: jordan },
   walls: { caption: "The walls of Jericho fall down", draw: wallsOfJericho },
   gideon: { caption: "God helps Gideon and his few men", draw: gideonStory },
+  ruth: { caption: "Ruth stays with Naomi and gathers grain in the field of Boaz", draw: ruthAndBoaz },
   hannah: { caption: "Hannah prays, and God gives her Samuel", draw: hannahAndSamuel },
   samuel: { caption: "Samuel listens when God calls", draw: hannahAndSamuel },
   anointing: { caption: "God chooses David", draw: davidIsChosen },
@@ -740,7 +729,7 @@ export const OLD_TESTAMENT_PAGES = {
   elijah: { caption: "Elijah prays, and God answers with fire", draw: elijahStory },
   elisha: { caption: "Elijah goes up to heaven in a whirlwind", draw: elijahStory },
   oil: { caption: "God fills every jar with oil for the widow", draw: oil },
-  naaman: { caption: "Naaman dips seven times in the Jordan and is healed", draw: naaman },
+  naaman: { caption: "Naaman dips seven times in the Jordan and is healed", draw: naamanInTheRiver },
   josiah: { caption: "King Josiah hears God’s Word read aloud", draw: josiah },
   wall: { caption: "Nehemiah and the people rebuild Jerusalem’s wall", draw: wall },
   jobfriends: { caption: "Three friends come to sit with Job in his sadness", draw: jobFriends },

@@ -437,32 +437,6 @@ const OLD_TESTAMENT = {
     [24, "He makes something out of their gold, and the people start to worship it. That was wrong, and it hurt Gideon’s family.", "hills_dusk", [["man_blue_sad", 128, 110], ["gideon_worried", 226, 114, LEFT]], { hush: true }],
   ]],
   // Ruth
-  "RUT.1": ["Ruth will not leave Naomi, and they go to Bethlehem together", [
-    [1, "There is no food in Bethlehem. Naomi moves to Moab with her husband and their two sons.", "wilderness_desert_road", [["old_woman_standing", 112, 110], ["man_green", 196, 114], ["young_man_standing", 262, 106], ["youth_rust", 318, 94]]],
-    [3, "Naomi’s husband dies, and later her sons die too. Naomi is left with her sons’ wives, Orpah and Ruth.", "hills_dusk", [["young_woman_crying_rust", 74, 110], ["old_woman_grieving", 180, 110, cries], ["young_woman_standing_blue", 288, 110, LEFT]], { hush: true }],
-    [8, "Naomi tells them to go home to their families. They all cry. Orpah kisses her and goes.", "desert_dusk", [["young_woman_crying_rust", 62, 110, cries], ["old_woman_grieving", 178, 110, cries], ["young_woman_standing_blue", 284, 110, criesLeft]]],
-    [16, "Ruth will not leave. She says that she will go where Naomi goes, and that Naomi’s God will be her God.", "desert_dusk", [["old_woman_grieving", 126, 110], ["young_woman_standing_blue", 232, 110, LEFT]]],
-    [19, "The two of them come to Bethlehem together, just when the barley harvest is beginning.", "hill_country_olive_fig_trees", [["wheat_and_barley", 44, 96, { y: 190, loop: "sway" }], ["old_woman_standing", 146, 110], ["young_woman_standing_blue", 246, 110], ["wheat_and_barley", 330, 90, { y: 188, loop: "sway" }]]],
-  ]],
-  "RUT.2": ["Ruth gathers grain, and Boaz is kind to her", [
-    [1, "Ruth goes out to pick up the grain that the workers leave behind, so that she and Naomi can eat.", "green_pasture", [["wheat_and_barley", 54, 100, { y: 190, loop: "sway" }], ["young_woman_standing_blue", 156, 110], ["servant_female_basket", 262, 102, { y: 178 }], ["wheat_and_barley", 330, 96, { y: 188, loop: "sway" }]]],
-    [5, "The field belongs to Boaz. He asks who she is, and hears how good she has been to Naomi.", "green_pasture", [["man_green", 134, 116], ["youth_rust", 214, 98, LEFT], ["young_woman_standing_blue", 312, 102], ["wheat_and_barley", 52, 96, { y: 190, loop: "sway" }]]],
-    [8, "Boaz tells Ruth to stay in his field, where she will be safe. He says she may drink from his water jars.", "green_pasture", [["man_green", 238, 118, LEFT], ["young_woman_standing_blue", 112, 110], ["water_pitcher", 178, 50, { y: 192, loop: "" }], ["wheat_and_barley", 330, 96, { y: 190, loop: "sway" }]]],
-    [14, "At lunchtime he shares his bread with her. He tells his workers to leave extra grain for her to find.", "green_pasture", [["young_woman_standing_blue", 92, 110], ["flatbread_plate", 182, 46, { y: 190, loop: "" }], ["man_green", 270, 116, LEFT]], { behind: CLOTH }],
-    [17, "Ruth brings a big load of barley home. Naomi is so glad! Boaz is a relative who can help them.", "home_room", [["young_woman_joyful_blue", 112, 110], ["grain_basket", 182, 62, { y: 194, loop: "" }], ["old_woman_standing", 256, 110, LEFT]]],
-  ]],
-  "RUT.3": ["Ruth asks Boaz to take care of her family", [
-    [1, "Naomi wants Ruth to have a home of her own. She tells Ruth to go and see Boaz.", "home_room", [["old_woman_standing", 126, 110], ["young_woman_joyful_blue", 238, 110, LEFT]]],
-    [6, "Boaz is sleeping beside his pile of grain. In the middle of the night he wakes up, and Ruth is there!", "hills_night", [["grain_basket", 60, 62, { y: 194, loop: "" }], ["man_green", 148, 114], ["young_woman_standing_blue", 262, 110, LEFT]]],
-    [9, "Ruth asks him to take care of her, as a close relative should. Boaz tells her not to be afraid. He will do all that he can.", "hills_night", [["man_green", 126, 118], ["young_woman_standing_blue", 236, 110, LEFT]], { light: 180 }],
-    [15, "Early in the morning, he sends her home with barley for Naomi.", "desert_road_dawn", [["young_woman_standing_blue", 122, 110], ["grain_basket", 188, 62, { y: 194, loop: "" }], ["old_woman_standing", 262, 110, LEFT]]],
-  ]],
-  "RUT.4": ["Ruth and Boaz have a baby, and Naomi holds him", [
-    [1, "Boaz goes to the town gate and talks with the elders. He promises to care for Ruth and for Naomi’s family.", "ancient_fortress_gate", [["man_green", 110, 118], ["elder_red", 212, 112, LEFT], ["old_man_joyful", 274, 108, LEFT], ["man_blue", 328, 106, LEFT]]],
-    [13, "Boaz and Ruth are married, and the LORD gives them a baby boy.", "home_room", [["man_green", 262, 118, LEFT], ["young_woman_joyful_blue", 122, 110], ["baby_in_basket", 194, 72, { y: 198, loop: "" }]]],
-    [16, "Naomi holds the baby close and takes care of him. She was so sad, and now her neighbors are glad with her.", "home_room", [["sarah_infant_isaac", 170, 122], ["young_woman_joyful_blue", 74, 108], ["young_woman_joyful_gold", 268, 108, LEFT]]],
-    [17, "They name him Obed. When he grows up, he will be the grandfather of King David.", "hills_dusk", [["young_woman_joyful_blue", 104, 110], ["baby_in_basket", 178, 74, { y: 198, loop: "" }], ["man_green", 252, 116, LEFT]], { light: 178 }],
-  ]],
   // David and the kings
   "1SA.4": ["The ark is taken", [
     [1, "Israel loses a battle with the Philistines. The leaders decide to bring the ark of God to the camp.", "desert_dusk", [["elder_red_sad", 110, 114], ["man_green_sad", 184, 108], ["soldier_standing", 270, 112, LEFT]]],
@@ -723,17 +697,6 @@ const OLD_TESTAMENT = {
     [17, "God sends Elijah to tell Ahab that he has done a terrible wrong. God saw it all.", "hill_country_olive_fig_trees", [["grapevine", 322, 62, { y: 82, shade: false, loop: "" }], ["king_red", 136, 118], ["elijah_staff_serious", 246, 118, LEFT]]],
     [20, "Ahab calls Elijah his enemy. But Elijah tells him just what the LORD has said.", "hill_country_olive_fig_trees", [["grapevine", 322, 62, { y: 82, shade: false, loop: "" }], ["king_red_angry", 122, 118, angry], ["elijah_staff_serious", 232, 118, LEFT]]],
     [27, "Ahab is very sorry. God sees it, and holds back the trouble for a time.", "stone_hall", [["king_red_sad", 180, 120, cries]]],
-  ]],
-  "2KI.5": ["Naaman washes in the river", [
-    [1, "Naaman is a great army commander in the land of Aram. But he has a disease on his skin.", "palace_windows", [["young_man_troubled_blue", 180, 120]]],
-    [2, "A young girl from Israel works for Naaman’s wife. She was taken away from her home. She says that God’s prophet could make Naaman well.", "home_room", [["girl_standing", 134, 90], ["young_woman_standing_gold", 226, 112, LEFT]]],
-    [5, "Naaman goes to Israel with silver, gold and a letter. The king of Israel is upset. He says that he is not God, and he cannot heal anyone!", "palace_throne", [["king_red_sad", 118, 122], ["young_man_troubled_blue", 238, 114, LEFT]]],
-    [9, "Naaman comes to Elisha’s house. Elisha sends someone out to tell him to wash seven times in the Jordan River.", "flat_roof_home", [["youth_rust", 112, 100], ["young_man_troubled_blue", 206, 114, LEFT], ["horse", 304, 104, LEFT]]],
-    [11, "Naaman is angry. He thought that Elisha would come out and pray for him. He starts to go home.", "wilderness_desert_road", [["young_man_troubled_blue", 180, 118]]],
-    [13, "His servants say that he would have done something hard, so why not do this easy thing?", "wilderness_desert_road", [["servant_male_jug", 98, 110], ["youth_rust", 164, 98], ["young_man_troubled_blue", 250, 114, LEFT]]],
-    [14, "Naaman goes down and dips in the river seven times, just as God’s prophet said. His skin is like a child’s, and he is well!", "nile_bank", [["servant_male_jug", 84, 106], ["young_man_standing_blue", 210, 116, LEFT]], { light: 210 }],
-    [15, "Naaman goes back to Elisha. He says that there is no God in all the earth except in Israel. Elisha will not take any gifts.", "flat_roof_home", [["elisha", 118, 118], ["young_man_standing_blue", 226, 114, LEFT]]],
-    [20, "But Elisha’s servant Gehazi runs after Naaman and asks for gifts. Then he lies to Elisha about it, and he gets the skin disease.", "home_room", [["elisha_sad", 116, 118], ["youth_rust_sad", 226, 100, LEFT]]],
   ]],
   "2KI.6": ["God’s army of fire is all around Elisha", [
     [1, "Elisha’s friends are cutting down trees by the Jordan River. An iron ax head falls in, and it was borrowed!", "nile_shore", [["youth_rust_sad", 118, 100], ["elisha", 214, 114, LEFT], ["young_man_standing", 290, 108, LEFT]]],

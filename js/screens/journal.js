@@ -365,13 +365,13 @@ export function renderDiaryToday() {
 }
 
 // "Your notes are locked": one button that opens the number pad in its place.
-export function unlockButton(what) {
+export function unlockButton(what, onDone) {
   const b = Object.assign(document.createElement("button"), {
     type: "button",
     className: "wr-locked",
     textContent: `🔒 Your ${what} ${what === "journal" ? "is" : "are"} locked. Tap to unlock.`,
   });
-  b.addEventListener("click", () => b.replaceWith(unlockForm(what)));
+  b.addEventListener("click", () => b.replaceWith(unlockForm(what, onDone)));
   return b;
 }
 
