@@ -66,7 +66,7 @@ const NEAR = 12;
 const hereHeComes = () => at("hill_country_olive_fig_trees",
   walking(NEAR, [put("joseph_grateful", 176, 126, 30, still)], [[0.4, 176, 126], [10, 182, 150, 1.75]], { step: 0.6, hop: 1.2, held: [4, 14, 1, 1.4] }),
   someone("reuben", 268, { size: 112, ...LEFT }),
-  someone("judah", 60, { size: 112 }),
+  someone("man_blue_angry", 58, { size: 110 }),
   someone("levi", 118, { size: 108 }),
   someone("man_green_angry", 322, { size: 108, ...LEFT }),
 );
@@ -184,7 +184,7 @@ const opensTheStores = () => at("egypt_hall",
 // prettier-ignore
 export const joseph = (chapter) => ({
   "GEN.37": () => storybook(chapter, "coat", "Jacob gives Joseph a beautiful coat, and Joseph dreams that his brothers bow down to him. His brothers are jealous. They put him in an empty pit, and then sell him to traders with camels, who take him far away to Egypt. His father cries for him.", [
-    { from: 2, words: "Joseph is seventeen. He helps his brothers take care of their father’s sheep.", seconds: 10, parts: at("green_pasture", ...[[204, 146, 40], [252, 152, 42], [306, 148, 40], [228, 176, 48], [290, 182, 50]].map(([x, y, size], i) => put("lamb", x, y, size, { loop: "breathe", wait: i, flip: i % 2 === 1 })), someone("joseph_tunic", 158, { size: 104 }), someone("reuben", 96, { size: 110 }), someone("judah", 40, { size: 110 })) },
+    { from: 2, words: "Joseph is seventeen. He helps his brothers take care of their father’s sheep.", seconds: 10, parts: at("green_pasture", ...[[204, 146, 40], [252, 152, 42], [306, 148, 40], [228, 176, 48], [290, 182, 50]].map(([x, y, size], i) => put("lamb", x, y, size, { loop: "breathe", wait: i, flip: i % 2 === 1 })), someone("joseph_tunic", 158, { size: 104 }), someone("reuben", 96, { size: 110 }), someone("levi", 40, { size: 110 })) },
     { from: 3, words: "His father, Jacob, loves Joseph more than his other sons. He makes him a robe of many colors! His brothers are so jealous that they cannot say one kind word to him.", seconds: 12, parts: at("joseph_receives_colorful_coat") },
     { from: 7, words: "Then Joseph has a dream. He and his brothers are tying up bundles of grain. His bundle stands up tall, and theirs all bow down to it!", seconds: BOW, parts: sheavesBow() },
     { from: 8, words: "He tells them his dream. “Do you intend to reign over us?” they ask. Now they are even angrier.", seconds: 10, parts: at("joseph_dreams_of_sheaves") },
