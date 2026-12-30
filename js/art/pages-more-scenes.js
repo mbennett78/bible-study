@@ -3,6 +3,7 @@
 //   "BOOK.chapter": [[first verse, words, painted place, people and things, options] ...], drawn like a
 //   one-scene story (js/art/pages-short-stories.js)
 // `starts` says where the first page of the older story starts now, when new pages come before it.
+import { homeAgain, seedGrows } from "./the-prophets.js";
 import { WALK, runsUp, takeAwayTheStone, toEmmaus, toJerusalem } from "./along-the-way.js";
 import { DRIES, RISES, SORTS, SOWS, birdsEat, enemyComes, goodSoil, growTogether, noRoots, sortsFish, yeast } from "./a-farmer-sows.js";
 import { STORM, teachesFromTheBoat, theyWakeHim, whoIsThis } from "./the-storm-is-still.js";
@@ -10,7 +11,7 @@ import { bricks } from "./tower-of-babel.js";
 import { SPEAKS, SQUEEZES, TURNS, pressesTheWall, sheSpeaks, turnsAside } from "./balaams-donkey.js";
 import { BRINGS, bringsTheDonkey } from "./bring-the-donkey.js";
 import { feast, pagesOf, seated } from "./pages-short-stories.js";
-import { altar, boat, flames, rain, sail, starlight, tent, tower, waves } from "./scenery.js";
+import { altar, boat, flames, sail, starlight, tent, tower, waves } from "./scenery.js";
 import { rainAndGrass, ravensFed, snowMelts, stormObeys, sunRuns, underHerWings, warmAtHome } from "./sky-and-weather.js";
 
 const LEFT = { flip: true };
@@ -133,35 +134,35 @@ const MORE_SCENES = {
     [35, "Can trouble or danger or being hungry take us away from the love of Jesus? No!", "storm_sea", [["paul", 180, 108, { y: 172, shade: false }]], { dark: 0.1, front: boat(180, 158, 1) + waves("storm_waves", 172) }],
   ] },
   "ISA.55": { pages: [
-    [3, "God asks His people to come close and listen to Him, so that they can truly live.", "hills_dusk", [["isaiah", 100, 116], ["boy_standing", 194, 86, LEFT], ["young_woman_standing_rust", 246, 106, LEFT], ["old_man_joyful", 308, 106, LEFT]], { light: 210 }],
-    [6, "Look for the LORD, Isaiah says. Call to Him, because He is near.", "hills_night", [["young_man_kneeling_rust", 180, 106]], { light: 180 }],
-    [7, "Has someone done wrong? They can turn back to God. He is kind, and He forgives.", "desert_road_dawn", [["youth_rust", 180, 104]], { light: 180 }],
+    [3, "God asks His people to come close and listen to Him, so that they can truly live.", "hills_dusk", [["isaiah", 100, 116, { talks: true }], ["boy_standing", 194, 86, { ...LEFT, comes: 1 }], ["young_woman_standing_rust", 246, 106, { ...LEFT, comes: 1 }], ["old_man_joyful", 308, 106, { ...LEFT, comes: 1 }]], { light: 210 }],
+    [6, "Look for the LORD, Isaiah says. Call to Him, because He is near.", "hills_night", [["young_man_kneeling_rust", 180, 106, { bows: true }]], { light: 180 }],
+    [7, "Has someone done wrong? They can turn back to God. He is kind, and He forgives.", "desert_road_dawn", [["youth_rust", 180, 104, { comes: -1 }]], { light: 180 }],
     [9, "The sky is so high above the earth! God’s ways are higher than our ways, and His thoughts are higher than our thoughts.", "hills_night", [["boy_standing", 140, 90], ["girl_standing", 212, 88, LEFT]], { behind: starlight(34, 80) }],
-    [10, "Rain and snow water the ground, and then seeds grow into food. God’s word does its work too, just as He wants it to.", "green_pasture", [["wheat_and_barley", 86, 92, { y: 194, loop: "sway" }], ["man_blue", 180, 110], ["wheat_and_barley", 274, 92, { y: 194, loop: "sway" }]], { dark: 0.2, front: rain }],
-    [12, "“You will indeed go out with joy and be led forth in peace,” God says. It will be as if the mountains sing and the trees clap their hands!", "hill_country_olive_fig_trees", [["young_man_joyful_rust", 88, 108], ["girl_joyful", 148, 86], ["young_woman_joyful_gold", 212, 106], ["old_man_joyful", 280, 106]]],
+    [10, "Rain and snow water the ground, and then seeds grow into food. God’s word does its work too, just as He wants it to.", seedGrows],
+    [12, "“You will indeed go out with joy and be led forth in peace,” God says. It will be as if the mountains sing and the trees clap their hands!", "hill_country_olive_fig_trees", [["young_man_joyful_rust", 88, 108, { hops: true, start: 2 }], ["girl_joyful", 148, 86, { hops: true }], ["young_woman_joyful_gold", 212, 106, { hops: true, start: 3 }], ["old_man_joyful", 280, 106]]],
   ] },
   "ISA.43": { starts: { 1: 2 }, pages: [
-    [1, "God has a message for His people, and Isaiah tells it. “I have called you by your name; you are Mine!”", "hills_dusk", [["isaiah", 92, 116], ["young_woman_standing_blue", 196, 106, LEFT], ["girl_standing", 246, 84, LEFT], ["man_blue", 304, 108, LEFT]], { light: 210 }],
-    [4, "“You are precious and honored in My sight,” God tells them. He loves them.", "green_pasture", [["young_woman_joyful_blue", 116, 106], ["girl_joyful", 176, 86], ["old_man_joyful", 244, 108, LEFT]], { light: 180 }],
-    [5, "God will bring His children home from the east and the west, from the north and the south.", "wilderness_desert_road", [["man_green", 76, 108], ["boy_standing", 132, 84], ["donkey", 200, 92], ["young_woman_joyful_plum", 272, 106]]],
-    [10, "God’s people are His witnesses. They can tell everyone that He is the only God.", "ancient_city_street", [["man_blue", 112, 112], ["young_man_joyful_rust", 206, 108, LEFT], ["old_woman_standing", 272, 104, LEFT]]],
-    [19, "“Behold, I am about to do something new,” God says. He will make a path in the wilderness and streams in the dry desert!", "rocky_spring_oasis", [["fox", 266, 56, { y: 194 }], ["man_blue", 166, 108]]],
+    [1, "God has a message for His people, and Isaiah tells it. “I have called you by your name; you are Mine!”", "hills_dusk", [["isaiah", 92, 116, { talks: true }], ["young_woman_standing_blue", 196, 106, LEFT], ["girl_standing", 246, 84, LEFT], ["man_blue", 304, 108, LEFT]], { light: 210 }],
+    [4, "“You are precious and honored in My sight,” God tells them. He loves them.", "green_pasture", [["young_woman_joyful_blue", 116, 106], ["girl_joyful", 176, 86, { hops: true }], ["old_man_joyful", 244, 108, LEFT]], { light: 180 }],
+    [5, "God will bring His children home from the east and the west, from the north and the south.", homeAgain],
+    [10, "God’s people are His witnesses. They can tell everyone that He is the only God.", "ancient_city_street", [["man_blue", 112, 112, { talks: true }], ["young_man_joyful_rust", 206, 108, { ...LEFT, comes: 1 }], ["old_woman_standing", 272, 104, { ...LEFT, comes: 1 }]]],
+    [19, "“Behold, I am about to do something new,” God says. He will make a path in the wilderness and streams in the dry desert!", "rocky_spring_oasis", [["fox", 266, 56, { y: 194, comes: 1 }], ["man_blue", 166, 108]]],
   ] },
   "ISA.11": { starts: { 1: 6 }, pages: [
-    [1, "Isaiah says that a new King will come from the family of Jesse, King David’s father. He will be like a green branch growing from an old stump.", "hill_country_olive_fig_trees", [["isaiah", 106, 116]], { behind: stump(240, 188) }],
-    [2, "The Spirit of the LORD will rest on Him. He will be wise and strong, and He will love to obey God.", "hills_dusk", [["isaiah", 180, 120]], { light: 180 }],
-    [4, "He will be fair to people who are poor, and He will stand up for people nobody notices.", "ancient_city_street", [["sick_man_standing_worried", 104, 106], ["old_woman_standing", 178, 104], ["girl_standing", 236, 84, LEFT]], { light: 170 }],
-    [9, "Nobody will hurt anyone there. Everyone will know the LORD, and the earth will be full of that, just as the sea is full of water.", "sea_of_galilee", [["young_man_joyful_rust", 104, 108], ["girl_joyful", 164, 86], ["lamb", 212, 50, { y: 194 }], ["old_woman_standing", 268, 104, LEFT]]],
+    [1, "Isaiah says that a new King will come from the family of Jesse, King David’s father. He will be like a green branch growing from an old stump.", "hill_country_olive_fig_trees", [["isaiah", 106, 116, { talks: true }]], { behind: stump(240, 188) }],
+    [2, "The Spirit of the LORD will rest on Him. He will be wise and strong, and He will love to obey God.", "hills_dusk", [["isaiah", 180, 120, { bows: true }]], { light: 180 }],
+    [4, "He will be fair to people who are poor, and He will stand up for people nobody notices.", "ancient_city_street", [["sick_man_standing_worried", 104, 106], ["old_woman_standing", 178, 104, { comes: 1 }], ["girl_standing", 236, 84, { ...LEFT, comes: 1 }]], { light: 170 }],
+    [9, "Nobody will hurt anyone there. Everyone will know the LORD, and the earth will be full of that, just as the sea is full of water.", "sea_of_galilee", [["young_man_joyful_rust", 104, 108, { hops: true, start: 2 }], ["girl_joyful", 164, 86, { hops: true }], ["lamb", 212, 50, { y: 194 }], ["old_woman_standing", 268, 104, LEFT]]],
   ] },
   "ISA.9": { starts: { 1: 6 }, pages: [
-    [2, "Isaiah gives God’s people good news. “The people walking in darkness have seen a great light,” he says.", "desert_night", [["man_blue", 92, 108], ["young_woman_standing_blue", 154, 106], ["girl_standing", 206, 84], ["old_man_joyful", 266, 106, LEFT]], { light: 180 }],
-    [3, "Everyone will be glad, the way people are glad when the harvest comes in!", "green_pasture", [["wheat_and_barley", 46, 92, { y: 194, loop: "sway" }], ["young_man_joyful_rust", 112, 108], ["grain_basket", 170, 54, { y: 194, loop: "" }], ["girl_joyful", 218, 86, LEFT], ["young_woman_joyful_gold", 276, 106, LEFT], ["wheat_and_barley", 330, 92, { y: 194, loop: "sway" }]]],
-    [7, "His peace will never end. He will be a good King forever, and He will always do what is right.", "hills_dusk", [["isaiah", 104, 116], ["old_woman_standing", 194, 104, LEFT], ["boy_standing", 244, 84, LEFT], ["man_green", 300, 108, LEFT]], { light: 104 }],
+    [2, "Isaiah gives God’s people good news. “The people walking in darkness have seen a great light,” he says.", "desert_night", [["man_blue", 92, 108, { comes: -1 }], ["young_woman_standing_blue", 154, 106, { comes: -1 }], ["girl_standing", 206, 84, { comes: -1 }], ["old_man_joyful", 266, 106, LEFT]], { light: 180 }],
+    [3, "Everyone will be glad, the way people are glad when the harvest comes in!", "green_pasture", [["wheat_clump", 46, 92, { y: 194, loop: "sway" }], ["young_man_joyful_rust", 112, 108, { hops: true, start: 2 }], ["grain_basket", 170, 54, { y: 194, loop: "" }], ["girl_joyful", 218, 86, { ...LEFT, hops: true }], ["young_woman_joyful_gold", 276, 106, LEFT], ["wheat_clump", 330, 92, { y: 194, loop: "sway" }]]],
+    [7, "His peace will never end. He will be a good King forever, and He will always do what is right.", "hills_dusk", [["isaiah", 104, 116, { talks: true }], ["old_woman_standing", 194, 104, LEFT], ["boy_standing", 244, 84, { ...LEFT, hops: true }], ["man_green", 300, 108, LEFT]], { light: 104 }],
   ] },
   "ISA.6": { pages: [
-    [5, "Isaiah is afraid. He knows that he and his people have said wrong things, and now he has seen the King, the LORD.", "ancient_temple_interior", [["isaiah_sad", 180, 118]], { dark: 0.2 }],
+    [5, "Isaiah is afraid. He knows that he and his people have said wrong things, and now he has seen the King, the LORD.", "ancient_temple_interior", [["isaiah_sad", 180, 118, { bows: true }]], { dark: 0.2 }],
     [7, "A seraph takes a glowing coal from the altar and touches Isaiah’s mouth with it. “Your sin is atoned for,” it says. God has taken his sin away.", "ancient_temple_interior", [["isaiah", 116, 116], ["seraph", 200, 96, { y: 128, shade: false, loop: "" }]], { behind: altar(300, 190, 0.9) + flames(300, 147, 0.5), front: coal(137, 117), light: 170 }],
-    [8, "God asks whom He should send with His message. Isaiah says, “Here am I. Send me!”", "temple_courtyard", [["isaiah", 180, 120]], { light: 180 }],
+    [8, "God asks whom He should send with His message. Isaiah says, “Here am I. Send me!”", "temple_courtyard", [["isaiah", 180, 120, { hops: true }]], { light: 180 }],
   ] },
   "1SA.17": { pages: [
     [15, "David’s three oldest brothers are in the army. David is the youngest. He goes back and forth, from King Saul to his father’s sheep.", "david_calls_his_sheep", []],
@@ -463,17 +464,17 @@ const MORE_SCENES = {
     [46, "“I have come into the world as a light, so that no one who believes in Me should remain in darkness.”", "temple_courtyard", [["jesus", 180, 124], ["girl_joyful", 88, 86], ["old_man_joyful", 276, 108, LEFT]], { dark: 0.2, light: 180 }],
   ] },
   "DAN.10": { starts: { 1: 5 }, pages: [
-    [2, "Later, Daniel is sad for three whole weeks. He eats only plain food, with no meat or wine.", "home_room", [["daniel_troubled", 116, 118], ["bread_on_table", 224, 64, { y: 196, loop: "" }]]],
+    [2, "Later, Daniel is sad for three whole weeks. He eats only plain food, with no meat or wine.", "home_room", [["daniel_troubled", 116, 118, { shakes: true }], ["bread_on_table", 224, 64, { y: 196, loop: "" }]]],
     [7, "The men with Daniel do not see anything, but they are so scared that they run away and hide.", "nile_bank", [["youth_rust_sad", 74, 100], ["man_green_sad", 142, 108], ["daniel_afraid", 270, 114]], { light: 320 }],
-    [11, "A hand touches Daniel. The messenger tells him to stand up, and Daniel stands, shaking.", "nile_bank", [["daniel_pale", 120, 116], ["angel_standing", 246, 128, LEFT]], { light: 246 }],
-    [12, "God heard Daniel’s words from the very first day, the messenger says. That is why he has come.", "nile_bank", [["daniel_worried", 120, 116], ["angel_standing", 246, 128, LEFT]], { light: 246 }],
-    [19, "The messenger tells him to have peace and be strong. And Daniel feels strong again!", "nile_bank", [["daniel_relief", 124, 120], ["angel_standing", 246, 128, LEFT]], { light: 180 }],
+    [11, "A hand touches Daniel. The messenger tells him to stand up, and Daniel stands, shaking.", "nile_bank", [["daniel_pale", 120, 116], ["angel_standing", 246, 128, { ...LEFT, talks: true }]], { light: 246 }],
+    [12, "God heard Daniel’s words from the very first day, the messenger says. That is why he has come.", "nile_bank", [["daniel_worried", 120, 116], ["angel_standing", 246, 128, { ...LEFT, talks: true }]], { light: 246 }],
+    [19, "The messenger tells him to have peace and be strong. And Daniel feels strong again!", "nile_bank", [["daniel_relief", 124, 120, { hops: true }], ["angel_standing", 246, 128, LEFT]], { light: 180 }],
   ] },
   "DAN.9": { starts: { 1: 21 }, pages: [
-    [2, "Daniel reads what the prophet Jeremiah wrote. Jerusalem will lie in ruins for seventy years.", "upper_room_windows", [["daniel_serious", 128, 122], ["scroll_on_reading_stand", 224, 84, { y: 196, loop: "" }]]],
-    [3, "So Daniel turns to God and prays. He does not eat, and he wears rough cloth to show how sad he is.", "home_night", [["daniel_kneeling_prayer", 180, 120]], { light: 180 }],
-    [18, "Daniel asks God to forgive them. He does not ask because the people are good, but because God is so kind.", "upper_room_windows", [["daniel_kneeling", 180, 118]], { light: 180 }],
-    [23, "Gabriel tells Daniel that he is very precious to God. God sent an answer as soon as Daniel began to pray!", "upper_room_windows", [["daniel_relief", 118, 120], ["angel_standing", 250, 128, LEFT]], { light: 250 }],
+    [2, "Daniel reads what the prophet Jeremiah wrote. Jerusalem will lie in ruins for seventy years.", "upper_room_windows", [["daniel_serious", 128, 122, { talks: true }], ["scroll_on_reading_stand", 224, 84, { y: 196, loop: "" }]]],
+    [3, "So Daniel turns to God and prays. He does not eat, and he wears rough cloth to show how sad he is.", "home_night", [["daniel_kneeling_prayer", 180, 120, { bows: true }]], { light: 180 }],
+    [18, "Daniel asks God to forgive them. He does not ask because the people are good, but because God is so kind.", "upper_room_windows", [["daniel_kneeling", 180, 118, { bows: true }]], { light: 180 }],
+    [23, "Gabriel tells Daniel that he is very precious to God. God sent an answer as soon as Daniel began to pray!", "upper_room_windows", [["daniel_relief", 118, 120], ["angel_standing", 250, 128, { ...LEFT, talks: true }]], { light: 250 }],
   ] },
   "MAT.11": { starts: { 1: 2 }, pages: [
     [3, "John’s friends come to Jesus and ask, “Are You the One who was to come, or should we look for someone else?”", "hill_country_olive_fig_trees", [["jesus", 104, 122], ["man_blue", 220, 110, LEFT], ["man_green", 286, 108, LEFT]]],
@@ -533,10 +534,10 @@ const MORE_SCENES = {
     [41, "Jesus cares about him so much. He reaches out and touches him. “I am willing,” He says. “Be clean!” And the man is well!", "hill_country_olive_fig_trees", [["jesus", 126, 122], ["sick_man_standing_joyful", 228, 110, LEFT]], { light: 180 }],
   ] },
   "JER.18": { starts: { 1: 3, 5: 6 }, pages: [
-    [2, "God tells Jeremiah, “Go down at once to the potter’s house.” God will give him a message there.", "ancient_city_street", [["joshua", 180, 116]], { light: 180 }],
-    [8, "If people turn away from doing wrong, God will not send the trouble that He planned.", "hills_dusk", [["joshua", 180, 118]], { light: 180 }],
-    [11, "God sends Jeremiah to ask the people to turn back to Him.", "temple_courtyard", [["joshua", 98, 112], ["elder_red", 212, 112, LEFT], ["man_blue", 284, 108, LEFT]]],
-    [12, "But they say, “It is hopeless. We will follow our own plans.” They will not listen, and Jeremiah is sad.", "temple_courtyard", [["joshua_sad", 98, 114], ["man_green_angry", 222, 112, LEFT], ["man_blue_angry", 296, 110, LEFT]]],
+    [2, "God tells Jeremiah, “Go down at once to the potter’s house.” God will give him a message there.", "ancient_city_street", [["joshua", 180, 116, { comes: -1 }]], { light: 180 }],
+    [8, "If people turn away from doing wrong, God will not send the trouble that He planned.", "hills_dusk", [["joshua", 180, 118, { talks: true }]], { light: 180 }],
+    [11, "God sends Jeremiah to ask the people to turn back to Him.", "temple_courtyard", [["joshua", 98, 112, { talks: true }], ["elder_red", 212, 112, { ...LEFT, comes: 1 }], ["man_blue", 284, 108, { ...LEFT, comes: 1 }]]],
+    [12, "But they say, “It is hopeless. We will follow our own plans.” They will not listen, and Jeremiah is sad.", "temple_courtyard", [["joshua_sad", 98, 114], ["man_green_angry", 222, 112, { ...LEFT, shakes: true }], ["man_blue_angry", 296, 110, { ...LEFT, talks: true }]]],
   ] },
   "MAT.18": { starts: { 1: 2 }, pages: [
     [1, "The disciples ask Jesus, “Who then is the greatest in the kingdom of heaven?”", "flat_roof_home", [["peter_open", 66, 110, { talks: true }], ["james_son_of_zebedee", 130, 108], ["jesus", 262, 120, LEFT]]],

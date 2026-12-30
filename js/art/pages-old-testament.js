@@ -1,5 +1,6 @@
 // The kids' picture books for the Old Testament. Tools: js/art/picture-book.js and scenery.js.
 // Each page follows its passage, in order. God is never drawn as a person.
+import { bonesRattle } from "./the-prophets.js";
 import { BUILDS, RIDES, ridesByNight, startToBuild } from "./the-wall-goes-up.js";
 import { RISES, towerRises } from "./tower-of-babel.js";
 import { DESERT_ROAD, downTheRoad } from "./on-the-road.js";
@@ -498,7 +499,7 @@ const rooftop = (chapter) =>
 const bones = (chapter) =>
   storybook(chapter, "bones", "In a vision, God shows Ezekiel a valley full of dry bones. Ezekiel speaks God’s words, and the bones become living people. God promises to bring His people home.", [
     { from: 1, words: "In a vision, God shows Ezekiel a valley full of dry bones.", seconds: 9, parts: [backdrop("ezekiel_dry_bones_valley")] },
-    { from: 4, words: "Ezekiel speaks God’s words to the bones, and they begin to come together.", seconds: 10, parts: [backdrop("ezekiel_bones_connect")] },
+    { from: 4, words: "Ezekiel speaks God’s words to the bones, and they begin to come together.", ...bonesRattle },
     { from: 9, words: "Breath comes into them, and they live! They stand up, a very great army.", seconds: 11, parts: [backdrop("wilderness_desert_road"), paint(beam(180, 300), { at: shows(5, 40) }), ...["soldier_standing", "young_man_standing", "young_woman_standing_rust", "young_man_standing_blue", "soldier_standing", "young_man_standing_gold"].map((name, i) => someone(name, 40 + i * 56, { size: 96, y: 180 + (i % 2) * 12, at: shows(10 + i * 6, 26 + i * 6) }))] },
     { from: 11, words: "God says His people feel like dry bones, with no hope. He promises to give them life and bring them home.", seconds: 11, parts: [backdrop("hill_country_olive_fig_trees"), someone("ezekiel_prophet", 60, { size: 116 }), someone("young_woman_joyful_plum", 134, { size: 98 }), someone("young_man_joyful_rust", 200, { size: 98, y: 192 }), someone("old_man_joyful", 268, { size: 102 }), someone("girl_joyful", 326, { size: 76, y: 196 })] },
   ]);
@@ -592,9 +593,9 @@ const balaam = (chapter) =>
 // Daniel's answer (5:17-28).
 const writing = (chapter) =>
   storybook(chapter, "writing", "King Belshazzar gives a great feast and drinks from the cups of God's temple. The fingers of a hand write on the wall, and the king is frightened. Daniel tells him what the writing means.", [
-    { from: 1, words: "King Belshazzar gives a great feast. They drink from gold cups that were taken from God’s temple.", seconds: 9, parts: [backdrop("persian_palace_room"), someone("man_green", 84, { ...air, y: 182, size: 102 }), someone("elder_red", 180, { ...air, y: 180, size: 102 }), someone("man_blue", 276, { ...air, y: 182, size: 102, flip: true }), paint(table(180, 198, 290))] },
+    { from: 1, words: "King Belshazzar gives a great feast. They drink from gold cups that were taken from God’s temple.", seconds: 9, parts: [backdrop("persian_palace_room"), someone("man_green", 84, { ...air, y: 182, size: 102, hops: true }), someone("elder_red", 180, { ...air, y: 180, size: 102 }), someone("man_blue", 276, { ...air, y: 182, size: 102, flip: true, talks: true }), paint(table(180, 198, 290))] },
     { from: 5, words: "The fingers of a hand write on the wall! The king is so frightened that his knees knock together. They send for Daniel.", seconds: 12, parts: [backdrop("writing_on_wall")] },
-    { from: 17, words: "Daniel tells the king the truth. The king was proud and did not honor God, and now his kingdom will be given to others.", seconds: 10, parts: [backdrop("persian_palace_room"), someone("daniel_serious", 180, { size: 122 })] },
+    { from: 17, words: "Daniel tells the king the truth. The king was proud and did not honor God, and now his kingdom will be given to others.", seconds: 10, parts: [backdrop("persian_palace_room"), someone("daniel_serious", 180, { size: 122, talks: true })] },
   ]);
 
 // Jeremiah watches a potter shape clay (Jeremiah 18:1-4), and God speaks to him about His people (18:5-6).

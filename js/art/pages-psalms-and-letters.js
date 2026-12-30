@@ -3,6 +3,7 @@
 // Passages given line by line in full are in pages-whole-passages.js. How an entry is written:
 // pages-full-stories.js.
 import { beStill, chaff, mountainsShake, pathOfTheRighteous, upToTheHills, watersRoar } from "./sky-and-weather.js";
+import { eaglesWings, runNotWeary, straightHighway } from "./the-prophets.js";
 import { everlastingWay, wingsOfTheDawn } from "./sky-and-weather.js";
 
 const LEFT = { flip: true };
@@ -84,16 +85,16 @@ export const PSALMS_AND_LETTERS = {
     [6, "“Let everything that has breath praise the LORD! Hallelujah!”", "creation_day6_animals_people", []],
   ]],
   "ISA.40": ["Like a shepherd", [
-    [1, "Isaiah tells God’s message: “‘Comfort, comfort My people,’ says your God.”", "hills_dusk", [["isaiah", 180, 120]], { light: 180 }],
-    [3, "“A voice of one calling: ‘Prepare the way for the LORD in the wilderness; make a straight highway for our God in the desert.’”", "wilderness_desert_road", []],
+    [1, "Isaiah tells God’s message: “‘Comfort, comfort My people,’ says your God.”", "hills_dusk", [["isaiah", 180, 120, { talks: true }]], { light: 180 }],
+    [3, "“A voice of one calling: ‘Prepare the way for the LORD in the wilderness; make a straight highway for our God in the desert.’”", straightHighway],
     [8, "“The grass withers and the flowers fall, but the word of our God stands forever.”", "green_pasture", [["wildflowers", 86, 84, { y: 196, loop: "sway" }], ["scroll_on_reading_stand", 180, 76, BESIDE], ["wildflowers", 276, 84, { y: 196, loop: "sway" }]], { light: 180 }],
-    [9, "“Go up on a high mountain, O Zion, herald of good news.” Say, “Here is your God!”", "hill_country_olive_fig_trees", [["young_man_joyful_rust", 180, 116]], { light: 180 }],
+    [9, "“Go up on a high mountain, O Zion, herald of good news.” Say, “Here is your God!”", "hill_country_olive_fig_trees", [["young_man_joyful_rust", 180, 116, { hops: true }]], { light: 180 }],
     [11, "“He tends His flock like a shepherd; He gathers the lambs in His arms and carries them close to His heart.”", "green_pasture", [lamb(94, 194, 60), lamb(164, 188, 48), lamb(226, 196, 54, LEFT), lamb(290, 190, 46, LEFT)], { light: 180 }],
-    [26, "“Lift up your eyes on high: Who created all these? He leads forth the starry host by number; He calls each one by name.”", "hills_night", [STARS, ["man_green", 136, 112], ["boy_standing", 208, 86, LEFT]]],
+    [26, "“Lift up your eyes on high: Who created all these? He leads forth the starry host by number; He calls each one by name.”", "hills_night", [STARS, ["man_green", 136, 112, { talks: true }], ["boy_standing", 208, 86, LEFT]]],
     [28, "“The LORD is the everlasting God, the Creator of the ends of the earth. He will not grow tired or weary;”", "calm_sea", [], { light: 180 }],
-    [29, "“He gives power to the faint and increases the strength of the weak.”", "desert_dusk", [["old_man_joyful", 128, 110], ["youth_rust_sad", 214, 98, LEFT]], { light: 180 }],
-    [31, "“But those who wait upon the LORD will renew their strength; they will mount up with wings like eagles;”", "desert_road_dawn", [["youth_rust", 118, 100], ["man_green", 190, 110], ["young_woman_standing_gold", 256, 108, LEFT]], { light: 180 }],
-    [31, "“they will run and not grow weary, they will walk and not faint.”", "wilderness_desert_road", [["youth_rust", 236, 100], ["man_green", 166, 110], ["girl_joyful", 104, 86]], { light: 180 }],
+    [29, "“He gives power to the faint and increases the strength of the weak.”", "desert_dusk", [["old_man_joyful", 128, 110, { talks: true, comes: -1 }], ["youth_rust_sad", 214, 98, LEFT]], { light: 180 }],
+    [31, "“But those who wait upon the LORD will renew their strength; they will mount up with wings like eagles;”", eaglesWings],
+    [31, "“they will run and not grow weary, they will walk and not faint.”", runNotWeary],
   ]],
   "PHP.4": ["Be glad and pray", [
     [1, "Paul is a prisoner, but he writes a letter full of joy to his friends in Philippi.", "paul_writing_epistle_prison", []],
