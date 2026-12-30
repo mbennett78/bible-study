@@ -6,9 +6,6 @@
 window.BIBLE_CONFIG = {
   supabaseUrl: "",          // e.g. "https://abcdefghijkl.supabase.co"
   supabaseAnonKey: "",      // Project Settings, API, publishable key ("sb_publishable_...")
-  // The first-time password you give each new family member. The app makes them replace it
-  // right after their first sign-in and never accepts it as a new password.
-  starterPassword: "",
 };
 // With sign-in on, hide the app until someone is signed in (no flash of the app first).
 if (window.BIBLE_CONFIG.supabaseUrl && window.BIBLE_CONFIG.supabaseAnonKey) document.documentElement.classList.add("auth-wait");

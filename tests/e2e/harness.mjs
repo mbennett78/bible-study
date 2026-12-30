@@ -409,7 +409,7 @@ export async function signInPage(
   await ctx.route(/js\/config\.js/, (r) =>
     r.fulfill({
       contentType: "text/javascript",
-      body: `window.BIBLE_CONFIG={supabaseUrl:"${SUPA}",supabaseAnonKey:"anon",starterPassword:"biblestudy"};document.documentElement.classList.add("auth-wait");`,
+      body: `window.BIBLE_CONFIG={supabaseUrl:"${SUPA}",supabaseAnonKey:"anon"};document.documentElement.classList.add("auth-wait");`,
     }),
   );
   await ctx.route(/api\.bible|api\.esv\.org/, (r) =>

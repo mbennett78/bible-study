@@ -126,7 +126,7 @@ Saved-data rules (never dropping progress across updates) are in
 | `bible-study:v1:person:<id>` | Another signed-in person's data on a shared device |
 | `bible-study:auth` | The Supabase session (managed by supabase-js) |
 | `bible-study:buddy-spot` | Where the study buddy was moved to |
-| `bible-study:pw-reset`, `bible-study:pw-starter` | Whether a new password must be chosen |
+| `bible-study:pw-reset`, `bible-study:pw-starter` | Whether a new password must be chosen (after a reset, or because someone else picked the first one) |
 | `bible-study:recent` | Cached chapters (refreshed after 14 days, thrown away after 30) |
 
 Values that stay with the device when someone else signs in (Bible keys, chosen voice, light or

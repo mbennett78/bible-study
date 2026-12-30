@@ -29,7 +29,6 @@ device, with no sign-in, backup or built-in helper.
    and Run. It is safe to run again after updates.
 3. Project Settings, API: copy the **Project URL** and the **publishable (anon) key** into
    `js/config.js` as `supabaseUrl` and `supabaseAnonKey`. Never use the `service_role` key.
-4. Choose a `starterPassword` in `js/config.js`. Each person replaces it at first sign-in.
 
 ## 4. Lock down sign-in
 
@@ -37,8 +36,8 @@ device, with no sign-in, backup or built-in helper.
    required; see [SECURITY.md](SECURITY.md).
 2. Authentication, URL Configuration: set **Site URL** to your site's address and add the
    same address under **Redirect URLs**.
-3. Authentication, Users, "Add user": add each family member with their email and the
-   starter password, and tick "Auto confirm". Or skip this and use the family code: run
+3. Authentication, Users, "Add user": add each family member with their email and a
+   first password you make up just for them (the app has them choose their own), and tick "Auto confirm". Or skip this and use the family code: run
    `supabase/sql/supabase-setup.sql`, deploy `family-admin` (with "Verify JWT" off), then sign in as
    the organizer and save a code in Settings, Account, Family tools, Family code.
 

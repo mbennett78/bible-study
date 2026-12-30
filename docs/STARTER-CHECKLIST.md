@@ -20,13 +20,13 @@ Keys are always typed into the app or into Supabase, never into a file, an email
 
 - [ ] **1. Copy the app.** Put this folder in a new GitHub repository (SETUP step 1).
 - [ ] **2. Publish it.** Turn on GitHub Pages, and put your site's address in `js/content/guide.js` as `SITE`. Open the site and check it loads (step 2).
-- [ ] *Optional:* **3. Sign-in and backups.** Create the Supabase project and run `supabase/sql/supabase-setup.sql`. Put the Project URL and the publishable key in `js/config.js`, and choose a starter password (step 3).
+- [ ] *Optional:* **3. Sign-in and backups.** Create the Supabase project and run `supabase/sql/supabase-setup.sql`. Put the Project URL and the publishable key in `js/config.js` (step 3).
 - [ ] *Optional:* **4. Lock down sign-in.** Turn off new sign-ups, set the site address, and add each family member (step 4).
 - [ ] *Optional:* **5. Password-reset email.** Set up an app password and custom SMTP so reset codes reach everyone (step 5).
 - [ ] *Optional:* **6. Bible helper.** Deploy the `study-partner` function and set your Anthropic key as a Supabase secret (step 6). Buddy then answers any question, Bible or everyday, and keeps it family-safe. Deploy `family-admin` for the organizer's family panel (step 6b): Add a family member, New password, New email (same account, nothing lost) and Remove.
 - [ ] **7. Bible versions.** Sign in as the organizer, open Settings, Account, Family tools, paste your Bible keys and tap Save. They're saved for your whole family automatically, so nobody else in your family ever types a key (step 7).
 - [ ] **8. Try it.** Sign in on a phone, add it to the Home Screen, read a chapter, try its Quick check, write a note with a verse card, and ask Buddy a question. Tap a 🎤 button once to see the only permission the app asks for (the microphone).
-- [ ] **9. Hand it out.** Give each person the site address, their email and the starter password. Print the gift packet (a cover, a setup page with lines for each person's email and starter password, and the illustrated user guide): run `node tools/gift/make-packet.mjs packet.pdf`. Its words come from the user guide in Settings, so paper and screen match.
+- [ ] **9. Hand it out.** Give each person the site address, their email and the first password you made up for them. Print the gift packet (a cover, a setup page with lines for each person's email and first password, and the illustrated user guide): run `node tools/gift/make-packet.mjs packet.pdf`. Its words come from the user guide in Settings, so paper and screen match.
 
 ## Good to know
 

@@ -102,7 +102,6 @@ All deploy-specific settings live in one file, [`js/config.js`](js/config.js). C
 | Setting | Where it comes from | Secret? |
 | --- | --- | --- |
 | `supabaseUrl`, `supabaseAnonKey` | Supabase, Project Settings, API | No. Designed to be public; access is enforced by row-level security |
-| `starterPassword` | You choose it | No. Everyone must replace it at first sign-in |
 | API.Bible and ESV keys | Typed into the app's Settings by the organizer | Kept in the family's Supabase table, readable only by the organizer. Members' devices never receive them |
 | `ANTHROPIC_API_KEY`, limits | Supabase, Edge Functions, Secrets | Yes. Never in the app |
 

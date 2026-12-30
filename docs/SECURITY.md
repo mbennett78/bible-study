@@ -13,7 +13,7 @@ that matters is enforced on the server.
 | `ANTHROPIC_API_KEY` | Supabase Edge Function secrets only | The client never sees it; it calls the Edge Function instead |
 | API.Bible and ESV keys | Typed into Settings by the organizer | Stored on the organizer's own devices and, if shared, in `family_settings`. Family members' devices never receive them |
 | Family code | Supabase (`family_join`) | Chosen by the organizer in the app; checked only inside the `family-admin` function. Wrong tries are limited (15 an hour from one place, 60 altogether) and it can only create a new, ordinary account |
-| Starter password | `js/config.js` | Not shown on the sign-in screen; must be replaced at first sign-in and is rejected as a new password |
+| First passwords | Nowhere in this repository | Whoever adds a person makes one up for them, and they replace it at first sign-in |
 | SMTP password | Supabase, Authentication, SMTP settings | Use an app password, never an account password |
 
 ## Accounts
@@ -32,8 +32,8 @@ that matters is enforced on the server.
   person without an account can reach it. A joined account's email isn't confirmed by an
   email first, so a mistyped address can't receive a reset; the organizer can correct it.
   The app also passes `shouldCreateUser: false` when sending sign-in codes.
-- **Passwords.** At least 6 characters (Supabase's default minimum), typed twice, and not the starter password. A person
-  still on the starter password, or arriving from a reset email, is asked for a new one
+- **Passwords.** At least 6 characters (Supabase's default minimum), and not the app's own name. A person
+  still on a password someone else picked, or arriving from a reset email, is asked for a new one
   before anything else. `own_password` in the user's metadata records that it was changed,
   so other devices don't ask again.
 - **Resets.** "Forgot your password?" sends a one-time code and link (Supabase's OTP email).
@@ -125,8 +125,9 @@ terms, which don't allow giving a key to anyone else.
   and `data-vid` attributes are kept.
 - **Everything else** that includes user or stored text is built with `esc()` (HTML
   escaping) or `textContent`.
-- **Invites** carry the Bible key in the URL fragment (after `#`), which browsers never send
-  to a server, and the fragment is cleared from the address bar once read.
+- **Invites** (a link that sets up a name, a look and Bible versions) never carry a Bible key. They
+  sit in the URL fragment (after `#`), which browsers never send to a server, and the fragment is
+  cleared from the address bar once read.
 - **Exports and backups** never include Bible keys (`snapshot()` and `exportJSON()` in `store.js` blank them).
 - **The passcode** (for the journal, the notes or both) keeps a shared tablet private; it is not encryption. The code itself is
   saved with the person's own data, so they can look it up in Settings, and it is part of their
