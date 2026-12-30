@@ -115,6 +115,11 @@ export const cityWall = (x, y, w = 200, h = 84, gate = true) => {
 
 // An altar of rough stones.
 export const altar = (x, y, s = 1) => place(x, y, s, shaded(["#c2b5a2", "#a89a88", "#7d7062"], (stone) => `<path d="M-40 0 L -36 -40 L 36 -40 L 40 0 Z" fill="${stone}" ${line}/><path d="M-38 -20 h76 M-14 -40 v20 M14 -40 v20 M-24 -20 v20 M2 -20 v20 M24 -20 v20" stroke="${INK}" stroke-width="1.6" opacity=".7"/><path d="M-32 -44 h64 M-26 -50 h52" stroke="#7a4c28" stroke-width="7" stroke-linecap="round"/>`));
+// One tongue of fire: a round belly, and a tip that curls over. Its heart is brighter.
+export const lick = (x, y, w, h, bend) => {
+  const p = (dx, up) => `${(x + dx * w + bend * up * up * w).toFixed(1)} ${(y - up * h).toFixed(1)}`;
+  return `M${p(-0.8, 0)} C ${p(-1.35, 0.22)}, ${p(-1.1, 0.42)}, ${p(-0.55, 0.58)} C ${p(-0.1, 0.72)}, ${p(-0.35, 0.86)}, ${p(0.1, 1)} C ${p(0.25, 0.86)}, ${p(0.75, 0.78)}, ${p(0.7, 0.56)} C ${p(1.0, 0.62)}, ${p(1.05, 0.7)}, ${p(1.0, 0.76)} C ${p(1.5, 0.5)}, ${p(1.45, 0.2)}, ${p(0.85, 0)} Z`;
+};
 export const flames = (x, y, s = 1) => place(x, y, s, shaded(["#ffb03a", "#f28a22", "#d9531c"], (outer) => shaded(["#ffd45a", "#ffe58a", "#fff6cf"], (inner) => `<path d="M0 0 C -34 -4, -30 -34, -16 -48 C -16 -34, -8 -34, -6 -44 C -8 -62, 0 -76, 8 -86 C 8 -66, 22 -58, 20 -40 C 26 -44, 26 -50, 26 -54 C 40 -30, 34 -2, 0 0 Z" fill="${outer}"/><path d="M0 -2 C -20 -6, -16 -26, -6 -36 C -2 -28, 4 -36, 6 -50 C 16 -36, 24 -8, 0 -2 Z" fill="${inner}"/>`)));
 
 // A low table with bread and a cup.
