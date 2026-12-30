@@ -18,7 +18,7 @@ export const STORY_BOOKS = [
   ["The story of Jacob and Esau", "GEN 25, GEN 27-28"],
   ["Jacob’s new family", "GEN 29-30"],
   ["Jacob goes home", "GEN 31-33"],
-  ["The story of Joseph the dreamer", "GEN 37, GEN 40-41"],
+  ["The story of Joseph the dreamer", "GEN 37, GEN 39-41"],
   ["Joseph forgives his brothers", "GEN 42-45"],
   ["Jacob’s family moves to Egypt", "GEN 46-47"],
   ["Jacob blesses his sons", "GEN 48-50"],

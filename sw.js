@@ -1,6 +1,6 @@
 // Caches the app itself so it opens offline. Scripture text is not cached here.
 // Each release raises this number, so open apps pick up the new files.
-const VERSION = "bible-study-shell-v662";
+const VERSION = "bible-study-shell-v663";
 
 // ("js/core", ["dom"]) becomes ["js/core/dom.js"].
 const inFolder = (folder, names, type = "js") => names.map((name) => `${folder}/${name}.${type}`);
@@ -30,7 +30,7 @@ const SHELL = [
   ]),
   ...inFolder("js/art", [
     "art", "birth-of-jesus", "christmas", "faces", "living-places", "moving-kit", "moving-new-testament", "moving-old-testament",
-    "goliath-falls", "five-loaves", "daniel-and-the-lions", "walls-of-jericho", "let-the-children-come", "lost-and-found", "friends-in-the-fire", "through-the-roof", "zacchaeus", "good-samaritan", "the-lord-is-my-shepherd", "jesus-is-alive", "jesus-with-his-friends", "in-the-beginning", "jonah-at-sea", "lions-den", "moses-basket", "moving-stories", "noah-and-the-ark", "pages-full-stories", "pages-full-stories-new", "pages-more-scenes", "pages-new-testament", "pages-old-testament", "pages-psalms-and-letters", "pages-short-stories", "pages-whole-passages", "painting-motion", "picture-book", "real-motion", "red-sea", "samson", "scenery", "stickers", "tablets-break",
+    "goliath-falls", "five-loaves", "daniel-and-the-lions", "walls-of-jericho", "joseph-the-dreamer", "let-the-children-come", "lost-and-found", "friends-in-the-fire", "through-the-roof", "zacchaeus", "good-samaritan", "the-lord-is-my-shepherd", "jesus-is-alive", "jesus-with-his-friends", "in-the-beginning", "jonah-at-sea", "lions-den", "moses-basket", "moving-stories", "noah-and-the-ark", "pages-full-stories", "pages-full-stories-new", "pages-more-scenes", "pages-new-testament", "pages-old-testament", "pages-psalms-and-letters", "pages-short-stories", "pages-whole-passages", "painting-motion", "picture-book", "real-motion", "red-sea", "samson", "scenery", "stickers", "tablets-break",
     "story-books", "storybook", "versepic",
   ]),
   ...inFolder("js/buddy", [
