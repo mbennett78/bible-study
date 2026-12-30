@@ -138,7 +138,7 @@ const rainComes = () => at(CARMEL,
 
 /* ---------- The mountain of God ---------- */
 const FLEES = 11;
-const runsAway = () => at("wilderness_desert_road",
+const runsAway = () => at("desert_bend",
   walking(FLEES, [put("elijah_awe", -30, 194, 116, still)], [[0.3, -30, 194], [6.8, 214, 194]], { step: 0.27, hop: 5, held: [200, 0] }),
 );
 const WAKES = 12;

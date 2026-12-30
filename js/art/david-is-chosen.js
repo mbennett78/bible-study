@@ -64,7 +64,7 @@ const pours = () => {
 /* ---------- The king's harp player ---------- */
 const TRIP = 13;
 const FAR = 300;
-const setsOff = () => at("wilderness_desert_road",
+const setsOff = () => at("hills_road",
   walking(TRIP, [
     ...onFoot(TRIP, "donkey", 150 - FAR, 193, 92, [0.3, 10.5]),
     put("bread_basket", 140 - FAR, 156, 34, { shade: false, ...still }),

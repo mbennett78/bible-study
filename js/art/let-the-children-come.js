@@ -9,7 +9,7 @@ const air = { shade: false };
 const still = { loop: "" };
 const at = (place, ...parts) => [backdrop(place), ...parts];
 const home = (...parts) => at("flat_roof_home", ...parts);
-const road = (...parts) => at("wilderness_desert_road", ...parts);
+const road = (...parts) => at("river_road", ...parts);
 const gate = (...parts) => at("ancient_fortress_gate", ...parts);
 
 // People walking in together: [name, where they stop, size, options], from `from` steps away.
