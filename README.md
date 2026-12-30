@@ -52,6 +52,7 @@ and shows differing Christian views fairly ([docs/STUDY-GUIDELINES.md](docs/STUD
 index.html          every page and pop-up window
 sw.js               offline support, and the version number each release raises
 js/
+  preload.js        fetches the files below at once, for a quick first opening
   app.js            starts the app: signs in, sets up each screen, opens the last chapter
   core/             saved data, sign-in, Bible text, speech, the books and study plans
   screens/          one file per page or feature (reader, journal, settings, split screen...)
@@ -117,6 +118,7 @@ npm run test:e2e     # browser tests with Playwright against a local server and 
 npm run test:e2e -- journal split   # only the ones you name
 npm run check        # lint + unit tests
 npm run format       # Prettier
+npm run preloads     # rebuild the list of files to fetch early, after adding or removing one
 ```
 
 The browser tests cover sign-in (first sign-in, password rules, reset by code or link,

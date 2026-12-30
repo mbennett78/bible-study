@@ -206,6 +206,7 @@ try {
     check("Play again starts a fresh game", (await has("[data-spin]")) || (await has("[data-ready]")));
   }
   await page.$eval("dialog.quest [data-close]", (b) => b.click()).catch(() => {});
+  await page.$eval(".ask-first[open] [data-yes]", (b) => b.click()).catch(() => {}); // not asked once it's over
   await page.clock.runFor(300);
   check("a full lamp lets players choose a jewel (seen and played)", picks > 0, `${picks} picks`);
   check("bonus rounds come up and play through", bonusRounds > 0, `${bonusRounds} bonus rounds`);

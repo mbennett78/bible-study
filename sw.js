@@ -9,7 +9,7 @@ const inFolder = (folder, names, type = "js") => names.map((name) => `${folder}/
 const SHELL = [
   "./", "index.html", "manifest.webmanifest",
   "icons/icon.svg", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
-  "js/app.js", "js/config.js", "js/vendor/supabase.js",
+  "js/app.js", "js/config.js", "js/preload.js", "js/vendor/supabase.js",
   ...inFolder("styles", [
     "base", "navigation", "study", "maps", "settings", "reading", "looks", "print", "buddy", "games", "season-art", "home",
     "pictures", "moving-stories", "picture-book", "story-book", "journal", "journal-book", "kids-look", "teaching", "layout",
@@ -20,7 +20,7 @@ const SHELL = [
     "alerts", "auth", "away", "books", "dom", "icons", "loudness", "paths", "recordings", "richtext", "speech", "store", "swipe", "text", "voices",
   ]),
   ...inFolder("js/screens", [
-    "account", "account-changes", "add-to-lesson", "app-places", "appearance", "bible-studies", "bible-keys", "bible-versions", "buddy-chat", "buddy-visits", "celebrations", "completed",
+    "account", "account-changes", "add-to-lesson", "app-places", "appearance", "ask-first", "back-button", "bible-studies", "bible-keys", "bible-versions", "buddy-chat", "buddy-visits", "celebrations", "completed",
     "delete-line", "devotional", "drawers", "entry-editor", "everything-written", "find-verse", "follow-along", "games", "heart", "help", "home",
     "ink", "install", "invite", "journal", "journal-book", "journal-lock", "kids-look", "lesson-parts", "lively", "looks", "maps", "microphone", "my-notes",
     "my-reading", "navigation", "note-paper", "note-passages", "open-passages", "page-spot", "organizer", "passage-picker", "place", "places",

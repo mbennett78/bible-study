@@ -4,7 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Bible Study</title>
-  <meta name="description" content="A calm personal Bible study app.">
+  <meta name="description" content="Read, study and journal through the whole Bible.">
+  <!-- What shows when someone shares the link in a message -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bible Study">
+  <meta property="og:title" content="Bible Study">
+  <meta property="og:description" content="Read, study and journal through the whole Bible.">
+  <meta property="og:url" content="https://bible.breakoutroom.net/">
+  <meta property="og:image" content="https://bible.breakoutroom.net/icons/icon-512.png">
+  <meta property="og:image:alt" content="The Bible Study app icon">
+  <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1c1b19" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,6 +24,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://fums.api.bible; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://rest.api.bible https://api.scripture.api.bible https://api.esv.org https://*.esv.org https://mbennett78.github.io; font-src 'self' data:; media-src 'self' data: blob: https://*.esv.org https://mbennett78.github.io; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
   <!-- Styles by feature. The order matters: layout.css adjusts the others, so it stays last. -->
@@ -40,6 +50,7 @@
   <link rel="stylesheet" href="styles/teaching.css">
   <link rel="stylesheet" href="styles/layout.css">
   <script src="js/config.js"></script>
+  <script src="js/preload.js"></script>
 </head>
 <body>
   <div id="vines" aria-hidden="true"></div>
@@ -320,7 +331,7 @@
            makes the buttons and fills in each part's current choice. -->
       <label class="set-find">
         <span class="sr-only">Find anything in the app</span>
-        <input id="setFind" type="search" autocomplete="off" placeholder="Find anything, like songs or text size">
+        <input id="setFind" type="search" autocomplete="off" placeholder="Find a setting or page">
       </label>
       <div id="setFound" class="set-found" aria-live="polite"></div>
 
@@ -737,7 +748,7 @@
         <button class="quiet-link" type="button" id="gateForgot">Forgot your password?</button>
       </form>
       <form id="gateCodeForm" class="gate-form" hidden>
-        <label class="field">6-digit code (if the email has one)<input id="gateCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="123456"></label>
+        <label class="field">6-digit code (if the email has one)<input id="gateCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="123456"></label>
         <button class="primary" type="submit">Sign in with the code</button>
         <button class="quiet-link" type="button" id="gateBack">Back to sign in with a password</button>
       </form>

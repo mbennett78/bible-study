@@ -124,6 +124,7 @@ try {
         family.churches.at(-1).link === "https://www.youtube.com/@hill-example",
     );
     await page.click('[data-remove="a"]');
+    await page.click(".ask-first [data-yes]");
     await page.waitForTimeout(300);
     check("and take one off", !family.churches.some((c) => c.id === "a") && family.churches.length === 2);
     await ctx.close();
