@@ -1,6 +1,6 @@
 // Joseph (Genesis 37 and 39 to 41): the coat, the dreams, the pit, the prison, and Pharaoh's palace.
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
-import { flying, MOMENT, onFoot, strides, timeline, walking } from "./real-motion.js";
+import { flying, fromTo, legs, MOMENT, onFoot, STEP, timeline, walking } from "./real-motion.js";
 import { beam, dreamCloud, dreamEdge, shaded, shine, starlight } from "./scenery.js";
 
 const LEFT = { flip: true };
@@ -134,7 +134,6 @@ const breadDream = () => at("ancient_city_street", dusk,
 const reeds = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})" stroke="#4f7a3a" stroke-width="3" stroke-linecap="round" fill="none"><path d="M0 0 C -2 -16, -6 -28, -10 -36 M4 0 C 4 -18, 4 -32, 2 -46 M8 0 C 10 -16, 14 -26, 20 -34"/><path d="M2 -46 v -9 M-10 -36 l -3 -8 M20 -34 l 4 -7" stroke="#8a5a30" stroke-width="5"/></g>`;
 const dusk = paint(`<rect x="-10" y="-10" width="380" height="220" fill="#4a3f8c" opacity=".2"/>`);
 const reedBed = paint(reeds(318, 126) + reeds(340, 130, 0.8) + reeds(286, 124, 0.7), { loop: "sway" });
-// Each cow rises out of the water, then walks up onto the bank: [x and y in the river, x and y on the bank, size].
 // A cow comes up out of the river: first its head and back, then the rest as it walks up the bank to its place.
 const [DEEP, BANK] = [102, 123];
 const wadesOut = (seconds, name, [rx, x, y, size], start) => {
@@ -143,18 +142,27 @@ const wadesOut = (seconds, name, [rx, x, y, size], start) => {
   const [up, ashore, there] = [start + 1.8, start + 3.4, start + 5.6];
   const small = size * 0.85;
   const water = (t) => (t <= up ? DEEP : t < there - 1 ? DEEP + (BANK - DEEP) * Math.min(1, (t - up) / (ashore - up)) : 200);
-  const over = (t) => rx + (near - rx) * Math.min(1, Math.max(0, (t - start) / (ashore - start)));
-  const line = [0, start, up, ashore, ashore + MOMENT, seconds];
   const places = [[start, rx, DEEP + small + 2, 0.85], [up, rx + (near - rx) * 0.5, DEEP + small * 0.5, 0.85], [ashore, near, BANK, 0.88], [there, x, y, 1]];
+  // Walking, and all that is under the water isn't seen: the waterline goes down as the cow comes up.
+  const wade = (t) => {
+    const i = Math.min(places.length - 1, Math.max(1, places.findIndex(([when]) => when >= t) < 0 ? places.length - 1 : places.findIndex(([when]) => when >= t)));
+    const [[t0, x0, y0, s0], [t1, x1, y1, s1]] = [places[i - 1], places[i]];
+    const s = Math.min(1, Math.max(0, (t - t0) / (t1 - t0)));
+    const [walks, grows] = [t > start && t < there, s0 + (s1 - s0) * s];
+    const down = y0 + (y1 - y0) * s;
+    const feet = DEEP + small + 2;
+    return [x0 + (x1 - x0) * s - rx, down - feet - (walks ? 0.7 * Math.abs(Math.sin((t / (STEP[name] * 2)) * Math.PI)) : 0), 1, grows, 0, t > ashore ? 230 : feet - (down - water(t)) / grows];
+  };
   return [
-    together([strides(seconds, name, places, size, { flip, held: [x - rx, y - DEEP - small - 2, 1, 1] })], { pace: "linear", held: [0, 0, 1, 1, 0, 200], at: timeline(seconds)(line, (t) => [0, 0, 1, 1, 0, t > ashore ? 200 : water(t)]) }),
-    // The water parts around it.
-    paint(`<path d="M-19 0 C -13 4, 13 4, 19 0 M-25 -1 C -18 7.500, 18 7.500, 25 -1" fill="none" stroke="#e6f4fb" stroke-width="1.3" stroke-linecap="round"/>`, { around: [0, 0], pace: "linear", held: [rx, DEEP, 0], at: timeline(seconds)([0, start + 0.1, start + 0.4, up, ashore - 0.4, ashore, seconds], (t) => [over(t), Math.min(BANK, water(Math.min(t, ashore))) - 1, t > start + 0.2 && t < ashore - 0.1 ? 1 : 0]) }),
+    together(legs(seconds, name, rx, DEEP + small + 2, size, [start, there], { step: STEP[name], flip }), { pace: "linear", around: [rx, DEEP + small + 2], held: [x - rx, y - DEEP - small - 2, 1, 1, 0, 230], at: timeline(seconds)([...fromTo(0, start, 1), ...fromTo(start, seconds, Math.round((seconds - start) * 9)), ashore, ashore + MOMENT].sort((a, b) => a - b), wade) }),
   ];
 };
 const HERD = [[128, 40, 150, 46], [176, 112, 148, 46], [226, 186, 150, 46], [272, 262, 148, 46], [146, 78, 187, 54], [206, 166, 189, 54], [262, 254, 187, 54]];
+// The water parts around them, as long as any of them is in it.
+const parting = (seconds, spots, [from, to]) =>
+  paint([...new Set(spots)].map((x) => `<path d="M${x - 19} ${DEEP} c 6 4, 32 4, 38 0 M${x - 25} ${DEEP - 1} c 7 8.5, 43 8.5, 50 0"/>`).join("").replace(/^(.*)$/, '<g fill="none" stroke="#e6f4fb" stroke-width="1.3" stroke-linecap="round" opacity=".8">$1</g>'), { around: [180, DEEP], held: [0, 0, 0], at: timeline(seconds)([0, from, from + 0.6, to - 0.6, to, seconds], (t) => [0, t < from + 0.3 || t > to - 0.3 ? 2 : 0, t > from + 0.3 && t < to - 0.3 ? 1 : 0]) });
 const COWS = 14;
-const fatCows = () => at("nile_bank", dusk, ...HERD.flatMap((cow, i) => wadesOut(COWS, "cow", cow, 0.3 + i * 0.9)), reedBed, paint(dreamEdge));
+const fatCows = () => at("nile_bank", dusk, ...HERD.flatMap((cow, i) => wadesOut(COWS, "cow", cow, 0.3 + i * 0.9)), parting(COWS, HERD.map(([rx]) => rx), [0.4, 9]), reedBed, paint(dreamEdge));
 const EATEN = 16;
 const thinCows = () => at("nile_bank", dusk,
   // The thin cows come up beside the fat ones, and swallow them.
@@ -163,7 +171,7 @@ const thinCows = () => at("nile_bank", dusk,
     return put("cow_walk_a", x, y, size, { ...still, flip: x < rx, pace: "linear", around: [x, y - size * 0.4], held: [0, 0, 1], at: timeline(EATEN)([0, bite, gone, gone + MOMENT, EATEN], (t) => (t <= bite ? [0, 0, 1, 1] : [size * 0.42, -size * 0.12, t <= gone ? 1 : 0, 0.06])) });
   }),
   ...HERD.flatMap(([, x, y, size], i) => wadesOut(EATEN, "cow_thin", [Math.min(334, x + 76), x + 40, y + 3, size], 0.3 + i * 0.5)),
-  reedBed, paint(dreamEdge),
+  parting(EATEN, HERD.map(([, x]) => Math.min(334, x + 76)), [0.4, 6.6]), reedBed, paint(dreamEdge),
 );
 const NIGHT = 11;
 // Stars between the pillars, and light on the water.

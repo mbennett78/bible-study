@@ -1,7 +1,7 @@
 // The birth of Jesus (Luke 1-2), from Zechariah in the temple to Jesus at twelve. Each page follows its
 // passage, in order. God the Father is never drawn as a person.
 import { downTheRoad, GREEN_ROAD } from "./on-the-road.js";
-import { backdrop, changes, paint, put, someone, storybook } from "./picture-book.js";
+import { backdrop, changes, paint, put, someone, storybook, together } from "./picture-book.js";
 import { fromTo, timeline, walking } from "./real-motion.js";
 import { beam, shaded, shine } from "./scenery.js";
 
@@ -26,11 +26,11 @@ const goldAltar = (x, y) => shaded(["#ffe08a", "#e2aa3a", "#a8741f"], (gold) =>
 // Its smoke: soft wisps, one after another, that widen as they rise.
 const incense = (seconds) => {
   const [x, y] = [ALTAR[0], ALTAR[1] - 52];
-  const [long, every] = [4.4, 0.42];
+  const [long, every] = [4.4, 0.8]; // each has two wisps, one a little after the other
   return Array.from({ length: Math.floor(seconds / every) }, (_, i) => {
     const start = i * every;
     const from = Math.max(0, start - 0.01);
-    return paint(shine(x, y, 10, "#ffffff", 1), {
+    return paint(shine(x - 2, y, 10, "#ffffff", 1) + shine(x + 3, y + 11, 9, "#ffffff", 0.9), {
       pace: "linear",
       around: [x, y],
       held: i < 5 ? [(i % 2 ? 4 : -4) * i * 0.6, -14 * i - 4, 1 - i * 0.18, 0.6 + i * 0.2] : [0, 0, 0],
@@ -61,7 +61,8 @@ const heavenlyHost = () => {
   return [
     ...night(),
     paint(shine(180, 56, 200, "#ffdf8c", 0.85), { at: shows(5, 16) }),
-    ...angels.map(([x, y, size], i) => put("angel_flying", x, y, size, { ...air, flip: x > 180, loop: "float", wait: i * 0.6, at: { [`0-${7 + i}`]: [0, -10, 0], [`${15 + i}-100`]: [0, 0, 1] } })),
+    // They come into sight a few at a time.
+    ...[0, 1, 2].map((turn) => together(angels.map(([x, y, size], i) => put("angel_flying", x, y, size, { ...air, flip: x > 180, loop: "float", wait: i * 0.6 })).filter((_, i) => i % 3 === turn), { at: { [`0-${7 + turn * 2}`]: [0, -10, 0], [`${15 + turn * 2}-100`]: [0, 0, 1] } })),
     ...[["man_green", 62], ["young_man_standing", 124], ["elder_red", 236]].map(([name, x]) => someone(name, x, { y: 194, size: 74 })),
     ...flock([184, 196, 42], [292, 194, 44, true], [328, 198, 36, true]),
   ];

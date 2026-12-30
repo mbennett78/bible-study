@@ -39,6 +39,7 @@ const pose = ([x = 0, y = 0, opacity = 1, scale = 1, turn = 0, waterline]) =>
 
 // One picture on a page, standing at (x, y) in the 360 x 200 scene, `size` tall.
 // Options: flip (face the other way), loop (a small movement of its own, see picture-book.css),
+// small (less than its size, in a strip: see inTurn),
 // wait (seconds before it, so a crowd doesn't move as one), still (hold the first pose), shade
 // asleep (hold the closed eyes), shade (false for things in the air), wide (for the 480 x 400 places), and at: a timeline through the
 // page, { "percent" or "from-to": [x, y, opacity, scale, turn] }. With it: around ([x, y], the point it turns
@@ -63,6 +64,11 @@ export const paint = (svg, options = {}) => ({ svg, ...options });
 // Parts that move as one, such as a whole scene that shakes. within: shows them only inside this shape,
 // [[x, y], ...], so people can go behind a hill.
 export const together = (parts, options = {}) => ({ group: parts, ...options });
+// Drawings that take turns in one place, such as the legs of a walking animal or a door as it swings.
+// They lie side by side in one strip, so a phone has one moving piece and not one for each.
+// looks: pictures made with put(), all in one place, or drawings. turns: [[second, which look], ...];
+// every: seconds a look shows, when they go round and round. held: the look when nothing moves.
+export const inTurn = (seconds, looks, { turns, every, held = 0, ...options }) => ({ looks, turns, every, seconds, heldLook: held, ...options });
 // A painted place that fills the scene behind everyone (img/kids/place_<name>.webp).
 // hush: a sad scene, held completely still. at: a second look of the place, fading in over the first.
 export const backdrop = (place, { hush = false, ...options } = {}) => ({ place, hush, ...options });
@@ -78,14 +84,14 @@ function cheeks(name, mood) {
   return mark(mood, (x1 + x2) / 2, (y1 + y2) / 2 - apart, apart * 2.4, apart * 1.9);
 }
 
-function picture({ name, x, y, size, flip, still, asleep, shade = true, wide, loop, mood, wait = (x * 0.053) % 5 }) {
+function picture({ name, x, y, size, small, flip, still, asleep, shade = true, wide, loop, mood, wait = (x * 0.053) % 5 }) {
   const width = wide ? size * 1.2 : size;
   const box = `left:${num((x - width / 2) / 3.6)}%;top:${num((y - size) / 2)}%;width:${num(width / 3.6)}%;height:${num(size / 2)}%;`;
   const moves = movement(name, loop);
   const two = TWO_POSES.has(name) || name.endsWith("_sad");
   const poses = two || POSES.has(name) ? ` poses${two ? " two" : ""}${asleep ? " asleep" : still ? " held" : ""}` : "";
   const art = `<span class="pb-look${flip ? " flip" : ""}${poses}"><img src="img/kids/${name}.webp" alt="" loading="lazy" decoding="async" style="--wait:${-wait}s">${cheeks(name, mood)}</span>`;
-  return { box, art: `<span class="pb-move${moves ? ` do-${moves}` : ""}" style="animation-delay:${-wait}s">${art}</span>`, shade };
+  return { box, art: `<span class="pb-move${moves ? ` do-${moves}` : ""}" style="animation-delay:${-wait}s${small ? `;transform:scale(${num(small)});transform-origin:50% 100%` : ""}">${art}</span>`, shade };
 }
 
 // Shapes drawn in code, the size of the whole scene.
@@ -174,8 +180,21 @@ function drawing({ svg, loop, at, within }) {
   const dips = Object.values(at || {}).some((look) => look.length > 5); // a waterline is a height in the scene
   const area = !loop && !within && !dips ? space(svg) : SCENE;
   if (area === SCENE) return { art: scene(svg, loop) };
-  const [x, y, w, h] = area;
-  return { area, box: `left:${num(x / 3.6)}%;top:${num(y / 2)}%;width:${num(w / 3.6)}%;height:${num(h / 2)}%;`, art: scene(svg, loop, area) };
+  return { area, box: areaBox(area), art: scene(svg, loop, area) };
+}
+const areaBox = ([x, y, w, h]) => `left:${num(x / 3.6)}%;top:${num(y / 2)}%;width:${num(w / 3.6)}%;height:${num(h / 2)}%;`;
+
+// Drawings in turn (inTurn): a strip that is moved along behind a window.
+function strip({ looks, turns, every, seconds, heldLook }, css, { start, share, runs }) {
+  const wide = 100 / looks.length;
+  const boxes = looks.map((look) => (look.svg ? space(look.svg) : null));
+  const area = boxes[0] && [0, 1, 2, 3].map((k) => (k < 2 ? Math.min(...boxes.map((b) => b[k])) : Math.max(...boxes.map((b) => b[k - 2] + b[k])) - Math.min(...boxes.map((b) => b[k - 2]))));
+  const shown = looks.map((look, i) => `<span class="pb-window" style="left:${num(i * wide)}%;width:${num(wide)}%">${area ? scene(look.svg, "", area) : picture(look).art}</span>`).join("");
+  const slide = (i) => `transform: translateX(${num(-i * wide)}%);`;
+  if (every) css.add(`@keyframes ${css.id}-turns { ${looks.map((_, i) => `${num(i * wide)}% { ${slide(i)} }`).join(" ")} }\n[data-graphics="full"] ${css.when}.${css.id}-turns { animation: ${css.id}-turns ${num(every * looks.length)}s step-end infinite; }\n`);
+  else css.add(`@keyframes ${css.id}-turns { ${turns.map(([t, i]) => `${num(start + (share * t) / seconds)}% { ${slide(i)} }`).join(" ")} }\n[data-graphics="full"] ${css.when}.${css.id}-turns { animation: ${css.id}-turns ${runs.replace("ease-in-out", "step-end")}; }\n`);
+  const first = area ? { area, box: areaBox(area) } : picture(looks[0]);
+  return { ...first, shade: area ? false : looks[0].shade !== false, art: `<span class="pb-window"><span class="pb-strip ${css.id}-turns" style="width:${looks.length * 100}%;${slide(heldLook)}">${shown}</span></span>` };
 }
 
 // The parts of one page. Their moves become styles, given to `addCss`; start and share are the page's
@@ -185,14 +204,15 @@ function drawParts(id, parts, addCss, { start = 0, share = 100, runs, when = "" 
     const group = item.group && drawParts(`${id}-${i}`, item.group, addCss, { start, share, runs, when }).join("");
     const place = item.place && `<img class="pb-place${item.hush ? " hush" : ""}" src="img/kids/place_${item.place}.webp" alt="" loading="lazy" decoding="async">`;
     if (place && !item.at) return place + (LIVING_PLACES[item.place]?.() || []).map(([svg, loop]) => scene(svg, loop)).join("");
-      const { box = "", art, shade, area } = group ? { art: group } : place ? { art: place } : item.svg ? drawing(item) : picture(item);
-      const times = Object.entries(item.at || {}).sort(([a], [b]) => parseFloat(a) - parseFloat(b));
+      const { box = "", art, shade, area } = group ? { art: group } : place ? { art: place } : item.svg ? drawing(item) : item.looks ? strip(item, { id: `${id}-${i}`, when, add: addCss }, { start, share, runs }) : picture(item);
+      const looks = Object.entries(item.at || {}).sort(([a], [b]) => parseFloat(a) - parseFloat(b));
+      const times = looks.some(([, look]) => pose(look) !== pose(looks[0][1])) ? looks : []; // some only stand in another place
       if (times.length) {
         const during = (range) => range.split("-").map((n) => `${num(start + (share * n) / 100)}%`).join(", ");
         addCss(`@keyframes ${id}-${i} { ${times.map(([range, at]) => `${during(range)} { ${pose(at)} }`).join(" ")} }\n`);
         addCss(`[data-graphics="full"] ${when}.${id}-${i} { animation: ${id}-${i} ${item.pace ? runs.replace("ease-in-out", item.pace) : runs}; }\n`);
       }
-      const end = times.length ? pose(item.held || times.at(-1)[1]) : "";
+      const end = looks.length ? pose((times.length && item.held) || looks.at(-1)[1]) : "";
       const [ax, ay] = item.around || (area ? [180, 192] : []);
       const [left, top, wide, high] = area || SCENE;
       const about = item.around || area ? ` transform-origin: ${num(((ax - left) * 100) / wide)}% ${num(((ay - top) * 100) / high)}%;` : "";

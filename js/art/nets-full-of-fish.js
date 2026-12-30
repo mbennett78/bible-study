@@ -58,7 +58,7 @@ export const netsFill = () => {
       paint(net(x, y, 104, 62, 0.22), { held: [0, 0, 0], at: timeline(FILLS)([0, 8.4, 8.4 + MOMENT, FILLS], (t) => [0, 0, t <= 8.4 ? 1 : 0]) }),
       paint(net(x, y, 104, 62, 0.22, true), { held: [0, 0, 1], at: timeline(FILLS)([0, 8.4, 8.4 + MOMENT, FILLS], (t) => [0, 0, t <= 8.4 ? 0 : 1]) }),
     ], { pace: "linear", around: [178, 176], held: leans(FILLS), at: timeline(FILLS)(fromTo(0, FILLS, 90), leans) }),
-    ...[2, 4.4, 6.8, 9.4].flatMap((t, i) => splash(FILLS, [i % 2 ? 214 : 84, 188], t, { high: 26, wide: 24, drops: 8 })), quietWaves(174),
+    ...splash(FILLS, [84, 188], [2, 6.8], { high: 26, wide: 24, drops: 8 }), ...splash(FILLS, [214, 188], [4.4, 9.4], { high: 26, wide: 24, drops: 8 }), quietWaves(174),
   ];
 };
 

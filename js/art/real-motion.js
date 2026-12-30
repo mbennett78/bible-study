@@ -1,6 +1,6 @@
 // Movement with weight, for the pages that play out a whole moment (js/art/goliath-falls.js,
 // js/art/tablets-break.js): timelines written in seconds, dust that puffs up, and ground that shakes.
-import { paint, put, together } from "./picture-book.js";
+import { inTurn, paint, put, together } from "./picture-book.js";
 import { shaded } from "./scenery.js";
 
 export const MOMENT = 0.002;
@@ -17,17 +17,20 @@ export const timeline = (seconds) => (times, look) => Object.fromEntries(times.m
 // few soft clouds with no outline, thick in the middle and fading out.
 const DUST = ["#b58d5e", "#e9cfa0", "#f6e4c0"];
 const LOBES = [[0, 0, 1.25], [-0.75, 0.2, 0.85], [0.75, 0.15, 0.9], [-0.3, -0.55, 0.8], [0.4, -0.5, 0.75]];
+const num = (n) => Number(n.toFixed(1));
 const cloud = (puffs, [edge, middle, light]) =>
   shaded([[light, 0.8], [middle, 0.55], [edge, 0]], (fill) => puffs.map(([x, y, r], i) => LOBES.map(([dx, dy, s]) => `<circle cx="${(x + (i % 2 ? -dx : dx) * r).toFixed(1)}" cy="${(y + dy * r).toFixed(1)}" r="${(r * s).toFixed(1)}" fill="${fill}"/>`).join("")).join(""), { round: true });
-// A puff that flies up from (x, y) at `start`, drifts by (dx, dy) as it grows `big`, and settles.
+// A puff that flies up from (x, y) at `start` (or at each of several times), drifts by (dx, dy) as it
+// grows `big`, and settles.
+const last = (starts, t) => [starts].flat().filter((start) => t >= start - 0.0001).pop() ?? [starts].flat()[0];
 export const puff = (seconds, puffs, [x, y], [dx, dy], big, start, long = 1.9, colors = DUST) =>
   paint(cloud(puffs, colors), {
     pace: "linear",
     around: [x, y],
-    at: timeline(seconds)([0, ...fromTo(start, start + long, 14), seconds], (t) => {
-      const s = Math.min(1, Math.max(0, (t - start) / long));
+    at: timeline(seconds)([0, ...[start].flat().flatMap((begins) => [begins - MOMENT, ...fromTo(begins, begins + long, 14)]).filter((t) => t > 0 && t < seconds), seconds], (t) => {
+      const s = Math.min(1, Math.max(0, (t - last(start, t)) / long));
       const out = 1 - (1 - s) ** 3;
-      return [dx * out, dy * out, t < start || s === 1 ? 0 : Math.min(1, s * 14) * (1 - s ** 2), 0.7 + (big - 0.7) * out];
+      return [dx * out, dy * out, s === 0 || s === 1 ? 0 : Math.min(1, s * 14) * (1 - s ** 2), 0.7 + (big - 0.7) * out];
     }),
   });
 
@@ -49,25 +52,37 @@ export const dent = (seconds, [x, y], when, wide = 30, dark = "#8a6238") => {
 export const springs = (pulls, t) =>
   pulls.reduce((sum, [when, strong]) => (t < when ? sum : sum + strong * Math.exp((when - t) / 0.55) * Math.sin((t - when) * 10)), 0);
 
-// Drops of water thrown up from (x, y) at `start`: up, out, and down again, `high` at the most.
+// Drops of water thrown up from (x, y) at `start` (or at each of several times, when it breaks in the
+// same place again): up, out, and down again, `high` at the most. Drops that
+// fly the same way are one moving piece, which spreads out as it goes: a phone can't keep up with a
+// piece for every drop.
 const HANGS = 1.15; // seconds in the air, for the highest
-export const splash = (seconds, [x, y], start, { high = 70, wide = 80, drops = 16 } = {}) =>
-  Array.from({ length: drops }, (_, i) => {
-    const side = (i / (drops - 1)) * 2 - 1; // from the left to the right
-    const up = high * (1 - 0.6 * side * side) * (0.62 + 0.38 * ((i * 7) % 5) / 4);
+const TOGETHER = 5; // drops in a piece, or about that
+const drop = (x, y, r) => `<path d="M${num(x)} ${num(y - r * 2)} C ${num(x + r * 0.7)} ${num(y - r)}, ${num(x + r)} ${num(y - r * 0.4)}, ${num(x + r)} ${num(y)} A ${num(r)} ${num(r)} 0 1 1 ${num(x - r)} ${num(y)} C ${num(x - r)} ${num(y - r * 0.4)}, ${num(x - r * 0.7)} ${num(y - r)}, ${num(x)} ${num(y - r * 2)} Z" fill="#f3f7ee" stroke="#4f9fb4" stroke-width=".7"/>`;
+export const splash = (seconds, [x, y], start, { high = 70, wide = 80, drops = 16 } = {}) => {
+  const pieces = Math.max(1, Math.min(3, Math.round(drops / TOGETHER)));
+  return Array.from({ length: pieces }, (_, p) => {
+    const mine = Array.from({ length: drops }, (_, i) => i).filter((i) => Math.min(pieces - 1, Math.floor((i / drops) * pieces)) === p);
+    const side = ((p + 0.5) / pieces) * 2 - 1; // from the left to the right
+    const up = high * (1 - 0.6 * side * side) * (p % 2 ? 0.96 : 0.8);
     const long = HANGS * Math.sqrt(up / high);
-    const from = start + 0.02 * ((i * 5) % 7);
-    const r = 1.6 + ((i * 3) % 4) * 0.8;
-    return paint(`<path d="M${x} ${y - r * 2} C ${x + r * 0.7} ${y - r}, ${x + r} ${y - r * 0.4}, ${x + r} ${y} A ${r} ${r} 0 1 1 ${x - r} ${y} C ${x - r} ${y - r * 0.4}, ${x - r * 0.7} ${y - r}, ${x} ${y - r * 2} Z" fill="#f3f7ee" stroke="#4f9fb4" stroke-width=".7"/>`, {
+    const from = [start].flat().map((begins) => begins + 0.04 * ((p * 3) % 4));
+    // Where each drop is beside the middle of its piece, once the piece has spread out.
+    const art = mine.map((i) => {
+      const [along, r] = [(i / (drops - 1)) * 2 - 1 - side, 1.6 + ((i * 3) % 4) * 0.8];
+      return drop(x + along * wide * 0.8, y + (((i * 7) % 5) / 4 - 0.5) * up * 0.5, r);
+    }).join("");
+    return paint(art, {
       pace: "linear",
       around: [x, y],
       held: [0, 0, 0],
-      at: timeline(seconds)([0, from - MOMENT, ...fromTo(from, from + long, 10), from + long + MOMENT, seconds], (t) => {
-        const s = (t - from) / long;
-        return s < 0 || s > 1 ? [0, 0, 0] : [side * wide * s, -4 * up * s * (1 - s), 1];
+      at: timeline(seconds)([0, ...from.flatMap((begins) => [begins - MOMENT, ...fromTo(begins, begins + long, 10), begins + long + MOMENT]).filter((t) => t > 0 && t < seconds), seconds], (t) => {
+        const s = (t - last(from, t)) / long;
+        return s < 0 || s > 1 ? [0, 0, 0, 0.3] : [side * wide * s, -4 * up * s * (1 - s), Math.min(1, (1 - s) * 6), 0.3 + 0.7 * Math.min(1, s * 1.6)];
       }),
     });
   });
+};
 // Foam where the water breaks: many small soft bubbles, low and close together.
 export const foam = (seconds, [x, y], start, wide = 40, drift = [0, -5]) => {
   const bubbles = Array.from({ length: 22 }, (_, i) => {
@@ -102,8 +117,8 @@ export const flying = (name, seconds, size, places, flip, until = seconds + 1) =
     const s = (1 - Math.cos(Math.PI * Math.min(1, Math.max(0, (t - t0) / (t1 - t0))))) / 2;
     return [x0 + (x1 - x0) * s - sx, y0 + (y1 - y0) * s - sy - 2 * Math.sin(t * 5), t < until ? 1 : 0, 1, 3 * Math.sin(t * 5 + 1)];
   };
-  const wings = ["up", "out", "down"].map((wing) => put(`${name}_wings_${wing}`, sx, sy, size, { shade: false, flip, loop: `wings-${wing}` }));
-  return together(wings, { pace: "linear", around: [sx, sy - size / 2], at: timeline(seconds)(fromTo(0, seconds, seconds * 8), where) });
+  const wings = ["up", "out", "down", "out"].map((wing) => put(`${name}_wings_${wing}`, sx, sy, size, { shade: false, flip, loop: "" }));
+  return together([inTurn(seconds, wings, { every: 0.15, held: 1 })], { pace: "linear", around: [sx, sy - size / 2], at: timeline(seconds)(fromTo(0, seconds, seconds * 8), where) });
 };
 
 // Parts that walk along a line of places [time, x, y, size], as one. The first is where they stand now;
@@ -130,9 +145,8 @@ export const walking = (seconds, parts, places, { step = 0.52, hop = 3.4, inside
 export const legs = (seconds, name, x, y, size, [start, end], { step = 0.34, flip = false, ...options } = {}) => {
   const from = Math.max(0, start);
   const steps = Math.ceil((end - from) / step);
-  const times = [0, ...Array.from({ length: steps + 1 }, (_, i) => [from + i * step, from + i * step + MOMENT]).flat(), seconds].filter((t) => t <= seconds);
-  const leg = (t) => (t <= from || t > from + steps * step ? 0 : Math.floor((t - from - MOMENT / 2) / step) % 2);
-  return ["a", "b"].map((which, i) => put(`${name}_walk_${which}`, x, y, size, { flip, loop: "", ...options, held: [0, 0, i ? 0 : 1], at: timeline(seconds)(times, (t) => [0, 0, leg(t) === i ? 1 : 0]) }));
+  const turns = [[0, 0], ...Array.from({ length: steps + 1 }, (_, i) => [from + i * step, i < steps ? i % 2 : 0])].filter(([t]) => t <= seconds);
+  return [inTurn(seconds, ["a", "b"].map((which) => put(`${name}_walk_${which}`, x, y, size, { flip, loop: "", ...options })), { turns })];
 };
 // That animal goes from place to place, as in walking().
 export const strides = (seconds, name, places, size, { step = 0.34, flip = false, hop = 0.7, held, inside } = {}) => {

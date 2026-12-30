@@ -9,7 +9,10 @@ const BOAT = [176, 142, 1.12];
 export const STORM = 12;
 
 // Waves break over the side of the boat each time it dips (4:37).
-const breaking = (seconds, times) => times.flatMap((t, i) => [...splash(seconds, [i % 2 ? 278 : 72, 164], t, { high: 40, wide: 32, drops: 9 }), foam(seconds, [i % 2 ? 278 : 72, 168], t, 26)]);
+const breaking = (seconds, times) => [72, 278].flatMap((x, side) => {
+  const mine = times.filter((_, i) => i % 2 === side);
+  return mine.length ? [...splash(seconds, [x, 164], mine, { high: 40, wide: 32, drops: 9 }), foam(seconds, [x, 168], mine, 26)] : [];
+});
 const stormAt = (people) => [
   backdrop("storm_sea"), paint(rain, { loop: "rain" }), ...wind(STORM, GUSTS),
   boatOf(STORM, ...BOAT, people, () => 1), ...breaking(STORM, [1.4, 3.5, 5.6, 7.7, 9.8]), near(STORM, () => 1.2, 164),

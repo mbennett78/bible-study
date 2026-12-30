@@ -87,13 +87,14 @@ const crumbles = ([n, x, y, w, h, down, lean, start]) =>
   });
 // Dust, rolling up soft and thick from where each piece lands, then thinning away.
 const dust = ([, x, , w, , , , start]) =>
-  fromTo(x, x + w, 4).map((px, i) => {
-    const [y, r, late] = [112 + (i % 2) * 8, 30 + (i % 3) * 6, start + 0.35 + (i % 3) * 0.22];
-    return paint(shine(px, y, r, i % 2 ? "#e9cf9f" : "#d8b47c", 0.95), {
-      around: [px, y + 8],
+  [0, 1].map((i) => {
+    const px = x + w * (0.25 + i * 0.5);
+    const late = start + 0.35 + i * 0.3;
+    return paint(shine(px - w * 0.14, 113, 32, "#d8b47c", 0.95) + shine(px + w * 0.14, 119, 38, "#e9cf9f", 0.95), {
+      around: [px, 122],
       at: timeline(FALL)([0, late, late + 0.6, late + 1.8, late + 3.4, late + 5.2, FALL], (t) => {
         const s = Math.max(0, t - late);
-        return [(i - 1.5) * Math.min(s, 4) * 2.4, -Math.min(s, 5) * 7, s === 0 || s > 5 ? 0 : s < 2 ? 1 : (5.2 - s) / 3.4, 0.5 + Math.min(s, 5) * 0.42];
+        return [(i ? 1 : -1) * Math.min(s, 4) * 2.4, -Math.min(s, 5) * 7, s === 0 || s > 5 ? 0 : s < 2 ? 1 : (5.2 - s) / 3.4, 0.5 + Math.min(s, 5) * 0.42];
       }),
     });
   });
@@ -113,7 +114,7 @@ const wallsFall = () => [
     backdrop("jericho_front"),
     ...rubble(),
     ...PIECES.flatMap(dust),
-    ...watchers.map(([name, x, y, size, options]) => put(name, x, y, size, { loop: "breathe", ...options })),
+    ...watchers.map(([name, x, y, size, options]) => put(name, x, y, size, { loop: "breathe", still: true, ...options })),
   ], shaking(FALL, 4.4, 3.2)),
 ];
 const ruins = (...parts) => [

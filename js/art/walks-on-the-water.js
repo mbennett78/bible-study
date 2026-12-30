@@ -92,7 +92,7 @@ const sinks = () => {
   const times = fromTo(0, SINKS, 80);
   const ring = (start) => paint(`<path d="M${x - 28} ${LINE + 6} q 28 12 56 0" fill="none" stroke="#e6f5f8" stroke-width="1.500" stroke-linecap="round"/>`, { around: [x, LINE + 6], held: [0, 0, 0], at: timeline(SINKS)([0, start, start + 0.2, start + 1.2, start + 2.4, SINKS], (t) => [0, 0, t > start && t < start + 1.3 ? 0.7 : 0, t <= start ? 0.8 : t < start + 1 ? 0.9 : t < start + 2 ? 1.4 : 1.8]) });
   const standing = together([rings(x, y)], { held: [0, 0, 0], at: timeline(SINKS)([0, looks, looks + 0.6, SINKS], (t) => [0, 0, t <= looks ? 1 : 0]) });
-  return night(paint(shine(304, 118, 84, "#fff3c4", 0.5), { loop: "glow" }), ...wind(SINKS, [...GUSTS, [2.6, 56, 150], [4.2, 88, 130]]),
+  return night(paint(shine(304, 118, 84, "#fff3c4", 0.5), { loop: "glow" }), ...wind(SINKS, GUSTS),
     boatOf(SINKS, 62, 142, 0.74, [["john_apostle_sorrow", 30, 160, 66], ["andrew", 74, 160, 68]], () => 0.9),
     near(SINKS, () => 1, 172),
     onWater(SINKS, "jesus", [[0, 308, 184], [6.4, 308, 184], [9.6, 268, 186], [SINKS, 268, 186]], 112, { ...LEFT, stepping: 0.5 }),

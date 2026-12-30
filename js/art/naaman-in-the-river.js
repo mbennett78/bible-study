@@ -1,5 +1,5 @@
 // Naaman, the commander from Aram, washes in the Jordan seven times and is healed (2 Kings 5).
-import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
+import { backdrop, inTurn, paint, put, someone, storybook, together } from "./picture-book.js";
 import { MOMENT, fromTo, onFoot, timeline, traveling, walking } from "./real-motion.js";
 import { downTheRoad, GREEN_ROAD } from "./on-the-road.js";
 
@@ -53,18 +53,17 @@ const bather = (name, shows, held) =>
   });
 const count = (n) => `<circle cx="310" cy="42" r="24" fill="#fffaf0" stroke="#7a2f5c" stroke-width="3"/><text x="310" y="53" text-anchor="middle" font-size="31" font-weight="700" fill="#7a2f5c" font-family="Georgia, 'Times New Roman', serif">${n}</text>`;
 const drops = (x) => `<g fill="#e8f8ff" stroke="#8fc9e4" stroke-width=".8">${[[-34, 6, 3], [-22, -8, 2.4], [-8, -14, 2], [9, -13, 2.4], [23, -7, 2], [35, 5, 3]].map(([dx, dy, r]) => `<path d="M${x + dx} ${LINE + dy - r * 2} q ${r * 1.4} ${r * 2.2} 0 ${r * 3} q ${-r * 1.4} ${-r * 0.8} 0 ${-r * 3} Z"/>`).join("")}</g>`;
+const DIPS = Array.from({ length: 7 }, (_, i) => FIRST + DIP * i);
+const UP = DIP * 0.62; // from going down to coming up
+// Seconds since the last time that something happened `after` going down (less than 0 before the first).
+const sinceDip = (t, after) => t - after - (DIPS.filter((goes) => goes + after <= t).pop() ?? DIPS[0]);
 const dipsSevenTimes = () => at("jordan_river",
   bather("naaman_ill", (t) => t < HEALED, 0), bather("naaman", (t) => t > HEALED, 1),
   paint(`<path d="M${X - 48} ${LINE} q 12 -4 24 0 t 24 0 t 24 0 t 24 0" fill="none" stroke="#eefaff" stroke-width="2.400" stroke-linecap="round"/><path d="M${X - 34} ${LINE + 8} q 11 -3 22 0 t 22 0 t 22 0" fill="none" stroke="#dcf2fb" stroke-width="1.600" stroke-linecap="round"/>`, { loop: "drift" }),
-  ...Array.from({ length: 7 }, (_, i) => {
-    const goes = FIRST + DIP * i;
-    const up = goes + DIP * 0.62;
-    return [
-      paint(`<ellipse cx="${X}" cy="${LINE + 2}" rx="34" ry="8" fill="none" stroke="#f4fcff" stroke-width="2.200"/>`, { around: [X, LINE + 2], held: [0, 0, 0], at: timeline(WASHES)([0, goes + 0.5, goes + 0.6, goes + 1.4, goes + 2.2, WASHES], (t) => [0, 0, t > goes + 0.55 && t < goes + 1.5 ? 0.9 : 0, t < goes + 0.7 ? 0.8 : t < goes + 1.5 ? 1.5 : 2]) }),
-      paint(drops(X), { around: [X, LINE], held: [0, 0, 0], at: timeline(WASHES)([0, up, up + MOMENT, up + 0.45, up + 0.8, WASHES], (t) => [0, t < up + 0.2 ? 4 : t < up + 0.6 ? -14 : 6, t > up && t < up + 0.6 ? 1 : 0, t < up + 0.2 ? 0.7 : 1.1]) }),
-      paint(count(i + 1), { around: [310, 42], held: [0, 0, i === 6 ? 1 : 0], at: timeline(WASHES)([0, up, up + MOMENT, up + 0.3, ...(i < 6 ? [up + DIP, up + DIP + MOMENT] : []), WASHES], (t) => [0, 0, t > up && (i === 6 || t <= up + DIP) ? 1 : 0, t < up + 0.2 && t > up ? 1.25 : 1]) }),
-    ];
-  }).flat(),
+  // Rings spread on the water as he goes down, drops fall as he comes up, and the count goes on.
+  paint(`<ellipse cx="${X}" cy="${LINE + 2}" rx="34" ry="8" fill="none" stroke="#f4fcff" stroke-width="2.200"/>`, { around: [X, LINE + 2], held: [0, 0, 0], at: timeline(WASHES)([0, ...DIPS.flatMap((goes) => [goes + 0.5, goes + 0.6, goes + 1.4, goes + 2.2]).filter((t) => t < WASHES), WASHES], (t) => { const s = sinceDip(t, 0.5); return [0, 0, s > 0.05 && s < 1 ? 0.9 : 0, s < 0.15 || s > 1.75 ? 0.8 : s < 1 ? 1.5 : 2]; }) }),
+  paint(drops(X), { around: [X, LINE], held: [0, 0, 0], at: timeline(WASHES)([0, ...DIPS.flatMap((goes) => [0, MOMENT, 0.45, 0.8].map((more) => goes + UP + more)), WASHES], (t) => { const s = sinceDip(t, UP); return [0, s < 0.2 ? 4 : s < 0.6 ? -14 : 6, s > 0 && s < 0.6 ? 1 : 0, s < 0.2 ? 0.7 : 1.1]; }) }),
+  together([inTurn(WASHES, DIPS.map((_, i) => paint(count(i + 1))), { turns: [[0, 0], ...DIPS.map((goes, i) => [goes + UP, i])], held: 6 })], { around: [310, 42], held: [0, 0, 1], at: timeline(WASHES)([0, ...DIPS.flatMap((goes) => [goes + UP, goes + UP + MOMENT, goes + UP + 0.3]), WASHES], (t) => { const s = sinceDip(t, UP); return [0, 0, s > 0 ? 1 : 0, s > 0 && s < 0.2 ? 1.25 : 1]; }) }),
 );
 
 /* ---------- Home again, and Gehazi ---------- */

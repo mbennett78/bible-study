@@ -2,7 +2,7 @@
 // Rebekah, who runs to water all his camels.
 import { DESERT_ROAD, downTheRoad } from "./on-the-road.js";
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
-import { MOMENT, onFoot, splash, timeline, walking } from "./real-motion.js";
+import { fromTo, MOMENT, onFoot, splash, timeline, walking } from "./real-motion.js";
 import { beam, dreamCloud, shaded, shine, table, tent } from "./scenery.js";
 
 const LEFT = { flip: true };
@@ -38,11 +38,14 @@ const watersCamels = () => {
   const move = timeline(WATERS);
   const run = ([from, to], left) => {
     const [a, b] = left ? [pours, spring] : [spring, pours];
-    return together([walking(WATERS, [jar(a + (left ? 16 : -16), 132, 36), ...onFoot(WATERS, "rebekah", a, 194, 104, [from, to], left ? LEFT : {})], [[from, a, 194], [to, b, 194]], { step: 0.44, hop: 2.4 })],
-      { held: [0, 0, 0], at: move([0, from, from + MOMENT, to, to + MOMENT, WATERS], (t) => [0, 0, t > from && t <= to ? 1 : 0]) });
+    const goes = walking(WATERS, [jar(a + (left ? 16 : -16), 132, 36), ...onFoot(WATERS, "rebekah", a, 194, 104, [from, to], left ? LEFT : {})], [[from, a, 194], [to, b, 194]], { step: 0.44, hop: 2.4, held: [0, 0, 0] });
+    // She is seen only from the moment she starts until she is there.
+    const seen = (t) => (t > from && t <= to ? 1 : 0);
+    const steps = [0, from, from + MOMENT, ...fromTo(from, to, Math.round((to - from) * 10)).slice(1), to + MOMENT, WATERS];
+    return { ...goes, at: timeline(WATERS)(steps, (t) => { const s = Math.min(1, Math.max(0, (t - from) / (to - from))); const beat = (t / 0.44) * Math.PI; return [(b - a) * s, -2.4 * Math.abs(Math.sin(beat)), seen(t), 1, 2.6 * Math.sin(beat)]; }) };
   };
   const rests = [[0, RUNS[0][0], spring], [RUNS[0][1], BACK[0][0], pours], [BACK[0][1], RUNS[1][0], spring], [RUNS[1][1], BACK[1][0], pours], [BACK[1][1], WATERS, spring]];
-  const waits = rests.map(([from, to, x], i) => put("rebekah_standing", x, 194, 104, { ...(x === spring ? LEFT : {}), loop: "breathe", held: [0, 0, i === 1 ? 1 : 0], at: move([0, from, from + MOMENT, to, to + MOMENT, WATERS], (t) => [0, 0, (t > from || !from) && t <= to ? 1 : 0]) }));
+  const waits = rests.map(([from, to, x], i) => put("rebekah_standing", x, 194, 104, { ...(x === spring ? LEFT : {}), loop: "", held: [0, 0, i === 1 ? 1 : 0], at: move([0, from, from + MOMENT, to, to + MOMENT, WATERS], (t) => [0, 0, (t > from || !from) && t <= to ? 1 : 0]) }));
   const tips = [RUNS[0][1], RUNS[1][1]].map((from) =>
     jar(pours + 24, 160, 34, { around: [pours + 18, 148], pace: "linear", held: [0, 0, 0], at: move([0, from, from + MOMENT, from + 0.6, from + 1.9, from + 2.15, from + 2.2, WATERS], (t) => [0, 0, t > from && t < from + 2.18 ? 1 : 0, 1, t < from + 0.4 || t > from + 2 ? 0 : 92]) }));
   const pour = [RUNS[0][1], RUNS[1][1]].map((from) =>
@@ -50,7 +53,7 @@ const watersCamels = () => {
   return at(WELL, evening,
     put("camel_saddled", 252, 168, 88, { loop: "nod", wait: 1 }), put("camel_saddled", 324, 188, 108, { loop: "nod", wait: 3 }),
     paint(trough), run(RUNS[0]), run(BACK[0], true), run(RUNS[1]), run(BACK[1], true), ...waits, ...pour, ...tips,
-    ...[RUNS[0][1], RUNS[1][1]].flatMap((from) => splash(WATERS, [TROUGH[0] - 6, 162], from + 0.9, { high: 16, wide: 22, drops: 8 })),
+    ...splash(WATERS, [TROUGH[0] - 6, 162], [RUNS[0][1], RUNS[1][1]].map((from) => from + 0.9), { high: 16, wide: 22, drops: 8 }),
   );
 };
 
