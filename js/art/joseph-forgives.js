@@ -62,8 +62,8 @@ const chased = () => at("wilderness_desert_road",
 );
 const BOW = 11;
 const before = () => at("egypt_hall",
-  ...[["reuben_worried", 48, 104], ["dan", 104, 102], ["benjamin", 154, 88], ["judah", 208, 106]].map(([name, x, size], i) => bowing(BOW, name, x, size, i)),
-  someone("joseph_egypt", 304, { size: 118, ...LEFT }),
+  ...[["reuben_worried", 48, 104], ["dan", 104, 102], ["benjamin_worried", 154, 88], ["judah", 208, 106]].map(([name, x, size], i) => bowing(BOW, name, x, size, i)),
+  someone("joseph_egypt_serious", 304, { size: 118, ...LEFT }),
 );
 
 /* ---------- "I am Joseph!" ---------- */
@@ -86,7 +86,7 @@ const PAGES = {
     { from: 1, words: "There is no food at home. “I have heard that there is grain in Egypt,” Jacob tells his sons. “Go down there and buy some for us.”", seconds: 10, parts: at("hills_dusk", someone("jacob_older_staff", 100, { size: 118 }), someone("benjamin", 46, { size: 88 }), someone("reuben", 206, { size: 106, ...LEFT }), someone("levi", 264, { size: 104, ...LEFT }), someone("judah", 322, { size: 106, ...LEFT })) },
     { from: 3, words: "So ten of Joseph’s brothers set out for Egypt. Jacob keeps Benjamin, the youngest, at home. He does not want him to get hurt.", seconds: TRIP, parts: travels([["reuben", 96, 104], ["simeon", 150, 102], ["judah", 206, 104], ["levi", 262, 102]]) },
     { from: 6, words: "The brothers bow down to the ruler who sells the grain. It is Joseph! He knows them, but they do not know him.", seconds: 11, parts: at("joseph_brothers_first_trip") },
-    { from: 9, words: "“You are spies!” Joseph says, to test them. “We are honest men,” they answer. “The youngest is now with our father.”", seconds: 10, parts: at("egypt_hall", someone("joseph_egypt", 72, { size: 118 }), someone("reuben", 184, { size: 106, ...LEFT }), someone("simeon", 244, { size: 104, ...LEFT }), someone("judah", 304, { size: 106, ...LEFT })) },
+    { from: 9, words: "“You are spies!” Joseph says, to test them. “We are honest men,” they answer. “The youngest is now with our father.”", seconds: 10, parts: at("egypt_hall", someone("joseph_egypt_serious", 72, { size: 118 }), someone("reuben", 184, { size: 106, ...LEFT }), someone("simeon", 244, { size: 104, ...LEFT }), someone("judah", 304, { size: 106, ...LEFT })) },
     { from: 21, words: "The brothers remember what they did to Joseph long ago, and they are sorry. He understands every word. He turns away and cries.", seconds: 11, parts: at("egypt_hall", someone("reuben_worried", 58, { size: 106 }), someone("judah", 120, { size: 106 }), someone("simeon_worried", 180, { size: 104 }), someone("joseph_egypt_sad", 296, { size: 118, mood: "cry" })) },
     { from: 24, words: "Simeon has to stay until they bring their youngest brother. Joseph has their sacks filled with grain, and their silver is hidden inside!", seconds: FILLS, parts: sacksFilled() },
     { from: 35, words: "At home they open their sacks. There is all their silver! They are afraid. And Jacob will not let Benjamin go to Egypt.", seconds: OPENS, parts: silverInSacks() },
@@ -104,11 +104,11 @@ const PAGES = {
     { from: 4, words: "The brothers have not gone far when the servant catches up with them. He says that someone has taken the cup!", seconds: CHASE, parts: chased() },
     { from: 12, words: "He looks in every sack, from the oldest brother’s to the youngest’s. The cup is in Benjamin’s! They are so upset that they tear their clothes.", seconds: 12, parts: at("silver_cup_in_benjamins_sack") },
     { from: 14, words: "They all go back with Benjamin and bow down in front of Joseph. Joseph says that only Benjamin must stay, as his slave.", seconds: BOW, parts: before() },
-    { from: 33, words: "But Judah has changed. “Let your servant stay here as my lord’s slave in place of the boy,” he begs. He will not hurt his father again.", seconds: 11, parts: at("egypt_hall", someone("benjamin", 72, { size: 92 }), someone("judah", 158, { size: 118 }), ...changes("joseph_egypt", "joseph_egypt_sad", 278, 50, { size: 118, ...LEFT })) },
+    { from: 33, words: "But Judah has changed. “Let your servant stay here as my lord’s slave in place of the boy,” he begs. He will not hurt his father again.", seconds: 11, parts: at("egypt_hall", someone("benjamin_worried", 72, { size: 92 }), someone("judah", 158, { size: 118 }), ...changes("joseph_egypt_serious", "joseph_egypt_sad", 278, 50, { size: 118, ...LEFT })) },
   ],
   "GEN.45": [
     { from: 1, words: "Joseph cannot hide it any longer. “Send everyone away from me!” he cries out. When his servants are gone, he cries very loudly.", seconds: SENDS, parts: sendsAway() },
-    { from: 3, words: "“I am Joseph!” he tells his brothers. “Is my father still alive?” They are so scared that they cannot say a word.", seconds: 11, parts: at("egypt_hall", someone("joseph_egypt", 84, { size: 122 }), someone("simeon_worried", 178, { size: 106, ...LEFT }), someone("benjamin", 232, { size: 90, ...LEFT }), someone("judah", 284, { size: 106, ...LEFT }), someone("reuben_worried", 336, { size: 104, ...LEFT })) },
+    { from: 3, words: "“I am Joseph!” he tells his brothers. “Is my father still alive?” They are so scared that they cannot say a word.", seconds: 11, parts: at("egypt_hall", someone("joseph_egypt", 84, { size: 122 }), someone("simeon_worried", 178, { size: 106, ...LEFT }), someone("benjamin_worried", 232, { size: 90, ...LEFT }), someone("judah", 284, { size: 106, ...LEFT }), someone("reuben_worried", 336, { size: 104, ...LEFT })) },
     { from: 5, words: "“Please come near me,” Joseph says. “Do not be distressed.” They did a wrong thing, but God sent him to Egypt ahead of them to save many lives.", seconds: 11, parts: at("egypt_hall", someone("joseph_egypt", 108, { size: 122 }), someone("benjamin", 190, { size: 92, ...LEFT }), someone("judah", 246, { size: 108, ...LEFT }), someone("simeon", 306, { size: 106, ...LEFT })) },
     { from: 14, words: "Joseph throws his arms around Benjamin, and they both cry. Then he kisses all his brothers. He has forgiven them!", seconds: 12, parts: at("joseph_reveals_himself") },
     { from: 21, words: "Joseph sends them home with new clothes, and with donkeys carrying food. “Do not quarrel on the way!” he tells them.", seconds: HOME, parts: loadedDonkeys() },

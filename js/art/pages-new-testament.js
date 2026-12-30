@@ -1,5 +1,7 @@
 // The kids' picture books for the New Testament. Tools: js/art/picture-book.js and scenery.js.
 // Each page follows its passage, in order. God the Father is never drawn as a person.
+import { paulMeetsJesus } from "./paul-meets-jesus.js";
+import { theHolySpiritComes } from "./the-holy-spirit-comes.js";
 import { childrenAndBartimaeus } from "./let-the-children-come.js";
 import { prodigal } from "./lost-and-found.js";
 import { roof } from "./through-the-roof.js";
@@ -271,30 +273,12 @@ const risen = (chapter) =>
     { from: { "LUK.24": 36 }, words: "Jesus stands among His friends and shows them His hands and feet. He is really alive!", seconds: 11, parts: [backdrop("home_night"), someone("jesus", 180, { size: 118 }), someone("peter_open", 88, { size: 104 }), someone("john_apostle", 36, { size: 98 }), someone("man_blue", 270, { size: 102, flip: true }), someone("man_green", 326, { size: 98, flip: true })] },
   ]);
 
-// A sound like wind, and what looked like flames of fire on each of them (Acts 2:1-4); Peter
-// speaks to the crowd (2:14).
-const pentecost = (chapter) =>
-  storybook(chapter, "pentecost", "The friends of Jesus are together in one house. A sound like a strong wind fills it, and what looks like little flames rests on each of them. Then Peter goes out and tells the crowd about Jesus. Many believe and are baptized.", [
-    { from: 1, words: "A sound like a strong wind fills the house, and what looks like little flames rests on each of them.", seconds: 12, parts: [backdrop("pentecost")] },
-    { from: 14, words: "Peter stands up and tells the crowd about Jesus.", seconds: 10, parts: [town(), someone("peter_open", 180, { y: 176, size: 112 }), someone("elder_red", 52, { size: 96 }), someone("ethiopian_eunuch", 304, { flip: true, size: 98 }), someone("young_woman_standing_plum", 104, { size: 80 }), someone("young_woman_standing_gold", 252, { size: 80, flip: true })] },
-    { from: 37, words: "Peter tells them to repent and be baptized. About three thousand people are baptized that day.", seconds: 12, parts: [backdrop("peter_baptizing_believers")] },
-  ]);
-
 // Philip explains Isaiah to a man from Ethiopia in his chariot (Acts 8:27-35), who is baptized and
 // goes on his way with joy (8:36-39).
 const philip = (chapter) =>
   storybook(chapter, "philip", "A man from Ethiopia reads a scroll in his chariot. Philip comes and tells him the good news about Jesus. They stop at some water, and the man is baptized, full of joy.", [
     { from: 1, words: "On the road Philip meets an important man from Ethiopia. The man is riding home in his chariot, and he is reading a scroll.", seconds: 11, parts: [backdrop("wilderness_desert_road"), put("palm_tree", 30, 156, 100, { loop: "sway" }), someone("ethiopian_eunuch_questioning", 146, { ...air, y: 162, size: 98 }), put("chariot", 160, 194, 104, { flip: false }), put("horse", 248, 190, 92, { loop: "breathe" }), someone("philip_evangelist_scroll", 62, { size: 98 })] },
     { from: 36, words: "They come to some water, and both go down into it. Philip baptizes the man, and he goes on his way full of joy.", seconds: 12, parts: [backdrop("philip_and_ethiopian_baptism")] },
-  ]);
-
-// A light from heaven on the road to Damascus; Saul cannot see (Acts 9:3-9). Ananias comes, afraid at
-// first, and Saul sees again (9:10-18).
-const damascus = (chapter) =>
-  storybook(chapter, "damascus", "Saul is on the road to Damascus when a bright light shines from heaven. He hears Jesus speak, and he cannot see. Then Ananias comes and lays his hands on him, and Saul sees again. Later Peter prays for Tabitha, who has died, and she lives again.", [
-    { from: 1, words: "A bright light shines from heaven. Saul hears Jesus speak, and he cannot see.", seconds: 11, parts: [backdrop("road_to_damascus")] },
-    { from: 10, words: "Ananias comes and lays his hands on him, and Saul can see again.", seconds: 12, parts: [backdrop("home_room"), paint(beam(214, 130), { at: shows(35, 60) }), someone("paul_praying", 214, { size: 108, at: leaves(50, 60) }), someone("paul", 214, { size: 108, at: shows(46, 56) }), someone("man_blue", 120, { size: 110 })] },
-    { from: 36, words: "A kind woman named Tabitha has died, and her friends are crying. Peter prays and tells her to get up, and she is alive again!", seconds: 11, parts: [backdrop("peter_tabitha")] },
   ]);
 
 // Peter sleeps in prison, in chains. An angel wakes him; the chains fall off and the gate opens
@@ -593,10 +577,10 @@ export const NEW_TESTAMENT_PAGES = {
   cross: { caption: "Jesus gives His life for us", draw: cross },
   tomb: { caption: "Jesus is alive!", draw: (chapter) => (chapter === "MAT.28" ? jesusIsAlive : chapter === "JHN.20" ? marySeesJesus : risen)(chapter) },
   ascension: { caption: "Jesus goes up to heaven", draw: ascension },
-  pentecost: { caption: "The Holy Spirit comes", draw: pentecost },
+  pentecost: { caption: "The Holy Spirit comes", draw: theHolySpiritComes },
   gate: { caption: "Peter helps a man walk, in the name of Jesus", draw: gate },
   philip: { caption: "Philip shares the good news about Jesus", draw: philip },
-  damascus: { caption: "Jesus speaks to Saul on the road", draw: damascus },
+  damascus: { caption: "Jesus speaks to Saul on the road", draw: paulMeetsJesus },
   peter: { caption: "An angel leads Peter out of prison", draw: freed },
   prison: { caption: "Paul and Silas sing to God in prison", draw: prison },
   ship: { caption: "God keeps everyone safe when Paul’s ship wrecks", draw: ship },
