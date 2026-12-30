@@ -3,6 +3,7 @@
 import { beforeTheBirth, jesusIsBorn } from "./birth-of-jesus.js";
 import { goodSamaritan } from "./good-samaritan.js";
 import { jesusIsAlive } from "./jesus-is-alive.js";
+import { breakfastOnTheShore, marySeesJesus } from "./jesus-with-his-friends.js";
 import { backdrop, onePicture, paint, pictureBook, put, someone, storybook } from "./picture-book.js";
 import { drawScene } from "./pages-short-stories.js";
 import { LOVE_GOD, LOVE_NEIGHBOR } from "./pages-whole-passages.js";
@@ -133,14 +134,6 @@ const fourThousand = () =>
       backdrop("desert_dusk"), someone("jesus", 180, { y: 164, size: 104 }), someone("peter_open", 118, { y: 170, size: 86 }), someone("man_green", 54, { y: 172, size: 86 }), someone("elder_red", 250, { y: 170, size: 86, flip: true }), someone("youth_rust", 312, { y: 172, size: 78, flip: true }), someone("young_woman_standing_plum", 30, { size: 80 }), someone("young_woman_standing_gold", 321, { size: 80, flip: true }),
       ...[92, 150, 208, 266].map((x, i) => put("loaves_and_fish", x, 199, 48, { at: { [`0-${15 + i * 12}`]: [0, 6, 0, 0.6], [`${27 + i * 12}-100`]: [0, 0, 1, 1] } })),
     ] },
-  ]);
-
-// After He rose, Jesus stands on the shore at daybreak; the net fills, and breakfast is waiting on
-// a charcoal fire (John 21:4-13).
-const breakfast = (chapter) =>
-  storybook(chapter, "breakfast", "Early in the morning Jesus stands on the shore, alive again. His friends in the boat catch a great many fish. On the beach Jesus has a warm fire, with fish and bread for breakfast.", [
-    { from: 1, words: "Jesus stands on the shore, alive again. His friends catch a great many fish.", seconds: 10, parts: [backdrop("lake_dawn"), put("peter", 214, 104, 54, { ...air, loop: "breathe" }), put("john_apostle", 256, 104, 52, { ...air, flip: true, loop: "breathe" }), paint(boat(236, 92, 0.62), { loop: "float" }), someone("jesus", 66, { size: 126 }), put("campfire", 134, 194, 44, { ...air, loop: "flicker" })] },
-    { from: 9, words: "On the beach there is a warm fire, with bread and fish. “Come, have breakfast,” Jesus says to them.", seconds: 12, parts: [backdrop("resurrection_breakfast_shore")] },
   ]);
 
 // Jesus helps the tired fishermen catch more fish than their nets can hold (Luke 5:4-10).
@@ -286,13 +279,10 @@ const risen = (chapter) =>
       backdrop("empty_tomb_sunrise"), paint(beam(206, 120), { at: shows(20, 40) }), put("angel_standing", 206, 168, 100, { ...air, at: shows(20, 42) }),
       someone("mary_magdalene_awe", 48, { size: 108 }), someone("young_woman_standing_blue", 330, { flip: true, size: 104 }),
     ] },
-    { from: { "JHN.20": 1 }, words: "Early in the morning Mary Magdalene comes to the tomb. The stone has been moved away!", seconds: 9, parts: [backdrop("empty_tomb_sunrise"), someone("mary_magdalene_awe", 92, { size: 112 })] },
-    { from: { "JHN.20": 11 }, words: "Mary stands outside the tomb crying. She looks in and sees two angels in white.", seconds: 10, parts: [backdrop("angels_at_tomb")] },
     { from: { "LUK.24": 13 }, words: "Two of His friends are walking to Emmaus, very sad. Jesus walks with them, but they do not know it is Him.", seconds: 11, parts: [backdrop("road_to_emmaus")] },
     { from: { "LUK.24": 28 }, words: "At supper Jesus breaks the bread, and then they know Him. Jesus is alive!", seconds: 10, parts: [backdrop("home_night"), someone("man_green", 84, { ...air, y: 182, size: 104 }), someone("jesus", 180, { ...air, y: 180, size: 114 }), someone("man_blue", 276, { ...air, y: 182, size: 102, flip: true }), paint(table(180, 198, 280))] },
-    { from: { "MRK.16": 9, "JHN.20": 14 }, words: "Mary Magdalene sees Jesus. He is alive!", seconds: 13, parts: [backdrop("mary_magdalene_risen_jesus")] },
+    { from: { "MRK.16": 9 }, words: "Mary Magdalene sees Jesus. He is alive!", seconds: 13, parts: [backdrop("mary_magdalene_risen_jesus")] },
     { from: { "LUK.24": 36 }, words: "Jesus stands among His friends and shows them His hands and feet. He is really alive!", seconds: 11, parts: [backdrop("home_night"), someone("jesus", 180, { size: 118 }), someone("peter_open", 88, { size: 104 }), someone("john_apostle", 36, { size: 98 }), someone("man_blue", 270, { size: 102, flip: true }), someone("man_green", 326, { size: 98, flip: true })] },
-    { from: { "JHN.20": 24 }, words: "Thomas does not believe it until he sees Jesus himself. “Stop doubting and believe,” Jesus says. Thomas answers, “My Lord and my God!”", seconds: 11, parts: [backdrop("jesus_and_thomas")] },
   ]);
 
 // A sound like wind, and what looked like flames of fire on each of them (Acts 2:1-4); Peter
@@ -608,7 +598,7 @@ export const NEW_TESTAMENT_PAGES = {
   loaves: { caption: "Jesus feeds the crowd", draw: loaves },
   jairus: { caption: "Jesus makes people well", draw: jairus },
   fourthousand: { caption: "Jesus feeds another hungry crowd", draw: fourThousand },
-  breakfast: { caption: "Jesus makes breakfast on the shore", draw: breakfast },
+  breakfast: { caption: "Jesus makes breakfast on the shore", draw: breakfastOnTheShore },
   nets: { caption: "Jesus fills the nets with fish", draw: nets },
   children: { caption: "Jesus welcomes the children", draw: children },
   zacchaeus: { caption: "Jesus comes to Zacchaeus’ house", draw: zacchaeus },
@@ -624,7 +614,7 @@ export const NEW_TESTAMENT_PAGES = {
   palms: { caption: "Jesus rides into Jerusalem", draw: palms },
   supper: { caption: "Jesus shares the last supper", draw: supper },
   cross: { caption: "Jesus gives His life for us", draw: cross },
-  tomb: { caption: "Jesus is alive!", draw: (chapter) => (chapter === "MAT.28" ? jesusIsAlive(chapter) : risen(chapter)) },
+  tomb: { caption: "Jesus is alive!", draw: (chapter) => (chapter === "MAT.28" ? jesusIsAlive : chapter === "JHN.20" ? marySeesJesus : risen)(chapter) },
   ascension: { caption: "Jesus goes up to heaven", draw: ascension },
   pentecost: { caption: "The Holy Spirit comes", draw: pentecost },
   gate: { caption: "Peter helps a man walk, in the name of Jesus", draw: gate },
