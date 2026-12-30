@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readdirSync } from "node:fs";
 import { BOOK_BY_ID } from "../../js/core/books.js";
-import { PATHS } from "../../js/core/paths.js";
+import { PATHS, pathChapters } from "../../js/core/paths.js";
 import { PARTS, PART_ORDER } from "../../js/content/part-devotionals.js";
 import {
   DEVOTIONAL_BOOKS,
@@ -104,11 +104,40 @@ test("every part of every study has a devotional, and none is left over", async 
       used.add(key.slice(5));
       assert.ok(d, `${at}: missing`);
       assert.equal(d.think.length, 2, `${at}: two thought questions`);
-      for (const ask of [...d.think.map((x) => x.ask), d.reflect]) {
+      const steps = d.parts || [];
+      const asks = [
+        ...d.think.map((x) => x.ask),
+        d.reflect,
+        ...steps.flatMap((p) => p.asks),
+        ...(d.today ? [d.today.ask] : []),
+      ];
+      assert.equal(new Set(asks).size, asks.length, `${at}: the same question twice`);
+      for (const ask of asks) {
         assert.ok(ask.includes("?"), `${at}: not a question: ${ask}`);
         assert.ok(words(ask) <= 40, `${at}: too long: ${ask}`);
       }
       assert.ok(words(d.read) <= 70, `${at}: the reading is too long`);
+      // The fuller study: passages from this part of the path, the world back then, life now, and living it.
+      const here = new Set(
+        pathChapters(path.id)
+          .filter((c) => c.stage === i)
+          .map((c) => `${c.book}.${c.chapter}`),
+      );
+      for (const p of steps) {
+        assert.ok(here.has(p.at), `${at}: ${p.at} isn't in this part`);
+        assert.ok(/^\d+-\d+$/.test(p.verses) && p.title && p.quote, `${at}: ${p.at}: verses, title, quote`);
+        assert.equal(p.asks.length, 2, `${at}: ${p.at}: two questions`);
+        assert.ok(words(p.read) <= 70, `${at}: ${p.at}: the reading is too long`);
+      }
+      if (d.parts) {
+        assert.ok(steps.length >= 3 && steps.length <= 4, `${at}: three or four passages`);
+        assert.ok(d.live.try && d.live.pray, `${at}: one thing to try, one to pray`);
+        for (const x of [d.then, d.today]) {
+          assert.ok(x.title && words(x.read) <= 130, `${at}: too long: ${x.title}`);
+          assert.ok(x.from.length, `${at}: needs its sources: ${x.title}`);
+          for (const f of x.from) assert.ok(f.who && f.url.startsWith("https://"), `${at}: a source`);
+        }
+      }
       const [book, chapter] = d.at.split(".");
       assert.ok(Number(chapter) <= BOOK_BY_ID[book].chapters, `${at}: its verse has no chapter`);
     });

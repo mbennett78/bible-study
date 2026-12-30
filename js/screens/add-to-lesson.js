@@ -69,14 +69,16 @@ function fromDevotional(ref) {
     ...lessonParts(`${name}:${d.verse}`),
     words(d.read),
     question({ ask: d.reflect }),
-    // The fuller study, for a chapter that has one.
+    // The fuller study, for one that has it. A study path's steps each name their own chapter.
     ...(d.parts || []).flatMap((p) => [
       heading(p.title),
-      ...lessonParts(`${name}:${p.verses}`),
+      ...lessonParts(`${p.at ? keyRef(p.at).name : name}:${p.verses}`),
       words(p.read),
       ...p.asks.map((ask) => question({ ask })),
     ]),
+    ...(d.then ? [heading(d.then.title), words(d.then.read)] : []),
     ...(d.today ? [heading(d.today.title), words(d.today.read), question({ ask: d.today.ask })] : []),
+    ...(d.live ? [heading("Live it this week"), words(d.live.try), words(d.live.pray)] : []),
   ];
 }
 
