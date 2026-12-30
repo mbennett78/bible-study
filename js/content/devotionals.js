@@ -25,6 +25,7 @@
 // Skip politics and tragedies, and replace a news blip once it feels old (tests/unit/devotionals.test.js
 // checks the rest).
 
+import { STUDY_BY_ID } from "./bible-studies.js";
 import { BOOK_BY_ID } from "../core/books.js";
 
 // The chapters that have a devotional, so a page can list them without loading every book.
@@ -122,6 +123,13 @@ export const loadDevotionals = (book) =>
         () => {},
       );
 
+/* ----- One for each session of a short Bible study (js/content/bible-studies.js): "study:mindset.1" ----- */
+
+const studySession = (key) => {
+  const [id, n] = key.slice(6).split(".");
+  return STUDY_BY_ID[id]?.sessions[n - 1] || null;
+};
+
 /* ----- One for each part of a study path ----- */
 
 let parts = null; // js/content/part-devotionals.js, once it has loaded
@@ -142,10 +150,11 @@ export const partKey = (pathId, stage) => (parts ? `part:${parts.PART_ORDER[path
 
 // The devotional kept under a key: a chapter ("RUT.2") or a part of a study ("part:land").
 export function devotionalAt(key) {
+  if (key.startsWith("study:")) return studySession(key);
   if (key.startsWith("part:")) return parts?.PARTS[key.slice(5)] || null;
   const [book, chapter] = key.split(".");
   return devotionalFor(book, Number(chapter));
 }
 
 // The chapter a devotional's verse comes from. For a chapter's own devotional, that's the chapter.
-export const chapterOf = (key) => (key.startsWith("part:") ? devotionalAt(key).at : key);
+export const chapterOf = (key) => (/^(part|study):/.test(key) ? devotionalAt(key).at : key);

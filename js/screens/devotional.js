@@ -49,7 +49,7 @@ const filedUnder = (ref, id) => ({
   kind: "devotion",
   ref: chapterOf(ref),
   study: store.entry(id)?.study || store.get("activePath") || "",
-  ...(ref.startsWith("part:") ? { part: ref } : {}),
+  ...(/^(part|study):/.test(ref) ? { part: ref } : {}),
 });
 
 /* ----- Skipped, started, finished ----- */
@@ -167,8 +167,9 @@ const ENDING = `<p class="dv-done" role="status" hidden><b>✓ Finished</b><butt
 // Brings the end of the page up to date without drawing it again. Leaving a box to tap a button saves the
 // answer first, and a button replaced in the middle of that tap would never hear it.
 function showEnding(host, ref) {
-  const done = statusOf(ref) === "done",
-    end = host.querySelector(".dv-end");
+  const end = host.querySelector(".dv-end");
+  if (!end) return; // a session of a short Bible study has its own ending
+  const done = statusOf(ref) === "done";
   end.querySelector(".dv-done").hidden = !done;
   end.querySelector(".dv-finish").hidden = done;
   end.querySelector(".dv-keep").hidden = !answersOn(ref).length;
@@ -254,6 +255,23 @@ export function drawDevotional(host, ref, { close = false, onChange = () => {} }
   wireEnding(host, ref, redraw);
   showEnding(host, ref);
 }
+
+// Just some questions ({ ask, blip }), for a page that has its own layout, such as a session of a short Bible study.
+export function drawQuestions(host, ref, questions, onChange = () => {}) {
+  const draw = () => {
+    host.innerHTML = questions.map((q) => questionHtml(ref, q, journalLocked())).join("");
+    host.querySelectorAll(".dv-q").forEach((q) => wireAnswer(host, ref, q, redraw, onChange));
+  };
+  const redraw = () => {
+    draw();
+    onChange();
+  };
+  draw();
+}
+
+// Whether they've tapped Done on something, and changing that.
+export const isFinished = (ref) => marksOn(ref).done === true;
+export const setFinished = (ref, done) => setMarks(ref, { done });
 
 // Connects the end of the page: finishing, copying, and deleting every answer at once.
 function wireEnding(host, ref, redraw) {

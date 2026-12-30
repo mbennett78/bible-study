@@ -345,6 +345,19 @@ const startsOnNativity = () =>
   !pickedLook(state) &&
   Boolean(state.merryChristmas || !(state.setup?.shown || state.setup?.done || state.setup?.skipped));
 
+// Every entry, with the ones in "written" moved to a saved study: each answer to an entry of its own that names
+// the study it was saved with ("walk"). A marker stays behind, so no other device brings the old one back.
+function movedWith(walk, written, at) {
+  const entries = { ...(state.entries || {}) };
+  for (const id of written) {
+    const e = entries[id];
+    if (!e || e.deleted) continue;
+    if (e.text) entries[`${id}-${walk}`] = { ...e, walk };
+    entries[id] = { deleted: true, updated: at, movedTo: `${id}-${walk}` };
+  }
+  return entries;
+}
+
 export const store = {
   // A brand-new person starts on Nativity during Christmas week, until they pick a look. The
   // saved look isn't touched, so there is nothing to undo.
@@ -613,14 +626,7 @@ export const store = {
       reads,
       answersKept: true, // studies saved before Dec 30, 2026 don't have this
     };
-    const entries = { ...(state.entries || {}) };
-    for (const id of written) {
-      const e = entries[id];
-      if (!e || e.deleted) continue;
-      if (e.text) entries[`${id}-${entry.id}`] = { ...e, walk: entry.id };
-      entries[id] = { deleted: true, updated: entry.ended, movedTo: `${id}-${entry.id}` };
-    }
-    state.entries = entries;
+    state.entries = movedWith(entry.id, written, entry.ended);
     state.archives = [entry, ...state.archives];
     state.pathRead = { ...state.pathRead, [pathId]: {} };
     // Un-marked everywhere, or the next backup would bring this walk back.
@@ -629,6 +635,12 @@ export const store = {
     state.pathStarted = { ...state.pathStarted, [pathId]: new Date().toISOString() };
     save();
     return entry;
+  },
+  // The same for a short Bible study, which has no chapters to check off: its answers are all there is to save.
+  archiveAnswers(id, written) {
+    const at = new Date();
+    state.entries = movedWith(`${id}-${at.getTime()}`, written, at.toISOString());
+    save();
   },
   setMode(name, on) {
     state.modes = { ...state.modes, [name]: on };
