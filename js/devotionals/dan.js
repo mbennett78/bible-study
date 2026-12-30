@@ -108,6 +108,61 @@ export default {
       { about: "Thanks", ask: "Daniel gave thanks on a frightening day. What could you give thanks for today?" },
     ],
     more: [{ who: "BibleProject", what: "Guide to Daniel", url: "https://bibleproject.com/guides/book-of-daniel/" }],
+    parts: [
+      {
+        verses: "1-5",
+        title: "Good at the job",
+        quote: "he was trustworthy, and no negligence or corruption was found in him.",
+        read: "Daniel is an exile working for a foreign king, and he does it so well that the king wants to promote him. The other officials go looking for a mistake and can't find one. The trouble comes because of his good work.",
+        asks: [
+          "What would someone find if they looked closely at how you do your everyday work?",
+          "Have you seen someone resented for doing well? What did they do about it?",
+        ],
+      },
+      {
+        verses: "6-9",
+        title: "A law made in a hurry",
+        quote: "Therefore King Darius signed the written decree.",
+        read: "The officials say that everyone has agreed. They flatter the king and rush him, and they don't mention Daniel. The order sounds like an honor. Once it's signed, even the king can't take it back.",
+        asks: [
+          "“Everyone agrees” is a powerful thing to say. When did you find out later that it wasn't true?",
+          "Which decision in front of you deserves one more question before you sign?",
+        ],
+      },
+      {
+        verses: "10-15",
+        title: "The window is open",
+        quote: "three times a day he got down on his knees, prayed, and gave thanks to his God",
+        read: "Daniel knows about the order. He goes home and prays as he always has, at the same window. Meanwhile the king, who has all the power, spends the day trying to undo what he signed.",
+        asks: [
+          "Which of your habits would you keep if it became costly? Which would be the first to go?",
+          "The king is sorry, but stuck. When have you had to live with a choice you couldn't undo? What helped?",
+        ],
+      },
+      {
+        verses: "16-23",
+        title: "A long night",
+        quote: "At the first light of dawn, the king got up and hurried to the den of lions.",
+        read: "We aren't told what the night was like for Daniel. We're told about the king: no food, no music, no sleep. At dawn he hurries to the den and calls out, not knowing if anyone will answer. Daniel does.",
+        asks: ["What keeps you awake? What do you do with those hours?", "Who has waited through a long night with you, or for you?"],
+      },
+      {
+        verses: "24-28",
+        title: "What the king says afterward",
+        quote: "He delivers and rescues; He performs signs and wonders in the heavens and on the earth",
+        read: "The end is not all gentle. The accusers are thrown in, and their families with them, by the king's order. Then the king who had signed that law about prayer writes to everyone about the God of Daniel.",
+        asks: [
+          "Verse 24 is hard to read. What do you do with parts of the Bible that trouble you?",
+          "Darius learned about God by watching one person. Whose life has taught you something that way?",
+        ],
+      },
+    ],
+    today: {
+      title: "Sixty-six days",
+      read: "How long does it take before something new becomes a habit? In 2009 Phillippa Lally and other researchers at University College London reported an answer. For the people whose habits settled into a clear pattern, the average was 66 days. They also found something kinder: missing one chance didn't make much difference. People who were very off-and-on, though, didn't form the habit.\nDaniel prayed three times a day, “just as he had done before.” The chapter doesn't tell us how long it took him to learn that, or whether he ever missed a day. We only see how steady it was when he needed it.",
+      from: [{ who: "University College London, August 4, 2009", url: "https://www.ucl.ac.uk/news/2009/aug/how-long-does-it-take-form-habit" }],
+      ask: "What small thing would you like to still be doing 66 days from now? What time of day would suit it?",
+    },
   },
   7: {
     think: [

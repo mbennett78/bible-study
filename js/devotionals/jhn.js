@@ -55,6 +55,54 @@ export default {
         ask: "John the Baptist says, “He must increase; I must decrease” (verse 30). When has it been good for you to step back?",
       },
     ],
+    parts: [
+      {
+        verses: "1-8",
+        title: "Starting over",
+        quote: "The wind blows where it wishes.",
+        read: "Nicodemus is respected and well taught, and Jesus tells him he needs to be born again. He takes it literally and is puzzled. Jesus talks about water, Spirit and wind. Christians have understood the water in different ways, and it's worth reading slowly for yourself.",
+        asks: [
+          "If you could start one thing over, what would it be?",
+          "You can't see wind, only what it moves. Where have you seen something change and not known how?",
+        ],
+      },
+      {
+        verses: "9-15",
+        title: "A teacher who doesn't know",
+        quote: "Just as Moses lifted up the snake in the wilderness, so the Son of Man must be lifted up",
+        read: "Nicodemus came sure of what he knew: “we know that You are a teacher.” Now he can only ask how. Jesus reminds him of a story he would have taught many times, from Numbers 21, where hurt people looked up and lived.",
+        asks: [
+          "When did you last say “I don't understand” in front of other people? How did it go?",
+          "Which old story means something different to you now than when you first heard it?",
+        ],
+      },
+      {
+        verses: "16-21",
+        title: "Why the Son was sent",
+        quote: "For God did not send His Son into the world to condemn the world, but to save the world through Him.",
+        read: "The most famous verse in the chapter is about love, and the next one says what the sending was for. Then comes a picture of light. Some people stay away from it because of what it would show. Others come toward it.",
+        asks: [
+          "What makes it easier to be honest about something you'd rather hide?",
+          "Who has told you the truth in a way that felt like love? What did they do right?",
+        ],
+      },
+      {
+        verses: "22-36",
+        title: "Glad to be second",
+        quote: "That joy is mine, and it is now complete.",
+        read: "John's followers are worried. The crowds are leaving him for Jesus. John isn't. He says he is like the friend at a wedding who is happy because the groom has come. It was never his party.",
+        asks: [
+          "Whose good news has been hard for you to be happy about? What would help?",
+          "John knew what he was not. What are you relieved to know is not your job?",
+        ],
+      },
+    ],
+    today: {
+      title: "A verse on a football field",
+      read: "In January 2009 the quarterback Tim Tebow played for a college championship with “John 3:16” written in the black under his eyes. About 94 million people are said to have looked it up on Google. On January 8, 2012, he threw for exactly 316 yards in a playoff game, and John 3:16 was the top search again.\nPeople still disagree about faith on a sports field, and about what to make of the number. But a great many people went and looked something up on their own, probably at night, a little like Nicodemus.",
+      from: [{ who: "Wikipedia: 3:16 game", url: "https://en.wikipedia.org/wiki/3:16_game" }],
+      ask: "If someone searched for John 3:16 tonight and then asked you what it means, what would you say in your own words?",
+    },
   },
   4: {
     think: [
