@@ -142,6 +142,17 @@ test("starting a study over moves its answers to the saved study, and no backup 
     kept.map((e) => [e.title, e.text]),
     [["Why?", "Because"]],
   );
+  // Changed on another device before the study was saved here: the saved study has the later words.
+  const edited = structuredClone(account);
+  const before = edited.entries["dv-GEN.1-a"];
+  edited.entries["dv-GEN.1-a"] = {
+    ...before,
+    text: "Because He is good",
+    updated: new Date(Date.parse(before.updated) + 1).toISOString(),
+  };
+  store.mergeFrom(edited);
+  assert.equal(store.entry(`dv-GEN.1-a-${saved.id}`).text, "Because He is good");
+  assert.equal(store.entry("dv-GEN.1-a"), null);
   // The same question answered again is a second answer. The saved one stays as it was.
   store.saveEntry("dv-GEN.1-a", { kind: "devotion", ref: "GEN.1", title: "Why?", text: "Now I think" });
   assert.equal(store.entry("dv-GEN.1-a").walk, undefined);
