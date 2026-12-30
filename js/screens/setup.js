@@ -25,7 +25,7 @@ import { offerTour } from "./tour-offer.js";
 
 /* ---------- First-time setup (and "Set up app" in Settings) ---------- */
 // Shown once, the first time someone opens the app: name, their own password (in place of
-// one someone else picked), the look, the Bible version, then the Home Screen icon. After that it all lives in
+// the starter one), the look, the Bible version, then the Home Screen icon. After that it all lives in
 // Settings and the ⋮ menu and never asks again.
 export let SETUP_STEPS = [
   { id: "welcome", title: "Welcome", done: () => Boolean(store.get("name").trim()) },
@@ -229,7 +229,7 @@ export function renderSetup() {
     );
   } else if (step.id === "password") {
     body.innerHTML = `<h2 class="setup-h">Make your own password</h2>
-      <p class="muted">The password you signed in with was only to get you started. Choose your own now, something you'll remember. If you ever forget it, tap "Forgot password?" on the sign-in screen and we'll email you a link.</p>
+      <p class="muted">You signed in with the starter password. Choose your own now, something you'll remember. If you ever forget it, tap "Forgot password?" on the sign-in screen and we'll email you a link.</p>
       <label class="field">New password<span class="pw-wrap"><input id="setupPw" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore placeholder="At least 6 letters or numbers"><button type="button" class="pw-show" data-show="setupPw" aria-label="Hide password" aria-pressed="true">Hide</button></span></label>
       <button type="button" class="big-btn" id="setupPwSave">Save my password</button>
       <p class="setup-key-status" id="setupPwMsg" role="status">${store.get("setup")?.password ? "Your own password is saved ✓" : ""}</p>

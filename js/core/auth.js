@@ -234,7 +234,7 @@ export async function verifyEmailCode(email, code) {
 }
 
 // Saves a new password. Also notes on the account that the person has their own password,
-// so a second phone or tablet doesn't ask them to replace the first one again.
+// so a second phone or tablet doesn't ask them to replace the starter one again.
 export async function changePassword(password) {
   const c = await sb();
   const { error } = await c.auth.updateUser({ password, data: { own_password: true, temp_password: false } });

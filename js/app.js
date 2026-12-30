@@ -217,12 +217,11 @@ async function startAccount() {
     flag(STARTER_KEY, false);
     setupSet({ password: true });
   }
-  // Someone else picked the password (in Family tools, or in Supabase): they choose their own first.
-  const { own_password: own, temp_password: temporary } = signedInUser.user_metadata || {};
-  if (temporary || !own) flag(STARTER_KEY, true);
+  // The organizer gave them a temporary password: they choose their own first.
+  if (signedInUser.user_metadata?.temp_password) flag(STARTER_KEY, true);
   if (flag(STARTER_KEY) || flag(RESET_KEY)) setupSet({ password: false });
   else if (!(store.get("setup") || {}).done) setupSet({ password: true });
-  // First-time setup only asks for a new password when they're still on one someone else picked.
+  // First-time setup only asks for a new password when they're still on the starter one.
   if ((store.get("setup") || {}).password) setSETUP_STEPS(SETUP_STEPS.filter((st) => st.id !== "password"));
   await useFamilyKey(wait);
   // Signed-in family members don't set up keys or accounts: the first-time steps are just
@@ -323,7 +322,7 @@ function openFirstWindow() {
     openSetup(0);
     merryChristmas();
   }
-  // Came in from a "Forgot your password?" email, or still on a password someone else picked: ask for a
+  // Came in from a "Forgot your password?" email, or still on the starter password: ask for a
   // new one. (During first-time setup the password step does this instead.)
   if (signedInUser && (flag(RESET_KEY) || flag(STARTER_KEY))) {
     const i = SETUP_STEPS.findIndex((st) => st.id === "password");

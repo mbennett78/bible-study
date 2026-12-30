@@ -13,7 +13,7 @@ that matters is enforced on the server.
 | `ANTHROPIC_API_KEY` | Supabase Edge Function secrets only | The client never sees it; it calls the Edge Function instead |
 | API.Bible and ESV keys | Typed into Settings by the organizer | Stored on the organizer's own devices and, if shared, in `family_settings`. Family members' devices never receive them |
 | Family code | Supabase (`family_join`) | Chosen by the organizer in the app; checked only inside the `family-admin` function. Wrong tries are limited (15 an hour from one place, 60 altogether) and it can only create a new, ordinary account |
-| First passwords | Nowhere in this repository | Whoever adds a person makes one up for them, and they replace it at first sign-in |
+| Starter password | Not kept here any more | An optional setting in `js/config.js`, best left empty because the file is public. Anyone who signs in with one is asked to replace it, and it is refused as a new password |
 | SMTP password | Supabase, Authentication, SMTP settings | Use an app password, never an account password |
 
 ## Accounts
@@ -32,8 +32,8 @@ that matters is enforced on the server.
   person without an account can reach it. A joined account's email isn't confirmed by an
   email first, so a mistyped address can't receive a reset; the organizer can correct it.
   The app also passes `shouldCreateUser: false` when sending sign-in codes.
-- **Passwords.** At least 6 characters (Supabase's default minimum), and not the app's own name. A person
-  still on a password someone else picked, or arriving from a reset email, is asked for a new one
+- **Passwords.** At least 6 characters (Supabase's default minimum), and not the starter password. A person
+  still on the starter password, or arriving from a reset email, is asked for a new one
   before anything else. `own_password` in the user's metadata records that it was changed,
   so other devices don't ask again.
 - **Resets.** "Forgot your password?" sends a one-time code and link (Supabase's OTP email).

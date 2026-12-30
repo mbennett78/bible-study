@@ -17,6 +17,8 @@ export const isApple =
 export const STARTER_KEY = "bible-study:pw-starter",
   RESET_KEY = "bible-study:pw-reset";
 
+let STARTER_PASSWORD;
+
 // Reads a yes-or-no value kept on this device, or sets it when "on" is given.
 export const flag = (k, on) => {
   try {
@@ -75,6 +77,8 @@ export function showGate(note = "") {
       busy(btn, true, "Signing in…");
       try {
         const user = await signIn(email, password);
+        // Signed in with the starter password: they'll be asked to choose their own.
+        flag(STARTER_KEY, password.trim().toLowerCase() === STARTER_PASSWORD);
         done(user);
       } catch (x) {
         err.textContent = x.message;
@@ -183,7 +187,7 @@ export function showGate(note = "") {
   });
 }
 
-// Choosing a new password after "Forgot your password?", or replacing a password someone else picked
+// Choosing a new password after "Forgot your password?", or replacing the starter password
 // when first-time setup is already done on this device.
 const pwSheet = document.createElement("dialog");
 
@@ -191,7 +195,7 @@ const pwSheet = document.createElement("dialog");
 export function askNewPassword(reason) {
   pwSheet.innerHTML = `<div class="wb-icon" aria-hidden="true">🔑</div>
     <h2>Choose a new password</h2>
-    <p class="muted">${reason === "reset" ? "You're signed in from the email. Now choose a new password you'll remember." : "The password you signed in with was only to get you started. Please choose your own."}</p>
+    <p class="muted">${reason === "reset" ? "You're signed in from the email. Now choose a new password you'll remember." : "You signed in with the starter password. Please choose your own."}</p>
     <label class="field">New password<span class="pw-wrap"><input id="pwNew" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore placeholder="At least 6 letters or numbers"><button type="button" class="pw-show" data-show="pwNew" aria-label="Hide password" aria-pressed="true">Hide</button></span></label>
     <button type="button" class="big-btn" id="pwSave">Save my password</button>
     <p class="setup-key-status" id="pwSheetMsg" role="status"></p>
@@ -221,19 +225,13 @@ export function askNewPassword(reason) {
   };
 }
 
-// The app's name, as it is under the Home Screen icon.
-const appName = () => $("meta[name=apple-mobile-web-app-title]")?.content || "";
-
-// Just the letters and numbers, in small letters.
-const letters = (t) => t.toLowerCase().replace(/[^a-z0-9]/g, "");
-
 // The same rules everywhere a password is chosen.
 export function passwordProblem(a, b) {
   if (!a.trim()) return "Type the password you'd like in the box first.";
   if (a.length < 6) return "Please use at least 6 letters or numbers.";
   if (b !== undefined && a !== b) return "Those two don't match. Please type them again.";
-  if (letters(a) === letters(appName()))
-    return "That one is too easy to guess, because it's the app's name. Please pick something else.";
+  if (a.trim().toLowerCase() === STARTER_PASSWORD)
+    return "Please choose something different from the starter password.";
   return "";
 }
 
@@ -246,6 +244,10 @@ export function initSignIn() {
   } catch {
     /* storage blocked */
   }
+  // A first password that has to be replaced: the one in js/config.js if a family set one, or else the
+  // app's own name, which anyone could guess.
+  const appName = $("meta[name=apple-mobile-web-app-title]").content.replace(/\s/g, "");
+  STARTER_PASSWORD = String((window.BIBLE_CONFIG || {}).starterPassword || appName).toLowerCase();
   // "Show" buttons beside password boxes, for anyone who finds the dots hard to check.
   document.addEventListener("click", (e) => {
     const b = e.target.closest?.(".pw-show");

@@ -1,5 +1,5 @@
 // Sign-in, from start to finish, against a pretend Supabase:
-// first sign-in with a first password someone else picked, a second device, forgotten password (code and
+// first sign-in with the starter password, a second device, forgotten password (code and
 // link), expired links, wrong passwords, staying signed in offline, signing out of this
 // device only, and a shared tablet keeping each person's journal apart.
 // Run: node tests/e2e/auth.mjs
@@ -8,7 +8,7 @@ import { chromium, serve, check, finish, fakeSupabase, signInPage } from "./harn
 const site = await serve();
 const browser = await chromium.launch();
 const people = [
-  { id: "mary", email: "mary@example.com", password: "first-one-1", app: { role: "organizer" } },
+  { id: "mary", email: "mary@example.com", password: "biblestudy", app: { role: "organizer" } },
   { id: "dad", email: "dad@example.com", password: "olive-tree-7", meta: { own_password: true } },
 ];
 const fake = fakeSupabase(people);
@@ -32,15 +32,15 @@ async function finishSetup(page) {
 
 let stopped = null;
 try {
-  // 1. Wrong password, then the first password: setup asks for their own password.
+  // 1. Wrong password, then the starter password: setup asks for their own password.
   {
     const { ctx, page } = await signInPage(browser, site.url, fake);
     await page.goto(site.url);
     await page.waitForTimeout(800);
     check("sign-in screen shows when signed out", await visible(page, "#gate"));
     check(
-      "the first password is not printed on the sign-in screen",
-      !(await text(page, "#gate")).toLowerCase().includes("first-one-1"),
+      "starter password is not printed on the sign-in screen",
+      !(await text(page, "#gate")).toLowerCase().includes("biblestudy"),
     );
     await signIn(page, "mary@example.com", "wrong");
     check(
@@ -50,7 +50,7 @@ try {
     );
     await page.click(".pw-show[data-show=gatePassword]");
     check("Show reveals the password", (await page.getAttribute("#gatePassword", "type")) === "text");
-    await signIn(page, "Mary@Example.com ", "first-one-1");
+    await signIn(page, "Mary@Example.com ", "biblestudy");
     check("email is matched without caring about capitals or spaces", !(await visible(page, "#gate")));
     check("first-time setup opens", await page.$eval("#setup", (d) => d.open));
     // Walk to the password step.
@@ -70,11 +70,11 @@ try {
       "an empty box says to type a password, not that it's too short",
       /Type the password/.test(await text(page, "#setupPwMsg")),
     );
-    await page.fill("#setupPw", "Bible Study");
+    await page.fill("#setupPw", "biblestudy");
     await page.click("#setupPwSave");
     check(
-      "the app's own name is refused as a password",
-      /too easy to guess/.test(await text(page, "#setupPwMsg")),
+      "the starter password is refused as a new one",
+      /different from the starter/.test(await text(page, "#setupPwMsg")),
     );
     await page.fill("#setupPw", "grace");
     await page.click("#setupPwSave");
@@ -184,7 +184,7 @@ try {
     check("back to the sign-in screen after signing out", await visible(page, "#gate"));
     check(
       "old password no longer works",
-      (await signIn(page, "mary@example.com", "first-one-1"),
+      (await signIn(page, "mary@example.com", "biblestudy"),
       /don't match/.test(await text(page, "#gateErr"))),
     );
     check("no page errors (first device)", !page.errors.length, page.errors.join(" | "));
