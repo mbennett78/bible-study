@@ -3,7 +3,7 @@
 //
 // A recording plays in the app's own small window, only when someone taps it. Music stores, other
 // people's words and radio stations are links that open outside the app. The songs are in songs.js.
-import { STATIONS, SONGS, THEMES, TOPICS } from "../content/songs.js";
+import { ANYWHERE, STATIONS, SONGS, THEMES, TOPICS } from "../content/songs.js";
 import { BOOK_BY_ID } from "../core/books.js";
 import { esc } from "../core/dom.js";
 import { store } from "../core/store.js";
@@ -49,7 +49,7 @@ const songsOn = (book, chapter) => songsHere().filter((s) => isOn(s, book, chapt
 export function songsHint(book, chapter) {
   const on = songsOn(book, chapter);
   if (!on.length && isKidsLook()) return "Sing along";
-  if (!on.length) return "Songs that go with this chapter, and radio";
+  if (!on.length) return "Songs by theme, and radio";
   return on.length > 1 ? `${on[0].title}, and ${on.length - 1} more` : on[0].title;
 }
 
@@ -115,12 +115,19 @@ const songBox = (title, list) =>
 
 /* ---------- The page ---------- */
 
-// Songs for a chapter that has none of its own: up to three from the same book, and three on what the
-// book is about there. Each chapter starts at a different place in the topic, so they aren't all alike.
+// Songs for a chapter that has none of its own:
+//   1. Three on what the book is about there, from the songs that suit any chapter on that theme. Each
+//      chapter starts at a different place in the list, so they aren't all alike.
+//   2. Up to three from the nearest chapters of the same book. Children's songs stay with their own story.
 function goesWith(book, chapter) {
   const [, topic] = THEMES[book].findLast(([from]) => from <= chapter);
-  const near = songsOn(book).slice(0, 3);
-  const others = SONGS.filter((s) => s.topics.includes(topic) && !near.includes(s));
+  const steps = (song) =>
+    Math.min(...song.at.map(passage).flatMap((p) => (p.book === book ? Math.abs(p.chapter - chapter) : [])));
+  const near = songsOn(book)
+    .filter((s) => !s.kids)
+    .sort((a, b) => steps(a) - steps(b))
+    .slice(0, 3);
+  const others = ANYWHERE[topic].map((id) => SONGS.find((s) => s.id === id)).filter((s) => !near.includes(s));
   const start = (chapter * 3) % others.length;
   const themed = [...others.slice(start), ...others.slice(0, start)].slice(0, 3);
   return { near, themed, name: TOPICS.find(([id]) => id === topic)[1] };
@@ -134,20 +141,26 @@ export function songsFor(book, chapter) {
   return [...new Set([...themed, ...near])];
 }
 
-// The songs on this chapter, or some that go well with it.
+// The songs on this chapter, with any for children in their own box. A chapter with none says so, and
+// offers songs on its theme and from nearby chapters, each under a heading that says what they are.
 function chapterHtml(book, chapter) {
   const on = songsOn(book, chapter),
     here = refName({ book, chapter });
-  if (on.length) return songBox(`Songs from ${here}`, on);
+  if (on.length) {
+    const kids = on.filter((s) => s.kids),
+      rest = on.filter((s) => !s.kids);
+    return `${rest.length ? songBox(`Songs from ${here}`, rest) : ""}${kids.length ? songBox(`For kids, from ${here}`, kids) : ""}`;
+  }
   const { near, themed, name } = goesWith(book, chapter);
-  return `<p class="muted small-print lib-note">These go well with ${esc(here)}.</p>${songBox(name, themed)}${near.length ? songBox(`More from ${BOOK_BY_ID[book].name}`, near) : ""}`;
+  return `<p class="muted small-print lib-note">No song here comes from ${esc(here)} itself, but these share its theme or its book.</p>${songBox(`Theme: ${name}`, themed)}${near.length ? songBox(`From other chapters of ${BOOK_BY_ID[book].name}`, near) : ""}`;
 }
 
-// Every song under its topics, for putting together a lesson or a devotional.
+// Every song under its topics, for putting together a lesson or a devotional. Children's songs have a
+// list of their own.
 const topicsHtml = () =>
   `<section class="ref-box" data-tone="3"><h3 class="ref-group">Songs by topic</h3><ul class="lib-shelf">${TOPICS.map(
     ([id, name]) => {
-      const list = SONGS.filter((s) => s.topics.includes(id));
+      const list = SONGS.filter((s) => !s.kids && s.topics.includes(id));
       return `<li><details class="lib-person song-topic"><summary><strong>${esc(name)}</strong><span class="lib-topic">${list.length} songs</span></summary>${songList(list)}</details></li>`;
     },
   ).join("")}</ul></section>`;
