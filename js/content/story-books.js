@@ -102,7 +102,7 @@ export const STORY_BOOKS = [
   ["The road to Emmaus", "LUK 24", 6],
   ["The Last Supper with Jesus’ friends", "JHN 13-14"],
   ["Mary’s gift for Jesus", "JHN 12"],
-  ["Mary sees Jesus alive", "JHN 20-21"],
+  ["Mary sees Jesus alive", "JHN 20-21", 9],
   ["The Holy Spirit comes", "ACT 1-2", 4],
   ["Peter and John tell about Jesus", "ACT 3-4"],
   ["The brave apostles", "ACT 5"],
