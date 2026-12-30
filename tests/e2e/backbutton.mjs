@@ -6,21 +6,25 @@ const BEFORE = `${site.url}icons/icon.svg`; // the page someone was on before th
 const browser = await chromium.launch();
 const TEXT = Array.from({ length: 60 }, (_, i) => `<p><span class="v" data-number="${i + 1}">${i + 1}</span>Words of the verse.</p>`).join(""); // prettier-ignore
 
-async function start({ standalone = false } = {}) {
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: "block" });
+async function start({ standalone = false, phone = false, style = "classic" } = {}) {
+  const viewport = phone ? { width: 390, height: 844 } : { width: 1280, height: 800 };
+  const ctx = await browser.newContext({ viewport, hasTouch: phone, serviceWorkers: "block" });
   await ctx.route(/js\/config\.js/, (r) =>
     r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }),
   );
   await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: TEXT } } }));
   await ctx.route(`${SUPA}/**`, (r) => r.fulfill({ json: {} }));
-  await ctx.addInitScript((alone) => {
-    if (alone) Object.defineProperty(navigator, "standalone", { get: () => true });
-    if (!localStorage.getItem("bible-study:v1"))
-      localStorage.setItem(
-        "bible-study:v1",
-        JSON.stringify({ apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, buddyMet: true, tourSeen: true, welcomedBack: true, lookPicked: true, last: { book: "JHN", chapter: 3 } }), // prettier-ignore
-      );
-  }, standalone);
+  await ctx.addInitScript(
+    ([alone, style]) => {
+      if (alone) Object.defineProperty(navigator, "standalone", { get: () => true });
+      if (!localStorage.getItem("bible-study:v1"))
+        localStorage.setItem(
+          "bible-study:v1",
+          JSON.stringify({ style, apiBibleKey: "k", nasbBibleId: "x", setup: { done: true }, buddyMet: true, tourSeen: true, welcomedBack: true, lookPicked: true, last: { book: "JHN", chapter: 3 } }), // prettier-ignore
+        );
+    },
+    [standalone, style],
+  );
   const page = await ctx.newPage();
   page.errors = [];
   page.on("pageerror", (e) => page.errors.push(e.message));
@@ -111,6 +115,32 @@ try {
     await page.back();
     await page.waitForTimeout(300);
     check("one Back then leaves the app, with no wasted step", page.url() === BEFORE, page.url());
+    await page.context().close();
+  }
+  {
+    const page = await start({ phone: true, style: "animated" });
+    const open = (sel) => page.$eval(sel, (d) => d.open).catch(() => false);
+    await page.locator("[data-stories] >> visible=true").first().tap();
+    await page.waitForTimeout(700);
+    await page.locator(".story-list :is(.sl-cover, .sl-story) >> visible=true").first().tap();
+    await page.waitForTimeout(900);
+    for (let i = 0; i < 2; i++) {
+      await page.locator('.story-book [data-turn="1"] >> visible=true').last().tap();
+      await page.waitForTimeout(700);
+    }
+    check(
+      "a story book turns its pages by touch",
+      /^Page 2/.test(await page.textContent("#storyPage")),
+      await page.textContent("#storyPage"),
+    );
+    await page.back();
+    check(
+      "Back closes the book, to the library",
+      !(await open(".story-book")) && (await open(".story-list")),
+    );
+    await page.back();
+    check("Back again closes the library", !(await open(".story-list")) && (await page.view()) === "home");
+    check("no errors", !page.errors.length, page.errors.join());
     await page.context().close();
   }
   {

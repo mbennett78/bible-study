@@ -26,6 +26,7 @@ let sheet = null;
 let book = null;
 let at = 0; // 0 is the cover, then the pages, and after the last page The End
 let shown = ""; // the chapter whose picture is on the page
+let coming = null; // the next chapter's pictures, made ready before the page turns to it: { key, art }
 let leaving = false; // the full screen is ending because a book was closed
 let aloud = false; // "Read it to me": every page is read as it opens
 let zoom = 1;
@@ -36,6 +37,13 @@ const picture = () => sheet.querySelector(".picture-book");
 
 /* ---------- The pages ---------- */
 
+// A chapter's pictures, not on the screen yet.
+function artOf(key) {
+  const made = document.createElement("template");
+  made.innerHTML = storyChapter(key).svg;
+  return made.content;
+}
+
 // Puts page `n`'s picture up. In the same chapter the page turns; another chapter is a new picture.
 function draw(n) {
   const { key, page } = book.pages[n];
@@ -44,7 +52,8 @@ function draw(n) {
     return;
   }
   shown = key;
-  $("#storyArt").innerHTML = storyChapter(key).svg;
+  $("#storyArt").replaceChildren(coming?.key === key ? coming.art : artOf(key));
+  coming = null;
   if (openPage(picture()) >= 0) {
     showPage(picture(), page, "none");
     picture().querySelector(".pb-page.now + .pb-page")?.classList.add("next");
@@ -58,9 +67,8 @@ function readyNext() {
   if (!next) return;
   let art = $("#storyArt");
   if (next.key !== shown) {
-    const later = document.createElement("template");
-    later.innerHTML = storyChapter(next.key).svg;
-    art = later.content;
+    if (coming?.key !== next.key) coming = { key: next.key, art: artOf(next.key) };
+    art = coming.art;
   }
   const page = [...art.querySelectorAll(".pb-page")].at(next.page);
   page?.querySelectorAll("img").forEach((img) => (new Image().src = img.getAttribute("src")));
@@ -302,6 +310,28 @@ function taps(e) {
   if (button.matches(".ws-close, [data-stories]")) sheet.close(); // the library is behind it
 }
 
+// A finger on a button is answered the moment it lifts, without waiting for the "click" a phone sends
+// later: a busy page can hold that back or drop it, and Next, Back and Close must always work.
+function answerFingers() {
+  let pressed = null;
+  sheet.addEventListener(
+    "touchstart",
+    (e) => (pressed = e.touches.length === 1 ? e.target.closest("button") : null),
+    { passive: true },
+  );
+  sheet.addEventListener("touchcancel", () => (pressed = null));
+  sheet.addEventListener("touchend", (e) => {
+    const button = pressed;
+    pressed = null;
+    if (!button || button.disabled || e.touches.length) return;
+    const { clientX: x, clientY: y } = e.changedTouches[0];
+    const r = button.getBoundingClientRect();
+    if (x < r.left || x > r.right || y < r.top || y > r.bottom) return; // it slid off: they changed their mind
+    e.preventDefault(); // no click follows, so nothing is pressed twice
+    taps({ target: button });
+  });
+}
+
 function keys(e) {
   if (book && e.key === "ArrowRight") goTo(at + 1);
   if (book && e.key === "ArrowLeft") goTo(at - 1);
@@ -321,6 +351,7 @@ function build() {
   document.body.append(sheet);
   askAgain(sheet);
   sheet.addEventListener("click", taps);
+  answerFingers();
   sheet.addEventListener("keydown", keys);
   whenReading(
     (on) => sheet.classList.toggle("reading", on),
@@ -333,6 +364,7 @@ function build() {
     aloud = false;
     stopStory();
     $("#storyArt").innerHTML = ""; // nothing keeps moving behind the Bible
+    coming = null;
     shown = "";
     if (document.fullscreenElement) {
       leaving = true;
