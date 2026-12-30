@@ -4,7 +4,7 @@
 //   one-scene story (js/art/pages-short-stories.js)
 // `starts` says where the first page of the older story starts now, when new pages come before it.
 import { feast, pagesOf, seated } from "./pages-short-stories.js";
-import { altar, boat, flames, rain, moon, sail, starlight, tent, tower, waves } from "./scenery.js";
+import { altar, boat, flames, rain, sail, starlight, tent, tower, waves } from "./scenery.js";
 
 const LEFT = { flip: true };
 const TOWER = tower(180, 172, 4);
@@ -754,16 +754,6 @@ const MORE_SCENES = {
     [14, "A servant runs to tell Abigail. “They were a wall around us, both day and night,” he says about David’s men.", "flat_roof_home", [["youth_rust", 146, 98], ["young_woman_standing_plum", 240, 112, LEFT]]],
     [36, "Abigail goes home. Nabal is having a feast fit for a king, so she waits until morning to tell him what happened.", "home_night", [...seated(["man_blue", 96], ["reuben", 162], ["man_green", 228]), feast("feast_table", 164), ["young_woman_standing_plum", 328, 108, LEFT]]],
     [39, "Not long after that, Nabal dies. Then David asks Abigail to be his wife, and she says yes.", "hill_country_olive_fig_trees", [["david", 134, 116], ["young_woman_joyful_plum", 230, 112, LEFT]]],
-  ] },
-  "LUK.15": { starts: { 11: 13, 20: 21, 22: 24 }, pages: [
-    [8, "He tells of a woman who has ten silver coins and loses one. She lights a lamp and sweeps the whole house until she finds it. Then she calls her friends to be glad with her.", "home_night", [["lamp_on_table", 92, 60, { y: 194, loop: "" }], ["young_woman_joyful_plum", 184, 112], ["old_woman_standing", 276, 106, LEFT]], { light: 150 }],
-    [11, "“There was a man who had two sons,” Jesus says. The younger son asks for his share of all that his father owns. So the father divides it between them.", "home_room", [["man_green", 72, 110], ["elder_red_sad", 176, 116], ["youth_rust", 270, 100, LEFT]]],
-    [17, "Then he thinks about home. Even his father’s servants have plenty of food. He will go back and say that he is sorry.", "desert_dusk", [["youth_rust_sad", 186, 108], ["piglet", 288, 56, { y: 196 }]], { behind: moon(300, 36) }],
-    [19, "So he gets up and starts the long walk home.", "wilderness_desert_road", [["youth_rust_sad", 214, 104]]],
-    [22, "“Father, I have sinned against heaven and against you,” he says. But his father calls to the servants, “Quick! Bring the best robe and put it on him.” He gives him a ring and sandals too.", "flat_roof_home", [["man_blue", 74, 108], ["elder_red", 176, 116], ["youth_rust_sad", 262, 100, LEFT]]],
-    [25, "The older son is out in the field. He comes near the house and hears music and dancing. He asks a servant what is going on.", "hill_country_olive_fig_trees", [["man_green", 122, 114], ["man_blue", 236, 108, LEFT]]],
-    [28, "He is angry, and he will not go in. So his father comes outside and pleads with him.", "flat_roof_home", [["elder_red_sad", 150, 116], ["man_green_angry", 252, 112, { flip: true, mood: "blush" }]]],
-    [31, "“Son, you are always with me,” his father says, “and all that is mine is yours.” But they had to celebrate, for his brother “was lost and is found.”", "flat_roof_home", [["elder_red", 158, 116], ["man_green", 244, 112, LEFT]], { light: 200 }],
   ] },
   "MAT.1": { starts: { 1: 20, 24: 25 }, pages: [
     [18, "Mary is going to marry Joseph. She is going to have a baby, and the baby is from the Holy Spirit.", "flat_roof_home", [["joseph", 124, 112], ["mary", 240, 108, LEFT]]],

@@ -26,7 +26,7 @@ const jesusComes = () => street(
 );
 
 // A silver coin, drawn; (0, 0) is its middle.
-const silver = (s = 1) => shaded(["#fbfbf6", "#cfd3d6", "#8f979d"], (fill) => `<g transform="scale(${s})"><circle r="10" fill="${fill}" stroke="#5e666c" stroke-width="1.4"/><circle r="7.2" fill="none" stroke="#7d868c" stroke-width=".9"/><path d="M-2.4 4.4 C -3.6 1, -3.4 -3.4, 0.6 -4.6 C 3 -4.2, 3 -2, 2.4 -.8 L 3.6 1 L 2 1.6 C 2.2 3.2, 1 3.4, .4 4.4 Z" fill="#7d868c"/></g>`);
+export const silver = (s = 1) => shaded(["#fbfbf6", "#cfd3d6", "#8f979d"], (fill) => `<g transform="scale(${s})"><circle r="10" fill="${fill}" stroke="#5e666c" stroke-width="1.4"/><circle r="7.2" fill="none" stroke="#7d868c" stroke-width=".9"/><path d="M-2.4 4.4 C -3.6 1, -3.4 -3.4, 0.6 -4.6 C 3 -4.2, 3 -2, 2.4 -.8 L 3.6 1 L 2 1.6 C 2.2 3.2, 1 3.4, .4 4.4 Z" fill="#7d868c"/></g>`);
 const coinAt = (x, y, s) => `<g transform="translate(${x} ${y})">${silver(s)}</g>`;
 
 // Coin after coin drops onto his pile.

@@ -1,5 +1,6 @@
 // The kids' picture books for the New Testament. Tools: js/art/picture-book.js and scenery.js.
 // Each page follows its passage, in order. God the Father is never drawn as a person.
+import { prodigal } from "./lost-and-found.js";
 import { roof } from "./through-the-roof.js";
 import { zacchaeus } from "./zacchaeus.js";
 import { beforeTheBirth, jesusIsBorn } from "./birth-of-jesus.js";
@@ -167,17 +168,6 @@ const children = (chapter) =>
     { from: { "MAT.19": 16, "MRK.10": 17, "LUK.18": 18 }, words: "A rich man asks Jesus how to have eternal life. Jesus tells him to give what he has to the poor. “Then come, follow Me.” The man is very sad.", seconds: 12, parts: [backdrop("rich_young_ruler")] },
     { from: { "MRK.10": 46, "LUK.18": 35 }, words: "Jesus stops. He asks the blind man what he wants.", seconds: 10, parts: [backdrop("bartimaeus_seeking")] },
     { from: { "MRK.10": 52, "LUK.18": 42 }, words: "Jesus gives him his sight. “Your faith has healed you,” He says. The man follows Jesus along the road.", seconds: 10, parts: [backdrop("bartimaeus_healed")] },
-  ]);
-
-// A son leaves home, spends everything and is hungry, and comes back. His father sees him far off,
-// runs and hugs him, and there is a feast (Luke 15:13-24).
-const prodigal = (chapter) =>
-  storybook(chapter, "prodigal", "A son leaves home and wastes all his money. He is hungry, alone and sorry, and he starts home. His father sees him far away, runs to him and hugs him, and the family celebrates.", [
-    { from: 1, words: "Jesus tells of a shepherd who has a hundred sheep and loses one. He looks until he finds it, and carries it home with joy.", seconds: 11, parts: [backdrop("lost_sheep")] },
-    { from: 11, words: "The younger son goes far away to another country, and he wastes it all.", seconds: 8, parts: [backdrop("wilderness_desert_road"), someone("elder_red_sad", 60, { size: 108 }), someone("youth_rust", 250, { size: 98 })] },
-    { from: 14, words: "Now he has nothing. He feeds pigs, and he is so hungry that their food looks good to him.", seconds: 9, parts: [backdrop("desert_dusk"), put("pig_adult", 66, 178, 80, { loop: "breathe" }), put("pig_adult", 300, 182, 86, { flip: true, loop: "breathe", wait: 2 }), someone("youth_rust_sad", 178, { mood: "cry", size: 104 }), put("piglet", 116, 198, 54, { loop: "breathe", wait: 1 }), put("piglet", 246, 199, 50, { flip: true, loop: "breathe", wait: 3 })] },
-    { from: 20, words: "His father sees him while he is still far away. He runs to his son, hugs him and kisses him.", seconds: 11, parts: [backdrop("prodigal_son_returning")] },
-    { from: 22, words: "They have a feast and celebrate! “He was lost and is found!” his father says.", seconds: 9, parts: [backdrop("home_room"), ...atTable(["man_blue", 84], ["elder_red", 148], ["youth_rust", 212], ["young_woman_joyful_plum", 274])] },
   ]);
 
 // The good shepherd cares for His sheep (John 10:11-14).
