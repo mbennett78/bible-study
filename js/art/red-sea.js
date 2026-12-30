@@ -8,15 +8,15 @@ import { waves } from "./scenery.js";
 export const OPENS_SECONDS = 15;
 export const RETURNS_SECONDS = 12;
 export const WOBBLE_SECONDS = 10;
-const smooth = (s) => s * s * (3 - 2 * s);
-const part = (t, start, end) => Math.min(1, Math.max(0, (t - start) / (end - start)));
+export const smooth = (s) => s * s * (3 - 2 * s);
+export const part = (t, start, end) => Math.min(1, Math.max(0, (t - start) / (end - start)));
 
 // Half of the sea, ending in a wall of water. `open`: how far apart the halves are at a time, from 0
 // (closed) to 1; `high`: how tall the wall stands.
 const SHORE = 176;
 // The water's edge on the sand.
 const edge = (from, to) => fromTo(from, to, 24).map((x) => [x, SHORE - 6 + 2.2 * Math.sin(x / 13) + 1.1 * Math.sin(x / 5)]);
-function half(seconds, side, open, high, sunk = 6) {
+export function half(seconds, side, open, high, sunk = 6) {
   const times = fromTo(0, seconds, seconds * 8);
   const move = timeline(seconds);
   const [from, to] = side < 0 ? [-30, 181] : [179, 390];
