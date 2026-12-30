@@ -9,6 +9,7 @@ import { NEW_TESTAMENT } from "./pages-full-stories-new.js";
 import { PSALMS_AND_LETTERS } from "./pages-psalms-and-letters.js";
 import { estherGoesIn, estherIsCrowned, feastOfJoy, goodNewsRides, hamanHurriesHome, mordecaiComesOut, mordecaiRides, mordecaiWalksBy, ridersCarryLetters, scepterHeldOut, vashtiIsSentFor } from "./queen-esther.js";
 import { FLOATS, SINKS, ironFloats, ironSinks } from "./the-iron-floats.js";
+import { BUILDS, FINISHED, buildAndGuard, halfAsHigh, wall, wallIsFinished } from "./the-wall-goes-up.js";
 import { feast, pagesOf, seated } from "./pages-short-stories.js";
 import { WHOLE_PASSAGES } from "./pages-whole-passages.js";
 import { altar, cityWall, dreamCloud, flames, shaded, shine, table, tent, waves, buddingStaff } from "./scenery.js";
@@ -29,6 +30,9 @@ const CLOTH = `<path d="M128 176 h108 l 14 20 h-136 Z" fill="#e9d6ad" stroke="#5
 
 // The wings on the lion in Daniel's dream (Daniel 7:4)
 const WINGS = shaded(["#f3dfb4", "#b98a4e", "#7b532c"], (fill) => `<g fill="${fill}" stroke="#5b3a1e" stroke-width="1.8" stroke-linejoin="round">${[-1, 1].map((side) => `<path transform="translate(180 128) scale(${side} 1)" d="M10 6 C 26 -34, 60 -62, 104 -66 C 100 -54, 96 -48, 90 -42 C 98 -42, 102 -42, 106 -44 C 100 -30, 92 -24, 84 -20 C 90 -18, 94 -18, 98 -18 C 90 -6, 80 0, 70 2 C 74 6, 78 6, 82 8 C 62 22, 34 24, 10 20 Z"/>`).join("")}</g>`);
+
+// The heap of ashes where Job sits (Job 2:8).
+const ASHES = `<path d="M88 203 C 92 190, 112 192, 122 183 C 140 188, 156 176, 178 181 C 200 174, 216 184, 232 184 C 250 188, 268 192, 272 203 Z" fill="#a39a93" stroke="#6d625b" stroke-width="1.4" stroke-linejoin="round"/><path d="M112 195 q 6 -3 12 0 M134 190 q 7 -3 13 0 M214 191 q 6 -3 12 0 M240 196 q 6 -3 11 0" fill="none" stroke="#d3ccc6" stroke-width="1.6" stroke-linecap="round"/>`;
 
 const OLD_TESTAMENT = {
   // Genesis
@@ -915,24 +919,31 @@ const OLD_TESTAMENT = {
     [31, "God keeps them safe from enemies all the way to Jerusalem.", "ancient_fortress_gate", [["elder_red", 118, 116], ["man_green", 190, 108], ["young_woman_joyful_gold", 256, 106, LEFT], ["girl_joyful", 312, 82, LEFT]]],
   ]],
   "NEH.1": ["Nehemiah cries for Jerusalem and prays", [
-    [1, "Nehemiah works for the king of Persia, far from home. His brother comes from Jerusalem to see him.", "persian_palace_room", [["man_green", 120, 118], ["man_blue", 234, 110, LEFT]]],
+    [1, "Nehemiah works for the king of Persia, far from home. His brother comes from Jerusalem to see him.", "persian_palace_room", [["man_green", 120, 118], ["man_blue", 234, 110, { ...LEFT, comes: 1 }]]],
     [3, "The news is sad. The walls of Jerusalem are broken down, and the gates are burned. Nehemiah sits down and cries.", "palace_night", [["man_green_sad", 126, 122, cries], ["man_blue_sad", 242, 110, LEFT]]],
-    [5, "For days he does not eat, and he prays. He asks God to forgive His people, and to help him when he talks to the king.", "palace_night", [["man_green_sad", 180, 122]], { light: 180 }],
+    [5, "For days he does not eat, and he prays. He asks God to forgive His people, and to help him when he talks to the king.", "palace_night", [["man_green_sad", 180, 122, { bows: true }]], { light: 180 }],
   ]],
   "NEH.4": ["Building with a guard", [
-    [1, "Sanballat hears that the wall is being built again. He is very angry, and he makes fun of the builders.", "ancient_fortress_gate", [["man_blue_angry", 116, 114, angry], ["elder_red", 208, 112, LEFT]]],
-    [4, "Nehemiah prays. The people keep on working hard, and soon the wall is half as high as it should be.", "ancient_city_street", [["man_green", 92, 114], ["stones", 190, 108, { loop: "" }], ["youth_rust", 288, 98, LEFT]], { light: 92 }],
-    [7, "Their enemies plan to come and fight. So the people pray to God, and they put guards on watch day and night.", "hills_night", [["young_man_kneeling_rust", 104, 100], ["man_green", 184, 114], ["young_man_standing", 264, 110, LEFT]], { light: 184 }],
-    [14, "Nehemiah tells everyone not to be afraid, but to remember the Lord, who is great.", "ancient_fortress_gate", [["man_green", 92, 116], ["young_man_standing", 182, 108, LEFT], ["young_woman_standing_rust", 244, 106, LEFT], ["boy_standing", 298, 84, LEFT]]],
-    [16, "Half of the workers build, and half of them stand guard.", "ancient_city_street", [["young_man_standing", 70, 108], ["stones", 176, 104, { loop: "" }], ["youth_rust", 256, 98, LEFT], ["man_green", 318, 108, LEFT]]],
-    [20, "When they hear the horn, they are to run to that place. Nehemiah says that God will fight for them.", "hills_dusk", [["man_green", 180, 120]], { light: 180 }],
-    [21, "They work from the first light of dawn until the stars come out.", "hills_night", [["stars", 180, 60], ["youth_rust", 92, 98], ["stones", 180, 98, { loop: "" }], ["man_green", 272, 112, LEFT]]],
+    [1, "Sanballat hears that the wall is being built again. He is very angry, and he makes fun of the builders.", "hill_country_olive_fig_trees", [["man_blue_angry", 96, 114, { mood: "blush", talks: true }], ["elder_red", 170, 112, { ...LEFT, talks: true, start: 4 }], ["youth_rust", 262, 92, { y: 186, bows: true }], ["man_green", 324, 104, { ...LEFT, y: 188 }]], { behind: wall("broken") }],
+    [4, "Nehemiah prays. The people keep on working hard, and soon the wall is half as high as it should be.", { seconds: BUILDS, parts: halfAsHigh() }],
+    [7, "Their enemies plan to come and fight. So the people pray to God, and they put guards on watch day and night.", "hills_night", [["young_man_kneeling_rust", 74, 100], ["man_green", 154, 114], ["soldier_standing", 250, 108], ["soldier_standing", 316, 108, LEFT]], { behind: wall("half", true), light: 154 }],
+    [14, "Nehemiah tells everyone not to be afraid, but to remember the Lord, who is great.", "hill_country_olive_fig_trees", [["man_green", 84, 116, { talks: true }], ["young_man_standing", 186, 108, { ...LEFT, comes: 1 }], ["young_woman_standing_rust", 248, 106, { ...LEFT, comes: 1 }], ["boy_standing", 304, 84, { ...LEFT, comes: 1 }]], { behind: wall("half") }],
+    [16, "Half of the workers build, and half of them stand guard.", { seconds: BUILDS, parts: buildAndGuard() }],
+    [20, "When they hear the horn, they are to run to that place. Nehemiah says that God will fight for them.", "hills_dusk", [["man_green", 110, 120, { talks: true }], ["man_blue", 230, 108, { ...LEFT, comes: 1, start: 3 }], ["youth_rust", 292, 94, { ...LEFT, comes: 1, start: 3 }]], { behind: wall("half"), light: 110 }],
+    [21, "They work from the first light of dawn until the stars come out.", "hills_night", [["stars", 180, 34], ["youth_rust", 84, 98, { bows: true }], ["man_blue", 214, 106, { bows: true, start: 3 }], ["man_green", 292, 112, LEFT]], { behind: wall("half", true) }],
   ]],
   "NEH.5": ["Nehemiah helps the poor", [
     [1, "Some families are so poor that they have to sell their fields and houses to buy food.", "ancient_city_street", [["young_woman_crying_rust", 110, 108, cries], ["boy_standing", 172, 82], ["man_blue_sad", 256, 108, LEFT]]],
     [6, "Nehemiah is angry when he hears about it. He thinks it over, and then he speaks to the rich people.", "ancient_city_street", [["man_green_sad", 180, 120, { mood: "blush" }]]],
     [9, "He tells them that this is not right, and to give it all back. They say that they will.", "ancient_city_street", [["man_green", 106, 118], ["man_blue", 210, 110, LEFT], ["young_man_standing_gold", 280, 108, LEFT]]],
     [14, "Nehemiah is the governor, but he does not take the extra food. He shares his own table with many people.", "home_room", [["man_green", 76, 112], ["old_woman_standing", 160, 104], ["youth_rust", 230, 94, LEFT], ["girl_joyful", 296, 86, LEFT]], { front: table(184, 198, 230) }],
+  ]],
+  "NEH.6": ["The wall is finished", [
+    [2, "Sanballat wants the work to stop. He sends Nehemiah a message to come and meet him, but he is planning to hurt him.", "hill_country_olive_fig_trees", [["man_green", 92, 114], ["youth_rust", 196, 96, { ...LEFT, comes: 1 }]], { behind: wall("half") }],
+    [3, "Nehemiah will not go. He is doing a great work, he says, and he cannot come down. Four times they ask, and four times he says no.", "hill_country_olive_fig_trees", [["man_green", 92, 116, { talks: true }], ["youth_rust", 196, 96, { ...LEFT, goes: 1, start: 5 }]], { behind: wall("half") }],
+    [9, "They try to scare the builders. Nehemiah prays and asks God to make his hands strong.", "hills_dusk", [["man_green_sad", 180, 116, { bows: true }]], { behind: wall("half"), light: 180 }],
+    [15, "In fifty-two days, the wall is finished!", { seconds: FINISHED, parts: wallIsFinished() }],
+    [16, "Even their enemies can see that God helped them do it.", "hill_country_olive_fig_trees", [["man_blue_sad", 58, 104], ["elder_red_sad", 116, 106], ["man_green", 226, 114, { ...LEFT, bows: true }], ["young_woman_joyful_gold", 286, 104, { ...LEFT, hops: true }], ["boy_standing", 332, 82, LEFT]], { behind: wall("whole"), light: 240 }],
   ]],
   "NEH.8": ["Ezra reads God’s Law, and the people are glad", [
     [1, "Ezra reads God’s Law out loud from early morning until noon. Men, women and children stand and listen.", "ezra_reads_law", []],
@@ -951,7 +962,7 @@ const OLD_TESTAMENT = {
   ]],
   "NEH.12": ["A happy day on the wall", [
     [27, "The wall of Jerusalem is finished. Singers and players come from all around to celebrate.", "ancient_fortress_gate", [["man_green", 92, 112], ["young_woman_joyful_blue", 168, 108], ["harp", 222, 50, { y: 192, loop: "" }], ["young_man_joyful_rust", 288, 108, LEFT]]],
-    [31, "Two big choirs walk along the top of the wall, singing thanks.", "hill_country_olive_fig_trees", [["young_woman_joyful_blue", 76, 98, { y: 126 }], ["man_green", 142, 84, { y: 118 }], ["young_man_joyful_rust", 214, 84, { y: 118 }], ["harp", 262, 40, { y: 118, loop: "" }], ["man_blue", 304, 84, { y: 118 }]], { behind: cityWall(180, 200, 350, 88) }],
+    [31, "Two big choirs walk along the top of the wall, singing thanks.", "hill_country_olive_fig_trees", [["young_woman_joyful_blue", 76, 98, { y: 126 }], ["man_green", 142, 84, { y: 118 }], ["young_man_joyful_rust", 214, 84, { y: 118 }], ["harp", 262, 40, { y: 118, loop: "" }], ["man_blue", 304, 84, { y: 118 }]], { behind: wall("whole", false, 84) }],
     [43, "God gives them great joy. The women and children are happy too, and the sound is heard far away.", "temple_courtyard", [["old_man_joyful", 66, 108], ["young_woman_joyful_gold", 138, 108], ["girl_joyful", 200, 84], ["boy_standing", 250, 82, LEFT], ["young_woman_joyful_plum", 310, 108, LEFT]], { light: 180 }],
   ]],
   "EST.1": ["The king of Persia gives a great feast, and Queen Vashti says no", [
@@ -1080,12 +1091,25 @@ const OLD_TESTAMENT = {
     [12, "Fruit trees grow on both sides. They have fruit every month, and their leaves are for healing.", "nile_shore", [["ezekiel_prophet", 110, 116], ["fruit_tree", 294, 130, { y: 184, loop: "sway" }]]],
   ]],
   "JOB.1": ["Job loses everything", [
-    [1, "Job is a good man. He honors God and stays away from evil.", "hills_dusk", [["job_neutral", 180, 122]]],
+    [1, "Job is a good man. He honors God and stays away from evil.", "hills_dusk", [["job", 180, 122, { bows: true }]], { light: 180 }],
     [2, "He has seven sons and three daughters, and many sheep, camels, oxen and donkeys.", "green_pasture", [["job_neutral", 70, 116], ["camel", 160, 98], ["ox", 246, 88], ["donkey", 318, 84, LEFT], ["lamb", 116, 50, { y: 198 }]]],
     [6, "Satan says that Job only honors God because God gives him good things. God lets Job be tested.", "desert_night", [["job_neutral", 180, 118]], { hush: true }],
-    [13, "One sad day, men come running with bad news. Robbers have taken Job’s animals, and many of his servants are dead.", "wilderness_desert_road", [["job_grieving", 116, 116], ["man_blue_sad", 226, 110, LEFT], ["youth_rust_sad", 296, 98, LEFT]]],
-    [18, "Another man says that a strong wind blew down the house, and all Job’s children have died.", "desert_dusk", [["job_grieving", 118, 116, cries], ["man_green_sad", 240, 112, LEFT]], { hush: true }],
+    [13, "One sad day, men come running with bad news. Robbers have taken Job’s animals, and many of his servants are dead.", "wilderness_desert_road", [["job_neutral", 104, 118], ["man_blue_sad", 226, 108, { ...LEFT, comes: 1 }], ["youth_rust_sad", 296, 94, { ...LEFT, comes: 1 }]]],
+    [18, "Another man says that a strong wind blew down the house, and all Job’s children have died.", "desert_dusk", [["job_grieving", 118, 118, { mood: "cry" }], ["man_green_sad", 240, 110, { ...LEFT, comes: 1 }]]],
     [20, "Job is very, very sad. But he bows down and worships God. “Blessed be the name of the LORD,” he says.", "hills_dusk", [["job_kneeling", 180, 108]], { light: 180, hush: true }],
+  ]],
+  "JOB.2": ["Three friends come to sit with Job in his sadness", [
+    [7, "Then Job gets very sick, with sores that hurt from his head to his feet. He sits down in the ashes.", "desert_dusk", [["job_sick_kneeling", 180, 118]], { behind: ASHES, hush: true }],
+    [9, "His wife is upset, and she tells him to give up on God. But Job does not say anything wrong about God.", "desert_dusk", [["job_sick_kneeling", 150, 116], ["old_woman_grieving", 262, 108, { ...LEFT, talks: true }]], { behind: ASHES, hush: true }],
+    [11, "Job’s three friends hear about his trouble. They come from far away to comfort him.", "desert_dusk", [["job_sick_grieving", 290, 112], ["elder_red_sad", 60, 106, { comes: -1 }], ["man_green_sad", 126, 106, { comes: -1 }], ["elisha_sad", 190, 104, { comes: -1 }]], { hush: true }],
+    [13, "They sit on the ground with him for seven days and seven nights. Nobody says a word, because they can see how much he hurts.", "desert_night", [["job_sick_kneeling", 262, 112], ["elder_red_sad", 60, 112, { y: 226 }], ["man_green_sad", 122, 112, { y: 228 }], ["elisha_sad", 184, 110, { y: 226 }]], { hush: true }],
+  ]],
+  "JOB.42": ["God blesses Job again", [
+    [1, "Job tells God that He can do all things. He is sorry that he talked about things too wonderful for him to know.", "hills_dusk", [["job_kneeling", 180, 120]], { light: 180 }],
+    [10, "Job prays for his friends. Then God gives him back twice as much as he had before.", "hills_dusk", [["job_kneeling", 84, 112], ["elder_red", 190, 110, { ...LEFT, bows: true }], ["man_green", 256, 108, { ...LEFT, bows: true }], ["elisha", 320, 106, { ...LEFT, bows: true }]], { light: 84 }],
+    [11, "His brothers, his sisters and his friends come and eat with him in his house. They comfort him and bring him gifts.", "home_room_2", [["job", 180, 112], ...seated(["old_man_joyful", 92], ["young_woman_joyful_gold", 264]), feast()]],
+    [12, "God blesses Job even more than before. The fields are full of sheep, camels, oxen and donkeys.", "green_pasture", [["job", 60, 112], ["camel", 150, 104, { y: 184 }], ["ox", 236, 90, { y: 186 }], ["donkey", 318, 76, { y: 188, flip: true }], ["lamb", 112, 48, { y: 198 }], ["lamb", 200, 46, { y: 199 }], ["lamb", 280, 46, { y: 199, flip: true }]]],
+    [13, "He has seven sons and three daughters. Job lives a long, long time, and he sees his children’s children.", "hill_country_olive_fig_trees", [["job", 180, 118], ["young_woman_joyful_blue", 60, 102], ["young_woman_joyful_gold", 116, 102, { hops: true }], ["samuel_boy", 226, 78, { hops: true, start: 2 }], ["girl_joyful", 266, 80, { hops: true, start: 3 }], ["young_man_joyful_rust", 318, 104, LEFT]], { light: 180 }],
   ]],
   "DAN.2": ["God shows Daniel the king’s dream", [
     [1, "King Nebuchadnezzar has a dream that troubles him. He wants his wise men to tell him what he dreamed, and what it means.", "palace_night", [["nebuchadnezzar_startled", 180, 122]]],

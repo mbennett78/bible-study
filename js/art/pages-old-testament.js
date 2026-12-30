@@ -1,5 +1,6 @@
 // The kids' picture books for the Old Testament. Tools: js/art/picture-book.js and scenery.js.
 // Each page follows its passage, in order. God is never drawn as a person.
+import { BUILDS, RIDES, ridesByNight, startToBuild } from "./the-wall-goes-up.js";
 import { RISES, towerRises } from "./tower-of-babel.js";
 import { DESERT_ROAD, downTheRoad } from "./on-the-road.js";
 import { backdrop, onePicture, paint, pictureBook, put, someone, storybook, together } from "./picture-book.js";
@@ -365,17 +366,11 @@ const oil = (chapter) =>
     ] },
   ]);
 
-// The painted city wall with pieces of it broken down
-const BROKEN_WALL = `<image href="img/kids/place_ancient_fortress_gate.webp" width="360" height="202.67" y="-1.33" style="clip-path: polygon(0 40%, 6% 38%, 9% 43%, 14% 41%, 17% 49%, 21% 47%, 24% 54%, 30% 53%, 33% 46%, 37% 44%, 41% 37%, 46% 35%, 49% 22%, 54% 20%, 58% 30%, 62% 33%, 66% 45%, 72% 47%, 77% 44%, 80% 34%, 84% 30%, 88% 21%, 92% 23%, 95% 38%, 100% 41%, 100% 60%, 0 60%)"/>`;
-
 // Nehemiah looks at the broken wall by night (2:12-15), then everyone helps build it (2:17-18; 4:6).
 const wall = (chapter) =>
   storybook(chapter, "rebuild", "Nehemiah rides around Jerusalem at night and looks over the broken wall. Then the people work side by side, and the wall goes up again.", [
-    { from: { "NEH.2": 1 }, words: "Nehemiah rides around Jerusalem at night and looks over the broken wall.", seconds: 9, parts: [backdrop("hills_dusk"), paint(BROKEN_WALL + shadow(0.55)), paint(moon(300, 34)), put("stones", 136, 168, 56), put("stones", 262, 170, 60, { flip: true }), put("donkey_foal", 134, 196, 78, { loop: "breathe" }), someone("man_green_sad", 200, { size: 106 })] },
-    { from: { "NEH.2": 17 }, words: "Nehemiah asks the people to help, and they start to build.", seconds: 14, parts: [
-      backdrop("hill_country_olive_fig_trees"), paint(BROKEN_WALL),
-      someone("man_green", 60, { y: 194, size: 100 }), someone("youth_rust", 128, { y: 196, size: 84 }), put("stones", 176, 197, 40), someone("man_blue", 232, { y: 194, size: 96, flip: true }), someone("young_woman_standing_plum", 312, { size: 96, flip: true }),
-    ] },
+    { from: { "NEH.2": 1 }, words: "Nehemiah rides around Jerusalem at night and looks over the broken wall.", seconds: RIDES, parts: ridesByNight() },
+    { from: { "NEH.2": 17 }, words: "Nehemiah asks the people to help, and they start to build.", seconds: BUILDS, parts: startToBuild() },
   ]);
 
 // The Book of the Law is found (22:8) and read to the king, who grieves (22:10-11). He reads it to

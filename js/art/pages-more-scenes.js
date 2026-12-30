@@ -738,7 +738,7 @@ const MORE_SCENES = {
     [2, "Nabal is a very rich man, with three thousand sheep and a thousand goats. He is not kind. But his wife, Abigail, is wise.", "green_pasture", [["reuben", 96, 114], ["young_woman_standing_plum", 178, 110], ["goat", 250, 70, { y: 190 }], ["lamb", 306, 56, { y: 194 }]]],
     [14, "A servant runs to tell Abigail. “They were a wall around us, both day and night,” he says about David’s men.", "flat_roof_home", [["youth_rust", 146, 98, { comes: -1 }], ["young_woman_standing_plum", 240, 112, LEFT]]],
     [36, "Abigail goes home. Nabal is having a feast fit for a king, so she waits until morning to tell him what happened.", "home_night", [...seated(["man_blue", 96], ["reuben", 162], ["man_green", 228]), feast("feast_table", 164), ["young_woman_standing_plum", 328, 108, { ...LEFT, comes: 1 }]]],
-    [39, "Not long after that, Nabal dies. Then David asks Abigail to be his wife, and she says yes.", "hill_country_olive_fig_trees", [["david", 134, 116, { talks: true }], ["young_woman_joyful_plum", 230, 112, LEFT]]],
+    [39, "Not long after that, Nabal dies. Then David asks Abigail to be his wife, and she says yes.", "hill_country_olive_fig_trees", [["david_ready", 134, 116, { talks: true }], ["young_woman_joyful_plum", 230, 112, LEFT]]],
   ] },
   "MAT.1": { starts: { 1: 20, 24: 25 }, pages: [
     [18, "Mary is going to marry Joseph. She is going to have a baby, and the baby is from the Holy Spirit.", "flat_roof_home", [["joseph", 124, 112], ["mary", 240, 108, LEFT]]],
