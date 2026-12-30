@@ -90,7 +90,7 @@ export const STORY_BOOKS = [
   ["Jesus is alive!", "MAT 28", 12],
   ["Jesus starts to teach and heal", "MRK 1", 6],
   ["Seeds, a lamp and a big storm", "MRK 4", 2],
-  ["Jesus loves the little children", "MRK 10", 2],
+  ["Jesus loves the little children", "MRK 10", 6],
   ["On the mountain with Jesus", "MRK 9"],
   ["Jesus comes to the temple", "MRK 11", 2],
   ["The birth of Jesus", "LUK 1-2", 15],

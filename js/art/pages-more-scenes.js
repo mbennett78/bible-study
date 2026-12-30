@@ -719,14 +719,6 @@ const MORE_SCENES = {
     [32, "They climb into the boat, and the wind stops.", "calm_sea", [["peter_open", 132, 100, { y: 166, shade: false }], ["jesus", 196, 108, { y: 166, shade: false }], ["john_apostle", 246, 92, { flip: true, y: 164, shade: false }]], { behind: sail(180, 140, 1.15), front: boat(180, 140, 1.15) + waves("calm_waves", 166), dark: 0.25 }],
     [33, "Everyone in the boat worships Jesus. “Truly You are the Son of God!” they say.", "calm_sea", [["john_apostle", 120, 92, { y: 164, shade: false }], ["jesus", 180, 110, { y: 166, shade: false }], ["peter_open", 240, 98, { flip: true, y: 166, shade: false }]], { behind: sail(180, 140, 1.15), front: boat(180, 140, 1.15) + waves("calm_waves", 166), dark: 0.25, light: 180 }],
   ] },
-  "MRK.10": { starts: { 46: 49 }, pages: [
-    [46, "A blind man named Bartimaeus sits beside the road. He hears that Jesus is coming, and he cries out, “Jesus, Son of David, have mercy on me!”", "ancient_fortress_gate", [["sick_man_sitting_begging", 180, 112]]],
-    [15, "“Anyone who does not receive the kingdom of God like a little child will never enter it,” Jesus says. He takes the children in His arms and blesses them.", "flat_roof_home", [["boy_standing", 96, 84], ["jesus", 176, 120], ["girl_joyful", 250, 84, LEFT], ["young_woman_standing_blue", 312, 106, LEFT]], { light: 176 }],
-    [23, "It is hard for a rich man to enter God’s kingdom, Jesus says. It is easier for a camel to go through the eye of a needle!", "wilderness_desert_road", [["jesus", 92, 120], ["camel", 186, 106], ["peter_open", 262, 110, LEFT], ["andrew", 322, 106, LEFT]]],
-    [26, "“Who then can be saved?” the disciples ask. Jesus answers, “All things are possible with God.”", "wilderness_desert_road", [["jesus", 104, 120], ["peter_open", 206, 112, LEFT], ["john_apostle", 268, 108, LEFT], ["andrew", 324, 106, LEFT]], { light: 104 }],
-    [48, "People tell Bartimaeus to be quiet. But he shouts even louder, “Son of David, have mercy on me!”", "ancient_fortress_gate", [["man_blue_angry", 62, 108], ["elder_red", 126, 106], ["sick_man_sitting_begging", 240, 108, LEFT]]],
-    [50, "Bartimaeus throws off his cloak, jumps up and comes to Jesus. “Rabboni,” he says, “let me see again.”", "ancient_fortress_gate", [["jesus", 116, 120], ["sick_man_standing_worried", 236, 110, LEFT]]],
-  ] },
   "LUK.18": { starts: { 35: 40 }, pages: [
     [35, "A blind man sits beside the road. He hears that Jesus is passing by, and he calls out, “Jesus, Son of David, have mercy on me!”", "ancient_fortress_gate", [["sick_man_sitting_begging", 180, 112]]],
     [17, "“Anyone who does not receive the kingdom of God like a little child will never enter it,” Jesus says.", "flat_roof_home", [["boy_standing", 96, 84], ["jesus", 176, 120], ["girl_joyful", 250, 84, LEFT], ["young_woman_standing_blue", 312, 106, LEFT]], { light: 176 }],

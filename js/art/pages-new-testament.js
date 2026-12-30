@@ -1,5 +1,6 @@
 // The kids' picture books for the New Testament. Tools: js/art/picture-book.js and scenery.js.
 // Each page follows its passage, in order. God the Father is never drawn as a person.
+import { childrenAndBartimaeus } from "./let-the-children-come.js";
 import { prodigal } from "./lost-and-found.js";
 import { roof } from "./through-the-roof.js";
 import { zacchaeus } from "./zacchaeus.js";
@@ -160,14 +161,14 @@ const nets = (chapter) =>
     { from: 10, words: "Jesus says to Simon Peter, “Do not be afraid.” He tells him, “From now on you will catch men.” They leave everything and follow Him.", seconds: 11, parts: [backdrop("calling_fishermen")] },
   ]);
 
-// "Let the little children come to Me" (Mark 10:13-16).
-const children = (chapter) =>
+// "Let the little children come to Me" (Matthew 19, Luke 18; Mark 10 is in let-the-children-come.js).
+const children = (chapter) => chapter === "MRK.10" ? childrenAndBartimaeus(chapter) :
   storybook(chapter, "children", "Families bring their children to Jesus. The disciples try to send them away. Jesus welcomes the children, and He blesses them. A rich young man asks Him about eternal life." + (chapter === "MAT.19" ? "" : " Later a blind man calls out to Him, and Jesus gives him his sight."), [
-    { from: { "MAT.19": 1, "MRK.10": 1, "LUK.18": 1 }, words: "Families bring their children to Jesus, but the disciples try to send them away.", seconds: 8, parts: [backdrop("flat_roof_home"), someone("jesus", 256, { size: 110 }), someone("peter_open", 188, { flip: true, size: 104 }), someone("young_woman_worried_rust", 50, { size: 104 }), someone("girl_scared", 98, { size: 76 }), someone("boy_scared", 136, { size: 74 })] },
-    { from: { "MAT.19": 14, "MRK.10": 14, "LUK.18": 16 }, words: "Jesus says, “Let the little children come to Me, and do not hinder them!” God’s kingdom belongs to people like these.", seconds: 12, parts: [backdrop("jesus_welcomes_blesses_children")] },
-    { from: { "MAT.19": 16, "MRK.10": 17, "LUK.18": 18 }, words: "A rich man asks Jesus how to have eternal life. Jesus tells him to give what he has to the poor. “Then come, follow Me.” The man is very sad.", seconds: 12, parts: [backdrop("rich_young_ruler")] },
-    { from: { "MRK.10": 46, "LUK.18": 35 }, words: "Jesus stops. He asks the blind man what he wants.", seconds: 10, parts: [backdrop("bartimaeus_seeking")] },
-    { from: { "MRK.10": 52, "LUK.18": 42 }, words: "Jesus gives him his sight. “Your faith has healed you,” He says. The man follows Jesus along the road.", seconds: 10, parts: [backdrop("bartimaeus_healed")] },
+    { from: { "MAT.19": 1, "LUK.18": 1 }, words: "Families bring their children to Jesus, but the disciples try to send them away.", seconds: 8, parts: [backdrop("flat_roof_home"), someone("jesus", 256, { size: 110 }), someone("peter_open", 188, { flip: true, size: 104 }), someone("young_woman_worried_rust", 50, { size: 104 }), someone("girl_scared", 98, { size: 76 }), someone("boy_scared", 136, { size: 74 })] },
+    { from: { "MAT.19": 14, "LUK.18": 16 }, words: "Jesus says, “Let the little children come to Me, and do not hinder them!” God’s kingdom belongs to people like these.", seconds: 12, parts: [backdrop("jesus_welcomes_blesses_children")] },
+    { from: { "MAT.19": 16, "LUK.18": 18 }, words: "A rich man asks Jesus how to have eternal life. Jesus tells him to give what he has to the poor. “Then come, follow Me.” The man is very sad.", seconds: 12, parts: [backdrop("rich_young_ruler")] },
+    { from: { "LUK.18": 35 }, words: "Jesus stops. He asks the blind man what he wants.", seconds: 10, parts: [backdrop("bartimaeus_seeking")] },
+    { from: { "LUK.18": 42 }, words: "Jesus gives him his sight. “Your faith has healed you,” He says. The man follows Jesus along the road.", seconds: 10, parts: [backdrop("bartimaeus_healed")] },
   ]);
 
 // The good shepherd cares for His sheep (John 10:11-14).
