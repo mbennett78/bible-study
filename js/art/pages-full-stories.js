@@ -18,6 +18,7 @@ import { BUILDS, FINISHED, buildAndGuard, halfAsHigh, wall, wallIsFinished } fro
 import { feast, pagesOf, seated } from "./pages-short-stories.js";
 import { WHOLE_PASSAGES } from "./pages-whole-passages.js";
 import { altar, cityWall, dreamCloud, flames, shaded, shine, table, tent, waves, buddingStaff } from "./scenery.js";
+import { birdsAndGoats } from "./sky-and-weather.js";
 
 
 const LEFT = { flip: true };
@@ -1036,22 +1037,22 @@ const OLD_TESTAMENT = {
   ]],
   "PSA.104": ["God cares for all He made", [
     [1, "How great God is! He spreads out the sky like a tent, and light is like a robe around Him.", "creation_day1_light", [], { hush: true }],
-    [10, "He makes springs flow in the valleys, so that the wild donkeys can drink.", "rocky_spring_oasis", [["donkey_foal", 120, 92], ["goat", 206, 72]]],
-    [16, "He gives the birds tall trees for their nests, and the high hills for the wild goats.", "hill_country_olive_fig_trees", [["sparrow", 206, 28, { y: 188 }], ["goat", 132, 76], ["goat", 252, 66, { y: 186, flip: true }]]],
+    [10, "He makes springs flow in the valleys, so that the wild donkeys can drink.", "rocky_spring_oasis", [["donkey_foal", 120, 92, { comes: -1 }], ["goat", 206, 72, { comes: -1 }]]],
+    [16, "He gives the birds tall trees for their nests, and the high hills for the wild goats.", birdsAndGoats],
     [19, "He made the moon and the sun. At night, the young lions look to God for food.", "hills_night", [["full_moon", 280, 60], ["lion_calm", 160, 116]]],
     [24, "The sea is big and wide, and full of living things, large and small.", "creation_day5_fish_birds", []],
-    [33, "I will sing to the LORD as long as I live!", "hills_dusk", [["david_king_joyful", 150, 120], ["harp", 222, 62, { y: 190, loop: "" }]], { light: 160 }],
+    [33, "I will sing to the LORD as long as I live!", "hills_dusk", [["david_king_joyful", 150, 120, { talks: true }], ["harp", 222, 62, { y: 190, loop: "" }]], { light: 160 }],
   ]],
   "PSA.136": ["His love lasts forever", [
-    [1, "Give thanks to the LORD, for He is good. His love lasts forever!", "hill_country_olive_fig_trees", [["young_woman_joyful_blue", 92, 110], ["david_king_joyful", 180, 118], ["young_man_joyful_rust", 268, 108, LEFT]]],
-    [4, "Only God does such great wonders. His love lasts forever!", "hills_night", [["stars", 180, 60], ["boy_standing", 150, 86], ["girl_joyful", 210, 84, LEFT]]],
+    [1, "Give thanks to the LORD, for He is good. His love lasts forever!", "hill_country_olive_fig_trees", [["young_woman_joyful_blue", 92, 110, { hops: true }], ["david_king_joyful", 180, 118, { talks: true }], ["young_man_joyful_rust", 268, 108, { ...LEFT, hops: true, start: 2 }]]],
+    [4, "Only God does such great wonders. His love lasts forever!", "hills_night", [["stars", 180, 60], ["boy_standing", 150, 86, { hops: true }], ["girl_joyful", 210, 84, { ...LEFT, hops: true, start: 2 }]]],
     [5, "He made the heavens and the earth, the sun for the day and the moon and stars for the night. His love lasts forever!", "creation_day4_lights", []],
-    [10, "He brought His people out of Egypt with a strong hand. His love lasts forever!", "desert_road_dawn", [["moses_staff_raised", 236, 120], ["man_green", 160, 108], ["young_woman_standing_gold", 102, 106], ["boy_standing", 50, 82]]],
-    [13, "He split the Red Sea in two, and His people walked through. His love lasts forever!", "red_sea_entry", [["moses_staff_raised", 112, 112], ["man_green", 192, 100], ["girl_joyful", 246, 80, LEFT]]],
+    [10, "He brought His people out of Egypt with a strong hand. His love lasts forever!", "desert_road_dawn", [["moses_staff_raised", 236, 120, { comes: -1 }], ["man_green", 160, 108, { comes: -1 }], ["young_woman_standing_gold", 102, 106, { comes: -1 }], ["boy_standing", 50, 82, { comes: -1 }]]],
+    [13, "He split the Red Sea in two, and His people walked through. His love lasts forever!", "red_sea_entry", [["moses_staff_raised", 112, 112, { comes: -1 }], ["man_green", 192, 100, { comes: -1 }], ["girl_joyful", 246, 80, { comes: -1 }]]],
     [16, "He led them through the desert, and gave them a land of their own. His love lasts forever!", "moses_promised_land", []],
-    [23, "He remembered us when we were weak, and He saved us from our enemies. His love lasts forever!", "hills_dusk", [["elder_red", 92, 112], ["young_woman_standing_blue", 178, 108], ["man_green", 262, 108, LEFT]], { light: 180 }],
-    [25, "He gives food to every living thing. His love lasts forever!", "green_pasture", [["wheat_and_barley", 58, 92, { y: 194, loop: "sway" }], ["cow", 146, 92], ["lamb", 220, 56, { y: 194 }], ["girl_joyful", 288, 86, LEFT]]],
-    [26, "Give thanks to the God of heaven! His love lasts forever!", "hill_country_olive_fig_trees", [["old_man_joyful", 70, 108], ["young_woman_joyful_plum", 134, 108], ["girl_joyful", 190, 84], ["young_man_joyful_rust", 246, 108, LEFT], ["young_woman_joyful_gold", 308, 108, LEFT]]],
+    [23, "He remembered us when we were weak, and He saved us from our enemies. His love lasts forever!", "hills_dusk", [["elder_red", 92, 112, { bows: true }], ["young_woman_standing_blue", 178, 108, { bows: true, start: 2 }], ["man_green", 262, 108, { ...LEFT, bows: true, start: 3 }]], { light: 180 }],
+    [25, "He gives food to every living thing. His love lasts forever!", "green_pasture", [["wheat_clump", 58, 92, { y: 194, loop: "sway" }], ["cow", 146, 92], ["lamb", 220, 56, { y: 194 }], ["girl_joyful", 288, 86, { ...LEFT, hops: true }]]],
+    [26, "Give thanks to the God of heaven! His love lasts forever!", "hill_country_olive_fig_trees", [["old_man_joyful", 70, 108, { hops: true }], ["young_woman_joyful_plum", 134, 108], ["girl_joyful", 190, 84, { hops: true, start: 1 }], ["young_man_joyful_rust", 246, 108, { ...LEFT, hops: true, start: 2 }], ["young_woman_joyful_gold", 308, 108, { ...LEFT, hops: true, start: 3 }]]],
   ]],
   // The prophets
   "JER.1": ["God calls young Jeremiah", [
