@@ -28,7 +28,7 @@ export function half(seconds, side, open, high, sunk = 6) {
   return [
     together(
       [
-        together([paint(waves("calm_waves", 100), { loop: "drift" })], { within: [[from, 0], [to, 0], ...shore.toReversed()] }),
+        together([paint(waves("calm_waves", 100), { loop: "drift" })], { within: [[from, 0], [to, 0], ...[...shore].reverse()] }),
         paint(`<path d="M${shore.map(([a, b]) => `${a.toFixed(1)} ${b.toFixed(1)}`).join(" L ")}" fill="none" stroke="#f3f7ee" stroke-width="3.4" stroke-linecap="round" opacity=".9"/>`),
       ],
       { pace: "linear", at: move(times, (t) => [side * back(t), swell(t)]) },
