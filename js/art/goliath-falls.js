@@ -147,7 +147,7 @@ const OVER_THE_HILL = [[235, 0], [360, 0], [360, 60.3], [333.5, 59.7], [314.5, 6
 const crowd = timeline(FALL_SECONDS);
 // They jump, then turn and run.
 const fleeing = (t) => {
-  if (t < 0.7) return hidden.with(2, 1);
+  if (t < 0.7) return [0, 0, 1];
   if (t < 1.1) return [0, -4 * Math.sin((Math.PI * (t - 0.7)) / 0.4), 1];
   const s = Math.max(0, (t - 1.5) / 4);
   return [135 * s ** 1.5, -1.6 * Math.abs(Math.sin(s * 34)) * Math.min(1, s * 8), 1];
