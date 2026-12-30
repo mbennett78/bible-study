@@ -2,7 +2,15 @@
 // part on the Bible study page. Each one looks at the whole part, not one chapter: two questions to think about,
 // a short reading and one to reflect on. js/content/devotionals.js has the rules for writing them.
 //
-// Answers are kept under a part's name ("land"), so never rename one. `at` is the chapter its verse is from.
+// Answers are kept under a part's name ("land") and a question's words, so never rename a part or reword a
+// question. `at` is the chapter its verse is from.
+//
+// A fuller study adds, each folded to a line:
+//   parts: [{ at, verses, title, quote, read, asks }]   three or four passages to open and read, two questions each
+//   then: { title, read, from }                         what the world was like back then, with its sources
+//   today: { title, read, from, ask }                   how it meets later history, art, work or life now
+//   live: { try, pray }                                 one thing to do and one to pray about, both optional
+//
 // Which devotional goes with each part, in the order the parts come in js/core/paths.js.
 export const PART_ORDER = {
   chronological: [
@@ -67,6 +75,73 @@ export const PARTS = {
     quote: "Look, I am with you, and I will watch over you wherever you go",
     read: "The story starts with the whole world and narrows to one family. They wander, argue, wait and make mistakes. God speaks this line to Jacob, who is running from home with a stone for a pillow.",
     reflect: "Where have you been surprised to find that God was with you?",
+    parts: [
+      {
+        at: "GEN.9",
+        verses: "8-17",
+        title: "A promise in the clouds",
+        quote: "I have set My rainbow in the clouds",
+        read: "The flood is over, and one family steps out into a quiet world. Before they build anything, God makes a promise. It's to them, to everyone after them, and to every living creature. He puts the sign up where anyone can see it.",
+        asks: [
+          "What do you think of when you see a rainbow? Does this chapter add anything to it?",
+          "What promise has someone kept to you for a long time?",
+        ],
+      },
+      {
+        at: "GEN.12",
+        verses: "1-9",
+        title: "Leaving without a map",
+        quote: "Leave your country, your kindred, and your father’s household, and go to the land I will show you.",
+        read: "Abram is seventy-five. He's told what to leave, and only that God will show him the rest. The promise is bigger than he is: every family on earth will be blessed through him. So he goes, and he stops to build altars along the way.",
+        asks: [
+          "When did you take a step before you knew how it would turn out?",
+          "“You will be a blessing.” Who has been blessed because of a move, a job or a choice you made?",
+        ],
+      },
+      {
+        at: "GEN.28",
+        verses: "10-22",
+        title: "A stone for a pillow",
+        quote: "Surely the LORD is in this place, and I was unaware of it.",
+        read: "Jacob has tricked his father and is running from his brother. He isn't looking for God. He's looking for somewhere to sleep. God speaks to him anyway, with promises and not one word of scolding. Jacob answers with a vow that begins with “if.”",
+        asks: [
+          "What place in your life would you mark with a stone, because something happened there?",
+          "Jacob's vow is careful, with some bargaining in it. How do you talk to God when you aren't sure?",
+        ],
+      },
+      {
+        at: "GEN.45",
+        verses: "1-15",
+        title: "I am your brother",
+        quote: "Then Joseph said to his brothers, “Please come near me.”",
+        read: "Joseph has tested his brothers, and now he can't hold it in any longer. He sends everyone else out of the room before he tells them who he is. They are too frightened to speak. It takes tears, a long explanation and a hug before anyone can talk.",
+        asks: [
+          "Is there someone you'd like to be able to say “come near me” to? What stands in the way?",
+          "Joseph can see now what the hard years were for. Is there a hard year you still can't explain? What do you do with it?",
+        ],
+      },
+    ],
+    then: {
+      title: "The city Abram's family left",
+      read: "Genesis 11 says that Abram's family came from Ur. Many people think that's the Ur in southern Iraq, though some look farther north. Around 2000 BC that Ur was a busy port on the Euphrates, with canals, merchant ships and more than 60,000 people. Traders came from as far away as India. Families lived in mud-brick houses with rooms around a courtyard.\nIf that was their city, they weren't leaving an empty place for a better one. They traded a great city for tents.",
+      from: [
+        {
+          who: "National Geographic, March 2016",
+          url: "https://www.nationalgeographic.com/adventure/article/160311-ur-iraq-trade-royal-cemetery-woolley-archaeology",
+        },
+        { who: "Biblical Archaeology Review, 2000: which Ur was it?", url: "https://library.biblicalarchaeology.org/?p=71023" },
+      ],
+    },
+    today: {
+      title: "Eleven moves",
+      read: "The Census Bureau once worked out that a person in the United States can expect to move about eleven or twelve times in a lifetime. For most of us that means boxes, new streets and learning where the light switches are.\nNearly everyone in this part of the story is on the way somewhere, too. Noah gets off a boat. Abram packs a tent. Jacob runs. Joseph is taken. Each of them finds out that God isn't tied to the place they left.",
+      from: [{ who: "U.S. Census Bureau", url: "https://www.census.gov/topics/population/migration/guidance/calculating-migration-expectancy.html" }],
+      ask: "Which move changed you the most? Where was God in it, as you see it now?",
+    },
+    live: {
+      try: "Draw a line for your life and mark three beginnings on it. Tell someone the story of one of them.",
+      pray: "Thank God for one place He has brought you through. Tell Him about the next step you can't see yet.",
+    },
   },
   rescue: {
     at: "EXO.19",
@@ -79,6 +154,64 @@ export const PARTS = {
     quote: "You have seen for yourselves what I did to Egypt, and how I carried you on eagles’ wings and brought you to Myself.",
     read: "The people are rescued first, and given the Law after that. Then comes a long walk with sand, complaints, bread from heaven and second chances. God describes it all as being carried.",
     reflect: "When were you carried, and only saw it later?",
+    parts: [
+      {
+        at: "EXO.14",
+        verses: "10-31",
+        title: "Between the army and the sea",
+        quote: "The LORD will fight for you; you need only to be still.",
+        read: "The people are trapped, and they say what frightened people say: we told you so. Moses tells them to stand firm. Then God tells them to go forward. The sea opens during a long, windy night, and they walk through it a step at a time.",
+        asks: [
+          "“Stand firm” and “go forward”: which one do you need to hear right now?",
+          "What do you tend to say when you're scared? Who gets the worst of it?",
+        ],
+      },
+      {
+        at: "EXO.16",
+        verses: "1-18",
+        title: "Enough for today",
+        quote: "Each one gathered as much as he needed to eat.",
+        read: "A few weeks after the sea, they're hungry, and Egypt begins to look good. God hears the grumbling and sends bread. It comes every morning, in an amount for one day. The people don't even know what to call it.",
+        asks: ["What are you glad you were given a day at a time?", "What do you remember as better than it really was?"],
+      },
+      {
+        at: "EXO.19",
+        verses: "1-6",
+        title: "What the rescue was for",
+        quote: "you will be My treasured possession out of all the nations",
+        read: "Before any commandment is given, God reminds them what He has already done. He carried them. Then He tells them who they can be: a treasure, a kingdom of priests, a holy nation. Weeks ago they were counted by the bricks they made.",
+        asks: [
+          "What have you been counted by: a paycheck, a grade, a title? How does “treasured” sound beside it?",
+          "Rescue came first, then the commands. What difference does that order make to you?",
+        ],
+      },
+      {
+        at: "DEU.8",
+        verses: "1-10",
+        title: "Remember when you're full",
+        quote: "Your clothing did not wear out and your feet did not swell during these forty years.",
+        read: "Forty years later Moses looks back with their children. He remembers the hunger, and he remembers the shoes that lasted. He is thinking about the good land ahead, too, because it's easy to forget who fed you once you've had a big dinner.",
+        asks: ["What small thing lasted longer than it should have when times were hard?", "When life is going well, what helps you to remember?"],
+      },
+    ],
+    then: {
+      title: "Bricks on a tomb wall",
+      read: "In southern Egypt there is a painted tomb from the 1400s BC. It belonged to a high official named Rekhmire. On one wall men draw water from a pool and make mud bricks. The writing beside them says that they are captives, brought back by the king to work on the temple of Amun.\nThe painting doesn't name Israel, and nobody can say that these men were Israelites. But it shows the kind of work that Exodus describes, in the same country: water, mud, molds and long rows of bricks. Until the rescue, that was every day.",
+      from: [
+        { who: "The Metropolitan Museum of Art: brickmakers at the pool", url: "https://www.metmuseum.org/art/collection/search/544648" },
+        { who: "Egypt Museum: captives at work", url: "https://egypt-museum.com/nubian-and-asiatic-captives-at-work/" },
+      ],
+    },
+    today: {
+      title: "The youngest one asks",
+      read: "On Passover night Jewish families sit down to a special meal, and a child asks why this night is different from all the others. Why the flat bread, and why the bitter herbs? The questions have changed a little over the centuries. The Talmud's first version had three, and today there are four. The grown-ups answer by telling the story of Exodus, in a way the child can understand.\nIt's an old idea with good sense in it. The story is passed on at a table, with food, because somebody asked.",
+      from: [{ who: "My Jewish Learning", url: "https://www.myjewishlearning.com/article/from-three-to-four-questions/" }],
+      ask: "What story of being helped or rescued does your family tell? Who should hear it next?",
+    },
+    live: {
+      try: "At a meal this week, ask someone older, “When were you in trouble, and how did you get through?” Then listen.",
+      pray: "Name one thing you have been brought out of, and say thank you. Ask for what you need just for today.",
+    },
   },
   land: {
     at: "JOS.4",
@@ -177,6 +310,72 @@ export const PARTS = {
     quote: "For the Son of Man came to seek and to save the lost.",
     read: "Four writers tell of the same Jesus. He stops for people others walk past: a blind man by the road, a woman at a well, a tax collector up in a tree. This line is about that tax collector, Zacchaeus.",
     reflect: "If Jesus asked you, “What do you want Me to do for you?”, what would you say?",
+    parts: [
+      {
+        at: "MAT.4",
+        verses: "18-25",
+        title: "In the middle of a workday",
+        quote: "And at once they left their nets and followed Him.",
+        read: "Jesus finds His first followers at work. Two are fishing, and two are mending nets with their father. He doesn't ask for their references. He says to come, and tells them that what they know how to do will be useful.",
+        asks: [
+          "What skill from your work or home could be useful to God in a way you haven't thought of?",
+          "What would be hardest for you to put down?",
+        ],
+      },
+      {
+        at: "MRK.10",
+        verses: "46-52",
+        title: "He stopped",
+        quote: "“What do you want Me to do for you?” Jesus asked.",
+        read: "A blind man shouts from the side of the road, and people tell him to be quiet. He shouts louder. Jesus stops, with the whole crowd around Him, and asks a question. The answer looks obvious. He lets Bartimaeus say it for himself.",
+        asks: [
+          "When have you been told to be quiet about something that mattered? What did you do?",
+          "Whom do you help without asking what they want? What might they tell you?",
+        ],
+      },
+      {
+        at: "LUK.19",
+        verses: "1-10",
+        title: "Dinner at Zacchaeus's house",
+        quote: "Zacchaeus, hurry down, for I must stay at your house today.",
+        read: "Nobody likes Zacchaeus, and some of them have good reasons. Jesus calls him by name and invites Himself over before Zacchaeus has promised to change anything. By the end of the visit he is giving money away.",
+        asks: [
+          "What do you think happened inside Zacchaeus between the tree and the table?",
+          "Who would your friends be surprised to see at your table?",
+        ],
+      },
+      {
+        at: "JHN.20",
+        verses: "24-31",
+        title: "Eight days of waiting",
+        quote: "Peace be with you.",
+        read: "Thomas wasn't there, and he won't pretend. For eight days he stays with friends who are sure while he is not. Then Jesus comes, and offers him just what he had asked for. John says he wrote all this down for people who weren't there either.",
+        asks: [
+          "What would you like to ask to see for yourself?",
+          "The others kept a place for Thomas. Where can you say “I'm not sure” and still belong?",
+        ],
+      },
+    ],
+    then: {
+      title: "A boat in the mud",
+      read: "In 1986 a drought lowered the Sea of Galilee, and two fishermen, the brothers Moshe and Yuval Lufan, saw the shape of a boat in the mud. It turned out to be about two thousand years old, from around the time of Jesus. It's roughly 27 feet long, with room for four rowers and a mast for a sail.\nIt was built from ten kinds of wood, perhaps because it was patched so many times. Nobody can say whose it was. But it's the kind of boat that Peter, Andrew, James and John would have known.",
+      from: [{ who: "Wikipedia: Sea of Galilee Boat", url: "https://en.wikipedia.org/wiki/Sea_of_Galilee_Boat" }],
+    },
+    today: {
+      title: "The lady at the hot dog stand",
+      read: "When Gillian Sandstrom went back to school in Toronto, she felt out of place. Every day she passed a woman who sold hot dogs. She never bought one, but the two of them smiled and waved. “I felt better after seeing her,” she said, “and worse if she wasn't there.”\nShe became a psychologist and studied it. In Vancouver, coffee shop customers who chatted with the person serving them felt happier, and more as if they belonged, than those who kept it quick.\nJesus kept stopping for people on His way to somewhere else.",
+      from: [
+        {
+          who: "NPR, August 23, 2023",
+          url: "https://www.npr.org/sections/goatsandsoda/2023/08/23/1193148718/why-a-strangers-hello-can-do-more-than-just-brighten-your-day",
+        },
+      ],
+      ask: "Who do you pass every day and hardly know? What could you say tomorrow?",
+    },
+    live: {
+      try: "Once a day this week, stop for someone. Learn a name, or ask a question and wait for the answer.",
+      pray: "Imagine Jesus asking you, “What do you want Me to do for you?” Tell Him.",
+    },
   },
   church: {
     at: "ACT.4",
@@ -228,6 +427,70 @@ export const PARTS = {
     quote: "These words I am commanding you today are to be upon your hearts. And you shall teach them diligently to your children",
     read: "Five books hold creation, a family, a rescue, laws and a long walk. Near the end, Moses tells parents to talk about it all at home, on the road, at bedtime and in the morning. Ordinary times.",
     reflect: "What do you hope is written on your own heart?",
+    parts: [
+      {
+        at: "EXO.20",
+        verses: "1-17",
+        title: "Ten words for free people",
+        quote: "I am the LORD your God, who brought you out of the land of Egypt, out of the house of slavery.",
+        read: "The commandments open with a rescue. These ten lines are for people who have just been set free and need to know how to stay that way. Some are about God, and some are about neighbors. One gives everyone a day off, even the animals.",
+        asks: [
+          "Which of the ten do you think about least? What happens if you stay on that one for a minute?",
+          "What does your day of rest look like now? What would you like it to look like?",
+        ],
+      },
+      {
+        at: "LEV.25",
+        verses: "8-17",
+        title: "A fresh start on the calendar",
+        quote: "consecrate the fiftieth year and proclaim liberty in the land for all its inhabitants",
+        read: "Life goes wrong for people. Crops fail, debts grow, and land is sold. So the Law puts a new beginning on the calendar. Every fiftieth year a horn sounds, and families go home to their own land. The Bible doesn't tell us how often it was really done.",
+        asks: [
+          "If a horn sounded tomorrow and you could start fresh in one thing, what would it be?",
+          "Is there anyone you could give a fresh start to?",
+        ],
+      },
+      {
+        at: "DEU.6",
+        verses: "4-9",
+        title: "All your heart",
+        quote: "Hear, O Israel: The LORD our God, the LORD is One.",
+        read: "Jewish people have prayed these words morning and evening for many centuries. Jesus called the next line the greatest commandment. It asks for heart, soul and strength, and then for something small: talk about it at home and on the road.",
+        asks: [
+          "What do you love with all your heart? How can someone tell?",
+          "What is written on the walls, the fridge or the phone screens in your home? What does it say about you?",
+        ],
+      },
+      {
+        at: "DEU.30",
+        verses: "11-20",
+        title: "Near enough to do",
+        quote: "But the word is very near you; it is in your mouth and in your heart, so that you may obey it.",
+        read: "Moses is an old man, and this is close to the last thing he says. You don't have to climb to heaven for this, or cross the sea. It's near you. Then he sets out two roads and pleads with them, like a parent at the door, to choose life.",
+        asks: [
+          "What good thing do you already know to do, without needing any more information?",
+          "What does “choose life” mean on an ordinary weekday?",
+        ],
+      },
+    ],
+    then: {
+      title: "Laws on a black stone",
+      read: "Israel wasn't the first people to write down laws. In the Louvre, in Paris, stands a black stone more than seven feet tall, carved in Babylon around 1750 BC. It holds 282 judgments of King Hammurabi about family, property, trade and work. At the top he stands in front of the sun god, who hands him the signs of power.\nSome of them, such as an eye for an eye, will sound familiar to readers of Exodus. The setting is different. On that stone, a king is shown receiving power. In Exodus, God speaks to a whole people He has just brought out of slavery.",
+      from: [
+        { who: "The Louvre", url: "https://www.louvre.fr/en/the-code-of-hammurabi" },
+        { who: "History.com", url: "https://www.history.com/articles/hammurabi" },
+      ],
+    },
+    today: {
+      title: "A line from Leviticus on a bell",
+      read: "In 1751 the Pennsylvania Assembly ordered a bell for its State House. The words chosen for it came from Leviticus 25: “Proclaim Liberty Throughout All the Land Unto All the Inhabitants thereof.” For many years it was simply the State House bell.\nMillions of people in that land were still enslaved. Those working to end slavery read the words on the bell and took hold of them. In 1835 one of their papers, the Anti-Slavery Record, called it the Liberty Bell, and in time everyone did.",
+      from: [{ who: "National Park Service", url: "https://www.nps.gov/inde/learn/historyculture/stories-libertybell.htm" }],
+      ask: "“All the inhabitants.” Who might be left out of good things where you live? What would it take to include them?",
+    },
+    live: {
+      try: "Choose one evening this week to put work and phones away. Notice what fills the space.",
+      pray: "Pray Deuteronomy 6:5 slowly, one phrase at a time: heart, soul, strength. Stop at the one that catches.",
+    },
   },
   history: {
     at: "1CH.16",
@@ -312,6 +575,61 @@ export const PARTS = {
     quote: "The Light shines in the darkness, and the darkness has not overcome it.",
     read: "Genesis and John open with the same words: “In the beginning.” In one, God speaks and there is light. In the other, the Light comes into the world and walks among people.",
     reflect: "Where could you use some light right now?",
+    parts: [
+      {
+        at: "GEN.2",
+        verses: "4-15",
+        title: "A garden and a gardener",
+        quote: "And the LORD God planted a garden in Eden, in the east, where He placed the man He had formed.",
+        read: "Genesis 1 shows the whole sky. Genesis 2 comes down to the soil. God shapes, breathes and plants. The trees are good to eat from, and beautiful as well. And the first job anyone is given is to take care of a garden.",
+        asks: [
+          "What do you take care of that gives you joy?",
+          "The trees are “pleasing to the eye.” What does it say to you that beauty was there from the start?",
+        ],
+      },
+      {
+        at: "JHN.1",
+        verses: "1-14",
+        title: "The Word moves in",
+        quote: "The Word became flesh and made His dwelling among us.",
+        read: "John starts where Genesis starts, before there was anything. The one who made it all then comes into it, as someone who can be seen and heard and turned away. John says that some did turn Him away, and some received Him.",
+        asks: [
+          "Why do you think John begins his story of Jesus so far back?",
+          "“Full of grace and truth.” Which of those two comes more easily to you? Who shows you both?",
+        ],
+      },
+      {
+        at: "JHN.20",
+        verses: "11-18",
+        title: "In another garden",
+        quote: "Jesus said to her, “Mary.”",
+        read: "It's early on the first day of the week, in a garden. Mary Magdalene is crying too hard to see who is in front of her, and she takes Him for the gardener. She knows Him when He says her name. Then she's sent to tell the others.",
+        asks: [
+          "When has sadness kept you from seeing something good that was right there?",
+          "The Bible begins in a garden, and this new day does, too. What do you make of that?",
+        ],
+      },
+    ],
+    then: {
+      title: "A scrap the size of a playing card",
+      read: "In 1935 a scholar named Colin Roberts was sorting papyrus in a library in Manchester, England. One small piece, bought in Egypt in 1920, held a few broken lines of Greek from John 18. Early estimates put it between AD 100 and 150. Newer work suggests it may be closer to 200. It's still widely thought to be the oldest piece of the New Testament ever found.\nIt has writing on both sides, so it came from a book with pages and not a scroll. Someone in Egypt was turning the pages of John.",
+      from: [
+        {
+          who: "The John Rylands Library, University of Manchester",
+          url: "https://www.library.manchester.ac.uk/rylands/visit/visitor-information/explore/st-john-fragment",
+        },
+      ],
+    },
+    today: {
+      title: "One lupine",
+      read: "On May 18, 1980, Mount St. Helens erupted. Fifty-seven people died, and miles of forest became gray ash. Two years later the ecologist Charlie Crisafulli saw one small purple flower in bloom out on the bare plain, a prairie lupine, with seedlings around it. Lupines can live in poor ground and make it richer for what comes next. Within four years he counted 16,000 of them in one study plot. Within ten years, more than 27 kinds of plants were growing there.\nIt didn't go back to what it was before. It became something new.",
+      from: [{ who: "Smithsonian Magazine", url: "https://www.smithsonianmag.com/history/rising-from-the-ashes-77047181/" }],
+      ask: "Where have you seen life come back slowly? What was the first small sign?",
+    },
+    live: {
+      try: "Plant something, water something, or walk slowly past some trees. Notice one thing you've never noticed before.",
+      pray: "Tell God about something that looks finished to you. Ask Him what He sees there.",
+    },
   },
   freedom: {
     at: "GAL.5",
@@ -481,6 +799,73 @@ export const PARTS = {
     quote: "You must treat the foreigner living among you as native-born and love him as yourself, for you were foreigners in the land of Egypt.",
     read: "Picture hearing these books as people who had been slaves. They are learning who made them, who their grandparents were and how to live as neighbors. God often gives the same reason: remember what it was like for you.",
     reflect: "What from your own past makes you kinder to others?",
+    parts: [
+      {
+        at: "GEN.15",
+        verses: "1-6",
+        title: "Count the stars",
+        quote: "Now look to the heavens and count the stars, if you are able.",
+        read: "Try hearing this as someone just out of Egypt, standing in a crowd too big to count. It started with one old man who had no children and said so to God. God took him outside and told him to look up.",
+        asks: [
+          "Abram tells God plainly what he doesn't have. What would you say, if you were that plain?",
+          "What do you have today that someone before you could only hope for?",
+        ],
+      },
+      {
+        at: "LEV.19",
+        verses: "9-18",
+        title: "How to be a neighbor",
+        quote: "You must not curse the deaf or place a stumbling block before the blind",
+        read: "“Love your neighbor as yourself” comes at the end of a very practical list. Leave some grapes. Pay people on time. Don't make fun of someone who can't hear you. Don't carry a grudge. Love here is made of ordinary things.",
+        asks: [
+          "Which line on this list would change your workplace, your school or your street the most?",
+          "What would “leaving the edges of the field” look like with your money or your time?",
+        ],
+      },
+      {
+        at: "NUM.6",
+        verses: "22-27",
+        title: "A blessing to say out loud",
+        quote: "may the LORD cause His face to shine upon you and be gracious to you",
+        read: "God gives the priests the exact words to say over the people. Slaves are used to orders and insults. These people will hear something else, again and again: be blessed, be kept, be given peace.",
+        asks: [
+          "What words were said over you as a child that you still carry? Were they a blessing?",
+          "Whose face lights up when they see you? What does that do for you?",
+        ],
+      },
+      {
+        at: "DEU.10",
+        verses: "12-22",
+        title: "What does God ask?",
+        quote: "He executes justice for the fatherless and widow, and He loves the foreigner, giving him food and clothing.",
+        read: "Moses gathers up five books in one question: what does the LORD ask of you? The answer is to fear Him, walk with Him, love Him and serve Him. Then he describes God, and the first people he mentions are the ones with nobody to speak for them.",
+        asks: [
+          "How would you answer “What does God ask of you?” in your own words?",
+          "Who near you has nobody to speak for them? What is one thing you could do?",
+        ],
+      },
+    ],
+    then: {
+      title: "The oldest words",
+      read: "In 1979 a team led by Gabriel Barkay was digging in a burial cave just outside the old walls of Jerusalem. They found two tiny rolls of silver, worn as amulets around 600 BC. The larger one took about three years to unroll. Scratched into the silver was the blessing from Numbers 6: “May the LORD bless you and keep you.”\nThey are the oldest copies of any words from the Bible that have been found, centuries older than the Dead Sea Scrolls. Someone had wanted this blessing close enough to wear.",
+      from: [
+        { who: "Biblical Papyrus Viewer: Ketef Hinnom", url: "https://biblicalpapyrusviewer.sourceforge.io/kh/about.html" },
+        {
+          who: "The Israel Museum, on Google Arts & Culture",
+          url: "https://artsandculture.google.com/asset/priestly-benediction-on-amulets-unknown/WgGs7fls-QiYdw",
+        },
+      ],
+    },
+    today: {
+      title: "Hands on a child's head",
+      read: "Those words are still in use. On Friday evenings, as the Sabbath begins, many Jewish parents lay their hands on each child's head and say the blessing from Numbers 6. Some whisper something extra, such as praise for something the child did that week. It usually ends with a hug or a kiss. When the children are grown and live far away, some parents call and bless them over the phone.\nMany churches end their services with the same lines.",
+      from: [{ who: "My Jewish Learning", url: "https://www.myjewishlearning.com/article/blessing-the-children/" }],
+      ask: "Who would you like to bless out loud? What would you want them to hear?",
+    },
+    live: {
+      try: "Read Numbers 6:24–26 aloud to someone this week, or send it to them with a line of your own.",
+      pray: "Say the same three lines for a person you find hard to love, using their name.",
+    },
   },
   "israel-land": {
     at: "2KI.17",
