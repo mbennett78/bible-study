@@ -231,7 +231,7 @@ export const WHOLE_PASSAGES = {
     [8, "“Love never fails. But where there are prophecies, they will cease; where there are tongues, they will be restrained;”", "hills_dusk", [["old_man_joyful", 142, 110, { talks: true }], ["old_woman_standing", 212, 106, LEFT]], { light: 176 }],
     [8, "“where there is knowledge, it will be dismissed. For we know in part and we prophesy in part, but when the perfect comes, the partial passes away.”", "desert_road_dawn", [["paul", 180, 116, { talks: true }]], { light: 180 }],
     [11, "“When I was a child, I talked like a child, I thought like a child, I reasoned like a child. When I became a man, I set aside childish ways.”", "ancient_city_street", [["boy_standing", 124, 88, { hops: true }], ["paul", 236, 116, { ...LEFT, talks: true }]]],
-    [12, "“Now we see but a dim reflection as in a mirror; then we shall see face to face.”", "calm_sea", [], { light: 180 }],
+    [12, "“Now we see but a dim reflection as in a mirror; then we shall see face to face.”", "river_bank", [["young_woman_standing_blue", 180, 112]], { light: 180 }],
     [12, "“Now I know in part; then I shall know fully, even as I am fully known.”", "hills_night", [["stars", 180, 60], ["paul", 180, 116, { talks: true }]], { light: 180 }],
     [13, "“And now these three remain: faith, hope, and love; but the greatest of these is love.”", "family_loving_children", []],
   ]],
