@@ -7,7 +7,7 @@ import { puff, walking } from "./real-motion.js";
 import { shine } from "./scenery.js";
 
 const air = { shade: false };
-const road = () => backdrop("wilderness_desert_road");
+const road = () => backdrop("desert_bend");
 const hurt = (x = 236, y = 196, size = 106) => put("samaritan_injured_traveler_reclining", x, y, size, { loop: "breathe" });
 const samaritan = (x, options = {}) => someone("young_man_standing", x, { size: 106, ...options });
 const donkey = (x, options = {}) => put("samaritan_donkey_with_pack", x, 192, 106, { loop: "breathe", ...options });

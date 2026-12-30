@@ -32,7 +32,7 @@ const bowing = (seconds, name, x, size, i, y = 194) =>
 const TRIP = 12;
 // They come into view from the left.
 const FAR = 330;
-const travels = (who) => at("wilderness_desert_road",
+const travels = (who) => at("desert_palm_road",
   ...traveling(TRIP, [["donkey", 28 - FAR, 90, 192], ...who.map(([name, x, size]) => [name, x - FAR, size])], FAR + 22, [0.3, 10], { held: FAR }),
 );
 const FILLS = 12;
