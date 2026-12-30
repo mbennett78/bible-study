@@ -99,3 +99,9 @@ export const walking = (seconds, parts, places, { step = 0.52, hop = 3.4, inside
   };
   return together(parts, { pace: "linear", around: [sx, sy], held: held || where(seconds * 0.45), at: timeline(seconds)(fromTo(0, seconds, Math.round(seconds * 9)), where) });
 };
+
+// People and animals on a journey together, each on their own feet: [name, x, size, y]. They all go `far`
+// to the right between two times; x is where each one starts.
+export const traveling = (seconds, who, far, [start, end], { step = 0.5, hop = 1.8, held = far } = {}) =>
+  who.map(([name, x, size, y = 194], i) =>
+    walking(seconds, [put(name, x, y, size, { loop: "" })], [[start, x, y], [end, x + far, y]], { step: step * (1 + 0.05 * ((i * 2) % 3)), hop, held: [held, 0] }));

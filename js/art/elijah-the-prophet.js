@@ -245,9 +245,9 @@ const PAGES = {
   ],
 };
 const LABELS = {
-  "1KI.17": "There is no rain. Ravens bring Elijah bread and meat by a brook. A widow shares her last flour and oil, and God keeps them from running out. Her son dies, Elijah prays, and God gives the boy his life back.",
+  "1KI.17": "There is no rain. God sends ravens to bring Elijah bread and meat by a brook. A widow shares her last flour and oil, and God keeps them from running out. Her son dies, Elijah prays, and God gives the boy his life back.",
   "1KI.18": "The prophets of Baal call to their god, and no one answers. Elijah builds God's altar and has water poured all over it. He prays, and fire falls from heaven. The people bow down, and God sends rain.",
-  "1KI.19": "Queen Jezebel wants to hurt Elijah, and he runs away. An angel brings him bread and water. On the mountain, after wind, earthquake and fire, God speaks to him in a still, small voice. Elisha becomes his helper.",
+  "1KI.19": "Queen Jezebel wants to hurt Elijah, and he runs away. An angel brings him bread and water. On the mountain, after wind, earthquake and fire, God speaks to him in a whisper, a still, small voice. Elisha becomes his helper.",
   "2KI.2": "Elijah parts the Jordan River with his cloak. A chariot and horses of fire appear, and Elijah goes up to heaven in a whirlwind. Elisha picks up his cloak, and the river opens for him too.",
 };
 const NAMES = { "1KI.17": "ravens", "1KI.18": "elijah", "1KI.19": "whisper", "2KI.2": "whirlwind" };

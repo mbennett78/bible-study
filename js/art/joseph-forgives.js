@@ -1,6 +1,6 @@
 // Joseph's brothers come to Egypt for food, and he forgives them (Genesis 42 to 45).
 import { backdrop, changes, paint, put, someone, storybook } from "./picture-book.js";
-import { MOMENT, timeline, walking } from "./real-motion.js";
+import { MOMENT, timeline, traveling, walking } from "./real-motion.js";
 import { shadow, table } from "./scenery.js";
 
 const LEFT = { flip: true };
@@ -25,7 +25,7 @@ const TRIP = 12;
 // They come into view from the left.
 const FAR = 330;
 const travels = (who) => at("wilderness_desert_road",
-  walking(TRIP, [put("donkey", 28 - FAR, 192, 90, still), ...who.map(([name, x, size]) => put(name, x - FAR, 194, size, still))], [[0.3, 0, 194], [10, FAR + 22, 194]], { step: 0.5, hop: 1.8, inside: true, held: [FAR, 0] }),
+  ...traveling(TRIP, [["donkey", 28 - FAR, 90, 192], ...who.map(([name, x, size]) => [name, x - FAR, size])], FAR + 22, [0.3, 10], { held: FAR }),
 );
 const FILLS = 12;
 const sacksFilled = () => at("egypt_hall",
@@ -52,7 +52,7 @@ const cupHidden = () => at("egypt_hall",
 );
 const CHASE = 12;
 const chased = () => at("wilderness_desert_road",
-  walking(CHASE, [put("donkey", 176, 190, 88, still), put("benjamin", 232, 194, 88, still), put("judah", 282, 194, 104, still), put("dan", 332, 194, 102, still)], [[0.3, 0, 194], [5, 26, 194]], { step: 0.55, hop: 1.6, inside: true, held: [0, 0] }),
+  ...traveling(CHASE, [["donkey", 176, 88, 190], ["benjamin", 232, 88], ["judah", 282, 104], ["dan", 332, 102]], 26, [0.3, 5], { step: 0.55, hop: 1.6, held: 0 }),
   walking(CHASE, [put("servant_male_jug", -40, 194, 106, still)], [[1, -40, 194], [7, 116, 194]], { step: 0.28, hop: 4.5, held: [130, 0] }),
 );
 const BOW = 11;
@@ -112,7 +112,7 @@ const PAGES = {
 };
 const LABELS = {
   "GEN.42": "Joseph's brothers come to Egypt to buy food and bow down to him. He knows them, but they do not know him. He keeps Simeon, fills their sacks with grain, and hides their silver inside.",
-  "GEN.43": "Judah promises to keep Benjamin safe, and the brothers go back to Egypt. Joseph sees Benjamin and hurries out to cry. Then they all eat together.",
+  "GEN.43": "Judah promises to keep Benjamin safe, and the brothers go back to Egypt. Joseph sees Benjamin and hurries out to cry. Then they all eat a feast together.",
   "GEN.44": "Joseph has his silver cup hidden in Benjamin's sack. When it is found, the brothers come back, and Judah offers to stay as a slave in Benjamin's place.",
   "GEN.45": "Joseph's brothers are afraid when they learn who he is. He tells them that God sent him ahead to save lives, and he hugs them. Their father Jacob hears that Joseph is alive.",
 };
