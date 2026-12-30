@@ -1,4 +1,5 @@
 // The New Testament part of the kids' storybooks told page by page. How an entry is written: pages-full-stories.js.
+import { WALK, sheepFollow, wolfComes } from "./along-the-way.js";
 import { feast, seated } from "./pages-short-stories.js";
 import { boat, sail, shaded, waves } from "./scenery.js";
 
@@ -195,13 +196,13 @@ export const NEW_TESTAMENT = {
   ]],
   "JHN.10": ["The good shepherd", [
     [1, "Jesus tells about a shepherd. “He calls his own sheep by name and leads them out.”", "green_pasture", [["jesus", 214, 122], ["lamb", 142, 60, { y: 194 }], ["lamb", 82, 54, { y: 190 }], ["lamb", 40, 46, { y: 196 }]]],
-    [4, "“His sheep follow him because they know his voice.” They will not follow a stranger.", "hills_road", [["jesus", 236, 122], ["lamb", 164, 60, { y: 194 }], ["lamb", 104, 54, { y: 198 }], ["lamb", 52, 48, { y: 192 }]]],
+    [4, "“His sheep follow him because they know his voice.” They will not follow a stranger.", { seconds: WALK, parts: sheepFollow() }],
     [7, "“I am the gate,” Jesus says. “If anyone enters through Me, he will be saved. He will come in and go out and find pasture.”", "green_pasture", [["jesus", 180, 124], ["lamb", 98, 56, { y: 194 }], ["lamb", 266, 56, { y: 194, flip: true }]], { light: 180 }],
-    [10, "“I have come that they may have life, and have it in all its fullness.”", "creation_day3_land_plants", []],
+    [10, "“I have come that they may have life, and have it in all its fullness.”", "hills_road", [["girl_joyful", 82, 86, { hops: true }], ["lamb", 130, 54, { y: 196 }], ["jesus", 192, 122], ["boy_standing", 254, 86, { ...LEFT, hops: true, start: 2 }], ["young_woman_joyful_gold", 312, 106, LEFT]], { light: 192 }],
     [11, "“I am the good shepherd. The good shepherd lays down His life for the sheep.”", "lost_sheep", []],
-    [12, "A man who is only paid to watch the sheep runs away when a wolf comes. The sheep are not his own.", "desert_dusk", [["youth_rust_sad", 262, 100], ["lamb", 78, 56, { y: 194 }], ["lamb", 140, 50, { y: 190 }]]],
+    [12, "A man who is only paid to watch the sheep runs away when a wolf comes. The sheep are not his own.", { seconds: WALK, parts: wolfComes() }],
     [14, "“I am the good shepherd,” Jesus says. “I know My sheep and My sheep know Me.”", "green_pasture", [["jesus", 150, 124], ["lamb", 230, 62, { y: 194, flip: true }], ["lamb", 292, 52, { y: 190, flip: true }]], { light: 170 }],
-    [22, "It is winter, and Jesus is walking in the temple. Some people ask Him to tell them plainly if He is the Christ.", "temple_courtyard", [["zechariah_priest_neutral", 84, 114], ["elder_red", 152, 110], ["jesus", 252, 122, LEFT]]],
+    [22, "It is winter, and Jesus is walking in the temple. Some people ask Him to tell them plainly if He is the Christ.", "temple_courtyard", [["zechariah_priest_neutral", 84, 114, { talks: true }], ["elder_red", 152, 110, { bows: true }], ["jesus", 252, 122, LEFT]]],
     [27, "“My sheep listen to My voice; I know them, and they follow Me. I give them eternal life, and they will never perish.”", "hills_dusk", [["jesus", 214, 122], ["lamb", 142, 60, { y: 194 }], ["lamb", 82, 52, { y: 190 }]], { light: 200 }],
   ]],
   "JHN.14": ["A place for you", [
