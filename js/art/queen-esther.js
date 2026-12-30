@@ -1,5 +1,5 @@
 // The moving scenes in the story of Esther, for its pages in pages-full-stories.js.
-import { backdrop, paint, put, someone } from "./picture-book.js";
+import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { music } from "./friends-in-the-fire.js";
 import { MOMENT, onFoot, timeline, traveling, walking } from "./real-motion.js";
 import { shine } from "./scenery.js";
@@ -59,13 +59,19 @@ export const estherGoesIn = scene(13, THRONE,
 const SCEPTER = `<g stroke="${INK}" stroke-width="1.400" stroke-linejoin="round"><path d="M-2.400 14 V -40 h4.800 V 14 Z" fill="#e9b638"/><circle cx="0" cy="-46" r="7" fill="#f6d257"/><path d="M-5 -38 h10" stroke-width="2.600"/></g>`;
 const FIST = `<g stroke="${INK}" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"><path d="M-8 3 Q -7 -6 0 -6.500 Q 7 -6.500 7 0 Q 7 6 0 6.500 Q -6 7 -8 3 Z" fill="#dd9f63"/><path d="M1 -2.600 h5.400 M1 1.200 h5.600" fill="none"/></g>`;
 const HAND = [161, 126];
+// He holds it out, she comes near and stops, and then she puts out her hand and touches its tip.
+const TOUCH = 5.4;
+const beforeTouch = (t) => [0, 0, t > TOUCH ? 0 : 1];
+const afterTouch = (t) => [0, 0, t > TOUCH ? 1 : 0];
 export const scepterHeldOut = scene(12, THRONE,
   put("king_holding_scepter", 118, 196, 124, still),
-  walking(12, [put("esther_relieved", 304, 196, 116, { ...still, ...LEFT })], [[3.600, 304, 196], [6.800, 242, 196]], { step: 0.900, hop: 1, held: [-62, 0] }),
   // The scepter turns inside his closed hand, which never moves.
-  paint(SCEPTER, { around: [0, 0], held: [...HAND, 1, 0.880, 108], at: timeline(12)([0, 1, 2.800, 12], (t) => [...HAND, 1, 0.880, t < 2 ? 6 : 108]) }),
+  paint(SCEPTER, { around: [0, 0], held: [...HAND, 1, 0.88, 119], at: timeline(12)([0, 0.8, 1.9, 12], (t) => [...HAND, 1, 0.88, t < 1 ? 6 : 119]) }),
   paint(FIST, { around: [0, 0], held: HAND, at: timeline(12)([0, 12], () => HAND) }),
-  paint(shine(200, 139, 30, "#ffe9a8", 0.800), { held: [0, 0, 1], at: timeline(12)([0, 6.800, 7.600, 12], (t) => [0, 0, t > 7 ? 1 : 0]) }),
+  paint(shine(196, 146, 26, "#ffe9a8", 0.8), { held: [0, 0, 1], at: timeline(12)([0, TOUCH, TOUCH + 0.6, 12], afterTouch) }),
+  together([walking(12, [put("esther_relieved", 304, 196, 116, { ...still, ...LEFT })], [[2.2, 304, 196], [4.8, 240, 196]], { step: 0.9, hop: 1, held: [-64, 0] })],
+    { held: [0, 0, 0], at: timeline(12)([0, TOUCH, TOUCH + MOMENT, 12], beforeTouch) }),
+  put("esther_reaching", 240, 196, 116, { ...still, ...LEFT, held: [0, 0, 1], at: timeline(12)([0, TOUCH, TOUCH + MOMENT, 12], afterTouch) }),
 );
 
 export const mordecaiRides = scene(14, CITY,

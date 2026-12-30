@@ -85,7 +85,7 @@ const asksForHis = () => [
 ];
 const GO = 12;
 const farAway = () => [
-  backdrop("wilderness_desert_road"),
+  backdrop("hills_road"),
   someone(`${FATHER}_sad`, 60, { size: 104, y: 192 }),
   walking(GO, [put("young_man_standing_gold", 112, 192, 100, { loop: "" }), paint(shaded(["#c98d55", "#9a6232", "#64391a"], (hide) => `<path d="M88 158 C 80 158, 76 176, 84 180 H 102 C 110 176, 106 158, 98 158 Z" fill="${hide}" stroke="#3f2411" stroke-width="1.6"/><path d="M88 159 h 10" stroke="#e6c48c" stroke-width="2.4"/>`))], [[0.5, 112, 192, 1], [9.5, 214, 108, 0.24]], { step: 0.5, held: [76, -50, 1, 0.5] }),
 ];
@@ -132,7 +132,7 @@ const thinks = () => [
 ];
 const HOME = 13;
 const runsToHim = () => [
-  backdrop("wilderness_desert_road"),
+  backdrop("hills_road"),
   walking(HOME, [put("young_man_ragged", 216, 108, 30, { ...LEFT, loop: "" })], [[0.4, 216, 108, 1], [7.4, 222, 188, 3.4]], { step: 0.62, hop: 1.4, held: [4, 40, 1, 2.3] }),
   walking(HOME, [put(FATHER, 52, 192, 114, { loop: "" })], [[2.6, 52, 192], [7.4, 146, 192]], { step: 0.26, hop: 6, held: [40, 0] }),
 ];

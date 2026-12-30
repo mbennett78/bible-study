@@ -7,7 +7,7 @@ const still = { loop: "" };
 const air = { shade: false };
 const at = (place, ...parts) => [backdrop(place), ...parts];
 const HOUSE = "flat_roof_home";
-const ROAD = "wilderness_desert_road";
+const ROAD = "hills_road";
 const HALL = "stone_hall";
 const INK = "#4a2c18";
 const GEHAZI = "youth_rust";

@@ -79,10 +79,10 @@ const hereHeComes = () => at("hill_country_olive_fig_trees",
   someone("man_green_angry", 322, { size: 108, ...LEFT }),
 );
 const PASS = 13;
-const camelsCome = () => at("wilderness_desert_road",
+const camelsCome = () => at("desert_palm_road",
   someone("reuben_angry", 34, { size: 104 }), someone("levi", 84, { size: 104 }),
   ...[[216, 100], [306, 104]].map(([x, size], i) =>
-    walking(PASS, onFoot(PASS, "camel", x + 220, 190, size, [0.4 + i * 0.5, 8.5 + i * 0.5], LEFT), [[0.4 + i * 0.5, x + 220, 190], [8.5 + i * 0.5, x, 190]], { step: 0.75, hop: 1.4, held: [-220, 0] }),
+    walking(PASS, onFoot(PASS, "camel_saddled", x + 220, 190, size, [0.4 + i * 0.5, 8.5 + i * 0.5], LEFT), [[0.4 + i * 0.5, x + 220, 190], [8.5 + i * 0.5, x, 190]], { step: 0.75, hop: 1.4, held: [-220, 0] }),
   ),
   walking(PASS, [put("man_blue", 370, 194, 104, { ...LEFT, ...still })], [[0.4, 370, 194], [8.2, 146, 194]], { step: 0.6, hop: 1.8, held: [-224, 0] }),
 );

@@ -44,7 +44,7 @@ const magi = (chapter) =>
   storybook(chapter, "magi", "Wise men from the east ride their camels, following a star. They find the child Jesus with His mother Mary, bow down and give Him gold, frankincense and myrrh. Then by night Joseph takes Mary and Jesus safely to Egypt.", [
     { from: 1, words: "Wise men from the east follow a star to find the new King.", seconds: 10, parts: [
       backdrop("hills_night"), paint(starlight(18, 60) + sun(296, 40, 5, "#fff3c4"), { loop: "glow" }),
-      ...[["joshua", 262, 0], ["man_blue", 160, 0.4], ["elder_red", 58, 0.8]].flatMap(([who, x, wait]) => [put("camel", x - 38, 188, 82, { flip: true, loop: "breathe", wait }), someone(who, x, { size: 98, wait })]),
+      ...[["joshua", 262, 0], ["man_blue", 160, 0.4], ["elder_red", 58, 0.8]].flatMap(([who, x, wait]) => [put("camel_saddled", x - 38, 188, 82, { flip: true, loop: "breathe", wait }), someone(who, x, { size: 98, wait })]),
     ] },
     { from: 9, words: "They find Jesus with His mother Mary. They bow down and give Him gold, frankincense and myrrh.", seconds: 12, parts: [backdrop("wise_men_visit_young_jesus_house")] },
     { from: 13, words: "At night, Joseph takes Mary and Jesus away to Egypt, where they will be safe.", seconds: 10, parts: [

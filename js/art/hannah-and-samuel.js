@@ -13,7 +13,7 @@ const NIGHT = "temple_night";
 /* ---------- Hannah ---------- */
 const GO = 12;
 const FAR = 300;
-const goesToShiloh = () => at("wilderness_desert_road",
+const goesToShiloh = () => at("hills_road",
   ...traveling(GO, [["man_blue", 250 - FAR, 108], ["young_woman_worried_blue", 178 - FAR, 104], ["young_woman_standing_rust", 106 - FAR, 104], ["boy_standing", 58 - FAR, 74], ["girl_standing", 18 - FAR, 72]], FAR + 16, [0.3, 9.6], { held: FAR }),
 );
 const RETURNS = 12;
