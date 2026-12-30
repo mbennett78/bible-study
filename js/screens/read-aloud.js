@@ -1,5 +1,5 @@
 // Read aloud, its controls, the sleep timer and drive mode.
-import { BOOK_BY_ID } from "../core/books.js";
+import { chapterName } from "../core/books.js";
 import { $, esc } from "../core/dom.js";
 import { pathChapters } from "../core/paths.js";
 import { Commands, Reader, canListen, canSpeak, listVoices, onApple } from "../core/speech.js";
@@ -95,7 +95,7 @@ function closeDrive() {
 export function updateDrive(state) {
   if ($("#drive").hidden) return;
   const { book, chapter } = store.get("last");
-  $("#driveRef").textContent = `${BOOK_BY_ID[book].name} ${chapter}`;
+  $("#driveRef").textContent = chapterName(book, chapter);
   const playing = reader.playing;
   $("#drivePlay").textContent = playing ? "Pause" : "Play";
   if (state === "playing") $("#driveStatus").textContent = "Reading aloud…";
@@ -143,7 +143,7 @@ function offerNext(next) {
   readNext = next;
   $("#readOn").hidden = !next;
   if (!next) return;
-  const words = `Read ${BOOK_BY_ID[next.book].name} ${next.chapter}`;
+  const words = `Read ${chapterName(next.book, next.chapter)}`;
   $("#playBtn span").textContent = words;
   $("#readOn span").textContent = `${words} to me`;
   if (!$("#view-read").hidden) $("#readOn").scrollIntoView({ block: "center" });
@@ -191,7 +191,7 @@ function offerBerean(ifNot = null) {
   const { book, chapter } = store.get("last");
   const mine = $("#myVersion")?.selectedOptions[0]?.textContent || "your version";
   store.set("bereanOffered", true);
-  offer.innerHTML = `<h2>Hear ${esc(BOOK_BY_ID[book].name)} ${chapter} in a natural voice?</h2>
+  offer.innerHTML = `<h2>Hear ${esc(chapterName(book, chapter))} in a natural voice?</h2>
     <p>The natural voices read the Berean Standard Bible. You can go back to the ${esc(mine)} any time.</p>
     <button type="button" class="big-btn" data-yes>Yes, read me the Berean</button>
     <button type="button" class="wb-new" data-no>Not now</button>`;
