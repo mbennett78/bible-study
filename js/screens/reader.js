@@ -14,6 +14,7 @@ import { $, esc } from "../core/dom.js";
 import { pathChapters } from "../core/paths.js";
 import { chunksFrom } from "../core/speech.js";
 import { store } from "../core/store.js";
+import { BEREAN } from "../core/voices.js";
 import { bibleGatewayUrl, esvAudioUrl, getChapter, reportFums, saveAhead } from "../core/text.js";
 import { signedInUser } from "./account.js";
 import { resetChat } from "./buddy-chat.js";
@@ -32,7 +33,7 @@ import { tabFollows } from "./open-passages.js";
 import { placeOpened, restorePlace } from "./place.js";
 import { enlargeButton, storyReady } from "./story-pages.js";
 import { updateTriviaHint } from "./quick-check.js";
-import { driveOn, reader, syncNarrator, syncPlayBtn } from "./read-aloud.js";
+import { driveOn, reader, syncNarrator, syncPlayBtn, useNaturalVoice } from "./read-aloud.js";
 import { split, splitSwap } from "./read-modes.js";
 import { renderNotes } from "./resources.js";
 import { splitContent } from "./split.js";
@@ -165,7 +166,7 @@ export async function openChapter(book, chapter, { scroll = true } = {}) {
     $("#copyright").textContent = result.copyright;
     // The publishers' terms: the NASB's notice links to Lockman.org, and text from API.Bible
     // names and links API.Bible.
-    if (version !== "ESV") {
+    if (version !== "ESV" && version !== BEREAN) {
       const link = (href, t) =>
         Object.assign(document.createElement("a"), {
           href,
@@ -183,11 +184,12 @@ export async function openChapter(book, chapter, { scroll = true } = {}) {
     buddyFeelsPassage(readerEl.textContent, `${book}.${chapter}`);
     if (!$("#drive").hidden) $("#driveText").innerHTML = readerEl.innerHTML;
     reader.load(chunksFrom(readerEl), `${BOOK_BY_ID[book].name}, chapter ${chapter}.`);
-    // The ESV has a real narrator. Other versions are read by the device's own voice.
+    // The ESV has a real narrator, and the Berean has recorded voices. The device's own voice reads the rest.
     reader.audioFor =
       version === "ESV" && store.get("humanVoice") !== false && !result.offline
         ? () => esvAudioUrl(book, chapter)
         : null;
+    useNaturalVoice(version, book, chapter);
     syncNarrator(null);
     applyVerseMarks(book, chapter);
     storyReady();

@@ -59,14 +59,14 @@ try {
   await page.waitForTimeout(900);
   await page.evaluate(() => document.querySelector(".tabbar [data-view=read]").click());
   await page
-    .waitForFunction(() => document.querySelectorAll(".version-switch select option").length > 1, null, {
+    .waitForFunction(() => document.querySelectorAll(".version-switch select option").length > 2, null, {
       timeout: 9000,
     })
     .catch(() => {});
   const top = await page.$$eval(".version-switch select option", (a) => a.map((o) => o.textContent));
   check(
-    "the Read page switch lists NASB, KJV and NIV, in that order",
-    JSON.stringify(top) === JSON.stringify(["NASB 2020", "KJV", "NIV"]),
+    "the Read page switch lists NASB, KJV, NIV and the Berean, in that order",
+    JSON.stringify(top) === JSON.stringify(["NASB 2020", "KJV", "NIV", "Berean"]),
     JSON.stringify(top),
   );
   check("a version the plan lists but won't open is left out", !top.includes("NLT"));

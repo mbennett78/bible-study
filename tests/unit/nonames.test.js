@@ -14,8 +14,10 @@ const files = (existsSync(".git") ? execFileSync("git", ["ls-files"], { encoding
 
 test("no page, note or comment names or credits a maker", () => {
   const credit = new RegExp(["mel" + "issa", "ben" + "nett", "app('s)? developer"].join("|"), "i");
+  // The address the recorded voices play from is the one exception.
+  const voices = "https://mben" + "nett78.github.io";
   const found = files.filter(
-    (f) => f !== "tests/unit/nonames.test.js" && credit.test(readFileSync(f, "utf8")),
+    (f) => f !== "tests/unit/nonames.test.js" && credit.test(readFileSync(f, "utf8").replaceAll(voices, "")),
   );
   assert.deepEqual(found, []);
 });

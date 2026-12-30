@@ -187,6 +187,8 @@ export class Reader {
     // A recorded narrator: audioFor() resolves to an audio URL for the loaded chapter, or null.
     // When it can't be had, the device voice reads instead.
     this.audioFor = null;
+    this.startsFor = null; // resolves to when each verse of the recording starts, if that's known
+    this.starts = null;
     this.audio = null;
     this.audioUrl = null;
     this.usingAudio = false;
@@ -204,6 +206,7 @@ export class Reader {
     this.audioUrl = null;
     this.audioTried = false;
     this.usingAudio = false;
+    this.starts = this.startsFor = null;
     this.blocks = intro ? [null, ...(chunks.blocks || [])] : chunks.blocks || [];
     this.chunks = intro ? [intro, ...chunks] : chunks;
     this.index = 0;
@@ -249,11 +252,22 @@ export class Reader {
     }
     this.audioUrl = url;
     this.usingAudio = true;
+    const wanted = this.startsFor;
+    this.startsReady = wanted?.().then((starts) => {
+      if (this.startsFor === wanted) this.starts = starts;
+    });
+    this.#makePlayer();
+    this.audio.src = url;
+    if (this.playing) this.#resumeAudio(); // else paused while it loaded; play() picks it up
+  }
+  // The one sound player, used for every chapter.
+  #makePlayer() {
     if (!this.audio) {
       this.audio = new Audio();
       this.audio.preload = "auto";
       this.audio.addEventListener("timeupdate", () => this.#followAudio());
       this.audio.addEventListener("ended", () => {
+        if (!this.usingAudio) return;
         this.playing = false;
         closeSpeaker();
         this.onChunk?.(-1);
@@ -269,8 +283,21 @@ export class Reader {
         }
       });
     }
-    this.audio.src = url;
-    if (this.playing) this.#resumeAudio(); // else paused while it loaded; play() picks it up
+  }
+  // iPhones and iPads let a player start only from a tap. When the chapter still has to load after the
+  // tap, playing a blink of silence now lets the recording start by itself a moment later.
+  readyPlayer() {
+    this.usingAudio = false;
+    this.#makePlayer();
+    this.audio.src = silentClip();
+    this.audio.play()?.catch(() => {});
+  }
+  // Reads the same chapter in another recorded voice, from about the same place.
+  changeRecording(audioFor, startsFor) {
+    const was = this.playing;
+    if (was) this.pause();
+    Object.assign(this, { audioFor, startsFor, starts: null, audioTried: false, usingAudio: false });
+    if (was) this.play();
   }
   // Plays the recording, starting from the part that's highlighted.
   #resumeAudio() {
@@ -278,21 +305,29 @@ export class Reader {
     this.audio.playbackRate = this.rate;
     this.audio.volume = this.volume;
     // Start where the highlighted part is, roughly, after "back" or a chapter reload.
-    if (this.index > 0 && this.audio.duration && this.audio.currentTime === 0)
-      this.audio.currentTime = this.#timeAt(this.index);
+    if (this.index > 0 && this.audio.currentTime === 0) {
+      const { index } = this;
+      const goThere = async () => {
+        await this.startsReady;
+        this.audio.currentTime = this.#timeAt(index);
+      };
+      if (this.audio.duration) goThere();
+      else this.audio.addEventListener("loadedmetadata", goThere, { once: true });
+    }
     this.audio
       .play()
       .then(() => {
         this.onState?.("playing");
         this.onSource?.("recorded");
       })
-      .catch(() => {
+      .catch((e) => {
+        if (!this.playing || e?.name === "AbortError") return; // paused, or another chapter was opened
         this.usingAudio = false;
         this.playing = false;
         this.play();
       });
   }
-  // Recordings have no verse timings, so the highlight follows by how far through the words it is.
+  // Without verse timings, the highlight follows by how far through the words it is.
   #weights() {
     if (!this.cum) {
       let t = 0;
@@ -302,13 +337,28 @@ export class Reader {
   }
   // About how many seconds into the recording a piece begins.
   #timeAt(i) {
+    const start = this.starts?.[this.#verseOf(i)];
+    if (start !== undefined) return start;
+    if (this.starts) return 0;
     const w = this.#weights(),
       total = w[w.length - 1] || 1;
     return ((w[i - 1] || 0) / total) * (this.audio.duration || 0);
   }
+  // The number of the verse a piece is in, as text. The chapter's name has none.
+  #verseOf(i) {
+    return this.blocks?.[i]?.querySelector("[data-number]")?.dataset.number;
+  }
   // Moves the highlight along as the recording plays.
   #followAudio() {
-    if (!this.audio?.duration) return;
+    if (!this.audio?.duration || !this.usingAudio) return;
+    if (this.starts) {
+      const now = this.audio.currentTime + 0.1;
+      const verse = Object.keys(this.starts).findLast((v) => this.starts[v] <= now);
+      if (verse === this.#verseOf(this.index)) return;
+      this.index = Math.max(0, verse ? this.chunks.findIndex((_, i) => this.#verseOf(i) === verse) : 0);
+      this.onChunk?.(this.index);
+      return;
+    }
     const w = this.#weights(),
       total = w[w.length - 1] || 1;
     const at = (this.audio.currentTime / this.audio.duration) * total;
