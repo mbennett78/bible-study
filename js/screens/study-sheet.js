@@ -126,15 +126,32 @@ function sheetShell(icon, title, about, body) {
   return studySheet.querySelector(".ss-body");
 }
 
+// Where a sentence may end, and the shortened words that don't end one. The word before is checked by
+// itself, not with a "lookbehind" in the pattern: iPhones before iOS 16.4 can't read those, and one
+// pattern they can't read stops the whole app from opening (a unit test watches for it).
+const SENTENCE_END = /[.?!]["”’)]*(\s+)(?=["“‘(]?[A-Z])/g;
+const SHORTENED = /\b(?:[A-Za-z]|St|Dr|Mr|Mrs|vs|cf|ca|ch|v|vv|No|Gen|Ex|Matt|Jr)$/;
+
+// The sentences of a paragraph, without the spaces between them.
+function sentences(para) {
+  const out = [];
+  let from = 0;
+  for (const m of para.matchAll(SENTENCE_END)) {
+    if (SHORTENED.test(para.slice(0, m.index))) continue;
+    const next = m.index + m[0].length;
+    out.push(para.slice(from, next - m[1].length));
+    from = next;
+  }
+  return [...out, para.slice(from)];
+}
+
 // Study notes read in short paragraphs (only the Bible runs long): a long one is broken between
 // sentences, never after an initial or a shortened word such as "St." or "ch."
 export function shortParas(text, most = 230) {
   const out = [];
   for (const para of String(text || "").split("\n\n")) {
     let part = "";
-    for (const sentence of para.split(
-      /(?<=(?<!\b(?:[A-Za-z]|St|Dr|Mr|Mrs|vs|cf|ca|ch|v|vv|No|Gen|Ex|Matt|Jr))[.?!]["”’)]*)\s+(?=["“‘(]?[A-Z])/,
-    )) {
+    for (const sentence of sentences(para)) {
       if (part && part.length + sentence.length > most && sentence.length > 40) {
         out.push(part);
         part = sentence;
