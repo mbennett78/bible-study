@@ -6,6 +6,7 @@ import { theHolySpiritComes } from "./the-holy-spirit-comes.js";
 import { childrenAndBartimaeus } from "./let-the-children-come.js";
 import { prodigal } from "./lost-and-found.js";
 import { roof } from "./through-the-roof.js";
+import { paulsShipwreck } from "./pauls-shipwreck.js";
 import { zacchaeus } from "./zacchaeus.js";
 import { beforeTheBirth, jesusIsBorn } from "./birth-of-jesus.js";
 import { fiveLoaves } from "./five-loaves.js";
@@ -318,15 +319,6 @@ const prison = (chapter) =>
     { from: 32, words: "The jailer believes in Jesus, and he feeds them at his home.", seconds: 10, parts: [backdrop("home_night"), ...atTable(["paul", 84], ["silas", 148], ["joshua", 214], ["young_woman_joyful_blue", 276])] },
   ]);
 
-// Many days of storm (Acts 27:20); an angel tells Paul that everyone will live (27:23-25). The ship
-// breaks up, and all reach land (27:41-44).
-const ship = (chapter) =>
-  storybook(chapter, "shipwreck", "Paul sails through a terrible storm, and the people on the ship are afraid. At night an angel tells Paul that everyone will live. The ship breaks apart on the sand, and every person gets safely to shore.", [
-    { from: 1, words: "Paul’s ship sails into a terrible storm.", seconds: 9, parts: [backdrop("storm_sea"), paint(rain, { loop: "rain" }), paint(sail(180, 140, 0.95)), put("paul_sad", 144, 164, 84, { ...air }), put("joshua_sad", 218, 164, 82, { ...air, flip: true }), put("youth_rust_sad", 98, 160, 66, { ...air }), paint(boat(180, 136, 1.1)), paint(waves("storm_waves", 162), { loop: "drift", wait: 8 }), put("ocean_wave", 334, 200, 84, { ...air, flip: true, loop: "float" })] },
-    { from: 21, words: "An angel has told Paul that everyone will live.", seconds: 10, parts: [backdrop("storm_sea"), paint(beam(236, 130), { at: shows(10, 30) }), put("angel_standing", 236, 142, 90, { ...air, at: shows(10, 34) }), put("paul", 140, 166, 92, { ...air, loop: "breathe" }), paint(boat(180, 138, 1.1), { loop: "float" }), paint(waves("storm_waves", 164), { loop: "drift", wait: 8 })] },
-    { from: 39, words: "The ship breaks apart near the shore. Some swim and some float on boards, and every person gets safely to land.", seconds: 12, parts: [backdrop("paul_shipwreck")] },
-  ]);
-
 // Jairus asks Jesus to help his little girl (Mark 5:22-24). "Do not be afraid; just believe" (5:36).
 // Jesus takes her by the hand and she gets up, and He tells them to give her food (5:41-43).
 const jairus = (chapter) =>
@@ -580,5 +572,5 @@ export const NEW_TESTAMENT_PAGES = {
   damascus: { caption: "Jesus speaks to Saul on the road", draw: paulMeetsJesus },
   peter: { caption: "An angel leads Peter out of prison", draw: freed },
   prison: { caption: "Paul and Silas sing to God in prison", draw: prison },
-  ship: { caption: "God keeps everyone safe when Paul’s ship wrecks", draw: ship },
+  ship: { caption: "God keeps everyone safe when Paul’s ship wrecks", draw: paulsShipwreck },
 };

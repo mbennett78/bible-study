@@ -20,13 +20,14 @@ import { joseph } from "./joseph-the-dreamer.js";
 import { wallsOfJericho } from "./walls-of-jericho.js";
 import { danielAndTheLions } from "./daniel-and-the-lions.js";
 import { davidIsChosen } from "./david-is-chosen.js";
+import { rebekahAtTheWell } from "./rebekah-at-the-well.js";
 import { ruthAndBoaz } from "./ruth-and-boaz.js";
 import { wiseKingSolomon } from "./wise-king-solomon.js";
 import { naamanInTheRiver } from "./naaman-in-the-river.js";
 import { RIVER_SECONDS, amongTheReeds, heIsCrying, makingTheBasket, princessSees, sisterWatches } from "./moses-basket.js";
 import { samsonStory } from "./samson.js";
 import { BREAK_SECONDS, tabletsBreak } from "./tablets-break.js";
-import { FIRE_PILLAR, altar, beam, dreamCloud, flames, grain, house, moon, rain, shaded, shadow, starlight, table, tent, tower } from "./scenery.js";
+import { FIRE_PILLAR, altar, beam, dreamCloud, flames, house, moon, rain, shaded, shadow, starlight, table, tent, tower } from "./scenery.js";
 
 // Changes used often: appearing, fading away. People stand in their places and never slide.
 const shows = (start, end) => ({ [`0-${start}`]: [0, 0, 0], [`${end}-100`]: [0, 0, 1] });
@@ -129,21 +130,6 @@ const isaacBorn = (chapter) =>
     ] },
     { from: 14, words: "Hagar and her son Ishmael are sent away into the desert. Their water is gone, and Hagar cries.", seconds: 9, parts: [backdrop("wilderness_desert_road"), someone("young_woman_crying_rust", 158, { mood: "cry", size: 108 }), someone("boy_scared", 216, { size: 82, flip: true })] },
     { from: 17, words: "God hears the boy. He shows Hagar a well of water, and she gives Ishmael a drink.", seconds: 11, parts: [backdrop("hagar_ishmael_well")] },
-  ]);
-
-// Abraham's servant prays by the well (24:11-14). Rebekah gives him a drink and waters all ten camels
-// (24:18-20). She rides to meet Isaac in the field, and he loves her (24:63-67).
-const rebekah = (chapter) =>
-  storybook(chapter, "rebekah", "Abraham's servant prays beside a well. Rebekah comes with her water jar, gives him a drink, and waters his camels too. Then she travels to meet Isaac in the field at evening.", [
-    { from: 1, words: "Abraham’s servant stops by a well and prays for God’s help.", seconds: 8, parts: [
-      backdrop("desert_dusk"), put("palm_tree", 330, 160, 110, { loop: "sway" }),
-      put("camel_saddled", 58, 168, 90, { loop: "breathe" }), put("camel_saddled", 118, 178, 86, { loop: "breathe", wait: 3 }), put("cistern", 262, 192, 84), someone("elder_red", 184, { asleep: true }),
-    ] },
-    { from: 15, words: "Rebekah comes with her jar. She gives him a drink and waters his camels too.", seconds: 11, parts: [backdrop("rebekah_well_camels")] },
-    { from: 61, words: "Rebekah travels a long way and meets Isaac in the field at evening.", seconds: 11, parts: [
-      backdrop("hills_dusk"), paint(grain(150)),
-      put("camel_saddled", 309, 180, 100, { loop: "breathe" }), someone("man_blue", 116), someone("rebekah_joyful", 236, { flip: true, size: 110 }),
-    ] },
   ]);
 
 // Jacob bows, afraid of the brother he had wronged. Esau runs to meet him, and they weep (33:1-4).
@@ -681,7 +667,7 @@ export const OLD_TESTAMENT_PAGES = {
   nathan: { caption: "David tells God he is sorry", draw: nathan },
   stars: { caption: "God promises Abram a family as many as the stars", draw: stars },
   isaacborn: { caption: "God keeps His promise, and Isaac is born", draw: isaacBorn },
-  rebekah: { caption: "God leads the way to Rebekah", draw: rebekah },
+  rebekah: { caption: "God leads the way to Rebekah", draw: rebekahAtTheWell },
   ladder: { caption: "God promises to be with Jacob wherever he goes", draw: jacobAndEsau },
   brothers: { caption: "Jacob and Esau hug again", draw: brothers },
   joseph: { caption: "Joseph is taken far from home", draw: joseph },

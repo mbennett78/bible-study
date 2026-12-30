@@ -13,27 +13,27 @@ const SHIP = [184, 172]; // the middle of the ship, at the water
 
 // The ship is one drawing, 1400 wide. A view says where it lies in the scene; spot() finds a place on it.
 const view = (x, y, wide) => ({ x, y, wide, spot: (across, down) => [x + (across * wide) / 1400, y + (down * wide) / 1400] });
-const WHOLE = view(-6, 9, 372);
-const CLOSE = view(-146, -44, 620); // near enough to see everyone's face
+export const WHOLE = view(-6, 9, 372);
+export const CLOSE = view(-146, -44, 620); // near enough to see everyone's face
 const OPEN = view(2, 15, 330); // cut open, to see below the deck
-const drawn = (name, { x, y, wide }) => paint(`<image href="img/kids/${name}.webp" x="${x}" y="${y}" width="${wide}" height="${(wide * 720) / 1400}"/>`);
+export const drawn = (name, { x, y, wide }) => paint(`<image href="img/kids/${name}.webp" x="${x}" y="${y}" width="${wide}" height="${(wide * 720) / 1400}"/>`);
 // Someone standing on the deck, `across` the ship.
-const DECK = 430;
-const aboard = (at, name, across, size, options) => put(name, ...at.spot(across, DECK), size, { ...air, loop: "breathe", wait: across % 3, ...options });
+export const DECK = 430;
+export const aboard = (at, name, across, size, options) => put(name, ...at.spot(across, DECK), size, { ...air, loop: "breathe", wait: across % 3, ...options });
 const LEFT = { flip: true };
 
 // Where the ship is on the waves at a time: up or down, and how far it tips. wild: how strong the storm is.
 const tossed = (t, wild) => [2.5 * wild * Math.sin(t * 0.9), 6 * wild * Math.sin(t * 1.55), 1, 1, 6.5 * wild * Math.sin(t * 1.55 + 1.1)];
-const onTheWaves = (seconds, parts, wild = () => 1) =>
+export const onTheWaves = (seconds, parts, wild = () => 1) =>
   together(parts, { pace: "linear", around: SHIP, held: [0, 0], at: timeline(seconds)(fromTo(0, seconds, seconds * 8), (t) => tossed(t, wild(t))) });
 // The waves in front heave the other way.
-const heaving = (seconds, wild = () => 1, y = 158) =>
+export const heaving = (seconds, wild = () => 1, y = 158) =>
   together([paint(waves("storm_waves", y), { loop: "drift", wait: 8 })], { pace: "linear", held: [0, 0], at: timeline(seconds)(fromTo(0, seconds, seconds * 6), (t) => [0, -4 * wild(t) * Math.sin(t * 1.55 + 0.6)]) });
 // Water breaking over the front of the ship each time it dips.
 const breaking = (seconds, times) => times.flatMap((t, i) => splash(seconds, [i % 2 ? 300 : 64, 178], t, { high: 44, wide: 34, drops: 10 }));
 
 // "Such a violent storm arose that the ship was in danger of breaking apart."
-const storm = (parts, at = WHOLE) => [
+export const storm = (parts, at = WHOLE) => [
   backdrop("storm_sea"),
   paint(rain, { loop: "rain" }),
   onTheWaves(STORM_SECONDS, [drawn("jonah_ship_storm", at), ...parts], at === WHOLE ? undefined : () => 0.55),
@@ -43,9 +43,9 @@ export const theStorm = () => storm([aboard(WHOLE, "sailor_rope_worried", 470, 6
 
 // He sails away, over a quiet sea.
 export const SAILS_SECONDS = 12;
-const sailing = (parts, from) =>
+export const sailing = (parts, from) =>
   together([drawn("jonah_ship", WHOLE), ...parts], { pace: "linear", around: SHIP, held: [0, 0], at: timeline(SAILS_SECONDS)(fromTo(0, SAILS_SECONDS, 80), (t) => [from * (1 - ease(t / 7)), 1.8 * Math.sin(t * 1.3), 1, 1, 1.3 * Math.sin(t * 1.3 + 1)]) });
-const quietSea = (...parts) => [backdrop("calm_sea"), ...parts, paint(waves("calm_waves", 166), { loop: "drift", wait: 8 })];
+export const quietSea = (...parts) => [backdrop("calm_sea"), ...parts, paint(waves("calm_waves", 166), { loop: "drift", wait: 8 })];
 export const runsAway = () => quietSea(sailing([aboard(WHOLE, "sailor_rope", 440, 66), aboard(WHOLE, "jonah", 960, 68)], -210));
 export const sailorsThankful = () => quietSea(paint(beam(184, 170)), sailing([aboard(WHOLE, "sailor_rope", 440, 66), aboard(WHOLE, "young_man_kneeling_green", 800, 60), aboard(WHOLE, "sailor_worried", 1010, 66, LEFT)], 0));
 
@@ -91,8 +91,8 @@ const carried = (t, [x, y]) => {
   return [dx + a * Math.cos(r) - b * Math.sin(r) - a, dy + a * Math.sin(r) + b * Math.cos(r) - b, turn];
 };
 // Something thrown over the side at `start`: up, over, and into the sea.
-const DIP = 171;
-const over = (seconds, name, size, start, [x, y], to, high, turns, long = 1.05) =>
+export const DIP = 171;
+export const over = (seconds, name, size, start, [x, y], to, high, turns, long = 1.05) =>
   put(name, x, y, size, {
     ...air,
     pace: "linear",

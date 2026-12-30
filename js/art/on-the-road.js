@@ -24,20 +24,20 @@ const view = (seconds, parts, stops) =>
     });
   });
 
-// who: [name, x, size, y], and `carries`, more parts that go with them. They walk where they are while the road
+// who: [name, x, size, y], and `carries` and `behind`, more parts that go with them, in front or behind. They walk where they are while the road
 // goes by, and stop at the end. `night` is what shines in a night sky (shapes, as in scenery.js).
 export const downTheRoad = (seconds, parts, who, { step = 0.55, hop = 1.8, night = "" } = {}) => {
   const stops = seconds - 0.8;
   return [
     ...view(seconds, parts, stops),
     ...(night ? [paint(shadow(0.58)), paint(night, { loop: "glow" })] : []),
-    ...who.map(([name, x, size, y = 194, carries = []], i) => {
+    ...who.map(([name, x, size, y = 194, carries = [], behind = []], i) => {
       const beat = step * (1 + 0.06 * ((i * 2) % 3));
       const at = (t) => {
         const s = ((t + i * 0.17) / beat) * Math.PI;
         return t >= stops ? [0, 0, 1, 1, 0] : [5 * Math.sin(t * 0.5 + i), -hop * Math.abs(Math.sin(s)), 1, 1, 2.2 * Math.sin(s)];
       };
-      return together([...onFoot(seconds, name, x, y, size, [0, stops]), ...carries], { pace: "linear", around: [x, y], at: timeline(seconds)(fromTo(0, seconds, Math.round(seconds * 9)), at) });
+      return together([...behind, ...onFoot(seconds, name, x, y, size, [0, stops]), ...carries], { pace: "linear", around: [x, y], at: timeline(seconds)(fromTo(0, seconds, Math.round(seconds * 9)), at) });
     }),
   ];
 };
