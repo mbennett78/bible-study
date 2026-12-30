@@ -1155,12 +1155,12 @@ const OLD_TESTAMENT = {
     [28, "Daniel’s face is pale, and he keeps thinking about his dream. He wrote it all down, so we can still read it today.", "home_night", [["daniel_pale", 158, 122], ["scroll_on_reading_stand", 226, 62, { y: 194, loop: "" }]]],
   ]],
   "HAG.1": ["Time to build God’s house", [
-    [2, "The people live in nice houses, but God’s house is still broken down. They say that it is not time to build it yet.", "ancient_city_street", [["man_blue", 94, 110, { shakes: true }], ["young_woman_standing_gold", 162, 106], ["stones", 270, 116, { loop: "" }]]],
+    [2, "The people live in nice houses, but God’s house is still broken down. They say that it is not time to build it yet.", "ancient_city_street", [["man_blue", 94, 110, { shakes: true }], ["young_woman_standing_gold", 162, 106], ["temple_foundation", 270, 150, { loop: "" }]]],
     [5, "The prophet Haggai tells them to think about it. They plant a lot, but they never have enough.", "ancient_city_street", [["elder_red", 112, 118, { talks: true }], ["man_blue_sad", 218, 108, { ...LEFT, shakes: true }], ["young_woman_standing_gold", 282, 106, LEFT]]],
     [8, "God tells them to go up into the hills, bring back wood, and build His house.", "hill_country_olive_fig_trees", [["elder_red", 110, 118, { talks: true }], ["man_green", 214, 110, { ...LEFT, comes: 1 }], ["man_blue", 280, 108, { ...LEFT, comes: 1 }]], { light: 110 }],
     [10, "Because they forgot about God’s house, there has been no rain, and the crops do not grow.", "wilderness_desert_road", [["man_blue_sad", 114, 110, { shakes: true }], ["grass", 196, 34, { y: 192, loop: "" }], ["cow_thin", 278, 84]], { hush: true }],
     [12, "The people listen. God says that He is with them.", "ancient_city_street", [["elder_red", 104, 116, { talks: true }], ["man_blue", 204, 108, { ...LEFT, bows: true }], ["man_green", 272, 108, { ...LEFT, bows: true }], ["youth_rust", 326, 94, LEFT]], { light: 180 }],
-    [14, "Everyone goes to work on God’s house!", "ancient_city_street", [["stones", 196, 110, { loop: "" }], ["man_green", 96, 112, { hops: true }], ["man_blue", 296, 108, { ...LEFT, hops: true, start: 2 }]]],
+    [14, "Everyone goes to work on God’s house!", "ancient_city_street", [["temple_half_built", 196, 150, { loop: "" }], ["man_green", 96, 112, { hops: true }], ["man_blue", 296, 108, { ...LEFT, hops: true, start: 2 }]]],
   ]],
 };
 

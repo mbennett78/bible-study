@@ -114,6 +114,12 @@ export const riverTrees = { seconds: SOARS, parts: [
 const [pasture, grass, ...rained] = rainAndGrass.parts;
 export const rainAndFruit = { ...rainAndGrass, parts: [pasture, put("fruit_tree", 296, 178, 128, { loop: "sway" }), grass, ...rained] };
 
+// Elijah prays again, and the rain comes and the plants grow (James 5:18).
+const wet = rained.filter(({ name }) => name !== "lamb");
+export const elijahSeesRain = { ...rainAndGrass, parts: [pasture, grass, ...wet.slice(0, -1), someone("elijah_awe", 180, { size: 116 }), wet.at(-1)] };
+// The farmer waits, and the rain comes (James 5:7).
+export const farmerWaits = { ...seedGrows, parts: [...seedGrows.parts.slice(0, -1), someone("man_green", 180, { y: 196, size: 104 }), seedGrows.parts.at(-1)] };
+
 // He looks for every one of His sheep: they come running from all sides.
 export const sheepComeHome = { seconds: SOARS, parts: [
   backdrop("green_pasture"),

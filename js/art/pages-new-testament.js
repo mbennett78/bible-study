@@ -82,7 +82,7 @@ const parables = (chapter) =>
 const ready = (chapter) =>
   storybook(chapter, "ready", "Jesus tells two stories about being ready. Ten bridesmaids wait with lamps, and five have brought enough oil. A master trusts his servants with money, and two of them use it well.", [
     { from: 1, words: "Ten bridesmaids wait for the bridegroom. Five have extra oil for their lamps, and five do not. Jesus says, “Therefore keep watch, because you do not know the day or the hour.”", seconds: 11, parts: [backdrop("ten_bridesmaids")] },
-    { from: 14, words: "A master trusts three servants with his money. Two use it well. One is afraid and hides his in the ground.", seconds: 11, parts: [backdrop("home_room"), someone("elder_red", 64, { size: 112 }), someone("man_blue", 160, { size: 104, flip: true }), someone("man_green", 232, { size: 106, flip: true }), someone("youth_rust_sad", 314, { size: 92, flip: true })] },
+    { from: 14, words: "A master trusts three servants with his money. Two use it well. One is afraid and hides his in the ground.", seconds: 11, parts: [backdrop("home_room"), someone("elder_red", 64, { size: 112, talks: true }), someone("man_blue", 160, { size: 104, flip: true }), someone("man_green", 232, { size: 106, flip: true }), someone("youth_rust_sad", 314, { size: 92, flip: true, shakes: true })] },
   ]);
 
 // The boat fills in the storm while Jesus sleeps; the disciples are afraid. He tells the wind and
@@ -133,7 +133,7 @@ const nets = (chapter) =>
 // "Let the little children come to Me" (Matthew 19, Luke 18; Mark 10 is in let-the-children-come.js).
 const children = (chapter) => chapter === "MRK.10" ? childrenAndBartimaeus(chapter) :
   storybook(chapter, "children", "Families bring their children to Jesus. The disciples try to send them away. Jesus welcomes the children, and He blesses them. A rich young man asks Him about eternal life." + (chapter === "MAT.19" ? "" : " Later a blind man calls out to Him, and Jesus gives him his sight."), [
-    { from: { "MAT.19": 1, "LUK.18": 1 }, words: "Families bring their children to Jesus, but the disciples try to send them away.", seconds: 8, parts: [backdrop("flat_roof_home"), someone("jesus", 256, { size: 110 }), someone("peter_open", 188, { flip: true, size: 104 }), someone("young_woman_worried_rust", 50, { size: 104 }), someone("girl_scared", 98, { size: 76 }), someone("boy_scared", 136, { size: 74 })] },
+    { from: { "MAT.19": 1, "LUK.18": 1 }, words: "Families bring their children to Jesus, but the disciples try to send them away.", seconds: 8, parts: [backdrop("flat_roof_home"), someone("jesus", 256, { size: 110 }), someone("peter_open", 188, { flip: true, size: 104, shakes: true }), someone("young_woman_worried_rust", 50, { size: 104, comes: -1 }), someone("girl_scared", 98, { size: 76, comes: -1 }), someone("boy_scared", 136, { size: 74, comes: -1 })] },
     { from: { "MAT.19": 14, "LUK.18": 16 }, words: "Jesus says, “Let the little children come to Me, and do not hinder them!” God’s kingdom belongs to people like these.", seconds: 12, parts: [backdrop("jesus_welcomes_blesses_children")] },
     { from: { "MAT.19": 16, "LUK.18": 18 }, words: "A rich man asks Jesus how to have eternal life. Jesus tells him to give what he has to the poor. “Then come, follow Me.” The man is very sad.", seconds: 12, parts: [backdrop("rich_young_ruler")] },
     { from: { "LUK.18": 35 }, words: "Jesus stops. He asks the blind man what he wants.", seconds: 10, parts: [backdrop("bartimaeus_seeking")] },
@@ -162,7 +162,7 @@ const cana = (chapter) =>
 const palms = (chapter) =>
   storybook(chapter, "palms", "Jesus sends two disciples to bring a young donkey. He rides it into Jerusalem. People lay cloaks and branches on the road and shout for joy." + (chapter === "JHN.12" ? " Before this, at supper in Bethany, Mary pours perfume on His feet." : " In the temple, He turns over the tables of the money changers."), [
     { from: { "JHN.12": 1 }, words: "At supper in Bethany, Mary pours costly perfume on Jesus’ feet and wipes them with her hair.", seconds: 11, parts: [backdrop("mary_bethany_anoints")] },
-    { from: { "MAT.21": 1, "MRK.11": 1 }, words: "Jesus sends two of His disciples to bring Him a young donkey.", seconds: 9, parts: [backdrop("hill_country_olive_fig_trees"), someone("jesus", 84, { size: 112 }), someone("john_apostle", 268, { size: 98 }), someone("peter_open", 322, { size: 100 })] },
+    { from: { "MAT.21": 1, "MRK.11": 1 }, words: "Jesus sends two of His disciples to bring Him a young donkey.", seconds: 9, parts: [backdrop("hill_country_olive_fig_trees"), someone("jesus", 84, { size: 112, talks: true }), someone("john_apostle", 268, { size: 98 }), someone("peter_open", 322, { size: 100 })] },
     { from: { "MAT.21": 7, "MRK.11": 7, "JHN.12": 12 }, words: "He rides into Jerusalem. People lay cloaks and branches on the road and shout, “Hosanna!”", seconds: 12, parts: [backdrop("palm_sunday")] },
     { from: { "MAT.21": 12, "MRK.11": 15 }, words: "In the temple, Jesus turns over the tables of the money changers. He says what is written: “My house will be called a house of prayer.”", seconds: 11, parts: [backdrop("temple_cleansing_money_tables")] },
   ]);
@@ -203,7 +203,7 @@ const cross = (chapter) =>
   storybook(chapter, "cross", "Soldiers put a crown of thorns on Jesus. He carries His cross. The sky grows dark over three crosses on a faraway hill. Mary and the friends of Jesus stand together, very sad. Then a tomb is closed with a big stone.", [
     { from: { "MAT.27": 1 }, words: "Judas is filled with remorse for what he has done, and he gives back the silver coins.", seconds: 9, parts: [backdrop("judas_remorse")] },
     { from: { "MAT.27": 5 }, words: "Judas goes away, full of sorrow, and he dies.", seconds: 8, parts: [backdrop("quiet_landscape", { hush: true })] },
-    { from: { "MAT.27": 11, "MRK.15": 1, "LUK.23": 1, "JHN.19": 1 }, words: "Pilate, the governor, questions Jesus.", seconds: 9, parts: [backdrop("stone_hall"), someone("pontius_pilate_stern_questioning", 116, { size: 118 }), someone("jesus", 236, { size: 112, flip: true }), someone("roman_tomb_guard_b_alert", 306, { size: 108, flip: true })] },
+    { from: { "MAT.27": 11, "MRK.15": 1, "LUK.23": 1, "JHN.19": 1 }, words: "Pilate, the governor, questions Jesus.", seconds: 9, parts: [backdrop("stone_hall"), someone("pontius_pilate_stern_questioning", 116, { size: 118, talks: true }), someone("jesus", 236, { size: 112, flip: true }), someone("roman_tomb_guard_b_alert", 306, { size: 108, flip: true })] },
     { from: { "MAT.27": 24 }, words: "Pilate washes his hands in front of the crowd, but he hands Jesus over.", seconds: 9, parts: [backdrop("stone_hall"), someone("pontius_pilate_handwashing", 150, { size: 120 }), someone("jesus", 250, { size: 112, flip: true })] },
     { from: { "MAT.27": 27, "MRK.15": 16 }, words: "Soldiers press a crown of thorns onto His head and make fun of Him. It hurts Jesus very much.", seconds: 11, parts: [backdrop("jesus_mocked_soldiers", { hush: true })], gentle: [backdrop("stone_hall"), someone("jesus_adult_solemn", 180, { size: 118 })] },
     { from: { "JHN.19": 2 }, words: "Soldiers press a crown of thorns onto His head and hurt Him. Pilate brings Jesus out to the people.", seconds: 11, parts: [backdrop("jesus_pilate_after_mistreatment", { hush: true })], gentle: [backdrop("stone_hall"), someone("jesus_adult_solemn", 180, { size: 118 })] },
@@ -267,8 +267,8 @@ const mite = (chapter) =>
     { from: { "MRK.12": 29 }, words: "“This is the most important: ‘Hear, O Israel, the Lord our God, the Lord is One.’”", seconds: 10, parts: [backdrop("jesus_greatest_commandments")] },
     { from: { "MRK.12": 30 }, words: "“Love the Lord your God with all your heart and with all your soul and with all your mind and with all your strength.”", seconds: 12, parts: drawScene(LOVE_GOD) },
     { from: { "MRK.12": 31 }, words: "“The second is this: ‘Love your neighbor as yourself.’ No other commandment is greater than these.”", seconds: 12, parts: drawScene(LOVE_NEIGHBOR) },
-    { from: { "MRK.12": 41, "LUK.21": 1 }, words: "At the temple, rich people put in lots of money.", seconds: 8, parts: [backdrop("temple_courtyard"), paint(chest()), someone("young_man_standing_gold", 96, { size: 112 }), someone("young_man_standing_blue", 42, { size: 106 }), someone("jesus", 300, { flip: true, size: 108 }) ] },
-    { from: { "MRK.12": 42, "LUK.21": 2 }, words: "A poor widow gives two small coins. Jesus says that this poor widow has put in more than all the others. She gave all she had to live on.", seconds: 13, parts: [backdrop("temple_courtyard"), paint(beam(130, 150), { at: shows(35, 60) }), paint(chest()), someone("old_woman_standing", 92, { size: 106 }), paint(coin(170, 144) + coin(184, 144)), someone("jesus", 270, { flip: true, size: 112 }), someone("peter_open", 325, { flip: true, size: 102 })] },
+    { from: { "MRK.12": 41, "LUK.21": 1 }, words: "At the temple, rich people put in lots of money.", seconds: 8, parts: [backdrop("temple_courtyard"), paint(chest()), someone("young_man_standing_gold", 96, { size: 112, comes: -1 }), someone("young_man_standing_blue", 42, { size: 106, comes: -1 }), someone("jesus", 300, { flip: true, size: 108 }) ] },
+    { from: { "MRK.12": 42, "LUK.21": 2 }, words: "A poor widow gives two small coins. Jesus says that this poor widow has put in more than all the others. She gave all she had to live on.", seconds: 13, parts: [backdrop("temple_courtyard"), paint(beam(130, 150), { at: shows(35, 60) }), paint(chest()), someone("old_woman_standing", 92, { size: 106, comes: -1 }), paint(coin(170, 144) + coin(184, 144)), someone("jesus", 270, { flip: true, size: 112, talks: true, start: 4 }), someone("peter_open", 325, { flip: true, size: 102 })] },
   ]);
 
 // Jairus asks Jesus to help his little girl (Mark 5:22-24). "Do not be afraid; just believe" (5:36).
@@ -354,14 +354,14 @@ const patmos = (chapter) =>
 const mercy = (chapter) =>
   storybook(chapter, "mercy", "Leaders bring a woman who has done wrong and want to punish her. Jesus bends down and writes on the ground. One by one they leave. Jesus does not condemn her, and tells her to go and sin no more.", [
     { from: 1, words: "Leaders bring a woman who has done wrong, and they want to punish her. Jesus bends down and writes on the ground.", seconds: 11, parts: [backdrop("woman_accused_jesus_writes")] },
-    { from: 9, words: "One by one they leave. “Then neither do I condemn you,” Jesus tells her. “Now go and sin no more.”", seconds: 11, parts: [backdrop("temple_courtyard"), someone("jesus", 134, { size: 114 }), someone("young_woman_standing_rust", 238, { size: 108, flip: true })] },
+    { from: 9, words: "One by one they leave. “Then neither do I condemn you,” Jesus tells her. “Now go and sin no more.”", seconds: 11, parts: [backdrop("temple_courtyard"), someone("jesus", 134, { size: 114, talks: true }), someone("young_woman_standing_rust", 238, { size: 108, flip: true, bows: true })] },
   ]);
 
 // By the Sheep Gate in Jerusalem, Jesus meets a man ill for thirty-eight years (John 5:2-6), and
 // tells him to pick up his mat and walk (5:8-9).
 const bethesda = (chapter) =>
   storybook(chapter, "bethesda", "A man who has been ill for thirty-eight years lies near a pool in Jerusalem. Jesus tells him to get up, and he is well.", [
-    { from: 1, words: "Near a pool in Jerusalem lies a man who has been ill for thirty-eight years.", seconds: 9, parts: [backdrop("ancient_fortress_gate"), someone("jesus", 84, { size: 112 }), put("sick_man_lying_ill", 224, 192, 118)] },
+    { from: 1, words: "Near a pool in Jerusalem lies a man who has been ill for thirty-eight years.", seconds: 9, parts: [backdrop("ancient_fortress_gate"), someone("jesus", 84, { size: 112, comes: -1 }), put("sick_man_lying_ill", 224, 192, 118)] },
     { from: 8, words: "Jesus tells him, “Get up, pick up your mat, and walk.” At once the man is well!", seconds: 11, parts: [backdrop("pool_of_bethesda")] },
   ]);
 
@@ -369,12 +369,12 @@ const bethesda = (chapter) =>
 // is not a disciple, and a rooster crows (18:15-18, 25-27). Pilate questions Jesus (18:33-37).
 const arrest = (chapter) =>
   storybook(chapter, "arrest", "Judas brings soldiers to the garden, and they take Jesus away. Peter is afraid, and three times he says he is not a friend of Jesus. A rooster crows. Then Pilate, the governor, asks Jesus questions.", [
-    { from: 1, words: "Judas brings soldiers to the garden at night. Jesus knows what will happen, and He steps forward to meet them.", seconds: 10, parts: [backdrop("garden_at_night"), someone("jesus_adult_solemn", 128, { size: 114 }), someone("judas_iscariot", 224, { size: 100, flip: true }), someone("soldier_standing", 284, { size: 106, flip: true }), someone("soldier_standing", 334, { size: 104, flip: true })] },
+    { from: 1, words: "Judas brings soldiers to the garden at night. Jesus knows what will happen, and He steps forward to meet them.", seconds: 10, parts: [backdrop("garden_at_night"), someone("jesus_adult_solemn", 128, { size: 114 }), someone("judas_iscariot", 224, { size: 100, flip: true, comes: 1 }), someone("soldier_standing", 284, { size: 106, flip: true, comes: 1 }), someone("soldier_standing", 334, { size: 104, flip: true, comes: 1 })] },
     { from: 15, words: "Peter follows Jesus. A servant girl asks if he is one of His disciples, and Peter says no.", seconds: 10, parts: [backdrop("peter_first_denial")] },
     { from: 25, words: "Peter is warming himself by the fire. They ask him again, and again he says no.", seconds: 9, parts: [backdrop("peter_second_denial")] },
     { from: 26, words: "A man says he saw Peter in the garden with Jesus. Peter says no a third time.", seconds: 9, parts: [backdrop("peter_third_denial")] },
     { from: 27, words: "Right away, a rooster crows.", seconds: 8, parts: [backdrop("rooster_crows")] },
-    { from: 28, words: "Jesus is taken to Pilate, the governor. Jesus answers him, “My kingdom is not of this world.”", seconds: 10, parts: [backdrop("stone_hall"), someone("pontius_pilate_stern_questioning", 116, { size: 118 }), someone("jesus", 236, { size: 112, flip: true })] },
+    { from: 28, words: "Jesus is taken to Pilate, the governor. Jesus answers him, “My kingdom is not of this world.”", seconds: 10, parts: [backdrop("stone_hall"), someone("pontius_pilate_stern_questioning", 116, { size: 118, talks: true }), someone("jesus", 236, { size: 112, flip: true })] },
   ]);
 
 // On a mountain the face and clothes of Jesus shine, and Moses and Elijah talk with Him (Matthew 17:1-3;
@@ -382,7 +382,7 @@ const arrest = (chapter) =>
 const mountain = (chapter) =>
   storybook(chapter, "mountain", "Jesus takes three disciples up a high mountain. He shines with bright light, and Moses and Elijah talk with Him. Afterward a father asks Jesus to help his son, and Jesus makes the boy well.", [
     { from: 1, words: "On a high mountain, Jesus shines with bright light. Moses and Elijah come and talk with Him, and Peter, James and John see it.", seconds: 12, parts: [backdrop("transfiguration")] },
-    { from: { "MAT.17": 14, "MRK.9": 14 }, words: "A father asks Jesus to help his son, who has been in great trouble for a long time.", seconds: 9, parts: [backdrop("hill_country_olive_fig_trees"), someone("jesus", 104, { size: 114 }), someone("man_green_sad", 226, { size: 104, flip: true }), someone("boy_scared", 292, { size: 78, flip: true })] },
+    { from: { "MAT.17": 14, "MRK.9": 14 }, words: "A father asks Jesus to help his son, who has been in great trouble for a long time.", seconds: 9, parts: [backdrop("hill_country_olive_fig_trees"), someone("jesus", 104, { size: 114 }), someone("man_green_sad", 226, { size: 104, flip: true, comes: 1, talks: true }), someone("boy_scared", 292, { size: 78, flip: true, comes: 1 })] },
     { from: { "MAT.17": 18, "MRK.9": 25 }, words: "Jesus makes the boy well. He takes him by the hand, and the boy stands up.", seconds: 11, parts: [backdrop("boy_restored_mark9")] },
   ]);
 
@@ -402,7 +402,7 @@ const eutychus = (chapter) =>
   storybook(chapter, "eutychus", "Paul talks late into the night. A young man named Eutychus falls asleep in the window and falls. Paul runs down and puts his arms around him, and he is alive. Everyone is comforted.", [
     { from: 1, words: "Paul talks with the believers until midnight. A young man named Eutychus is sitting in the window, and he falls asleep.", seconds: 11, parts: [backdrop("eutychus_upper_room")] },
     { from: 9, words: "Eutychus falls from the window and dies. Paul hurries down and puts his arms around him, and he is alive!", seconds: 11, parts: [backdrop("eutychus_restored")] },
-    { from: 36, words: "Before Paul sails away, he kneels and prays with his friends. They hug him and cry.", seconds: 9, parts: [backdrop("sea_of_galilee"), someone("paul_praying", 180, { size: 108 }), someone("young_man_kneeling_rust", 92, { size: 92 }), someone("young_woman_crying_plum", 282, { mood: "cry", size: 100, flip: true })] },
+    { from: 36, words: "Before Paul sails away, he kneels and prays with his friends. They hug him and cry.", seconds: 9, parts: [backdrop("sea_of_galilee"), someone("paul_praying", 180, { size: 108, bows: true }), someone("young_man_kneeling_rust", 92, { size: 92 }), someone("young_woman_crying_plum", 282, { mood: "cry", size: 100, flip: true })] },
   ]);
 
 // Jesus puts mud on the eyes of a man born blind and sends him to wash in the pool of Siloam (John 9:1-7).
