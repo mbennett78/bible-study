@@ -70,15 +70,18 @@ export const shaking = (seconds, when, strong = 3) => ({
 });
 
 // A bird in the air: along a line of places [time, x, y], with a beat of its wings all the way.
-export const flying = (name, seconds, size, places, flip) => {
+// The birds have three drawings (img/kids/<name>_wings_up, _out and _down), shown in turn so the wings beat.
+// until: when it is gone, in through a door or window.
+export const flying = (name, seconds, size, places, flip, until = seconds + 1) => {
   const [, sx, sy] = places[0];
   const where = (t) => {
     const i = Math.max(1, places.findIndex(([when]) => when >= t));
     const [[t0, x0, y0], [t1, x1, y1]] = [places[i - 1], places[i]];
     const s = (1 - Math.cos(Math.PI * Math.min(1, Math.max(0, (t - t0) / (t1 - t0))))) / 2;
-    return [x0 + (x1 - x0) * s - sx, y0 + (y1 - y0) * s - sy - 2.6 * Math.sin(t * 8), 1, 1, 5 * Math.sin(t * 8 + 1)];
+    return [x0 + (x1 - x0) * s - sx, y0 + (y1 - y0) * s - sy - 2 * Math.sin(t * 5), t < until ? 1 : 0, 1, 3 * Math.sin(t * 5 + 1)];
   };
-  return put(name, sx, sy, size, { shade: false, flip, pace: "linear", around: [sx, sy - size / 2], at: timeline(seconds)(fromTo(0, seconds, seconds * 12), where) });
+  const wings = ["up", "out", "down"].map((wing) => put(`${name}_wings_${wing}`, sx, sy, size, { shade: false, flip, loop: `wings-${wing}` }));
+  return together(wings, { pace: "linear", around: [sx, sy - size / 2], at: timeline(seconds)(fromTo(0, seconds, seconds * 8), where) });
 };
 
 // Parts that walk along a line of places [time, x, y, size], as one. The first is where they stand now;
@@ -99,3 +102,29 @@ export const walking = (seconds, parts, places, { step = 0.52, hop = 3.4, inside
   };
   return together(parts, { pace: "linear", around: [sx, sy], held: held || where(seconds * 0.45), at: timeline(seconds)(fromTo(0, seconds, Math.round(seconds * 9)), where) });
 };
+
+// An animal with two walking drawings (img/kids/<name>_walk_a and _b) at (x, y), changing legs at every step
+// between two times. They are drawn facing right.
+export const legs = (seconds, name, x, y, size, [start, end], { step = 0.34, flip = false, ...options } = {}) => {
+  const from = Math.max(0, start);
+  const steps = Math.ceil((end - from) / step);
+  const times = [0, ...Array.from({ length: steps + 1 }, (_, i) => [from + i * step, from + i * step + MOMENT]).flat(), seconds].filter((t) => t <= seconds);
+  const leg = (t) => (t <= from || t > from + steps * step ? 0 : Math.floor((t - from - MOMENT / 2) / step) % 2);
+  return ["a", "b"].map((which, i) => put(`${name}_walk_${which}`, x, y, size, { flip, loop: "", ...options, held: [0, 0, i ? 0 : 1], at: timeline(seconds)(times, (t) => [0, 0, leg(t) === i ? 1 : 0]) }));
+};
+// That animal goes from place to place, as in walking().
+export const strides = (seconds, name, places, size, { step = 0.34, flip = false, hop = 0.7, held } = {}) => {
+  const [[start, x, y], end] = [places[0], places.at(-1)[0]];
+  return walking(seconds, legs(seconds, name, x, y, size, [start, end], { step, flip }), places, { step: step * 2, hop, held });
+};
+// Seconds a step takes, for the animals that have walking drawings.
+export const STEP = { horse: 0.4, camel: 0.46, goat: 0.3, cow: 0.4, sheep: 0.28, donkey: 0.36, lion: 0.4, fox: 0.26 };
+// Whoever walks between two times, for walking(): an animal moves its legs, everyone else is one drawing.
+export const onFoot = (seconds, name, x, y, size, times, options) =>
+  STEP[name] ? legs(seconds, name, x, y, size, times, { step: STEP[name], ...options }) : [put(name, x, y, size, { loop: "", ...options })];
+
+// People and animals on a journey together, each on their own feet: [name, x, size, y]. They all go `far`
+// to the right between two times; x is where each one starts.
+export const traveling = (seconds, who, far, [start, end], { step = 0.5, hop = 1.8, held = far } = {}) =>
+  who.map(([name, x, size, y = 194], i) =>
+    walking(seconds, onFoot(seconds, name, x, y, size, [start, end]), [[start, x, y], [end, x + far, y]], { step: step * (1 + 0.05 * ((i * 2) % 3)), hop, held: [held, 0] }));

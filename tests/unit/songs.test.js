@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { BOOK_BY_ID } from "../../js/core/books.js";
-import { SONGS, STATIONS, THEMES, TOPICS } from "../../js/content/songs.js";
+import { ANYWHERE, SONGS, STATIONS, THEMES, TOPICS } from "../../js/content/songs.js";
 import { WORDS } from "../../js/content/song-words.js";
 
 test("every song has its own id, a note, a topic and a video", () => {
@@ -37,6 +37,15 @@ test("every chapter of every book has a topic to offer songs from", () => {
     );
     for (const [, topic] of THEMES[id]) assert.ok(topics.has(topic), `${id} ${topic}`);
   }
+});
+
+test("a song offered for its theme suits any chapter: on that topic, and not a children's song", () => {
+  for (const [, topic] of Object.values(THEMES).flat()) assert.ok(ANYWHERE[topic]?.length >= 3, topic);
+  for (const [topic, ids] of Object.entries(ANYWHERE))
+    for (const id of ids) {
+      const song = SONGS.find((s) => s.id === id);
+      assert.ok(song && !song.kids && song.topics.includes(topic), `${topic} ${id}`);
+    }
 });
 
 test("words are shown only for hymns printed before 1931", () => {

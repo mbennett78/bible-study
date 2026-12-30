@@ -12,7 +12,7 @@ import { tear } from "./scenery.js";
 const POSES = new Set(["daniel_worried", "goliath", "lion_fierce", "lion_calm"]);
 // These hold two: eyes open, eyes closed. So does every worried or sad face, "<name>_sad".
 const TWO_POSES = new Set([
-  "fox", "ox", "pig_adult", "piglet", "cow_thin", "man_green_angry", "isaiah", "nicodemus", "abraham", "adam", "adam_bare", "eve_bare", "eve_with_fruit", "adam_skins", "eve_skins", "eve_empty_hands", "angel", "camel", "cow", "daniel", "daniel_afraid", "daniel_joyful", "daniel_kneeling", "daniel_standing", "daniel_troubled", "david", "deborah", "donkey", "donkey_worried", "donkey_foal", "elder_red", "father_red", "rich_young_man", "elijah", "elisha", "esther", "ethiopian_eunuch", "eve", "goat", "horse", "isaac", "jacob", "jesus", "jesus_boy", "jesus_manger", "job", "job_kneeling", "john_the_baptist", "jonah", "joseph", "joseph_colorful_coat", "joseph_egypt", "joshua", "joshua_angry", "joshua_puzzled", "king_red", "king_red_angry", "lamb", "leah", "lion", "man_blue", "man_blue_angry", "man_green", "mary", "mary_magdalene", "mordecai_royal", "moses", "moses_written_tablets", "noah", "paul", "peter", "peter_open", "queen_of_sheba", "rachel", "rebekah", "ruth", "samuel_boy", "sarah", "saul_angry", "solomon", "timothy", "whale", "youth_rust",
+  "fox", "ox", "pig_adult", "piglet", "cow_thin", "man_green_angry", "isaiah", "nicodemus", "abraham", "adam", "adam_bare", "eve_bare", "eve_with_fruit", "adam_skins", "eve_skins", "eve_empty_hands", "angel", "camel", "cow", "daniel", "daniel_afraid", "daniel_joyful", "daniel_kneeling", "daniel_standing", "daniel_troubled", "david", "deborah", "donkey", "donkey_worried", "donkey_foal", "elder_red", "father_red", "rich_young_man", "elijah", "elisha", "gideon", "gideon_worried", "esther", "ethiopian_eunuch", "eve", "goat", "horse", "isaac", "jacob", "jesus", "jesus_boy", "jesus_manger", "job", "job_kneeling", "john_the_baptist", "jonah", "joseph", "joseph_colorful_coat", "joseph_egypt", "joshua", "joshua_angry", "joshua_puzzled", "king_red", "king_red_angry", "lamb", "leah", "lion", "man_blue", "man_blue_angry", "man_green", "mary", "mary_magdalene", "mordecai_royal", "moses", "moses_written_tablets", "noah", "paul", "peter", "peter_open", "queen_of_sheba", "rachel", "rebekah", "ruth", "samuel_boy", "sarah", "saul_angry", "solomon", "timothy", "whale", "youth_rust",
 ]);
 // Drawn from the waist up, so they stand at the very front, cut off by the edge of the scene.
 const HALF = new Set(["deborah", "hannah", "leah", "mary_magdalene", "miriam", "naomi", "rachel", "rebekah", "ruth", "sarah"]);
@@ -29,9 +29,10 @@ const movement = (name, loop) => {
 };
 
 const num = (n) => Number(n.toFixed(2));
-// Where something is at one moment: [x, y, opacity, scale, turn], from where it was placed.
-const pose = ([x = 0, y = 0, opacity = 1, scale = 1, turn = 0]) =>
-  `transform: translate(calc(var(--u) * ${x}), calc(var(--u) * ${y})) scale(${scale}) rotate(${turn}deg); opacity: ${opacity};`;
+// Where something is at one moment: [x, y, opacity, scale, turn], from where it was placed. A group may
+// also give a waterline: what is below that height in the scene is under the water and isn't seen.
+const pose = ([x = 0, y = 0, opacity = 1, scale = 1, turn = 0, waterline]) =>
+  `transform: translate(calc(var(--u) * ${x}), calc(var(--u) * ${y})) scale(${scale}) rotate(${turn}deg); opacity: ${opacity};${waterline === undefined ? "" : ` clip-path: inset(-10% -10% ${num(100 - waterline / 2)}% -10%);`}`;
 
 // One picture on a page, standing at (x, y) in the 360 x 200 scene, `size` tall.
 // Options: flip (face the other way), loop (a small movement of its own, see picture-book.css),

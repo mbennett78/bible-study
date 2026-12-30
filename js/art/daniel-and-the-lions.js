@@ -22,17 +22,31 @@ const askTheKing = () => [backdrop("palace_throne"), someone("darius_talking", 8
 
 // The new law, written line by line.
 const LAW = 11;
-const LINES = [[134, 92, 88], [134, 105, 80], [134, 118, 86], [134, 131, 62]];
+// The scroll lies open on its reading stand. Each page is [top left, top right, bottom right, bottom left],
+// and every line of writing follows the slant of its page and stays inside it.
+const STAND = { x: 196, y: 201, size: 196 };
+const onStand = ([u, v]) => [STAND.x + (u / 650 - 0.5) * STAND.size, STAND.y + (v / 650 - 1) * STAND.size];
+const PAGES = [[[255, 172], [378, 195], [306, 420], [190, 402]], [[388, 197], [478, 184], [412, 415], [322, 422]]].map((page) => page.map(onStand));
+const between = ([x0, y0], [x1, y1], s) => [x0 + (x1 - x0) * s, y0 + (y1 - y0) * s];
+const inPage = ([tl, tr, br, bl], across, down) => between(between(tl, bl, down), between(tr, br, down), across);
+const line = (page, down, to = 0.88) =>
+  Array.from({ length: Math.round(to * 9) }, (_, k) => {
+    const [x, y] = inPage(page, 0.13 + (k * (to - 0.13)) / Math.round(to * 9), down);
+    return `M${x.toFixed(1)} ${y.toFixed(1)} l ${1.2 + (k % 3) * 0.5} ${(k % 2) * 2 - 2.6} m 0.6 -0.4 v ${2.6 + (k % 2) * 0.6}`;
+  }).join(" ");
+const WRITING = PAGES.flatMap((page, p) => (p ? [0.12, 0.25, 0.38, 0.51] : [0.12, 0.25, 0.38, 0.51, 0.64, 0.77]).map((down, i) => line(page, down, i === 3 && p ? 0.6 : 0.88)));
+const [NAME_X, NAME_Y] = inPage(PAGES[1], 0.2, 0.76);
 const theLaw = () => [
   backdrop("palace_windows"),
-  paint(shadow(0.18)),
-  put("scroll_open", 180, 190, 178, air),
-  ...LINES.map(([x, y, w], i) => {
-    const start = 1 + i * 1.5;
-    const marks = Array.from({ length: Math.floor(w / 9) }, (_, k) => `M${x + k * 9} ${y} l ${2 + (k % 3)} ${(k % 2) * 5 - 6} M${x + k * 9 + 4} ${y - 6} v 7`).join(" ");
-    return paint(`<path d="${marks}" fill="none" stroke="#5a3a1c" stroke-width="2" stroke-linecap="round"/>`, { at: timeline(LAW)([0, start, start + 1.2, LAW], (t) => [0, 0, t > start ? 1 : 0]) });
+  someone("darius_talking", 62, { size: 124 }),
+  someone("official_plum", 326, { size: 106, ...LEFT }),
+  put("scroll_on_reading_stand", STAND.x, STAND.y, STAND.size, { loop: "" }),
+  ...WRITING.map((marks, i) => {
+    const start = 0.8 + i * 0.6;
+    return paint(`<path d="${marks}" fill="none" stroke="#5a3a1c" stroke-width="1" stroke-linecap="round"/>`, { at: timeline(LAW)([0, start, start + 0.6, LAW], (t) => [0, 0, t > start ? 1 : 0]) });
   }),
-  paint(`<path d="M178 152 c 8 -16, 12 12, 18 -4 c 4 -10, 6 12, 14 0 c 4 -6, 8 2, 10 0" fill="none" stroke="#7d2230" stroke-width="2.6" stroke-linecap="round"/>`, { at: timeline(LAW)([0, 7.4, 8.4, LAW], (t) => [0, 0, t > 7.4 ? 1 : 0]) }),
+  // The king's name goes at the bottom.
+  paint(`<path d="M${NAME_X} ${NAME_Y} c 3 -7, 5 5, 7 -2 c 2 -4, 3 5, 6 0 c 2 -3, 3 1, 4 -1" fill="none" stroke="#7d2230" stroke-width="1.5" stroke-linecap="round"/>`, { at: timeline(LAW)([0, 7.4, 8.4, LAW], (t) => [0, 0, t > 7.4 ? 1 : 0]) }),
 ];
 
 const HOME = 10;

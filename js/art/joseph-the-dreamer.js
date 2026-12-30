@@ -1,7 +1,7 @@
 // Joseph (Genesis 37 and 39 to 41): the coat, the dreams, the pit, the prison, and Pharaoh's palace.
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
-import { timeline, walking } from "./real-motion.js";
-import { beam, shaded, shine, starlight } from "./scenery.js";
+import { flying, MOMENT, onFoot, strides, timeline, walking } from "./real-motion.js";
+import { beam, dreamCloud, dreamEdge, shaded, shine, starlight } from "./scenery.js";
 
 const LEFT = { flip: true };
 const air = { shade: false };
@@ -11,20 +11,27 @@ const dark = (strength) => paint(`<rect x="-10" y="-10" width="380" height="220"
 
 /* ---------- The dreams of the grain and the stars ---------- */
 
-// A sheaf of grain, tied in the middle; it stands on (0, 0).
-const SHEAF = `<path d="M-9 0 C -7 -14, -5 -20, -4 -24 C -8 -32, -14 -42, -15 -52 C -8 -60, 8 -60, 15 -52 C 14 -42, 8 -32, 4 -24 C 5 -20, 7 -14, 9 0 Z" fill="#e2b04c" stroke="#7a5320" stroke-width="1.7" stroke-linejoin="round"/><path d="M-4 -28 L -11 -52 M0 -28 L 0 -56 M4 -28 L 11 -52 M-3 -20 L -5 -2 M3 -20 L 5 -2" stroke="#a87628" stroke-width="1.3" stroke-linecap="round"/><g fill="#f0c866" stroke="#8d6224" stroke-width="1"><ellipse cx="-13" cy="-56" rx="3.4" ry="7" transform="rotate(-18 -13 -56)"/><ellipse cx="-5" cy="-60" rx="3.4" ry="7.500" transform="rotate(-6 -5 -60)"/><ellipse cx="5" cy="-60" rx="3.4" ry="7.500" transform="rotate(6 5 -60)"/><ellipse cx="13" cy="-56" rx="3.4" ry="7" transform="rotate(18 13 -56)"/></g><path d="M-5.500 -25 C -2 -22, 2 -22, 5.500 -25" fill="none" stroke="#8a4b22" stroke-width="3.6" stroke-linecap="round"/>`;
-const sheaf = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">${SHEAF}</g>`;
 const BOW = 12;
-const AROUND = [[40, 172], [86, 150], [112, 190], [248, 190], [274, 150], [320, 172]];
+const AROUND = [[62, 138], [122, 134], [238, 134], [298, 138], [42, 172], [92, 160], [112, 190], [248, 190], [268, 160], [318, 172]];
+const held = { loop: "", shade: false };
+// A sheaf leans toward Joseph's, then hangs its heads of grain: two drawings, standing on the same spot.
+const sheafBows = (x, y, size, start) => {
+  const right = x < 180;
+  const side = right ? 1 : -1;
+  const low = size * 0.74;
+  const times = [0, start, start + 1, start + 1 + MOMENT, start + 2, start + 2.6, BOW];
+  return [
+    put("sheaf_standing", x, y, size, { ...held, around: [x, y], held: [0, 0, 0], at: timeline(BOW)(times, (t) => [0, 0, t > start + 1 ? 0 : 1, 1, t > start ? side * 20 : 0]) }),
+    put("sheaf_bowing", x + side * low * 0.22, y, low, { ...held, flip: !right, around: [x, y], held: [0, 0, 1], at: timeline(BOW)(times, (t) => [0, 0, t > start + 1 ? 1 : 0, 1, t < start + 1.9 ? side * -14 : t < start + 2.3 ? side * 4 : 0]) }),
+  ];
+};
 const sheavesBow = () => at("green_pasture",
   paint(`<rect x="-10" y="-10" width="380" height="220" fill="#6a5aa8" opacity=".22"/>`),
   paint(shine(180, 120, 90, "#fff0b8", 0.95), { held: [0, 0, 1], at: timeline(BOW)([0, 2.4, 4.4, BOW], (t) => [0, 0, t < 3 ? 0 : 1]) }),
-  ...AROUND.map(([x, y], i) => {
-    const turn = x < 180 ? 50 : -50;
-    return paint(sheaf(x, y, 0.95), { around: [x, y], held: [0, 0, 1, 1, turn], at: timeline(BOW)([0, 5 + i * 0.22, 7 + i * 0.22, BOW], (t) => [0, 0, 1, 1, t > 6.8 ? turn : 0]) });
-  }),
+  ...AROUND.flatMap(([x, y], i) => sheafBows(x, y, y < 150 ? 48 : 62, 5 + i * 0.22)),
   // Joseph's own sheaf lies in the field, then rises and stands upright.
-  paint(sheaf(180, 176, 1.45), { around: [180, 176], held: [0, 0, 1, 1, 0], at: timeline(BOW)([0, 1.6, 3.6, 4, 4.3, BOW], (t) => [0, 0, 1, 1, t < 2 ? 78 : t === 3.6 ? -6 : t === 4 ? 3 : 0]) }),
+  put("sheaf_standing", 180, 184, 104, { ...held, around: [180, 182], held: [0, 0, 1, 1, 0], at: timeline(BOW)([0, 1.6, 3.6, 4, 4.3, BOW], (t) => [0, 0, 1, 1, t < 2 ? 80 : t === 3.6 ? -6 : t === 4 ? 3 : 0]) }),
+  paint(dreamEdge),
 );
 
 const SKY = 12;
@@ -53,6 +60,7 @@ const skyBows = () => at("desert_night",
   bows(moon(248, 82), [248, 82], 2.1),
   ...STARS.map(([x, y], i) => bows(star(x, y, 8.5), [x, y], 2.6 + i * 0.12)),
   someone("joseph_grateful", 180, { size: 108 }),
+  paint(dreamEdge),
 );
 
 /* ---------- To his brothers, and to Egypt ---------- */
@@ -73,8 +81,8 @@ const hereHeComes = () => at("hill_country_olive_fig_trees",
 const PASS = 13;
 const camelsCome = () => at("wilderness_desert_road",
   someone("reuben_angry", 34, { size: 104 }), someone("levi", 84, { size: 104 }),
-  ...[[196, 100], [286, 104]].map(([x, size], i) =>
-    walking(PASS, [put("camel", x + 220, 190, size, still)], [[0.4 + i * 0.5, x + 220, 190], [8.5 + i * 0.5, x, 190]], { step: 0.75, hop: 1.4, held: [-220, 0] }),
+  ...[[216, 100], [306, 104]].map(([x, size], i) =>
+    walking(PASS, onFoot(PASS, "camel", x + 220, 190, size, [0.4 + i * 0.5, 8.5 + i * 0.5], LEFT), [[0.4 + i * 0.5, x + 220, 190], [8.5 + i * 0.5, x, 190]], { step: 0.75, hop: 1.4, held: [-220, 0] }),
   ),
   walking(PASS, [put("man_blue", 370, 194, 104, { ...LEFT, ...still })], [[0.4, 370, 194], [8.2, 146, 194]], { step: 0.6, hop: 1.8, held: [-224, 0] }),
 );
@@ -111,39 +119,78 @@ const vineDream = () => cell(
   ], { around: [206, 160], held: [0, 0, 1, 1], at: timeline(VINE)([0, 0.8 + i * 0.7, 3 + i * 0.7, VINE], (t) => [0, 0, t < 2 + i * 0.7 ? 0 : 1, t < 2 + i * 0.7 ? 0.25 : 1]) })),
 );
 
+// The baker's dream: three baskets of bread on his head, and birds at the top one.
+const BIRDS = 12;
+const breadDream = () => at("ancient_city_street", dusk,
+  someone("man_green", 180, { size: 94 }),
+  ...[[104, 48], [84, 44], [64, 40]].map(([y, size]) => put("bread_basket", 177, y, size, { ...air, ...still })),
+  flying("raven", BIRDS, 44, [[0.4, 40, 72], [3, 136, 56], [BIRDS, 140, 54]]),
+  flying("raven", BIRDS, 44, [[1.4, 330, 78], [4.4, 220, 52], [BIRDS, 216, 54]], true),
+  paint(dreamEdge),
+);
+
 /* ---------- Pharaoh's dreams ---------- */
 
 const reeds = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})" stroke="#4f7a3a" stroke-width="3" stroke-linecap="round" fill="none"><path d="M0 0 C -2 -16, -6 -28, -10 -36 M4 0 C 4 -18, 4 -32, 2 -46 M8 0 C 10 -16, 14 -26, 20 -34"/><path d="M2 -46 v -9 M-10 -36 l -3 -8 M20 -34 l 4 -7" stroke="#8a5a30" stroke-width="5"/></g>`;
-const COWS = 14;
-const FAT = [[44, 158, 50], [94, 150, 50], [146, 158, 52], [66, 192, 56], [122, 194, 58]];
-const FAT_BACK = [[24, 134, 44], [122, 130, 44]];
-const cowsFromTheRiver = () => {
-  const all = [...FAT_BACK, ...FAT];
-  return at("nile_bank",
-    paint(`<rect x="-10" y="-10" width="380" height="220" fill="#4a3f8c" opacity=".2"/>`),
-    paint(reeds(318, 126) + reeds(340, 130, 0.8) + reeds(286, 124, 0.7), { loop: "sway" }),
-    ...all.map(([x, y, size], i) =>
-      walking(COWS, [put("cow", x + 150, 110, size, { ...LEFT, ...still, at: timeline(COWS)([0, 0.3 + i * 0.25, 1 + i * 0.25, COWS], (t) => [0, 0, t < 0.6 + i * 0.25 ? 0 : 1]), held: [0, 0, 1] })], [[0.3 + i * 0.25, x + 150, 110, 0.8], [4 + i * 0.25, x, y, 1]], { step: 0.6, hop: 1.4, held: [-150, y - 110, 1, 1] }),
-    ),
-    ...all.map(([x, y, size], i) =>
-      walking(COWS, [put("cow_thin", x + 205, 108, size, { ...LEFT, ...still, at: timeline(COWS)([0, 6.4 + i * 0.25, 7.1 + i * 0.25, COWS], (t) => [0, 0, t < 6.7 + i * 0.25 ? 0 : 1]), held: [0, 0, 1] })], [[6.4 + i * 0.25, x + 205, 108, 0.8], [10.6 + i * 0.25, x + 176, y, 1]], { step: 0.75, hop: 1.4, held: [-29, y - 108, 1, 1] }),
-    ),
-  );
+const dusk = paint(`<rect x="-10" y="-10" width="380" height="220" fill="#4a3f8c" opacity=".2"/>`);
+const reedBed = paint(reeds(318, 126) + reeds(340, 130, 0.8) + reeds(286, 124, 0.7), { loop: "sway" });
+// Each cow rises out of the water, then walks up onto the bank: [x and y in the river, x and y on the bank, size].
+// A cow comes up out of the river: first its head and back, then the rest as it walks up the bank to its place.
+const [DEEP, BANK] = [102, 123];
+const wadesOut = (seconds, name, [rx, x, y, size], start) => {
+  const flip = x < rx;
+  const near = rx + (x - rx) * 0.3;
+  const [up, ashore, there] = [start + 1.8, start + 3.4, start + 5.6];
+  const small = size * 0.85;
+  const water = (t) => (t <= up ? DEEP : t < there - 1 ? DEEP + (BANK - DEEP) * Math.min(1, (t - up) / (ashore - up)) : 200);
+  const over = (t) => rx + (near - rx) * Math.min(1, Math.max(0, (t - start) / (ashore - start)));
+  const line = [0, start, up, ashore, ashore + MOMENT, seconds];
+  const places = [[start, rx, DEEP + small + 2, 0.85], [up, rx + (near - rx) * 0.5, DEEP + small * 0.5, 0.85], [ashore, near, BANK, 0.88], [there, x, y, 1]];
+  return [
+    together([strides(seconds, name, places, size, { flip, held: [x - rx, y - DEEP - small - 2, 1, 1] })], { pace: "linear", held: [0, 0, 1, 1, 0, 200], at: timeline(seconds)(line, (t) => [0, 0, 1, 1, 0, t > ashore ? 200 : water(t)]) }),
+    // The water parts around it.
+    paint(`<path d="M-19 0 C -13 4, 13 4, 19 0 M-25 -1 C -18 7.500, 18 7.500, 25 -1" fill="none" stroke="#e6f4fb" stroke-width="1.3" stroke-linecap="round"/>`, { around: [0, 0], pace: "linear", held: [rx, DEEP, 0], at: timeline(seconds)([0, start + 0.1, start + 0.4, up, ashore - 0.4, ashore, seconds], (t) => [over(t), Math.min(BANK, water(Math.min(t, ashore))) - 1, t > start + 0.2 && t < ashore - 0.1 ? 1 : 0]) }),
+  ];
 };
+const HERD = [[128, 40, 150, 46], [176, 112, 148, 46], [226, 186, 150, 46], [272, 262, 148, 46], [146, 78, 187, 54], [206, 166, 189, 54], [262, 254, 187, 54]];
+const COWS = 14;
+const fatCows = () => at("nile_bank", dusk, ...HERD.flatMap((cow, i) => wadesOut(COWS, "cow", cow, 0.3 + i * 0.9)), reedBed, paint(dreamEdge));
+const EATEN = 16;
+const thinCows = () => at("nile_bank", dusk,
+  // The thin cows come up beside the fat ones, and swallow them.
+  ...HERD.map(([rx, x, y, size], i) => {
+    const [bite, gone] = [9.4 + i * 0.6, 10.2 + i * 0.6];
+    return put("cow_walk_a", x, y, size, { ...still, flip: x < rx, pace: "linear", around: [x, y - size * 0.4], held: [0, 0, 1], at: timeline(EATEN)([0, bite, gone, gone + MOMENT, EATEN], (t) => (t <= bite ? [0, 0, 1, 1] : [size * 0.42, -size * 0.12, t <= gone ? 1 : 0, 0.06])) });
+  }),
+  ...HERD.flatMap(([, x, y, size], i) => wadesOut(EATEN, "cow_thin", [Math.min(334, x + 76), x + 40, y + 3, size], 0.3 + i * 0.5)),
+  reedBed, paint(dreamEdge),
+);
+const NIGHT = 11;
+// Stars between the pillars, and light on the water.
+const NIGHT_STARS = [[50, 24], [57, 36], [60, 22], [87, 30], [95, 41], [88, 54]];
+const GLINTS = [[204, 48], [236, 56], [272, 46], [300, 62], [254, 70]];
+const pharaohSleeps = () => at("palace_night",
+  put("pharaoh_asleep", 112, 200, 170, { loop: "breathe" }),
+  ...NIGHT_STARS.map(([x, y], i) => paint(`<circle cx="${x}" cy="${y}" r="${1 + (i % 3) * 0.3}" fill="#fff8dc"/>`, { loop: "twinkle", wait: i * 0.7 })),
+  // The river glistens in his dream.
+  together([paint(dreamCloud("nile_bank", 240, 66, [66, 116])), ...GLINTS.map(([x, y], i) => paint(`<path d="M${x - 7} ${y} q 7 -2.4 14 0 q -7 2 -14 0 Z" fill="#fff"/>`, { loop: "twinkle", wait: i * 0.8 }))],
+    { held: [0, 0, 1], at: timeline(NIGHT)([0, 2, 4, NIGHT], (t) => [0, 0, t < 3 ? 0 : 1]) }),
+);
 
 // One stalk with seven heads of grain: [x, y, turn] of each head.
 const HEADS = [[0, -98, 0], [-15, -88, -26], [15, -88, 26], [-23, -66, -46], [23, -66, 46], [-22, -42, -66], [22, -42, 66]];
-const EAR = [0, -5.5, -11, -16.5, -22]; // rows of kernels, up the ear
-const ear = ({ fill, line, wide }) => `<path d="M0 -24 V -42 M-3 -20 L -9 -38 M3 -20 L 9 -38 M-4 -12 L -13 -30 M4 -12 L 13 -30" stroke="${line}" stroke-width=".9" stroke-linecap="round"/>${EAR.map((y) => [-1, 1].map((side) => `<ellipse cx="${side * wide * 0.55}" cy="${y}" rx="${wide * 0.55}" ry="4.6" transform="rotate(${side * 26} ${side * wide * 0.55} ${y})" fill="${fill}" stroke="${line}" stroke-width="1"/>`).join("")).join("")}<ellipse cx="0" cy="-26" rx="${wide * 0.5}" ry="4.8" fill="${fill}" stroke="${line}" stroke-width="1"/>`;
+// A painted ear of wheat, with its thin whiskers behind it.
+const ear = ({ art, line }) => `<path d="M0 -38 V -58 M-3 -30 L -11 -52 M3 -30 L 11 -52 M-4 -18 L -15 -40 M4 -18 L 15 -40" stroke="${line}" stroke-width=".9" stroke-linecap="round"/><image href="img/kids/${art}.webp" x="-25" y="-46" width="50" height="50"/>`;
 const stalk = (x, y, look) => `<g transform="translate(${x} ${y})"><path d="M0 0 C -2 -40, 2 -70, 0 -96 ${HEADS.slice(1).map(([a, b]) => `M0 ${b + 26} Q ${a * 0.3} ${b + 12} ${a} ${b}`).join(" ")}" fill="none" stroke="${look.line}" stroke-width="3" stroke-linecap="round"/>${HEADS.map(([a, b, turn]) => `<g transform="translate(${a} ${b}) rotate(${turn}) scale(.86)">${ear(look)}</g>`).join("")}<path d="M0 -14 C -14 -18, -22 -30, -26 -40 C -14 -36, -4 -28, 0 -14 Z M0 -8 C 14 -12, 20 -20, 26 -30 C 12 -28, 4 -20, 0 -8 Z" fill="${look.leaf}" stroke="${look.line}" stroke-width="1.2"/></g>`;
-const PLUMP = { fill: "#f0c455", line: "#8a5f1e", wide: 8, leaf: "#a9b45a" };
-const THIN = { fill: "#b59a72", line: "#6d5334", wide: 3.6, leaf: "#a08a5e" };
+const PLUMP = { art: "wheat_ear", line: "#8a5f1e", leaf: "#a9b45a" };
+const THIN = { art: "wheat_ear_thin", line: "#6d5334", leaf: "#a08a5e" };
 const GRAIN = 12;
 const grainDream = () => at("wilderness_desert_road",
-  paint(`<rect x="-10" y="-10" width="380" height="220" fill="#4a3f8c" opacity=".2"/>`),
+  dusk,
   paint(shine(112, 120, 76, "#fff0b8", 0.9), { loop: "glow" }),
-  paint(stalk(112, 194, PLUMP), { around: [112, 194], held: [0, 0, 1, 1.2], at: timeline(GRAIN)([0, 0.6, 3.4, GRAIN], (t) => [0, 0, 1, t < 1 ? 0.2 : 1.2]) }),
-  paint(stalk(250, 194, THIN), { around: [250, 194], held: [0, 0, 1, 1.1, 5], at: timeline(GRAIN)([0, 4.6, 7, 8.4, 10, GRAIN], (t) => [0, 0, t < 4.7 ? 0 : 1, t < 5 ? 0.2 : 1.1, t < 8 ? 0 : t < 9 ? 8 : 4]) }),
+  paint(stalk(112, 194, PLUMP), { around: [112, 194], held: [0, 0, 1, 1.2], at: timeline(GRAIN)([0, 0.6, 3.4, 8.6, 10.4, GRAIN], (t) => [0, 0, t < 9 ? 1 : 0, t < 1 || t > 9 ? 0.2 : 1.2]) }),
+  paint(stalk(250, 194, THIN), { around: [250, 194], held: [0, 0, 1, 1.1, 0], at: timeline(GRAIN)([0, 4.6, 7, 8.4, 10, GRAIN], (t) => [0, 0, t < 4.7 ? 0 : 1, t < 5 ? 0.2 : 1.1, t < 8 ? 0 : t < 9 ? -14 : -4]) }),
+  paint(dreamEdge),
 );
 
 // Seven good years, then seven hungry ones, counted out in baskets.
@@ -165,10 +212,10 @@ const sevenAndSeven = () => at("egypt_hall",
 
 const RIDE = 11;
 const rides = () => {
-  const roll = [[0.4, 0, 0], [8, 196, 0]];
+  const roll = [[0.4, 0, 0], [8, 178, 0]];
   return at("ancient_city_street",
-    someone("man_blue", 318, { size: 100, ...LEFT }), someone("young_woman_joyful_gold", 278, { size: 96, ...LEFT }),
-    walking(RIDE, [put("joseph_egypt", -72, 172, 92, { ...air, ...still }), put("chariot", -68, 192, 96, still), put("horse", 8, 192, 92, still)], roll, { step: 0.34, hop: 1.5, inside: true, held: [196, 0] }),
+    someone("man_blue", 332, { size: 100, ...LEFT }), someone("young_woman_joyful_gold", 296, { size: 96, ...LEFT }),
+    walking(RIDE, [put("joseph_egypt", -72, 172, 92, { ...air, ...still }), put("chariot", -68, 192, 96, still), ...onFoot(RIDE, "horse", 8, 192, 92, [roll[0][0], roll.at(-1)[0]], { step: 0.24 })], roll, { step: 0.34, hop: 1.5, inside: true, held: [178, 0] }),
   );
 };
 
@@ -206,11 +253,14 @@ export const joseph = (chapter) => ({
     { from: 1, words: "Pharaoh is angry with his cupbearer and his baker, and he puts them in the same prison. Joseph takes care of them.", seconds: 10, parts: cell(someone("joseph_tunic", 92, { size: 110 }), someone("man_blue_sad", 214, { size: 108, ...LEFT }), someone("man_green_sad", 294, { size: 108, ...LEFT })) },
     { from: 5, words: "One night they each have a dream, and in the morning they are sad. “Don’t interpretations belong to God?” says Joseph. “Tell me your dreams.”", seconds: 12, parts: at("joseph_interprets_prison_dreams") },
     { from: 9, words: "The cupbearer saw a vine with three branches. It grew grapes, and he squeezed them into Pharaoh’s cup. In three days, says Joseph, you will work for Pharaoh again!", seconds: VINE, parts: vineDream() },
+    { from: 16, words: "The baker saw three baskets of bread on his head, and birds were eating from the top one. This dream is sad. In three days, says Joseph, the baker will die.", seconds: BIRDS, parts: breadDream() },
     { from: 20, words: "Three days later it all happens just as Joseph said. The cupbearer gives Pharaoh his cup again.", seconds: 10, parts: at("egypt_hall", someone("man_blue", 116, { size: 112 }), someone("pharaoh_talking", 246, { size: 122, ...LEFT })) },
     { from: 23, words: "“Please remember me,” Joseph had asked him. But the cupbearer forgets all about him.", seconds: 11, parts: [...cell(), someone("joseph_tunic", 150, { size: 112 }), dark(0.28)] },
   ]),
-  "GEN.41": () => storybook(chapter, "cows", "Pharaoh dreams of seven fat cows and seven thin cows. No one can tell him what it means but Joseph, and Joseph says the answer comes from God. Pharaoh puts Joseph in charge of Egypt, and he stores up grain so people will have food.", [
-    { from: 1, words: "Two years go by. One night Pharaoh dreams about seven fat cows by the river. Then seven thin cows come and eat them up!", seconds: COWS, parts: cowsFromTheRiver() },
+  "GEN.41": () => storybook(chapter, "cows", "Pharaoh dreams of seven fat cows and seven thin cows that come up out of the river. No one can tell him what it means but Joseph, and Joseph says the answer comes from God. Pharaoh puts Joseph in charge of Egypt, and he stores up grain so people will have food.", [
+    { from: 1, words: "Two years go by. One night Pharaoh is asleep, and he dreams that he is standing beside the Nile River.", seconds: NIGHT, parts: pharaohSleeps() },
+    { from: 2, words: "In his dream, seven cows come up out of the river. They are healthy and fat, and they eat the grass and reeds.", seconds: COWS, parts: fatCows() },
+    { from: 3, words: "Then seven sick, thin cows come up out of the river too. They eat up the seven fat cows! But they still look just as thin.", seconds: EATEN, parts: thinCows() },
     { from: 5, words: "He dreams again. Seven plump heads of grain grow on one stalk. Then seven thin ones swallow them up!", seconds: GRAIN, parts: grainDream() },
     { from: 8, words: "Pharaoh is troubled, and none of his wise men can tell him what it means. Then the cupbearer remembers Joseph!", seconds: 11, parts: at("egypt_hall", someone("pharaoh_troubled", 180, { size: 122 }), someone("man_blue", 74, { size: 110 }), someone("old_man_worried", 270, { size: 106, ...LEFT }), someone("man_green_sad", 324, { size: 104, ...LEFT })) },
     { from: 16, words: "They hurry Joseph out of prison. “I myself cannot do it,” he tells Pharaoh, “but God will give Pharaoh a sound answer.”", seconds: 11, parts: at("joseph_interprets_pharaoh_dreams") },

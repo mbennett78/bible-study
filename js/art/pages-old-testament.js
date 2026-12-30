@@ -9,6 +9,9 @@ import { DAY_SECONDS, DUST_SECONDS, GROW_SECONDS, LAND_SECONDS, LEAP_SECONDS, LI
 import { furnace } from "./friends-in-the-fire.js";
 import { burningBushStory } from "./burning-bush.js";
 import { elijahStory } from "./elijah-the-prophet.js";
+import { gideonStory } from "./gideon.js";
+import { hannahAndSamuel } from "./hannah-and-samuel.js";
+import { jacobAndEsau } from "./jacob-and-esau.js";
 import { josephForgives } from "./joseph-forgives.js";
 import { letMyPeopleGo } from "./let-my-people-go.js";
 import { joseph } from "./joseph-the-dreamer.js";
@@ -139,19 +142,6 @@ const rebekah = (chapter) =>
     ] },
   ]);
 
-// Jacob's dream on his way: a stairway to heaven, with angels (28:11-15).
-const ladder = (chapter) =>
-  storybook(chapter, "ladder", "Jacob walks alone and lies down with a stone for a pillow. He dreams of a stairway reaching up to heaven, with angels going up and down.", [
-    { from: 1, words: "Jacob leaves home and walks a long way alone.", seconds: 8, parts: [backdrop("desert_dusk"), put("stones", 300, 180, 70), someone("jacob_sad", 160, { mood: "cry" })] },
-    { from: 12, words: "He dreams of a stairway up to heaven, with angels going up and down. God promises to be with him.", seconds: 14, parts: [
-      backdrop("hills_night"), paint(starlight(), { loop: "twinkle" }),
-      paint(beam(206, 150), { at: shows(10, 35) }),
-      paint(`<path d="M150 176 L 196 0 M262 176 L 216 0 ${Array.from({ length: 9 }, (_, i) => `M${153 + i * 4.8} ${166 - i * 18} H ${259 - i * 4.8}`).join(" ")}" stroke="#ffe9a8" stroke-width="5" stroke-linecap="round" fill="none"/>`, { at: shows(12, 38) }),
-      put("angel_flying", 194, 104, 58, { ...air, loop: "float", at: { "0-20": [6, 60, 0], "40": [0, 40, 1], "100": [4, -20, 1] } }), put("angel_flying", 222, 88, 48, { ...air, flip: true, loop: "float", wait: 2, at: { "0-25": [-4, -40, 0], "45": [0, -20, 1], "100": [0, 50, 1] } }),
-      put("stones", 34, 190, 46), put("jacob_asleep", 88, 199, 147, { loop: "breathe" }),
-    ] },
-  ]);
-
 // Jacob bows, afraid of the brother he had wronged. Esau runs to meet him, and they weep (33:1-4).
 const brothers = (chapter) =>
   storybook(chapter, "brothers", "Jacob comes slowly toward his brother Esau, worried. Esau runs to meet him, and the two brothers hug.", [
@@ -243,22 +233,6 @@ const jordan = (chapter) =>
     ] },
   ]);
 
-// Hannah weeps and prays for a child (1:10-13), and Eli blesses her (1:17). Samuel is born (1:20).
-const hannah = (chapter) =>
-  storybook(chapter, "hannah", "Hannah is very sad. She prays to God for a child, and Eli the priest tells her to go in peace. Then God gives her a baby boy, Samuel.", [
-    { from: 1, words: "Hannah is very sad. She cries and prays to God for a child.", seconds: 11, parts: [backdrop("ancient_temple_interior"), someone("hannah_sad", 206, { mood: "cry", size: 138 }), someone("elder_red", 88, { size: 104 })] },
-    { from: 19, words: "God gives her a baby boy, and she names him Samuel.", seconds: 11, parts: [backdrop("home_room"), someone("hannah", 146, { size: 138 }), put("baby_in_basket", 234, 200, 82, { at: shows(3, 18) })] },
-  ]);
-
-// Samuel hears his name in the night and runs to Eli three times (3:3-8). Then he answers the Lord,
-// ready to listen (3:10).
-const samuel = (chapter) =>
-  storybook(chapter, "samuel", "In the night, young Samuel hears someone call his name. He runs to Eli, but Eli did not call. It is God who calls, and Samuel listens.", [
-    { from: 1, words: "Young Samuel lies down to sleep in the night.", seconds: 7, parts: [backdrop("home_night"), put("lamp_on_table", 306, 194, 54), put("samuel_boy_asleep", 170, 200, 174, { loop: "breathe" })] },
-    { from: 4, words: "Someone calls his name! He runs to Eli, but Eli did not call.", seconds: 8, parts: [backdrop("home_night"), put("lamp_on_table", 48, 194, 54), someone("elder_red", 266, { flip: true }), someone("samuel_boy", 150, { size: 92 })] },
-    { from: 10, words: "It is God who calls, and Samuel listens.", seconds: 11, parts: [backdrop("home_night"), paint(beam(180, 190), { at: shows(10, 45) }), put("lamp_on_table", 306, 194, 54), someone("samuel_boy", 180, { size: 114 })] },
-  ]);
-
 // David, the youngest, keeps the sheep (16:11). Samuel anoints him with oil (16:13). Later he plays
 // for King Saul, who feels better (16:23).
 const anointing = (chapter) =>
@@ -322,7 +296,7 @@ const fall = (chapter) =>
     { from: 2, words: "“We may eat the fruit of the trees of the garden,” she says. But God has told them not to eat from the tree in the middle, or they will die.", seconds: 11, parts: [
       backdrop("garden_eden_four_rivers"), put("serpent", 292, 196, 82, { loop: "sway" }), someone("eve_bare", 126, { size: 120 }), put("tree_grove", 126, 212, 112, air), put("wildflowers", 206, 200, 54, { loop: "sway" }),
     ] },
-    { from: 4, words: "“You will not surely die,” the serpent says. That is a lie! He tells her that the fruit will make her like God.", seconds: 10, parts: [backdrop("eden_serpent"), paint(tongue)] },
+    { from: 4, words: "“You will not surely die,” the serpent says. That is a lie! He tells her that the fruit will make her like God.", seconds: 10, parts: [backdrop("eden_serpent"), paint(tongue), put("tree_grove", 56, 210, 112, air), put("tree_grove", 148, 214, 112, air)] },
     { from: 6, words: "The fruit looks so good. Eve takes some and eats it. She gives some to Adam, and he eats it too.", seconds: 10, parts: [
       backdrop("garden_eden_four_rivers"), put("fruit_tree", 60, 184, 158, { loop: "sway" }), someone("eve_with_fruit", 158, { size: 116 }), someone("adam_bare", 262, { size: 118, flip: true }), put("tree_grove", 158, 225, 112, air), put("tree_grove", 262, 212, 112, air),
     ] },
@@ -364,7 +338,7 @@ const rainbow = (chapter) =>
     { from: 20, words: "After the flood, Noah becomes a farmer. He plants a vineyard, and big bunches of grapes grow there.", seconds: 10, parts: [
       backdrop("hill_country_olive_fig_trees"), ...[186, 252, 318].map((x, i) => put("grapevine_growing", x, 190 - (i % 2) * 8, 92, { loop: "sway", wait: i * 1.7 })), someone("noah_relieved_joy", 98, { size: 116 }),
     ] },
-    { from: 21, words: "One day Noah drinks too much of the wine. He falls asleep in his tent, and he is not covered up.", seconds: 10, parts: [
+    { from: 21, words: "One day Noah drinks too much wine. He falls fast asleep in his tent, and he needs a cover.", seconds: 10, parts: [
       backdrop("hills_dusk"), paint(tent(180, 176, 1.25)), put("grapevine_growing", 50, 190, 88, { loop: "sway" }),
     ] },
     { from: 22, words: "Noah’s son Ham sees him there. Ham goes out and tells his two brothers, Shem and Japheth.", seconds: 10, parts: [
@@ -392,13 +366,6 @@ const babel = (chapter) =>
     ] },
   ], 0);
 
-// Jacob, his father's blessing, and Esau's tears (Genesis 27:18-29, 30-38).
-const blessing = (chapter) =>
-  storybook(chapter, "blessing", "Isaac is old and cannot see. Jacob pretends to be his brother Esau, and he gets the blessing. Then Esau comes and cries.", [
-    { from: 18, words: "Isaac is old and cannot see. Jacob wears goat skins so he will feel like his brother Esau, and Isaac gives him the blessing.", seconds: 12, parts: [backdrop("jacob_receives_isaac_blessing")] },
-    { from: 30, words: "Esau comes home and finds out what Jacob did. He cries out loud.", seconds: 10, parts: [backdrop("esau_discovers_blessing", { hush: true })] },
-  ]);
-
 // Jacob meets Rachel, is tricked by Laban, and marries her too (Genesis 29:9-30).
 const rachel = (chapter) =>
   storybook(chapter, "rachel", "Jacob meets Rachel at a well. He works seven years to marry her, but her father gives him Leah instead. Then he marries Rachel too, and works seven more years.", [
@@ -424,17 +391,6 @@ const tablets = () =>
       paint(rain, { loop: "rain" }), someone("man_green_sad", 60, { size: 88 }), someone("youth_rust_sad", 112, { size: 78 }), someone("young_woman_worried_rust", 316, { size: 90, flip: true }),
     ] },
     { seconds: 12, parts: [backdrop("desert_road_dawn"), put("mount_sinai", 256, 158, 140, { ...air, wide: true }), paint(beam(180, 130)), someone("moses_reading_tablets", 180, { size: 120 }), someone("man_green", 62, { size: 98 }), someone("joshua", 300, { flip: true, size: 100 }), someone("young_woman_standing_plum", 112, { size: 78 })] },
-  ]);
-
-// Three hundred men with horns, jars and torches; the jars break, they shout, and the army flees
-// (7:16-22).
-const gideon = (chapter) =>
-  storybook(chapter, "gideon", "At night Gideon and his few men stand around a big camp, each with a jar that hides a torch. They break the jars, the lights blaze, they shout, and the enemy army runs away.", [
-    { from: 1, words: "Gideon has only a few men. At night they stand around the big camp with torches hidden in jars.", seconds: 9, parts: [backdrop("hills_night"), paint(starlight(), { loop: "twinkle" }), ...[60, 130, 200, 270, 330].map((x, i) => paint(tent(x, 138 + (i % 2) * 6, 0.42))), ...[["joshua", 180], ["man_green", 104], ["youth_rust", 256]].flatMap(([n, x]) => [someone(n, x, { size: 98 }), put("water_pitcher", x + 34, 192, 32)])] },
-    { from: 19, words: "They break the jars, the lights blaze, they shout, and the enemy army runs away.", seconds: 13, parts: [
-      backdrop("hills_night"), ...[60, 130, 200, 270, 330].map((x, i) => paint(tent(x, 138 + (i % 2) * 6, 0.42))),
-      ...[["joshua", 180], ["man_green", 104], ["youth_rust", 256], ["man_blue", 34], ["elisha", 316]].flatMap(([n, x], i) => [someone(n, x, { size: 98 }), put("water_pitcher", x + 34, 192, 32, { at: { "0-12": [0, 0, 1], "18-100": [0, 6, 0, 0.6, 50] } }), paint(`<path d="M${x + 34} 178 v-34" stroke="#6f4424" stroke-width="5" stroke-linecap="round"/>${flames(x + 34, 148, 0.42)}`, { loop: "flicker", wait: i * 0.2, at: shows(14, 20) })]),
-    ] },
   ]);
 
 // A widow is about to lose her sons (4:1). She pours, and the oil fills every jar (4:3-7).
@@ -560,13 +516,6 @@ const moriah = (chapter) =>
     { from: 13, words: "God has provided a ram, caught in the bushes. Abraham names that place The LORD Will Provide.", seconds: 10, parts: [backdrop("father_son_relieved_after_rescue")] },
   ]);
 
-// The twins grow up (25:27). Esau comes in tired and hungry and trades his birthright for stew (25:29-34).
-const stew = (chapter) =>
-  storybook(chapter, "stew", "Isaac and Rebekah have twin boys, Esau and Jacob. Esau loves to hunt, and Jacob stays by the tents. One day Esau is so hungry that he trades his birthright to Jacob for some stew.", [
-    { from: 1, words: "Isaac and Rebekah have twin boys, Esau and Jacob.", seconds: 9, parts: [backdrop("wilderness_desert_road"), paint(tent(180, 172, 1.7)), someone("man_blue", 96, { size: 110 }), someone("rebekah_joyful", 264, { size: 110, flip: true }), put("baby_in_basket", 158, 197, 62, { loop: "sway" }), put("baby_in_basket", 208, 198, 62, { wait: 2 })] },
-    { from: 29, words: "Esau comes home tired and very hungry. He trades his birthright to Jacob for a bowl of stew.", seconds: 11, parts: [backdrop("esau_sells_birthright")] },
-  ]);
-
 // Daniel and his friends are taken to Babylon (1:1-7). They ask for vegetables and water (1:8-16),
 // and the king finds no one like them (1:17-20).
 const vegetables = (chapter) =>
@@ -640,7 +589,7 @@ const eden = (chapter) =>
     { from: 21, words: "But not one of them is the right helper for Adam. So God makes him fall into a deep sleep. He takes one of Adam’s ribs, and from it He makes a woman.", seconds: 12, parts: [
       backdrop("garden_eden_four_rivers"), paint(shadow(0.32)), paint(beam(190, 150)), put("adam_asleep", 150, 200, 108, { ...air, loop: "breathe" }), put("tree_grove", 208, 214, 92, air), put("tree_grove", 280, 218, 78, air), put("grass", 86, 210, 52, { ...air, loop: "sway" }), put("wildflowers", 280, 202, 54, { loop: "sway" }),
     ] },
-    { from: 22, words: "God brings her to Adam, and Adam is so glad! “This is now bone of my bones and flesh of my flesh,” he says.", seconds: 10, parts: [backdrop("adam_eve_eden")] },
+    { from: 22, words: "God brings her to Adam, and Adam is so glad! “This is now bone of my bones and flesh of my flesh,” he says.", seconds: 10, parts: [backdrop("adam_eve_eden"), put("tree_grove", 78, 220, 116, air), put("tree_grove", 156, 224, 112, air)] },
   ]);
 
 // Cain and Abel bring gifts to God, and Cain is angry (Genesis 4:3-7). He takes his brother's life, and God
@@ -662,7 +611,7 @@ const cain = (chapter) =>
     { from: 8, words: "Cain does not listen. “Let us go out to the field,” he says to his brother Abel.", seconds: 10, parts: [
       backdrop("wilderness_desert_road"), put("grass", 58, 198, 76, { loop: "sway" }), someone("james_son_of_zebedee_angry", 136, { size: 116 }), someone("reuben", 220, { size: 114 }), put("grass", 304, 200, 72, { loop: "sway", wait: 2 }),
     ] },
-    { from: 8, words: "Out in the field, Cain takes his brother’s life.", seconds: 10, parts: [backdrop("cain_abel_aftermath", { hush: true })], gentle: [backdrop("green_pasture", { hush: true })] },
+    { from: 8, words: "Out in the field, Cain hurts his brother so badly that Abel dies.", seconds: 10, parts: [backdrop("cain_abel_aftermath", { hush: true })], gentle: [backdrop("green_pasture", { hush: true })] },
     { from: 9, words: "“Where is your brother Abel?” God asks. “I do not know!” Cain answers. “Am I my brother’s keeper?”", seconds: 10, parts: [backdrop("desert_dusk"), paint(beam(180, 150)), someone("james_son_of_zebedee_angry", 180, { size: 114 })] },
     { from: 10, words: "But God knows what Cain has done. Now the ground will not grow food for him, and he must wander from place to place.", seconds: 11, parts: [
       backdrop("desert_dusk"), someone("james_son_of_zebedee_worried", 178, { size: 116 }), put("stones_bare", 76, 200, 82), put("grass", 292, 202, 58),
@@ -736,7 +685,7 @@ const seraphs = onePicture("In the temple, Isaiah sees a bright throne, smoke, a
 const malachi = onePicture("The prophet Malachi teaches the people, with baskets of grain beside him.", "Malachi gives the people God’s message: come back to Me, and bring your whole gift.", "malachi_prophetic_teaching");
 
 export const OLD_TESTAMENT_PAGES = {
-  blessing: { caption: "Jacob takes Esau’s blessing", draw: blessing },
+  blessing: { caption: "Jacob takes Esau’s blessing", draw: jacobAndEsau },
   rachel: { caption: "Jacob meets Rachel", draw: rachel },
   tabernacle: { caption: "The cloud covers the tabernacle", draw: tabernacle },
   bronze: { caption: "People look at the bronze snake and live", draw: bronze },
@@ -767,7 +716,7 @@ export const OLD_TESTAMENT_PAGES = {
   abram: { caption: "Abram goes where God leads him", draw: abram },
   visitors: { caption: "Sarah laughs at God’s wonderful promise", draw: visitors },
   isaac: { caption: "God keeps Isaac safe", draw: moriah },
-  stew: { caption: "Esau trades his birthright for stew", draw: stew },
+  stew: { caption: "Esau trades his birthright for stew", draw: jacobAndEsau },
   vegetables: { caption: "Daniel and his friends ask for vegetables", draw: vegetables },
   samson: { caption: "God makes Samson strong", draw: samsonStory },
   kingdavid: { caption: "David dances before the Lord", draw: kingDavid },
@@ -775,7 +724,7 @@ export const OLD_TESTAMENT_PAGES = {
   stars: { caption: "God promises Abram a family as many as the stars", draw: stars },
   isaacborn: { caption: "God keeps His promise, and Isaac is born", draw: isaacBorn },
   rebekah: { caption: "God leads the way to Rebekah", draw: rebekah },
-  ladder: { caption: "God promises to be with Jacob wherever he goes", draw: ladder },
+  ladder: { caption: "God promises to be with Jacob wherever he goes", draw: jacobAndEsau },
   brothers: { caption: "Jacob and Esau hug again", draw: brothers },
   joseph: { caption: "Joseph is taken far from home", draw: joseph },
   dreams: { caption: "Joseph explains Pharaoh’s dreams", draw: joseph },
@@ -790,9 +739,9 @@ export const OLD_TESTAMENT_PAGES = {
   tablets: { caption: "God gives Moses the Ten Commandments", draw: tablets },
   jordan: { caption: "God’s people cross the Jordan on dry ground", draw: jordan },
   walls: { caption: "The walls of Jericho fall down", draw: wallsOfJericho },
-  gideon: { caption: "God helps Gideon and his few men", draw: gideon },
-  hannah: { caption: "Hannah prays, and God gives her Samuel", draw: hannah },
-  samuel: { caption: "Samuel listens when God calls", draw: samuel },
+  gideon: { caption: "God helps Gideon and his few men", draw: gideonStory },
+  hannah: { caption: "Hannah prays, and God gives her Samuel", draw: hannahAndSamuel },
+  samuel: { caption: "Samuel listens when God calls", draw: hannahAndSamuel },
   anointing: { caption: "God chooses David", draw: anointing },
   giant: { caption: "God helps David stand up to Goliath", draw: giant },
   solomon: { caption: "Solomon asks God for wisdom", draw: solomon },
