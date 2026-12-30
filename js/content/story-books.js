@@ -100,6 +100,7 @@ export const STORY_BOOKS = [
   ["John gets the people ready", "LUK 3"],
   ["The good Samaritan", "LUK 10", 9],
   ["The road to Emmaus", "LUK 24", 6],
+  ["Jesus feeds five thousand people", "JHN 6", 8],
   ["The Last Supper with Jesus’ friends", "JHN 13-14"],
   ["Mary’s gift for Jesus", "JHN 12"],
   ["Mary sees Jesus alive", "JHN 20-21", 9],
