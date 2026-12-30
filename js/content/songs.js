@@ -302,6 +302,29 @@ export const SONGS = [
   { id: "zacchaeus", title: "Zacchaeus Was a Wee Little Man", by: "Traditional", year: "", at: ["LUK.19.4"], note: "He climbed a tree to see Jesus, and Jesus came to his house.", topics: ["grace"], listen: [["C8GJXE7e5s0", CEDARMONT]], kids: true },
 ];
 
+// Songs about a theme that would suit any chapter on it, offered when a chapter has no song of its own. A song
+// about one story, such as Jonah or Jericho, doesn't belong here, and neither do children's songs.
+export const ANYWHERE = {
+  baptism: "happyday river downriver water inthewater".split(" "),
+  christmas: "hark joy emmanuel silentnight shepherds".split(" "),
+  comfort: "abide sparrow foundation itiswell shepherd hardfought psalm46 rescue storm".split(" "),
+  creation: "creatures bright howgreat fathersworld howgreatis".split(" "),
+  cross: "paidall ruggedcross werethere wondrous hereworship howdeep christalone".split(" "),
+  following: "vision haveown higher surrender takemylife trustobey buildlife magnified seekye yourway".split(" "),
+  word: "young standing takeyouword thyword".split(" "),
+  grace: "amazing paidall justasiam mercymore ithankgod reallygrace goodbyeyest thankfree thankblood redeemed".split(" "),
+  heaven: "flyaway rollcalled hymnheaven imagine".split(" "),
+  spirit: "breathe showers holyspirit".split(" "),
+  love: "tie friend godsoloved goodfather howdeep bylove".split(" "),
+  praise: "oldhundredth count holy praisemysoul reasons givethanks justgrateful greatthings thousandhal whatagod worthyofall gratitude praise".split(" "),
+  prayer: "vision needthee sweethour friend ineedyou openeyes".split(" "),
+  resurrection: "crown arose helives christalone livinghope praisethename".split(" "),
+  telling: "tellstory sendlight lightofworld hereiam bylove myjesus".split(" "),
+  temptation: "justasiam whiter cleanheart ineedyou eastwest blacktrain slowfade yourway".split(" "),
+  trust: "faithfulness foundation believed itiswell leaning mighty solidrock trustobey cornerstone everlasting firmfoundation ourgod takeyouword trustgod trustinyou".split(" "),
+  identity: "madeformore yetnoti nolonger redeemed whoami whoyousay yousay".split(" "),
+};
+
 // What each book is mostly about, for a chapter that has no song of its own: the topic to offer songs
 // from, and the chapter where that topic starts.
 export const THEMES = {

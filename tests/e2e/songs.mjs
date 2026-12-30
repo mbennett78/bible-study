@@ -127,7 +127,7 @@ try {
     await page.click('.ref-tile[data-tab="songs"]');
     check(
       "a chapter with no song of its own offers some on its theme, and the book's others",
-      /go well with Job 5/.test(await page.textContent("#refPanel")) &&
+      /No song here comes from Job 5/.test(await page.textContent("#refPanel")) &&
         /Comfort in hard times/.test(await page.textContent("#refPanel")) &&
         (await titles(page)).length === 6 &&
         (await titles(page)).includes("Blessed Be Your Name"),
@@ -137,6 +137,15 @@ try {
       "children's songs have no radio, and their links out are for grown-ups",
       !(await page.$(".song-radio")) &&
         (await page.$$eval(".song-out a", (a) => a.every((x) => x.closest(".song-grownups")))),
+    );
+    await ctx.close();
+  }
+  {
+    const { ctx, page } = await visit({ book: "1KI", chapter: 20 }, phone);
+    await page.click('.ref-tile[data-tab="songs"]');
+    check(
+      "a children's song or one about another story isn't offered on 1 Kings 20",
+      (await titles(page)).length >= 3 && !/Jonah|Arky|Won't Worry/.test((await titles(page)).join()),
     );
     await ctx.close();
   }

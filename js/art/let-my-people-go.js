@@ -1,6 +1,6 @@
 // Moses and Pharaoh (Exodus 5 to 12): the troubles that come to Egypt, the first Passover, and the way out.
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
-import { MOMENT, fromTo, puff, splash, timeline, walking } from "./real-motion.js";
+import { fromTo, MOMENT, onFoot, puff, splash, timeline, walking } from "./real-motion.js";
 import { beam, shadow, shine, table } from "./scenery.js";
 
 const LEFT = { flip: true };
@@ -56,27 +56,50 @@ const digForWater = () => at("nile_shore_red",
 );
 
 /* ---------- Frogs, gnats and flies ---------- */
-const FROG = `<g stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"><path d="M-11 0 C -18 -2, -17 -10, -10 -9 Z M11 0 C 18 -2, 17 -10, 10 -9 Z" fill="#5f7a28"/><path d="M-12 -4 C -12 -15, -6 -19, 0 -19 C 6 -19, 12 -15, 12 -4 C 11 1, -11 1, -12 -4 Z" fill="#8aa63c"/><path d="M-7 -1 C -7 -9, 7 -9, 7 -1 Z" fill="#e4eeb0" stroke="none"/><circle cx="-6.4" cy="-19" r="4.4" fill="#8aa63c"/><circle cx="6.4" cy="-19" r="4.4" fill="#8aa63c"/></g><circle cx="-6" cy="-19.4" r="2.2" fill="#20180f"/><circle cx="6.6" cy="-19.4" r="2.2" fill="#20180f"/><path d="M-5 -11.5 Q 0 -8.5 5 -11.5" stroke="${INK}" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M-9 0 l-4 2 M-7 0 l-1 2.6 M9 0 l4 2 M7 0 l1 2.6" stroke="#5f7a28" stroke-width="2.2" stroke-linecap="round"/>`;
 const HOPS = 12;
-// A frog hops along from place to place: [x, y], a hop at each time.
+// A frog sits, then leaps along from place to place: [x, y], a leap at each time.
+const LEAP = 0.55;
 const frog = (places, size, first, every = 1.3) => {
   const [[sx, sy]] = places;
   const hops = places.length - 1;
+  const step = (t) => Math.min(hops - 1, Math.max(0, Math.floor((t - first + 0.0001) / every)));
+  const along = (t) => Math.min(1, Math.max(0, (t - first - step(t) * every) / LEAP));
   const spot = (t) => {
-    const i = Math.min(hops - 1, Math.max(0, Math.floor((t - first) / every)));
-    const s = Math.min(1, Math.max(0, (t - first - i * every) / 0.5));
-    const [[x0, y0], [x1, y1]] = [places[i], places[i + 1]];
-    return [x0 + (x1 - x0) * s - sx, y0 + (y1 - y0) * s - sy - 26 * size * 4 * s * (1 - s)];
+    const [[x0, y0], [x1, y1]] = [places[step(t)], places[step(t) + 1]];
+    const s = along(t);
+    return [x0 + (x1 - x0) * s - sx, y0 + (y1 - y0) * s - sy - Math.max(9, size * 0.75) * 4 * s * (1 - s)];
   };
-  const times = [0, ...Array.from({ length: hops }, (_, i) => fromTo(first + i * every, first + i * every + 0.5, 8)).flat(), HOPS];
-  return paint(`<g transform="translate(${sx} ${sy}) scale(${size})">${FROG}</g>`, { pace: "linear", around: [sx, sy], held: spot(first + every * 1.9), at: timeline(HOPS)(times, spot) });
+  const times = [0, ...Array.from({ length: hops }, (_, i) => {
+    const start = first + i * every;
+    return [start - MOMENT, start, start + MOMENT, ...fromTo(start, start + LEAP, 8).slice(1, -1), start + LEAP - MOMENT, start + LEAP];
+  }).flat(), HOPS];
+  const still = spot(first + every * 0.8);
+  // Which way it faces changes where it lands, so each way it looks is its own drawing.
+  const looks = [["frog", false], ["frog", true], ["frog_leaping", false], ["frog_leaping", true]];
+  const shown = (t, [name, flip]) => {
+    const [i, s] = [step(t), along(t)];
+    const inAir = s > 0.001 && s < 0.999;
+    return name === (inAir ? "frog_leaping" : "frog") && flip === places[i + 1][0] < places[i][0] ? 1 : 0;
+  };
+  return looks.filter(([, flip]) => places.some(([x], i) => i && x < places[i - 1][0] === flip)).map(([name, flip]) =>
+    put(name, sx, sy, size * (name === "frog" ? 1 : 1.4), { flip, loop: "", shade: false, pace: "linear", held: [...still, shown(first + every * 0.8, [name, flip])], at: timeline(HOPS)(times, (t) => [...spot(t), shown(t, [name, flip])]) }));
 };
-const NEARBY = [[[90, 192], [128, 186], [166, 192], [206, 186], [246, 192]], [[352, 190], [314, 184], [280, 190], [244, 182]], [[206, 168], [180, 162], [152, 168], [124, 162]], [[300, 170], [328, 163], [300, 156], [272, 163]]];
-const frogsEverywhere = () => at("frogs", ...NEARBY.map((places, i) => frog(places, [1.15, 1, 0.72, 0.62][i], 0.8 + i * 0.55, 1.5)));
+// Down the steps, over the floor and the mat: each frog has somewhere to land.
+const NEARBY = [
+  [[[270, 81], [262, 90], [250, 99], [240, 110], [258, 113]], 14, 1.2, 1.6],
+  [[[204, 104], [218, 112], [204, 120], [224, 116]], 13, 0.6, 1.9],
+  [[[290, 119], [266, 122], [242, 118], [268, 126]], 18, 2.1, 1.8],
+  [[[164, 146], [196, 144], [228, 140], [200, 148]], 21, 0.9, 1.7],
+  [[[236, 170], [204, 166], [172, 172], [200, 176]], 26, 1.7, 2],
+  [[[346, 197], [312, 199], [274, 196], [236, 199], [196, 197]], 34, 0.5, 1.5],
+];
+const frogsEverywhere = () => at("frogs", ...NEARBY.flatMap((one) => frog(...one)));
 const BED = `<path d="M150 194 V 158 H 318 V 194 M156 194 v6 M312 194 v6" fill="#a9713f" stroke="${INK}" stroke-width="2"/><path d="M146 160 C 150 144, 176 146, 200 146 H 296 C 318 146, 324 152, 322 162 V 176 C 280 182, 200 182, 146 174 Z" fill="#e8dcc0" stroke="${INK}" stroke-width="2"/><path d="M196 146 H 296 C 318 146, 324 152, 322 162 V 176 C 290 181, 240 182, 196 179 Z" fill="#3f6fa8" stroke="${INK}" stroke-width="2"/><path d="M222 146 V 181 M250 146 V 182 M278 146 V 181 M304 147 V 179" stroke="#e2b64a" stroke-width="4"/>`;
 const frogsInBed = () => palace(
   paint(`<g transform="translate(0 -10)">${BED}</g>`),
-  frog([[190, 137], [218, 136], [246, 137], [274, 136]], 0.95, 1), frog([[300, 137], [270, 136], [240, 137]], 0.85, 2.2, 1.7), frog([[340, 194], [306, 198], [268, 194], [230, 198], [196, 194]], 1.05, 0.7, 1.5), frog([[16, 198], [44, 192], [70, 198]], 1, 1.7, 2.2),
+  // Along the bed, down to the floor, and all around.
+  ...frog([[166, 137], [194, 137], [222, 137], [194, 137], [222, 137]], 25, 0.8, 1.8), ...frog([[298, 138], [272, 138], [250, 138], [274, 138]], 22, 1.9, 2.3), ...frog([[312, 138], [338, 172], [346, 194]], 24, 3.2, 1.9),
+  ...frog([[24, 176], [50, 180], [30, 186]], 22, 1.1, 2.2), ...frog([[334, 196], [300, 199], [262, 196], [224, 199], [188, 196]], 31, 0.6, 1.5), ...frog([[14, 198], [48, 199]], 30, 2.6, 2), ...frog([[140, 188], [166, 192], [142, 197]], 23, 1.4, 2.4),
   someone("pharaoh_troubled", 104, { size: 124 }),
 );
 // Small dark specks that wander in the air: swarms of gnats, and flies with wings.
@@ -136,12 +159,12 @@ const lightInside = () => at("home_room",
 const NIGHT = `<path d="M24 34 H 86 V 120 H 24 Z" fill="#22305e"/><circle cx="66" cy="54" r="8" fill="#f4f0dc"/><g fill="#fff6cf"><circle cx="36" cy="48" r="1.2"/><circle cx="48" cy="70" r="1"/><circle cx="34" cy="86" r="1.2"/><circle cx="76" cy="84" r="1"/></g>`;
 /* ---------- Out of Egypt ---------- */
 const MARCH = 14;
-const CROWD = [["boy_standing", -46, 196, 80], ["donkey", -96, 194, 90], ["young_woman_joyful_gold", -150, 194, 106], ["lamb", -188, 196, 50], ["man_blue", -236, 194, 110], ["girl_joyful", -280, 196, 80], ["goat", -316, 196, 54], ["old_man_joyful", -362, 194, 106]];
+const CROWD = [["boy_standing", -46, 196, 80], ["donkey", -96, 194, 90], ["young_woman_joyful_gold", -150, 194, 106], ["sheep", -188, 196, 52], ["man_blue", -236, 194, 110], ["girl_joyful", -280, 196, 80], ["goat", -316, 196, 54], ["old_man_joyful", -362, 194, 106]];
 const BACK = [["cow", -70, 162, 62], ["young_man_joyful_rust", -120, 162, 84], ["young_woman_joyful_plum", -166, 162, 82], ["ox", -218, 162, 62], ["man_green", -262, 162, 84], ["camel", -318, 162, 84]];
 const marchOut = () => at("desert_road_dawn",
   paint(beam(300, 200, "#ffe2a4"), { loop: "glow" }),
   ...[...BACK, ["elder_red", 26, 194, 112], ...CROWD].map(([name, x, y, size], i) =>
-    walking(MARCH, [put(name, x + 60, y, size, { ...still, flip: name === "camel" })], [[0.2, x + 60, y], [13.4, x + 332, y]], { step: 0.5 + (i % 4) * 0.05, hop: 1.9, held: [200, 0] })),
+    walking(MARCH, onFoot(MARCH, name, x + 60, y, size, [0.2, 13.4]), [[0.2, x + 60, y], [13.4, x + 332, y]], { step: 0.5 + (i % 4) * 0.05, hop: 1.9, held: [200, 0] })),
   walking(MARCH, [put("moses_staff_solemn", 146, 194, 120, still)], [[0.2, 146, 194], [13.4, 418, 194]], { step: 0.6, hop: 1.7, held: [140, 0] }),
 );
 

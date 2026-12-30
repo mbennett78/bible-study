@@ -1,7 +1,7 @@
 // Joseph's brothers come to Egypt for food, and he forgives them (Genesis 42 to 45).
 import { backdrop, changes, paint, put, someone, storybook } from "./picture-book.js";
-import { MOMENT, timeline, walking } from "./real-motion.js";
-import { shadow, table } from "./scenery.js";
+import { MOMENT, onFoot, timeline, traveling, walking } from "./real-motion.js";
+import { table } from "./scenery.js";
 
 const LEFT = { flip: true };
 const still = { loop: "" };
@@ -12,10 +12,18 @@ const SACK = `<path d="M-19 0 C -25 -14, -22 -30, -13 -36 L -16 -43 C -8 -40, 8 
 const GRAIN = `<path d="M-13 -38 C -8 -47, 8 -47, 13 -38 C 6 -35, -6 -35, -13 -38 Z" fill="#edc458" stroke="#8a5f1e" stroke-width="1.3"/><path d="M-6 -41 h2 M0 -43 h2 M5 -40 h2 M-1 -39 h2" stroke="#a8761f" stroke-width="1.3" stroke-linecap="round"/>`;
 const sack = (x, y, s = 1, full = true) => paint(`<g transform="translate(${x} ${y}) scale(${s})">${SACK}${full ? GRAIN : ""}</g>`);
 const PURSE = `<path d="M-8 6 C -11 -1, -6 -6, -4 -8 L -6 -12 L 0 -10 L 6 -12 L 4 -8 C 6 -6, 11 -1, 8 6 C 4 8, -4 8, -8 6 Z" fill="#8d5f3c" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/><path d="M-4 -8 H 4" stroke="#e7c983" stroke-width="1.8"/><circle cx="9" cy="6" r="3" fill="#dfe5e8" stroke="#66717a" stroke-width="1"/><circle cx="-1" cy="8" r="3" fill="#dfe5e8" stroke="#66717a" stroke-width="1"/>`;
-const CUP = `<path d="M-9 -12 H 9 C 9 0, 5 4, 2 5 V 11 H 6 V 14 H -6 V 11 H -2 V 5 C -5 4, -9 0, -9 -12 Z" fill="#dbe3e8" stroke="#56616a" stroke-width="1.6" stroke-linejoin="round"/><path d="M-5 -8 C -5 -3, -4 0, -2 1" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M-8.6 -7 H 8.6" stroke="#9fb0ba" stroke-width="1.4"/>`;
-// Something goes down into the mouth of a sack at [x, y] and is hidden by it.
-const hides = (seconds, thing, x, y, start) =>
-  paint(`<g transform="translate(${x} ${y - 46})">${thing}</g>`, { held: [0, -24, 1], at: timeline(seconds)([0, start - 0.5, start, start + 1.4, start + 2.6, start + 2.6 + MOMENT, seconds], (t) => (t < start ? [0, -34, t < start - 0.1 ? 0 : 1] : t < start + 0.1 ? [0, -34, 1] : t < start + 2 ? [0, -20, 1] : [0, 26, t > start + 2.6 ? 0 : 1])) });
+// A servant leans over an open sack, puts in what he is holding, and stands up again with empty hands.
+const LEAN = 30;
+const putsIn = (seconds, holding, x, size, start, { flip, full = 1.15 } = {}) => {
+  const side = flip ? -1 : 1;
+  const lean = (from, to) => ({ ...still, flip, shade: false, around: [x, 194], held: [0, 0, holding === from ? 1 : 0, 1, 0], at: timeline(seconds)([0, start, start + 1.5, start + 2, start + 2 + MOMENT, start + 3.6, seconds], to) });
+  const turn = (t) => (t > start + 1 && t < start + 2.5 ? side * LEAN : 0);
+  return [
+    put(holding, x, 194, size, lean(holding, (t) => [0, 0, t > start + 2 ? 0 : 1, 1, turn(t)])),
+    put("servant_empty_hands", x, 194, size, lean("", (t) => [0, 0, t > start + 2 ? 1 : 0, 1, turn(t)])),
+    sack(x + side * size * 0.48, 198, full),
+  ];
+};
 // Heads bowed, a little at a time.
 const bowing = (seconds, name, x, size, i, y = 194) =>
   put(name, x, y, size, { ...still, around: [x, y], held: [0, 0, 1, 1, 13], at: timeline(seconds)([0, 1 + i * 0.35, 2.4 + i * 0.35, seconds - 1.6, seconds], (t) => [0, 0, 1, 1, t > 2 && t < seconds - 1 ? 14 : 0]) });
@@ -25,35 +33,32 @@ const TRIP = 12;
 // They come into view from the left.
 const FAR = 330;
 const travels = (who) => at("wilderness_desert_road",
-  walking(TRIP, [put("donkey", 28 - FAR, 192, 90, still), ...who.map(([name, x, size]) => put(name, x - FAR, 194, size, still))], [[0.3, 0, 194], [10, FAR + 22, 194]], { step: 0.5, hop: 1.8, inside: true, held: [FAR, 0] }),
+  ...traveling(TRIP, [["donkey", 28 - FAR, 90, 192], ...who.map(([name, x, size]) => [name, x - FAR, size])], FAR + 22, [0.3, 10], { held: FAR }),
 );
 const FILLS = 12;
 const sacksFilled = () => at("egypt_hall",
-  someone("joseph_egypt", 60, { size: 114 }), someone("simeon", 124, { size: 102 }),
-  hides(FILLS, PURSE, 214, 196, 2), hides(FILLS, PURSE, 268, 196, 4.6),
-  sack(214, 197, 1.05), sack(268, 197, 1.05),
-  someone("servant_male_jug", 326, { size: 106, ...LEFT }),
+  someone("joseph_egypt", 40, { size: 114 }), someone("simeon", 96, { size: 100 }),
+  ...putsIn(FILLS, "servant_purse", 158, 116, 1.6), ...putsIn(FILLS, "servant_purse", 326, 116, 4.4, { flip: true }),
 );
 const OPENS = 12;
 const silverInSacks = () => at("home_room",
   someone("jacob_older_staff", 58, { size: 116 }), someone("benjamin", 112, { size: 88 }),
   someone("asher", 330, { size: 102, ...LEFT }), someone("reuben_worried", 272, { size: 104, ...LEFT }),
-  ...[[178, 1.8], [222, 3.6]].map(([x, start]) => paint(`<g transform="translate(${x} 150)">${PURSE}</g>`, { held: [0, -6, 1], at: timeline(OPENS)([0, start, start + 0.9, start + 1.3, OPENS], (t) => [0, t <= start ? 24 : t < start + 1 ? -12 : -6, t <= start ? 0 : 1]) })),
-  sack(178, 197), sack(222, 197),
+  // The bags of silver lie in the open sacks.
+  ...[178, 222].map((x) => paint(`<g transform="translate(${x} 151)">${PURSE}</g>`)),
+  sack(178, 197, 1, false), sack(222, 197, 1, false),
 );
 
 /* ---------- The silver cup ---------- */
 const HIDES = 11;
 const cupHidden = () => at("egypt_hall",
-  someone("joseph_egypt", 88, { size: 118 }),
-  hides(HIDES, CUP, 210, 196, 2.4), sack(210, 197, 1.15), sack(154, 192, 0.95),
-  someone("servant_male_jug", 276, { size: 110, ...LEFT }),
-  paint(shadow(0.18)),
+  someone("joseph_egypt", 74, { size: 118 }), sack(136, 190, 0.9),
+  ...putsIn(HIDES, "servant_silver_cup", 212, 130, 2, { full: 1.3 }),
 );
 const CHASE = 12;
 const chased = () => at("wilderness_desert_road",
-  walking(CHASE, [put("donkey", 176, 190, 88, still), put("benjamin", 232, 194, 88, still), put("judah", 282, 194, 104, still), put("dan", 332, 194, 102, still)], [[0.3, 0, 194], [5, 26, 194]], { step: 0.55, hop: 1.6, inside: true, held: [0, 0] }),
-  walking(CHASE, [put("servant_male_jug", -40, 194, 106, still)], [[1, -40, 194], [7, 116, 194]], { step: 0.28, hop: 4.5, held: [130, 0] }),
+  ...traveling(CHASE, [["donkey", 176, 88, 190], ["benjamin", 232, 88], ["judah", 282, 104], ["dan", 332, 102]], 26, [0.3, 5], { step: 0.55, hop: 1.6, held: 0 }),
+  walking(CHASE, [put("servant_empty_hands", -40, 194, 106, still)], [[1, -40, 194], [7, 116, 194]], { step: 0.28, hop: 4.5, held: [130, 0] }),
 );
 const BOW = 11;
 const before = () => at("egypt_hall",
@@ -71,7 +76,7 @@ const sendsAway = () => at("egypt_hall",
 const HOME = 12;
 const loadedDonkeys = () => at("nile_shore",
   walking(HOME, [
-    ...[[30 - FAR, 88], [112 - FAR, 90]].flatMap(([x, size]) => [paint(`<g transform="translate(${x - 20} ${194 - size * 0.4}) scale(.6)">${SACK}${GRAIN}</g>`), put("donkey", x, 194, size, still)]),
+    ...[[30 - FAR, 88], [112 - FAR, 90]].flatMap(([x, size]) => [paint(`<g transform="translate(${x - 8} ${194 - size * 0.34}) scale(.56)">${SACK}${GRAIN}</g>`), ...onFoot(HOME, "donkey", x, 194, size, [0.3, 10])]),
     put("benjamin", 178 - FAR, 196, 88, still), put("judah", 232 - FAR, 196, 106, still), put("reuben", 290 - FAR, 196, 104, still),
   ], [[0.3, 0, 194], [10, FAR + 22, 194]], { step: 0.5, hop: 1.7, inside: true, held: [FAR, 0] }),
 );

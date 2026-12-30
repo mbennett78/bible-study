@@ -150,5 +150,13 @@ export const dreamCloud = (place, x = 232, y = 66, from = [132, 140]) => {
   return `<defs><clipPath id="${id}"><path transform="scale(.93)" d="${cloud}"/></clipPath></defs>${puff(0.15, 4)}${puff(0.55, 7)}<g transform="translate(${x} ${y})"><path d="${cloud}" fill="#fff" opacity=".95"/><image href="img/kids/place_${place}.webp" x="-104" y="-58" width="208" height="117" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/></g>`;
 };
 
+// A dream that fills the whole scene: soft cloud all around its edge.
+export const dreamEdge = [[1.35, 0.4], [1, 0.95]].map(([size, opacity]) => `<g fill="#fff" opacity="${opacity}">${[
+  ...Array.from({ length: 11 }, (_, i) => [i * 36, -5 + (i % 2) * 3, 15 + (i % 3) * 3]),
+  ...Array.from({ length: 11 }, (_, i) => [i * 36, 208 - (i % 2) * 2, 12 + (i % 3) * 2]),
+  ...Array.from({ length: 6 }, (_, i) => [-4 + (i % 2) * 3, 14 + i * 35, 15 + (i % 2) * 5]),
+  ...Array.from({ length: 6 }, (_, i) => [364 - (i % 2) * 3, 14 + i * 35, 19 - (i % 2) * 4]),
+].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${num(r * size)}"/>`).join("")}</g>`).join("");
+
 // The tall fire that led God's people at night (Exodus 13:21)
 export const FIRE_PILLAR = shaded([["#ffe9a0", 0.2], "#ffb545", "#f0762e"], (fire) => `<ellipse cx="266" cy="146" rx="62" ry="16" fill="#ffb545" opacity=".16"/><path d="M244 146 C 226 110, 256 92, 242 60 C 236 40, 252 22, 262 0 H 282 C 296 24, 282 42, 290 66 C 298 92, 280 110, 292 146 Z" fill="${fire}"/><path d="M256 144 C 248 112, 268 96, 260 66 C 262 50, 270 40, 272 24 C 284 48, 272 62, 278 84 C 284 108, 270 118, 280 144 Z" fill="#fff0b0" opacity=".75"/>`);
