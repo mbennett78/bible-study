@@ -29,6 +29,11 @@ export function changeLevel(by) {
   if (busy && playing) load(audio.currentTime || 0);
 }
 
+/* ---------- Male or female ---------- */
+
+export const storyVoice = () => (store.get("storyVoice") === "male" ? "male" : "female");
+export const setStoryVoice = (to) => store.set("storyVoice", to);
+
 /* ---------- Playing ---------- */
 
 // Plays the recording at the chosen loudness, from `from` seconds in.
@@ -77,7 +82,7 @@ function play(words, next, missing) {
     then();
   };
   audio ||= new Audio();
-  playing = { url: storyRecording(words), next: once(next), missing: once(missing) };
+  playing = { url: storyRecording(words, storyVoice()), next: once(next), missing: once(missing) };
   load();
 }
 
@@ -129,7 +134,7 @@ export const storyReading = () => busy;
 
 // Fetches the next page's recording early, so it starts the moment the page turns.
 export function readyStory(words) {
-  fetch(storyRecording(words)).catch(() => {});
+  fetch(storyRecording(words, storyVoice())).catch(() => {});
 }
 
 // Tells the book when reading starts and stops (`tell`), and when something else cut it off (`cut`).

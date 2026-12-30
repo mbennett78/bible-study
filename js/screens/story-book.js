@@ -5,7 +5,16 @@ import { storyBooks, storyChapter } from "../art/story-books.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 import { askAgain, isStill, openPage, showGentle, showPage } from "./story-picture.js";
-import { changeLevel, readStory, readyStory, stopStory, storyLevel, whenReading } from "./story-voice.js";
+import {
+  changeLevel,
+  readStory,
+  readyStory,
+  setStoryVoice,
+  stopStory,
+  storyLevel,
+  storyVoice,
+  whenReading,
+} from "./story-voice.js";
 
 const MOST = 3; // past this the paintings turn blurry
 const POP = [
@@ -67,8 +76,23 @@ const WAVES = `<path class="sb-waves" d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.4a8 8 0 
 const SPEAKER = speakerWith(WAVES);
 const ON_OFF = speakerWith(`${WAVES}<path class="sb-x" d="M16 9.2l5.6 5.6M21.6 9.2L16 14.8"/>`);
 
+// Who reads: a woman with long hair, or a man with a beard.
+const HEAD = `<circle cx="24" cy="23" r="12.5" fill="#f0c096"/>`;
+const SMILE = `<circle cx="19.5" cy="22.5" r="1.8" fill="#3a2a12"/><circle cx="28.5" cy="22.5" r="1.8" fill="#3a2a12"/><path d="M20 28.2q4 3.6 8 0" fill="none" stroke="#9c3f2c" stroke-width="2" stroke-linecap="round"/>`;
+const faceOf = (body) => `<svg class="sb-face" viewBox="0 0 48 48" aria-hidden="true">${body}</svg>`;
+const FACES = {
+  female: faceOf(
+    `<path d="M24 5C12 5 7.5 14 8 25c.3 7-1.5 11-3 14 5 3 9 2 11 0h16c2 2 6 3 11 0-1.5-3-3.3-7-3-14C40.5 14 36 5 24 5z" fill="#6b3f22"/><path d="M12 47c1-8 6-10 12-10s11 2 12 10z" fill="#b5476b"/>${HEAD}<path d="M11.5 22C12 12 18 9.5 27 10c-3 5-8 8-15.5 12zM27 10c6 1 9 5 9.5 12-5-2-8-6-9.5-12z" fill="#6b3f22"/>${SMILE}`,
+  ),
+  male: faceOf(
+    `<path d="M9 47c1-8 7-10 15-10s14 2 15 10z" fill="#2c6f7b"/>${HEAD}<path d="M11 21C10 11 16 6 24 6s14 5 13 15c-2-1-3-3-3.5-5-6 1.5-13 1.5-19 0-.5 2-1.5 4-3.5 5z" fill="#5a3b25"/><path d="M11.6 25c.4 9 6 13.5 12.4 13.5S36 34 36.4 25c-2 3-4 3-6 2.2-4-1.3-9-1.3-13 0-2 .8-3.800.8-5.800-2.2z" fill="#7a5236"/><path d="M19 28q5-2.5 10 0-1 4-5 4t-5-4z" fill="#f0c096"/>${SMILE}`,
+  ),
+};
+const listenButton = (voice, name) =>
+  `<button type="button" class="sb-listen" data-listen="${voice}">${FACES[voice]}${name}</button>`;
+
 const coverWords = () =>
-  `<h2>${esc(book.title)}</h2><p>Covering ${esc(book.place)}</p><button type="button" class="sb-main" data-turn="1">Open the book ›</button><button type="button" class="sb-listen" data-listen>${SPEAKER}Read it to me</button>`;
+  `<h2>${esc(book.title)}</h2><p>Covering ${esc(book.place)}</p><button type="button" class="sb-main" data-turn="1">Open the book ›</button><p class="sb-who" id="storyWho">${SPEAKER}Read it to me</p><div class="sb-voices" role="group" aria-labelledby="storyWho">${listenButton("female", "Female")}${listenButton("male", "Male")}</div>`;
 const endWords = () =>
   `<h2>The End</h2><p>${esc(book.title)}<br>${esc(book.place)}</p><button type="button" class="sb-main" data-stories>📖 All stories</button><button type="button" data-again>Read it again</button>`;
 
@@ -131,6 +155,20 @@ function showSound() {
   const bars = $("#storyBars");
   bars.innerHTML = Array.from({ length: most }, (_, i) => `<i class="${i < now ? "lit" : ""}"></i>`).join("");
   bars.setAttribute("aria-label", `Sound ${now} of ${most}`);
+}
+
+// The face in the corner shows who is reading. A tap changes to the other voice, which reads this page.
+function showVoice() {
+  const [now, other] = storyVoice() === "male" ? ["male", "female"] : ["female", "male"];
+  const button = $("#storyVoice");
+  button.innerHTML = FACES[now];
+  button.dataset.voice = other;
+  button.setAttribute("aria-label", `A ${now} voice reads. Change to the ${other} voice`);
+}
+
+function changeVoice(to) {
+  setStoryVoice(to);
+  showVoice();
 }
 
 // Quieter or louder. Asking for louder while the sound is off turns it on.
@@ -243,7 +281,12 @@ function taps(e) {
   }
   if (button.id === "storySpeak") sound(!aloud);
   if (button.dataset.louder) louder(Number(button.dataset.louder));
-  if ("listen" in button.dataset) {
+  if (button.id === "storyVoice") {
+    changeVoice(button.dataset.voice);
+    sound(true);
+  }
+  if (button.dataset.listen) {
+    changeVoice(button.dataset.listen);
     aloud = false;
     goTo(1);
     aloud = true;
@@ -269,7 +312,7 @@ function keys(e) {
 function build() {
   sheet = document.createElement("dialog");
   sheet.className = "story-book";
-  sheet.innerHTML = `<div class="sb-top"><p id="storyName"></p><button type="button" data-zoom="out" aria-label="Zoom out">${glass(`<path d="M7.5 10.5h6"/>`)}</button><button type="button" data-zoom="in" aria-label="Zoom in">${glass(`<path d="M7.5 10.5h6M10.5 7.5v6"/>`)}</button><button type="button" class="ws-close">✕ Close</button></div>
+  sheet.innerHTML = `<div class="sb-top"><p id="storyName"></p><button type="button" id="storyVoice"></button><button type="button" data-zoom="out" aria-label="Zoom out">${glass(`<path d="M7.5 10.5h6"/>`)}</button><button type="button" data-zoom="in" aria-label="Zoom in">${glass(`<path d="M7.5 10.5h6M10.5 7.5v6"/>`)}</button><button type="button" class="ws-close">✕ Close</button></div>
     <div class="sb-stage"><div class="sb-card"><div id="storyArt"></div><div class="sb-side" id="storySide"></div></div>
     <p class="sb-words" id="storyWords" aria-live="polite"></p>
     <div class="sb-turn"><button type="button" data-turn="-1">‹ Back</button><span class="sb-middle"><span class="sb-sound"><button type="button" data-louder="-1" aria-label="Quieter">${speakerWith(`<path d="M16.5 12h6"/>`)}</button><button type="button" class="sb-speak" id="storySpeak" aria-label="Read to me">${ON_OFF}</button><button type="button" data-louder="1" aria-label="Louder">${speakerWith(`<path d="M16.5 12h6M19.5 9v6"/>`)}</button></span><span class="sb-bars" id="storyBars" role="img"></span><span id="storyPage"></span></span><button type="button" data-turn="1">Next ›</button></div>
@@ -326,6 +369,7 @@ export function openBook(id) {
   at = 0;
   aloud = false;
   showSound();
+  showVoice();
   sheet.showModal();
   show();
   sheet.querySelector(".sb-main").focus();
