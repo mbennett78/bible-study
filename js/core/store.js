@@ -618,7 +618,7 @@ export const store = {
       const e = entries[id];
       if (!e || e.deleted) continue;
       if (e.text) entries[`${id}-${entry.id}`] = { ...e, walk: entry.id };
-      entries[id] = { deleted: true, updated: entry.ended };
+      entries[id] = { deleted: true, updated: entry.ended, movedTo: `${id}-${entry.id}` };
     }
     state.entries = entries;
     state.archives = [entry, ...state.archives];
@@ -705,7 +705,19 @@ export const store = {
     state.pathStarted = { ...(data.pathStarted || {}), ...state.pathStarted };
     state.journal = byNewer(state.journal, data.journal);
     state.diary = byNewer(state.diary, data.diary);
-    state.entries = byNewer(state.entries, data.entries);
+    const mine = state.entries || {},
+      theirs = data.entries || {};
+    state.entries = byNewer(mine, theirs);
+    // An answer changed on one device while another saved its study: the saved study gets the later words.
+    // Only words from before that device knew it was saved (no movedTo): an answer from the new round isn't one.
+    for (const [id, e] of Object.entries(state.entries)) {
+      const kept = state.entries[e.movedTo];
+      if (!kept?.walk || kept.deleted) continue;
+      const late = [mine[id], theirs[id]].find(
+        (x) => x?.text && !x.deleted && !x.movedTo && x.updated > kept.updated,
+      );
+      if (late) state.entries[e.movedTo] = { ...kept, text: late.text, updated: late.updated };
+    }
     const ids = new Set(state.archives.map((a) => a.id));
     state.archives = [...state.archives, ...(data.archives || []).filter((a) => !ids.has(a.id))];
     // The fuller knowledge record wins, unless it's from before one of them was cleared.

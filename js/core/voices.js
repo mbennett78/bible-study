@@ -3,9 +3,11 @@
 const SITES = {
   "bible-voices":
     "GEN EXO PSA PRO MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV",
+  "bible-voices-2": "LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI JOB ISA DAN",
+  "bible-voices-3": "1CH 2CH EZR NEH EST ECC SNG JER LAM EZK HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL",
 };
 
-// Which website has each book. A book that isn't here has no recording yet.
+// Which website has each book. A book that isn't here has no recording.
 const siteOf = new Map(
   Object.entries(SITES).flatMap(([site, books]) => books.split(" ").map((book) => [book, site])),
 );

@@ -300,7 +300,7 @@ export function renderPath(justDone = null) {
   $("#walkAgain").addEventListener("click", () => {
     $("#walkConfirm").innerHTML =
       `<div class="confirm-box">This saves the ${chapters(done)} chapter${done === 1 ? "" : "s"} you've checked off and your devotional answers under My saved studies, to look back on any time. Then ${esc(p.name)} starts from the beginning, with blank questions. Your journal, notes and saved verses stay as they are.
-      <div class="row"><button class="small" id="walkYes">Save it and start over</button><button class="quiet-link" id="walkNo">Keep going instead</button></div></div>`;
+      <div class="row"><button class="continue-btn" id="walkYes">Save it and start over</button><button class="quiet-link" id="walkNo">Keep going instead</button></div></div>`;
     $("#walkYes").addEventListener("click", async () => {
       await startOver(active);
       renderPath();
