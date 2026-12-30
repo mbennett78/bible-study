@@ -113,7 +113,7 @@ export const STATUE_IN_BED = `<g ${EDGE}><path d="M44 186 v12 M164 186 v12" stro
 const BOW = (x, y) => `<path d="M${x} ${y - 34} C ${x + 17} ${y - 18}, ${x + 17} ${y + 18}, ${x} ${y + 34}" fill="none" stroke="#5a371f" stroke-width="4.4" stroke-linecap="round"/><path d="M${x} ${y - 34} C ${x + 17} ${y - 18}, ${x + 17} ${y + 18}, ${x} ${y + 34}" fill="none" stroke="#a8703c" stroke-width="2.4" stroke-linecap="round"/><path d="M${x} ${y - 34} V ${y + 34}" stroke="#f3e6c8" stroke-width="1"/>`;
 const ARROW = `<path d="M-17 0 H 15" stroke="#6f4424" stroke-width="2.2" stroke-linecap="round"/><path d="M13 -3.4 L 22 0 L 13 3.4 Z" fill="#8d8a86" stroke="#4a4038" stroke-width="1"/><path d="M-18 0 l -6 -4 h 7 l 5 4 l -5 4 h -7 Z" fill="#f2ead8" stroke="#6f4424" stroke-width=".9"/>`;
 const hiding = (mood, options = {}) => [put(mood, 318, 184, 92, { ...LEFT, ...options }), put("stones", 292, 196, 116, still)];
-export const secretPlan = () => [backdrop("green_pasture"), ...hiding("david"), someone("young_man_standing_blue", 106, { size: 116, talks: true })];
+export const secretPlan = () => [backdrop("green_pasture"), ...hiding("david_ready"), someone("young_man_standing_blue", 106, { size: 116, talks: true })];
 export const SHOOTS = 12;
 export const arrowSign = () => {
   const [shoots, lands] = [2.4, 3.7];
@@ -124,10 +124,26 @@ export const arrowSign = () => {
     return [from[0] + (to[0] - from[0]) * s, from[1] + (to[1] - from[1]) * s - 74 * s * (1 - s), 1, 1, (slope * 180) / Math.PI];
   };
   return [backdrop("green_pasture"),
-    ...hiding("david_sad", still),
+    ...hiding("david_ready_sad", still),
     together([someone("young_man_standing_blue", 62, { size: 116, loop: "" }), paint(BOW(84, 138))], { pace: "linear", around: [62, 194], held: [0, 0], at: timeline(SHOOTS)([0, 0.8, shoots - 0.2, shoots, shoots + 0.5, 5, 5.4, 5.8, 6.2, SHOOTS], (t) => [0, 0, 1, 1, t === shoots - 0.2 ? -5 : t === shoots ? 2 : t === 5.4 || t === 6.2 ? 3 : 0]) }),
     paint(ARROW, { pace: "linear", around: [0, 0], held: flight(lands), at: timeline(SHOOTS)([0, shoots, shoots + MOMENT, ...fromTo(shoots, lands, 16).slice(1), SHOOTS], (t) => (t <= shoots ? [...from, 0, 1, 0] : flight(t))) }),
     puff(SHOOTS, [[222, 196, 3], [232, 197, 3]], [226, 196], [3, -4], 1.5, lands, 1),
     walking(SHOOTS, [put("boy_standing", 140, 198, 82, still)], [[lands + 1.6, 140, 198], [lands + 3.4, 186, 198]], { step: 0.36, hop: 3, held: [46, 0] }),
+  ];
+};
+
+// Goliath's sword, wrapped in a cloth, on a low table (21:9); (x, y) is the middle of the table's foot.
+export const wrappedSword = (x, y) => `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="0" rx="46" ry="4" fill="#3a2414" opacity=".25"/><path d="M-36 -20 v20 M36 -20 v20" stroke="#5a371f" stroke-width="6"/><path d="M-46 -26 h92 v8 h-92 Z" fill="#a86d3c" ${EDGE}/><g transform="translate(0 -31) rotate(-3)"><path d="M-14 -4 H 56 L 66 0 L 56 4 H -14 Z" fill="#d5dade" ${EDGE}/><path d="M-10 0 H 58" stroke="#8b949b" stroke-width="1.2"/><path d="M-19 -11 h6 v22 h-6 Z" fill="#c79a3e" ${EDGE}/><path d="M-40 -3.5 h22 v7 h-22 Z" fill="#6b4226" ${EDGE}/><circle cx="-43" cy="0" r="5" fill="#c79a3e" ${EDGE}/><path d="M-6 -7 C 6 -11, 26 -9, 38 -7 C 40 -2, 39 4, 37 8 C 24 11, 8 10, -5 8 C -8 3, -8 -3, -6 -7 Z" fill="#8f9bb0" ${EDGE}/><path d="M4 -9 C 8 -3, 8 3, 5 10 M17 -9 C 21 -3, 21 4, 18 10 M29 -8 C 33 -2, 32 4, 29 9" fill="none" stroke="#5b6780" stroke-width="1.2"/></g></g>`;
+
+/* ---------- The corner of Saul's robe (24:4) ---------- */
+export const CUTS = 11;
+export const cutsTheRobe = () => {
+  const reaches = 3.6;
+  return [backdrop("lions_den"), paint(shadow(0.24)),
+    someone("man_blue", 54, { size: 96, y: 188, talks: true, start: 1 }),
+    put("saul_talking", 274, 190, 116, { loop: "breathe" }),
+    // He steps up softly behind the king, bends down, and steps back with the piece in his hand.
+    walking(CUTS, [together([put("david_ready", 130, 196, 100, still), paint(cloth(146, 156, "#8e2f35", 0.8), seen(CUTS, reaches + 0.6, CUTS, 1))], { pace: "linear", around: [130, 196], held: [0, 0], at: timeline(CUTS)([0, reaches - 0.6, reaches, reaches + 0.8, reaches + 1.4, CUTS], (t) => [0, 0, 1, 1, t >= reaches && t <= reaches + 0.8 ? 22 : 0]) })],
+      [[0.6, 130, 196], [reaches - 0.7, 212, 196], [reaches + 1.8, 212, 196], [reaches + 4, 142, 196]], { step: 0.7, hop: 1, held: [12, 0] }),
   ];
 };
