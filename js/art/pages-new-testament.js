@@ -1,5 +1,6 @@
 // The kids' picture books for the New Testament. Tools: js/art/picture-book.js and scenery.js.
 // Each page follows its passage, in order. God the Father is never drawn as a person.
+import { theHolySpiritComes } from "./the-holy-spirit-comes.js";
 import { childrenAndBartimaeus } from "./let-the-children-come.js";
 import { prodigal } from "./lost-and-found.js";
 import { roof } from "./through-the-roof.js";
@@ -269,15 +270,6 @@ const risen = (chapter) =>
     { from: { "LUK.24": 28 }, words: "At supper Jesus breaks the bread, and then they know Him. Jesus is alive!", seconds: 10, parts: [backdrop("home_night"), someone("man_green", 84, { ...air, y: 182, size: 104 }), someone("jesus", 180, { ...air, y: 180, size: 114 }), someone("man_blue", 276, { ...air, y: 182, size: 102, flip: true }), paint(table(180, 198, 280))] },
     { from: { "MRK.16": 9 }, words: "Mary Magdalene sees Jesus. He is alive!", seconds: 13, parts: [backdrop("mary_magdalene_risen_jesus")] },
     { from: { "LUK.24": 36 }, words: "Jesus stands among His friends and shows them His hands and feet. He is really alive!", seconds: 11, parts: [backdrop("home_night"), someone("jesus", 180, { size: 118 }), someone("peter_open", 88, { size: 104 }), someone("john_apostle", 36, { size: 98 }), someone("man_blue", 270, { size: 102, flip: true }), someone("man_green", 326, { size: 98, flip: true })] },
-  ]);
-
-// A sound like wind, and what looked like flames of fire on each of them (Acts 2:1-4); Peter
-// speaks to the crowd (2:14).
-const pentecost = (chapter) =>
-  storybook(chapter, "pentecost", "The friends of Jesus are together in one house. A sound like a strong wind fills it, and what looks like little flames rests on each of them. Then Peter goes out and tells the crowd about Jesus. Many believe and are baptized.", [
-    { from: 1, words: "A sound like a strong wind fills the house, and what looks like little flames rests on each of them.", seconds: 12, parts: [backdrop("pentecost")] },
-    { from: 14, words: "Peter stands up and tells the crowd about Jesus.", seconds: 10, parts: [town(), someone("peter_open", 180, { y: 176, size: 112 }), someone("elder_red", 52, { size: 96 }), someone("ethiopian_eunuch", 304, { flip: true, size: 98 }), someone("young_woman_standing_plum", 104, { size: 80 }), someone("young_woman_standing_gold", 252, { size: 80, flip: true })] },
-    { from: 37, words: "Peter tells them to repent and be baptized. About three thousand people are baptized that day.", seconds: 12, parts: [backdrop("peter_baptizing_believers")] },
   ]);
 
 // Philip explains Isaiah to a man from Ethiopia in his chariot (Acts 8:27-35), who is baptized and
@@ -593,7 +585,7 @@ export const NEW_TESTAMENT_PAGES = {
   cross: { caption: "Jesus gives His life for us", draw: cross },
   tomb: { caption: "Jesus is alive!", draw: (chapter) => (chapter === "MAT.28" ? jesusIsAlive : chapter === "JHN.20" ? marySeesJesus : risen)(chapter) },
   ascension: { caption: "Jesus goes up to heaven", draw: ascension },
-  pentecost: { caption: "The Holy Spirit comes", draw: pentecost },
+  pentecost: { caption: "The Holy Spirit comes", draw: theHolySpiritComes },
   gate: { caption: "Peter helps a man walk, in the name of Jesus", draw: gate },
   philip: { caption: "Philip shares the good news about Jesus", draw: philip },
   damascus: { caption: "Jesus speaks to Saul on the road", draw: damascus },

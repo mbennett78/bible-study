@@ -106,7 +106,7 @@ export const STORY_BOOKS = [
   ["The Last Supper with Jesus’ friends", "JHN 13-14"],
   ["Mary’s gift for Jesus", "JHN 12"],
   ["Mary sees Jesus alive", "JHN 20-21", 9],
-  ["The Holy Spirit comes", "ACT 1-2", 4],
+  ["The Holy Spirit comes", "ACT 1-2", 6],
   ["Peter and John tell about Jesus", "ACT 3-4"],
   ["The brave apostles", "ACT 5"],
   ["Good news for Cornelius", "ACT 10-11"],
