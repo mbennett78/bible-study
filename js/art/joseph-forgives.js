@@ -112,7 +112,7 @@ const PAGES = {
 };
 const LABELS = {
   "GEN.42": "Joseph's brothers come to Egypt to buy food and bow down to him. He knows them, but they do not know him. He keeps Simeon, fills their sacks with grain, and hides their silver inside.",
-  "GEN.43": "Judah promises to keep Benjamin safe, and the brothers go back to Egypt. Joseph sees Benjamin and hurries out to cry. Then they all eat together.",
+  "GEN.43": "Judah promises to keep Benjamin safe, and the brothers go back to Egypt. Joseph sees Benjamin and hurries out to cry. Then they all eat a feast together.",
   "GEN.44": "Joseph has his silver cup hidden in Benjamin's sack. When it is found, the brothers come back, and Judah offers to stay as a slave in Benjamin's place.",
   "GEN.45": "Joseph's brothers are afraid when they learn who he is. He tells them that God sent him ahead to save lives, and he hugs them. Their father Jacob hears that Joseph is alive.",
 };
