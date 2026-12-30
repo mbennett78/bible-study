@@ -159,7 +159,8 @@ backup and export.
   imported `let` can only be changed by the file that owns it.
 - Browser tests use fixed waits in places. Moving them to `@playwright/test` with
   auto-waiting assertions would make them faster and less timing-sensitive.
-- With no build step, a first visit fetches about 150 small files (about 1 MB). After that the service
+- With no build step, a first visit fetches about 250 small files (under 2 MB), asked for all at once
+  by `js/preload.js`. After that the service
   worker opens the app from the device. Loading the games only when they are opened would trim the
   first visit further.
 - Verse-by-verse notes sit one book to a file (`js/verses`), and each book loads only when it is
