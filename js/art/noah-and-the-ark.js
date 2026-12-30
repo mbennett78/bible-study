@@ -1,10 +1,11 @@
 // Noah's ark (Genesis 6-8), from the first boards to the mountain: it is built from the bottom up, the
 // door shuts, the water lifts it off the ground, the storm tosses it, and it comes to rest again.
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
-import { MOMENT, flying, fromTo, puff, shaking, splash, timeline, walking } from "./real-motion.js";
+import { flying, fromTo, MOMENT, onFoot, puff, shaking, splash, STEP, timeline, walking } from "./real-motion.js";
 import { moon, rain, shaded, starlight, tent, waves } from "./scenery.js";
 
 export const BUILD_SECONDS = 14;
+const HIT = 1.15; // one swing of the hammer
 export const SHUT_SECONDS = 9;
 export const LIFT_SECONDS = 15;
 export const TOSS_SECONDS = 12;
@@ -54,7 +55,7 @@ export const building = () => {
         at: buildUp([0, ...fromTo(lands - 0.5, lands, 8), ...fromTo(lands + 0.05, lands + 0.3, 4), BUILD_SECONDS], (t) => {
           const s = Math.min(1, Math.max(0, (t - lands + 0.5) / 0.5));
           const settle = t > lands && t < lands + 0.3 ? -1.4 * Math.sin((Math.PI * (t - lands)) / 0.3) : 0;
-          return [0, -16 * (1 - s * s) + settle, Math.min(1, s * 3)];
+          return [0, -16 * (1 - s * s) + settle, s > 0 ? 1 : 0];
         }),
       });
     }),
@@ -62,8 +63,11 @@ export const building = () => {
       const edge = Math.min(bottom, 246);
       return [70, 200].map((a) => { const [px, py] = at([a, edge]); return puff(BUILD_SECONDS, [[px - 6, py, 4], [px, py - 2, 5], [px + 7, py, 4]], [px, py], [a < 128 ? -8 : 8, -5], 1.6, 1.36 + i * 2.3, 1.1); });
     }),
-    together([put("noah_working", 78, 187, 110)], { pace: "linear", around: [78, 187], at: buildUp(fromTo(0, BUILD_SECONDS, 112), (t) => [0, 0, 1, 1, 4.5 * Math.max(0, Math.sin(t * 5.4)) ** 2 - 1]) }),
-    someone("youth_rust", 124, { y: 192, size: 88 }),
+    // Noah swings the hammer up, then brings it down on the boards.
+    ...[["up", 98, 1], ["down", 98 + 13.6, 0]].map(([swing, nx, first]) =>
+      put(`noah_hammer_${swing}`, nx, 192, 118, { loop: "", held: [0, 0, first], at: buildUp([0, ...Array.from({ length: Math.floor(BUILD_SECONDS / HIT) }, (_, i) => [0.62, 1].flatMap((part) => [(i + part) * HIT - MOMENT, (i + part) * HIT])).flat(), BUILD_SECONDS], (t) => [0, 0, ((t + MOMENT / 2) % HIT) / HIT < 0.62 === (swing === "up") ? 1 : 0]) }),
+    ),
+    someone("youth_rust", 34, { y: 194, size: 88 }),
   ];
 };
 
@@ -138,12 +142,12 @@ export const insideTheArk = () => [
   together(
     [
       paint(boards),
-      put("camel", 44, 180, 92, { loop: "breathe" }), put("cow", 106, 184, 74, { loop: "breathe", wait: 2 }),
+      put("camel_walk_b", 44, 182, 92, { loop: "nod" }), put("cow_walk_b", 104, 186, 80, { loop: "nod", wait: 2 }),
       put("lion_calm", 300, 172, 72, { loop: "breathe", wait: 1 }), put("lamb", 252, 176, 44, { loop: "breathe", wait: 3 }),
       
       someone("noah_relieved_joy", 196, { y: 194, size: 106 }),
       someone("old_woman_standing", 136, { y: 196, size: 92 }),
-      put("fox", 74, 198, 46, { loop: "breathe", wait: 2 }), put("donkey_foal", 330, 198, 56, { flip: true, loop: "breathe", wait: 4 }), put("goat", 276, 199, 50, { loop: "breathe", wait: 1.5 }),
+      put("fox_walk_b", 74, 199, 52, { loop: "nod", wait: 2 }), put("donkey_foal", 330, 198, 56, { flip: true, loop: "breathe", wait: 4 }), put("goat_walk_b", 276, 199, 56, { loop: "nod", wait: 1.5, flip: true }),
     ],
     { pace: "linear", around: [180, 100], held: [0, 0, 1, 1.07], at: timeline(TOSS_SECONDS)(fromTo(0, TOSS_SECONDS, 60), (t) => [0, 1.6 * Math.sin(t * 1.3), 1, 1.07, 1.8 * Math.sin(t * 1.1)]) },
   ),
@@ -191,9 +195,9 @@ export const comesToRest = () => {
 
 // One way, then the other; it turns around out of sight.
 export const ravenFlies = () => onTheMountain(
-  flying("raven_flying", RAVEN_SECONDS, 44, [[0, 210, 74], [3.2, 410, 40], [12, 410, 40]]),
-  flying("raven_flying", RAVEN_SECONDS, 38, [[0, 410, 52], [3.6, 410, 52], [7.4, -50, 62], [12, -50, 62]], true),
-  flying("raven_flying", RAVEN_SECONDS, 44, [[0, -50, 56], [7.8, -50, 56], [11.4, 286, 64], [12, 286, 64]]),
+  flying("raven", RAVEN_SECONDS, 44, [[0, 210, 74], [3.2, 410, 40], [12, 410, 40]]),
+  flying("raven", RAVEN_SECONDS, 38, [[0, 410, 52], [3.6, 410, 52], [7.4, -50, 62], [12, -50, 62]], true),
+  flying("raven", RAVEN_SECONDS, 44, [[0, -50, 56], [7.8, -50, 56], [11.4, 286, 64], [12, 286, 64]]),
 );
 export const doveComesBack = () => onTheMountain(
   flying("dove", DOVE_SECONDS, 34, [[0, 210, 74], [3.8, 410, 36], [12, 410, 36]]),
@@ -235,7 +239,11 @@ export const SPRINGS_SECONDS = 11;
 export const WAIT_SECONDS = 14;
 // The foot of the ramp and the doorway of the ark at (x, y).
 const ramp = (x, y, size) => { const at = spot(x, y, size); return { foot: at([186, 250]), door: at([157, 206]) }; };
-// Two of a kind come from the left, go up the ramp and in. (Every animal is painted facing right, but the camel.)
+const pair = (seconds, name, size, count, place, times, flip) =>
+  Array.from({ length: count }, (_, n) => onFoot(seconds, name, ...place(n), size, times, { flip, ...(STEP[name] ? { step: STEP[name] * (1 + n * 0.06) } : { wait: n * 2 }) })).flat();
+// Animals with walking legs hardly bob; the others take little steps.
+const gait = (name) => (STEP[name] ? { hop: 0.8, step: STEP[name] * 2 } : {});
+// Two of a kind come from the left, go up the ramp and in.
 const goIn = (seconds, name, size, starts, ark, held) => {
   const { foot: [fx, fy], door: [dx, dy] } = ark;
   const x = -size;
@@ -243,9 +251,9 @@ const goIn = (seconds, name, size, starts, ark, held) => {
   const near = Math.min(1, 62 / size);
   return walking(
     seconds,
-    [0, 1].map((n) => put(name, x + n * size * 0.62, y + n * 5, size, { loop: "", wait: n * 2, flip: name === "camel" })),
+    pair(seconds, name, size, 2, (n) => [x + n * size * 0.72, y + n * 5], [starts, starts + 8.6]),
     [[starts, x, y], [starts + 6.6, fx - size * 0.3, fy + 14, near], [starts + 8.6, dx, dy + 6, near * 0.42]],
-    { inside: "end", held: held && [held[0] - x, held[1] - y, 1, held[2] || 1] },
+    { inside: "end", ...gait(name), held: held && [held[0] - x, held[1] - y, 1, held[2] || 1] },
   );
 };
 const gray = (opacity) => paint(`<rect width="360" height="200" fill="#27324f" opacity="${opacity}"/>`);
@@ -263,7 +271,7 @@ export const twoByTwo = () => {
     goIn(PARADE_SECONDS, "camel", 80, 0.4, ark, [140, 186]),
     goIn(PARADE_SECONDS, "goat", 56, 3.6, ark, [90, 196]),
     goIn(PARADE_SECONDS, "cow", 72, 6.4, ark, [30, 188]),
-    goIn(PARADE_SECONDS, "lamb", 46, 9.2, ark, [-10, 199]),
+    goIn(PARADE_SECONDS, "sheep", 52, 9.2, ark, [-10, 199]),
     paint(rain, { loop: "rain", at: { "0-62": [0, 0, 0], "80-100": [0, 0, 1] } }),
   ];
 };
@@ -277,10 +285,10 @@ export const everyKind = () => {
     goIn(PARADE_SECONDS, "fox", 50, 4, ark, [82, 198]),
     goIn(PARADE_SECONDS, "pig_adult", 60, 6.8, ark, [26, 194]),
     goIn(PARADE_SECONDS, "ox", 74, 9.2, ark, [-24, 190]),
-     // the birds fly to the roof
-    ...[["dove", 34, 1, 74, [100, 60]], ["dove", 32, 1.6, 56, [150, 66]], ["raven_flying", 38, 6, 60, [196, 74]], ["raven_flying", 36, 6.7, 40, [74, 78]]].map(([name, size, t, y, roof]) => {
-      const [x, top] = at(roof);
-      return flying(name, PARADE_SECONDS, size, [[0, -40, y], [t, -40, y], [t + 7, x, top], [PARADE_SECONDS, x, top]]);
+// The birds fly in at the windows under the roof.
+    ...[["dove", 36, 1, 74, [100, 76]], ["dove", 34, 1.8, 56, [128, 76]], ["raven", 40, 6, 60, [156, 76]], ["raven", 38, 6.9, 40, [128, 76]]].map(([name, size, t, y, window]) => {
+      const [x, top] = at(window);
+      return flying(name, PARADE_SECONDS, size, [[0, -40, y], [t, -40, y], [t + 7, x, top + size * 0.4], [PARADE_SECONDS, x, top]], false, t + 7);
     }),
   ];
 };
@@ -379,12 +387,12 @@ export const everyoneOut = () => {
   const place = [282, 176, 168];
   const { foot: [fx, fy], door: [dx, dy] } = ramp(...place);
   const out = (name, size, starts, x, y, two = true, flip = true) =>
-    walking(PARADE_SECONDS, (two ? [0, 1] : [0]).map((n) => put(name, dx - n * size * 0.5, dy + n * 4, size, { flip })), [[starts, dx, dy, 0.3], [starts + 1.4, fx - 8, fy + 8, 0.66], [starts + 5.4, x, y, 1]], { inside: "start", held: [x - dx, y - dy, 1, 1] });
+    walking(PARADE_SECONDS, pair(PARADE_SECONDS, name, size, two ? 2 : 1, (n) => [dx - n * size * 0.6, dy + n * 4], [starts, starts + 5.4], flip), [[starts, dx, dy, 0.3], [starts + 1.4, fx - 8, fy + 8, 0.66], [starts + 5.4, x, y, 1]], { inside: "start", ...gait(name), held: [x - dx, y - dy, 1, 1] });
   return [
     backdrop("green_pasture"), put("noahs_ark", ...place),
-    out("horse", 72, 4.6, 40, 160), out("camel", 80, 6.6, 122, 162, true, false),
+    out("horse", 72, 4.6, 40, 160), out("camel", 80, 6.6, 122, 162),
     out("noah_relieved_joy", 108, 0.3, 176, 186, false, false), out("old_woman_standing", 94, 1.7, 222, 190, false, false), out("man_green", 98, 3, 128, 192, false),
-    out("fox", 48, 8.6, 60, 194), out("lamb", 44, 10.4, 196, 200), out("goat", 50, 12, 90, 200),
+    out("fox", 48, 8.6, 60, 194), out("sheep", 50, 10.4, 196, 200), out("goat", 50, 12, 90, 200),
     flying("dove", PARADE_SECONDS, 36, [[0, 280, 60], [2, 280, 60], [8, -50, 30], [18, -50, 30]], true),
   ];
 };

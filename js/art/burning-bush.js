@@ -1,6 +1,6 @@
 // Moses and the burning bush (Exodus 3 and 4): the bush that does not burn up, the signs, and the way back to Egypt.
 import { backdrop, paint, put, someone, storybook } from "./picture-book.js";
-import { timeline, walking } from "./real-motion.js";
+import { onFoot, timeline, walking } from "./real-motion.js";
 import { beam, lick, shaded, shine, tent } from "./scenery.js";
 
 const LEFT = { flip: true };
@@ -43,7 +43,7 @@ const FLOCK = 13;
 const leadsTheFlock = () => desert(
   put("mount_sinai", 276, 136, 150, { shade: false, loop: "" }),
   ...[[-6, 176, 44], [34, 190, 52], [-42, 192, 50], [78, 178, 44]].map(([x, y, size], i) =>
-    walking(FLOCK, [put(i === 2 ? "goat" : "lamb", x - 60, y, size, still)], [[0.3 + i * 0.3, x - 60, y], [8.6 + i * 0.3, x + 52, y]], { step: 0.44 + i * 0.03, hop: 1.8, held: [112, 0] }),
+    walking(FLOCK, onFoot(FLOCK, i === 2 ? "goat" : "sheep", x - 60, y, size, [0.3 + i * 0.3, 8.6 + i * 0.3]), [[0.3 + i * 0.3, x - 60, y], [8.6 + i * 0.3, x + 52, y]], { step: 0.44 + i * 0.03, hop: 1.8, held: [112, 0] }),
   ),
   walking(FLOCK, [put("moses_staff_solemn", 84, 194, 122, still)], [[0.3, 84, 194], [8.6, 196, 194]], { step: 0.62, hop: 1.6, held: [112, 0] }),
 );
@@ -99,7 +99,7 @@ const whiteHand = () => holyGround(
 const ROAD = 13;
 const family = [["donkey", 0, 88], ["boy_standing", -44, 80], ["samuel_boy", -80, 74], ["young_woman_joyful_gold", -126, 106]];
 const setsOut = () => desert(
-  ...family.map(([name, x, size], i) => walking(ROAD, [put(name, x + 90, 193, size, still)], [[0.3 + i * 0.2, x + 90, 193], [9 + i * 0.2, x + 190, 193]], { step: 0.5 + i * 0.05, hop: 2, held: [100, 0] })),
+  ...family.map(([name, x, size], i) => walking(ROAD, onFoot(ROAD, name, x + 90, 193, size, [0.3 + i * 0.2, 9 + i * 0.2]), [[0.3 + i * 0.2, x + 90, 193], [9 + i * 0.2, x + 190, 193]], { step: 0.5 + i * 0.05, hop: 2, held: [100, 0] })),
   walking(ROAD, [put("moses_staff_solemn", 160, 194, 120, still)], [[0.3, 160, 194], [9, 260, 194]], { step: 0.62, hop: 1.6, held: [100, 0] }),
 );
 const MEET = 11;

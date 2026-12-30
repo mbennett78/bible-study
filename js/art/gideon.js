@@ -1,7 +1,7 @@
 // Gideon (Judges 6 and 7): the angel under the oak, the wet and the dry wool, three hundred men at the
 // water, and the night the jars break.
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
-import { MOMENT, fromTo, puff, shaking, timeline, walking } from "./real-motion.js";
+import { fromTo, MOMENT, onFoot, puff, shaking, timeline, walking } from "./real-motion.js";
 import { altar, dreamCloud, flames, shaded, shine, starlight, tent } from "./scenery.js";
 
 const LEFT = { flip: true };
@@ -110,7 +110,7 @@ const jarsBreak = () => [together([
   paint(shine(180, 170, 230, "#ff9d3c", 0.5), seen(BLAZE, CRASH + 0.3)),
   ...[78, 174, 282, 284].map((x, i) => paint(shine(x, 138, 62, "#ffc96a", 0.9), seen(BLAZE, CRASH + 0.3 + i * 0.12))),
   // The army wakes up and runs away.
-  ...[["man_green_angry", 210, 50, 6], ["man_blue_angry", 246, 48, 5.6], ["youth_rust", 286, 44, 6.3], ["camel", 322, 56, 5.4]].map(([name, x, size, start]) => walking(BLAZE, [put(name, x, 152, size, { ...still, flip: name === "camel" })], [[start, x, 152], [start + 5, x + 190, 146]], { step: 0.24, hop: 3.4, held: [40, 0] })),
+  ...[["man_green_angry", 210, 50, 6], ["man_blue_angry", 246, 48, 5.6], ["youth_rust", 286, 44, 6.3], ["camel", 322, 56, 5.4]].map(([name, x, size, start]) => walking(BLAZE, onFoot(BLAZE, name, x, 152, size, [start, start + 5], name === "camel" && { step: 0.24 }), [[start, x, 152], [start + 5, x + 190, 146]], { step: 0.24, hop: 3.4, held: [40, 0] })),
   ...[["man_green", 36, 104], ["gideon", 132, 116], ["youth_rust", 240, 94], ["man_blue", 318, 100]].flatMap(([name, x, size], i) => [someone(name, x, { y: 197, size }), ...torchAndJar(x + (i === 3 ? -34 : 42), 178, i)]),
   ...[[46, 132, 0], [142, 122, 0.1], [246, 140, 0.2]].map(([x, y]) => paint(`<g transform="translate(${x} ${y}) scale(.9)">${HORN}</g>`, { around: [x, y], held: [0, 0, 1], at: timeline(BLAZE)([0, 0.8, 1.4, 2.8, 3.4, 6, 7, BLAZE], (t) => [0, t > 1 && t < 3 ? -3 : 0, 1, 1, t > 1 && t < 3 ? -14 : 0]) })),
 ], shaking(BLAZE, CRASH, 2))];

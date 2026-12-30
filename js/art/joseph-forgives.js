@@ -1,6 +1,6 @@
 // Joseph's brothers come to Egypt for food, and he forgives them (Genesis 42 to 45).
 import { backdrop, changes, paint, put, someone, storybook } from "./picture-book.js";
-import { MOMENT, timeline, traveling, walking } from "./real-motion.js";
+import { MOMENT, onFoot, timeline, traveling, walking } from "./real-motion.js";
 import { table } from "./scenery.js";
 
 const LEFT = { flip: true };
@@ -76,7 +76,7 @@ const sendsAway = () => at("egypt_hall",
 const HOME = 12;
 const loadedDonkeys = () => at("nile_shore",
   walking(HOME, [
-    ...[[30 - FAR, 88], [112 - FAR, 90]].flatMap(([x, size]) => [paint(`<g transform="translate(${x - 20} ${194 - size * 0.4}) scale(.6)">${SACK}${GRAIN}</g>`), put("donkey", x, 194, size, still)]),
+    ...[[30 - FAR, 88], [112 - FAR, 90]].flatMap(([x, size]) => [paint(`<g transform="translate(${x - 8} ${194 - size * 0.34}) scale(.56)">${SACK}${GRAIN}</g>`), ...onFoot(HOME, "donkey", x, 194, size, [0.3, 10])]),
     put("benjamin", 178 - FAR, 196, 88, still), put("judah", 232 - FAR, 196, 106, still), put("reuben", 290 - FAR, 196, 104, still),
   ], [[0.3, 0, 194], [10, FAR + 22, 194]], { step: 0.5, hop: 1.7, inside: true, held: [FAR, 0] }),
 );

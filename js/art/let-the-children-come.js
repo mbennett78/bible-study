@@ -1,7 +1,7 @@
 // Jesus welcomes the little children, a rich young man goes away sad, and blind Bartimaeus is healed
 // (Mark 10:13-52).
 import { backdrop, changes, paint, put, someone, storybook } from "./picture-book.js";
-import { fromTo, timeline, walking } from "./real-motion.js";
+import { fromTo, onFoot, timeline, walking } from "./real-motion.js";
 import { shine } from "./scenery.js";
 
 const LEFT = { flip: true };
@@ -56,7 +56,7 @@ const camelTries = () => road(
   someone("jesus", 76, { size: 120 }),
   paint(thought),
   paint(needle),
-  walking(TRY, [put("camel", 308, 122, 76, { ...air, ...still })], [[0.6, 308, 122], [3.4, 240, 122], [4.2, 240, 122], [5.2, 254, 122], [6.2, 254, 122], [7.2, 240, 122]], { step: 0.55, hop: 1.2, held: [-66, 0] }),
+  walking(TRY, onFoot(TRY, "camel", 308, 122, 76, [0.6, 7.2], { ...air, ...LEFT }), [[0.6, 308, 122], [3.4, 240, 122], [4.2, 240, 122], [5.2, 254, 122], [6.2, 254, 122], [7.2, 240, 122]], { step: 0.55, hop: 1.2, held: [-66, 0] }),
 );
 
 const SITS = [212, 194, 96];

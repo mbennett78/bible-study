@@ -2,7 +2,7 @@
 // middle, and the two halves pile up into walls with dry ground in between. In the morning the walls
 // lean in, crash together and settle.
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
-import { foam, fromTo, puff, shaking, splash, timeline } from "./real-motion.js";
+import { foam, fromTo, onFoot, puff, shaking, splash, timeline } from "./real-motion.js";
 import { waves } from "./scenery.js";
 
 export const OPENS_SECONDS = 15;
@@ -88,13 +88,13 @@ export const seaReturns = () => {
 };
 
 // "He caused their chariot wheels to wobble."
-const wobbling = (x, y, size, late) => {
+const wobbling = (x, y, size, late, rider) => {
   const move = timeline(WOBBLE_SECONDS);
   // It jolts, rests a moment, and jolts again.
   const jolt = (t) => Math.max(0, Math.sin((t + late) * 1.9)) ** 0.7;
   const times = fromTo(0, WOBBLE_SECONDS, 200);
   return [
-    put("chariot", x, y, size, { pace: "linear", held: [0, 0, 1, 1, -5], at: move(times, (t) => [0, -1.3 * jolt(t) * Math.abs(Math.sin(t * 13)), 1, 1, 5 * jolt(t) * Math.sin(t * 11 + late)]) }),
+    together([put(rider, x - 4, y - size * 0.2, size * 0.96, { shade: false, loop: "" }), put("chariot", x, y, size, { loop: "" })], { pace: "linear", around: [x, y], held: [0, 0, 1, 1, -5], at: move(times, (t) => [0, -1.3 * jolt(t) * Math.abs(Math.sin(t * 13)), 1, 1, 5 * jolt(t) * Math.sin(t * 11 + late)]) }),
     put("horse", x + size * 0.72, y, size * 0.86, { loop: "breathe", wait: late }),
   ];
 };
@@ -102,20 +102,20 @@ export const wheelsWobble = () => [
   backdrop("desert_night"),
   put("parted_sea_left_wall", 34, SHORE, 170, { shade: false, wide: true, loop: "float" }),
   put("parted_sea_right_wall", 326, SHORE, 170, { shade: false, wide: true, loop: "float", wait: 2 }),
-  ...wobbling(150, 150, 50, 1.2),
-  ...wobbling(122, 194, 80, 0),
+  ...wobbling(150, 150, 50, 1.2, "potiphar"),
+  ...wobbling(122, 194, 80, 0, "potiphar"),
   ...[0.6, 3.9, 7.1].map((start) => puff(WOBBLE_SECONDS, [[92, 190, 8], [106, 193, 10], [124, 192, 8]], [106, 192], [-16, -6], 1.7, start, 1.6)),
 ];
 
 // "He took 600 of the best chariots." They race along, bumping, with dust behind them.
-const racing = (x, y, size, late) => {
+const racing = (x, y, size, late, rider) => {
   const move = timeline(WOBBLE_SECONDS);
   const times = fromTo(0, WOBBLE_SECONDS, 200);
   const bump = (t, quick) => -Math.abs(Math.sin((t + late) * quick)) * size * 0.05;
   return [
     ...[0.2, 2.2, 4.2, 6.2, 8.2].map((start) => puff(WOBBLE_SECONDS, [[x - size * 0.6, y - 4, size * 0.1], [x - size * 0.48, y - 7, size * 0.13], [x - size * 0.36, y - 3, size * 0.1]], [x - size * 0.45, y - 3], [-size * 0.5, -size * 0.14], 1.8, start + late * 0.4, 1.7)),
-    put("chariot", x, y, size, { pace: "linear", held: [0, 0], at: move(times, (t) => [0, bump(t, 7), 1, 1, 1.6 * Math.sin((t + late) * 9)]) }),
-    put("horse", x + size * 0.72, y, size * 0.86, { still: true, pace: "linear", held: [0, 0], at: move(times, (t) => [0, bump(t, 8.5) * 1.6, 1, 1, 3 * Math.sin((t + late) * 8.5)]) }),
+    together([put(rider, x - 4, y - size * 0.2, size * 0.96, { shade: false, loop: "" }), put("chariot", x, y, size, { loop: "" })], { pace: "linear", around: [x, y], held: [0, 0], at: move(times, (t) => [0, bump(t, 7), 1, 1, 1.6 * Math.sin((t + late) * 9)]) }),
+    together(onFoot(WOBBLE_SECONDS, "horse", x + size * 0.72, y, size * 0.9, [0, WOBBLE_SECONDS], { step: 0.2 }), { pace: "linear", around: [x + size * 0.72, y], held: [0, 0], at: move(times, (t) => [0, bump(t, 8.5) * 1.6, 1, 1, 3 * Math.sin((t + late) * 8.5)]) }),
   ];
 };
-export const chariotsHurry = () => [backdrop("wilderness_desert_road"), ...racing(210, 150, 46, 1.7), ...racing(98, 158, 56, 0.9), ...racing(170, 194, 88, 0)];
+export const chariotsHurry = () => [backdrop("wilderness_desert_road"), ...racing(236, 150, 46, 1.7, "potiphar"), ...racing(66, 156, 56, 0.9, "potiphar"), ...racing(170, 194, 88, 0, "pharaoh_angry")];
