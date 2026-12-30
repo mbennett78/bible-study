@@ -74,6 +74,8 @@ export const everyoneCrosses = () => [
   backdrop("red_sea_entry"),
   backdrop("red_sea_middle", comesIn(5.2)),
   backdrop("red_sea_shore", comesIn(11.4)),
+  // They cross by moonlight, with the tall cloud behind them giving light (14:20-24).
+  paint(`<defs><radialGradient id="cloud-light" cx="0" cy=".55" r=".75"><stop offset="0" stop-color="#ffd98a" stop-opacity=".42"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs><rect width="360" height="200" fill="url(#cloud-light)"/>`),
   ...traveling(CROSS_SECONDS, [["man_blue", -76, 88, 176], ["young_woman_joyful_gold", -10, 86, 178], ["man_green", 52, 90, 180]], 190, [0, 17], { held: 160 }),
   ...traveling(CROSS_SECONDS, [["donkey", -120, 62, 184], ["sheep", -92, 44, 198], ["youth_rust", -48, 92, 197], ["girl_joyful", 10, 78, 198], ["sheep", 58, 44, 199], ["moses_staff_solemn", 122, 116, 197]], 176, [0, 17], { held: 150 }),
 ];
@@ -113,7 +115,6 @@ const wobbling = (x, y, size, late, rider) => {
 };
 export const wheelsWobble = () => [
   backdrop("red_sea_middle"),
-  paint(`<rect width="360" height="200" fill="#1c2350" opacity=".5"/>`), // it is not morning yet
   ...wobbling(150, 150, 50, 1.2, "potiphar"),
   ...wobbling(122, 194, 80, 0, "potiphar"),
   ...[0.6, 3.9, 7.1].map((start) => puff(WOBBLE_SECONDS, [[92, 190, 8], [106, 193, 10], [124, 192, 8]], [106, 192], [-16, -6], 1.7, start, 1.6)),
