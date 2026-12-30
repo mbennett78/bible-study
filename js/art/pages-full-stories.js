@@ -6,6 +6,7 @@
 import { storybook } from "./picture-book.js";
 import { NEW_TESTAMENT } from "./pages-full-stories-new.js";
 import { PSALMS_AND_LETTERS } from "./pages-psalms-and-letters.js";
+import { estherGoesIn, estherIsCrowned, feastOfJoy, goodNewsRides, hamanHurriesHome, mordecaiComesOut, mordecaiRides, mordecaiWalksBy, ridersCarryLetters, scepterHeldOut, vashtiIsSentFor } from "./queen-esther.js";
 import { feast, pagesOf, seated } from "./pages-short-stories.js";
 import { WHOLE_PASSAGES } from "./pages-whole-passages.js";
 import { altar, cityWall, dreamCloud, flames, shaded, shine, table, tent, waves } from "./scenery.js";
@@ -961,21 +962,21 @@ const OLD_TESTAMENT = {
   ]],
   "EST.1": ["The king of Persia gives a great feast, and Queen Vashti says no", [
     [1, "King Xerxes shows off his riches for one hundred and eighty days. Then he gives a big feast in the palace garden.", "palace_throne", [["king_red", 120, 126], ["man_blue", 226, 106, LEFT], ["elder_red", 296, 110, LEFT]]],
-    [10, "The king wants everyone to see how beautiful Queen Vashti is. He sends for her, but she will not come.", "persian_palace_room", [["esther_resolute", 246, 118, LEFT], ["servant_male_jug", 116, 108]]],
+    [10, "The king wants everyone to see how beautiful Queen Vashti is. He sends for her, but she will not come.", vashtiIsSentFor],
     [12, "The king is very angry. His helpers say that someone else should be queen.", "palace_throne", [["king_red_angry", 126, 126, { mood: "blush" }], ["elder_red", 236, 110, LEFT]]],
   ]],
   "EST.2": ["Esther becomes queen, and Mordecai saves the king", [
     [1, "The king is looking for a new queen. Young women come to the palace from all over his kingdom.", "persian_palace_room", [["young_woman_standing_blue", 70, 108], ["young_woman_standing_gold", 140, 108], ["young_woman_standing_plum", 210, 108], ["king_red", 306, 116, LEFT]]],
     [7, "One of them is Esther. Her mother and father have died, and her cousin Mordecai has raised her as his own daughter.", "flat_roof_home", [["man_green", 180, 116], ["young_woman_standing_plum", 270, 114, LEFT]]],
-    [10, "Mordecai tells Esther not to say that she is Jewish. Every day he walks by the palace to see how she is.", "ancient_city_street", [["man_green", 180, 118]]],
-    [17, "The king loves Esther more than all the others. He puts a crown on her head and makes her queen.", "palace_throne", [["king_red", 122, 124], ["esther_relieved", 234, 118, LEFT]]],
+    [10, "Mordecai tells Esther not to say that she is Jewish. Every day he walks by the palace to see how she is.", mordecaiWalksBy],
+    [17, "The king loves Esther more than all the others. He puts a crown on her head and makes her queen.", estherIsCrowned],
     [21, "Mordecai hears two men planning to kill the king. He tells Esther, and she tells the king. The king is saved!", "persian_palace_room", [["man_green", 72, 112], ["esther_worried", 164, 114], ["king_red", 276, 120, LEFT]]],
   ]],
   "EST.3": ["Haman makes a cruel plan", [
     [1, "The king makes a man named Haman very important. Everyone at the gate has to bow to him.", "ancient_fortress_gate", [["man_blue", 104, 118], ["young_man_kneeling_rust", 206, 98, LEFT], ["paul_praying", 282, 100, LEFT]]],
     [2, "Mordecai will not bow down. Haman is furious.", "ancient_fortress_gate", [["man_blue_angry", 122, 118, { mood: "blush" }], ["man_green", 240, 116, LEFT]]],
     [6, "Mordecai is Jewish, so Haman makes a cruel plan to destroy all the Jewish people. The king lets him do it.", "palace_throne", [["king_red", 112, 122], ["man_blue_angry", 232, 114, LEFT]]],
-    [13, "Riders take the terrible letters all over the kingdom, and the people of the city are upset.", "ancient_city_street", [["horse", 82, 108, { y: 190 }], ["young_woman_crying_rust", 196, 108, LEFT], ["man_green_sad", 262, 110, LEFT], ["boy_scared", 322, 80, LEFT]]],
+    [13, "Riders take the terrible letters all over the kingdom, and the people of the city are upset.", ridersCarryLetters],
   ]],
   "EST.4": ["Mordecai asks Queen Esther to help her people", [
     [1, "Mordecai hears about the plan. He tears his clothes, puts on rough cloth and cries out loud in the city.", "ancient_city_street", [["man_green_sad", 180, 122, cries]]],
@@ -985,16 +986,16 @@ const OLD_TESTAMENT = {
     [15, "Esther asks all her people to go without food for three days. Then she will go to the king, even if it costs her life.", "persian_palace_room", [["esther_resolute", 180, 122]], { light: 180 }],
   ]],
   "EST.5": ["Esther goes to the king, and he welcomes her", [
-    [1, "Esther puts on her royal robes and stands where the king can see her. She has not been called.", "palace_throne", [["king_red", 104, 124], ["esther_worried", 252, 116, LEFT]]],
-    [2, "The king is glad to see her! He holds out his gold scepter, and she comes near and touches it.", "palace_throne", [["king_red", 128, 124], ["esther_relieved", 226, 116, LEFT]]],
+    [1, "Esther puts on her royal robes and stands where the king can see her. She has not been called.", estherGoesIn],
+    [2, "The king is glad to see her! He holds out his gold scepter, and she comes near and touches it.", scepterHeldOut],
     [3, "He asks what she would like. Esther invites the king and Haman to a dinner, and then to another one the next day.", "persian_palace_room", [["esther", 80, 114], ["king_red", 184, 116, LEFT], ["man_blue", 272, 110, LEFT]], { front: table(190, 198, 220) }],
     [9, "Haman goes home happy, until he sees Mordecai, who will not stand up for him. He is so angry that he plans to have him killed.", "ancient_fortress_gate", [["man_blue_angry", 122, 118, { mood: "blush" }], ["man_green", 244, 116, LEFT]]],
   ]],
   "EST.6": ["The king cannot sleep, and Mordecai is honored", [
     [1, "That night the king cannot sleep, so someone reads to him. He hears that Mordecai once saved his life.", "palace_night", [["king_red", 122, 120], ["youth_rust", 232, 100, LEFT]]],
     [4, "Haman comes in. The king asks what to do for a man he wants to honor. Haman thinks the king means him!", "palace_throne", [["king_red", 116, 122], ["man_blue", 236, 114, LEFT]]],
-    [10, "But it is for Mordecai! Now he rides the king’s own horse, and Haman has to lead him through the city.", "ancient_city_street", [["horse", 180, 128, { y: 194 }], ["man_green", 176, 88, { y: 134, shade: false }], ["man_blue_angry", 292, 112, angryLeft]]],
-    [12, "Mordecai goes back to the king’s gate. Haman hurries home, very upset.", "ancient_fortress_gate", [["man_green", 252, 116, LEFT], ["man_blue_sad", 92, 112, LEFT]]],
+    [10, "But it is for Mordecai! Now he rides the king’s own horse, and Haman has to lead him through the city.", mordecaiRides],
+    [12, "Mordecai goes back to the king’s gate. Haman hurries home, very upset.", hamanHurriesHome],
   ]],
   "EST.7": ["Esther tells the king the truth", [
     [1, "At the second dinner, the king asks Esther once more what she would like.", "persian_palace_room", [["king_red", 92, 118], ["esther", 186, 114, LEFT], ["man_blue", 278, 110, LEFT]], { front: table(190, 198, 220) }],
@@ -1005,12 +1006,12 @@ const OLD_TESTAMENT = {
   "EST.8": ["Esther’s people are saved", [
     [1, "The king gives Mordecai the ring that he took back from Haman. Now Mordecai will help the king.", "palace_throne", [["king_red", 102, 122], ["man_green", 212, 114, LEFT], ["esther_relieved", 300, 112, LEFT]]],
     [3, "But Haman’s letters are still out there. Esther falls at the king’s feet and cries. She asks him to stop the cruel plan.", "persian_palace_room", [["king_red", 114, 122], ["esther_worried", 228, 116, criesLeft]]],
-    [9, "The king lets them write new letters, so that the Jewish people may protect themselves. Riders hurry off on fast horses!", "ancient_fortress_gate", [["horse", 122, 116, { y: 190 }], ["horse", 236, 116, { y: 192 }], ["youth_rust", 318, 94, LEFT]]],
-    [15, "Mordecai comes out in royal robes, and the whole city shouts for joy.", "ancient_city_street", [["mordecai_royal", 130, 118], ["esther_relieved", 214, 112, LEFT], ["girl_joyful", 276, 84, LEFT], ["old_man_joyful", 326, 106, LEFT], ["young_woman_joyful_blue", 58, 106]]],
+    [9, "The king lets them write new letters, so that the Jewish people may protect themselves. Riders hurry off on fast horses!", goodNewsRides],
+    [15, "Mordecai comes out in royal robes, and the whole city shouts for joy.", mordecaiComesOut],
   ]],
   "EST.9": ["Sadness turns to joy", [
     [1, "The day comes when enemies planned to hurt God’s people. But everything is turned around, and God’s people win.", "ancient_city_street", [["mordecai_royal", 110, 118], ["man_blue", 216, 108, LEFT], ["young_man_standing", 280, 108, LEFT]]],
-    [17, "The next day they rest. It is a day of feasting and joy!", "ancient_city_street", [["old_man_joyful", 74, 108], ["girl_joyful", 128, 84], ["flatbread_plate", 182, 46, { y: 190, loop: "" }], ["young_woman_joyful_gold", 242, 106, LEFT], ["young_man_joyful_rust", 308, 108, LEFT]], { behind: CLOTH }],
+    [17, "The next day they rest. It is a day of feasting and joy!", feastOfJoy(CLOTH)],
     [20, "Mordecai writes letters to God’s people near and far. They will keep these days every year, share food and give gifts to the poor.", "persian_palace_room", [["mordecai_royal", 154, 122], ["scroll_on_reading_stand", 226, 62, { y: 194, loop: "" }]]],
     [29, "Queen Esther writes too. The days are called Purim, so no one will ever forget.", "persian_palace_room", [["esther_relieved", 124, 120], ["scroll_on_reading_stand", 184, 62, { y: 194, loop: "" }], ["mordecai_royal", 244, 118, LEFT]]],
   ]],
