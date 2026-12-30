@@ -5,7 +5,7 @@ import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { DESERT_ROAD, GREEN_ROAD, downTheRoad } from "./on-the-road.js";
 import { flying, fromTo, timeline, walking } from "./real-motion.js";
 import { rainAndGrass } from "./sky-and-weather.js";
-import { beam, dreamEdge, rain, shadow, shine } from "./scenery.js";
+import { beam, dreamEdge, flames, rain, shadow, shine, waves } from "./scenery.js";
 
 const still = { loop: "" };
 const LEFT = { flip: true };
@@ -83,7 +83,7 @@ const comesUp = (t) => { const s = between(t, 1, 8.4); return Math.min(1, s + 0.
 export const pulledUp = { seconds: PULLS, parts: [
   backdrop("ancient_city_street"),
   put("cistern", 180, 176, 100, still),
-  together([put("elder_red_sad", 180, 212, 88, { ...still, shade: false })], { pace: "linear", around: [180, 212], held: [0, -58, 1, 1, 0, 182], at: timeline(PULLS)(fromTo(0, PULLS, 60), (t) => { const up = 74 * comesUp(t); return [0, -up, 1, 1, 0, RIM + 4 + up]; }) }),
+  together([put("joshua_sad", 180, 212, 88, { ...still, shade: false })], { pace: "linear", around: [180, 212], held: [0, -58, 1, 1, 0, 182], at: timeline(PULLS)(fromTo(0, PULLS, 60), (t) => { const up = 74 * comesUp(t); return [0, -up, 1, 1, 0, RIM + 4 + up]; }) }),
   paint(`<path d="M100 118 L 172 104 M260 118 L 188 104" stroke="#8a6238" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M100 118 L 172 104 M260 118 L 188 104" stroke="#d8b178" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/>`, { pace: "linear", around: [180, 118], held: [0, 0, 0], at: timeline(PULLS)(fromTo(0, PULLS, 44), (t) => [0, 0.8 * Math.sin(t * 5), 1 - between(t, 8.4, 9)]) }),
   someone("man_green", 74, { size: 108 }), someone("ethiopian_eunuch", 286, { ...LEFT, size: 114 }),
 ] };
@@ -127,4 +127,44 @@ export const sheepComeHome = { seconds: SOARS, parts: [
   walking(SOARS, [put("lamb", -30, 178, 50, still)], [[0.4, -30, 178], [4.6, 118, 178]], { step: 0.3, held: [148, 0] }),
   walking(SOARS, [put("lamb", 390, 182, 52, { ...still, ...LEFT })], [[1.4, 390, 182], [6, 246, 182]], { step: 0.3, held: [-144, 0] }),
   walking(SOARS, [put("lamb", -30, 196, 58, still)], [[2.8, -30, 196], [8, 170, 196]], { step: 0.3, held: [200, 0] }),
+] };
+
+/* ---------- Daniel's dream (Daniel 7) ---------- */
+
+// Four beasts, only shapes in the dark, come up out of the sea one after another: a lion's mane, a bear,
+// a leopard's four heads, and ten horns.
+const BEASTS = [
+  [54, "M-34 60 L -44 48 L -36 38 L -46 24 L -34 16 L -40 0 L -26 -2 L -26 -18 L -12 -12 L 0 -24 L 12 -12 L 26 -18 L 26 -2 L 40 0 L 34 16 L 46 24 L 36 38 L 44 48 L 34 60 Z"],
+  [142, "M-32 60 C -36 26, -30 2, -20 -6 C -28 -18, -14 -26, -8 -14 H 8 C 14 -26, 28 -18, 20 -6 C 30 2, 36 26, 32 60 Z"],
+  [220, "M-38 60 V 24 C -46 14, -42 0, -32 2 C -30 -12, -14 -14, -10 -2 C -6 -10, 6 -10, 10 -2 C 14 -14, 30 -12, 32 2 C 42 0, 46 14, 38 24 V 60 Z"],
+  [302, "M-34 60 C -38 28, -32 8, -24 2 L -30 -22 L -18 -4 L -20 -30 L -10 -8 L -8 -34 L 0 -10 L 8 -34 L 10 -8 L 20 -30 L 18 -4 L 30 -22 L 24 2 C 32 8, 38 28, 34 60 Z"],
+];
+export const fourBeasts = { seconds: 12, hush: true, parts: [
+  backdrop("storm_sea"),
+  ...BEASTS.map(([x, shape], i) => {
+    const start = 0.6 + i * 1.1;
+    return paint(`<g transform="translate(${x} ${x > 280 ? 92 : 112})"><path d="${shape}" fill="#16283a" stroke="#0d1a27" stroke-width="1.6" stroke-linejoin="round"/><g fill="#f0c95a"><circle cx="-8" cy="10" r="2.2"/><circle cx="8" cy="10" r="2.2"/></g></g>`, { around: [x, 160], held: [0, 0], at: timeline(12)([0, start, start + 2.4, 12], (t) => [0, t <= start ? 92 : 0]) });
+  }),
+  paint(waves("storm_waves", 146)),
+] };
+
+// "A throne like flames of fire", and lights all around it, more than anyone can count. Nobody is drawn on it.
+export const throneOfFire = { seconds: 12, hush: true, parts: [
+  backdrop("desert_night"),
+  paint(shadow(0.3)),
+  paint(shine(180, 104, 130, "#ffd98a", 0.75), { loop: "glow" }),
+  paint(Array.from({ length: 90 }, (_, i) => `<circle cx="${(4 + ((i * 217.5) % 352)).toFixed(1)}" cy="${(10 + ((i * 103.3) % 118)).toFixed(1)}" r="${0.9 + (i % 4) * 0.4}" fill="#fff3c8"/>`).join(""), { loop: "twinkle" }),
+  paint(flames(140, 170, 0.8), { loop: "flicker" }), paint(flames(220, 170, 0.8), { loop: "flicker", wait: 0.4 }),
+  paint(`<g stroke="#a8741f" stroke-width="2" stroke-linejoin="round"><path d="M150 168 V 74 C 150 48, 210 48, 210 74 V 168 Z" fill="#ffe08a"/><path d="M160 122 V 78 C 160 62, 200 62, 200 78 V 122 Z" fill="#fff4cf"/><path d="M140 124 h80 v14 h-80 Z" fill="#ffd45a"/><path d="M144 138 h72 v30 h-72 Z" fill="#f6c14b"/><path d="M130 168 h100 v10 h-100 Z" fill="#ffe08a"/></g>`),
+  paint(flames(180, 186, 0.55), { loop: "flicker", wait: 0.8 }),
+] };
+
+// "One like the Son of Man", with the clouds of heaven. Jesus used this name for Himself (Mark 14:62).
+export const withTheClouds = { seconds: 12, hush: true, parts: [
+  backdrop("desert_night"),
+  paint(shine(180, 84, 150, "#fff3c8", 0.95), { loop: "glow" }),
+  together([
+    put("jesus", 180, 142, 104, { ...still, shade: false }),
+    put("white_cloud", 122, 148, 78, { ...still, shade: false }), put("white_cloud", 238, 148, 78, { ...still, shade: false }), put("white_cloud", 180, 160, 92, { ...still, shade: false }),
+  ], { around: [180, 100], held: [0, 0, 1, 1], at: timeline(12)([0, 0.4, 5.4, 12], (t) => [0, t < 1 ? -26 : 0, 1, t < 1 ? 0.75 : 1]) }),
 ] };

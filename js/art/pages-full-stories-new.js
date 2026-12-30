@@ -193,7 +193,7 @@ export const NEW_TESTAMENT = {
     [38, "“Whoever believes in Me, as the Scripture has said: ‘Streams of living water will flow from within him.’” Jesus is talking about the Holy Spirit.", "rocky_spring_oasis", [["jesus", 214, 124, { talks: true }]], { light: 214 }],
     [43, "The crowd does not agree about Jesus. Some want to grab Him, but nobody touches Him.", "temple_courtyard", [["man_blue_angry", 72, 108, { shakes: true }], ["man_green", 136, 108], ["jesus_adult_solemn", 214, 122], ["old_man_joyful", 298, 106, { ...LEFT, talks: true }]]],
     [45, "The guards sent to arrest Him come back without Him. They say that nobody ever talked like this man.", "stone_hall", [["soldier_standing", 90, 112, { comes: -1 }], ["soldier_standing", 158, 112, { comes: -1, talks: true }], ["zechariah_priest_neutral", 270, 114, LEFT]]],
-    [50, "Nicodemus, one of the leaders, says that they should listen to Jesus before they judge Him.", "stone_hall", [["elder_red", 122, 116, { talks: true }], ["zechariah_priest_neutral", 226, 114, LEFT], ["levi", 298, 110, { ...LEFT, shakes: true }]]],
+    [50, "Nicodemus, one of the leaders, says that they should listen to Jesus before they judge Him.", "stone_hall", [["nicodemus", 122, 116, { talks: true }], ["zechariah_priest_neutral", 226, 114, LEFT], ["levi", 298, 110, { ...LEFT, shakes: true }]]],
   ]],
   "JHN.10": ["The good shepherd", [
     [1, "Jesus tells about a shepherd. “He calls his own sheep by name and leads them out.”", "green_pasture", [["jesus", 214, 122], ["lamb", 142, 60, { y: 194 }], ["lamb", 82, 54, { y: 190 }], ["lamb", 40, 46, { y: 196 }]]],
