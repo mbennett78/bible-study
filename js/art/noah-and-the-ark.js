@@ -156,9 +156,10 @@ export const insideTheArk = () => [
       paint(boards),
       put("camel_walk_b", 44, 182, 92, { loop: "nod" }), put("cow_walk_b", 104, 186, 80, { loop: "nod", wait: 2 }),
       put("lion_calm", 300, 172, 72, { loop: "breathe", wait: 1 }), put("lamb", 252, 176, 44, { loop: "breathe", wait: 3 }),
-      
-      someone("noah_relieved_joy", 196, { y: 194, size: 106 }),
-      someone("noahs_wife_joyful", 136, { y: 196, size: 96 }),
+      someone("noah_calm", 200, { y: 194, size: 106 }),
+      someone("noahs_wife_nervous", 146, { y: 196, size: 100 }),
+      someone("noah_son_blue_calm", 262, { y: 190, size: 100, flip: true }),
+      someone("noah_daughter_teal_nervous", 304, { y: 194, size: 94, flip: true }),
       put("fox_walk_b", 74, 199, 52, { loop: "nod", wait: 2 }), put("donkey_foal", 330, 198, 56, { flip: true, loop: "breathe", wait: 4 }), put("goat_walk_b", 276, 199, 56, { loop: "nod", wait: 1.5, flip: true }),
     ],
     { pace: "linear", around: [180, 100], held: [0, 0, 1, 1.07], at: timeline(TOSS_SECONDS)(fromTo(0, TOSS_SECONDS, 60), (t) => [0, 1.6 * Math.sin(t * 1.3), 1, 1.07, 1.8 * Math.sin(t * 1.1)]) },
@@ -243,7 +244,7 @@ export const walkingBackward = () => {
   return [
     backdrop("hills_dusk"),
     paint(tent(300, 176, 1.15)),
-    together([paint(cloak), someone("man_green", 80, { y: 192, size: 108, flip: true }), someone("man_blue", 154, { y: 192, size: 106, flip: true })], { pace: "linear", around: [118, 190], at: move(fromTo(0, BACKWARD_SECONDS, 120), walk) }),
+    together([paint(cloak), someone("noah_son_green_calm", 80, { y: 192, size: 110, flip: true }), someone("noah_son_blue_calm", 154, { y: 192, size: 110, flip: true })], { pace: "linear", around: [118, 190], at: move(fromTo(0, BACKWARD_SECONDS, 120), walk) }),
   ];
 };
 
@@ -313,7 +314,7 @@ export const everyKind = () => {
 export const familyGoesIn = () => {
   const place = [262, 178, 176];
   const { foot: [fx, fy], door: [dx, dy] } = ramp(...place);
-  const who = [["noah_walking", 206, 104], ["noahs_wife_joyful", 158, 96], ["noah_son_green_joyful", 112, 102], ["noah_daughter_green_joyful", 70, 96], ["noah_son_blue_joyful", 30, 102], ["noah_daughter_teal_joyful", -10, 96], ["noah_son_gold_joyful", -48, 102], ["noah_daughter_rose_joyful", -84, 96]];
+  const who = [["noah_walking", 206, 104], ["noahs_wife_calm", 158, 98], ["noah_son_green_calm", 112, 104], ["noah_daughter_green_nervous", 70, 98], ["noah_son_blue_calm", 30, 104], ["noah_daughter_teal_calm", -10, 98], ["noah_son_gold_calm", -48, 104], ["noah_daughter_rose_nervous", -84, 98]];
   return [
     backdrop("green_pasture"), gray(0.36), put("noahs_ark", ...place),
     ...who.map(([name, x, size], i) => {
@@ -326,7 +327,7 @@ export const familyGoesIn = () => {
 // They gather food beside the ark, which is still being built (6:21).
 export const gatheringFood = () => {
   const [x, y, size] = [270, 178, 172];
-  const loads = [["noah_son_gold_joyful", 100, "bread_basket", 196, 0.5], ["young_woman_standing_gold", 102, "vegetable_basket", 132, 1.3], ["old_woman_standing", 100, "grain_basket", 66, 2.1]];
+  const loads = [["noah_son_gold_joyful", 100, "bread_basket", 196, 0.5], ["noah_daughter_rose_joyful", 98, "vegetable_basket", 132, 1.3], ["noahs_wife_calm", 100, "grain_basket", 66, 2.1]];
   return [
     backdrop("hill_country_olive_fig_trees"),
     paint(poles(spot(x, y, size))),

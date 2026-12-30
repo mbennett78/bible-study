@@ -1,6 +1,7 @@
 // Movement with weight, for the pages that play out a whole moment (js/art/goliath-falls.js,
 // js/art/tablets-break.js): timelines written in seconds, dust that puffs up, and ground that shakes.
 import { paint, put, together } from "./picture-book.js";
+import { shaded } from "./scenery.js";
 
 export const MOMENT = 0.002;
 export const radians = (turn) => (turn * Math.PI) / 180;
@@ -12,12 +13,12 @@ export const ease = (s) => (1 - Math.cos(Math.PI * Math.min(1, Math.max(0, s))))
 // A timeline (see picture-book.js) for a page of `seconds`, from times in seconds.
 export const timeline = (seconds) => (times, look) => Object.fromEntries(times.map((t) => [`${+((t * 100) / seconds).toFixed(2)}`, look(t)]));
 
-// Puffs of dust or spray, side by side: [x, y, size]. Their colors: edge, middle, light.
+// Puffs of dust or spray, side by side: [x, y, size]. Their colors: far edge, middle, light. Each one is a
+// few soft clouds with no outline, thick in the middle and fading out.
 const DUST = ["#b58d5e", "#e9cfa0", "#f6e4c0"];
-const cloud = (puffs, [edge, middle, light]) => {
-  const round = (grow, color) => puffs.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r + grow}" fill="${color}"/>`).join("");
-  return round(1.5, edge) + round(0, middle) + puffs.map(([x, y, r]) => `<circle cx="${x - r * 0.2}" cy="${y - r * 0.25}" r="${r * 0.62}" fill="${light}"/>`).join("");
-};
+const LOBES = [[0, 0, 1.25], [-0.75, 0.2, 0.85], [0.75, 0.15, 0.9], [-0.3, -0.55, 0.8], [0.4, -0.5, 0.75]];
+const cloud = (puffs, [edge, middle, light]) =>
+  shaded([[light, 0.8], [middle, 0.55], [edge, 0]], (fill) => puffs.map(([x, y, r], i) => LOBES.map(([dx, dy, s]) => `<circle cx="${(x + (i % 2 ? -dx : dx) * r).toFixed(1)}" cy="${(y + dy * r).toFixed(1)}" r="${(r * s).toFixed(1)}" fill="${fill}"/>`).join("")).join(""), { round: true });
 // A puff that flies up from (x, y) at `start`, drifts by (dx, dy) as it grows `big`, and settles.
 export const puff = (seconds, puffs, [x, y], [dx, dy], big, start, long = 1.9, colors = DUST) =>
   paint(cloud(puffs, colors), {
@@ -29,6 +30,24 @@ export const puff = (seconds, puffs, [x, y], [dx, dy], big, start, long = 1.9, c
       return [dx * out, dy * out, t < start || s === 1 ? 0 : Math.min(1, s * 14) * (1 - s ** 2), 0.7 + (big - 0.7) * out];
     }),
   });
+
+// The ground gives a little where something heavy lands at `when`: a shallow hollow `wide` across at
+// (x, y), with small creases round it. It stays.
+export const dent = (seconds, [x, y], when, wide = 30, dark = "#8a6238") => {
+  const line = (d, w) => `<path d="${d}" fill="none" stroke="${dark}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const r = wide / 2;
+  const creases = [[-1.15, -0.1, -1.6, -0.22], [-1, 0.2, -1.42, 0.42], [-0.45, 0.36, -0.6, 0.62], [0.5, 0.36, 0.68, 0.6], [1.02, 0.18, 1.45, 0.36], [1.15, -0.12, 1.62, -0.26]]
+    .map(([x0, y0, x1, y1], i) => line(`M${x + x0 * r} ${y + y0 * r} L ${x + ((x0 + x1) / 2) * r} ${y + (((y0 + y1) / 2) + (i % 2 ? 0.07 : -0.07)) * r} L ${x + x1 * r} ${y + y1 * r}`, 1.1)).join("");
+  return paint(
+    `<g opacity=".62"><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.26}" fill="${dark}" opacity=".42"/>${line(`M${x - r} ${y} A ${r} ${r * 0.28} 0 0 0 ${x + r} ${y}`, 1.6)}${creases}</g>`,
+    { pace: "linear", around: [x, y], at: timeline(seconds)([0, when, when + 0.16, seconds], (t) => (t <= when ? [0, 0, 0, 0.5] : [0, 0, 1, 1])) },
+  );
+};
+
+// How far something springy is bent at the time t, when it was pulled at each of these moments
+// ([when, how much]): it swings back and forth and settles.
+export const springs = (pulls, t) =>
+  pulls.reduce((sum, [when, strong]) => (t < when ? sum : sum + strong * Math.exp((when - t) / 0.55) * Math.sin((t - when) * 10)), 0);
 
 // Drops of water thrown up from (x, y) at `start`: up, out, and down again, `high` at the most.
 const HANGS = 1.15; // seconds in the air, for the highest
@@ -120,9 +139,9 @@ export const strides = (seconds, name, places, size, { step = 0.34, flip = false
   const [[start, x, y], end] = [places[0], places.at(-1)[0]];
   return walking(seconds, legs(seconds, name, x, y, size, [start, end], { step, flip }), places, { step: step * 2, hop, held });
 };
-// Seconds a step takes, for the animals that have walking drawings.
-export const STEP = { horse: 0.4, camel: 0.46, goat: 0.3, cow: 0.4, sheep: 0.28, donkey: 0.36, lion: 0.4, fox: 0.26, pig_adult: 0.3, ox: 0.42 };
-// Whoever walks between two times, for walking(): an animal moves its legs, everyone else is one drawing.
+// Seconds a step takes, for the animals and people that have walking drawings.
+export const STEP = { horse: 0.4, camel: 0.46, goat: 0.3, cow: 0.4, sheep: 0.28, donkey: 0.36, lion: 0.4, fox: 0.26, pig_adult: 0.3, ox: 0.42, mary: 0.36 };
+// Whoever walks between two times, for walking(): those with walking drawings move their legs.
 export const onFoot = (seconds, name, x, y, size, times, options) =>
   STEP[name] ? legs(seconds, name, x, y, size, times, { step: STEP[name], ...options }) : [put(name, x, y, size, { loop: "", ...options })];
 

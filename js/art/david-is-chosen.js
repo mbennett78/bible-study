@@ -1,7 +1,8 @@
 // God chooses David, the youngest of Jesse's sons, and David plays his harp for King Saul (1 Samuel 16).
 import { music } from "./friends-in-the-fire.js";
 import { backdrop, paint, put, someone, storybook } from "./picture-book.js";
-import { MOMENT, onFoot, timeline, traveling, walking } from "./real-motion.js";
+import { MOMENT, timeline, traveling, walking } from "./real-motion.js";
+import { downTheRoad, GREEN_ROAD } from "./on-the-road.js";
 import { beam, shaded, shine } from "./scenery.js";
 
 const LEFT = { flip: true };
@@ -63,14 +64,9 @@ const pours = () => {
 
 /* ---------- The king's harp player ---------- */
 const TRIP = 13;
-const FAR = 300;
-const setsOff = () => at("hills_road",
-  walking(TRIP, [
-    ...onFoot(TRIP, "donkey", 150 - FAR, 193, 92, [0.3, 10.5]),
-    put("bread_basket", 140 - FAR, 156, 34, { shade: false, ...still }),
-  ], [[0.3, 150 - FAR, 193], [10.5, 166, 193]], { step: 0.72, hop: 0.8, held: [FAR, 0] }),
-  ...traveling(TRIP, [["david", 224 - FAR, 94], ["goat", 66 - FAR, 54, 197]], FAR + 16, [0.3, 10.5], { held: FAR }),
-);
+const setsOff = () => downTheRoad(TRIP, GREEN_ROAD, [
+  ["donkey", 166, 92, 193, [put("bread_basket", 156, 156, 34, { shade: false, ...still })]], ["david", 240, 94], ["goat", 82, 54, 197],
+], { hop: 1.2 });
 const PLAYS = 14;
 const playsForSaul = () => at("stone_hall",
   paint(shine(120, 120, 120, "#ffe9ae", 0.7), { held: [0, 0, 1], at: timeline(PLAYS)([0, 5, 9, PLAYS], (t) => [0, 0, t < 6 ? 0 : 1]) }),

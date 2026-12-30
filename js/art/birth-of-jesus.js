@@ -1,5 +1,6 @@
 // The birth of Jesus (Luke 1-2), from Zechariah in the temple to Jesus at twelve. Each page follows its
 // passage, in order. God the Father is never drawn as a person.
+import { downTheRoad, GREEN_ROAD } from "./on-the-road.js";
 import { backdrop, changes, paint, put, someone, storybook } from "./picture-book.js";
 import { fromTo, timeline, walking } from "./real-motion.js";
 import { beam, shaded, shine } from "./scenery.js";
@@ -98,9 +99,7 @@ export const beforeTheBirth = (chapter) =>
     ] },
     { from: 30, words: "“Do not be afraid, Mary,” the angel says. She will have a son, Jesus. He is the Son of God, and He will be King forever.", seconds: 12, parts: [backdrop("mary_angel_annunciation")] },
     { from: 38, words: "“I am the Lord’s servant,” Mary answers. She believes what God has said. Then the angel leaves.", seconds: 11, parts: [backdrop("home_room"), ...angel(254, 178, { flip: true, goes: true }), someone("mary", 112, { size: 108 })] },
-    { from: 39, words: "Mary hurries to the hill country to see Elizabeth.", seconds: 11, parts: [
-      backdrop("hill_country_olive_fig_trees"), walking(11, [put("mary", -40, 192, 108)], [[0.2, -40, 192], [9, 262, 186, 0.86]], { step: 0.42 }),
-    ] },
+    { from: 39, words: "Mary hurries to the hill country to see Elizabeth.", seconds: 11, parts: downTheRoad(11, GREEN_ROAD, [["mary", 176, 118]], { step: 0.72, hop: 1.6 }) },
     { from: 40, words: "When Elizabeth hears Mary, the baby inside her jumps for joy! Elizabeth is so happy that Mary has come.", seconds: 11, parts: [
       backdrop("flat_roof_home"), someone("elizabeth_greeting_mary", 132, { size: 114 }), ...comes(11, [["mary", 400, 238, { size: 106, long: 3.4 }]]),
     ] },

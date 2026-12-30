@@ -1,6 +1,7 @@
 // Naaman, the commander from Aram, washes in the Jordan seven times and is healed (2 Kings 5).
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { MOMENT, fromTo, onFoot, timeline, traveling, walking } from "./real-motion.js";
+import { downTheRoad, GREEN_ROAD } from "./on-the-road.js";
 
 const LEFT = { flip: true };
 const still = { loop: "" };
@@ -14,16 +15,12 @@ const GEHAZI = "youth_rust";
 
 /* ---------- On the road ---------- */
 const TRIP = 13;
-const FAR = 330;
 // The donkey's load rides on its back: folded fine clothes, or two sacks of earth.
 const gifts = (x) => paint(`<g stroke="${INK}" stroke-width="1.600" stroke-linejoin="round"><path d="M${x - 20} 164 q -3 -9 3 -10 h 34 q 6 1 3 10 Z" fill="#8e3b5e"/><path d="M${x - 18} 154 q -3 -8 3 -9 h 30 q 6 1 3 9 Z" fill="#3f7f8c"/><path d="M${x - 15} 145 q -3 -7 3 -8 h 24 q 6 1 3 8 Z" fill="#e3b04b"/><path d="M${x - 4} 137 L ${x - 5} 164 M${x + 5} 137 L ${x + 5} 164" stroke="#f4ead2" stroke-width="2.200"/></g>`);
 const sacks = (x) => paint(`<g stroke="${INK}" stroke-width="1.600" stroke-linejoin="round" fill="#a9825a"><path d="M${x - 19} 166 C ${x - 23} 150, ${x - 15} 142, ${x - 10} 140 L ${x - 13} 134 H ${x - 1} L ${x - 4} 140 C ${x + 2} 143, ${x + 5} 152, ${x + 1} 166 Z"/><path d="M${x - 1} 167 C ${x - 5} 152, ${x + 2} 144, ${x + 7} 142 L ${x + 4} 136 H ${x + 16} L ${x + 13} 142 C ${x + 20} 145, ${x + 23} 154, ${x + 18} 167 Z"/><path d="M${x - 12} 140 h10 M${x + 5} 142 h10" stroke="#6b4423"/></g>`);
-const loaded = (seconds, x, far, [start, end], load) =>
-  walking(seconds, [...onFoot(seconds, "donkey", x, 194, 88, [start, end]), load(x - 8)], [[start, x, 194], [end, x + far, 194]], { step: 0.72, hop: 0.8, held: [far, 0] });
-const setsOut = () => at(ROAD,
-  loaded(TRIP, 124 - FAR, FAR, [0.2, 10.8], gifts),
-  ...traveling(TRIP, [["horse", 296 - FAR, 98], ["naaman_ill", 212 - FAR, 112], ["servant_purse", 48 - FAR, 96]], FAR, [0.2, 10.8]),
-);
+const setsOut = () => downTheRoad(TRIP, GREEN_ROAD, [
+  ["donkey", 124, 88, 194, [gifts(116)]], ["horse", 296, 98], ["naaman_ill", 212, 112], ["servant_purse", 48, 96],
+], { hop: 1.2 });
 const COMES = 12;
 const comesToTheHouse = () => at(HOUSE,
   walking(COMES, [put("chariot", -60, 194, 92, still), ...onFoot(COMES, "horse", 14, 194, 90, [0.2, 5.6], { step: 0.3 })], [[0.2, -60, 194], [5.6, 34, 194]], { step: 0.36, hop: 1.2, held: [94, 0] }),
@@ -72,10 +69,9 @@ const dipsSevenTimes = () => at("jordan_river",
 
 /* ---------- Home again, and Gehazi ---------- */
 const HOME = 12;
-const goesHomeGlad = () => at(ROAD,
-  loaded(HOME, 130 - FAR, FAR, [0.2, 10], sacks), loaded(HOME, 40 - FAR, FAR, [0.2, 10], sacks),
-  ...traveling(HOME, [["horse", 304 - FAR, 96], ["naaman", 220 - FAR, 112]], FAR, [0.2, 10]),
-);
+const goesHomeGlad = () => downTheRoad(HOME, [...GREEN_ROAD].reverse(), [
+  ["donkey", 130, 88, 194, [sacks(122)]], ["donkey", 40, 88, 194, [sacks(32)]], ["horse", 304, 96], ["naaman", 220, 112],
+], { hop: 1.2 });
 const RUNS = 11;
 const gehaziRuns = () => at(ROAD,
   put("chariot", 268, 184, 92, still), put("horse", 338, 184, 90, { loop: "nod" }), someone("naaman", 196, { size: 112, ...LEFT }),

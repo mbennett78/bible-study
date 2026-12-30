@@ -538,7 +538,7 @@ const OLD_TESTAMENT = {
   ]],
   "1SA.19": ["Michal helps David escape", [
     [1, "Saul wants to kill David. Jonathan tells his father that David has done only good, and Saul promises not to hurt him.", "stone_hall", [["saul_talking", 112, 122], ["young_man_standing_blue", 232, 114, LEFT]]],
-    [9, "But one night Saul throws his spear at David again. David gets out of the way and runs.", "palace_night", [["saul_angry", 102, 120, angry], ["david_sad", 268, 108]]],
+    [9, "But one night Saul throws his spear at David again. David gets out of the way and runs.", "palace_night", [["saul_angry", 102, 120, angry], ["david_frightened", 268, 110, LEFT]]],
     [11, "David’s wife, Michal, tells him to go right away. She lets him down through a window, and he gets away.", "home_night", [["young_woman_standing_rust", 156, 118], ["david", 92, 104]]],
     [13, "She puts a statue in his bed, with goat hair on its head and a cover over it. Saul’s men think that it is David!", "home_night", [["young_woman_standing_rust", 126, 116], ["soldier_standing", 238, 114, LEFT]]],
     [18, "David runs to Samuel and tells him everything.", "hill_country_olive_fig_trees", [["elder_red", 118, 118], ["david", 226, 112, LEFT]]],
@@ -557,8 +557,8 @@ const OLD_TESTAMENT = {
     [7, "A man named Doeg is there that day. He works for Saul.", "home_room", [["levi", 96, 112], ["elder_red", 220, 112, LEFT], ["david", 292, 108, LEFT]]],
     [8, "David asks for a sword too. The priest gives him the one that was Goliath’s.", "home_room", [["elder_red", 124, 118], ["david_determined_sling", 232, 116, LEFT]]],
     [9, "The sword is wrapped in a cloth. David wants it, for there is no other sword like it.", "home_room", [["elder_red", 128, 116], ["david", 228, 114, LEFT]]],
-    [10, "David goes to another king, in the city of Gath. The people there know who he is, and David is afraid.", "ancient_fortress_gate", [["david_sad", 112, 114], ["king_red", 222, 118, LEFT], ["soldier_standing", 296, 112, LEFT]]],
-    [11, "The king’s servants have heard the songs that people sing about David.", "ancient_fortress_gate", [["man_blue", 84, 108], ["king_red", 166, 118], ["david_sad", 276, 112, LEFT]]],
+    [10, "David goes to another king, in the city of Gath. The people there know who he is, and David is afraid.", "ancient_fortress_gate", [["david_frightened", 112, 114], ["king_red", 222, 118, LEFT], ["soldier_standing", 296, 112, LEFT]]],
+    [11, "The king’s servants have heard the songs that people sing about David.", "ancient_fortress_gate", [["man_blue", 84, 108], ["king_red", 166, 118], ["david_nervous", 276, 112, LEFT]]],
     [13, "So he acts strangely and scribbles on the gate, and the king does not want him there.", "ancient_fortress_gate", [["king_red_angry", 104, 118], ["david", 258, 112]]],
     [14, "The king tells his servants that this man has lost his mind. Why did they bring him here?", "ancient_fortress_gate", [["king_red_angry", 124, 118, angry], ["man_blue_sad", 222, 108, LEFT], ["soldier_standing", 288, 110, LEFT]]],
   ]],
@@ -594,8 +594,8 @@ const OLD_TESTAMENT = {
     [13, "From a hill far away, David calls out and shows what he took. Saul says that he was wrong.", "desert_road_dawn", [["david", 96, 114], ["water_pitcher", 150, 46, { y: 192, loop: "" }], ["saul_sad", 282, 112, LEFT]]],
   ]],
   "1SA.30": ["David wins everyone back", [
-    [1, "David and his men come home. Their town is burned, and their families have been taken away.", "desert_dusk", [["david_sad", 116, 114, cries], ["man_green_sad", 204, 108], ["man_blue_sad", 276, 108, LEFT]], { hush: true }],
-    [4, "They cry and cry until they have no strength left.", "desert_dusk", [["man_green_sad", 92, 108], ["david_sad", 176, 112, cries], ["youth_rust_sad", 256, 94, LEFT]], { hush: true }],
+    [1, "David and his men come home. Their town is burned, and their families have been taken away.", "desert_dusk", [["david_crying", 116, 116], ["man_green_sad", 204, 108], ["man_blue_sad", 276, 108, LEFT]], { hush: true }],
+    [4, "They cry and cry until they have no strength left.", "desert_dusk", [["man_green_sad", 92, 108], ["david_crying", 176, 114], ["youth_rust_sad", 256, 94, LEFT]], { hush: true }],
     [6, "David finds strength in the LORD. He asks God what to do, and God says to go after them.", "desert_dusk", [["david", 180, 118]], { light: 180 }],
     [9, "At a brook, two hundred men are too tired to go on. They stay there, and David goes on with four hundred.", "rocky_spring_oasis", [["david", 104, 116], ["man_green", 180, 108], ["man_blue_sad", 262, 106, LEFT]]],
     [11, "They find a sick, hungry servant in a field and give him food and water. He shows them the way.", "wilderness_desert_road", [["david", 104, 114], ["bread_basket", 160, 48, { y: 194, loop: "" }], ["sick_man_sitting_ill", 226, 106, LEFT]]],
@@ -609,8 +609,8 @@ const OLD_TESTAMENT = {
   ]],
   "2SA.1": ["David cries for Saul and Jonathan", [
     [2, "A man comes from the battle with torn clothes. He says that King Saul and his son Jonathan are dead.", "desert_dusk", [["david_sad", 118, 114], ["youth_rust_sad", 226, 98, LEFT]], { hush: true }],
-    [11, "David and all his men cry, and they do not eat until evening.", "hills_dusk", [["man_green_sad", 96, 108], ["david_sad", 182, 116, cries], ["man_blue_sad", 268, 108, LEFT]], { hush: true }],
-    [17, "David writes a sad song about them, and he wants everyone to learn it.", "hills_dusk", [["david", 180, 118]], { hush: true }],
+    [11, "David and all his men cry, and they do not eat until evening.", "hills_dusk", [["man_green_sad", 96, 108], ["david_crying", 182, 118], ["man_blue_sad", 268, 108, LEFT]], { hush: true }],
+    [17, "David writes a sad song about them, and he wants everyone to learn it.", "hills_dusk", [["david_sad", 180, 118]], { hush: true }],
     [26, "He sings about Jonathan, who was like a brother to him and loved him so much.", "hills_night", [["stars", 180, 60], ["david_sad", 180, 118, cries]], { hush: true }],
   ]],
   "2SA.5": ["David becomes king of all Israel", [
@@ -981,7 +981,7 @@ const OLD_TESTAMENT = {
   "EST.4": ["Mordecai asks Queen Esther to help her people", [
     [1, "Mordecai hears about the plan. He tears his clothes, puts on rough cloth and cries out loud in the city.", "ancient_city_street", [["man_green_sad", 180, 122, cries]]],
     [4, "Esther is very worried. She sends a helper to find out what is wrong.", "persian_palace_room", [["esther_worried", 128, 118], ["servant_male_jug", 242, 108, LEFT]]],
-    [8, "Mordecai asks Esther to go to the king. But nobody may go to him without being called. She could die!", "persian_palace_room", [["servant_male_jug", 110, 108], ["esther_worried", 228, 118, LEFT]]],
+    [8, "Mordecai asks Esther to go to the king. But nobody may go to him without being called. She could die!", "persian_palace_room", [["servant_male_jug", 110, 108], ["esther_frightened", 228, 118, LEFT]]],
     [14, "Mordecai says that perhaps she became queen for a time like this.", "ancient_fortress_gate", [["man_green", 138, 120], ["servant_male_jug", 240, 108, LEFT]]],
     [15, "Esther asks all her people to go without food for three days. Then she will go to the king, even if it costs her life.", "persian_palace_room", [["esther_resolute", 180, 122]], { light: 180 }],
   ]],
@@ -999,13 +999,13 @@ const OLD_TESTAMENT = {
   ]],
   "EST.7": ["Esther tells the king the truth", [
     [1, "At the second dinner, the king asks Esther once more what she would like.", "persian_palace_room", [["king_red", 92, 118], ["esther", 186, 114, LEFT], ["man_blue", 278, 110, LEFT]], { front: table(190, 198, 220) }],
-    [3, "Esther asks the king to save her life, and the lives of her people. Someone is planning to destroy them all.", "persian_palace_room", [["esther_worried", 126, 118], ["king_red", 238, 120, { flip: true, becomes: "king_red_sad" }]]],
+    [3, "Esther asks the king to save her life, and the lives of her people. Someone is planning to destroy them all.", "persian_palace_room", [["esther_nervous", 126, 118], ["king_red", 238, 120, { flip: true, becomes: "king_red_sad" }]]],
     [5, "The king asks who would dare to do that. Esther points to Haman, and Haman is terrified.", "persian_palace_room", [["esther_resolute", 68, 114], ["king_red_angry", 170, 120, { mood: "blush" }], ["man_blue_sad", 284, 112, { flip: true, mood: "pale" }]]],
     [9, "Haman is punished, and he can never hurt Mordecai or his people.", "palace_throne", [["king_red", 122, 122], ["esther_relieved", 234, 116, LEFT]]],
   ]],
   "EST.8": ["Esther’s people are saved", [
     [1, "The king gives Mordecai the ring that he took back from Haman. Now Mordecai will help the king.", "palace_throne", [["king_red", 102, 122], ["man_green", 212, 114, LEFT], ["esther_relieved", 300, 112, LEFT]]],
-    [3, "But Haman’s letters are still out there. Esther falls at the king’s feet and cries. She asks him to stop the cruel plan.", "persian_palace_room", [["king_red", 114, 122], ["esther_worried", 228, 116, criesLeft]]],
+    [3, "But Haman’s letters are still out there. Esther falls at the king’s feet and cries. She asks him to stop the cruel plan.", "persian_palace_room", [["king_red", 114, 122], ["esther_crying", 228, 118, LEFT]]],
     [9, "The king lets them write new letters, so that the Jewish people may protect themselves. Riders hurry off on fast horses!", goodNewsRides],
     [15, "Mordecai comes out in royal robes, and the whole city shouts for joy.", mordecaiComesOut],
   ]],

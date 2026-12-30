@@ -1,5 +1,6 @@
 // The kids' picture books for the New Testament. Tools: js/art/picture-book.js and scenery.js.
 // Each page follows its passage, in order. God the Father is never drawn as a person.
+import { DESERT_ROAD, downTheRoad } from "./on-the-road.js";
 import { paulMeetsJesus } from "./paul-meets-jesus.js";
 import { theHolySpiritComes } from "./the-holy-spirit-comes.js";
 import { childrenAndBartimaeus } from "./let-the-children-come.js";
@@ -42,15 +43,11 @@ const josephsDream = (chapter) =>
 // frankincense and myrrh. Warned in a dream, the family leaves for Egypt by night (2:13-14).
 const magi = (chapter) =>
   storybook(chapter, "magi", "Wise men from the east ride their camels, following a star. They find the child Jesus with His mother Mary, bow down and give Him gold, frankincense and myrrh. Then by night Joseph takes Mary and Jesus safely to Egypt.", [
-    { from: 1, words: "Wise men from the east follow a star to find the new King.", seconds: 10, parts: [
-      backdrop("hills_night"), paint(starlight(18, 60) + sun(296, 40, 5, "#fff3c4"), { loop: "glow" }),
-      ...[["joshua", 262, 0], ["man_blue", 160, 0.4], ["elder_red", 58, 0.8]].flatMap(([who, x, wait]) => [put("camel_saddled", x - 38, 188, 82, { flip: true, loop: "breathe", wait }), someone(who, x, { size: 98, wait })]),
-    ] },
+    { from: 1, words: "Wise men from the east follow a star to find the new King.", seconds: 13, parts: downTheRoad(13, DESERT_ROAD, [
+      ["camel_saddled", 26, 84, 184], ["camel_saddled", 128, 84, 184], ["camel_saddled", 230, 84, 184], ["elder_red", 74, 98], ["man_blue", 176, 98], ["joshua", 278, 98],
+    ], { night: starlight(18, 60) + sun(306, 30, 5, "#fff3c4"), hop: 1.4 }) },
     { from: 9, words: "They find Jesus with His mother Mary. They bow down and give Him gold, frankincense and myrrh.", seconds: 12, parts: [backdrop("wise_men_visit_young_jesus_house")] },
-    { from: 13, words: "At night, Joseph takes Mary and Jesus away to Egypt, where they will be safe.", seconds: 10, parts: [
-      backdrop("hills_night"), paint(starlight(18, 60) + sun(214, 26, 5, "#fff3c4"), { loop: "glow" }), put("palm_tree", 330, 166, 110, { loop: "sway" }),
-      someone("joseph_sad", 210, { size: 106 }), put("donkey_foal", 48, 186, 88, { loop: "breathe" }), put("boy_standing", 94, 199, 48, { loop: "breathe" }), someone("mary_sad", 140, { size: 100, wait: 0.3 }),
-    ] },
+    { from: 13, words: "At night, Joseph takes Mary and Jesus away to Egypt, where they will be safe.", seconds: 13, parts: downTheRoad(13, DESERT_ROAD, [["donkey", 62, 92, 190], ["mary", 196, 102], ["boy_standing", 144, 56, 198], ["joseph_sad", 268, 110]], { night: starlight(24, 60) + moon(60, 30, 10), hop: 1.4 }) },
   ], 1);
 
 // John baptizes in the Jordan. Jesus comes up from the water; the Spirit comes down like a dove

@@ -1,5 +1,6 @@
 // The kids' picture books for the Old Testament. Tools: js/art/picture-book.js and scenery.js.
 // Each page follows its passage, in order. God is never drawn as a person.
+import { DESERT_ROAD, downTheRoad } from "./on-the-road.js";
 import { backdrop, onePicture, paint, pictureBook, put, someone, storybook, together } from "./picture-book.js";
 import { FALL_SECONDS, THROW_SECONDS, giantIsDown, stoneHits } from "./goliath-falls.js";
 import { BACKWARD_SECONDS, BUILD_SECONDS, CALM_SECONDS, DOVE_SECONDS, LIFT_SECONDS, RAVEN_SECONDS, SHUT_SECONDS, TOSS_SECONDS, building, comesToRest, doorShuts, doveComesBack, leafInHerBeak, doveFliesAway, insideTheArk, ravenFlies, tossed, walkingBackward, waterLifts, windAndCalm, FAMILY_SECONDS, FOOD_SECONDS, PARADE_SECONDS, ROOF_SECONDS, SPRINGS_SECONDS, WAIT_SECONDS, cloudsGather, everyKind, everyoneOut, familyGoesIn, gatheringFood, longWait, roofLifts, springsBurst, toldToComeOut, TOLD_SECONDS, twoByTwo } from "./noah-and-the-ark.js";
@@ -71,7 +72,7 @@ const noah = (chapter) =>
       town(), someone("man_green_angry", 120, { size: 112 }), someone("man_blue_angry", 206, { size: 110, flip: true }), someone("girl_scared", 292, { size: 82, flip: true }),
     ] },
     { from: { "GEN.6": 9 }, words: "But Noah is different. Noah walks with God and does what is right. He has three sons: Shem, Ham and Japheth.", seconds: 11, parts: [
-      backdrop("green_pasture"), someone("noah_praying", 104, { size: 116 }), someone("man_green", 188, { size: 106, flip: true }), someone("man_blue", 246, { size: 104, flip: true }), someone("noah_son_gold_joyful", 306, { size: 106, flip: true }), put("lamb", 46, 194, 48, { loop: "breathe" }),
+      backdrop("green_pasture"), someone("noah_praying", 104, { size: 116 }), someone("noah_son_green_calm", 190, { size: 108, flip: true }), someone("noah_son_blue_calm", 250, { size: 108, flip: true }), someone("noah_son_gold_calm", 312, { size: 106, flip: true }), put("lamb", 46, 194, 48, { loop: "breathe" }),
     ] },
     { from: { "GEN.6": 14 }, words: "God tells Noah that a great flood is coming. “Make for yourself an ark of gopher wood,” He says. An ark is a very big boat!", seconds: 11, parts: [
       backdrop("hills_dusk"), paint(beam(180, 170)), someone("noah_worried_storm", 180, { size: 120 }),
@@ -322,12 +323,12 @@ const rainbow = (chapter) =>
       backdrop("hills_dusk"), paint(tent(180, 176, 1.25)), put("grapevine_growing", 50, 190, 88, { loop: "sway" }),
     ] },
     { from: 22, words: "Noah’s son Ham sees him there. Ham goes out and tells his two brothers, Shem and Japheth.", seconds: 10, parts: [
-      backdrop("hills_dusk"), paint(tent(302, 174, 1)), someone("noah_son_gold_joyful", 214, { size: 110, flip: true }), someone("man_green_sad", 74, { size: 112 }), someone("man_blue_sad", 136, { size: 110 }),
+      backdrop("hills_dusk"), paint(tent(302, 174, 1)), someone("noah_son_gold_calm", 218, { size: 110, flip: true }), someone("noah_son_green_frightened", 74, { size: 112 }), someone("noah_son_blue_nervous", 138, { size: 112 }),
     ] },
     { from: 23, words: "Shem and Japheth lay a big cloak across their shoulders. They walk into the tent backward, so that they will not look.", seconds: BACKWARD_SECONDS, parts: walkingBackward() },
     { from: 23, words: "They cover their father, and they keep their faces turned away. That is how they show him respect.", seconds: 11, parts: [backdrop("noah_tent")] },
     { from: 24, words: "When Noah wakes up, he learns what happened. He is upset about what Ham did. He asks God to bless Shem and Japheth.", seconds: 11, parts: [
-      backdrop("desert_road_dawn"), paint(tent(52, 172, 0.9)), someone("noah_worried_storm", 142, { size: 116 }), someone("man_green", 236, { size: 110, flip: true }), someone("man_blue", 298, { size: 108, flip: true }),
+      backdrop("desert_road_dawn"), paint(tent(52, 172, 0.9)), someone("noah_angry", 118, { size: 116 }), someone("noah_son_gold_embarrassed", 196, { size: 108, flip: true }), someone("noah_son_green_calm", 266, { size: 110, flip: true }), someone("noah_son_blue_calm", 322, { size: 110, flip: true }),
     ] },
     { from: 28, words: "Noah lives for a long, long time after the flood. He is 950 years old when he dies.", seconds: 10, parts: [
       backdrop("hills_dusk"), put("olive_tree", 306, 168, 120, { loop: "sway" }), someone("noah_praying", 168, { size: 118 }),
@@ -432,10 +433,7 @@ const jobHappy = () =>
 const abram = (chapter) =>
   storybook(chapter, "abram", "God tells Abram to leave his home and go to a land He will show him. Abram sets out with Sarai, his nephew Lot and all they have. In the new land he builds an altar to the Lord.", [
     { from: 1, words: "God tells Abram to leave his home and go to a land He will show him.", seconds: 8, parts: [backdrop("flat_roof_home"), paint(beam(130, 170), { at: shows(12, 40) }), someone("abraham", 130, { size: 116 })] },
-    { from: 4, words: "Abram sets out with Sarai, his nephew Lot and all they have.", seconds: 11, parts: [
-      backdrop("wilderness_desert_road"), put("camel", 58, 178, 104, { loop: "breathe" }),
-      someone("abraham", 246, { size: 112 }), someone("timothy", 186, { size: 98, wait: 1.3 }), someone("sarah_older_neutral", 122, { size: 104, wait: 0.6 }),
-    ] },
+    { from: 4, words: "Abram sets out with Sarai, his nephew Lot and all they have.", seconds: 13, parts: downTheRoad(13, DESERT_ROAD, [["camel", 52, 108, 190], ["sheep", 118, 46, 199], ["sarah_older_neutral", 166, 104], ["timothy", 226, 98], ["abraham", 292, 114]], { hop: 1.5 }) },
     { from: 6, words: "They come to the land of Canaan. God promises to give this land to Abram’s family.", seconds: 11, parts: [backdrop("abraham_promised_land")] },
     { from: 8, words: "Abram builds an altar to the Lord.", seconds: 11, parts: [backdrop("hills_dusk"), put("olive_tree", 40, 164, 118, { loop: "sway" }), paint(tent(306, 172, 0.95)), paint(altar(196, 188, 1)), paint(beam(150, 150), { at: shows(15, 40) }), someone("abraham", 116, { size: 112 }), someone("sarah_older_neutral", 268, { size: 96 })] },
   ]);
