@@ -1,8 +1,9 @@
 // The natural voices, male and female: chapters of the Berean Standard Bible, recorded ahead of time.
-// The sound files are too many for one website, so they have three websites of their own.
+// The sound files are too many for one website, so they have websites of their own.
 const SITES = {
   "bible-voices":
     "GEN EXO PSA PRO MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV",
+  "bible-voices-2": "LEV DAN JOB ISA",
 };
 
 // Which website has each book. A book that isn't here has no recording yet.
