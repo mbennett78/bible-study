@@ -3,12 +3,14 @@
 //   "BOOK.chapter": [[first verse, words, painted place, people and things, options] ...], drawn like a
 //   one-scene story (js/art/pages-short-stories.js)
 // `starts` says where the first page of the older story starts now, when new pages come before it.
+import { bricks } from "./tower-of-babel.js";
+import { SPEAKS, SQUEEZES, TURNS, pressesTheWall, sheSpeaks, turnsAside } from "./balaams-donkey.js";
 import { BRINGS, bringsTheDonkey } from "./bring-the-donkey.js";
 import { feast, pagesOf, seated } from "./pages-short-stories.js";
 import { altar, boat, flames, rain, sail, starlight, tent, tower, waves } from "./scenery.js";
 
 const LEFT = { flip: true };
-const TOWER = tower(180, 172, 4);
+const TOWER = tower(184, 174, 4);
 
 const MORE_SCENES = {
   "2PE.1": { pages: [
@@ -96,8 +98,8 @@ const MORE_SCENES = {
     [7, "The people choose three cities on one side of the Jordan River and three on the other side.", "sea_of_galilee", [["joshua", 116, 116], ["man_blue", 206, 110, LEFT], ["man_green", 276, 110, LEFT]]],
   ] },
   "NUM.35": { starts: { 1: 9 }, pages: [
-    [12, "He will be safe there until the people have listened to what happened and judged it fairly.", "ancient_fortress_gate", [["young_man_troubled_blue", 116, 108], ["elder_red", 212, 114, LEFT]]],
-    [15, "The safe cities are for everyone, even for people who come from far away.", "ancient_city_street", [["man_blue", 100, 110], ["ethiopian_eunuch", 190, 112], ["old_woman_standing", 270, 104, LEFT]]],
+    [12, "He will be safe there until the people have listened to what happened and judged it fairly.", "ancient_fortress_gate", [["young_man_troubled_blue", 116, 108, { comes: -1 }], ["elder_red", 212, 114, LEFT]]],
+    [15, "The safe cities are for everyone, even for people who come from far away.", "ancient_city_street", [["man_blue", 100, 110, { comes: -1 }], ["ethiopian_eunuch", 190, 112, { comes: -1 }], ["old_woman_standing", 270, 104, LEFT]]],
   ] },
   "GEN.23": { pages: [
     [3, "Abraham goes to the people who live there. He asks them for a place where he can bury Sarah.", "village_road", [["abraham", 100, 118], ["man_green", 214, 110, LEFT], ["man_blue", 284, 110, LEFT]]],
@@ -684,23 +686,23 @@ const MORE_SCENES = {
     [32, "Moses tells God about the great wrong the people did. He begs God to forgive their sin.", "desert_dusk", [["moses_kneeling_prayer", 180, 116]], { light: 180 }],
   ] },
   "GEN.22": { pages: [
-    [4, "On the third day, Abraham sees the place far away. “Stay here with the donkey,” he tells his servants. “The boy and I will go over there to worship, and then we will return to you.”", "hill_country_olive_fig_trees", [["man_blue", 46, 104], ["donkey_saddled", 118, 84], ["youth_rust", 184, 94], ["abraham", 252, 116, LEFT], ["boy_standing", 316, 84, LEFT]]],
+    [4, "On the third day, Abraham sees the place far away. “Stay here with the donkey,” he tells his servants. “The boy and I will go over there to worship, and then we will return to you.”", "hill_country_olive_fig_trees", [["man_blue", 46, 104, { comes: -1 }], ["donkey_saddled", 118, 84, { comes: -1 }], ["youth_rust", 184, 94, { comes: -1 }], ["abraham", 252, 116, { comes: -1 }], ["boy_standing", 316, 84, { comes: -1 }]]],
     [15, "The angel calls to Abraham again. God will bless him. His family will be as many as the stars in the sky and the sand by the sea.", "hills_night", [["abraham", 150, 118], ["boy_standing", 218, 86]], { front: starlight(34, 80) }],
     [18, "“And through your offspring all nations of the earth will be blessed, because you have obeyed My voice,” God says.", "hill_country_olive_fig_trees", [["abraham_praying", 180, 110]], { light: 180 }],
-    [19, "Abraham goes back to his servants, and they set out for home together.", "wilderness_desert_road", [["abraham", 88, 116], ["boy_standing", 154, 86], ["donkey_saddled", 222, 84], ["man_blue", 286, 104], ["youth_rust", 332, 92]]],
+    [19, "Abraham goes back to his servants, and they set out for home together.", "wilderness_desert_road", [["abraham", 88, 116, { comes: -1 }], ["boy_standing", 154, 86, { comes: -1 }], ["donkey_saddled", 222, 84, { comes: -1 }], ["man_blue", 286, 104, { comes: -1 }], ["youth_rust", 332, 92, { comes: -1 }]]],
   ] },
   "EXO.16": { pages: [
     [4, "“Behold, I will rain down bread from heaven for you,” the LORD tells Moses. Each day the people can go out and gather enough for that day.", "wilderness_desert_road", [["moses_staff_solemn", 180, 120]], { light: 180, behind: tent(312, 168, 0.9) }],
-    [15, "“What is it?” the people ask each other. They have never seen it before! Moses tells them, “It is the bread that the LORD has given you to eat.”", "wilderness_desert_road", [["moses_staff_solemn", 84, 118], ["young_woman_standing_gold", 182, 108, LEFT], ["man_green", 252, 108, LEFT], ["girl_standing", 314, 84, LEFT]], { behind: tent(330, 160, 0.8) }],
-    [19, "Moses tells them not to keep any until morning. Some people do it anyway, and it goes bad and smells! Moses is upset with them.", "desert_road_dawn", [["moses_staff_solemn", 88, 118], ["bread_basket", 172, 48, { y: 194, loop: "" }], ["man_blue_sad", 240, 108, LEFT], ["youth_rust_sad", 306, 94, LEFT]]],
-    [22, "On the sixth day they gather twice as much. The seventh day is the Sabbath, a day to rest. This time the bread stays good until morning!", "wilderness_desert_road", [["young_woman_joyful_blue", 92, 108], ["bread_basket", 152, 50, { y: 194, loop: "" }], ["bread_basket", 200, 50, { y: 194, loop: "" }], ["man_green", 262, 110, LEFT], ["girl_joyful", 322, 82, LEFT]], { behind: tent(50, 166, 0.9) }],
-    [31, "They call the bread manna. It is white, and it tastes like wafers made with honey.", "wilderness_desert_road", [["girl_joyful", 112, 88], ["bread_basket", 176, 50, { y: 196, loop: "" }], ["boy_standing", 238, 84, LEFT], ["old_woman_standing", 302, 106, LEFT]], { behind: tent(60, 166, 0.9) }],
-    [35, "God gives His people manna for forty years, until they come to the land where they will live.", "desert_road_dawn", [["moses_staff_solemn", 70, 118], ["elder_red", 148, 106], ["young_woman_standing_blue", 214, 106], ["boy_standing", 270, 82], ["man_green", 322, 104]], { light: 180 }],
+    [15, "“What is it?” the people ask each other. They have never seen it before! Moses tells them, “It is the bread that the LORD has given you to eat.”", "wilderness_desert_road", [["moses_staff_solemn", 84, 118, { talks: true, start: 3 }], ["young_woman_standing_gold", 182, 108, { ...LEFT, talks: true }], ["man_green", 252, 108, LEFT], ["girl_standing", 314, 84, { ...LEFT, hops: true }]], { behind: tent(330, 160, 0.8) }],
+    [19, "Moses tells them not to keep any until morning. Some people do it anyway, and it goes bad and smells! Moses is upset with them.", "desert_road_dawn", [["moses_staff_solemn", 88, 118, { talks: true }], ["bread_basket", 172, 48, { y: 194, loop: "" }], ["man_blue_sad", 240, 108, LEFT], ["youth_rust_sad", 306, 94, LEFT]]],
+    [22, "On the sixth day they gather twice as much. The seventh day is the Sabbath, a day to rest. This time the bread stays good until morning!", "wilderness_desert_road", [["young_woman_joyful_blue", 92, 108, { comes: -1 }], ["bread_basket", 152, 50, { y: 194, loop: "" }], ["bread_basket", 200, 50, { y: 194, loop: "" }], ["man_green", 262, 110, { ...LEFT, comes: 1 }], ["girl_joyful", 322, 82, { ...LEFT, hops: true, start: 3 }]], { behind: tent(50, 166, 0.9) }],
+    [31, "They call the bread manna. It is white, and it tastes like wafers made with honey.", "wilderness_desert_road", [["girl_joyful", 112, 88, { hops: true }], ["bread_basket", 176, 50, { y: 196, loop: "" }], ["boy_standing", 238, 84, { ...LEFT, hops: true, start: 2 }], ["old_woman_standing", 302, 106, LEFT]], { behind: tent(60, 166, 0.9) }],
+    [35, "God gives His people manna for forty years, until they come to the land where they will live.", "desert_road_dawn", [["moses_staff_solemn", 70, 118, { comes: -1 }], ["elder_red", 148, 106, { comes: -1 }], ["young_woman_standing_blue", 214, 106, { comes: -1 }], ["boy_standing", 270, 82, { comes: -1 }], ["man_green", 322, 104, { comes: -1 }]], { light: 180 }],
   ] },
   "EXO.17": { starts: { 1: 5 }, pages: [
-    [2, "The people travel on, but there is no water to drink. “Give us water to drink,” they tell Moses. They are thirsty and upset.", "desert_dusk", [["moses_staff_solemn", 78, 118], ["man_blue_angry", 180, 108, LEFT], ["young_woman_worried_rust", 248, 106, LEFT], ["youth_rust_sad", 312, 94, LEFT]]],
-    [4, "Moses cries out to the LORD, “What should I do with these people?”", "desert_dusk", [["moses_kneeling_prayer", 180, 112]], { light: 180 }],
-    [15, "The battle is won. Moses builds an altar and names it The LORD Is My Banner.", "desert_road_dawn", [["moses_staff_solemn", 100, 118], ["joshua_armored_neutral", 288, 116, LEFT]], { behind: altar(194, 188, 1), light: 194 }],
+    [2, "The people travel on, but there is no water to drink. “Give us water to drink,” they tell Moses. They are thirsty and upset.", "desert_dusk", [["moses_staff_solemn", 78, 118], ["man_blue_angry", 180, 108, { ...LEFT, talks: true }], ["young_woman_worried_rust", 248, 106, { ...LEFT, talks: true, start: 2.5 }], ["youth_rust_sad", 312, 94, LEFT]]],
+    [4, "Moses cries out to the LORD, “What should I do with these people?”", "desert_dusk", [["moses_kneeling_prayer", 180, 112, { bows: true }]], { light: 180 }],
+    [15, "The battle is won. Moses builds an altar and names it The LORD Is My Banner.", "desert_road_dawn", [["moses_staff_solemn", 100, 118, { bows: true }], ["joshua_armored_neutral", 288, 116, { ...LEFT, comes: 1 }]], { behind: altar(194, 188, 1), light: 194 }],
   ] },
   "2KI.23": { pages: [
     [1, "King Josiah calls all the people together, from the smallest to the greatest. They go up to God’s temple.", "temple_courtyard", [["solomon", 74, 118], ["elder_red", 146, 108], ["young_woman_standing_blue", 212, 106, LEFT], ["boy_standing", 266, 82, LEFT], ["man_green", 320, 108, LEFT]]],
@@ -761,24 +763,24 @@ const MORE_SCENES = {
     [18, "One says he must go and see a field that he bought. Another wants to try out his new oxen. Another has just gotten married. They all say, “Please excuse me.”", "hill_country_olive_fig_trees", [["man_green", 66, 110], ["ox", 158, 96], ["reuben", 246, 108], ["young_woman_joyful_gold", 306, 104, LEFT]]],
   ] },
   "GEN.11": { starts: { 1: 4, 5: 7 }, pages: [
-    [5, "The LORD comes down to see the city and the tower that the people are building.", "desert_road_dawn", [["stones_bare", 84, 70, { y: 194, loop: "" }], ["man_blue", 276, 108, LEFT], ["youth_rust", 326, 94, LEFT]], { light: 180, behind: TOWER }],
-    [8, "So they stop building. God sends them out to live all over the earth.", "wilderness_desert_road", [["man_green", 64, 108], ["young_woman_standing_gold", 124, 104], ["camel", 208, 96], ["joshua", 302, 110]]],
-    [9, "The city is called Babel, because that is where God mixed up the language of the whole world.", "desert_dusk", [["stones_bare", 262, 70, { y: 194, loop: "" }]], { behind: TOWER }],
-    [1, "Everyone in the world speaks the same language.", "green_pasture", [["man_green", 70, 114], ["young_woman_joyful_gold", 146, 108], ["boy_standing", 210, 86], ["joshua", 286, 116, LEFT]]],
-    [2, "They come to a wide plain, and they settle there.", "wilderness_desert_road", [["man_green", 176, 112], ["young_woman_standing_gold", 238, 106], ["camel", 312, 96]], { behind: tent(84, 170, 0.8) }],
-    [3, "“Come, let us make bricks,” they say. They want to build a city, with a tower that reaches up to the sky.", "desert_road_dawn", [["joshua", 96, 116], ["stones_bare", 180, 78, { y: 194, loop: "" }], ["man_green", 268, 114, LEFT]]],
+    [5, "The LORD comes down to see the city and the tower that the people are building.", "desert_road_dawn", [["man_green", 70, 108, { bows: true }], ["man_blue", 290, 108, { ...LEFT, talks: true }], ["youth_rust", 326, 94, LEFT]], { light: 180, behind: TOWER }],
+    [8, "So they stop building. God sends them out to live all over the earth.", "wilderness_desert_road", [["man_green", 64, 108, { goes: -1 }], ["young_woman_standing_gold", 124, 104, { goes: -1 }], ["camel", 208, 96, { goes: 1, start: 4.5 }], ["joshua", 302, 110, { goes: 1 }]]],
+    [9, "The city is called Babel, because that is where God mixed up the language of the whole world.", "desert_dusk", [], { behind: TOWER + bricks(290, 190) }],
+    [1, "Everyone in the world speaks the same language.", "green_pasture", [["man_green", 70, 114, { talks: true }], ["young_woman_joyful_gold", 146, 108], ["boy_standing", 210, 86, { hops: true, start: 3 }], ["joshua", 286, 116, { ...LEFT, talks: true, start: 2.4 }]]],
+    [2, "They come to a wide plain, and they settle there.", "wilderness_desert_road", [["man_green", 176, 112, { comes: -1 }], ["young_woman_standing_gold", 238, 106, { comes: -1 }], ["camel", 312, 96, { comes: -1 }]], { behind: tent(84, 170, 0.8) }],
+    [3, "“Come, let us make bricks,” they say. They want to build a city, with a tower that reaches up to the sky.", "desert_road_dawn", [["joshua", 96, 116, { talks: true }], ["man_green", 268, 114, { ...LEFT, comes: 1 }]], { behind: bricks(182, 190, 1.15) }],
   ] },
   "NUM.22": { starts: { 21: 31 }, pages: [
-    [7, "The men come to Balaam with money. King Balak wants him to put a curse on God’s people.", "flat_roof_home", [["joshua", 112, 114], ["man_green", 222, 110, LEFT], ["man_blue", 294, 108, LEFT]]],
+    [7, "The men come to Balaam with money. King Balak wants him to put a curse on God’s people.", "flat_roof_home", [["joshua", 112, 114], ["man_green", 222, 110, { ...LEFT, comes: 1 }], ["man_blue", 294, 108, { ...LEFT, comes: 1 }]]],
     [12, "That night God tells Balaam, “Do not go with them. You are not to curse this people, for they are blessed.” So Balaam sends the men home.", "home_night", [["joshua", 180, 118]], { light: 180 }],
-    [15, "King Balak sends more men, and they are even more important. The king will make Balaam rich if he comes!", "flat_roof_home", [["joshua", 90, 114], ["judah", 192, 110, LEFT], ["man_green", 256, 108, LEFT], ["man_blue", 318, 106, LEFT]]],
-    [23, "In the morning Balaam sets out on his donkey. The angel of the LORD stands in the road with a sword. The donkey sees him and runs off into a field, but Balaam cannot see him. He hits his donkey.", "green_pasture", [["donkey_worried", 122, 98], ["joshua_angry", 226, 112, LEFT]]],
-    [25, "The angel stands between two walls. The donkey presses against the wall, and it hurts Balaam’s foot. He hits her again.", "hill_country_olive_fig_trees", [["donkey_worried", 134, 98], ["joshua_angry", 234, 112, LEFT]]],
-    [28, "The third time, the donkey lies down. Then God lets her talk! “What have I done to you that you have beaten me these three times?” she asks.", "wilderness_desert_road", [["donkey_worried", 128, 104], ["joshua_angry", 240, 114, LEFT]]],
-    [34, "“I have sinned,” Balaam says to the angel. He did not know that the angel was there. The donkey had kept him safe.", "wilderness_desert_road", [["donkey_saddled", 66, 92], ["joshua_sad", 152, 112], ["angel_standing_serious", 268, 126, LEFT]], { light: 268 }],
-    [36, "King Balak comes out to meet Balaam. But Balaam tells him that he can only say what God gives him to say.", "ancient_fortress_gate", [["king_red", 106, 120], ["joshua", 226, 112, LEFT]]],
+    [15, "King Balak sends more men, and they are even more important. The king will make Balaam rich if he comes!", "flat_roof_home", [["joshua", 90, 114], ["judah", 192, 110, { ...LEFT, comes: 1 }], ["man_green", 256, 108, { ...LEFT, comes: 1 }], ["man_blue", 318, 106, { ...LEFT, comes: 1 }]]],
+    [23, "In the morning Balaam sets out on his donkey. The angel of the LORD stands in the road with a sword. The donkey sees him and runs off into a field, but Balaam cannot see him. He hits his donkey.", { seconds: TURNS, parts: turnsAside() }],
+    [25, "The angel stands between two walls. The donkey presses against the wall, and it hurts Balaam’s foot. He hits her again.", { seconds: SQUEEZES, parts: pressesTheWall() }],
+    [28, "The third time, the donkey lies down. Then God lets her talk! “What have I done to you that you have beaten me these three times?” she asks.", { seconds: SPEAKS, parts: sheSpeaks() }],
+    [34, "“I have sinned,” Balaam says to the angel. He did not know that the angel was there. The donkey had kept him safe.", "wilderness_desert_road", [["donkey_saddled", 66, 92], ["joshua_sad", 152, 112, { bows: true }], ["angel_standing_serious", 268, 126, LEFT]], { light: 268 }],
+    [36, "King Balak comes out to meet Balaam. But Balaam tells him that he can only say what God gives him to say.", "ancient_fortress_gate", [["king_red", 106, 120, { comes: -1 }], ["joshua", 226, 112, { ...LEFT, talks: true, start: 5 }]]],
     [20, "God lets Balaam go with them, but Balaam must do only what God tells him.", "home_night", [["joshua", 180, 118]], { light: 180 }],
-    [35, "The angel tells Balaam to go on, but to say only what God tells him to say.", "wilderness_desert_road", [["donkey_saddled", 70, 92], ["joshua", 158, 114], ["angel_standing_serious", 266, 126, LEFT]]],
+    [35, "The angel tells Balaam to go on, but to say only what God tells him to say.", "wilderness_desert_road", [["donkey_saddled", 70, 92], ["joshua", 158, 114], ["angel_standing_serious", 266, 126, { ...LEFT, talks: true }]]],
   ] },
   "2SA.9": { pages: [
     [4, "“Where is he?” the king asks. He is far away, in a place called Lo-debar. So David sends for him and has him brought to Jerusalem.", "ancient_fortress_gate", [["man_blue", 112, 110], ["sick_man_sitting_begging", 222, 106, LEFT]]],
