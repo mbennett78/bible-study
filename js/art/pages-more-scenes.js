@@ -849,12 +849,6 @@ const MORE_SCENES = {
     [3, "Four men bring a man who cannot walk. But they cannot get to Jesus, because of the crowd.", "ancient_city_street", [["man_green_sad", 54, 108], ["young_man_troubled_gold", 116, 104], ["sick_man_lying_on_mat", 188, 92, { y: 196 }], ["man_blue_sad", 262, 108, LEFT], ["youth_rust_sad", 322, 98, LEFT]]],
     [12, "Everyone is amazed. They praise God, for they have never seen anything like this!", "flat_roof_home", [["old_man_joyful", 74, 110], ["sick_man_standing_joyful", 168, 112], ["young_woman_joyful_gold", 244, 108, LEFT], ["girl_joyful", 306, 86, LEFT]]],
   ] },
-  "LUK.19": { starts: { 1: 3, 4: 5, 6: 9 }, pages: [
-    [1, "Jesus comes to Jericho. A very rich man named Zacchaeus lives there. He is a chief tax collector.", "ancient_fortress_gate", [["jesus", 104, 120], ["zacchaeus_joyful", 256, 92, LEFT]]],
-    [4, "So he runs ahead of everyone and finds a sycamore tree. Jesus is going to come this way!", "ancient_city_street", [["tree_grove", 268, 150, { y: 190, loop: "" }], ["zacchaeus_joyful", 150, 92]]],
-    [6, "Zacchaeus hurries down and welcomes Jesus. But some people grumble, because they call Zacchaeus a sinner.", "ancient_city_street", [["jesus", 84, 120], ["zacchaeus_joyful", 160, 90, LEFT], ["elder_red_sad", 252, 110, LEFT], ["man_blue_angry", 318, 108, LEFT]]],
-    [8, "Zacchaeus stands up. “Look, Lord, half of my possessions I give to the poor, and if I have cheated anyone, I will repay it fourfold,” he says.", "home_room", [...seated(["peter_open", 86], ["jesus", 150]), ["zacchaeus_joyful", 252, 96, { flip: true, y: 176, shade: false }], feast()]],
-  ] },
   "JHN.2": { starts: { 1: 3 }, pages: [
     [1, "There is a wedding in the town of Cana. Mary is there. Jesus and His disciples are invited too.", "home_room", [...seated(["mary", 82], ["jesus", 146], ["peter_open", 212], ["john_apostle", 276]), feast("feast_table_2")]],
     [4, "“My hour has not yet come,” Jesus tells her.", "home_room", [["mary_sad", 134, 110], ["jesus", 228, 118, LEFT]]],

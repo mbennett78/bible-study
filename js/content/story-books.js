@@ -40,7 +40,7 @@ export const STORY_BOOKS = [
   ["The safe cities", "NUM 35, JOS 20", 3],
   ["Rahab and the brave spies", "JOS 1-2", 5],
   ["Crossing the Jordan River", "JOS 3-4"],
-  ["The walls of Jericho", "JOS 5-6", 5],
+  ["The walls of Jericho", "JOS 5-6", 15],
   ["The story of Deborah", "JDG 4-5"],
   ["The story of Gideon", "JDG 6-8", 6],
   ["The story of Samson", "JDG 13-16", 5],

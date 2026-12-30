@@ -6,6 +6,7 @@ import { BACKWARD_SECONDS, BUILD_SECONDS, CALM_SECONDS, DOVE_SECONDS, LIFT_SECON
 import { OPENS_SECONDS, RETURNS_SECONDS, WOBBLE_SECONDS, chariotsHurry, seaOpens, seaReturns, wheelsWobble } from "./red-sea.js";
 import { CARGO_SECONDS, OVERBOARD_SECONDS, STORM_SECONDS, cargo, jonahAndSailors, jonahOverboard, rowing, ship } from "./jonah-at-sea.js";
 import { DAY_SECONDS, DUST_SECONDS, GROW_SECONDS, LAND_SECONDS, LEAP_SECONDS, LIGHT_SECONDS, SWORD_SECONDS, dayAndNight, dustToMan, fishAndBirds, guardedGarden, landRises, lightComes, plantsGrow, theyLeave } from "./in-the-beginning.js";
+import { wallsOfJericho } from "./walls-of-jericho.js";
 import { danielAndTheLions } from "./daniel-and-the-lions.js";
 import { RIVER_SECONDS, amongTheReeds, heIsCrying, makingTheBasket, princessSees, sisterWatches } from "./moses-basket.js";
 import { samsonStory } from "./samson.js";
@@ -251,23 +252,6 @@ const jordan = (chapter) =>
       backdrop("wilderness_desert_road"), put("parted_sea_right_wall", 330, 192, 150, { ...air, wide: true }),
       someone("man_blue", 116, { y: 150, size: 76 }), someone("elder_red", 226, { y: 150, size: 76 }), put("ark_of_the_covenant", 172, 146, 64, air),
       someone("joshua_armored_neutral", 60, { size: 96 }), someone("youth_rust", 128, { size: 84 }), someone("young_woman_standing_gold", 196, { size: 88 }), put("lamb", 244, 197, 42, { loop: "breathe" }),
-    ] },
-  ]);
-
-// Dust over the fallen wall, which settles
-const DUST = shaded([["#e6cfa6", 0.85], ["#e6cfa6", 0]], (soft) => [[60, 118, 100], [180, 108, 130], [300, 118, 100]].map(([x, y, rx]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="56" fill="${soft}"/>`).join(""), { round: true });
-
-// Around Jericho once a day, and seven times on the seventh; a shout, and the wall falls (6:12-20).
-const walls = (chapter) =>
-  storybook(chapter, "jericho", "Joshua and the people march around the strong walls of Jericho with the ark of the covenant. On the seventh day they shout, and the walls fall down.", [
-    { from: 1, words: "Joshua and the people march around the walls of Jericho, once each day for six days.", seconds: 11, parts: [
-      backdrop("ancient_fortress_gate"),
-      someone("joshua_armored_neutral", 250, { size: 86, y: 194 }), someone("man_blue", 180, { size: 78, y: 194 }), put("ark_of_the_covenant", 126, 188, 58, { ...air, loop: "breathe" }), someone("elder_red", 72, { size: 78, y: 194 }),
-    ] },
-    { from: 15, words: "On the seventh day they march seven times and shout, and the walls fall down!", seconds: 12, parts: [
-      backdrop("desert_road_dawn"),
-      put("stones", 48, 142, 62), put("rocky_ground", 104, 148, 78), put("stones", 160, 144, 70, { flip: true }), put("rocky_ground", 222, 146, 82, { flip: true }), put("stones", 276, 142, 66), put("stones", 326, 146, 60, { flip: true }), paint(DUST, { at: leaves(20, 60) }),
-      someone("joshua_armored_neutral", 62, { y: 196, size: 106 }), someone("youth_rust", 134, { y: 198, size: 88 }), someone("man_green", 300, { y: 197, size: 98, flip: true }),
     ] },
   ]);
 
@@ -929,7 +913,7 @@ export const OLD_TESTAMENT_PAGES = {
   manna: { caption: "God sends bread from heaven in the desert", draw: manna },
   tablets: { caption: "God gives Moses the Ten Commandments", draw: tablets },
   jordan: { caption: "God’s people cross the Jordan on dry ground", draw: jordan },
-  walls: { caption: "The walls of Jericho fall down", draw: walls },
+  walls: { caption: "The walls of Jericho fall down", draw: wallsOfJericho },
   gideon: { caption: "God helps Gideon and his few men", draw: gideon },
   hannah: { caption: "Hannah prays, and God gives her Samuel", draw: hannah },
   samuel: { caption: "Samuel listens when God calls", draw: samuel },
