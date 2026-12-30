@@ -3,6 +3,7 @@
 //   "BOOK.chapter": [[first verse, words, painted place, people and things, options] ...], drawn like a
 //   one-scene story (js/art/pages-short-stories.js)
 // `starts` says where the first page of the older story starts now, when new pages come before it.
+import { BRINGS, bringsTheDonkey } from "./bring-the-donkey.js";
 import { feast, pagesOf, seated } from "./pages-short-stories.js";
 import { altar, boat, flames, rain, sail, starlight, tent, tower, waves } from "./scenery.js";
 
@@ -709,16 +710,6 @@ const MORE_SCENES = {
     [21, "He tells everyone to keep the Passover, just as it is written in the scroll. There has not been a Passover like it for hundreds of years!", "home_night", [...seated(["man_blue", 96], ["young_woman_joyful_blue", 162], ["old_man_joyful", 228]), feast("feast_table", 164), ["girl_joyful", 316, 84, LEFT]]],
     [25, "There was never another king like Josiah, who turned to the LORD with all his heart, all his soul and all his strength.", "temple_courtyard", [["solomon", 180, 122]], { light: 180 }],
   ] },
-  "MAT.14": { starts: { 13: 19, 22: 25, 28: 29 }, pages: [
-    [13, "When Jesus hears about John, He goes away in a boat to a quiet place. But the crowds follow Him on foot. He cares about them, and He heals the ones who are sick.", "sea_of_galilee", [["jesus_adult_solemn", 98, 120], ["sick_man_sitting_ill", 184, 98, LEFT], ["old_woman_grieving", 250, 104, LEFT], ["man_green_sad", 312, 106, LEFT]]],
-    [15, "It is getting late, and nobody has eaten. The disciples want to send the people away to buy food. “You give them something to eat,” Jesus says.", "hills_dusk", [["jesus", 98, 120], ["peter_open", 194, 112, LEFT], ["andrew", 258, 108, LEFT], ["john_apostle", 316, 106, LEFT]]],
-    [20, "Everyone eats until they are full. The disciples pick up twelve baskets of leftovers!", "feeding_twelve_baskets_leftovers", []],
-    [23, "Jesus sends the disciples ahead in the boat. Then He goes up on the mountain by Himself to pray.", "hills_night", [["jesus_praying", 180, 112]], { light: 180, front: starlight(26, 70) }],
-    [24, "Out on the lake, the wind is strong. The waves push against the little boat, and it is far from land.", "storm_sea", [["peter_open_sad", 148, 100, { y: 166, shade: false }], ["john_apostle_sorrow", 214, 98, { y: 166, shade: false }]], { behind: sail(180, 140, 1.05), front: boat(180, 140, 1.05) + waves("storm_waves", 164) }],
-    [28, "“Lord, if it is You,” Peter says, “command me to come to You on the water.”", "storm_sea", [["peter_open", 122, 104, { y: 166, shade: false }], ["jesus", 298, 112, { flip: true, y: 180, shade: false }]], { behind: sail(100, 140, 1), front: boat(100, 140, 1) + waves("storm_waves", 172), light: 298 }],
-    [32, "They climb into the boat, and the wind stops.", "calm_sea", [["peter_open", 132, 100, { y: 166, shade: false }], ["jesus", 196, 108, { y: 166, shade: false }], ["john_apostle", 246, 92, { flip: true, y: 164, shade: false }]], { behind: sail(180, 140, 1.15), front: boat(180, 140, 1.15) + waves("calm_waves", 166), dark: 0.25 }],
-    [33, "Everyone in the boat worships Jesus. “Truly You are the Son of God!” they say.", "calm_sea", [["john_apostle", 120, 92, { y: 164, shade: false }], ["jesus", 180, 110, { y: 166, shade: false }], ["peter_open", 240, 98, { flip: true, y: 166, shade: false }]], { behind: sail(180, 140, 1.15), front: boat(180, 140, 1.15) + waves("calm_waves", 166), dark: 0.25, light: 180 }],
-  ] },
   "LUK.18": { starts: { 35: 40 }, pages: [
     [35, "A blind man sits beside the road. He hears that Jesus is passing by, and he calls out, “Jesus, Son of David, have mercy on me!”", "ancient_fortress_gate", [["sick_man_sitting_begging", 180, 112]]],
     [17, "“Anyone who does not receive the kingdom of God like a little child will never enter it,” Jesus says.", "flat_roof_home", [["boy_standing", 96, 84], ["jesus", 176, 120], ["girl_joyful", 250, 84, LEFT], ["young_woman_standing_blue", 312, 106, LEFT]], { light: 176 }],
@@ -806,7 +797,7 @@ const MORE_SCENES = {
     [14, "People who are blind and people who cannot walk come to Jesus in the temple, and He heals them.", "temple_courtyard", [["jesus", 104, 120], ["sick_man_standing_joyful", 190, 108], ["old_man_joyful", 252, 106, LEFT], ["sick_man_sitting_begging", 316, 94, LEFT]], { light: 104 }],
     [15, "Children shout in the temple, “Hosanna to the Son of David!” The leaders are angry. But Jesus is glad that children praise Him.", "temple_courtyard", [["girl_joyful", 52, 84], ["boy_standing", 104, 82], ["jesus", 178, 120], ["man_blue_angry", 262, 108, LEFT], ["zechariah_priest_neutral", 322, 108, LEFT]]],
     [17, "Then Jesus goes out of the city to a town called Bethany, and He stays there for the night.", "hills_night", [["jesus", 132, 118], ["peter_open", 210, 108], ["john_apostle", 272, 106]], { front: starlight(26, 70) }],
-    [6, "They find the donkey and her colt, just as Jesus said, and they bring them to Him.", "ancient_city_street", [["peter_open", 72, 112], ["donkey", 158, 98], ["donkey_foal", 226, 74], ["john_apostle", 304, 110, LEFT]]],
+    [6, "They find the donkey and her colt, just as Jesus said, and they bring them to Him.", { seconds: BRINGS, parts: bringsTheDonkey() }],
     [10, "The whole city asks, “Who is this?” The crowds answer, “This is Jesus, the prophet from Nazareth in Galilee.”", "ancient_fortress_gate", [["elder_red", 62, 108], ["young_woman_joyful_gold", 134, 108], ["girl_joyful", 196, 86], ["old_man_joyful", 254, 108, LEFT], ["man_green", 318, 110, LEFT]]],
   ] },
   "JHN.2": { starts: { 1: 3 }, pages: [
@@ -846,28 +837,6 @@ const MORE_SCENES = {
     [32, "Mary hurries to Jesus and falls at His feet. She is crying, and so are the friends who came with her.", "hill_country_olive_fig_trees", [["jesus_adult_solemn", 116, 120], ["mary_of_bethany_grieving", 200, 104, { flip: true, mood: "cry" }], ["man_blue_sad", 272, 106, LEFT], ["old_woman_grieving", 326, 100, LEFT]], { hush: true }],
     [39, "The tomb is a cave with a stone across it. “Take away the stone,” Jesus says.", "tomb_closed", [["jesus_adult_solemn", 84, 118], ["martha_concerned", 158, 106]]],
     [41, "So they take away the stone. Jesus looks up and says, “Father, I thank You that You have heard Me.”", "tomb_open_without_stone", [["jesus_praying", 96, 118], ["mary_of_bethany_listening", 170, 98]], { light: 96 }],
-  ] },
-  "ACT.12": { starts: { 1: 7, 12: 16 }, pages: [
-    [6, "It is night. Peter is asleep between two soldiers, with chains on his hands. More guards watch the door.", "stone_hall", [["soldier_standing", 66, 114], ["peter_asleep", 180, 152, { y: 200, loop: "" }], ["soldier_standing", 296, 114, LEFT]], { dark: 0.4 }],
-    [9, "Peter follows the angel out. He thinks it must be a dream! They walk past one guard, and then another.", "stone_hall", [["angel_standing", 214, 124], ["peter_open", 122, 112]], { dark: 0.3, light: 214 }],
-    [10, "They come to the big iron gate, and it opens all by itself! They walk down the street, and then the angel is gone.", "ancient_city_street", [["peter_open", 170, 112]], { dark: 0.35 }],
-    [11, "Now Peter knows that it is real. “The Lord has sent His angel and rescued me,” he says.", "ancient_city_street", [["peter_open", 180, 118]], { dark: 0.35, light: 180 }],
-    [14, "“Peter is standing at the gate!” Rhoda tells everyone. They do not believe her, but Peter keeps on knocking.", "home_night", [["young_woman_joyful_gold", 84, 106], ["mary", 196, 106, LEFT], ["man_green", 262, 108, LEFT], ["old_woman_standing", 322, 102, LEFT]]],
-    [17, "Peter waves his hand to ask them to be quiet. He tells them how the Lord brought him out of prison.", "home_night", [["peter_open", 102, 114], ["mary", 204, 106, LEFT], ["young_woman_joyful_gold", 264, 104, LEFT], ["man_green", 322, 106, LEFT]], { light: 102 }],
-    [1, "King Herod puts Peter in prison, and many soldiers guard him.", "stone_hall", [["soldier_standing", 82, 116], ["peter_open_sad", 180, 108], ["soldier_standing", 278, 116, LEFT]], { dark: 0.3 }],
-    [5, "Peter’s friends in the church keep praying to God for him.", "home_night", [["young_man_kneeling_rust", 92, 98], ["mary_sad", 180, 106], ["old_woman_standing", 272, 104, LEFT]]],
-    [13, "Peter knocks at the gate of a house. A servant girl named Rhoda hears his voice. She is so happy that she forgets to let him in!", "flat_roof_home", [["young_woman_joyful_gold", 120, 104], ["peter_open", 266, 112, LEFT]]],
-  ] },
-  "ACT.16": { starts: { 1: 13, 16: 25, 32: 34 }, pages: [
-    [11, "Paul and his friends sail across the sea to tell more people about Jesus. They come to a city called Philippi.", "calm_sea", [["paul", 148, 104, { y: 166, shade: false }], ["silas", 214, 102, { y: 166, shade: false }]], { behind: sail(180, 140, 1.05), front: boat(180, 140, 1.05) + waves("calm_waves", 164) }],
-    [15, "Lydia and her family are baptized. “Come and stay at my house,” she tells Paul and his friends.", "flat_roof_home", [["young_woman_joyful_plum", 126, 110], ["paul", 224, 112, LEFT], ["silas", 294, 110, LEFT]]],
-    [18, "In the city there is a servant girl with a bad spirit that troubles her. Paul tells it to leave her in the name of Jesus Christ, and it does!", "ancient_city_street", [["paul", 116, 114], ["young_woman_standing_gold", 236, 104, LEFT]], { light: 236 }],
-    [19, "The men who own her are angry, because now they cannot use her to make money. They drag Paul and Silas to the rulers.", "ancient_city_street", [["man_blue_angry", 66, 110], ["paul_sad", 142, 110], ["silas_worried", 210, 108], ["soldier_standing", 294, 114, LEFT]]],
-    [23, "Paul and Silas are beaten and put in prison, even though they did nothing wrong. The jailer has to guard them.", "stone_hall", [["paul_sad", 116, 110], ["silas_worried", 184, 108], ["joshua", 290, 114, LEFT]], { dark: 0.3, hush: true }],
-    [28, "The jailer thinks that everyone has run away. But Paul calls out, “Do not harm yourself! We are all here!”", "stone_hall", [["paul_sad", 96, 114], ["silas_worried", 162, 112], ["joshua_sad", 274, 114, LEFT]], { dark: 0.3 }],
-    [33, "That same night the jailer washes their sore backs. Then he and his whole family are baptized.", "home_night", [["joshua", 98, 114], ["water_pitcher", 160, 46, { y: 194, loop: "" }], ["paul", 220, 112, LEFT], ["silas", 288, 110, LEFT]]],
-    [40, "In the morning the rulers let Paul and Silas go free. They go back to Lydia’s house to cheer up the other believers.", "flat_roof_home", [["paul", 90, 112], ["silas", 154, 110], ["young_woman_joyful_plum", 244, 108, LEFT], ["man_green", 312, 106, LEFT]]],
-    [30, "The jailer asks, “Sirs, what must I do to be saved?” They tell him, “Believe in the Lord Jesus and you will be saved, you and your household.”", "stone_hall", [["joshua_sad", 96, 114], ["paul", 214, 114, LEFT], ["silas", 292, 112, LEFT]], { dark: 0.2 }],
   ] },
 };
 

@@ -7,6 +7,8 @@ import { childrenAndBartimaeus } from "./let-the-children-come.js";
 import { prodigal } from "./lost-and-found.js";
 import { roof } from "./through-the-roof.js";
 import { paulsShipwreck } from "./pauls-shipwreck.js";
+import { peterSetFree, singingInPrison } from "./prison-doors.js";
+import { walksOnTheWater } from "./walks-on-the-water.js";
 import { zacchaeus } from "./zacchaeus.js";
 import { beforeTheBirth, jesusIsBorn } from "./birth-of-jesus.js";
 import { fiveLoaves } from "./five-loaves.js";
@@ -23,12 +25,6 @@ const shows = (start, end) => ({ [`0-${start}`]: [0, 0, 0], [`${end}-100`]: [0, 
 const leaves = (start, end) => ({ [`0-${start}`]: [0, 0, 1], [`${end}-100`]: [0, 0, 0] });
 const air = { shade: false };
 const town = () => backdrop("ancient_city_street");
-
-// People seated on the floor behind a low table with bread, fruit and clay cups.
-const atTable = (...people) => [
-  ...people.map(([name, x, options]) => someone(name, x, { size: 108, y: 178, shade: false, ...options })),
-  put("feast_table", 180, 207, 270, { shade: false }),
-];
 
 // An angel speaks to Joseph in a dream (1:20-23). Jesus is born, and Joseph names Him (1:24-25).
 const josephsDream = (chapter) =>
@@ -102,20 +98,6 @@ const storm = (chapter) =>
       backdrop("calm_sea"), paint(sail(180, 140, 0.95)), ...["peter", "man_blue"].flatMap((n, i) => [put(`${n}_sad`, 110 + i * 142, 164, 84, { ...air, flip: i === 1, loop: "breathe", at: leaves(50, 62) }), put(n, 110 + i * 142, 164, 84, { ...air, flip: i === 1, loop: "breathe", at: shows(46, 58) })]),
       put("jesus", 180, 164, 104, { ...air, loop: "breathe" }), paint(boat(180, 136, 1.05), { loop: "float" }), paint(waves("calm_waves", 164), { loop: "drift", wait: 8 }),
     ] },
-  ]);
-
-// Jesus walks on the sea at night; the disciples are frightened. Peter walks to Him, is afraid and
-// sinks, and Jesus takes hold of him (Matthew 14:25-32).
-const walksOnWater = (chapter) =>
-  storybook(chapter, "walk", "John the Baptist is in prison. Jesus feeds a big crowd. That night Jesus walks on the water toward His friends in the boat. Peter steps out to meet Him, becomes afraid and starts to sink. Jesus reaches out and saves him.", [
-    { from: 1, words: "John the Baptist is in prison, because he told King Herod what was right.", seconds: 10, parts: [backdrop("john_baptist_in_prison")] },
-    { from: 6, words: "At his birthday feast King Herod makes a foolish promise, and because of it John is put to death. John’s friends lay him in a tomb.", seconds: 10, parts: [backdrop("herod_banquet_covered_platter", { hush: true })], gentle: [backdrop("john_baptist_in_prison", { hush: true })] },
-    { from: 13, words: "A big crowd follows Jesus, and He cares about them. With five loaves and two fish, He feeds them all.", seconds: 11, parts: [backdrop("feeding_five_thousand")] },
-    { from: 22, words: "That night Jesus walks on the water toward His friends in the boat, and they are frightened. He says, “Take courage! It is I. Do not be afraid.”", seconds: 10, parts: [
-      backdrop("storm_sea"), paint(moon(60, 42)), someone("jesus", 84, { ...air, y: 166, size: 88 }),
-      paint(sail(272, 140, 0.8)), put("peter_sad", 244, 160, 72, { ...air, loop: "breathe" }), put("man_blue_sad", 304, 160, 70, { ...air, flip: true, loop: "breathe" }), paint(boat(272, 142, 0.8), { loop: "float" }), paint(waves("storm_waves", 162), { loop: "drift", wait: 8 }),
-    ] },
-    { from: 28, words: "“Come,” says Jesus. Peter steps out, becomes afraid and starts to sink. Jesus takes hold of him. “You of little faith,” He says, “why did you doubt?”", seconds: 12, parts: [backdrop("peter_reaching_on_water")] },
   ]);
 
 // Five loaves and two fish feed over five thousand, with twelve baskets left (John 6:5-13).
@@ -279,13 +261,6 @@ const philip = (chapter) =>
     { from: 36, words: "They come to some water, and both go down into it. Philip baptizes the man, and he goes on his way full of joy.", seconds: 12, parts: [backdrop("philip_and_ethiopian_baptism")] },
   ]);
 
-// Peter sleeps in prison, in chains. An angel wakes him; the chains fall off and the gate opens
-const freed = (chapter) =>
-  storybook(chapter, "freed", "Peter sleeps in a dark prison. An angel comes in a bright light and wakes him, and he walks out free. His friends, who were praying for him, are amazed to see him.", [
-    { from: 1, words: "Peter is chained in prison. An angel comes in a bright light, the chains fall off, and he walks out.", seconds: 12, parts: [backdrop("peter_angel_freed_prison")] },
-    { from: 12, words: "His friends have been praying for him, and they are amazed to see him.", seconds: 11, parts: [backdrop("home_night"), someone("mary", 120, { size: 104 }), someone("young_woman_joyful_gold", 60, { size: 108 }), someone("man_green", 190, { size: 102 }), someone("peter_open", 288, { flip: true })] },
-  ]);
-
 // Mary weeps, and Jesus weeps too (John 11:32-35). He calls Lazarus, who comes out still wrapped in
 // linen, and he is unwrapped (11:43-44).
 const lazarus = (chapter) =>
@@ -307,16 +282,6 @@ const mite = (chapter) =>
     { from: { "MRK.12": 31 }, words: "“The second is this: ‘Love your neighbor as yourself.’ No other commandment is greater than these.”", seconds: 12, parts: drawScene(LOVE_NEIGHBOR) },
     { from: { "MRK.12": 41, "LUK.21": 1 }, words: "At the temple, rich people put in lots of money.", seconds: 8, parts: [backdrop("temple_courtyard"), paint(chest()), someone("young_man_standing_gold", 96, { size: 112 }), someone("young_man_standing_blue", 42, { size: 106 }), someone("jesus", 300, { flip: true, size: 108 }) ] },
     { from: { "MRK.12": 42, "LUK.21": 2 }, words: "A poor widow gives two small coins. Jesus says that this poor widow has put in more than all the others. She gave all she had to live on.", seconds: 13, parts: [backdrop("temple_courtyard"), paint(beam(130, 150), { at: shows(35, 60) }), paint(chest()), someone("old_woman_standing", 92, { size: 106 }), paint(coin(170, 144) + coin(184, 144)), someone("jesus", 270, { flip: true, size: 112 }), someone("peter_open", 325, { flip: true, size: 102 })] },
-  ]);
-
-// Paul and Silas sing at midnight (Acts 16:25). An earthquake opens the doors (16:26). The jailer is
-// afraid, then believes, and takes them home for a meal (16:29-34).
-const prison = (chapter) =>
-  storybook(chapter, "singing", "Lydia hears about Jesus beside a river, and she believes. Later Paul and Silas are locked in prison, and at midnight they sing and pray to God. The ground shakes and the doors fly open. The jailer is afraid, but Paul tells him no one has left. The jailer believes in Jesus and feeds them at his home.", [
-    { from: 1, words: "Paul sits by a river and tells the women there about Jesus. Lydia, who sells purple cloth, listens and believes.", seconds: 11, parts: [backdrop("lydia_river")] },
-    { from: 16, words: "Paul and Silas are locked in prison with their feet fastened. At midnight they pray and sing to God.", seconds: 11, parts: [backdrop("paul_silas_praying_in_prison")] },
-    { from: 26, words: "The ground shakes, the doors open and the chains fall off. The jailer is afraid, but Paul tells him everyone is still here.", seconds: 12, parts: [backdrop("paul_silas_earthquake")] },
-    { from: 32, words: "The jailer believes in Jesus, and he feeds them at his home.", seconds: 10, parts: [backdrop("home_night"), ...atTable(["paul", 84], ["silas", 148], ["joshua", 214], ["young_woman_joyful_blue", 276])] },
   ]);
 
 // Jairus asks Jesus to help his little girl (Mark 5:22-24). "Do not be afraid; just believe" (5:36).
@@ -544,7 +509,7 @@ export const NEW_TESTAMENT_PAGES = {
   baptism: { caption: "Jesus is baptized in the Jordan", draw: baptism },
   sermon: { caption: "Jesus teaches the people on the mountain", draw: sermon },
   storm: { caption: "Jesus calms the storm", draw: storm },
-  water: { caption: "Jesus walks on the water and saves Peter", draw: walksOnWater },
+  water: { caption: "Jesus walks on the water and saves Peter", draw: walksOnTheWater },
   loaves: { caption: "Jesus feeds the crowd", draw: (chapter) => (chapter === "JHN.6" ? fiveLoaves : loaves)(chapter) },
   jairus: { caption: "Jesus makes people well", draw: jairus },
   fourthousand: { caption: "Jesus feeds another hungry crowd", draw: fourThousand },
@@ -570,7 +535,7 @@ export const NEW_TESTAMENT_PAGES = {
   gate: { caption: "Peter helps a man walk, in the name of Jesus", draw: gate },
   philip: { caption: "Philip shares the good news about Jesus", draw: philip },
   damascus: { caption: "Jesus speaks to Saul on the road", draw: paulMeetsJesus },
-  peter: { caption: "An angel leads Peter out of prison", draw: freed },
-  prison: { caption: "Paul and Silas sing to God in prison", draw: prison },
+  peter: { caption: "An angel leads Peter out of prison", draw: peterSetFree },
+  prison: { caption: "Paul and Silas sing to God in prison", draw: singingInPrison },
   ship: { caption: "God keeps everyone safe when Paul’s ship wrecks", draw: paulsShipwreck },
 };
