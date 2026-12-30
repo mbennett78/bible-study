@@ -1,5 +1,6 @@
 // The kids' picture books for the New Testament. Tools: js/art/picture-book.js and scenery.js.
 // Each page follows its passage, in order. God the Father is never drawn as a person.
+import { zacchaeus } from "./zacchaeus.js";
 import { beforeTheBirth, jesusIsBorn } from "./birth-of-jesus.js";
 import { fiveLoaves } from "./five-loaves.js";
 import { goodSamaritan } from "./good-samaritan.js";
@@ -165,14 +166,6 @@ const children = (chapter) =>
     { from: { "MAT.19": 16, "MRK.10": 17, "LUK.18": 18 }, words: "A rich man asks Jesus how to have eternal life. Jesus tells him to give what he has to the poor. “Then come, follow Me.” The man is very sad.", seconds: 12, parts: [backdrop("rich_young_ruler")] },
     { from: { "MRK.10": 46, "LUK.18": 35 }, words: "Jesus stops. He asks the blind man what he wants.", seconds: 10, parts: [backdrop("bartimaeus_seeking")] },
     { from: { "MRK.10": 52, "LUK.18": 42 }, words: "Jesus gives him his sight. “Your faith has healed you,” He says. The man follows Jesus along the road.", seconds: 10, parts: [backdrop("bartimaeus_healed")] },
-  ]);
-
-// Zacchaeus climbs a tree to see Jesus, who comes to his house; he gives back what he took (Luke 19:1-9).
-const zacchaeus = (chapter) =>
-  storybook(chapter, "zacchaeus", "Zacchaeus is too short to see over the crowd, so he climbs a tree. Jesus looks up and says He is coming to his house. Zacchaeus is glad, and he promises to give back what he took.", [
-    { from: 1, words: "Zacchaeus wants to see Jesus, but he is too short to see over the crowd.", seconds: 9, parts: [backdrop("ancient_city_street"), someone("man_green", 250, { size: 106 }), someone("elder_red", 312, { size: 106, flip: true }), someone("young_woman_standing_gold", 194, { size: 98 }), someone("zacchaeus_standing_upward_gaze", 100, { size: 84 })] },
-    { from: 4, words: "He climbs up to see. When Jesus comes to the tree, He looks up and says, “Zacchaeus, hurry down, for I must stay at your house today.”", seconds: 11, parts: [backdrop("ancient_city_street"), put("zacchaeus_perched_sycamore", 268, 190, 172), someone("jesus", 116, { size: 112 }), someone("man_green", 38, { size: 98 })] },
-    { from: 6, words: "“Today salvation has come to this house,” Jesus tells him. “For the Son of Man came to seek and to save the lost.”", seconds: 10, parts: [backdrop("home_room"), ...atTable(["peter_open", 86], ["jesus", 150], ["zacchaeus_joyful", 252, { flip: true, size: 96 }])] },
   ]);
 
 // A son leaves home, spends everything and is hungry, and comes back. His father sees him far off,
