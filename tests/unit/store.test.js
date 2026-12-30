@@ -157,6 +157,16 @@ test("starting a study over moves its answers to the saved study, and no backup 
   store.saveEntry("dv-GEN.1-a", { kind: "devotion", ref: "GEN.1", title: "Why?", text: "Now I think" });
   assert.equal(store.entry("dv-GEN.1-a").walk, undefined);
   assert.equal(store.allEntries().filter((e) => e.title === "Why?").length, 2);
+  // A sync after that leaves both alone, and a late change still finds the saved one.
+  const savedText = () => store.entry(`dv-GEN.1-a-${saved.id}`).text;
+  store.mergeFrom(account);
+  store.mergeFrom(store.snapshot());
+  assert.equal(savedText(), "Because He is good");
+  edited.entries["dv-GEN.1-a"].text = "Because He is kind";
+  edited.entries["dv-GEN.1-a"].updated = new Date(Date.parse(before.updated) + 2).toISOString();
+  store.mergeFrom(edited);
+  assert.equal(savedText(), "Because He is kind");
+  assert.equal(store.entry("dv-GEN.1-a").text, "Now I think");
 });
 
 test("a backup that comes late brings back choices, without undoing ones just made here", async () => {

@@ -709,10 +709,13 @@ export const store = {
       theirs = data.entries || {};
     state.entries = byNewer(mine, theirs);
     // An answer changed on one device while another saved its study: the saved study gets the later words.
+    // Only words from before that device knew it was saved (no movedTo): an answer from the new round isn't one.
     for (const [id, e] of Object.entries(state.entries)) {
       const kept = state.entries[e.movedTo];
       if (!kept?.walk || kept.deleted) continue;
-      const late = [mine[id], theirs[id]].find((x) => x?.text && !x.deleted && x.updated > kept.updated);
+      const late = [mine[id], theirs[id]].find(
+        (x) => x?.text && !x.deleted && !x.movedTo && x.updated > kept.updated,
+      );
       if (late) state.entries[e.movedTo] = { ...kept, text: late.text, updated: late.updated };
     }
     const ids = new Set(state.archives.map((a) => a.id));
