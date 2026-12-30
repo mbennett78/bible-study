@@ -9,6 +9,8 @@ import { DAY_SECONDS, DUST_SECONDS, GROW_SECONDS, LAND_SECONDS, LEAP_SECONDS, LI
 import { furnace } from "./friends-in-the-fire.js";
 import { burningBushStory } from "./burning-bush.js";
 import { elijahStory } from "./elijah-the-prophet.js";
+import { gideonStory } from "./gideon.js";
+import { hannahAndSamuel } from "./hannah-and-samuel.js";
 import { josephForgives } from "./joseph-forgives.js";
 import { letMyPeopleGo } from "./let-my-people-go.js";
 import { joseph } from "./joseph-the-dreamer.js";
@@ -243,22 +245,6 @@ const jordan = (chapter) =>
     ] },
   ]);
 
-// Hannah weeps and prays for a child (1:10-13), and Eli blesses her (1:17). Samuel is born (1:20).
-const hannah = (chapter) =>
-  storybook(chapter, "hannah", "Hannah is very sad. She prays to God for a child, and Eli the priest tells her to go in peace. Then God gives her a baby boy, Samuel.", [
-    { from: 1, words: "Hannah is very sad. She cries and prays to God for a child.", seconds: 11, parts: [backdrop("ancient_temple_interior"), someone("hannah_sad", 206, { mood: "cry", size: 138 }), someone("elder_red", 88, { size: 104 })] },
-    { from: 19, words: "God gives her a baby boy, and she names him Samuel.", seconds: 11, parts: [backdrop("home_room"), someone("hannah", 146, { size: 138 }), put("baby_in_basket", 234, 200, 82, { at: shows(3, 18) })] },
-  ]);
-
-// Samuel hears his name in the night and runs to Eli three times (3:3-8). Then he answers the Lord,
-// ready to listen (3:10).
-const samuel = (chapter) =>
-  storybook(chapter, "samuel", "In the night, young Samuel hears someone call his name. He runs to Eli, but Eli did not call. It is God who calls, and Samuel listens.", [
-    { from: 1, words: "Young Samuel lies down to sleep in the night.", seconds: 7, parts: [backdrop("home_night"), put("lamp_on_table", 306, 194, 54), put("samuel_boy_asleep", 170, 200, 174, { loop: "breathe" })] },
-    { from: 4, words: "Someone calls his name! He runs to Eli, but Eli did not call.", seconds: 8, parts: [backdrop("home_night"), put("lamp_on_table", 48, 194, 54), someone("elder_red", 266, { flip: true }), someone("samuel_boy", 150, { size: 92 })] },
-    { from: 10, words: "It is God who calls, and Samuel listens.", seconds: 11, parts: [backdrop("home_night"), paint(beam(180, 190), { at: shows(10, 45) }), put("lamp_on_table", 306, 194, 54), someone("samuel_boy", 180, { size: 114 })] },
-  ]);
-
 // David, the youngest, keeps the sheep (16:11). Samuel anoints him with oil (16:13). Later he plays
 // for King Saul, who feels better (16:23).
 const anointing = (chapter) =>
@@ -424,17 +410,6 @@ const tablets = () =>
       paint(rain, { loop: "rain" }), someone("man_green_sad", 60, { size: 88 }), someone("youth_rust_sad", 112, { size: 78 }), someone("young_woman_worried_rust", 316, { size: 90, flip: true }),
     ] },
     { seconds: 12, parts: [backdrop("desert_road_dawn"), put("mount_sinai", 256, 158, 140, { ...air, wide: true }), paint(beam(180, 130)), someone("moses_reading_tablets", 180, { size: 120 }), someone("man_green", 62, { size: 98 }), someone("joshua", 300, { flip: true, size: 100 }), someone("young_woman_standing_plum", 112, { size: 78 })] },
-  ]);
-
-// Three hundred men with horns, jars and torches; the jars break, they shout, and the army flees
-// (7:16-22).
-const gideon = (chapter) =>
-  storybook(chapter, "gideon", "At night Gideon and his few men stand around a big camp, each with a jar that hides a torch. They break the jars, the lights blaze, they shout, and the enemy army runs away.", [
-    { from: 1, words: "Gideon has only a few men. At night they stand around the big camp with torches hidden in jars.", seconds: 9, parts: [backdrop("hills_night"), paint(starlight(), { loop: "twinkle" }), ...[60, 130, 200, 270, 330].map((x, i) => paint(tent(x, 138 + (i % 2) * 6, 0.42))), ...[["joshua", 180], ["man_green", 104], ["youth_rust", 256]].flatMap(([n, x]) => [someone(n, x, { size: 98 }), put("water_pitcher", x + 34, 192, 32)])] },
-    { from: 19, words: "They break the jars, the lights blaze, they shout, and the enemy army runs away.", seconds: 13, parts: [
-      backdrop("hills_night"), ...[60, 130, 200, 270, 330].map((x, i) => paint(tent(x, 138 + (i % 2) * 6, 0.42))),
-      ...[["joshua", 180], ["man_green", 104], ["youth_rust", 256], ["man_blue", 34], ["elisha", 316]].flatMap(([n, x], i) => [someone(n, x, { size: 98 }), put("water_pitcher", x + 34, 192, 32, { at: { "0-12": [0, 0, 1], "18-100": [0, 6, 0, 0.6, 50] } }), paint(`<path d="M${x + 34} 178 v-34" stroke="#6f4424" stroke-width="5" stroke-linecap="round"/>${flames(x + 34, 148, 0.42)}`, { loop: "flicker", wait: i * 0.2, at: shows(14, 20) })]),
-    ] },
   ]);
 
 // A widow is about to lose her sons (4:1). She pours, and the oil fills every jar (4:3-7).
@@ -790,9 +765,9 @@ export const OLD_TESTAMENT_PAGES = {
   tablets: { caption: "God gives Moses the Ten Commandments", draw: tablets },
   jordan: { caption: "God’s people cross the Jordan on dry ground", draw: jordan },
   walls: { caption: "The walls of Jericho fall down", draw: wallsOfJericho },
-  gideon: { caption: "God helps Gideon and his few men", draw: gideon },
-  hannah: { caption: "Hannah prays, and God gives her Samuel", draw: hannah },
-  samuel: { caption: "Samuel listens when God calls", draw: samuel },
+  gideon: { caption: "God helps Gideon and his few men", draw: gideonStory },
+  hannah: { caption: "Hannah prays, and God gives her Samuel", draw: hannahAndSamuel },
+  samuel: { caption: "Samuel listens when God calls", draw: hannahAndSamuel },
   anointing: { caption: "God chooses David", draw: anointing },
   giant: { caption: "God helps David stand up to Goliath", draw: giant },
   solomon: { caption: "Solomon asks God for wisdom", draw: solomon },
