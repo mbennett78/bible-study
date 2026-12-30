@@ -843,12 +843,6 @@ const MORE_SCENES = {
     [6, "They find the donkey and her colt, just as Jesus said, and they bring them to Him.", "ancient_city_street", [["peter_open", 72, 112], ["donkey", 158, 98], ["donkey_foal", 226, 74], ["john_apostle", 304, 110, LEFT]]],
     [10, "The whole city asks, “Who is this?” The crowds answer, “This is Jesus, the prophet from Nazareth in Galilee.”", "ancient_fortress_gate", [["elder_red", 62, 108], ["young_woman_joyful_gold", 134, 108], ["girl_joyful", 196, 86], ["old_man_joyful", 254, 108, LEFT], ["man_green", 318, 110, LEFT]]],
   ] },
-  "MRK.2": { starts: { 3: 4, 5: 10 }, pages: [
-    [5, "Jesus sees how much they believe. “Son, your sins are forgiven,” He tells the man.", "home_room", [["jesus", 96, 120], ["sick_man_lying_on_mat", 200, 100, { flip: true, y: 196 }], ["elder_red", 300, 108, LEFT]], { light: 96 }],
-    [6, "Some teachers of the law are sitting there. They think to themselves, “Who can forgive sins but God alone?” Jesus knows just what they are thinking.", "home_room_2", [["zechariah_priest_neutral", 84, 112], ["elder_red", 158, 110], ["man_blue_angry", 222, 108], ["jesus", 304, 118, LEFT]]],
-    [3, "Four men bring a man who cannot walk. But they cannot get to Jesus, because of the crowd.", "ancient_city_street", [["man_green_sad", 54, 108], ["young_man_troubled_gold", 116, 104], ["sick_man_lying_on_mat", 188, 92, { y: 196 }], ["man_blue_sad", 262, 108, LEFT], ["youth_rust_sad", 322, 98, LEFT]]],
-    [12, "Everyone is amazed. They praise God, for they have never seen anything like this!", "flat_roof_home", [["old_man_joyful", 74, 110], ["sick_man_standing_joyful", 168, 112], ["young_woman_joyful_gold", 244, 108, LEFT], ["girl_joyful", 306, 86, LEFT]]],
-  ] },
   "JHN.2": { starts: { 1: 3 }, pages: [
     [1, "There is a wedding in the town of Cana. Mary is there. Jesus and His disciples are invited too.", "home_room", [...seated(["mary", 82], ["jesus", 146], ["peter_open", 212], ["john_apostle", 276]), feast("feast_table_2")]],
     [4, "“My hour has not yet come,” Jesus tells her.", "home_room", [["mary_sad", 134, 110], ["jesus", 228, 118, LEFT]]],
