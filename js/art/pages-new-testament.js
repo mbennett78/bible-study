@@ -1,5 +1,7 @@
 // The kids' picture books for the New Testament. Tools: js/art/picture-book.js and scenery.js.
 // Each page follows its passage, in order. God the Father is never drawn as a person.
+import { FILLS, LETS_DOWN, PULLS, fallsAtHisKnees, intoDeepWater, letsDownTheNets, netsFill } from "./nets-full-of-fish.js";
+import { CALMS, STORM, allIsCalm, heSleeps } from "./the-storm-is-still.js";
 import { DESERT_ROAD, downTheRoad } from "./on-the-road.js";
 import { paulMeetsJesus } from "./paul-meets-jesus.js";
 import { theHolySpiritComes } from "./the-holy-spirit-comes.js";
@@ -18,7 +20,7 @@ import { breakfastOnTheShore, marySeesJesus } from "./jesus-with-his-friends.js"
 import { backdrop, onePicture, paint, pictureBook, put, someone, storybook } from "./picture-book.js";
 import { drawScene } from "./pages-short-stories.js";
 import { LOVE_GOD, LOVE_NEIGHBOR } from "./pages-whole-passages.js";
-import { WOOD, beam, boat, moon, rain, sail, shaded, shadow, starlight, sun, table, waves } from "./scenery.js";
+import { WOOD, beam, moon, shaded, shadow, starlight, sun, table, } from "./scenery.js";
 
 // Changes used often: appearing, fading away. People stand in their places and never slide.
 const shows = (start, end) => ({ [`0-${start}`]: [0, 0, 0], [`${end}-100`]: [0, 0, 1] });
@@ -51,7 +53,7 @@ const magi = (chapter) =>
 // (Matthew 3:13-17).
 const baptism = (chapter) =>
   storybook(chapter, "baptism", "John the Baptist stands in the Jordan River. Jesus comes to be baptized. A light shines from heaven and a dove comes down.", [
-    { from: { "MAT.3": 1, "MRK.1": 1 }, words: "John lives in the wilderness and eats locusts and wild honey. He tells people to turn back to God.", seconds: 9, parts: [backdrop("wilderness_desert_road"), put("john_baptist_locust_food", 180, 190, 126, { loop: "breathe" })] },
+    { from: { "MAT.3": 1, "MRK.1": 1 }, words: "John lives in the wilderness and eats locusts and wild honey. He tells people to turn back to God.", seconds: 9, parts: [backdrop("wilderness_desert_road"), put("john_baptist_locust_food", 180, 190, 126, { loop: "breathe", talks: true })] },
     { from: { "MAT.3": 5, "MRK.1": 5, "LUK.3": 1 }, words: "People come to John, and he baptizes them in the Jordan River.", seconds: 9, parts: [backdrop("john_baptizes_people")] },
     { from: { "MAT.3": 13, "MRK.1": 9, "LUK.3": 21 }, words: "Jesus is baptized too. When He comes up out of the water, the Spirit comes down like a dove, and a voice speaks from heaven.", seconds: 12, parts: [backdrop("jesus_baptism")] },
   ]);
@@ -87,17 +89,10 @@ const ready = (chapter) =>
 const storm = (chapter) =>
   storybook(chapter, "storm", "A great storm hits the boat, and Jesus is asleep. His friends are afraid and wake Him. Jesus tells the wind and the waves to be still, and the sea grows calm." + (chapter === "MAT.8" ? " Before this, a Roman officer asks Jesus to heal his servant." : ""), [
     { from: { "MAT.8": 5 }, words: "A Roman officer believes that Jesus only has to say the word to heal his servant. Jesus says, “Go! As you have believed, so will it be done for you.” The servant is healed.", seconds: 12, parts: [backdrop("centurion_asks_jesus")] },
-    { from: { "MAT.8": 23, "MRK.4": 1, "LUK.8": 1 }, words: "A great storm hits the boat, and Jesus is asleep. His friends are afraid.", seconds: 12, parts: [
-      backdrop("storm_sea"), paint(rain, { loop: "rain" }),
-      paint(sail(180, 140, 0.95)), put("peter_sad", 124, 164, 86, { ...air }), put("man_blue_sad", 236, 162, 82, { ...air, flip: true }), put("jesus", 180, 172, 80, { ...air, asleep: true }),
-      paint(boat(180, 136, 1.05)), paint(waves("storm_waves", 162), { loop: "drift", wait: 8 }), put("ocean_wave", 30, 198, 84, { ...air, loop: "float" }), put("ocean_wave", 336, 200, 78, { ...air, flip: true, loop: "float", wait: 2 }),
-    ] },
+    { from: { "MAT.8": 23, "MRK.4": 1, "LUK.8": 1 }, words: "A great storm hits the boat, and Jesus is asleep. His friends are afraid.", seconds: STORM, parts: heSleeps() },
     { from: { "MAT.8": 26, "LUK.8": 24 }, words: "Jesus gets up and speaks to the wind and the waves.", seconds: 9, parts: [backdrop("jesus_calms_storm")] },
     { from: { "MRK.4": 39 }, words: "Jesus gets up and speaks to the wind and the sea. “Silence!” He commands. “Be still!”", seconds: 9, parts: [backdrop("jesus_calms_storm")] },
-    { from: { "MAT.8": 27, "MRK.4": 40, "LUK.8": 25 }, words: "The wind stops and the sea is calm. The disciples are amazed.", seconds: 13, parts: [
-      backdrop("calm_sea"), paint(sail(180, 140, 0.95)), ...["peter", "man_blue"].flatMap((n, i) => [put(`${n}_sad`, 110 + i * 142, 164, 84, { ...air, flip: i === 1, loop: "breathe", at: leaves(50, 62) }), put(n, 110 + i * 142, 164, 84, { ...air, flip: i === 1, loop: "breathe", at: shows(46, 58) })]),
-      put("jesus", 180, 164, 104, { ...air, loop: "breathe" }), paint(boat(180, 136, 1.05), { loop: "float" }), paint(waves("calm_waves", 164), { loop: "drift", wait: 8 }),
-    ] },
+    { from: { "MAT.8": 27, "MRK.4": 40, "LUK.8": 25 }, words: "The wind stops and the sea is calm. The disciples are amazed.", seconds: CALMS, parts: allIsCalm() },
   ]);
 
 // Five loaves and two fish feed over five thousand, with twelve baskets left (John 6:5-13).
@@ -127,19 +122,10 @@ const fourThousand = () =>
 const nets = (chapter) =>
   storybook(chapter, "nets", "Peter and his friends have fished and caught nothing. Jesus tells them to let down their nets, and the nets fill with fish. Jesus asks Peter to follow Him.", [
     { from: 1, words: "A big crowd comes to the lake to hear Jesus teach about God.", seconds: 9, parts: [backdrop("jesus_shore_crowds")] },
-    { from: 4, words: "“Put out into deep water and let down your nets for a catch,” Jesus tells Simon Peter.", seconds: 9, parts: drawScene(["sea_of_galilee", [["jesus", 122, 120], ["peter", 236, 112, { flip: true }]]]) },
-    { from: 5, words: "Peter and his friends have worked all night and caught nothing. But because Jesus says so, he lets down the nets.", seconds: 8, parts: [backdrop("calm_sea"), paint(sail(180, 142, 0.9)), put("peter_sad", 128, 166, 90, { ...air, loop: "breathe" }), put("jesus", 228, 164, 94, { ...air, flip: true, loop: "breathe" }), paint(boat(180, 138, 1.05), { loop: "float" }), paint(waves("calm_waves", 164), { loop: "drift", wait: 8 })] },
-    { from: 6, words: "Now there are so many fish that the nets begin to tear!", seconds: 13, parts: [
-      backdrop("calm_sea"), put("peter", 128, 166, 90, { ...air, loop: "breathe" }), put("jesus", 228, 164, 94, { ...air, flip: true, loop: "breathe" }), paint(boat(180, 138, 1.05), { loop: "float" }),
-      paint(`<path d="M34 150 Q 40 214 180 204 Q 320 214 326 150" fill="none" stroke="#f0e3c4" stroke-width="2.6"/><path d="${Array.from({ length: 14 }, (_, i) => `M${44 + i * 21} ${168 + Math.abs(i - 6.5) * -1} l 21 34 m0 -34 l -21 34`).join(" ")}" stroke="#f0e3c4" stroke-width="1.4" opacity=".75"/>`, { at: shows(6, 26) }),
-      ...[[52, 176, 36], [88, 192, 34], [124, 198, 30], [230, 198, 32], [270, 188, 36], [312, 176, 34], [178, 199, 34]].map(([x, y, size], i) => put("fish", x, y, size, { ...air, flip: x > 180, loop: "float", wait: i * 0.6, at: shows(14 + i * 5, 24 + i * 5) })),
-    ] },
-    { from: 8, words: "Peter falls at Jesus’ knees. “Go away from me, Lord,” he says, “for I am a sinful man.”", seconds: 9, parts: [
-      // on his knees in the boat, with the fish piled up around them (5:7)
-      backdrop("calm_sea"), put("jesus", 134, 162, 100, { ...air, loop: "breathe" }), put("peter_sad", 200, 178, 90, { ...air, flip: true, loop: "breathe" }),
-      ...[[84, 142], [236, 145], [254, 142], [271, 138], [246, 136], [262, 132]].map(([x, y], i) => put("fish", x, y, 30, { ...air, flip: i % 2 > 0, loop: "float", wait: i * 0.7 })),
-      paint(boat(180, 138, 1.05), { loop: "float" }), paint(waves("calm_waves", 164), { loop: "drift", wait: 8 }),
-    ] },
+    { from: 4, words: "“Put out into deep water and let down your nets for a catch,” Jesus tells Simon Peter.", seconds: PULLS, parts: intoDeepWater() },
+    { from: 5, words: "Peter and his friends have worked all night and caught nothing. But because Jesus says so, he lets down the nets.", seconds: LETS_DOWN, parts: letsDownTheNets() },
+    { from: 6, words: "Now there are so many fish that the nets begin to tear!", seconds: FILLS, parts: netsFill() },
+    { from: 8, words: "Peter falls at Jesus’ knees. “Go away from me, Lord,” he says, “for I am a sinful man.”", seconds: LETS_DOWN, parts: fallsAtHisKnees() },
     { from: 10, words: "Jesus says to Simon Peter, “Do not be afraid.” He tells him, “From now on you will catch men.” They leave everything and follow Him.", seconds: 11, parts: [backdrop("calling_fishermen")] },
   ]);
 
@@ -289,9 +275,9 @@ const mite = (chapter) =>
 const jairus = (chapter) =>
   storybook(chapter, "jairus", "Jesus sets a troubled man free beside the sea. Then Jairus begs Jesus to help his little girl, who is very sick. Sad news comes that she has died. Jesus tells him not to be afraid. He takes her hand and tells her to get up, and she does. Then He asks them to give her something to eat.", [
     { from: 1, words: "Jesus sets a troubled man free, and the man wants to stay with Him. A herd of pigs rushes down into the sea.", seconds: 11, parts: [backdrop("pigs_and_restored_man")] },
-    { from: 21, words: "Jairus begs Jesus to help his little girl, who is very sick.", seconds: 9, parts: [backdrop("sea_of_galilee"), someone("man_blue", 320, { size: 92, flip: true }), someone("jesus", 236, { size: 114, flip: true }), someone("man_green_sad", 132, { mood: "cry", size: 106 })] },
+    { from: 21, words: "Jairus begs Jesus to help his little girl, who is very sick.", seconds: 9, parts: [backdrop("sea_of_galilee"), someone("man_blue", 320, { size: 92, flip: true, talks: true }), someone("jesus", 236, { size: 114, flip: true }), someone("man_green_sad", 132, { mood: "cry", size: 106, bows: true })] },
     { from: 25, words: "“If only I touch His garments, I will be healed,” she keeps saying. She reaches out and touches His cloak, and right away she is well!", seconds: 11, parts: [backdrop("woman_touches_cloak")] },
-    { from: 35, words: "Sad news comes that she has died. Jesus says to Jairus, “Do not be afraid; just believe.”", seconds: 9, parts: [backdrop("ancient_city_street"), someone("man_blue_sad", 320, { size: 98, flip: true }), someone("man_green_sad", 226, { mood: "cry", size: 106, flip: true }), someone("jesus", 126, { size: 114 })] },
+    { from: 35, words: "Sad news comes that she has died. Jesus says to Jairus, “Do not be afraid; just believe.”", seconds: 9, parts: [backdrop("ancient_city_street"), someone("man_blue_sad", 320, { size: 98, flip: true, comes: 1 }), someone("man_green_sad", 226, { mood: "cry", size: 106, flip: true, shakes: true }), someone("jesus", 126, { size: 114, talks: true, start: 5 })] },
     { from: 41, words: "Jesus takes her hand and says, “Little girl, I say to you, get up!” And she does!", seconds: 10, parts: [backdrop("jairus_daughter_restored")] },
   ]);
 
@@ -310,7 +296,7 @@ const well = (chapter) =>
 const lamb = (x, y, size, wait, options = {}) => put("lamb", x, y, size, { loop: "breathe", wait, ...options });
 const lostSheep = (chapter) =>
   storybook(chapter, "lost", "A shepherd has a hundred sheep, and one wanders off. He goes out to look for it. When he finds it, he is so happy! Jesus says God does not want even one little one to be lost.", [
-    { from: 1, words: "Jesus calls a little child to stand with Him. He says, “And whoever welcomes a little child like this in My name welcomes Me.”", seconds: 9, parts: [backdrop("flat_roof_home"), someone("jesus", 150, { size: 114 }), someone("boy_standing", 214, { size: 78 }), someone("peter_open", 48, { size: 102 }), someone("john_apostle", 316, { size: 100, flip: true })] },
+    { from: 1, words: "Jesus calls a little child to stand with Him. He says, “And whoever welcomes a little child like this in My name welcomes Me.”", seconds: 9, parts: [backdrop("flat_roof_home"), someone("jesus", 150, { size: 114 }), someone("boy_standing", 214, { size: 78, comes: 1 }), someone("peter_open", 48, { size: 102 }), someone("john_apostle", 316, { size: 100, flip: true })] },
     { from: 10, words: "Jesus tells of a shepherd with a hundred sheep.", seconds: 8, parts: [backdrop("green_pasture"), ...[[210, 160, 44], [252, 172, 48], [298, 162, 44], [230, 194, 54], [288, 196, 56], [336, 188, 52]].map(([x, y, size], i) => lamb(x, y, size, i * 0.7)), someone("joshua", 134, { size: 112 })] },
     { from: 12, words: "One sheep wanders away. The shepherd leaves the others and goes to look for it.", seconds: 11, parts: [backdrop("desert_dusk"), put("stones", 246, 178, 80), put("stones", 334, 170, 70), lamb(294, 192, 50, 1), someone("joshua_sad", 176, { size: 108 })] },
     { from: 13, words: "He finds it, and he is so happy! Jesus says that our Father in heaven is not willing that any of these little ones should be lost.", seconds: 10, parts: [backdrop("lost_sheep")] },

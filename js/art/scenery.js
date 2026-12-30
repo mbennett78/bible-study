@@ -77,10 +77,12 @@ const line = `stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-li
 const place = (x, y, s, inner) => `<g transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
 
 // A wooden fishing boat; (x, y) is the middle of its rim, so people stand behind it.
-export const boat = (x, y, s = 1) => place(x, y, s, shaded(WOOD, (wood) => `<path d="M-104 -14 C -96 40, -60 48, 0 48 C 60 48, 96 40, 108 -18 C 90 -4, 60 0, 0 0 C -60 0, -90 -2, -104 -14 Z" fill="${wood}" ${line}/>
-  <path d="M-94 10 C -50 22, 50 22, 97 6 M-80 28 C -40 38, 40 38, 84 25" fill="none" stroke="#5a371f" stroke-width="1.6" opacity=".7"/><path d="M-90 4 C -48 15, 48 15, 95 0 M-86 21 C -44 32, 44 32, 90 16" fill="none" stroke="#d29a62" stroke-width="1.4" opacity=".45"/><path d="M-104 -14 C -90 -2, -60 0, 0 0 C 60 0, 90 -4, 108 -18" fill="none" stroke="#d9a266" stroke-width="4"/>`));
+export const boat = (x, y, s = 1) => place(x, y, s, `<image href="img/kids/fishing_boat.webp" x="-110" y="-24" width="224" height="76"/>`);
 // Its mast and sail, to go behind the people.
-export const sail = (x, y, s = 1) => place(x, y, s, `<path d="M0 6 V -128" stroke="#6f4424" stroke-width="6"/><path d="M4 -122 C 58 -108, 64 -60, 56 -32 L 4 -26 Z" fill="#f6ead0" ${line}/><path d="M4 -90 C 34 -84, 50 -82, 61 -80 M4 -58 C 34 -54, 48 -54, 60 -55" fill="none" stroke="#c9853c" stroke-width="4" opacity=".7"/>`);
+export const sail = (x, y, s = 1) => place(x, y, s, `<image href="img/kids/fishing_sail.webp" x="-30" y="-138" width="150" height="146"/>`);
+
+// A strip of wheat across the scene, rooted at `y`: "wheat_row" is ripe, and "wheat_green" is still growing.
+export const wheat = (y, kind = "wheat_row", high = 96) => `<image href="img/kids/${kind}.webp" x="-6" y="${y - high}" width="372" height="${high}" preserveAspectRatio="none"/>`;
 
 // Painted waves to go in front of a boat, on the painted storm_sea or calm_sea.
 export const waves = (kind, y = 158) => `<image href="img/kids/${kind}.webp" x="-28" y="${y}" width="416" height="76" preserveAspectRatio="none"/>`;

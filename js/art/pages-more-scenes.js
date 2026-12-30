@@ -3,6 +3,8 @@
 //   "BOOK.chapter": [[first verse, words, painted place, people and things, options] ...], drawn like a
 //   one-scene story (js/art/pages-short-stories.js)
 // `starts` says where the first page of the older story starts now, when new pages come before it.
+import { DRIES, RISES, SORTS, SOWS, birdsEat, enemyComes, goodSoil, growTogether, noRoots, sortsFish, yeast } from "./a-farmer-sows.js";
+import { STORM, teachesFromTheBoat, theyWakeHim, whoIsThis } from "./the-storm-is-still.js";
 import { bricks } from "./tower-of-babel.js";
 import { SPEAKS, SQUEEZES, TURNS, pressesTheWall, sheSpeaks, turnsAside } from "./balaams-donkey.js";
 import { BRINGS, bringsTheDonkey } from "./bring-the-donkey.js";
@@ -439,8 +441,8 @@ const MORE_SCENES = {
     [22, "Paul asks Philemon to get a room ready, because he hopes to come and see them all.", "home_room_2", [["old_man_joyful", 92, 112], ["young_woman_joyful_gold", 158, 106], ["lamp_on_table", 262, 72, { y: 196, loop: "" }]]],
   ] },
   "MRK.9": { pages: [
-    [5, "Peter is so scared that he does not know what to say. “Rabbi, it is good for us to be here,” he says.", "hills_dusk", [["peter_open_sad", 106, 114], ["john_apostle", 176, 108], ["james_son_of_zebedee_worried", 242, 110]], { light: 340 }],
-    [7, "A cloud covers them, and a voice says, “This is My beloved Son. Listen to Him!” Then they see only Jesus.", "hills_dusk", [["jesus", 112, 122], ["peter_open", 222, 112, LEFT], ["john_apostle", 288, 108, LEFT]], { light: 112 }],
+    [5, "Peter is so scared that he does not know what to say. “Rabbi, it is good for us to be here,” he says.", "mountain_top", [["peter_open_sad", 106, 114], ["john_apostle", 176, 108], ["james_son_of_zebedee_worried", 242, 110]], { light: 340 }],
+    [7, "A cloud covers them, and a voice says, “This is My beloved Son. Listen to Him!” Then they see only Jesus.", "mountain_top", [["jesus", 112, 122], ["peter_open", 222, 112, LEFT], ["john_apostle", 288, 108, LEFT]], { light: 112 }],
     [23, "“All things are possible to him who believes!” Jesus says. “I do believe; help my unbelief!” the father cries.", "hill_country_olive_fig_trees", [["jesus_adult_solemn", 104, 120], ["man_green_sad", 216, 110, LEFT], ["boy_scared", 284, 82, LEFT]]],
     [29, "Later, in the house, His disciples ask why they could not help the boy. Jesus tells them that it takes prayer.", "home_room", [["jesus", 104, 120], ["peter_open_sad", 216, 110, LEFT], ["john_apostle", 282, 106, LEFT]]],
     [34, "On the way, the disciples argue about which one of them is the greatest. When Jesus asks about it, nobody says a word.", "home_room", [["jesus_adult_solemn", 96, 120], ["peter_open_sad", 204, 110, LEFT], ["john_apostle_sorrow", 262, 106, LEFT], ["philip_apostle_worried", 318, 108, LEFT]]],
@@ -503,7 +505,7 @@ const MORE_SCENES = {
   "LUK.8": { starts: { 1: 23 }, pages: [
     [1, "Jesus goes from town to town, telling the good news. His twelve disciples go with Him. Mary Magdalene and other women help too.", "ancient_city_street", [["jesus", 180, 122], ["peter_open", 78, 110], ["john_apostle", 128, 106], ["young_woman_standing_rust", 246, 106, LEFT], ["young_woman_standing_gold", 304, 106, LEFT]]],
     [5, "Jesus tells a story. “A farmer went out to sow his seed.” Some falls on the path, some on rocks, and some in the thorns. It cannot grow well there.", "sower_four_soils", []],
-    [8, "But some seed falls on good soil, and it makes a big crop. The seed is God’s word. Good soil is like people who hear it and hold on to it.", "green_pasture", [["wheat_and_barley", 84, 96, { y: 194, loop: "sway" }], ["man_green", 180, 114], ["wheat_and_barley", 278, 96, { y: 194, loop: "sway" }]]],
+    [8, "But some seed falls on good soil, and it makes a big crop. The seed is God’s word. Good soil is like people who hear it and hold on to it.", { seconds: SOWS, parts: goodSoil() }],
     [16, "Nobody lights a lamp and hides it under a bed, Jesus says. They put it on a stand, so that people can see the light.", "home_night", [["jesus", 112, 120], ["lamp_on_table", 200, 76, { y: 196, loop: "" }], ["boy_standing", 284, 84, LEFT]], { light: 200 }],
     [21, "Jesus’ mother and brothers come to see Him. “My mother and brothers are those who hear the word of God and carry it out,” He says.", "home_room", [["jesus_sitting_talking", 116, 108], ["man_green", 222, 108, LEFT], ["young_woman_standing_gold", 284, 106, LEFT]]],
     [22, "One day Jesus gets into a boat with His disciples. “Let us cross to the other side of the lake,” He says. On the way, He falls asleep.", "lake_dawn", [["jesus", 106, 120], ["peter_open", 214, 112, LEFT], ["john_apostle", 284, 108, LEFT]]],
@@ -535,9 +537,9 @@ const MORE_SCENES = {
     [12, "But they say, “It is hopeless. We will follow our own plans.” They will not listen, and Jeremiah is sad.", "temple_courtyard", [["joshua_sad", 98, 114], ["man_green_angry", 222, 112, LEFT], ["man_blue_angry", 296, 110, LEFT]]],
   ] },
   "MAT.18": { starts: { 1: 2 }, pages: [
-    [1, "The disciples ask Jesus, “Who then is the greatest in the kingdom of heaven?”", "flat_roof_home", [["peter_open", 66, 110], ["james_son_of_zebedee", 130, 108], ["jesus", 262, 120, LEFT]]],
-    [4, "“Therefore, whoever humbles himself like this little child is the greatest in the kingdom of heaven,” Jesus says.", "flat_roof_home", [["jesus", 134, 122], ["boy_standing", 210, 84, LEFT], ["andrew", 296, 108, LEFT]], { light: 170 }],
-    [21, "Peter asks how many times he should forgive someone. Seven times? No, many more times than that, Jesus tells him!", "hill_country_olive_fig_trees", [["peter_open", 110, 114], ["jesus", 240, 122, LEFT]]],
+    [1, "The disciples ask Jesus, “Who then is the greatest in the kingdom of heaven?”", "flat_roof_home", [["peter_open", 66, 110, { talks: true }], ["james_son_of_zebedee", 130, 108], ["jesus", 262, 120, LEFT]]],
+    [4, "“Therefore, whoever humbles himself like this little child is the greatest in the kingdom of heaven,” Jesus says.", "flat_roof_home", [["jesus", 134, 122, { talks: true }], ["boy_standing", 210, 84, { ...LEFT, hops: true }], ["andrew", 296, 108, LEFT]], { light: 170 }],
+    [21, "Peter asks how many times he should forgive someone. Seven times? No, many more times than that, Jesus tells him!", "hill_country_olive_fig_trees", [["peter_open", 110, 114, { talks: true }], ["jesus", 240, 122, { ...LEFT, talks: true, start: 5 }]]],
   ] },
   "MAT.25": { pages: [
     [5, "The bridegroom takes a long time to come. All of them get sleepy, and they fall asleep.", "hills_night", [["girl_asleep", 92, 128, { y: 178, loop: "" }], ["girl_asleep", 262, 134, { y: 196, flip: true, loop: "" }], ["oil_lamp", 176, 34, { y: 176, loop: "" }], ["oil_lamp", 128, 34, { y: 196, loop: "" }]]],
@@ -578,12 +580,12 @@ const MORE_SCENES = {
     [14, "Later Jesus finds him at the temple. “See, you have been made well,” Jesus says. He tells him to stop sinning.", "temple_courtyard", [["jesus", 116, 122], ["sick_man_standing_joyful", 236, 110, LEFT]], { light: 116 }],
   ] },
   "LUK.7": { pages: [
-    [2, "A Roman officer has a servant he cares about very much. The servant is so sick that he is about to die.", "home_room", [["soldier_standing", 92, 114], ["sick_man_ill", 234, 144, { y: 198, loop: "" }]]],
-    [3, "Some Jewish leaders come to ask Jesus for help. They say the officer loves their people, and so Jesus goes with them.", "ancient_city_street", [["elder_red", 72, 112], ["man_blue", 140, 108], ["jesus", 262, 120, LEFT]]],
-    [6, "But the officer sends friends with a message. “I am not worthy to have You come under my roof,” he says. “But just say the word, and my servant will be healed.”", "ancient_city_street", [["man_green", 86, 110], ["young_man_standing_gold", 152, 108], ["jesus", 262, 120, LEFT]]],
-    [9, "Jesus is amazed. “I tell you, not even in Israel have I found such great faith,” He says.", "ancient_city_street", [["jesus", 180, 122], ["peter_open", 82, 110], ["young_woman_standing_gold", 268, 106, LEFT], ["boy_standing", 322, 82, LEFT]]],
-    [10, "When the friends get back to the house, the servant is well!", "home_room", [["soldier_standing", 106, 114], ["sick_man_standing_joyful", 230, 112, LEFT]]],
-    [16, "Everyone is full of wonder, and they praise God. “A great prophet has appeared among us!” they say.", "ancient_fortress_gate", [["old_man_joyful", 72, 108], ["young_woman_joyful_gold", 138, 106], ["man_green", 222, 108, LEFT], ["girl_joyful", 288, 84, LEFT]]],
+    [2, "A Roman officer has a servant he cares about very much. The servant is so sick that he is about to die.", "home_room", [["soldier_standing", 92, 114, { bows: true }], ["sick_man_ill", 234, 144, { y: 198, loop: "" }]]],
+    [3, "Some Jewish leaders come to ask Jesus for help. They say the officer loves their people, and so Jesus goes with them.", "ancient_city_street", [["elder_red", 72, 112, { talks: true }], ["man_blue", 140, 108, { talks: true, start: 4 }], ["jesus", 262, 120, LEFT]]],
+    [6, "But the officer sends friends with a message. “I am not worthy to have You come under my roof,” he says. “But just say the word, and my servant will be healed.”", "ancient_city_street", [["man_green", 86, 110, { comes: -1, talks: true, start: 4 }], ["young_man_standing_gold", 152, 108, { comes: -1 }], ["jesus", 262, 120, LEFT]]],
+    [9, "Jesus is amazed. “I tell you, not even in Israel have I found such great faith,” He says.", "ancient_city_street", [["jesus", 180, 122, { talks: true }], ["peter_open", 82, 110], ["young_woman_standing_gold", 268, 106, LEFT], ["boy_standing", 322, 82, { ...LEFT, hops: true }]]],
+    [10, "When the friends get back to the house, the servant is well!", "home_room", [["soldier_standing", 106, 114], ["sick_man_standing_joyful", 230, 112, { ...LEFT, hops: true }]]],
+    [16, "Everyone is full of wonder, and they praise God. “A great prophet has appeared among us!” they say.", "ancient_fortress_gate", [["old_man_joyful", 72, 108, { hops: true }], ["young_woman_joyful_gold", 138, 106, { bows: true }], ["man_green", 222, 108, LEFT], ["girl_joyful", 288, 84, { ...LEFT, hops: true }]]],
   ] },
   "LUK.24": { starts: { 28: 30 }, pages: [
     [1, "Very early on Sunday morning, the women bring spices to the tomb. The stone has been rolled away!", "empty_tomb_sunrise", [["young_woman_worried_gold", 92, 106], ["mary_magdalene_awe", 160, 100]]],
@@ -601,22 +603,22 @@ const MORE_SCENES = {
     [52, "They worship Him, and they go back to Jerusalem full of joy. They are in the temple all the time, praising God.", "temple_courtyard", [["peter_open", 76, 112], ["john_apostle", 142, 108], ["andrew", 214, 108, LEFT], ["young_woman_joyful_gold", 284, 106, LEFT]], { light: 180 }],
   ] },
   "MAT.17": { starts: { 1: 2 }, pages: [
-    [1, "Jesus takes Peter, James and John up a high mountain, all by themselves.", "hills_dusk", [["jesus", 92, 120], ["peter_open", 180, 110], ["james_son_of_zebedee", 244, 108], ["john_apostle", 304, 106]]],
-    [4, "“Lord, it is good for us to be here,” Peter says. He wants to put up three shelters: one for Jesus, one for Moses and one for Elijah.", "hills_dusk", [["peter_open", 100, 114], ["jesus", 230, 122, LEFT]], { light: 230 }],
-    [5, "Then a bright cloud covers them. God’s voice says, “This is My beloved Son, in whom I am well pleased. Listen to Him!”", "hills_dusk", [["white_cloud", 180, 150, { y: 128, loop: "", shade: false }], ["jesus", 180, 122]], { light: 180 }],
-    [7, "The three friends fall down, very afraid. Jesus comes and touches them. “Get up,” He says. “Do not be afraid.”", "hills_dusk", [["jesus", 118, 122], ["peter_open_sad", 212, 106, LEFT], ["john_apostle_sorrow", 270, 104, LEFT], ["james_son_of_zebedee_worried", 324, 104, LEFT]]],
-    [8, "They look up, and Jesus is the only one there.", "hills_dusk", [["jesus", 114, 122], ["peter_open", 218, 112, LEFT], ["james_son_of_zebedee", 284, 108, LEFT]]],
+    [1, "Jesus takes Peter, James and John up a high mountain, all by themselves.", "mountain_top", [["jesus", 92, 120, { comes: -1 }], ["peter_open", 180, 110, { comes: -1 }], ["james_son_of_zebedee", 244, 108, { comes: -1 }], ["john_apostle", 304, 106, { comes: -1 }]]],
+    [4, "“Lord, it is good for us to be here,” Peter says. He wants to put up three shelters: one for Jesus, one for Moses and one for Elijah.", "mountain_top", [["peter_open", 100, 114, { talks: true }], ["jesus", 230, 122, LEFT]], { light: 230 }],
+    [5, "Then a bright cloud covers them. God’s voice says, “This is My beloved Son, in whom I am well pleased. Listen to Him!”", "mountain_top", [["white_cloud", 180, 150, { y: 128, loop: "", shade: false }], ["jesus", 180, 122]], { light: 180 }],
+    [7, "The three friends fall down, very afraid. Jesus comes and touches them. “Get up,” He says. “Do not be afraid.”", "mountain_top", [["jesus", 118, 122, { comes: -1, talks: true, start: 4 }], ["peter_open_sad", 212, 106, { ...LEFT, shakes: true }], ["john_apostle_sorrow", 270, 104, { ...LEFT, bows: true }], ["james_son_of_zebedee_worried", 324, 104, { ...LEFT, shakes: true }]]],
+    [8, "They look up, and Jesus is the only one there.", "mountain_top", [["jesus", 114, 122], ["peter_open", 218, 112, { ...LEFT, bows: true }], ["james_son_of_zebedee", 284, 108, LEFT]]],
   ] },
   "MRK.4": { starts: { 1: 37 }, pages: [
-    [1, "Jesus teaches beside the sea. So many people come that He sits in a boat, and they listen from the shore.", "calm_sea", [["jesus_sitting_talking", 180, 104, { y: 172, shade: false }]], { behind: sail(180, 140, 1.05), front: boat(180, 140, 1.05) + waves("calm_waves", 164) }],
-    [3, "“Listen! A farmer went out to sow his seed,” Jesus says. Some falls on the path, and the birds eat it up.", "desert_road_dawn", [["man_green", 122, 114], ["sparrow", 226, 34, { y: 190, loop: "" }], ["sparrow", 266, 32, { y: 194, flip: true, loop: "" }]]],
-    [5, "Some falls on rocky ground. It comes up fast, but it has no roots, and it dries up in the hot sun.", "wilderness_desert_road", [["grass", 118, 34, { y: 192, loop: "" }], ["rocky_ground", 206, 90, { y: 196, loop: "" }]]],
-    [8, "Other seed falls on good soil, and it grows into a big crop! The seed is like God’s word, and good soil is like people who hear it and receive it.", "green_pasture", [["wheat_and_barley", 92, 96, { y: 194, loop: "sway" }], ["man_green", 180, 114], ["wheat_and_barley", 270, 96, { y: 194, loop: "sway" }]]],
-    [21, "“Does anyone bring in a lamp to put it under a basket or under a bed?” Jesus asks. “Doesn’t he set it on a stand?”", "home_night", [["jesus", 116, 120], ["lamp_on_table", 206, 76, { y: 196, loop: "" }], ["girl_joyful", 292, 86, LEFT]], { light: 206 }],
+    [1, "Jesus teaches beside the sea. So many people come that He sits in a boat, and they listen from the shore.", { seconds: STORM, parts: teachesFromTheBoat() }],
+    [3, "“Listen! A farmer went out to sow his seed,” Jesus says. Some falls on the path, and the birds eat it up.", { seconds: SOWS, parts: birdsEat() }],
+    [5, "Some falls on rocky ground. It comes up fast, but it has no roots, and it dries up in the hot sun.", { seconds: DRIES, parts: noRoots() }],
+    [8, "Other seed falls on good soil, and it grows into a big crop! The seed is like God’s word, and good soil is like people who hear it and receive it.", { seconds: SOWS, parts: goodSoil() }],
+    [21, "“Does anyone bring in a lamp to put it under a basket or under a bed?” Jesus asks. “Doesn’t he set it on a stand?”", "home_night", [["jesus", 116, 120, { talks: true }], ["lamp_on_table", 206, 76, { y: 196, loop: "" }], ["girl_joyful", 292, 86, LEFT]], { light: 206 }],
     [31, "God’s kingdom is like a mustard seed. It is one of the tiniest seeds, but it grows so big that birds rest in its shade.", "mustard_seed_and_tree", []],
-    [35, "That evening Jesus says to His disciples, “Let us cross to the other side.”", "lake_dawn", [["jesus", 106, 120], ["peter_open", 214, 112, LEFT], ["john_apostle", 284, 108, LEFT]]],
-    [38, "They wake Jesus up. “Teacher, don’t You care that we are perishing?” they cry.", "storm_sea", [["jesus_adult_solemn", 126, 98, { y: 168, shade: false, loop: "" }], ["peter_open_sad", 200, 88, { y: 166, shade: false, loop: "", flip: true }], ["john_apostle_sorrow", 252, 84, { y: 166, shade: false, loop: "", flip: true }]], { behind: sail(180, 140, 1.05), front: boat(180, 140, 1.05) + waves("storm_waves", 164) }],
-    [41, "“Who is this, that even the wind and the sea obey Him?” they ask one another.", "calm_sea", [["peter_open", 142, 94, { y: 168, shade: false }], ["john_apostle", 220, 90, { y: 168, shade: false, flip: true }]], { behind: sail(180, 140, 1.05), front: boat(180, 140, 1.05) + waves("calm_waves", 164) }],
+    [35, "That evening Jesus says to His disciples, “Let us cross to the other side.”", "lake_dawn", [["jesus", 106, 120, { talks: true }], ["peter_open", 214, 112, LEFT], ["john_apostle", 284, 108, LEFT]]],
+    [38, "They wake Jesus up. “Teacher, don’t You care that we are perishing?” they cry.", { seconds: STORM, parts: theyWakeHim() }],
+    [41, "“Who is this, that even the wind and the sea obey Him?” they ask one another.", { seconds: STORM, parts: whoIsThis() }],
   ] },
   "2KI.4": { pages: [
     [2, "“What do you have in the house?” Elisha asks. She has nothing but a jar of oil.", "home_room", [["young_woman_worried_rust", 100, 110, { talks: true, start: 4 }], ["water_pitcher", 164, 46, { y: 196, loop: "" }], ["elisha", 244, 116, { ...LEFT, talks: true }]]],
@@ -635,14 +637,14 @@ const MORE_SCENES = {
     [36, "“Pick up your son,” Elisha tells her. She bows down to the ground. Then she takes her boy in her arms.", "home_room_2", [["elisha", 84, 116], ["samuel_boy", 190, 86], ["young_woman_joyful_plum", 262, 112, { ...LEFT, bows: true }]], { light: 220 }],
   ] },
   "MAT.13": { starts: { 1: 3 }, pages: [
-    [2, "So many people come to hear Jesus that He sits in a boat, and the crowd stands on the shore.", "calm_sea", [["jesus_sitting_talking", 180, 104, { y: 172, shade: false }]], { behind: sail(180, 140, 1.05), front: boat(180, 140, 1.05) + waves("calm_waves", 164) }],
-    [5, "The seed on the rocky ground grows fast. But its roots are not deep, and when the sun is hot, it dries up.", "wilderness_desert_road", [["grass", 118, 34, { y: 192, loop: "" }], ["rocky_ground", 206, 90, { y: 196, loop: "" }]]],
-    [8, "“Still other seed fell on good soil and produced a crop,” Jesus says.", "green_pasture", [["wheat_and_barley", 92, 96, { y: 194, loop: "sway" }], ["man_green", 180, 114], ["wheat_and_barley", 270, 96, { y: 194, loop: "sway" }]]],
+    [2, "So many people come to hear Jesus that He sits in a boat, and the crowd stands on the shore.", { seconds: STORM, parts: teachesFromTheBoat() }],
+    [5, "The seed on the rocky ground grows fast. But its roots are not deep, and when the sun is hot, it dries up.", { seconds: DRIES, parts: noRoots() }],
+    [8, "“Still other seed fell on good soil and produced a crop,” Jesus says.", { seconds: SOWS, parts: goodSoil() }],
     [23, "Jesus explains it. The good soil is like a person who hears God’s Word and understands it. Good things grow in that person’s life!", "hill_country_olive_fig_trees", [["jesus", 116, 122], ["peter_open", 214, 110, LEFT], ["john_apostle", 276, 106, LEFT]]],
-    [25, "Jesus tells another story. A man plants good wheat. At night, while everyone is asleep, his enemy comes and plants weeds in the field!", "hills_night", [["wheat_and_barley", 80, 84, { y: 194, loop: "" }], ["man_blue_angry", 190, 110], ["wheat_and_barley", 290, 84, { y: 194, loop: "" }]]],
-    [30, "“Let both grow together until the harvest,” the owner says. Then the good wheat will be gathered into his barn.", "green_pasture", [["wheat_and_barley", 52, 90, { y: 194, loop: "sway" }], ["old_man_joyful", 138, 112], ["youth_rust", 224, 96, LEFT], ["wheat_and_barley", 304, 90, { y: 194, loop: "sway" }]]],
-    [33, "God’s kingdom is like yeast that a woman mixes into her flour. It works all through the dough until the whole thing puffs up!", "home_room", [["young_woman_joyful_gold", 128, 112], ["bread_on_table", 220, 74, { y: 194, loop: "" }]]],
-    [47, "God’s kingdom is like a net that catches all kinds of fish. The fishermen keep the good ones, and one day God’s angels will sort people out too.", "sea_of_galilee", [["fish", 150, 30, { y: 116, loop: "", shade: false }], ["fish", 200, 26, { y: 108, loop: "", shade: false }], ["andrew", 104, 110], ["james_son_of_zebedee", 258, 110, LEFT]]],
+    [25, "Jesus tells another story. A man plants good wheat. At night, while everyone is asleep, his enemy comes and plants weeds in the field!", { seconds: SOWS, parts: enemyComes() }],
+    [30, "“Let both grow together until the harvest,” the owner says. Then the good wheat will be gathered into his barn.", { seconds: SOWS, parts: growTogether() }],
+    [33, "God’s kingdom is like yeast that a woman mixes into her flour. It works all through the dough until the whole thing puffs up!", { seconds: RISES, parts: yeast() }],
+    [47, "God’s kingdom is like a net that catches all kinds of fish. The fishermen keep the good ones, and one day God’s angels will sort people out too.", { seconds: SORTS, parts: sortsFish() }],
   ] },
   "LUK.9": { starts: { 1: 12 }, pages: [
     [1, "Jesus calls His twelve friends together. He gives them power to make sick people well, and He sends them out to tell about God’s kingdom.", "hill_country_olive_fig_trees", [["jesus", 104, 120], ["peter_open", 200, 110, LEFT], ["james_son_of_zebedee", 258, 106, LEFT], ["philip_apostle", 314, 104, LEFT]]],
@@ -651,9 +653,9 @@ const MORE_SCENES = {
     [13, "“You give them something to eat,” Jesus tells His friends. But they have only a little food for about five thousand men!", "sea_of_galilee", [["jesus", 100, 120], ["loaves_and_fish", 170, 52, { y: 194, loop: "" }], ["philip_apostle", 238, 108, LEFT], ["andrew", 298, 106, LEFT]]],
     [14, "“Have them sit down in groups of about fifty each,” Jesus says. So everyone sits down.", "green_pasture", [["jesus", 180, 122], ["andrew", 82, 106], ["philip_apostle", 274, 106, LEFT]]],
     [20, "One day Jesus asks His friends, “Who do you say I am?” Peter answers, “The Christ of God.”", "hills_dusk", [["jesus", 124, 122], ["peter_open", 226, 114, LEFT], ["john_apostle", 292, 106, LEFT]], { light: 124 }],
-    [33, "“Master, it is good for us to be here,” Peter says. “Let us put up three shelters.” He does not know what to say!", "hills_dusk", [["peter_open", 180, 114], ["john_apostle", 96, 106], ["james_son_of_zebedee", 262, 108, LEFT]]],
-    [35, "A cloud covers them, and a voice says, “This is My Son, whom I have chosen. Listen to Him!”", "hills_dusk", [["white_cloud", 180, 120, { y: 84, loop: "", shade: false }], ["peter_open_sad", 122, 106], ["john_apostle_sorrow", 236, 100, LEFT]], { light: 180 }],
-    [36, "When they look again, only Jesus is there with them.", "hills_dusk", [["jesus", 180, 122]], { light: 180 }],
+    [33, "“Master, it is good for us to be here,” Peter says. “Let us put up three shelters.” He does not know what to say!", "mountain_top", [["peter_open", 180, 114], ["john_apostle", 96, 106], ["james_son_of_zebedee", 262, 108, LEFT]]],
+    [35, "A cloud covers them, and a voice says, “This is My Son, whom I have chosen. Listen to Him!”", "mountain_top", [["white_cloud", 180, 120, { y: 84, loop: "", shade: false }], ["peter_open_sad", 122, 106], ["john_apostle_sorrow", 236, 100, LEFT]], { light: 180 }],
+    [36, "When they look again, only Jesus is there with them.", "mountain_top", [["jesus", 180, 122]], { light: 180 }],
     [47, "Jesus’ friends argue about who is the greatest. So Jesus has a little child stand beside Him.", "home_room", [["boy_standing", 134, 84], ["jesus", 196, 120], ["peter_open", 274, 108, LEFT], ["andrew", 326, 104, LEFT]]],
     [48, "“Whoever welcomes this little child in My name welcomes Me,” He says. “For whoever is the least among all of you, he is the greatest.”", "home_room", [["jesus", 156, 122], ["boy_standing", 222, 86, LEFT]], { light: 190 }],
   ] },
@@ -727,12 +729,12 @@ const MORE_SCENES = {
     [18, "“Was no one found except this foreigner to return and give glory to God?” Jesus asks.", "lake_dawn", [["peter_open", 52, 106], ["john_apostle", 110, 104], ["jesus_adult_solemn", 186, 118], ["young_man_kneeling_rust", 286, 98, LEFT]]],
   ] },
   "MRK.5": { starts: { 25: 28, 41: 41 }, pages: [
-    [24, "Jesus goes with Jairus. A big crowd follows along and presses in all around Him.", "ancient_city_street", [["man_green_sad", 60, 108], ["jesus", 138, 118], ["young_woman_standing_gold", 206, 106, LEFT], ["man_blue", 266, 108, LEFT], ["old_man_joyful", 322, 106, LEFT]]],
+    [24, "Jesus goes with Jairus. A big crowd follows along and presses in all around Him.", "ancient_city_street", [["man_green_sad", 60, 108, { goes: 1 }], ["jesus", 138, 118, { goes: 1 }], ["young_woman_standing_gold", 206, 106, { ...LEFT, comes: -1 }], ["man_blue", 266, 108, LEFT], ["old_man_joyful", 322, 106, { ...LEFT, hops: true }]]],
     [25, "In the crowd is a woman who has been sick for twelve years. She has spent all her money on doctors, but she has only gotten worse.", "ancient_city_street", [["young_woman_ill_plum", 180, 114]]],
-    [30, "“Who touched My garments?” Jesus asks. He looks all around to see who it was.", "ancient_city_street", [["peter_open", 58, 108], ["jesus", 146, 120], ["man_blue", 226, 108, LEFT], ["young_woman_worried_plum", 300, 104, LEFT]]],
-    [33, "The woman is shaking. She comes and tells Him everything. “Daughter,” Jesus says, “your faith has healed you. Go in peace and be free of your affliction.”", "ancient_city_street", [["jesus", 120, 120], ["young_woman_worried_plum", 236, 108, LEFT]], { light: 120 }],
-    [39, "At the house everyone is crying loudly. “The child is not dead, but asleep,” Jesus tells them. They laugh at Him, so He sends them outside.", "home_room", [["girl_ill", 96, 141, { y: 198, loop: "" }], ["jesus_adult_solemn", 192, 118], ["old_woman_grieving", 262, 102, LEFT], ["man_blue_sad", 322, 106, LEFT]]],
-    [43, "Her mother and father are amazed! Then Jesus tells them to give her something to eat.", "home_room", [["jesus", 70, 118], ["girl_joyful", 160, 90], ["bread_on_table", 226, 78, { y: 196, loop: "" }], ["man_green", 306, 110, LEFT]]],
+    [30, "“Who touched My garments?” Jesus asks. He looks all around to see who it was.", "ancient_city_street", [["peter_open", 58, 108], ["jesus", 146, 120, { talks: true }], ["man_blue", 226, 108, LEFT], ["young_woman_worried_plum", 300, 104, { ...LEFT, shakes: true }]]],
+    [33, "The woman is shaking. She comes and tells Him everything. “Daughter,” Jesus says, “your faith has healed you. Go in peace and be free of your affliction.”", "ancient_city_street", [["jesus", 120, 120, { talks: true, start: 4 }], ["young_woman_worried_plum", 236, 108, { ...LEFT, bows: true }]], { light: 120 }],
+    [39, "At the house everyone is crying loudly. “The child is not dead, but asleep,” Jesus tells them. They laugh at Him, so He sends them outside.", "home_room", [["girl_ill", 96, 141, { y: 198, loop: "" }], ["jesus_adult_solemn", 192, 118, { comes: 1 }], ["old_woman_grieving", 262, 102, { ...LEFT, bows: true }], ["man_blue_sad", 322, 106, LEFT]]],
+    [43, "Her mother and father are amazed! Then Jesus tells them to give her something to eat.", "home_room", [["jesus", 70, 118], ["girl_joyful", 160, 90, { hops: true }], ["bread_on_table", 226, 78, { y: 196, loop: "" }], ["man_green", 306, 110, { ...LEFT, bows: true }]]],
   ] },
   "1SA.25": { pages: [
     [2, "Nabal is a very rich man, with three thousand sheep and a thousand goats. He is not kind. But his wife, Abigail, is wise.", "green_pasture", [["reuben", 96, 114], ["young_woman_standing_plum", 178, 110], ["goat", 250, 70, { y: 190 }], ["lamb", 306, 56, { y: 194 }]]],
@@ -741,9 +743,9 @@ const MORE_SCENES = {
     [39, "Not long after that, Nabal dies. Then David asks Abigail to be his wife, and she says yes.", "hill_country_olive_fig_trees", [["david_ready", 134, 116, { talks: true }], ["young_woman_joyful_plum", 230, 112, LEFT]]],
   ] },
   "MAT.1": { starts: { 1: 20, 24: 25 }, pages: [
-    [18, "Mary is going to marry Joseph. She is going to have a baby, and the baby is from the Holy Spirit.", "flat_roof_home", [["joseph", 124, 112], ["mary", 240, 108, LEFT]]],
+    [18, "Mary is going to marry Joseph. She is going to have a baby, and the baby is from the Holy Spirit.", "flat_roof_home", [["joseph", 124, 112, { talks: true }], ["mary", 240, 108, { ...LEFT, bows: true }]]],
     [21, "“You are to give Him the name Jesus,” the angel says, “because He will save His people from their sins.”", "home_night", [["joseph_asleep", 118, 158, { y: 200, loop: "" }], ["angel_standing", 262, 124, { flip: true, y: 172, shade: false }]], { light: 262 }],
-    [24, "Joseph wakes up. He does just what the angel told him, and he takes Mary home as his wife.", "home_room", [["joseph", 134, 114], ["mary", 232, 108, LEFT]]],
+    [24, "Joseph wakes up. He does just what the angel told him, and he takes Mary home as his wife.", "home_room", [["joseph", 134, 114, { talks: true }], ["mary", 232, 108, { ...LEFT, comes: 1 }]]],
   ] },
   "MAT.2": { starts: { 9: 11, 13: 14 }, pages: [
     [2, "They come to Jerusalem and ask, “Where is the One who has been born King of the Jews? We saw His star in the east and have come to worship Him.”", "ancient_fortress_gate", [["joshua", 78, 108], ["man_blue", 146, 104], ["elder_red", 212, 104], ["soldier_standing", 304, 112, LEFT]]],
