@@ -398,12 +398,6 @@ const jobStorm = (chapter) =>
     ] },
   ]);
 
-// God blesses the end of Job's life more than the beginning (42:12-17).
-const jobHappy = () =>
-  pictureBook("jobhappy", "God gives Job back more than he had before. His home is full of family, and his animals fill the fields.", [
-    { seconds: 16, parts: [backdrop("hill_country_olive_fig_trees"), paint(house(60, 160, 0.85)), put("camel", 316, 164, 84, { loop: "breathe" }), put("donkey_foal", 262, 160, 66, { loop: "breathe", wait: 2 }), someone("job", 170, { size: 116 }), someone("old_woman_standing", 96, { size: 98 }), someone("samuel_boy", 224, { size: 78 }), someone("young_woman_standing_gold", 284, { size: 92, flip: true }), put("lamb", 334, 199, 42, { loop: "breathe" })] },
-  ]);
-
 // God tells Abram to go, and he sets out with Sarai, Lot and all they had; he builds an altar and
 // pitches his tent (Genesis 12:1-8).
 const abram = (chapter) =>
@@ -694,7 +688,6 @@ export const OLD_TESTAMENT_PAGES = {
   wall: { caption: "Nehemiah and the people rebuild Jerusalem’s wall", draw: wall },
   jobfriends: { caption: "Three friends come to sit with Job in his sadness", draw: jobFriends },
   jobstorm: { caption: "God speaks to Job out of the storm", draw: jobStorm },
-  jobhappy: { caption: "God blesses Job again", draw: jobHappy },
   furnace: { caption: "God keeps three friends safe in the fire", draw: furnace },
   lions: { caption: "God keeps Daniel safe from the lions", draw: danielAndTheLions },
   jonah: { caption: "Jonah prays, and God gives him another chance", draw: jonah },
