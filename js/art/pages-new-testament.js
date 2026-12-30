@@ -1,6 +1,7 @@
 // The kids' picture books for the New Testament. Tools: js/art/picture-book.js and scenery.js.
 // Each page follows its passage, in order. God the Father is never drawn as a person.
 import { beforeTheBirth, jesusIsBorn } from "./birth-of-jesus.js";
+import { goodSamaritan } from "./good-samaritan.js";
 import { backdrop, onePicture, paint, pictureBook, put, someone, storybook } from "./picture-book.js";
 import { drawScene } from "./pages-short-stories.js";
 import { LOVE_GOD, LOVE_NEIGHBOR } from "./pages-whole-passages.js";
@@ -177,18 +178,6 @@ const zacchaeus = (chapter) =>
     { from: 1, words: "Zacchaeus wants to see Jesus, but he is too short to see over the crowd.", seconds: 9, parts: [backdrop("ancient_city_street"), someone("man_green", 250, { size: 106 }), someone("elder_red", 312, { size: 106, flip: true }), someone("young_woman_standing_gold", 194, { size: 98 }), someone("zacchaeus_standing_upward_gaze", 100, { size: 84 })] },
     { from: 4, words: "He climbs up to see. When Jesus comes to the tree, He looks up and says, “Zacchaeus, hurry down, for I must stay at your house today.”", seconds: 11, parts: [backdrop("ancient_city_street"), put("zacchaeus_perched_sycamore", 268, 190, 172), someone("jesus", 116, { size: 112 }), someone("man_green", 38, { size: 98 })] },
     { from: 6, words: "“Today salvation has come to this house,” Jesus tells him. “For the Son of Man came to seek and to save the lost.”", seconds: 10, parts: [backdrop("home_room"), ...atTable(["peter_open", 86], ["jesus", 150], ["zacchaeus_joyful", 252, { flip: true, size: 96 }])] },
-  ]);
-
-// A hurt man is passed by twice; a Samaritan stops, cares for him and takes him to an inn (Luke 10:30-35).
-const samaritan = (chapter) =>
-  storybook(chapter, "samaritan", "A man lies hurt beside the road, and others walk past him. A Samaritan stops, takes care of him, and brings him on his donkey to an inn to rest.", [
-    { from: 25, words: "A man asks Jesus, “What must I do to inherit eternal life?” Jesus asks him what is written in the Law.", seconds: 11, parts: [backdrop("jesus_greatest_commandments")] },
-    { from: 27, words: "“Love the Lord your God with all your heart and with all your soul and with all your strength and with all your mind,”", seconds: 12, parts: drawScene(LOVE_GOD) },
-    { from: 27, words: "“and ‘Love your neighbor as yourself.’” Jesus tells him that he is right.", seconds: 11, parts: drawScene(LOVE_NEIGHBOR) },
-    { from: 30, words: "The man asks who his neighbor is, so Jesus tells a story. A man lies hurt beside the road, and two others walk past him.", seconds: 12, parts: [backdrop("wilderness_desert_road"), someone("samaritan_priest_passing_by", 292, { y: 166, size: 86 }), someone("samaritan_levite_passing_by", 184, { flip: true, y: 166, size: 86 }), someone("samaritan_injured_traveler_reclining", 214, { size: 108 })] },
-    { from: 33, words: "A Samaritan stops and takes care of him.", seconds: 11, parts: [backdrop("good_samaritan")] },
-    { from: 35, words: "He asks the man at the inn to look after him until he comes back.", seconds: 9, parts: [town(), someone("young_man_standing", 234, { size: 106 }), put("samaritan_injured_traveler_reclining", 152, 196, 100), put("samaritan_donkey_with_pack", 58, 192, 104, { loop: "breathe" }), someone("man_blue", 302, { flip: true, size: 104 })] },
-    { from: 38, words: "Martha is busy with all the work. Her sister Mary sits and listens to Jesus. He says, “Mary has chosen the good portion, and it will not be taken away from her.”", seconds: 11, parts: [backdrop("mary_martha_listening")] },
   ]);
 
 // A son leaves home, spends everything and is hungry, and comes back. His father sees him far off,
@@ -630,7 +619,7 @@ export const NEW_TESTAMENT_PAGES = {
   nets: { caption: "Jesus fills the nets with fish", draw: nets },
   children: { caption: "Jesus welcomes the children", draw: children },
   zacchaeus: { caption: "Jesus comes to Zacchaeus’ house", draw: zacchaeus },
-  samaritan: { caption: "The good Samaritan stops to help", draw: samaritan },
+  samaritan: { caption: "The good Samaritan stops to help", draw: goodSamaritan },
   lepers: { caption: "One man comes back to thank Jesus", draw: lepers },
   prodigal: { caption: "The father runs to welcome his son home", draw: prodigal },
   sheep: { caption: "The good shepherd cares for his sheep", draw: sheep },
