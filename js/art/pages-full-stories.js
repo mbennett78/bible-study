@@ -868,11 +868,11 @@ const OLD_TESTAMENT = {
     [27, "They go home to Jerusalem full of joy, with harps and trumpets, to God’s house.", "ancient_city_street", [["king_red_arm_out", 98, 118], ["harp", 160, 56, { y: 192, loop: "" }], ["young_woman_joyful_gold", 220, 108, { ...LEFT, hops: true }], ["girl_joyful", 276, 84, { ...LEFT, hops: true, start: 2 }], ["old_man_joyful", 326, 106, { ...LEFT, hops: true, start: 3 }]]],
   ]],
   "2CH.24": ["Joash repairs the temple", [
-    [1, "Joash is only seven when he becomes king. While Jehoiada the priest teaches him, he does what is right.", "stone_hall", [["elder_red", 122, 118], ["samuel_boy", 218, 96, LEFT]]],
-    [4, "When he is older, King Joash wants to fix God’s house. It needs a lot of work.", "temple_courtyard", [["king_red", 122, 118], ["elder_red", 230, 112, LEFT]]],
-    [8, "A box is set by the gate, and the people gladly bring their gifts until it is full.", "temple_courtyard", [["king_red", 92, 116], ["elder_red", 172, 112], ["old_man_joyful", 256, 108, LEFT], ["girl_joyful", 312, 84, LEFT]]],
-    [12, "Workers fix the stone, the wood and the metal, and God’s house is strong again.", "temple_courtyard", [["man_green", 92, 110], ["stones_bare", 170, 72, { loop: "" }], ["man_blue", 250, 108, LEFT], ["youth_rust", 312, 94, LEFT]]],
-    [17, "After Jehoiada dies, Joash listens to other people and forgets the LORD. It ends sadly for him.", "stone_hall", [["king_red_sad", 122, 118], ["levi", 226, 110, LEFT], ["man_blue", 294, 106, LEFT]], { hush: true }],
+    [1, "Joash is only seven when he becomes king. While Jehoiada the priest teaches him, he does what is right.", "stone_hall", [["elder_red", 122, 118, { talks: true }], ["samuel_boy", 218, 96, LEFT]]],
+    [4, "When he is older, King Joash wants to fix God’s house. It needs a lot of work.", "temple_courtyard", [["king_red", 122, 118, { talks: true }], ["elder_red", 230, 112, LEFT]]],
+    [8, "A box is set by the gate, and the people gladly bring their gifts until it is full.", "temple_courtyard", [["king_red", 92, 116], ["elder_red", 172, 112], ["old_man_joyful", 256, 108, { ...LEFT, comes: 1 }], ["girl_joyful", 312, 84, { ...LEFT, comes: 1 }]]],
+    [12, "Workers fix the stone, the wood and the metal, and God’s house is strong again.", "temple_courtyard", [["man_green", 92, 110], ["stones_bare", 170, 72, { loop: "" }], ["man_blue", 250, 108, { ...LEFT, hops: true }], ["youth_rust", 312, 94, { ...LEFT, comes: 1 }]]],
+    [17, "After Jehoiada dies, Joash listens to other people and forgets the LORD. It ends sadly for him.", "stone_hall", [["king_red_sad", 122, 118, { shakes: true }], ["levi", 226, 110, { ...LEFT, talks: true }], ["man_blue", 294, 106, LEFT]], { hush: true }],
   ]],
   "2CH.30": ["Everyone is invited to Passover", [
     [1, "King Hezekiah sends letters all over the land. Everyone is invited to come and keep the Passover.", "stone_hall", [["king_red", 112, 120, { talks: true }], ["scroll_on_reading_stand", 174, 62, { y: 194, loop: "" }], ["youth_rust", 238, 100, { ...LEFT, bows: true, start: 5 }]]],
@@ -1128,11 +1128,11 @@ const OLD_TESTAMENT = {
     [13, "He has seven sons and three daughters. Job lives a long, long time, and he sees his children’s children.", "hill_country_olive_fig_trees", [["job", 180, 118], ["young_woman_joyful_blue", 60, 102], ["young_woman_joyful_gold", 116, 102, { hops: true }], ["samuel_boy", 226, 78, { hops: true, start: 2 }], ["girl_joyful", 266, 80, { hops: true, start: 3 }], ["young_man_joyful_rust", 318, 104, LEFT]], { light: 180 }],
   ]],
   "DAN.2": ["God shows Daniel the king’s dream", [
-    [1, "King Nebuchadnezzar has a dream that troubles him. He wants his wise men to tell him what he dreamed, and what it means.", "palace_night", [["nebuchadnezzar_startled", 180, 122]]],
-    [10, "Nobody can do it! The king is so angry that he orders all the wise men to be killed, and that means Daniel too.", "palace_throne", [["nebuchadnezzar_angry", 122, 124, { mood: "blush" }], ["elder_red_sad", 236, 110, LEFT], ["man_green_sad", 302, 108, LEFT]]],
-    [17, "Daniel and his three friends pray. In the night, God shows Daniel the dream, and Daniel thanks Him.", "upper_room_windows", [["daniel_kneeling_prayer", 72, 112], ["shadrach_calm", 158, 104], ["meshach_calm", 226, 104], ["abednego_calm", 294, 104]], { light: 72 }],
+    [1, "King Nebuchadnezzar has a dream that troubles him. He wants his wise men to tell him what he dreamed, and what it means.", "palace_night", [["nebuchadnezzar_startled", 180, 122, { shakes: true }]]],
+    [10, "Nobody can do it! The king is so angry that he orders all the wise men to be killed, and that means Daniel too.", "palace_throne", [["nebuchadnezzar_angry", 122, 124, { mood: "blush", talks: true, shakes: true }], ["elder_red_sad", 236, 110, LEFT], ["man_green_sad", 302, 108, { ...LEFT, shakes: true }]]],
+    [17, "Daniel and his three friends pray. In the night, God shows Daniel the dream, and Daniel thanks Him.", "upper_room_windows", [["daniel_kneeling_prayer", 72, 112, { bows: true }], ["shadrach_calm", 158, 104], ["meshach_calm", 226, 104], ["abednego_calm", 294, 104]], { light: 72 }],
     [27, "Daniel tells the king that no wise man can explain it, but there is a God in heaven who can. The king saw a big statue, and a stone that broke it.", "daniel_interprets_statue_dream", []],
-    [46, "The king says that Daniel’s God is the God of gods. He puts Daniel in charge of many things.", "palace_throne", [["nebuchadnezzar_awed", 122, 122], ["daniel_standing", 236, 112, LEFT]]],
+    [46, "The king says that Daniel’s God is the God of gods. He puts Daniel in charge of many things.", "palace_throne", [["nebuchadnezzar_awed", 122, 122, { bows: true }], ["daniel_standing", 236, 112, LEFT]]],
   ]],
   "DAN.4": ["A proud king learns to be humble", [
     [4, "King Nebuchadnezzar dreams of a huge tree that is cut down. Daniel tells him that he is the tree, and that he should turn away from doing wrong.", greatTree],
@@ -1152,7 +1152,7 @@ const OLD_TESTAMENT = {
     [14, "People from every nation will serve Him. His kingdom will never, ever end.", "desert_road_dawn", [["young_woman_joyful_blue", 72, 104, { hops: true }], ["man_green", 142, 108], ["girl_joyful", 204, 84, { hops: true }], ["old_man_joyful", 266, 106, { ...LEFT, hops: true, start: 2 }], ["man_blue", 322, 104, LEFT]], { light: 180 }],
     [15, "In the dream, Daniel is troubled by what he sees. He asks someone standing there what it all means.", "hills_night", [["daniel_troubled", 126, 118, { shakes: true }], ["angel_standing_serious", 240, 126, LEFT]], { light: 240 }],
     [17, "The four beasts are four kings on the earth. But God’s people will be given the kingdom, and they will have it forever.", "hills_night", [["daniel_serious", 126, 118], ["angel_standing_serious", 240, 126, { ...LEFT, talks: true }]], { light: 240 }],
-    [28, "Daniel’s face is pale, and he keeps thinking about his dream. He wrote it all down, so we can still read it today.", "home_night", [["daniel_pale", 158, 122], ["scroll_on_reading_stand", 226, 62, { y: 194, loop: "" }]]],
+    [28, "Daniel’s face is pale, and he keeps thinking about his dream. He wrote it all down, so we can still read it today.", "home_night", [["daniel_pale", 158, 122, { shakes: true }], ["scroll_on_reading_stand", 226, 62, { y: 194, loop: "" }]]],
   ]],
   "HAG.1": ["Time to build God’s house", [
     [2, "The people live in nice houses, but God’s house is still broken down. They say that it is not time to build it yet.", "ancient_city_street", [["man_blue", 94, 110, { shakes: true }], ["young_woman_standing_gold", 162, 106], ["temple_foundation", 270, 150, { loop: "" }]]],

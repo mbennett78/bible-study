@@ -207,11 +207,11 @@ export const NEW_TESTAMENT = {
     [27, "“My sheep listen to My voice; I know them, and they follow Me. I give them eternal life, and they will never perish.”", "hills_dusk", [["jesus", 214, 122], ["lamb", 142, 60, { y: 194 }], ["lamb", 82, 52, { y: 190 }]], { light: 200 }],
   ]],
   "JHN.14": ["A place for you", [
-    [1, "“Do not let your hearts be troubled,” Jesus tells His friends. “In My Father’s house are many rooms.” He is going there to prepare a place for them, and He will come back.", "home_night", [["jesus", 180, 124], ["thomas", 90, 108], ["philip_apostle", 266, 108, LEFT], ["peter_open", 36, 102], ["john_apostle", 324, 102, LEFT]]],
-    [5, "Thomas asks how they can know the way. Jesus answers, “I am the way and the truth and the life. No one comes to the Father except through Me.”", "home_night", [["thomas", 122, 112], ["jesus", 230, 122, LEFT]], { light: 230 }],
-    [8, "Philip asks to see the Father. Jesus says, “Anyone who has seen Me has seen the Father.”", "home_night", [["jesus", 126, 122], ["philip_apostle", 234, 112, LEFT]], { light: 126 }],
-    [16, "“I will not leave you as orphans; I will come to you,” Jesus says. The Father will send the Holy Spirit to teach them all things.", "home_night", [["jesus", 180, 122], ["john_apostle", 94, 106], ["matthew", 268, 106, LEFT]]],
-    [27, "“Peace I leave with you; My peace I give to you,” Jesus says. “Do not let your hearts be troubled; do not be afraid.”", "home_night", [["jesus", 180, 124]], { light: 180 }],
+    [1, "“Do not let your hearts be troubled,” Jesus tells His friends. “In My Father’s house are many rooms.” He is going there to prepare a place for them, and He will come back.", "home_night", [["jesus", 180, 124, { talks: true }], ["thomas", 90, 108], ["philip_apostle", 266, 108, LEFT], ["peter_open", 36, 102], ["john_apostle", 324, 102, LEFT]]],
+    [5, "Thomas asks how they can know the way. Jesus answers, “I am the way and the truth and the life. No one comes to the Father except through Me.”", "home_night", [["thomas", 122, 112, { shakes: true }], ["jesus", 230, 122, { ...LEFT, talks: true, start: 4 }]], { light: 230 }],
+    [8, "Philip asks to see the Father. Jesus says, “Anyone who has seen Me has seen the Father.”", "home_night", [["jesus", 126, 122, { talks: true, start: 4 }], ["philip_apostle", 234, 112, { ...LEFT, talks: true }]], { light: 126 }],
+    [16, "“I will not leave you as orphans; I will come to you,” Jesus says. The Father will send the Holy Spirit to teach them all things.", "home_night", [["jesus", 180, 122, { talks: true }], ["john_apostle", 94, 106], ["matthew", 268, 106, LEFT]]],
+    [27, "“Peace I leave with you; My peace I give to you,” Jesus says. “Do not let your hearts be troubled; do not be afraid.”", "home_night", [["jesus", 180, 124, { talks: true }]], { light: 180 }],
   ]],
   "JHN.15": ["The vine and the branches", [
     [1, "Jesus says, “I am the true vine, and My Father is the keeper of the vineyard.”", "hill_country_olive_fig_trees", [["grapevine", 322, 62, { y: 82, shade: false, loop: "" }], ["jesus", 166, 122, { talks: true }], ["peter_open", 78, 108]]],

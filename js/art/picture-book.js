@@ -266,7 +266,8 @@ export function storybook(chapter, name, label, pages, rest) {
   if (here.length < 2) {
     // With a single page, its words go under the picture (kidsStory in js/art/art.js reads them).
     const told = here.length ? `<!--told:${here[0].words}-->` : "";
-    return pictureBook(name, label, pages, rest) + told;
+    const acted = pages.map((page) => ({ ...page, parts: actTogether(page.parts, page.seconds) }));
+    return pictureBook(name, label, acted, rest) + told;
   }
   let css = "";
   const sheets = here.map((page, p) => {

@@ -74,10 +74,10 @@ const MORE_SCENES = {
     [24, "God is the One who calls you. He always keeps His promises, and He will do it.", "hills_dusk", [["paul", 180, 118, { talks: true }]], { light: 180 }],
   ] },
   "COL.4": { starts: { 1: 3 }, pages: [
-    [2, "Keep on praying, Paul tells them, and always say thank you to God.", "home_room", [["young_man_kneeling_rust", 126, 102], ["old_woman_standing", 214, 104, LEFT], ["girl_standing", 266, 84, LEFT]]],
-    [6, "Let your words always be kind, Paul says. Then you will know how to answer everyone.", "village_road", [["young_woman_joyful_plum", 132, 106], ["man_green", 230, 110, LEFT]]],
-    [7, "Two friends, Tychicus and Onesimus, carry the letter to Colossae and tell everyone the news about Paul.", "wilderness_desert_road", [["philip_evangelist_scroll", 138, 110], ["young_man_standing", 216, 108]]],
-    [16, "The letter is read out loud to the whole church. Then they send it on, so that another church can hear it too.", "home_room_2", [["philip_evangelist_scroll", 84, 110], ["old_man_joyful", 176, 106, LEFT], ["young_woman_joyful_gold", 236, 106, LEFT], ["boy_standing", 292, 84, LEFT]]],
+    [2, "Keep on praying, Paul tells them, and always say thank you to God.", "home_room", [["young_man_kneeling_rust", 126, 102, { bows: true }], ["old_woman_standing", 214, 104, LEFT], ["girl_standing", 266, 84, LEFT]]],
+    [6, "Let your words always be kind, Paul says. Then you will know how to answer everyone.", "village_road", [["young_woman_joyful_plum", 132, 106, { talks: true }], ["man_green", 230, 110, LEFT]]],
+    [7, "Two friends, Tychicus and Onesimus, carry the letter to Colossae and tell everyone the news about Paul.", "wilderness_desert_road", [["philip_evangelist_scroll", 138, 110, { comes: -1 }], ["young_man_standing", 216, 108, { comes: -1 }]]],
+    [16, "The letter is read out loud to the whole church. Then they send it on, so that another church can hear it too.", "home_room_2", [["philip_evangelist_scroll", 84, 110, { talks: true }], ["old_man_joyful", 176, 106, LEFT], ["young_woman_joyful_gold", 236, 106, LEFT], ["boy_standing", 292, 84, LEFT]]],
   ] },
   "COL.3": { starts: { 1: 20 }, pages: [
     [12, "Put on kindness, Paul writes. Put on gentleness and patience too, just like you put on your clothes.", "home_room", [["young_woman_standing_gold", 124, 108, { talks: true }], ["blanket", 184, 50, { y: 194, loop: "" }], ["girl_standing", 238, 88, LEFT]]],
@@ -99,9 +99,9 @@ const MORE_SCENES = {
     [50, "“I will sing praises to Your name,” David sings.", "palace_windows", [["david_king_joyful", 132, 120], ["harp", 200, 66, { y: 192, loop: "" }], ["girl_joyful", 256, 86, { ...LEFT, hops: true }], ["man_blue", 312, 106, LEFT]]],
   ] },
   "JOS.20": { pages: [
-    [4, "Someone who runs to a safe city stops at the gate. He tells the leaders what happened, and they let him in.", "ancient_fortress_gate", [["young_man_troubled_gold", 112, 108], ["elder_red", 208, 114, LEFT], ["old_man_joyful", 280, 106, LEFT]]],
-    [6, "They give him a place to live. One day he will be able to go back to his own home.", "home_room", [["young_man_standing_gold", 116, 108], ["bread_basket", 178, 50, { y: 194, loop: "" }], ["old_woman_standing", 242, 104, LEFT]]],
-    [7, "The people choose three cities on one side of the Jordan River and three on the other side.", "sea_of_galilee", [["joshua", 116, 116], ["man_blue", 206, 110, LEFT], ["man_green", 276, 110, LEFT]]],
+    [4, "Someone who runs to a safe city stops at the gate. He tells the leaders what happened, and they let him in.", "ancient_fortress_gate", [["young_man_troubled_gold", 112, 108, { comes: -1 }], ["elder_red", 208, 114, { ...LEFT, talks: true }], ["old_man_joyful", 280, 106, LEFT]]],
+    [6, "They give him a place to live. One day he will be able to go back to his own home.", "home_room", [["young_man_standing_gold", 116, 108], ["bread_basket", 178, 50, { y: 194, loop: "" }], ["old_woman_standing", 242, 104, { ...LEFT, comes: 1 }]]],
+    [7, "The people choose three cities on one side of the Jordan River and three on the other side.", "sea_of_galilee", [["joshua", 116, 116, { talks: true }], ["man_blue", 206, 110, { ...LEFT, comes: 1 }], ["man_green", 276, 110, LEFT]]],
   ] },
   "NUM.35": { starts: { 1: 9 }, pages: [
     [12, "He will be safe there until the people have listened to what happened and judged it fairly.", "ancient_fortress_gate", [["young_man_troubled_blue", 116, 108, { comes: -1 }], ["elder_red", 212, 114, { ...LEFT, talks: true, start: 5 }]]],
@@ -205,9 +205,9 @@ const MORE_SCENES = {
     [9, "If we tell God about the wrong things we have done, He will forgive us. He always keeps His promise.", "hills_dusk", [["young_man_kneeling_rust", 180, 108, { bows: true }]], { light: 180 }],
   ] },
   "EPH.5": { starts: { 1: 25 }, pages: [
-    [1, "We are God’s children, and He loves us. So we should try to be like Him, and love other people the way Jesus loves us.", "green_pasture", [["jesus", 180, 122], ["girl_joyful", 98, 88], ["boy_standing", 262, 86, LEFT]], { light: 180 }],
-    [8, "“Walk as children of light,” Paul writes. Be good, do what is right, and tell the truth.", "hills_night", [["girl_joyful", 118, 90], ["lamp_on_table", 180, 60, { y: 194, loop: "" }], ["boy_standing", 242, 88, LEFT]], { light: 180 }],
-    [19, "Sing songs to the Lord, and always thank God for everything.", "home_room", [["young_man_joyful_rust", 84, 110], ["harp", 158, 72, { y: 194, loop: "" }], ["girl_joyful", 226, 86, LEFT], ["young_woman_joyful_gold", 288, 108, LEFT]]],
+    [1, "We are God’s children, and He loves us. So we should try to be like Him, and love other people the way Jesus loves us.", "green_pasture", [["jesus", 180, 122, { talks: true }], ["girl_joyful", 98, 88, { hops: true }], ["boy_standing", 262, 86, LEFT]], { light: 180 }],
+    [8, "“Walk as children of light,” Paul writes. Be good, do what is right, and tell the truth.", "hills_night", [["girl_joyful", 118, 90, { comes: -1 }], ["lamp_on_table", 180, 60, { y: 194, loop: "" }], ["boy_standing", 242, 88, { ...LEFT, comes: 1 }]], { light: 180 }],
+    [19, "Sing songs to the Lord, and always thank God for everything.", "home_room", [["young_man_joyful_rust", 84, 110, { hops: true, start: 2 }], ["harp", 158, 72, { y: 194, loop: "" }], ["girl_joyful", 226, 86, { ...LEFT, hops: true }], ["young_woman_joyful_gold", 288, 108, LEFT]]],
   ] },
   "EPH.4": { starts: { 1: 32 }, pages: [
     [1, "Paul is a prisoner when he writes this letter. He asks God’s people to live in a way that pleases God.", "stone_hall", [["paul", 122, 114, { talks: true }], ["scroll_on_reading_stand", 196, 70, { y: 194, loop: "" }], ["soldier_standing", 278, 114, LEFT]], { dark: 0.2 }],
@@ -260,24 +260,24 @@ const MORE_SCENES = {
     [14, "Paul is in chains because he tells people about Jesus. When other believers see how brave he is, they get braver too!", "stone_hall", [["paul", 128, 114, { talks: true }], ["soldier_standing", 246, 114, LEFT]], { dark: 0.2 }],
   ] },
   "PRO.17": { starts: { 1: 9 }, pages: [
-    [14, "Starting a fight is like letting out a flood of water. Stop before it begins.", "rocky_spring_oasis", [["boy_standing", 150, 90], ["youth_rust", 226, 98, LEFT]]],
-    [22, "A happy heart is good medicine!", "home_room_2", [["girl_joyful", 130, 90], ["old_man_joyful", 220, 112, LEFT]], { light: 180 }],
+    [14, "Starting a fight is like letting out a flood of water. Stop before it begins.", "rocky_spring_oasis", [["boy_standing", 150, 90], ["youth_rust", 226, 98, { ...LEFT, shakes: true }]]],
+    [22, "A happy heart is good medicine!", "home_room_2", [["girl_joyful", 130, 90, { hops: true }], ["old_man_joyful", 220, 112, LEFT]], { light: 180 }],
   ] },
   "PRO.15": { pages: [
-    [13, "When your heart is happy, it shows on your face!", "green_pasture", [["girl_joyful", 180, 98]], { light: 180 }],
-    [17, "A little dish of vegetables with people who love you is better than a big feast with people who hate each other.", "home_room", [["old_woman_standing", 84, 106], ["vegetable_basket", 170, 60, { y: 194, loop: "" }], ["girl_joyful", 238, 86, LEFT], ["boy_standing", 292, 84, LEFT]]],
+    [13, "When your heart is happy, it shows on your face!", "green_pasture", [["girl_joyful", 180, 98, { hops: true }]], { light: 180 }],
+    [17, "A little dish of vegetables with people who love you is better than a big feast with people who hate each other.", "home_room", [["old_woman_standing", 84, 106], ["vegetable_basket", 170, 60, { y: 194, loop: "" }], ["girl_joyful", 238, 86, { ...LEFT, hops: true }], ["boy_standing", 292, 84, LEFT]]],
   ] },
   "PRO.3": { starts: { 1: 5 }, pages: [
-    [9, "Honor the LORD by giving Him the first and best of what you have.", "hill_country_olive_fig_trees", [["man_blue", 112, 112], ["grain_basket", 186, 66, { y: 194, loop: "" }], ["vegetable_basket", 254, 58, { y: 194, loop: "" }]], { light: 186 }],
-    [28, "If you can help your neighbor today, do not say, Come back tomorrow.", "flat_roof_home", [["young_woman_standing_gold", 140, 110], ["bread_basket", 204, 52, { y: 194, loop: "" }], ["old_woman_standing", 268, 106, LEFT]]],
+    [9, "Honor the LORD by giving Him the first and best of what you have.", "hill_country_olive_fig_trees", [["man_blue", 112, 112, { bows: true }], ["grain_basket", 186, 66, { y: 194, loop: "" }], ["vegetable_basket", 254, 58, { y: 194, loop: "" }]], { light: 186 }],
+    [28, "If you can help your neighbor today, do not say, Come back tomorrow.", "flat_roof_home", [["young_woman_standing_gold", 140, 110, { comes: -1 }], ["bread_basket", 204, 52, { y: 194, loop: "" }], ["old_woman_standing", 268, 106, LEFT]]],
   ] },
   "DEU.15": { starts: { 1: 8 }, pages: [
-    [14, "When a servant goes free, God’s people must not send that person away with nothing. They should share their animals, their grain and their wine.", "wilderness_desert_road", [["young_man_joyful_rust", 96, 110], ["lamb", 160, 56, { y: 194 }], ["grain_basket", 218, 58, { y: 194, loop: "" }], ["man_blue", 286, 110, LEFT]]],
+    [14, "When a servant goes free, God’s people must not send that person away with nothing. They should share their animals, their grain and their wine.", "wilderness_desert_road", [["young_man_joyful_rust", 96, 110, { hops: true }], ["lamb", 160, 56, { y: 194, comes: 1 }], ["grain_basket", 218, 58, { y: 194, loop: "" }], ["man_blue", 286, 110, LEFT]]],
   ] },
   "DEU.6": { starts: { 1: 5 }, pages: [
-    [9, "They can even write God’s words beside the doors of their houses, so that they see them every day.", "flat_roof_home", [["man_blue", 176, 112], ["girl_standing", 246, 86, LEFT], ["boy_standing", 300, 84, LEFT]]],
-    [12, "One day they will have good houses, water to drink and plenty to eat. Then they must be careful not to forget the LORD.", "home_room_2", [["man_blue", 84, 110], ["bread_on_table", 170, 66, { y: 194, loop: "" }], ["young_woman_joyful_gold", 252, 108, LEFT], ["girl_joyful", 312, 84, LEFT]]],
-    [20, "When children ask what God’s laws mean, their parents can tell them how the LORD brought them out of Egypt with His mighty hand.", "desert_night", [["boy_standing", 106, 88], ["campfire", 170, 56, { y: 194, loop: "flicker" }], ["old_man_joyful", 244, 112, LEFT]], { light: 170 }],
+    [9, "They can even write God’s words beside the doors of their houses, so that they see them every day.", "flat_roof_home", [["man_blue", 176, 112, { talks: true }], ["girl_standing", 246, 86, LEFT], ["boy_standing", 300, 84, { ...LEFT, comes: 1 }]]],
+    [12, "One day they will have good houses, water to drink and plenty to eat. Then they must be careful not to forget the LORD.", "home_room_2", [["man_blue", 84, 110], ["bread_on_table", 170, 66, { y: 194, loop: "" }], ["young_woman_joyful_gold", 252, 108, LEFT], ["girl_joyful", 312, 84, { ...LEFT, hops: true }]]],
+    [20, "When children ask what God’s laws mean, their parents can tell them how the LORD brought them out of Egypt with His mighty hand.", "desert_night", [["boy_standing", 106, 88], ["campfire", 170, 56, { y: 194, loop: "flicker" }], ["old_man_joyful", 244, 112, { ...LEFT, talks: true }]], { light: 170 }],
   ] },
   "JAS.5": { starts: { 1: 17 }, pages: [
     [7, "Be patient, like a farmer. He plants his field, and then he waits for the rain and for the food to grow.", farmerWaits],
@@ -383,7 +383,7 @@ const MORE_SCENES = {
     [30, "Being pretty does not last. But a woman who honors the LORD should be praised!", "green_pasture", [["young_woman_joyful_gold", 180, 118, { comes: -1 }]], { light: 180 }],
   ] },
   "REV.7": { starts: { 1: 9 }, pages: [
-    [17, "“The Lamb in the center of the throne will be their shepherd.” They will never be hungry or thirsty again.", "rocky_spring_oasis", [["ethiopian_eunuch", 82, 112], ["girl_joyful", 162, 86], ["old_man_joyful", 232, 108, LEFT], ["young_woman_joyful_blue", 302, 106, LEFT]], { light: 180 }],
+    [17, "“The Lamb in the center of the throne will be their shepherd.” They will never be hungry or thirsty again.", "rocky_spring_oasis", [["ethiopian_eunuch", 82, 112], ["girl_joyful", 162, 86, { hops: true }], ["old_man_joyful", 232, 108, { ...LEFT, hops: true, start: 2 }], ["young_woman_joyful_blue", 302, 106, LEFT]], { light: 180 }],
   ] },
   "REV.5": { starts: { 1: 7 }, pages: [
     [2, "“Who is worthy to break the seals and open the scroll?” a mighty angel asks. But nobody can, and John cries and cries.", "heaven", [["angel_standing_serious", 180, 132, { talks: true }], ["john_revelator_awe", 62, 104, { mood: "cry", bows: true, start: 5 }]]],
@@ -752,15 +752,15 @@ const MORE_SCENES = {
     [24, "Joseph wakes up. He does just what the angel told him, and he takes Mary home as his wife.", "home_room", [["joseph", 134, 114, { talks: true }], ["mary", 232, 108, { ...LEFT, comes: 1 }]]],
   ] },
   "MAT.2": { starts: { 9: 11, 13: 14 }, pages: [
-    [2, "They come to Jerusalem and ask, “Where is the One who has been born King of the Jews? We saw His star in the east and have come to worship Him.”", "ancient_fortress_gate", [["wise_man_green", 78, 108], ["man_blue", 146, 104], ["wise_man_red", 212, 104], ["soldier_standing", 304, 112, LEFT]]],
-    [3, "King Herod hears about it, and he is troubled. All Jerusalem is troubled with him.", "palace_throne", [["king_red_sad", 180, 124]]],
-    [5, "Herod asks the priests and teachers where the Christ will be born. “In Bethlehem in Judea,” they tell him. God’s prophet wrote it down long ago.", "palace_windows", [["king_red", 92, 120], ["zechariah_priest_neutral", 208, 112, LEFT], ["elder_red", 284, 108, LEFT]]],
-    [7, "Herod meets the wise men in secret. He asks them to find the Child and come back to tell him. He says that he wants to worship Him too.", "palace_night", [["king_red", 86, 120], ["wise_man_green", 194, 110, LEFT], ["man_blue", 256, 106, LEFT], ["wise_man_red", 318, 106, LEFT]]],
-    [9, "The star goes ahead of them, until it stops over the place where the Child is. The wise men are so happy!", "hills_night", [["star", 262, 60, { loop: "glow" }], ["wise_man_green", 84, 106], ["man_blue", 150, 102], ["wise_man_red", 214, 102]]],
-    [12, "In a dream, God warns the wise men not to go back to Herod. So they go home by another road.", "desert_road_dawn", [["camel_saddled", 62, 96], ["wise_man_green", 126, 108], ["man_blue", 200, 104], ["camel_saddled", 268, 90], ["wise_man_red", 318, 102]]],
-    [13, "An angel comes to Joseph in a dream. “Get up!” he says. “Take the Child and His mother and flee to Egypt.” King Herod wants to hurt the Child.", "home_night", [["joseph_asleep", 118, 158, { y: 200, loop: "" }], ["angel_standing_serious", 262, 124, { flip: true, y: 172, shade: false }]], { light: 262 }],
-    [19, "Later, King Herod dies. In Egypt, an angel comes to Joseph in another dream and tells him that it is safe to go home.", "home_night", [["joseph_asleep", 238, 158, { flip: true, y: 200, loop: "" }], ["angel_standing", 98, 124, { y: 172, shade: false }]], { light: 98 }],
-    [21, "Joseph takes Jesus and Mary back to the land of Israel. They make their home in a town called Nazareth.", "flat_roof_home", [["joseph", 196, 112], ["boy_standing", 252, 62, LEFT], ["mary", 308, 106, LEFT]]],
+    [2, "They come to Jerusalem and ask, “Where is the One who has been born King of the Jews? We saw His star in the east and have come to worship Him.”", "ancient_fortress_gate", [["wise_man_green", 78, 108, { comes: -1 }], ["man_blue", 146, 104, { comes: -1 }], ["wise_man_red", 212, 104, { comes: -1, talks: true }], ["soldier_standing", 304, 112, LEFT]]],
+    [3, "King Herod hears about it, and he is troubled. All Jerusalem is troubled with him.", "palace_throne", [["king_red_sad", 180, 124, { shakes: true }]]],
+    [5, "Herod asks the priests and teachers where the Christ will be born. “In Bethlehem in Judea,” they tell him. God’s prophet wrote it down long ago.", "palace_windows", [["king_red", 92, 120, { talks: true }], ["zechariah_priest_neutral", 208, 112, LEFT], ["elder_red", 284, 108, { ...LEFT, talks: true, start: 5 }]]],
+    [7, "Herod meets the wise men in secret. He asks them to find the Child and come back to tell him. He says that he wants to worship Him too.", "palace_night", [["king_red", 86, 120, { talks: true }], ["wise_man_green", 194, 110, LEFT], ["man_blue", 256, 106, LEFT], ["wise_man_red", 318, 106, LEFT]]],
+    [9, "The star goes ahead of them, until it stops over the place where the Child is. The wise men are so happy!", "hills_night", [["star", 262, 60, { loop: "glow" }], ["wise_man_green", 84, 106, { hops: true }], ["man_blue", 150, 102, { hops: true, start: 2 }], ["wise_man_red", 214, 102, { hops: true, start: 3 }]]],
+    [12, "In a dream, God warns the wise men not to go back to Herod. So they go home by another road.", "desert_road_dawn", [["camel_saddled", 62, 96, { comes: -1 }], ["wise_man_green", 126, 108, { comes: -1 }], ["man_blue", 200, 104, { comes: -1 }], ["camel_saddled", 268, 90], ["wise_man_red", 318, 102]]],
+    [13, "An angel comes to Joseph in a dream. “Get up!” he says. “Take the Child and His mother and flee to Egypt.” King Herod wants to hurt the Child.", "home_night", [["joseph_asleep", 118, 158, { y: 200, loop: "" }], ["angel_standing_serious", 262, 124, { flip: true, y: 172, shade: false, talks: true }]], { light: 262 }],
+    [19, "Later, King Herod dies. In Egypt, an angel comes to Joseph in another dream and tells him that it is safe to go home.", "home_night", [["joseph_asleep", 238, 158, { flip: true, y: 200, loop: "" }], ["angel_standing", 98, 124, { y: 172, shade: false, talks: true }]], { light: 98 }],
+    [21, "Joseph takes Jesus and Mary back to the land of Israel. They make their home in a town called Nazareth.", "flat_roof_home", [["joseph", 196, 112, { comes: -1 }], ["boy_standing", 252, 62, { ...LEFT, hops: true }], ["mary", 308, 106, LEFT]]],
   ] },
   "LUK.14": { pages: [
     [8, "“When you are invited to a wedding banquet, do not sit in the place of honor,” He says. Someone more important may come, and then you would have to move.", "home_room_2", [...seated(["elder_red", 88], ["man_green", 142], ["levi", 196], ["zechariah_priest_neutral", 254]), feast()]],

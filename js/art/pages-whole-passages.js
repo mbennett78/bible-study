@@ -13,25 +13,25 @@ const SKY = { y: 142, shade: false, loop: "" };
 // the same pictures, and each chapter's own words and verses.
 const SINAI = ["mount_sinai", 262, 150, { y: 160, shade: false, loop: "" }];
 const commandments = {
-  egypt: ["desert_road_dawn", [SINAI, ["moses_staff_solemn", 92, 120], ["man_green", 176, 104, LEFT], ["girl_standing", 224, 82, LEFT]], { light: 92 }],
-  oneGod: ["hills_dusk", [["man_green", 118, 114], ["girl_standing", 180, 86], ["young_woman_standing_rust", 244, 108, LEFT]], { light: 180 }],
-  idol: ["hills_dusk", [["elder_red", 118, 114], ["boy_standing", 226, 88, LEFT]]],
-  bow: ["desert_road_dawn", [["young_man_kneeling_rust", 180, 104]], { light: 180 }],
-  jealous: ["desert_dusk", [SINAI, ["moses_staff_solemn", 110, 122]], { hush: true }],
-  devotion: ["hill_country_olive_fig_trees", [["old_man_joyful", 58, 106], ["old_woman_standing", 112, 102], ["man_blue", 172, 110], ["young_woman_joyful_gold", 232, 106, LEFT], ["girl_joyful", 286, 86, LEFT], ["boy_standing", 328, 82, LEFT]]],
-  name: ["wilderness_desert_road", [["elder_red", 112, 116], ["girl_standing", 214, 86, LEFT], ["youth_rust", 270, 96, LEFT]]],
+  egypt: ["desert_road_dawn", [SINAI, ["moses_staff_solemn", 92, 120, { talks: true }], ["man_green", 176, 104, LEFT], ["girl_standing", 224, 82, LEFT]], { light: 92 }],
+  oneGod: ["hills_dusk", [["man_green", 118, 114, { talks: true }], ["girl_standing", 180, 86], ["young_woman_standing_rust", 244, 108, LEFT]], { light: 180 }],
+  idol: ["hills_dusk", [["elder_red", 118, 114, { talks: true }], ["boy_standing", 226, 88, LEFT]]],
+  bow: ["desert_road_dawn", [["young_man_kneeling_rust", 180, 104, { bows: true }]], { light: 180 }],
+  jealous: ["desert_dusk", [SINAI, ["moses_staff_solemn", 110, 122, { talks: true }]], { hush: true }],
+  devotion: ["hill_country_olive_fig_trees", [["old_man_joyful", 58, 106], ["old_woman_standing", 112, 102], ["man_blue", 172, 110], ["young_woman_joyful_gold", 232, 106, LEFT], ["girl_joyful", 286, 86, { ...LEFT, hops: true }], ["boy_standing", 328, 82, { ...LEFT, hops: true, start: 2 }]]],
+  name: ["wilderness_desert_road", [["elder_red", 112, 116, { talks: true }], ["girl_standing", 214, 86, LEFT], ["youth_rust", 270, 96, LEFT]]],
   sabbath: ["family_loving_children", []],
-  work: ["green_pasture", [["wheat_and_barley", 66, 96, { y: 194, loop: "sway" }], ["man_green", 148, 114], ["grain_basket", 206, 54, { y: 194, loop: "" }], ["young_woman_standing_gold", 266, 108, LEFT]]],
-  rest: ["green_pasture", [["man_blue", 96, 110], ["boy_standing", 150, 84], ["girl_joyful", 194, 84], ["donkey", 290, 92, { flip: true }]]],
-  everyone: ["green_pasture", [["ox", 74, 92], ["servant_female_basket", 160, 106], ["youth_rust", 220, 96, LEFT], ["man_green", 286, 110, LEFT]]],
-  parents: ["home_room", [["old_man_joyful", 84, 110], ["old_woman_standing", 146, 106], ["young_man_joyful_rust", 236, 110, LEFT], ["girl_joyful", 296, 86, LEFT]]],
-  life: ["hills_dusk", [["man_blue", 130, 112], ["man_green", 228, 112, LEFT]]],
+  work: ["green_pasture", [["wheat_clump", 66, 88, { y: 194, loop: "sway" }], ["man_green", 148, 114, { bows: true }], ["grain_basket", 206, 54, { y: 194, loop: "" }], ["young_woman_standing_gold", 266, 108, LEFT]]],
+  rest: ["green_pasture", [["man_blue", 96, 110], ["boy_standing", 150, 84, { hops: true, start: 2 }], ["girl_joyful", 194, 84, { hops: true }], ["donkey", 290, 92, { flip: true }]]],
+  everyone: ["green_pasture", [["ox", 74, 92], ["servant_female_basket", 160, 106, { comes: -1 }], ["youth_rust", 220, 96, LEFT], ["man_green", 286, 110, LEFT]]],
+  parents: ["home_room", [["old_man_joyful", 84, 110], ["old_woman_standing", 146, 106], ["young_man_joyful_rust", 236, 110, { ...LEFT, bows: true }], ["girl_joyful", 296, 86, LEFT]]],
+  life: ["hills_dusk", [["man_blue", 130, 112, { comes: -1 }], ["man_green", 228, 112, LEFT]]],
   marriage: ["marriage_caring_couple", []],
-  steal: ["ancient_city_street", [["young_woman_standing_gold", 92, 108], ["bread_basket", 156, 52, { y: 194, loop: "" }], ["boy_standing", 236, 88, LEFT]]],
-  truth: ["ancient_fortress_gate", [["elder_red", 106, 114], ["youth_rust", 196, 98, LEFT], ["man_blue", 270, 110, LEFT]]],
-  covet: ["flat_roof_home", [["man_green", 230, 112, LEFT]]],
-  neighbors: ["green_pasture", [["ox", 70, 92], ["donkey", 158, 84], ["man_blue", 236, 110, LEFT], ["man_green", 298, 110, LEFT]]],
-  tablets: ["desert_road_dawn", [SINAI, ["moses_reading_tablets", 150, 122]], { light: 150 }],
+  steal: ["ancient_city_street", [["young_woman_standing_gold", 92, 108], ["bread_basket", 156, 52, { y: 194, loop: "" }], ["boy_standing", 236, 88, { ...LEFT, comes: 1 }]]],
+  truth: ["ancient_fortress_gate", [["elder_red", 106, 114], ["youth_rust", 196, 98, { ...LEFT, talks: true }], ["man_blue", 270, 110, LEFT]]],
+  covet: ["flat_roof_home", [["man_green", 230, 112, { ...LEFT, comes: -1 }]]],
+  neighbors: ["green_pasture", [["ox", 70, 92], ["donkey", 158, 84], ["man_blue", 236, 110, LEFT], ["man_green", 298, 110, { ...LEFT, talks: true }]]],
+  tablets: ["desert_road_dawn", [SINAI, ["moses_reading_tablets", 150, 122, { talks: true }]], { light: 150 }],
   thunder: [{ seconds: SINAI_SHAKES, parts: mosesGoesUp() }],
 };
 const by = (verse, words, scene) => [verse, words, ...commandments[scene]];
@@ -45,11 +45,11 @@ const child = (x, options) => ["girl_joyful", x, 90, options];
 
 // The Lord's Prayer (Matthew 6:9-13; Luke 11:2-4).
 const prayer = {
-  father: ["hills_dusk", [["jesus_praying", 180, 122], ["john_apostle", 84, 106], ["peter_open", 278, 108, LEFT]], { light: 180 }],
-  kingdom: ["desert_road_dawn", [["young_man_kneeling_rust", 126, 98], child(212), ["old_man_joyful", 268, 108, LEFT]], { light: 180 }],
-  bread: ["home_room", [["man_green", 92, 112], ["bread_on_table", 176, 74, { y: 196, loop: "" }], child(248, LEFT), ["young_woman_joyful_gold", 306, 106, LEFT]]],
-  forgive: ["ancient_city_street", [["man_blue", 142, 112], ["youth_rust", 212, 98, LEFT]], { light: 180 }],
-  keep: ["dark_valley", [["man_green", 150, 112], ["boy_standing", 206, 86]], { light: 176 }],
+  father: ["hills_dusk", [["jesus_praying", 180, 122, { bows: true }], ["john_apostle", 84, 106], ["peter_open", 278, 108, LEFT]], { light: 180 }],
+  kingdom: ["desert_road_dawn", [["young_man_kneeling_rust", 126, 98, { bows: true }], child(212), ["old_man_joyful", 268, 108, LEFT]], { light: 180 }],
+  bread: ["home_room", [["man_green", 92, 112], ["bread_on_table", 176, 74, { y: 196, loop: "" }], child(248, { ...LEFT, hops: true }), ["young_woman_joyful_gold", 306, 106, LEFT]]],
+  forgive: ["ancient_city_street", [["man_blue", 142, 112, { comes: -1 }], ["youth_rust", 212, 98, LEFT]], { light: 180 }],
+  keep: ["dark_valley", [["man_green", 150, 112, { comes: -1 }], ["boy_standing", 206, 86]], { light: 176 }],
 };
 
 export const WHOLE_PASSAGES = {
@@ -164,7 +164,7 @@ export const WHOLE_PASSAGES = {
   ]],
   "MAT.6": ["The Lord’s Prayer", [
     [1, "On the mountain, Jesus keeps teaching the people. He tells them to give and to pray quietly, not to show off.", "sermon_on_mount", []],
-    [6, "“But when you pray, go into your inner room, shut your door, and pray to your Father, who is unseen.”", "home_night", [["young_man_kneeling_rust", 180, 104]], { light: 180 }],
+    [6, "“But when you pray, go into your inner room, shut your door, and pray to your Father, who is unseen.”", "home_night", [["young_man_kneeling_rust", 180, 104, { bows: true }]], { light: 180 }],
     [9, "“So then, this is how you should pray: ‘Our Father in heaven, hallowed be Your name.’”", ...prayer.father],
     [10, "“Your kingdom come, Your will be done, on earth as it is in heaven.”", ...prayer.kingdom],
     [11, "“Give us this day our daily bread.”", ...prayer.bread],
