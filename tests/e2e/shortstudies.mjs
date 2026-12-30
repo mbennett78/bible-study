@@ -57,7 +57,14 @@ async function run([label, viewport, uiScale]) {
   await page.waitForTimeout(700);
   await view("path");
   await press("#toShortStudies");
-  says("one tap opens the study", (await title()) === "A renewed mind" && (await fits()));
+  says(
+    "one tap lists the studies",
+    (await title()) === "Short Bible studies" &&
+      (await page.locator(".bs-card").count()) > 1 &&
+      (await fits()),
+  );
+  await press('[data-study-open="mindset"]');
+  says("and one more opens a study", (await title()) === "A renewed mind" && (await fits()));
   says("nothing written yet, so nothing to save", !(await page.locator("[data-bs-again]").count()));
   await press(".continue-btn");
   says("Start opens session 1", /Session 1 of 6/.test(await page.textContent(".bs-count")) && (await fits()));
@@ -94,7 +101,22 @@ async function run([label, viewport, uiScale]) {
   );
   await press(".bs-back");
   await press(".bs-back");
-  says("two steps back is the Bible study page", await page.isVisible("#myPath"));
+  says("a step back is the study, and another the list", (await title()) === "Short Bible studies");
+  for (const id of await page.$$eval(".bs-card", (all) => all.map((b) => b.dataset.studyOpen))) {
+    await press(`[data-study-open="${id}"]`);
+    const sessions = await page.locator(".bs-list [data-session]").count();
+    let good = sessions >= 4;
+    for (let n = 1; n <= sessions; n++) {
+      await press(`.bs-list [data-session="${n}"]`);
+      await page.click(".bs-deeper > summary");
+      good &&= (await page.locator("#pathView [data-dv-write]").count()) === 4 && (await fits());
+      await press(".bs-back");
+    }
+    says(`every session of ${id} opens with its four questions, and fits`, good);
+    await press(".bs-back");
+  }
+  await press(".bs-back");
+  says("and then the Bible study page", await page.isVisible("#myPath"));
 
   // My Bible.
   await view("read");
