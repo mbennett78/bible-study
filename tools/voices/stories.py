@@ -1,4 +1,4 @@
-# Records the words of the kids' story books, one small sound file for each page.
+# Records the words of the kids' story books in both voices, one small sound file for each page.
 #   node tools/voices/story-words.mjs            writes story-words.json: { file name: words }
 #   python tools/voices/stories.py PART PARTS    records its share of the ones not made yet
 # The file's name comes from the words (js/core/recordings.js), so changed words never play an old recording.
@@ -11,7 +11,8 @@ HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE))
 from names_ipa import SAY
 
-VOICE, OUT, RATE = "af_heart", pathlib.Path("voices/stories"), 24000
+VOICES = {"af_heart": pathlib.Path("voices/stories"), "am_michael": pathlib.Path("voices/stories-male")}
+RATE = 24000
 
 
 # Words that are spelled one way and said two ways, as the stories use them.
@@ -52,13 +53,15 @@ def main():
     options.intra_op_num_threads = 1
     voice = ort.InferenceSession("tts/kokoro-v1.0.onnx", options, providers=["CPUExecutionProvider"])
     kokoro = Kokoro.from_session(voice, "tts/voices-v1.0.bin")
-    OUT.mkdir(parents=True, exist_ok=True)
-    words = list(json.load(open(HERE / "story-words.json", encoding="utf8")).items())
-    for name, text in words[part::parts]:
-        file = OUT / f"{name}.m4a"
+    words = json.load(open(HERE / "story-words.json", encoding="utf8"))
+    missing = []
+    for speaker, folder in VOICES.items():
+        folder.mkdir(parents=True, exist_ok=True)
+        missing += [(speaker, folder / f"{name}.m4a", text) for name, text in words.items()]
+    for speaker, file, text in missing[part::parts]:
         if file.exists():
             continue
-        audio, _ = kokoro.create(sounds(text, kokoro.tokenizer), voice=VOICE, speed=0.92, is_phonemes=True)
+        audio, _ = kokoro.create(sounds(text, kokoro.tokenizer), voice=speaker, speed=0.92, is_phonemes=True)
         audio = np.concatenate([audio, np.zeros(RATE // 5, "float32")]).astype("float32")
         shape = ["-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i", "-"]
         loud = ["-af", "loudnorm=I=-18:TP=-2", "-ar", str(RATE)]

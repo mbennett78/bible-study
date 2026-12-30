@@ -1,0 +1,60 @@
+# Records the kids' story pages that don't have a recording yet, and adds them to this branch.
+# Runs when the list of words changes on a voices branch, or by hand. How it works: tools/voices.
+name: record voices
+on:
+  push:
+    branches: [claude/project-thread-z91toj]
+    paths: [tools/voices/story-words.json, tools/voices/stories.py]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q kokoro-onnx==0.7.0 soundfile
+          mkdir -p tts voices/stories voices/stories-male && ls voices/stories-male > before.txt
+          for f in kokoro-v1.0.onnx voices-v1.0.bin; do
+            curl -sSfL --retry 3 -o tts/$f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f
+          done
+      - name: Record
+        run: |
+          for n in 0 1 2 3; do
+            python tools/voices/stories.py $((${{ matrix.part }} * 4 + n)) 40 &
+            pids="$pids $!"
+          done
+          for p in $pids; do wait $p; done
+          mkdir new && ls voices/stories-male | grep -vxFf before.txt | xargs -I{} cp voices/stories-male/{} new/ || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stories-${{ matrix.part }}
+          path: new
+          if-no-files-found: ignore
+          retention-days: 3
+          compression-level: 0
+  keep:
+    needs: record
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: voices/stories-male
+          pattern: stories-*
+          merge-multiple: true
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add voices/stories-male
+          git diff --cached --quiet || git commit -m "Record the kids' story pages"
+          git pull --rebase && git push
