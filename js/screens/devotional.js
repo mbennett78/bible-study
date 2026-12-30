@@ -23,6 +23,7 @@ import { journalLocked, notesLocked } from "./journal-lock.js";
 import { renderJournal, renderJournalList, unlockButton } from "./journal.js";
 import { renderNotesList } from "./my-notes.js";
 import { keyRef } from "./my-reading.js";
+import { goPassage } from "./open-passages.js";
 import { showBeside } from "./read-modes.js";
 
 // The entry that holds the answer to one question. It's the same on every device, so two devices
@@ -33,18 +34,21 @@ const answerId = (ref, ask) => {
   return `dv-${ref}-${h.toString(36)}`;
 };
 
-// Everything answered on one devotional, in the order it was first written.
+// Everything answered on one devotional, in the order it was first written. Answers kept with a saved study
+// ("walk") belong to that study's page, not to this round.
 export const answersOn = (ref) =>
   store
     .allEntries()
-    .filter((e) => e.kind === "devotion" && (e.part || e.ref) === ref)
+    .filter((e) => e.kind === "devotion" && !e.walk && (e.part || e.ref) === ref)
     .reverse();
 
 // What every saved answer says about where it belongs. An answer about a part of a study is also filed under
-// the chapter its verse is from, so the lists of notes can name a passage.
-const filedUnder = (ref) => ({
+// the chapter its verse is from, so the lists of notes can name a passage. "study" is the study they were on
+// when they first wrote it, so starting that one over leaves the answers of the other three alone.
+const filedUnder = (ref, id) => ({
   kind: "devotion",
   ref: chapterOf(ref),
+  study: store.entry(id)?.study || store.get("activePath") || "",
   ...(ref.startsWith("part:") ? { part: ref } : {}),
 });
 
@@ -56,7 +60,7 @@ const markId = (ref) => `dv-${ref}-marks`;
 const marksOn = (ref) => ({ skipped: [], done: null, ...store.entry(markId(ref)) });
 const setMarks = (ref, changes) => {
   const { skipped, done } = { ...marksOn(ref), ...changes };
-  store.saveEntry(markId(ref), { ...filedUnder(ref), skipped, done });
+  store.saveEntry(markId(ref), { ...filedUnder(ref, markId(ref)), skipped, done });
 };
 
 // "done", "started", or "" for a devotional. The questions behind "More questions" aren't needed to finish.
@@ -112,10 +116,12 @@ function questionHtml(ref, { about, ask, blip }, locked) {
   </section>`;
 }
 
-// One part of the chapter, or how it meets life today, folded to a line: a little to read, then its questions.
-function studyRow({ name, title, quote, read, blip, from = [], asks }, show) {
+// One step of a fuller study, folded to a line: a little to read, then its questions. "open" is where
+// to offer to take them, such as "GEN.12.1".
+function studyRow({ name, title, open, quote, read, blip, from = [], asks = [] }, show) {
   const link = (url, words) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(words)} ↗</a>`;
   return `<details class="dv-part"><summary><span><small>${esc(name)}</small>${esc(title)}</span></summary>
+    ${open ? `<button type="button" class="small" data-dv-open="${esc(open)}">📖 Open ${esc(keyRef(open).name)}</button>` : ""}
     ${quote ? `<blockquote>“${esc(quote)}”</blockquote>` : ""}
     ${read
       .split("\n")
@@ -126,16 +132,20 @@ function studyRow({ name, title, quote, read, blip, from = [], asks }, show) {
     ${asks.map((ask) => show({ ask })).join("")}</details>`;
 }
 
-// The fuller study, for a chapter that has one: the chapter part by part, then how it meets life today. In the
-// card it also offers the split screen, to read and think at the same time.
-function studyHtml(ref, { parts, today }, show, card) {
+// The fuller study, for a devotional that has one. A chapter's goes part by part, then to life today. One for
+// part of a study path goes step by step: passages to read, the world back then, life today, and something to
+// try. In the card it also offers the split screen, to read and think at the same time.
+function studyHtml(ref, { parts, then, today, live }, show, card) {
   if (!parts) return "";
-  const { name } = keyRef(ref);
-  return `<section class="dv-study"><h3>Study it part by part</h3>
-    <p class="muted dv-say">Open any part. Read a little, think a little, and come back whenever you like.</p>
+  const path = ref.startsWith("part:");
+  const passage = (p) => `${keyRef(p.at || ref).name}:${p.verses.replace("-", "–")}`;
+  return `<section class="dv-study"><h3>Study it ${path ? "step by step" : "part by part"}</h3>
+    <p class="muted dv-say">${path ? "One step at a time, in a week or a month. Skip any you like, and come back whenever you want." : "Open any part. Read a little, think a little, and come back whenever you like."}</p>
     ${card ? `<button type="button" class="small" data-dv="beside">◫ Keep it beside the Bible</button>` : ""}
-    ${parts.map((p) => studyRow({ ...p, name: `${name}:${p.verses.replace("-", "–")}` }, show)).join("")}
-    ${today ? studyRow({ ...today, name: "Then and now", asks: [today.ask] }, show) : ""}</section>`;
+    ${parts.map((p) => studyRow({ ...p, name: path ? `Read ${passage(p)}` : passage(p), open: p.at && `${p.at}.${parseInt(p.verses)}` }, show)).join("")}
+    ${then ? studyRow({ ...then, name: "Back then" }, show) : ""}
+    ${today ? studyRow({ ...today, name: "Then and now", asks: [today.ask] }, show) : ""}
+    ${live ? studyRow({ name: "Live it this week", title: "One thing to try, one to pray", read: `${live.try}\n${live.pray}` }, show) : ""}</section>`;
 }
 
 // Every question on a devotional, in the order of the page.
@@ -223,6 +233,13 @@ export function drawDevotional(host, ref, { close = false, onChange = () => {} }
     keepAnswers();
     showBeside("devotional");
   });
+  host.querySelectorAll("[data-dv-open]").forEach((b) =>
+    b.addEventListener("click", () => {
+      keepAnswers();
+      const [book, chapter, verse] = b.dataset.dvOpen.split(".");
+      goPassage(book, Number(chapter), Number(verse));
+    }),
+  );
   // "redraw" shows a skip, a finish or a delete everywhere the devotional is showing.
   const redraw = () => {
     drawDevotional(host, ref, { close, onChange });
@@ -316,7 +333,7 @@ function wireAnswer(host, ref, q, redraw, changed) {
     row.querySelector("[role=status]").textContent = "Saving…";
     saveSoon(() => {
       const text = box.value.trim();
-      if (text) store.saveEntry(id, { ...filedUnder(ref), title: ask, text });
+      if (text) store.saveEntry(id, { ...filedUnder(ref, id), title: ask, text });
       else if (store.entry(id)) store.deleteEntry(id);
       row.querySelector("[role=status]").textContent = text ? "Saved ✓" : "Saves by itself";
       refresh();

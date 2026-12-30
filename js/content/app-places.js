@@ -50,6 +50,13 @@ export const PLACES = [
     go: "path",
   },
   {
+    name: "Save a study and start over",
+    words: "restart reset begin again new round finished saved studies past walks",
+    where: "Bible study",
+    say: "Open Bible study, tap My study path, and go to the bottom. Save this study and start over keeps what you checked off and your answers under My saved studies, and gives you a fresh start.",
+    go: "path",
+  },
+  {
     name: "My history",
     words: "my reading progress history books read saved verses favorites highlights",
     where: "Bible study",
