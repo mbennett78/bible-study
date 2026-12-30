@@ -383,13 +383,13 @@ const MORE_SCENES = {
     [17, "“The Lamb in the center of the throne will be their shepherd.” They will never be hungry or thirsty again.", "rocky_spring_oasis", [["ethiopian_eunuch", 82, 112], ["girl_joyful", 162, 86], ["old_man_joyful", 232, 108, LEFT], ["young_woman_joyful_blue", 302, 106, LEFT]], { light: 180 }],
   ] },
   "REV.5": { starts: { 1: 7 }, pages: [
-    [2, "“Who is worthy to break the seals and open the scroll?” a mighty angel asks. But nobody can, and John cries and cries.", "hills_night", [["stars", 180, 60], ["angel_standing_serious", 180, 126]], { light: 180 }],
-    [5, "“Do not weep!” one of the elders tells him. The Lion from the family of Judah has won, and He can open it.", "hills_night", [["stars", 180, 60], ["john_revelator_awe", 180, 120]], { light: 180 }],
-    [12, "More angels than anyone can count sing in a loud voice, “Worthy is the Lamb who was slain!”", "hills_night", [["angel_standing", 74, 112], ["angel_standing", 180, 126], ["angel_standing", 286, 112, LEFT]], { light: 180 }],
+    [2, "“Who is worthy to break the seals and open the scroll?” a mighty angel asks. But nobody can, and John cries and cries.", "heaven", [["angel_standing_serious", 180, 132, { talks: true }], ["john_revelator_awe", 62, 104, { mood: "cry", bows: true, start: 5 }]]],
+    [5, "“Do not weep!” one of the elders tells him. The Lion from the family of Judah has won, and He can open it.", "heaven", [["john_revelator_awe", 112, 112], ["elder_white", 236, 120, { ...LEFT, comes: 1, talks: true, start: 1 }]]],
+    [12, "More angels than anyone can count sing in a loud voice, “Worthy is the Lamb who was slain!”", "heaven", [["angel_standing", 40, 88, { y: 176 }], ["angel_standing", 108, 92, { y: 172 }], ["angel_standing", 252, 92, { ...LEFT, y: 172 }], ["angel_standing", 320, 88, { ...LEFT, y: 176 }], ["angel_standing", 74, 116], ["angel_standing", 180, 124], ["angel_standing", 286, 116, LEFT]]],
   ] },
   "REV.4": { starts: { 1: 3 }, pages: [
-    [1, "John sees a door standing open in heaven. A voice like a trumpet calls to him, “Come up here!”", "hills_night", [["stars", 180, 60], ["john_revelator_awe", 180, 120]], { light: 180 }],
-    [10, "“Worthy are You, our Lord and God,” the elders in heaven say, “for You created all things.”", "hills_night", [["stars", 180, 60], ["john_revelator_writing_scroll", 180, 120]], { light: 180 }],
+    [1, "John sees a door standing open in heaven. A voice like a trumpet calls to him, “Come up here!”", "heaven", [["john_revelator_awe", 180, 118, { comes: -1 }]]],
+    [10, "“Worthy are You, our Lord and God,” the elders in heaven say, “for You created all things.”", "heaven", [["elder_white_kneeling", 58, 100, { y: 188 }], ["elder_white_kneeling", 146, 88, { y: 172 }], ["elder_white_kneeling", 302, 100, { ...LEFT, y: 188 }], ["elder_white_kneeling", 222, 88, { ...LEFT, y: 172 }], ["crown_gold", 104, 22, { y: 190, loop: "" }], ["crown_gold", 184, 18, { y: 176, loop: "" }], ["crown_gold", 256, 22, { y: 190, loop: "" }]]],
   ] },
   "MRK.16": { starts: { 1: 4 }, pages: [
     [3, "Mary Magdalene and her friends bring spices to the tomb. “Who will roll away the stone?” they wonder.", "hills_dusk", [["mary_magdalene_awe", 92, 110], ["young_woman_worried_blue", 180, 106], ["old_woman_standing", 262, 104]]],
@@ -780,10 +780,10 @@ const MORE_SCENES = {
     [23, "In the morning Balaam sets out on his donkey. The angel of the LORD stands in the road with a sword. The donkey sees him and runs off into a field, but Balaam cannot see him. He hits his donkey.", { seconds: TURNS, parts: turnsAside() }],
     [25, "The angel stands between two walls. The donkey presses against the wall, and it hurts Balaam’s foot. He hits her again.", { seconds: SQUEEZES, parts: pressesTheWall() }],
     [28, "The third time, the donkey lies down. Then God lets her talk! “What have I done to you that you have beaten me these three times?” she asks.", { seconds: SPEAKS, parts: sheSpeaks() }],
-    [34, "“I have sinned,” Balaam says to the angel. He did not know that the angel was there. The donkey had kept him safe.", "wilderness_desert_road", [["donkey_saddled", 66, 92], ["joshua_sad", 152, 112, { bows: true }], ["angel_standing_serious", 268, 126, LEFT]], { light: 268 }],
+    [34, "“I have sinned,” Balaam says to the angel. He did not know that the angel was there. The donkey had kept him safe.", "wilderness_desert_road", [["donkey_saddled", 66, 92], ["joshua_sad", 152, 112, { bows: true }], ["angel_sword", 268, 126]], { light: 268 }],
     [36, "King Balak comes out to meet Balaam. But Balaam tells him that he can only say what God gives him to say.", "ancient_fortress_gate", [["king_red", 106, 120, { comes: -1 }], ["joshua", 226, 112, { ...LEFT, talks: true, start: 5 }]]],
     [20, "God lets Balaam go with them, but Balaam must do only what God tells him.", "home_night", [["joshua", 180, 118]], { light: 180 }],
-    [35, "The angel tells Balaam to go on, but to say only what God tells him to say.", "wilderness_desert_road", [["donkey_saddled", 70, 92], ["joshua", 158, 114], ["angel_standing_serious", 266, 126, { ...LEFT, talks: true }]]],
+    [35, "The angel tells Balaam to go on, but to say only what God tells him to say.", "wilderness_desert_road", [["donkey_saddled", 70, 92], ["joshua", 158, 114], ["angel_sword", 266, 126, { talks: true }]]],
   ] },
   "2SA.9": { pages: [
     [4, "“Where is he?” the king asks. He is far away, in a place called Lo-debar. So David sends for him and has him brought to Jerusalem.", "ancient_fortress_gate", [["man_blue", 112, 110], ["sick_man_sitting_begging", 222, 106, LEFT]]],

@@ -135,9 +135,9 @@ export const legs = (seconds, name, x, y, size, [start, end], { step = 0.34, fli
   return ["a", "b"].map((which, i) => put(`${name}_walk_${which}`, x, y, size, { flip, loop: "", ...options, held: [0, 0, i ? 0 : 1], at: timeline(seconds)(times, (t) => [0, 0, leg(t) === i ? 1 : 0]) }));
 };
 // That animal goes from place to place, as in walking().
-export const strides = (seconds, name, places, size, { step = 0.34, flip = false, hop = 0.7, held } = {}) => {
+export const strides = (seconds, name, places, size, { step = 0.34, flip = false, hop = 0.7, held, inside } = {}) => {
   const [[start, x, y], end] = [places[0], places.at(-1)[0]];
-  return walking(seconds, legs(seconds, name, x, y, size, [start, end], { step, flip }), places, { step: step * 2, hop, held });
+  return walking(seconds, legs(seconds, name, x, y, size, [start, end], { step, flip }), places, { step: step * 2, hop, held, inside });
 };
 // Seconds a step takes, for the animals and people that have walking drawings.
 export const STEP = { horse: 0.4, camel: 0.46, camel_saddled: 0.46, goat: 0.3, cow: 0.4, sheep: 0.28, donkey: 0.36, lion: 0.4, fox: 0.26, wolf: 0.32, pig_adult: 0.3, ox: 0.42, mary: 0.36, rebekah: 0.3, abrahams_servant: 0.44 };

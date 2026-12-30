@@ -1,6 +1,7 @@
 // Passages the kids' storybooks give in full, a line or two to a page, in the words of the Berean
 // Standard Bible: nothing left out and nothing put another way. Words in quotation marks are the
 // Bible's own. How an entry is written: pages-full-stories.js.
+import { SINAI_SHAKES, mosesGoesUp } from "./at-mount-sinai.js";
 import { SHEPHERD } from "./the-lord-is-my-shepherd.js";
 
 const LEFT = { flip: true };
@@ -30,7 +31,7 @@ const commandments = {
   covet: ["flat_roof_home", [["man_green", 230, 112, LEFT]]],
   neighbors: ["green_pasture", [["ox", 70, 92], ["donkey", 158, 84], ["man_blue", 236, 110, LEFT], ["man_green", 298, 110, LEFT]]],
   tablets: ["desert_road_dawn", [SINAI, ["moses_reading_tablets", 150, 122]], { light: 150 }],
-  thunder: ["desert_dusk", [SINAI, ["moses_staff_solemn", 190, 116], ["man_green_sad", 46, 100], ["girl_scared", 94, 82], ["young_woman_standing_rust", 132, 100]], { hush: true, dark: 0.2 }],
+  thunder: [{ seconds: SINAI_SHAKES, parts: mosesGoesUp() }],
 };
 const by = (verse, words, scene) => [verse, words, ...commandments[scene]];
 

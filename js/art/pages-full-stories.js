@@ -5,6 +5,7 @@
 //   (js/art/pages-short-stories.js)
 import { storybook } from "./picture-book.js";
 import { CLIMBS, ESCAPES, FALLS, ROLLS, SHOOTS, CUTS, STATUE_IN_BED, TEARS, arrowSign, cart, cloth, cowsBringTheArk, downFromTheWindow, guardsCall, idol, idolFalls, lookUpTheCliff, cutsTheRobe, robeTears, secretPlan, wrappedSword, upTheCliff } from "./days-of-samuel.js";
+import { SINAI_SHAKES, atItsFoot, heIsCalled, mosesGoesUp, theyCamp, theyGetReady, theyPromise, theyTremble } from "./at-mount-sinai.js";
 import { NEW_TESTAMENT } from "./pages-full-stories-new.js";
 import { PSALMS_AND_LETTERS } from "./pages-psalms-and-letters.js";
 import { estherGoesIn, estherIsCrowned, feastOfJoy, goodNewsRides, hamanHurriesHome, mordecaiComesOut, mordecaiRides, mordecaiWalksBy, ridersCarryLetters, scepterHeldOut, vashtiIsSentFor } from "./queen-esther.js";
@@ -190,6 +191,15 @@ const OLD_TESTAMENT = {
     [21, "They should be people who respect God, who can be trusted, and who do not take money to do wrong.", "desert_dusk", [["elder_red", 86, 116, { talks: true }], ["man_blue", 192, 108, LEFT], ["man_green", 256, 108, LEFT], ["young_man_standing_blue", 314, 106, LEFT]]],
     [24, "Moses listens. Now many leaders help with the small things, and Moses helps with the hard ones.", "desert_bend", [["moses_staff_solemn", 76, 116], ["man_blue", 160, 108, { talks: true }], ["young_woman_standing_gold", 216, 104, LEFT], ["elder_red", 276, 108, { talks: true }], ["youth_rust", 328, 92, LEFT]]],
     [27, "Then Moses says goodbye, and Jethro goes back to his own land.", "desert_road_dawn", [["moses_staff_solemn", 120, 118], ["elder_red", 238, 116, { ...LEFT, goes: 1 }]]],
+  ]],
+  "EXO.19": ["God comes down on Mount Sinai", [
+    [1, "In the third month after they leave Egypt, God’s people come to Mount Sinai. They put up their tents in front of the mountain.", { seconds: 11, parts: theyCamp() }],
+    [3, "Moses goes up, and God calls to him from the mountain. God says that He carried His people out of Egypt, as if on eagles’ wings.", { seconds: 12, parts: heIsCalled() }],
+    [8, "Moses tells the people what God said. If they obey Him, they will be His own treasure. They all promise to do everything God has said.", { seconds: 11, parts: theyPromise() }],
+    [14, "The people wash their clothes and get ready. Nobody may touch the mountain, for God makes it holy.", { seconds: 11, parts: theyGetReady() }],
+    [16, "On the third day there is thunder and lightning, and a thick cloud. A ram’s horn sounds, louder and louder. Everyone trembles!", { seconds: SINAI_SHAKES, parts: theyTremble() }],
+    [18, "The LORD comes down on the mountain in fire. Smoke goes up like the smoke of a furnace, and the whole mountain shakes.", { seconds: SINAI_SHAKES, parts: atItsFoot() }],
+    [20, "God calls Moses to the top of the mountain, and Moses goes up.", { seconds: SINAI_SHAKES, parts: mosesGoesUp() }],
   ]],
   "EXO.24": ["Moses goes up the mountain", [
     [3, "Moses tells the people all that God has said. They answer that they will do everything the LORD says.", "wilderness_desert_road", [["moses_staff_solemn", 96, 118, { talks: true }], ["man_green", 200, 108, { ...LEFT, start: 4, talks: true }], ["young_woman_standing_gold", 260, 106, LEFT], ["boy_standing", 314, 82, LEFT]]],

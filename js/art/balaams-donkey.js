@@ -1,27 +1,26 @@
 // The donkey sees the angel in the road three times, and Balaam doesn't (Numbers 22:22-30).
-import { backdrop, paint, put, together } from "./picture-book.js";
-import { fromTo, legs, puff, timeline, walking } from "./real-motion.js";
+import { backdrop, paint, put } from "./picture-book.js";
+import { fromTo, puff, strides, timeline } from "./real-motion.js";
 import { shaded, shine } from "./scenery.js";
 
 const LEFT = { flip: true };
 const still = { loop: "" };
 
-const angel = (x, y, size) => [paint(shine(x, y - size * 0.56, size * 0.8, "#fff0bc", 0.85), { loop: "glow" }), put("angel_standing_serious", x, y, size, { ...LEFT, loop: "breathe" })];
-const balaam = (seconds, mood, places) => walking(seconds, [put(`joshua${mood}`, places[0][1], places[0][2], 108, still)], places, { step: 0.5, hop: 1.8 });
+const angel = (x, y, size) => [paint(shine(x, y - size * 0.56, size * 0.8, "#fff0bc", 0.85), { loop: "glow" }), put("angel_sword", x, y, size, { loop: "breathe" })];
+const RIDER = 150;
+const TROT = { step: 0.34, hop: 1.4 };
 
 // "The donkey saw the angel... and turned off the path and went into a field."
-export const TURNS = 13;
+export const TURNS = 12;
 export const turnsAside = () => {
-  const stops = 3.4;
+  const [sees, turns] = [3.6, 5.2];
   return [backdrop("green_pasture"),
     paint(shaded(["#dcc08a", "#c9a669"], (dust) => `<path d="M-10 200 C 60 176, 170 172, 370 160 V 186 C 250 190, 150 194, 110 204 Z" fill="${dust}" opacity=".85"/>`)),
-    ...angel(304, 178, 118),
-    walking(TURNS, [
-      together(legs(TURNS, "donkey", -50, 192, 88, [0.2, stops]), { held: [0, 0, 0], at: timeline(TURNS)([0, stops, stops + 0.05, TURNS], (t) => [0, 0, t <= stops ? 1 : 0]) }),
-      together([put("donkey_worried", -50, 192, 88, still)], { held: [0, 0, 1], at: timeline(TURNS)([0, stops, stops + 0.05, TURNS], (t) => [0, 0, t <= stops ? 0 : 1]) }),
-    ], [[0.2, -50, 192], [stops, 196, 186], [5, 196, 186], [5.8, 184, 186], [9.2, 92, 140, 0.68]], { step: 0.36, hop: 2, held: [142, -52, 1, 0.68] }),
-    puff(TURNS, [[180, 186, 5], [190, 183, 7], [200, 186, 5]], [190, 186], [10, -6], 1.8, 5.6, 1.6),
-    balaam(TURNS, "", [[0.4, -110, 196], [stops + 0.3, 122, 194], [TURNS, 122, 194]]),
+    ...angel(312, 176, 122),
+    strides(TURNS, "balaam_riding", [[0.2, -80, 192], [sees, 176, 188], [turns, 176, 188]], RIDER, { ...TROT, inside: "end" }),
+    puff(TURNS, [[176, 188, 5], [188, 185, 7], [200, 188, 5]], [190, 188], [12, -6], 1.8, sees, 1.6),
+    strides(TURNS, "balaam_riding", [[turns - 0.1, 176, 188], [9.4, 70, 140, 0.62]], RIDER, { ...TROT, flip: true, inside: "start", held: [-106, -48, 1, 0.62] }),
+    puff(TURNS, [[186, 188, 5], [200, 185, 7], [212, 188, 5]], [200, 188], [14, -8], 1.9, turns, 1.7),
   ];
 };
 
@@ -41,15 +40,15 @@ const wall = (from, to, top, rows) => {
 };
 export const SQUEEZES = 12;
 export const pressesTheWall = () => {
-  const hurts = 5;
-  const donkey = [[0.3, 60, 190], [3, 150, 186], [4.2, 150, 186], [hurts, 128, 164], [SQUEEZES, 128, 164]];
+  const [sees, hurts] = [3.4, 5];
+  const mark = (d) => `<path d="${d}" fill="none" stroke="#c8452f" stroke-width="2.4" stroke-linecap="round"/>`;
   return [backdrop("hill_country_olive_fig_trees"),
     paint(wall(-8, 252, 108, 4)),
-    ...angel(300, 182, 120),
-    walking(SQUEEZES, [put("donkey_worried", 60, 190, 96, still)], donkey, { step: 0.4, hop: 1.4, held: [68, -26] }),
-    puff(SQUEEZES, [[96, 150, 4], [104, 146, 5]], [100, 150], [-6, -8], 1.6, hurts, 1.4),
-    // His foot is hurt: he hops on the other one.
-    walking(SQUEEZES, [together([put("joshua_angry", -20, 198, 108, still)], { pace: "linear", around: [-20, 198], held: [0, 0], at: timeline(SQUEEZES)(fromTo(0, SQUEEZES, 84), (t) => (t < hurts + 0.2 || t > hurts + 3 ? [0, 0] : [0, -5 * Math.abs(Math.sin((t - hurts) * 6)), 1, 1, 7])) })], [[0.3, -20, 198], [3.4, 82, 198], [SQUEEZES, 82, 198]], { step: 0.5, hop: 1.8, held: [102, 0] }),
+    ...angel(306, 182, 122),
+    strides(SQUEEZES, "balaam_riding", [[0.3, -60, 194], [sees, 168, 192], [sees + 0.7, 168, 192], [hurts, 142, 168]], RIDER, { ...TROT, held: [202, -26] }),
+    puff(SQUEEZES, [[96, 156, 4], [104, 152, 5]], [100, 156], [-8, -8], 1.6, hurts, 1.4),
+    // His foot is hurt.
+    paint(mark("M100 124 l -7 -4 M 99 132 l -8 1 M 103 140 l -6 5"), { held: [0, 0, 1], at: timeline(SQUEEZES)([0, hurts, hurts + 0.1, 9, 9.6, SQUEEZES], (t) => [0, 0, t > hurts && t <= 9 ? 1 : 0]) }),
     paint(wall(-8, 34, 188, 2) + wall(238, 372, 190, 2)),
   ];
 };
