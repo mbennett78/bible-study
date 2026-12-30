@@ -99,6 +99,71 @@ export default {
     read: "Paul makes a long list of things that people are afraid of. He has met some of them himself: trouble, hunger, danger. He doesn't say that they won't come. He says what they can't do.",
     reflect: "Which line in this chapter would you want to remember on a bad day?",
     extra: [{ about: "Nature", ask: "Paul pictures all creation groaning and waiting. Where do you see that?" }],
+    parts: [
+      {
+        verses: "1-11",
+        title: "No condemnation",
+        quote: "Therefore, there is now no condemnation for those who are in Christ Jesus.",
+        read: "Just before this, Paul was describing how he does the very things he doesn't want to do. Then he writes this sentence. He goes on to talk about where a mind settles, and says one place leads to life and peace.",
+        asks: [
+          "What do you still hold against yourself? How does verse 1 sound beside it?",
+          "Where does your mind go when nothing is asking for its attention? How do you feel after it's been there?",
+        ],
+      },
+      {
+        verses: "12-17",
+        title: "Part of the family",
+        quote: "The Spirit Himself testifies with our spirit that we are God's children.",
+        read: "Paul sets two pictures side by side: a slave who is afraid, and a child who calls out “Abba! Father!” Children don't earn their place. They inherit. He adds that sharing in Christ includes sharing in suffering, too.",
+        asks: [
+          "When you pray, do you feel more like a worker reporting in or a child coming home? Why, do you think?",
+          "The word “father” is warm for some and painful for others. What does it bring up for you?",
+        ],
+      },
+      {
+        verses: "18-27",
+        title: "Waiting with a groan",
+        quote: "But if we hope for what we do not yet see, we wait for it patiently.",
+        read: "Creation groans, we groan, and the Spirit prays with groans “too deep for words.” Paul compares it to childbirth: real pain, with something coming. He doesn't tell anyone to hurry up and feel better.",
+        asks: [
+          "What are you waiting for that you can't see yet? What does patience look like this week?",
+          "Who do you know that is groaning right now? What could you do that doesn't need the right words?",
+        ],
+      },
+      {
+        verses: "28-30",
+        title: "All things together",
+        quote: "And we know that God works all things together for the good of those who love Him, who are called according to His purpose.",
+        read: "This verse is often quoted to people who are hurting. Paul doesn't say that all things are good. He says God is at work in them. The next lines, about being chosen and called, have been understood in different ways by faithful readers.",
+        asks: [
+          "Has verse 28 ever been said to you at a hard time? Did it help, or was it too soon?",
+          "Looking back, where do you see something good that grew out of something that wasn't?",
+        ],
+      },
+      {
+        verses: "31-39",
+        title: "Who can be against us?",
+        quote: "No, in all these things we are more than conquerors through Him who loved us.",
+        read: "Paul asks one question after another, like someone in a courtroom looking around for an accuser. Who will bring a charge? Who will condemn? Who will separate us? Then he answers with the longest list he can think of.",
+        asks: [
+          "Which of Paul's questions would you most like to have settled in your own heart?",
+          "Paul says “in all these things,” not “away from them.” What is the difference, for you?",
+        ],
+      },
+    ],
+    today: {
+      title: "Sung for people in prison",
+      read: "Near the end of Handel's Messiah, one soprano sings words from this chapter: “If God be for us, who can be against us?” Only the great closing chorus comes after it.\nMessiah was first performed in Dublin on April 13, 1742. The hall was made for about 600, and 700 people squeezed in. Ladies had been asked to leave the hoops out of their skirts to make room. The concert raised about £400 for three charities. One of them helped people in the city's jails, and another was a hospital.\nPaul's question about who can condemn us was sung that day to help people who were locked up.",
+      from: [
+        {
+          who: "Classical Music magazine",
+          url: "https://www.classical-music.com/features/works/why-the-premiere-of-handels-messiah-took-place-in-dublin",
+        },
+        { who: "Smithsonian Magazine", url: "https://www.smithsonianmag.com/arts-culture/the-glorious-history-of-handels-messiah-148168540/?page=1" },
+        { who: "Wikipedia: Messiah Part III", url: "https://en.wikipedia.org/wiki/Messiah_Part_III" },
+      ],
+      ask: "What song has carried you through something? Who could you share it with?",
+    },
   },
   10: {
     think: [

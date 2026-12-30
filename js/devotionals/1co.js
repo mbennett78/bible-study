@@ -144,6 +144,49 @@ export default {
     read: "We often hear this chapter at weddings. Paul wrote it to a church that was quarreling over who had the best gifts. Everything he says about love is something you can do on a hard day.",
     reflect: "Who has loved you this way?",
     extra: [{ about: "Looking ahead", ask: "“Now I know in part” (verse 12). What do you hope to understand someday?" }],
+    parts: [
+      {
+        verses: "1-3",
+        title: "Without love",
+        quote: "but have not love, I am only a ringing gong or a clanging cymbal.",
+        read: "Paul lists things that people admire: beautiful speech, deep knowledge, strong faith, giving everything away. He pictures himself doing all of them. Then he takes love out of the picture and asks what is left.",
+        asks: [
+          "Which good thing do you do that could turn into noise if the love went out of it?",
+          "Has someone helped you in a way that didn't feel like love? What was missing?",
+        ],
+      },
+      {
+        verses: "4-7",
+        title: "What love does",
+        quote: "It bears all things, believes all things, hopes all things, endures all things.",
+        read: "Read these lines slowly and you'll find very little about feelings. Love waits. It doesn't keep score. It's glad about what's true. Bearing all things has sometimes been used to keep people in harm's way, but this love “takes no pleasure in evil.”",
+        asks: [
+          "Try your own name in place of the word “love.” Where do you smile? Where do you stop?",
+          "“It keeps no account of wrongs.” What old account could you close? Is there one where you need help first?",
+        ],
+      },
+      {
+        verses: "8-13",
+        title: "What lasts",
+        quote: "And now these three remain: faith, hope, and love; but the greatest of these is love.",
+        read: "Paul says that even the best gifts are for now. He thinks of a child growing up, and of a face seen dimly in a mirror. Someday, he says, we'll see face to face, and know as we are already known.",
+        asks: [
+          "What mattered a great deal to you ten years ago that doesn't now? What still does?",
+          "“Even as I am fully known.” How does it feel to think that you already are?",
+        ],
+      },
+    ],
+    today: {
+      title: "What eighty years showed",
+      read: "In 1938 researchers at Harvard began following 268 students to learn what makes a healthy life. Later 456 people from Boston's inner city joined them. After nearly 80 years of checkups and interviews, one thing stood out: close relationships, more than money or fame, kept people happy. How satisfied people were with their relationships at age 50 said more about their health at 80 than their cholesterol did.\nGeorge Vaillant, who led the study for many years, said the key to healthy aging is “relationships, relationships, relationships.”\nPaul wasn't writing about long life. He was writing about what lasts even longer.",
+      from: [
+        {
+          who: "Harvard Gazette, April 2017",
+          url: "https://news.harvard.edu/gazette/story/2017/04/over-nearly-80-years-harvard-study-has-been-showing-how-to-live-a-healthy-and-happy-life/",
+        },
+      ],
+      ask: "Which relationship would you like to be in better shape a year from now? What is one kind thing you could do for it this week?",
+    },
   },
   14: {
     think: [
