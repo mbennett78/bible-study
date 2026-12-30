@@ -90,7 +90,12 @@ async function run([label, viewport, uiScale]) {
   const part = one.locator(".sd-row").first();
   await part.locator("summary").first().click();
   await part.locator(".dv-q").first().waitFor();
-  says("a part's devotional has three questions", (await part.locator(".dv-q").count()) === 3);
+  says("a part's devotional has three questions", (await part.locator(".sd-host > .dv-q").count()) === 3);
+  const steps = part.locator(".dv-part");
+  says(
+    "its fuller study is there, folded",
+    (await steps.count()) >= 6 && !(await steps.first().evaluate((s) => s.open)),
+  );
   await answer(part, 0, "Our first house on Elm Street.");
   says(
     "the answer saves with the part",
@@ -101,6 +106,25 @@ async function run([label, viewport, uiScale]) {
     "and the line says Started",
     (await part.locator("summary .count").first().textContent()) === "Started",
   );
+  // A step of the fuller study: an answer saves, and its passage opens and leads back here
+  await steps.first().locator("summary").click();
+  await steps.first().locator("[data-dv-write]").first().click();
+  await steps.first().locator("textarea").first().fill("The storm in May.");
+  await steps.first().locator("[data-dv-open]").click();
+  await page.waitForTimeout(700);
+  const at = await page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")).last);
+  says("a step opens its passage", at.book === "GEN" && at.chapter === 9, JSON.stringify(at));
+  says(
+    "what was typed just before is saved",
+    (await saved()).some((e) => e.part === "part:beginnings" && e.text === "The storm in May."),
+  );
+  await view("path");
+  if (!(await part.locator(".sd-close").isVisible())) {
+    await page.evaluate(() => (document.querySelector("#myPath").open = true));
+    await one.evaluate((s) => (s.open = true));
+    await part.evaluate((r) => (r.open = true));
+  }
+  await steps.first().waitFor();
   await part.locator(".sd-close").click();
   says("Close folds it", !(await part.evaluate((r) => r.open)));
 
@@ -109,7 +133,7 @@ async function run([label, viewport, uiScale]) {
   const gen1 = one.locator('[data-devotion="GEN.1"]');
   await gen1.locator("summary").first().click();
   await answer(gen1, 1, "The garden, before anyone is up.");
-  says("My answers counts both", /2/.test(await page.textContent("#myAnswers summary .count")));
+  says("My answers counts all three", /3/.test(await page.textContent("#myAnswers summary .count")));
   await gen1.locator(".sd-read").click();
   await page.waitForTimeout(700);
   await page.evaluate(() => (document.querySelector("#devotionBox").open = true));
@@ -230,7 +254,7 @@ async function run([label, viewport, uiScale]) {
   await part.locator(".dv-q").first().waitFor();
   says(
     "locked: the questions show, the answers don't",
-    (await part.locator(".dv-q").count()) === 3 &&
+    (await part.locator(".dv-q").count()) >= 3 &&
       !(await page.isVisible("#myAnswers")) &&
       !/first apartment/.test(await page.innerHTML("#pathView")),
   );
