@@ -133,7 +133,6 @@ export const STORY_TITLES = {
   wall: "Nehemiah builds the wall",
   jobfriends: "Job and his friends",
   jobstorm: "God speaks from the storm",
-  jobhappy: "God blesses Job again",
   sheep: "The good shepherd",
   seraphs: "Isaiah sees God’s throne",
   hezekiah: "Hezekiah prays over a letter",
