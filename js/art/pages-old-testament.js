@@ -17,6 +17,7 @@ import { letMyPeopleGo } from "./let-my-people-go.js";
 import { joseph } from "./joseph-the-dreamer.js";
 import { wallsOfJericho } from "./walls-of-jericho.js";
 import { danielAndTheLions } from "./daniel-and-the-lions.js";
+import { davidIsChosen } from "./david-is-chosen.js";
 import { RIVER_SECONDS, amongTheReeds, heIsCrying, makingTheBasket, princessSees, sisterWatches } from "./moses-basket.js";
 import { samsonStory } from "./samson.js";
 import { BREAK_SECONDS, tabletsBreak } from "./tablets-break.js";
@@ -231,15 +232,6 @@ const jordan = (chapter) =>
       someone("man_blue", 116, { y: 150, size: 76 }), someone("elder_red", 226, { y: 150, size: 76 }), put("ark_of_the_covenant", 172, 146, 64, air),
       someone("joshua_armored_neutral", 60, { size: 96 }), someone("youth_rust", 128, { size: 84 }), someone("young_woman_standing_gold", 196, { size: 88 }), put("lamb", 244, 197, 42, { loop: "breathe" }),
     ] },
-  ]);
-
-// David, the youngest, keeps the sheep (16:11). Samuel anoints him with oil (16:13). Later he plays
-// for King Saul, who feels better (16:23).
-const anointing = (chapter) =>
-  storybook(chapter, "anointing", "Young David cares for the sheep. Samuel pours oil on him, for God has chosen him. Later David plays his harp for troubled King Saul, and the king is calmed.", [
-    { from: 1, words: "David is the youngest brother, and he is out caring for the sheep.", seconds: 8, parts: [backdrop("green_pasture"), someone("david", 180, { size: 112 }), put("lamb", 92, 188, 64, { loop: "breathe" }), put("lamb", 262, 196, 58, { flip: true, loop: "breathe", wait: 2 }), put("lamb", 36, 168, 44, { loop: "breathe", wait: 3 })] },
-    { from: 12, words: "Samuel pours oil on David, for God has chosen him.", seconds: 9, parts: [backdrop("green_pasture"), paint(beam(214, 120), { at: shows(25, 55) }), someone("man_blue", 42, { y: 172, size: 84 }), someone("man_green", 320, { y: 172, size: 84, flip: true }), someone("elder_red", 128, { size: 114 }), someone("david", 214, { size: 104 })] },
-    { from: 14, words: "King Saul is troubled. David plays his harp, and Saul feels better.", seconds: 10, parts: [backdrop("stone_hall"), someone("saul_sad_on_throne", 256, { flip: true, size: 118, at: { "0-55": [0, 0, 1], "70-100": [0, 0, 0] } }), someone("saul_talking", 256, { flip: true, size: 118, at: shows(55, 70) }), someone("david", 112, { size: 106 })] },
   ]);
 
 // Solomon asks God, in a dream, for a heart that knows right from wrong (3:5-9), and wakes (3:15).
@@ -742,7 +734,7 @@ export const OLD_TESTAMENT_PAGES = {
   gideon: { caption: "God helps Gideon and his few men", draw: gideonStory },
   hannah: { caption: "Hannah prays, and God gives her Samuel", draw: hannahAndSamuel },
   samuel: { caption: "Samuel listens when God calls", draw: hannahAndSamuel },
-  anointing: { caption: "God chooses David", draw: anointing },
+  anointing: { caption: "God chooses David", draw: davidIsChosen },
   giant: { caption: "God helps David stand up to Goliath", draw: giant },
   solomon: { caption: "Solomon asks God for wisdom", draw: solomon },
   elijah: { caption: "Elijah prays, and God answers with fire", draw: elijahStory },

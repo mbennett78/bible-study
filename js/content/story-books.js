@@ -49,7 +49,8 @@ export const STORY_BOOKS = [
   ["Hannah and young Samuel", "1SA 1-3"],
   ["The ark is taken and comes home", "1SA 4-7"],
   ["Israel’s first king", "1SA 8-10"],
-  ["The story of David and Goliath", "1SA 16-17", 5],
+  ["David is chosen", "1SA 16", 9],
+  ["The story of David and Goliath", "1SA 17", 2],
   ["David and Jonathan", "1SA 18-20"],
   ["David will not hurt King Saul", "1SA 24, 1SA 26"],
   ["David becomes king", "2SA 1, 2SA 5-6"],
@@ -105,9 +106,11 @@ export const STORY_BOOKS = [
   ["The Last Supper with Jesus’ friends", "JHN 13-14"],
   ["Mary’s gift for Jesus", "JHN 12"],
   ["Mary sees Jesus alive", "JHN 20-21", 9],
-  ["The Holy Spirit comes", "ACT 1-2", 4],
+  ["The Holy Spirit comes", "ACT 1-2", 6],
   ["Peter and John tell about Jesus", "ACT 3-4"],
   ["The brave apostles", "ACT 5"],
+  ["Saul meets Jesus", "ACT 9:1-31", 3],
+  ["Peter helps Aeneas and Tabitha", "ACT 9:32-43", 7],
   ["Good news for Cornelius", "ACT 10-11"],
   ["Paul, Priscilla and Aquila", "ACT 18"],
   ["Paul speaks to governors and a king", "ACT 24-26"],
@@ -127,5 +130,5 @@ export const STORY_BOOKS = [
 
 // The best-known stories, shown first in the library with their covers: the first chapter of each book.
 export const FAVORITES = [
-  "GEN.1", "GEN.6", "EXO.1", "EXO.13", "1SA.16", "DAN.6", "JON.1", "LUK.1", "LUK.10", "JHN.6", "LUK.15", "PSA.23", "MRK.10", "MAT.28",
+  "GEN.1", "GEN.6", "EXO.1", "EXO.13", "1SA.17", "DAN.6", "JON.1", "LUK.1", "LUK.10", "JHN.6", "LUK.15", "PSA.23", "MRK.10", "MAT.28",
 ];
