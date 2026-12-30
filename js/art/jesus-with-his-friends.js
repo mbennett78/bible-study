@@ -87,7 +87,7 @@ const netOfFish = (x, y, w = 58, h = 26) => [
 ];
 
 const shore = (people) => [backdrop("lake_dawn"), ...people];
-const farBoat = (x = 250) => [put("peter", x - 24, 104, 50, { ...air, loop: "breathe" }), put("john_apostle", x + 18, 104, 48, { ...air, ...LEFT, loop: "breathe" }), paint(boat(x, 92, 0.62), { loop: "float" })];
+const farBoat = (x = 250) => [put("peter", x - 24, 90, 46, { ...air, loop: "breathe" }), put("john_apostle", x + 18, 90, 44, { ...air, ...LEFT, loop: "breathe" }), paint(boat(x, 79, 0.56), { loop: "float" })];
 const fire = (x, y = 194) => [paint(shine(x, y - 22, 46, "#ffcf7a", 0.7), { loop: "ember" }), put("campfire", x, y, 44, { ...air, loop: "flicker" })];
 
 // Peter jumps into the sea and comes up again, on his way to Jesus.
