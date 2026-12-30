@@ -3,7 +3,6 @@
 //   "BOOK.chapter": [[first verse, words, painted place, people and things, options] ...], drawn like a
 //   one-scene story (js/art/pages-short-stories.js)
 // `starts` says where the first page of the older story starts now, when new pages come before it.
-import { GOLD_STATUE } from "./pages-old-testament.js";
 import { feast, pagesOf, seated } from "./pages-short-stories.js";
 import { altar, boat, flames, rain, moon, sail, starlight, tent, tower, waves } from "./scenery.js";
 
@@ -824,16 +823,6 @@ const MORE_SCENES = {
     [18, "Huldah sends back God’s message. Trouble is coming, because the people left God. But God saw the king’s tears and his tender heart, and He heard him. Josiah will not have to see that sad time.", "stone_hall", [["elder_red", 96, 110], ["solomon", 234, 120, LEFT]], { light: 234 }],
     [1, "Josiah becomes king when he is only eight years old. He does what is right in God’s eyes.", "palace_throne", [["boy_standing", 180, 104]]],
     [3, "When Josiah has grown up, he has God’s temple repaired.", "temple_courtyard", [["solomon", 84, 118], ["man_blue", 204, 110, LEFT], ["stones_bare", 256, 60, { y: 194, loop: "" }], ["youth_rust", 306, 96, LEFT]]],
-  ] },
-  "DAN.3": { starts: { 1: 13, 19: 23, 26: 28 }, pages: [
-    [1, "King Nebuchadnezzar sets up a giant gold statue. When the music plays, everyone must bow down to it.", "wilderness_desert_road", [["nebuchadnezzar_awed", 150, 116], ["harp", 214, 60, { y: 192, loop: "" }], ["young_man_kneeling_rust", 296, 92, LEFT]], { behind: GOLD_STATUE }],
-    [3, "All the leaders of the land come and stand in front of the statue. A man calls out, “As soon as you hear the sound of the horn, flute, zither, lyre, harp, pipes, and all kinds of music, you must fall down and worship.”", "wilderness_desert_road", [["man_blue", 166, 112], ["elder_red", 244, 106, LEFT], ["man_green", 314, 106, LEFT]], { behind: GOLD_STATUE }],
-    [12, "Some men go to the king. They tell him that Shadrach, Meshach and Abednego do not bow down to his statue.", "palace_throne", [["nebuchadnezzar_startled", 98, 120], ["reuben", 216, 108, LEFT], ["elder_red", 290, 106, LEFT]]],
-    [16, "They tell the king that God can save them from the fire. Even if He does not, they will not bow to the statue.", "stone_hall", [["nebuchadnezzar_angry", 74, 118], ["shadrach_calm", 176, 104, LEFT], ["meshach_calm", 242, 104, LEFT], ["abednego_calm", 308, 104, LEFT]]],
-    [19, "Now the king is even angrier. He orders his men to make the furnace seven times hotter, and to tie up the three friends.", "stone_hall", [["nebuchadnezzar_angry", 74, 118, { mood: "blush" }], ["soldier_standing", 142, 108], ["shadrach_concerned", 206, 102, LEFT], ["meshach_concerned", 262, 102, LEFT], ["abednego_concerned", 318, 102, LEFT]], { dark: 0.15 }],
-    [26, "The king comes near the door of the furnace. “Shadrach, Meshach, and Abednego, servants of the Most High God, come out!” he calls. And out they walk!", "stone_hall", [["nebuchadnezzar_awed", 78, 118], ["shadrach_calm", 188, 104, LEFT], ["meshach_calm", 252, 104, LEFT], ["abednego_calm", 316, 104, LEFT]], { light: 252 }],
-    [27, "Everyone gathers around to look. Not one hair is burned. Their clothes are fine, and they do not even smell like fire!", "wilderness_desert_road", [["man_blue", 48, 104], ["shadrach_joyful", 116, 104], ["meshach_joyful", 180, 104], ["abednego_joyful", 244, 104], ["elder_red", 314, 104, LEFT]]],
-    [30, "The king gives the three friends even more important work to do in Babylon.", "palace_throne", [["nebuchadnezzar_awed", 88, 120], ["shadrach_joyful", 196, 104], ["meshach_joyful", 256, 104], ["abednego_joyful", 316, 104]]],
   ] },
   "MAT.21": { pages: [
     [4, "Long ago, a prophet wrote about this day: “See, your King comes to you, gentle and riding on a donkey.”", "hills_dusk", [["donkey", 150, 100], ["donkey_foal", 236, 76]], { light: 180 }],
