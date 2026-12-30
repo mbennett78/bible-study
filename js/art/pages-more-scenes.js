@@ -3,9 +3,8 @@
 //   "BOOK.chapter": [[first verse, words, painted place, people and things, options] ...], drawn like a
 //   one-scene story (js/art/pages-short-stories.js)
 // `starts` says where the first page of the older story starts now, when new pages come before it.
-import { GOLD_STATUE } from "./pages-old-testament.js";
 import { feast, pagesOf, seated } from "./pages-short-stories.js";
-import { altar, boat, flames, rain, moon, sail, starlight, tent, tower, waves } from "./scenery.js";
+import { altar, boat, flames, rain, sail, starlight, tent, tower, waves } from "./scenery.js";
 
 const LEFT = { flip: true };
 const TOWER = tower(180, 172, 4);
@@ -756,16 +755,6 @@ const MORE_SCENES = {
     [36, "Abigail goes home. Nabal is having a feast fit for a king, so she waits until morning to tell him what happened.", "home_night", [...seated(["man_blue", 96], ["reuben", 162], ["man_green", 228]), feast("feast_table", 164), ["young_woman_standing_plum", 328, 108, LEFT]]],
     [39, "Not long after that, Nabal dies. Then David asks Abigail to be his wife, and she says yes.", "hill_country_olive_fig_trees", [["david", 134, 116], ["young_woman_joyful_plum", 230, 112, LEFT]]],
   ] },
-  "LUK.15": { starts: { 11: 13, 20: 21, 22: 24 }, pages: [
-    [8, "He tells of a woman who has ten silver coins and loses one. She lights a lamp and sweeps the whole house until she finds it. Then she calls her friends to be glad with her.", "home_night", [["lamp_on_table", 92, 60, { y: 194, loop: "" }], ["young_woman_joyful_plum", 184, 112], ["old_woman_standing", 276, 106, LEFT]], { light: 150 }],
-    [11, "“There was a man who had two sons,” Jesus says. The younger son asks for his share of all that his father owns. So the father divides it between them.", "home_room", [["man_green", 72, 110], ["elder_red_sad", 176, 116], ["youth_rust", 270, 100, LEFT]]],
-    [17, "Then he thinks about home. Even his father’s servants have plenty of food. He will go back and say that he is sorry.", "desert_dusk", [["youth_rust_sad", 186, 108], ["piglet", 288, 56, { y: 196 }]], { behind: moon(300, 36) }],
-    [19, "So he gets up and starts the long walk home.", "wilderness_desert_road", [["youth_rust_sad", 214, 104]]],
-    [22, "“Father, I have sinned against heaven and against you,” he says. But his father calls to the servants, “Quick! Bring the best robe and put it on him.” He gives him a ring and sandals too.", "flat_roof_home", [["man_blue", 74, 108], ["elder_red", 176, 116], ["youth_rust_sad", 262, 100, LEFT]]],
-    [25, "The older son is out in the field. He comes near the house and hears music and dancing. He asks a servant what is going on.", "hill_country_olive_fig_trees", [["man_green", 122, 114], ["man_blue", 236, 108, LEFT]]],
-    [28, "He is angry, and he will not go in. So his father comes outside and pleads with him.", "flat_roof_home", [["elder_red_sad", 150, 116], ["man_green_angry", 252, 112, { flip: true, mood: "blush" }]]],
-    [31, "“Son, you are always with me,” his father says, “and all that is mine is yours.” But they had to celebrate, for his brother “was lost and is found.”", "flat_roof_home", [["elder_red", 158, 116], ["man_green", 244, 112, LEFT]], { light: 200 }],
-  ] },
   "MAT.1": { starts: { 1: 20, 24: 25 }, pages: [
     [18, "Mary is going to marry Joseph. She is going to have a baby, and the baby is from the Holy Spirit.", "flat_roof_home", [["joseph", 124, 112], ["mary", 240, 108, LEFT]]],
     [21, "“You are to give Him the name Jesus,” the angel says, “because He will save His people from their sins.”", "home_night", [["joseph_asleep", 118, 158, { y: 200, loop: "" }], ["angel_standing", 262, 124, { flip: true, y: 172, shade: false }]], { light: 262 }],
@@ -825,16 +814,6 @@ const MORE_SCENES = {
     [1, "Josiah becomes king when he is only eight years old. He does what is right in God’s eyes.", "palace_throne", [["boy_standing", 180, 104]]],
     [3, "When Josiah has grown up, he has God’s temple repaired.", "temple_courtyard", [["solomon", 84, 118], ["man_blue", 204, 110, LEFT], ["stones_bare", 256, 60, { y: 194, loop: "" }], ["youth_rust", 306, 96, LEFT]]],
   ] },
-  "DAN.3": { starts: { 1: 13, 19: 23, 26: 28 }, pages: [
-    [1, "King Nebuchadnezzar sets up a giant gold statue. When the music plays, everyone must bow down to it.", "wilderness_desert_road", [["nebuchadnezzar_awed", 150, 116], ["harp", 214, 60, { y: 192, loop: "" }], ["young_man_kneeling_rust", 296, 92, LEFT]], { behind: GOLD_STATUE }],
-    [3, "All the leaders of the land come and stand in front of the statue. A man calls out, “As soon as you hear the sound of the horn, flute, zither, lyre, harp, pipes, and all kinds of music, you must fall down and worship.”", "wilderness_desert_road", [["man_blue", 166, 112], ["elder_red", 244, 106, LEFT], ["man_green", 314, 106, LEFT]], { behind: GOLD_STATUE }],
-    [12, "Some men go to the king. They tell him that Shadrach, Meshach and Abednego do not bow down to his statue.", "palace_throne", [["nebuchadnezzar_startled", 98, 120], ["reuben", 216, 108, LEFT], ["elder_red", 290, 106, LEFT]]],
-    [16, "They tell the king that God can save them from the fire. Even if He does not, they will not bow to the statue.", "stone_hall", [["nebuchadnezzar_angry", 74, 118], ["shadrach_calm", 176, 104, LEFT], ["meshach_calm", 242, 104, LEFT], ["abednego_calm", 308, 104, LEFT]]],
-    [19, "Now the king is even angrier. He orders his men to make the furnace seven times hotter, and to tie up the three friends.", "stone_hall", [["nebuchadnezzar_angry", 74, 118, { mood: "blush" }], ["soldier_standing", 142, 108], ["shadrach_concerned", 206, 102, LEFT], ["meshach_concerned", 262, 102, LEFT], ["abednego_concerned", 318, 102, LEFT]], { dark: 0.15 }],
-    [26, "The king comes near the door of the furnace. “Shadrach, Meshach, and Abednego, servants of the Most High God, come out!” he calls. And out they walk!", "stone_hall", [["nebuchadnezzar_awed", 78, 118], ["shadrach_calm", 188, 104, LEFT], ["meshach_calm", 252, 104, LEFT], ["abednego_calm", 316, 104, LEFT]], { light: 252 }],
-    [27, "Everyone gathers around to look. Not one hair is burned. Their clothes are fine, and they do not even smell like fire!", "wilderness_desert_road", [["man_blue", 48, 104], ["shadrach_joyful", 116, 104], ["meshach_joyful", 180, 104], ["abednego_joyful", 244, 104], ["elder_red", 314, 104, LEFT]]],
-    [30, "The king gives the three friends even more important work to do in Babylon.", "palace_throne", [["nebuchadnezzar_awed", 88, 120], ["shadrach_joyful", 196, 104], ["meshach_joyful", 256, 104], ["abednego_joyful", 316, 104]]],
-  ] },
   "MAT.21": { pages: [
     [4, "Long ago, a prophet wrote about this day: “See, your King comes to you, gentle and riding on a donkey.”", "hills_dusk", [["donkey", 150, 100], ["donkey_foal", 236, 76]], { light: 180 }],
     [14, "People who are blind and people who cannot walk come to Jesus in the temple, and He heals them.", "temple_courtyard", [["jesus", 104, 120], ["sick_man_standing_joyful", 190, 108], ["old_man_joyful", 252, 106, LEFT], ["sick_man_sitting_begging", 316, 94, LEFT]], { light: 104 }],
@@ -842,12 +821,6 @@ const MORE_SCENES = {
     [17, "Then Jesus goes out of the city to a town called Bethany, and He stays there for the night.", "hills_night", [["jesus", 132, 118], ["peter_open", 210, 108], ["john_apostle", 272, 106]], { front: starlight(26, 70) }],
     [6, "They find the donkey and her colt, just as Jesus said, and they bring them to Him.", "ancient_city_street", [["peter_open", 72, 112], ["donkey", 158, 98], ["donkey_foal", 226, 74], ["john_apostle", 304, 110, LEFT]]],
     [10, "The whole city asks, “Who is this?” The crowds answer, “This is Jesus, the prophet from Nazareth in Galilee.”", "ancient_fortress_gate", [["elder_red", 62, 108], ["young_woman_joyful_gold", 134, 108], ["girl_joyful", 196, 86], ["old_man_joyful", 254, 108, LEFT], ["man_green", 318, 110, LEFT]]],
-  ] },
-  "MRK.2": { starts: { 3: 4, 5: 10 }, pages: [
-    [5, "Jesus sees how much they believe. “Son, your sins are forgiven,” He tells the man.", "home_room", [["jesus", 96, 120], ["sick_man_lying_on_mat", 200, 100, { flip: true, y: 196 }], ["elder_red", 300, 108, LEFT]], { light: 96 }],
-    [6, "Some teachers of the law are sitting there. They think to themselves, “Who can forgive sins but God alone?” Jesus knows just what they are thinking.", "home_room_2", [["zechariah_priest_neutral", 84, 112], ["elder_red", 158, 110], ["man_blue_angry", 222, 108], ["jesus", 304, 118, LEFT]]],
-    [3, "Four men bring a man who cannot walk. But they cannot get to Jesus, because of the crowd.", "ancient_city_street", [["man_green_sad", 54, 108], ["young_man_troubled_gold", 116, 104], ["sick_man_lying_on_mat", 188, 92, { y: 196 }], ["man_blue_sad", 262, 108, LEFT], ["youth_rust_sad", 322, 98, LEFT]]],
-    [12, "Everyone is amazed. They praise God, for they have never seen anything like this!", "flat_roof_home", [["old_man_joyful", 74, 110], ["sick_man_standing_joyful", 168, 112], ["young_woman_joyful_gold", 244, 108, LEFT], ["girl_joyful", 306, 86, LEFT]]],
   ] },
   "JHN.2": { starts: { 1: 3 }, pages: [
     [1, "There is a wedding in the town of Cana. Mary is there. Jesus and His disciples are invited too.", "home_room", [...seated(["mary", 82], ["jesus", 146], ["peter_open", 212], ["john_apostle", 276]), feast("feast_table_2")]],

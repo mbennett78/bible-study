@@ -383,8 +383,8 @@ const OLD_TESTAMENT = {
   "JOS.5": ["Joshua meets the commander", [
     [10, "In the new land, God’s people keep the Passover. They remember how He brought them out of Egypt.", "hills_dusk", [["joshua", 96, 116], ["man_green", 200, 108, LEFT], ["young_woman_standing_gold", 260, 106, LEFT], ["boy_standing", 312, 82, LEFT]]],
     [11, "The next day they eat food that grew there. The manna stops, because they do not need it now.", "green_pasture", [["wheat_and_barley", 60, 90, { y: 194, loop: "sway" }], ["man_blue", 144, 110], ["bread_basket", 202, 48, { y: 194, loop: "" }], ["young_woman_joyful_gold", 262, 108, LEFT]]],
-    [13, "Near Jericho, Joshua sees a man with a sword in his hand. Joshua asks whose side he is on.", "wilderness_desert_road", [["joshua_armored_neutral", 118, 118], ["soldier_standing", 242, 126, LEFT]]],
-    [14, "He is the commander of the LORD’s army. Joshua bows down and takes off his sandals, for the place is holy.", "wilderness_desert_road", [["joshua_armored_prayer", 122, 118], ["soldier_standing", 242, 126, LEFT]], { light: 242 }],
+    [13, "Near Jericho, Joshua sees a man with a sword in his hand. Joshua asks whose side he is on.", "wilderness_desert_road", [["joshua_armored_neutral", 118, 118], ["commander_with_sword", 242, 126, LEFT]]],
+    [14, "He is the commander of the LORD’s army. Joshua bows down and takes off his sandals, for the place is holy.", "wilderness_desert_road", [["joshua_armored_prayer", 122, 118], ["commander_with_sword", 242, 126, LEFT]], { light: 242 }],
   ]],
   "JOS.7": ["Achan hides what he took", [
     [1, "God said not to take anything from Jericho for themselves. But a man named Achan does.", "desert_night", [["man_blue_sad", 126, 112]], { behind: tent(250, 172, 1) }],

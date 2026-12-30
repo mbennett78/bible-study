@@ -76,7 +76,7 @@ export const STORY_BOOKS = [
   ["Isaiah and the coming King", "ISA 6, ISA 9, ISA 11"],
   ["Ezekiel’s dry bones and the river", "EZK 37, EZK 47"],
   ["Daniel in the king’s palace", "DAN 1-2"],
-  ["Three friends in the fire", "DAN 3", 7],
+  ["Three friends in the fire", "DAN 3", 15],
   ["Two proud kings", "DAN 4-5"],
   ["Daniel and the lions’ den", "DAN 6", 17],
   ["An angel comes to Daniel", "DAN 9-10", 5],
