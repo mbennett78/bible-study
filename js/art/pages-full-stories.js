@@ -135,25 +135,6 @@ const OLD_TESTAMENT = {
     [20, "Jacob sets up a stone where Rachel is buried, so that she will be remembered.", "desert_dusk", [["stones", 230, 72, { y: 196, loop: "" }], ["jacob_sad", 132, 116]], { hush: true }],
     [27, "Jacob comes home to his old father, Isaac.", "hill_country_olive_fig_trees", [["jacob", 124, 118], ["elder_red", 230, 114, LEFT]]],
   ]],
-  "GEN.42": ["Joseph’s brothers come to Egypt for food, and they do not know who he is", [
-    [1, "There is no food at home. Jacob sends ten of his sons to Egypt to buy grain. Benjamin, the youngest, stays with him.", "hills_dusk", [["jacob_older_staff", 96, 116], ["benjamin", 46, 88], ["judah", 196, 106], ["reuben", 262, 106], ["levi", 322, 104]]],
-    [6, "The brothers bow down before the governor of Egypt. It is Joseph! He knows them, but they do not know him.", "joseph_brothers_first_trip", []],
-    [21, "The brothers say they are being punished for what they did to Joseph. He understands them, and he turns away and cries.", "egypt_hall", [["joseph_egypt_sad", 292, 116, cries], ["reuben", 62, 106], ["judah", 126, 106], ["dan", 190, 104]]],
-    [24, "Joseph keeps Simeon in Egypt, and tells the others to come back with their youngest brother. He fills their sacks with grain.", "nile_shore", [["joseph_egypt", 78, 116], ["grain_basket", 154, 58, { y: 196, loop: "" }], ["servant_male_jug", 216, 106, LEFT], ["donkey", 304, 90, { y: 192 }]]],
-    [35, "At home they open the sacks and find their money inside! They are afraid, and Jacob is very sad.", "home_room", [["jacob_sad", 104, 118, cries], ["reuben", 206, 106, LEFT], ["asher", 272, 104, LEFT], ["grain_basket", 326, 54, { y: 196, loop: "" }]]],
-  ]],
-  "GEN.43": ["The brothers go back to Egypt with Benjamin, and Joseph gives them a feast", [
-    [1, "The food is gone, and they are hungry again. Judah promises to take care of Benjamin, so Jacob lets him go.", "hills_dusk", [["jacob_older_staff", 104, 118], ["benjamin", 184, 94], ["judah", 256, 112, LEFT]]],
-    [15, "The brothers go back to Egypt with gifts, and with Benjamin.", "wilderness_desert_road", [["donkey", 60, 92, { y: 190 }], ["reuben", 134, 106], ["judah", 196, 106], ["benjamin", 252, 92], ["asher", 310, 104]]],
-    [29, "Joseph sees his little brother Benjamin. He loves him so much that he hurries to another room to cry.", "joseph_meets_benjamin", []],
-    [31, "Then Joseph washes his face and comes back. They all eat together, and Benjamin gets five times as much as anyone else!", "egypt_hall", [["joseph_egypt", 62, 114], ["reuben", 146, 104], ["benjamin", 206, 94], ["judah", 264, 104, LEFT], ["dan", 322, 102, LEFT]], { front: table(200, 198, 210) }],
-  ]],
-  "GEN.44": ["A silver cup is found in Benjamin’s sack, and Judah offers to take his place", [
-    [1, "Joseph has a servant hide his silver cup in Benjamin’s sack. He wants to see what his brothers will do.", "egypt_hall", [["joseph_egypt", 104, 118], ["servant_male_jug", 218, 110, LEFT]]],
-    [6, "The servant catches up with the brothers and looks in every sack. The cup is in Benjamin’s! They are so upset that they tear their clothes.", "silver_cup_in_benjamins_sack", []],
-    [14, "They hurry back to the city and bow down in front of Joseph.", "egypt_hall", [["joseph_egypt", 292, 118, LEFT], ["reuben", 54, 104], ["judah", 118, 106], ["benjamin", 176, 90]]],
-    [18, "Judah asks to stay as a slave so that Benjamin can go home. He knows it would break his father’s heart to lose him.", "egypt_hall", [["judah", 164, 118], ["benjamin", 78, 92], ["joseph_egypt", 270, 118, { flip: true, becomes: "joseph_egypt_sad" }]]],
-  ]],
   "GEN.46": ["Jacob travels to Egypt and hugs Joseph again", [
     [1, "Jacob sets out for Egypt with his whole family. On the way, he stops to worship God.", "hills_dusk", [["jacob_older_staff", 104, 118], ["young_man_kneeling_rust", 296, 98, LEFT]], { behind: altar(206, 186, 1) }],
     [2, "In the night, God tells Jacob not to be afraid. God will go with him to Egypt.", "hills_night", [["jacob_older_staff", 180, 122]], { light: 180 }],
