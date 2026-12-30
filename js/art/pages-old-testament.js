@@ -11,6 +11,7 @@ import { burningBushStory } from "./burning-bush.js";
 import { elijahStory } from "./elijah-the-prophet.js";
 import { gideonStory } from "./gideon.js";
 import { hannahAndSamuel } from "./hannah-and-samuel.js";
+import { jacobAndEsau } from "./jacob-and-esau.js";
 import { josephForgives } from "./joseph-forgives.js";
 import { letMyPeopleGo } from "./let-my-people-go.js";
 import { joseph } from "./joseph-the-dreamer.js";
@@ -138,19 +139,6 @@ const rebekah = (chapter) =>
     { from: 61, words: "Rebekah travels a long way and meets Isaac in the field at evening.", seconds: 11, parts: [
       backdrop("hills_dusk"), paint(grain(150)),
       put("camel", 309, 180, 100, { loop: "breathe" }), someone("man_blue", 116), someone("rebekah_joyful", 236, { flip: true, size: 110 }),
-    ] },
-  ]);
-
-// Jacob's dream on his way: a stairway to heaven, with angels (28:11-15).
-const ladder = (chapter) =>
-  storybook(chapter, "ladder", "Jacob walks alone and lies down with a stone for a pillow. He dreams of a stairway reaching up to heaven, with angels going up and down.", [
-    { from: 1, words: "Jacob leaves home and walks a long way alone.", seconds: 8, parts: [backdrop("desert_dusk"), put("stones", 300, 180, 70), someone("jacob_sad", 160, { mood: "cry" })] },
-    { from: 12, words: "He dreams of a stairway up to heaven, with angels going up and down. God promises to be with him.", seconds: 14, parts: [
-      backdrop("hills_night"), paint(starlight(), { loop: "twinkle" }),
-      paint(beam(206, 150), { at: shows(10, 35) }),
-      paint(`<path d="M150 176 L 196 0 M262 176 L 216 0 ${Array.from({ length: 9 }, (_, i) => `M${153 + i * 4.8} ${166 - i * 18} H ${259 - i * 4.8}`).join(" ")}" stroke="#ffe9a8" stroke-width="5" stroke-linecap="round" fill="none"/>`, { at: shows(12, 38) }),
-      put("angel_flying", 194, 104, 58, { ...air, loop: "float", at: { "0-20": [6, 60, 0], "40": [0, 40, 1], "100": [4, -20, 1] } }), put("angel_flying", 222, 88, 48, { ...air, flip: true, loop: "float", wait: 2, at: { "0-25": [-4, -40, 0], "45": [0, -20, 1], "100": [0, 50, 1] } }),
-      put("stones", 34, 190, 46), put("jacob_asleep", 88, 199, 147, { loop: "breathe" }),
     ] },
   ]);
 
@@ -378,13 +366,6 @@ const babel = (chapter) =>
     ] },
   ], 0);
 
-// Jacob, his father's blessing, and Esau's tears (Genesis 27:18-29, 30-38).
-const blessing = (chapter) =>
-  storybook(chapter, "blessing", "Isaac is old and cannot see. Jacob pretends to be his brother Esau, and he gets the blessing. Then Esau comes and cries.", [
-    { from: 18, words: "Isaac is old and cannot see. Jacob wears goat skins so he will feel like his brother Esau, and Isaac gives him the blessing.", seconds: 12, parts: [backdrop("jacob_receives_isaac_blessing")] },
-    { from: 30, words: "Esau comes home and finds out what Jacob did. He cries out loud.", seconds: 10, parts: [backdrop("esau_discovers_blessing", { hush: true })] },
-  ]);
-
 // Jacob meets Rachel, is tricked by Laban, and marries her too (Genesis 29:9-30).
 const rachel = (chapter) =>
   storybook(chapter, "rachel", "Jacob meets Rachel at a well. He works seven years to marry her, but her father gives him Leah instead. Then he marries Rachel too, and works seven more years.", [
@@ -533,13 +514,6 @@ const moriah = (chapter) =>
     { from: 9, words: "Abraham builds an altar and lays the wood on it.", seconds: 8, parts: [backdrop("abraham_prepares_stone_altar")] },
     { from: 11, words: "The angel of the LORD calls to Abraham to stop. Isaac is safe!", seconds: 10, parts: [backdrop("angel_stops_abraham_ram_in_brush")] },
     { from: 13, words: "God has provided a ram, caught in the bushes. Abraham names that place The LORD Will Provide.", seconds: 10, parts: [backdrop("father_son_relieved_after_rescue")] },
-  ]);
-
-// The twins grow up (25:27). Esau comes in tired and hungry and trades his birthright for stew (25:29-34).
-const stew = (chapter) =>
-  storybook(chapter, "stew", "Isaac and Rebekah have twin boys, Esau and Jacob. Esau loves to hunt, and Jacob stays by the tents. One day Esau is so hungry that he trades his birthright to Jacob for some stew.", [
-    { from: 1, words: "Isaac and Rebekah have twin boys, Esau and Jacob.", seconds: 9, parts: [backdrop("wilderness_desert_road"), paint(tent(180, 172, 1.7)), someone("man_blue", 96, { size: 110 }), someone("rebekah_joyful", 264, { size: 110, flip: true }), put("baby_in_basket", 158, 197, 62, { loop: "sway" }), put("baby_in_basket", 208, 198, 62, { wait: 2 })] },
-    { from: 29, words: "Esau comes home tired and very hungry. He trades his birthright to Jacob for a bowl of stew.", seconds: 11, parts: [backdrop("esau_sells_birthright")] },
   ]);
 
 // Daniel and his friends are taken to Babylon (1:1-7). They ask for vegetables and water (1:8-16),
@@ -711,7 +685,7 @@ const seraphs = onePicture("In the temple, Isaiah sees a bright throne, smoke, a
 const malachi = onePicture("The prophet Malachi teaches the people, with baskets of grain beside him.", "Malachi gives the people God’s message: come back to Me, and bring your whole gift.", "malachi_prophetic_teaching");
 
 export const OLD_TESTAMENT_PAGES = {
-  blessing: { caption: "Jacob takes Esau’s blessing", draw: blessing },
+  blessing: { caption: "Jacob takes Esau’s blessing", draw: jacobAndEsau },
   rachel: { caption: "Jacob meets Rachel", draw: rachel },
   tabernacle: { caption: "The cloud covers the tabernacle", draw: tabernacle },
   bronze: { caption: "People look at the bronze snake and live", draw: bronze },
@@ -742,7 +716,7 @@ export const OLD_TESTAMENT_PAGES = {
   abram: { caption: "Abram goes where God leads him", draw: abram },
   visitors: { caption: "Sarah laughs at God’s wonderful promise", draw: visitors },
   isaac: { caption: "God keeps Isaac safe", draw: moriah },
-  stew: { caption: "Esau trades his birthright for stew", draw: stew },
+  stew: { caption: "Esau trades his birthright for stew", draw: jacobAndEsau },
   vegetables: { caption: "Daniel and his friends ask for vegetables", draw: vegetables },
   samson: { caption: "God makes Samson strong", draw: samsonStory },
   kingdavid: { caption: "David dances before the Lord", draw: kingDavid },
@@ -750,7 +724,7 @@ export const OLD_TESTAMENT_PAGES = {
   stars: { caption: "God promises Abram a family as many as the stars", draw: stars },
   isaacborn: { caption: "God keeps His promise, and Isaac is born", draw: isaacBorn },
   rebekah: { caption: "God leads the way to Rebekah", draw: rebekah },
-  ladder: { caption: "God promises to be with Jacob wherever he goes", draw: ladder },
+  ladder: { caption: "God promises to be with Jacob wherever he goes", draw: jacobAndEsau },
   brothers: { caption: "Jacob and Esau hug again", draw: brothers },
   joseph: { caption: "Joseph is taken far from home", draw: joseph },
   dreams: { caption: "Joseph explains Pharaoh’s dreams", draw: joseph },
