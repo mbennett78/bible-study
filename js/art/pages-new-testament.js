@@ -1,5 +1,8 @@
 // The kids' picture books for the New Testament. Tools: js/art/picture-book.js and scenery.js.
 // Each page follows its passage, in order. God the Father is never drawn as a person.
+import { childrenAndBartimaeus } from "./let-the-children-come.js";
+import { prodigal } from "./lost-and-found.js";
+import { roof } from "./through-the-roof.js";
 import { zacchaeus } from "./zacchaeus.js";
 import { beforeTheBirth, jesusIsBorn } from "./birth-of-jesus.js";
 import { fiveLoaves } from "./five-loaves.js";
@@ -158,25 +161,14 @@ const nets = (chapter) =>
     { from: 10, words: "Jesus says to Simon Peter, “Do not be afraid.” He tells him, “From now on you will catch men.” They leave everything and follow Him.", seconds: 11, parts: [backdrop("calling_fishermen")] },
   ]);
 
-// "Let the little children come to Me" (Mark 10:13-16).
-const children = (chapter) =>
+// "Let the little children come to Me" (Matthew 19, Luke 18; Mark 10 is in let-the-children-come.js).
+const children = (chapter) => chapter === "MRK.10" ? childrenAndBartimaeus(chapter) :
   storybook(chapter, "children", "Families bring their children to Jesus. The disciples try to send them away. Jesus welcomes the children, and He blesses them. A rich young man asks Him about eternal life." + (chapter === "MAT.19" ? "" : " Later a blind man calls out to Him, and Jesus gives him his sight."), [
-    { from: { "MAT.19": 1, "MRK.10": 1, "LUK.18": 1 }, words: "Families bring their children to Jesus, but the disciples try to send them away.", seconds: 8, parts: [backdrop("flat_roof_home"), someone("jesus", 256, { size: 110 }), someone("peter_open", 188, { flip: true, size: 104 }), someone("young_woman_worried_rust", 50, { size: 104 }), someone("girl_scared", 98, { size: 76 }), someone("boy_scared", 136, { size: 74 })] },
-    { from: { "MAT.19": 14, "MRK.10": 14, "LUK.18": 16 }, words: "Jesus says, “Let the little children come to Me, and do not hinder them!” God’s kingdom belongs to people like these.", seconds: 12, parts: [backdrop("jesus_welcomes_blesses_children")] },
-    { from: { "MAT.19": 16, "MRK.10": 17, "LUK.18": 18 }, words: "A rich man asks Jesus how to have eternal life. Jesus tells him to give what he has to the poor. “Then come, follow Me.” The man is very sad.", seconds: 12, parts: [backdrop("rich_young_ruler")] },
-    { from: { "MRK.10": 46, "LUK.18": 35 }, words: "Jesus stops. He asks the blind man what he wants.", seconds: 10, parts: [backdrop("bartimaeus_seeking")] },
-    { from: { "MRK.10": 52, "LUK.18": 42 }, words: "Jesus gives him his sight. “Your faith has healed you,” He says. The man follows Jesus along the road.", seconds: 10, parts: [backdrop("bartimaeus_healed")] },
-  ]);
-
-// A son leaves home, spends everything and is hungry, and comes back. His father sees him far off,
-// runs and hugs him, and there is a feast (Luke 15:13-24).
-const prodigal = (chapter) =>
-  storybook(chapter, "prodigal", "A son leaves home and wastes all his money. He is hungry, alone and sorry, and he starts home. His father sees him far away, runs to him and hugs him, and the family celebrates.", [
-    { from: 1, words: "Jesus tells of a shepherd who has a hundred sheep and loses one. He looks until he finds it, and carries it home with joy.", seconds: 11, parts: [backdrop("lost_sheep")] },
-    { from: 11, words: "The younger son goes far away to another country, and he wastes it all.", seconds: 8, parts: [backdrop("wilderness_desert_road"), someone("elder_red_sad", 60, { size: 108 }), someone("youth_rust", 250, { size: 98 })] },
-    { from: 14, words: "Now he has nothing. He feeds pigs, and he is so hungry that their food looks good to him.", seconds: 9, parts: [backdrop("desert_dusk"), put("pig_adult", 66, 178, 80, { loop: "breathe" }), put("pig_adult", 300, 182, 86, { flip: true, loop: "breathe", wait: 2 }), someone("youth_rust_sad", 178, { mood: "cry", size: 104 }), put("piglet", 116, 198, 54, { loop: "breathe", wait: 1 }), put("piglet", 246, 199, 50, { flip: true, loop: "breathe", wait: 3 })] },
-    { from: 20, words: "His father sees him while he is still far away. He runs to his son, hugs him and kisses him.", seconds: 11, parts: [backdrop("prodigal_son_returning")] },
-    { from: 22, words: "They have a feast and celebrate! “He was lost and is found!” his father says.", seconds: 9, parts: [backdrop("home_room"), ...atTable(["man_blue", 84], ["elder_red", 148], ["youth_rust", 212], ["young_woman_joyful_plum", 274])] },
+    { from: { "MAT.19": 1, "LUK.18": 1 }, words: "Families bring their children to Jesus, but the disciples try to send them away.", seconds: 8, parts: [backdrop("flat_roof_home"), someone("jesus", 256, { size: 110 }), someone("peter_open", 188, { flip: true, size: 104 }), someone("young_woman_worried_rust", 50, { size: 104 }), someone("girl_scared", 98, { size: 76 }), someone("boy_scared", 136, { size: 74 })] },
+    { from: { "MAT.19": 14, "LUK.18": 16 }, words: "Jesus says, “Let the little children come to Me, and do not hinder them!” God’s kingdom belongs to people like these.", seconds: 12, parts: [backdrop("jesus_welcomes_blesses_children")] },
+    { from: { "MAT.19": 16, "LUK.18": 18 }, words: "A rich man asks Jesus how to have eternal life. Jesus tells him to give what he has to the poor. “Then come, follow Me.” The man is very sad.", seconds: 12, parts: [backdrop("rich_young_ruler")] },
+    { from: { "LUK.18": 35 }, words: "Jesus stops. He asks the blind man what he wants.", seconds: 10, parts: [backdrop("bartimaeus_seeking")] },
+    { from: { "LUK.18": 42 }, words: "Jesus gives him his sight. “Your faith has healed you,” He says. The man follows Jesus along the road.", seconds: 10, parts: [backdrop("bartimaeus_healed")] },
   ]);
 
 // The good shepherd cares for His sheep (John 10:11-14).
@@ -412,15 +404,6 @@ const gate = (chapter) =>
   storybook(chapter, "gate", "A man who has never walked sits by the temple gate, asking for money. Peter has no silver or gold. In the name of Jesus, he tells the man to walk, and takes his hand. The man jumps up and praises God.", [
     { from: 1, words: "A man who has never walked sits by the temple gate, asking for money.", seconds: 10, parts: [backdrop("temple_courtyard"), someone("youth_rust_sad", 124, { y: 214, size: 104 }), someone("peter_open", 220, { flip: true, size: 110 }), someone("john_apostle", 286, { size: 106, flip: true })] },
     { from: 6, words: "In the name of Jesus, Peter tells him to walk. The man jumps up and praises God!", seconds: 11, parts: [backdrop("peter_john_heal_lame_man")] },
-  ]);
-
-// The house is full. Four friends open the roof and let a man down to Jesus (Mark 2:3-5). Jesus
-// forgives him and heals him, and he walks out in front of everyone (2:11-12).
-const roof = (chapter) =>
-  storybook(chapter, "roof", "The house is so full that no one else can get in. Four friends open the roof and lower down a man who cannot walk. Jesus forgives his sins and tells him to get up, and the man walks.", [
-    { from: 1, words: "So many people come to hear Jesus that the house is full.", seconds: 8, parts: [backdrop("home_room"), someone("young_man_standing", 112, { size: 94, y: 176 }), someone("elder_red", 304, { size: 96, y: 176, flip: true }), someone("jesus", 208, { size: 112 }), someone("young_woman_standing_gold", 44, { size: 98 }), someone("isaac", 150, { size: 76, y: 198 }), someone("man_blue", 325, { size: 100, flip: true }), someone("girl_standing", 266, { size: 74, y: 198, flip: true })] },
-    { from: 3, words: "Four friends open the roof and lower down a man who cannot walk.", seconds: 12, parts: [backdrop("paralytic_lowered_roof")] },
-    { from: 5, words: "Then He says to the man, “I tell you, get up, pick up your mat, and go home.” And the man does!", seconds: 11, parts: [backdrop("home_room"), someone("elder_red", 118, { size: 98, y: 176 }), someone("young_woman_standing_gold", 46, { size: 98 }), someone("jesus", 292, { size: 114, flip: true }), put("sick_man_lying_on_mat", 202, 194, 100, { mood: "pale", at: leaves(20, 30) }), someone("sick_man_standing_joyful", 202, { size: 108, at: shows(26, 36) })] },
   ]);
 
 // Jesus is tempted in the wilderness, and answers with Scripture (Matthew 4:1-11). By the sea He calls

@@ -8,6 +8,7 @@ window.BIBLE_CONFIG = {
   supabaseAnonKey: "",      // Project Settings, API, publishable key ("sb_publishable_...")
   // The first-time password you give each new family member. The app makes them replace it
   // right after their first sign-in and never accepts it as a new password.
+  // Anyone can read this file, so it is better left empty: the family code needs no first password.
   starterPassword: "",
 };
 // With sign-in on, hide the app until someone is signed in (no flash of the app first).

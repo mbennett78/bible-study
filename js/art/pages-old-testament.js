@@ -6,6 +6,12 @@ import { BACKWARD_SECONDS, BUILD_SECONDS, CALM_SECONDS, DOVE_SECONDS, LIFT_SECON
 import { OPENS_SECONDS, RETURNS_SECONDS, WOBBLE_SECONDS, chariotsHurry, seaOpens, seaReturns, wheelsWobble } from "./red-sea.js";
 import { CARGO_SECONDS, OVERBOARD_SECONDS, STORM_SECONDS, cargo, jonahAndSailors, jonahOverboard, rowing, ship } from "./jonah-at-sea.js";
 import { DAY_SECONDS, DUST_SECONDS, GROW_SECONDS, LAND_SECONDS, LEAP_SECONDS, LIGHT_SECONDS, SWORD_SECONDS, dayAndNight, dustToMan, fishAndBirds, guardedGarden, landRises, lightComes, plantsGrow, theyLeave } from "./in-the-beginning.js";
+import { furnace } from "./friends-in-the-fire.js";
+import { burningBushStory } from "./burning-bush.js";
+import { elijahStory } from "./elijah-the-prophet.js";
+import { josephForgives } from "./joseph-forgives.js";
+import { letMyPeopleGo } from "./let-my-people-go.js";
+import { joseph } from "./joseph-the-dreamer.js";
 import { wallsOfJericho } from "./walls-of-jericho.js";
 import { danielAndTheLions } from "./daniel-and-the-lions.js";
 import { RIVER_SECONDS, amongTheReeds, heIsCrying, makingTheBasket, princessSees, sisterWatches } from "./moses-basket.js";
@@ -161,17 +167,6 @@ const brothers = (chapter) =>
     ] },
   ]);
 
-// Jacob gives Joseph a special coat (37:3). His brothers throw him in an empty pit (37:23-24), and
-// he is taken to Egypt (37:28).
-const joseph = (chapter) =>
-  storybook(chapter, "coat", "Jacob gives Joseph a beautiful coat. Joseph's brothers are jealous. They put him in an empty pit, and he is afraid. Then traders with camels take him far away to Egypt. His father cries for him.", [
-    { from: 1, words: "Jacob gives Joseph a beautiful coat, and his brothers are jealous.", seconds: 9, parts: [backdrop("joseph_receives_colorful_coat")] },
-    { from: 5, words: "Joseph tells them his dream: their bundles of grain bowed down to his. His brothers are angry.", seconds: 10, parts: [backdrop("joseph_dreams_of_sheaves")] },
-    { from: 23, words: "Joseph’s brothers take his coat and put him in an empty pit.", seconds: 10, parts: [backdrop("joseph_in_the_pit")] },
-    { from: 25, words: "They sell Joseph to traders with camels, who take him far away to Egypt.", seconds: 11, parts: [backdrop("joseph_sold_to_travelers")] },
-    { from: 31, words: "The brothers dip the coat in goat’s blood and bring it to their father. Jacob thinks Joseph is dead, and he cries.", seconds: 11, parts: [backdrop("jacob_grieves_over_robe", { hush: true })] },
-  ]);
-
 // A mother hides her baby in a basket among the reeds, and his sister watches (2:3-4). Pharaoh's
 // daughter finds him crying and is sorry for him (2:5-6), and his own mother nurses him (2:8-9).
 const babyMoses = (chapter) =>
@@ -194,13 +189,6 @@ const babyMoses = (chapter) =>
     { from: 10, words: "When he is older, his mother brings him to Pharaoh’s daughter, and he becomes her son. She names him Moses. “I drew him out of the water,” she says.", seconds: 11, parts: [
       backdrop("egypt_hall"), someone("young_woman_standing_plum", 88, { size: 112 }), someone("samuel_boy", 164, { size: 74, y: 192 }), someone("esther", 246, { size: 124, flip: true }),
     ] },
-  ]);
-
-// The bush burns and is not burned up; Moses takes off his sandals and hides his face (3:1-6).
-const bush = (chapter) =>
-  storybook(chapter, "bush", "Moses cares for sheep in the desert. He sees a bush full of fire that does not burn up. He takes off his sandals, for the ground is holy, and he covers his face.", [
-    { from: 1, words: "Moses is watching the sheep when he sees a bush on fire, and it does not burn up.", seconds: 9, parts: [backdrop("moses_burning_bush_spotted")] },
-    { from: 4, words: "God calls to him from the bush. Moses takes off his sandals, for the ground is holy, and he hides his face.", seconds: 11, parts: [backdrop("moses_barefoot_before_bush")] },
   ]);
 
 // Trapped at the sea and afraid (14:9-12), Moses stretches out his hand and the water stands like a
@@ -285,17 +273,6 @@ const solomon = (chapter) =>
   storybook(chapter, "solomon", "Young King Solomon dreams at night. He asks God for wisdom to care for the people well. God is pleased.", [
     { from: 1, words: "God speaks to King Solomon in a dream, and Solomon asks for wisdom.", seconds: 12, parts: [backdrop("palace_night"), paint(beam(200, 190), { at: shows(20, 60) }), put("solomon_asleep", 196, 200, 185, { loop: "breathe" }), put("lamp_on_table", 318, 188, 62)] },
     { from: 15, words: "Solomon wakes up. God has made him very wise.", seconds: 10, parts: [backdrop("stone_hall"), someone("solomon", 190, { size: 122 }), someone("man_green", 296, { flip: true, size: 98 }), put("scroll_on_reading_stand", 118, 194, 64)] },
-  ]);
-
-// Elijah repairs the Lord's altar and pours on water; fire falls from heaven (18:30-39).
-const elijah = (chapter) =>
-  storybook(chapter, "elijah", "Elijah builds God's altar of stones and pours water all over it. He prays, and fire comes down from heaven. The people see that the Lord is God.", [
-    { from: 1, words: "Elijah builds God’s altar again with stones, and water is poured all over it.", seconds: 9, parts: [backdrop("hill_country_olive_fig_trees"), paint(altar(226, 186, 1.25)), put("water_pitcher", 292, 194, 44), put("water_pitcher", 322, 190, 40), someone("elijah_staff_serious", 116, { size: 114 })] },
-    { from: 36, words: "Elijah prays, and fire comes down from heaven. The people see that the Lord is God.", seconds: 14, parts: [
-      backdrop("hills_dusk"), paint(beam(206, 90, "#ffd98a"), { at: shows(18, 30) }), paint(altar(206, 178, 1.25)),
-      paint(flames(206, 130, 1.25), { loop: "flicker", at: { "0-18": [0, -190, 0], "34-100": [0, 0, 1] } }), someone("elijah_prayer", 100, { size: 110 }),
-      someone("man_green", 296, { size: 90, flip: true }), someone("man_blue", 329, { size: 86, flip: true, y: 180 }),
-    ] },
   ]);
 
 // Jonah sails the other way; a storm (1:3-4). A great fish swallows him, and he prays (1:17-2:1). On
@@ -415,56 +392,6 @@ const babel = (chapter) =>
     ] },
   ], 0);
 
-// Pharaoh dreams of seven fat cows and seven thin ones (41:1-4). Joseph says the answer comes from
-// God (41:16, 25-36), and he is put in charge and stores up grain (41:41-49).
-const herd = (name, y, wait) => [0, 1, 2, 3, 4, 5, 6].map((i) => put(name, 172 + (i % 4) * 46 + (i > 3 ? 22 : 0), y + (i > 3 ? 26 : 0), 40, { ...air, loop: "breathe", wait: wait + i * 0.7 }));
-const dreams = (chapter) =>
-  storybook(chapter, "cows", "Pharaoh dreams of seven fat cows and seven thin cows, and he is troubled. Joseph tells him the meaning, which comes from God. Pharaoh puts Joseph in charge, and he stores up grain so people will have food.", [
-    { from: 1, words: "Pharaoh dreams of seven fat cows and seven thin cows, and he is troubled.", seconds: 12, parts: [
-      backdrop("egypt_hall"), paint(`<rect width="360" height="200" fill="#1d2450" opacity=".5"/>`), someone("pharaoh_troubled", 74, { size: 116 }), paint(`<path d="M150 92 C 118 60, 160 14, 206 26 C 230 4, 296 6, 312 26 C 356 28, 368 86, 336 104 C 344 150, 280 164, 244 146 C 200 164, 144 146, 150 92 Z" fill="#dff0f4" stroke="#fff" stroke-width="3"/><circle cx="126" cy="104" r="7" fill="#dff0f4"/><circle cx="112" cy="112" r="4" fill="#dff0f4"/>`),
-      ...herd("cow", 70, 0), ...herd("cow_thin", 118, 1).map((cow) => ({ ...cow, at: shows(38, 55) })),
-    ] },
-    { from: 14, words: "Joseph tells him the meaning, which comes from God.", seconds: 10, parts: [backdrop("joseph_interprets_pharaoh_dreams")] },
-    { from: 39, words: "Pharaoh puts Joseph in charge, and he stores up grain so people will have food.", seconds: 11, parts: [backdrop("joseph_governs_egypt_grain")] },
-  ]);
-
-// Joseph weeps and tells his brothers who he is; they are afraid. He forgives them (45:1-15; 50:15-21).
-const forgive = (chapter) =>
-  storybook(chapter, "forgive", "Joseph's brothers are afraid when they learn who he is. Joseph cries. He tells them not to be afraid, for God used it all to save lives, and he hugs them. Their father Jacob hears that Joseph is alive.", [
-    { from: 1, words: "Joseph cries and tells his brothers who he is. They are afraid, but he tells them God sent him ahead to save lives, and he hugs them.", seconds: 12, parts: [backdrop("joseph_reveals_himself")] },
-    { from: 25, words: "The brothers tell Jacob that Joseph is alive! He cannot believe it, until he sees the wagons Joseph sent.", seconds: 11, parts: [backdrop("jacob_learns_joseph_alive")] },
-  ]);
-
-// Moses and Aaron ask Pharaoh to let the people go, and he will not (5:1-2). Trouble after trouble
-// comes to Egypt; locusts are one of them (10:12-15).
-const pharaoh = (chapter) =>
-  storybook(chapter, "letgo", "Moses and Aaron ask Pharaoh to let God's people go. Pharaoh says no, again and again. God sends one trouble after another to Egypt, and still Pharaoh will not listen.", [
-    { from: { "EXO.5": 1 }, words: "Moses and Aaron ask Pharaoh to let God’s people go. Pharaoh says no.", seconds: 10, parts: [backdrop("egypt_hall"), someone("moses_staff_solemn", 128, { size: 112 }), someone("man_green", 58, { size: 104 }), someone("pharaoh_angry", 272, { mood: "blush", size: 120 })] },
-    { from: { "EXO.5": 6 }, words: "Now Pharaoh makes God’s people work even harder. They are tired and sad, and Moses prays.", seconds: 10, parts: [backdrop("wilderness_desert_road"), put("stones", 318, 186, 90), someone("moses_kneeling_prayer", 92, { size: 108 }), someone("man_blue_sad", 206, { size: 98, flip: true }), someone("youth_rust_sad", 262, { mood: "cry", size: 92, flip: true })] },
-    { from: { "EXO.6": 1 }, words: "God tells Moses that He has heard His people crying. He will bring them out of Egypt.", seconds: 10, parts: [backdrop("desert_road_dawn"), paint(beam(180, 170), { at: shows(10, 40) }), someone("moses_kneeling_prayer", 180, { size: 114 })] },
-    { from: { "EXO.6": 9 }, words: "Moses tells the people, but they are too sad and tired to listen.", seconds: 9, parts: [backdrop("wilderness_desert_road"), someone("moses_staff_solemn", 98, { size: 114 }), someone("man_blue_sad", 214, { size: 98, flip: true }), someone("young_woman_crying_rust", 272, { mood: "cry", size: 98, flip: true }), someone("youth_rust_sad", 324, { size: 92, flip: true })] },
-    { from: { "EXO.7": 1 }, words: "Aaron throws down his staff, and it becomes a snake. Pharaoh still will not listen.", seconds: 10, parts: [backdrop("egypt_hall"), someone("moses_staff_solemn", 48, { size: 112 }), someone("man_green", 112, { size: 104 }), put("serpent", 188, 194, 66, { loop: "breathe" }), someone("pharaoh_angry", 286, { mood: "blush", size: 120 })] },
-    { from: { "EXO.7": 14 }, words: "The river turns to blood, and no one can drink from it. Pharaoh will not let the people go.", seconds: 11, parts: [backdrop("nile_turned_red")] },
-    { from: { "EXO.8": 1 }, words: "Frogs come up from the river. They are in the houses, the beds and the bowls!", seconds: 11, parts: [backdrop("frogs")] },
-    { from: { "EXO.8": 16 }, words: "The dust turns into tiny gnats, all over the people and the animals.", seconds: 11, parts: [backdrop("gnats")] },
-    { from: { "EXO.8": 20 }, words: "Thick swarms of flies fill the houses of Egypt. There are none where God’s people live.", seconds: 11, parts: [backdrop("flies")] },
-    { from: { "EXO.9": 1 }, words: "The animals of Egypt get sick and die. The animals of God’s people are well.", seconds: 11, parts: [backdrop("livestock_disease")] },
-    { from: { "EXO.9": 8 }, words: "Painful sores break out on the people of Egypt. Still Pharaoh will not listen.", seconds: 11, parts: [backdrop("boils")] },
-    { from: { "EXO.9": 13 }, words: "Terrible hail falls on Egypt, with thunder and lightning. The plants in the fields are ruined.", seconds: 11, parts: [backdrop("hail")] },
-    { from: { "EXO.10": 1 }, words: "Locusts cover the land and eat every green plant the hail left.", seconds: 11, parts: [backdrop("locusts")] },
-    { from: { "EXO.10": 21 }, words: "It is dark in Egypt for three days. But there is light where God’s people live.", seconds: 11, parts: [backdrop("darkness")] },
-    { from: { "EXO.11": 1 }, words: "God tells Moses there will be one more trouble, the saddest of all. Then Pharaoh will let the people go.", seconds: 10, parts: [backdrop("desert_dusk"), someone("moses_kneeling_prayer", 180, { size: 114 })] },
-    { from: { "EXO.11": 4 }, words: "Moses warns Pharaoh, but Pharaoh will not listen.", seconds: 9, parts: [backdrop("egypt_hall"), someone("moses_staff_raised", 104, { size: 114 }), someone("pharaoh_angry", 266, { mood: "blush", size: 120 })] },
-  ]);
-
-// The doorframes are marked (12:22-23), and families eat the first Passover, ready to leave (12:8-11).
-const passover = (chapter) =>
-  storybook(chapter, "passover", "It is night in Egypt. God's people have marked their doorframes, and God passes over their homes. Inside, a family eats together, dressed and ready for a long trip.", [
-    { from: 1, words: "God’s people mark their doorframes, so God will pass over their homes.", seconds: 9, parts: [backdrop("passover_doorway")] },
-    { from: 8, words: "Each family eats together, dressed and ready for a long trip.", seconds: 12, parts: [backdrop("home_night"), someone("elder_red", 60, { ...air, size: 108 }), someone("girl_standing", 124, { ...air, size: 80 }), someone("man_green", 270, { ...air, size: 108, flip: true }), someone("youth_rust", 212, { ...air, size: 86, flip: true }), paint(table(170, 198, 250)), someone("young_woman_standing_plum", 316, { size: 104, flip: true })] },
-    { from: 29, words: "In every home of Egypt someone has died, and there is loud crying. God’s people are safe. Pharaoh tells them to go.", seconds: 11, parts: [backdrop("passover_mourning", { hush: true })], gentle: [backdrop("passover_doorway", { hush: true })] },
-  ]);
-
 // Jacob, his father's blessing, and Esau's tears (Genesis 27:18-29, 30-38).
 const blessing = (chapter) =>
   storybook(chapter, "blessing", "Isaac is old and cannot see. Jacob pretends to be his brother Esau, and he gets the blessing. Then Esau comes and cries.", [
@@ -507,17 +434,6 @@ const gideon = (chapter) =>
     { from: 19, words: "They break the jars, the lights blaze, they shout, and the enemy army runs away.", seconds: 13, parts: [
       backdrop("hills_night"), ...[60, 130, 200, 270, 330].map((x, i) => paint(tent(x, 138 + (i % 2) * 6, 0.42))),
       ...[["joshua", 180], ["man_green", 104], ["youth_rust", 256], ["man_blue", 34], ["elisha", 316]].flatMap(([n, x], i) => [someone(n, x, { size: 98 }), put("water_pitcher", x + 34, 192, 32, { at: { "0-12": [0, 0, 1], "18-100": [0, 6, 0, 0.6, 50] } }), paint(`<path d="M${x + 34} 178 v-34" stroke="#6f4424" stroke-width="5" stroke-linecap="round"/>${flames(x + 34, 148, 0.42)}`, { loop: "flicker", wait: i * 0.2, at: shows(14, 20) })]),
-    ] },
-  ]);
-
-// A chariot and horses of fire, and Elijah goes up in a whirlwind; Elisha picks up his cloak (2:11-13).
-const elisha = (chapter) =>
-  storybook(chapter, "whirlwind", "Elijah and Elisha walk together. A chariot and horses of fire appear, and Elijah goes up to heaven in a whirlwind. Elisha calls out to him, and then picks up his cloak.", [
-    { from: 1, words: "Elijah and Elisha walk together.", seconds: 8, parts: [backdrop("wilderness_desert_road"), someone("elijah_staff_serious", 176, { size: 110 }), someone("elisha", 98, { size: 106 })] },
-    { from: 11, words: "A chariot and horses of fire appear, and Elijah goes up to heaven in a whirlwind. Elisha is left with his cloak.", seconds: 14, parts: [
-      backdrop("desert_dusk"), paint(beam(214, 210), { at: shows(4, 18) }),
-      put("fiery_chariot_and_horses", 250, 140, 146, { ...air, at: shows(6, 20) }), put("elijah_awe", 150, 96, 76, { ...air, at: shows(24, 38) }),
-      someone("elisha_startled", 92, { size: 108, at: leaves(70, 76) }), someone("elisha_mantle_grieving", 92, { mood: "cry", size: 112, at: shows(68, 76) }),
     ] },
   ]);
 
@@ -587,23 +503,6 @@ const jobStorm = (chapter) =>
 const jobHappy = () =>
   pictureBook("jobhappy", "God gives Job back more than he had before. His home is full of family, and his animals fill the fields.", [
     { seconds: 16, parts: [backdrop("hill_country_olive_fig_trees"), paint(house(60, 160, 0.85)), put("camel", 316, 164, 84, { loop: "breathe" }), put("donkey_foal", 262, 160, 66, { loop: "breathe", wait: 2 }), someone("job", 170, { size: 116 }), someone("old_woman_standing", 96, { size: 98 }), someone("samuel_boy", 224, { size: 78 }), someone("young_woman_standing_gold", 284, { size: 92, flip: true }), put("lamb", 334, 199, 42, { loop: "breathe" })] },
-  ]);
-
-// The king's gold statue (3:1)
-export const GOLD_STATUE = shaded(["#ffeaa0", "#e6b23a", "#8f6114"], (gold) => `<g stroke="#6f4a10" stroke-width="1.6" stroke-linejoin="round" fill="${gold}"><path d="M34 182 v-9 h62 v9 Z M41 173 v-10 h48 v10 Z"/><path d="M50 163 C 51 140, 51 128, 49 112 H 81 C 79 128, 79 140, 80 163 Z"/><path d="M42 92 C 42 80, 54 76, 65 76 C 76 76, 88 80, 88 92 C 88 104, 82 114, 65 114 C 48 114, 42 104, 42 92 Z"/><path d="M53 58 C 53 46, 77 46, 77 58 V 66 C 77 80, 53 80, 53 66 Z"/><path d="M50 57 C 50 36, 80 36, 80 57 Z"/></g><path d="M46 100 C 56 90, 74 90, 84 100 M50 106 C 60 98, 70 98, 80 106 M57 116 V 162 M65 116 V 162 M73 116 V 162 M50 57 H 80 M59 65 h3 M68 65 h3 M61 71 h8" fill="none" stroke="#6f4a10" stroke-width="1.2" stroke-linecap="round" opacity=".7"/><path d="M53 84 C 50 88, 49 92, 49 97 M54 120 V 158 M58 44 C 55 47, 54 50, 54 54" fill="none" stroke="#fff6cf" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>`, { x2: 1, y2: 0.3 });
-
-// The king is furious that three men will not bow (3:13-19). In the fire he sees four, walking and
-// unharmed (3:24-25). They come out without a singed hair (3:26-27).
-const furnace = (chapter) =>
-  storybook(chapter, "furnace", "Three friends will not bow to the king's gold statue, and the king is furious. They are thrown into a blazing furnace. The king sees a fourth one with them in the fire, and they are not hurt. They come out safe.", [
-    { from: 1, words: "Three friends will not bow to the king’s gold statue, and the king is furious.", seconds: 9, parts: [
-      backdrop("wilderness_desert_road"), paint(GOLD_STATUE),
-      someone("nebuchadnezzar_angry", 134, { mood: "blush", size: 114 }), someone("shadrach_calm", 216, { size: 100, flip: true }), someone("meshach_calm", 270, { size: 100, flip: true }), someone("abednego_calm", 324, { size: 100, flip: true }),
-    ] },
-    { from: 19, words: "They are thrown into a blazing fire. But the king sees a fourth one with them, and they are not hurt!", seconds: 13, parts: [
-      backdrop("furnace_fourth_figure"), someone("nebuchadnezzar_startled", 46, { size: 108 }),
-    ] },
-    { from: 26, words: "They come out safe, and the king praises their God.", seconds: 9, parts: [backdrop("wilderness_desert_road"), someone("nebuchadnezzar_awed", 78, { size: 114 }), someone("shadrach_joyful", 172, { size: 104 }), someone("meshach_joyful", 240, { size: 104 }), someone("abednego_joyful", 308, { size: 104 })] },
   ]);
 
 // God tells Abram to go, and he sets out with Sarai, Lot and all they had; he builds an altar and
@@ -689,19 +588,6 @@ const nathan = (chapter) =>
   storybook(chapter, "nathan", "King David has done wrong. Nathan tells him a story about a poor man's one little lamb. David understands, and he tells God that he has sinned.", [
     { from: 1, words: "King David has done wrong. God sends Nathan to tell him a story about a poor man and his one little lamb.", seconds: 11, parts: [backdrop("stone_hall"), someone("elder_red", 104, { size: 112 }), put("lamb", 178, 197, 44), someone("david_king_standing", 264, { size: 118, flip: true })] },
     { from: 13, words: "David is very sorry. He says he has sinned against the LORD, and Nathan tells him God has taken away his sin.", seconds: 11, parts: [backdrop("stone_hall"), paint(beam(214, 130), { at: shows(20, 50) }), someone("david_king_kneeling_sorry", 214, { size: 116 }), someone("elder_red", 98, { size: 110 })] },
-  ]);
-
-// Ravens bring Elijah bread and meat by the brook (1 Kings 17:4-6). A widow shares her last flour, and
-// the jar and the jug never run out (17:10-16). Her son dies, Elijah prays, and he lives (17:17-23).
-const ravens = (chapter) =>
-  storybook(chapter, "ravens", "There is no rain. Elijah stays by a brook, and ravens bring him food. A widow shares her last flour and oil, and God keeps them from running out. When her son dies, Elijah prays, and the boy lives again.", [
-    { from: 1, words: "There is no rain. God sends Elijah to a brook, and ravens bring him bread and meat.", seconds: 11, parts: [
-      backdrop("rocky_spring_oasis"), someone("elijah_awe", 112, { size: 112 }), ...[[214, 74, 54, 10, 55], [286, 100, 60, 30, 75]].map(([x, y, size, start, end], i) => put("raven_flying", x, y, size, { ...air, flip: true, loop: "float", wait: i * 1.1, at: { [`0-${start}`]: [190, -60, 1], [`${end}-100`]: [0, 0, 1] } })),
-      put("stones", 180, 198, 52), put("flatbread_plate", 178, 178, 34, { shade: false, at: shows(60, 75) }),
-    ] },
-    { from: 8, words: "At the town gate he meets a widow. She has only a little flour and oil left for herself and her son.", seconds: 10, parts: [backdrop("ancient_fortress_gate"), someone("elijah", 88, { size: 114 }), someone("young_woman_crying_plum", 226, { mood: "cry", size: 104, flip: true }), someone("samuel_boy_sad", 312, { size: 76 })] },
-    { from: 14, words: "She makes bread for Elijah first. God keeps the flour and the oil from running out.", seconds: 11, parts: [backdrop("home_room"), someone("elijah", 74, { size: 112, y: 182 }), someone("samuel_boy", 204, { size: 82, y: 172 }), someone("young_woman_joyful_plum", 302, { size: 108, y: 176 }), paint(table(160, 200, 150)), put("water_pitcher", 220, 178, 44)] },
-    { from: 17, words: "Her son becomes ill and dies. Elijah prays, and God gives the boy his life back.", seconds: 13, parts: [backdrop("home_room_2"), paint(beam(206, 170), { at: shows(40, 60) }), someone("elijah_prayer", 84, { size: 108 }), put("samuel_boy_ill", 214, 200, 152, { at: leaves(56, 66) }), someone("samuel_boy", 206, { size: 82, at: shows(56, 66) })] },
   ]);
 
 // The people make a gold calf while Moses is on the mountain (Exodus 32:1-6). He comes down with the
@@ -835,16 +721,6 @@ const potter = (chapter) =>
     { from: 5, words: "God says His people are like that clay in the potter’s hand.", seconds: 10, parts: [backdrop("jeremiah_potter")] },
   ]);
 
-// Elijah is afraid and runs away (1 Kings 19:3-4). An angel brings bread and water (19:5-8). Wind, earthquake,
-// fire, and then a whisper (19:11-13). Elisha follows him (19:19-21).
-const whisper = (chapter) =>
-  storybook(chapter, "whisper", "Elijah is afraid and runs into the desert. An angel brings him bread and water. On a mountain there is a strong wind, an earthquake and a fire, and then a soft whisper, and God speaks to him. Then Elijah finds Elisha.", [
-    { from: 1, words: "Queen Jezebel wants to hurt Elijah. He is afraid, and he runs away into the desert.", seconds: 9, parts: [backdrop("wilderness_desert_road"), someone("elijah_awe", 200, { size: 114 })] },
-    { from: 5, words: "He is so tired that he lies down under a tree. An angel wakes him and gives him bread and water.", seconds: 11, parts: [backdrop("wilderness_desert_road"), put("olive_tree", 70, 182, 140, { loop: "sway" }), paint(beam(262, 150), { at: shows(10, 30) }), someone("elijah_prayer", 126, { size: 108 }), put("angel_standing", 262, 172, 112, { ...air, at: shows(10, 35) }), put("flatbread_plate", 186, 197, 40, { at: shows(30, 45) }), put("water_pitcher", 222, 198, 40, { at: shows(30, 45) })] },
-    { from: 9, words: "On the mountain there is a great wind, an earthquake and a fire. Then comes a soft whisper. Elijah covers his face with his cloak, and God speaks to him.", seconds: 13, parts: [backdrop("elijah_cave_whisper")] },
-    { from: 19, words: "Elijah finds Elisha plowing a field, and puts his cloak on him. Elisha leaves home and goes with him.", seconds: 9, parts: [backdrop("green_pasture"), put("ox", 316, 182, 100, { loop: "breathe" }), someone("elijah", 104, { size: 114 }), someone("elisha", 212, { size: 108, flip: true })] },
-  ]);
-
 // Bringing an offering to the tent of meeting (Leviticus 1): only the bringing is shown.
 const offering = (chapter) =>
   storybook(chapter, "offering", "A man brings a lamb to the priest beside the altar, at the tent where God's people worship.", [
@@ -871,7 +747,7 @@ export const OLD_TESTAMENT_PAGES = {
   seraphs: { caption: "Isaiah sees the LORD’s glory", draw: seraphs },
   malachi: { caption: "Malachi speaks for God", draw: malachi },
   offering: { caption: "Bringing an offering to God", draw: offering },
-  ravens: { caption: "Ravens bring Elijah food, and a widow shares her last bread", draw: ravens },
+  ravens: { caption: "Ravens bring Elijah food, and a widow shares her last bread", draw: elijahStory },
   calf: { caption: "The gold calf and the broken tablets", draw: calf },
   rooftop: { caption: "King David does wrong", draw: rooftop },
   bones: { caption: "Ezekiel sees dry bones come to life", draw: bones },
@@ -883,7 +759,7 @@ export const OLD_TESTAMENT_PAGES = {
   balaam: { caption: "Balaam’s donkey sees the angel", draw: balaam },
   writing: { caption: "Daniel reads the writing on the wall", draw: writing },
   potter: { caption: "Jeremiah watches the potter", draw: potter },
-  whisper: { caption: "God speaks to Elijah in a whisper", draw: whisper },
+  whisper: { caption: "God speaks to Elijah in a whisper", draw: elijahStory },
   fall: { caption: "Adam and Eve hide, and God calls to them", draw: fall },
   ark: { caption: "God keeps Noah and his family safe", draw: noah },
   rainbow: { caption: "God sets His rainbow in the clouds as a promise", draw: rainbow },
@@ -902,12 +778,12 @@ export const OLD_TESTAMENT_PAGES = {
   ladder: { caption: "God promises to be with Jacob wherever he goes", draw: ladder },
   brothers: { caption: "Jacob and Esau hug again", draw: brothers },
   joseph: { caption: "Joseph is taken far from home", draw: joseph },
-  dreams: { caption: "Joseph explains Pharaoh’s dreams", draw: dreams },
-  forgive: { caption: "Joseph forgives his brothers", draw: forgive },
+  dreams: { caption: "Joseph explains Pharaoh’s dreams", draw: joseph },
+  forgive: { caption: "Joseph forgives his brothers", draw: josephForgives },
   basket: { caption: "Baby Moses is kept safe", draw: babyMoses },
-  bush: { caption: "God speaks to Moses from the burning bush", draw: bush },
-  pharaoh: { caption: "Moses and Aaron ask Pharaoh to let God’s people go", draw: pharaoh },
-  passover: { caption: "God’s people share the first Passover supper", draw: passover },
+  bush: { caption: "God speaks to Moses from the burning bush", draw: burningBushStory },
+  pharaoh: { caption: "Moses and Aaron ask Pharaoh to let God’s people go", draw: letMyPeopleGo },
+  passover: { caption: "God’s people share the first Passover supper", draw: letMyPeopleGo },
   sea: { caption: "God opens a way through the sea", draw: sea },
   miriam: { caption: "Miriam and the women sing to the Lord", draw: miriam },
   manna: { caption: "God sends bread from heaven in the desert", draw: manna },
@@ -920,8 +796,8 @@ export const OLD_TESTAMENT_PAGES = {
   anointing: { caption: "God chooses David", draw: anointing },
   giant: { caption: "God helps David stand up to Goliath", draw: giant },
   solomon: { caption: "Solomon asks God for wisdom", draw: solomon },
-  elijah: { caption: "Elijah prays, and God answers with fire", draw: elijah },
-  elisha: { caption: "Elijah goes up to heaven in a whirlwind", draw: elisha },
+  elijah: { caption: "Elijah prays, and God answers with fire", draw: elijahStory },
+  elisha: { caption: "Elijah goes up to heaven in a whirlwind", draw: elijahStory },
   oil: { caption: "God fills every jar with oil for the widow", draw: oil },
   naaman: { caption: "Naaman dips seven times in the Jordan and is healed", draw: naaman },
   josiah: { caption: "King Josiah hears God’s Word read aloud", draw: josiah },

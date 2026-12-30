@@ -135,31 +135,6 @@ const OLD_TESTAMENT = {
     [20, "Jacob sets up a stone where Rachel is buried, so that she will be remembered.", "desert_dusk", [["stones", 230, 72, { y: 196, loop: "" }], ["jacob_sad", 132, 116]], { hush: true }],
     [27, "Jacob comes home to his old father, Isaac.", "hill_country_olive_fig_trees", [["jacob", 124, 118], ["elder_red", 230, 114, LEFT]]],
   ]],
-  "GEN.40": ["In prison, Joseph listens to two men tell their dreams", [
-    [1, "Joseph is in prison in Egypt. Pharaoh’s cupbearer and his baker are put there too.", "stone_hall", [["boy_standing", 98, 112], ["man_blue_sad", 206, 110, LEFT], ["man_green_sad", 276, 110, LEFT]], { dark: 0.42 }],
-    [5, "One night each of them has a strange dream. Joseph sees that they are sad. He says that God can tell what dreams mean.", "joseph_interprets_prison_dreams", []],
-    [20, "Three days later it all happens just as Joseph said. The cupbearer goes back to work for Pharaoh.", "egypt_hall", [["man_blue", 112, 112], ["pharaoh_talking", 250, 122, LEFT]]],
-    [23, "Joseph had asked the cupbearer to remember him. But he forgets, and Joseph has to wait.", "stone_hall", [["boy_standing", 180, 116]], { dark: 0.42 }],
-  ]],
-  "GEN.42": ["Joseph’s brothers come to Egypt for food, and they do not know who he is", [
-    [1, "There is no food at home. Jacob sends ten of his sons to Egypt to buy grain. Benjamin, the youngest, stays with him.", "hills_dusk", [["jacob_older_staff", 96, 116], ["benjamin", 46, 88], ["judah", 196, 106], ["reuben", 262, 106], ["levi", 322, 104]]],
-    [6, "The brothers bow down before the governor of Egypt. It is Joseph! He knows them, but they do not know him.", "joseph_brothers_first_trip", []],
-    [21, "The brothers say they are being punished for what they did to Joseph. He understands them, and he turns away and cries.", "egypt_hall", [["joseph_egypt_sad", 292, 116, cries], ["reuben", 62, 106], ["judah", 126, 106], ["dan", 190, 104]]],
-    [24, "Joseph keeps Simeon in Egypt, and tells the others to come back with their youngest brother. He fills their sacks with grain.", "nile_shore", [["joseph_egypt", 78, 116], ["grain_basket", 154, 58, { y: 196, loop: "" }], ["servant_male_jug", 216, 106, LEFT], ["donkey", 304, 90, { y: 192 }]]],
-    [35, "At home they open the sacks and find their money inside! They are afraid, and Jacob is very sad.", "home_room", [["jacob_sad", 104, 118, cries], ["reuben", 206, 106, LEFT], ["asher", 272, 104, LEFT], ["grain_basket", 326, 54, { y: 196, loop: "" }]]],
-  ]],
-  "GEN.43": ["The brothers go back to Egypt with Benjamin, and Joseph gives them a feast", [
-    [1, "The food is gone, and they are hungry again. Judah promises to take care of Benjamin, so Jacob lets him go.", "hills_dusk", [["jacob_older_staff", 104, 118], ["benjamin", 184, 94], ["judah", 256, 112, LEFT]]],
-    [15, "The brothers go back to Egypt with gifts, and with Benjamin.", "wilderness_desert_road", [["donkey", 60, 92, { y: 190 }], ["reuben", 134, 106], ["judah", 196, 106], ["benjamin", 252, 92], ["asher", 310, 104]]],
-    [29, "Joseph sees his little brother Benjamin. He loves him so much that he hurries to another room to cry.", "joseph_meets_benjamin", []],
-    [31, "Then Joseph washes his face and comes back. They all eat together, and Benjamin gets five times as much as anyone else!", "egypt_hall", [["joseph_egypt", 62, 114], ["reuben", 146, 104], ["benjamin", 206, 94], ["judah", 264, 104, LEFT], ["dan", 322, 102, LEFT]], { front: table(200, 198, 210) }],
-  ]],
-  "GEN.44": ["A silver cup is found in Benjamin’s sack, and Judah offers to take his place", [
-    [1, "Joseph has a servant hide his silver cup in Benjamin’s sack. He wants to see what his brothers will do.", "egypt_hall", [["joseph_egypt", 104, 118], ["servant_male_jug", 218, 110, LEFT]]],
-    [6, "The servant catches up with the brothers and looks in every sack. The cup is in Benjamin’s! They are so upset that they tear their clothes.", "silver_cup_in_benjamins_sack", []],
-    [14, "They hurry back to the city and bow down in front of Joseph.", "egypt_hall", [["joseph_egypt", 292, 118, LEFT], ["reuben", 54, 104], ["judah", 118, 106], ["benjamin", 176, 90]]],
-    [18, "Judah asks to stay as a slave so that Benjamin can go home. He knows it would break his father’s heart to lose him.", "egypt_hall", [["judah", 164, 118], ["benjamin", 78, 92], ["joseph_egypt", 270, 118, { flip: true, becomes: "joseph_egypt_sad" }]]],
-  ]],
   "GEN.46": ["Jacob travels to Egypt and hugs Joseph again", [
     [1, "Jacob sets out for Egypt with his whole family. On the way, he stops to worship God.", "hills_dusk", [["jacob_older_staff", 104, 118], ["young_man_kneeling_rust", 296, 98, LEFT]], { behind: altar(206, 186, 1) }],
     [2, "In the night, God tells Jacob not to be afraid. God will go with him to Egypt.", "hills_night", [["jacob_older_staff", 180, 122]], { light: 180 }],
@@ -196,13 +171,6 @@ const OLD_TESTAMENT = {
     [11, "He makes them slaves, and they have to work very hard with clay and bricks.", "wilderness_desert_road", [["stones", 60, 92, { loop: "" }], ["man_blue_sad", 138, 108], ["youth_rust_sad", 206, 96], ["man_green_sad", 278, 108, LEFT], ["stones", 330, 70, { loop: "" }]]],
     [15, "Pharaoh gives a terrible order: the baby boys must not live. But two midwives, Shiphrah and Puah, honor God, and they do not obey him.", "egypt_hall", [["pharaoh_angry", 290, 122, angryLeft], ["young_woman_standing_blue", 92, 112], ["young_woman_standing_gold", 160, 112]]],
     [20, "The babies live! God is good to the midwives and gives them families of their own.", "home_room", [["young_woman_joyful_blue", 116, 114], ["baby_in_basket", 180, 78, { y: 198, loop: "" }], ["young_woman_joyful_gold", 246, 112, LEFT]]],
-  ]],
-  "EXO.4": ["God gives Moses signs, and Aaron comes to help him", [
-    [1, "Moses is afraid that nobody will believe him. God tells him to throw down his staff, and it becomes a snake!", "wilderness_desert_road", [["moses_staff_raised", 126, 124], ["serpent", 244, 78, { y: 190 }]]],
-    [4, "God tells him to pick it up by the tail, and it is a staff again.", "wilderness_desert_road", [["moses_staff_solemn", 180, 124]], { light: 180 }],
-    [10, "Moses says he is not good at talking. God says that He will help him, and that his brother Aaron can speak for him.", "desert_dusk", [["moses_kneeling_prayer", 180, 120]], { light: 180 }],
-    [27, "Aaron comes to meet Moses in the desert and kisses him. Moses tells him all that God said.", "wilderness_desert_road", [["moses_staff_solemn", 136, 118], ["man_green", 222, 114, LEFT]]],
-    [29, "They show the people the signs. The people believe, and they bow down, because God has seen how much they are hurting.", "wilderness_desert_road", [["moses_staff_raised", 88, 118], ["young_man_kneeling_rust", 188, 98, LEFT], ["paul_praying", 256, 100, LEFT], ["old_woman_standing", 322, 104, LEFT]]],
   ]],
   "EXO.13": ["God leads the way", [
     [3, "Moses tells the people to remember the day God brought them out of Egypt. Every year they will eat bread made without yeast.", "wilderness_desert_road", [["moses_staff_solemn", 96, 118], ["bread_basket", 158, 48, { y: 194, loop: "" }], ["man_blue", 222, 108, LEFT], ["boy_standing", 278, 84, LEFT], ["girl_standing", 324, 84, LEFT]]],
@@ -383,8 +351,8 @@ const OLD_TESTAMENT = {
   "JOS.5": ["Joshua meets the commander", [
     [10, "In the new land, God’s people keep the Passover. They remember how He brought them out of Egypt.", "hills_dusk", [["joshua", 96, 116], ["man_green", 200, 108, LEFT], ["young_woman_standing_gold", 260, 106, LEFT], ["boy_standing", 312, 82, LEFT]]],
     [11, "The next day they eat food that grew there. The manna stops, because they do not need it now.", "green_pasture", [["wheat_and_barley", 60, 90, { y: 194, loop: "sway" }], ["man_blue", 144, 110], ["bread_basket", 202, 48, { y: 194, loop: "" }], ["young_woman_joyful_gold", 262, 108, LEFT]]],
-    [13, "Near Jericho, Joshua sees a man with a sword in his hand. Joshua asks whose side he is on.", "wilderness_desert_road", [["joshua_armored_neutral", 118, 118], ["soldier_standing", 242, 126, LEFT]]],
-    [14, "He is the commander of the LORD’s army. Joshua bows down and takes off his sandals, for the place is holy.", "wilderness_desert_road", [["joshua_armored_prayer", 122, 118], ["soldier_standing", 242, 126, LEFT]], { light: 242 }],
+    [13, "Near Jericho, Joshua sees a man with a sword in his hand. Joshua asks whose side he is on.", "wilderness_desert_road", [["joshua_armored_neutral", 118, 118], ["commander_with_sword", 242, 126, LEFT]]],
+    [14, "He is the commander of the LORD’s army. Joshua bows down and takes off his sandals, for the place is holy.", "wilderness_desert_road", [["joshua_armored_prayer", 122, 118], ["commander_with_sword", 242, 126, LEFT]], { light: 242 }],
   ]],
   "JOS.7": ["Achan hides what he took", [
     [1, "God said not to take anything from Jericho for themselves. But a man named Achan does.", "desert_night", [["man_blue_sad", 126, 112]], { behind: tent(250, 172, 1) }],
