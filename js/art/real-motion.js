@@ -118,7 +118,7 @@ export const strides = (seconds, name, places, size, { step = 0.34, flip = false
   return walking(seconds, legs(seconds, name, x, y, size, [start, end], { step, flip }), places, { step: step * 2, hop, held });
 };
 // Seconds a step takes, for the animals that have walking drawings.
-export const STEP = { horse: 0.4, camel: 0.46, goat: 0.3, cow: 0.4, sheep: 0.28, donkey: 0.36, lion: 0.4, fox: 0.26 };
+export const STEP = { horse: 0.4, camel: 0.46, goat: 0.3, cow: 0.4, sheep: 0.28, donkey: 0.36, lion: 0.4, fox: 0.26, pig_adult: 0.3, ox: 0.42 };
 // Whoever walks between two times, for walking(): an animal moves its legs, everyone else is one drawing.
 export const onFoot = (seconds, name, x, y, size, times, options) =>
   STEP[name] ? legs(seconds, name, x, y, size, times, { step: STEP[name], ...options }) : [put(name, x, y, size, { loop: "", ...options })];

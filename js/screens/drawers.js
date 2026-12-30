@@ -114,14 +114,18 @@ function statusIcon(done, total) {
   return `<span class="st none" aria-label="Not started">○</span>`;
 }
 
-// Draws the drawer: the stages of the current study, or every book when no study is chosen.
+let showStudy = false; // the drawer shows the current study instead of the whole Bible
+
+// Draws the drawer: everywhere they've read, or the stages of the current study.
 export function renderMargin() {
   syncBooksTab();
   if ($("#margin").hidden) return;
   const active = store.get("activePath");
   const here = store.get("last");
-  let html = "";
-  if (active) {
+  let html = active
+    ? `<div class="margin-which" role="group" aria-label="What to show"><button type="button" data-which="all" aria-pressed="${!showStudy}">Whole Bible</button><button type="button" data-which="study" aria-pressed="${showStudy}">This study</button></div>`
+    : "";
+  if (active && showStudy) {
     const p = PATH_BY_ID[active];
     $("#marginTitle").textContent = p.name;
     const plan = store.get("yearPace") ? todayPlan(active) : null;
@@ -138,17 +142,40 @@ export function renderMargin() {
       });
     });
   } else {
-    $("#marginTitle").textContent = "Books of the Bible";
-    BOOKS.forEach((b, i) => {
-      if (i === 0 || i === 39)
-        html += `<p class="margin-stage">${i === 0 ? "Old Testament" : "New Testament"}</p>`;
+    $("#marginTitle").textContent = "My Bible";
+    const row = (b) => {
       const n = store.readCount(b.id);
       const first =
         Array.from({ length: b.chapters }, (_, k) => k + 1).find((ch) => !store.isRead(b.id, ch)) || 1;
-      html += `<button class="margin-book${here.book === b.id ? " is-here" : ""}" data-b="${b.id}" data-c="${first}">${statusIcon(n, b.chapters)}${esc(b.name)}<small>${n}/${b.chapters}</small></button>`;
-    });
+      return `<button class="margin-book${here.book === b.id ? " is-here" : ""}" data-b="${b.id}" data-c="${first}">${statusIcon(n, b.chapters)}${esc(b.name)}<small>${n}/${b.chapters}</small></button>`;
+    };
+    // The books they've read in come first, whichever study it was for. The rest wait behind a tap, and stay
+    // unfolded once someone opens them.
+    const unfolded = $("#marginBody .margin-rest")?.open;
+    const been = BOOKS.filter((b) => store.readCount(b.id) || here.book === b.id),
+      rest = BOOKS.filter((b) => !been.includes(b));
+    html += `<p class="margin-stage">Where you've been</p>${been.map(row).join("")}
+      <details class="margin-rest"${(unfolded ?? been.length < 2) ? " open" : ""}><summary>All the other books</summary>${[
+        0, 39,
+      ]
+        .map((from) => {
+          const books = rest.filter((b) => BOOKS.indexOf(b) >= 39 === Boolean(from));
+          return books.length
+            ? `<p class="margin-stage">${from ? "New Testament" : "Old Testament"}</p>${books.map(row).join("")}`
+            : "";
+        })
+        .join("")}</details>`;
   }
   $("#marginBody").innerHTML = html;
+  $("#marginBody")
+    .querySelectorAll("[data-which]")
+    .forEach((b) =>
+      b.addEventListener("click", () => {
+        showStudy = b.dataset.which === "study";
+        renderMargin();
+        $(`#marginBody [data-which="${b.dataset.which}"]`).focus();
+      }),
+    );
   $("#marginBody")
     .querySelectorAll("[data-b]")
     .forEach((btn) =>

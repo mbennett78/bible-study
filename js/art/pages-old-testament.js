@@ -2,8 +2,8 @@
 // Each page follows its passage, in order. God is never drawn as a person.
 import { backdrop, onePicture, paint, pictureBook, put, someone, storybook, together } from "./picture-book.js";
 import { FALL_SECONDS, THROW_SECONDS, giantIsDown, stoneHits } from "./goliath-falls.js";
-import { BACKWARD_SECONDS, BUILD_SECONDS, CALM_SECONDS, DOVE_SECONDS, LIFT_SECONDS, RAVEN_SECONDS, SHUT_SECONDS, TOSS_SECONDS, building, comesToRest, doorShuts, doveComesBack, doveFliesAway, insideTheArk, ravenFlies, tossed, walkingBackward, waterLifts, windAndCalm, FAMILY_SECONDS, FOOD_SECONDS, PARADE_SECONDS, ROOF_SECONDS, SPRINGS_SECONDS, WAIT_SECONDS, cloudsGather, everyKind, everyoneOut, familyGoesIn, loadingFood, longWait, roofLifts, springsBurst, twoByTwo } from "./noah-and-the-ark.js";
-import { OPENS_SECONDS, RETURNS_SECONDS, WOBBLE_SECONDS, chariotsHurry, seaOpens, seaReturns, wheelsWobble } from "./red-sea.js";
+import { BACKWARD_SECONDS, BUILD_SECONDS, CALM_SECONDS, DOVE_SECONDS, LIFT_SECONDS, RAVEN_SECONDS, SHUT_SECONDS, TOSS_SECONDS, building, comesToRest, doorShuts, doveComesBack, leafInHerBeak, doveFliesAway, insideTheArk, ravenFlies, tossed, walkingBackward, waterLifts, windAndCalm, FAMILY_SECONDS, FOOD_SECONDS, PARADE_SECONDS, ROOF_SECONDS, SPRINGS_SECONDS, WAIT_SECONDS, cloudsGather, everyKind, everyoneOut, familyGoesIn, gatheringFood, longWait, roofLifts, springsBurst, toldToComeOut, TOLD_SECONDS, twoByTwo } from "./noah-and-the-ark.js";
+import { CROSS_SECONDS, OPENS_SECONDS, RETURNS_SECONDS, WOBBLE_SECONDS, chariotsHurry, everyoneCrosses, seaOpens, seaReturns, wheelsWobble } from "./red-sea.js";
 import { CARGO_SECONDS, OVERBOARD_SECONDS, STORM_SECONDS, cargo, jonahAndSailors, jonahOverboard, rowing, ship } from "./jonah-at-sea.js";
 import { DAY_SECONDS, DUST_SECONDS, GROW_SECONDS, LAND_SECONDS, LEAP_SECONDS, LIGHT_SECONDS, SWORD_SECONDS, dayAndNight, dustToMan, fishAndBirds, guardedGarden, landRises, lightComes, plantsGrow, theyLeave } from "./in-the-beginning.js";
 import { furnace } from "./friends-in-the-fire.js";
@@ -50,12 +50,12 @@ const creation = (chapter) =>
     { from: 20, words: "On the fifth day, God fills the sea with fish and the sky with birds.", seconds: 10, parts: [backdrop("creation_day5_fish_birds")] },
     { from: 22, words: "God blesses them. He wants fish to fill the sea, and birds to fill the earth. Splash!", seconds: LEAP_SECONDS, parts: fishAndBirds() },
     { from: 24, words: "On the sixth day, God makes the animals: big ones, little ones, and even the ones that crawl on the ground.", seconds: 11, parts: [
-      backdrop("green_pasture"), put("camel", 58, 166, 92, { loop: "breathe" }), put("cow", 148, 172, 84, { loop: "breathe", wait: 2 }), put("lion_calm", 246, 172, 90, { loop: "breathe", wait: 1 }), put("donkey", 322, 172, 88, { flip: true, loop: "breathe", wait: 3 }),
+      backdrop("creation_meadow"), put("camel", 58, 166, 92, { loop: "breathe" }), put("cow", 148, 172, 84, { loop: "breathe", wait: 2 }), put("lion", 246, 172, 90, { loop: "breathe", wait: 1 }), put("donkey", 322, 172, 88, { flip: true, loop: "breathe", wait: 3 }),
       put("lamb", 104, 198, 48, HOPS), put("fox", 196, 198, 50, { loop: "breathe", wait: 1 }), put("goat", 292, 200, 54, { flip: true, loop: "breathe", wait: 2 }),
     ] },
     { from: 26, words: "Then God makes people, a man and a woman. He makes them in His own image, and He blesses them.", seconds: 12, parts: [backdrop("creation_day6_animals_people")] },
     { from: 29, words: "God gives them plants and fruit to eat. He looks at everything He has made, and it is very good!", seconds: 11, parts: [
-      backdrop("green_pasture"), paint(beam(180, 230)), put("fruit_tree", 82, 178, 128, { loop: "sway" }), put("fig_tree", 278, 178, 122, { loop: "sway", wait: 2 }), put("wheat_and_barley", 176, 184, 82, { loop: "sway", wait: 1 }), put("wildflowers", 136, 200, 48, { loop: "sway" }), put("lamb", 218, 200, 48, HOPS),
+      backdrop("creation_meadow"), paint(beam(180, 230)), put("fig_tree", 268, 186, 112, { loop: "sway", wait: 2 }), put("grapevine_growing", 84, 190, 84, { loop: "sway" }), put("wheat_and_barley", 176, 184, 82, { loop: "sway", wait: 1 }), put("wildflowers", 136, 200, 48, { loop: "sway" }), put("lamb", 218, 200, 48, HOPS),
     ] },
   ]);
 
@@ -70,20 +70,20 @@ const noah = (chapter) =>
       town(), someone("man_green_angry", 120, { size: 112 }), someone("man_blue_angry", 206, { size: 110, flip: true }), someone("girl_scared", 292, { size: 82, flip: true }),
     ] },
     { from: { "GEN.6": 9 }, words: "But Noah is different. Noah walks with God and does what is right. He has three sons: Shem, Ham and Japheth.", seconds: 11, parts: [
-      backdrop("green_pasture"), someone("noah_praying", 104, { size: 116 }), someone("man_green", 188, { size: 106, flip: true }), someone("man_blue", 246, { size: 104, flip: true }), someone("youth_rust", 304, { size: 94, flip: true }), put("lamb", 46, 194, 48, { loop: "breathe" }),
+      backdrop("green_pasture"), someone("noah_praying", 104, { size: 116 }), someone("man_green", 188, { size: 106, flip: true }), someone("man_blue", 246, { size: 104, flip: true }), someone("noah_son_gold_joyful", 306, { size: 106, flip: true }), put("lamb", 46, 194, 48, { loop: "breathe" }),
     ] },
     { from: { "GEN.6": 14 }, words: "God tells Noah that a great flood is coming. “Make for yourself an ark of gopher wood,” He says. An ark is a very big boat!", seconds: 11, parts: [
       backdrop("hills_dusk"), paint(beam(180, 170)), someone("noah_worried_storm", 180, { size: 120 }),
     ] },
     { from: { "GEN.6": 15 }, words: "Noah gets to work. The ark is huge! It has three decks, lots of rooms, a roof, and a door in the side.", seconds: BUILD_SECONDS, parts: building() },
-    { from: { "GEN.6": 21 }, words: "God tells Noah to gather every kind of food, enough for his family and for all the animals.", seconds: FOOD_SECONDS, parts: loadingFood() },
+    { from: { "GEN.6": 21 }, words: "God tells Noah to gather every kind of food, enough for his family and for all the animals.", seconds: FOOD_SECONDS, parts: gatheringFood() },
     { from: { "GEN.6": 22 }, words: "Noah does everything just as God told him. At last the great ark is finished!", seconds: 9, parts: [
-      backdrop("hill_country_olive_fig_trees"), put("noahs_ark", 244, 184, 172), someone("noah_relieved_joy", 62, { size: 114 }), put("man_green", 122, 190, 100, HOPS), put("youth_rust", 166, 194, 86, { ...HOPS, wait: 1 }),
+      backdrop("hill_country_olive_fig_trees"), put("noahs_ark", 244, 184, 172), someone("noah_relieved_joy", 62, { size: 114 }), put("noah_son_green_joyful", 118, 190, 100, HOPS), put("noah_son_gold_joyful", 164, 196, 100, { ...HOPS, wait: 1 }),
     ] },
     { from: { "GEN.7": 4 }, words: "“For seven days from now I will send rain on the earth,” God tells Noah. It will rain for forty days and forty nights.", seconds: CALM_SECONDS, parts: cloudsGather() },
-    { from: { "GEN.7": 7 }, words: "Noah’s whole family goes into the ark, with plenty of food.", seconds: FAMILY_SECONDS, parts: familyGoesIn() },
     { from: { "GEN.7": 8 }, words: "The animals come to Noah two by two, and rain is on the way.", seconds: PARADE_SECONDS, parts: twoByTwo() },
-    { from: { "GEN.7": 14 }, words: "Here come the donkeys, the lions and the foxes! Every kind of animal comes, and every kind of bird.", seconds: PARADE_SECONDS, parts: everyKind() },
+    { from: { "GEN.7": 9 }, words: "Here come the donkeys, the lions and the foxes! Every kind of animal comes, and every kind of bird.", seconds: PARADE_SECONDS, parts: everyKind() },
+    { from: { "GEN.7": 13 }, words: "Noah’s whole family goes into the ark, with plenty of food.", seconds: FAMILY_SECONDS, parts: familyGoesIn() },
     { from: { "GEN.7": 16 }, words: "When everyone is safe inside, the LORD shuts the door.", seconds: SHUT_SECONDS, parts: doorShuts() },
     { from: { "GEN.7": 17 }, words: "Then the flood begins! Water bursts up out of the ground, and rain pours down from the sky.", seconds: SPRINGS_SECONDS, parts: springsBurst() },
     { from: { "GEN.7": 17 }, words: "It rains for forty days and forty nights. The water gets deeper and deeper, until it lifts the ark right off the ground!", seconds: LIFT_SECONDS, parts: waterLifts() },
@@ -94,15 +94,13 @@ const noah = (chapter) =>
     { from: { "GEN.8": 4 }, words: "Bump! The ark comes to rest on the mountains of Ararat.", seconds: CALM_SECONDS, parts: comesToRest() },
     { from: { "GEN.8": 7 }, words: "Noah opens the window and lets a raven out. It flies back and forth, back and forth.", seconds: RAVEN_SECONDS, parts: ravenFlies() },
     { from: { "GEN.8": 8 }, words: "Then Noah sends out a dove. But there is water everywhere, and no place for her to rest. So she comes back to Noah.", seconds: DOVE_SECONDS, parts: doveComesBack() },
-    { from: { "GEN.8": 10 }, words: "Noah waits seven days and sends the dove out again. This time she comes back with a fresh olive leaf!", seconds: 10, parts: [backdrop("noah_dove")] },
+    { from: { "GEN.8": 10 }, words: "Noah waits seven days and sends the dove out again. This time she comes back with a fresh olive leaf!", seconds: 10, parts: leafInHerBeak() },
     { from: { "GEN.8": 12 }, words: "Seven days later, he sends her out one more time. She does not come back. The water is going away!", seconds: DOVE_SECONDS, parts: doveFliesAway() },
     { from: { "GEN.8": 13 }, words: "Noah takes the cover off the ark and looks out. The ground is dry!", seconds: ROOF_SECONDS, parts: roofLifts() },
-    { from: { "GEN.8": 16 }, words: "“Come out of the ark,” God tells Noah. It is time for his family and all the animals to come out!", seconds: 10, parts: [
-      backdrop("green_pasture"), paint(beam(130, 200)), put("noahs_ark", 266, 180, 170), someone("noah_relieved_joy", 118, { size: 118 }),
-    ] },
+    { from: { "GEN.8": 16 }, words: "“Come out of the ark,” God tells Noah. It is time for his family and all the animals to come out!", seconds: TOLD_SECONDS, parts: toldToComeOut() },
     { from: { "GEN.8": 18 }, words: "Out they all come, onto dry ground! First come the people, and then the animals, one kind after another.", seconds: PARADE_SECONDS, parts: everyoneOut() },
     { from: { "GEN.8": 20 }, words: "Noah builds an altar to the LORD, and he worships Him there. God is pleased.", seconds: 9, parts: [
-      backdrop("hills_dusk"), paint(altar(214, 184, 1)), paint(flames(214, 140, 0.7), { loop: "flicker" }), someone("noah_praying", 116, { size: 116 }), someone("old_woman_standing", 304, { size: 100, flip: true }),
+      backdrop("mountain_after_flood"), paint(altar(214, 184, 1)), paint(flames(214, 140, 0.7), { loop: "flicker" }), someone("noah_praying", 128, { size: 116 }), someone("noahs_wife_joyful", 52, { size: 104 }), someone("noah_son_blue_joyful", 280, { size: 106, flip: true }), someone("noah_daughter_teal_joyful", 328, { size: 100, flip: true }),
     ] },
     { from: { "GEN.8": 22 }, words: "There will always be a time to plant and a time to pick, God says. There will be cold and heat, summer and winter, day and night.", seconds: 14, parts: [
       backdrop("green_pasture"), put("wheat_and_barley", 60, 194, 92, { loop: "sway" }), put("wheat_and_barley", 308, 194, 92, { loop: "sway", wait: 2 }), someone("boy_standing", 150, { size: 86 }), someone("young_woman_standing_gold", 212, { size: 106, flip: true }),
@@ -136,12 +134,12 @@ const rebekah = (chapter) =>
   storybook(chapter, "rebekah", "Abraham's servant prays beside a well. Rebekah comes with her water jar, gives him a drink, and waters his camels too. Then she travels to meet Isaac in the field at evening.", [
     { from: 1, words: "Abraham’s servant stops by a well and prays for God’s help.", seconds: 8, parts: [
       backdrop("desert_dusk"), put("palm_tree", 330, 160, 110, { loop: "sway" }),
-      put("camel", 58, 168, 90, { loop: "breathe" }), put("camel", 118, 178, 86, { loop: "breathe", wait: 3 }), put("cistern", 262, 192, 84), someone("elder_red", 184, { asleep: true }),
+      put("camel_saddled", 58, 168, 90, { loop: "breathe" }), put("camel_saddled", 118, 178, 86, { loop: "breathe", wait: 3 }), put("cistern", 262, 192, 84), someone("elder_red", 184, { asleep: true }),
     ] },
     { from: 15, words: "Rebekah comes with her jar. She gives him a drink and waters his camels too.", seconds: 11, parts: [backdrop("rebekah_well_camels")] },
     { from: 61, words: "Rebekah travels a long way and meets Isaac in the field at evening.", seconds: 11, parts: [
       backdrop("hills_dusk"), paint(grain(150)),
-      put("camel", 309, 180, 100, { loop: "breathe" }), someone("man_blue", 116), someone("rebekah_joyful", 236, { flip: true, size: 110 }),
+      put("camel_saddled", 309, 180, 100, { loop: "breathe" }), someone("man_blue", 116), someone("rebekah_joyful", 236, { flip: true, size: 110 }),
     ] },
   ]);
 
@@ -198,11 +196,7 @@ const sea = (chapter) =>
     { from: 13, words: "“Do not be afraid,” Moses tells them. “The LORD will fight for you; you need only to be still.”", seconds: 10, parts: [backdrop("lake_dawn"), someone("moses_staff_solemn", 104, { size: 120 }), someone("young_woman_worried_rust", 200, { size: 100, flip: true }), someone("boy_standing", 246, { size: 80, flip: true }), someone("man_green_sad", 298, { size: 104, flip: true })] },
     { from: 19, words: "The tall cloud moves behind God’s people. It stands between them and the army all night, and it gives light in the dark.", seconds: 12, parts: [backdrop("desert_night"), put("chariot", 44, 168, 50), put("horse", 84, 168, 42, { loop: "breathe" }), paint(FIRE_PILLAR, { loop: "flicker", at: { 0: [-46], 100: [-104] } }), someone("man_green", 236, { size: 104 }), someone("girl_standing", 282, { size: 78, flip: true }), someone("young_woman_standing_blue", 326, { size: 100, flip: true })] },
     { from: 21, words: "Moses stretches out his hand over the sea. All night long, the LORD pushes the water back with a strong wind.", seconds: OPENS_SECONDS, parts: seaOpens() },
-    { from: 22, words: "God opens the sea like two walls of water, and everyone walks through on dry ground.", seconds: 15, parts: [
-      backdrop("desert_road_dawn"), put("parted_sea_left_wall", 60, 196, 200, { ...air, wide: true }), put("parted_sea_right_wall", 300, 196, 200, { ...air, wide: true }),
-      someone("man_green", 160, { size: 82 }), someone("youth_rust", 206, { size: 78 }), put("lamb", 184, 196, 40, { loop: "breathe" }),
-      someone("moses_staff_raised", 70, { y: 197, size: 116 }),
-    ] },
+    { from: 22, words: "God opens the sea like two walls of water, and everyone walks through on dry ground.", seconds: CROSS_SECONDS, parts: everyoneCrosses() },
     { from: 23, words: "Pharaoh’s army follows them into the sea with horses and chariots.", seconds: 10, parts: [backdrop("red_sea_chariots_pursue")] },
     { from: 25, words: "God makes the chariot wheels wobble. The soldiers say that “the LORD is fighting for them,” and they want to turn back!", seconds: WOBBLE_SECONDS, parts: wheelsWobble() },
     { from: 26, words: "In the morning, Moses stretches out his hand again. The walls of water come crashing down!", seconds: RETURNS_SECONDS, parts: seaReturns() },
@@ -322,11 +316,11 @@ const fall = (chapter) =>
 const rainbow = (chapter) =>
   storybook(chapter, "bow", "Noah and his family stand on dry ground, and God blesses them. God puts a rainbow in the clouds, the sign of His promise never to flood the whole earth again.", [
     { from: 1, words: "Noah and his family are safe on dry ground, and God blesses them.", seconds: 9, parts: [
-      backdrop("green_pasture"),
-      paint(altar(180, 180, 0.8)), paint(flames(180, 142, 0.5), { loop: "flicker" }), someone("noah_praying", 104, { size: 104 }), someone("man_green", 250, { flip: true, size: 98 }), someone("old_woman_standing", 40, { size: 92 }), someone("young_woman_standing_plum", 322, { size: 92, flip: true }),
+      backdrop("mountain_after_flood"),
+      paint(altar(180, 180, 0.8)), paint(flames(180, 142, 0.5), { loop: "flicker" }), someone("noah_praying", 104, { size: 104 }), someone("noahs_wife_joyful", 40, { size: 98 }), someone("noah_son_green_joyful", 250, { flip: true, size: 102 }), someone("noah_daughter_green_joyful", 316, { size: 96, flip: true }),
     ] },
     { from: 8, words: "God makes a promise to Noah, to his family, and to every living creature. “Never again will there be a flood to destroy the earth.”", seconds: 11, parts: [
-      backdrop("green_pasture"), paint(beam(180, 190)), put("camel", 42, 180, 84, { loop: "breathe" }), someone("noah_relieved_joy", 128, { size: 114 }), someone("old_woman_standing", 192, { size: 100 }), someone("youth_rust", 244, { size: 94, flip: true }), put("lamb", 292, 196, 48, HOPS), put("fox", 330, 194, 52, { flip: true, loop: "breathe" }),
+      backdrop("mountain_after_flood"), paint(beam(180, 190)), put("camel", 42, 180, 84, { loop: "breathe" }), someone("noah_relieved_joy", 128, { size: 114 }), someone("noahs_wife_joyful", 192, { size: 100 }), someone("noah_son_gold_joyful", 246, { size: 104, flip: true }), put("lamb", 292, 196, 48, HOPS), put("fox", 330, 194, 52, { flip: true, loop: "breathe" }),
     ] },
     { from: 12, words: "God puts a rainbow in the clouds. It is the sign of His promise never to flood the whole earth again.", seconds: 12, parts: [backdrop("noah_rainbow")] },
     { from: 20, words: "After the flood, Noah becomes a farmer. He plants a vineyard, and big bunches of grapes grow there.", seconds: 10, parts: [
@@ -336,7 +330,7 @@ const rainbow = (chapter) =>
       backdrop("hills_dusk"), paint(tent(180, 176, 1.25)), put("grapevine_growing", 50, 190, 88, { loop: "sway" }),
     ] },
     { from: 22, words: "Noah’s son Ham sees him there. Ham goes out and tells his two brothers, Shem and Japheth.", seconds: 10, parts: [
-      backdrop("hills_dusk"), paint(tent(302, 174, 1)), someone("youth_rust", 214, { size: 100, flip: true }), someone("man_green_sad", 74, { size: 112 }), someone("man_blue_sad", 136, { size: 110 }),
+      backdrop("hills_dusk"), paint(tent(302, 174, 1)), someone("noah_son_gold_joyful", 214, { size: 110, flip: true }), someone("man_green_sad", 74, { size: 112 }), someone("man_blue_sad", 136, { size: 110 }),
     ] },
     { from: 23, words: "Shem and Japheth lay a big cloak across their shoulders. They walk into the tent backward, so that they will not look.", seconds: BACKWARD_SECONDS, parts: walkingBackward() },
     { from: 23, words: "They cover their father, and they keep their faces turned away. That is how they show him respect.", seconds: 11, parts: [backdrop("noah_tent")] },
@@ -471,7 +465,7 @@ const giant = (chapter) =>
     { from: 20, words: "David gets up early. He leaves the sheep with a keeper, and off he goes!", seconds: 10, parts: [backdrop("desert_road_dawn"), paint(shadow(0.4), { at: leaves(5, 70) }), someone("man_green", 62, { size: 110 }), put("lamb", 118, 194, 52, { loop: "breathe" }), put("lamb", 166, 190, 46, { loop: "breathe", wait: 2, flip: true }), someone("david", 246, { size: 102 }), put("bread_basket", 306, 192, 48)] },
     { from: 31, words: "King Saul hears about David and sends for him. “Your servant will go and fight him!” David says.", seconds: 9, parts: [backdrop("wilderness_desert_road"), paint(tent(312, 170, 0.9)), someone("saul_talking", 98, { size: 122 }), someone("david_determined_sling", 204, { size: 100, flip: true })] },
     { from: 33, words: "“You are just a boy,” Saul tells David. Goliath has been a fighter since he was young.", seconds: 11, parts: [backdrop("wilderness_desert_road"), paint(dreamCloud("valley_empty_hill", 236, 58, [142, 84]), { at: shows(20, 40) }), put("goliath", 236, 96, 82, { ...air, at: shows(20, 40) }), someone("saul_sad", 104, { size: 124 }), someone("david_determined_sling", 196, { size: 84, flip: true })] },
-    { from: 40, words: "David picks five smooth stones from the stream.", seconds: 7, parts: [backdrop("rocky_spring_oasis"), someone("david_determined_sling", 120, { size: 116 }), paint([150, 162, 174, 156, 168].map((x, i) => `<ellipse cx="${x}" cy="${184 + (i > 2 ? 7 : 0)}" rx="5.4" ry="4" fill="#b9b3a8" stroke="#5b3a1e" stroke-width="1.4"/>`).join(""))] },
+    { from: 40, words: "David picks five smooth stones from the stream.", seconds: 7, parts: [backdrop("stream_ford"), someone("david_determined_sling", 120, { size: 116 }), paint([150, 162, 174, 156, 168].map((x, i) => `<ellipse cx="${x}" cy="${184 + (i > 2 ? 7 : 0)}" rx="5.4" ry="4" fill="#b9b3a8" stroke="#5b3a1e" stroke-width="1.4"/>`).join(""))] },
     { from: 41, words: "Goliath comes closer with his spear and shield. David says he comes in the name of the LORD.", seconds: 10, parts: [backdrop("david_faces_goliath")] },
     { from: 48, words: "David runs to meet him and slings a stone. It hits Goliath on the forehead!", seconds: THROW_SECONDS, parts: stoneHits() },
     { from: 49, words: "Down goes the giant! Goliath falls facedown on the ground.", seconds: FALL_SECONDS, parts: giantIsDown() },
