@@ -1,16 +1,59 @@
 // Zacchaeus (Luke 19:1-10): too short to see over the crowd, he climbs a sycamore-fig tree, and Jesus
 // comes to his house.
-import { backdrop, paint, put, someone, storybook } from "./picture-book.js";
-import { fromTo, puff, timeline, walking } from "./real-motion.js";
+import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
+import { dent, ease, fromTo, puff, springs, timeline, walking } from "./real-motion.js";
 import { shaded, shine } from "./scenery.js";
 
 const LEFT = { flip: true };
 const air = { shade: false };
 const street = (...parts) => [backdrop("ancient_city_street"), ...parts];
-const TREE = [262, 192, 214]; // the sycamore: where its trunk stands, and its size
-const sycamore = put("fig_tree_leaves", ...TREE, { ...air, loop: "" });
-const UP = [262, 128, 104]; // where he sits in it
-const perched = (options) => put("zacchaeus_perched_sycamore", ...UP, { ...air, loop: "", ...options });
+
+// The sycamore-fig is in three layers, so its leaves can shake: leaves behind, wood, and leaves in front.
+const TREE = [256, 193.5, 240];
+const FOOT = [247, 192];
+const FORK = [252, 122];
+// `pulls`, [when, how much], are the moments it is climbed or jumped from (see springs). Whoever is up in
+// it (`inside`) moves with the wood.
+const sycamore = (seconds, pulls = [], inside = []) => {
+  const layer = (name, where, bend) =>
+    put(`sycamore_${name}`, ...TREE, { ...air, loop: "", pace: "linear", at: timeline(seconds)(fromTo(0, seconds, seconds * 8), (t) => [0, 0, 1, 1, bend(t)]), around: where });
+  const wind = (t) => 0.5 * Math.sin(t * 1.1);
+  const trunk = (t) => 0.32 * springs(pulls, t);
+  return [
+    together([layer("leaves_behind", FORK, (t) => 0.8 * springs(pulls, t) + wind(t)), put("sycamore_wood", ...TREE, { ...air, loop: "" }), ...inside, layer("leaves", FORK, (t) => 1.25 * springs(pulls, t - 0.06) + wind(t - 0.5))], {
+      pace: "linear",
+      around: FOOT,
+      at: timeline(seconds)(fromTo(0, seconds, seconds * 8), (t) => [0, 0, 1, 1, trunk(t)]),
+    }),
+    ...pulls.flatMap(([when, strong], i) => (strong < 1 || i % 2 ? [] : [leafFalls(seconds, i % 4 ? 178 + ((i * 23) % 30) : 304 + ((i * 17) % 28), 106 + ((i * 13) % 14), when + 0.2, i % 4 ? 1 : -1)])),
+  ];
+};
+// A leaf shaken loose at `when` floats down from (x, y), turning from side to side.
+const leafFalls = (seconds, x, y, when, side) => {
+  const long = 2.6;
+  return paint(`<path d="M${x} ${y - 6} C ${x + 5} ${y - 7}, ${x + 7} ${y - 1}, ${x + 3} ${y + 2} C ${x + 3} ${y + 5}, ${x - 3} ${y + 5}, ${x - 3} ${y + 2} C ${x - 7} ${y - 1}, ${x - 5} ${y - 7}, ${x} ${y - 6} Z M${x} ${y - 5} V ${y + 8}" fill="#86a13d" stroke="#4d5f22" stroke-width="1"/>`, {
+    pace: "linear",
+    around: [x, y],
+    held: [side * 10, 190 - y, 1, 0.8, 70],
+    at: timeline(seconds)([0, when, ...fromTo(when + 0.02, when + long, 16), seconds], (t) => {
+      const s = Math.min(1, Math.max(0, (t - when) / long));
+      return [side * 10 * s + 9 * Math.sin(s * 9) * (1 - s), (190 - y) * s ** 1.25, t <= when ? 0 : 1, 0.8, 70 * s + 26 * Math.sin(s * 9) * (1 - s)];
+    }),
+  });
+};
+
+// Zacchaeus holds the tree with both hands. His hands always meet the wood: this is where it runs, from
+// the ground up to the fork he sits in, [y, x].
+const SITS = [262, 134, 90];
+const WOOD = [[164, 248.6], [134, 250], [127, 257], [120, 261.5], [111, 269.5], [99, 275], [92, 277.4]];
+const GROUND = 72; // how far below his seat the ground is
+const onTree = (up) => {
+  const y = 164 - GROUND * up;
+  const i = Math.max(1, WOOD.findIndex(([at]) => at <= y + 0.01));
+  const [[y0, x0], [y1, x1]] = [WOOD[i - 1], WOOD[i]];
+  return [x0 + ((x1 - x0) * (y - y0)) / (y1 - y0) - 277.4, GROUND * (1 - up)];
+};
+const perched = put("zacchaeus_climbing", ...SITS, { ...air, loop: "breathe" });
 const house = (...people) => [
   backdrop("home_room"),
   ...people.map(([name, x, options = {}]) => put(name, x, options.y || 178, options.size || 108, { ...air, loop: "breathe", ...options })),
@@ -69,61 +112,92 @@ const tooShort = () => street(
 
 const RUN = 9;
 const runs = () => street(
-  sycamore,
-  ...[0.9, 1.7, 2.5, 3.3].map((t, i) => puff(RUN, [[34 + i * 44, 184, 7], [26 + i * 44, 187, 5]], [30 + i * 44, 188], [-14, -6], 1.7, t, 1.5)),
-  walking(RUN, [put("zacchaeus_joyful", -40, 190, 88)], [[0.3, -40, 190], [4.6, 186, 190]], { step: 0.24, hop: 6, held: [226, 0] }),
+  ...sycamore(RUN),
+  ...[0.9, 1.7, 2.5, 3.3].map((t, i) => puff(RUN, [[34 + i * 38, 184, 7], [26 + i * 38, 187, 5]], [30 + i * 38, 188], [-14, -6], 1.7, t, 1.5)),
+  walking(RUN, [put("zacchaeus_joyful", -40, 192, 90)], [[0.3, -40, 192], [4.6, 176, 192]], { step: 0.24, hop: 6, held: [216, 0] }),
 );
 
-// Up the trunk, one pull after another, and into the leaves.
-const CLIMB = 11;
-const climbs = () => street(
-  sycamore,
-  put("zacchaeus_standing_upward_gaze", 246, 188, 84, {
+// He takes hold of the trunk and pulls himself up, one reach after another. The tree bends to every pull,
+// and its leaves shake.
+const CLIMB = 13;
+const [GRABS, PULLS, PULL] = [1.7, 7, 1.05];
+const climbs = () => {
+  const top = GRABS + 0.4 + PULLS * PULL;
+  const up = (t) => {
+    const n = Math.min(PULLS, Math.max(0, (t - GRABS - 0.4) / PULL));
+    const s = n % 1;
+    // A strong pull, and then he slips back just a little before the next.
+    return n === PULLS ? 1 : (Math.floor(n) + (s < 0.5 ? 1.08 * ease(s / 0.5) : 1.08 - 0.08 * ease((s - 0.5) / 0.3))) / PULLS;
+  };
+  const climber = put("zacchaeus_climbing", ...SITS, {
+    ...air,
     loop: "",
-    held: [6, -62, 0],
-    at: timeline(CLIMB)([0, 1, ...fromTo(1.05, 6, 24), 6.35, CLIMB], (t) => {
-      const pulls = Math.min(5, Math.max(0, t - 1));
-      const s = pulls % 1;
-      const up = pulls === 5 ? 5 : Math.floor(pulls) + (s < 0.55 ? s / 0.55 : 1 - 0.1 * Math.sin((Math.PI * (s - 0.55)) / 0.45));
-      return [Math.min(6, up * 1.6), -up * 12.4, t > 6.3 ? 0 : 1, 1, pulls > 0 && pulls < 5 ? 5 * Math.sin(pulls * Math.PI * 2) : 0];
+    pace: "linear",
+    held: [0, 0, 1],
+    at: timeline(CLIMB)([0, GRABS - 0.01, ...fromTo(GRABS, top, 90), CLIMB], (t) => {
+      const n = (t - GRABS - 0.4) / PULL;
+      const [x, y] = onTree(Math.min(1, up(t)));
+      return [x, y, t < GRABS ? 0 : 1, 1, n > 0 && n < PULLS ? 3.5 * Math.sin(n * Math.PI) * Math.sin((n % 1) * Math.PI) : 0];
     }),
-  }),
-  perched({ at: timeline(CLIMB)([0, 5.95, 6.3, 6.6, 6.9, 7.2, CLIMB], (t) => [0, 0, t < 6 ? 0 : 1, 1, t > 6.2 && t < 7 ? (t < 6.7 ? 2.5 : -1.5) : 0]) }),
-);
+  });
+  return street(
+    ...sycamore(CLIMB, [[GRABS, 0.6], ...Array.from({ length: PULLS }, (_, i) => [GRABS + 0.45 + i * PULL, 1.1 + i * 0.16])], [climber]),
+    ...[2.2, 3.2].map((t) => puff(CLIMB, [[236, 189, 5], [246, 190, 6]], [241, 190], [-5, -5], 1.6, t, 1.2)),
+    walking(CLIMB, [put("zacchaeus_standing_upward_gaze", 176, 192, 90, { loop: "" })], [[0.5, 176, 192], [GRABS, 226, 192]], { step: 0.36, hop: 3, inside: "end", held: [50, 0, 0] }),
+  );
+};
 
+const WAITS = 10;
 const waits = () => street(
-  sycamore,
-  perched({ loop: "sway" }),
-  ...[["man_green", 60, 104], ["young_woman_standing_gold", 118, 100]].map(([name, x, size]) => someone(name, x, { size, ...LEFT })),
+  ...sycamore(WAITS, [[1, 0.7], [4.5, 0.6]], [perched]),
+  ...[["man_green", 44, 104], ["young_woman_standing_gold", 104, 100]].map(([name, x, size]) => someone(name, x, { size, ...LEFT })),
 );
 
 const CALL = 13;
 const calls = () => street(
-  sycamore,
-  perched(),
-  ...[["jesus", 158, 116], ["peter_open", 92, 106], ["man_green", 38, 104]].map(([name, x, size], i) =>
-    walking(CALL, [put(name, x - 210, 191, size)], [[0.3, x - 210, 191], [5 + i * 0.2, x, 191]], { step: 0.5 + i * 0.03, held: [210, 0] }),
+  ...sycamore(CALL, [[5.6, 0.9]], [perched]),
+  ...[["jesus", 166, 116], ["peter_open", 98, 106], ["man_green", 40, 104]].map(([name, x, size], i) =>
+    walking(CALL, [put(name, x - 210, 194, size)], [[0.3, x - 210, 194], [5 + i * 0.2, x, 194]], { step: 0.5 + i * 0.03, held: [210, 0] }),
   ),
 );
 
-// Down he comes, much faster than he went up, and he lands with a bounce.
-const DOWN = 9;
-const hurriesDown = () => street(
-  sycamore,
-  perched({ held: [0, 0, 0], at: { "0-13": [0, 0, 1], "16-100": [0, 0, 0] } }),
-  put("zacchaeus_joyful", 226, 192, 90, {
-    pace: "linear",
-    loop: "",
-    at: timeline(DOWN)([0, 1.1, 1.4, ...fromTo(1.6, 2.7, 9), 2.9, 3.1, 3.3, DOWN], (t) => {
-      const s = Math.min(1, Math.max(0, (t - 1.6) / 1.1));
-      const bounce = t > 2.8 && t < 3.2 ? -7 : 0;
-      return [30 * (1 - s), -66 * (1 - s * s) + bounce, t < 1.2 ? 0 : 1, 1, s > 0 && s < 1 ? 6 * Math.sin(s * 9) : 0];
+// Down he comes, much faster than he went up. He jumps the last bit: the tree springs back, and the ground
+// gives a little under his feet.
+const DOWN = 10;
+const [SLIDES, JUMPS, LANDS] = [1, 2.6, 3.05];
+const hurriesDown = () => {
+  const low = 0.42; // how high up he lets go
+  const [lx, ly] = onTree(low);
+  return street(
+    ...sycamore(DOWN, [[SLIDES, 1.2], [1.6, 1], [2.1, 1], [JUMPS, 2.6]], [
+      put("zacchaeus_climbing", ...SITS, {
+        ...air,
+        loop: "",
+        pace: "linear",
+        held: [0, 0, 0],
+        at: timeline(DOWN)([0, ...fromTo(SLIDES, JUMPS, 26), JUMPS + 0.01, DOWN], (t) => {
+          const s = Math.min(1, Math.max(0, (t - SLIDES) / (JUMPS - SLIDES)));
+          const [x, y] = onTree(1 - (1 - low) * s);
+          return [x, y, t > JUMPS ? 0 : 1, 1, s > 0 && s < 1 ? 3 * Math.sin(s * 14) : 0];
+        }),
+      }),
+    ]),
+    dent(DOWN, [214, 191], LANDS, 34),
+    puff(DOWN, [[196, 188, 8], [214, 191, 8], [232, 188, 8]], [214, 191], [0, -5], 1.9, LANDS, 1.7),
+    put("zacchaeus_joyful", 214, 192, 90, {
+      pace: "linear",
+      loop: "",
+      around: [214, 192],
+      at: timeline(DOWN)([0, JUMPS, ...fromTo(JUMPS + 0.01, LANDS, 8), LANDS + 0.12, LANDS + 0.3, LANDS + 0.5, DOWN], (t) => {
+        const s = Math.min(1, Math.max(0, (t - JUMPS) / (LANDS - JUMPS)));
+        const settles = t > LANDS && t < LANDS + 0.2 ? 0.93 : 1;
+        return [(48 + lx) * (1 - s), -(GROUND - ly + 4) * (1 - s * s) - 16 * Math.sin(Math.PI * s), t <= JUMPS ? 0 : 1, settles, 9 * (1 - s)];
+      }),
     }),
-  }),
-  puff(DOWN, [[212, 188, 7], [226, 190, 8], [240, 188, 7]], [226, 190], [0, -5], 1.8, 2.7, 1.6),
-  someone("jesus", 134, { size: 116 }),
-  someone("peter_open", 68, { size: 106 }),
-);
+    someone("jesus", 126, { size: 116 }),
+    someone("peter_open", 58, { size: 106 }),
+  );
+};
 
 const HOME = 10;
 const goHome = () => [
@@ -160,7 +234,7 @@ export const zacchaeus = (chapter) =>
     { from: 3, words: "Zacchaeus wants to see who Jesus is. But he is short, and he cannot see over the crowd!", seconds: HOPS, parts: tooShort() },
     { from: 4, words: "So he runs on ahead of everyone, as fast as he can.", seconds: RUN, parts: runs() },
     { from: 4, words: "He finds a sycamore tree. Up, up, up he climbs!", seconds: CLIMB, parts: climbs() },
-    { from: 4, words: "Now he can see. Jesus is about to come this way.", seconds: 10, parts: waits() },
+    { from: 4, words: "Now he can see. Jesus is about to come this way.", seconds: WAITS, parts: waits() },
     { from: 5, words: "Jesus comes to the tree and looks up. “Zacchaeus, hurry down, for I must stay at your house today.”", seconds: CALL, parts: calls() },
     { from: 6, words: "Jesus knows his name! Zacchaeus hurries down.", seconds: DOWN, parts: hurriesDown() },
     { from: 6, words: "He welcomes Jesus with joy.", seconds: HOME, parts: goHome() },

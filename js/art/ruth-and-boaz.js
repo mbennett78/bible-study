@@ -1,6 +1,7 @@
 // Ruth stays with Naomi, gathers barley in the field of Boaz, and becomes the great-grandmother of King David (Ruth 1-4).
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { MOMENT, fromTo, timeline, traveling, walking } from "./real-motion.js";
+import { DESERT_ROAD, downTheRoad } from "./on-the-road.js";
 import { beam, shine } from "./scenery.js";
 
 const LEFT = { flip: true };
@@ -8,7 +9,6 @@ const still = { loop: "" };
 const cries = { mood: "cry" };
 const INK = "#5b3a1e";
 const at = (place, ...parts) => [backdrop(place), ...parts];
-const ROAD = "wilderness_desert_road";
 const FIELD = "barley_field";
 const HOME = "home_room";
 const NIGHT = "hills_night";
@@ -28,9 +28,8 @@ const cloth = (x, y) => `<path d="M${x - 58} ${y - 12} h116 l 16 20 h-148 Z" fil
 
 /* ---------- Ruth 1 ---------- */
 const TRIP = 13;
-const FAR = 330;
-const leaveBethlehem = () => at(ROAD, ...traveling(TRIP, [["man_blue", 286 - FAR, 112], [NAOMI, 214 - FAR, 106], ["young_man_standing", 142 - FAR, 104], ["youth_rust", 76 - FAR, 96]], FAR, [0.2, 10.6]));
-const setOutForHome = () => at(ROAD, ...traveling(TRIP, [[NAOMI, 254 - FAR, 108], [RUTH, 172 - FAR, 106], [ORPAH, 92 - FAR, 106]], FAR, [0.2, 10.6]));
+const leaveBethlehem = () => downTheRoad(TRIP, DESERT_ROAD, [["man_blue", 284, 112], [NAOMI, 214, 106], ["young_man_standing", 142, 104], ["youth_rust", 76, 96]]);
+const setOutForHome = () => downTheRoad(TRIP, DESERT_ROAD.slice(0, 2), [[NAOMI, 254, 108], [RUTH, 172, 106], [ORPAH, 92, 106]]);
 const GOES = 12;
 const orpahGoes = () => at("desert_dusk",
   someone(NAOMI_SAD, 120, { size: 110, ...cries }), someone(RUTH_SAD, 176, { size: 108, ...LEFT, ...cries }),

@@ -1,10 +1,12 @@
 // The kids' picture books for the New Testament. Tools: js/art/picture-book.js and scenery.js.
 // Each page follows its passage, in order. God the Father is never drawn as a person.
+import { DESERT_ROAD, downTheRoad } from "./on-the-road.js";
 import { paulMeetsJesus } from "./paul-meets-jesus.js";
 import { theHolySpiritComes } from "./the-holy-spirit-comes.js";
 import { childrenAndBartimaeus } from "./let-the-children-come.js";
 import { prodigal } from "./lost-and-found.js";
 import { roof } from "./through-the-roof.js";
+import { paulsShipwreck } from "./pauls-shipwreck.js";
 import { zacchaeus } from "./zacchaeus.js";
 import { beforeTheBirth, jesusIsBorn } from "./birth-of-jesus.js";
 import { fiveLoaves } from "./five-loaves.js";
@@ -35,22 +37,18 @@ const josephsDream = (chapter) =>
       backdrop("home_night"), paint(beam(250, 160), { at: shows(15, 40) }),
       put("joseph_asleep", 118, 200, 158), put("angel_standing", 250, 160, 110, { ...air, at: shows(15, 45) }), put("lamp_on_table", 330, 192, 54),
     ] },
-    { from: 24, words: "Baby Jesus is born, and Joseph gives Him His name.", seconds: 11, parts: [backdrop("jesus_birth_manger")] },
+    { from: 24, words: "Baby Jesus is born, and Joseph gives Him His name.", seconds: 11, parts: [backdrop("mary_holds_baby_jesus")] },
   ]);
 
 // Wise men follow the star to Jerusalem and on to the house (2:1-11); they bow and give gold,
 // frankincense and myrrh. Warned in a dream, the family leaves for Egypt by night (2:13-14).
 const magi = (chapter) =>
   storybook(chapter, "magi", "Wise men from the east ride their camels, following a star. They find the child Jesus with His mother Mary, bow down and give Him gold, frankincense and myrrh. Then by night Joseph takes Mary and Jesus safely to Egypt.", [
-    { from: 1, words: "Wise men from the east follow a star to find the new King.", seconds: 10, parts: [
-      backdrop("hills_night"), paint(starlight(18, 60) + sun(296, 40, 5, "#fff3c4"), { loop: "glow" }),
-      ...[["joshua", 262, 0], ["man_blue", 160, 0.4], ["elder_red", 58, 0.8]].flatMap(([who, x, wait]) => [put("camel_saddled", x - 38, 188, 82, { flip: true, loop: "breathe", wait }), someone(who, x, { size: 98, wait })]),
-    ] },
+    { from: 1, words: "Wise men from the east follow a star to find the new King.", seconds: 13, parts: downTheRoad(13, DESERT_ROAD, [
+      ["camel_saddled", 26, 84, 184], ["camel_saddled", 128, 84, 184], ["camel_saddled", 230, 84, 184], ["elder_red", 74, 98], ["man_blue", 176, 98], ["joshua", 278, 98],
+    ], { night: starlight(18, 60) + sun(306, 30, 5, "#fff3c4"), hop: 1.4 }) },
     { from: 9, words: "They find Jesus with His mother Mary. They bow down and give Him gold, frankincense and myrrh.", seconds: 12, parts: [backdrop("wise_men_visit_young_jesus_house")] },
-    { from: 13, words: "At night, Joseph takes Mary and Jesus away to Egypt, where they will be safe.", seconds: 10, parts: [
-      backdrop("hills_night"), paint(starlight(18, 60) + sun(214, 26, 5, "#fff3c4"), { loop: "glow" }), put("palm_tree", 330, 166, 110, { loop: "sway" }),
-      someone("joseph_sad", 210, { size: 106 }), put("donkey_foal", 48, 186, 88, { loop: "breathe" }), put("boy_standing", 94, 199, 48, { loop: "breathe" }), someone("mary_sad", 140, { size: 100, wait: 0.3 }),
-    ] },
+    { from: 13, words: "At night, Joseph takes Mary and Jesus away to Egypt, where they will be safe.", seconds: 13, parts: downTheRoad(13, DESERT_ROAD, [["donkey", 62, 92, 190], ["mary", 196, 102], ["boy_standing", 144, 56, 198], ["joseph_sad", 268, 110]], { night: starlight(24, 60) + moon(60, 30, 10), hop: 1.4 }) },
   ], 1);
 
 // John baptizes in the Jordan. Jesus comes up from the water; the Spirit comes down like a dove
@@ -321,15 +319,6 @@ const prison = (chapter) =>
     { from: 32, words: "The jailer believes in Jesus, and he feeds them at his home.", seconds: 10, parts: [backdrop("home_night"), ...atTable(["paul", 84], ["silas", 148], ["joshua", 214], ["young_woman_joyful_blue", 276])] },
   ]);
 
-// Many days of storm (Acts 27:20); an angel tells Paul that everyone will live (27:23-25). The ship
-// breaks up, and all reach land (27:41-44).
-const ship = (chapter) =>
-  storybook(chapter, "shipwreck", "Paul sails through a terrible storm, and the people on the ship are afraid. At night an angel tells Paul that everyone will live. The ship breaks apart on the sand, and every person gets safely to shore.", [
-    { from: 1, words: "Paul’s ship sails into a terrible storm.", seconds: 9, parts: [backdrop("storm_sea"), paint(rain, { loop: "rain" }), paint(sail(180, 140, 0.95)), put("paul_sad", 144, 164, 84, { ...air }), put("joshua_sad", 218, 164, 82, { ...air, flip: true }), put("youth_rust_sad", 98, 160, 66, { ...air }), paint(boat(180, 136, 1.1)), paint(waves("storm_waves", 162), { loop: "drift", wait: 8 }), put("ocean_wave", 334, 200, 84, { ...air, flip: true, loop: "float" })] },
-    { from: 21, words: "An angel has told Paul that everyone will live.", seconds: 10, parts: [backdrop("storm_sea"), paint(beam(236, 130), { at: shows(10, 30) }), put("angel_standing", 236, 142, 90, { ...air, at: shows(10, 34) }), put("paul", 140, 166, 92, { ...air, loop: "breathe" }), paint(boat(180, 138, 1.1), { loop: "float" }), paint(waves("storm_waves", 164), { loop: "drift", wait: 8 })] },
-    { from: 39, words: "The ship breaks apart near the shore. Some swim and some float on boards, and every person gets safely to land.", seconds: 12, parts: [backdrop("paul_shipwreck")] },
-  ]);
-
 // Jairus asks Jesus to help his little girl (Mark 5:22-24). "Do not be afraid; just believe" (5:36).
 // Jesus takes her by the hand and she gets up, and He tells them to give her food (5:41-43).
 const jairus = (chapter) =>
@@ -583,5 +572,5 @@ export const NEW_TESTAMENT_PAGES = {
   damascus: { caption: "Jesus speaks to Saul on the road", draw: paulMeetsJesus },
   peter: { caption: "An angel leads Peter out of prison", draw: freed },
   prison: { caption: "Paul and Silas sing to God in prison", draw: prison },
-  ship: { caption: "God keeps everyone safe when Paul’s ship wrecks", draw: ship },
+  ship: { caption: "God keeps everyone safe when Paul’s ship wrecks", draw: paulsShipwreck },
 };

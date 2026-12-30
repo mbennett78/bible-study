@@ -1,10 +1,12 @@
 // The kids' picture books for the Old Testament. Tools: js/art/picture-book.js and scenery.js.
 // Each page follows its passage, in order. God is never drawn as a person.
+import { DESERT_ROAD, downTheRoad } from "./on-the-road.js";
 import { backdrop, onePicture, paint, pictureBook, put, someone, storybook, together } from "./picture-book.js";
 import { FALL_SECONDS, THROW_SECONDS, giantIsDown, stoneHits } from "./goliath-falls.js";
 import { BACKWARD_SECONDS, BUILD_SECONDS, CALM_SECONDS, DOVE_SECONDS, LIFT_SECONDS, RAVEN_SECONDS, SHUT_SECONDS, TOSS_SECONDS, building, comesToRest, doorShuts, doveComesBack, leafInHerBeak, doveFliesAway, insideTheArk, ravenFlies, tossed, walkingBackward, waterLifts, windAndCalm, FAMILY_SECONDS, FOOD_SECONDS, PARADE_SECONDS, ROOF_SECONDS, SPRINGS_SECONDS, WAIT_SECONDS, cloudsGather, everyKind, everyoneOut, familyGoesIn, gatheringFood, longWait, roofLifts, springsBurst, toldToComeOut, TOLD_SECONDS, twoByTwo } from "./noah-and-the-ark.js";
 import { CROSS_SECONDS, OPENS_SECONDS, RETURNS_SECONDS, WOBBLE_SECONDS, chariotsHurry, everyoneCrosses, seaOpens, seaReturns, wheelsWobble } from "./red-sea.js";
-import { CARGO_SECONDS, OVERBOARD_SECONDS, STORM_SECONDS, cargo, jonahAndSailors, jonahOverboard, rowing, ship } from "./jonah-at-sea.js";
+import { CARGO_SECONDS, OVERBOARD_SECONDS, SAILS_SECONDS, STORM_SECONDS, WAKES_SECONDS, captainWakesHim, cargo, jonahOverboard, jonahTells, rowing, runsAway, sailorsThankful, theLot, theStorm } from "./jonah-at-sea.js";
+import { VINE_SECONDS, WIND_SECONDS, WORM_SECONDS, godCares, hotWind, vineGrows, waitsAndWatches, wormComes } from "./jonah-and-the-vine.js";
 import { DAY_SECONDS, DUST_SECONDS, GROW_SECONDS, LAND_SECONDS, LEAP_SECONDS, LIGHT_SECONDS, SWORD_SECONDS, dayAndNight, dustToMan, fishAndBirds, guardedGarden, landRises, lightComes, plantsGrow, theyLeave } from "./in-the-beginning.js";
 import { furnace } from "./friends-in-the-fire.js";
 import { burningBushStory } from "./burning-bush.js";
@@ -18,12 +20,14 @@ import { joseph } from "./joseph-the-dreamer.js";
 import { wallsOfJericho } from "./walls-of-jericho.js";
 import { danielAndTheLions } from "./daniel-and-the-lions.js";
 import { davidIsChosen } from "./david-is-chosen.js";
+import { rebekahAtTheWell } from "./rebekah-at-the-well.js";
 import { ruthAndBoaz } from "./ruth-and-boaz.js";
+import { wiseKingSolomon } from "./wise-king-solomon.js";
 import { naamanInTheRiver } from "./naaman-in-the-river.js";
 import { RIVER_SECONDS, amongTheReeds, heIsCrying, makingTheBasket, princessSees, sisterWatches } from "./moses-basket.js";
 import { samsonStory } from "./samson.js";
 import { BREAK_SECONDS, tabletsBreak } from "./tablets-break.js";
-import { FIRE_PILLAR, altar, beam, dreamCloud, flames, grain, house, moon, rain, sail, shaded, shadow, starlight, table, tent, tower, waves } from "./scenery.js";
+import { FIRE_PILLAR, altar, beam, dreamCloud, flames, house, moon, rain, shaded, shadow, starlight, table, tent, tower } from "./scenery.js";
 
 // Changes used often: appearing, fading away. People stand in their places and never slide.
 const shows = (start, end) => ({ [`0-${start}`]: [0, 0, 0], [`${end}-100`]: [0, 0, 1] });
@@ -70,7 +74,7 @@ const noah = (chapter) =>
       town(), someone("man_green_angry", 120, { size: 112 }), someone("man_blue_angry", 206, { size: 110, flip: true }), someone("girl_scared", 292, { size: 82, flip: true }),
     ] },
     { from: { "GEN.6": 9 }, words: "But Noah is different. Noah walks with God and does what is right. He has three sons: Shem, Ham and Japheth.", seconds: 11, parts: [
-      backdrop("green_pasture"), someone("noah_praying", 104, { size: 116 }), someone("man_green", 188, { size: 106, flip: true }), someone("man_blue", 246, { size: 104, flip: true }), someone("noah_son_gold_joyful", 306, { size: 106, flip: true }), put("lamb", 46, 194, 48, { loop: "breathe" }),
+      backdrop("green_pasture"), someone("noah_praying", 104, { size: 116 }), someone("noah_son_green_calm", 190, { size: 108, flip: true }), someone("noah_son_blue_calm", 250, { size: 108, flip: true }), someone("noah_son_gold_calm", 312, { size: 106, flip: true }), put("lamb", 46, 194, 48, { loop: "breathe" }),
     ] },
     { from: { "GEN.6": 14 }, words: "God tells Noah that a great flood is coming. “Make for yourself an ark of gopher wood,” He says. An ark is a very big boat!", seconds: 11, parts: [
       backdrop("hills_dusk"), paint(beam(180, 170)), someone("noah_worried_storm", 180, { size: 120 }),
@@ -126,21 +130,6 @@ const isaacBorn = (chapter) =>
     ] },
     { from: 14, words: "Hagar and her son Ishmael are sent away into the desert. Their water is gone, and Hagar cries.", seconds: 9, parts: [backdrop("wilderness_desert_road"), someone("young_woman_crying_rust", 158, { mood: "cry", size: 108 }), someone("boy_scared", 216, { size: 82, flip: true })] },
     { from: 17, words: "God hears the boy. He shows Hagar a well of water, and she gives Ishmael a drink.", seconds: 11, parts: [backdrop("hagar_ishmael_well")] },
-  ]);
-
-// Abraham's servant prays by the well (24:11-14). Rebekah gives him a drink and waters all ten camels
-// (24:18-20). She rides to meet Isaac in the field, and he loves her (24:63-67).
-const rebekah = (chapter) =>
-  storybook(chapter, "rebekah", "Abraham's servant prays beside a well. Rebekah comes with her water jar, gives him a drink, and waters his camels too. Then she travels to meet Isaac in the field at evening.", [
-    { from: 1, words: "Abraham’s servant stops by a well and prays for God’s help.", seconds: 8, parts: [
-      backdrop("desert_dusk"), put("palm_tree", 330, 160, 110, { loop: "sway" }),
-      put("camel_saddled", 58, 168, 90, { loop: "breathe" }), put("camel_saddled", 118, 178, 86, { loop: "breathe", wait: 3 }), put("cistern", 262, 192, 84), someone("elder_red", 184, { asleep: true }),
-    ] },
-    { from: 15, words: "Rebekah comes with her jar. She gives him a drink and waters his camels too.", seconds: 11, parts: [backdrop("rebekah_well_camels")] },
-    { from: 61, words: "Rebekah travels a long way and meets Isaac in the field at evening.", seconds: 11, parts: [
-      backdrop("hills_dusk"), paint(grain(150)),
-      put("camel_saddled", 309, 180, 100, { loop: "breathe" }), someone("man_blue", 116), someone("rebekah_joyful", 236, { flip: true, size: 110 }),
-    ] },
   ]);
 
 // Jacob bows, afraid of the brother he had wronged. Esau runs to meet him, and they weep (33:1-4).
@@ -230,47 +219,31 @@ const jordan = (chapter) =>
     ] },
   ]);
 
-// Solomon asks God, in a dream, for a heart that knows right from wrong (3:5-9), and wakes (3:15).
-const solomon = (chapter) =>
-  storybook(chapter, "solomon", "Young King Solomon dreams at night. He asks God for wisdom to care for the people well. God is pleased.", [
-    { from: 1, words: "God speaks to King Solomon in a dream, and Solomon asks for wisdom.", seconds: 12, parts: [backdrop("palace_night"), paint(beam(200, 190), { at: shows(20, 60) }), put("solomon_asleep", 196, 200, 185, { loop: "breathe" }), put("lamp_on_table", 318, 188, 62)] },
-    { from: 15, words: "Solomon wakes up. God has made him very wise.", seconds: 10, parts: [backdrop("stone_hall"), someone("solomon", 190, { size: 122 }), someone("man_green", 296, { flip: true, size: 98 }), put("scroll_on_reading_stand", 118, 194, 64)] },
-  ]);
-
 // Jonah sails the other way; a storm (1:3-4). A great fish swallows him, and he prays (1:17-2:1). On
 // dry land (2:10) he goes to Nineveh, and the people turn from doing wrong (3:3-10).
 const jonah = (chapter) =>
   storybook(chapter, "jonah", "Jonah runs away from God on a ship, and a storm comes. A great fish swallows him, and inside it he prays. God brings him back to land, and Jonah tells the city of Nineveh to turn back to God. They listen.", [
     { from: { "JON.1": 1 }, words: "God tells Jonah to go to the big city of Nineveh. The people there are doing wrong.", seconds: 9, parts: [backdrop("hills_dusk"), paint(beam(180, 170)), someone("jonah", 180, { size: 118 })] },
-    { from: { "JON.1": 3 }, words: "But Jonah runs away from God. He finds a ship that is going the other way, and he gets on it.", seconds: 10, parts: [
-      backdrop("calm_sea"), paint(sail(184, 140, 0.9)), put("jonah_worried", 146, 158, 88, { ...air, loop: "breathe" }), put("man_blue", 220, 158, 84, { ...air, flip: true, loop: "breathe" }), paint(ship(), { loop: "float" }), paint(waves("calm_waves", 162), { loop: "drift", wait: 8 }),
-    ] },
-    { from: { "JON.1": 4 }, words: "God sends a great storm. The sailors are afraid, and Jonah knows it is because he ran away.", seconds: STORM_SECONDS, parts: jonahAndSailors() },
+    { from: { "JON.1": 3 }, words: "But Jonah runs away from God. He finds a ship that is going the other way, and he gets on it.", seconds: SAILS_SECONDS, parts: runsAway() },
+    { from: { "JON.1": 4 }, words: "God sends a great wind. The storm is so strong that the ship could break apart! The sailors are very afraid.", seconds: STORM_SECONDS, parts: theStorm() },
     { from: { "JON.1": 5 }, words: "The sailors throw their jars and baskets into the sea, to make the ship lighter. And where is Jonah? He is fast asleep down below!", seconds: CARGO_SECONDS, parts: cargo() },
-    { from: { "JON.1": 9 }, words: "Jonah says he worships the LORD, “who made the sea and the dry land.” Throw me in, he says, and the sea will grow calm.", seconds: STORM_SECONDS, parts: jonahAndSailors() },
+    { from: { "JON.1": 6 }, words: "The captain finds him. “How can you sleep?” he asks. “Get up and call upon your God.”", seconds: WAKES_SECONDS, parts: captainWakesHim() },
+    { from: { "JON.1": 7 }, words: "The sailors cast lots, to find out why the storm has come. The lot falls on Jonah. It is because he ran away from God.", seconds: STORM_SECONDS, parts: theLot() },
+    { from: { "JON.1": 9 }, words: "Jonah says he worships the LORD, “who made the sea and the dry land.” Throw me in, he says, and the sea will grow calm.", seconds: STORM_SECONDS, parts: jonahTells() },
     { from: { "JON.1": 13 }, words: "The sailors do not want to do that. They row as hard as they can! But the storm only gets worse.", seconds: STORM_SECONDS, parts: rowing() },
     { from: { "JON.1": 15 }, words: "So they pick Jonah up and throw him into the sea. And the wild sea grows calm!", seconds: OVERBOARD_SECONDS, parts: jonahOverboard() },
-    { from: { "JON.1": 16 }, words: "The sailors see how great the LORD is, and they make promises to Him.", seconds: 9, parts: [
-      backdrop("calm_sea"), paint(beam(184, 170)), paint(sail(184, 140, 0.9)), put("man_blue", 140, 158, 84, { ...air, loop: "breathe" }), put("man_green", 224, 158, 84, { ...air, flip: true, loop: "breathe" }), paint(ship(), { loop: "float" }), paint(waves("calm_waves", 162), { loop: "drift", wait: 8 }),
-    ] },
+    { from: { "JON.1": 16 }, words: "The sailors see how great the LORD is, and they make promises to Him.", seconds: SAILS_SECONDS, parts: sailorsThankful() },
     { from: { "JON.1": 17 }, words: "The LORD sends a great fish, and it swallows Jonah.", seconds: 9, parts: [backdrop("jonah_great_fish")] },
     { from: { "JON.2": 1 }, words: "Inside the fish, Jonah prays to God. He is there for three days and three nights.", seconds: 10, parts: [backdrop("jonah_prays_in_fish")] },
     { from: { "JON.2": 10 }, words: "God speaks to the fish, and it brings Jonah back to dry land.", seconds: 9, parts: [backdrop("jonah_on_shore")] },
     { from: { "JON.3": 1 }, words: "God sends Jonah again, and this time he goes. He warns the people of Nineveh.", seconds: 10, parts: [backdrop("jonah_nineveh_warning")] },
     { from: { "JON.3": 5 }, words: "The people of Nineveh believe God. Even the king takes off his robe and sits in ashes. They turn away from doing wrong, and God forgives them.", seconds: 12, parts: [backdrop("nineveh_repentance")] },
-    { from: { "JON.4": 1 }, words: "Jonah is angry that God was kind to Nineveh. He goes outside the city and sits down to watch it.", seconds: 10, parts: [
-      backdrop("wilderness_desert_road"), put("jonah_worried", 130, 190, 136, { loop: "breathe" }), put("stones", 318, 194, 88),
-    ] },
-    { from: { "JON.4": 6 }, words: "God grows a leafy plant to give Jonah shade. The next day it dries up, and Jonah is upset. God teaches him to care about all the people of Nineveh.", seconds: 13, parts: [
-      backdrop("wilderness_desert_road"), paint(`<rect width="360" height="200" fill="#e8923a" opacity=".12"/>`), put("jonah_relieved", 170, 194, 104, { loop: "breathe" }), paint(LEAFY_PLANT, { loop: "sway" }),
-    ] },
+    { from: { "JON.4": 1 }, words: "Jonah is angry that God was kind to Nineveh. He goes outside the city, makes a little shelter, and waits to see what will happen.", seconds: 10, parts: waitsAndWatches() },
+    { from: { "JON.4": 6 }, words: "God makes a leafy vine grow up over Jonah, to give him shade. Jonah is so happy with it!", seconds: VINE_SECONDS, parts: vineGrows() },
+    { from: { "JON.4": 7 }, words: "But early the next day, God sends a little worm. It nibbles the vine, and the vine dries up.", seconds: WORM_SECONDS, parts: wormComes() },
+    { from: { "JON.4": 8 }, words: "A hot wind blows, and the sun beats down on Jonah’s head. Now he is angry about the vine, too.", seconds: WIND_SECONDS, parts: hotWind() },
+    { from: { "JON.4": 10 }, words: "God tells Jonah: You cared about a plant that you did not even grow. “So should I not care about the great city of Nineveh,” with all its people and animals?", seconds: 12, parts: godCares() },
   ]);
-// The leafy plant that shades Jonah (4:6)
-const LEAFY_PLANT = shaded(["#a3bd63", "#56803a"], (light) => shaded(["#8aa94f", "#456c30"], (dark) => `<path d="M262 196 C 272 150, 262 110, 246 76 C 226 46, 190 40, 152 50" fill="none" stroke="#5b3a1e" stroke-width="11" stroke-linecap="round"/><path d="M262 196 C 272 150, 262 110, 246 76 C 226 46, 190 40, 152 50" fill="none" stroke="#6f8f3c" stroke-width="7" stroke-linecap="round"/>${
-  [[265, 160, 0.7, 15], [264, 136, 0.75, 195], [259, 108, 0.9, 10], [244, 72, 0.95, 20], [247, 76, 0.9, -45], [226, 56, 0.95, -80], [222, 54, 0.8, 95], [194, 48, 1, -110], [196, 50, 0.8, 80], [168, 48, 0.95, -100], [158, 50, 0.9, 160], [156, 50, 0.95, -150]]
-    .map(([x, y, size, turn], i) => `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${size})"><path d="M0 0 C 4 -22, 22 -28, 34 -20 C 48 -18, 54 -6, 58 0 C 54 6, 48 18, 34 20 C 22 28, 4 22, 0 0 Z" fill="${i % 2 ? dark : light}" stroke="#3f4d22" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 0 H46 M18 0 L 32 -13 M18 0 L 32 13" fill="none" stroke="#dbe3a4" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round"/></g>`).join("")
-}`, { x2: 1 }), { x2: 1 });
-
 
 // Eve listens to the serpent and they eat what God had told them not to (3:1-6). They hide among
 // the trees, and God calls to them (3:8-9).
@@ -330,12 +303,12 @@ const rainbow = (chapter) =>
       backdrop("hills_dusk"), paint(tent(180, 176, 1.25)), put("grapevine_growing", 50, 190, 88, { loop: "sway" }),
     ] },
     { from: 22, words: "Noah’s son Ham sees him there. Ham goes out and tells his two brothers, Shem and Japheth.", seconds: 10, parts: [
-      backdrop("hills_dusk"), paint(tent(302, 174, 1)), someone("noah_son_gold_joyful", 214, { size: 110, flip: true }), someone("man_green_sad", 74, { size: 112 }), someone("man_blue_sad", 136, { size: 110 }),
+      backdrop("hills_dusk"), paint(tent(302, 174, 1)), someone("noah_son_gold_calm", 218, { size: 110, flip: true }), someone("noah_son_green_frightened", 74, { size: 112 }), someone("noah_son_blue_nervous", 138, { size: 112 }),
     ] },
     { from: 23, words: "Shem and Japheth lay a big cloak across their shoulders. They walk into the tent backward, so that they will not look.", seconds: BACKWARD_SECONDS, parts: walkingBackward() },
     { from: 23, words: "They cover their father, and they keep their faces turned away. That is how they show him respect.", seconds: 11, parts: [backdrop("noah_tent")] },
     { from: 24, words: "When Noah wakes up, he learns what happened. He is upset about what Ham did. He asks God to bless Shem and Japheth.", seconds: 11, parts: [
-      backdrop("desert_road_dawn"), paint(tent(52, 172, 0.9)), someone("noah_worried_storm", 142, { size: 116 }), someone("man_green", 236, { size: 110, flip: true }), someone("man_blue", 298, { size: 108, flip: true }),
+      backdrop("desert_road_dawn"), paint(tent(52, 172, 0.9)), someone("noah_angry", 118, { size: 116 }), someone("noah_son_gold_embarrassed", 196, { size: 108, flip: true }), someone("noah_son_green_calm", 266, { size: 110, flip: true }), someone("noah_son_blue_calm", 322, { size: 110, flip: true }),
     ] },
     { from: 28, words: "Noah lives for a long, long time after the flood. He is 950 years old when he dies.", seconds: 10, parts: [
       backdrop("hills_dusk"), put("olive_tree", 306, 168, 120, { loop: "sway" }), someone("noah_praying", 168, { size: 118 }),
@@ -440,10 +413,7 @@ const jobHappy = () =>
 const abram = (chapter) =>
   storybook(chapter, "abram", "God tells Abram to leave his home and go to a land He will show him. Abram sets out with Sarai, his nephew Lot and all they have. In the new land he builds an altar to the Lord.", [
     { from: 1, words: "God tells Abram to leave his home and go to a land He will show him.", seconds: 8, parts: [backdrop("flat_roof_home"), paint(beam(130, 170), { at: shows(12, 40) }), someone("abraham", 130, { size: 116 })] },
-    { from: 4, words: "Abram sets out with Sarai, his nephew Lot and all they have.", seconds: 11, parts: [
-      backdrop("wilderness_desert_road"), put("camel", 58, 178, 104, { loop: "breathe" }),
-      someone("abraham", 246, { size: 112 }), someone("timothy", 186, { size: 98, wait: 1.3 }), someone("sarah_older_neutral", 122, { size: 104, wait: 0.6 }),
-    ] },
+    { from: 4, words: "Abram sets out with Sarai, his nephew Lot and all they have.", seconds: 13, parts: downTheRoad(13, DESERT_ROAD, [["camel", 52, 108, 190], ["sheep", 118, 46, 199], ["sarah_older_neutral", 166, 104], ["timothy", 226, 98], ["abraham", 292, 114]], { hop: 1.5 }) },
     { from: 6, words: "They come to the land of Canaan. God promises to give this land to Abram’s family.", seconds: 11, parts: [backdrop("abraham_promised_land")] },
     { from: 8, words: "Abram builds an altar to the Lord.", seconds: 11, parts: [backdrop("hills_dusk"), put("olive_tree", 40, 164, 118, { loop: "sway" }), paint(tent(306, 172, 0.95)), paint(altar(196, 188, 1)), paint(beam(150, 150), { at: shows(15, 40) }), someone("abraham", 116, { size: 112 }), someone("sarah_older_neutral", 268, { size: 96 })] },
   ]);
@@ -697,7 +667,7 @@ export const OLD_TESTAMENT_PAGES = {
   nathan: { caption: "David tells God he is sorry", draw: nathan },
   stars: { caption: "God promises Abram a family as many as the stars", draw: stars },
   isaacborn: { caption: "God keeps His promise, and Isaac is born", draw: isaacBorn },
-  rebekah: { caption: "God leads the way to Rebekah", draw: rebekah },
+  rebekah: { caption: "God leads the way to Rebekah", draw: rebekahAtTheWell },
   ladder: { caption: "God promises to be with Jacob wherever he goes", draw: jacobAndEsau },
   brothers: { caption: "Jacob and Esau hug again", draw: brothers },
   joseph: { caption: "Joseph is taken far from home", draw: joseph },
@@ -719,7 +689,7 @@ export const OLD_TESTAMENT_PAGES = {
   samuel: { caption: "Samuel listens when God calls", draw: hannahAndSamuel },
   anointing: { caption: "God chooses David", draw: davidIsChosen },
   giant: { caption: "God helps David stand up to Goliath", draw: giant },
-  solomon: { caption: "Solomon asks God for wisdom", draw: solomon },
+  solomon: { caption: "Solomon asks God for wisdom", draw: wiseKingSolomon },
   elijah: { caption: "Elijah prays, and God answers with fire", draw: elijahStory },
   elisha: { caption: "Elijah goes up to heaven in a whirlwind", draw: elijahStory },
   oil: { caption: "God fills every jar with oil for the widow", draw: oil },

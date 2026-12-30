@@ -2,6 +2,7 @@
 // and Tabitha (9:32-43).
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { MOMENT, fromTo, timeline, traveling } from "./real-motion.js";
+import { DESERT_ROAD, downTheRoad } from "./on-the-road.js";
 import { beam, shaded, shine } from "./scenery.js";
 
 const LEFT = { flip: true };
@@ -15,8 +16,7 @@ const BARNABAS = "man_blue";
 
 /* ---------- On the road ---------- */
 const ROAD = 12;
-const FAR = 270;
-const onTheWay = () => at("wilderness_desert_road", ...traveling(ROAD, [["man_green", 70 - FAR, 106], ["paul_angry", 232 - FAR, 108], ["thomas_red", 152 - FAR, 100, 190]], FAR, [0.2, 9.6]));
+const onTheWay = () => downTheRoad(ROAD, DESERT_ROAD, [["man_green", 70, 106], ["thomas_red", 152, 100, 190], ["paul_angry", 232, 108]]);
 const FLASH = 12;
 // The light comes all at once, then stays.
 const lightFromHeaven = (sudden) => at("road_to_damascus",

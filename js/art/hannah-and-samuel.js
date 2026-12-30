@@ -1,6 +1,7 @@
 // Hannah and young Samuel (1 Samuel 1 to 3): her prayer, the little robe each year, and the voice in the night.
 import { backdrop, changes, paint, put, someone, storybook } from "./picture-book.js";
 import { fromTo, timeline, traveling, walking } from "./real-motion.js";
+import { downTheRoad, GREEN_ROAD } from "./on-the-road.js";
 import { beam, shadow, shine } from "./scenery.js";
 
 const LEFT = { flip: true };
@@ -12,10 +13,7 @@ const NIGHT = "temple_night";
 
 /* ---------- Hannah ---------- */
 const GO = 12;
-const FAR = 300;
-const goesToShiloh = () => at("hills_road",
-  ...traveling(GO, [["man_blue", 250 - FAR, 108], ["young_woman_worried_blue", 178 - FAR, 104], ["young_woman_standing_rust", 106 - FAR, 104], ["boy_standing", 58 - FAR, 74], ["girl_standing", 18 - FAR, 72]], FAR + 16, [0.3, 9.6], { held: FAR }),
-);
+const goesToShiloh = () => downTheRoad(GO, GREEN_ROAD, [["man_blue", 262, 108], ["young_woman_worried_blue", 190, 104], ["young_woman_standing_rust", 118, 104], ["boy_standing", 70, 74], ["girl_standing", 30, 72]]);
 const RETURNS = 12;
 const bringsSamuel = () => at(HOUSE,
   someone("elder_red", 300, { size: 112, ...LEFT }),

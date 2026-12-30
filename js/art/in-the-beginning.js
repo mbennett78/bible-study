@@ -1,7 +1,7 @@
 // What moves in the first stories (Genesis 1-4): light comes, land rises out of the water, plants grow,
 // day turns to night, fish leap, and a sword of flame turns at the way back to the garden.
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
-import { MOMENT, flying, foam, fromTo, puff, splash, timeline } from "./real-motion.js";
+import { MOMENT, ease, flying, foam, fromTo, puff, splash, timeline } from "./real-motion.js";
 import { beam, moon, shaded, shadow, starlight, waves } from "./scenery.js";
 
 export const LIGHT_SECONDS = 10;
@@ -12,7 +12,6 @@ export const LEAP_SECONDS = 12;
 export const DUST_SECONDS = 12;
 export const SWORD_SECONDS = 12;
 const air = { shade: false };
-const ease = (s) => (1 - Math.cos(Math.PI * Math.min(1, Math.max(0, s)))) / 2;
 
 // "Let there be light," over the dark water.
 export const lightComes = () => [
