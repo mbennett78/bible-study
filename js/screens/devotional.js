@@ -142,7 +142,7 @@ function studyRow({ name, title, open, quote, read, blip, from = [], asks = [] }
 const rangeOf = (ref, p) => `${keyRef(p.at || ref).name}:${p.verses.replace("-", "–")}`;
 const passageRows = (ref, d, show) => {
   const path = ref.startsWith("part:");
-  return `${d.parts.map((p) => studyRow({ ...p, name: `${path ? "Read " : ""}${rangeOf(ref, p)}`, open: p.at && `${p.at}.${parseInt(p.verses)}` }, show)).join("")}
+  return `${(d.parts || []).map((p) => studyRow({ ...p, name: `${path ? "Read " : ""}${rangeOf(ref, p)}`, open: p.at && `${p.at}.${parseInt(p.verses)}` }, show)).join("")}
     ${d.then ? studyRow({ ...d.then, name: "Back then" }, show) : ""}
     ${d.today ? studyRow({ ...d.today, name: "Then and now", asks: [d.today.ask] }, show) : ""}`;
 };

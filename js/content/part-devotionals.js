@@ -185,6 +185,44 @@ export const PARTS = {
     },
   },
   rescue: {
+    focus: {
+      heading: "Along the way",
+      at: "EXO.16",
+      verses: "2-21",
+      title: "Enough for today",
+      quote: "Each one gathered as much as he needed to eat.",
+      read: "It's only the second month after Egypt, and the people are hungry. They remember the pots of meat and leave out the whips. God answers with bread that comes every morning and won't keep overnight. For people who have lived by someone else's quota, this is a new way to count: gather what you need, and trust that there will be more tomorrow.",
+      asks: [
+        ["A way in", "“What is it?” they ask. When did help come to you in a form you didn't recognize at first?"],
+        [
+          "Then and now",
+          "They couldn't keep manna overnight, and we can keep food for months. What has storing things made better for us? What might it have made harder?",
+        ],
+        [
+          "Connect it",
+          "Jesus teaches us to pray for “our daily bread” (Matthew 6:11), and tells of a man who builds bigger barns (Luke 12:16–21). What do you see when you read all three together?",
+        ],
+        [
+          "Pull it together",
+          "God says this bread is also a test (verse 4). From what happens next, what would you say was being tested, and how did the people do?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "A third of what we have",
+        read: "The Food and Drug Administration says that 30 to 40 percent of the food supply in the United States is estimated to go to waste. In 2010, stores and homes lost about 133 billion pounds of it.",
+        from: [
+          {
+            who: "“Food Loss and Waste,” U.S. Food and Drug Administration, updated January 2025",
+            url: "https://www.fda.gov/food/consumers/food-loss-and-waste",
+          },
+        ],
+      },
+      live: {
+        try: "Look through your kitchen before you shop this week. Make one meal from what's already there, and share it if you can.",
+        pray: "Ask God for what you need today, and only today. See how that feels.",
+      },
+    },
     at: "EXO.19",
     think: [
       { about: "Looking back", ask: "What have you been brought out of?" },
@@ -570,6 +608,41 @@ export const PARTS = {
     },
   },
   history: {
+    focus: {
+      heading: "Look closely",
+      at: "1SA.17",
+      verses: "32-50",
+      title: "Five smooth stones",
+      quote: "I cannot walk in these",
+      read: "Many of us have known this story since we were small, so it's easy to skip the details. Read it slowly this time. Watch what each person looks at. Saul sees a boy. Goliath sees a stick. David talks about lions and bears, takes off the king's armor, and stops at a brook on the way.",
+      asks: [
+        ["What does it say?", "What does David say he is counting on? List his reasons from verses 34 to 37 and 45 to 47. Which one does he repeat?"],
+        ["What does it mean?", "Gladwell says David had the better weapon. Which details in the chapter support him? Which ones does he leave out?"],
+        [
+          "Connect it",
+          "David trusts God and also picks his stones with care. Nehemiah's builders pray and post a guard (Nehemiah 4:9). How do trust and preparation fit together in these stories?",
+        ],
+        [
+          "Pull it together",
+          "If you told this story to a child in three sentences, what would the last one be? What in the text made you choose it?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "Was David the underdog?",
+        read: "The writer Malcolm Gladwell thinks we have the story backward. A sling in trained hands, he says, was a devastating weapon and not a child's toy, and Goliath's great size was also his weakness. Once David decided to use his sling, he wasn't the underdog any more.",
+        from: [
+          {
+            who: "Malcolm Gladwell, interviewed on the TED Blog, September 2013",
+            url: "https://www.ted.com/blog/david-goliath-and-the-underdog-a-qa-with-malcolm-gladwell/",
+          },
+        ],
+      },
+      live: {
+        try: "Name one thing you're already good at that could help with a problem you're facing. Use it this week.",
+        pray: "Tell God what looks too big. Then remember one “lion or bear” He has already helped you with.",
+      },
+    },
     at: "1CH.16",
     think: [
       { about: "Family", ask: "What is one hard chapter in your family's history, and one good one?" },
@@ -741,6 +814,41 @@ export const PARTS = {
     },
   },
   freedom: {
+    focus: {
+      heading: "The whole person",
+      at: "ROM.7",
+      verses: "15-25",
+      title: "I do what I don't want to do",
+      quote: "For I do not do the good I want to do.",
+      read: "Paul writes this as “I,” and readers have long discussed which time of life he means. Almost everyone recognizes the feeling. He knows what is good. He even delights in it. Then he watches himself do something else. His mind pulls one way and his body another, and he ends up calling for someone to rescue him.",
+      asks: [
+        ["A way in", "Where do you know this from your own week: wanting one thing and doing another?"],
+        [
+          "Think it through",
+          "Wood talks about habits, and Paul talks about sin living in him. Where do the two descriptions overlap, and what does each one see that the other leaves out?",
+        ],
+        ["Connect it", "Read Galatians 5:13–23. What does Paul say freedom is for? How does that fit with the struggle in Romans 7?"],
+        [
+          "Pull it together",
+          "Paul asks “Who will rescue me?” and not “How can I try harder?” Read on to Romans 8:2. What would you say is a person's part in becoming free, and what is God's?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "Easier than willpower",
+        read: "Psychologist Wendy Wood finds that about 43 percent of what people do each day is repeated in the same setting, much of it by habit. People who seem to have strong self-control, she says, often rely on it less than we think. They set up their days so that the good choice is the easy one.",
+        from: [
+          {
+            who: "Wendy Wood, talking with Michaela Barnett in Behavioral Scientist, October 2019",
+            url: "https://behavioralscientist.org/good-habits-bad-habits-a-conversation-with-wendy-wood/",
+          },
+        ],
+      },
+      live: {
+        try: "Pick one good thing you keep meaning to do. Change something in the room so that it's easier to start.",
+        pray: "Tell God about one thing you keep doing and wish you didn't. Use Paul's question if you have no words: “Who will rescue me?”",
+      },
+    },
     at: "GAL.5",
     think: [
       { about: "Everyday life", ask: "When do you feel most free?" },
@@ -1015,6 +1123,39 @@ export const PARTS = {
     },
   },
   "israel-land": {
+    focus: {
+      heading: "Inside the scene",
+      at: "1SA.1",
+      verses: "9-18",
+      title: "The woman at the doorpost",
+      quote: "I have poured out my soul before the LORD.",
+      read: "You're near the door of the LORD's house at Shiloh. The meal is over. A woman is praying with her lips moving and no sound coming out, and she's crying. The old priest is watching her mouth. He may be tired, or he may have seen too much drinking at feasts. He speaks before he asks.",
+      asks: [
+        ["A way in", "You can see both of them from where you stand. What would you have thought was going on, before anyone spoke?"],
+        [
+          "Think it through",
+          "Eli changes his mind. What does Hannah say or do that makes that possible, and what does Eli do well once he has heard her?",
+        ],
+        [
+          "Change places",
+          "Her husband has an explanation for her tears, too (verse 8). What do Elkanah, Eli and the LORD each notice about Hannah in this chapter?",
+        ],
+        [
+          "Pull it together",
+          "Hannah leaves with her face “no longer downcast,” and nothing has happened yet. What do you think changed? Which words in the text lead you there?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "Eleven seconds",
+        read: "Researchers listened to 112 recorded doctor visits. When patients were asked what brought them in, half of them were interrupted within about 11 seconds. Left alone, people who told their story rarely needed more than two minutes.",
+        from: [{ who: "Susan Noakes, CBC News, on research by Dr. Naykky Singh Ospina", url: "https://www.cbc.ca/1.4755498" }],
+      },
+      live: {
+        try: "Let one person finish their whole story this week before you say anything.",
+        pray: "Pour out one thing to God, the way Hannah did. It doesn't need to be tidy, or out loud.",
+      },
+    },
     at: "2KI.17",
     think: [
       { about: "The first readers", ask: "Why might people who had lost their home want an honest history?" },
