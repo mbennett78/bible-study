@@ -318,7 +318,7 @@ const MORE_SCENES = {
     [7, "Big sea creatures and deep, deep water, praise the LORD!", "creation_day5_fish_birds", []],
     [8, "Lightning and hail, snow and clouds, and the strong wind that does what God says, praise Him!", stormObeys],
     [9, "Mountains and hills, fruit trees and tall cedar trees, praise Him!", "hill_country_olive_fig_trees", [["fruit_tree", 180, 118, { y: 194, loop: "" }]]],
-    [10, "Wild animals and farm animals, little crawling things and flying birds, praise Him!", "green_pasture", [["lion_calm", 70, 86], ["cow", 156, 88, { comes: -1 }], ["lamb", 226, 58], ["sparrow", 278, 40, { y: 194 }], ["dove", 320, 48, { y: 96, shade: false, loop: "" }]]],
+    [10, "Wild animals and farm animals, little crawling things and flying birds, praise Him!", "green_pasture", [["lion_calm", 70, 86], ["cow", 160, 88], ["lamb", 226, 58], ["sparrow", 278, 40, { y: 194 }], ["dove", 320, 48, { y: 96, shade: false, loop: "" }]]],
     [11, "Kings and all the people of the earth, praise Him!", "ancient_city_street", [["king_red_arm_out", 94, 118, { talks: true }], ["queen_of_sheba_joyful", 172, 116], ["man_green", 240, 110, { ...LEFT, bows: true }], ["man_blue", 304, 110, { ...LEFT, bows: true, start: 2 }]]],
     [12, "Young men and young women, old people and children, praise Him together!", "temple_courtyard", [["young_man_joyful_rust", 62, 110, { hops: true }], ["young_woman_joyful_gold", 126, 108, { hops: true, start: 1 }], ["old_man_joyful", 192, 110, { hops: true, start: 2 }], ["girl_joyful", 248, 84, { ...LEFT, hops: true, start: 3 }], ["boy_standing", 298, 84, { ...LEFT, hops: true, start: 4 }]]],
   ] },
