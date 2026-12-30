@@ -72,6 +72,11 @@ try {
             last: { book: "JHN", chapter: 3 },
           }),
         );
+      const { play } = HTMLMediaElement.prototype;
+      HTMLMediaElement.prototype.play = function () {
+        window.__player = this; // the last sound played, so a test can interrupt it
+        return play.call(this);
+      };
       window.__said = [];
       Object.defineProperty(window, "speechSynthesis", {
         configurable: true,
@@ -143,6 +148,17 @@ try {
     check(`${name}: from the same verse`, (await reading()) === "2", await reading());
     await page.click("#playBtn");
     check(`${name}: it pauses`, (await label()) === "Read aloud", await label());
+    check(`${name}: and nothing stays marked`, (await reading()) === undefined, await reading());
+    await page.click("#playBtn");
+    await page.waitForTimeout(300);
+    check(`${name}: going on marks the same verse`, (await reading()) === "2", await reading());
+    await page.evaluate(() => window.__player.pause()); // as a phone call or a song does
+    await page.waitForTimeout(200);
+    check(
+      `${name}: paused by the device, the mark goes and the button says so`,
+      (await reading()) === undefined && (await label()) === "Read aloud",
+      `${await reading()} ${await label()}`,
+    );
     await page.click("#playBtn");
     await page.waitForTimeout(3400);
     check(`${name}: at the end, the button offers the next chapter`, (await label()) === "Read John 4");
