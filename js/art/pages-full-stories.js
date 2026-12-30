@@ -6,6 +6,8 @@
 import { storybook } from "./picture-book.js";
 import { CLIMBS, ESCAPES, FALLS, ROLLS, SHOOTS, CUTS, STATUE_IN_BED, TEARS, arrowSign, cart, cloth, cowsBringTheArk, downFromTheWindow, guardsCall, idol, idolFalls, lookUpTheCliff, cutsTheRobe, robeTears, secretPlan, wrappedSword, upTheCliff } from "./days-of-samuel.js";
 import { SINAI_SHAKES, atItsFoot, heIsCalled, mosesGoesUp, theyCamp, theyGetReady, theyPromise, theyTremble } from "./at-mount-sinai.js";
+import { COMES, ROUT, chariotsCome, theyRunAway } from "./deborah-and-barak.js";
+import { LIMPS, WRESTLES, limps, wrestles } from "./jacob-wrestles.js";
 import { NEW_TESTAMENT } from "./pages-full-stories-new.js";
 import { PSALMS_AND_LETTERS } from "./pages-psalms-and-letters.js";
 import { estherGoesIn, estherIsCrowned, feastOfJoy, goodNewsRides, hamanHurriesHome, mordecaiComesOut, mordecaiRides, mordecaiWalksBy, ridersCarryLetters, scepterHeldOut, vashtiIsSentFor } from "./queen-esther.js";
@@ -118,8 +120,8 @@ const OLD_TESTAMENT = {
     [3, "Jacob hears that his brother Esau is coming with four hundred men. Jacob is very afraid.", "desert_dusk", [["youth_rust_sad", 92, 98], ["jacob", 204, 118, { flip: true, becomes: "jacob_sad" }], ["young_woman_crying_rust", 296, 110, LEFT]]],
     [9, "Jacob prays. He asks God to keep him and his family safe, and remembers God’s promise.", "hills_dusk", [["jacob_sad", 180, 120]], { light: 180 }],
     [13, "He sends gifts ahead to Esau: goats, sheep, camels, cows and donkeys.", "desert_palm_road", [["youth_rust", 262, 98], ["camel", 196, 100, { y: 180 }], ["cow", 118, 84, { y: 188 }], ["goat", 60, 64, { y: 194 }], ["lamb", 152, 48, { y: 198 }]]],
-    [24, "That night Jacob is alone, and a man wrestles with him until morning. Jacob will not let go until he is blessed.", "hills_night", [["jacob_sad", 146, 122], ["young_man_standing", 216, 120, LEFT]]],
-    [28, "Jacob is given a new name, Israel. The sun rises, and he walks on with a limp. He knows he has met with God.", "desert_road_dawn", [["jacob_older_staff", 180, 118]], { light: 180 }],
+    [24, "That night Jacob is alone, and a man wrestles with him until morning. Jacob will not let go until he is blessed.", { seconds: WRESTLES, parts: wrestles() }],
+    [28, "Jacob is given a new name, Israel. The sun rises, and he walks on with a limp. He knows he has met with God.", { seconds: LIMPS, parts: limps() }],
   ]],
   "GEN.35": ["Jacob builds an altar at Bethel", [
     [1, "God tells Jacob to go back to Bethel. Jacob’s family gives up their false gods.", "hills_dusk", [["jacob", 100, 118], ["reuben", 196, 110, LEFT], ["young_woman_standing_blue", 268, 108, LEFT]]],
@@ -433,9 +435,9 @@ const OLD_TESTAMENT = {
     [4, "Deborah is a prophet and a judge. She sits under a palm tree, and people come to her for help.", "deborah_under_palm", []],
     [6, "She tells Barak that God wants him to lead the army. Barak will only go if she goes too, and Deborah says she will.", "hill_country_olive_fig_trees", [["deborah_standing", 122, 110, { talks: true }], ["joshua_armored_neutral", 240, 118, { ...LEFT, talks: true, start: 4 }]]],
     [10, "Ten thousand men come with Barak, and Deborah goes with him. They go up on a mountain called Tabor.", "hill_country_olive_fig_trees", [["deborah_standing", 72, 110, { comes: -1 }], ["joshua_armored_neutral", 146, 118, { comes: -1 }], ["man_green", 216, 108, { comes: -1 }], ["young_man_standing_gold", 272, 106, { comes: -1 }], ["youth_rust", 324, 94, { comes: -1 }]]],
-    [13, "Sisera, the captain of the king’s army, comes with all nine hundred of his chariots.", "desert_dusk", [["chariot", 98, 112, { loop: "" }], ["soldier_standing", 184, 116], ["chariot", 282, 112, { loop: "" }]]],
-    [14, "The LORD goes ahead of them. The enemy army falls into confusion, and God’s people are free.", "hill_country_olive_fig_trees", [["joshua_armored_battle_ready", 120, 122], ["young_man_joyful_rust", 212, 108, { hops: true }], ["man_green", 282, 108]], { light: 160 }],
-    [17, "Sisera runs away on foot, all by himself. He comes to the tent of a woman named Jael. She gives him milk to drink and covers him with a blanket.", "desert_dusk", [["young_woman_standing_plum", 122, 110], ["water_pitcher", 184, 44, { y: 194, loop: "" }], ["soldier_standing", 238, 112, { ...LEFT, comes: 1 }]], { behind: tent(62, 170, 1.2) }],
+    [13, "Sisera, the captain of the king’s army, comes with all nine hundred of his chariots.", { seconds: COMES, parts: chariotsCome() }],
+    [14, "The LORD goes ahead of them. The enemy army falls into confusion, and God’s people are free.", { seconds: ROUT, parts: theyRunAway() }],
+    [17, "Sisera runs away on foot, all by himself. He comes to the tent of a woman named Jael. She gives him milk to drink and covers him with a blanket.", "desert_dusk", [["young_woman_standing_plum", 122, 110], ["water_pitcher", 184, 44, { y: 194, loop: "" }], ["commander_with_sword_worried", 246, 112, { ...LEFT, comes: 1 }]], { behind: tent(62, 170, 1.2) }],
     [22, "Sisera dies there, by the hand of Jael. It happens just as Deborah said it would. Jael goes out to meet Barak and tells him.", "desert_dusk", [["young_woman_standing_plum", 130, 110], ["joshua_armored_neutral", 250, 118, { ...LEFT, comes: 1 }]], { behind: tent(62, 170, 1.2), hush: true }],
   ]],
   "JDG.8": ["Gideon will not be king", [
