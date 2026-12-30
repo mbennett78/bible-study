@@ -137,12 +137,13 @@ const scattered = (n, wide) => { const s = Math.sin(n * 127.1 + 3.7) * 43758.5; 
 const hopper = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" stroke="#5f4a16" stroke-width="1" stroke-linejoin="round"><path d="M-2 -2 C 4 -14, 16 -15, 19 -10 C 14 -4, 6 -1, -2 -2 Z" fill="#efe2a6" opacity=".9"/><path d="M-12 0 C -12 -5, -4 -5, 4 -3 L 18 1 C 8 5, -10 6, -12 0 Z" fill="#b69a3a"/><circle cx="-11" cy="-1" r="3.6" fill="#c9ae4a"/><circle cx="-12" cy="-2" r=".9" fill="#20180f" stroke="none"/><path d="M-13 -4 l-5 -4 M-12 -4 l-2 -6 M4 2 l3 -6 l5 9" fill="none"/></g>`;
 const WINDY = 12;
 // Clouds of locusts blow across, one group after another; `way` is 1 to the left, -1 to the right.
+// They keep above everyone's face.
 const swarmPasses = (way, only = 7) => Array.from({ length: only }, (_, i) => {
   const from = way > 0 ? 380 : -150;
   const start = 0.2 + i * 1.15;
-  const group = Array.from({ length: 9 }, (_, k) => hopper(from + scattered(k + i * 9, 150), 12 + scattered(k * 3 + i * 31 + 7, 140), (0.5 + ((k + i) % 4) * 0.16) * (1 - (i % 3) * 0.12))).join("");
+  const group = Array.from({ length: 9 }, (_, k) => hopper(from + scattered(k + i * 9, 150), 6 + scattered(k * 3 + i * 31 + 7, 36), (0.5 + ((k + i) % 4) * 0.16) * (1 - (i % 3) * 0.12))).join("");
   const goes = (t) => { const s = Math.min(1, Math.max(0, (t - start) / 4.6)); return [-way * 540 * s, 9 * Math.sin(t * 5 + i)]; };
-  return paint(way > 0 ? group : `<g transform="translate(-20 0) scale(-1 1)">${Array.from({ length: 9 }, (_, k) => hopper(scattered(k + i * 9, 150), 12 + scattered(k * 3 + i * 31 + 7, 140), 0.5 + ((k + i) % 4) * 0.14)).join("")}</g>`, { pace: "linear", held: [-way * (190 + i * 40), 0], at: timeline(WINDY)([0, ...fromTo(start, start + 4.6, 24), WINDY], goes) });
+  return paint(way > 0 ? group : `<g transform="translate(-20 0) scale(-1 1)">${Array.from({ length: 9 }, (_, k) => hopper(scattered(k + i * 9, 150), 10 + scattered(k * 3 + i * 31 + 7, 92), 0.5 + ((k + i) % 4) * 0.14)).join("")}</g>`, { pace: "linear", held: [-way * (190 + i * 40), 0], at: timeline(WINDY)([0, ...fromTo(start, start + 4.6, 24), WINDY], goes) });
 });
 const wind = (way) => paint(`<g fill="none" stroke="#fbf6e4" stroke-width="2.4" stroke-linecap="round" opacity=".75"><path d="M60 40 C 110 28, 150 50, 190 38 C 206 32, 200 20, 190 26"/><path d="M170 84 C 220 72, 260 94, 300 82 C 316 76, 310 64, 300 70"/><path d="M30 122 C 80 110, 120 132, 160 120"/></g>`, { pace: "linear", held: [0, 0, 1], at: timeline(WINDY)([0, 0.4, 3, 5.4, 6, 8.6, 11, WINDY], (t) => [-way * (t < 5.5 ? (t - 3) * 40 : (t - 8.6) * 40), 0, t === 3 || t === 8.6 ? 1 : 0]) });
 const BARE = `<g fill="none" stroke="#7a5a34" stroke-linecap="round">${[[214, 176, 1], [262, 190, 1.15], [318, 178, 1]].map(([x, y, s]) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 0 C -1 -16, 1 -28, 0 -44 M0 -18 l-12 -12 M0 -26 l12 -13 M-6 -24 l-7 0 M6 -33 l8 1" stroke-width="3.4"/>`).join("")}</g>`;

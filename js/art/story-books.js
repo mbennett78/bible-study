@@ -44,7 +44,7 @@ const placeName = (spans) =>
     })
     .join(", ");
 
-function makeBook(title, spans, cover = 1) {
+function makeBook(id, [title, spans, cover = 1]) {
   const pages = [];
   const told = new Set();
   for (const [book, from, to, [first, last] = [1, 999]] of spans)
@@ -60,8 +60,8 @@ function makeBook(title, spans, cover = 1) {
         told.add(words);
       });
     }
-  const [book, chapter] = spans[0];
-  return { id: `${book}.${chapter}`, book, title, place: placeName(spans), spans, pages, cover: cover - 1 };
+  const [book] = spans[0];
+  return { id, book, title, place: placeName(spans), spans, pages, cover: cover - 1 };
 }
 
 let books = null;
@@ -74,14 +74,18 @@ export function storyBooks() {
   for (const [title, chapters, cover] of STORY_BOOKS) {
     const spans = spansOf(chapters);
     const [book, chapter] = spans[0];
-    starts.set(`${book}.${chapter}`, [title, spans, cover]);
+    const key = `${book}.${chapter}`;
+    starts.set(key, [...(starts.get(key) || []), [title, spans, cover]]);
     for (const [id, from, to, verses] of spans) for (let c = from; c <= to && !verses; c++) taken.add(`${id}.${c}`);
   }
   books = storyChapters()
     .filter((key) => starts.has(key) || !taken.has(key))
-    .map((key) => {
+    .flatMap((key) => {
       const [book, chapter] = key.split(".");
-      return makeBook(...(starts.get(key) || [storyTitle(key), [[book, Number(chapter), Number(chapter)]]]));
+      return (starts.get(key) || [[storyTitle(key), [[book, Number(chapter), Number(chapter)]]]]).map((plan, i) =>
+        // A second story in the same chapter is known by the verse it starts at too.
+        makeBook(i ? `${key}.${plan[1][0][3][0]}` : key, plan),
+      );
     })
     .filter(({ pages }) => pages.length >= FEWEST);
   return books;
