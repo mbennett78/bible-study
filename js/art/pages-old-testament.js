@@ -139,13 +139,13 @@ const brothers = (chapter) =>
   storybook(chapter, "brothers", "Jacob comes slowly toward his brother Esau, worried. Esau runs to meet him, and the two brothers hug.", [
     { from: 1, words: "Jacob comes to meet his brother Esau, and he bows down low.", seconds: 8, parts: [
       backdrop("hill_country_olive_fig_trees"),
-      someone("rachel_worried", 40, { size: 88 }), someone("leah_worried", 96, { size: 88 }), someone("jacob_sad", 172, { }),
-      someone("esau_reunion", 316, { flip: true, y: 176, size: 74 }),
+      someone("rachel_worried", 40, { size: 88 }), someone("leah_worried", 96, { size: 88 }), someone("jacob_sad", 172, { bows: true }),
+      someone("esau_reunion", 316, { flip: true, y: 176, size: 74, comes: 1 }),
     ] },
     { from: 4, words: "Esau runs to meet him! The two brothers hug, and they cry.", seconds: 14, parts: [
       backdrop("hill_country_olive_fig_trees"),
       someone("esau_reunion", 206, { flip: true, size: 114 }), someone("jacob", 152, { size: 112, asleep: true }),
-      someone("rachel_joyful", 44, { size: 88 }), someone("leah_joyful", 94, { size: 88 }), put("lamb", 300, 194, 52, { loop: "breathe" }),
+      someone("rachel_joyful", 44, { size: 88, hops: true }), someone("leah_joyful", 94, { size: 88, hops: true }), put("lamb", 300, 194, 52, { loop: "breathe" }),
     ] },
   ]);
 
@@ -377,8 +377,8 @@ const wall = (chapter) =>
 // all the people (23:2-3).
 const josiah = (chapter) =>
   storybook(chapter, "josiah", "A lost scroll of God's Law is found in the temple. King Josiah hears it and tears his robe, because the people have not obeyed God. He reads it to everyone, and they promise to follow the Lord.", [
-    { from: { "2KI.22": 1 }, words: "A lost scroll of God’s Law is found in the temple.", seconds: 8, parts: [backdrop("ancient_temple_interior"), someone("elder_red", 112, { size: 110 }), put("scroll_on_reading_stand", 184, 194, 72), paint(beam(184, 90)), someone("man_blue", 254, { flip: true, size: 108 })] },
-    { from: { "2KI.22": 11 }, words: "King Josiah hears it and tears his robe, because the people have not obeyed God.", seconds: 9, parts: [backdrop("stone_hall"), someone("youth_rust", 112, { size: 98 }), someone("solomon_sad", 246, { mood: "cry", flip: true, size: 120 })] },
+    { from: { "2KI.22": 1 }, words: "A lost scroll of God’s Law is found in the temple.", seconds: 8, parts: [backdrop("ancient_temple_interior"), someone("elder_red", 112, { size: 110, bows: true }), put("scroll_on_reading_stand", 184, 194, 72), paint(beam(184, 90)), someone("man_blue", 254, { flip: true, size: 108, hops: true })] },
+    { from: { "2KI.22": 11 }, words: "King Josiah hears it and tears his robe, because the people have not obeyed God.", seconds: 9, parts: [backdrop("stone_hall"), someone("youth_rust", 112, { size: 98, talks: true }), someone("solomon_sad", 246, { mood: "cry", flip: true, size: 120, bows: true, start: 4 })] },
     { seconds: 11, parts: [town(), someone("solomon", 168, { y: 176, size: 118 }), put("scroll_on_reading_stand", 206, 192, 58), someone("elder_red", 60, { size: 98 }), someone("man_green", 300, { flip: true, size: 98 }), someone("young_woman_standing_gold", 112, { size: 78 }), someone("samuel_boy", 246, { size: 72, y: 197, flip: true })] },
   ]);
 
@@ -454,9 +454,9 @@ const moriah = (chapter) =>
 // and the king finds no one like them (1:17-20).
 const vegetables = (chapter) =>
   storybook(chapter, "vegetables", "Daniel and his three friends are taken far away to Babylon. Daniel asks to eat vegetables and drink water instead of the king's food. God makes them strong and wise, and the king finds no one like them.", [
-    { from: 1, words: "Daniel and his three friends are taken from home to the king’s palace in Babylon.", seconds: 9, parts: [backdrop("palace_throne"), someone("daniel_serious", 82, { size: 108 }), ...[["shadrach_concerned", 158], ["meshach_concerned", 224], ["abednego_concerned", 290]].map(([n, x], i) => someone(n, x, { size: 100, wait: i * 2 }))] },
+    { from: 1, words: "Daniel and his three friends are taken from home to the king’s palace in Babylon.", seconds: 9, parts: [backdrop("palace_throne"), someone("daniel_serious", 82, { size: 108, comes: -1 }), ...[["shadrach_concerned", 158], ["meshach_concerned", 224], ["abednego_concerned", 290]].map(([n, x], i) => someone(n, x, { size: 100, wait: i * 2 }))] },
     { from: 8, words: "Daniel does not want the king’s food. He asks for vegetables and water for ten days.", seconds: 11, parts: [backdrop("palace_windows"), someone("daniel_vegetables_and_water", 118, { size: 118 }), put("vegetable_basket", 204, 197, 54), someone("shadrach_calm", 256, { size: 100, flip: true }), someone("meshach_calm", 316, { size: 100, flip: true })] },
-    { from: 17, words: "God gives them wisdom. The king talks with them and finds no one else like them.", seconds: 11, parts: [backdrop("palace_throne"), someone("nebuchadnezzar_awed", 62, { size: 122 }), someone("daniel_relief", 148, { size: 108 }), ...[["shadrach_joyful", 212], ["meshach_joyful", 270], ["abednego_joyful", 328]].map(([n, x], i) => someone(n, x, { size: 98, wait: i * 2, flip: true }))] },
+    { from: 17, words: "God gives them wisdom. The king talks with them and finds no one else like them.", seconds: 11, parts: [backdrop("palace_throne"), someone("nebuchadnezzar_awed", 62, { size: 122, bows: true }), someone("daniel_relief", 148, { size: 108, talks: true }), ...[["shadrach_joyful", 212], ["meshach_joyful", 270], ["abednego_joyful", 328]].map(([n, x], i) => someone(n, x, { size: 98, wait: i * 2, flip: true }))] },
   ]);
 
 // David brings the ark to Jerusalem and dances before the Lord (2 Samuel 6:12-15).

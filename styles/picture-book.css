@@ -24,6 +24,9 @@
 .pb-part, .pb-move { transform-origin: 50% 96%; }
 .pb-move { overflow: visible; }
 .pb-look { overflow: hidden; }
+/* Drawings that take turns: a strip that slides along behind a window */
+.pb-window { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; }
+.pb-strip { position: absolute; top: 0; left: 0; height: 100%; }
 .pb-look.flip { transform: scaleX(-1); }
 .pb-look img { display: block; width: 100%; height: 100%; max-width: none; border-radius: 0; }
 .pb-place { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; border-radius: 0; }

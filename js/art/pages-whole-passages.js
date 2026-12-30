@@ -1,6 +1,7 @@
 // Passages the kids' storybooks give in full, a line or two to a page, in the words of the Berean
 // Standard Bible: nothing left out and nothing put another way. Words in quotation marks are the
 // Bible's own. How an entry is written: pages-full-stories.js.
+import { SINAI_SHAKES, mosesGoesUp } from "./at-mount-sinai.js";
 import { SHEPHERD } from "./the-lord-is-my-shepherd.js";
 
 const LEFT = { flip: true };
@@ -30,7 +31,7 @@ const commandments = {
   covet: ["flat_roof_home", [["man_green", 230, 112, LEFT]]],
   neighbors: ["green_pasture", [["ox", 70, 92], ["donkey", 158, 84], ["man_blue", 236, 110, LEFT], ["man_green", 298, 110, LEFT]]],
   tablets: ["desert_road_dawn", [SINAI, ["moses_reading_tablets", 150, 122]], { light: 150 }],
-  thunder: ["desert_dusk", [SINAI, ["moses_staff_solemn", 190, 116], ["man_green_sad", 46, 100], ["girl_scared", 94, 82], ["young_woman_standing_rust", 132, 100]], { hush: true, dark: 0.2 }],
+  thunder: [{ seconds: SINAI_SHAKES, parts: mosesGoesUp() }],
 };
 const by = (verse, words, scene) => [verse, words, ...commandments[scene]];
 
@@ -76,13 +77,13 @@ export const WHOLE_PASSAGES = {
     by(18, "There is thunder and lightning, and the mountain is smoking. The people stand far away, and Moses goes near to God.", "thunder"),
   ]],
   "LEV.19": ["Love your neighbor", [
-    [9, "“When you reap the harvest of your land, you are not to reap to the very edges of your field or gather the gleanings of your harvest.”", "green_pasture", [["wheat_and_barley", 54, 90, { y: 194, loop: "sway" }], ["man_green", 132, 112], ["grain_basket", 190, 54, { y: 194, loop: "" }], ["wheat_and_barley", 306, 94, { y: 194, loop: "sway" }]]],
-    [10, "“You must not strip your vineyard bare or gather its fallen grapes. Leave them for the poor and the foreigner. I am the LORD your God.”", "hill_country_olive_fig_trees", [["old_woman_standing", 104, 106], ["bread_basket", 168, 52, { y: 194, loop: "" }], ["young_woman_joyful_gold", 236, 108, LEFT], ["boy_standing", 292, 84, LEFT]]],
-    [11, "“You must not steal. You must not lie or deceive one another.”", "ancient_city_street", [["man_blue", 124, 112], ["youth_rust", 224, 98, LEFT]]],
-    [14, "“You must not curse the deaf or place a stumbling block before the blind, but you shall fear your God. I am the LORD.”", "ancient_city_street", [["sick_man_standing_worried", 144, 108], ["boy_standing", 212, 88, LEFT]]],
+    [9, "“When you reap the harvest of your land, you are not to reap to the very edges of your field or gather the gleanings of your harvest.”", "green_pasture", [["wheat_clump", 54, 90, { y: 194, loop: "sway" }], ["man_green", 132, 112, { bows: true }], ["grain_basket", 190, 54, { y: 194, loop: "" }], ["wheat_clump", 306, 94, { y: 194, loop: "sway" }]]],
+    [10, "“You must not strip your vineyard bare or gather its fallen grapes. Leave them for the poor and the foreigner. I am the LORD your God.”", "hill_country_olive_fig_trees", [["old_woman_standing", 104, 106, { talks: true, start: 5 }], ["bread_basket", 168, 52, { y: 194, loop: "" }], ["young_woman_joyful_gold", 236, 108, { ...LEFT, bows: true }], ["boy_standing", 292, 84, LEFT]]],
+    [11, "“You must not steal. You must not lie or deceive one another.”", "ancient_city_street", [["man_blue", 124, 112, { talks: true }], ["youth_rust", 224, 98, LEFT]]],
+    [14, "“You must not curse the deaf or place a stumbling block before the blind, but you shall fear your God. I am the LORD.”", "ancient_city_street", [["sick_man_standing_worried", 144, 108], ["boy_standing", 212, 88, { ...LEFT, comes: 1 }]]],
     [18, "“Do not seek revenge or bear a grudge against any of your people, but love your neighbor as yourself. I am the LORD.”", ...LOVE_NEIGHBOR],
-    [32, "“You are to rise in the presence of the elderly, honor the aged, and fear your God. I am the LORD.”", "home_room", [["youth_rust", 120, 98], ["girl_standing", 172, 86], ["old_woman_standing", 240, 106, LEFT]]],
-    [34, "“You must treat the foreigner living among you as native-born and love him as yourself, for you were foreigners in the land of Egypt.”", "green_pasture", [["man_blue", 112, 110], ["ethiopian_eunuch", 196, 112, LEFT], ["boy_standing", 256, 86, LEFT]]],
+    [32, "“You are to rise in the presence of the elderly, honor the aged, and fear your God. I am the LORD.”", "home_room", [["youth_rust", 120, 98, { bows: true }], ["girl_standing", 172, 86, { bows: true, start: 2 }], ["old_woman_standing", 240, 106, LEFT]]],
+    [34, "“You must treat the foreigner living among you as native-born and love him as yourself, for you were foreigners in the land of Egypt.”", "green_pasture", [["man_blue", 112, 110, { talks: true }], ["ethiopian_eunuch", 196, 112, LEFT], ["boy_standing", 256, 86, { ...LEFT, comes: 1 }]]],
   ]],
   "NUM.6": ["Aaron’s blessing", [
     [22, "God tells Moses how Aaron and his sons are to bless the people.", "wilderness_desert_road", [["wilderness_tents", 180, 104, SKY], ["moses_staff_solemn", 122, 120], ["elder_red", 232, 114, LEFT]]],
@@ -147,17 +148,17 @@ export const WHOLE_PASSAGES = {
   "MAT.5": ["Jesus teaches on the mountain", [
     [1, "Jesus sees the crowds. He goes up on the mountain and sits down, and He begins to teach.", "sermon_on_mount", []],
     [3, "“Blessed are the poor in spirit, for theirs is the kingdom of heaven.”", "hills_dusk", [["young_man_kneeling_rust", 180, 104]], { light: 180 }],
-    [4, "“Blessed are those who mourn, for they will be comforted.”", "home_room", [["young_woman_crying_plum", 142, 110, { mood: "cry" }], ["old_woman_standing", 220, 106, LEFT]]],
+    [4, "“Blessed are those who mourn, for they will be comforted.”", "home_room", [["young_woman_crying_plum", 142, 110, { mood: "cry", bows: true }], ["old_woman_standing", 220, 106, { ...LEFT, comes: 1 }]]],
     [5, "“Blessed are the meek, for they will inherit the earth.”", "green_pasture", [["girl_standing", 142, 90], lamb(212, 194, 60, LEFT)]],
-    [6, "“Blessed are those who hunger and thirst for righteousness, for they will be filled.”", "home_room", [["young_man_joyful_rust", 116, 112], ["bread_on_table", 194, 72, { y: 196, loop: "" }], ["girl_joyful", 268, 88, LEFT]]],
-    [7, "“Blessed are the merciful, for they will be shown mercy.”", "ancient_city_street", [["sick_man_sitting_begging", 128, 86], ["bread_basket", 184, 44, { y: 195, loop: "" }], ["young_woman_joyful_gold", 246, 108, LEFT]]],
+    [6, "“Blessed are those who hunger and thirst for righteousness, for they will be filled.”", "home_room", [["young_man_joyful_rust", 116, 112, { talks: true }], ["bread_on_table", 194, 72, { y: 196, loop: "" }], ["girl_joyful", 268, 88, { ...LEFT, hops: true }]]],
+    [7, "“Blessed are the merciful, for they will be shown mercy.”", "ancient_city_street", [["sick_man_sitting_begging", 128, 86], ["bread_basket", 184, 44, { y: 195, loop: "" }], ["young_woman_joyful_gold", 246, 108, { ...LEFT, comes: 1 }]]],
     [8, "“Blessed are the pure in heart, for they will see God.”", "desert_road_dawn", [["boy_standing", 180, 94]], { light: 180 }],
-    [9, "“Blessed are the peacemakers, for they will be called sons of God.”", "hill_country_olive_fig_trees", [["man_blue", 100, 110], ["young_man_standing_gold", 180, 114], ["man_green", 260, 110, LEFT]]],
+    [9, "“Blessed are the peacemakers, for they will be called sons of God.”", "hill_country_olive_fig_trees", [["man_blue", 100, 110, { comes: -1 }], ["young_man_standing_gold", 180, 114, { talks: true, start: 5 }], ["man_green", 260, 110, { ...LEFT, comes: 1 }]]],
     [10, "“Blessed are those who are persecuted because of righteousness, for theirs is the kingdom of heaven.”", "hills_dusk", [["youth_rust_sad", 180, 102]], { light: 180 }],
-    [11, "“Blessed are you when people insult you, persecute you, and falsely say all kinds of evil against you because of Me.”", "ancient_city_street", [["man_blue_angry", 94, 110], ["young_woman_standing_rust", 232, 108, LEFT]]],
+    [11, "“Blessed are you when people insult you, persecute you, and falsely say all kinds of evil against you because of Me.”", "ancient_city_street", [["man_blue_angry", 94, 110, { talks: true }], ["young_woman_standing_rust", 232, 108, { ...LEFT, bows: true }]]],
     [12, "“Rejoice and be glad, because great is your reward in heaven, for in the same way they persecuted the prophets before you.”", ...HILLSIDE],
-    [14, "“You are the light of the world. A city on a hill cannot be hidden.”", "hill_country_olive_fig_trees", [["jesus", 126, 120], ["girl_joyful", 210, 88, LEFT], ["boy_standing", 256, 86, LEFT]], { light: 180 }],
-    [15, "“Neither do people light a lamp and put it under a basket. Instead, they set it on a stand, and it gives light to everyone in the house.”", "home_night", [["girl_joyful", 108, 90], ["lamp_on_table", 180, 78, { y: 196, loop: "" }], ["man_green", 256, 112, LEFT]]],
+    [14, "“You are the light of the world. A city on a hill cannot be hidden.”", "hill_country_olive_fig_trees", [["jesus", 126, 120, { talks: true }], ["girl_joyful", 210, 88, LEFT], ["boy_standing", 256, 86, LEFT]], { light: 180 }],
+    [15, "“Neither do people light a lamp and put it under a basket. Instead, they set it on a stand, and it gives light to everyone in the house.”", "home_night", [["girl_joyful", 108, 90, { hops: true }], ["lamp_on_table", 180, 78, { y: 196, loop: "" }], ["man_green", 256, 112, LEFT]]],
     [16, "“In the same way, let your light shine before men, that they may see your good deeds and glorify your Father in heaven.”", ...LOVE_NEIGHBOR],
   ]],
   "MAT.6": ["The Lord’s Prayer", [
@@ -168,19 +169,19 @@ export const WHOLE_PASSAGES = {
     [11, "“Give us this day our daily bread.”", ...prayer.bread],
     [12, "“And forgive us our debts, as we also have forgiven our debtors.”", ...prayer.forgive],
     [13, "“And lead us not into temptation, but deliver us from the evil one.”", ...prayer.keep],
-    [14, "“For if you forgive men their trespasses, your heavenly Father will also forgive you.”", "home_room", [["old_man_joyful", 136, 110], ["youth_rust", 212, 98, LEFT]], { light: 176 }],
+    [14, "“For if you forgive men their trespasses, your heavenly Father will also forgive you.”", "home_room", [["old_man_joyful", 136, 110, { talks: true }], ["youth_rust", 212, 98, { ...LEFT, comes: 1 }]], { light: 176 }],
     [20, "“But store up for yourselves treasures in heaven, where moth and rust do not destroy, and where thieves do not break in and steal.”", ...HILLSIDE],
-    [26, "“Look at the birds of the air: They do not sow or reap or gather into barns, and yet your heavenly Father feeds them.”", "hill_country_olive_fig_trees", [["jesus", 108, 120], ["sparrow", 196, 30, { y: 190 }], ["sparrow", 246, 34, { y: 194 }], ["girl_joyful", 302, 88, LEFT]]],
-    [28, "“Consider how the lilies of the field grow: They do not labor or spin.”", "green_pasture", [["wildflowers", 66, 92, { y: 196, loop: "sway" }], ["jesus", 172, 120], ["boy_standing", 236, 86, LEFT], ["wildflowers", 304, 86, { y: 196, loop: "sway" }]]],
+    [26, "“Look at the birds of the air: They do not sow or reap or gather into barns, and yet your heavenly Father feeds them.”", "hill_country_olive_fig_trees", [["jesus", 108, 120, { talks: true }], ["sparrow", 196, 30, { y: 190, hops: true }], ["sparrow", 246, 34, { y: 194, hops: true, start: 2 }], ["girl_joyful", 302, 88, LEFT]]],
+    [28, "“Consider how the lilies of the field grow: They do not labor or spin.”", "green_pasture", [["wildflowers", 66, 92, { y: 196, loop: "sway" }], ["jesus", 172, 120, { talks: true }], ["boy_standing", 236, 86, LEFT], ["wildflowers", 304, 86, { y: 196, loop: "sway" }]]],
     [33, "“But seek first the kingdom of God and His righteousness, and all these things will be added unto you.”", ...HILLSIDE],
   ]],
   "MAT.7": ["Ask, seek and knock", [
-    [7, "“Ask, and it will be given to you;”", "green_pasture", [["jesus", 132, 120], ["boy_standing", 214, 90, LEFT], ["girl_joyful", 264, 86, LEFT]]],
+    [7, "“Ask, and it will be given to you;”", "green_pasture", [["jesus", 132, 120, { talks: true }], ["boy_standing", 214, 90, LEFT], ["girl_joyful", 264, 86, { ...LEFT, hops: true }]]],
     [7, "“seek, and you will find;”", "hills_dusk", [["old_man_joyful", 124, 110], lamb(212, 194, 60, LEFT)]],
-    [7, "“knock, and the door will be opened to you.”", "flat_roof_home", [["youth_rust", 232, 102, LEFT]]],
+    [7, "“knock, and the door will be opened to you.”", "flat_roof_home", [["youth_rust", 232, 102, { ...LEFT, comes: 1 }]]],
     [8, "“For everyone who asks receives; he who seeks finds; and to him who knocks, the door will be opened.”", ...HILLSIDE],
-    [9, "“Which of you, if his son asks for bread, will give him a stone? Or if he asks for a fish, will give him a snake?”", "home_room", [["man_green", 112, 114], ["bread_on_table", 178, 66, { y: 196, loop: "" }], ["boy_standing", 242, 88, LEFT]]],
-    [11, "“…how much more will your Father in heaven give good things to those who ask Him!”", "desert_road_dawn", [["girl_joyful", 180, 94]], { light: 180 }],
+    [9, "“Which of you, if his son asks for bread, will give him a stone? Or if he asks for a fish, will give him a snake?”", "home_room", [["man_green", 112, 114, { talks: true, start: 5 }], ["bread_on_table", 178, 66, { y: 196, loop: "" }], ["boy_standing", 242, 88, { ...LEFT, talks: true }]]],
+    [11, "“…how much more will your Father in heaven give good things to those who ask Him!”", "desert_road_dawn", [["girl_joyful", 180, 94, { hops: true }]], { light: 180 }],
     [12, "“In everything, then, do to others as you would have them do to you.”", ...LOVE_NEIGHBOR],
     [24, "Jesus tells of two houses. Rain and wind come. The one on rock stands, and the one on sand falls. Hear His words and do them!", "wise_foolish_houses", []],
   ]],
@@ -206,13 +207,13 @@ export const WHOLE_PASSAGES = {
   ]],
   "JHN.3": ["God so loved the world", [
     [1, "A leader named Nicodemus comes to Jesus at night. He says that he knows Jesus is a teacher who has come from God.", "nicodemus_listens_to_jesus", []],
-    [3, "“Truly, truly, I tell you, no one can see the kingdom of God unless he is born again,” Jesus says.", "home_night", [["jesus", 126, 122], ["nicodemus", 238, 114, LEFT]], { light: 126 }],
-    [4, "“How can a man be born when he is old?” Nicodemus asks.", "home_night", [["jesus", 116, 120], ["nicodemus", 236, 118, LEFT]]],
-    [5, "“Truly, truly, I tell you, no one can enter the kingdom of God unless he is born of water and the Spirit,” Jesus says.", "home_night", [["jesus", 180, 124]], { light: 180 }],
-    [8, "“The wind blows where it wishes. You hear its sound, but you do not know where it comes from or where it is going,” Jesus says. “So it is with everyone born of the Spirit.”", "hills_night", [["jesus", 126, 122], ["nicodemus", 236, 114, LEFT], ["white_cloud", 270, 70, { y: 62, shade: false }]]],
+    [3, "“Truly, truly, I tell you, no one can see the kingdom of God unless he is born again,” Jesus says.", "home_night", [["jesus", 126, 122, { talks: true }], ["nicodemus", 238, 114, LEFT]], { light: 126 }],
+    [4, "“How can a man be born when he is old?” Nicodemus asks.", "home_night", [["jesus", 116, 120], ["nicodemus", 236, 118, { ...LEFT, talks: true }]]],
+    [5, "“Truly, truly, I tell you, no one can enter the kingdom of God unless he is born of water and the Spirit,” Jesus says.", "home_night", [["jesus", 180, 124, { talks: true }]], { light: 180 }],
+    [8, "“The wind blows where it wishes. You hear its sound, but you do not know where it comes from or where it is going,” Jesus says. “So it is with everyone born of the Spirit.”", "hills_night", [["jesus", 126, 122, { talks: true }], ["nicodemus", 236, 114, LEFT], ["white_cloud", 270, 70, { y: 62, shade: false }]]],
     [14, "Long ago, people who looked up at the snake that Moses lifted up were saved from dying. Jesus says that He must be lifted up too.", "bronze_serpent_pole", []],
     [16, "“For God so loved the world that He gave His one and only Son,”", "hills_night", [["stars", 180, 60], ["jesus", 180, 124]], { light: 180 }],
-    [16, "“that everyone who believes in Him shall not perish but have eternal life.”", "desert_road_dawn", [["old_man_joyful", 62, 106], ["girl_joyful", 118, 88], ["jesus", 184, 122], ["boy_standing", 246, 86, LEFT], ["young_woman_joyful_gold", 302, 106, LEFT]], { light: 184 }],
+    [16, "“that everyone who believes in Him shall not perish but have eternal life.”", "desert_road_dawn", [["old_man_joyful", 62, 106, { bows: true }], ["girl_joyful", 118, 88, { hops: true }], ["jesus", 184, 122], ["boy_standing", 246, 86, { ...LEFT, hops: true, start: 3 }], ["young_woman_joyful_gold", 302, 106, LEFT]], { light: 184 }],
     [17, "“For God did not send His Son into the world to condemn the world, but to save the world through Him.”", "nicodemus_listens_to_jesus", []],
     [21, "“But whoever practices the truth comes into the Light,” Jesus says.", "desert_road_dawn", [["jesus", 180, 124]], { light: 180 }],
     [22, "John the Baptist is still baptizing people, at a place with plenty of water.", "john_baptizes_people", []],

@@ -1,6 +1,6 @@
 // Noah's ark (Genesis 6-8), from the first boards to the mountain: it is built from the bottom up, the
 // door shuts, the water lifts it off the ground, the storm tosses it, and it comes to rest again.
-import { backdrop, paint, put, someone, together } from "./picture-book.js";
+import { backdrop, inTurn, paint, put, someone, together } from "./picture-book.js";
 import { MOMENT, STEP, ease, flying, fromTo, onFoot, puff, shaking, splash, timeline, walking } from "./real-motion.js";
 import { beam, moon, rain, shaded, shine, starlight, tent, waves } from "./scenery.js";
 
@@ -77,16 +77,20 @@ export const building = () => {
 
 // The door swinging from one place to another (0 is open, 1 is shut) between two times.
 const doorSwings = (at, seconds, [from, to], [starts, ends]) => {
-  const show = timeline(seconds);
   const steps = 26;
-  return Array.from({ length: steps + 1 }, (_, i) => {
-    const begins = i ? starts + ((ends - starts) * (i - 0.5)) / steps : 0;
-    const until = i < steps ? starts + ((ends - starts) * (i + 0.5)) / steps : seconds;
-    const times = [...new Set([0, Math.max(0, begins - MOMENT), begins, until - MOMENT, until, seconds])];
-    const stands = from + ((to - from) * i) / steps;
-    const moment = { pace: "linear", held: [0, 0, i === steps ? 1 : 0], at: show(times, (t) => [0, 0, (t >= begins && t < until) || (i === steps && t >= begins) ? 1 : 0]) };
-    return stands === 1 ? put("noahs_ark_door", ...at.place, { ...air, ...moment }) : paint(door(at, stands), moment);
-  });
+  const stands = fromTo(from, to, steps).map((s) => Number(s.toFixed(4)));
+  const drawn = stands.filter((s) => s !== 1);
+  const [first, begins] = [stands[0] === 1 ? 1 : 0, (i) => (i ? starts + ((ends - starts) * (i - 0.5)) / steps : 0)];
+  // Quite shut, it is the painted door.
+  const shutAt = stands.indexOf(1);
+  const [comes, goes] = shutAt < 0 ? [seconds, seconds] : [begins(shutAt), shutAt < steps ? begins(shutAt + 1) : seconds + 1];
+  const swinging = (t) => (t >= comes && t < goes ? 0 : 1);
+  const times = [0, ...[comes, goes].filter((t) => t > 0 && t < seconds).flatMap((t) => [t - MOMENT, t]), seconds];
+  const show = (look) => ({ pace: "linear", held: look(seconds), at: timeline(seconds)(times, look) });
+  return [
+    together([inTurn(seconds, drawn.map((s) => paint(door(at, s))), { turns: [[0, 0], ...drawn.slice(1).map((_, i) => [begins(i + 1 + first), i + 1])], held: drawn.length - 1 })], show((t) => [0, 0, swinging(t)])),
+    ...(shutAt < 0 ? [] : [put("noahs_ark_door", ...at.place, { ...air, ...show((t) => [0, 0, 1 - swinging(t)]) })]),
+  ];
 };
 
 // --- "Then the LORD shut him in."
@@ -137,7 +141,7 @@ export const tossed = () => {
     backdrop("storm_sea"),
     paint(waves("storm_waves", 128), { loop: "drift", wait: 3 }),
     together(shutArk(180, 178, 150), { pace: "linear", around: [180, 160], held: [0, 0], at: move(times, (t) => [3 * Math.sin(t * 0.8), 6 * Math.sin(t * 1.4), 1, 1, 6 * Math.sin(t * 1.4 + 1.1)]) }),
-    ...[1.9, 4.2, 6.4, 8.7].flatMap((t, i) => splash(TOSS_SECONDS, [i % 2 ? 250 : 112, 158], t, { high: 48, wide: 34, drops: 11 })),
+    ...splash(TOSS_SECONDS, [112, 158], [1.9, 6.4], { high: 48, wide: 34, drops: 11 }), ...splash(TOSS_SECONDS, [250, 158], [4.2, 8.7], { high: 48, wide: 34, drops: 11 }),
     together([paint(waves("storm_waves", 146), { loop: "drift", wait: 8 })], { pace: "linear", held: [0, 0], at: move(times, (t) => [0, -4 * Math.sin(t * 1.4 + 0.6)]) }),
     paint(rain, { loop: "rain" }),
   ];
@@ -352,7 +356,7 @@ export const springsBurst = () => {
       const up = s < 1 ? s * (1.25 - 0.25 * s) : 1 + 0.07 * Math.sin((t - starts) * 6);
       return [x - 180, y - 196, s > 0 ? 1 : 0, Math.max(0.02, size * up)];
     }) }),
-    ...[0, 2.4, 4.8].filter((t) => starts + t < SPRINGS_SECONDS - 1.4).flatMap((t) => splash(SPRINGS_SECONDS, [x, y - 70 * size], starts + 0.3 + t, { high: 40 * size, wide: 66 * size, drops: 9 })),
+    ...splash(SPRINGS_SECONDS, [x, y - 70 * size], [0, 2.4, 4.8].filter((t) => starts + t < SPRINGS_SECONDS - 1.4).map((t) => starts + 0.3 + t), { high: 40 * size, wide: 66 * size, drops: 9 }),
   ];
   return [
     together(

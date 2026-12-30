@@ -87,13 +87,14 @@ const crumbles = ([n, x, y, w, h, down, lean, start]) =>
   });
 // Dust, rolling up soft and thick from where each piece lands, then thinning away.
 const dust = ([, x, , w, , , , start]) =>
-  fromTo(x, x + w, 4).map((px, i) => {
-    const [y, r, late] = [112 + (i % 2) * 8, 30 + (i % 3) * 6, start + 0.35 + (i % 3) * 0.22];
-    return paint(shine(px, y, r, i % 2 ? "#e9cf9f" : "#d8b47c", 0.95), {
-      around: [px, y + 8],
+  [0, 1].map((i) => {
+    const px = x + w * (0.25 + i * 0.5);
+    const late = start + 0.35 + i * 0.3;
+    return paint(shine(px - w * 0.14, 113, 32, "#d8b47c", 0.95) + shine(px + w * 0.14, 119, 38, "#e9cf9f", 0.95), {
+      around: [px, 122],
       at: timeline(FALL)([0, late, late + 0.6, late + 1.8, late + 3.4, late + 5.2, FALL], (t) => {
         const s = Math.max(0, t - late);
-        return [(i - 1.5) * Math.min(s, 4) * 2.4, -Math.min(s, 5) * 7, s === 0 || s > 5 ? 0 : s < 2 ? 1 : (5.2 - s) / 3.4, 0.5 + Math.min(s, 5) * 0.42];
+        return [(i ? 1 : -1) * Math.min(s, 4) * 2.4, -Math.min(s, 5) * 7, s === 0 || s > 5 ? 0 : s < 2 ? 1 : (5.2 - s) / 3.4, 0.5 + Math.min(s, 5) * 0.42];
       }),
     });
   });
@@ -102,8 +103,9 @@ const BLOCKS = [[0, 0, 17, 10, -4], [15, 1, 14, 9, 9], [-15, 1, 13, 9, -12], [7,
 const heap = (x, y, size) =>
   shaded(["#f6dca6", "#e2b877", "#b98548"], (stone) => `<g transform="translate(${x} ${y}) scale(${size})" stroke="#7d5630" stroke-width="1.1" stroke-linejoin="round">${[...BLOCKS].reverse().map(([bx, by, w, h, turn]) => `<rect x="${bx - w / 2}" y="${by - h}" width="${w}" height="${h}" rx="1.6" transform="rotate(${turn} ${bx} ${by - h / 2})" fill="${stone}"/>`).join("")}</g>`);
 const HEAPS = [[62, 120, 0.72], [104, 122, 0.9], [146, 121, 0.95], [190, 123, 1.15], [238, 122, 1], [284, 123, 1.2], [332, 122, 1.15]];
-const heaps = () => HEAPS.map((spot) => paint(heap(...spot)));
-const rubble = () => HEAPS.map(([x, y, size], i) => paint(heap(x, y, size), { around: [x, y], at: timeline(FALL)([0, 5 + (i % 3) * 0.25, 5.7 + (i % 3) * 0.25, FALL], (t) => (t > 5.6 ? [0, 0, 1] : [0, 12, 0])) }));
+const heaps = () => [paint(HEAPS.map((spot) => heap(...spot)).join(""))];
+// They rise into sight in three groups, a moment apart.
+const rubble = () => [0, 1, 2].map((turn) => paint(HEAPS.filter((_, i) => i % 3 === turn).map((spot) => heap(...spot)).join(""), { at: timeline(FALL)([0, 5 + turn * 0.25, 5.7 + turn * 0.25, FALL], (t) => (t > 5.6 ? [0, 0, 1] : [0, 12, 0])) }));
 const watchers = [["joshua_armored_battle_ready", 54, 192, 88], ["old_man_joyful", 116, 194, 80], ["young_woman_joyful_gold", 246, 193, 80, LEFT], ["girl_joyful", 290, 194, 62, LEFT], ["man_green", 332, 193, 82, LEFT]];
 const wallsFall = () => [
   together([
@@ -112,12 +114,12 @@ const wallsFall = () => [
     backdrop("jericho_front"),
     ...rubble(),
     ...PIECES.flatMap(dust),
-    ...watchers.map(([name, x, y, size, options]) => put(name, x, y, size, { loop: "breathe", ...options })),
+    ...watchers.map(([name, x, y, size, options]) => put(name, x, y, size, { loop: "breathe", still: true, ...options })),
   ], shaking(FALL, 4.4, 3.2)),
 ];
 const ruins = (...parts) => [
   backdrop("wilderness_desert_road"),
-  ...PIECES.map(([n, x, y, w, h, down, lean]) => together([paint(`<image href="img/kids/jericho_wall_${n}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" transform="translate(0 ${down}) rotate(${lean} ${x + w / 2} ${y + h})"/>`)])),
+  paint(PIECES.map(([n, x, y, w, h, down, lean]) => `<image href="img/kids/jericho_wall_${n}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" transform="translate(0 ${down}) rotate(${lean} ${x + w / 2} ${y + h})"/>`).join("")),
   backdrop("jericho_front"),
   ...heaps(),
   ...parts,

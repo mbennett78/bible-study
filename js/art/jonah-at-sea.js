@@ -30,7 +30,10 @@ export const onTheWaves = (seconds, parts, wild = () => 1) =>
 export const heaving = (seconds, wild = () => 1, y = 158) =>
   together([paint(waves("storm_waves", y), { loop: "drift", wait: 8 })], { pace: "linear", held: [0, 0], at: timeline(seconds)(fromTo(0, seconds, seconds * 6), (t) => [0, -4 * wild(t) * Math.sin(t * 1.55 + 0.6)]) });
 // Water breaking over the front of the ship each time it dips.
-const breaking = (seconds, times) => times.flatMap((t, i) => splash(seconds, [i % 2 ? 300 : 64, 178], t, { high: 44, wide: 34, drops: 10 }));
+const breaking = (seconds, times) => [64, 300].flatMap((x, side) => {
+  const mine = times.filter((_, i) => i % 2 === side);
+  return mine.length ? splash(seconds, [x, 178], mine, { high: 44, wide: 34, drops: 10 }) : [];
+});
 
 // "Such a violent storm arose that the ship was in danger of breaking apart."
 export const storm = (parts, at = WHOLE) => [

@@ -1,4 +1,5 @@
 // The New Testament part of the kids' storybooks told page by page. How an entry is written: pages-full-stories.js.
+import { WALK, sheepFollow, wolfComes } from "./along-the-way.js";
 import { feast, seated } from "./pages-short-stories.js";
 import { boat, sail, shaded, waves } from "./scenery.js";
 
@@ -195,13 +196,13 @@ export const NEW_TESTAMENT = {
   ]],
   "JHN.10": ["The good shepherd", [
     [1, "Jesus tells about a shepherd. “He calls his own sheep by name and leads them out.”", "green_pasture", [["jesus", 214, 122], ["lamb", 142, 60, { y: 194 }], ["lamb", 82, 54, { y: 190 }], ["lamb", 40, 46, { y: 196 }]]],
-    [4, "“His sheep follow him because they know his voice.” They will not follow a stranger.", "hills_road", [["jesus", 236, 122], ["lamb", 164, 60, { y: 194 }], ["lamb", 104, 54, { y: 198 }], ["lamb", 52, 48, { y: 192 }]]],
+    [4, "“His sheep follow him because they know his voice.” They will not follow a stranger.", { seconds: WALK, parts: sheepFollow() }],
     [7, "“I am the gate,” Jesus says. “If anyone enters through Me, he will be saved. He will come in and go out and find pasture.”", "green_pasture", [["jesus", 180, 124], ["lamb", 98, 56, { y: 194 }], ["lamb", 266, 56, { y: 194, flip: true }]], { light: 180 }],
-    [10, "“I have come that they may have life, and have it in all its fullness.”", "creation_day3_land_plants", []],
+    [10, "“I have come that they may have life, and have it in all its fullness.”", "hills_road", [["girl_joyful", 82, 86, { hops: true }], ["lamb", 130, 54, { y: 196 }], ["jesus", 192, 122], ["boy_standing", 254, 86, { ...LEFT, hops: true, start: 2 }], ["young_woman_joyful_gold", 312, 106, LEFT]], { light: 192 }],
     [11, "“I am the good shepherd. The good shepherd lays down His life for the sheep.”", "lost_sheep", []],
-    [12, "A man who is only paid to watch the sheep runs away when a wolf comes. The sheep are not his own.", "desert_dusk", [["youth_rust_sad", 262, 100], ["lamb", 78, 56, { y: 194 }], ["lamb", 140, 50, { y: 190 }]]],
+    [12, "A man who is only paid to watch the sheep runs away when a wolf comes. The sheep are not his own.", { seconds: WALK, parts: wolfComes() }],
     [14, "“I am the good shepherd,” Jesus says. “I know My sheep and My sheep know Me.”", "green_pasture", [["jesus", 150, 124], ["lamb", 230, 62, { y: 194, flip: true }], ["lamb", 292, 52, { y: 190, flip: true }]], { light: 170 }],
-    [22, "It is winter, and Jesus is walking in the temple. Some people ask Him to tell them plainly if He is the Christ.", "temple_courtyard", [["zechariah_priest_neutral", 84, 114], ["elder_red", 152, 110], ["jesus", 252, 122, LEFT]]],
+    [22, "It is winter, and Jesus is walking in the temple. Some people ask Him to tell them plainly if He is the Christ.", "temple_courtyard", [["zechariah_priest_neutral", 84, 114, { talks: true }], ["elder_red", 152, 110, { bows: true }], ["jesus", 252, 122, LEFT]]],
     [27, "“My sheep listen to My voice; I know them, and they follow Me. I give them eternal life, and they will never perish.”", "hills_dusk", [["jesus", 214, 122], ["lamb", 142, 60, { y: 194 }], ["lamb", 82, 52, { y: 190 }]], { light: 200 }],
   ]],
   "JHN.14": ["A place for you", [
@@ -235,11 +236,11 @@ export const NEW_TESTAMENT = {
   ]],
   // Acts
   "ACT.4": ["Peter and John will not stop telling about Jesus", [
-    [1, "Peter and John tell everyone that Jesus is alive. The leaders are upset and lock them up for the night.", "temple_courtyard", [["peter_open", 104, 114], ["john_apostle", 166, 108], ["soldier_standing", 236, 114, LEFT], ["zechariah_priest_neutral", 308, 112, LEFT]]],
-    [7, "The next day they ask who made the lame man well. Filled with the Holy Spirit, Peter says that it was Jesus.", "stone_hall", [["peter_open", 100, 116], ["john_apostle", 164, 108], ["zechariah_priest_neutral", 256, 114, LEFT], ["elder_red", 316, 108, LEFT]], { light: 100 }],
-    [18, "The leaders tell them never to speak about Jesus again. Peter and John say that they cannot stop telling what they saw and heard.", "stone_hall", [["zechariah_startled", 92, 114], ["peter_open", 206, 116, LEFT], ["john_apostle", 272, 108, LEFT]]],
-    [23, "They go back to their friends, and all of them pray for courage. The place shakes, and the Holy Spirit fills them.", "home_room_2", [["young_man_kneeling_rust", 82, 98], ["peter_open", 160, 112], ["paul_praying", 238, 100, LEFT], ["young_woman_standing_blue", 304, 108, LEFT]], { light: 180 }],
-    [32, "The believers share everything they have, so nobody goes without. Barnabas sells a field and gives the money to help.", "home_room", [["peter_open", 66, 112], ["man_blue", 136, 110, LEFT], ["vegetable_basket", 184, 52, { y: 194, loop: "" }], ["old_woman_standing", 246, 106, LEFT], ["boy_standing", 312, 84, LEFT]]],
+    [1, "Peter and John tell everyone that Jesus is alive. The leaders are upset and lock them up for the night.", "temple_courtyard", [["peter_open", 104, 114, { talks: true }], ["john_apostle", 166, 108], ["soldier_standing", 236, 114, { ...LEFT, comes: 1 }], ["zechariah_priest_neutral", 308, 112, { ...LEFT, talks: true, start: 4 }]]],
+    [7, "The next day they ask who made the lame man well. Filled with the Holy Spirit, Peter says that it was Jesus.", "stone_hall", [["peter_open", 100, 116, { talks: true, start: 4 }], ["john_apostle", 164, 108], ["zechariah_priest_neutral", 256, 114, { ...LEFT, talks: true }], ["elder_red", 316, 108, LEFT]], { light: 100 }],
+    [18, "The leaders tell them never to speak about Jesus again. Peter and John say that they cannot stop telling what they saw and heard.", "stone_hall", [["zechariah_startled", 92, 114, { talks: true }], ["peter_open", 206, 116, { ...LEFT, talks: true, start: 5 }], ["john_apostle", 272, 108, LEFT]]],
+    [23, "They go back to their friends, and all of them pray for courage. The place shakes, and the Holy Spirit fills them.", "home_room_2", [["young_man_kneeling_rust", 82, 98, { shakes: true }], ["peter_open", 160, 112, { shakes: true }], ["paul_praying", 238, 100, { ...LEFT, shakes: true }], ["young_woman_standing_blue", 304, 108, { ...LEFT, shakes: true }]], { light: 180 }],
+    [32, "The believers share everything they have, so nobody goes without. Barnabas sells a field and gives the money to help.", "home_room", [["peter_open", 66, 112], ["man_blue", 136, 110, { ...LEFT, comes: 1 }], ["vegetable_basket", 184, 52, { y: 194, loop: "" }], ["old_woman_standing", 246, 106, LEFT], ["boy_standing", 312, 84, { ...LEFT, hops: true }]]],
   ]],
   "ACT.6": ["Seven helpers are chosen", [
     [1, "More and more people believe in Jesus. But some of the widows are not getting their share of food each day.", "ancient_city_street", [["old_woman_grieving", 122, 108], ["old_woman_standing", 196, 110], ["man_green", 286, 110, LEFT]]],

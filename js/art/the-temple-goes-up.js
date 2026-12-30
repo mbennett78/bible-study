@@ -1,0 +1,32 @@
+// Solomon's temple goes up, a piece at a time, for seven years (1 Kings 6:37-38).
+import { backdrop, paint, someone } from "./picture-book.js";
+import { fromTo, puff, timeline } from "./real-motion.js";
+
+const LEFT = { flip: true };
+export const GOES_UP = 14;
+const DOWN = 34; // how much lower it stands than in the painting it was cut from
+// Each piece: its picture, its place, when it comes, and from how far.
+const PIECES = [
+  ["temple_base", [116.3, 76.6, 192, 44.7], 0.8, 14],
+  ["temple_walls", [167, 37.8, 116, 52], 3.8, 16],
+  ["temple_roof", [178.7, 17.4, 92.7, 22.4], 6.8, -14],
+];
+const stands = ([name, [x, y, w, h], when, from]) =>
+  paint(`<image href="img/kids/${name}.webp" x="${x}" y="${y + DOWN}" width="${w}" height="${h}" preserveAspectRatio="none"/>`, {
+    pace: "linear", around: [x + w / 2, y + DOWN + h],
+    at: timeline(GOES_UP)([0, ...fromTo(when, when + 1.6, 8), GOES_UP], (t) => {
+      const s = Math.min(1, Math.max(0, (t - when) / 1.6));
+      return [0, from * (1 - s) ** 2, Math.min(1, s * 1.8)];
+    }),
+  });
+export const templeGoesUp = () => [
+  backdrop("hill_country_olive_fig_trees"),
+  ...PIECES.map(stands),
+  ...PIECES.map(([, [x, y, w, h], when, from]) => {
+    const lands = y + DOWN + h - (from < 0 ? 2 : 4);
+    return puff(GOES_UP, [[x + w * 0.2, lands, 6], [x + w * 0.5, lands + 1, 7], [x + w * 0.8, lands, 6]], [x + w / 2, lands], [0, -5], 1.7, when + 1.1, 1.8);
+  }),
+  someone("man_blue", 122, { size: 88, y: 180, bows: true, start: 1 }), someone("youth_rust", 312, { size: 78, y: 178, ...LEFT, bows: true, start: 3.6 }),
+  someone("solomon", 62, { size: 116 }),
+  someone("old_man_joyful", 232, { size: 96, ...LEFT, hops: true, start: 9 }), someone("young_woman_joyful_gold", 280, { size: 94, ...LEFT, hops: true, start: 9.4 }), 
+];
