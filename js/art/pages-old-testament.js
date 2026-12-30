@@ -377,8 +377,8 @@ const wall = (chapter) =>
 // all the people (23:2-3).
 const josiah = (chapter) =>
   storybook(chapter, "josiah", "A lost scroll of God's Law is found in the temple. King Josiah hears it and tears his robe, because the people have not obeyed God. He reads it to everyone, and they promise to follow the Lord.", [
-    { from: { "2KI.22": 1 }, words: "A lost scroll of God’s Law is found in the temple.", seconds: 8, parts: [backdrop("ancient_temple_interior"), someone("elder_red", 112, { size: 110 }), put("scroll_on_reading_stand", 184, 194, 72), paint(beam(184, 90)), someone("man_blue", 254, { flip: true, size: 108 })] },
-    { from: { "2KI.22": 11 }, words: "King Josiah hears it and tears his robe, because the people have not obeyed God.", seconds: 9, parts: [backdrop("stone_hall"), someone("youth_rust", 112, { size: 98 }), someone("solomon_sad", 246, { mood: "cry", flip: true, size: 120 })] },
+    { from: { "2KI.22": 1 }, words: "A lost scroll of God’s Law is found in the temple.", seconds: 8, parts: [backdrop("ancient_temple_interior"), someone("elder_red", 112, { size: 110, bows: true }), put("scroll_on_reading_stand", 184, 194, 72), paint(beam(184, 90)), someone("man_blue", 254, { flip: true, size: 108, hops: true })] },
+    { from: { "2KI.22": 11 }, words: "King Josiah hears it and tears his robe, because the people have not obeyed God.", seconds: 9, parts: [backdrop("stone_hall"), someone("youth_rust", 112, { size: 98, talks: true }), someone("solomon_sad", 246, { mood: "cry", flip: true, size: 120, bows: true, start: 4 })] },
     { seconds: 11, parts: [town(), someone("solomon", 168, { y: 176, size: 118 }), put("scroll_on_reading_stand", 206, 192, 58), someone("elder_red", 60, { size: 98 }), someone("man_green", 300, { flip: true, size: 98 }), someone("young_woman_standing_gold", 112, { size: 78 }), someone("samuel_boy", 246, { size: 72, y: 197, flip: true })] },
   ]);
 
