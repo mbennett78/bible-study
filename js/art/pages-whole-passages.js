@@ -1,16 +1,11 @@
 // Passages the kids' storybooks give in full, a line or two to a page, in the words of the Berean
 // Standard Bible: nothing left out and nothing put another way. Words in quotation marks are the
 // Bible's own. How an entry is written: pages-full-stories.js.
-import { shaded } from "./scenery.js";
+import { SHEPHERD } from "./the-lord-is-my-shepherd.js";
 
 const LEFT = { flip: true };
 const lamb = (x, y, size, options) => ["lamb", x, size, { y, ...options }];
 const SKY = { y: 142, shade: false, loop: "" };
-
-// A cup on a low table, so full that it runs over (Psalm 23:5).
-const CUP = shaded(["#c98a4e", "#9a6234", "#6f4424"], (wood) => shaded(["#f7dc8c", "#dba63f", "#a66f22"], (gold) => `<path d="M196 170 h84 v8 h-84 Z M206 178 h8 v18 h-8 Z M262 178 h8 v18 h-8 Z" fill="${wood}" stroke="#5b3a1e" stroke-width="1.8" stroke-linejoin="round"/>
-  <path d="M222 138 h32 c 0 14, -4 19, -12 20 v6 h7 v5 h-22 v-5 h7 v-6 c -8 -1, -12 -6, -12 -20 Z" fill="${gold}" stroke="#5b3a1e" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="238" cy="138" rx="16" ry="4" fill="#a8324a" stroke="#5b3a1e" stroke-width="1.6"/>
-  <path d="M223 139 q -3 8 -2 17 M253 139 q 4 10 2 24" fill="none" stroke="#a8324a" stroke-width="3" stroke-linecap="round"/><ellipse cx="255" cy="169.5" rx="8" ry="1.8" fill="#a8324a"/><path d="M228 137 q 9 -2.4 18 0" fill="none" stroke="#e9a3b0" stroke-width="1.2" stroke-linecap="round"/>`));
 
 // The Ten Commandments, told on the mountain (Exodus 20) and again to the children (Deuteronomy 5):
 // the same pictures, and each chapter's own words and verses.
@@ -121,16 +116,19 @@ export const WHOLE_PASSAGES = {
     by(22, "“And He wrote them on two tablets of stone and gave them to me.”", "tablets"),
   ]],
   "PSA.23": ["The LORD is my shepherd", [
-    [1, "“The LORD is my shepherd; I shall not want.”", "green_pasture", [["david", 180, 114], lamb(98, 194, 60), lamb(254, 198, 56, LEFT), lamb(304, 190, 46, LEFT)]],
-    [2, "“He makes me lie down in green pastures;”", "green_pasture", [["wildflowers", 52, 70, { y: 196, loop: "sway" }], lamb(128, 196, 66), lamb(196, 190, 52), ["david", 268, 108, LEFT]]],
-    [2, "“He leads me beside quiet waters.”", "rocky_spring_oasis", [["david", 210, 110, LEFT], lamb(134, 192, 58, LEFT), lamb(282, 196, 56, LEFT)]],
-    [3, "“He restores my soul; He guides me in the paths of righteousness for the sake of His name.”", "wilderness_desert_road", [["david", 200, 112], lamb(132, 194, 56), lamb(74, 198, 52)]],
-    [4, "“Even though I walk through the valley of the shadow of death, I will fear no evil, for You are with me;”", "dark_valley", [["david", 186, 112], lamb(118, 194, 56), lamb(250, 196, 50, LEFT)], { light: 182 }],
-    [4, "“Your rod and Your staff, they comfort me.”", "dark_valley", [["stars", 180, 60], ["david", 150, 114], lamb(214, 194, 62, LEFT)], { light: 176 }],
-    [5, "“You prepare a table before me in the presence of my enemies.”", "hills_dusk", [["soldier_standing", 312, 46, { y: 146, flip: true }], ["soldier_standing", 340, 46, { y: 148, flip: true }], ["david", 84, 112], ["bread_on_table", 168, 92, { y: 196, loop: "" }], ["vegetable_basket", 234, 54, { y: 195, loop: "" }]], { light: 150 }],
-    [5, "“You anoint my head with oil; my cup overflows.”", "home_room", [["david", 116, 116]], { behind: CUP, light: 116 }],
-    [6, "“Surely goodness and mercy will follow me all the days of my life,”", "desert_road_dawn", [["david", 224, 114], lamb(154, 194, 58), lamb(94, 198, 54), lamb(42, 193, 46)]],
-    [6, "“and I will dwell in the house of the LORD forever.”", "hills_dusk", [["tabernacle_sanctuary", 226, 170, { y: 188, loop: "" }], ["david", 84, 112], lamb(136, 197, 48)], { light: 210 }],
+    [1, "“The LORD is my shepherd; I shall not want.”", SHEPHERD.shepherd],
+    [2, "“He makes me lie down in green pastures;”", SHEPHERD.pastures],
+    [2, "“He leads me beside quiet waters.”", SHEPHERD.waters],
+    [3, "“He restores my soul;”", SHEPHERD.soul],
+    [3, "“He guides me in the paths of righteousness for the sake of His name.”", SHEPHERD.paths],
+    [4, "“Even though I walk through the valley of the shadow of death,”", SHEPHERD.valley],
+    [4, "“I will fear no evil, for You are with me;”", SHEPHERD.withMe],
+    [4, "“Your rod and Your staff, they comfort me.”", SHEPHERD.staff],
+    [5, "“You prepare a table before me in the presence of my enemies.”", SHEPHERD.table],
+    [5, "“You anoint my head with oil;”", SHEPHERD.oil],
+    [5, "“my cup overflows.”", SHEPHERD.cup],
+    [6, "“Surely goodness and mercy will follow me all the days of my life,”", SHEPHERD.goodness],
+    [6, "“and I will dwell in the house of the LORD forever.”", SHEPHERD.house],
   ]],
   "ECC.3": ["A time for everything", [
     [1, "“To everything there is a season, and a time for every purpose under heaven:”", "green_pasture", [["fruit_tree", 280, 130, { y: 180, loop: "sway" }], ["solomon", 126, 120]]],

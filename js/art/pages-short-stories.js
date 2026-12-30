@@ -174,9 +174,9 @@ export const drawScene = ([place, cast, { behind, front, light, dark, fire, wet,
   ...(front ? [paint(front)] : []),
 ];
 
-// The pages of a longer story, each one written like a one-scene story.
+// The pages of a longer story, each one written like a one-scene story, or with its own { seconds, parts }.
 export const pagesOf = (pages) =>
-  pages.map(([from, words, ...scene]) => ({ from, words, seconds: Math.max(8, Math.round(words.length / 13)), parts: drawScene(scene) }));
+  pages.map(([from, words, ...scene]) => ({ from, words, ...(scene[0].parts ? scene[0] : { seconds: Math.max(8, Math.round(words.length / 13)), parts: drawScene(scene) }) }));
 
 // By chapter, for STORIES (js/art/art.js) and MOVING_STORIES (moving-stories.js).
 export const SHORT_STORIES = Object.fromEntries(
