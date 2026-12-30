@@ -8,6 +8,7 @@ import { CARGO_SECONDS, OVERBOARD_SECONDS, STORM_SECONDS, cargo, jonahAndSailors
 import { DAY_SECONDS, DUST_SECONDS, GROW_SECONDS, LAND_SECONDS, LEAP_SECONDS, LIGHT_SECONDS, SWORD_SECONDS, dayAndNight, dustToMan, fishAndBirds, guardedGarden, landRises, lightComes, plantsGrow, theyLeave } from "./in-the-beginning.js";
 import { furnace } from "./friends-in-the-fire.js";
 import { burningBushStory } from "./burning-bush.js";
+import { letMyPeopleGo } from "./let-my-people-go.js";
 import { joseph } from "./joseph-the-dreamer.js";
 import { wallsOfJericho } from "./walls-of-jericho.js";
 import { danielAndTheLions } from "./daniel-and-the-lions.js";
@@ -405,36 +406,6 @@ const forgive = (chapter) =>
   storybook(chapter, "forgive", "Joseph's brothers are afraid when they learn who he is. Joseph cries. He tells them not to be afraid, for God used it all to save lives, and he hugs them. Their father Jacob hears that Joseph is alive.", [
     { from: 1, words: "Joseph cries and tells his brothers who he is. They are afraid, but he tells them God sent him ahead to save lives, and he hugs them.", seconds: 12, parts: [backdrop("joseph_reveals_himself")] },
     { from: 25, words: "The brothers tell Jacob that Joseph is alive! He cannot believe it, until he sees the wagons Joseph sent.", seconds: 11, parts: [backdrop("jacob_learns_joseph_alive")] },
-  ]);
-
-// Moses and Aaron ask Pharaoh to let the people go, and he will not (5:1-2). Trouble after trouble
-// comes to Egypt; locusts are one of them (10:12-15).
-const pharaoh = (chapter) =>
-  storybook(chapter, "letgo", "Moses and Aaron ask Pharaoh to let God's people go. Pharaoh says no, again and again. God sends one trouble after another to Egypt, and still Pharaoh will not listen.", [
-    { from: { "EXO.5": 1 }, words: "Moses and Aaron ask Pharaoh to let God’s people go. Pharaoh says no.", seconds: 10, parts: [backdrop("egypt_hall"), someone("moses_staff_solemn", 128, { size: 112 }), someone("man_green", 58, { size: 104 }), someone("pharaoh_angry", 272, { mood: "blush", size: 120 })] },
-    { from: { "EXO.5": 6 }, words: "Now Pharaoh makes God’s people work even harder. They are tired and sad, and Moses prays.", seconds: 10, parts: [backdrop("wilderness_desert_road"), put("stones", 318, 186, 90), someone("moses_kneeling_prayer", 92, { size: 108 }), someone("man_blue_sad", 206, { size: 98, flip: true }), someone("youth_rust_sad", 262, { mood: "cry", size: 92, flip: true })] },
-    { from: { "EXO.6": 1 }, words: "God tells Moses that He has heard His people crying. He will bring them out of Egypt.", seconds: 10, parts: [backdrop("desert_road_dawn"), paint(beam(180, 170), { at: shows(10, 40) }), someone("moses_kneeling_prayer", 180, { size: 114 })] },
-    { from: { "EXO.6": 9 }, words: "Moses tells the people, but they are too sad and tired to listen.", seconds: 9, parts: [backdrop("wilderness_desert_road"), someone("moses_staff_solemn", 98, { size: 114 }), someone("man_blue_sad", 214, { size: 98, flip: true }), someone("young_woman_crying_rust", 272, { mood: "cry", size: 98, flip: true }), someone("youth_rust_sad", 324, { size: 92, flip: true })] },
-    { from: { "EXO.7": 1 }, words: "Aaron throws down his staff, and it becomes a snake. Pharaoh still will not listen.", seconds: 10, parts: [backdrop("egypt_hall"), someone("moses_staff_solemn", 48, { size: 112 }), someone("man_green", 112, { size: 104 }), put("serpent", 188, 194, 66, { loop: "breathe" }), someone("pharaoh_angry", 286, { mood: "blush", size: 120 })] },
-    { from: { "EXO.7": 14 }, words: "The river turns to blood, and no one can drink from it. Pharaoh will not let the people go.", seconds: 11, parts: [backdrop("nile_turned_red")] },
-    { from: { "EXO.8": 1 }, words: "Frogs come up from the river. They are in the houses, the beds and the bowls!", seconds: 11, parts: [backdrop("frogs")] },
-    { from: { "EXO.8": 16 }, words: "The dust turns into tiny gnats, all over the people and the animals.", seconds: 11, parts: [backdrop("gnats")] },
-    { from: { "EXO.8": 20 }, words: "Thick swarms of flies fill the houses of Egypt. There are none where God’s people live.", seconds: 11, parts: [backdrop("flies")] },
-    { from: { "EXO.9": 1 }, words: "The animals of Egypt get sick and die. The animals of God’s people are well.", seconds: 11, parts: [backdrop("livestock_disease")] },
-    { from: { "EXO.9": 8 }, words: "Painful sores break out on the people of Egypt. Still Pharaoh will not listen.", seconds: 11, parts: [backdrop("boils")] },
-    { from: { "EXO.9": 13 }, words: "Terrible hail falls on Egypt, with thunder and lightning. The plants in the fields are ruined.", seconds: 11, parts: [backdrop("hail")] },
-    { from: { "EXO.10": 1 }, words: "Locusts cover the land and eat every green plant the hail left.", seconds: 11, parts: [backdrop("locusts")] },
-    { from: { "EXO.10": 21 }, words: "It is dark in Egypt for three days. But there is light where God’s people live.", seconds: 11, parts: [backdrop("darkness")] },
-    { from: { "EXO.11": 1 }, words: "God tells Moses there will be one more trouble, the saddest of all. Then Pharaoh will let the people go.", seconds: 10, parts: [backdrop("desert_dusk"), someone("moses_kneeling_prayer", 180, { size: 114 })] },
-    { from: { "EXO.11": 4 }, words: "Moses warns Pharaoh, but Pharaoh will not listen.", seconds: 9, parts: [backdrop("egypt_hall"), someone("moses_staff_raised", 104, { size: 114 }), someone("pharaoh_angry", 266, { mood: "blush", size: 120 })] },
-  ]);
-
-// The doorframes are marked (12:22-23), and families eat the first Passover, ready to leave (12:8-11).
-const passover = (chapter) =>
-  storybook(chapter, "passover", "It is night in Egypt. God's people have marked their doorframes, and God passes over their homes. Inside, a family eats together, dressed and ready for a long trip.", [
-    { from: 1, words: "God’s people mark their doorframes, so God will pass over their homes.", seconds: 9, parts: [backdrop("passover_doorway")] },
-    { from: 8, words: "Each family eats together, dressed and ready for a long trip.", seconds: 12, parts: [backdrop("home_night"), someone("elder_red", 60, { ...air, size: 108 }), someone("girl_standing", 124, { ...air, size: 80 }), someone("man_green", 270, { ...air, size: 108, flip: true }), someone("youth_rust", 212, { ...air, size: 86, flip: true }), paint(table(170, 198, 250)), someone("young_woman_standing_plum", 316, { size: 104, flip: true })] },
-    { from: 29, words: "In every home of Egypt someone has died, and there is loud crying. God’s people are safe. Pharaoh tells them to go.", seconds: 11, parts: [backdrop("passover_mourning", { hush: true })], gentle: [backdrop("passover_doorway", { hush: true })] },
   ]);
 
 // Jacob, his father's blessing, and Esau's tears (Genesis 27:18-29, 30-38).
@@ -861,8 +832,8 @@ export const OLD_TESTAMENT_PAGES = {
   forgive: { caption: "Joseph forgives his brothers", draw: forgive },
   basket: { caption: "Baby Moses is kept safe", draw: babyMoses },
   bush: { caption: "God speaks to Moses from the burning bush", draw: burningBushStory },
-  pharaoh: { caption: "Moses and Aaron ask Pharaoh to let God’s people go", draw: pharaoh },
-  passover: { caption: "God’s people share the first Passover supper", draw: passover },
+  pharaoh: { caption: "Moses and Aaron ask Pharaoh to let God’s people go", draw: letMyPeopleGo },
+  passover: { caption: "God’s people share the first Passover supper", draw: letMyPeopleGo },
   sea: { caption: "God opens a way through the sea", draw: sea },
   miriam: { caption: "Miriam and the women sing to the Lord", draw: miriam },
   manna: { caption: "God sends bread from heaven in the desert", draw: manna },
