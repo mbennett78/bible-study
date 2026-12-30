@@ -76,7 +76,7 @@ const drinkers = () => at("rocky_spring_oasis",
   ...[["man_blue", 128, 96], ["youth_rust", 180, 88], ["young_man_standing_blue", 228, 90]].map(([name, x, size], i) => put(name, x, 178, size, { ...still, around: [x, 178], held: [0, 0], at: timeline(DRINK)([0, 1 + i * 0.6, 2 + i * 0.6, 3.4 + i * 0.6, 4.4 + i * 0.6, 6.4 + i * 0.4, 7.4 + i * 0.4, 9 + i * 0.4, 10 + i * 0.4, DRINK], (t) => { const s = t - i * 0.5; return [0, 0, 1, 1, (s > 1.6 && s < 3.8) || (s > 7 && s < 9.3) ? 16 : 0]; }) })),
   put("young_man_kneeling_rust", 284, 192, 78, { ...LEFT, loop: "breathe" }), put("young_man_kneeling_green", 330, 194, 78, { ...LEFT, loop: "breathe" }),
 );
-const camp = (sway = {}) => [[176, 138, 0.44], [222, 146, 0.5], [270, 138, 0.44], [318, 146, 0.52]].map(([x, y, s]) => paint(tent(x, y, s), sway));
+const camp = (sway = {}) => [[176, 138, 0.44], [222, 146, 0.5], [270, 138, 0.44], [318, 146, 0.52]].map(([x, y, s]) => paint(tent(x, y, s, true), sway));
 const ROLLS = 12;
 const LOAF = shaded(["#eebf72", "#c98d45", "#9a6129"], (crust) => `<circle r="13" fill="${crust}" stroke="${INK}" stroke-width="1.8"/><path d="M-7 -4 L 3 -8 M-7 3 L 7 -3 M-3 8 L 8 3" stroke="#8a5423" stroke-width="1.8" stroke-linecap="round"/>`);
 const HITS = 5;
