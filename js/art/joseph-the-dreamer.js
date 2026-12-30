@@ -1,6 +1,6 @@
 // Joseph (Genesis 37 and 39 to 41): the coat, the dreams, the pit, the prison, and Pharaoh's palace.
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
-import { flying, timeline, walking } from "./real-motion.js";
+import { flying, MOMENT, strides, timeline, walking } from "./real-motion.js";
 import { beam, dreamCloud, dreamEdge, shaded, shine, starlight } from "./scenery.js";
 
 const LEFT = { flip: true };
@@ -11,20 +11,26 @@ const dark = (strength) => paint(`<rect x="-10" y="-10" width="380" height="220"
 
 /* ---------- The dreams of the grain and the stars ---------- */
 
-// A sheaf of grain, tied in the middle; it stands on (0, 0).
-const SHEAF = `<path d="M-9 0 C -7 -14, -5 -20, -4 -24 C -8 -32, -14 -42, -15 -52 C -8 -60, 8 -60, 15 -52 C 14 -42, 8 -32, 4 -24 C 5 -20, 7 -14, 9 0 Z" fill="#e2b04c" stroke="#7a5320" stroke-width="1.7" stroke-linejoin="round"/><path d="M-4 -28 L -11 -52 M0 -28 L 0 -56 M4 -28 L 11 -52 M-3 -20 L -5 -2 M3 -20 L 5 -2" stroke="#a87628" stroke-width="1.3" stroke-linecap="round"/><g fill="#f0c866" stroke="#8d6224" stroke-width="1"><ellipse cx="-13" cy="-56" rx="3.4" ry="7" transform="rotate(-18 -13 -56)"/><ellipse cx="-5" cy="-60" rx="3.4" ry="7.500" transform="rotate(-6 -5 -60)"/><ellipse cx="5" cy="-60" rx="3.4" ry="7.500" transform="rotate(6 5 -60)"/><ellipse cx="13" cy="-56" rx="3.4" ry="7" transform="rotate(18 13 -56)"/></g><path d="M-5.500 -25 C -2 -22, 2 -22, 5.500 -25" fill="none" stroke="#8a4b22" stroke-width="3.6" stroke-linecap="round"/>`;
-const sheaf = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">${SHEAF}</g>`;
 const BOW = 12;
 const AROUND = [[62, 138], [122, 134], [238, 134], [298, 138], [42, 172], [92, 160], [112, 190], [248, 190], [268, 160], [318, 172]];
+const held = { loop: "", shade: false };
+// A sheaf leans toward Joseph's, then hangs its heads of grain: two drawings, standing on the same spot.
+const sheafBows = (x, y, size, start) => {
+  const right = x < 180;
+  const side = right ? 1 : -1;
+  const low = size * 0.74;
+  const times = [0, start, start + 1, start + 1 + MOMENT, start + 2, start + 2.6, BOW];
+  return [
+    put("sheaf_standing", x, y, size, { ...held, around: [x, y], held: [0, 0, 0], at: timeline(BOW)(times, (t) => [0, 0, t > start + 1 ? 0 : 1, 1, t > start ? side * 20 : 0]) }),
+    put("sheaf_bowing", x + side * low * 0.22, y, low, { ...held, flip: !right, around: [x, y], held: [0, 0, 1], at: timeline(BOW)(times, (t) => [0, 0, t > start + 1 ? 1 : 0, 1, t < start + 1.9 ? side * -14 : t < start + 2.3 ? side * 4 : 0]) }),
+  ];
+};
 const sheavesBow = () => at("green_pasture",
   paint(`<rect x="-10" y="-10" width="380" height="220" fill="#6a5aa8" opacity=".22"/>`),
   paint(shine(180, 120, 90, "#fff0b8", 0.95), { held: [0, 0, 1], at: timeline(BOW)([0, 2.4, 4.4, BOW], (t) => [0, 0, t < 3 ? 0 : 1]) }),
-  ...AROUND.map(([x, y], i) => {
-    const turn = x < 180 ? 50 : -50;
-    return paint(sheaf(x, y, y < 150 ? 0.7 : 0.9), { around: [x, y], held: [0, 0, 1, 1, turn], at: timeline(BOW)([0, 5 + i * 0.22, 7 + i * 0.22, BOW], (t) => [0, 0, 1, 1, t > 6.8 ? turn : 0]) });
-  }),
+  ...AROUND.flatMap(([x, y], i) => sheafBows(x, y, y < 150 ? 48 : 62, 5 + i * 0.22)),
   // Joseph's own sheaf lies in the field, then rises and stands upright.
-  paint(sheaf(180, 176, 1.45), { around: [180, 176], held: [0, 0, 1, 1, 0], at: timeline(BOW)([0, 1.6, 3.6, 4, 4.3, BOW], (t) => [0, 0, 1, 1, t < 2 ? 78 : t === 3.6 ? -6 : t === 4 ? 3 : 0]) }),
+  put("sheaf_standing", 180, 184, 104, { ...held, around: [180, 182], held: [0, 0, 1, 1, 0], at: timeline(BOW)([0, 1.6, 3.6, 4, 4.3, BOW], (t) => [0, 0, 1, 1, t < 2 ? 80 : t === 3.6 ? -6 : t === 4 ? 3 : 0]) }),
   paint(dreamEdge),
 );
 
@@ -128,22 +134,35 @@ const breadDream = () => at("ancient_city_street", dusk,
 const reeds = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})" stroke="#4f7a3a" stroke-width="3" stroke-linecap="round" fill="none"><path d="M0 0 C -2 -16, -6 -28, -10 -36 M4 0 C 4 -18, 4 -32, 2 -46 M8 0 C 10 -16, 14 -26, 20 -34"/><path d="M2 -46 v -9 M-10 -36 l -3 -8 M20 -34 l 4 -7" stroke="#8a5a30" stroke-width="5"/></g>`;
 const dusk = paint(`<rect x="-10" y="-10" width="380" height="220" fill="#4a3f8c" opacity=".2"/>`);
 const reedBed = paint(reeds(318, 126) + reeds(340, 130, 0.8) + reeds(286, 124, 0.7), { loop: "sway" });
-const RIVER = 116; // where the cows wade out
-const RINGS = `<ellipse rx="25" ry="6.500" fill="#5b9cc6"/><ellipse rx="19" ry="4.500" fill="none" stroke="#eef8ff" stroke-width="1.5"/><ellipse rx="27" ry="7.500" fill="none" stroke="#eef8ff" stroke-width="1.2" opacity=".8"/>`;
 // Each cow rises out of the water, then walks up onto the bank: [x and y in the river, x and y on the bank, size].
-const wadesOut = (seconds, name, [rx, x, y, size], start, long) => [
-  walking(seconds, [put(name, rx, RIVER, size, { ...LEFT, ...still, held: [0, 0, 1], at: timeline(seconds)([0, start, start + 0.5, start + 1.6, seconds], (t) => [0, t < start + 1 ? size * 0.34 : 0, t < start + 0.3 ? 0 : 1]) })], [[start + 1.6, rx, RIVER, 0.8], [start + long, x, y, 1]], { step: 0.6, hop: 1.4, held: [x - rx, y - RIVER, 1, 1] }),
-  paint(RINGS, { around: [0, 0], held: [rx, RIVER - 1, 0], at: timeline(seconds)([0, start, start + 0.5, start + 1.8, start + 2.6, seconds], (t) => [rx, RIVER - 1, t > start + 0.3 && t < start + 2 ? 1 : 0, t > start + 2 ? 1.5 : 1]) }),
-];
+// A cow comes up out of the river: first its head and back, then the rest as it walks up the bank to its place.
+const [DEEP, BANK] = [102, 123];
+const wadesOut = (seconds, name, [rx, x, y, size], start) => {
+  const flip = x < rx;
+  const near = rx + (x - rx) * 0.3;
+  const [up, ashore, there] = [start + 1.8, start + 3.4, start + 5.6];
+  const small = size * 0.85;
+  const water = (t) => (t <= up ? DEEP : t < there - 1 ? DEEP + (BANK - DEEP) * Math.min(1, (t - up) / (ashore - up)) : 200);
+  const over = (t) => rx + (near - rx) * Math.min(1, Math.max(0, (t - start) / (ashore - start)));
+  const line = [0, start, up, ashore, ashore + MOMENT, seconds];
+  const places = [[start, rx, DEEP + small + 2, 0.85], [up, rx + (near - rx) * 0.5, DEEP + small * 0.5, 0.85], [ashore, near, BANK, 0.88], [there, x, y, 1]];
+  return [
+    together([strides(seconds, name, places, size, { flip, held: [x - rx, y - DEEP - small - 2, 1, 1] })], { pace: "linear", held: [0, 0, 1, 1, 0, 200], at: timeline(seconds)(line, (t) => [0, 0, 1, 1, 0, t > ashore ? 200 : water(t)]) }),
+    // The water parts around it.
+    paint(`<path d="M-19 0 C -13 4, 13 4, 19 0 M-25 -1 C -18 7.500, 18 7.500, 25 -1" fill="none" stroke="#e6f4fb" stroke-width="1.3" stroke-linecap="round"/>`, { around: [0, 0], pace: "linear", held: [rx, DEEP, 0], at: timeline(seconds)([0, start + 0.1, start + 0.4, up, ashore - 0.4, ashore, seconds], (t) => [over(t), Math.min(BANK, water(Math.min(t, ashore))) - 1, t > start + 0.2 && t < ashore - 0.1 ? 1 : 0]) }),
+  ];
+};
 const HERD = [[128, 40, 150, 46], [176, 112, 148, 46], [226, 186, 150, 46], [272, 262, 148, 46], [146, 78, 187, 54], [206, 166, 189, 54], [262, 254, 187, 54]];
 const COWS = 14;
-const fatCows = () => at("nile_bank", dusk, ...HERD.flatMap((cow, i) => wadesOut(COWS, "cow", cow, 0.3 + i * 0.9, 5)), reedBed, paint(dreamEdge));
+const fatCows = () => at("nile_bank", dusk, ...HERD.flatMap((cow, i) => wadesOut(COWS, "cow", cow, 0.3 + i * 0.9)), reedBed, paint(dreamEdge));
 const EATEN = 16;
 const thinCows = () => at("nile_bank", dusk,
-  ...HERD.flatMap(([rx, x, y, size], i) => [
-    put("cow", x, y, size, { ...LEFT, ...still, held: [0, 0, 1, 1], at: timeline(EATEN)([0, 9 + i * 0.7, 9.8 + i * 0.7, EATEN], (t) => [0, 0, t < 9.4 + i * 0.7 ? 1 : 0, t < 9.4 + i * 0.7 ? 1 : 0.5]) }),
-    ...wadesOut(EATEN, "cow_thin", [rx + 24, x + 38, y + 3, size], 0.3 + i * 0.5, 5),
-  ]),
+  // The thin cows come up beside the fat ones, and swallow them.
+  ...HERD.map(([rx, x, y, size], i) => {
+    const [bite, gone] = [9.4 + i * 0.6, 10.2 + i * 0.6];
+    return put("cow_walk_a", x, y, size, { ...still, flip: x < rx, pace: "linear", around: [x, y - size * 0.4], held: [0, 0, 1], at: timeline(EATEN)([0, bite, gone, gone + MOMENT, EATEN], (t) => (t <= bite ? [0, 0, 1, 1] : [size * 0.42, -size * 0.12, t <= gone ? 1 : 0, 0.06])) });
+  }),
+  ...HERD.flatMap(([, x, y, size], i) => wadesOut(EATEN, "cow_thin", [Math.min(334, x + 76), x + 40, y + 3, size], 0.3 + i * 0.5)),
   reedBed, paint(dreamEdge),
 );
 const NIGHT = 11;
@@ -154,11 +173,11 @@ const pharaohSleeps = () => at("palace_night",
 
 // One stalk with seven heads of grain: [x, y, turn] of each head.
 const HEADS = [[0, -98, 0], [-15, -88, -26], [15, -88, 26], [-23, -66, -46], [23, -66, 46], [-22, -42, -66], [22, -42, 66]];
-const EAR = [0, -5.5, -11, -16.5, -22]; // rows of kernels, up the ear
-const ear = ({ fill, line, wide }) => `<path d="M0 -24 V -42 M-3 -20 L -9 -38 M3 -20 L 9 -38 M-4 -12 L -13 -30 M4 -12 L 13 -30" stroke="${line}" stroke-width=".9" stroke-linecap="round"/>${EAR.map((y) => [-1, 1].map((side) => `<ellipse cx="${side * wide * 0.55}" cy="${y}" rx="${wide * 0.55}" ry="4.6" transform="rotate(${side * 26} ${side * wide * 0.55} ${y})" fill="${fill}" stroke="${line}" stroke-width="1"/>`).join("")).join("")}<ellipse cx="0" cy="-26" rx="${wide * 0.5}" ry="4.8" fill="${fill}" stroke="${line}" stroke-width="1"/>`;
+// A painted ear of wheat, with its thin whiskers behind it.
+const ear = ({ art, line }) => `<path d="M0 -38 V -58 M-3 -30 L -11 -52 M3 -30 L 11 -52 M-4 -18 L -15 -40 M4 -18 L 15 -40" stroke="${line}" stroke-width=".9" stroke-linecap="round"/><image href="img/kids/${art}.webp" x="-25" y="-46" width="50" height="50"/>`;
 const stalk = (x, y, look) => `<g transform="translate(${x} ${y})"><path d="M0 0 C -2 -40, 2 -70, 0 -96 ${HEADS.slice(1).map(([a, b]) => `M0 ${b + 26} Q ${a * 0.3} ${b + 12} ${a} ${b}`).join(" ")}" fill="none" stroke="${look.line}" stroke-width="3" stroke-linecap="round"/>${HEADS.map(([a, b, turn]) => `<g transform="translate(${a} ${b}) rotate(${turn}) scale(.86)">${ear(look)}</g>`).join("")}<path d="M0 -14 C -14 -18, -22 -30, -26 -40 C -14 -36, -4 -28, 0 -14 Z M0 -8 C 14 -12, 20 -20, 26 -30 C 12 -28, 4 -20, 0 -8 Z" fill="${look.leaf}" stroke="${look.line}" stroke-width="1.2"/></g>`;
-const PLUMP = { fill: "#f0c455", line: "#8a5f1e", wide: 8, leaf: "#a9b45a" };
-const THIN = { fill: "#b59a72", line: "#6d5334", wide: 3.6, leaf: "#a08a5e" };
+const PLUMP = { art: "wheat_ear", line: "#8a5f1e", leaf: "#a9b45a" };
+const THIN = { art: "wheat_ear_thin", line: "#6d5334", leaf: "#a08a5e" };
 const GRAIN = 12;
 const grainDream = () => at("wilderness_desert_road",
   dusk,

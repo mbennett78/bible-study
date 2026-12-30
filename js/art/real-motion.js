@@ -105,3 +105,14 @@ export const walking = (seconds, parts, places, { step = 0.52, hop = 3.4, inside
 export const traveling = (seconds, who, far, [start, end], { step = 0.5, hop = 1.8, held = far } = {}) =>
   who.map(([name, x, size, y = 194], i) =>
     walking(seconds, [put(name, x, y, size, { loop: "" })], [[start, x, y], [end, x + far, y]], { step: step * (1 + 0.05 * ((i * 2) % 3)), hop, held: [held, 0] }));
+
+// An animal with two walking drawings (img/kids/<name>_walk_a and _b), changing legs at every step while it
+// goes from place to place, as in walking(). They are drawn facing right.
+export const strides = (seconds, name, places, size, { step = 0.34, flip = false, hop = 0.7, held } = {}) => {
+  const [[start, x, y], end] = [places[0], places.at(-1)[0]];
+  const steps = Math.ceil((end - start) / step);
+  const times = [0, ...Array.from({ length: steps }, (_, i) => [start + i * step, start + i * step + MOMENT]).flat(), seconds];
+  const leg = (t) => (t <= start || t > start + steps * step ? 0 : Math.floor((t - start - MOMENT / 2) / step) % 2);
+  const legs = ["a", "b"].map((which, i) => put(`${name}_walk_${which}`, x, y, size, { flip, loop: "", held: [0, 0, i ? 0 : 1], at: timeline(seconds)(times, (t) => [0, 0, leg(t) === i ? 1 : 0]) }));
+  return walking(seconds, legs, places, { step: step * 2, hop, held });
+};

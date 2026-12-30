@@ -88,7 +88,7 @@ const PAGES = {
   "1SA.3": [
     { from: 2, words: "It is night. Eli is old, and he can hardly see. Samuel lies down near the ark of God, and the lamp is still burning.", seconds: 10, parts: at(NIGHT, ...lamp(306), put("samuel_boy_asleep", 160, 200, 170, { loop: "breathe" })) },
     { from: 4, words: "Someone calls him! “Here I am,” Samuel answers, and he gets up.", seconds: CALLS, parts: calledAwake() },
-    { from: 5, words: "He runs to Eli. “Here I am, for you have called me.” But Eli says, “I did not call. Go back and lie down.”", seconds: RUNS, parts: runsToEli() },
+    { from: 5, words: "He runs to Eli. “Here I am, for you have called me.” “I did not call,” says Eli. “Go back and lie down.”", seconds: RUNS, parts: runsToEli() },
     { from: 6, words: "It happens again, and then a third time! Each time Samuel gets up and runs to Eli. But it was not Eli who called.", seconds: AGAIN, parts: againAndAgain() },
     { from: 8, words: "Now Eli understands. It is the LORD! “If He calls you,” he tells Samuel, “say, ‘Speak, LORD, for Your servant is listening.’”", seconds: 11, parts: at(NIGHT, ...lamp(326), someone("elder_red", 116, { size: 118 }), someone("samuel_boy", 218, { size: 88, ...LEFT })) },
     { from: 10, words: "God comes and calls again, “Samuel! Samuel!” And Samuel answers, “Speak, for Your servant is listening.”", seconds: 11, parts: listens() },
