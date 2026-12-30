@@ -7,6 +7,9 @@
 //
 // A fuller study adds, each folded to a line:
 //   parts: [{ at, verses, title, quote, read, asks }]   three or four passages to open and read, two questions each
+//   focus: { heading, at, verses, title, quote, read,   the path's own way of looking ("Inside the scene"), shown
+//     asks: [[label, question]], live,                  first: one passage and three or four questions, with one
+//     outside: { before, title, read, from } }          outside piece just above the question it is `before`
 //   then: { title, read, from }                         what the world was like back then, with its sources
 //   today: { title, read, from, ask }                   how it meets later history, art, work or life now
 //   live: { try, pray }                                 one thing to do and one to pray about, both optional
@@ -65,6 +68,44 @@ export const PART_ORDER = {
 
 export const PARTS = {
   beginnings: {
+    focus: {
+      heading: "Along the way",
+      at: "GEN.12",
+      verses: "1-9",
+      title: "Called to go",
+      quote: "Leave your country, your kindred, and your father’s household, and go to the land I will show you.",
+      read: "This is where the story narrows from the whole world to one family. In Abram's world, most of a person's safety came from family and land. He's asked to walk away from both with a promise in his hands. He goes at the pace of people and animals, and stops along the way to build altars.",
+      asks: [
+        ["A way in", "Abram is told to leave three things in verse 1. Which would be the hardest for you, and why?"],
+        [
+          "Then and now",
+          "Salopek ends up mailing back a key, and Abram leaves his father's household. What do you think each of them gains by going slowly, and what does each give up?",
+        ],
+        [
+          "Connect it",
+          "Jacob leaves home, too, but in trouble (Genesis 28:10–15). Compare what God promises each of them. What is the same, and what do you make of that?",
+        ],
+        [
+          "Pull it together",
+          "Think of Noah, Abram, Jacob and Joseph. How would you finish the sentence “To walk with God is…”, and which verse would you point to?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "Three miles an hour",
+        read: "In January 2013 the writer Paul Salopek set out from Ethiopia to walk about 24,000 miles across the world. He writes that at three miles an hour, time itself starts to feel different. He carried the key to a house on another continent, and in the end he mailed it back.",
+        from: [
+          {
+            who: "Paul Salopek, “Walking Lessons,” National Geographic's Out of Eden Walk, January 2022",
+            url: "https://outofedenwalk.nationalgeographic.org/2022-01-walking-lessons/",
+          },
+        ],
+      },
+      live: {
+        try: "Walk somewhere this week that you'd usually drive. Notice what you see at that speed.",
+        pray: "Tell God about a step you haven't taken yet, and what makes it hard to take.",
+      },
+    },
     at: "GEN.28",
     think: [
       { about: "Beginnings", ask: "What beginning in your own life do you think about most?" },
@@ -144,6 +185,44 @@ export const PARTS = {
     },
   },
   rescue: {
+    focus: {
+      heading: "Along the way",
+      at: "EXO.16",
+      verses: "2-21",
+      title: "Enough for today",
+      quote: "Each one gathered as much as he needed to eat.",
+      read: "It's only the second month after Egypt, and the people are hungry. They remember the pots of meat and leave out the whips. God answers with bread that comes every morning and won't keep overnight. For people who have lived by someone else's quota, this is a new way to count: gather what you need, and trust that there will be more tomorrow.",
+      asks: [
+        ["A way in", "“What is it?” they ask. When did help come to you in a form you didn't recognize at first?"],
+        [
+          "Then and now",
+          "They couldn't keep manna overnight, and we can keep food for months. What has storing things made better for us? What might it have made harder?",
+        ],
+        [
+          "Connect it",
+          "Jesus teaches us to pray for “our daily bread” (Matthew 6:11), and tells of a man who builds bigger barns (Luke 12:16–21). What do you see when you read all three together?",
+        ],
+        [
+          "Pull it together",
+          "God says this bread is also a test (verse 4). From what happens next, what would you say was being tested, and how did the people do?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "A third of what we have",
+        read: "The Food and Drug Administration says that 30 to 40 percent of the food supply in the United States is estimated to go to waste. In 2010, stores and homes lost about 133 billion pounds of it.",
+        from: [
+          {
+            who: "“Food Loss and Waste,” U.S. Food and Drug Administration, updated January 2025",
+            url: "https://www.fda.gov/food/consumers/food-loss-and-waste",
+          },
+        ],
+      },
+      live: {
+        try: "Look through your kitchen before you shop this week. Make one meal from what's already there, and share it if you can.",
+        pray: "Ask God for what you need today, and only today. See how that feels.",
+      },
+    },
     at: "EXO.19",
     think: [
       { about: "Looking back", ask: "What have you been brought out of?" },
@@ -214,6 +293,44 @@ export const PARTS = {
     },
   },
   land: {
+    focus: {
+      heading: "Along the way",
+      at: "JOS.4",
+      verses: "1-24",
+      title: "Twelve stones by the river",
+      quote: "What is the meaning of these stones?",
+      read: "The Jordan is at its fullest, and Israel has just walked across on dry ground. Before anything else, twelve men carry stones out of the riverbed. Joshua stacks them at Gilgal for people who aren't born yet. He expects children to be curious, and he tells the parents what to say when they ask.",
+      asks: [
+        ["A way in", "What object, photo or place makes the children in your family ask for a story?"],
+        [
+          "Then and now",
+          "Israel used stones and a story told aloud. We have photos, videos and messages. What do our ways of remembering keep well, and what can they lose?",
+        ],
+        [
+          "Connect it",
+          "Read Judges 2:7–12. The stones were still standing, and a generation “did not know the LORD.” What might have gone missing between Joshua 4 and Judges 2?",
+        ],
+        [
+          "Pull it together",
+          "Joshua gives two reasons for the stones (verse 24). In your own words, what is remembering for in this chapter? What would you add from your own life?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "The stories families tell",
+        read: "Researchers Robyn Fivush and Marshall Duke studied families with children aged 10 to 12, starting just before September 11, 2001. Where families talked openly and clearly about hard events they had been through, the children coped better over the next two years.",
+        from: [
+          {
+            who: "Carol Clark, Emory University, April 2020",
+            url: "https://news.emory.edu/stories/2020/04/how-family-stories-help-children-weather-hard-times",
+          },
+        ],
+      },
+      live: {
+        try: "Tell someone younger one true story about a hard time and what helped you through it.",
+        pray: "Thank God for one thing He brought you or your family through. Name it out loud if you can.",
+      },
+    },
     at: "JOS.4",
     think: [
       { about: "At home", ask: "What object in your home has a story behind it? Who knows that story?" },
@@ -417,6 +534,42 @@ export const PARTS = {
     reflect: "How would today look different if you kept the end of the story in mind?",
   },
   law: {
+    focus: {
+      heading: "Look closely",
+      at: "GEN.18",
+      verses: "1-15",
+      title: "The laugh inside the tent",
+      quote: "Is anything too difficult for the LORD?",
+      read: "It's the hottest part of the day, and Abraham is sitting down. Then he runs, he hurries, and he tells everyone to be quick. He offers a bit of bread and brings out a feast. Behind him, inside the tent, Sarah hears a promise she has waited for most of her life, and she laughs to herself.",
+      asks: [
+        ["What does it say?", "Make two short lists: what Abraham does, and what Sarah does. What do you notice when you put them side by side?"],
+        [
+          "What does it mean?",
+          "Abraham laughed at this promise, too (Genesis 17:17). Which of these two writers do you think fits his laugh, and which fits Sarah's? What in the text supports you?",
+        ],
+        [
+          "Connect it",
+          "“Is anything too difficult for the LORD?” Which story in these five books would you use to answer? Is there one that makes the question harder?",
+        ],
+        [
+          "Pull it together",
+          "The baby will be named Isaac, which means “he laughs.” With that in mind, how would you describe the way God treats Sarah here?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "Two readers, one laugh",
+        read: "The writer and minister Frederick Buechner hears joy in this laughter: the promise was better than anything these two had dared to dream. An essay in Christianity Today hears disbelief, and an honest picture of how hard faith can be.",
+        from: [
+          { who: "Frederick Buechner, “Sarah,” from Peculiar Treasures", url: "https://www.frederickbuechner.com/quote-of-the-day/2024/10/24/sarah" },
+          { who: "“Laughing with Sarah,” Christianity Today, March 1992", url: "https://christianitytoday.com/1992/03/laughing-with-sarah" },
+        ],
+      },
+      live: {
+        try: "Welcome someone this week with a little more than they expect.",
+        pray: "Tell God about something you've stopped hoping for. You can laugh, or cry, or both.",
+      },
+    },
     at: "DEU.6",
     think: [
       { about: "At home", ask: "Where do the best talks happen in your family: the car, the kitchen, bedtime?" },
@@ -493,6 +646,41 @@ export const PARTS = {
     },
   },
   history: {
+    focus: {
+      heading: "Look closely",
+      at: "1SA.17",
+      verses: "32-50",
+      title: "Five smooth stones",
+      quote: "I cannot walk in these",
+      read: "Many of us have known this story since we were small, so it's easy to skip the details. Read it slowly this time. Watch what each person looks at. Saul sees a boy. Goliath sees a stick. David talks about lions and bears, takes off the king's armor, and stops at a brook on the way.",
+      asks: [
+        ["What does it say?", "What does David say he is counting on? List his reasons from verses 34 to 37 and 45 to 47. Which one does he repeat?"],
+        ["What does it mean?", "Gladwell says David had the better weapon. Which details in the chapter support him? Which ones does he leave out?"],
+        [
+          "Connect it",
+          "David trusts God and also picks his stones with care. Nehemiah's builders pray and post a guard (Nehemiah 4:9). How do trust and preparation fit together in these stories?",
+        ],
+        [
+          "Pull it together",
+          "If you told this story to a child in three sentences, what would the last one be? What in the text made you choose it?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "Was David the underdog?",
+        read: "The writer Malcolm Gladwell thinks we have the story backward. A sling in trained hands, he says, was a devastating weapon and not a child's toy, and Goliath's great size was also his weakness. Once David decided to use his sling, he wasn't the underdog any more.",
+        from: [
+          {
+            who: "Malcolm Gladwell, interviewed on the TED Blog, September 2013",
+            url: "https://www.ted.com/blog/david-goliath-and-the-underdog-a-qa-with-malcolm-gladwell/",
+          },
+        ],
+      },
+      live: {
+        try: "Name one thing you're already good at that could help with a problem you're facing. Use it this week.",
+        pray: "Tell God what looks too big. Then remember one “lion or bear” He has already helped you with.",
+      },
+    },
     at: "1CH.16",
     think: [
       { about: "Family", ask: "What is one hard chapter in your family's history, and one good one?" },
@@ -505,6 +693,44 @@ export const PARTS = {
     reflect: "What are you thankful for that lasted through a hard time?",
   },
   poetry: {
+    focus: {
+      heading: "Look closely",
+      at: "JOB.2",
+      verses: "7-13",
+      title: "Seven days without a word",
+      quote: "no one spoke a word to him",
+      read: "Job has lost nearly everything, and now his health is gone too. Three friends leave home, meet up and travel to him. They hardly know him when they see him. They cry, tear their robes and sit down on the ground. They stay a whole week without talking. In the chapters that follow, they'll say a great deal.",
+      asks: [
+        ["What does it say?", "List everything the friends do in verses 11 to 13. Which one would have meant the most to you?"],
+        [
+          "What does it mean?",
+          "The study found that hearing from someone means more than the sender expects. What might keep people away from a friend in pain? What got these three to go?",
+        ],
+        [
+          "Connect it",
+          "Read Job 4:1–8, where Eliphaz finally speaks, and Job 42:7. What changes between the silence and the speech? What does God say about it?",
+        ],
+        [
+          "Pull it together",
+          "From these passages, what would you tell someone who asked, “What should I say to a friend who's suffering?” Which verse would you point to?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "It means more than you think",
+        read: "Peggy Liu of the University of Pittsburgh and her colleagues ran experiments with more than 5,900 people. Those who reached out to someone kept underestimating how much it was appreciated. The more of a surprise it was, the more it meant.",
+        from: [
+          {
+            who: "American Psychological Association, July 11, 2022",
+            url: "https://www.apa.org/news/press/releases/2022/07/friends-enjoy-being-reached",
+          },
+        ],
+      },
+      live: {
+        try: "Reach out to one person who's having a hard time. You don't need the right words.",
+        pray: "Sit quietly with God for two minutes before you say anything. Then pray for one person who is hurting.",
+      },
+    },
     at: "PSA.62",
     think: [
       { about: "Everyday life", ask: "Which of these five sounds most like how you've felt lately?" },
@@ -565,6 +791,38 @@ export const PARTS = {
     reflect: "Whom could you cheer on this week, and how?",
   },
   "new-creation": {
+    focus: {
+      heading: "The whole person",
+      at: "GEN.3",
+      verses: "7-13",
+      title: "Coming out of hiding",
+      quote: "I was afraid because I was naked; so I hid myself.",
+      read: "Something has gone wrong in the garden, and it shows everywhere: in their bodies, which they cover, in their fear, and in the distance between them and God. God comes and asks where they are. Many years later, on a beach, Jesus makes breakfast for a friend who has failed Him.",
+      asks: [
+        [
+          "A way in",
+          "What do Adam and Eve do, one step after another, once their eyes are opened? Which of those steps do you know from your own life?",
+        ],
+        ["Think it through", "Which of the two, guilt or shame, do you hear in Adam's answer, if either? Which words make you think so?"],
+        ["Connect it", "Read John 21:7–17. Peter jumps into the water to get to Jesus, and Adam hides. What might explain the difference?"],
+        ["Pull it together", "Put the two scenes side by side. What would you say a person needs, in body, mind and soul, to come out of hiding?"],
+      ],
+      live: {
+        try: "Think of one small thing you've been avoiding telling someone. Say it this week, in one plain sentence.",
+        pray: "Imagine God asking you, “Where are you?” Answer Him as honestly as you can.",
+      },
+      outside: {
+        before: 2,
+        title: "Guilt, shame and what comes next",
+        read: "Psychologist June Tangney studies two feelings that are easy to mix up. Guilt is about something we did, and tends to make people want to confess and put it right. Shame is about who we are, and tends to make people deny it or blame someone else.",
+        from: [
+          {
+            who: "June Tangney on Speaking of Psychology, American Psychological Association, September 2023",
+            url: "https://www.apa.org/news/podcasts/speaking-of-psychology/guilt-shame",
+          },
+        ],
+      },
+    },
     at: "JHN.1",
     think: [
       { about: "Nature", ask: "What place outdoors makes you stop and look?" },
@@ -632,6 +890,41 @@ export const PARTS = {
     },
   },
   freedom: {
+    focus: {
+      heading: "The whole person",
+      at: "ROM.7",
+      verses: "15-25",
+      title: "I do what I don't want to do",
+      quote: "For I do not do the good I want to do.",
+      read: "Paul writes this as “I,” and readers have long discussed which time of life he means. Almost everyone recognizes the feeling. He knows what is good. He even delights in it. Then he watches himself do something else. His mind pulls one way and his body another, and he ends up calling for someone to rescue him.",
+      asks: [
+        ["A way in", "Where do you know this from your own week: wanting one thing and doing another?"],
+        [
+          "Think it through",
+          "Wood talks about habits, and Paul talks about sin living in him. Where do the two descriptions overlap, and what does each one see that the other leaves out?",
+        ],
+        ["Connect it", "Read Galatians 5:13–23. What does Paul say freedom is for? How does that fit with the struggle in Romans 7?"],
+        [
+          "Pull it together",
+          "Paul asks “Who will rescue me?” and not “How can I try harder?” Read on to Romans 8:2. What would you say is a person's part in becoming free, and what is God's?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "Easier than willpower",
+        read: "Psychologist Wendy Wood finds that about 43 percent of what people do each day is repeated in the same setting, much of it by habit. People who seem to have strong self-control, she says, often rely on it less than we think. They set up their days so that the good choice is the easy one.",
+        from: [
+          {
+            who: "Wendy Wood, talking with Michaela Barnett in Behavioral Scientist, October 2019",
+            url: "https://behavioralscientist.org/good-habits-bad-habits-a-conversation-with-wendy-wood/",
+          },
+        ],
+      },
+      live: {
+        try: "Pick one good thing you keep meaning to do. Change something in the room so that it's easier to start.",
+        pray: "Tell God about one thing you keep doing and wish you didn't. Use Paul's question if you have no words: “Who will rescue me?”",
+      },
+    },
     at: "GAL.5",
     think: [
       { about: "Everyday life", ask: "When do you feel most free?" },
@@ -645,6 +938,44 @@ export const PARTS = {
     reflect: "Is there a habit, a fear or an old story about yourself that you'd like to be free of?",
   },
   holiness: {
+    focus: {
+      heading: "The whole person",
+      at: "HEB.10",
+      verses: "19-25",
+      title: "Come near, and come together",
+      quote: "let us encourage one another",
+      read: "In Leviticus, one man goes behind the curtain on one day a year. Now the writer of Hebrews tells a whole group of tired believers to come in. The invitation takes in all of them: a sincere heart, a clear conscience, a washed body. Then the writer turns to the people beside them, because some have stopped coming.",
+      asks: [
+        ["A way in", "Who has encouraged you lately just by being there?"],
+        [
+          "Think it through",
+          "The health report and Hebrews both say people need each other. What reasons does each one give? What does Hebrews say that a health report can't?",
+        ],
+        [
+          "Connect it",
+          "Compare Leviticus 16:2 with Hebrews 10:19–22. What has changed about coming near to God, and what does the writer say made the difference?",
+        ],
+        [
+          "Pull it together",
+          "Three times the writer says “let us.” How do drawing near, holding on and encouraging each other depend on one another? Which one would you find hardest to do alone?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "One in six",
+        read: "A World Health Organization commission reported that about 1 in 6 people in the world is affected by loneliness. It linked close ties with other people to better health in body and mind, at every age.",
+        from: [
+          {
+            who: "World Health Organization, June 30, 2025",
+            url: "https://www.who.int/news/item/30-06-2025-social-connection-linked-to-improved-heath-and-reduced-risk-of-early-death",
+          },
+        ],
+      },
+      live: {
+        try: "Think of someone you haven't seen in a while, at church or anywhere else. Let them know you'd be glad to see them.",
+        pray: "Come to God as you are today. Tell Him about your heart, your conscience and how your body feels.",
+      },
+    },
     at: "HEB.4",
     think: [
       { about: "Everyday life", ask: "How do you get ready for something that really matters?" },
@@ -789,6 +1120,44 @@ export const PARTS = {
     reflect: "What words have encouraged you when you were grieving?",
   },
   formed: {
+    focus: {
+      heading: "Inside the scene",
+      at: "GEN.3",
+      verses: "1-13",
+      title: "Under the tree",
+      quote: "Did God really say, ‘You must not eat from any tree in the garden?’",
+      read: "You're in the garden, close enough to hear. The serpent is talking, and Eve is looking at the tree. Adam is right there with her. She may have felt curious, or left out. He may have been unsure, or he may not have wanted to speak up. Stay until they have both answered God.",
+      asks: [
+        ["A way in", "If you could whisper one sentence before anyone takes a bite, who would hear it, and what would it be?"],
+        [
+          "Think it through",
+          "Compare what God said in Genesis 2:16–17 with how the serpent and then Eve repeat it. What changes each time? Why might it matter?",
+        ],
+        [
+          "Change places",
+          "Tell verses 12 and 13 twice, once as Adam and once as Eve. What can you know from the text, what are you guessing, and what would you want to ask each of them?",
+        ],
+        [
+          "Pull it together",
+          "Read on to verse 21. What does God do that nobody asked Him to do? What does the scene show you about Him, and which verse is your evidence?",
+        ],
+      ],
+      outside: {
+        before: 3,
+        title: "Ask, don't guess",
+        read: "Psychologist Nicholas Epley tells of a study of 104 couples. Those told to imagine their partner's point of view were a little worse at predicting the partner's answers. Those allowed to ask got much closer. The people who only imagined it didn't know they were off.",
+        from: [
+          {
+            who: "Nicholas Epley, from his book Mindwise, in Behavioral Scientist, April 2014",
+            url: "https://behavioralscientist.org/be-mindwise-perspective-taking-vs-perspective-getting/",
+          },
+        ],
+      },
+      live: {
+        try: "Before you decide what someone meant this week, ask them. Listen to the whole answer.",
+        pray: "Ask God to help you see one person the way they are, and not the way you've guessed.",
+      },
+    },
     at: "LEV.19",
     think: [
       { about: "The first readers", ask: "If you had just come out of slavery, which part would you want to hear again?" },
@@ -868,6 +1237,39 @@ export const PARTS = {
     },
   },
   "israel-land": {
+    focus: {
+      heading: "Inside the scene",
+      at: "1SA.1",
+      verses: "9-18",
+      title: "The woman at the doorpost",
+      quote: "I have poured out my soul before the LORD.",
+      read: "You're near the door of the LORD's house at Shiloh. The meal is over. A woman is praying with her lips moving and no sound coming out, and she's crying. The old priest is watching her mouth. He may be tired, or he may have seen too much drinking at feasts. He speaks before he asks.",
+      asks: [
+        ["A way in", "You can see both of them from where you stand. What would you have thought was going on, before anyone spoke?"],
+        [
+          "Think it through",
+          "Eli changes his mind. What does Hannah say or do that makes that possible, and what does Eli do well once he has heard her?",
+        ],
+        [
+          "Change places",
+          "Her husband has an explanation for her tears, too (verse 8). What do Elkanah, Eli and the LORD each notice about Hannah in this chapter?",
+        ],
+        [
+          "Pull it together",
+          "Hannah leaves with her face “no longer downcast,” and nothing has happened yet. What do you think changed? Which words in the text lead you there?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "Eleven seconds",
+        read: "Researchers listened to 112 recorded doctor visits. When patients were asked what brought them in, half of them were interrupted within about 11 seconds. Left alone, people who told their story rarely needed more than two minutes.",
+        from: [{ who: "Susan Noakes, CBC News, on research by Dr. Naykky Singh Ospina", url: "https://www.cbc.ca/1.4755498" }],
+      },
+      live: {
+        try: "Let one person finish their whole story this week before you say anything.",
+        pray: "Pour out one thing to God, the way Hannah did. It doesn't need to be tidy, or out loud.",
+      },
+    },
     at: "2KI.17",
     think: [
       { about: "The first readers", ask: "Why might people who had lost their home want an honest history?" },
@@ -880,6 +1282,41 @@ export const PARTS = {
     reflect: "What would an honest telling of your last year include?",
   },
   worshipers: {
+    focus: {
+      heading: "Inside the scene",
+      at: "PSA.73",
+      verses: "1-28",
+      title: "The singer who almost slipped",
+      quote: "my feet had almost stumbled",
+      read: "Asaph has songs to lead, and something is bothering him. He keeps looking at people who are proud, comfortable and doing very well. He has tried to live right, and his mornings are hard. He wonders if it was for nothing. He also thinks of God's children, who would hear him if he said it. Then he goes into the sanctuary.",
+      asks: [
+        ["A way in", "What do you think Asaph's face looked like as he walked in? What might someone beside him have noticed, or missed?"],
+        ["Think it through", "Asaph describes other people's lives in verses 4 to 12. How much of that could he really see? What was he guessing?"],
+        [
+          "Change places",
+          "Imagine being one of the children in verse 15, and hearing this song years later. What would it give you that a song without the doubts couldn't?",
+        ],
+        [
+          "Pull it together",
+          "Nothing says Asaph's troubles ended. Compare verses 13 and 14 with verses 23 to 26. What changed, and what do you think changed it?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "What we don't see",
+        read: "Psychologist Alexander Jordan and his colleagues asked students how often their classmates had bad experiences. The students guessed too low, by an average of 17 percent. They also thought others were having a little more fun than they really were.",
+        from: [
+          {
+            who: "Christian Jarrett, British Psychological Society Research Digest, January 2011",
+            url: "https://bps.org.uk/research-digest/other-people-may-experience-more-misery-you-realise",
+          },
+        ],
+      },
+      live: {
+        try: "When you catch yourself comparing this week, ask that person how they're really doing.",
+        pray: "Tell God honestly whose life you've been looking at. Then read verse 23 slowly, as your own words.",
+      },
+    },
     at: "PSA.42",
     think: [
       {

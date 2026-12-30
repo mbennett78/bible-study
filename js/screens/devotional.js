@@ -64,13 +64,17 @@ const setMarks = (ref, changes) => {
 };
 
 // "done", "started", or "" for a devotional. The questions behind "More questions" aren't needed to finish.
+// A part of a study with its own focus is finished with that study's questions, or with the three short ones
+// it had before, so a part someone already finished stays finished.
 export function statusOf(ref) {
   const d = devotionalAt(ref);
   const { skipped, done } = marksOn(ref),
     answered = answersOn(ref).map((e) => e.id);
   if (done) return "done";
-  const main = [...d.think.map((x) => x.ask), d.reflect].map((ask) => answerId(ref, ask));
-  if (done !== false && main.every((id) => answered.includes(id) || skipped.includes(id))) return "done";
+  const handled = (ask) => [...answered, ...skipped].includes(answerId(ref, ask));
+  const short = [...d.think.map((x) => x.ask), d.reflect],
+    focus = d.focus?.asks.map(([, ask]) => ask);
+  if (done !== false && (short.every(handled) || focus?.every(handled))) return "done";
   return answered.length || skipped.length ? "started" : "";
 }
 
@@ -116,13 +120,16 @@ function questionHtml(ref, { about, ask, blip }, locked) {
   </section>`;
 }
 
+// A Bible quote in quotation marks. Someone speaking inside it gets single ones, as in print.
+const quoted = (text) => `“${esc(text.replaceAll("“", "‘").replaceAll("”", "’"))}”`;
+
 // One step of a fuller study, folded to a line: a little to read, then its questions. "open" is where
 // to offer to take them, such as "GEN.12.1".
 function studyRow({ name, title, open, quote, read, blip, from = [], asks = [] }, show) {
   const link = (url, words) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(words)} ↗</a>`;
   return `<details class="dv-part"><summary><span><small>${esc(name)}</small>${esc(title)}</span></summary>
     ${open ? `<button type="button" class="small" data-dv-open="${esc(open)}">📖 Open ${esc(keyRef(open).name)}</button>` : ""}
-    ${quote ? `<blockquote>“${esc(quote)}”</blockquote>` : ""}
+    ${quote ? `<blockquote>${quoted(quote)}</blockquote>` : ""}
     ${read
       .split("\n")
       .map((p) => `<p>${esc(p)}</p>`)
@@ -132,24 +139,76 @@ function studyRow({ name, title, open, quote, read, blip, from = [], asks = [] }
     ${asks.map((ask) => show({ ask })).join("")}</details>`;
 }
 
+// The rows of a fuller study: what to read, then the world back then and life today. A study path's passages
+// each name their own chapter, and offer to open it.
+const rangeOf = (ref, p) => `${keyRef(p.at || ref).name}:${p.verses.replace("-", "–")}`;
+const passageRows = (ref, d, show) => {
+  const path = ref.startsWith("part:");
+  return `${(d.parts || []).map((p) => studyRow({ ...p, name: `${path ? "Read " : ""}${rangeOf(ref, p)}`, open: p.at && `${p.at}.${parseInt(p.verses)}` }, show)).join("")}
+    ${d.then ? studyRow({ ...d.then, name: "Back then" }, show) : ""}
+    ${d.today ? studyRow({ ...d.today, name: "Then and now", asks: [d.today.ask] }, show) : ""}`;
+};
+const weekRow = ({ live }, show) =>
+  live
+    ? studyRow(
+        {
+          name: "Live it this week",
+          title: "One thing to try, one to pray",
+          read: `${live.try}\n${live.pray}`,
+        },
+        show,
+      )
+    : "";
+const besideButton = `<button type="button" class="small" data-dv="beside">◫ Keep it beside the Bible</button>`;
+
 // The fuller study, for a devotional that has one. A chapter's goes part by part, then to life today. One for
 // part of a study path goes step by step: passages to read, the world back then, life today, and something to
 // try. In the card it also offers the split screen, to read and think at the same time.
-function studyHtml(ref, { parts, then, today, live }, show, card) {
-  if (!parts) return "";
+function studyHtml(ref, d, show, card) {
+  if (!d.parts) return "";
   const path = ref.startsWith("part:");
-  const passage = (p) => `${keyRef(p.at || ref).name}:${p.verses.replace("-", "–")}`;
   return `<section class="dv-study"><h3>Study it ${path ? "step by step" : "part by part"}</h3>
     <p class="muted dv-say">${path ? "One step at a time, in a week or a month. Skip any you like, and come back whenever you want." : "Open any part. Read a little, think a little, and come back whenever you like."}</p>
-    ${card ? `<button type="button" class="small" data-dv="beside">◫ Keep it beside the Bible</button>` : ""}
-    ${parts.map((p) => studyRow({ ...p, name: path ? `Read ${passage(p)}` : passage(p), open: p.at && `${p.at}.${parseInt(p.verses)}` }, show)).join("")}
-    ${then ? studyRow({ ...then, name: "Back then" }, show) : ""}
-    ${today ? studyRow({ ...today, name: "Then and now", asks: [today.ask] }, show) : ""}
-    ${live ? studyRow({ name: "Live it this week", title: "One thing to try, one to pray", read: `${live.try}\n${live.pray}` }, show) : ""}</section>`;
+    ${card ? besideButton : ""}
+    ${passageRows(ref, d, show)}${weekRow(d, show)}</section>`;
+}
+
+// The top of a devotional: two thought questions, a short reading and one to reflect on.
+const shortHtml = (ref, d, show) => `${d.think.map(show).join("")}
+    <div class="dv-read"><h3>${esc(d.title)}</h3>
+      <blockquote>${quoted(d.quote)} <cite>${esc(keyRef(chapterOf(ref)).name)}:${esc(d.verse)}, BSB</cite></blockquote>
+      <p>${esc(d.read)}</p></div>
+    ${show({ about: "To reflect on", ask: d.reflect })}`;
+
+// The outside piece of a study: who said it, what it says in our own short words, and where to read it.
+const outsideHtml = ({
+  title,
+  read,
+  from,
+}) => `<aside class="dv-voice"><p class="dv-about">Another voice</p><h4>${esc(title)}</h4>
+    <p>${esc(read)}</p><p class="dv-from">From: ${from.map(({ who, url }) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(who)} ↗</a>`).join(" · ")}</p></aside>`;
+
+// A part of a study path with that path's own focus ("Inside the scene"): one passage and three or four
+// questions that go deeper as they go, with a writer, an article or some research just above the question that
+// builds on it. It is one sitting, so everything else the part has is folded below.
+function focusHtml(ref, d, show, card) {
+  const f = d.focus;
+  const question = ([about, ask], i) =>
+    `${f.outside?.before === i + 1 ? outsideHtml(f.outside) : ""}${show({ about, ask })}`;
+  return `<section class="dv-study dv-focus"><p class="dv-about">${esc(f.heading)}</p>
+    <div class="dv-read"><h3>${esc(f.title)}</h3>
+      <blockquote>${quoted(f.quote)} <cite>${esc(rangeOf(ref, f))}, BSB</cite></blockquote>
+      <p>${esc(f.read)}</p></div>
+    <button type="button" class="small" data-dv-open="${esc(`${f.at}.${parseInt(f.verses)}`)}">📖 Open ${esc(keyRef(f.at).name)}</button>
+    ${card ? besideButton : ""}
+    ${f.asks.map(question).join("")}
+    ${weekRow(f, show)}</section>
+    <details class="dv-extra"><summary>More to explore</summary>${shortHtml(ref, d, show)}${passageRows(ref, d, show)}${weekRow(d, show)}</details>`;
 }
 
 // Every question on a devotional, in the order of the page.
 const allAsks = (d) => [
+  ...(d.focus?.asks || []).map(([, ask]) => ask),
   ...d.think.map((x) => x.ask),
   d.reflect,
   ...(d.parts || []).flatMap((p) => p.asks),
@@ -191,12 +250,7 @@ function devotionalHtml(ref, d, { close, locked }) {
   }
     <p class="muted dv-say">On your own or with others. Think it over, talk about it, or write. Skip any you like.</p>
     ${locked ? `<div data-dv-lock></div>` : ""}
-    ${d.think.map(show).join("")}
-    <div class="dv-read"><h3>${esc(d.title)}</h3>
-      <blockquote>“${esc(d.quote)}” <cite>${esc(keyRef(chapterOf(ref)).name)}:${esc(d.verse)}, BSB</cite></blockquote>
-      <p>${esc(d.read)}</p></div>
-    ${show({ about: "To reflect on", ask: d.reflect })}
-    ${studyHtml(ref, d, show, close)}
+    ${d.focus ? focusHtml(ref, d, show, close) : `${shortHtml(ref, d, show)}${studyHtml(ref, d, show, close)}`}
     ${earlier.length ? `<h3>Your earlier answers</h3>${earlier.map((e) => show({ ask: e.title })).join("")}` : ""}
     <details class="dv-extra"><summary>${d.extra ? "More questions, if you'd like them" : "Go further"}</summary>${(d.extra || []).map(show).join("")}
       <p class="dv-more">${d.extra ? "<b>Go further:</b> " : ""}${[...(d.more || []), studyGuide(keyRef(chapterOf(ref)).book)].map((m) => `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.who)}: ${esc(m.what)} ↗</a>`).join(" · ")}</p>
