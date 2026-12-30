@@ -8,6 +8,7 @@ import { CLIMBS, ESCAPES, FALLS, ROLLS, SHOOTS, CUTS, STATUE_IN_BED, TEARS, arro
 import { SINAI_SHAKES, atItsFoot, heIsCalled, mosesGoesUp, theyCamp, theyGetReady, theyPromise, theyTremble } from "./at-mount-sinai.js";
 import { COMES, ROUT, chariotsCome, theyRunAway } from "./deborah-and-barak.js";
 import { LIMPS, WRESTLES, limps, wrestles } from "./jacob-wrestles.js";
+import { GOES_UP, templeGoesUp } from "./the-temple-goes-up.js";
 import { NEW_TESTAMENT } from "./pages-full-stories-new.js";
 import { PSALMS_AND_LETTERS } from "./pages-psalms-and-letters.js";
 import { estherGoesIn, estherIsCrowned, feastOfJoy, goodNewsRides, hamanHurriesHome, mordecaiComesOut, mordecaiRides, mordecaiWalksBy, ridersCarryLetters, scepterHeldOut, vashtiIsSentFor } from "./queen-esther.js";
@@ -673,7 +674,7 @@ const OLD_TESTAMENT = {
     [7, "The stones are cut far away, so no one hears a hammer at the temple while it is being built.", "wilderness_desert_road", [["stones", 196, 112, { loop: "" }], ["man_green", 96, 110, { bows: true }], ["youth_rust", 292, 96, { ...LEFT, bows: true, start: 3 }]]],
     [11, "God tells Solomon that if he obeys, He will live among His people and never leave them.", "palace_night", [["solomon", 180, 122]], { light: 180 }],
     [14, "Inside, the walls are cedar wood, carved with flowers and palm trees. Then everything is covered with gold.", "ancient_temple_interior", [["solomon", 180, 118]]],
-    [38, "After seven years, the temple is finished.", "temple_courtyard", [["solomon", 116, 118], ["old_man_joyful", 228, 106, { ...LEFT, hops: true }], ["young_woman_joyful_gold", 288, 104, { ...LEFT, hops: true }]]],
+    [38, "After seven years, the temple is finished.", { seconds: GOES_UP, parts: templeGoesUp() }],
   ]],
   "1KI.10": ["The queen of Sheba visits King Solomon", [
     [1, "The queen of Sheba hears about Solomon. She comes a long way, with camels carrying spices, gold and jewels.", "wilderness_desert_road", [["camel_saddled", 74, 112], ["queen_of_sheba", 178, 116], ["young_woman_standing_gold", 254, 106], ["camel_saddled", 322, 100, { y: 180 }]]],
@@ -717,10 +718,10 @@ const OLD_TESTAMENT = {
     [23, "After a big feast, the soldiers go home, and they stop raiding the land.", "desert_road_dawn", [["soldier_standing", 218, 108, { goes: 1 }], ["soldier_standing", 292, 108, { goes: 1 }], ["elisha", 92, 114]]],
   ]],
   "2KI.7": ["Four sick men bring good news to a hungry city", [
-    [1, "Enemies are all around the city, and nobody has any food. Elisha says that tomorrow there will be plenty.", "ancient_fortress_gate", [["elisha", 92, 116], ["man_green_sad", 196, 110, LEFT], ["girl_scared", 258, 84, LEFT], ["elder_red_sad", 316, 108, LEFT]]],
-    [3, "Four men with a skin disease sit by the gate. They are starving, so they go to the enemy camp to look for food.", "desert_dusk", [["man_blue_sad", 82, 108], ["youth_rust_sad", 148, 96], ["man_green_sad", 214, 108], ["elisha_sad", 284, 108]]],
-    [5, "Nobody is there! God made the enemy hear the sound of a great army, and they all ran away. The men eat and drink.", "hills_night", [["man_blue", 72, 106], ["bread_basket", 126, 48, { y: 194, loop: "" }], ["young_man_joyful_rust", 184, 108, LEFT], ["youth_rust", 238, 96, LEFT]], { behind: tent(300, 170, 1, true) }],
-    [9, "They say that it is not right to keep good news to themselves. They hurry back, and soon there is food for everyone.", "ancient_fortress_gate", [["young_man_joyful_rust", 86, 112], ["man_green", 148, 106], ["man_blue", 210, 106], ["old_man_joyful", 272, 108]]],
+    [1, "Enemies are all around the city, and nobody has any food. Elisha says that tomorrow there will be plenty.", "ancient_fortress_gate", [["elisha", 92, 116, { talks: true }], ["man_green_sad", 196, 110, LEFT], ["girl_scared", 258, 84, LEFT], ["elder_red_sad", 316, 108, { ...LEFT, shakes: true }]]],
+    [3, "Four men with a skin disease sit by the gate. They are starving, so they go to the enemy camp to look for food.", "desert_dusk", [["man_blue_sad", 82, 108, { comes: -1 }], ["youth_rust_sad", 148, 96, { comes: -1 }], ["man_green_sad", 214, 108, { comes: -1 }], ["elisha_sad", 284, 108, { comes: -1 }]]],
+    [5, "Nobody is there! God made the enemy hear the sound of a great army, and they all ran away. The men eat and drink.", "hills_night", [["man_blue", 72, 106], ["bread_basket", 126, 48, { y: 194, loop: "" }], ["young_man_joyful_rust", 184, 108, { ...LEFT, hops: true }], ["youth_rust", 238, 96, LEFT]], { behind: tent(300, 170, 1, true) }],
+    [9, "They say that it is not right to keep good news to themselves. They hurry back, and soon there is food for everyone.", "ancient_fortress_gate", [["young_man_joyful_rust", 86, 112, { comes: -1 }], ["man_green", 148, 106, { comes: -1 }], ["man_blue", 210, 106, { comes: -1 }], ["old_man_joyful", 272, 108, { hops: true }]]],
   ]],
   "2KI.11": ["Little Joash is hidden, and he becomes king at seven", [
     [1, "Cruel Queen Athaliah wants to get rid of the king’s whole family. Baby Joash’s aunt takes him away and hides him.", "palace_night", [["young_woman_standing_blue", 152, 118], ["baby_in_basket", 220, 74, { y: 198, loop: "" }]]],
@@ -945,10 +946,10 @@ const OLD_TESTAMENT = {
     [21, "They work from the first light of dawn until the stars come out.", "hills_night", [["stars", 180, 34], ["youth_rust", 84, 98, { bows: true }], ["man_blue", 214, 106, { bows: true, start: 3 }], ["man_green", 292, 112, LEFT]], { behind: wall("half", true) }],
   ]],
   "NEH.5": ["Nehemiah helps the poor", [
-    [1, "Some families are so poor that they have to sell their fields and houses to buy food.", "ancient_city_street", [["young_woman_crying_rust", 110, 108, cries], ["boy_standing", 172, 82], ["man_blue_sad", 256, 108, LEFT]]],
+    [1, "Some families are so poor that they have to sell their fields and houses to buy food.", "ancient_city_street", [["young_woman_crying_rust", 110, 108, { ...cries, talks: true }], ["boy_standing", 172, 82], ["man_blue_sad", 256, 108, { ...LEFT, bows: true }]]],
     [6, "Nehemiah is angry when he hears about it. He thinks it over, and then he speaks to the rich people.", "ancient_city_street", [["man_green_sad", 180, 120, { mood: "blush" }]]],
-    [9, "He tells them that this is not right, and to give it all back. They say that they will.", "ancient_city_street", [["man_green", 106, 118], ["man_blue", 210, 110, LEFT], ["young_man_standing_gold", 280, 108, LEFT]]],
-    [14, "Nehemiah is the governor, but he does not take the extra food. He shares his own table with many people.", "home_room", [["man_green", 76, 112], ["old_woman_standing", 160, 104], ["youth_rust", 230, 94, LEFT], ["girl_joyful", 296, 86, LEFT]], { front: table(184, 198, 230) }],
+    [9, "He tells them that this is not right, and to give it all back. They say that they will.", "ancient_city_street", [["man_green", 106, 118, { talks: true }], ["man_blue", 210, 110, { ...LEFT, bows: true, start: 5 }], ["young_man_standing_gold", 280, 108, LEFT]]],
+    [14, "Nehemiah is the governor, but he does not take the extra food. He shares his own table with many people.", "home_room", [["man_green", 76, 112], ["old_woman_standing", 160, 104], ["youth_rust", 230, 94, { ...LEFT, comes: 1 }], ["girl_joyful", 296, 86, { ...LEFT, hops: true }]], { front: table(184, 198, 230) }],
   ]],
   "NEH.6": ["The wall is finished", [
     [2, "Sanballat wants the work to stop. He sends Nehemiah a message to come and meet him, but he is planning to hurt him.", "hill_country_olive_fig_trees", [["man_green", 92, 114], ["youth_rust", 196, 96, { ...LEFT, comes: 1 }]], { behind: wall("half") }],
@@ -965,17 +966,17 @@ const OLD_TESTAMENT = {
     [14, "They make little huts out of branches and live in them for seven days, to remember how God cared for them. Everyone is very happy.", "hill_country_olive_fig_trees", [["old_man_joyful", 68, 108], ["tree_grove", 186, 110, { y: 178, loop: "sway" }], ["girl_joyful", 156, 84, { y: 196 }], ["boy_standing", 214, 82, { y: 196, flip: true }], ["young_woman_joyful_blue", 294, 108, LEFT]]],
   ]],
   "NEH.9": ["The people say they are sorry", [
-    [1, "The people come together. They do not eat, and they wear rough clothes to show that they are sorry.", "ancient_city_street", [["man_green_sad", 96, 108], ["young_woman_standing_plum", 166, 106], ["elder_red_sad", 240, 110, LEFT], ["youth_rust_sad", 306, 94, LEFT]]],
-    [3, "They stand and listen to God’s law for a long time. Then they tell God what they did wrong, and worship Him.", "ancient_city_street", [["elder_red", 90, 114], ["young_man_kneeling_rust", 176, 100], ["young_woman_standing_plum", 252, 106, LEFT], ["man_green_sad", 316, 104, criesLeft]]],
+    [1, "The people come together. They do not eat, and they wear rough clothes to show that they are sorry.", "ancient_city_street", [["man_green_sad", 96, 108, { bows: true }], ["young_woman_standing_plum", 166, 106], ["elder_red_sad", 240, 110, { ...LEFT, bows: true }], ["youth_rust_sad", 306, 94, LEFT]]],
+    [3, "They stand and listen to God’s law for a long time. Then they tell God what they did wrong, and worship Him.", "ancient_city_street", [["elder_red", 90, 114, { talks: true }], ["young_man_kneeling_rust", 176, 100], ["young_woman_standing_plum", 252, 106, LEFT], ["man_green_sad", 316, 104, criesLeft]]],
     [6, "They praise God, who made the heavens, the earth and the seas.", "hills_night", [["stars", 180, 60], ["elder_red", 180, 118]], { light: 180 }],
     [9, "They remember how He opened the sea, led their families with cloud and fire, and gave them bread and water.", "manna_morning", []],
     [17, "God is ready to forgive, and slow to get angry. He never left them, even when they turned away.", "desert_night", [["moses_staff_solemn", 100, 112], ["man_green", 48, 98], ["youth_rust", 150, 92]], { fire: true }],
-    [38, "They write down a promise to follow God, and the leaders sign it.", "stone_hall", [["elder_red", 100, 116], ["scroll_on_reading_stand", 172, 62, { y: 194, loop: "" }], ["man_blue", 242, 108, LEFT], ["man_green", 306, 108, LEFT]]],
+    [38, "They write down a promise to follow God, and the leaders sign it.", "stone_hall", [["elder_red", 100, 116], ["scroll_on_reading_stand", 172, 62, { y: 194, loop: "" }], ["man_blue", 242, 108, { ...LEFT, talks: true }], ["man_green", 306, 108, LEFT]]],
   ]],
   "NEH.12": ["A happy day on the wall", [
-    [27, "The wall of Jerusalem is finished. Singers and players come from all around to celebrate.", "ancient_fortress_gate", [["man_green", 92, 112], ["young_woman_joyful_blue", 168, 108], ["harp", 222, 50, { y: 192, loop: "" }], ["young_man_joyful_rust", 288, 108, LEFT]]],
-    [31, "Two big choirs walk along the top of the wall, singing thanks.", "hill_country_olive_fig_trees", [["young_woman_joyful_blue", 76, 98, { y: 126 }], ["man_green", 142, 84, { y: 118 }], ["young_man_joyful_rust", 214, 84, { y: 118 }], ["harp", 262, 40, { y: 118, loop: "" }], ["man_blue", 304, 84, { y: 118 }]], { behind: wall("whole", false, 84) }],
-    [43, "God gives them great joy. The women and children are happy too, and the sound is heard far away.", "temple_courtyard", [["old_man_joyful", 66, 108], ["young_woman_joyful_gold", 138, 108], ["girl_joyful", 200, 84], ["boy_standing", 250, 82, LEFT], ["young_woman_joyful_plum", 310, 108, LEFT]], { light: 180 }],
+    [27, "The wall of Jerusalem is finished. Singers and players come from all around to celebrate.", "ancient_fortress_gate", [["man_green", 92, 112], ["young_woman_joyful_blue", 168, 108, { talks: true }], ["harp", 222, 50, { y: 192, loop: "" }], ["young_man_joyful_rust", 288, 108, { ...LEFT, hops: true }]]],
+    [31, "Two big choirs walk along the top of the wall, singing thanks.", "hill_country_olive_fig_trees", [["young_woman_joyful_blue", 76, 98, { y: 126, talks: true }], ["man_green", 142, 84, { y: 118, talks: true }], ["young_man_joyful_rust", 214, 84, { y: 118, talks: true }], ["harp", 262, 40, { y: 118, loop: "" }], ["man_blue", 304, 84, { y: 118, talks: true }]], { behind: wall("whole", false, 84) }],
+    [43, "God gives them great joy. The women and children are happy too, and the sound is heard far away.", "temple_courtyard", [["old_man_joyful", 66, 108, { hops: true }], ["young_woman_joyful_gold", 138, 108, { hops: true }], ["girl_joyful", 200, 84, { hops: true }], ["boy_standing", 250, 82, { ...LEFT, hops: true }], ["young_woman_joyful_plum", 310, 108, LEFT]], { light: 180 }],
   ]],
   "EST.1": ["The king of Persia gives a great feast, and Queen Vashti says no", [
     [1, "King Xerxes shows off his riches for one hundred and eighty days. Then he gives a big feast in the palace garden.", "palace_throne", [["king_red", 120, 126], ["man_blue", 226, 106, LEFT], ["elder_red", 296, 110, LEFT]]],

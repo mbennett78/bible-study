@@ -13,7 +13,7 @@ import { tear } from "./scenery.js";
 const POSES = new Set(["daniel_worried", "goliath", "lion_fierce", "lion_calm"]);
 // These hold two: eyes open, eyes closed. So does every worried or sad face, "<name>_sad".
 const TWO_POSES = new Set([
-  "david_ready", "job_sick_kneeling",
+  "david_ready", "job_sick_kneeling", "wise_man_green", "wise_man_red",
   "noah_calm", "noah_nervous", "noah_angry", "noahs_wife_calm", "noahs_wife_nervous", "noah_son_blue_calm", "noah_son_blue_nervous", "noah_son_blue_frightened", "noah_daughter_teal_calm", "noah_daughter_teal_nervous", "noah_son_gold_calm", "noah_son_gold_nervous", "noah_son_gold_embarrassed", "noah_daughter_rose_calm", "noah_daughter_rose_nervous", "noah_son_green_calm", "noah_son_green_nervous", "noah_son_green_frightened", "noah_daughter_green_calm", "noah_daughter_green_nervous", "david_frightened", "david_nervous", "esther_frightened", "esther_nervous", "mary_nervous", "mary_frightened",
   "naaman", "naaman_ill", "naaman_angry", "joseph_egypt_serious", "paul_angry", "paul_blind", "fox", "ox", "pig_adult", "piglet", "cow_thin", "man_green_angry", "isaiah", "nicodemus", "abraham", "adam", "adam_bare", "eve_bare", "eve_with_fruit", "adam_skins", "eve_skins", "eve_empty_hands", "angel", "camel", "camel_saddled", "cow", "daniel", "daniel_afraid", "daniel_joyful", "daniel_kneeling", "daniel_standing", "daniel_troubled", "david", "deborah", "donkey", "donkey_saddled", "donkey_worried", "donkey_foal", "elder_red", "father_red", "rich_young_man", "elijah", "elisha", "gideon", "gideon_worried", "esther", "ethiopian_eunuch", "eve", "goat", "horse", "isaac", "jacob", "jesus", "jesus_boy", "jesus_manger", "job", "job_kneeling", "john_the_baptist", "jonah", "jonah_angry", "joseph", "joseph_colorful_coat", "joseph_egypt", "joshua", "joshua_angry", "joshua_puzzled", "king_red", "king_red_angry", "lamb", "leah", "lion", "man_blue", "man_blue_angry", "man_green", "mary", "mary_magdalene", "mordecai_royal", "king_arm_out", "king_holding_scepter", "moses", "moses_written_tablets", "noah", "paul", "peter", "peter_open", "queen_of_sheba", "rachel", "rebekah", "ruth", "samuel_boy", "sarah", "saul_angry", "solomon", "solomon_arm_out", "timothy", "whale", "youth_rust",
 ]);
@@ -98,19 +98,41 @@ const scene = (svg, loop, [x, y, w, h] = SCENE) => `<svg class="pb-move${loop ? 
 // The space a small drawing needs, [x, y, wide, high], or the whole scene when that can't be read from it.
 // A phone keeps a picture in memory for every part that moves, so a drop of water gets one its own size.
 const SCENE = [0, 0, 360, 200];
-const PLAIN = /^(<\/?(path|circle|ellipse|rect|g|defs|radialGradient|linearGradient|stop)\b[^<>]*>)+$/;
+// A drawing that was moved, sized or turned as a whole: "translate(x y) scale(s) rotate(turn)".
+const MOVED = /^(<defs>(?:(?!<\/defs>).)*<\/defs>)?<g transform="translate\((-?[\d.]+) (-?[\d.]+)\)(?: scale\(([\d.]+)\))?(?: rotate\((-?[\d.]+)\))?"[^>]*>(.*)<\/g>$/s;
+const oneGroup = (inside) => {
+  let deep = 0;
+  for (const [, ends, closed] of inside.matchAll(/<(\/?)g\b[^>]*?(\/?)>/g)) {
+    if (!closed) deep += ends ? -1 : 1;
+    if (deep < 0) return false;
+  }
+  return deep === 0;
+};
+const PLAIN = /^(<\/?(path|circle|ellipse|rect|image|g|defs|radialGradient|linearGradient|stop)\b[^<>]*>)+$/;
 export function space(svg) {
+  const moved = svg.match(MOVED);
+  if (moved && oneGroup(moved[6])) {
+    const [mx, my, size, turn] = [Number(moved[2]), Number(moved[3]), Number(moved[4] || 1), (Number(moved[5] || 0) * Math.PI) / 180];
+    const box = space(moved[6]);
+    if (box === SCENE) return SCENE;
+    const [left, top, wide, high] = box;
+    const corners = [[left, top], [left + wide, top], [left, top + high], [left + wide, top + high]].map(([x, y]) => [mx + size * (x * Math.cos(turn) - y * Math.sin(turn)), my + size * (x * Math.sin(turn) + y * Math.cos(turn))]);
+    const [xs, ys] = [corners.map(([x]) => x), corners.map(([, y]) => y)];
+    return [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)];
+  }
+  // An ellipse turned about its own middle needs no more than a circle round it.
+  svg = svg.replace(/(<ellipse cx="([^"]+)" cy="([^"]+)" rx="([^"]+)" ry=")([^"]+)" transform="rotate\(-?[\d.]+ \2 \3\)"/g, (_, start, x, y, wide, high) => `${start}${Math.max(wide, high)}"`);
   if (!PLAIN.test(svg) || /filter|class=|style=/.test(svg) || /transform="(?!rotate\(-?[\d.]+\)")/.test(svg)) return SCENE;
   const [xs, ys] = [[], []];
   const add = (x, y, rx = 0, ry = rx) => {
     xs.push(x - rx, x + rx);
     ys.push(y - ry, y + ry);
   };
-  for (const [tag, kind] of svg.matchAll(/<(path|circle|ellipse|rect)\b[^>]*>/g)) {
+  for (const [tag, kind] of svg.matchAll(/<(path|circle|ellipse|rect|image)\b[^>]*>/g)) {
     const read = (name) => Number(tag.match(new RegExp(` ${name}="([^"]*)"`))?.[1]);
     if (kind === "circle") add(read("cx"), read("cy"), read("r"));
     if (kind === "ellipse") add(read("cx"), read("cy"), read("rx"), read("ry"));
-    if (kind === "rect") {
+    if (kind === "rect" || kind === "image") {
       const [x, y] = [read("x") || 0, read("y") || 0];
       add(x, y);
       add(x + read("width"), y + read("height"));
@@ -120,7 +142,7 @@ export function space(svg) {
     let [px, py] = [0, 0];
     for (const [, letter, places] of line.matchAll(/([a-z])([^a-z]*)/gi)) {
       const turn = letter.toUpperCase();
-      const by = { M: 2, L: 2, T: 2, H: 1, V: 1, Q: 4, C: 6, A: 7, Z: 1 }[turn];
+      const by = { M: 2, L: 2, T: 2, H: 1, V: 1, Q: 4, S: 4, C: 6, A: 7, Z: 1 }[turn];
       if (!by) return SCENE;
       const n = (places.match(/-?\d*\.?\d+/g) || []).map(Number);
       const [ox, oy] = letter === turn ? [() => 0, () => 0] : [() => px, () => py]; // small letters go on from the last place
@@ -150,7 +172,7 @@ export function space(svg) {
 
 function drawing({ svg, loop, at, within }) {
   const dips = Object.values(at || {}).some((look) => look.length > 5); // a waterline is a height in the scene
-  const area = at && !loop && !within && !dips ? space(svg) : SCENE;
+  const area = !loop && !within && !dips ? space(svg) : SCENE;
   if (area === SCENE) return { art: scene(svg, loop) };
   const [x, y, w, h] = area;
   return { area, box: `left:${num(x / 3.6)}%;top:${num(y / 2)}%;width:${num(w / 3.6)}%;height:${num(h / 2)}%;`, art: scene(svg, loop, area) };

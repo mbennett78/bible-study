@@ -7,7 +7,7 @@ globalThis.document ??= { documentElement: { dataset: {} }, querySelector() {} }
 const { storyBooks, storyChapter } = await import("../../js/art/story-books.js");
 const { space } = await import("../../js/art/picture-book.js");
 
-const MOST = 26; // whole scenes on one page
+const MOST = 20; // whole scenes on one page
 
 test("no page of a story is too heavy for a phone", () => {
   const heavy = [];

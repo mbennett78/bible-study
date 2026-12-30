@@ -44,7 +44,7 @@ const josephsDream = (chapter) =>
 const magi = (chapter) =>
   storybook(chapter, "magi", "Wise men from the east ride their camels, following a star. They find the child Jesus with His mother Mary, bow down and give Him gold, frankincense and myrrh. Then by night Joseph takes Mary and Jesus safely to Egypt.", [
     { from: 1, words: "Wise men from the east follow a star to find the new King.", seconds: 13, parts: downTheRoad(13, DESERT_ROAD, [
-      ["camel_saddled", 26, 84, 184], ["camel_saddled", 128, 84, 184], ["camel_saddled", 230, 84, 184], ["elder_red", 74, 98], ["man_blue", 176, 98], ["joshua", 278, 98],
+      ["camel_saddled", 26, 84, 184], ["camel_saddled", 128, 84, 184], ["camel_saddled", 230, 84, 184], ["wise_man_red", 74, 98], ["man_blue", 176, 98], ["wise_man_green", 278, 98],
     ], { night: starlight(18, 60) + sun(306, 30, 5, "#fff3c4"), hop: 1.4 }) },
     { from: 9, words: "They find Jesus with His mother Mary. They bow down and give Him gold, frankincense and myrrh.", seconds: 12, parts: [backdrop("wise_men_visit_young_jesus_house")] },
     { from: 13, words: "At night, Joseph takes Mary and Jesus away to Egypt, where they will be safe.", seconds: 13, parts: downTheRoad(13, DESERT_ROAD, [["donkey", 62, 92, 190], ["mary", 196, 102], ["boy_standing", 144, 56, 198], ["joseph_sad", 268, 110]], { night: starlight(24, 60) + moon(60, 30, 10), hop: 1.4 }) },
@@ -288,7 +288,7 @@ const jairus = (chapter) =>
 const well = (chapter) =>
   storybook(chapter, "well", "Jesus is tired and rests beside a well. A woman comes for water, and He asks her for a drink. He tells her about living water that lasts forever. She leaves her jar and hurries to tell everyone, and they come to see Him. Later a father asks Jesus to heal his son, who is ill in another town. Jesus says the boy will live, and that very hour he gets better.", [
     { from: 1, words: "Jesus is tired and rests beside a well. “Give Me a drink,” He says to a woman. He tells her, “But whoever drinks the water I give him will never thirst.”", seconds: 12, parts: [backdrop("woman_at_jacobs_well")] },
-    { from: 28, words: "She leaves her jar and hurries to tell everyone, and they come to see Him.", seconds: 11, parts: [backdrop("hill_country_olive_fig_trees"), someone("jesus", 76, { size: 108 }), put("cistern", 146, 194, 76), put("water_pitcher", 196, 198, 40), someone("young_woman_standing_rust", 240, { size: 108, comes: 1, start: 3 }), someone("man_blue", 296, { flip: true, size: 98, y: 180, comes: 1, start: 3 }), someone("youth_rust", 338, { flip: true, size: 92, y: 184, wait: 1, comes: 1, start: 3 })] },
+    { from: 28, words: "She leaves her jar and hurries to tell everyone, and they come to see Him.", seconds: 11, parts: [backdrop("hill_country_olive_fig_trees"), someone("jesus", 76, { size: 108 }), put("cistern", 146, 194, 76), put("water_pitcher", 196, 198, 40), someone("woman_at_well", 240, { size: 108, comes: 1, start: 3 }), someone("man_blue", 296, { flip: true, size: 98, y: 180, comes: 1, start: 3 }), someone("youth_rust", 338, { flip: true, size: 92, y: 184, wait: 1, comes: 1, start: 3 })] },
     { from: 46, words: "In Cana, a royal official begs Jesus to come and heal his son, who is close to death in Capernaum.", seconds: 10, parts: [backdrop("official_pleads_for_son")] },
     { from: 50, words: "“Go,” says Jesus. “Your son will live.” The father believes Him and starts for home. The boy got well at that very hour, and the whole household believed.", seconds: 11, parts: [backdrop("official_son_recovers")] },
   ]);
@@ -298,8 +298,8 @@ const lamb = (x, y, size, wait, options = {}) => put("lamb", x, y, size, { loop:
 const lostSheep = (chapter) =>
   storybook(chapter, "lost", "A shepherd has a hundred sheep, and one wanders off. He goes out to look for it. When he finds it, he is so happy! Jesus says God does not want even one little one to be lost.", [
     { from: 1, words: "Jesus calls a little child to stand with Him. He says, “And whoever welcomes a little child like this in My name welcomes Me.”", seconds: 9, parts: [backdrop("flat_roof_home"), someone("jesus", 150, { size: 114 }), someone("boy_standing", 214, { size: 78, comes: 1 }), someone("peter_open", 48, { size: 102 }), someone("john_apostle", 316, { size: 100, flip: true })] },
-    { from: 10, words: "Jesus tells of a shepherd with a hundred sheep.", seconds: 8, parts: [backdrop("green_pasture"), ...[[210, 160, 44], [252, 172, 48], [298, 162, 44], [230, 194, 54], [288, 196, 56], [336, 188, 52]].map(([x, y, size], i) => lamb(x, y, size, i * 0.7)), someone("joshua", 134, { size: 112 })] },
-    { from: 12, words: "One sheep wanders away. The shepherd leaves the others and goes to look for it.", seconds: 11, parts: [backdrop("desert_dusk"), put("stones", 246, 178, 80), put("stones", 334, 170, 70), lamb(294, 192, 50, 1), someone("joshua_sad", 176, { size: 108 })] },
+    { from: 10, words: "Jesus tells of a shepherd with a hundred sheep.", seconds: 8, parts: [backdrop("green_pasture"), ...[[210, 160, 44], [252, 172, 48], [298, 162, 44], [230, 194, 54], [288, 196, 56], [336, 188, 52]].map(([x, y, size], i) => lamb(x, y, size, i * 0.7)), someone("young_man_standing", 134, { size: 112, talks: true })] },
+    { from: 12, words: "One sheep wanders away. The shepherd leaves the others and goes to look for it.", seconds: 11, parts: [backdrop("desert_dusk"), put("stones", 246, 178, 80), put("stones", 334, 170, 70), lamb(294, 192, 50, 1), someone("young_man_troubled", 176, { size: 108 })] },
     { from: 13, words: "He finds it, and he is so happy! Jesus says that our Father in heaven is not willing that any of these little ones should be lost.", seconds: 10, parts: [backdrop("lost_sheep")] },
   ]);
 
@@ -310,8 +310,8 @@ const lepers = (chapter) =>
     { from: 11, words: "Ten men with a skin disease stand far away and call out, “Jesus, Master, have mercy on us!”", seconds: 9, parts: [backdrop("ten_lepers_call_to_jesus")] },
     { from: 14, words: "“Go, show yourselves to the priests,” Jesus tells them. On the way, they are made well!", seconds: WALK, parts: madeWell() },
     { from: 15, words: "One of them comes back, praising God in a loud voice. He bows down at Jesus’ feet and thanks Him.", seconds: 10, parts: [backdrop("one_leper_returns_grateful")] },
-    { from: 17, words: "“Were not all ten cleansed?” Jesus asks. “Where then are the other nine?”", seconds: 9, parts: drawScene(["lake_dawn", [["jesus", 126, 120, { talks: true }], ["young_man_kneeling_rust", 244, 98, { flip: true }]]]) },
-    { from: 19, words: "Then Jesus says to him, “Rise and go; your faith has made you well!”", seconds: 9, parts: drawScene(["lake_dawn", [["jesus", 116, 120, { talks: true }], ["young_man_joyful_rust", 240, 110, { flip: true, hops: true, start: 5 }]]]) },
+    { from: 17, words: "“Were not all ten cleansed?” Jesus asks. “Where then are the other nine?”", seconds: 9, parts: drawScene(["lake_dawn", [["jesus", 126, 120, { talks: true }], ["bearded_man_kneeling", 244, 98, { flip: true }]]]) },
+    { from: 19, words: "Then Jesus says to him, “Rise and go; your faith has made you well!”", seconds: 9, parts: drawScene(["lake_dawn", [["jesus", 116, 120, { talks: true }], ["sick_man_standing_joyful", 240, 110, { flip: true, hops: true, start: 5 }]]]) },
   ]);
 
 // Jesus is taken up, and a cloud hides Him (Acts 1:8-9). Two dressed in white say that He will come
@@ -411,7 +411,7 @@ const blind = (chapter) =>
   storybook(chapter, "blind", "Jesus meets a man who has been blind since he was born. He puts mud on the man's eyes and tells him to wash in a pool. The man washes, and he can see! Later Jesus finds him, and he believes.", [
     { from: 1, words: "Jesus makes some mud and puts it on the man’s eyes.", seconds: 9, parts: [backdrop("ancient_city_street"), someone("jesus", 108, { size: 114 }), put("sick_man_sitting_begging", 232, 192, 104, { loop: "breathe" })] },
     { from: 7, words: "Jesus tells him, “Go, wash in the Pool of Siloam.” The man washes, and he can see!", seconds: 11, parts: [backdrop("man_born_blind_pool")] },
-    { from: 35, words: "Jesus finds him again. The man says, “Lord, I believe,” and he worships Jesus.", seconds: 9, parts: [backdrop("temple_courtyard"), someone("jesus", 112, { size: 114 }), someone("young_man_kneeling_rust", 232, { size: 96, flip: true, bows: true })] },
+    { from: 35, words: "Jesus finds him again. The man says, “Lord, I believe,” and he worships Jesus.", seconds: 9, parts: [backdrop("temple_courtyard"), someone("jesus", 112, { size: 114 }), someone("bearded_man_kneeling", 232, { size: 96, flip: true, bows: true })] },
   ]);
 
 // John sees a new heaven and a new earth, and the holy city (Revelation 21:1-2); God wipes away every tear
