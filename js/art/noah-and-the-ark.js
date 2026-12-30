@@ -1,7 +1,7 @@
 // Noah's ark (Genesis 6-8), from the first boards to the mountain: it is built from the bottom up, the
 // door shuts, the water lifts it off the ground, the storm tosses it, and it comes to rest again.
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
-import { flying, fromTo, MOMENT, onFoot, puff, shaking, splash, STEP, timeline, walking } from "./real-motion.js";
+import { MOMENT, STEP, ease, flying, fromTo, onFoot, puff, shaking, splash, timeline, walking } from "./real-motion.js";
 import { beam, moon, rain, shaded, shine, starlight, tent, waves } from "./scenery.js";
 
 export const BUILD_SECONDS = 14;
@@ -14,7 +14,6 @@ export const RAVEN_SECONDS = 12;
 export const DOVE_SECONDS = 12;
 const air = { shade: false };
 const INK = "#5b2e16";
-const ease = (s) => (1 - Math.cos(Math.PI * Math.min(1, Math.max(0, s)))) / 2;
 
 // The ark at (x, y), `size` tall. Its drawings fit on top of each other (img/kids/noahs_ark*): _doorway
 // has no ramp, _door is the door, standing shut, _cover the roof, and _bare the ark without that cover.

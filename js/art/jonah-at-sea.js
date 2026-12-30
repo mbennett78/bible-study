@@ -1,8 +1,8 @@
 // Jonah's ship in the storm (Jonah 1:4-16). The waves lift the ship and tip it, and everyone aboard
 // goes with it. Jars go over the side. Then Jonah does too, with a splash, and the wild sea grows calm.
 import { backdrop, paint, put, together } from "./picture-book.js";
-import { MOMENT, foam, fromTo, radians, splash, timeline } from "./real-motion.js";
-import { WOOD, rain, shaded, waves } from "./scenery.js";
+import { MOMENT, ease, foam, fromTo, radians, splash, timeline } from "./real-motion.js";
+import { beam, rain, waves } from "./scenery.js";
 
 export const STORM_SECONDS = 12;
 export const CARGO_SECONDS = 12;
@@ -11,33 +11,77 @@ const air = { shade: false };
 const gone = [0, 0, 0];
 const SHIP = [184, 172]; // the middle of the ship, at the water
 
-export const ship = () => shaded(WOOD, (wood) => `<path d="M84 128 C 92 168, 130 178, 182 178 C 236 178, 270 166, 284 122 C 262 138, 226 142, 182 142 C 138 142, 104 140, 84 128 Z" fill="${wood}" stroke="#5b3a1e" stroke-width="2" stroke-linejoin="round"/><path d="M92 146 C 130 160, 236 160, 276 142" fill="none" stroke="#6f4424" stroke-width="2"/>`);
-const aboard = (name, x, size, flip) => put(name, x, 158, size, { ...air, flip });
+// The ship is one drawing, 1400 wide. A view says where it lies in the scene; spot() finds a place on it.
+const view = (x, y, wide) => ({ x, y, wide, spot: (across, down) => [x + (across * wide) / 1400, y + (down * wide) / 1400] });
+const WHOLE = view(-6, 9, 372);
+const CLOSE = view(-146, -44, 620); // near enough to see everyone's face
+const OPEN = view(2, 15, 330); // cut open, to see below the deck
+const drawn = (name, { x, y, wide }) => paint(`<image href="img/kids/${name}.webp" x="${x}" y="${y}" width="${wide}" height="${(wide * 720) / 1400}"/>`);
+// Someone standing on the deck, `across` the ship.
+const DECK = 430;
+const aboard = (at, name, across, size, options) => put(name, ...at.spot(across, DECK), size, { ...air, loop: "breathe", wait: across % 3, ...options });
+const LEFT = { flip: true };
 
 // Where the ship is on the waves at a time: up or down, and how far it tips. wild: how strong the storm is.
 const tossed = (t, wild) => [2.5 * wild * Math.sin(t * 0.9), 6 * wild * Math.sin(t * 1.55), 1, 1, 6.5 * wild * Math.sin(t * 1.55 + 1.1)];
 const onTheWaves = (seconds, parts, wild = () => 1) =>
   together(parts, { pace: "linear", around: SHIP, held: [0, 0], at: timeline(seconds)(fromTo(0, seconds, seconds * 8), (t) => tossed(t, wild(t))) });
 // The waves in front heave the other way.
-const heaving = (seconds, wild = () => 1) =>
-  together([paint(waves("storm_waves", 158), { loop: "drift", wait: 8 })], { pace: "linear", held: [0, 0], at: timeline(seconds)(fromTo(0, seconds, seconds * 6), (t) => [0, -4 * wild(t) * Math.sin(t * 1.55 + 0.6)]) });
+const heaving = (seconds, wild = () => 1, y = 158) =>
+  together([paint(waves("storm_waves", y), { loop: "drift", wait: 8 })], { pace: "linear", held: [0, 0], at: timeline(seconds)(fromTo(0, seconds, seconds * 6), (t) => [0, -4 * wild(t) * Math.sin(t * 1.55 + 0.6)]) });
 // Water breaking over the front of the ship each time it dips.
-const breaking = (seconds, times) => times.flatMap((t, i) => splash(seconds, [i % 2 ? 268 : 98, 158], t, { high: 44, wide: 34, drops: 10 }));
+const breaking = (seconds, times) => times.flatMap((t, i) => splash(seconds, [i % 2 ? 300 : 64, 178], t, { high: 44, wide: 34, drops: 10 }));
 
 // "Such a violent storm arose that the ship was in danger of breaking apart."
-const storm = (people, oars = []) => [
+const storm = (parts, at = WHOLE) => [
   backdrop("storm_sea"),
   paint(rain, { loop: "rain" }),
-  onTheWaves(STORM_SECONDS, [...people, paint(ship()), ...oars]),
-  ...breaking(STORM_SECONDS, [1.6, 3.6, 5.7, 7.7, 9.7]),
-  heaving(STORM_SECONDS),
+  onTheWaves(STORM_SECONDS, [drawn("jonah_ship_storm", at), ...parts], at === WHOLE ? undefined : () => 0.55),
+  ...(at === WHOLE ? [...breaking(STORM_SECONDS, [1.6, 3.6, 5.7, 7.7, 9.7]), heaving(STORM_SECONDS)] : []),
 ];
-export const jonahAndSailors = () => storm([aboard("jonah_worried", 150, 86), aboard("man_blue_sad", 214, 80)]);
+export const theStorm = () => storm([aboard(WHOLE, "sailor_rope_worried", 470, 66), aboard(WHOLE, "ship_captain", 800, 66), aboard(WHOLE, "sailor_worried", 1010, 66, LEFT)]);
+
+// He sails away, over a quiet sea.
+export const SAILS_SECONDS = 12;
+const sailing = (parts, from) =>
+  together([drawn("jonah_ship", WHOLE), ...parts], { pace: "linear", around: SHIP, held: [0, 0], at: timeline(SAILS_SECONDS)(fromTo(0, SAILS_SECONDS, 80), (t) => [from * (1 - ease(t / 7)), 1.8 * Math.sin(t * 1.3), 1, 1, 1.3 * Math.sin(t * 1.3 + 1)]) });
+const quietSea = (...parts) => [backdrop("calm_sea"), ...parts, paint(waves("calm_waves", 166), { loop: "drift", wait: 8 })];
+export const runsAway = () => quietSea(sailing([aboard(WHOLE, "sailor_rope", 440, 66), aboard(WHOLE, "jonah", 960, 68)], -210));
+export const sailorsThankful = () => quietSea(paint(beam(184, 170)), sailing([aboard(WHOLE, "sailor_rope", 440, 66), aboard(WHOLE, "young_man_kneeling_green", 800, 60), aboard(WHOLE, "sailor_worried", 1010, 66, LEFT)], 0));
+
+// "So they cast lots, and the lot fell on Jonah." Little stones fall on the deck; the last one stops at his feet.
+export const theLot = () => {
+  const move = timeline(STORM_SECONDS);
+  const stone = (start, from, to, color) => {
+    const [x, y] = CLOSE.spot(to, DECK + 14);
+    const far = ((from - to) * CLOSE.wide) / 1400;
+    return paint(`<ellipse cx="${x}" cy="${y}" rx="4.6" ry="3.6" fill="${color}" stroke="#4a3a30" stroke-width="1.2"/>`, {
+      pace: "linear",
+      held: [0, 0],
+      at: move([0, start - MOMENT, ...fromTo(start, start + 1.5, 24), STORM_SECONDS], (t) => {
+        const s = Math.min(1, Math.max(0, (t - start) / 1.5));
+        const hop = s < 0.55 ? 46 * Math.sin(Math.PI * (0.35 + (0.65 * s) / 0.55)) : 9 * Math.sin((Math.PI * (s - 0.55)) / 0.45);
+        return [far * (1 - s), -Math.max(0, hop), t < start ? 0 : 1];
+      }),
+    });
+  };
+  return storm([
+    aboard(CLOSE, "sailor_rope_worried", 455, 100), aboard(CLOSE, "ship_captain", 640, 104, LEFT), aboard(CLOSE, "jonah_worried", 1010, 108, LEFT),
+    stone(1, 560, 700, "#d8cbb4"), stone(2.4, 560, 760, "#8d7d70"), stone(3.8, 560, 950, "#f1e6cf"),
+  ], CLOSE);
+};
+export const jonahTells = () => storm([aboard(CLOSE, "sailor_worried", 440, 100), aboard(CLOSE, "jonah", 720, 110), aboard(CLOSE, "ship_captain", 990, 104, LEFT)], CLOSE);
+
+// "The men rowed hard to get back to dry land, but they could not."
+const LOCKS = [315, 407, 503, 599, 703, 807, 915, 1027];
 export const rowing = () => {
-  // Two long oars, pulled back together.
-  const pull = { pace: "linear", held: [0, 0] };
-  const oar = (x) => paint(`<path d="M${x} 134 L ${x - 38} 190" stroke="#5b3a1e" stroke-width="5.4" stroke-linecap="round"/><path d="M${x} 134 L ${x - 38} 190" stroke="#b97b45" stroke-width="3" stroke-linecap="round"/><path d="M${x - 32} 180 l-8 14 l7 4 l7 -14 Z" fill="#b97b45" stroke="#5b3a1e" stroke-width="1.5" stroke-linejoin="round"/>`, { ...pull, around: [x, 140], at: timeline(STORM_SECONDS)(fromTo(0, STORM_SECONDS, 96), (t) => [0, 0, 1, 1, 13 * Math.sin(t * 2.6)]) });
-  return storm([aboard("jonah_worried", 126, 78), aboard("man_blue_sad", 186, 80), aboard("man_green_sad", 236, 80, true)], [oar(172), oar(226)]);
+  const oar = (across) => {
+    const [x, y] = WHOLE.spot(across, 462);
+    return paint(`<path d="M${x} ${y} l-27 37" stroke="#4a2a12" stroke-width="4.4" stroke-linecap="round"/><path d="M${x - 22} ${y + 28} l-14 14 l-3 9 l8 1 l12 -17 Z" fill="#d58a3c" stroke="#4a2a12" stroke-width="1.2" stroke-linejoin="round"/><path d="M${x} ${y} l-27 37" stroke="#d99449" stroke-width="2.4" stroke-linecap="round"/>`, {
+      pace: "linear", held: [0, 0], around: [x, y], at: timeline(STORM_SECONDS)(fromTo(0, STORM_SECONDS, 96), (t) => [0, 0, 1, 1, 15 * Math.sin(t * 2.6)]),
+    });
+  };
+  return storm([aboard(WHOLE, "sailor_rope_worried", 420, 66), aboard(WHOLE, "ship_captain", 600, 66), aboard(WHOLE, "jonah_worried", 840, 68), aboard(WHOLE, "sailor_worried", 1030, 66, LEFT), ...LOCKS.map(oar)]);
 };
 
 // How far the ship has moved someone who stands on it at (x, y).
@@ -63,20 +107,43 @@ const over = (seconds, name, size, start, [x, y], to, high, turns, long = 1.05) 
     }),
   });
 
-// "They threw the ship's cargo into the sea to lighten the load."
-export const cargo = () => [
-  backdrop("storm_sea"),
-  paint(rain, { loop: "rain" }),
-  onTheWaves(CARGO_SECONDS, [aboard("man_blue_sad", 148, 82), aboard("man_green_sad", 220, 82), paint(ship())]),
-  ...[[1.2, "water_pitcher", 34, 318, 40], [3.6, "grain_basket", 40, 326, 34], [6, "water_pitcher", 34, 312, 44], [8.4, "grain_basket", 40, 322, 36]].flatMap(([start, name, size, to, high]) => [
-    over(CARGO_SECONDS, name, size, start, [250, 136], to, high, 150),
-    ...splash(CARGO_SECONDS, [to, DIP - 4], start + 0.92, { high: 40, wide: 26, drops: 10 }),
-  ]),
-  heaving(CARGO_SECONDS),
-];
+// "They threw the ship's cargo into the sea... But Jonah had gone down to the lowest part of the vessel."
+// First the sailors at work on the deck, then we go down to where he sleeps.
+const BED = OPEN.spot(1066, 640);
+const below = (seconds, parts, closer) => together(
+  [
+    backdrop("storm_sea"), paint(rain, { loop: "rain" }),
+    onTheWaves(seconds, [drawn("jonah_ship_inside", OPEN), ...parts], () => 0.6),
+    heaving(seconds, () => 0.6, 169),
+  ],
+  { pace: "linear", around: BED, held: [0, 0, 1, closer(seconds)], at: timeline(seconds)(fromTo(0, seconds, 60), (t) => [(closer(t) - 1) * -58, (closer(t) - 1) * -34, 1, closer(t)]) },
+);
+const inBed = (options) => put("jonah_asleep", BED[0], BED[1] + 6, 62, { ...air, loop: "breathe", ...options });
+export const cargo = () => {
+  const [x, y] = OPEN.spot(1120, DECK);
+  return [below(CARGO_SECONDS, [
+    inBed(), aboard(OPEN, "ship_captain", 470, 60), aboard(OPEN, "sailor_worried", 760, 60), aboard(OPEN, "sailor_rope_worried", 960, 60),
+    ...[[0.8, "water_pitcher", 30, 341, 34], [2.4, "grain_basket", 34, 344, 30], [4, "water_pitcher", 30, 340, 36]].flatMap(([start, name, size, to, high]) => [
+      over(CARGO_SECONDS, name, size, start, [x, y], to, high, 150),
+      ...splash(CARGO_SECONDS, [to, DIP - 2], start + 0.95, { high: 34, wide: 22, drops: 10 }),
+    ]),
+  ], (t) => 1 + 1.15 * ease((t - 6) / 2.6))];
+};
+// "How can you sleep? Get up and call upon your God."
+export const WAKES_SECONDS = 10;
+export const captainWakesHim = () => {
+  const wakes = timeline(WAKES_SECONDS);
+  const UP = 5;
+  return [below(WAKES_SECONDS, [
+    inBed({ held: gone, at: wakes([0, UP, UP + 0.5, WAKES_SECONDS], (t) => [0, 0, t > UP ? 0 : 1]) }),
+    put("jonah_worried", BED[0] - 2, BED[1] + 4, 45, { ...air, loop: "breathe", at: wakes([0, UP, UP + 0.5, WAKES_SECONDS], (t) => [0, 0, t > UP ? 1 : 0]) }),
+    put("ship_captain", ...OPEN.spot(860, 662), 45, { ...air, ...LEFT, loop: "breathe" }),
+  ], () => 2.15)];
+};
 
 // "Then they picked up Jonah and cast him into the sea, and the raging sea grew calm."
 const THROWN = 2.4;
+const JONAH_AT = WHOLE.spot(940, DECK);
 const calmer = (t) => (t < THROWN + 2 ? 1 : Math.max(0.12, 1 - (t - THROWN - 2) / 5));
 export const jonahOverboard = () => {
   const clearing = (seconds) => ({ pace: "linear", at: timeline(seconds)([0, THROWN + 2, THROWN + 6, seconds], (t) => [0, 0, t > THROWN + 3 ? 1 : 0]) });
@@ -86,17 +153,16 @@ export const jonahOverboard = () => {
     backdrop("storm_sea"),
     backdrop("calm_sea", clearing(OVERBOARD_SECONDS)),
     together([paint(rain, { loop: "rain" })], fading),
-    // Behind the side of the ship, so he comes up over it.
-    over(OVERBOARD_SECONDS, "jonah_worried", 78, THROWN, [232, 158], 322, 48, 62, 1.3),
     onTheWaves(OVERBOARD_SECONDS, [
-      put("jonah_worried", 232, 158, 78, { ...air, held: gone, at: jonah([0, THROWN - MOMENT, THROWN, OVERBOARD_SECONDS], (t) => (t < THROWN ? [0, 0, 1] : gone)) }),
-      aboard("man_blue_sad", 136, 80),
-      aboard("man_green_sad", 186, 80),
-      paint(ship()),
+      drawn("jonah_ship_storm", WHOLE),
+      put("jonah_worried", ...JONAH_AT, 66, { ...air, held: gone, at: jonah([0, THROWN - MOMENT, THROWN, OVERBOARD_SECONDS], (t) => (t < THROWN ? [0, 0, 1] : gone)) }),
+      aboard(WHOLE, "sailor_rope_worried", 640, 66),
+      aboard(WHOLE, "ship_captain", 800, 66, LEFT),
     ], calmer),
-    ...splash(OVERBOARD_SECONDS, [318, DIP - 6], THROWN + 1.1, { high: 86, wide: 48, drops: 20 }),
-    ...splash(OVERBOARD_SECONDS, [318, DIP - 4], THROWN + 1.3, { high: 40, wide: 34, drops: 10 }),
-    foam(OVERBOARD_SECONDS, [318, DIP - 4], THROWN + 1.12, 26),
+    over(OVERBOARD_SECONDS, "jonah_worried", 66, THROWN, JONAH_AT, 306, 44, 80, 1.3),
+    ...splash(OVERBOARD_SECONDS, [306, DIP - 6], THROWN + 1.1, { high: 86, wide: 48, drops: 20 }),
+    ...splash(OVERBOARD_SECONDS, [306, DIP - 4], THROWN + 1.3, { high: 40, wide: 34, drops: 10 }),
+    foam(OVERBOARD_SECONDS, [306, DIP - 4], THROWN + 1.12, 26),
     together([heaving(OVERBOARD_SECONDS, calmer)], { ...fading, held: gone }),
     paint(waves("calm_waves", 160), { loop: "drift", wait: 8, ...clearing(OVERBOARD_SECONDS) }),
   ];

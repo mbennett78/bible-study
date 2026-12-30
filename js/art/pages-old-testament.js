@@ -4,7 +4,8 @@ import { backdrop, onePicture, paint, pictureBook, put, someone, storybook, toge
 import { FALL_SECONDS, THROW_SECONDS, giantIsDown, stoneHits } from "./goliath-falls.js";
 import { BACKWARD_SECONDS, BUILD_SECONDS, CALM_SECONDS, DOVE_SECONDS, LIFT_SECONDS, RAVEN_SECONDS, SHUT_SECONDS, TOSS_SECONDS, building, comesToRest, doorShuts, doveComesBack, leafInHerBeak, doveFliesAway, insideTheArk, ravenFlies, tossed, walkingBackward, waterLifts, windAndCalm, FAMILY_SECONDS, FOOD_SECONDS, PARADE_SECONDS, ROOF_SECONDS, SPRINGS_SECONDS, WAIT_SECONDS, cloudsGather, everyKind, everyoneOut, familyGoesIn, gatheringFood, longWait, roofLifts, springsBurst, toldToComeOut, TOLD_SECONDS, twoByTwo } from "./noah-and-the-ark.js";
 import { CROSS_SECONDS, OPENS_SECONDS, RETURNS_SECONDS, WOBBLE_SECONDS, chariotsHurry, everyoneCrosses, seaOpens, seaReturns, wheelsWobble } from "./red-sea.js";
-import { CARGO_SECONDS, OVERBOARD_SECONDS, STORM_SECONDS, cargo, jonahAndSailors, jonahOverboard, rowing, ship } from "./jonah-at-sea.js";
+import { CARGO_SECONDS, OVERBOARD_SECONDS, SAILS_SECONDS, STORM_SECONDS, WAKES_SECONDS, captainWakesHim, cargo, jonahOverboard, jonahTells, rowing, runsAway, sailorsThankful, theLot, theStorm } from "./jonah-at-sea.js";
+import { VINE_SECONDS, WIND_SECONDS, WORM_SECONDS, godCares, hotWind, vineGrows, waitsAndWatches, wormComes } from "./jonah-and-the-vine.js";
 import { DAY_SECONDS, DUST_SECONDS, GROW_SECONDS, LAND_SECONDS, LEAP_SECONDS, LIGHT_SECONDS, SWORD_SECONDS, dayAndNight, dustToMan, fishAndBirds, guardedGarden, landRises, lightComes, plantsGrow, theyLeave } from "./in-the-beginning.js";
 import { furnace } from "./friends-in-the-fire.js";
 import { burningBushStory } from "./burning-bush.js";
@@ -23,7 +24,7 @@ import { naamanInTheRiver } from "./naaman-in-the-river.js";
 import { RIVER_SECONDS, amongTheReeds, heIsCrying, makingTheBasket, princessSees, sisterWatches } from "./moses-basket.js";
 import { samsonStory } from "./samson.js";
 import { BREAK_SECONDS, tabletsBreak } from "./tablets-break.js";
-import { FIRE_PILLAR, altar, beam, dreamCloud, flames, grain, house, moon, rain, sail, shaded, shadow, starlight, table, tent, tower, waves } from "./scenery.js";
+import { FIRE_PILLAR, altar, beam, dreamCloud, flames, grain, house, moon, rain, shaded, shadow, starlight, table, tent, tower } from "./scenery.js";
 
 // Changes used often: appearing, fading away. People stand in their places and never slide.
 const shows = (start, end) => ({ [`0-${start}`]: [0, 0, 0], [`${end}-100`]: [0, 0, 1] });
@@ -242,35 +243,26 @@ const solomon = (chapter) =>
 const jonah = (chapter) =>
   storybook(chapter, "jonah", "Jonah runs away from God on a ship, and a storm comes. A great fish swallows him, and inside it he prays. God brings him back to land, and Jonah tells the city of Nineveh to turn back to God. They listen.", [
     { from: { "JON.1": 1 }, words: "God tells Jonah to go to the big city of Nineveh. The people there are doing wrong.", seconds: 9, parts: [backdrop("hills_dusk"), paint(beam(180, 170)), someone("jonah", 180, { size: 118 })] },
-    { from: { "JON.1": 3 }, words: "But Jonah runs away from God. He finds a ship that is going the other way, and he gets on it.", seconds: 10, parts: [
-      backdrop("calm_sea"), paint(sail(184, 140, 0.9)), put("jonah_worried", 146, 158, 88, { ...air, loop: "breathe" }), put("man_blue", 220, 158, 84, { ...air, flip: true, loop: "breathe" }), paint(ship(), { loop: "float" }), paint(waves("calm_waves", 162), { loop: "drift", wait: 8 }),
-    ] },
-    { from: { "JON.1": 4 }, words: "God sends a great storm. The sailors are afraid, and Jonah knows it is because he ran away.", seconds: STORM_SECONDS, parts: jonahAndSailors() },
+    { from: { "JON.1": 3 }, words: "But Jonah runs away from God. He finds a ship that is going the other way, and he gets on it.", seconds: SAILS_SECONDS, parts: runsAway() },
+    { from: { "JON.1": 4 }, words: "God sends a great wind. The storm is so strong that the ship could break apart! The sailors are very afraid.", seconds: STORM_SECONDS, parts: theStorm() },
     { from: { "JON.1": 5 }, words: "The sailors throw their jars and baskets into the sea, to make the ship lighter. And where is Jonah? He is fast asleep down below!", seconds: CARGO_SECONDS, parts: cargo() },
-    { from: { "JON.1": 9 }, words: "Jonah says he worships the LORD, “who made the sea and the dry land.” Throw me in, he says, and the sea will grow calm.", seconds: STORM_SECONDS, parts: jonahAndSailors() },
+    { from: { "JON.1": 6 }, words: "The captain finds him. “How can you sleep?” he asks. “Get up and call upon your God.”", seconds: WAKES_SECONDS, parts: captainWakesHim() },
+    { from: { "JON.1": 7 }, words: "The sailors cast lots, to find out why the storm has come. The lot falls on Jonah. It is because he ran away from God.", seconds: STORM_SECONDS, parts: theLot() },
+    { from: { "JON.1": 9 }, words: "Jonah says he worships the LORD, “who made the sea and the dry land.” Throw me in, he says, and the sea will grow calm.", seconds: STORM_SECONDS, parts: jonahTells() },
     { from: { "JON.1": 13 }, words: "The sailors do not want to do that. They row as hard as they can! But the storm only gets worse.", seconds: STORM_SECONDS, parts: rowing() },
     { from: { "JON.1": 15 }, words: "So they pick Jonah up and throw him into the sea. And the wild sea grows calm!", seconds: OVERBOARD_SECONDS, parts: jonahOverboard() },
-    { from: { "JON.1": 16 }, words: "The sailors see how great the LORD is, and they make promises to Him.", seconds: 9, parts: [
-      backdrop("calm_sea"), paint(beam(184, 170)), paint(sail(184, 140, 0.9)), put("man_blue", 140, 158, 84, { ...air, loop: "breathe" }), put("man_green", 224, 158, 84, { ...air, flip: true, loop: "breathe" }), paint(ship(), { loop: "float" }), paint(waves("calm_waves", 162), { loop: "drift", wait: 8 }),
-    ] },
+    { from: { "JON.1": 16 }, words: "The sailors see how great the LORD is, and they make promises to Him.", seconds: SAILS_SECONDS, parts: sailorsThankful() },
     { from: { "JON.1": 17 }, words: "The LORD sends a great fish, and it swallows Jonah.", seconds: 9, parts: [backdrop("jonah_great_fish")] },
     { from: { "JON.2": 1 }, words: "Inside the fish, Jonah prays to God. He is there for three days and three nights.", seconds: 10, parts: [backdrop("jonah_prays_in_fish")] },
     { from: { "JON.2": 10 }, words: "God speaks to the fish, and it brings Jonah back to dry land.", seconds: 9, parts: [backdrop("jonah_on_shore")] },
     { from: { "JON.3": 1 }, words: "God sends Jonah again, and this time he goes. He warns the people of Nineveh.", seconds: 10, parts: [backdrop("jonah_nineveh_warning")] },
     { from: { "JON.3": 5 }, words: "The people of Nineveh believe God. Even the king takes off his robe and sits in ashes. They turn away from doing wrong, and God forgives them.", seconds: 12, parts: [backdrop("nineveh_repentance")] },
-    { from: { "JON.4": 1 }, words: "Jonah is angry that God was kind to Nineveh. He goes outside the city and sits down to watch it.", seconds: 10, parts: [
-      backdrop("wilderness_desert_road"), put("jonah_worried", 130, 190, 136, { loop: "breathe" }), put("stones", 318, 194, 88),
-    ] },
-    { from: { "JON.4": 6 }, words: "God grows a leafy plant to give Jonah shade. The next day it dries up, and Jonah is upset. God teaches him to care about all the people of Nineveh.", seconds: 13, parts: [
-      backdrop("wilderness_desert_road"), paint(`<rect width="360" height="200" fill="#e8923a" opacity=".12"/>`), put("jonah_relieved", 170, 194, 104, { loop: "breathe" }), paint(LEAFY_PLANT, { loop: "sway" }),
-    ] },
+    { from: { "JON.4": 1 }, words: "Jonah is angry that God was kind to Nineveh. He goes outside the city, makes a little shelter, and waits to see what will happen.", seconds: 10, parts: waitsAndWatches() },
+    { from: { "JON.4": 6 }, words: "God makes a leafy vine grow up over Jonah, to give him shade. Jonah is so happy with it!", seconds: VINE_SECONDS, parts: vineGrows() },
+    { from: { "JON.4": 7 }, words: "But early the next day, God sends a little worm. It nibbles the vine, and the vine dries up.", seconds: WORM_SECONDS, parts: wormComes() },
+    { from: { "JON.4": 8 }, words: "A hot wind blows, and the sun beats down on Jonah’s head. Now he is angry about the vine, too.", seconds: WIND_SECONDS, parts: hotWind() },
+    { from: { "JON.4": 10 }, words: "God tells Jonah: You cared about a plant that you did not even grow. “So should I not care about the great city of Nineveh,” with all its people and animals?", seconds: 12, parts: godCares() },
   ]);
-// The leafy plant that shades Jonah (4:6)
-const LEAFY_PLANT = shaded(["#a3bd63", "#56803a"], (light) => shaded(["#8aa94f", "#456c30"], (dark) => `<path d="M262 196 C 272 150, 262 110, 246 76 C 226 46, 190 40, 152 50" fill="none" stroke="#5b3a1e" stroke-width="11" stroke-linecap="round"/><path d="M262 196 C 272 150, 262 110, 246 76 C 226 46, 190 40, 152 50" fill="none" stroke="#6f8f3c" stroke-width="7" stroke-linecap="round"/>${
-  [[265, 160, 0.7, 15], [264, 136, 0.75, 195], [259, 108, 0.9, 10], [244, 72, 0.95, 20], [247, 76, 0.9, -45], [226, 56, 0.95, -80], [222, 54, 0.8, 95], [194, 48, 1, -110], [196, 50, 0.8, 80], [168, 48, 0.95, -100], [158, 50, 0.9, 160], [156, 50, 0.95, -150]]
-    .map(([x, y, size, turn], i) => `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${size})"><path d="M0 0 C 4 -22, 22 -28, 34 -20 C 48 -18, 54 -6, 58 0 C 54 6, 48 18, 34 20 C 22 28, 4 22, 0 0 Z" fill="${i % 2 ? dark : light}" stroke="#3f4d22" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 0 H46 M18 0 L 32 -13 M18 0 L 32 13" fill="none" stroke="#dbe3a4" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round"/></g>`).join("")
-}`, { x2: 1 }), { x2: 1 });
-
 
 // Eve listens to the serpent and they eat what God had told them not to (3:1-6). They hide among
 // the trees, and God calls to them (3:8-9).

@@ -77,7 +77,7 @@ const hurry = () => [
 ];
 
 const people = (seconds) => [
-  backdrop("ancient_city_street"),
+  backdrop("village_road"),
   ...comes(seconds, [["man_blue", -40, 236, { long: 8, size: 100 }], ["young_woman_standing_gold", -90, 172, { long: 8, size: 98 }], ["old_man_worried", -150, 108, { long: 8.4, size: 100 }], ["samaritan_donkey_with_pack", 30, 318, { long: 7.6, size: 104 }], ["youth_rust", -210, 44, { long: 8.8, size: 92 }]]),
 ];
 
@@ -128,7 +128,7 @@ export const jesusIsBorn = (chapter) =>
     { from: 15, words: "“Let us go to Bethlehem,” the shepherds say. They hurry off to find the baby.", seconds: HURRY, parts: hurry() },
     { from: 16, words: "They find Mary and Joseph, and the baby lying in the manger, just as the angel told them.", seconds: 11, parts: [backdrop("shepherds_visit_baby_jesus")] },
     { from: 17, words: "The shepherds tell people about Jesus, and everyone is amazed. Then they go back to their sheep, praising God.", seconds: 11, parts: [
-      backdrop("ancient_city_street"), ...comes(11, [["man_green", -30, 128, { long: 4, size: 104 }], ["elder_red", -90, 66, { long: 4, size: 102 }]]), someone("young_woman_joyful_gold", 222, { size: 100, flip: true }), someone("old_man_joyful", 278, { size: 102, flip: true }), someone("young_woman_joyful_blue", 330, { size: 98, flip: true }),
+      backdrop("village_road"), ...comes(11, [["man_green", -30, 128, { long: 4, size: 104 }], ["elder_red", -90, 66, { long: 4, size: 102 }]]), someone("young_woman_joyful_gold", 222, { size: 100, flip: true }), someone("old_man_joyful", 278, { size: 102, flip: true }), someone("young_woman_joyful_blue", 330, { size: 98, flip: true }),
     ] },
     { from: 22, words: "Mary and Joseph bring Jesus to the temple. Simeon has waited a long time to see Him. He and Anna thank God.", seconds: 11, parts: [backdrop("simeon_anna_baby")] },
     { from: 39, words: "They go home to Nazareth. Jesus grows strong and wise, and God’s grace is on Him.", seconds: 10, parts: [backdrop("joseph_carpentry")] },

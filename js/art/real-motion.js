@@ -6,6 +6,9 @@ export const MOMENT = 0.002;
 export const radians = (turn) => (turn * Math.PI) / 180;
 export const fromTo = (from, to, steps) => Array.from({ length: steps + 1 }, (_, i) => from + ((to - from) * i) / steps);
 
+// Slowly at first, faster, and slowly to a stop: from 0 to 1.
+export const ease = (s) => (1 - Math.cos(Math.PI * Math.min(1, Math.max(0, s)))) / 2;
+
 // A timeline (see picture-book.js) for a page of `seconds`, from times in seconds.
 export const timeline = (seconds) => (times, look) => Object.fromEntries(times.map((t) => [`${+((t * 100) / seconds).toFixed(2)}`, look(t)]));
 

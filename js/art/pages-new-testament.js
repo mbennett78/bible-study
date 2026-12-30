@@ -35,7 +35,7 @@ const josephsDream = (chapter) =>
       backdrop("home_night"), paint(beam(250, 160), { at: shows(15, 40) }),
       put("joseph_asleep", 118, 200, 158), put("angel_standing", 250, 160, 110, { ...air, at: shows(15, 45) }), put("lamp_on_table", 330, 192, 54),
     ] },
-    { from: 24, words: "Baby Jesus is born, and Joseph gives Him His name.", seconds: 11, parts: [backdrop("jesus_birth_manger")] },
+    { from: 24, words: "Baby Jesus is born, and Joseph gives Him His name.", seconds: 11, parts: [backdrop("mary_holds_baby_jesus")] },
   ]);
 
 // Wise men follow the star to Jerusalem and on to the house (2:1-11); they bow and give gold,

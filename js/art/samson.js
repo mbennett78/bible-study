@@ -1,14 +1,13 @@
 // The story of Samson (Judges 13-16): the angel in the flame, the lion and the honey, the ropes that snap,
 // the city gates, Delilah, and the falling pillars. The fighting and his blindness are told gently.
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
-import { fromTo, puff, shaking, splash, timeline, walking } from "./real-motion.js";
+import { ease, fromTo, puff, shaking, splash, timeline, walking } from "./real-motion.js";
 import { beam, flames, grain, shaded, shadow, shine } from "./scenery.js";
 
 const air = { shade: false };
 const INK = "#5b2e16";
 const shows = (start, end) => ({ [`0-${start}`]: [0, 0, 0], [`${end}-100`]: [0, 0, 1] });
 const clamp = (s) => Math.min(1, Math.max(0, s));
-const ease = (s) => (1 - Math.cos(Math.PI * clamp(s))) / 2;
 const strong = (x, size = 122, options = {}) => someone("samson_strong", x, { size, ...options });
 
 // --- The angel goes up in the flame of the offering (13:19-20).

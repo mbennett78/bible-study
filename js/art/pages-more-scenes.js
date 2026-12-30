@@ -54,7 +54,7 @@ const MORE_SCENES = {
     [4, "Do your own work as well as you can. You do not have to be better than somebody else.", "home_room", [["girl_standing", 126, 88], ["blanket", 182, 50, { y: 194, loop: "" }], ["boy_standing", 238, 88, LEFT]]],
     [7, "“Whatever a man sows, he will reap in return,” Paul writes. Good seeds grow into good things.", "hill_country_olive_fig_trees", [["grain_basket", 116, 54, { y: 194, loop: "" }], ["man_blue", 184, 110], ["wheat_and_barley", 268, 92, { y: 194, loop: "sway" }]]],
     [9, "Do not get tired of doing good. If we do not give up, the harvest will come!", "green_pasture", [["wheat_and_barley", 56, 92, { y: 194, loop: "sway" }], ["young_woman_joyful_gold", 128, 106], ["vegetable_basket", 190, 54, { y: 194, loop: "" }], ["young_man_joyful_rust", 252, 108, LEFT], ["wheat_and_barley", 322, 92, { y: 194, loop: "sway" }]]],
-    [10, "So whenever we can, let us do good to everyone.", "ancient_city_street", [["servant_male_jug", 104, 108], ["old_woman_standing", 178, 104, LEFT], ["girl_joyful", 236, 86], ["sick_man_standing_joyful", 294, 106, LEFT]]],
+    [10, "So whenever we can, let us do good to everyone.", "village_road", [["servant_male_jug", 104, 108], ["old_woman_standing", 178, 104, LEFT], ["girl_joyful", 236, 86], ["sick_man_standing_joyful", 294, 106, LEFT]]],
   ] },
   "1TH.5": { starts: { 1: 16 }, pages: [
     [5, "Paul tells his friends that they are children of the light. They belong to the day!", "desert_road_dawn", [["paul", 96, 114], ["young_woman_joyful_blue", 196, 106, LEFT], ["boy_standing", 246, 84, LEFT], ["man_blue", 304, 108, LEFT]], { light: 180 }],
@@ -66,7 +66,7 @@ const MORE_SCENES = {
   ] },
   "COL.4": { starts: { 1: 3 }, pages: [
     [2, "Keep on praying, Paul tells them, and always say thank you to God.", "home_room", [["young_man_kneeling_rust", 126, 102], ["old_woman_standing", 214, 104, LEFT], ["girl_standing", 266, 84, LEFT]]],
-    [6, "Let your words always be kind, Paul says. Then you will know how to answer everyone.", "ancient_city_street", [["young_woman_joyful_plum", 132, 106], ["man_green", 230, 110, LEFT]]],
+    [6, "Let your words always be kind, Paul says. Then you will know how to answer everyone.", "village_road", [["young_woman_joyful_plum", 132, 106], ["man_green", 230, 110, LEFT]]],
     [7, "Two friends, Tychicus and Onesimus, carry the letter to Colossae and tell everyone the news about Paul.", "wilderness_desert_road", [["philip_evangelist_scroll", 138, 110], ["young_man_standing", 216, 108]]],
     [16, "The letter is read out loud to the whole church. Then they send it on, so that another church can hear it too.", "home_room_2", [["philip_evangelist_scroll", 84, 110], ["old_man_joyful", 176, 106, LEFT], ["young_woman_joyful_gold", 236, 106, LEFT], ["boy_standing", 292, 84, LEFT]]],
   ] },
@@ -99,10 +99,10 @@ const MORE_SCENES = {
     [15, "The safe cities are for everyone, even for people who come from far away.", "ancient_city_street", [["man_blue", 100, 110], ["ethiopian_eunuch", 190, 112], ["old_woman_standing", 270, 104, LEFT]]],
   ] },
   "GEN.23": { pages: [
-    [3, "Abraham goes to the people who live there. He asks them for a place where he can bury Sarah.", "ancient_city_street", [["abraham", 100, 118], ["man_green", 214, 110, LEFT], ["man_blue", 284, 110, LEFT]]],
+    [3, "Abraham goes to the people who live there. He asks them for a place where he can bury Sarah.", "village_road", [["abraham", 100, 118], ["man_green", 214, 110, LEFT], ["man_blue", 284, 110, LEFT]]],
     [7, "The people are kind to him. Abraham bows down to them. He asks if he may buy the cave at the end of Ephron’s field.", "ancient_fortress_gate", [["abraham_praying", 118, 104], ["man_blue", 214, 110, LEFT], ["elder_red", 284, 112, LEFT]]],
     [11, "Ephron says that he will give Abraham the field and the cave. But Abraham wants to pay the full price.", "ancient_fortress_gate", [["abraham", 112, 118], ["elder_red", 226, 114, LEFT], ["man_green", 300, 108, LEFT]]],
-    [16, "Abraham weighs out four hundred pieces of silver for Ephron, while everyone watches.", "ancient_city_street", [["abraham", 92, 118], ["elder_red", 248, 114, LEFT], ["man_blue", 316, 106, LEFT]], { front: scales(170, 190) }],
+    [16, "Abraham weighs out four hundred pieces of silver for Ephron, while everyone watches.", "village_road", [["abraham", 92, 118], ["elder_red", 248, 114, LEFT], ["man_blue", 316, 106, LEFT]], { front: scales(170, 190) }],
     [17, "Now the field belongs to Abraham, with its cave and all its trees.", "hill_country_olive_fig_trees", [["abraham", 180, 118]]],
     [19, "Abraham buries Sarah in the cave. It is in the land that God had promised to them.", "tomb_closed", [["abraham_sad", 96, 118]], { hush: true }],
   ] },
@@ -157,7 +157,7 @@ const MORE_SCENES = {
     [8, "God asks whom He should send with His message. Isaiah says, “Here am I. Send me!”", "temple_courtyard", [["isaiah", 180, 120]], { light: 180 }],
   ] },
   "1SA.17": { pages: [
-    [15, "David’s three oldest brothers are in the army. David is the youngest. He goes back and forth, from King Saul to his father’s sheep.", "green_pasture", [["lamb", 62, 56, { y: 194 }], ["david", 146, 112], ["lamb", 224, 50, { y: 194, at: { "0-20": [0, 0], 24: [0, -9], "28-32": [0, 0], 36: [0, -7], "40-66": [0, 0], 70: [0, -9], "74-100": [0, 0] } }], ["lamb", 292, 58, { y: 190, flip: true }]]],
+    [15, "David’s three oldest brothers are in the army. David is the youngest. He goes back and forth, from King Saul to his father’s sheep." "david_calls_his_sheep", []],
     [23, "David is talking with his brothers when Goliath shouts again. The soldiers run away. They are so scared!", "ancient_battle_armies_distance", [["david_determined_sling", 70, 100], ["man_blue_sad", 128, 98], ["man_green_sad", 180, 98], ["goliath", 294, 160, { y: 190, flip: true }]]],
     [26, "David asks the soldiers about Goliath. Who is he, to “defy the armies of the living God”?", "wilderness_desert_road", [["david_determined_sling", 96, 100], ["campfire", 158, 50, { y: 195, loop: "flicker" }], ["soldier_standing", 216, 114, LEFT], ["youth_rust", 268, 98, LEFT], ["man_green_sad", 322, 106, LEFT]]],
     [28, "Eliab, David’s oldest brother, is angry with him for coming. But David only asked a question.", "wilderness_desert_road", [["man_blue_angry", 124, 116, { mood: "blush" }], ["david_sad", 220, 98, LEFT]], { behind: tent(312, 170, 0.9) }],
@@ -187,7 +187,7 @@ const MORE_SCENES = {
   ] },
   "1JN.3": { pages: [
     [16, "How do we know what love is? “Jesus laid down His life for us,” John writes.", "hills_dusk", [["john_revelator_awe", 180, 116]], { light: 180 }],
-    [17, "If someone needs help and we have something to share, love means that we share it.", "ancient_city_street", [["young_woman_standing_gold", 108, 110], ["bread_basket", 174, 52, { y: 194, loop: "" }], ["sick_man_standing_joyful", 244, 106, LEFT]]],
+    [17, "If someone needs help and we have something to share, love means that we share it.", "village_road", [["young_woman_standing_gold", 108, 110], ["bread_basket", 174, 52, { y: 194, loop: "" }], ["sick_man_standing_joyful", 244, 106, LEFT]]],
   ] },
   "1JN.1": { starts: { 1: 5 }, pages: [
     [1, "John was one of Jesus’ closest friends. He heard Jesus, he saw Him with his own eyes, and he touched Him with his own hands.", "lake_dawn", [["jesus", 134, 122], ["john_apostle", 226, 110, LEFT]]],
@@ -203,7 +203,7 @@ const MORE_SCENES = {
   "EPH.4": { starts: { 1: 32 }, pages: [
     [1, "Paul is a prisoner when he writes this letter. He asks God’s people to live in a way that pleases God.", "stone_hall", [["paul", 122, 114], ["scroll_on_reading_stand", 196, 70, { y: 194, loop: "" }], ["soldier_standing", 278, 114, LEFT]], { dark: 0.2 }],
     [2, "Be humble and gentle, Paul says. Be patient with each other, because you love each other.", "home_room", [["old_woman_standing", 128, 108], ["boy_standing", 210, 88, LEFT]]],
-    [25, "Do not tell lies. Tell the truth to one another.", "ancient_city_street", [["man_blue", 128, 112], ["man_green", 236, 112, LEFT]]],
+    [25, "Do not tell lies. Tell the truth to one another.", "village_road", [["man_blue", 128, 112], ["man_green", 236, 112, LEFT]]],
     [26, "“Do not let the sun set upon your anger,” Paul writes. Make up before the day is over.", "hills_dusk", [["boy_standing", 144, 92], ["girl_standing", 216, 90, LEFT]]],
     [28, "Do not steal. Work with your own hands, and then you will have something to share.", "hill_country_olive_fig_trees", [["man_blue", 106, 112], ["vegetable_basket", 176, 58, { y: 194, loop: "" }], ["sick_man_standing_joyful", 248, 106, LEFT]]],
     [29, "Use words that help people and build them up.", "green_pasture", [["girl_joyful", 138, 90], ["youth_rust", 214, 98, LEFT]], { light: 180 }],
