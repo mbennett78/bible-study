@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "test": "node --test tests/unit/*.test.js",
     "test:e2e": "node tests/e2e/run.mjs",
+    "preloads": "node tools/list-preloads.mjs",
     "format": "prettier --write .",
     "check": "npm run lint && npm test"
   },

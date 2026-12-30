@@ -455,11 +455,6 @@ try {
           localStorage.setItem("bible-study:v1", JSON.stringify(s));
       }, base);
       const page = await ctx.newPage();
-      page.asked = 0;
-      page.on("dialog", (d) => {
-        page.asked++;
-        d.dismiss();
-      });
       await page.goto(site.url + hash);
       await page.waitForTimeout(800);
       return { ctx, page };
@@ -493,8 +488,14 @@ try {
       await page.waitForTimeout(200);
       check(
         "Escape in the middle of Bible Spin asks first",
-        page.asked === 1 && (await isOpen(page, "dialog.quest")),
-        `asked ${page.asked}`,
+        (await isOpen(page, ".ask-first")) && (await isOpen(page, "dialog.quest")),
+      );
+      check("and the question has an ✕ like every window", (await closeSeen(page, ".ask-first[open]")).ok);
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(200);
+      check(
+        "Escape again goes back to the game",
+        !(await isOpen(page, ".ask-first")) && (await isOpen(page, "dialog.quest")),
       );
       await ctx.close();
     }

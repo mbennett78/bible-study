@@ -18,6 +18,15 @@ const outsideOf = (d, e) => {
 
 let pressedOutside = null;
 
+// The windows open now, in the order they opened.
+let opened = [];
+
+// The window on top, if any is open.
+export const topWindow = () => {
+  opened = opened.filter((d) => d.open);
+  return opened.at(-1);
+};
+
 // Improves every pop-up in the app at once. Runs once, when the app starts.
 export function initPopups() {
   HTMLDialogElement.prototype.showModal = function showModalWithX(...args) {
@@ -38,6 +47,7 @@ export function initPopups() {
       holder.append(x);
       this.prepend(holder);
     }
+    opened = [...opened.filter((d) => d !== this), this];
     return showModalOriginal.apply(this, args);
   };
   document.addEventListener(

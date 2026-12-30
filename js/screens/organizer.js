@@ -1,5 +1,7 @@
 // Family tools. The organizer sees them all: the member list, the family code, the Bible versions and
 // the looks. A coordinator the organizer chose sees the member list and the family code.
+import { askFirst } from "./ask-first.js";
+import { savedNote } from "./settings-layout.js";
 import { authEnabled, familyAdmin, familyRole, setFamilyKey } from "../core/auth.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
@@ -390,15 +392,11 @@ function changeAdmin(li) {
 // Removes someone, after asking to be sure.
 async function removeFromFamily(li) {
   const who = li.querySelector("strong").textContent;
-  if (
-    !confirm(
-      `Remove ${who} from the family? They won't be able to sign in, and their saved backup is deleted. This can't be undone.`,
-    )
-  )
-    return;
+  const about = "They won't be able to sign in, and their saved backup is deleted. This can't be undone.";
+  if (!(await askFirst(`Remove ${who} from the family?`, about, "Remove"))) return;
   const res = await familyAdmin("remove", { id: li.dataset.id });
   if (res?.ok) renderFamilyPanel();
-  else alert(adminSays(res));
+  else savedNote(adminSays(res), 8000);
 }
 
 // Adds the person typed into the form.

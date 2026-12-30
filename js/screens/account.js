@@ -1,4 +1,5 @@
 // The person's account: backup, sign out and the button in the top corner.
+import { askFirst } from "./ask-first.js";
 import { alertsOff } from "../core/alerts.js";
 import {
   authEnabled,
@@ -174,8 +175,9 @@ export function renderAccount() {
   $("#changeEmail")?.addEventListener("click", askNewEmail);
   $("#signOutAll")?.addEventListener("click", askSignOutAll);
   $("#deleteAccount")?.addEventListener("click", askDelete);
-  $("#signOutBtn")?.addEventListener("click", () => {
-    if (confirm("Sign out of Bible Study on this device?")) signOutHere($("#signOutBtn"));
+  $("#signOutBtn")?.addEventListener("click", async () => {
+    if (await askFirst("Sign out?", "You'll be signed out on this device.", "Sign out"))
+      signOutHere($("#signOutBtn"));
   });
   // Grown-up settings (Bible keys, invite links) live in a closed "Family tools" part,
   // so everyone else just signs in and reads.
