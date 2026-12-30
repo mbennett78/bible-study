@@ -1,6 +1,6 @@
 // Joseph's brothers come to Egypt for food, and he forgives them (Genesis 42 to 45).
 import { backdrop, changes, paint, put, someone, storybook } from "./picture-book.js";
-import { MOMENT, timeline, walking } from "./real-motion.js";
+import { MOMENT, timeline, traveling, walking } from "./real-motion.js";
 import { shadow, table } from "./scenery.js";
 
 const LEFT = { flip: true };
@@ -25,7 +25,7 @@ const TRIP = 12;
 // They come into view from the left.
 const FAR = 330;
 const travels = (who) => at("wilderness_desert_road",
-  walking(TRIP, [put("donkey", 28 - FAR, 192, 90, still), ...who.map(([name, x, size]) => put(name, x - FAR, 194, size, still))], [[0.3, 0, 194], [10, FAR + 22, 194]], { step: 0.5, hop: 1.8, inside: true, held: [FAR, 0] }),
+  ...traveling(TRIP, [["donkey", 28 - FAR, 90, 192], ...who.map(([name, x, size]) => [name, x - FAR, size])], FAR + 22, [0.3, 10], { held: FAR }),
 );
 const FILLS = 12;
 const sacksFilled = () => at("egypt_hall",
@@ -52,7 +52,7 @@ const cupHidden = () => at("egypt_hall",
 );
 const CHASE = 12;
 const chased = () => at("wilderness_desert_road",
-  walking(CHASE, [put("donkey", 176, 190, 88, still), put("benjamin", 232, 194, 88, still), put("judah", 282, 194, 104, still), put("dan", 332, 194, 102, still)], [[0.3, 0, 194], [5, 26, 194]], { step: 0.55, hop: 1.6, inside: true, held: [0, 0] }),
+  ...traveling(CHASE, [["donkey", 176, 88, 190], ["benjamin", 232, 88], ["judah", 282, 104], ["dan", 332, 102]], 26, [0.3, 5], { step: 0.55, hop: 1.6, held: 0 }),
   walking(CHASE, [put("servant_male_jug", -40, 194, 106, still)], [[1, -40, 194], [7, 116, 194]], { step: 0.28, hop: 4.5, held: [130, 0] }),
 );
 const BOW = 11;

@@ -1,6 +1,6 @@
 // Hannah and young Samuel (1 Samuel 1 to 3): her prayer, the little robe each year, and the voice in the night.
 import { backdrop, changes, paint, put, someone, storybook } from "./picture-book.js";
-import { fromTo, timeline, walking } from "./real-motion.js";
+import { fromTo, timeline, traveling, walking } from "./real-motion.js";
 import { beam, shadow, shine } from "./scenery.js";
 
 const LEFT = { flip: true };
@@ -14,12 +14,12 @@ const NIGHT = "home_night";
 const GO = 12;
 const FAR = 300;
 const goesToShiloh = () => at("wilderness_desert_road",
-  walking(GO, [put("man_blue", 250 - FAR, 194, 108, still), put("young_woman_worried_blue", 178 - FAR, 194, 104, still), put("young_woman_standing_rust", 106 - FAR, 194, 104, still), put("boy_standing", 58 - FAR, 194, 74, still), put("girl_standing", 18 - FAR, 194, 72, still)], [[0.3, 0, 194], [9.6, FAR + 16, 194]], { step: 0.5, hop: 1.8, inside: true, held: [FAR, 0] }),
+  ...traveling(GO, [["man_blue", 250 - FAR, 108], ["young_woman_worried_blue", 178 - FAR, 104], ["young_woman_standing_rust", 106 - FAR, 104], ["boy_standing", 58 - FAR, 74], ["girl_standing", 18 - FAR, 72]], FAR + 16, [0.3, 9.6], { held: FAR }),
 );
 const RETURNS = 12;
 const bringsSamuel = () => at(HOUSE,
   someone("elder_red", 300, { size: 112, ...LEFT }),
-  walking(RETURNS, [put("young_woman_joyful_blue", -34, 194, 108, still), put("samuel_boy", 26, 194, 74, still)], [[0.4, 0, 194], [6.4, 170, 194]], { step: 0.5, hop: 1.8, inside: true, held: [170, 0] }),
+  ...traveling(RETURNS, [["young_woman_joyful_blue", -34, 108], ["samuel_boy", 26, 74]], 170, [0.4, 6.4]),
 );
 // A little linen robe with a stitched hem; `size` grows with Samuel.
 const ROBE = `<path d="M-8 -36 L -25 -22 C -28 -16, -27 -10, -24 -7 L -13 -14 C -13 6, -16 22, -19 36 C -6 41, 6 41, 19 36 C 16 22, 13 6, 13 -14 L 24 -7 C 27 -10, 28 -16, 25 -22 L 8 -36 C 5 -31, -5 -31, -8 -36 Z" fill="#f4ead2" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/><path d="M0 -32 V -18" stroke="${INK}" stroke-width="1.3"/><path d="M-13.5 -4 C -5 -1, 5 -1, 13.5 -4 L 14 1 C 5 4, -5 4, -14 1 Z M4 1 L 8 17 L 2 16 L 0 2 Z" fill="#5577a8" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/><path d="M-18 31 C -6 36, 6 36, 18 31 M-25 -11 L -15 -17 M25 -11 L 15 -17" stroke="#5577a8" stroke-width="2.2" fill="none"/><path d="M-8 6 C -9 14, -10 22, -11 28 M-1 20 V 32 M10 10 C 10 18, 11 24, 12 28" stroke="#cdbb95" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
