@@ -109,6 +109,8 @@ export const STORY_BOOKS = [
   ["The Holy Spirit comes", "ACT 1-2", 6],
   ["Peter and John tell about Jesus", "ACT 3-4"],
   ["The brave apostles", "ACT 5"],
+  ["Saul meets Jesus", "ACT 9:1-31", 3],
+  ["Peter helps Aeneas and Tabitha", "ACT 9:32-43", 7],
   ["Good news for Cornelius", "ACT 10-11"],
   ["Paul, Priscilla and Aquila", "ACT 18"],
   ["Paul speaks to governors and a king", "ACT 24-26"],

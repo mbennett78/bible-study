@@ -1,5 +1,6 @@
 // The kids' picture books for the New Testament. Tools: js/art/picture-book.js and scenery.js.
 // Each page follows its passage, in order. God the Father is never drawn as a person.
+import { paulMeetsJesus } from "./paul-meets-jesus.js";
 import { theHolySpiritComes } from "./the-holy-spirit-comes.js";
 import { childrenAndBartimaeus } from "./let-the-children-come.js";
 import { prodigal } from "./lost-and-found.js";
@@ -278,15 +279,6 @@ const philip = (chapter) =>
   storybook(chapter, "philip", "A man from Ethiopia reads a scroll in his chariot. Philip comes and tells him the good news about Jesus. They stop at some water, and the man is baptized, full of joy.", [
     { from: 1, words: "On the road Philip meets an important man from Ethiopia. The man is riding home in his chariot, and he is reading a scroll.", seconds: 11, parts: [backdrop("wilderness_desert_road"), put("palm_tree", 30, 156, 100, { loop: "sway" }), someone("ethiopian_eunuch_questioning", 146, { ...air, y: 162, size: 98 }), put("chariot", 160, 194, 104, { flip: false }), put("horse", 248, 190, 92, { loop: "breathe" }), someone("philip_evangelist_scroll", 62, { size: 98 })] },
     { from: 36, words: "They come to some water, and both go down into it. Philip baptizes the man, and he goes on his way full of joy.", seconds: 12, parts: [backdrop("philip_and_ethiopian_baptism")] },
-  ]);
-
-// A light from heaven on the road to Damascus; Saul cannot see (Acts 9:3-9). Ananias comes, afraid at
-// first, and Saul sees again (9:10-18).
-const damascus = (chapter) =>
-  storybook(chapter, "damascus", "Saul is on the road to Damascus when a bright light shines from heaven. He hears Jesus speak, and he cannot see. Then Ananias comes and lays his hands on him, and Saul sees again. Later Peter prays for Tabitha, who has died, and she lives again.", [
-    { from: 1, words: "A bright light shines from heaven. Saul hears Jesus speak, and he cannot see.", seconds: 11, parts: [backdrop("road_to_damascus")] },
-    { from: 10, words: "Ananias comes and lays his hands on him, and Saul can see again.", seconds: 12, parts: [backdrop("home_room"), paint(beam(214, 130), { at: shows(35, 60) }), someone("paul_praying", 214, { size: 108, at: leaves(50, 60) }), someone("paul", 214, { size: 108, at: shows(46, 56) }), someone("man_blue", 120, { size: 110 })] },
-    { from: 36, words: "A kind woman named Tabitha has died, and her friends are crying. Peter prays and tells her to get up, and she is alive again!", seconds: 11, parts: [backdrop("peter_tabitha")] },
   ]);
 
 // Peter sleeps in prison, in chains. An angel wakes him; the chains fall off and the gate opens
@@ -588,7 +580,7 @@ export const NEW_TESTAMENT_PAGES = {
   pentecost: { caption: "The Holy Spirit comes", draw: theHolySpiritComes },
   gate: { caption: "Peter helps a man walk, in the name of Jesus", draw: gate },
   philip: { caption: "Philip shares the good news about Jesus", draw: philip },
-  damascus: { caption: "Jesus speaks to Saul on the road", draw: damascus },
+  damascus: { caption: "Jesus speaks to Saul on the road", draw: paulMeetsJesus },
   peter: { caption: "An angel leads Peter out of prison", draw: freed },
   prison: { caption: "Paul and Silas sing to God in prison", draw: prison },
   ship: { caption: "God keeps everyone safe when Paul’s ship wrecks", draw: ship },
