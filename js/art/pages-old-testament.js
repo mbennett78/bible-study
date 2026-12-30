@@ -21,6 +21,7 @@ import { wallsOfJericho } from "./walls-of-jericho.js";
 import { danielAndTheLions } from "./daniel-and-the-lions.js";
 import { davidIsChosen } from "./david-is-chosen.js";
 import { ruthAndBoaz } from "./ruth-and-boaz.js";
+import { wiseKingSolomon } from "./wise-king-solomon.js";
 import { naamanInTheRiver } from "./naaman-in-the-river.js";
 import { RIVER_SECONDS, amongTheReeds, heIsCrying, makingTheBasket, princessSees, sisterWatches } from "./moses-basket.js";
 import { samsonStory } from "./samson.js";
@@ -230,13 +231,6 @@ const jordan = (chapter) =>
       someone("man_blue", 116, { y: 150, size: 76 }), someone("elder_red", 226, { y: 150, size: 76 }), put("ark_of_the_covenant", 172, 146, 64, air),
       someone("joshua_armored_neutral", 60, { size: 96 }), someone("youth_rust", 128, { size: 84 }), someone("young_woman_standing_gold", 196, { size: 88 }), put("lamb", 244, 197, 42, { loop: "breathe" }),
     ] },
-  ]);
-
-// Solomon asks God, in a dream, for a heart that knows right from wrong (3:5-9), and wakes (3:15).
-const solomon = (chapter) =>
-  storybook(chapter, "solomon", "Young King Solomon dreams at night. He asks God for wisdom to care for the people well. God is pleased.", [
-    { from: 1, words: "God speaks to King Solomon in a dream, and Solomon asks for wisdom.", seconds: 12, parts: [backdrop("palace_night"), paint(beam(200, 190), { at: shows(20, 60) }), put("solomon_asleep", 196, 200, 185, { loop: "breathe" }), put("lamp_on_table", 318, 188, 62)] },
-    { from: 15, words: "Solomon wakes up. God has made him very wise.", seconds: 10, parts: [backdrop("stone_hall"), someone("solomon", 190, { size: 122 }), someone("man_green", 296, { flip: true, size: 98 }), put("scroll_on_reading_stand", 118, 194, 64)] },
   ]);
 
 // Jonah sails the other way; a storm (1:3-4). A great fish swallows him, and he prays (1:17-2:1). On
@@ -709,7 +703,7 @@ export const OLD_TESTAMENT_PAGES = {
   samuel: { caption: "Samuel listens when God calls", draw: hannahAndSamuel },
   anointing: { caption: "God chooses David", draw: davidIsChosen },
   giant: { caption: "God helps David stand up to Goliath", draw: giant },
-  solomon: { caption: "Solomon asks God for wisdom", draw: solomon },
+  solomon: { caption: "Solomon asks God for wisdom", draw: wiseKingSolomon },
   elijah: { caption: "Elijah prays, and God answers with fire", draw: elijahStory },
   elisha: { caption: "Elijah goes up to heaven in a whirlwind", draw: elijahStory },
   oil: { caption: "God fills every jar with oil for the widow", draw: oil },
