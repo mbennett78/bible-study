@@ -65,6 +65,9 @@ export const CHAPTER_TITLES = {
   "ACT.4": "Peter and John keep telling",
   "ACT.11": "They are called Christians",
   "1CO.1": "The church in Corinth",
+  "MRK.6": "John the Baptist and a hungry crowd",
+  "LUK.9": "A hungry crowd and a shining mountain",
+  "JHN.6": "Jesus feeds five thousand people",
 };
 
 // By the name of the drawing (STORIES in js/art/art.js)

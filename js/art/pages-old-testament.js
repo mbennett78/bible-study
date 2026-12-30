@@ -6,7 +6,7 @@ import { BACKWARD_SECONDS, BUILD_SECONDS, CALM_SECONDS, DOVE_SECONDS, LIFT_SECON
 import { OPENS_SECONDS, RETURNS_SECONDS, WOBBLE_SECONDS, chariotsHurry, seaOpens, seaReturns, wheelsWobble } from "./red-sea.js";
 import { CARGO_SECONDS, OVERBOARD_SECONDS, STORM_SECONDS, cargo, jonahAndSailors, jonahOverboard, rowing, ship } from "./jonah-at-sea.js";
 import { DAY_SECONDS, DUST_SECONDS, GROW_SECONDS, LAND_SECONDS, LEAP_SECONDS, LIGHT_SECONDS, SWORD_SECONDS, dayAndNight, dustToMan, fishAndBirds, guardedGarden, landRises, lightComes, plantsGrow, theyLeave } from "./in-the-beginning.js";
-import { DEN_SECONDS, daniel } from "./lions-den.js";
+import { danielAndTheLions } from "./daniel-and-the-lions.js";
 import { RIVER_SECONDS, amongTheReeds, heIsCrying, makingTheBasket, princessSees, sisterWatches } from "./moses-basket.js";
 import { samsonStory } from "./samson.js";
 import { BREAK_SECONDS, tabletsBreak } from "./tablets-break.js";
@@ -348,55 +348,6 @@ const LEAFY_PLANT = shaded(["#a3bd63", "#56803a"], (light) => shaded(["#8aa94f",
     .map(([x, y, size, turn], i) => `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${size})"><path d="M0 0 C 4 -22, 22 -28, 34 -20 C 48 -18, 54 -6, 58 0 C 54 6, 48 18, 34 20 C 22 28, 4 22, 0 0 Z" fill="${i % 2 ? dark : light}" stroke="#3f4d22" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 0 H46 M18 0 L 32 -13 M18 0 L 32 13" fill="none" stroke="#dbe3a4" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round"/></g>`).join("")
 }`, { x2: 1 }), { x2: 1 });
 
-
-// Daniel prays at his window three times a day (6:10). He is put in the lions' den (6:16). The lions
-// are fierce, and creep toward him; then God shuts their mouths, and they come no closer (6:22). At
-// first light the king runs to the den, and Daniel is safe (6:19-23).
-// A lion that snarls until the angel shuts its mouth
-const calmed = (x, y, size, wait, flip) => [
-  put("lion_fierce", x, y, size, { flip, loop: "breathe", wait, at: { "0-45": [0, 0, 1], "55-100": [0, 0, 0] } }),
-  put("lion_calm", x, y, size, { flip, loop: "breathe", wait, at: shows(45, 55) }),
-];
-const LIONS_DEN = [
-  { from: 1, words: "King Darius trusts Daniel and plans to put him in charge of the whole kingdom.", seconds: 6, parts: [
-    backdrop("palace_throne"), someone("darius_talking", 116, { size: 142, loop: "breathe" }), someone("daniel_standing", 246, { size: 126, flip: true }),
-  ] },
-  { from: 4, words: "Other leaders want Daniel in trouble. They get the king to sign a law: pray only to the king, or go to the lions.", seconds: 7, parts: [
-    backdrop("palace_windows"), someone("darius_talking", 74, { size: 138 }), put("scroll_on_reading_stand", 146, 190, 74, { at: shows(25, 55) }),
-    someone("man_green", 212, { size: 112, flip: true }), someone("elder_red", 270, { size: 116, flip: true, wait: 2 }), someone("man_blue", 322, { size: 110, flip: true, wait: 4 }),
-  ] },
-  { from: 10, words: "Daniel still prays to God by his open windows, three times a day, just as before. The men find him there.", seconds: 8, parts: [
-    backdrop("upper_room_windows"), put("daniel_kneeling_prayer", 100, 192, 134, { loop: "breathe" }),
-    someone("man_green", 320, { size: 110, flip: true }), someone("elder_red", 272, { size: 114, flip: true, wait: 2 }),
-  ] },
-  { from: 12, words: "The men tell the king. He is very upset, and tries until sundown to save Daniel. But the law cannot be changed.", seconds: 7, parts: [
-    backdrop("palace_throne"), paint(`<rect width="360" height="200" fill="#8a3f2a" opacity=".24"/>`), someone("darius_worried", 92, { size: 146, loop: "breathe" }),
-    someone("man_green", 222, { size: 112, flip: true }), someone("elder_red", 278, { size: 116, flip: true, wait: 2 }), someone("man_blue", 322, { size: 110, flip: true, wait: 4 }),
-  ] },
-  { from: 16, words: "The king has to obey his own law. “May your God, whom you serve continually, deliver you!” he tells Daniel.", seconds: 9, parts: [
-    backdrop("palace_throne"), paint(shadow(0.3), { at: shows(10, 90) }), someone("darius_worried", 124, { size: 142 }), someone("daniel_troubled", 238, { size: 124, flip: true }),
-  ] },
-  { from: 16, words: "Daniel is thrown into the lions’ den, and a stone covers the opening.", seconds: DEN_SECONDS, parts: daniel() },
-  { from: 18, words: "The king will not eat, and he cannot sleep all night.", seconds: 8, parts: [
-    backdrop("palace_night"), put("lamp_on_table", 306, 192, 66), someone("darius_worried", 190, { size: 148, loop: "breathe" }),
-  ] },
-  { from: 19, words: "At first light the king hurries to the den. He calls out sadly to ask if God has kept Daniel safe.", seconds: 7, parts: [
-    backdrop("desert_road_dawn"), paint(shadow(0.45), { at: leaves(5, 80) }), someone("darius_worried", 150, { size: 140 }), put("stones", 288, 194, 118), put("stones", 334, 182, 84, { flip: true }),
-  ] },
-  { from: 21, words: "Daniel is alive! He tells the king that God sent His angel and shut the lions’ mouths.", seconds: 9, parts: [
-    backdrop("lions_den_covered"), ...calmed(84, 148, 84, 3), ...calmed(296, 146, 82, 1, true),
-    put("angel_standing", 232, 176, 126, { ...air, flip: true, loop: "breathe", at: shows(10, 45) }), someone("daniel_joyful", 150, { size: 118 }),
-    ...calmed(56, 201, 108, 5), ...calmed(306, 201, 106, 2, true),
-  ] },
-  { from: 23, words: "The king is overjoyed! Daniel is lifted out of the den without a scratch, because he trusted in God.", seconds: 8, parts: [
-    backdrop("desert_road_dawn"), put("stones", 326, 190, 104), someone("darius_joyful", 112, { size: 142, loop: "breathe" }), someone("daniel_relief", 226, { size: 128, flip: true, at: shows(0, 35) }),
-  ] },
-  { from: 25, words: "King Darius writes to everyone that Daniel’s God is the living God, who saves.", seconds: 7, parts: [
-    backdrop("palace_windows"), someone("darius_talking", 92, { size: 142 }), put("scroll_on_reading_stand", 164, 190, 74), someone("daniel_standing", 232, { size: 126 }), someone("man_blue", 316, { size: 110, flip: true }),
-  ] },
-];
-const lions = (chapter) =>
-  storybook(chapter, "den", "Daniel prays to God, and the king’s law sends him to the lions. God keeps him safe all night.", LIONS_DEN);
 
 // Eve listens to the serpent and they eat what God had told them not to (3:1-6). They hide among
 // the trees, and God calls to them (3:8-9).
@@ -995,6 +946,6 @@ export const OLD_TESTAMENT_PAGES = {
   jobstorm: { caption: "God speaks to Job out of the storm", draw: jobStorm },
   jobhappy: { caption: "God blesses Job again", draw: jobHappy },
   furnace: { caption: "God keeps three friends safe in the fire", draw: furnace },
-  lions: { caption: "God keeps Daniel safe from the lions", draw: lions },
+  lions: { caption: "God keeps Daniel safe from the lions", draw: danielAndTheLions },
   jonah: { caption: "Jonah prays, and God gives him another chance", draw: jonah },
 };
