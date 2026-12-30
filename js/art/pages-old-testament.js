@@ -1,5 +1,6 @@
 // The kids' picture books for the Old Testament. Tools: js/art/picture-book.js and scenery.js.
 // Each page follows its passage, in order. God is never drawn as a person.
+import { BUILDS, RIDES, ridesByNight, startToBuild } from "./the-wall-goes-up.js";
 import { RISES, towerRises } from "./tower-of-babel.js";
 import { DESERT_ROAD, downTheRoad } from "./on-the-road.js";
 import { backdrop, onePicture, paint, pictureBook, put, someone, storybook, together } from "./picture-book.js";
@@ -358,24 +359,18 @@ const tablets = () =>
 // A widow is about to lose her sons (4:1). She pours, and the oil fills every jar (4:3-7).
 const oil = (chapter) =>
   storybook(chapter, "oil", "A widow may lose her two sons, for she cannot pay what she owes. Elisha tells her to borrow empty jars. She pours her little bit of oil, and it fills every jar.", [
-    { from: 1, words: "A widow cannot pay what she owes, and she may lose her two sons.", seconds: 9, parts: [backdrop("flat_roof_home"), someone("elisha", 240, { flip: true, size: 110 }), someone("young_woman_crying_rust", 122, { mood: "cry", size: 110 }), someone("samuel_boy_sad", 36, { size: 74 }), someone("isaac_sad", 188, { size: 70, y: 180 })] },
+    { from: 1, words: "A widow cannot pay what she owes, and she may lose her two sons.", seconds: 9, parts: [backdrop("flat_roof_home"), someone("elisha", 240, { flip: true, size: 110 }), someone("young_woman_crying_rust", 122, { mood: "cry", size: 110, talks: true }), someone("samuel_boy_sad", 36, { size: 74 }), someone("isaac_sad", 188, { size: 70, y: 180 })] },
     { from: 5, words: "She pours her little bit of oil, and it fills every jar.", seconds: 14, parts: [
       backdrop("home_room"), someone("young_woman_standing_rust", 92, { size: 110 }), someone("samuel_boy", 330, { size: 80, y: 172 }), someone("isaac", 196, { size: 78, y: 170 }),
       ...[160, 198, 236, 274, 312].flatMap((x, i) => [put("water_pitcher", x, 198, 48), paint(`<ellipse cx="${x - 4}" cy="153" rx="9" ry="3.2" fill="#f2c94c"/><path d="M${x - 4} 144 v-10 M${x - 13} 147 l-5 -7 M${x + 5} 147 l5 -7" stroke="#ffe680" stroke-width="2.4" stroke-linecap="round"/>`, { at: shows(12 + i * 13, 20 + i * 13) })]),
     ] },
   ]);
 
-// The painted city wall with pieces of it broken down
-const BROKEN_WALL = `<image href="img/kids/place_ancient_fortress_gate.webp" width="360" height="202.67" y="-1.33" style="clip-path: polygon(0 40%, 6% 38%, 9% 43%, 14% 41%, 17% 49%, 21% 47%, 24% 54%, 30% 53%, 33% 46%, 37% 44%, 41% 37%, 46% 35%, 49% 22%, 54% 20%, 58% 30%, 62% 33%, 66% 45%, 72% 47%, 77% 44%, 80% 34%, 84% 30%, 88% 21%, 92% 23%, 95% 38%, 100% 41%, 100% 60%, 0 60%)"/>`;
-
 // Nehemiah looks at the broken wall by night (2:12-15), then everyone helps build it (2:17-18; 4:6).
 const wall = (chapter) =>
   storybook(chapter, "rebuild", "Nehemiah rides around Jerusalem at night and looks over the broken wall. Then the people work side by side, and the wall goes up again.", [
-    { from: { "NEH.2": 1 }, words: "Nehemiah rides around Jerusalem at night and looks over the broken wall.", seconds: 9, parts: [backdrop("hills_dusk"), paint(BROKEN_WALL + shadow(0.55)), paint(moon(300, 34)), put("stones", 136, 168, 56), put("stones", 262, 170, 60, { flip: true }), put("donkey_foal", 134, 196, 78, { loop: "breathe" }), someone("man_green_sad", 200, { size: 106 })] },
-    { from: { "NEH.2": 17 }, words: "Nehemiah asks the people to help, and they start to build.", seconds: 14, parts: [
-      backdrop("hill_country_olive_fig_trees"), paint(BROKEN_WALL),
-      someone("man_green", 60, { y: 194, size: 100 }), someone("youth_rust", 128, { y: 196, size: 84 }), put("stones", 176, 197, 40), someone("man_blue", 232, { y: 194, size: 96, flip: true }), someone("young_woman_standing_plum", 312, { size: 96, flip: true }),
-    ] },
+    { from: { "NEH.2": 1 }, words: "Nehemiah rides around Jerusalem at night and looks over the broken wall.", seconds: RIDES, parts: ridesByNight() },
+    { from: { "NEH.2": 17 }, words: "Nehemiah asks the people to help, and they start to build.", seconds: BUILDS, parts: startToBuild() },
   ]);
 
 // The Book of the Law is found (22:8) and read to the king, who grieves (22:10-11). He reads it to
@@ -401,12 +396,6 @@ const jobStorm = (chapter) =>
       backdrop("lake_night"), put("whale", 292, 74, 48, { ...air, loop: "float" }),
       someone("job_neutral", 180, { size: 108 }), put("lion_calm", 70, 196, 104, { loop: "breathe" }), put("horse", 270, 196, 78, { loop: "breathe", wait: 2 }), put("goat", 330, 198, 58, { flip: true, loop: "breathe", wait: 3 }),
     ] },
-  ]);
-
-// God blesses the end of Job's life more than the beginning (42:12-17).
-const jobHappy = () =>
-  pictureBook("jobhappy", "God gives Job back more than he had before. His home is full of family, and his animals fill the fields.", [
-    { seconds: 16, parts: [backdrop("hill_country_olive_fig_trees"), paint(house(60, 160, 0.85)), put("camel", 316, 164, 84, { loop: "breathe" }), put("donkey_foal", 262, 160, 66, { loop: "breathe", wait: 2 }), someone("job", 170, { size: 116 }), someone("old_woman_standing", 96, { size: 98 }), someone("samuel_boy", 224, { size: 78 }), someone("young_woman_standing_gold", 284, { size: 92, flip: true }), put("lamb", 334, 199, 42, { loop: "breathe" })] },
   ]);
 
 // God tells Abram to go, and he sets out with Sarai, Lot and all they had; he builds an altar and
@@ -473,15 +462,15 @@ const vegetables = (chapter) =>
 // David brings the ark to Jerusalem and dances before the Lord (2 Samuel 6:12-15).
 const kingDavid = (chapter) =>
   storybook(chapter, "dancing", "King David brings the ark of God to Jerusalem. The people shout and blow horns, and David dances before the Lord with all his might.", [
-    { from: 1, words: "King David wants to bring the ark of God to Jerusalem.", seconds: 9, parts: [backdrop("wilderness_desert_road"), someone("david_king_standing", 92, { size: 118 }), put("ark_of_covenant_gold", 212, 190, 98), someone("man_green", 306, { size: 102, flip: true })] },
+    { from: 1, words: "King David wants to bring the ark of God to Jerusalem.", seconds: 9, parts: [backdrop("wilderness_desert_road"), someone("david_king_standing", 92, { size: 118, talks: true }), put("ark_of_covenant_gold", 212, 190, 98), someone("man_green", 306, { size: 102, flip: true })] },
     { from: 12, words: "The ark comes in with shouts of joy, and David dances before the LORD with all his might.", seconds: 11, parts: [town(), put("ark_of_covenant_gold", 270, 176, 82), someone("david_king_joyful", 156, { size: 122 }), someone("young_woman_joyful_plum", 48, { size: 92 }), someone("youth_rust", 332, { size: 88, flip: true })] },
   ]);
 
 // Nathan's story of the one little lamb, and David is sorry (2 Samuel 12:1-13).
 const nathan = (chapter) =>
   storybook(chapter, "nathan", "King David has done wrong. Nathan tells him a story about a poor man's one little lamb. David understands, and he tells God that he has sinned.", [
-    { from: 1, words: "King David has done wrong. God sends Nathan to tell him a story about a poor man and his one little lamb.", seconds: 11, parts: [backdrop("stone_hall"), someone("elder_red", 104, { size: 112 }), put("lamb", 178, 197, 44), someone("david_king_standing", 264, { size: 118, flip: true })] },
-    { from: 13, words: "David is very sorry. He says he has sinned against the LORD, and Nathan tells him God has taken away his sin.", seconds: 11, parts: [backdrop("stone_hall"), paint(beam(214, 130), { at: shows(20, 50) }), someone("david_king_kneeling_sorry", 214, { size: 116 }), someone("elder_red", 98, { size: 110 })] },
+    { from: 1, words: "King David has done wrong. God sends Nathan to tell him a story about a poor man and his one little lamb.", seconds: 11, parts: [backdrop("stone_hall"), someone("elder_red", 104, { size: 112, talks: true }), put("lamb", 178, 197, 44), someone("david_king_standing", 264, { size: 118, flip: true })] },
+    { from: 13, words: "David is very sorry. He says he has sinned against the LORD, and Nathan tells him God has taken away his sin.", seconds: 11, parts: [backdrop("stone_hall"), paint(beam(214, 130), { at: shows(20, 50) }), someone("david_king_kneeling_sorry", 214, { size: 116 }), someone("elder_red", 98, { size: 110, bows: true })] },
   ]);
 
 // The people make a gold calf while Moses is on the mountain (Exodus 32:1-6). He comes down with the
@@ -699,7 +688,6 @@ export const OLD_TESTAMENT_PAGES = {
   wall: { caption: "Nehemiah and the people rebuild Jerusalem’s wall", draw: wall },
   jobfriends: { caption: "Three friends come to sit with Job in his sadness", draw: jobFriends },
   jobstorm: { caption: "God speaks to Job out of the storm", draw: jobStorm },
-  jobhappy: { caption: "God blesses Job again", draw: jobHappy },
   furnace: { caption: "God keeps three friends safe in the fire", draw: furnace },
   lions: { caption: "God keeps Daniel safe from the lions", draw: danielAndTheLions },
   jonah: { caption: "Jonah prays, and God gives him another chance", draw: jonah },
