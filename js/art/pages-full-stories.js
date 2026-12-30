@@ -191,13 +191,6 @@ const OLD_TESTAMENT = {
     [15, "Pharaoh gives a terrible order: the baby boys must not live. But two midwives, Shiphrah and Puah, honor God, and they do not obey him.", "egypt_hall", [["pharaoh_angry", 290, 122, angryLeft], ["young_woman_standing_blue", 92, 112], ["young_woman_standing_gold", 160, 112]]],
     [20, "The babies live! God is good to the midwives and gives them families of their own.", "home_room", [["young_woman_joyful_blue", 116, 114], ["baby_in_basket", 180, 78, { y: 198, loop: "" }], ["young_woman_joyful_gold", 246, 112, LEFT]]],
   ]],
-  "EXO.4": ["God gives Moses signs, and Aaron comes to help him", [
-    [1, "Moses is afraid that nobody will believe him. God tells him to throw down his staff, and it becomes a snake!", "wilderness_desert_road", [["moses_staff_raised", 126, 124], ["serpent", 244, 78, { y: 190 }]]],
-    [4, "God tells him to pick it up by the tail, and it is a staff again.", "wilderness_desert_road", [["moses_staff_solemn", 180, 124]], { light: 180 }],
-    [10, "Moses says he is not good at talking. God says that He will help him, and that his brother Aaron can speak for him.", "desert_dusk", [["moses_kneeling_prayer", 180, 120]], { light: 180 }],
-    [27, "Aaron comes to meet Moses in the desert and kisses him. Moses tells him all that God said.", "wilderness_desert_road", [["moses_staff_solemn", 136, 118], ["man_green", 222, 114, LEFT]]],
-    [29, "They show the people the signs. The people believe, and they bow down, because God has seen how much they are hurting.", "wilderness_desert_road", [["moses_staff_raised", 88, 118], ["young_man_kneeling_rust", 188, 98, LEFT], ["paul_praying", 256, 100, LEFT], ["old_woman_standing", 322, 104, LEFT]]],
-  ]],
   "EXO.13": ["God leads the way", [
     [3, "Moses tells the people to remember the day God brought them out of Egypt. Every year they will eat bread made without yeast.", "wilderness_desert_road", [["moses_staff_solemn", 96, 118], ["bread_basket", 158, 48, { y: 194, loop: "" }], ["man_blue", 222, 108, LEFT], ["boy_standing", 278, 84, LEFT], ["girl_standing", 324, 84, LEFT]]],
     [17, "God does not take them the short way, where they might see war and turn back. He leads them through the desert.", "wilderness_desert_road", [["moses_staff_solemn", 236, 118], ["man_green", 160, 108], ["young_woman_standing_gold", 100, 106], ["lamb", 44, 54, { y: 194 }]]],

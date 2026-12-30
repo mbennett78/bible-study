@@ -2,7 +2,7 @@
 // safe in the fire.
 import { backdrop, changes, paint, put, someone, storybook, together } from "./picture-book.js";
 import { fromTo, timeline, walking } from "./real-motion.js";
-import { beam, shaded, shine } from "./scenery.js";
+import { beam, lick, shaded, shine } from "./scenery.js";
 
 const LEFT = { flip: true };
 const air = { shade: false };
@@ -69,11 +69,6 @@ const [FX, FS] = [156, 204]; // where the front begins, and its size
 const at = (x, y) => [FX + (x * FS) / 1000, (y * FS) / 1000 - 3];
 const MOUTH = [[78, 938], [78, 540], [100, 420], [150, 315], [225, 230], [320, 170], [420, 140], [515, 133], [610, 140], [710, 170], [805, 230], [880, 315], [932, 420], [953, 540], [953, 938]].map(([x, y]) => at(x, y));
 const FLOOR = at(0, 938)[1];
-// One tongue of fire: a round belly, and a tip that curls over. Its heart is brighter.
-const lick = (x, y, w, h, bend) => {
-  const p = (dx, up) => `${(x + dx * w + bend * up * up * w).toFixed(1)} ${(y - up * h).toFixed(1)}`;
-  return `M${p(-0.8, 0)} C ${p(-1.35, 0.22)}, ${p(-1.1, 0.42)}, ${p(-0.55, 0.58)} C ${p(-0.1, 0.72)}, ${p(-0.35, 0.86)}, ${p(0.1, 1)} C ${p(0.25, 0.86)}, ${p(0.75, 0.78)}, ${p(0.7, 0.56)} C ${p(1.0, 0.62)}, ${p(1.05, 0.7)}, ${p(1.0, 0.76)} C ${p(1.5, 0.5)}, ${p(1.45, 0.2)}, ${p(0.85, 0)} Z`;
-};
 const flames = (n, height, phase, colors) =>
   shaded(colors, (fire) =>
     Array.from({ length: n }, (_, i) => {

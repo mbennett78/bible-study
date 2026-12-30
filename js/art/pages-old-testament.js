@@ -7,6 +7,7 @@ import { OPENS_SECONDS, RETURNS_SECONDS, WOBBLE_SECONDS, chariotsHurry, seaOpens
 import { CARGO_SECONDS, OVERBOARD_SECONDS, STORM_SECONDS, cargo, jonahAndSailors, jonahOverboard, rowing, ship } from "./jonah-at-sea.js";
 import { DAY_SECONDS, DUST_SECONDS, GROW_SECONDS, LAND_SECONDS, LEAP_SECONDS, LIGHT_SECONDS, SWORD_SECONDS, dayAndNight, dustToMan, fishAndBirds, guardedGarden, landRises, lightComes, plantsGrow, theyLeave } from "./in-the-beginning.js";
 import { furnace } from "./friends-in-the-fire.js";
+import { burningBushStory } from "./burning-bush.js";
 import { joseph } from "./joseph-the-dreamer.js";
 import { wallsOfJericho } from "./walls-of-jericho.js";
 import { danielAndTheLions } from "./daniel-and-the-lions.js";
@@ -185,13 +186,6 @@ const babyMoses = (chapter) =>
     { from: 10, words: "When he is older, his mother brings him to Pharaoh’s daughter, and he becomes her son. She names him Moses. “I drew him out of the water,” she says.", seconds: 11, parts: [
       backdrop("egypt_hall"), someone("young_woman_standing_plum", 88, { size: 112 }), someone("samuel_boy", 164, { size: 74, y: 192 }), someone("esther", 246, { size: 124, flip: true }),
     ] },
-  ]);
-
-// The bush burns and is not burned up; Moses takes off his sandals and hides his face (3:1-6).
-const bush = (chapter) =>
-  storybook(chapter, "bush", "Moses cares for sheep in the desert. He sees a bush full of fire that does not burn up. He takes off his sandals, for the ground is holy, and he covers his face.", [
-    { from: 1, words: "Moses is watching the sheep when he sees a bush on fire, and it does not burn up.", seconds: 9, parts: [backdrop("moses_burning_bush_spotted")] },
-    { from: 4, words: "God calls to him from the bush. Moses takes off his sandals, for the ground is holy, and he hides his face.", seconds: 11, parts: [backdrop("moses_barefoot_before_bush")] },
   ]);
 
 // Trapped at the sea and afraid (14:9-12), Moses stretches out his hand and the water stands like a
@@ -866,7 +860,7 @@ export const OLD_TESTAMENT_PAGES = {
   dreams: { caption: "Joseph explains Pharaoh’s dreams", draw: joseph },
   forgive: { caption: "Joseph forgives his brothers", draw: forgive },
   basket: { caption: "Baby Moses is kept safe", draw: babyMoses },
-  bush: { caption: "God speaks to Moses from the burning bush", draw: bush },
+  bush: { caption: "God speaks to Moses from the burning bush", draw: burningBushStory },
   pharaoh: { caption: "Moses and Aaron ask Pharaoh to let God’s people go", draw: pharaoh },
   passover: { caption: "God’s people share the first Passover supper", draw: passover },
   sea: { caption: "God opens a way through the sea", draw: sea },
