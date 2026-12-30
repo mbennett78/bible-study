@@ -93,7 +93,68 @@ function picture({ name, x, y, size, flip, still, asleep, shade = true, wide, lo
 // that takes its colors from a copy on a hidden page would be empty.
 let drawn = 0;
 const ownColors = (svg) => (drawn++, svg.replace(/\bpbf\d+/g, `$&-${drawn}`));
-const scene = (svg, loop) => `<svg class="pb-move${loop ? ` do-${loop}` : ""}" viewBox="0 0 360 200" preserveAspectRatio="none" aria-hidden="true">${ownColors(svg)}</svg>`;
+const scene = (svg, loop, [x, y, w, h] = SCENE) => `<svg class="pb-move${loop ? ` do-${loop}` : ""}" viewBox="${x} ${y} ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${ownColors(svg)}</svg>`;
+
+// The space a small drawing needs, [x, y, wide, high], or the whole scene when that can't be read from it.
+// A phone keeps a picture in memory for every part that moves, so a drop of water gets one its own size.
+const SCENE = [0, 0, 360, 200];
+const PLAIN = /^(<\/?(path|circle|ellipse|rect|g|defs|radialGradient|linearGradient|stop)\b[^<>]*>)+$/;
+export function space(svg) {
+  if (!PLAIN.test(svg) || /filter|class=|style=/.test(svg) || /transform="(?!rotate\(-?[\d.]+\)")/.test(svg)) return SCENE;
+  const [xs, ys] = [[], []];
+  const add = (x, y, rx = 0, ry = rx) => {
+    xs.push(x - rx, x + rx);
+    ys.push(y - ry, y + ry);
+  };
+  for (const [tag, kind] of svg.matchAll(/<(path|circle|ellipse|rect)\b[^>]*>/g)) {
+    const read = (name) => Number(tag.match(new RegExp(` ${name}="([^"]*)"`))?.[1]);
+    if (kind === "circle") add(read("cx"), read("cy"), read("r"));
+    if (kind === "ellipse") add(read("cx"), read("cy"), read("rx"), read("ry"));
+    if (kind === "rect") {
+      const [x, y] = [read("x") || 0, read("y") || 0];
+      add(x, y);
+      add(x + read("width"), y + read("height"));
+    }
+    if (kind !== "path") continue;
+    const line = tag.match(/ d="([^"]*)"/)?.[1] || "";
+    let [px, py] = [0, 0];
+    for (const [, letter, places] of line.matchAll(/([a-z])([^a-z]*)/gi)) {
+      const turn = letter.toUpperCase();
+      const by = { M: 2, L: 2, T: 2, H: 1, V: 1, Q: 4, C: 6, A: 7, Z: 1 }[turn];
+      if (!by) return SCENE;
+      const n = (places.match(/-?\d*\.?\d+/g) || []).map(Number);
+      const [ox, oy] = letter === turn ? [() => 0, () => 0] : [() => px, () => py]; // small letters go on from the last place
+      for (let i = 0; i + by <= n.length; i += by) {
+        const step = n.slice(i, i + by);
+        if (turn === "H" || turn === "V") [px, py] = turn === "H" ? [ox() + step[0], py] : [px, oy() + step[0]];
+        else {
+          const around = turn === "A" ? step.slice(5) : step;
+          const points = around.flatMap((_, k) => (k % 2 ? [] : [[ox() + around[k], oy() + around[k + 1]]]));
+          points.forEach(([x, y]) => add(x, y, turn === "A" ? step[0] * 2 : turn === "T" ? 12 : 0));
+          [px, py] = points.at(-1);
+        }
+        add(px, py);
+      }
+    }
+  }
+  if (/transform=/.test(svg)) { // turned about 0, 0
+    const far = Math.max(...xs.map(Math.abs)) + Math.max(...ys.map(Math.abs));
+    xs.push(-far, far);
+    ys.push(-far, far);
+  }
+  const edge = 1 + Math.max(0, ...[...svg.matchAll(/stroke-width="([\d.]+)"/g)].map(([, wide]) => wide / 2));
+  const [left, top] = [Math.min(...xs) - edge, Math.min(...ys) - edge];
+  const [wide, high] = [Math.max(...xs) + edge - left, Math.max(...ys) + edge - top];
+  return wide * high < 36000 ? [left, top, wide, high].map((n) => Number(num(n))) : SCENE;
+}
+
+function drawing({ svg, loop, at, within }) {
+  const dips = Object.values(at || {}).some((look) => look.length > 5); // a waterline is a height in the scene
+  const area = at && !loop && !within && !dips ? space(svg) : SCENE;
+  if (area === SCENE) return { art: scene(svg, loop) };
+  const [x, y, w, h] = area;
+  return { area, box: `left:${num(x / 3.6)}%;top:${num(y / 2)}%;width:${num(w / 3.6)}%;height:${num(h / 2)}%;`, art: scene(svg, loop, area) };
+}
 
 // The parts of one page. Their moves become styles, given to `addCss`; start and share are the page's
 // place in the whole loop, in percent, and runs says how the moves play.
@@ -102,7 +163,7 @@ function drawParts(id, parts, addCss, { start = 0, share = 100, runs, when = "" 
     const group = item.group && drawParts(`${id}-${i}`, item.group, addCss, { start, share, runs, when }).join("");
     const place = item.place && `<img class="pb-place${item.hush ? " hush" : ""}" src="img/kids/place_${item.place}.webp" alt="" loading="lazy" decoding="async">`;
     if (place && !item.at) return place + (LIVING_PLACES[item.place]?.() || []).map(([svg, loop]) => scene(svg, loop)).join("");
-      const { box = "", art, shade } = group ? { art: group } : place ? { art: place } : item.svg ? { art: scene(item.svg, item.loop) } : picture(item);
+      const { box = "", art, shade, area } = group ? { art: group } : place ? { art: place } : item.svg ? drawing(item) : picture(item);
       const times = Object.entries(item.at || {}).sort(([a], [b]) => parseFloat(a) - parseFloat(b));
       if (times.length) {
         const during = (range) => range.split("-").map((n) => `${num(start + (share * n) / 100)}%`).join(", ");
@@ -110,7 +171,9 @@ function drawParts(id, parts, addCss, { start = 0, share = 100, runs, when = "" 
         addCss(`[data-graphics="full"] ${when}.${id}-${i} { animation: ${id}-${i} ${item.pace ? runs.replace("ease-in-out", item.pace) : runs}; }\n`);
       }
       const end = times.length ? pose(item.held || times.at(-1)[1]) : "";
-      const about = item.around ? ` transform-origin: ${num(item.around[0] / 3.6)}% ${num(item.around[1] / 2)}%;` : "";
+      const [ax, ay] = item.around || (area ? [180, 192] : []);
+      const [left, top, wide, high] = area || SCENE;
+      const about = item.around || area ? ` transform-origin: ${num(((ax - left) * 100) / wide)}% ${num(((ay - top) * 100) / high)}%;` : "";
       const inside = item.within ? ` clip-path: polygon(${item.within.map(([x, y]) => `${num(x / 3.6)}% ${num(y / 2)}%`).join(", ")});` : "";
       return `<div class="pb-part ${id}-${i}${shade ? " shade" : ""}" style="${box}${end}${about}${inside}">${art}</div>`;
     });
