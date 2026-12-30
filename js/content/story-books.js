@@ -78,7 +78,7 @@ export const STORY_BOOKS = [
   ["Daniel in the king’s palace", "DAN 1-2"],
   ["Three friends in the fire", "DAN 3", 7],
   ["Two proud kings", "DAN 4-5"],
-  ["Daniel and the lions’ den", "DAN 6", 9],
+  ["Daniel and the lions’ den", "DAN 6", 17],
   ["An angel comes to Daniel", "DAN 9-10", 5],
   ["The story of Jonah", "JON 1-4", 10],
   ["The wise men follow a star", "MAT 1-2", 12],
