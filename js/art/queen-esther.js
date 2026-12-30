@@ -28,14 +28,21 @@ export const mordecaiWalksBy = scene(13, GATE,
 
 const CROWN = `<g stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"><path d="M-22 6 L -26 -12 L -13 -3 L 0 -18 L 13 -3 L 26 -12 L 22 6 Q 0 12 -22 6 Z" fill="#f0bf3c"/><circle cx="0" cy="-3" r="3.4" fill="#7b4fa3"/><circle cx="-13" cy="1" r="2" fill="#c5342b"/><circle cx="13" cy="1" r="2" fill="#c5342b"/></g>`;
 const CROWNED = 6;
-const QUEEN = 236;
+const QUEEN = 240;
+// He stands one step up, so his hand reaches the top of her head.
+const STEP_UP = `<g stroke="#a8713a" stroke-width="1.2" stroke-linejoin="round"><path d="M-4 172 H190 L204 186 H-4 Z" fill="#e6b877"/><path d="M-4 186 H204 V197 H-4 Z" fill="#c98f52"/><path d="M58 186 V197 M132 186 V197" fill="none"/></g>`;
+const crownAt = (t) => {
+  const [x, y] = t < 1 ? [129, 102] : t < 5 ? [203, 102] : t < CROWNED ? [212, 90] : [QUEEN, 88];
+  return [x, y, t > CROWNED ? 0 : 1, 0.9];
+};
 export const estherIsCrowned = scene(12, THRONE,
-  walking(12, [put("king_red", 84, 196, 124, still)], [[0.5, 84, 196], [4, 160, 196]], { step: 0.6, hop: 1.4, held: [76, 0] }),
+  paint(STEP_UP),
+  walking(12, [put("king_arm_out", 84, 181, 124, still)], [[0.5, 84, 181], [4, 158, 181]], { step: 0.6, hop: 1.4, held: [74, 0] }),
   paint(shine(QUEEN, 104, 96, "#fff0b8", 0.8), { held: [0, 0, 1], at: timeline(12)([0, CROWNED, CROWNED + 1.5, 12], (t) => [0, 0, t > CROWNED ? 1 : 0]) }),
   put("young_woman_joyful_plum", QUEEN, 196, 112, { ...LEFT, ...still, held: [0, 0, 0], at: timeline(12)([0, CROWNED, CROWNED + MOMENT, 12], (t) => [0, 0, t > CROWNED ? 0 : 1]) }),
   put("esther_relieved", QUEEN, 196, 118, { ...LEFT, loop: "breathe", held: [0, 0, 1], at: timeline(12)([0, CROWNED, CROWNED + MOMENT, 12], (t) => [0, 0, t > CROWNED ? 1 : 0]) }),
-  // He carries it over in his hands and sets it on her head.
-  paint(CROWN, { around: [0, 0], held: [QUEEN, 88, 0], at: timeline(12)([0, 0.5, 4, 4.6, CROWNED, CROWNED + MOMENT, 12], (t) => [t < 1 ? 106 : t < 4.8 ? 182 : QUEEN, t < 4.8 ? 138 : 88, t > CROWNED ? 0 : 1, 0.9]) }),
+  // He carries it over on his open hand and sets it on her head.
+  paint(CROWN, { around: [0, 0], held: [QUEEN, 88, 0], at: timeline(12)([0, 0.5, 4, 4.6, 5.3, CROWNED, CROWNED + MOMENT, 12], crownAt) }),
 );
 
 const GALLOP = 11;
@@ -49,12 +56,16 @@ export const estherGoesIn = scene(13, THRONE,
   walking(13, [put("esther_worried", 410, 196, 116, { ...still, ...LEFT })], [[0.6, 410, 196], [8.4, 262, 196]], { step: 0.95, hop: 1, held: [-148, 0] }),
 );
 
-const SCEPTER = `<g stroke="${INK}" stroke-width="1.400" stroke-linejoin="round"><path d="M-2.400 12 V -44 h4.800 V 12 Z" fill="#e9b638"/><circle cx="0" cy="-50" r="7" fill="#f6d257"/><path d="M-5 -42 h10" stroke-width="2.600"/></g>`;
+const SCEPTER = `<g stroke="${INK}" stroke-width="1.400" stroke-linejoin="round"><path d="M-2.400 14 V -40 h4.800 V 14 Z" fill="#e9b638"/><circle cx="0" cy="-46" r="7" fill="#f6d257"/><path d="M-5 -38 h10" stroke-width="2.600"/></g>`;
+const FIST = `<g stroke="${INK}" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"><path d="M-8 3 Q -7 -6 0 -6.500 Q 7 -6.500 7 0 Q 7 6 0 6.500 Q -6 7 -8 3 Z" fill="#dd9f63"/><path d="M1 -2.600 h5.400 M1 1.200 h5.600" fill="none"/></g>`;
+const HAND = [161, 126];
 export const scepterHeldOut = scene(12, THRONE,
-  someone("king_red", 118, { size: 124 }),
-  walking(12, [put("esther_relieved", 300, 196, 116, { ...still, ...LEFT })], [[3.600, 300, 196], [6.800, 238, 196]], { step: 0.900, hop: 1, held: [-62, 0] }),
-  paint(SCEPTER, { around: [0, 0], held: [140, 150, 1, 1, 66], at: timeline(12)([0, 1, 2.800, 12], (t) => [140, 150, 1, 1, t < 2 ? 8 : 66]) }),
-  paint(shine(190, 128, 34, "#ffe9a8", 0.800), { held: [0, 0, 1], at: timeline(12)([0, 6.800, 7.600, 12], (t) => [0, 0, t > 7 ? 1 : 0]) }),
+  put("king_holding_scepter", 118, 196, 124, still),
+  walking(12, [put("esther_relieved", 304, 196, 116, { ...still, ...LEFT })], [[3.600, 304, 196], [6.800, 242, 196]], { step: 0.900, hop: 1, held: [-62, 0] }),
+  // The scepter turns inside his closed hand, which never moves.
+  paint(SCEPTER, { around: [0, 0], held: [...HAND, 1, 0.880, 108], at: timeline(12)([0, 1, 2.800, 12], (t) => [...HAND, 1, 0.880, t < 2 ? 6 : 108]) }),
+  paint(FIST, { around: [0, 0], held: HAND, at: timeline(12)([0, 12], () => HAND) }),
+  paint(shine(200, 139, 30, "#ffe9a8", 0.800), { held: [0, 0, 1], at: timeline(12)([0, 6.800, 7.600, 12], (t) => [0, 0, t > 7 ? 1 : 0]) }),
 );
 
 export const mordecaiRides = scene(14, CITY,
