@@ -26,6 +26,7 @@ let sheet = null;
 let book = null;
 let at = 0; // 0 is the cover, then the pages, and after the last page The End
 let shown = ""; // the chapter whose picture is on the page
+let coming = null; // the next chapter's pictures, made ready before the page turns to it: { key, art }
 let leaving = false; // the full screen is ending because a book was closed
 let aloud = false; // "Read it to me": every page is read as it opens
 let zoom = 1;
@@ -36,6 +37,13 @@ const picture = () => sheet.querySelector(".picture-book");
 
 /* ---------- The pages ---------- */
 
+// A chapter's pictures, not on the screen yet.
+function artOf(key) {
+  const made = document.createElement("template");
+  made.innerHTML = storyChapter(key).svg;
+  return made.content;
+}
+
 // Puts page `n`'s picture up. In the same chapter the page turns; another chapter is a new picture.
 function draw(n) {
   const { key, page } = book.pages[n];
@@ -44,7 +52,8 @@ function draw(n) {
     return;
   }
   shown = key;
-  $("#storyArt").innerHTML = storyChapter(key).svg;
+  $("#storyArt").replaceChildren(coming?.key === key ? coming.art : artOf(key));
+  coming = null;
   if (openPage(picture()) >= 0) {
     showPage(picture(), page, "none");
     picture().querySelector(".pb-page.now + .pb-page")?.classList.add("next");
@@ -58,9 +67,8 @@ function readyNext() {
   if (!next) return;
   let art = $("#storyArt");
   if (next.key !== shown) {
-    const later = document.createElement("template");
-    later.innerHTML = storyChapter(next.key).svg;
-    art = later.content;
+    if (coming?.key !== next.key) coming = { key: next.key, art: artOf(next.key) };
+    art = coming.art;
   }
   const page = [...art.querySelectorAll(".pb-page")].at(next.page);
   page?.querySelectorAll("img").forEach((img) => (new Image().src = img.getAttribute("src")));
@@ -333,6 +341,7 @@ function build() {
     aloud = false;
     stopStory();
     $("#storyArt").innerHTML = ""; // nothing keeps moving behind the Bible
+    coming = null;
     shown = "";
     if (document.fullscreenElement) {
       leaving = true;
