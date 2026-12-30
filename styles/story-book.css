@@ -24,6 +24,13 @@
   -webkit-user-select: none;
 }
 .story-book[open] { display: grid; align-items: center; }
+/* The book hides the whole app. Nothing behind it is drawn or kept ready to move, because a phone has
+   only so much memory for pictures, and the book needs it. It all comes back when the book closes. */
+body:has(> .story-book[open]) > :not(.story-book) { visibility: hidden; }
+body:has(> .story-book[open]) > :not(.story-book),
+body:has(> .story-book[open]) > :not(.story-book) *,
+body:has(> .story-book[open]) > :not(.story-book) *::before,
+body:has(> .story-book[open]) > :not(.story-book) *::after { animation: none !important; will-change: auto !important; }
 .sb-top {
   position: absolute;
   z-index: 4;
