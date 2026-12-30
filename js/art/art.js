@@ -1271,7 +1271,7 @@ const STORIES = {
   marriage: ["EPH.5"], home: ["COL.3"], beast: ["REV.13"],
   blessing: ["GEN.27"], rachel: ["GEN.29"], tabernacle: ["EXO.40"], bronze: ["NUM.21"], nebo: ["DEU.34"], temple: ["1KI.8", "2CH.5"], sheba: ["2CH.9"], hezekiah: ["ISA.37"], seraphs: ["ISA.6"], malachi: ["MAL.3"],
   cornelius: ["ACT.10"], lamb: ["REV.5"],
-  creation: ["GEN.1"], eden: ["GEN.2"], fall: ["GEN.3"], ark: ["GEN.6", "GEN.7", "GEN.8"], rainbow: ["GEN.9"], babel: ["GEN.11"], stars: ["GEN.15"], isaacborn: ["GEN.21"], rebekah: ["GEN.24"], brothers: ["GEN.33"], dreams: ["GEN.41"], ladder: ["GEN.28"], isaac: ["GEN.22"], joseph: ["GEN.37"], manna: ["EXO.16"], gideon: ["JDG.7"], samuel: ["1SA.3"], elijah: ["1KI.18"],
+  creation: ["GEN.1"], eden: ["GEN.2"], fall: ["GEN.3"], ark: ["GEN.6", "GEN.7", "GEN.8"], rainbow: ["GEN.9"], babel: ["GEN.11"], stars: ["GEN.15"], isaacborn: ["GEN.21"], rebekah: ["GEN.24"], brothers: ["GEN.33"], dreams: ["GEN.41"], ladder: ["GEN.28"], isaac: ["GEN.22"], joseph: ["GEN.37", "GEN.39", "GEN.40"], manna: ["EXO.16"], gideon: ["JDG.7"], samuel: ["1SA.3"], elijah: ["1KI.18"],
   basket: ["EXO.2"], bush: ["EXO.3"], sea: ["EXO.14"], miriam: ["EXO.15"], tablets: ["EXO.19", "EXO.31"],
   jordan: ["JOS.3"], walls: ["JOS.6"], giant: ["1SA.17"], lions: ["DAN.6"], furnace: ["DAN.3"], jonah: ["JON.1", "JON.2", "JON.3", "JON.4"],
   manger: ["MAT.1"], magi: ["MAT.2"], storm: ["MAT.8", "MRK.4", "LUK.8"], water: ["MAT.14"], loaves: ["MRK.6", "LUK.9", "JHN.6"], breakfast: ["JHN.21"],

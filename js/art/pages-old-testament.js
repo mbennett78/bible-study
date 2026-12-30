@@ -7,6 +7,7 @@ import { OPENS_SECONDS, RETURNS_SECONDS, WOBBLE_SECONDS, chariotsHurry, seaOpens
 import { CARGO_SECONDS, OVERBOARD_SECONDS, STORM_SECONDS, cargo, jonahAndSailors, jonahOverboard, rowing, ship } from "./jonah-at-sea.js";
 import { DAY_SECONDS, DUST_SECONDS, GROW_SECONDS, LAND_SECONDS, LEAP_SECONDS, LIGHT_SECONDS, SWORD_SECONDS, dayAndNight, dustToMan, fishAndBirds, guardedGarden, landRises, lightComes, plantsGrow, theyLeave } from "./in-the-beginning.js";
 import { furnace } from "./friends-in-the-fire.js";
+import { joseph } from "./joseph-the-dreamer.js";
 import { wallsOfJericho } from "./walls-of-jericho.js";
 import { danielAndTheLions } from "./daniel-and-the-lions.js";
 import { RIVER_SECONDS, amongTheReeds, heIsCrying, makingTheBasket, princessSees, sisterWatches } from "./moses-basket.js";
@@ -160,17 +161,6 @@ const brothers = (chapter) =>
       someone("esau_reunion", 206, { flip: true, size: 114 }), someone("jacob", 152, { size: 112, asleep: true }),
       someone("rachel_joyful", 44, { size: 88 }), someone("leah_joyful", 94, { size: 88 }), put("lamb", 300, 194, 52, { loop: "breathe" }),
     ] },
-  ]);
-
-// Jacob gives Joseph a special coat (37:3). His brothers throw him in an empty pit (37:23-24), and
-// he is taken to Egypt (37:28).
-const joseph = (chapter) =>
-  storybook(chapter, "coat", "Jacob gives Joseph a beautiful coat. Joseph's brothers are jealous. They put him in an empty pit, and he is afraid. Then traders with camels take him far away to Egypt. His father cries for him.", [
-    { from: 1, words: "Jacob gives Joseph a beautiful coat, and his brothers are jealous.", seconds: 9, parts: [backdrop("joseph_receives_colorful_coat")] },
-    { from: 5, words: "Joseph tells them his dream: their bundles of grain bowed down to his. His brothers are angry.", seconds: 10, parts: [backdrop("joseph_dreams_of_sheaves")] },
-    { from: 23, words: "Joseph’s brothers take his coat and put him in an empty pit.", seconds: 10, parts: [backdrop("joseph_in_the_pit")] },
-    { from: 25, words: "They sell Joseph to traders with camels, who take him far away to Egypt.", seconds: 11, parts: [backdrop("joseph_sold_to_travelers")] },
-    { from: 31, words: "The brothers dip the coat in goat’s blood and bring it to their father. Jacob thinks Joseph is dead, and he cries.", seconds: 11, parts: [backdrop("jacob_grieves_over_robe", { hush: true })] },
   ]);
 
 // A mother hides her baby in a basket among the reeds, and his sister watches (2:3-4). Pharaoh's
@@ -415,19 +405,6 @@ const babel = (chapter) =>
       ...[[92, "△ ○"], [168, "□ ~"], [246, "◇ +"], [306, "∩ ∴"]].map(([x, t], i) => paint(`<path d="M${x - 24} 46 q 0 -16 24 -16 t 24 16 t -24 16 q -4 0 -8 -1 l -8 10 l 1 -13 q -9 -4 -9 -12" fill="#fff" stroke="#5b3a1e" stroke-width="1.8"/><text x="${x}" y="52" font-size="17" text-anchor="middle" fill="#5b3a1e">${t}</text>`, { at: { "0-6": [0, 0, 0], [`${12 + i * 4}-34`]: [0, 0, 1], "42-100": [0, 0, 0] } })),
     ] },
   ], 0);
-
-// Pharaoh dreams of seven fat cows and seven thin ones (41:1-4). Joseph says the answer comes from
-// God (41:16, 25-36), and he is put in charge and stores up grain (41:41-49).
-const herd = (name, y, wait) => [0, 1, 2, 3, 4, 5, 6].map((i) => put(name, 172 + (i % 4) * 46 + (i > 3 ? 22 : 0), y + (i > 3 ? 26 : 0), 40, { ...air, loop: "breathe", wait: wait + i * 0.7 }));
-const dreams = (chapter) =>
-  storybook(chapter, "cows", "Pharaoh dreams of seven fat cows and seven thin cows, and he is troubled. Joseph tells him the meaning, which comes from God. Pharaoh puts Joseph in charge, and he stores up grain so people will have food.", [
-    { from: 1, words: "Pharaoh dreams of seven fat cows and seven thin cows, and he is troubled.", seconds: 12, parts: [
-      backdrop("egypt_hall"), paint(`<rect width="360" height="200" fill="#1d2450" opacity=".5"/>`), someone("pharaoh_troubled", 74, { size: 116 }), paint(`<path d="M150 92 C 118 60, 160 14, 206 26 C 230 4, 296 6, 312 26 C 356 28, 368 86, 336 104 C 344 150, 280 164, 244 146 C 200 164, 144 146, 150 92 Z" fill="#dff0f4" stroke="#fff" stroke-width="3"/><circle cx="126" cy="104" r="7" fill="#dff0f4"/><circle cx="112" cy="112" r="4" fill="#dff0f4"/>`),
-      ...herd("cow", 70, 0), ...herd("cow_thin", 118, 1).map((cow) => ({ ...cow, at: shows(38, 55) })),
-    ] },
-    { from: 14, words: "Joseph tells him the meaning, which comes from God.", seconds: 10, parts: [backdrop("joseph_interprets_pharaoh_dreams")] },
-    { from: 39, words: "Pharaoh puts Joseph in charge, and he stores up grain so people will have food.", seconds: 11, parts: [backdrop("joseph_governs_egypt_grain")] },
-  ]);
 
 // Joseph weeps and tells his brothers who he is; they are afraid. He forgives them (45:1-15; 50:15-21).
 const forgive = (chapter) =>
@@ -886,7 +863,7 @@ export const OLD_TESTAMENT_PAGES = {
   ladder: { caption: "God promises to be with Jacob wherever he goes", draw: ladder },
   brothers: { caption: "Jacob and Esau hug again", draw: brothers },
   joseph: { caption: "Joseph is taken far from home", draw: joseph },
-  dreams: { caption: "Joseph explains Pharaoh’s dreams", draw: dreams },
+  dreams: { caption: "Joseph explains Pharaoh’s dreams", draw: joseph },
   forgive: { caption: "Joseph forgives his brothers", draw: forgive },
   basket: { caption: "Baby Moses is kept safe", draw: babyMoses },
   bush: { caption: "God speaks to Moses from the burning bush", draw: bush },
