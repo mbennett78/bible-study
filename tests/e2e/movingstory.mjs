@@ -114,6 +114,7 @@ try {
     ["1SA", 18, "Jonathan"],
     ["1KI", 8, "watch"],
     ["1KI", 10, "Sheba"],
+    ["2KI", 5, "Jordan"],
     ["2KI", 6, "fire"],
     ["2KI", 19, "Hezekiah"],
     ["NEH", 8, "Ezra"],
