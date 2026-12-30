@@ -8,7 +8,7 @@ const still = { loop: "" };
 const at = (place, ...parts) => [backdrop(place), ...parts];
 const INK = "#4a2c18";
 const HOUSE = "ancient_temple_interior";
-const NIGHT = "home_night";
+const NIGHT = "temple_night";
 
 /* ---------- Hannah ---------- */
 const GO = 12;

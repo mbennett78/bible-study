@@ -724,17 +724,6 @@ const OLD_TESTAMENT = {
     [20, "Ahab calls Elijah his enemy. But Elijah tells him just what the LORD has said.", "hill_country_olive_fig_trees", [["grapevine", 322, 62, { y: 82, shade: false, loop: "" }], ["king_red_angry", 122, 118, angry], ["elijah_staff_serious", 232, 118, LEFT]]],
     [27, "Ahab is very sorry. God sees it, and holds back the trouble for a time.", "stone_hall", [["king_red_sad", 180, 120, cries]]],
   ]],
-  "2KI.5": ["Naaman washes in the river", [
-    [1, "Naaman is a great army commander in the land of Aram. But he has a disease on his skin.", "palace_windows", [["young_man_troubled_blue", 180, 120]]],
-    [2, "A young girl from Israel works for Naaman’s wife. She was taken away from her home. She says that God’s prophet could make Naaman well.", "home_room", [["girl_standing", 134, 90], ["young_woman_standing_gold", 226, 112, LEFT]]],
-    [5, "Naaman goes to Israel with silver, gold and a letter. The king of Israel is upset. He says that he is not God, and he cannot heal anyone!", "palace_throne", [["king_red_sad", 118, 122], ["young_man_troubled_blue", 238, 114, LEFT]]],
-    [9, "Naaman comes to Elisha’s house. Elisha sends someone out to tell him to wash seven times in the Jordan River.", "flat_roof_home", [["youth_rust", 112, 100], ["young_man_troubled_blue", 206, 114, LEFT], ["horse", 304, 104, LEFT]]],
-    [11, "Naaman is angry. He thought that Elisha would come out and pray for him. He starts to go home.", "wilderness_desert_road", [["young_man_troubled_blue", 180, 118]]],
-    [13, "His servants say that he would have done something hard, so why not do this easy thing?", "wilderness_desert_road", [["servant_male_jug", 98, 110], ["youth_rust", 164, 98], ["young_man_troubled_blue", 250, 114, LEFT]]],
-    [14, "Naaman goes down and dips in the river seven times, just as God’s prophet said. His skin is like a child’s, and he is well!", "nile_bank", [["servant_male_jug", 84, 106], ["young_man_standing_blue", 210, 116, LEFT]], { light: 210 }],
-    [15, "Naaman goes back to Elisha. He says that there is no God in all the earth except in Israel. Elisha will not take any gifts.", "flat_roof_home", [["elisha", 118, 118], ["young_man_standing_blue", 226, 114, LEFT]]],
-    [20, "But Elisha’s servant Gehazi runs after Naaman and asks for gifts. Then he lies to Elisha about it, and he gets the skin disease.", "home_room", [["elisha_sad", 116, 118], ["youth_rust_sad", 226, 100, LEFT]]],
-  ]],
   "2KI.6": ["God’s army of fire is all around Elisha", [
     [1, "Elisha’s friends are cutting down trees by the Jordan River. An iron ax head falls in, and it was borrowed!", "nile_shore", [["youth_rust_sad", 118, 100], ["elisha", 214, 114, LEFT], ["young_man_standing", 290, 108, LEFT]]],
     [6, "Elisha throws a stick into the water, and the iron floats! The man picks it up.", "nile_shore", [["elisha", 126, 116], ["youth_rust", 226, 100, LEFT]]],
