@@ -87,6 +87,7 @@ export const STORY_BOOKS = [
   ["Come to Me and rest", "MAT 11"],
   ["Jesus blesses the children", "MAT 19"],
   ["Jesus teaches about being ready", "MAT 25"],
+  ["Jesus is alive!", "MAT 28", 12],
   ["Jesus starts to teach and heal", "MRK 1", 6],
   ["Seeds, a lamp and a big storm", "MRK 4", 2],
   ["Jesus loves the little children", "MRK 10", 2],

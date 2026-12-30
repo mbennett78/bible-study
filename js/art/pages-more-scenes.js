@@ -720,11 +720,6 @@ const MORE_SCENES = {
     [32, "They climb into the boat, and the wind stops.", "calm_sea", [["peter_open", 132, 100, { y: 166, shade: false }], ["jesus", 196, 108, { y: 166, shade: false }], ["john_apostle", 246, 92, { flip: true, y: 164, shade: false }]], { behind: sail(180, 140, 1.15), front: boat(180, 140, 1.15) + waves("calm_waves", 166), dark: 0.25 }],
     [33, "Everyone in the boat worships Jesus. “Truly You are the Son of God!” they say.", "calm_sea", [["john_apostle", 120, 92, { y: 164, shade: false }], ["jesus", 180, 110, { y: 166, shade: false }], ["peter_open", 240, 98, { flip: true, y: 166, shade: false }]], { behind: sail(180, 140, 1.15), front: boat(180, 140, 1.15) + waves("calm_waves", 166), dark: 0.25, light: 180 }],
   ] },
-  "MAT.28": { pages: [
-    [5, "“Do not be afraid,” the angel tells the women. “He is not here; He has risen, just as He said! Come, see the place where He lay.”", "empty_tomb_sunrise", [["mary_magdalene_awe", 54, 108], ["young_woman_standing_blue", 118, 104], ["angel_standing", 290, 122, LEFT]], { light: 290 }],
-    [8, "The women hurry away to tell the disciples. They are afraid, and full of joy too!", "desert_road_dawn", [["young_woman_worried_rust", 146, 110], ["young_woman_joyful_blue", 220, 110]]],
-    [11, "Some of the guards tell the leaders all that happened. The leaders give them money to say that the disciples took Jesus’ body in the night. But that is not true.", "stone_hall", [["zechariah_priest_neutral", 82, 114], ["elder_red", 152, 108], ["roman_tomb_guard_a_alert", 240, 110, LEFT], ["roman_tomb_guard_b_alert", 306, 110, LEFT]], { dark: 0.15 }],
-  ] },
   "MRK.10": { starts: { 46: 49 }, pages: [
     [46, "A blind man named Bartimaeus sits beside the road. He hears that Jesus is coming, and he cries out, “Jesus, Son of David, have mercy on me!”", "ancient_fortress_gate", [["sick_man_sitting_begging", 180, 112]]],
     [15, "“Anyone who does not receive the kingdom of God like a little child will never enter it,” Jesus says. He takes the children in His arms and blesses them.", "flat_roof_home", [["boy_standing", 96, 84], ["jesus", 176, 120], ["girl_joyful", 250, 84, LEFT], ["young_woman_standing_blue", 312, 106, LEFT]], { light: 176 }],
