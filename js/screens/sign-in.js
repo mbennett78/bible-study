@@ -244,7 +244,10 @@ export function initSignIn() {
   } catch {
     /* storage blocked */
   }
-  STARTER_PASSWORD = String((window.BIBLE_CONFIG || {}).starterPassword || "biblestudy").toLowerCase(); // replaced after the first sign-in
+  // A first password that has to be replaced: the one in js/config.js if a family set one, or else the
+  // app's own name, which anyone could guess.
+  const appName = $("meta[name=apple-mobile-web-app-title]").content.replace(/\s/g, "");
+  STARTER_PASSWORD = String((window.BIBLE_CONFIG || {}).starterPassword || appName).toLowerCase();
   // "Show" buttons beside password boxes, for anyone who finds the dots hard to check.
   document.addEventListener("click", (e) => {
     const b = e.target.closest?.(".pw-show");
