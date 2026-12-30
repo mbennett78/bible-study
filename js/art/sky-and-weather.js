@@ -121,7 +121,7 @@ export const snowMelts = { seconds: SECONDS, parts: [
 export const warmAtHome = { seconds: SECONDS, parts: [
   backdrop("home_room"),
   paint(`<svg x="64" y="41" width="63" height="55" viewBox="64 41 63 55"><rect x="64" y="41" width="63" height="55" fill="#dfeaf4" opacity=".55"/><path d="M64 96 V 80 C 82 74, 104 82, 127 76 V 96 Z" fill="#f7fbff"/>${Array.from({ length: 20 }, (_, i) => `<circle cx="${66 + ((i * 23) % 60)}" cy="${43 + ((i * 17) % 50)}" r="${0.9 + (i % 3) * 0.4}" fill="#fff"/>`).join("")}</svg>`),
-  put("campfire", 180, 197, 54, { loop: "flicker" }), paint(shine(180, 178, 96, "#ffd98a", 0.55), { loop: "flicker" }),
+  put("lamp_on_table", 190, 196, 66), paint(shine(190, 176, 96, "#ffd98a", 0.55), { loop: "flicker" }),
   someone("girl_joyful", 88, { size: 86 }), someone("young_woman_joyful_gold", 128, { size: 112, talks: true }), someone("boy_standing", 252, { ...LEFT, size: 84, hops: true }),
 ] };
 // Lightning far away, rain, and wind that does what God says.

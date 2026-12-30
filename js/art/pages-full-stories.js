@@ -99,8 +99,8 @@ const OLD_TESTAMENT = {
     [7, "Isaac is afraid that someone will kill him, so he says that Rebekah is his sister. But she is his wife.", "village_road", [["young_woman_standing_blue", 90, 108], ["isaac_sad", 160, 116, { talks: true }], ["man_blue", 262, 110, LEFT]]],
     [9, "The king finds out that it isn’t true. He tells all his people not to hurt Isaac or his wife.", "green_pasture", [["king_red", 100, 120, { talks: true }], ["isaac_sad", 214, 114, LEFT], ["young_woman_standing_blue", 286, 108, LEFT]]],
     [12, "God blesses Isaac. He has big crops and many sheep and cows. His neighbors are jealous, and they fill his wells with dirt.", "hill_country_olive_fig_trees", [["isaac", 128, 116], ["wheat_and_barley", 56, 88, { y: 194, loop: "sway" }], ["lamb", 206, 54, { y: 194 }], ["man_green_sad", 292, 112, { ...LEFT, shakes: true }]]],
-    [17, "Isaac moves away and digs a new well, but others say the water is theirs. He digs another, and they quarrel about that one too.", "desert_bend", [["cistern", 188, 96, { loop: "" }], ["isaac_sad", 96, 114], ["man_green_angry", 262, 112, { ...LEFT, talks: true }], ["elisha_sad", 324, 106, { ...LEFT, talks: true, start: 3 }]]],
-    [18, "Isaac opens the wells that his father Abraham dug long ago, and he gives them the same names again.", "desert_bend", [["cistern", 188, 96, { loop: "" }], ["isaac", 96, 116, { talks: true }], ["servant_male_jug", 278, 106, { ...LEFT, bows: true }]]],
+    [17, "Isaac moves away. He opens the wells that his father Abraham dug long ago, and gives them the same names again.", "desert_bend", [["cistern", 188, 96, { loop: "" }], ["isaac", 96, 116, { talks: true }], ["servant_male_jug", 278, 106, { ...LEFT, bows: true }]]],
+    [19, "He digs a new well too, but others say the water is theirs. He digs another, and they quarrel about that one too.", "desert_bend", [["cistern", 188, 96, { loop: "" }], ["isaac_sad", 96, 114], ["man_green_angry", 262, 112, { ...LEFT, talks: true }], ["elisha_sad", 324, 106, { ...LEFT, talks: true, start: 3 }]]],
     [22, "Isaac does not fight. He moves on and digs again, and this time nobody quarrels. Now there is room for everyone!", "desert_bend", [["cistern", 188, 96, { loop: "" }], ["isaac", 96, 118], ["youth_rust", 270, 96, { ...LEFT, hops: true }], ["girl_joyful", 322, 82, { ...LEFT, hops: true }]]],
     [24, "That night the LORD tells Isaac not to be afraid. Isaac builds an altar and prays.", "hills_night", [["isaac", 108, 116, { bows: true }]], { behind: altar(216, 186, 1), light: 180 }],
     [26, "The king comes to make peace. Isaac makes a feast for him, and they promise not to hurt each other.", "hills_dusk", [["isaac", 82, 114, { talks: true }], ["king_red", 284, 118, { ...LEFT, talks: true, start: 5 }], ["flatbread_plate", 182, 44, { y: 190, loop: "" }]], { behind: CLOTH }],
@@ -165,7 +165,7 @@ const OLD_TESTAMENT = {
     [33, "When he has finished speaking, Jacob lies down and dies.", "home_night", [["joseph_egypt_sad", 60, 116, { ...cries, bows: true }], ["jacob_older_ill", 184, 158, { y: 200, loop: "" }], ["man_blue_sad", 310, 108, LEFT]], { hush: true }],
   ]],
   "GEN.50": ["Joseph tells his brothers that God turned the wrong they did into good", [
-    [1, "Jacob dies, and Joseph cries for him. The family takes him home to be buried, just as he asked.", "hills_dusk", [["joseph_egypt_sad", 122, 118, { ...cries, bows: true }], ["judah", 210, 110, LEFT], ["man_green_sad", 284, 108, LEFT]], { hush: true }],
+    [1, "Joseph cries for his father. The family takes him home to be buried, just as he asked.", "hills_dusk", [["joseph_egypt_sad", 122, 118, { ...cries, bows: true }], ["judah", 210, 110, LEFT], ["man_green_sad", 284, 108, LEFT]], { hush: true }],
     [15, "Now the brothers are afraid that Joseph is still angry with them. They ask him to forgive them, and Joseph cries.", "egypt_hall", [["reuben", 62, 104, { bows: true }], ["asher", 124, 104, { bows: true }], ["judah", 184, 106, { bows: true }], ["joseph_egypt_sad", 284, 118, criesLeft]]],
     [19, "Joseph tells them not to be afraid. They meant to hurt him, but God used it for good, to save many lives.", "joseph_reveals_himself", []],
     [22, "Joseph lives to be very old. He says that one day God will take His people back to the land He promised.", "hills_dusk", [["old_man_joyful", 116, 116, { talks: true }], ["girl_standing", 192, 86, LEFT], ["boy_standing", 246, 86, LEFT], ["man_green", 306, 108, LEFT]]],
@@ -678,7 +678,7 @@ const OLD_TESTAMENT = {
     [7, "The stones are cut far away, so no one hears a hammer at the temple while it is being built.", "wilderness_desert_road", [["stones", 196, 112, { loop: "" }], ["man_green", 96, 110, { bows: true }], ["youth_rust", 292, 96, { ...LEFT, bows: true, start: 3 }]]],
     [11, "God tells Solomon that if he obeys, He will live among His people and never leave them.", "palace_night", [["solomon", 180, 122]], { light: 180 }],
     [14, "Inside, the walls are cedar wood, carved with flowers and palm trees. Then everything is covered with gold.", "ancient_temple_interior", [["solomon", 180, 118]]],
-    [38, "After seven years, the temple is finished.", { seconds: GOES_UP, parts: templeGoesUp() }],
+    [38, "Up and up it goes! The work takes seven years.", { seconds: GOES_UP, parts: templeGoesUp() }],
   ]],
   "1KI.10": ["The queen of Sheba visits King Solomon", [
     [1, "The queen of Sheba hears about Solomon. She comes a long way, with camels carrying spices, gold and jewels.", "wilderness_desert_road", [["camel_saddled", 74, 112], ["queen_of_sheba", 178, 116], ["young_woman_standing_gold", 254, 106], ["camel_saddled", 322, 100, { y: 180 }]]],
