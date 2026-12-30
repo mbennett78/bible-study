@@ -9,6 +9,7 @@ import { DAY_SECONDS, DUST_SECONDS, GROW_SECONDS, LAND_SECONDS, LEAP_SECONDS, LI
 import { furnace } from "./friends-in-the-fire.js";
 import { burningBushStory } from "./burning-bush.js";
 import { elijahStory } from "./elijah-the-prophet.js";
+import { josephForgives } from "./joseph-forgives.js";
 import { letMyPeopleGo } from "./let-my-people-go.js";
 import { joseph } from "./joseph-the-dreamer.js";
 import { wallsOfJericho } from "./walls-of-jericho.js";
@@ -390,13 +391,6 @@ const babel = (chapter) =>
       ...[[92, "△ ○"], [168, "□ ~"], [246, "◇ +"], [306, "∩ ∴"]].map(([x, t], i) => paint(`<path d="M${x - 24} 46 q 0 -16 24 -16 t 24 16 t -24 16 q -4 0 -8 -1 l -8 10 l 1 -13 q -9 -4 -9 -12" fill="#fff" stroke="#5b3a1e" stroke-width="1.8"/><text x="${x}" y="52" font-size="17" text-anchor="middle" fill="#5b3a1e">${t}</text>`, { at: { "0-6": [0, 0, 0], [`${12 + i * 4}-34`]: [0, 0, 1], "42-100": [0, 0, 0] } })),
     ] },
   ], 0);
-
-// Joseph weeps and tells his brothers who he is; they are afraid. He forgives them (45:1-15; 50:15-21).
-const forgive = (chapter) =>
-  storybook(chapter, "forgive", "Joseph's brothers are afraid when they learn who he is. Joseph cries. He tells them not to be afraid, for God used it all to save lives, and he hugs them. Their father Jacob hears that Joseph is alive.", [
-    { from: 1, words: "Joseph cries and tells his brothers who he is. They are afraid, but he tells them God sent him ahead to save lives, and he hugs them.", seconds: 12, parts: [backdrop("joseph_reveals_himself")] },
-    { from: 25, words: "The brothers tell Jacob that Joseph is alive! He cannot believe it, until he sees the wagons Joseph sent.", seconds: 11, parts: [backdrop("jacob_learns_joseph_alive")] },
-  ]);
 
 // Jacob, his father's blessing, and Esau's tears (Genesis 27:18-29, 30-38).
 const blessing = (chapter) =>
@@ -785,7 +779,7 @@ export const OLD_TESTAMENT_PAGES = {
   brothers: { caption: "Jacob and Esau hug again", draw: brothers },
   joseph: { caption: "Joseph is taken far from home", draw: joseph },
   dreams: { caption: "Joseph explains Pharaoh’s dreams", draw: joseph },
-  forgive: { caption: "Joseph forgives his brothers", draw: forgive },
+  forgive: { caption: "Joseph forgives his brothers", draw: josephForgives },
   basket: { caption: "Baby Moses is kept safe", draw: babyMoses },
   bush: { caption: "God speaks to Moses from the burning bush", draw: burningBushStory },
   pharaoh: { caption: "Moses and Aaron ask Pharaoh to let God’s people go", draw: letMyPeopleGo },
