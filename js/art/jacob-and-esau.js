@@ -1,6 +1,6 @@
 // Jacob and Esau (Genesis 25, 27 and 28): the twins, the stew, the blessing, and the stairway in Jacob's dream.
 import { backdrop, changes, paint, put, someone, storybook } from "./picture-book.js";
-import { timeline, walking } from "./real-motion.js";
+import { timeline, traveling, walking } from "./real-motion.js";
 import { beam, shaded, shadow, shine, starlight, tent } from "./scenery.js";
 
 const LEFT = { flip: true };
@@ -51,7 +51,7 @@ const goesAway = () => at("hills_dusk",
 const GOATS = 12;
 const bringsGoats = () => at(CAMP,
   camp(292), someone("rebekah_standing", 292, { size: 110, ...LEFT }),
-  walking(GOATS, [put("goat", 10 - FAR, 196, 62, still), put("goat", 66 - FAR, 198, 58, still)], [[0.6, 0, 194], [7.6, FAR + 84, 194]], { step: 0.42, hop: 1.8, inside: true, held: [FAR + 84, 0] }),
+  ...traveling(GOATS, [["goat", 10 - FAR, 62, 196], ["goat", 66 - FAR, 58, 198]], FAR + 84, [0.6, 7.6], { step: 0.42 }),
   walking(GOATS, [put("jacob_young_worried", 60 - FAR, 194, 110, still)], [[0.4, 60 - FAR, 194], [7.4, 50, 194]], { step: 0.52, hop: 1.8, held: [FAR - 10, 0] }),
 );
 const DRESSES = 12;
