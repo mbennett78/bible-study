@@ -1,5 +1,5 @@
 // Recorded voices for the kids' story books. Every page's words have their own small sound file in
-// voices/stories, made ahead of time (tools/voices).
+// voices/stories (female) and in voices/stories-male, made ahead of time (tools/voices).
 
 // A file name made from the words themselves (the cyrb53 hash). When the words change, so does the
 // name, and an old recording can never play over new words.
@@ -15,4 +15,5 @@ export function recordingName(words) {
   return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
 }
 
-export const storyRecording = (words) => `voices/stories/${recordingName(words)}.m4a`;
+export const storyRecording = (words, voice) =>
+  `voices/${voice === "male" ? "stories-male" : "stories"}/${recordingName(words)}.m4a`;

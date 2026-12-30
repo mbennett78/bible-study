@@ -5,9 +5,6 @@
 window.BIBLE_CONFIG = {
   supabaseUrl: "https://cyelhrnrfbtfpeyrcxkv.supabase.co",
   supabaseAnonKey: "sb_publishable_KxpSSotz-ak6XXOE92nSKQ_cypwLp7m",
-  // The first-time password you give each new family member. The app makes them replace it
-  // right after their first sign-in and never accepts it as a new password.
-  starterPassword: "biblestudy",
 };
 // Always use the private (https) address, so Safari never shows "Not Secure" and nobody types a
 // password on an open page. (A copy running on your own computer is left alone.)

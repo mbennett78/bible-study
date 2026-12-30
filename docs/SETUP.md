@@ -29,7 +29,8 @@ device, with no sign-in, backup or built-in helper.
    and Run. It is safe to run again after updates.
 3. Project Settings, API: copy the **Project URL** and the **publishable (anon) key** into
    `js/config.js` as `supabaseUrl` and `supabaseAnonKey`. Never use the `service_role` key.
-4. Choose a `starterPassword` in `js/config.js`. Each person replaces it at first sign-in.
+4. Optional: choose a `starterPassword` in `js/config.js`. Each person replaces it at first sign-in, but
+   the file is public, so the family code (step 4) is safer.
 
 ## 4. Lock down sign-in
 

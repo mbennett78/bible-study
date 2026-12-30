@@ -191,7 +191,11 @@ try {
     "iPad: it says what to do if nothing is heard",
     /Silent Mode/.test(await pad.textContent("#soundHint")),
   );
+  await pad.waitForTimeout(400);
+  const marked = () => pad.$$eval("#reader .speaking", (all) => all.map((el) => el.textContent).join("|"));
+  check("iPad: the part being read is marked", (await marked()) === "First words.", await marked());
   await pad.click("#playBtn"); // pause
+  check("iPad: pausing takes the mark off the words", (await marked()) === "", await marked());
   check(
     "iPad: pausing hands the speaker back and hides the hint",
     await pad.evaluate(
@@ -203,12 +207,13 @@ try {
   list = await heardOn();
   check(
     "iPad: pause then play straight away is still heard, from the same place",
-    list.length === 2 && list[1].text === list[0].text,
+    list.length === 3 && list[2].text === list[1].text,
     JSON.stringify(list),
   );
   await pad.waitForTimeout(1900);
   list = await heardOn();
   check("iPad: it reads through to the end", /Third/.test(list.at(-1).text), JSON.stringify(list));
+  check("iPad: nothing stays marked at the end", (await marked()) === "", await marked());
   check("iPad: the tip above the chapter isn't read", !/Tap any word/.test(JSON.stringify(list)));
   check("iPad: the button says Read aloud at the end", (await label()) === "Read aloud", await label());
   await pad.evaluate(() => {
