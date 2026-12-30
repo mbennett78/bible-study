@@ -636,5 +636,50 @@ export default {
     read: "Their father has died, and Joseph's brothers are afraid that he has only been waiting to pay them back. Joseph weeps when he hears it. He doesn't call what they did good. He calls it evil, and then he speaks kindly to them.",
     reflect: "Is there a hard thing in your past that you see differently now than you did then?",
     extra: [{ about: "Movies and books", ask: "Think of a story about someone who had the power to get even and didn't. What did it cost them?" }],
+    parts: [
+      {
+        verses: "1-14",
+        title: "Time to grieve",
+        quote: "Then Joseph fell upon his father's face, wept over him, and kissed him.",
+        read: "Joseph is one of the most powerful men in Egypt, and he cries in front of everyone. Seventy days of mourning follow, then a long journey to bury Jacob where he asked to be buried. Even the neighbors notice how deep the sorrow is.",
+        asks: [
+          "How did the family you grew up in handle grief? What would you keep, and what would you change?",
+          "Joseph keeps a promise he made to his father. What promise to someone are you still carrying?",
+        ],
+      },
+      {
+        verses: "15-18",
+        title: "Still afraid",
+        quote: "What if Joseph bears a grudge?",
+        read: "Joseph had wept over his brothers and fed their families for years. They still aren't sure of him. They send a message before they come themselves, and then they offer to be his slaves. Guilt has kept them waiting for the bill.",
+        asks: [
+          "Has someone forgiven you, and you still find it hard to believe? What makes it hard?",
+          "Why do you think Joseph wept when the message came?",
+        ],
+      },
+      {
+        verses: "19-21",
+        title: "Not in God's place",
+        quote: "As for you, what you intended against me for evil, God intended for good",
+        read: "Joseph says two things together. What they did was evil. And God was doing something else with it. He can say this about his own life, looking back. Then he does something plain: he promises to look after them and their children.",
+        asks: [
+          "What is the difference between forgiving a wrong and saying that it didn't matter?",
+          "Joseph's kindness had food in it. When you make peace with someone, what could you do as well as say?",
+        ],
+      },
+      {
+        verses: "22-26",
+        title: "Looking ahead",
+        quote: "God will surely attend to you, and then you must carry my bones up from this place.",
+        read: "Genesis began with a garden and it ends with a coffin in Egypt. Joseph dies far from the land he was promised. But he has asked for something that only makes sense if God isn't finished yet.",
+        asks: ["What do you hope for that you may not live to see?", "What would you like the people after you to carry on?"],
+      },
+    ],
+    today: {
+      title: "The men who called her Makhulu",
+      read: "In 1993 Amy Biehl, an American student, was killed near Cape Town, South Africa. Four men were found guilty. In 1998 the country's Truth and Reconciliation Commission granted them amnesty, and Amy's parents, Peter and Linda, supported it. Two of the men later worked beside Linda at the foundation that carries Amy's name, with young people. One called her Makhulu, which means grandmother or wise woman.\nLinda has said that people forgive so they don't have to carry the pain, and that the hard work is what comes next, reconciliation. Not every family can do this, or should be asked to. The Biehls chose it for themselves.",
+      from: [{ who: "Greater Good Magazine, UC Berkeley, September 2004", url: "https://greatergood.berkeley.edu/article/item/making_change" }],
+      ask: "Forgiving and being close again are two different steps. Where have you seen one without the other?",
+    },
   },
 };

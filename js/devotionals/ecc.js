@@ -38,6 +38,41 @@ export default {
     read: "The poem has fourteen pairs. Some are happy and some are hard: birth and death, weeping and laughing, tearing and mending. It doesn't ask us to like every season. It says that each one has its time.",
     reflect: "Is there something it's time to begin? Something it's time to let go of?",
     extra: [{ about: "Family", ask: "What season of your family's life do you miss the most?" }],
+    parts: [
+      {
+        verses: "1-8",
+        title: "Fourteen pairs",
+        quote: "a time to be silent and a time to speak",
+        read: "Read the pairs out loud and they begin to sound like breathing. Most of them happen to us or around us. A few are choices: to keep or discard, to speak or be silent, to embrace or hold back. Knowing which time it is can be the hard part.",
+        asks: ["Which is harder for you to get right: when to speak, or when to be silent?", "What are you keeping that it may be time to discard?"],
+      },
+      {
+        verses: "9-15",
+        title: "Eternity in the heart",
+        quote: "He has also set eternity in the hearts of men",
+        read: "The writer sees two things. Everything is beautiful in its time, and nobody can see the whole of it. We're made to wonder about more than we can work out. In the meantime he recommends eating, drinking, doing good and finding satisfaction in our work.",
+        asks: [
+          "When do you feel most strongly that there must be more than this?",
+          "What simple thing today, such as a meal or a job done well, could you receive as a gift?",
+        ],
+      },
+      {
+        verses: "16-22",
+        title: "Honest about the end",
+        quote: "All go to one place; all come from dust, and all return to dust.",
+        read: "Here the writer looks at injustice, and at death, and doesn't look away. He asks, “Who knows?” about what comes after. Other parts of the Bible say more about that. This chapter lets the question be asked, and then goes back to the day in front of us.",
+        asks: [
+          "What question about life and death have you never quite said out loud?",
+          "If you remembered this week that time is short, what would you do a little differently?",
+        ],
+      },
+    ],
+    today: {
+      title: "Six words of his own",
+      read: "When Pete Seeger made a song out of this chapter in the 1950s, he changed very little. He added the title words, “Turn! Turn! Turn!,” and one last line: “a time for peace, I swear it's not too late.” The Byrds recorded it, and in December 1965 it was the number one song in America.\nSeeger later kept only a small part of the money for the words. He said he had written “six words and one more word repeated three times.” The rest already belonged to Ecclesiastes. The poem ends with “a time for peace” too, but it leaves the reader to decide what to say next.",
+      from: [{ who: "Wikipedia: Turn! Turn! Turn!", url: "https://en.wikipedia.org/wiki/Turn!_Turn!_Turn!" }],
+      ask: "If you could add one line of your own to the end of this poem, what would it say?",
+    },
   },
   4: {
     think: [
