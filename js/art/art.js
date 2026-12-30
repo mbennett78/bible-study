@@ -1282,7 +1282,7 @@ const STORIES = {
   children: ["MAT.19", "MRK.10", "LUK.18"], peter: ["ACT.12"], forgive: ["GEN.42", "GEN.43", "GEN.44", "GEN.45"], hannah: ["1SA.1", "1SA.2"], prison: ["ACT.16"], oil: ["2KI.4"], josiah: ["2KI.22", "2KI.23", "2CH.34"], mite: ["MRK.12", "LUK.21"], philip: ["ACT.8"],
   abram: ["GEN.12"], ravens: ["1KI.17"], bones: ["EZK.37"], roof: ["MRK.2"], healings: ["MAT.9"], mountain: ["MAT.17", "MRK.9"], arrest: ["JHN.18"], eutychus: ["ACT.20"], blind: ["JHN.9"], cain: ["GEN.4"], rock: ["EXO.17"], spies: ["NUM.13"], balaam: ["NUM.22"], writing: ["DAN.5"], potter: ["JER.18"], whisper: ["1KI.19"], newearth: ["REV.21", "REV.22"], bethesda: ["JHN.5"], mercy: ["JHN.8"], calling: ["MAT.4"], parables: ["MAT.13"], ready: ["MAT.25"], patmos: ["REV.1"], calf: ["EXO.32"], rooftop: ["2SA.11"], kingdavid: ["2SA.6"], nathan: ["2SA.12"], visitors: ["GEN.18"], stew: ["GEN.25"], vegetables: ["DAN.1"],
   jairus: ["MRK.5"], well: ["JHN.4"], lostsheep: ["MAT.18"], lepers: ["LUK.17"], ascension: ["ACT.1"], gate: ["ACT.3"],
-  annunciation: ["LUK.1"], shepherds: ["LUK.2"], pharaoh: ["EXO.5", "EXO.6", "EXO.7", "EXO.8", "EXO.9", "EXO.10", "EXO.11"], passover: ["EXO.12"], anointing: ["1SA.16"], naaman: ["2KI.5"], solomon: ["1KI.3"],
+  annunciation: ["LUK.1"], shepherds: ["LUK.2"], pharaoh: ["EXO.5", "EXO.6", "EXO.7", "EXO.8", "EXO.9", "EXO.10", "EXO.11"], passover: ["EXO.12"], anointing: ["1SA.16"], naaman: ["2KI.5"], ruth: ["RUT.1", "RUT.2", "RUT.3", "RUT.4"], solomon: ["1KI.3"],
   jobfriends: Array.from({ length: 30 }, (_, i) => `JOB.${i + 2}`), jobstorm: ["JOB.38", "JOB.39", "JOB.40", "JOB.41"], jobhappy: ["JOB.42"],
 };
 

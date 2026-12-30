@@ -18,6 +18,7 @@ import { joseph } from "./joseph-the-dreamer.js";
 import { wallsOfJericho } from "./walls-of-jericho.js";
 import { danielAndTheLions } from "./daniel-and-the-lions.js";
 import { davidIsChosen } from "./david-is-chosen.js";
+import { ruthAndBoaz } from "./ruth-and-boaz.js";
 import { naamanInTheRiver } from "./naaman-in-the-river.js";
 import { RIVER_SECONDS, amongTheReeds, heIsCrying, makingTheBasket, princessSees, sisterWatches } from "./moses-basket.js";
 import { samsonStory } from "./samson.js";
@@ -719,6 +720,7 @@ export const OLD_TESTAMENT_PAGES = {
   jordan: { caption: "God’s people cross the Jordan on dry ground", draw: jordan },
   walls: { caption: "The walls of Jericho fall down", draw: wallsOfJericho },
   gideon: { caption: "God helps Gideon and his few men", draw: gideonStory },
+  ruth: { caption: "Ruth stays with Naomi and gathers grain in the field of Boaz", draw: ruthAndBoaz },
   hannah: { caption: "Hannah prays, and God gives her Samuel", draw: hannahAndSamuel },
   samuel: { caption: "Samuel listens when God calls", draw: hannahAndSamuel },
   anointing: { caption: "God chooses David", draw: davidIsChosen },
