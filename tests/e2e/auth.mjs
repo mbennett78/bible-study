@@ -8,7 +8,7 @@ import { chromium, serve, check, finish, fakeSupabase, signInPage } from "./harn
 const site = await serve();
 const browser = await chromium.launch();
 const people = [
-  { id: "mary", email: "mary@example.com", password: "biblestudy", app: { role: "organizer" } },
+  { id: "mary", email: "mary@example.com", password: "first-one-1", app: { role: "organizer" } },
   { id: "dad", email: "dad@example.com", password: "olive-tree-7", meta: { own_password: true } },
 ];
 const fake = fakeSupabase(people);
@@ -40,7 +40,7 @@ try {
     check("sign-in screen shows when signed out", await visible(page, "#gate"));
     check(
       "starter password is not printed on the sign-in screen",
-      !(await text(page, "#gate")).toLowerCase().includes("biblestudy"),
+      !(await text(page, "#gate")).toLowerCase().includes("first-one-1"),
     );
     await signIn(page, "mary@example.com", "wrong");
     check(
@@ -50,7 +50,7 @@ try {
     );
     await page.click(".pw-show[data-show=gatePassword]");
     check("Show reveals the password", (await page.getAttribute("#gatePassword", "type")) === "text");
-    await signIn(page, "Mary@Example.com ", "biblestudy");
+    await signIn(page, "Mary@Example.com ", "first-one-1");
     check("email is matched without caring about capitals or spaces", !(await visible(page, "#gate")));
     check("first-time setup opens", await page.$eval("#setup", (d) => d.open));
     // Walk to the password step.
@@ -70,7 +70,7 @@ try {
       "an empty box says to type a password, not that it's too short",
       /Type the password/.test(await text(page, "#setupPwMsg")),
     );
-    await page.fill("#setupPw", "biblestudy");
+    await page.fill("#setupPw", "first-one-1");
     await page.click("#setupPwSave");
     check(
       "the starter password is refused as a new one",
@@ -184,7 +184,7 @@ try {
     check("back to the sign-in screen after signing out", await visible(page, "#gate"));
     check(
       "old password no longer works",
-      (await signIn(page, "mary@example.com", "biblestudy"),
+      (await signIn(page, "mary@example.com", "first-one-1"),
       /don't match/.test(await text(page, "#gateErr"))),
     );
     check("no page errors (first device)", !page.errors.length, page.errors.join(" | "));
