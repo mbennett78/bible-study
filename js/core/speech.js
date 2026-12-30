@@ -266,6 +266,10 @@ export class Reader {
       this.audio = new Audio();
       this.audio.preload = "auto";
       this.audio.addEventListener("timeupdate", () => this.#followAudio());
+      // The device paused it, for a phone call or a song: show that here too.
+      this.audio.addEventListener("pause", () => {
+        if (this.usingAudio && this.playing && this.audio.paused && !this.audio.ended) this.pause();
+      });
       this.audio.addEventListener("ended", () => {
         if (!this.usingAudio) return;
         this.playing = false;
@@ -302,6 +306,7 @@ export class Reader {
   // Plays the recording, starting from the part that's highlighted.
   #resumeAudio() {
     this.playing = true;
+    this.onChunk?.(this.index);
     this.audio.playbackRate = this.rate;
     this.audio.volume = this.volume;
     // Start where the highlighted part is, roughly, after "back" or a chapter reload.
@@ -377,6 +382,7 @@ export class Reader {
     if (this.index >= this.chunks.length) {
       this.playing = false;
       closeSpeaker();
+      this.onChunk?.(-1);
       this.onState?.("ended");
       this.onEnd?.();
       return;
@@ -395,9 +401,11 @@ export class Reader {
       if (how === "silent") this.onSilent?.();
     });
   }
-  // Stops for now and remembers the place.
+  // Stops for now and remembers the place. The highlight goes, so it can't be mistaken for a mark
+  // someone made; play() puts it back.
   pause() {
     this.playing = false;
+    this.onChunk?.(-1);
     if (this.usingAudio && this.audio) this.audio.pause();
     stopSaying(); // stopping, then starting again from the same piece, is more reliable than pause() on iOS
     this.onState?.("paused");
@@ -425,7 +433,7 @@ export class Reader {
     if (this.usingAudio && this.audio) {
       this.index = Math.max(0, this.index - 1);
       this.audio.currentTime = this.#timeAt(this.index);
-      if (!was) this.onChunk?.(this.index);
+      if (was) this.onChunk?.(this.index);
       return;
     }
     this.stop();
@@ -619,7 +627,10 @@ let voiceReady = false; // a tap has already let the app talk
 
 // Says one short piece of text aloud (an answer from the study buddy), in the chosen voice.
 //   unasked: true when nobody tapped to hear it, so it stays quiet in Silent Mode.
-export function sayAloud(text, { voiceName = "", rate = 1, pitch = 1, volume = 1, unasked = false, onDone } = {}) {
+export function sayAloud(
+  text,
+  { voiceName = "", rate = 1, pitch = 1, volume = 1, unasked = false, onDone } = {},
+) {
   if (!canSpeak) {
     onDone?.();
     return;
