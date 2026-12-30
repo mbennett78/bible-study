@@ -48,7 +48,8 @@
 }
 .story-book button:disabled { opacity: .45; }
 .sb-top .ws-close { width: auto; padding: 0 16px; font-size: 1rem; white-space: nowrap; }
-.sb-top [data-zoom] { padding: 0; line-height: 0; }
+.sb-top :is([data-zoom], #storyVoice) { padding: 0; line-height: 0; }
+#storyVoice .sb-face { width: 40px; height: 40px; }
 .sb-top [data-zoom] svg { width: 26px; height: 26px; }
 .sb-stage { min-width: 0; text-align: center; }
 #storyArt { width: var(--pic); margin: 0 auto; }
@@ -106,8 +107,11 @@
 .sb-bars i:nth-child(3) { height: 11px; }
 .sb-bars i:nth-child(4) { height: 13px; }
 .sb-bars i:nth-child(5) { height: 16px; }
-.story-book .sb-side .sb-listen:not(.sb-main) { display: inline-flex; align-items: center; gap: 8px; min-height: 56px; background: #ffd45e; color: #3a2a12; box-shadow: none; border-radius: 28px; font-size: 1.2rem; }
-.sb-listen svg { width: 32px; height: 32px; }
+.sb-side .sb-who { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 12px 0 2px; font-size: 1.2rem; font-weight: 700; }
+.sb-who svg { width: 26px; height: 26px; }
+.sb-voices { display: flex; justify-content: center; gap: 4px; }
+.story-book .sb-side .sb-listen { display: inline-flex; align-items: center; gap: 8px; min-height: 58px; padding: 0 20px 0 10px; background: #ffd45e; color: #3a2a12; box-shadow: none; border-radius: 28px; font-size: 1.2rem; }
+.sb-listen svg { flex: none; width: 46px; height: 46px; }
 .reading .sb-speak.on .sb-waves { animation: sbSpeak .9s ease-in-out infinite alternate; }
 @keyframes sbSpeak { from { opacity: .25; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .reading .sb-speak.on .sb-waves { animation: none; } }
@@ -117,13 +121,19 @@
 .sb-quote { margin: 6px 12px 0; font: italic .78rem var(--serif); }
 .sb-quote a { color: inherit; }
 
+@media (max-width: 359px) {
+  .story-book[data-at="page"] #storyName { visibility: hidden; } /* no room beside the buttons */
+  .story-book .sb-side .sb-listen { gap: 5px; margin: 3px 2px; padding: 0 12px 0 6px; }
+}
+
 /* The picture from the Bible page, by itself */
 .story-book[data-at="look"] { --pic: min(100vw, 180dvh - 130px - 1.8 * (var(--top-clear) + env(safe-area-inset-bottom))); }
 .story-book[data-at="look"] :is(.sb-words, .sb-turn, .sb-gentle, .sb-quote) { display: none; }
 .story-book[data-at="look"] #storyName { visibility: hidden; }
+.story-book[data-at="look"] #storyVoice { display: none; }
 
 /* The cover, and The End: a closed book, with its spine on the left */
-.story-book:is([data-at="cover"], [data-at="end"]) :is(#storyName, [data-zoom], .sb-words, .sb-turn, .sb-gentle, .sb-quote) { display: none; }
+.story-book:is([data-at="cover"], [data-at="end"]) :is(#storyName, #storyVoice, [data-zoom], .sb-words, .sb-turn, .sb-gentle, .sb-quote) { display: none; }
 .story-book:is([data-at="cover"], [data-at="end"]) .sb-top { justify-content: flex-end; }
 .story-book:is([data-at="cover"], [data-at="end"]) .sb-card {
   --pic: 100%;

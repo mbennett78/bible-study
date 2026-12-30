@@ -25,7 +25,7 @@ try {
     );
     await ctx.route(/api\.bible/, (r) => r.fulfill({ json: { data: { content: "<p>Words.</p>" } } }));
     // Every recording is a plain tone, so the test can measure how loud it's played.
-    await ctx.route(/voices\/stories\//, (r) => r.fulfill({ contentType: "audio/wav", body: TONE }));
+    await ctx.route(/voices\/stories/, (r) => r.fulfill({ contentType: "audio/wav", body: TONE }));
     // Pretend sound: a recording "ends" after half a second, unless the test says it's missing.
     await ctx.addInitScript(() => {
       localStorage.setItem(
@@ -95,21 +95,28 @@ try {
       const { openBook } = await import("./js/screens/story-book.js");
       openBook("JON.1");
       const book = storyBooks().find((b) => b.id === "JON.1");
-      return [`${book.title}.`, ...book.pages.map((p) => p.words)].map(storyRecording);
+      return [`${book.title}.`, ...book.pages.map((p) => p.words)].map((words) =>
+        storyRecording(words, "female"),
+      );
     });
     const played = () => page.evaluate(() => window.__played);
     const box = (q) => page.locator(q).boundingBox();
     await page.waitForTimeout(500);
     if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name.replaceAll(" ", "-")}-cover.png` });
-    const listen = await box("[data-listen]");
     const { height, width } = viewport;
-    check(
-      `${name}: Read it to me is on the cover, and fits`,
-      listen && listen.height >= 44 && listen.y + listen.height <= height && listen.x + listen.width <= width,
-      JSON.stringify(listen),
-    );
+    for (const voice of ["female", "male"]) {
+      const listen = await box(`[data-listen=${voice}]`);
+      check(
+        `${name}: Read it to me, ${voice}, is on the cover, and fits`,
+        listen &&
+          listen.height >= 44 &&
+          listen.y + listen.height <= height &&
+          listen.x + listen.width <= width,
+        JSON.stringify(listen),
+      );
+    }
     check(`${name}: nothing is read until asked`, !(await played()).length);
-    await page.click("[data-listen]");
+    await page.click("[data-listen=female]");
     await page.waitForTimeout(800);
     const first = await played();
     check(`${name}: it says the name, then page 1`, first.join() === files.slice(0, 2).join(), first.join());
@@ -151,6 +158,29 @@ try {
     check(`${name}: tapped again, it reads this page`, (await played()).at(-1) === files[4]);
     await page.evaluate(() => window.__audio.onpause());
     check(`${name}: when a phone call stops the sound, the speaker is ready again`, (await on()) === "false");
+
+    // The face in the corner: one tap changes who reads, from this page on.
+    const male = (file) => file.replace("stories/", "stories-male/");
+    const face = await box("#storyVoice");
+    check(
+      `${name}: the face is easy to tap`,
+      face.width >= 44 && face.height >= 44 && face.x >= 0,
+      JSON.stringify(face),
+    );
+    await page.click("#storyVoice");
+    await page.waitForTimeout(100);
+    check(
+      `${name}: the face changes to the male voice, which reads this page`,
+      (await played()).at(-1) === male(files[4]) && (await on()) === "true",
+      (await played()).at(-1),
+    );
+    await page.click('.sb-turn [data-turn="1"]');
+    await page.waitForTimeout(100);
+    check(`${name}: the next page has the male voice too`, (await played()).at(-1) === male(files[5]));
+    if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name.replaceAll(" ", "-")}-male.png` });
+    await page.click("#storyVoice");
+    await page.click('.sb-turn [data-turn="-1"]');
+    await page.click("#storySpeak");
 
     // Quieter and louder: the sound itself changes, because iPhones ignore a page's volume setting.
     const step = (by) => page.locator(`[data-louder="${by}"]`);
