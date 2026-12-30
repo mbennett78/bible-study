@@ -12,17 +12,17 @@ const SECONDS = 12;
 /* ---------- The boat, the wind and the waves ---------- */
 const rider = ([name, x, y, size, options]) => put(name, x, y, size, { ...air, loop: "breathe", ...options });
 // A boat with people in it. They all rise and tip with the waves together.
-const boatOf = (seconds, x, y, s, people, wild) => onTheWaves(seconds, [paint(sail(x, y, s)), ...people.map(rider), paint(boat(x, y, s))], wild);
+export const boatOf = (seconds, x, y, s, people, wild) => onTheWaves(seconds, [paint(sail(x, y, s)), ...people.map(rider), paint(boat(x, y, s))], wild);
 // The waves close to us heave the other way.
-const near = (seconds, wild, y = 166) =>
+export const near = (seconds, wild, y = 166) =>
   together([paint(waves("storm_waves", y), { loop: "drift", wait: 8 })], { pace: "linear", held: [0, 0], at: timeline(seconds)(fromTo(0, seconds, seconds * 6), (t) => [0, -4 * wild(t) * Math.sin(t * 1.55 + 0.6)]) });
 // Streaks of wind, which cross the sky and are gone.
-const wind = (seconds, times) => times.map(([start, y, wide = 120], i) =>
+export const wind = (seconds, times) => times.map(([start, y, wide = 120], i) =>
   paint(`<path d="M0 ${y} q ${wide * 0.3} -7 ${wide * 0.62} 0 t ${wide * 0.38} -4 q 9 -7 3 -12 q -7 -3 -9 4" fill="none" stroke="#dbe9f4" stroke-width="${i % 2 ? 1.6 : 2.1}" stroke-linecap="round"/>`, {
     pace: "linear", held: [0, 0, 0],
     at: timeline(seconds)([0, start - MOMENT, ...fromTo(start, start + 1.5, 6), seconds], (t) => { const s = Math.min(1, Math.max(0, (t - start) / 1.5)); return [370 - 520 * s, 0, 0.5 * Math.sin(Math.PI * s)]; }),
   }));
-const GUSTS = [[0.4, 40], [1.9, 74, 90], [3.4, 26, 140], [5, 60], [6.7, 34, 100], [8.2, 80], [9.8, 48, 130]];
+export const GUSTS = [[0.4, 40], [1.9, 74, 90], [3.4, 26, 140], [5, 60], [6.7, 34, 100], [8.2, 80], [9.8, 48, 130]];
 const night = (...parts) => [backdrop("storm_sea"), paint(moon(52, 34, 11)), ...parts];
 
 // Rings on the water round the feet of someone who stands on it.
@@ -92,7 +92,7 @@ const sinks = () => {
   const times = fromTo(0, SINKS, 80);
   const ring = (start) => paint(`<path d="M${x - 28} ${LINE + 6} q 28 12 56 0" fill="none" stroke="#e6f5f8" stroke-width="1.500" stroke-linecap="round"/>`, { around: [x, LINE + 6], held: [0, 0, 0], at: timeline(SINKS)([0, start, start + 0.2, start + 1.2, start + 2.4, SINKS], (t) => [0, 0, t > start && t < start + 1.3 ? 0.7 : 0, t <= start ? 0.8 : t < start + 1 ? 0.9 : t < start + 2 ? 1.4 : 1.8]) });
   const standing = together([rings(x, y)], { held: [0, 0, 0], at: timeline(SINKS)([0, looks, looks + 0.6, SINKS], (t) => [0, 0, t <= looks ? 1 : 0]) });
-  return night(paint(shine(304, 118, 84, "#fff3c4", 0.5), { loop: "glow" }), ...wind(SINKS, [...GUSTS, [2.6, 56, 150], [4.2, 88, 130]]),
+  return night(paint(shine(304, 118, 84, "#fff3c4", 0.5), { loop: "glow" }), ...wind(SINKS, GUSTS),
     boatOf(SINKS, 62, 142, 0.74, [["john_apostle_sorrow", 30, 160, 66], ["andrew", 74, 160, 68]], () => 0.9),
     near(SINKS, () => 1, 172),
     onWater(SINKS, "jesus", [[0, 308, 184], [6.4, 308, 184], [9.6, 268, 186], [SINKS, 268, 186]], 112, { ...LEFT, stepping: 0.5 }),

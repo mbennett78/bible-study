@@ -1,8 +1,8 @@
 // Two nights when prison doors opened: an angel leads Peter out (Acts 12), and the ground shakes while
 // Paul and Silas are singing (Acts 16).
-import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
+import { backdrop, inTurn, paint, put, someone, storybook, together } from "./picture-book.js";
 import { SAILS_SECONDS, WHOLE, aboard, quietSea, sailing } from "./jonah-at-sea.js";
-import { MOMENT, ease, fromTo, puff, shaking, timeline, traveling, walking } from "./real-motion.js";
+import { ease, fromTo, puff, shaking, timeline, traveling, walking } from "./real-motion.js";
 import { shaded, shadow, shine, starlight } from "./scenery.js";
 
 const LEFT = { flip: true };
@@ -35,13 +35,10 @@ const leaf = (x, y, w, h, open) => {
 };
 // It swings open from `start`, by itself. Drawn turn by turn, so it narrows the way a real gate does.
 const TURNS = 14;
-const swings = (seconds, [x, y, w, h], start, long = 2.2) =>
-  Array.from({ length: TURNS + 1 }, (_, i) => {
-    const begins = i ? start + ((i - 0.5) * long) / TURNS : 0;
-    const ends = i < TURNS ? start + ((i + 0.5) * long) / TURNS : seconds;
-    const times = [0, ...(i ? [begins, begins + MOMENT] : []), ...(i < TURNS ? [ends, ends + MOMENT] : []), seconds];
-    return paint(leaf(x, y, w, h, ease(i / TURNS)), { held: [0, 0, i === TURNS ? 1 : 0], at: timeline(seconds)(times, (t) => [0, 0, (i && t <= begins) || (i < TURNS && t > ends) ? 0 : 1]) });
-  });
+const swings = (seconds, [x, y, w, h], start, long = 2.2) => {
+  const looks = Array.from({ length: TURNS + 1 }, (_, i) => paint(leaf(x, y, w, h, ease(i / TURNS))));
+  return [inTurn(seconds, looks, { turns: [[0, 0], ...looks.slice(1).map((_, i) => [start + ((i + 0.5) * long) / TURNS, i + 1])], held: TURNS })];
+};
 
 /* ---------- Peter's prison ---------- */
 const DOOR = [150, 164, 62, 112];

@@ -126,7 +126,7 @@ const racing = (x, y, size, late, rider) => {
   const times = fromTo(0, WOBBLE_SECONDS, 200);
   const bump = (t, quick) => -Math.abs(Math.sin((t + late) * quick)) * size * 0.05;
   return [
-    ...[0.2, 2.2, 4.2, 6.2, 8.2].map((start) => puff(WOBBLE_SECONDS, [[x - size * 0.6, y - 4, size * 0.1], [x - size * 0.48, y - 7, size * 0.13], [x - size * 0.36, y - 3, size * 0.1]], [x - size * 0.45, y - 3], [-size * 0.5, -size * 0.14], 1.8, start + late * 0.4, 1.7)),
+    ...[[0.2, 4.2, 8.2], [2.2, 6.2]].map((starts) => puff(WOBBLE_SECONDS, [[x - size * 0.6, y - 4, size * 0.1], [x - size * 0.48, y - 7, size * 0.13], [x - size * 0.36, y - 3, size * 0.1]], [x - size * 0.45, y - 3], [-size * 0.5, -size * 0.14], 1.8, starts.map((start) => start + late * 0.4), 1.7)),
     together([put(rider, x - 4, y - size * 0.2, size * 0.96, { shade: false, loop: "" }), put("chariot", x, y, size, { loop: "" })], { pace: "linear", around: [x, y], held: [0, 0], at: move(times, (t) => [0, bump(t, 7), 1, 1, 1.6 * Math.sin((t + late) * 9)]) }),
     together(onFoot(WOBBLE_SECONDS, "horse", x + size * 0.72, y, size * 0.9, [0, WOBBLE_SECONDS], { step: 0.2 }), { pace: "linear", around: [x + size * 0.72, y], held: [0, 0], at: move(times, (t) => [0, bump(t, 8.5) * 1.6, 1, 1, 3 * Math.sin((t + late) * 8.5)]) }),
   ];

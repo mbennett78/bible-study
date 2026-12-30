@@ -40,17 +40,25 @@ const ROLL = 12;
 const DOOR = [257, 118];
 const STONE = 84;
 const AWAY = 76;
+const part = (t, from, to) => { const s = Math.min(1, Math.max(0, (t - from) / (to - from))); return s * s * (3 - 2 * s); };
+// The stone rolls to the left between two times, with dust under it.
+export const stoneRolls = (seconds, from, to) => {
+  const stone = (t) => { const s = part(t, from, to); return [-AWAY * s, 5 * s, 1, 1, (-AWAY * s * 360) / (Math.PI * STONE * 0.94)]; };
+  return [
+    put("tomb_round_stone", ...DOOR, STONE, { ...air, pace: "linear", around: [DOOR[0], DOOR[1] - STONE / 2], held: stone(seconds), at: timeline(seconds)([0, ...fromTo(from, to, 50), seconds], stone) }),
+    ...[0, 1, 2].map((n) => puff(seconds, [[236 - n * 24, 122, 4], [243 - n * 24, 120, 5], [250 - n * 24, 122, 4]], [243 - n * 24, 122], [8, -6], 1.6, from + 0.8 + n * 0.9, 1.4)),
+  ];
+};
+// How far the stone has gone at the time t, for whoever pushes it.
+export const stonePushed = (t, from, to) => -AWAY * part(t, from, to);
 const rollsAway = () => {
-  const part = (t, from, to) => { const s = Math.min(1, Math.max(0, (t - from) / (to - from))); return s * s * (3 - 2 * s); };
-  const stone = (t) => { const s = part(t, 5, 8.6); return [-AWAY * s, 5 * s, 1, 1, (-AWAY * s * 360) / (Math.PI * STONE * 0.94)]; };
   const down = (t) => { const s = part(t, 0.6, 3.8); return [0, -150 * (1 - s) + 1.5 * Math.sin(t * 2) * (1 - s), t > 4.1 ? 0 : 1]; };
   const lands = (t) => [0, 0, part(t, 3.8, 4.1)];
   const moment = timeline(ROLL);
   return [
     backdrop("tomb_open_without_stone"),
     paint(beam(306, 120), { at: { "0-4": [0, 0, 0], "22-100": [0, 0, 1] } }),
-    put("tomb_round_stone", ...DOOR, STONE, { ...air, pace: "linear", around: [DOOR[0], DOOR[1] - STONE / 2], held: stone(ROLL), at: moment([0, ...fromTo(5, 8.6, 50), ROLL], stone) }),
-    ...[0, 1, 2].map((n) => puff(ROLL, [[236 - n * 24, 122, 4], [243 - n * 24, 120, 5], [250 - n * 24, 122, 4]], [243 - n * 24, 122], [8, -6], 1.6, 5.8 + n * 0.9, 1.4)),
+    ...stoneRolls(ROLL, 5, 8.6),
     someone("roman_tomb_guard_a_frightened", 74, { size: 104 }),
     someone("roman_tomb_guard_b_alert", 150, { size: 102 }),
     put("angel_flying", 306, 158, 104, { ...air, flip: true, pace: "linear", held: [0, 0, 0], at: moment(fromTo(0, ROLL, 96), down) }),

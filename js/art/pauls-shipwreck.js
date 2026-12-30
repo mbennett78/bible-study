@@ -54,7 +54,7 @@ const anchorsDrop = () => {
   const drops = [[1.2, 66], [2.6, 46], [4, 88], [5.4, 28]];
   const from = 122;
   return [
-    ...storm([aboard(WHOLE, "ship_captain", 420, 66, LEFT), aboard(WHOLE, "sailor_rope_worried", 560, 66, LEFT), aboard(WHOLE, "paul_praying", 830, 58), aboard(WHOLE, "young_man_kneeling_blue", 1010, 58, LEFT)]).slice(0, -1),
+    ...storm([aboard(WHOLE, "ship_captain", 420, 66, { ...LEFT, loop: "" }), aboard(WHOLE, "sailor_rope_worried", 560, 66, { ...LEFT, loop: "" }), aboard(WHOLE, "paul_praying", 830, 58), aboard(WHOLE, "young_man_kneeling_blue", 1010, 58, { ...LEFT, loop: "" })]).slice(0, -1),
     ...drops.flatMap(([start, x]) => {
       const fall = (t) => Math.min(1, Math.max(0, (t - start) / 0.8)) ** 1.8;
       const times = [0, start - MOMENT, ...fromTo(start, start + 0.8, 14), SECONDS];
@@ -88,7 +88,7 @@ const runsAground = () => [
     }),
   }),
   foam(SECONDS, [318, 172], HIT, 34), ...splash(SECONDS, [316, 172], HIT, { high: 60, wide: 44, drops: 14 }),
-  ...[7.4, 9.6].flatMap((t) => splash(SECONDS, [36, 168], t, { high: 90, wide: 46, drops: 16 })),
+  ...splash(SECONDS, [36, 168], [7.4, 9.6], { high: 90, wide: 46, drops: 16 }),
   heaving(SECONDS, (t) => (t < HIT ? 0.6 : 0.9), 166),
 ];
 

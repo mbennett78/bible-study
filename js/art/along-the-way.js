@@ -1,0 +1,50 @@
+// Walks, rides and a rolled stone in the Gospels and Acts: people go along a road that passes by them
+// (js/art/on-the-road.js).
+import { DESERT_ROAD, GREEN_ROAD, downTheRoad } from "./on-the-road.js";
+import { backdrop, paint, put, someone, together } from "./picture-book.js";
+import { fromTo, strides, timeline } from "./real-motion.js";
+import { beam } from "./scenery.js";
+import { stonePushed, stoneRolls } from "./jesus-is-alive.js";
+
+const air = { shade: false, loop: "" };
+
+export const WALK = 12;
+// "As they entered the village": Jesus and His friends on the way to Jerusalem (Luke 17:11).
+export const toJerusalem = () => downTheRoad(WALK, GREEN_ROAD, [["john_apostle", 86, 106], ["peter_open", 154, 110], ["jesus", 236, 120]]);
+// "And as they were on their way, they were cleansed." (17:14)
+export const madeWell = () => downTheRoad(WALK, GREEN_ROAD, [["old_man_joyful", 52, 104, 188], ["man_green", 116, 108], ["young_man_joyful_rust", 184, 106, 189], ["sick_man_standing_joyful", 248, 108], ["youth_rust", 312, 94, 190]], { step: 0.42, hop: 3 });
+// "Beginning with Moses and all the Prophets, He explained to them." (24:27)
+export const toEmmaus = () => downTheRoad(WALK, GREEN_ROAD, [["man_green", 92, 110], ["jesus", 176, 122], ["man_blue", 266, 108]], { step: 0.66 });
+// "He goes on ahead of them, and his sheep follow him." (John 10:4)
+export const sheepFollow = () => downTheRoad(WALK, GREEN_ROAD, [["lamb", 44, 50, 190], ["lamb", 92, 56, 197], ["lamb", 146, 54, 189], ["jesus", 238, 122]], { step: 0.6, hop: 2 });
+
+// The Ethiopian rides home, reading, and Philip runs up to the chariot (Acts 8:27-30).
+const RIDE = [["horse", 292, 96, 190], ["chariot", 206, 104, 194, [], [put("ethiopian_eunuch_questioning", 188, 163, 98, air)]]];
+export const ridesHome = () => downTheRoad(WALK, DESERT_ROAD, RIDE, { step: 0.4, hop: 0.7 });
+export const runsUp = () => downTheRoad(WALK, DESERT_ROAD, [...RIDE, ["philip_evangelist_scroll", 76, 106, 196]], { step: 0.32, hop: 2.4 });
+
+// "So they took away the stone. Then Jesus lifted His eyes upward." (John 11:41)
+export const takeAwayTheStone = () => {
+  const [from, to] = [1.6, 6.4];
+  const pushes = (t) => [stonePushed(t, from, to), -0.8 * Math.abs(Math.sin(t * 5)) * (t > from && t < to ? 1 : 0), 1, 1, t > from - 0.4 && t < to ? -5 : 0];
+  return [
+    backdrop("tomb_open_without_stone"), paint(beam(74, 130), { at: { "0-55": [0, 0, 0], "72-100": [0, 0, 1] } }),
+    ...stoneRolls(WALK, from, to),
+    together([put("man_green", 312, 160, 88, { flip: true, loop: "" })], { pace: "linear", around: [312, 160], held: pushes(WALK), at: timeline(WALK)([0, ...fromTo(1.2, 6.6, 54), WALK], pushes) }),
+    someone("jesus_praying", 74, { size: 118 }), someone("mary_of_bethany_listening", 138, { size: 98 }),
+  ];
+};
+
+// "The hired hand is not the shepherd. When he sees the wolf coming, he runs away." (John 10:12)
+export const wolfComes = () => {
+  const [sees, gone] = [4.2, 7.4];
+  const runs = (t) => { const s = Math.min(1, Math.max(0, (t - sees) / (gone - sees))); return [170 * s * s, s && s < 1 ? -3 * Math.abs(Math.sin(t * 11)) : 0, 1, 1, s && s < 1 ? 5 : 0]; };
+  const huddle = (t, i) => { const s = Math.min(1, Math.max(0, (t - 3.6) / 1.4)); return [[22, 0, -20][i] * s, 0, 1, 1, t > 3.6 ? 1.6 * Math.sin(t * 15 + i) : 0]; };
+  const times = fromTo(0, WALK, 110);
+  return [
+    backdrop("desert_dusk"),
+    strides(WALK, "wolf", [[1, -44, 176], [6.4, 64, 180]], 74, { step: 0.32, held: [108, 4] }),
+    ...[[150, 58, 193], [186, 62, 198], [222, 56, 192]].map(([x, size, y], i) => together([put("lamb", x, y, size, air)], { pace: "linear", around: [x, y], held: huddle(WALK, i), at: timeline(WALK)(times, (t) => huddle(t, i)) })),
+    together([someone("youth_rust_sad", 278, { size: 100 })], { pace: "linear", around: [278, 194], held: runs(5.4), at: timeline(WALK)(times, runs) }),
+  ];
+};
