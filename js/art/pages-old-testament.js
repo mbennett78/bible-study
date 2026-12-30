@@ -2,12 +2,13 @@
 // Each page follows its passage, in order. God is never drawn as a person.
 import { backdrop, onePicture, paint, pictureBook, put, someone, storybook, together } from "./picture-book.js";
 import { FALL_SECONDS, THROW_SECONDS, giantIsDown, stoneHits } from "./goliath-falls.js";
-import { BACKWARD_SECONDS, BUILD_SECONDS, CALM_SECONDS, DOVE_SECONDS, LIFT_SECONDS, RAVEN_SECONDS, SHUT_SECONDS, TOSS_SECONDS, building, comesToRest, doorShuts, doveComesBack, doveFliesAway, insideTheArk, ravenFlies, tossed, walkingBackward, waterLifts, windAndCalm } from "./noah-and-the-ark.js";
+import { BACKWARD_SECONDS, BUILD_SECONDS, CALM_SECONDS, DOVE_SECONDS, LIFT_SECONDS, RAVEN_SECONDS, SHUT_SECONDS, TOSS_SECONDS, building, comesToRest, doorShuts, doveComesBack, doveFliesAway, insideTheArk, ravenFlies, tossed, walkingBackward, waterLifts, windAndCalm, FAMILY_SECONDS, FOOD_SECONDS, PARADE_SECONDS, ROOF_SECONDS, SPRINGS_SECONDS, WAIT_SECONDS, cloudsGather, everyKind, everyoneOut, familyGoesIn, loadingFood, longWait, roofLifts, springsBurst, twoByTwo } from "./noah-and-the-ark.js";
 import { OPENS_SECONDS, RETURNS_SECONDS, WOBBLE_SECONDS, chariotsHurry, seaOpens, seaReturns, wheelsWobble } from "./red-sea.js";
 import { CARGO_SECONDS, OVERBOARD_SECONDS, STORM_SECONDS, cargo, jonahAndSailors, jonahOverboard, rowing, ship } from "./jonah-at-sea.js";
 import { DAY_SECONDS, DUST_SECONDS, GROW_SECONDS, LAND_SECONDS, LEAP_SECONDS, LIGHT_SECONDS, SWORD_SECONDS, dayAndNight, dustToMan, fishAndBirds, guardedGarden, landRises, lightComes, plantsGrow, theyLeave } from "./in-the-beginning.js";
 import { DEN_SECONDS, daniel } from "./lions-den.js";
 import { RIVER_SECONDS, amongTheReeds, heIsCrying, makingTheBasket, princessSees, sisterWatches } from "./moses-basket.js";
+import { samsonStory } from "./samson.js";
 import { BREAK_SECONDS, tabletsBreak } from "./tablets-break.js";
 import { FIRE_PILLAR, altar, beam, dreamCloud, flames, grain, house, moon, rain, sail, shaded, shadow, starlight, table, tent, tower, waves } from "./scenery.js";
 
@@ -48,7 +49,6 @@ const creation = (chapter) =>
 // Noah and the ark (6:5-8:19). Everyone does wrong, but Noah walks with God. He builds, loads food, and
 // the animals come. The LORD shuts the door, the water lifts the ark, and the storm tosses it. Then the
 // wind, the mountain, the raven and the dove, and they all come out. What moves: noah-and-the-ark.js.
-const pair = (name, x, y, size) => [0, 1].map((n) => put(name, x + n * size * 0.42, y + n * 5, size, { loop: "breathe", wait: x * 0.03 + n }));
 // Day, then evening, again and again.
 const mornings = { "0-14": [0, 0, 0], "24-38": [0, 0, 1], "48-62": [0, 0, 0], "76-100": [0, 0, 1] };
 const noah = (chapter) =>
@@ -63,44 +63,31 @@ const noah = (chapter) =>
       backdrop("hills_dusk"), paint(beam(180, 170)), someone("noah_worried_storm", 180, { size: 120 }),
     ] },
     { from: { "GEN.6": 15 }, words: "Noah gets to work. The ark is huge! It has three decks, lots of rooms, a roof, and a door in the side.", seconds: BUILD_SECONDS, parts: building() },
-    { from: { "GEN.6": 21 }, words: "God tells Noah to gather every kind of food, enough for his family and for all the animals.", seconds: 10, parts: [
-      backdrop("green_pasture"), put("noahs_ark", 270, 172, 158), someone("old_woman_standing", 62, { size: 102 }), put("grain_basket", 112, 194, 54), put("vegetable_basket", 162, 196, 52), put("bread_basket", 208, 194, 48), someone("young_woman_standing_gold", 252, { y: 194, size: 100, flip: true }), put("wheat_and_barley", 326, 196, 84, { loop: "sway" }),
-    ] },
+    { from: { "GEN.6": 21 }, words: "God tells Noah to gather every kind of food, enough for his family and for all the animals.", seconds: FOOD_SECONDS, parts: loadingFood() },
     { from: { "GEN.6": 22 }, words: "Noah does everything just as God told him. At last the great ark is finished!", seconds: 9, parts: [
-      backdrop("hill_country_olive_fig_trees"), put("noahs_ark", 230, 184, 178), someone("noah_relieved_joy", 84, { size: 114 }),
+      backdrop("hill_country_olive_fig_trees"), put("noahs_ark", 244, 184, 172), someone("noah_relieved_joy", 62, { size: 114 }), put("man_green", 122, 190, 100, HOPS), put("youth_rust", 166, 194, 86, { ...HOPS, wait: 1 }),
     ] },
-    { from: { "GEN.7": 1 }, words: "Noah’s whole family goes into the ark, with plenty of food.", seconds: 10, parts: [
-      backdrop("hill_country_olive_fig_trees"),
-      put("noahs_ark", 250, 172, 172),
-      someone("noah", 40, { y: 176, size: 92 }), someone("man_green", 104, { y: 174, size: 88 }), someone("man_blue", 158, { y: 176, size: 88 }), someone("youth_rust", 330, { y: 178, size: 84, flip: true }),
-      someone("old_woman_standing", 60, { size: 84 }), someone("rebekah_standing", 142, { size: 84 }), someone("young_woman_standing_gold", 226, { size: 84 }), someone("leah_standing", 304, { size: 84, flip: true }),
-    ] },
-    { from: { "GEN.7": 8 }, words: "The animals come to Noah two by two, and rain is on the way.", seconds: 15, parts: [
-      backdrop("green_pasture"), paint(`<rect width="360" height="200" fill="#27324f"/>`, { at: { "0": [0, 0, 0], "80-100": [0, 0, 0.42] } }),
-      paint(rain, { loop: "rain", at: shows(45, 70) }),
-      put("noahs_ark", 246, 182, 184),
-      ...pair("camel", 39, 166, 78), ...pair("horse", 98, 166, 74), ...pair("goat", 160, 172, 56), ...pair("cow", 36, 192, 66), ...pair("lamb", 116, 193, 46),
-      someone("noah_worried_storm", 322, { flip: true, size: 104 }),
-    ] },
-    { from: { "GEN.7": 14 }, words: "Here come the lions, the foxes and the donkeys! Every kind of animal comes, and every kind of bird.", seconds: 11, parts: [
-      backdrop("green_pasture"), paint(`<rect width="360" height="200" fill="#27324f" opacity=".26"/>`), put("noahs_ark", 262, 180, 176),
-      ...pair("lion_calm", 40, 160, 80), ...pair("donkey", 128, 164, 62), ...pair("fox", 34, 194, 56), ...pair("goat", 100, 194, 54), put("lamb", 168, 194, 44, HOPS), put("lamb", 200, 197, 42, { ...HOPS, flip: true, wait: 1 }),
-      put("dove", 150, 66, 34, { ...air, loop: "float" }), put("dove", 186, 50, 32, { ...air, loop: "float", wait: 2 }), put("raven_flying", 62, 58, 38, { ...air, loop: "float", wait: 1 }), put("raven_flying", 100, 44, 34, { ...air, loop: "float", wait: 3 }),
-    ] },
+    { from: { "GEN.7": 4 }, words: "“For seven days from now I will send rain on the earth,” God tells Noah. It will rain for forty days and forty nights.", seconds: CALM_SECONDS, parts: cloudsGather() },
+    { from: { "GEN.7": 7 }, words: "Noah’s whole family goes into the ark, with plenty of food.", seconds: FAMILY_SECONDS, parts: familyGoesIn() },
+    { from: { "GEN.7": 8 }, words: "The animals come to Noah two by two, and rain is on the way.", seconds: PARADE_SECONDS, parts: twoByTwo() },
+    { from: { "GEN.7": 14 }, words: "Here come the donkeys, the lions and the foxes! Every kind of animal comes, and every kind of bird.", seconds: PARADE_SECONDS, parts: everyKind() },
     { from: { "GEN.7": 16 }, words: "When everyone is safe inside, the LORD shuts the door.", seconds: SHUT_SECONDS, parts: doorShuts() },
+    { from: { "GEN.7": 17 }, words: "Then the flood begins! Water bursts up out of the ground, and rain pours down from the sky.", seconds: SPRINGS_SECONDS, parts: springsBurst() },
     { from: { "GEN.7": 17 }, words: "It rains for forty days and forty nights. The water gets deeper and deeper, until it lifts the ark right off the ground!", seconds: LIFT_SECONDS, parts: waterLifts() },
     { from: { "GEN.7": 18 }, words: "The water rises higher and higher, but the ark floats safely on top.", seconds: TOSS_SECONDS, parts: tossed() },
     { from: { "GEN.7": 23 }, words: "Water covers everything, even the tallest mountains. But Noah, his family and all the animals are safe inside the ark.", seconds: TOSS_SECONDS, parts: insideTheArk() },
+    { from: { "GEN.7": 24 }, words: "Days go by, and nights go by. For 150 days there is water everywhere, and the ark floats on and on.", seconds: WAIT_SECONDS, parts: longWait() },
     { from: { "GEN.8": 1 }, words: "God remembers Noah and all the animals. He sends a wind, and the rain stops. Little by little, the water goes down.", seconds: CALM_SECONDS, parts: windAndCalm() },
     { from: { "GEN.8": 4 }, words: "Bump! The ark comes to rest on the mountains of Ararat.", seconds: CALM_SECONDS, parts: comesToRest() },
     { from: { "GEN.8": 7 }, words: "Noah opens the window and lets a raven out. It flies back and forth, back and forth.", seconds: RAVEN_SECONDS, parts: ravenFlies() },
     { from: { "GEN.8": 8 }, words: "Then Noah sends out a dove. But there is water everywhere, and no place for her to rest. So she comes back to Noah.", seconds: DOVE_SECONDS, parts: doveComesBack() },
     { from: { "GEN.8": 10 }, words: "Noah waits seven days and sends the dove out again. This time she comes back with a fresh olive leaf!", seconds: 10, parts: [backdrop("noah_dove")] },
     { from: { "GEN.8": 12 }, words: "Seven days later, he sends her out one more time. She does not come back. The water is going away!", seconds: DOVE_SECONDS, parts: doveFliesAway() },
-    { from: { "GEN.8": 15 }, words: "Everyone comes out onto dry ground, and Noah thanks God.", seconds: 14, parts: [
-      backdrop("green_pasture"), put("noahs_ark", 282, 152, 142), someone("noah_relieved_joy", 176, { size: 118 }), someone("man_green", 108, { y: 180, size: 98 }), someone("youth_rust", 238, { y: 182, size: 94, flip: true }),
-      put("camel", 44, 178, 88, { loop: "breathe" }), put("lamb", 78, 199, 48, { loop: "breathe", wait: 2 }), put("fox", 292, 198, 52, { loop: "breathe", wait: 3 }), put("horse", 323, 192, 76, { loop: "breathe", wait: 1 }), put("dove", 66, 62, 44, { ...air, loop: "float" }),
+    { from: { "GEN.8": 13 }, words: "Noah takes the cover off the ark and looks out. The ground is dry!", seconds: ROOF_SECONDS, parts: roofLifts() },
+    { from: { "GEN.8": 16 }, words: "“Come out of the ark,” God tells Noah. It is time for his family and all the animals to come out!", seconds: 10, parts: [
+      backdrop("green_pasture"), paint(beam(130, 200)), put("noahs_ark", 266, 180, 170), someone("noah_relieved_joy", 118, { size: 118 }),
     ] },
+    { from: { "GEN.8": 18 }, words: "Out they all come, onto dry ground! First come the people, and then the animals, one kind after another.", seconds: PARADE_SECONDS, parts: everyoneOut() },
     { from: { "GEN.8": 20 }, words: "Noah builds an altar to the LORD, and he worships Him there. God is pleased.", seconds: 9, parts: [
       backdrop("hills_dusk"), paint(altar(214, 184, 1)), paint(flames(214, 140, 0.7), { loop: "flicker" }), someone("noah_praying", 116, { size: 116 }), someone("old_woman_standing", 304, { size: 100, flip: true }),
     ] },
@@ -189,7 +176,7 @@ const joseph = (chapter) =>
 const babyMoses = (chapter) =>
   storybook(chapter, "basket", "A mother sets her baby in a basket among the reeds, sad to let him go, while his sister watches. The king's daughter finds the baby. His own mother gets to care for him.", [
     { from: 1, words: "A Hebrew mother has a beautiful baby boy. Pharaoh wants to hurt the baby boys, so she hides him for three months. Shh!", seconds: 10, parts: [
-      backdrop("home_night"), someone("young_woman_worried_plum", 126, { size: 118 }), put("baby_basket", 208, 197, 80, { loop: "breathe" }), someone("girl_standing", 284, { size: 90, flip: true }),
+      backdrop("home_night"), someone("young_woman_worried_plum", 126, { size: 118 }), put("baby_in_basket", 208, 197, 80, { loop: "breathe" }), someone("girl_standing", 284, { size: 90, flip: true }),
     ] },
     { from: 3, words: "Soon he is too big to hide. So she takes a basket made of reeds and covers it with tar, to keep the water out.", seconds: 10, parts: makingTheBasket() },
     { from: 3, words: "She lays her baby in the basket and sets it among the reeds by the river.", seconds: RIVER_SECONDS, parts: amongTheReeds() },
@@ -197,11 +184,11 @@ const babyMoses = (chapter) =>
     { from: 5, words: "Pharaoh’s daughter comes down to the river to bathe. She sees the basket in the reeds, and she sends her servant to get it.", seconds: RIVER_SECONDS, parts: princessSees() },
     { from: 6, words: "She opens it, and there is a baby, and he is crying! She feels sorry for him. “This is one of the Hebrew children,” she says.", seconds: RIVER_SECONDS, parts: heIsCrying() },
     { from: 7, words: "His sister has an idea! She asks if she should find a Hebrew woman to feed the baby. “Go ahead,” Pharaoh’s daughter tells her.", seconds: 10, parts: [
-      backdrop("nile_bank"), put("palm_tree", 340, 156, 126, { loop: "sway" }), someone("esther", 116, { size: 124 }), put("baby_basket", 184, 197, 76, { loop: "breathe" }), someone("girl_joyful", 252, { size: 96, flip: true }),
+      backdrop("nile_bank"), put("palm_tree", 340, 156, 126, { loop: "sway" }), someone("esther", 116, { size: 124 }), put("baby_in_basket", 184, 197, 76, { loop: "breathe" }), someone("girl_joyful", 252, { size: 96, flip: true }),
     ] },
     { from: 8, words: "The girl runs and gets the baby’s own mother! Now she can take care of him, and Pharaoh’s daughter will even pay her.", seconds: 11, parts: [
       backdrop("nile_bank"), put("palm_tree", 340, 156, 126, { loop: "sway" }), put("palm_tree", 296, 142, 92, { loop: "sway", wait: 3 }),
-      someone("esther", 96, { size: 122 }), someone("girl_joyful", 316, { size: 96, flip: true }), someone("young_woman_joyful_plum", 236, { flip: true, size: 110 }), put("baby_basket", 166, 197, 76, { loop: "breathe" }),
+      someone("esther", 96, { size: 122 }), someone("girl_joyful", 316, { size: 96, flip: true }), someone("young_woman_joyful_plum", 236, { flip: true, size: 110 }), put("baby_in_basket", 166, 197, 76, { loop: "breathe" }),
     ] },
     { from: 10, words: "When he is older, his mother brings him to Pharaoh’s daughter, and he becomes her son. She names him Moses. “I drew him out of the water,” she says.", seconds: 11, parts: [
       backdrop("egypt_hall"), someone("young_woman_standing_plum", 88, { size: 112 }), someone("samuel_boy", 164, { size: 74, y: 192 }), someone("esther", 246, { size: 124, flip: true }),
@@ -288,7 +275,7 @@ const walls = (chapter) =>
 const hannah = (chapter) =>
   storybook(chapter, "hannah", "Hannah is very sad. She prays to God for a child, and Eli the priest tells her to go in peace. Then God gives her a baby boy, Samuel.", [
     { from: 1, words: "Hannah is very sad. She cries and prays to God for a child.", seconds: 11, parts: [backdrop("ancient_temple_interior"), someone("hannah_sad", 206, { mood: "cry", size: 138 }), someone("elder_red", 88, { size: 104 })] },
-    { from: 19, words: "God gives her a baby boy, and she names him Samuel.", seconds: 11, parts: [backdrop("home_room"), someone("hannah", 146, { size: 138 }), put("baby_basket", 234, 200, 82, { at: shows(3, 18) })] },
+    { from: 19, words: "God gives her a baby boy, and she names him Samuel.", seconds: 11, parts: [backdrop("home_room"), someone("hannah", 146, { size: 138 }), put("baby_in_basket", 234, 200, 82, { at: shows(3, 18) })] },
   ]);
 
 // Samuel hears his name in the night and runs to Eli three times (3:3-8). Then he answers the Lord,
@@ -459,14 +446,14 @@ const rainbow = (chapter) =>
       paint(altar(180, 180, 0.8)), paint(flames(180, 142, 0.5), { loop: "flicker" }), someone("noah_praying", 104, { size: 104 }), someone("man_green", 250, { flip: true, size: 98 }), someone("old_woman_standing", 40, { size: 92 }), someone("young_woman_standing_plum", 322, { size: 92, flip: true }),
     ] },
     { from: 8, words: "God makes a promise to Noah, to his family, and to every living creature. “Never again will there be a flood to destroy the earth.”", seconds: 11, parts: [
-      backdrop("green_pasture"), paint(beam(180, 190)), put("camel", 42, 180, 84, { loop: "breathe" }), someone("noah_relieved_joy", 128, { size: 114 }), someone("old_woman_standing", 192, { size: 100 }), someone("youth_rust", 244, { size: 94, flip: true }), put("lamb", 292, 196, 48, { ...HOPS }), put("fox", 330, 194, 52, { flip: true, loop: "breathe" }),
+      backdrop("green_pasture"), paint(beam(180, 190)), put("camel", 42, 180, 84, { loop: "breathe" }), someone("noah_relieved_joy", 128, { size: 114 }), someone("old_woman_standing", 192, { size: 100 }), someone("youth_rust", 244, { size: 94, flip: true }), put("lamb", 292, 196, 48, HOPS), put("fox", 330, 194, 52, { flip: true, loop: "breathe" }),
     ] },
     { from: 12, words: "God puts a rainbow in the clouds. It is the sign of His promise never to flood the whole earth again.", seconds: 12, parts: [backdrop("noah_rainbow")] },
     { from: 20, words: "After the flood, Noah becomes a farmer. He plants a vineyard, and big bunches of grapes grow there.", seconds: 10, parts: [
-      backdrop("hill_country_olive_fig_trees"), ...[196, 252, 308].map((x, i) => put("grapevine", x, 190 - (i % 2) * 8, 78, { loop: "sway", wait: i * 1.7 })), someone("noah_relieved_joy", 98, { size: 116 }),
+      backdrop("hill_country_olive_fig_trees"), ...[186, 252, 318].map((x, i) => put("grapevine_growing", x, 190 - (i % 2) * 8, 92, { loop: "sway", wait: i * 1.7 })), someone("noah_relieved_joy", 98, { size: 116 }),
     ] },
     { from: 21, words: "One day Noah drinks too much of the wine. He falls asleep in his tent, and he is not covered up.", seconds: 10, parts: [
-      backdrop("hills_dusk"), paint(tent(180, 176, 1.25)), put("grapevine", 60, 190, 66, { loop: "sway" }),
+      backdrop("hills_dusk"), paint(tent(180, 176, 1.25)), put("grapevine_growing", 50, 190, 88, { loop: "sway" }),
     ] },
     { from: 22, words: "Noah’s son Ham sees him there. Ham goes out and tells his two brothers, Shem and Japheth.", seconds: 10, parts: [
       backdrop("hills_dusk"), paint(tent(302, 174, 1)), someone("youth_rust", 214, { size: 100, flip: true }), someone("man_green_sad", 74, { size: 112 }), someone("man_blue_sad", 136, { size: 110 }),
@@ -742,7 +729,7 @@ const moriah = (chapter) =>
 // The twins grow up (25:27). Esau comes in tired and hungry and trades his birthright for stew (25:29-34).
 const stew = (chapter) =>
   storybook(chapter, "stew", "Isaac and Rebekah have twin boys, Esau and Jacob. Esau loves to hunt, and Jacob stays by the tents. One day Esau is so hungry that he trades his birthright to Jacob for some stew.", [
-    { from: 1, words: "Isaac and Rebekah have twin boys, Esau and Jacob.", seconds: 9, parts: [backdrop("wilderness_desert_road"), paint(tent(180, 172, 1.7)), someone("man_blue", 96, { size: 110 }), someone("rebekah_joyful", 264, { size: 110, flip: true }), put("baby_basket", 158, 197, 62, { loop: "sway" }), put("baby_basket", 208, 198, 62, { wait: 2 })] },
+    { from: 1, words: "Isaac and Rebekah have twin boys, Esau and Jacob.", seconds: 9, parts: [backdrop("wilderness_desert_road"), paint(tent(180, 172, 1.7)), someone("man_blue", 96, { size: 110 }), someone("rebekah_joyful", 264, { size: 110, flip: true }), put("baby_in_basket", 158, 197, 62, { loop: "sway" }), put("baby_in_basket", 208, 198, 62, { wait: 2 })] },
     { from: 29, words: "Esau comes home tired and very hungry. He trades his birthright to Jacob for a bowl of stew.", seconds: 11, parts: [backdrop("esau_sells_birthright")] },
   ]);
 
@@ -754,20 +741,6 @@ const vegetables = (chapter) =>
     { from: 8, words: "Daniel does not want the king’s food. He asks for vegetables and water for ten days.", seconds: 11, parts: [backdrop("palace_windows"), someone("daniel_vegetables_and_water", 118, { size: 118 }), put("vegetable_basket", 204, 197, 54), someone("shadrach_calm", 256, { size: 100, flip: true }), someone("meshach_calm", 316, { size: 100, flip: true })] },
     { from: 17, words: "God gives them wisdom. The king talks with them and finds no one else like them.", seconds: 11, parts: [backdrop("palace_throne"), someone("nebuchadnezzar_awed", 62, { size: 122 }), someone("daniel_relief", 148, { size: 108 }), ...[["shadrach_joyful", 212], ["meshach_joyful", 270], ["abednego_joyful", 328]].map(([n, x], i) => someone(n, x, { size: 98, wait: i * 2, flip: true }))] },
   ]);
-
-// Samson: the angel's promise and his birth (Judges 13:2-5, 24), his strength (14:5-6), his hair is
-// cut and his strength is gone (16:17-21), and his last prayer (16:28).
-const samson = (chapter) =>
-  storybook(chapter, "samson", "An angel promises a baby boy who will be set apart for God. Samson grows up, and God makes him very strong. His enemies trick him and cut his hair, and his strength is gone. He prays, and God makes him strong once more.", [
-    { from: { "JDG.13": 1 }, words: "The angel of the LORD tells a husband and wife that they will have a son, set apart for God.", seconds: 10, parts: [backdrop("hill_country_olive_fig_trees"), paint(beam(262, 170), { at: shows(5, 25) }), put("angel_standing", 262, 180, 112, { ...air, at: shows(5, 25) }), someone("man_blue", 58, { size: 106 }), someone("young_woman_standing_gold", 140, { size: 104 })] },
-    { from: { "JDG.13": 24 }, words: "Baby Samson is born. He grows up, and the LORD blesses him.", seconds: 9, parts: [backdrop("home_room"), someone("man_blue", 92, { size: 108 }), someone("young_woman_joyful_gold", 268, { size: 108, flip: true }), put("baby_basket", 180, 198, 78, { loop: "sway" })] },
-    { from: { "JDG.14": 1, "JDG.15": 1, "JDG.16": 1 }, words: "God makes Samson very strong. His enemies want to find out why.", seconds: 9, parts: [backdrop("hill_country_olive_fig_trees"), put("stones", 60, 188, 80), someone("samson_strong", 180, { size: 122 })] },
-    { from: { "JDG.16": 4 }, words: "Delilah asks him again and again for the secret of his strength, and at last he tells her.", seconds: 9, parts: [backdrop("home_room_2"), someone("delilah", 112, { size: 114 }), someone("samson_strong", 246, { size: 122, flip: true })] },
-    { from: { "JDG.16": 18 }, words: "While Samson sleeps, his hair is cut. His strength is gone, and his enemies take him away to prison.", seconds: 11, parts: [backdrop("lions_den"), paint(shadow(0.42)), someone("samson_weak", 180, { size: 114 }), put("chain_shackles", 268, 192, 56)] },
-    { from: { "JDG.16": 28 }, words: "Samson prays to the LORD to remember him and make him strong once more.", seconds: 11, parts: [backdrop("stone_hall"), paint(beam(180, 110), { at: shows(20, 45) }), someone("samson_praying", 180, { size: 118 })] },
-    { from: { "JDG.16": 29 }, words: "He pushes the two great pillars with all his might, and the building falls.", seconds: 9, parts: [backdrop("samson_pillars")] },
-    { from: { "JDG.16": 31 }, words: "Samson has died, and so have his enemies. His family comes and takes him home to be buried.", seconds: 9, parts: [backdrop("samson_temple_ruins")] },
-  ], 2);
 
 // David brings the ark to Jerusalem and dances before the Lord (2 Samuel 6:12-15).
 const kingDavid = (chapter) =>
@@ -837,7 +810,7 @@ const eden = (chapter) =>
       together([backdrop("garden_eden_four_rivers")], { around: [172, 48], at: { "0-10": [0, 0, 1, 1], "70-100": [0, 0, 1, 1.75] }, held: [0, 0, 1, 1.75] }),
     ] },
     { from: 15, words: "God puts the man in the garden to take care of it.", seconds: 10, parts: [
-      backdrop("garden_eden_four_rivers"), put("fruit_tree", 52, 174, 130, { loop: "sway" }), someone("adam_bare", 176, { size: 116 }), put("tree_grove", 176, 212, 112, air), put("wildflowers", 246, 200, 56, { loop: "sway" }), put("vegetable_basket", 296, 196, 48),
+      backdrop("garden_eden_four_rivers"), put("fruit_tree", 52, 174, 130, { loop: "sway" }), someone("adam_bare", 176, { size: 116 }), put("tree_grove", 176, 212, 112, air), put("wildflowers", 246, 200, 56, { loop: "sway" }),
     ] },
     { from: 16, words: "“You may eat freely from every tree of the garden,” God tells him. But there is one tree he must not eat from: the tree of the knowledge of good and evil.", seconds: 12, parts: [
       backdrop("garden_eden_four_rivers"), paint(beam(112, 130)), someone("adam_bare", 112, { size: 114 }), put("tree_grove", 112, 212, 112, air), put("fruit_tree", 268, 188, 156, { loop: "sway" }),
@@ -985,7 +958,7 @@ export const OLD_TESTAMENT_PAGES = {
   isaac: { caption: "God keeps Isaac safe", draw: moriah },
   stew: { caption: "Esau trades his birthright for stew", draw: stew },
   vegetables: { caption: "Daniel and his friends ask for vegetables", draw: vegetables },
-  samson: { caption: "God makes Samson strong", draw: samson },
+  samson: { caption: "God makes Samson strong", draw: samsonStory },
   kingdavid: { caption: "David dances before the Lord", draw: kingDavid },
   nathan: { caption: "David tells God he is sorry", draw: nathan },
   stars: { caption: "God promises Abram a family as many as the stars", draw: stars },

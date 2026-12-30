@@ -20,7 +20,7 @@ export const PSALMS_AND_LETTERS = {
   ]],
   "PSA.8": ["Who made the moon and stars?", [
     [1, "“O LORD, our Lord, how majestic is Your name in all the earth! You have set Your glory above the heavens.”", "hills_night", [STARS, ["david", 180, 118]], { light: 180 }],
-    [2, "“From the mouths of children and infants You have ordained praise on account of Your adversaries, to silence the enemy and avenger.”", "green_pasture", [["girl_joyful", 132, 92], ["boy_standing", 192, 90], ["baby_basket", 252, 60, BESIDE]]],
+    [2, "“From the mouths of children and infants You have ordained praise on account of Your adversaries, to silence the enemy and avenger.”", "green_pasture", [["girl_joyful", 132, 92], ["boy_standing", 192, 90], ["baby_in_basket", 252, 60, BESIDE]]],
     [3, "“When I behold Your heavens, the work of Your fingers, the moon and the stars, which You have set in place—”", "creation_day4_lights", []],
     [4, "“what is man that You are mindful of him, or the son of man that You care for him?”", "hills_night", [STARS, ["david", 206, 114, LEFT], lamb(128, 194, 54)]],
     [5, "“You made him a little lower than the angels; You crowned him with glory and honor.”", "desert_road_dawn", [["david", 180, 118]], { light: 180 }],
@@ -67,7 +67,7 @@ export const PSALMS_AND_LETTERS = {
     [9, "“If I rise on the wings of the dawn, if I settle by the farthest sea,”", "lake_dawn", []],
     [10, "“even there Your hand will guide me; Your right hand will hold me fast.”", "sea_of_galilee", [["david", 180, 116]], { light: 180 }],
     [12, "“even the darkness is not dark to You, but the night shines like the day, for darkness is as light to You.”", "hills_night", [STARS, ["david", 210, 114, LEFT], lamb(132, 194, 56)], { light: 190 }],
-    [13, "“For You formed my inmost being; You knit me together in my mother’s womb.”", "home_room", [["young_woman_joyful_blue", 126, 112], ["baby_basket", 204, 72, { y: 196, loop: "" }]], { light: 180 }],
+    [13, "“For You formed my inmost being; You knit me together in my mother’s womb.”", "home_room", [["young_woman_joyful_blue", 126, 112], ["baby_in_basket", 204, 72, { y: 196, loop: "" }]], { light: 180 }],
     [14, "“I praise You, for I am fearfully and wonderfully made. Marvelous are Your works, and I know this very well.”", "green_pasture", [["girl_joyful", 88, 90], ["boy_standing", 150, 88], ["david", 220, 110, LEFT], ["youth_rust", 284, 96, LEFT]], { light: 180 }],
     [17, "“How precious to me are Your thoughts, O God, how vast is their sum! If I were to count them, they would outnumber the grains of sand;”", "calm_sea", []],
     [23, "“Search me, O God, and know my heart; test me and know my concerns.”", "hills_dusk", [["david", 180, 118]], { light: 180 }],

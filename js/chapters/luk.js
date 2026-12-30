@@ -32,6 +32,7 @@ const sources = {
   cam_luk_23: { text: "Cambridge Bible for Schools and Colleges on Luke 23, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/luke/23.htm" },
   cam_luk_24: { text: "Cambridge Bible for Schools and Colleges on Luke 24, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/luke/24.htm" },
   web_magdala: { text: "Migdal Synagogue, Wikipedia", url: "https://en.wikipedia.org/wiki/Migdal_Synagogue" },
+  web_samaritaninn: { text: "Inn from the Good Samaritan Parable Becomes a Museum, Biblical Archaeology Society", url: "https://www.biblicalarchaeology.org/daily/biblical-sites-places/biblical-archaeology-sites/inn-from-the-good-samaritan-parable-becomes-a-museum/" },
 };
 
 export default makeBook({ lang: "Greek", sources, use: ["bock", "green"] }, {
@@ -143,7 +144,10 @@ export default makeBook({ lang: "Greek", sources, use: ["bock", "green"] }, {
       ["10:37", "Go and do likewise", "The lawyer asked who his neighbor was. Jesus turns it around: be a neighbor to anyone in need."],
       ["10:42", "Mary has chosen the good portion", "Martha was busy serving; Mary sat at Jesus' feet listening. Jesus gently says Mary chose what matters most."],
     ],
-    bg: [["The road to Jericho", "The road from Jerusalem down to Jericho drops about 3,300 feet over roughly 17 miles of lonely, rocky desert. It was known for robbers well into modern times.", "strong", ["bock", "marshall"]], ["Jews and Samaritans", "Jews and Samaritans had been bitter rivals for centuries over worship and ancestry. Making a Samaritan the hero would have shocked Jesus' listeners.", "strong", ["green"]]],
+    bg: [
+      ["The road to Jericho", "The road from Jerusalem down to Jericho drops about 3,300 feet over roughly 17 miles of lonely, rocky desert. It was known for robbers well into modern times.", "strong", ["bock", "marshall"]], ["Jews and Samaritans", "Jews and Samaritans had been bitter rivals for centuries over worship and ancestry. Making a Samaritan the hero would have shocked Jesus' listeners.", "strong", ["green"]],
+      ["An inn beside the road", "The Good Samaritan paid for a room at an inn (10:34-35). By the 400s, Christians were pointing to a stopping place on the Jericho road as the one in the story. No one can prove it, but travelers have rested there for many centuries. Today it is a museum of old mosaic floors from synagogues and churches.", "good", ["web_samaritaninn"]],
+    ],
     refs: [["LEV.19", "Leviticus 19:18, 34", "Love your neighbor and the stranger"], ["JHN.4", "John 4:9", "Jews have no dealings with Samaritans"], ["MAT.9", "Matthew 9:37-38", "Laborers for the harvest"]],
   },
   11: {

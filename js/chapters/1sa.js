@@ -30,6 +30,9 @@ const sources = {
   cam_1sa_30: { text: "Cambridge Bible for Schools and Colleges on 1 Samuel 30, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_samuel/30.htm" },
   cam_1sa_31: { text: "Cambridge Bible for Schools and Colleges on 1 Samuel 31, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_samuel/31.htm" },
   web_philistine: { text: "M. Feldman and others, a study of ancient DNA from Ashkelon, Science Advances (2019)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6609216" },
+  web_shilohfox: { text: "Archaeologists make unusual find near site where Ark of the Covenant was once kept, Fox News (July 2026)", url: "https://foxnews.com/travel/archaeologists-make-unusual-find-near-site-where-ark-covenant-once-kept" },
+  web_slingbas: { text: "Bringing a Slingshot to a Swordfight, Biblical Archaeology Society", url: "https://www.biblicalarchaeology.org/daily/people-cultures-in-the-bible/people-in-the-bible/bringing-a-slingshot-to-a-swordfight/" },
+  web_slingbm: { text: "Wall panel of the siege of Lachish, British Museum", url: "https://www.britishmuseum.org/collection/object/W_1856-0909-14_1" },
 };
 
 export default makeBook({ lang: "Hebrew", sources, use: ["bergen", "baldwin"] }, {
@@ -73,7 +76,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["bergen", "baldwin"] },
       ["3:10", "Speak, for Your servant is listening", "The LORD called the boy Samuel by name a fourth time. Taught by Eli, he answered: speak, for Your servant is listening."],
       ["3:19", "He let none of Samuel's words fall to the ground", "The LORD was with Samuel as he grew up and let none of his words fall to the ground. Everything he said from God came true."],
     ],
-    bg: [["Before the lamp went out", "The lamp in the tabernacle burned through the night until morning (Exodus 27:20-21). \"Before the lamp of God had gone out\" (3:3), so it was before dawn when God called the boy Samuel. In a time when God's word was rare (3:1), a new light was beginning.", "good", ["tsumura", "baldwin"]]],
+    bg: [
+      ["Before the lamp went out", "The lamp in the tabernacle burned through the night until morning (Exodus 27:20-21). \"Before the lamp of God had gone out\" (3:3), so it was before dawn when God called the boy Samuel. In a time when God's word was rare (3:1), a new light was beginning.", "good", ["tsumura", "baldwin"]],
+      ["A recent find: olives at Shiloh", "People are still digging at Shiloh, where Samuel heard God call him. In July 2026 the team there told about jars of olives and lentils and hundreds of burned olive pits. They are older than Samuel, from the time when Canaanites lived there. The team is waiting for tests to show just how old they are.", "good", ["web_shilohfox"]],
+    ],
     w: [["שָׁמַע", "shama", "H8085", "to hear, listen, obey", "\"Speak, for Your servant is listening\" (3:10). In Hebrew, to truly hear means to obey.", ["halot", "bergen"]]],
     refs: [["AMO.8", "Amos 8:11", "A famine of hearing the words of the LORD"], ["JHN.10", "John 10:27", "My sheep listen to My voice"]],
   },
@@ -263,6 +269,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["bergen", "baldwin"] },
     ],
     bg: [
       ["One man for each side", "Sometimes each army sent out one champion, and the two would fight for everyone. A sling was a real weapon and not a toy. Trained slingers served in ancient armies and could hit a target from far off. Goliath's armor was made for fighting up close, and David never let him get close.", "strong", ["cam_1sa_17"]],
+      ["What a sling could do", "A sling was two cords with a pocket for the stone. Shaped sling stones found in Israel are often two or three inches wide. A trained slinger could be deadly from as far as 70 yards. Carvings from Assyria show slingers fighting beside archers about 300 years after David. David picked \"five smooth stones\" from a stream (17:40).", "strong", ["web_slingbas", "web_slingbm"]],
     ],
     w: [["קֶלַע", "qela", "H7050", "sling", "A shepherd's sling was a deadly weapon; stones could reach high speeds. Judges 20:16 tells of slingers who could hit a hair.", ["halot", "bergen"]]],
     why: "How tall was Goliath? The Hebrew Masoretic text says \"six cubits and a span\" (about 9 feet 9 inches), while the oldest Greek translation and a Dead Sea Scroll copy of Samuel say four cubits and a span (about 6 feet 9 inches).",

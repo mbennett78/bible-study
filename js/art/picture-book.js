@@ -12,10 +12,21 @@ import { tear } from "./scenery.js";
 const POSES = new Set(["daniel_worried", "goliath", "lion_fierce", "lion_calm"]);
 // These hold two: eyes open, eyes closed. So does every worried or sad face, "<name>_sad".
 const TWO_POSES = new Set([
-  "man_green_angry", "isaiah", "nicodemus", "abraham", "adam", "adam_bare", "eve_bare", "eve_with_fruit", "adam_skins", "eve_skins", "eve_empty_hands", "angel", "camel", "cow", "daniel", "daniel_afraid", "daniel_joyful", "daniel_kneeling", "daniel_standing", "daniel_troubled", "david", "deborah", "donkey", "donkey_worried", "donkey_foal", "elder_red", "elijah", "elisha", "esther", "ethiopian_eunuch", "eve", "goat", "horse", "isaac", "jacob", "jesus", "jesus_boy", "jesus_manger", "job", "job_kneeling", "john_the_baptist", "jonah", "joseph", "joseph_colorful_coat", "joseph_egypt", "joshua", "joshua_angry", "joshua_puzzled", "king_red", "king_red_angry", "lamb", "leah", "lion", "man_blue", "man_blue_angry", "man_green", "mary", "mary_magdalene", "mordecai_royal", "moses", "moses_written_tablets", "noah", "paul", "peter", "peter_open", "queen_of_sheba", "rachel", "rebekah", "ruth", "samuel_boy", "sarah", "saul_angry", "solomon", "timothy", "whale", "youth_rust",
+  "fox", "ox", "pig_adult", "piglet", "cow_thin", "man_green_angry", "isaiah", "nicodemus", "abraham", "adam", "adam_bare", "eve_bare", "eve_with_fruit", "adam_skins", "eve_skins", "eve_empty_hands", "angel", "camel", "cow", "daniel", "daniel_afraid", "daniel_joyful", "daniel_kneeling", "daniel_standing", "daniel_troubled", "david", "deborah", "donkey", "donkey_worried", "donkey_foal", "elder_red", "elijah", "elisha", "esther", "ethiopian_eunuch", "eve", "goat", "horse", "isaac", "jacob", "jesus", "jesus_boy", "jesus_manger", "job", "job_kneeling", "john_the_baptist", "jonah", "joseph", "joseph_colorful_coat", "joseph_egypt", "joshua", "joshua_angry", "joshua_puzzled", "king_red", "king_red_angry", "lamb", "leah", "lion", "man_blue", "man_blue_angry", "man_green", "mary", "mary_magdalene", "mordecai_royal", "moses", "moses_written_tablets", "noah", "paul", "peter", "peter_open", "queen_of_sheba", "rachel", "rebekah", "ruth", "samuel_boy", "sarah", "saul_angry", "solomon", "timothy", "whale", "youth_rust",
 ]);
 // Drawn from the waist up, so they stand at the very front, cut off by the edge of the scene.
 const HALF = new Set(["deborah", "hannah", "leah", "mary_magdalene", "miriam", "naomi", "rachel", "rebekah", "ruth", "sarah"]);
+
+// Small movements that these always have, so no page is quite still: animals shift their feet and nod,
+// plants stir in the wind, hanging grapes swing. Any other movement a page asks for comes first.
+const ANIMALS = new Set(["camel", "cow", "donkey", "donkey_foal", "fox", "goat", "horse", "lamb", "ox", "pig_adult", "piglet"]);
+const PLANTS = new Set(["fig_tree", "fig_tree_leaves", "fruit_tree", "grapevine_growing", "grass", "olive_tree", "palm_tree", "papyrus_reeds", "wheat_and_barley", "wildflowers"]);
+const movement = (name, loop) => {
+  if (ANIMALS.has(name) && loop === "breathe") return "nod";
+  if (loop) return loop;
+  if (PLANTS.has(name)) return "stir";
+  return { grapevine: "swing", campfire: "flicker" }[name] || "";
+};
 
 const num = (n) => Number(n.toFixed(2));
 // Where something is at one moment: [x, y, opacity, scale, turn], from where it was placed.
@@ -63,13 +74,14 @@ function cheeks(name, mood) {
   return mark(mood, (x1 + x2) / 2, (y1 + y2) / 2 - apart, apart * 2.4, apart * 1.9);
 }
 
-function picture({ name, x, y, size, flip, still, asleep, shade = true, wide, loop, mood, wait = 0 }) {
+function picture({ name, x, y, size, flip, still, asleep, shade = true, wide, loop, mood, wait = (x * 0.053) % 5 }) {
   const width = wide ? size * 1.2 : size;
   const box = `left:${num((x - width / 2) / 3.6)}%;top:${num((y - size) / 2)}%;width:${num(width / 3.6)}%;height:${num(size / 2)}%;`;
+  const moves = movement(name, loop);
   const two = TWO_POSES.has(name) || name.endsWith("_sad");
   const poses = two || POSES.has(name) ? ` poses${two ? " two" : ""}${asleep ? " asleep" : still ? " held" : ""}` : "";
   const art = `<span class="pb-look${flip ? " flip" : ""}${poses}"><img src="img/kids/${name}.webp" alt="" loading="lazy" decoding="async" style="--wait:${-wait}s">${cheeks(name, mood)}</span>`;
-  return { box, art: `<span class="pb-move${loop ? ` do-${loop}` : ""}" style="animation-delay:${-wait}s">${art}</span>`, shade };
+  return { box, art: `<span class="pb-move${moves ? ` do-${moves}` : ""}" style="animation-delay:${-wait}s">${art}</span>`, shade };
 }
 
 // Shapes drawn in code, the size of the whole scene.

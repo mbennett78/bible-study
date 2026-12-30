@@ -65,6 +65,9 @@
   [data-graphics="full"] .do-roll { transform-origin: 50% 50%; animation: pbRoll 13s ease-in-out both; } /* the stone at the tomb */
   [data-graphics="full"] .do-float { animation: pbFloat 4s ease-in-out infinite; }
   [data-graphics="full"] .do-sway { animation: pbSway 5s ease-in-out infinite; }
+  [data-graphics="full"] .do-stir { animation: pbStir 6s ease-in-out infinite; }
+  [data-graphics="full"] .do-swing { transform-origin: 50% 6%; animation: pbSway 5s ease-in-out infinite; }
+  [data-graphics="full"] .do-nod { animation: pbNod 9s ease-in-out infinite; }
   [data-graphics="full"] .do-glow { animation: pbGlow 5s ease-in-out infinite; }
   [data-graphics="full"] .do-rain { animation: pbRain 1.4s linear infinite; }
   [data-graphics="full"] .do-twinkle { animation: pbTwinkle 3s ease-in-out infinite; }
@@ -101,6 +104,15 @@
 @keyframes pbBreathe { 50% { transform: scale(1.005, 1.018); } }
 @keyframes pbFloat { 50% { transform: translateY(-3%) rotate(1deg); } }
 @keyframes pbSway { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.4deg); } }
+@keyframes pbStir { 0%, 100% { transform: rotate(-.7deg); } 50% { transform: rotate(.9deg); } }
+@keyframes pbNod {
+  0%, 18%, 26%, 34%, 62%, 100% { transform: none; }
+  10%, 48% { transform: scale(1.006, 1.02); }
+  22% { transform: translateY(-1.6%) rotate(-1.6deg); }
+  30% { transform: translateY(-1.2%) rotate(1.2deg); }
+  72%, 80% { transform: rotate(2.6deg); }
+  90% { transform: rotate(-.6deg); }
+}
 @keyframes pbGlow { 50% { transform: scale(1.025); } }
 @keyframes pbRain { to { transform: translateY(100%); } }
 @keyframes pbDriftScene { 0%, 100% { transform: translateX(-4%); } 50% { transform: translateX(4%); } } /* never past its own edges */

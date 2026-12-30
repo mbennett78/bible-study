@@ -16,6 +16,7 @@ import { toolbarNow } from "./toolbar.js";
 const GROUP_HINTS = {
   "sg-look": ["🎨", "Looks, text size, light or dark"],
   "sg-reading": ["📖", "Bible version, read aloud"],
+  "sg-toolbar": ["🧰", "Create lessons, choose buttons"],
   "sg-you": ["👤", "Password, email, your name"],
   "sg-privacy": ["🔒", "Lock your journal or notes"],
   "sg-family": ["👪", "For running the family"],
@@ -91,7 +92,6 @@ const LOOK_KEYS = [
   "theme",
   "pageWidth",
   "focusRead",
-  "toolbarOff",
 ];
 let lookBefore = null;
 const lookNow = () => Object.fromEntries(LOOK_KEYS.map((k) => [k, store.get(k)]));
