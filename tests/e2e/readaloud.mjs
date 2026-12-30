@@ -26,6 +26,7 @@ try {
           apiBibleKey: "k",
           nasbBibleId: "x",
           setup: { done: true },
+          bereanOffered: true,
           last: { book: "JHN", chapter: 1 },
         }),
       );
@@ -130,6 +131,7 @@ try {
         apiBibleKey: "k",
         nasbBibleId: "x",
         setup: { done: true },
+        bereanOffered: true,
         voiceVolume: 0.1, // set on another device
         last: { book: "JHN", chapter: 1 },
       }),

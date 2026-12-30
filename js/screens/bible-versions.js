@@ -2,6 +2,7 @@
 import { authEnabled } from "../core/auth.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
+import { BEREAN } from "../core/voices.js";
 import { FAMILY, listEnglishBibles, versionLoads, versionName } from "../core/text.js";
 import { signedInUser } from "./account.js";
 import { organizerHere, saveForFamily } from "./organizer.js";
@@ -41,6 +42,7 @@ export function versionList() {
   const list = [["NASB", /^NASB \d{4}$/.test(main) ? main : main.replace(/\s.*$/, "")]];
   for (const b of store.get("extraBibles") || []) list.push([`B:${b.id}`, b.label]);
   if (store.get("esvKey")) list.push(["ESV", "ESV"]);
+  if (!list.some(([, label]) => /BSB|Berean/i.test(label))) list.push([BEREAN, "Berean"]);
   return list;
 }
 

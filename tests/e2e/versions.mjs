@@ -93,7 +93,7 @@ try {
     );
   check(
     "the quick switch at the top lists every version",
-    JSON.stringify(await versionButtons()) === JSON.stringify(["NASB1995*", "KJV", "ESV"]),
+    JSON.stringify(await versionButtons()) === JSON.stringify(["NASB1995*", "KJV", "ESV", "Berean"]),
     JSON.stringify(await versionButtons()),
   );
   check("NASB text shown", (await reader()).includes("NASB1995 words of verse 1"));

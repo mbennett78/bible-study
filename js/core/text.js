@@ -4,6 +4,7 @@
 // which adds the key there.
 import { store } from "./store.js";
 import { BOOK_BY_ID } from "./books.js";
+import { BEREAN } from "./voices.js";
 
 // API.Bible moved hosts in 2025; try the current one first, then the older one.
 const API_BIBLE_HOSTS = ["https://rest.api.bible/v1", "https://api.scripture.api.bible/v1"];
@@ -286,6 +287,25 @@ async function otherChapter(bibleId, book, ch) {
   };
 }
 
+// One chapter of the Berean Standard Bible. It's in the public domain, so the app has its own copy.
+async function bereanChapter(book, ch) {
+  let verses;
+  try {
+    const res = await fetch(`data/bsb/${book}.json`);
+    verses = res.ok && (await res.json())[ch];
+  } catch {
+    /* said below */
+  }
+  if (!verses) throw new TextError("Couldn't load this chapter. Check your connection.", "network");
+  return {
+    html: Object.entries(verses)
+      .map(([n, words]) => `<p><span class="v" data-number="${n}">${n}</span>${words}</p>`)
+      .join(""),
+    copyright: "The Berean Standard Bible is in the public domain (berean.bible).",
+    label: "Berean",
+  };
+}
+
 // How the ESV API is asked for a chapter. A one-chapter book is asked for with its full verse
 // range ("Jude 1:1-25"), because "Jude 1" could be read as verse 1 instead of chapter 1.
 const ESV_NAMES = { SNG: "Song of Solomon" };
@@ -346,9 +366,11 @@ export async function getChapter(version, book, ch) {
     const result =
       version === "ESV"
         ? await esvChapter(book, ch)
-        : version.startsWith("B:")
-          ? await otherChapter(version.slice(2), book, ch)
-          : await nasbChapter(book, ch);
+        : version === BEREAN
+          ? await bereanChapter(book, ch)
+          : version.startsWith("B:")
+            ? await otherChapter(version.slice(2), book, ch)
+            : await nasbChapter(book, ch);
     cachePut({ id, at: Date.now(), ...result });
     return result;
   } catch (e) {
@@ -380,8 +402,8 @@ export function bibleGatewayUrl(version, book, ch) {
     version.startsWith("B:") && (store.get("extraBibles") || []).find((b) => `B:${b.id}` === version);
   // Bible Gateway calls the 2020 edition plain "NASB".
   const v =
-    version === "ESV"
-      ? "ESV"
+    version === "ESV" || version === BEREAN
+      ? version
       : extra
         ? extra.label.replace(/[^A-Za-z0-9]/g, "").replace(/^NASB2020$/, "NASB")
         : /95/.test(store.get("nasbLabel"))

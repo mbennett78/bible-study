@@ -402,6 +402,7 @@ html.touring, html.touring body { overflow: hidden; }
 .welcome-back .wb-icon { font-size: 2.6rem; }
 .welcome-back h2 { margin: 6px 0; font-size: 1.6rem; }
 .welcome-back p { font-size: 1.2rem; margin: 0 0 8px; }
+#bereanOffer h2 { padding: 0 34px; }
 .wb-new {
   width: 100%;
   min-height: 52px;

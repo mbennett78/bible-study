@@ -40,6 +40,7 @@
 | `js/core/store.js` | Saved data: defaults, versioned migrations, safety copy, per-person split |
 | `js/core/auth.js` | Supabase wrapper: sign-in, codes and links, passwords, family key, backups |
 | `js/core/text.js` | Fetching Scripture from API.Bible and the ESV API, with a 14-day device cache |
+| `js/core/voices.js` | The natural voices: which books are recorded, and where the recordings are. They read the Berean Standard Bible, whose words are in `data/bsb`, one file for each book |
 | `js/core/speech.js` | Read aloud (speech synthesis with highlighting) and dictation (speech recognition) |
 | `js/buddy/buddy.js` | The stick-figure study buddy: drawing, dragging, sitting, tucking, moods |
 | `js/games/game.js` | Bible games: setup, turns, timer, scoring, leaderboard, sounds |
