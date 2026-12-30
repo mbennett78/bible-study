@@ -64,15 +64,17 @@ const setMarks = (ref, changes) => {
 };
 
 // "done", "started", or "" for a devotional. The questions behind "More questions" aren't needed to finish.
+// A part of a study with its own focus is finished with that study's questions, or with the three short ones
+// it had before, so a part someone already finished stays finished.
 export function statusOf(ref) {
   const d = devotionalAt(ref);
   const { skipped, done } = marksOn(ref),
     answered = answersOn(ref).map((e) => e.id);
   if (done) return "done";
-  const main = (d.focus ? d.focus.asks.map(([, ask]) => ask) : [...d.think.map((x) => x.ask), d.reflect]).map(
-    (ask) => answerId(ref, ask),
-  );
-  if (done !== false && main.every((id) => answered.includes(id) || skipped.includes(id))) return "done";
+  const handled = (ask) => [...answered, ...skipped].includes(answerId(ref, ask));
+  const short = [...d.think.map((x) => x.ask), d.reflect],
+    focus = d.focus?.asks.map(([, ask]) => ask);
+  if (done !== false && (short.every(handled) || focus?.every(handled))) return "done";
   return answered.length || skipped.length ? "started" : "";
 }
 

@@ -130,6 +130,22 @@ async function run([label, viewport, uiScale]) {
   await part.locator(".sd-close").click();
   says("Close folds it", !(await part.evaluate((r) => r.open)));
 
+  // A part finished with the short questions it had before its new study stays finished
+  const two = stage(1);
+  await two.evaluate((d) => (d.open = true));
+  const older = two.locator(".sd-row").first();
+  await older.locator("summary").first().click();
+  await older.locator(".dv-focus").waitFor();
+  await older.locator(".dv-extra > summary").first().click();
+  const short = older.locator(".dv-extra").first().locator(":scope > .dv-q [data-dv-skip]");
+  const word = () => older.locator("summary .count").first().textContent();
+  await short.first().click();
+  await short.first().click();
+  says("two of the three short questions: started", (await word()) === "Started", await word());
+  await short.first().click();
+  says("all three short questions: finished", (await word()).startsWith("Finished"), await word());
+  await two.evaluate((d) => (d.open = false));
+
   // 2. A chapter's devotional, answered in the path, is the same one that's under the chapter
   await one.locator(".sd-more > summary").click();
   const gen1 = one.locator('[data-devotion="GEN.1"]');

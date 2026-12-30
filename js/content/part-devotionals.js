@@ -293,6 +293,44 @@ export const PARTS = {
     },
   },
   land: {
+    focus: {
+      heading: "Along the way",
+      at: "JOS.4",
+      verses: "1-24",
+      title: "Twelve stones by the river",
+      quote: "What is the meaning of these stones?",
+      read: "The Jordan is at its fullest, and Israel has just walked across on dry ground. Before anything else, twelve men carry stones out of the riverbed. Joshua stacks them at Gilgal for people who aren't born yet. He expects children to be curious, and he tells the parents what to say when they ask.",
+      asks: [
+        ["A way in", "What object, photo or place makes the children in your family ask for a story?"],
+        [
+          "Then and now",
+          "Israel used stones and a story told aloud. We have photos, videos and messages. What do our ways of remembering keep well, and what can they lose?",
+        ],
+        [
+          "Connect it",
+          "Read Judges 2:7–12. The stones were still standing, and a generation “did not know the LORD.” What might have gone missing between Joshua 4 and Judges 2?",
+        ],
+        [
+          "Pull it together",
+          "Joshua gives two reasons for the stones (verse 24). In your own words, what is remembering for in this chapter? What would you add from your own life?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "The stories families tell",
+        read: "Researchers Robyn Fivush and Marshall Duke studied families with children aged 10 to 12, starting just before September 11, 2001. Where families talked openly and clearly about hard events they had been through, the children coped better over the next two years.",
+        from: [
+          {
+            who: "Carol Clark, Emory University, April 2020",
+            url: "https://news.emory.edu/stories/2020/04/how-family-stories-help-children-weather-hard-times",
+          },
+        ],
+      },
+      live: {
+        try: "Tell someone younger one true story about a hard time and what helped you through it.",
+        pray: "Thank God for one thing He brought you or your family through. Name it out loud if you can.",
+      },
+    },
     at: "JOS.4",
     think: [
       { about: "At home", ask: "What object in your home has a story behind it? Who knows that story?" },
@@ -655,6 +693,44 @@ export const PARTS = {
     reflect: "What are you thankful for that lasted through a hard time?",
   },
   poetry: {
+    focus: {
+      heading: "Look closely",
+      at: "JOB.2",
+      verses: "7-13",
+      title: "Seven days without a word",
+      quote: "no one spoke a word to him",
+      read: "Job has lost nearly everything, and now his health is gone too. Three friends leave home, meet up and travel to him. They hardly know him when they see him. They cry, tear their robes and sit down on the ground. They stay a whole week without talking. In the chapters that follow, they'll say a great deal.",
+      asks: [
+        ["What does it say?", "List everything the friends do in verses 11 to 13. Which one would have meant the most to you?"],
+        [
+          "What does it mean?",
+          "The study found that hearing from someone means more than the sender expects. What might keep people away from a friend in pain? What got these three to go?",
+        ],
+        [
+          "Connect it",
+          "Read Job 4:1–8, where Eliphaz finally speaks, and Job 42:7. What changes between the silence and the speech? What does God say about it?",
+        ],
+        [
+          "Pull it together",
+          "From these passages, what would you tell someone who asked, “What should I say to a friend who's suffering?” Which verse would you point to?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "It means more than you think",
+        read: "Peggy Liu of the University of Pittsburgh and her colleagues ran experiments with more than 5,900 people. Those who reached out to someone kept underestimating how much it was appreciated. The more of a surprise it was, the more it meant.",
+        from: [
+          {
+            who: "American Psychological Association, July 11, 2022",
+            url: "https://www.apa.org/news/press/releases/2022/07/friends-enjoy-being-reached",
+          },
+        ],
+      },
+      live: {
+        try: "Reach out to one person who's having a hard time. You don't need the right words.",
+        pray: "Sit quietly with God for two minutes before you say anything. Then pray for one person who is hurting.",
+      },
+    },
     at: "PSA.62",
     think: [
       { about: "Everyday life", ask: "Which of these five sounds most like how you've felt lately?" },
@@ -862,6 +938,44 @@ export const PARTS = {
     reflect: "Is there a habit, a fear or an old story about yourself that you'd like to be free of?",
   },
   holiness: {
+    focus: {
+      heading: "The whole person",
+      at: "HEB.10",
+      verses: "19-25",
+      title: "Come near, and come together",
+      quote: "let us encourage one another",
+      read: "In Leviticus, one man goes behind the curtain on one day a year. Now the writer of Hebrews tells a whole group of tired believers to come in. The invitation takes in all of them: a sincere heart, a clear conscience, a washed body. Then the writer turns to the people beside them, because some have stopped coming.",
+      asks: [
+        ["A way in", "Who has encouraged you lately just by being there?"],
+        [
+          "Think it through",
+          "The health report and Hebrews both say people need each other. What reasons does each one give? What does Hebrews say that a health report can't?",
+        ],
+        [
+          "Connect it",
+          "Compare Leviticus 16:2 with Hebrews 10:19–22. What has changed about coming near to God, and what does the writer say made the difference?",
+        ],
+        [
+          "Pull it together",
+          "Three times the writer says “let us.” How do drawing near, holding on and encouraging each other depend on one another? Which one would you find hardest to do alone?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "One in six",
+        read: "A World Health Organization commission reported that about 1 in 6 people in the world is affected by loneliness. It linked close ties with other people to better health in body and mind, at every age.",
+        from: [
+          {
+            who: "World Health Organization, June 30, 2025",
+            url: "https://www.who.int/news/item/30-06-2025-social-connection-linked-to-improved-heath-and-reduced-risk-of-early-death",
+          },
+        ],
+      },
+      live: {
+        try: "Think of someone you haven't seen in a while, at church or anywhere else. Let them know you'd be glad to see them.",
+        pray: "Come to God as you are today. Tell Him about your heart, your conscience and how your body feels.",
+      },
+    },
     at: "HEB.4",
     think: [
       { about: "Everyday life", ask: "How do you get ready for something that really matters?" },
@@ -1168,6 +1282,41 @@ export const PARTS = {
     reflect: "What would an honest telling of your last year include?",
   },
   worshipers: {
+    focus: {
+      heading: "Inside the scene",
+      at: "PSA.73",
+      verses: "1-28",
+      title: "The singer who almost slipped",
+      quote: "my feet had almost stumbled",
+      read: "Asaph has songs to lead, and something is bothering him. He keeps looking at people who are proud, comfortable and doing very well. He has tried to live right, and his mornings are hard. He wonders if it was for nothing. He also thinks of God's children, who would hear him if he said it. Then he goes into the sanctuary.",
+      asks: [
+        ["A way in", "What do you think Asaph's face looked like as he walked in? What might someone beside him have noticed, or missed?"],
+        ["Think it through", "Asaph describes other people's lives in verses 4 to 12. How much of that could he really see? What was he guessing?"],
+        [
+          "Change places",
+          "Imagine being one of the children in verse 15, and hearing this song years later. What would it give you that a song without the doubts couldn't?",
+        ],
+        [
+          "Pull it together",
+          "Nothing says Asaph's troubles ended. Compare verses 13 and 14 with verses 23 to 26. What changed, and what do you think changed it?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "What we don't see",
+        read: "Psychologist Alexander Jordan and his colleagues asked students how often their classmates had bad experiences. The students guessed too low, by an average of 17 percent. They also thought others were having a little more fun than they really were.",
+        from: [
+          {
+            who: "Christian Jarrett, British Psychological Society Research Digest, January 2011",
+            url: "https://bps.org.uk/research-digest/other-people-may-experience-more-misery-you-realise",
+          },
+        ],
+      },
+      live: {
+        try: "When you catch yourself comparing this week, ask that person how they're really doing.",
+        pray: "Tell God honestly whose life you've been looking at. Then read verse 23 slowly, as your own words.",
+      },
+    },
     at: "PSA.42",
     think: [
       {
