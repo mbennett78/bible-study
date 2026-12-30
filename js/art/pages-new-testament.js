@@ -1,5 +1,7 @@
 // The kids' picture books for the New Testament. Tools: js/art/picture-book.js and scenery.js.
 // Each page follows its passage, in order. God the Father is never drawn as a person.
+import { beforeTheBirth, jesusIsBorn } from "./birth-of-jesus.js";
+import { goodSamaritan } from "./good-samaritan.js";
 import { backdrop, onePicture, paint, pictureBook, put, someone, storybook } from "./picture-book.js";
 import { drawScene } from "./pages-short-stories.js";
 import { LOVE_GOD, LOVE_NEIGHBOR } from "./pages-whole-passages.js";
@@ -10,19 +12,6 @@ const shows = (start, end) => ({ [`0-${start}`]: [0, 0, 0], [`${end}-100`]: [0, 
 const leaves = (start, end) => ({ [`0-${start}`]: [0, 0, 1], [`${end}-100`]: [0, 0, 0] });
 const air = { shade: false };
 const town = () => backdrop("ancient_city_street");
-
-// The angel tells Mary she will have a son, Jesus; she is troubled, then believes (1:26-38). She
-// visits Elizabeth, who is full of joy (1:39-45).
-const annunciation = (chapter) =>
-  storybook(chapter, "news", "An angel tells Zechariah that he will have a son, John. The angel comes to Mary too. She is troubled at first, and the angel tells her not to be afraid. She will have a son, Jesus. Then Mary visits Elizabeth, and they are full of joy.", [
-    { from: 1, words: "An angel tells Zechariah that he and Elizabeth will have a son, and his name will be John.", seconds: 12, parts: [
-      backdrop("ancient_temple_interior"), paint(beam(254, 170), { at: shows(8, 25) }), put("angel_standing", 254, 168, 112, { ...air, at: shows(8, 30) }),
-      someone("zechariah_priest_neutral", 116, { size: 114, at: leaves(24, 30) }), someone("zechariah_startled", 116, { size: 114, at: shows(22, 28) }),
-    ] },
-    { from: 26, words: "An angel comes to Mary and tells her not to be afraid. She will have a son, Jesus.", seconds: 12, parts: [backdrop("mary_angel_annunciation")] },
-    { from: 39, words: "Mary visits Elizabeth, and Elizabeth is full of joy.", seconds: 11, parts: [backdrop("hill_country_olive_fig_trees"), someone("mary", 128, { size: 112 }), someone("elizabeth_greeting_mary", 236, { flip: true, size: 114 })] },
-    { from: 57, words: "Elizabeth’s baby is born. Zechariah writes that his name is John, and then he can talk again.", seconds: 11, parts: [backdrop("home_room"), someone("zechariah_writing_tablet", 98, { size: 114, at: leaves(55, 62) }), someone("zechariah_thankful", 98, { size: 114, at: shows(53, 60) }), someone("elizabeth_prayerful_gratitude", 268, { size: 112 }), put("baby_basket", 182, 198, 74, { loop: "sway" })] },
-  ]);
 
 // People seated on the floor behind a low table with bread, fruit and clay cups.
 const atTable = (...people) => [
@@ -39,19 +28,6 @@ const josephsDream = (chapter) =>
     ] },
     { from: 24, words: "Baby Jesus is born, and Joseph gives Him His name.", seconds: 11, parts: [backdrop("jesus_birth_manger")] },
   ]);
-
-// Mary and Joseph travel to Bethlehem (2:4-5). Jesus is born and laid in a manger (2:7). Shepherds
-// are afraid, and the angel brings good news (2:8-14). They hurry to see Him (2:16). At twelve, He
-// listens to the teachers in the temple (2:46-47).
-const birth = (chapter) =>
-  storybook(chapter, "birth", "Mary and Joseph travel to Bethlehem. Baby Jesus is born and laid in a manger. Shepherds in the fields are afraid when an angel comes, but the news is good, and they hurry to see the baby. Simeon and Anna thank God for Him. Later, when He is twelve, Jesus sits with the teachers in the temple.", [
-    { from: 1, words: "Mary and Joseph travel to Bethlehem.", seconds: 9, parts: [backdrop("mary_joseph_journey_bethlehem")] },
-    { from: 6, words: "Baby Jesus is born, and Mary lays Him in a manger.", seconds: 11, parts: [backdrop("jesus_birth_manger")] },
-    { from: 8, words: "Shepherds in the fields are afraid when an angel comes, but the news is good!", seconds: 12, parts: [backdrop("shepherds_hear_angel")] },
-    { from: 15, words: "The shepherds hurry to see the baby, and they praise God.", seconds: 11, parts: [backdrop("shepherds_visit_baby_jesus")] },
-    { from: 21, words: "Mary and Joseph bring Jesus to the temple. Simeon has waited a long time to see Him. He and Anna thank God.", seconds: 11, parts: [backdrop("simeon_anna_baby")] },
-    { from: 41, words: "When Jesus is twelve, He sits with the teachers in the temple. He asks Mary and Joseph, “Did you not know that I had to be in My Father’s house?”", seconds: 11, parts: [backdrop("boy_jesus_temple")] },
-  ], 1);
 
 // Wise men follow the star to Jerusalem and on to the house (2:1-11); they bow and give gold,
 // frankincense and myrrh. Warned in a dream, the family leaves for Egypt by night (2:13-14).
@@ -177,7 +153,12 @@ const nets = (chapter) =>
       paint(`<path d="M34 150 Q 40 214 180 204 Q 320 214 326 150" fill="none" stroke="#f0e3c4" stroke-width="2.6"/><path d="${Array.from({ length: 14 }, (_, i) => `M${44 + i * 21} ${168 + Math.abs(i - 6.5) * -1} l 21 34 m0 -34 l -21 34`).join(" ")}" stroke="#f0e3c4" stroke-width="1.4" opacity=".75"/>`, { at: shows(6, 26) }),
       ...[[52, 176, 36], [88, 192, 34], [124, 198, 30], [230, 198, 32], [270, 188, 36], [312, 176, 34], [178, 199, 34]].map(([x, y, size], i) => put("fish", x, y, size, { ...air, flip: x > 180, loop: "float", wait: i * 0.6, at: shows(14 + i * 5, 24 + i * 5) })),
     ] },
-    { from: 8, words: "Peter falls at Jesus’ knees. “Go away from me, Lord,” he says, “for I am a sinful man.”", seconds: 9, parts: drawScene(["sea_of_galilee", [["jesus", 116, 120], ["peter_sad", 220, 100, { flip: true }], ["fish", 288, 44, { y: 194, loop: "" }], ["fish", 326, 36, { y: 198, loop: "" }]]]) },
+    { from: 8, words: "Peter falls at Jesus’ knees. “Go away from me, Lord,” he says, “for I am a sinful man.”", seconds: 9, parts: [
+      // on his knees in the boat, with the fish piled up around them (5:7)
+      backdrop("calm_sea"), put("jesus", 134, 162, 100, { ...air, loop: "breathe" }), put("peter_sad", 200, 178, 90, { ...air, flip: true, loop: "breathe" }),
+      ...[[84, 142], [236, 145], [254, 142], [271, 138], [246, 136], [262, 132]].map(([x, y], i) => put("fish", x, y, 30, { ...air, flip: i % 2 > 0, loop: "float", wait: i * 0.7 })),
+      paint(boat(180, 138, 1.05), { loop: "float" }), paint(waves("calm_waves", 164), { loop: "drift", wait: 8 }),
+    ] },
     { from: 10, words: "Jesus says to Simon Peter, “Do not be afraid.” He tells him, “From now on you will catch men.” They leave everything and follow Him.", seconds: 11, parts: [backdrop("calling_fishermen")] },
   ]);
 
@@ -197,18 +178,6 @@ const zacchaeus = (chapter) =>
     { from: 1, words: "Zacchaeus wants to see Jesus, but he is too short to see over the crowd.", seconds: 9, parts: [backdrop("ancient_city_street"), someone("man_green", 250, { size: 106 }), someone("elder_red", 312, { size: 106, flip: true }), someone("young_woman_standing_gold", 194, { size: 98 }), someone("zacchaeus_standing_upward_gaze", 100, { size: 84 })] },
     { from: 4, words: "He climbs up to see. When Jesus comes to the tree, He looks up and says, “Zacchaeus, hurry down, for I must stay at your house today.”", seconds: 11, parts: [backdrop("ancient_city_street"), put("zacchaeus_perched_sycamore", 268, 190, 172), someone("jesus", 116, { size: 112 }), someone("man_green", 38, { size: 98 })] },
     { from: 6, words: "“Today salvation has come to this house,” Jesus tells him. “For the Son of Man came to seek and to save the lost.”", seconds: 10, parts: [backdrop("home_room"), ...atTable(["peter_open", 86], ["jesus", 150], ["zacchaeus_joyful", 252, { flip: true, size: 96 }])] },
-  ]);
-
-// A hurt man is passed by twice; a Samaritan stops, cares for him and takes him to an inn (Luke 10:30-35).
-const samaritan = (chapter) =>
-  storybook(chapter, "samaritan", "A man lies hurt beside the road, and others walk past him. A Samaritan stops, takes care of him, and brings him on his donkey to an inn to rest.", [
-    { from: 25, words: "A man asks Jesus, “What must I do to inherit eternal life?” Jesus asks him what is written in the Law.", seconds: 11, parts: [backdrop("jesus_greatest_commandments")] },
-    { from: 27, words: "“Love the Lord your God with all your heart and with all your soul and with all your strength and with all your mind,”", seconds: 12, parts: drawScene(LOVE_GOD) },
-    { from: 27, words: "“and ‘Love your neighbor as yourself.’” Jesus tells him that he is right.", seconds: 11, parts: drawScene(LOVE_NEIGHBOR) },
-    { from: 30, words: "The man asks who his neighbor is, so Jesus tells a story. A man lies hurt beside the road, and two others walk past him.", seconds: 12, parts: [backdrop("wilderness_desert_road"), someone("samaritan_priest_passing_by", 292, { y: 166, size: 86 }), someone("samaritan_levite_passing_by", 184, { flip: true, y: 166, size: 86 }), someone("samaritan_injured_traveler_reclining", 214, { size: 108 })] },
-    { from: 33, words: "A Samaritan stops and takes care of him.", seconds: 11, parts: [backdrop("good_samaritan")] },
-    { from: 35, words: "He asks the man at the inn to look after him until he comes back.", seconds: 9, parts: [town(), someone("young_man_standing", 234, { size: 106 }), put("samaritan_injured_traveler_reclining", 152, 196, 100), put("samaritan_donkey_with_pack", 58, 192, 104, { loop: "breathe" }), someone("man_blue", 302, { flip: true, size: 104 })] },
-    { from: 38, words: "Martha is busy with all the work. Her sister Mary sits and listens to Jesus. He says, “Mary has chosen the good portion, and it will not be taken away from her.”", seconds: 11, parts: [backdrop("mary_martha_listening")] },
   ]);
 
 // A son leaves home, spends everything and is hungry, and comes back. His father sees him far off,
@@ -635,9 +604,9 @@ export const NEW_TESTAMENT_PAGES = {
   patmos: { caption: "John writes down what Jesus shows him", draw: patmos },
   mercy: { caption: "Jesus shows mercy to a woman", draw: mercy },
   bethesda: { caption: "Jesus heals a man by the pool", draw: bethesda },
-  annunciation: { caption: "An angel brings Mary good news", draw: annunciation },
+  annunciation: { caption: "An angel brings Mary good news", draw: beforeTheBirth },
   manger: { caption: "Jesus is born, just as the angel said", draw: josephsDream },
-  shepherds: { caption: "Jesus is born, and shepherds come to see Him", draw: birth },
+  shepherds: { caption: "Jesus is born, and shepherds come to see Him", draw: jesusIsBorn },
   magi: { caption: "Wise men follow the star to Jesus", draw: magi },
   baptism: { caption: "Jesus is baptized in the Jordan", draw: baptism },
   sermon: { caption: "Jesus teaches the people on the mountain", draw: sermon },
@@ -650,7 +619,7 @@ export const NEW_TESTAMENT_PAGES = {
   nets: { caption: "Jesus fills the nets with fish", draw: nets },
   children: { caption: "Jesus welcomes the children", draw: children },
   zacchaeus: { caption: "Jesus comes to Zacchaeus’ house", draw: zacchaeus },
-  samaritan: { caption: "The good Samaritan stops to help", draw: samaritan },
+  samaritan: { caption: "The good Samaritan stops to help", draw: goodSamaritan },
   lepers: { caption: "One man comes back to thank Jesus", draw: lepers },
   prodigal: { caption: "The father runs to welcome his son home", draw: prodigal },
   sheep: { caption: "The good shepherd cares for his sheep", draw: sheep },

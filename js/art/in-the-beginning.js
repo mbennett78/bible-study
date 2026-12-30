@@ -35,7 +35,7 @@ export const landRises = () => {
 };
 
 // "The earth produced vegetation": everything comes up out of the ground, one after another.
-const PLANTS = [["palm_tree", 316, 168, 132], ["fruit_tree", 60, 172, 126], ["fig_tree", 224, 164, 100], ["grapevine", 276, 194, 60], ["wheat_and_barley", 142, 186, 80], ["wildflowers", 106, 198, 54], ["wildflowers", 206, 200, 56]];
+const PLANTS = [["palm_tree", 316, 168, 132], ["fruit_tree", 60, 172, 126], ["fig_tree", 224, 164, 100], ["grapevine_growing", 268, 196, 74], ["wheat_and_barley", 142, 186, 80], ["wildflowers", 106, 198, 54], ["wildflowers", 206, 200, 56]];
 export const plantsGrow = () => [
   backdrop("green_pasture"),
   ...PLANTS.map(([name, x, y, size], i) => {

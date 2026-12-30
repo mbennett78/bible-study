@@ -32,6 +32,7 @@ const sources = {
   cam_1co_14: { text: "Cambridge Bible for Schools and Colleges on 1 Corinthians 14, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_corinthians/14.htm" },
   cam_1co_15: { text: "Cambridge Bible for Schools and Colleges on 1 Corinthians 15, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/1_corinthians/15.htm" },
   cam_act_17: { text: "Cambridge Bible for Schools and Colleges on Acts 17, Bible Hub", url: "https://biblehub.com/commentaries/cambridge/acts/17.htm" },
+  web_alexamenos: { text: "Scratched graffito with blasphemous crucifix, Colosseum Archaeological Park, Rome", url: "https://colosseo.it/en/opere/scratched-graffito-with-blasphemous-crucifix/" },
 };
 
 export default makeBook({ lang: "Greek", sources, use: ["feeC", "garland"] }, {
@@ -45,7 +46,10 @@ export default makeBook({ lang: "Greek", sources, use: ["feeC", "garland"] }, {
       ["1:25", "The foolishness of God is wiser than man's wisdom", "Even what looks like God's weakness, the cross, is stronger than all human strength, and wiser than all human wisdom."],
       ["1:31", "Let him who boasts, boast in the Lord", "Quoting Jeremiah 9:24. God chose ordinary people (1:26-28) so that no one can boast except in what He has done."],
     ],
-    bg: [["Corinth", "Corinth was a rich, busy port city rebuilt by Rome in 44 BC, full of trade, temples, and people working their way up. Speakers and philosophers were admired like celebrities, which helps explain why the believers lined up behind favorite teachers.", "strong", ["murphy", "garland"]]],
+    bg: [
+      ["Corinth", "Corinth was a rich, busy port city rebuilt by Rome in 44 BC, full of trade, temples, and people working their way up. Speakers and philosophers were admired like celebrities, which helps explain why the believers lined up behind favorite teachers.", "strong", ["murphy", "garland"]],
+      ["A joke scratched on a wall", "In Rome, on a wall near the emperor's palace, someone scratched a man praying to a figure on a cross with a donkey's head. The words say, \"Alexamenos worships his god.\" It is from about AD 200, and it seems to make fun of a Christian. Paul had written long before that the cross was \"foolishness to Gentiles\" (1:23).", "strong", ["web_alexamenos"]],
+    ],
     refs: [["ACT.18", "Acts 18:1-11", "Paul starts the church in Corinth"], ["JER.9", "Jeremiah 9:23-24", "Boast in knowing the LORD"], ["ISA.29", "Isaiah 29:14", "The wisdom of the wise will vanish"]],
   },
   2: {
