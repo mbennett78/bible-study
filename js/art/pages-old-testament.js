@@ -10,6 +10,7 @@ import { furnace } from "./friends-in-the-fire.js";
 import { burningBushStory } from "./burning-bush.js";
 import { elijahStory } from "./elijah-the-prophet.js";
 import { gideonStory } from "./gideon.js";
+import { hannahAndSamuel } from "./hannah-and-samuel.js";
 import { josephForgives } from "./joseph-forgives.js";
 import { letMyPeopleGo } from "./let-my-people-go.js";
 import { joseph } from "./joseph-the-dreamer.js";
@@ -242,22 +243,6 @@ const jordan = (chapter) =>
       someone("man_blue", 116, { y: 150, size: 76 }), someone("elder_red", 226, { y: 150, size: 76 }), put("ark_of_the_covenant", 172, 146, 64, air),
       someone("joshua_armored_neutral", 60, { size: 96 }), someone("youth_rust", 128, { size: 84 }), someone("young_woman_standing_gold", 196, { size: 88 }), put("lamb", 244, 197, 42, { loop: "breathe" }),
     ] },
-  ]);
-
-// Hannah weeps and prays for a child (1:10-13), and Eli blesses her (1:17). Samuel is born (1:20).
-const hannah = (chapter) =>
-  storybook(chapter, "hannah", "Hannah is very sad. She prays to God for a child, and Eli the priest tells her to go in peace. Then God gives her a baby boy, Samuel.", [
-    { from: 1, words: "Hannah is very sad. She cries and prays to God for a child.", seconds: 11, parts: [backdrop("ancient_temple_interior"), someone("hannah_sad", 206, { mood: "cry", size: 138 }), someone("elder_red", 88, { size: 104 })] },
-    { from: 19, words: "God gives her a baby boy, and she names him Samuel.", seconds: 11, parts: [backdrop("home_room"), someone("hannah", 146, { size: 138 }), put("baby_in_basket", 234, 200, 82, { at: shows(3, 18) })] },
-  ]);
-
-// Samuel hears his name in the night and runs to Eli three times (3:3-8). Then he answers the Lord,
-// ready to listen (3:10).
-const samuel = (chapter) =>
-  storybook(chapter, "samuel", "In the night, young Samuel hears someone call his name. He runs to Eli, but Eli did not call. It is God who calls, and Samuel listens.", [
-    { from: 1, words: "Young Samuel lies down to sleep in the night.", seconds: 7, parts: [backdrop("home_night"), put("lamp_on_table", 306, 194, 54), put("samuel_boy_asleep", 170, 200, 174, { loop: "breathe" })] },
-    { from: 4, words: "Someone calls his name! He runs to Eli, but Eli did not call.", seconds: 8, parts: [backdrop("home_night"), put("lamp_on_table", 48, 194, 54), someone("elder_red", 266, { flip: true }), someone("samuel_boy", 150, { size: 92 })] },
-    { from: 10, words: "It is God who calls, and Samuel listens.", seconds: 11, parts: [backdrop("home_night"), paint(beam(180, 190), { at: shows(10, 45) }), put("lamp_on_table", 306, 194, 54), someone("samuel_boy", 180, { size: 114 })] },
   ]);
 
 // David, the youngest, keeps the sheep (16:11). Samuel anoints him with oil (16:13). Later he plays
@@ -781,8 +766,8 @@ export const OLD_TESTAMENT_PAGES = {
   jordan: { caption: "God’s people cross the Jordan on dry ground", draw: jordan },
   walls: { caption: "The walls of Jericho fall down", draw: wallsOfJericho },
   gideon: { caption: "God helps Gideon and his few men", draw: gideonStory },
-  hannah: { caption: "Hannah prays, and God gives her Samuel", draw: hannah },
-  samuel: { caption: "Samuel listens when God calls", draw: samuel },
+  hannah: { caption: "Hannah prays, and God gives her Samuel", draw: hannahAndSamuel },
+  samuel: { caption: "Samuel listens when God calls", draw: hannahAndSamuel },
   anointing: { caption: "God chooses David", draw: anointing },
   giant: { caption: "God helps David stand up to Goliath", draw: giant },
   solomon: { caption: "Solomon asks God for wisdom", draw: solomon },

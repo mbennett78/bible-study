@@ -464,12 +464,6 @@ const OLD_TESTAMENT = {
     [17, "They name him Obed. When he grows up, he will be the grandfather of King David.", "hills_dusk", [["young_woman_joyful_blue", 104, 110], ["baby_in_basket", 178, 74, { y: 198, loop: "" }], ["man_green", 252, 116, LEFT]], { light: 178 }],
   ]],
   // David and the kings
-  "1SA.2": ["Hannah thanks God, and brings Samuel a little robe each year", [
-    [1, "Hannah prays and thanks God. He heard her, and she is full of joy.", "ancient_temple_interior", [["hannah", 180, 124]], { light: 180 }],
-    [11, "Young Samuel stays with Eli the priest and serves the LORD.", "ancient_temple_interior", [["elder_red", 124, 118], ["samuel_boy", 220, 98, LEFT]]],
-    [18, "Every year his mother makes him a little robe and brings it to him.", "ancient_temple_interior", [["young_woman_joyful_blue", 112, 110], ["samuel_boy", 214, 98, LEFT], ["elder_red", 300, 112, LEFT]]],
-    [21, "God gives Hannah three more sons and two daughters. Samuel grows up, and God and people are pleased with him.", "hills_dusk", [["young_woman_joyful_blue", 104, 110], ["boy_standing", 188, 84], ["girl_joyful", 236, 82], ["samuel_boy", 294, 98, LEFT]]],
-  ]],
   "1SA.4": ["The ark is taken", [
     [1, "Israel loses a battle with the Philistines. The leaders decide to bring the ark of God to the camp.", "desert_dusk", [["elder_red_sad", 110, 114], ["man_green_sad", 184, 108], ["soldier_standing", 270, 112, LEFT]]],
     [5, "When the ark comes, everyone shouts so loudly that the ground shakes.", "wilderness_desert_road", [["ark_of_covenant_gold", 180, 110, { y: 184, loop: "" }], ["young_man_joyful_rust", 72, 110], ["old_man_joyful", 292, 108, LEFT]]],
