@@ -90,11 +90,14 @@ async function run([label, viewport, uiScale]) {
   const part = one.locator(".sd-row").first();
   await part.locator("summary").first().click();
   await part.locator(".dv-q").first().waitFor();
-  says("a part's devotional has three questions", (await part.locator(".sd-host > .dv-q").count()) === 3);
-  const steps = part.locator(".dv-part");
+  says("a part's study has four questions", (await part.locator(".dv-focus > .dv-q").count()) === 4);
+  const steps = part.locator(".dv-focus");
   says(
-    "its fuller study is there, folded",
-    (await steps.count()) >= 6 && !(await steps.first().evaluate((s) => s.open)),
+    "the rest of the part is folded",
+    !(await part
+      .locator(".dv-extra")
+      .first()
+      .evaluate((s) => s.open)),
   );
   await answer(part, 0, "Our first house on Elm Street.");
   says(
@@ -107,13 +110,12 @@ async function run([label, viewport, uiScale]) {
     (await part.locator("summary .count").first().textContent()) === "Started",
   );
   // A step of the fuller study: an answer saves, and its passage opens and leads back here
-  await steps.first().locator("summary").click();
-  await steps.first().locator("[data-dv-write]").first().click();
-  await steps.first().locator("textarea").first().fill("The storm in May.");
+  await steps.first().locator("[data-dv-write]").nth(1).click();
+  await steps.first().locator("textarea").nth(1).fill("The storm in May.");
   await steps.first().locator("[data-dv-open]").click();
   await page.waitForTimeout(700);
   const at = await page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")).last);
-  says("a step opens its passage", at.book === "GEN" && at.chapter === 9, JSON.stringify(at));
+  says("a step opens its passage", at.book === "GEN" && at.chapter === 12, JSON.stringify(at));
   says(
     "what was typed just before is saved",
     (await saved()).some((e) => e.part === "part:beginnings" && e.text === "The storm in May."),
@@ -127,6 +129,22 @@ async function run([label, viewport, uiScale]) {
   await steps.first().waitFor();
   await part.locator(".sd-close").click();
   says("Close folds it", !(await part.evaluate((r) => r.open)));
+
+  // A part finished with the short questions it had before its new study stays finished
+  const two = stage(1);
+  await two.evaluate((d) => (d.open = true));
+  const older = two.locator(".sd-row").first();
+  await older.locator("summary").first().click();
+  await older.locator(".dv-focus").waitFor();
+  await older.locator(".dv-extra > summary").first().click();
+  const short = older.locator(".dv-extra").first().locator(":scope > .dv-q [data-dv-skip]");
+  const word = () => older.locator("summary .count").first().textContent();
+  await short.first().click();
+  await short.first().click();
+  says("two of the three short questions: started", (await word()) === "Started", await word());
+  await short.first().click();
+  says("all three short questions: finished", (await word()).startsWith("Finished"), await word());
+  await two.evaluate((d) => (d.open = false));
 
   // 2. A chapter's devotional, answered in the path, is the same one that's under the chapter
   await one.locator(".sd-more > summary").click();

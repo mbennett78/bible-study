@@ -9,6 +9,7 @@ import { celebrate } from "./celebrations.js";
 import { doneLineHtml, setDone } from "./completed.js";
 import { renderMargin } from "./drawers.js";
 import { PATH_ICONS, pathCardsHtml, wirePathCards } from "./home.js";
+import { backToShortStudy, shortStudiesCardHtml, wireShortStudiesCard } from "./bible-studies.js";
 import { archiveHtml, fmtDate, keyRef, setSegment, wireArchive } from "./my-reading.js";
 import { showView } from "./navigation.js";
 import { goPassage } from "./open-passages.js";
@@ -159,6 +160,8 @@ export function inStudyPath() {
 
 // Back to You're on: folds My study path away again and brings the study they're on into view.
 export function goToYoureOn() {
+  if (!$("#myPath")) renderPath(); // a short study was showing
+  if (!$("#myPath")) return;
   $("#myPath").open = false;
   $("#pathView .study-now").scrollIntoView({ block: "start" });
 }
@@ -171,13 +174,16 @@ export function goToYoureOn() {
 //      parts, and My history with its numbers, history and saved verses. Every part starts folded too, and
 //      opens to the same three things, in order: its books and chapters, a
 //      Quick check, and devotionals to answer right there (js/screens/study-devotionals.js).
+//   4. The way into the short Bible studies (js/screens/bible-studies.js).
 export function renderPath(justDone = null) {
   const view = $("#pathView");
+  if (!justDone && backToShortStudy(view)) return;
   const active = store.get("activePath");
   if (!active) {
     view.innerHTML = `${headerScene(shownLook())}<h1>Bible study</h1>
       <p class="muted">Four ways through the whole Bible. Pick one to start.</p>
-      ${pathCardsHtml()}${myBibleCardHtml()}${archiveHtml()}`;
+      ${pathCardsHtml()}${shortStudiesCardHtml()}${myBibleCardHtml()}${archiveHtml()}`;
+    wireShortStudiesCard(view);
     wireMyBibleCard();
     wirePathCards(view);
     wireArchive(view);
@@ -272,7 +278,9 @@ export function renderPath(justDone = null) {
     <div class="walk-again"><button class="small" id="walkAgain">Save this study and start over</button></div>
     <div id="walkConfirm"></div>
     ${archiveHtml()}
-    </details>`;
+    </details>
+    ${shortStudiesCardHtml()}`;
+  wireShortStudiesCard(view);
   wireMyBibleCard();
   wireArchive(view);
   wireStudyDevotionals(view);

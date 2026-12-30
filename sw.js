@@ -20,7 +20,7 @@ const SHELL = [
     "alerts", "auth", "away", "books", "dom", "icons", "loudness", "paths", "recordings", "richtext", "speech", "store", "swipe", "text", "voices",
   ]),
   ...inFolder("js/screens", [
-    "account", "account-changes", "add-to-lesson", "app-places", "appearance", "bible-keys", "bible-versions", "buddy-chat", "buddy-visits", "celebrations", "completed",
+    "account", "account-changes", "add-to-lesson", "app-places", "appearance", "bible-studies", "bible-keys", "bible-versions", "buddy-chat", "buddy-visits", "celebrations", "completed",
     "delete-line", "devotional", "drawers", "entry-editor", "everything-written", "find-verse", "follow-along", "games", "heart", "help", "home",
     "ink", "install", "invite", "journal", "journal-book", "journal-lock", "kids-look", "lesson-parts", "lively", "looks", "maps", "microphone", "my-notes",
     "my-reading", "navigation", "note-paper", "note-passages", "open-passages", "page-spot", "organizer", "passage-picker", "place", "places",
@@ -42,7 +42,7 @@ const SHELL = [
   ]),
   ...inFolder("js/games/seasons", ["christmas", "easter", "freedom", "love", "thanksgiving"]),
   ...inFolder("js/content", [
-    "app-places", "bookstats", "daily", "devotionals", "glossary", "guide", "history", "intros", "kids-videos", "map-places", "notes", "notes-more", "outlines", "part-devotionals",
+    "app-places", "bible-studies", "bookstats", "daily", "devotionals", "glossary", "guide", "history", "intros", "kids-videos", "map-places", "notes", "notes-more", "outlines", "part-devotionals",
     "prompts", "song-words", "songs", "story-books", "story-titles", "teacher-videos", "teachers", "topics", "verse-notes", "whatsnew",
   ]),
   // Study notes, one file per book

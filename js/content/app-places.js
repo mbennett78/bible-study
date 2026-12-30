@@ -50,6 +50,13 @@ export const PLACES = [
     go: "path",
   },
   {
+    name: "Short Bible studies",
+    words: "short study topic sessions mindset renewed mind worry peace thoughts anxiety group questions",
+    where: "Bible study",
+    say: "Open Bible study. The short study is just under My study path.",
+    go: "path",
+  },
+  {
     name: "Save a study and start over",
     words: "restart reset begin again new round finished saved studies past walks",
     where: "Bible study",
