@@ -34,8 +34,11 @@
 | `styles/` | One style file per feature. `base.css` sets the color variables, `looks.css` holds the looks (themes), and `layout.css` loads last because it adjusts the others |
 | `js/config.js` | Deploy settings (`window.BIBLE_CONFIG`), loaded before everything else |
 | `js/app.js` | Starts the app: signs the person in, sets up each screen in order, opens the last chapter |
+| `js/preload.js` | Asks for every startup file at once, so the first opening is quick. `npm run preloads` rebuilds its list |
 | `js/screens/` | One file per page or feature. Each file's first line says what it does, and its `init…()` function connects its buttons |
 | `js/core/dom.js`, `js/core/icons.js`, `js/core/richtext.js`, `js/core/swipe.js` | Small shared helpers: finding elements, icons, formatted notes, swiping a row |
+| `js/screens/back-button.js` | The browser's Back button: one step back inside the app, and out of it only from Home |
+| `js/screens/ask-first.js` | The app's own "are you sure?" window |
 | `js/core/away.js` | When the app has been left alone long enough to go back to Home |
 | `js/core/store.js` | Saved data: defaults, versioned migrations, safety copy, per-person split |
 | `js/core/auth.js` | Supabase wrapper: sign-in, codes and links, passwords, family key, backups |
@@ -156,7 +159,8 @@ backup and export.
   imported `let` can only be changed by the file that owns it.
 - Browser tests use fixed waits in places. Moving them to `@playwright/test` with
   auto-waiting assertions would make them faster and less timing-sensitive.
-- With no build step, a first visit fetches about 150 small files (about 1 MB). After that the service
+- With no build step, a first visit fetches about 250 small files (under 2 MB), asked for all at once
+  by `js/preload.js`. After that the service
   worker opens the app from the device. Loading the games only when they are opened would trim the
   first visit further.
 - Verse-by-verse notes sit one book to a file (`js/verses`), and each book loads only when it is

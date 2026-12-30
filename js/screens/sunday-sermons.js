@@ -2,6 +2,7 @@
 //
 // The list is private to the family. It is kept in Supabase and read only after signing in, so
 // no church is named in this code. Only the organizer can change it.
+import { askFirst } from "./ask-first.js";
 import { churchList, isOrganizer, saveChurchList } from "../core/auth.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
@@ -136,9 +137,9 @@ function draw({ editing = false } = {}) {
     .forEach((b) => b.addEventListener("click", () => star(b.dataset.pick)));
   page.querySelector("#chAdd")?.addEventListener("click", addChurch);
   page.querySelectorAll("[data-remove]").forEach((b) =>
-    b.addEventListener("click", () => {
+    b.addEventListener("click", async () => {
       const church = churches.find((c) => c.id === b.dataset.remove);
-      if (confirm(`Take ${church.name} off the family's list?`))
+      if (await askFirst(`Take ${church.name} off the family's list?`, "", "Take it off"))
         saveList(
           churches.filter((c) => c !== church),
           `${church.name} is off the list ✓`,

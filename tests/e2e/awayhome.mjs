@@ -63,11 +63,6 @@ try {
     const page = await ctx.newPage();
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    const asked = [];
-    page.on("dialog", (d) => {
-      asked.push(d.message());
-      d.dismiss();
-    });
     await page.clock.install();
     await page.goto(site.url);
     await page.waitForTimeout(900);
@@ -226,7 +221,7 @@ try {
     await leave(61);
     check(
       `${label}: an unfinished game stays on screen`,
-      (await page.$eval("dialog.quest", (d) => d.open)) && !asked.length,
+      (await page.$eval("dialog.quest", (d) => d.open)) && !(await page.$(".ask-first[open]")),
     );
     await page.$eval("dialog.quest", (d) => d.close());
     await page.evaluate(() => document.querySelector("#menuBtn")?.click());

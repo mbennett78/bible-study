@@ -94,6 +94,10 @@ body {
 }
 button, select, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
+/* With a mouse, a button answers when the pointer is over it. (Buddy and the picture stories have their own ways.) */
+@media (hover: hover) {
+  :where(button, summary, .button-like):where(:not(:disabled, .buddy, .story-book *)):hover { filter: contrast(.9); }
+}
 h1 { font-family: var(--serif); font-weight: 500; font-size: 1.6rem; margin: 0 0 .4rem; }
 h2 { font-size: 1rem; font-weight: 600; margin: 0 0 .5rem; }
 .muted { color: var(--muted); }

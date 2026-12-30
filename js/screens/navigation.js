@@ -1,6 +1,7 @@
 // Moving between the main pages, and keeping the menu bar where it belongs while scrolling.
 import { $ } from "../core/dom.js";
 import { store } from "../core/store.js";
+import { initBackButton } from "./back-button.js";
 import { loadPlanVersionsOnce } from "./bible-versions.js";
 import { buddy, showPassageMood } from "./buddy-visits.js";
 import { renderHome } from "./home.js";
@@ -143,6 +144,11 @@ function backToReading({ passage, y }) {
   lastY = window.scrollY;
 }
 
+// The words on the browser's tab, such as "John 3 · Bible Study".
+const nameBrowserTab = (page) => {
+  document.title = page ? `${page} · Bible Study` : "Bible Study";
+};
+
 // Draws the page itself, or with `asLeft`, shows it again as it was.
 function drawView(name, asLeft = false) {
   if (name !== "settings") {
@@ -161,6 +167,7 @@ function drawView(name, asLeft = false) {
     markNav("journal");
     document.body.classList.add("journal-only");
     $("#topTitle").textContent = "Journal";
+    nameBrowserTab("Journal");
     return;
   }
   document.body.classList.remove("journal-only");
@@ -187,6 +194,7 @@ function drawView(name, asLeft = false) {
     }
   }, 1800);
   $("#topTitle").textContent = name === "home" ? "Home" : NAMES[name] || "";
+  nameBrowserTab(name === "read" ? $("#refLabel").textContent : NAMES[name]);
   if (name === "books") showKeepReading();
   if (asLeft) return;
   if (name === "notes") renderNotesList();
@@ -339,6 +347,7 @@ export function initNavigation() {
     );
   $("#gearBtn").addEventListener("click", () => showView("settings"));
   $("#pageClose").addEventListener("click", closePage);
+  initBackButton(closePage);
   $("#plainBar").addEventListener("click", () => {
     store.set("plainBar", store.get("plainBar") !== true);
     showPlainBar();
