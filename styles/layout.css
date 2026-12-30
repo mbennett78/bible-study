@@ -577,7 +577,7 @@ body.ref-drawer-out .pull-tabs { z-index: 15; right: min(440px, 100vw - 44px); }
 .invite-toast > .dlg-x { position: static; float: right; margin: -4px -6px 4px 8px; }
 @media (max-width: 360px) { .chat-sheet-head small { display: none; } }
 @media (max-width: 400px), (max-height: 480px) {
-  .word-sheet .ws-head h2 { font-size: 1.4rem; }
+  :is(.word-sheet .ws-head, .picker-head) h2 { font-size: 1.4rem; }
   .picker-head { column-gap: 8px; }
 }
 
