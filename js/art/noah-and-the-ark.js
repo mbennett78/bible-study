@@ -39,14 +39,17 @@ const shutArk = (x, y, size) => [put("noahs_ark_doorway", x, y, size, air), pain
 // --- "So Noah did everything precisely as God had commanded him."
 const LAYERS = [[200, 256], [160, 200], [118, 160], [66, 118], [0, 66]]; // from the bottom of the ark to the roof
 const buildUp = timeline(BUILD_SECONDS);
+// Tall poles stand around the ark until it is finished.
+const poles = (at) => {
+  const post = (a) => { const [[px, top], [, foot]] = [at([a, 40]), at([a, 250])]; return `<path d="M${px} ${top} V${foot}" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><path d="M${px} ${top} V${foot}" stroke="#a8703f" stroke-width="3.6" stroke-linecap="round"/>`; };
+  return [2, 88, 170, 254].map(post).join("");
+};
 export const building = () => {
   const [x, y, size] = [232, 186, 178];
   const at = spot(x, y, size);
-  const post = (a) => { const [[px, top], [, foot]] = [at([a, 40]), at([a, 250])]; return `<path d="M${px} ${top} V${foot}" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><path d="M${px} ${top} V${foot}" stroke="#a8703f" stroke-width="3.6" stroke-linecap="round"/>`; };
-  const scaffold = [2, 88, 170, 254].map(post).join("");
   return [
     backdrop("hill_country_olive_fig_trees"),
-    paint(scaffold),
+    paint(poles(at)),
     ...LAYERS.map(([top, bottom], i) => {
       const lands = 1.4 + i * 2.3;
       const inside = [[-40, at([0, top])[1]], [400, at([0, top])[1]], [400, at([0, bottom])[1] + 0.6], [-40, at([0, bottom])[1] + 0.6]];
@@ -312,12 +315,11 @@ export const familyGoesIn = () => {
 // They gather food beside the ark, which is still being built (6:21).
 export const gatheringFood = () => {
   const [x, y, size] = [270, 178, 172];
-  const at = spot(x, y, size);
-  const top = 131;
   const loads = [["youth_rust", 94, "bread_basket", 196, 0.5], ["young_woman_standing_gold", 102, "vegetable_basket", 132, 1.3], ["old_woman_standing", 100, "grain_basket", 66, 2.1]];
   return [
     backdrop("hill_country_olive_fig_trees"),
-    together([put("noahs_ark_doorway", x, y, size, air)], { within: [[-40, top], [400, top], [400, 262], [-40, 262]].map(at) }),
+    paint(poles(spot(x, y, size))),
+    put("noahs_ark_doorway", x, y, size),
     ...loads.map(([name, tall, food, stops, t]) =>
       walking(FOOD_SECONDS, [put(name, stops - 230, 194, tall), put(food, stops - 214, 178, 38, air)], [[t, stops - 230, 194], [t + 6, stops, 194]], { held: [230, 0] })),
     put("grain_basket", 330, 197, 46), put("vegetable_basket", 296, 199, 38),
