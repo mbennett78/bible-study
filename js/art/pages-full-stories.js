@@ -110,7 +110,7 @@ const OLD_TESTAMENT = {
   ]],
   "GEN.31": ["Jacob goes home with his family, and he and Laban make peace", [
     [3, "God tells Jacob to go back to his own land, and promises to be with him.", "green_pasture", [["jacob", 176, 118], ["lamb", 254, 56, { y: 194 }], ["goat", 86, 64, { y: 192 }]], { light: 176 }],
-    [17, "Jacob puts his children and his wives on camels and sets out for home. He does not tell his father-in-law, Laban.", "desert_road_dawn", [["camel", 48, 104], ["jacob", 122, 118], ["young_woman_standing_plum", 200, 110], ["young_woman_standing_rust", 284, 110], ["lamb", 160, 46, { y: 198 }]]],
+    [17, "Jacob puts his children and his wives on camels and sets out for home. He does not tell his father-in-law, Laban.", "desert_road_dawn", [["camel_saddled", 48, 104], ["jacob", 122, 118], ["young_woman_standing_plum", 200, 110], ["young_woman_standing_rust", 284, 110], ["lamb", 160, 46, { y: 198 }]]],
     [22, "Laban chases after them for seven days. In a dream, God warns him to be careful what he says to Jacob.", "hills_night", [["elder_red_sad", 180, 120]], { behind: tent(296, 170, 0.8) }],
     [44, "Jacob and Laban pile up stones as a promise. Each one says he will not go past them to hurt the other.", "hill_country_olive_fig_trees", [["stones", 184, 108, { loop: "" }], ["jacob", 92, 118], ["elder_red", 276, 116, LEFT]]],
     [54, "They eat together. In the morning Laban kisses his daughters and grandchildren, blesses them, and goes home.", "desert_road_dawn", [["elder_red", 96, 116], ["young_woman_standing_plum", 196, 110, LEFT], ["young_woman_standing_rust", 288, 110, LEFT], ["boy_standing", 144, 78]]],
@@ -366,10 +366,10 @@ const OLD_TESTAMENT = {
   ]],
   "JOS.9": ["A trick with old bread", [
     [3, "The people of Gibeon are afraid of Israel. They put on old, patched clothes and pack dry, moldy bread.", "flat_roof_home", [["man_green", 166, 110], ["bread_basket", 222, 48, { y: 194, loop: "" }], ["donkey", 300, 86, { y: 190 }]]],
-    [4, "They load worn-out sacks and cracked old wineskins on their donkeys, and off they go.", "desert_road_dawn", [["man_green", 80, 110], ["donkey", 164, 88, { y: 194 }], ["youth_rust", 244, 96, LEFT]]],
+    [4, "They load worn-out sacks and cracked old wineskins on their donkeys, and off they go.", "desert_road_dawn", [["man_green", 80, 110], ["donkey_saddled", 164, 88, { y: 194 }], ["youth_rust", 244, 96, LEFT]]],
     [6, "They tell Joshua that they came from far away, and they ask for peace.", "wilderness_desert_road", [["joshua", 92, 118], ["bread_basket", 164, 48, { y: 194, loop: "" }], ["man_green", 226, 108, LEFT], ["donkey", 304, 88]]],
     [7, "Israel’s leaders are not sure. Maybe these men live close by!", "wilderness_desert_road", [["joshua", 86, 116], ["man_blue", 158, 108], ["man_green", 248, 108, LEFT], ["youth_rust", 310, 94, LEFT]]],
-    [9, "The men say that they have heard about the LORD, and about all that He did in Egypt.", "wilderness_desert_road", [["joshua", 104, 118], ["man_green", 216, 110, LEFT], ["donkey", 300, 88, { flip: true }]]],
+    [9, "The men say that they have heard about the LORD, and about all that He did in Egypt.", "wilderness_desert_road", [["joshua", 104, 118], ["man_green", 216, 110, LEFT], ["donkey_saddled", 300, 88, { flip: true }]]],
     [12, "They hold out their bread. It was warm when they left home, they say, but now it is dry and moldy.", "wilderness_desert_road", [["joshua", 104, 118], ["bread_basket", 172, 48, { y: 194, loop: "" }], ["youth_rust", 230, 96, LEFT], ["man_green", 296, 108, LEFT]]],
     [14, "Israel’s leaders do not ask the LORD about it. Joshua makes a promise of peace.", "wilderness_desert_road", [["joshua", 120, 118], ["man_green", 222, 110, LEFT], ["elder_red", 296, 108, LEFT]]],
     [16, "Three days later they find out that these men live close by!", "wilderness_desert_road", [["joshua_sad", 122, 118], ["man_blue_angry", 224, 110, angryLeft], ["youth_rust", 294, 96, LEFT]]],
@@ -583,7 +583,7 @@ const OLD_TESTAMENT = {
   "1SA.25": ["Abigail brings food and makes peace", [
     [4, "David’s men have kept a rich man’s shepherds safe. They ask him for some food, but Nabal is rude and says no.", "hill_country_olive_fig_trees", [["youth_rust", 78, 98], ["man_blue", 142, 108], ["reuben_angry", 262, 114, LEFT], ["lamb", 324, 48, { y: 194 }]]],
     [12, "David is angry. He takes four hundred men and sets off to fight Nabal.", "wilderness_desert_road", [["david_determined_sling", 118, 116], ["soldier_standing", 198, 108], ["man_blue", 266, 106]]],
-    [18, "Nabal’s wife, Abigail, hurries. She loads donkeys with bread, figs, raisins and grain, and goes to meet David.", "wilderness_desert_road", [["young_woman_standing_plum", 126, 118], ["donkey", 222, 92, { y: 190 }], ["vegetable_basket", 292, 60, { y: 194, loop: "" }]]],
+    [18, "Nabal’s wife, Abigail, hurries. She loads donkeys with bread, figs, raisins and grain, and goes to meet David.", "wilderness_desert_road", [["young_woman_standing_plum", 126, 118], ["donkey_saddled", 222, 92, { y: 190 }], ["vegetable_basket", 292, 60, { y: 194, loop: "" }]]],
     [23, "She bows down and asks David not to do something he will be sorry for. She says the LORD will take care of him.", "wilderness_desert_road", [["david", 112, 116], ["young_woman_standing_plum", 224, 116, LEFT], ["bread_basket", 170, 48, { y: 194, loop: "" }], ["donkey_foal", 318, 82, { y: 184 }]]],
     [32, "David thanks God for sending Abigail. He takes the food and tells her to go home in peace.", "hills_dusk", [["david", 118, 118], ["young_woman_joyful_plum", 230, 116, LEFT]], { light: 180 }],
   ]],
@@ -666,10 +666,10 @@ const OLD_TESTAMENT = {
     [38, "After seven years, the temple is finished.", "temple_courtyard", [["solomon", 116, 118], ["old_man_joyful", 228, 106, LEFT], ["young_woman_joyful_gold", 288, 104, LEFT]]],
   ]],
   "1KI.10": ["The queen of Sheba visits King Solomon", [
-    [1, "The queen of Sheba hears about Solomon. She comes a long way, with camels carrying spices, gold and jewels.", "wilderness_desert_road", [["camel", 74, 112], ["queen_of_sheba", 178, 116], ["young_woman_standing_gold", 254, 106], ["camel", 322, 100, { y: 180 }]]],
+    [1, "The queen of Sheba hears about Solomon. She comes a long way, with camels carrying spices, gold and jewels.", "wilderness_desert_road", [["camel_saddled", 74, 112], ["queen_of_sheba", 178, 116], ["young_woman_standing_gold", 254, 106], ["camel_saddled", 322, 100, { y: 180 }]]],
     [2, "She asks King Solomon hard questions, and he answers every one.", "queen_sheba_visits_solomon", []],
     [6, "The queen can hardly believe how wise he is. She praises the LORD, who made Solomon king.", "palace_throne", [["solomon", 120, 122], ["queen_of_sheba_joyful", 240, 118, LEFT]]],
-    [13, "Solomon gives her everything she asks for, and she travels home.", "desert_road_dawn", [["queen_of_sheba_joyful", 186, 116], ["camel", 92, 112], ["young_woman_standing_gold", 262, 106]]],
+    [13, "Solomon gives her everything she asks for, and she travels home.", "desert_road_dawn", [["queen_of_sheba_joyful", 186, 116], ["camel_saddled", 92, 112], ["young_woman_standing_gold", 262, 106]]],
   ]],
   "1KI.12": ["The kingdom splits in two", [
     [1, "Solomon’s son Rehoboam is the new king. The people ask him to make their hard work lighter.", "stone_hall", [["king_red", 94, 120], ["elder_red", 196, 112, LEFT], ["man_green", 262, 108, LEFT], ["man_blue", 318, 104, LEFT]]],
@@ -831,7 +831,7 @@ const OLD_TESTAMENT = {
     [1, "The temple is finished. Solomon thanks God for keeping His promise to David.", "temple_courtyard", [["solomon", 180, 124]], { light: 180 }],
     [12, "He kneels in front of all the people and lifts his hands toward heaven.", "temple_courtyard", [["young_man_kneeling_rust", 74, 98], ["solomon", 180, 122], ["young_woman_standing_gold", 290, 106, LEFT]], { light: 180 }],
     [21, "He asks God to hear the people when they pray, and to forgive them.", "temple_courtyard", [["paul_praying", 98, 104], ["young_man_kneeling_rust", 180, 100], ["old_woman_standing", 270, 106, LEFT]], { light: 180 }],
-    [32, "He even asks God to listen to people from faraway lands who come to pray there.", "desert_road_dawn", [["ethiopian_eunuch", 130, 116], ["camel", 236, 106]]],
+    [32, "He even asks God to listen to people from faraway lands who come to pray there.", "desert_road_dawn", [["ethiopian_eunuch", 130, 116], ["camel_saddled", 236, 106]]],
   ]],
   "2CH.7": ["Fire from heaven at the temple", [
     [1, "Solomon finishes praying, and fire comes down from heaven. God’s glory fills the temple.", "temple_courtyard", [["solomon", 90, 116], ["young_man_kneeling_rust", 288, 104, LEFT]], { behind: altar(190, 178, 0.9), front: flames(190, 140, 0.9) }],
@@ -887,14 +887,14 @@ const OLD_TESTAMENT = {
     [20, "Many people are taken far away to Babylon.", "desert_dusk", [["elder_red_sad", 88, 110], ["young_woman_crying_plum", 160, 108, cries], ["man_green_sad", 236, 108, LEFT], ["youth_rust_sad", 306, 96, LEFT]], { hush: true }],
     [21, "The land rests for seventy years, just as God had told Jeremiah.", "quiet_landscape", [], {}],
     [22, "Years later, Cyrus is king of Persia. He says that God’s people may go home and build His house again.", "persian_palace_room", [["king_red", 118, 120], ["man_blue", 226, 108, LEFT], ["young_woman_joyful_gold", 292, 106, LEFT]]],
-    [23, "Cyrus says that all God’s people may go up to Jerusalem, and he asks the LORD to be with them.", "desert_road_dawn", [["camel", 62, 104], ["old_man_joyful", 142, 108], ["young_woman_joyful_gold", 208, 108], ["boy_standing", 264, 82], ["man_blue", 316, 108]]],
+    [23, "Cyrus says that all God’s people may go up to Jerusalem, and he asks the LORD to be with them.", "desert_road_dawn", [["camel_saddled", 62, 104], ["old_man_joyful", 142, 108], ["young_woman_joyful_gold", 208, 108], ["boy_standing", 264, 82], ["man_blue", 316, 108]]],
   ]],
   // Coming home from Babylon, and Esther
   "EZR.1": ["You may go home", [
     [1, "God moves the heart of King Cyrus of Persia. He says that God’s people may go home and build the temple again.", "palace_throne", [["king_red", 112, 126], ["elder_red", 222, 112, LEFT], ["man_blue", 290, 108, LEFT]]],
     [5, "Many people get ready to go. Their neighbors give them silver, gold and animals.", "ancient_city_street", [["young_woman_joyful_gold", 78, 108], ["vegetable_basket", 138, 54, { y: 194, loop: "" }], ["man_green", 204, 108, LEFT], ["donkey", 296, 90, { y: 190 }]]],
     [7, "The king gives back the gold and silver bowls that were taken from God’s temple long ago.", "palace_windows", [["king_red", 122, 122], ["elder_red", 238, 114, LEFT]]],
-    [11, "They set off on the long trip to Jerusalem.", "desert_road_dawn", [["elder_red", 250, 112], ["young_woman_standing_blue", 188, 106], ["boy_standing", 136, 82], ["camel", 58, 104]]],
+    [11, "They set off on the long trip to Jerusalem.", "desert_road_dawn", [["elder_red", 250, 112], ["young_woman_standing_blue", 188, 106], ["boy_standing", 136, 82], ["camel_saddled", 58, 104]]],
   ]],
   "EZR.3": ["Shouting and crying for joy", [
     [1, "The people are back in Jerusalem. First they build the altar, so that they can worship God.", "hill_country_olive_fig_trees", [["elder_red", 92, 114], ["man_green", 288, 108, LEFT]], { behind: altar(192, 184, 1) }],
@@ -917,7 +917,7 @@ const OLD_TESTAMENT = {
   "EZR.8": ["A long and safe trip", [
     [15, "Ezra gathers the families by a river. They are going home to Jerusalem.", "nile_bank", [["elder_red", 92, 116], ["man_green", 184, 108, LEFT], ["young_woman_standing_gold", 248, 106, LEFT], ["girl_standing", 306, 82, LEFT]]],
     [21, "They stop eating for a time and ask God for a safe trip.", "hills_dusk", [["elder_red", 180, 118], ["young_man_kneeling_rust", 86, 98], ["paul_praying", 276, 100, LEFT]], { light: 180 }],
-    [22, "Ezra does not ask the king for soldiers. He had told him that God takes care of everyone who looks to Him.", "wilderness_desert_road", [["elder_red", 82, 114], ["man_green", 154, 108], ["camel", 238, 100], ["girl_standing", 314, 84, LEFT]]],
+    [22, "Ezra does not ask the king for soldiers. He had told him that God takes care of everyone who looks to Him.", "wilderness_desert_road", [["elder_red", 82, 114], ["man_green", 154, 108], ["camel_saddled", 238, 100], ["girl_standing", 314, 84, LEFT]]],
     [31, "God keeps them safe from enemies all the way to Jerusalem.", "ancient_fortress_gate", [["elder_red", 118, 116], ["man_green", 190, 108], ["young_woman_joyful_gold", 256, 106, LEFT], ["girl_joyful", 312, 82, LEFT]]],
   ]],
   "NEH.1": ["Nehemiah cries for Jerusalem and prays", [
@@ -1044,11 +1044,11 @@ const OLD_TESTAMENT = {
   ]],
   "JER.29": ["A letter to people far from home", [
     [1, "Jeremiah writes a letter to the people who were taken away to Babylon.", "home_room", [["elder_red", 130, 118], ["scroll_on_reading_stand", 192, 62, { y: 194, loop: "" }], ["youth_rust", 254, 98, LEFT]]],
-    [3, "Two men carry the letter all the way to Babylon.", "wilderness_desert_road", [["youth_rust", 108, 96], ["man_blue", 178, 110], ["camel", 278, 108]]],
+    [3, "Two men carry the letter all the way to Babylon.", "wilderness_desert_road", [["youth_rust", 108, 96], ["man_blue", 178, 110], ["camel_saddled", 278, 108]]],
     [5, "He tells them to build houses, plant gardens and have families there.", "flat_roof_home", [["man_green", 130, 110], ["young_woman_joyful_gold", 206, 106, LEFT], ["vegetable_basket", 262, 58, { y: 194, loop: "" }], ["girl_joyful", 316, 82, LEFT]]],
     [7, "They should pray for the city where they live, and do good there.", "home_night", [["young_man_kneeling_rust", 136, 100], ["old_woman_standing", 230, 106, LEFT]], { light: 136 }],
     [8, "He tells them not to believe people who say things that God never told them.", "ancient_city_street", [["man_blue_angry", 96, 108], ["young_woman_worried_rust", 202, 108, LEFT], ["man_green_sad", 270, 108, LEFT]]],
-    [10, "After seventy years, God will keep His promise and bring them home.", "desert_road_dawn", [["elder_red", 250, 110], ["young_woman_joyful_gold", 188, 106], ["girl_joyful", 134, 82], ["camel", 58, 104]]],
+    [10, "After seventy years, God will keep His promise and bring them home.", "desert_road_dawn", [["elder_red", 250, 110], ["young_woman_joyful_gold", 188, 106], ["girl_joyful", 134, 82], ["camel_saddled", 58, 104]]],
     [11, "God knows the plans He has for them. They are good plans, to give them a future and a hope.", "home_room", [["old_man_joyful", 108, 110], ["boy_standing", 180, 84, LEFT], ["young_woman_joyful_gold", 244, 108, LEFT]], { light: 180 }],
     [12, "When they pray to Him, He will listen to them.", "home_night", [["young_man_kneeling_rust", 126, 100], ["daniel_kneeling_prayer", 232, 104, LEFT]], { light: 180 }],
     [13, "When they look for God with all their heart, they will find Him.", "hills_dusk", [["young_man_kneeling_rust", 180, 116]], { light: 180 }],

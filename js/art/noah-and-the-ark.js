@@ -2,7 +2,7 @@
 // door shuts, the water lifts it off the ground, the storm tosses it, and it comes to rest again.
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { flying, fromTo, MOMENT, onFoot, puff, shaking, splash, STEP, timeline, walking } from "./real-motion.js";
-import { moon, rain, shaded, starlight, tent, waves } from "./scenery.js";
+import { beam, moon, rain, shaded, starlight, tent, waves } from "./scenery.js";
 
 export const BUILD_SECONDS = 14;
 const HIT = 1.15; // one swing of the hammer
@@ -71,19 +71,23 @@ export const building = () => {
   ];
 };
 
+// The door swinging from one place to another (0 is open, 1 is shut) between two times.
+const doorSwings = (at, seconds, [from, to], [starts, ends]) => {
+  const show = timeline(seconds);
+  const steps = 26;
+  return Array.from({ length: steps + 1 }, (_, i) => {
+    const begins = i ? starts + ((ends - starts) * (i - 0.5)) / steps : 0;
+    const until = i < steps ? starts + ((ends - starts) * (i + 0.5)) / steps : seconds;
+    const times = [...new Set([0, Math.max(0, begins - MOMENT), begins, until - MOMENT, until, seconds])];
+    return paint(door(at, from + ((to - from) * i) / steps), { pace: "linear", held: [0, 0, i === steps ? 1 : 0], at: show(times, (t) => [0, 0, (t >= begins && t < until) || (i === steps && t >= begins) ? 1 : 0]) });
+  });
+};
+
 // --- "Then the LORD shut him in."
 const [SWING, THUD] = [2, 4.4];
 export const doorShuts = () => {
   const [x, y, size] = [180, 186, 186];
   const at = spot(x, y, size);
-  const show = timeline(SHUT_SECONDS);
-  const steps = 26;
-  const frames = Array.from({ length: steps + 1 }, (_, i) => {
-    const begins = i ? SWING + ((THUD - SWING) * (i - 0.5)) / steps : 0;
-    const ends = i < steps ? SWING + ((THUD - SWING) * (i + 0.5)) / steps : SHUT_SECONDS;
-    const times = [...new Set([0, Math.max(0, begins - MOMENT), begins, ends - MOMENT, ends, SHUT_SECONDS])];
-    return paint(door(at, i / steps), { pace: "linear", held: [0, 0, i === steps ? 1 : 0], at: show(times, (t) => [0, 0, (t >= begins && t < ends) || (i === steps && t >= begins) ? 1 : 0]) });
-  });
   const [hx, hy] = at([156, 246]);
   return [
     together(
@@ -91,7 +95,7 @@ export const doorShuts = () => {
         backdrop("green_pasture"),
         paint(`<rect width="360" height="200" fill="#27324f" opacity=".34"/>`),
         put("noahs_ark_doorway", x, y, size),
-        ...frames,
+        ...doorSwings(at, SHUT_SECONDS, [0, 1], [SWING, THUD]),
         puff(SHUT_SECONDS, [[hx - 24, hy, 6], [hx, hy - 3, 8], [hx + 24, hy, 6]], [hx, hy], [0, -7], 1.6, THUD - 0.05, 1.5),
       ],
       shaking(SHUT_SECONDS, THUD, 1.8),
@@ -203,11 +207,10 @@ export const doveComesBack = () => onTheMountain(
   flying("dove", DOVE_SECONDS, 34, [[0, 210, 74], [3.8, 410, 36], [12, 410, 36]]),
   flying("dove", DOVE_SECONDS, 34, [[0, 410, 48], [5.4, 410, 48], [10.4, 214, 72], [12, 214, 72]], true),
 );
+// Noah lets her go from the ark's window, and he stays in the ark.
 export const doveFliesAway = () => [
-  backdrop("hills_dusk"),
-  put("noahs_ark", 276, 174, 150),
-  someone("noah_relieved_joy", 150, { size: 118 }),
-  flying("dove", DOVE_SECONDS, 38, [[0, 196, 92], [1.2, 196, 92], [7, -50, 20], [12, -50, 20]], true),
+  backdrop("noah_window"),
+  flying("dove", DOVE_SECONDS, 40, [[0, 172, 82], [1.4, 172, 82], [8.4, -50, 22], [12, -50, 22]], true),
 ];
 
 // --- "Walking backward, they covered their father." A long cloak lies across both their shoulders.
@@ -298,7 +301,7 @@ export const familyGoesIn = () => {
   const { foot: [fx, fy], door: [dx, dy] } = ramp(...place);
   const who = [["noah_relieved_joy", 206, 104], ["old_woman_standing", 158, 92], ["man_green", 112, 98], ["rebekah_standing", 70, 92], ["man_blue", 30, 96], ["young_woman_standing_gold", -10, 92], ["youth_rust", -48, 86], ["leah_standing", -84, 92]];
   return [
-    backdrop("hill_country_olive_fig_trees"), put("noahs_ark", ...place),
+    backdrop("green_pasture"), gray(0.36), put("noahs_ark", ...place),
     ...who.map(([name, x, size], i) => {
       const at = 0.6 + i * 1.25;
       const y = 192;
@@ -306,16 +309,18 @@ export const familyGoesIn = () => {
     }),
   ];
 };
-// They carry the food to the ark (6:21).
-export const loadingFood = () => {
-  const place = [270, 176, 168];
-  const { foot: [fx, fy], door: [dx, dy] } = ramp(...place);
-  const loads = [["old_woman_standing", 100, "grain_basket", 170, 0.5], ["young_woman_standing_gold", 102, "vegetable_basket", 110, 2.1], ["youth_rust", 94, "bread_basket", 48, 3.7]];
+// They gather food beside the ark, which is still being built (6:21).
+export const gatheringFood = () => {
+  const [x, y, size] = [270, 178, 172];
+  const at = spot(x, y, size);
+  const top = 131;
+  const loads = [["youth_rust", 94, "bread_basket", 196, 0.5], ["young_woman_standing_gold", 102, "vegetable_basket", 132, 1.3], ["old_woman_standing", 100, "grain_basket", 66, 2.1]];
   return [
-    backdrop("green_pasture"), put("noahs_ark", ...place),
-    ...loads.map(([name, size, food, x, t]) =>
-      walking(FOOD_SECONDS, [put(name, x, 192, size), put(food, x + 14, 176, 38, air)], [[t, x, 192], [t + 4.4, fx - 6, fy + 10, 0.68], [t + 6, dx, dy + 5, 0.32]], { inside: "end", held: [0, 0] })),
-    put("grain_basket", 30, 198, 50), put("wheat_and_barley", 334, 198, 80, { loop: "sway" }),
+    backdrop("hill_country_olive_fig_trees"),
+    together([put("noahs_ark_doorway", x, y, size, air)], { within: [[-40, top], [400, top], [400, 262], [-40, 262]].map(at) }),
+    ...loads.map(([name, tall, food, stops, t]) =>
+      walking(FOOD_SECONDS, [put(name, stops - 230, 194, tall), put(food, stops - 214, 178, 38, air)], [[t, stops - 230, 194], [t + 6, stops, 194]], { held: [230, 0] })),
+    put("grain_basket", 330, 197, 46), put("vegetable_basket", 296, 199, 38),
   ];
 };
 
@@ -339,7 +344,7 @@ export const springsBurst = () => {
     together(
       [
         backdrop("green_pasture"), gray(0.5),
-        put("noahs_ark", 276, 168, 134),
+        ...shutArk(276, 168, 134),
         ...spring(76, 172, 0.72, 1.4), ...spring(168, 162, 0.5, 2.6), ...spring(120, 196, 0.9, 3.6),
         together([paint(waves("storm_waves", 168), { loop: "drift", wait: 4 })], { pace: "linear", at: move([0, ...fromTo(3, 10, 24), SPRINGS_SECONDS], (t) => [0, 62 - 78 * ease((t - 3) / 7)]) }),
         paint(rain, { loop: "rain" }),
@@ -365,21 +370,38 @@ export const longWait = () => {
 
 // "Noah removed the covering from the ark and saw that the surface of the ground was dry."
 const ROOF_LINE = [[44, 108], [60, 106], [86, 71], [118, 99], [212, 102], [213, 109], [230, 109]];
+const OPEN_ARK = [130, 190, 190];
+const LIFTED = [284, 160]; // where the cover ends up, leaning against the side
+// The ark with its cover off and Noah looking out over the side. `rises` and `lifts` are his way up and the cover's.
+const lookingOut = (rises, lifts) => {
+  const at = spot(...OPEN_ARK);
+  const ark = put("noahs_ark_doorway", ...OPEN_ARK, air);
+  return [
+    together([someone("noah_relieved_joy", at([166, 0])[0], { ...air, y: at([0, 168])[1], size: 88 })], rises),
+    together([ark], { within: [[-20, 256], [-20, 102], ...ROOF_LINE, [276, 109], [276, 256]].map(at) }),
+    together([together([ark], { within: [[20, 40], [250, 40], ...ROOF_LINE.toReversed()].map(at) })], lifts),
+  ];
+};
 export const roofLifts = () => {
-  const [x, y, size] = [130, 190, 190];
-  const at = spot(x, y, size);
+  const at = spot(...OPEN_ARK);
   const [cx, cy] = at([135, 82]);
   const move = timeline(ROOF_SECONDS);
   const away = (t) => ease((t - 1.2) / 2.6);
-  const ark = put("noahs_ark_doorway", x, y, size, air);
-  return [
-    backdrop("green_pasture"),
-    together([someone("noah_relieved_joy", at([166, 0])[0], { ...air, y: at([0, 168])[1], size: 88 })], { pace: "linear", held: [0, 0], at: move([...fromTo(0, 6, 30), ROOF_SECONDS], (t) => [0, 46 * (1 - ease((t - 3.2) / 1.6))]) }),
-    together([ark], { within: [[-20, 256], [-20, 102], ...ROOF_LINE, [276, 109], [276, 256]].map(at) }), paint(door(at, 1)),
-    // the cover comes off and leans against the side
-    together([together([ark], { within: [[20, 40], [250, 40], ...ROOF_LINE.toReversed()].map(at) })], { pace: "linear", around: [cx, cy], held: [284 - cx, 160 - cy, 1, 1, 5], at: move([...fromTo(1.2, 3.8, 26), 0, ROOF_SECONDS].sort((a, b) => a - b), (t) => [(284 - cx) * away(t), (160 - cy) * away(t) - 74 * Math.sin(Math.PI * away(t)), 1, 1, 5 * away(t)]) }),
-    flying("dove", ROOF_SECONDS, 34, [[0, 400, 40], [4, 400, 40], [9, 306, 72], [10, 306, 72]], true),
-  ];
+  const [noah, ark, cover] = lookingOut(
+    { pace: "linear", held: [0, 0], at: move([...fromTo(0, 6, 30), ROOF_SECONDS], (t) => [0, 46 * (1 - ease((t - 3.2) / 1.6))]) },
+    { pace: "linear", around: [cx, cy], held: [LIFTED[0] - cx, LIFTED[1] - cy, 1, 1, 5], at: move([0, ...fromTo(1.2, 3.8, 26), ROOF_SECONDS], (t) => [(LIFTED[0] - cx) * away(t), (LIFTED[1] - cy) * away(t) - 74 * Math.sin(Math.PI * away(t)), 1, 1, 5 * away(t)]) },
+  );
+  return [backdrop("after_flood"), noah, ark, paint(door(at, 1)), cover];
+};
+
+// "Come out of the ark" (8:16): Noah is still inside, looking out, and only then does the door open.
+export const TOLD_SECONDS = 11;
+export const toldToComeOut = () => {
+  const at = spot(...OPEN_ARK);
+  const [cx, cy] = at([135, 82]);
+  const leans = [LIFTED[0] - cx, LIFTED[1] - cy, 1, 1, 5];
+  const [noah, ark, cover] = lookingOut({}, { around: [cx, cy], held: leans, at: { "0-100": leans } });
+  return [backdrop("after_flood"), paint(beam(at([166, 0])[0], 120)), noah, ark, ...doorSwings(at, TOLD_SECONDS, [1, 0], [5.4, 8]), cover];
 };
 
 // "Every living creature came out of the ark, kind by kind."
@@ -389,10 +411,17 @@ export const everyoneOut = () => {
   const out = (name, size, starts, x, y, two = true, flip = true) =>
     walking(PARADE_SECONDS, pair(PARADE_SECONDS, name, size, two ? 2 : 1, (n) => [dx - n * size * 0.6, dy + n * 4], [starts, starts + 5.4], flip), [[starts, dx, dy, 0.3], [starts + 1.4, fx - 8, fy + 8, 0.66], [starts + 5.4, x, y, 1]], { inside: "start", ...gait(name), held: [x - dx, y - dy, 1, 1] });
   return [
-    backdrop("green_pasture"), put("noahs_ark", ...place),
-    out("horse", 72, 4.6, 40, 160), out("camel", 80, 6.6, 122, 162),
-    out("noah_relieved_joy", 108, 0.3, 176, 186, false, false), out("old_woman_standing", 94, 1.7, 222, 190, false, false), out("man_green", 98, 3, 128, 192, false),
-    out("fox", 48, 8.6, 60, 194), out("sheep", 50, 10.4, 196, 200), out("goat", 50, 12, 90, 200),
+    backdrop("after_flood"), put("noahs_ark", ...place),
+    out("horse", 66, 8, 62, 150),
+    out("camel", 74, 9.6, 58, 184),
+    out("noah_relieved_joy", 108, 0.3, 196, 186, false, false),
+    out("old_woman_standing", 94, 1.6, 236, 190, false, false),
+    out("man_green", 98, 2.9, 160, 190, false),
+    out("rebekah_standing", 92, 4.2, 130, 191, false),
+    out("man_blue", 96, 5.4, 98, 191, false),
+    out("fox", 44, 10.8, 112, 200),
+    out("sheep", 48, 11.6, 218, 200),
+    out("goat", 48, 12.4, 168, 201),
     flying("dove", PARADE_SECONDS, 36, [[0, 280, 60], [2, 280, 60], [8, -50, 30], [18, -50, 30]], true),
   ];
 };
