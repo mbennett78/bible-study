@@ -76,14 +76,19 @@ const POURS = 13;
 const pours = [1.2, 5, 8.8];
 const waterPoured = () => at(CARMEL,
   someone("elijah_staff_serious", 62, { size: 118 }),
+  // A helper stands on a rock behind the altar and tips his jar over it, three times.
+  paint(shaded(["#d8cbb6", "#b3a48c", "#87775f"], (rock) => `<path d="M262 184 C 256 156, 264 141, 284 141 C 308 137, 322 150, 322 184 Z" fill="${rock}" stroke="${INK}" stroke-width="1.8"/>`)),
+  put("servant_male_jug", 290, 145, 92, { ...air, ...LEFT, ...still, around: [286, 145], held: [0, 0, 1, 1, -24], at: timeline(POURS)([0, ...pours.flatMap((t) => [t, t + 0.7, t + 2.4, t + 3]), POURS], (t) => {
+    const n = pours.findLast((w) => t >= w) ?? -9;
+    return [0, 0, 1, 1, t - n > 0.5 && t - n < 2.6 ? -24 : 0];
+  }) }),
   builtAltar(DRY),
   paint(TRENCH(WET), { held: [0, 0, 1], at: timeline(POURS)([0, 2, 11.5, POURS], (t) => [0, 0, t > 2 ? 1 : 0]) }),
   paint(allStones + WOODPILE),
   ...pours.flatMap((when) => [
-    paint(`<path d="M${AX - 14} ${AY - 74} C ${AX - 12} ${AY - 60}, ${AX - 18} ${AY - 30}, ${AX - 22} ${AY + 2} L ${AX + 20} ${AY + 2} C ${AX + 16} ${AY - 30}, ${AX + 6} ${AY - 64}, ${AX - 2} ${AY - 78} Z" fill="#a9d8ea" opacity=".85" stroke="#5a9fba" stroke-width="1.2"/>`, { held: [0, 0, 0], at: timeline(POURS)([0, when + 0.6, when + 0.9, when + 2.3, when + 2.7, POURS], (t) => [0, 0, t > when + 0.7 && t < when + 2.5 ? 1 : 0]) }),
-    ...splash(POURS, [AX, AY - 40], when + 1, { high: 26, wide: 50, drops: 9 }),
+    paint(`<path d="M269 108 C 256 106, 245 114, 240 128 C 232 142, 224 160, 216 186 H 262 C 260 164, 256 144, 256 130 C 257 121, 263 117, 270 117 Z" fill="#a9d8ea" opacity=".85" stroke="#5a9fba" stroke-width="1.2"/>`, { held: [0, 0, 0], at: timeline(POURS)([0, when + 0.6, when + 0.9, when + 2.3, when + 2.7, POURS], (t) => [0, 0, t > when + 0.7 && t < when + 2.5 ? 1 : 0]) }),
+    ...splash(POURS, [AX + 14, AY - 52], when + 1, { high: 26, wide: 50, drops: 9 }),
   ]),
-  put("water_pitcher", AX + 14, AY - 66, 52, { ...air, ...LEFT, ...still, around: [AX + 10, AY - 84], held: [0, 0, 1, 1, -62], at: timeline(POURS)([0, ...pours.flatMap((t) => [t, t + 0.7, t + 2.4, t + 3]), POURS], (t) => { const n = pours.findLast((w) => t >= w) ?? -9; return [0, 0, 1, 1, t - n > 0.5 && t - n < 2.6 ? -62 : 0]; }) }),
   someone("man_green", 334, { size: 104, ...LEFT }),
 );
 const crowd = [["man_blue", 318, 96], ["young_woman_worried_gold", 342, 92]];

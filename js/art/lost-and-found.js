@@ -23,26 +23,28 @@ const looking = () => [
 ];
 
 /* ---------- The coin ---------- */
-const coin = (x, y, s) => `<g transform="translate(${x} ${y})">${silver(s)}</g>`;
+const coin = (x, y, s, flat = 1) => `<g transform="translate(${x} ${y}) scale(1 ${flat})">${silver(s)}</g>`;
 const ROLL = 12;
-const TEN = Array.from({ length: 10 }, (_, i) => [130 + (i % 5) * 26, 134 + Math.floor(i / 5) * 18]);
+const TEN = Array.from({ length: 10 }, (_, i) => [130 + (i % 5) * 26, 127 + Math.floor(i / 5) * 13]);
 const [LX, LY] = TEN[9];
 const rollsAway = () => [
   backdrop("home_night"),
-  someone("young_woman_joyful_plum", 60, { size: 116 }),
+  // Her smile goes when the coin does.
+  someone("young_woman_joyful_plum", 60, { size: 116, held: [0, 0, 0], at: { "0-54": [0, 0, 1], "54.1-100": [0, 0, 0] } }),
+  someone("young_woman_worried_plum", 60, { size: 116, held: [0, 0, 1], at: { "0-54": [0, 0, 0], "54.1-100": [0, 0, 1] } }),
   paint(`<path d="M104 146 H 266 V 160 H 104 Z" fill="#a86d3c" stroke="#4f3216" stroke-width="2"/><path d="M116 160 V 192 M254 160 V 192" stroke="#7a4c28" stroke-width="8"/><path d="M104 118 H 266 V 148 H 104 Z" fill="#c98d55" stroke="#4f3216" stroke-width="2"/>`),
-  ...TEN.slice(0, 9).map(([x, y], i) => paint(coin(x, y, 0.95), { around: [x, y], at: timeline(ROLL)([0, 0.4 + i * 0.3, 0.7 + i * 0.3, ROLL], (t) => [0, 0, t > 0.6 + i * 0.3 ? 1 : 0, 1]) })),
+  ...TEN.slice(0, 9).map(([x, y], i) => paint(coin(x, y, 0.95, 0.6), { around: [x, y], at: timeline(ROLL)([0, 0.4 + i * 0.3, 0.7 + i * 0.3, ROLL], (t) => [0, 0, t > 0.6 + i * 0.3 ? 1 : 0, 1]) })),
   paint(coin(LX, LY, 0.95), {
     pace: "linear",
     around: [LX, LY],
-    held: [58, 46, 1, 1, 340],
+    held: [58, 47, 1, 1, 340],
     at: timeline(ROLL)([0, 3.1, 3.4, ...fromTo(5, 6, 5), ...fromTo(6.05, 6.5, 5), ...fromTo(6.6, 8.4, 8), ROLL], (t) => {
       if (t < 3.3) return [0, 0, 0, 1, 0];
       if (t <= 5) return [0, 0, 1, 1, 0];
       if (t <= 6) return [40 * (t - 5), 0, 1, 1, 200 * (t - 5)];
-      if (t <= 6.5) return [40 + 24 * (t - 6), 40 * ((t - 6) / 0.5) ** 2, 1, 1, 200 + 160 * (t - 6)];
+      if (t <= 6.5) return [40 + 24 * (t - 6), 43 * ((t - 6) / 0.5) ** 2, 1, 1, 200 + 160 * (t - 6)];
       const s = Math.min(1, (t - 6.5) / 1.9);
-      return [52 + 78 * (1 - (1 - s) ** 2), 40 + 6 * s, s === 1 ? 0 : 1, 1, 280 + 420 * (1 - (1 - s) ** 2)];
+      return [52 + 78 * (1 - (1 - s) ** 2), 43 + 5 * s, s === 1 ? 0 : 1, 1, 280 + 420 * (1 - (1 - s) ** 2)];
     }),
   }),
   paint(shaded(["#d98f5c", "#b4663a", "#7c4122"], (clay) => `<path d="M318 196 C 306 182, 306 160, 322 152 L 322 144 H 346 L 346 152 C 362 160, 362 182, 350 196 Z" fill="${clay}" stroke="#4f2a14" stroke-width="2" stroke-linejoin="round"/>`)),
