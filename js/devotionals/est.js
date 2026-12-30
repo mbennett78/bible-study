@@ -40,6 +40,59 @@ export default {
     read: "Esther could lose her life for going to the king without being called. Mordecai doesn't tell her that he is sure of the answer. He says, “Who knows?” She asks everyone to fast with her for three days, and then she decides to go.",
     reflect: "Where has life put you that nobody else could stand in quite the same way?",
     extra: [{ about: "A closer look", ask: "God isn't named anywhere in the book of Esther. Where, if anywhere, do you see Him in this chapter?" }],
+    parts: [
+      {
+        verses: "1-5",
+        title: "What is troubling him?",
+        quote: "She sent clothes for Mordecai to wear instead of his sackcloth, but he would not accept them.",
+        read: "The whole city can hear Mordecai crying, but inside the palace Esther doesn't know why. First she sends clothes, a kind way to make the sadness go away. When he won't take them, she sends someone to ask.",
+        asks: [
+          "When someone near you is upset, do you try to fix it first or ask about it first?",
+          "What news might be hard to hear from where you live? Who could tell you more?",
+        ],
+      },
+      {
+        verses: "6-11",
+        title: "Good reasons to wait",
+        quote: "But I have not been summoned to appear before the king for the past thirty days.",
+        read: "Mordecai sends proof: the amount of money and a copy of the order. Esther sends back the facts, too. Anyone who goes in without being called can be put to death. She isn't making an excuse. The danger is real.",
+        asks: [
+          "What is the difference between a reason and an excuse? How do you tell, in yourself?",
+          "Who helps you think clearly when you're afraid?",
+        ],
+      },
+      {
+        verses: "12-14",
+        title: "Who knows?",
+        quote: "And who knows if perhaps you have come to the kingdom for such a time as this?",
+        read: "Mordecai is sure that help will come from somewhere. He isn't sure it will come through Esther. He lets that be a question. She had been taken to the palace without much choice, and now she has one.",
+        asks: [
+          "Look at where you are now: your job, your street, your family. What might it be for?",
+          "When has someone's honest question moved you more than advice would have?",
+        ],
+      },
+      {
+        verses: "15-17",
+        title: "Three days first",
+        quote: "After that, I will go to the king, even though it is against the law.",
+        read: "Until now Mordecai has been telling Esther what to do. Here she gives the instructions, and he follows them. She doesn't rush in. She asks everyone to fast with her, and she puts a date on her courage.",
+        asks: [
+          "What do you need to do before a brave thing: rest, pray, plan, call a friend?",
+          "Who would you ask to stand with you for three days? Who might want to ask you?",
+        ],
+      },
+    ],
+    today: {
+      title: "A list kept in code",
+      read: "Irena Sendler was a Polish social worker. During the Second World War her job let her go into the Warsaw ghetto, where Jewish families had been shut in. She and others smuggled children out, hundreds of them, and hid them in homes, schools, convents and hospitals. She wrote down each child's real name in code, so that family who lived could find them after the war.\nIn 1943 she was arrested, tortured and sentenced to death. The underground group she worked with got her out, and she went on working under a new name. She died in 2008. Like Esther, she could go where others couldn't.",
+      from: [
+        {
+          who: "United States Holocaust Memorial Museum",
+          url: "https://www.ushmm.org/remember/holocaust-reflections-testimonies/irena-sendler-1910-2008",
+        },
+      ],
+      ask: "What doors are open to you that are closed to someone else? What could you carry through them?",
+    },
   },
   5: {
     think: [

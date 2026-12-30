@@ -194,6 +194,57 @@ export default {
     read: "The chapter opens with the word “comfort,” said twice, to people who had been through a great deal. Near the end it admits that even young people grow tired and fall. The strength it promises isn't their own.",
     reflect: "What are you waiting for? What is the waiting like?",
     extra: [{ about: "Nature", ask: "Verse 26 says to look up and see who made the stars. When did you last stop to look at them?" }],
+    parts: [
+      {
+        verses: "1-11",
+        title: "Speak tenderly",
+        quote: "He gathers the lambs in His arms and carries them close to His heart.",
+        read: "After many chapters of warning, the voice changes. God asks for comfort to be spoken, and spoken tenderly. A road is cleared, a messenger climbs a hill to shout good news, and the strong arm that rules turns out to be carrying lambs.",
+        asks: [
+          "Who has spoken tenderly to you when you expected something else?",
+          "“All flesh is like grass.” What do you hold on to when so much seems to fade?",
+        ],
+      },
+      {
+        verses: "12-20",
+        title: "How big?",
+        quote: "Who has measured the waters in the hollow of his hand",
+        read: "Now come the questions, one after another. Who measured the sea? Who weighed the hills? The nations that frightened everyone are a drop in a bucket. Beside this, the prophet sets someone carefully choosing wood for an idol that won't fall over.",
+        asks: [
+          "What looks enormous to you right now? How does it look beside these verses?",
+          "What do people today work hard to keep from toppling?",
+        ],
+      },
+      {
+        verses: "21-26",
+        title: "Called by name",
+        quote: "He calls each one by name.",
+        read: "Rulers come and go like seedlings in the wind. Then the prophet says to look up. The stars are led out like an army, and every one is counted and named. None is missing. It's the same God who was carrying the lambs.",
+        asks: [
+          "Which is easier for you to believe: that God is great, or that God notices you?",
+          "Who learned your name when they didn't have to? What did that mean to you?",
+        ],
+      },
+      {
+        verses: "27-31",
+        title: "Is my way hidden?",
+        quote: "He gives power to the faint and increases the strength of the weak.",
+        read: "At last we hear what the people have been saying: God doesn't see me. The answer isn't a scolding. It's a reminder, and then a promise for people who are worn out. The list ends with walking, which is what most days ask of us.",
+        asks: [
+          "When have you felt that your way was hidden from God? What did you do?",
+          "What helps you to keep walking on the days when you can't run?",
+        ],
+      },
+    ],
+    today: {
+      title: "Every valley",
+      read: "On August 28, 1963, about 250,000 people stood near the Lincoln Memorial to hear Martin Luther King Jr. He had finished writing his speech after midnight. Partway through, the singer Mahalia Jackson called out, “Tell 'em about the ‘Dream,’ Martin.” Nobody is sure whether he heard her. But he left his pages and began to speak about his dream.\nPart of it was this chapter. He dreamed that one day “every valley shall be exalted,” the hills made low and the crooked places made straight. Then he said, “This is our hope.” Words first spoken to tired people long ago were spoken again to people who had marched together that day.",
+      from: [
+        { who: "History.com", url: "https://www.history.com/topics/civil-rights-movement/i-have-a-dream-speech" },
+        { who: "Teaching American History: the speech", url: "https://teachingamericanhistory.org/document/i-have-a-dream/" },
+      ],
+      ask: "Which valley would you most like to see lifted up? What small part of that road could you work on?",
+    },
   },
   41: {
     think: [

@@ -43,6 +43,54 @@ export default {
         ask: "God says He has seen, heard and is aware of His people's suffering (verse 7). Which of those means the most to you?",
       },
     ],
+    parts: [
+      {
+        verses: "1-6",
+        title: "Stopping to look",
+        quote: "I must go over and see this marvelous sight.",
+        read: "It's a working day. Moses is out with sheep that belong to his father-in-law. God speaks after Moses goes over to look, and He calls him by name, twice. The ground that is called holy is ordinary ground, a long way from anywhere.",
+        asks: [
+          "Where have you felt that you were on holy ground? What made it feel that way?",
+          "What would have to change in your day for you to have time to stop and look?",
+        ],
+      },
+      {
+        verses: "7-10",
+        title: "Seen and heard",
+        quote: "I have indeed seen the affliction of My people in Egypt.",
+        read: "Again and again God says that He has seen and heard what is happening. The people in Egypt don't know that yet. Then “I have come down to rescue them” turns into “I am sending you.” God's answer to their cry is going to arrive as a person.",
+        asks: [
+          "Have you ever prayed for someone and then realized you were part of the answer?",
+          "Whose trouble have you heard about that keeps coming back to your mind?",
+        ],
+      },
+      {
+        verses: "11-15",
+        title: "Who am I, and who are You?",
+        quote: "I AM WHO I AM.",
+        read: "Moses asks two questions. The first is about himself, and God answers with a promise to be with him. The second is about God's name. Readers have thought about that answer for thousands of years. It doesn't explain everything, but it is steady.",
+        asks: [
+          "Which question are you asking more these days: “Who am I?” or “Who is God?”",
+          "What name for God do you use most when you pray? Where did you learn it?",
+        ],
+      },
+      {
+        verses: "16-22",
+        title: "Told ahead of time",
+        quote: "But I know that the king of Egypt will not allow you to go unless a mighty hand compels him.",
+        read: "God doesn't hide the hard part. The elders will listen, but the king won't. Moses hears all of this before he takes a step. And the people who have worked for nothing are told that they won't leave empty-handed.",
+        asks: [
+          "Would you rather know ahead of time that something will be hard? Why?",
+          "When has a “no” turned out not to be the end of the matter?",
+        ],
+      },
+    ],
+    today: {
+      title: "They called her Moses",
+      read: "Harriet Tubman was born into slavery in Maryland. In 1849 she got away to Pennsylvania, where she was free. Then she went back. Over about ten years she made some thirteen trips and led about seventy people out, and she gave directions to dozens more. The abolitionist William Lloyd Garrison called her “Moses.”\nHer faith was well known. Thomas Garrett, another abolitionist, said he had never met anyone with more confidence in the voice of God. Years later she said, “I never ran my train off the track and I never lost a passenger.”",
+      from: [{ who: "National Park Service", url: "https://www.nps.gov/articles/harriet-tubman-and-the-underground-railroad.htm" }],
+      ask: "Moses and Harriet Tubman both went back to a place they had left. What would be worth going back for?",
+    },
   },
   4: {
     think: [
