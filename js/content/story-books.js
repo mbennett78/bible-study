@@ -49,7 +49,8 @@ export const STORY_BOOKS = [
   ["Hannah and young Samuel", "1SA 1-3"],
   ["The ark is taken and comes home", "1SA 4-7"],
   ["Israel’s first king", "1SA 8-10"],
-  ["The story of David and Goliath", "1SA 16-17", 5],
+  ["David is chosen", "1SA 16", 9],
+  ["The story of David and Goliath", "1SA 17", 2],
   ["David and Jonathan", "1SA 18-20"],
   ["David will not hurt King Saul", "1SA 24, 1SA 26"],
   ["David becomes king", "2SA 1, 2SA 5-6"],
@@ -127,5 +128,5 @@ export const STORY_BOOKS = [
 
 // The best-known stories, shown first in the library with their covers: the first chapter of each book.
 export const FAVORITES = [
-  "GEN.1", "GEN.6", "EXO.1", "EXO.13", "1SA.16", "DAN.6", "JON.1", "LUK.1", "LUK.10", "JHN.6", "LUK.15", "PSA.23", "MRK.10", "MAT.28",
+  "GEN.1", "GEN.6", "EXO.1", "EXO.13", "1SA.17", "DAN.6", "JON.1", "LUK.1", "LUK.10", "JHN.6", "LUK.15", "PSA.23", "MRK.10", "MAT.28",
 ];

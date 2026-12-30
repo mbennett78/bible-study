@@ -26,7 +26,7 @@ const leadersCome = () => plain(
 
 // Notes rising from the instruments.
 const note = (x, y, two) => `<g transform="translate(${x} ${y})" fill="#7a2f5c" stroke="#fff3d8" stroke-width="1" paint-order="stroke"><ellipse cx="0" cy="0" rx="4.4" ry="3.3" transform="rotate(-18)"/><path d="M3 -1 V -17 h2 V -1 Z"/>${two ? `<ellipse cx="13" cy="-2" rx="4.4" ry="3.3" transform="rotate(-18 13 -2)"/><path d="M16 -3 V -19 h2 V -3 Z M3 -17 L 18 -20 v4 L 3 -13 Z"/>` : `<path d="M5 -17 c 6 2, 7 6, 4 10 c 1 -4, -1 -6, -4 -6 Z"/>`}</g>`;
-const music = (seconds, spots) =>
+export const music = (seconds, spots) =>
   spots.map(([x, y, start], i) =>
     paint(note(x, y, i % 2), {
       held: [0, -20, 1],
