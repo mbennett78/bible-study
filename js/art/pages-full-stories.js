@@ -17,9 +17,8 @@ const angry = { mood: "blush" };
 const criesLeft = { flip: true, mood: "cry" };
 const angryLeft = { flip: true, mood: "blush" };
 
-// The red cord in Rahab's window (Joshua 2:18-21), and the wool Gideon put on the ground (Judges 6:37).
+// The red cord in Rahab's window (Joshua 2:18-21).
 const RED_CORD = `<path d="M92 90 C 88 104, 97 116, 91 130 C 87 140, 94 146, 92 154" fill="none" stroke="#5e1712" stroke-width="5" stroke-linecap="round"/><path d="M92 90 C 88 104, 97 116, 91 130 C 87 140, 94 146, 92 154" fill="none" stroke="#c5342b" stroke-width="3.4" stroke-linecap="round"/>`;
-const WOOL = shaded(["#fffaf0", "#e2d2b4"], (fill) => `<path d="M196 184 q -8 -10 5 -12 q 2 -9 13 -6 q 8 -8 17 0 q 12 -4 14 6 q 13 1 7 11 q -4 7 -14 4 q -10 6 -20 1 q -15 4 -22 -4 Z" fill="${fill}" stroke="#5b3a1e" stroke-width="1.8" stroke-linejoin="round"/>`);
 // The tall cloud that led God's people by day (Exodus 13:21).
 const CLOUD_PILLAR = shaded([["#fff", 0.95], ["#fff", 0.7], ["#fff", 0]], (soft) => [[276, 14, 56, 30], [262, 40, 44, 30], [284, 62, 46, 32], [266, 90, 42, 32], [280, 116, 44, 30], [270, 140, 52, 24]].map(([x, y, rx, ry]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${soft}"/>`).join(""), { round: true });
 // The new cart the Philistines made for the ark (1 Samuel 6:7), with its floor in the middle of x and a pole to the cows.
@@ -430,19 +429,12 @@ const OLD_TESTAMENT = {
     [17, "Sisera runs away on foot, all by himself. He comes to the tent of a woman named Jael. She gives him milk to drink and covers him with a blanket.", "desert_dusk", [["young_woman_standing_plum", 122, 110], ["water_pitcher", 184, 44, { y: 194, loop: "" }], ["soldier_standing", 238, 112, LEFT]], { behind: tent(62, 170, 1.2) }],
     [22, "Sisera dies there, by the hand of Jael. It happens just as Deborah said it would. Jael goes out to meet Barak and tells him.", "desert_dusk", [["young_woman_standing_plum", 130, 110], ["joshua_armored_neutral", 250, 118, LEFT]], { behind: tent(62, 170, 1.2), hush: true }],
   ]],
-  "JDG.6": ["An angel visits Gideon, and God shows him signs", [
-    [1, "Enemies keep taking the people’s food and animals. They hide in caves, and they cry out to God for help.", "desert_dusk", [["man_green_sad", 92, 110], ["girl_scared", 156, 84], ["young_woman_standing_blue", 226, 108, LEFT], ["youth_rust_sad", 304, 94, LEFT]]],
-    [11, "Gideon is hiding while he beats out the wheat. An angel tells him that the LORD is with him, and that he is a mighty man.", "hill_country_olive_fig_trees", [["joshua", 122, 116, { becomes: "joshua_sad" }], ["wheat_and_barley", 62, 66, { y: 194, loop: "" }], ["angel_standing", 246, 126, LEFT]]],
-    [17, "Gideon brings food and puts it on a rock. The angel touches it with his staff, and fire comes up from the rock!", "hill_country_olive_fig_trees", [["joshua_sad", 78, 114], ["stones", 184, 94, { y: 192, loop: "" }], ["campfire", 184, 60, { y: 160, shade: false, loop: "flicker" }], ["angel_standing", 288, 126, LEFT]], { light: 210 }],
-    [25, "That night Gideon breaks down his town’s altar to a false god, and he builds an altar to the LORD.", "hills_night", [["joshua", 104, 116], ["youth_rust", 292, 94, LEFT]], { behind: altar(200, 186, 1) }],
-    [36, "Gideon asks God for a sign. He leaves wool on the ground. One morning it is wet and the ground is dry. The next, the wool is dry and the ground is wet!", "desert_road_dawn", [["joshua", 112, 118]], { front: WOOL }],
-  ]],
   "JDG.8": ["Gideon will not be king", [
-    [4, "Gideon and his three hundred men are very tired, but they keep going.", "desert_dusk", [["joshua", 176, 116], ["man_green", 100, 108], ["youth_rust", 248, 96]]],
-    [5, "They ask two towns for bread, and the towns will not help them.", "ancient_fortress_gate", [["joshua_sad", 110, 116], ["elder_red", 216, 112, LEFT], ["levi", 286, 108, LEFT]]],
-    [22, "After Gideon wins, the people ask him to rule over them.", "hill_country_olive_fig_trees", [["joshua", 104, 118], ["man_green", 208, 110, LEFT], ["young_man_joyful_rust", 276, 108, LEFT]]],
-    [23, "Gideon says no. The LORD will rule over them.", "hill_country_olive_fig_trees", [["joshua", 180, 122]], { light: 180 }],
-    [24, "He makes something out of their gold, and the people start to worship it. That was wrong, and it hurt Gideon’s family.", "hills_dusk", [["man_blue_sad", 128, 110], ["joshua_sad", 226, 114, LEFT]], { hush: true }],
+    [4, "Gideon and his three hundred men are very tired, but they keep going.", "desert_dusk", [["gideon", 176, 116], ["man_green", 100, 108], ["youth_rust", 248, 96]]],
+    [5, "They ask two towns for bread, and the towns will not help them.", "ancient_fortress_gate", [["gideon_worried", 110, 116], ["elder_red", 216, 112, LEFT], ["levi", 286, 108, LEFT]]],
+    [22, "After Gideon wins, the people ask him to rule over them.", "hill_country_olive_fig_trees", [["gideon", 104, 118], ["man_green", 208, 110, LEFT], ["young_man_joyful_rust", 276, 108, LEFT]]],
+    [23, "Gideon says no. The LORD will rule over them.", "hill_country_olive_fig_trees", [["gideon", 180, 122]], { light: 180 }],
+    [24, "He makes something out of their gold, and the people start to worship it. That was wrong, and it hurt Gideon’s family.", "hills_dusk", [["man_blue_sad", 128, 110], ["gideon_worried", 226, 114, LEFT]], { hush: true }],
   ]],
   // Ruth
   "RUT.1": ["Ruth will not leave Naomi, and they go to Bethlehem together", [
