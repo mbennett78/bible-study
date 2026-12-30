@@ -102,7 +102,7 @@ const loaves = (chapter) =>
     { from: { "MRK.6": 1 }, words: "Jesus teaches in His hometown. People there know Him as the carpenter, Mary’s son. The picture shows what His younger days might have looked like.", seconds: 11, parts: [backdrop("joseph_carpentry")] },
     { from: { "MRK.6": 14 }, words: "John the Baptist is in prison, because he told King Herod what was right.", seconds: 10, parts: [backdrop("john_baptist_in_prison")] },
     { from: { "MRK.6": 21 }, words: "At his birthday feast King Herod makes a foolish promise, and because of it John is put to death. John’s friends lay him in a tomb.", seconds: 10, parts: [backdrop("herod_banquet_covered_platter", { hush: true })], gentle: [backdrop("john_baptist_in_prison", { hush: true })] },
-    { from: { "MRK.6": 30, "LUK.9": 1 }, words: "A big crowd is hungry, and there are only five loaves and two fish.", seconds: 10, parts: [backdrop("sea_of_galilee"), someone("jesus", 224, { size: 112 }), someone("samuel_boy", 120, { size: 82 }), put("five_loaves_two_fish", 166, 198, 52, { at: shows(45, 58) }), someone("peter_open", 312, { size: 104, flip: true })] },
+    { from: { "MRK.6": 30, "LUK.9": 1 }, words: "A big crowd is hungry, and there are only five loaves and two fish.", seconds: 10, parts: [backdrop("sea_of_galilee"), someone("jesus", 224, { size: 112 }), someone("samuel_boy", 120, { size: 82, comes: -1 }), put("five_loaves_two_fish", 166, 198, 52, { at: shows(45, 58) }), someone("peter_open", 312, { size: 104, flip: true, talks: true })] },
     { from: { "MRK.6": 41, "LUK.9": 16 }, words: "Jesus thanks God for the food.", seconds: 9, parts: [backdrop("feeding_five_thousand")] },
     { from: { "MRK.6": 42 }, words: "There is bread and fish for everyone.", seconds: 10, parts: [backdrop("feeding_distribution_baskets")] },
     { from: { "MRK.6": 43, "LUK.9": 17 }, words: "Everyone has enough, with twelve baskets left over!", seconds: 12, parts: [backdrop("feeding_twelve_baskets_leftovers")] },
@@ -327,7 +327,7 @@ const ascension = (chapter) =>
 // leaping and praising God (Acts 3:1-8).
 const gate = (chapter) =>
   storybook(chapter, "gate", "A man who has never walked sits by the temple gate, asking for money. Peter has no silver or gold. In the name of Jesus, he tells the man to walk, and takes his hand. The man jumps up and praises God.", [
-    { from: 1, words: "A man who has never walked sits by the temple gate, asking for money.", seconds: 10, parts: [backdrop("temple_courtyard"), someone("youth_rust_sad", 124, { y: 214, size: 104 }), someone("peter_open", 220, { flip: true, size: 110, comes: 1 }), someone("john_apostle", 286, { size: 106, flip: true, comes: 1 })] },
+    { from: 1, words: "A man who has never walked sits by the temple gate, asking for money.", seconds: 10, parts: [backdrop("temple_courtyard"), someone("sick_man_sitting_begging", 112, { y: 214, size: 104 }), someone("peter_open", 220, { flip: true, size: 110, comes: 1 }), someone("john_apostle", 286, { size: 106, flip: true, comes: 1 })] },
     { from: 6, words: "In the name of Jesus, Peter tells him to walk. The man jumps up and praises God!", seconds: 11, parts: [backdrop("peter_john_heal_lame_man")] },
   ]);
 
@@ -337,7 +337,7 @@ const calling = (chapter) =>
   storybook(chapter, "calling", "Jesus goes without food in the wilderness for forty days. The devil tempts Him, and He answers with God’s word. Later, beside the sea, He calls fishermen, and they leave their nets and follow Him.", [
     { from: 1, words: "Jesus is in the wilderness without food for forty days. The devil tempts Him, but He answers with God’s word.", seconds: 11, parts: [backdrop("jesus_temptation_wilderness")] },
     { from: 18, words: "Beside the Sea of Galilee, Jesus sees two brothers fishing. “Come, follow Me,” Jesus says, “and I will make you fishers of men.”", seconds: 10, parts: [backdrop("calling_fishermen")] },
-    { from: 20, words: "Right away they leave their nets and go with Him.", seconds: 9, parts: [backdrop("sea_of_galilee"), someone("jesus", 246, { size: 112 }), someone("peter_open", 170, { size: 104 }), someone("andrew", 106, { size: 102 }), someone("john_apostle", 44, { size: 98 })] },
+    { from: 20, words: "Right away they leave their nets and go with Him.", seconds: 9, parts: [backdrop("sea_of_galilee"), someone("jesus", 246, { size: 112, goes: 1 }), someone("peter_open", 170, { size: 104, goes: 1 }), someone("andrew", 106, { size: 102, goes: 1 }), someone("john_apostle", 44, { size: 98, goes: 1 })] },
   ]);
 
 // On the island of Patmos John hears a voice like a trumpet (Revelation 1:9-10) and sees Jesus in
@@ -437,7 +437,7 @@ const forgiven = (chapter) =>
 const gamaliel = (chapter) =>
   storybook(chapter, "gamaliel", "The leaders want to stop the apostles from teaching about Jesus. A wise teacher named Gamaliel tells them to be careful and let the apostles go. The apostles keep on teaching.", [
     { from: 33, words: "The leaders are angry with the apostles. A wise teacher named Gamaliel tells them to be careful and to let the apostles go.", seconds: 12, parts: [backdrop("gamaliel_council_counsel")] },
-    { from: 41, words: "The apostles keep on telling people the good news about Jesus, every day.", seconds: 10, parts: [backdrop("temple_courtyard"), someone("peter_open", 150, { size: 110 }), someone("john_apostle", 214, { size: 102 }), someone("man_blue", 52, { size: 94 }), someone("young_woman_standing_gold", 312, { flip: true, size: 92 })] },
+    { from: 41, words: "The apostles keep on telling people the good news about Jesus, every day.", seconds: 10, parts: [backdrop("temple_courtyard"), someone("peter_open", 150, { size: 110, talks: true }), someone("john_apostle", 214, { size: 102 }), someone("man_blue", 52, { size: 94, comes: -1 }), someone("young_woman_standing_gold", 312, { flip: true, size: 92, comes: 1 })] },
   ]);
 
 // Chapters with one picture.

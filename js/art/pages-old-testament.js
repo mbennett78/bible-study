@@ -139,13 +139,13 @@ const brothers = (chapter) =>
   storybook(chapter, "brothers", "Jacob comes slowly toward his brother Esau, worried. Esau runs to meet him, and the two brothers hug.", [
     { from: 1, words: "Jacob comes to meet his brother Esau, and he bows down low.", seconds: 8, parts: [
       backdrop("hill_country_olive_fig_trees"),
-      someone("rachel_worried", 40, { size: 88 }), someone("leah_worried", 96, { size: 88 }), someone("jacob_sad", 172, { }),
-      someone("esau_reunion", 316, { flip: true, y: 176, size: 74 }),
+      someone("rachel_worried", 40, { size: 88 }), someone("leah_worried", 96, { size: 88 }), someone("jacob_sad", 172, { bows: true }),
+      someone("esau_reunion", 316, { flip: true, y: 176, size: 74, comes: 1 }),
     ] },
     { from: 4, words: "Esau runs to meet him! The two brothers hug, and they cry.", seconds: 14, parts: [
       backdrop("hill_country_olive_fig_trees"),
       someone("esau_reunion", 206, { flip: true, size: 114 }), someone("jacob", 152, { size: 112, asleep: true }),
-      someone("rachel_joyful", 44, { size: 88 }), someone("leah_joyful", 94, { size: 88 }), put("lamb", 300, 194, 52, { loop: "breathe" }),
+      someone("rachel_joyful", 44, { size: 88, hops: true }), someone("leah_joyful", 94, { size: 88, hops: true }), put("lamb", 300, 194, 52, { loop: "breathe" }),
     ] },
   ]);
 
