@@ -29,9 +29,10 @@ const movement = (name, loop) => {
 };
 
 const num = (n) => Number(n.toFixed(2));
-// Where something is at one moment: [x, y, opacity, scale, turn], from where it was placed.
-const pose = ([x = 0, y = 0, opacity = 1, scale = 1, turn = 0]) =>
-  `transform: translate(calc(var(--u) * ${x}), calc(var(--u) * ${y})) scale(${scale}) rotate(${turn}deg); opacity: ${opacity};`;
+// Where something is at one moment: [x, y, opacity, scale, turn], from where it was placed. A group may
+// also give a waterline: what is below that height in the scene is under the water and isn't seen.
+const pose = ([x = 0, y = 0, opacity = 1, scale = 1, turn = 0, waterline]) =>
+  `transform: translate(calc(var(--u) * ${x}), calc(var(--u) * ${y})) scale(${scale}) rotate(${turn}deg); opacity: ${opacity};${waterline === undefined ? "" : ` clip-path: inset(-10% -10% ${num(100 - waterline / 2)}% -10%);`}`;
 
 // One picture on a page, standing at (x, y) in the 360 x 200 scene, `size` tall.
 // Options: flip (face the other way), loop (a small movement of its own, see picture-book.css),

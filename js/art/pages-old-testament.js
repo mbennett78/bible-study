@@ -296,7 +296,7 @@ const fall = (chapter) =>
     { from: 2, words: "“We may eat the fruit of the trees of the garden,” she says. But God has told them not to eat from the tree in the middle, or they will die.", seconds: 11, parts: [
       backdrop("garden_eden_four_rivers"), put("serpent", 292, 196, 82, { loop: "sway" }), someone("eve_bare", 126, { size: 120 }), put("tree_grove", 126, 212, 112, air), put("wildflowers", 206, 200, 54, { loop: "sway" }),
     ] },
-    { from: 4, words: "“You will not surely die,” the serpent says. That is a lie! He tells her that the fruit will make her like God.", seconds: 10, parts: [backdrop("eden_serpent"), paint(tongue)] },
+    { from: 4, words: "“You will not surely die,” the serpent says. That is a lie! He tells her that the fruit will make her like God.", seconds: 10, parts: [backdrop("eden_serpent"), paint(tongue), put("tree_grove", 56, 210, 112, air), put("tree_grove", 148, 214, 112, air)] },
     { from: 6, words: "The fruit looks so good. Eve takes some and eats it. She gives some to Adam, and he eats it too.", seconds: 10, parts: [
       backdrop("garden_eden_four_rivers"), put("fruit_tree", 60, 184, 158, { loop: "sway" }), someone("eve_with_fruit", 158, { size: 116 }), someone("adam_bare", 262, { size: 118, flip: true }), put("tree_grove", 158, 225, 112, air), put("tree_grove", 262, 212, 112, air),
     ] },
@@ -338,7 +338,7 @@ const rainbow = (chapter) =>
     { from: 20, words: "After the flood, Noah becomes a farmer. He plants a vineyard, and big bunches of grapes grow there.", seconds: 10, parts: [
       backdrop("hill_country_olive_fig_trees"), ...[186, 252, 318].map((x, i) => put("grapevine_growing", x, 190 - (i % 2) * 8, 92, { loop: "sway", wait: i * 1.7 })), someone("noah_relieved_joy", 98, { size: 116 }),
     ] },
-    { from: 21, words: "One day Noah drinks too much of the wine. He falls asleep in his tent, and he is not covered up.", seconds: 10, parts: [
+    { from: 21, words: "One day Noah drinks too much wine. He falls fast asleep in his tent, and he needs a cover.", seconds: 10, parts: [
       backdrop("hills_dusk"), paint(tent(180, 176, 1.25)), put("grapevine_growing", 50, 190, 88, { loop: "sway" }),
     ] },
     { from: 22, words: "Noah’s son Ham sees him there. Ham goes out and tells his two brothers, Shem and Japheth.", seconds: 10, parts: [
@@ -589,7 +589,7 @@ const eden = (chapter) =>
     { from: 21, words: "But not one of them is the right helper for Adam. So God makes him fall into a deep sleep. He takes one of Adam’s ribs, and from it He makes a woman.", seconds: 12, parts: [
       backdrop("garden_eden_four_rivers"), paint(shadow(0.32)), paint(beam(190, 150)), put("adam_asleep", 150, 200, 108, { ...air, loop: "breathe" }), put("tree_grove", 208, 214, 92, air), put("tree_grove", 280, 218, 78, air), put("grass", 86, 210, 52, { ...air, loop: "sway" }), put("wildflowers", 280, 202, 54, { loop: "sway" }),
     ] },
-    { from: 22, words: "God brings her to Adam, and Adam is so glad! “This is now bone of my bones and flesh of my flesh,” he says.", seconds: 10, parts: [backdrop("adam_eve_eden")] },
+    { from: 22, words: "God brings her to Adam, and Adam is so glad! “This is now bone of my bones and flesh of my flesh,” he says.", seconds: 10, parts: [backdrop("adam_eve_eden"), put("tree_grove", 78, 220, 116, air), put("tree_grove", 156, 224, 112, air)] },
   ]);
 
 // Cain and Abel bring gifts to God, and Cain is angry (Genesis 4:3-7). He takes his brother's life, and God
@@ -611,7 +611,7 @@ const cain = (chapter) =>
     { from: 8, words: "Cain does not listen. “Let us go out to the field,” he says to his brother Abel.", seconds: 10, parts: [
       backdrop("wilderness_desert_road"), put("grass", 58, 198, 76, { loop: "sway" }), someone("james_son_of_zebedee_angry", 136, { size: 116 }), someone("reuben", 220, { size: 114 }), put("grass", 304, 200, 72, { loop: "sway", wait: 2 }),
     ] },
-    { from: 8, words: "Out in the field, Cain takes his brother’s life.", seconds: 10, parts: [backdrop("cain_abel_aftermath", { hush: true })], gentle: [backdrop("green_pasture", { hush: true })] },
+    { from: 8, words: "Out in the field, Cain hurts his brother so badly that Abel dies.", seconds: 10, parts: [backdrop("cain_abel_aftermath", { hush: true })], gentle: [backdrop("green_pasture", { hush: true })] },
     { from: 9, words: "“Where is your brother Abel?” God asks. “I do not know!” Cain answers. “Am I my brother’s keeper?”", seconds: 10, parts: [backdrop("desert_dusk"), paint(beam(180, 150)), someone("james_son_of_zebedee_angry", 180, { size: 114 })] },
     { from: 10, words: "But God knows what Cain has done. Now the ground will not grow food for him, and he must wander from place to place.", seconds: 11, parts: [
       backdrop("desert_dusk"), someone("james_son_of_zebedee_worried", 178, { size: 116 }), put("stones_bare", 76, 200, 82), put("grass", 292, 202, 58),

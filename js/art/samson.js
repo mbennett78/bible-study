@@ -238,7 +238,7 @@ export const samsonStory = (chapter) => {
     page(16, 9, "She ties him up while men hide in her room. “Samson, the Philistines are here!” she calls. He snaps the ropes like thread!", ROPES, [backdrop("home_room_2"), someone("delilah", 78, { size: 114 }), ...snaps(ROPES)]),
     page(16, 16, "Delilah asks him again, day after day. At last he tells her: his hair has never been cut, because he belongs to God.", 10, [backdrop("home_room_2"), someone("delilah", 112, { size: 114 }), strong(246, 122, { flip: true })]),
     page(16, 19, "While Samson sleeps, his hair is cut. When he wakes up, his strength is gone. The LORD has left him.", HAIR, haircut()),
-    page(16, 21, "His enemies make him blind, and he has to grind grain in the prison. But his hair begins to grow again.", GRIND, grinding()),
+    page(16, 21, "Now Samson cannot see. His enemies make him grind grain in the prison. But his hair begins to grow again.", GRIND, grinding()),
     page(16, 25, "The Philistines bring Samson to their temple to laugh at him. A servant leads him by the hand to the pillars.", 11, [
       backdrop("stone_hall"), someone("king_red", 262, { size: 106, flip: true }), someone("young_man_joyful_rust", 324, { size: 98, flip: true }),
       walking(11, [put("samson_blind", -76, 192, 116), put("youth_rust", -26, 194, 92)], [[0.3, -76, 192], [7, 76, 192]], { step: 0.75, held: [152, 0] }),
