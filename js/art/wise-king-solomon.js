@@ -13,7 +13,7 @@ const MOTHER = "young_woman_worried_plum";
 const OTHER = "young_woman_standing_gold";
 
 // He sleeps in a tent at Gibeon, where he went to worship (3:4-5).
-const asleep = (...dream) => at("hills_night", paint(tent(120, 197, 1.75)), put("solomon_asleep", 116, 201, 150, { loop: "breathe", shade: false }), ...dream);
+const asleep = (...dream) => at("hills_night", paint(tent(120, 190, 1.6, true)), put("solomon_asleep", 116, 201, 150, { loop: "breathe", shade: false }), ...dream);
 const CLOUD = [250, 66];
 const inDream = (...people) => together([paint(dreamCloud("ancient_city_street", ...CLOUD, [70, 146])), ...people], { loop: "drift" });
 
