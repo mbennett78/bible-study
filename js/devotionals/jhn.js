@@ -55,6 +55,54 @@ export default {
         ask: "John the Baptist says, “He must increase; I must decrease” (verse 30). When has it been good for you to step back?",
       },
     ],
+    parts: [
+      {
+        verses: "1-8",
+        title: "Starting over",
+        quote: "The wind blows where it wishes.",
+        read: "Nicodemus is respected and well taught, and Jesus tells him he needs to be born again. He takes it literally and is puzzled. Jesus talks about water, Spirit and wind. Christians have understood the water in different ways, and it's worth reading slowly for yourself.",
+        asks: [
+          "If you could start one thing over, what would it be?",
+          "You can't see wind, only what it moves. Where have you seen something change and not known how?",
+        ],
+      },
+      {
+        verses: "9-15",
+        title: "A teacher who doesn't know",
+        quote: "Just as Moses lifted up the snake in the wilderness, so the Son of Man must be lifted up",
+        read: "Nicodemus came sure of what he knew: “we know that You are a teacher.” Now he can only ask how. Jesus reminds him of a story he would have taught many times, from Numbers 21, where hurt people looked up and lived.",
+        asks: [
+          "When did you last say “I don't understand” in front of other people? How did it go?",
+          "Which old story means something different to you now than when you first heard it?",
+        ],
+      },
+      {
+        verses: "16-21",
+        title: "Why the Son was sent",
+        quote: "For God did not send His Son into the world to condemn the world, but to save the world through Him.",
+        read: "The most famous verse in the chapter is about love, and the next one says what the sending was for. Then comes a picture of light. Some people stay away from it because of what it would show. Others come toward it.",
+        asks: [
+          "What makes it easier to be honest about something you'd rather hide?",
+          "Who has told you the truth in a way that felt like love? What did they do right?",
+        ],
+      },
+      {
+        verses: "22-36",
+        title: "Glad to be second",
+        quote: "That joy is mine, and it is now complete.",
+        read: "John's followers are worried. The crowds are leaving him for Jesus. John isn't. He says he is like the friend at a wedding who is happy because the groom has come. It was never his party.",
+        asks: [
+          "Whose good news has been hard for you to be happy about? What would help?",
+          "John knew what he was not. What are you relieved to know is not your job?",
+        ],
+      },
+    ],
+    today: {
+      title: "A verse on a football field",
+      read: "In January 2009 the quarterback Tim Tebow played for a college championship with “John 3:16” written in the black under his eyes. About 94 million people are said to have looked it up on Google. On January 8, 2012, he threw for exactly 316 yards in a playoff game, and John 3:16 was the top search again.\nPeople still disagree about faith on a sports field, and about what to make of the number. But a great many people went and looked something up on their own, probably at night, a little like Nicodemus.",
+      from: [{ who: "Wikipedia: 3:16 game", url: "https://en.wikipedia.org/wiki/3:16_game" }],
+      ask: "If someone searched for John 3:16 tonight and then asked you what it means, what would you say in your own words?",
+    },
   },
   4: {
     think: [
@@ -67,6 +115,59 @@ export default {
     read: "Jesus is tired, and He sits down by a well at noon. He starts by asking a favor of a woman whom others would have avoided. It becomes one of the longest talks with Him in the Gospels. She leaves her water jar behind and runs to tell the town.",
     reflect: "What are you thirsty for that water can't fix?",
     extra: [{ about: "A closer look", ask: "She says that He told her everything she ever did, and she sounds glad. Why might that be good news?" }],
+    parts: [
+      {
+        verses: "1-15",
+        title: "He asks for a drink",
+        quote: "How can You ask for a drink from me, a Samaritan woman?",
+        read: "Jesus is worn out from walking, and He has nothing to draw water with. So He begins by needing something from her. She's surprised that He's talking to her at all. They start with a bucket and a deep well, and soon they're talking about eternal life.",
+        asks: [
+          "When has asking someone for help opened a door that offering help would not have?",
+          "What do you keep going back to that never lasts? What are you hoping to find there?",
+        ],
+      },
+      {
+        verses: "16-26",
+        title: "Known",
+        quote: "Sir,” the woman said, “I see that You are a prophet.",
+        read: "He knows about her five husbands. The chapter doesn't say how each marriage ended, by death, by divorce or some other way. He tells her the truth and keeps talking with her. Then He tells her plainly who He is.",
+        asks: [
+          "What do people assume about someone when they know only one fact about them? When has that happened to you?",
+          "How does it feel to be fully known by someone who stays in the conversation?",
+        ],
+      },
+      {
+        verses: "27-42",
+        title: "She leaves the jar",
+        quote: "Come, see a man who told me everything I ever did. Could this be the Christ?",
+        read: "The disciples come back with lunch and don't know what to say. She has already gone, without her jar. She doesn't preach to the town. She tells them what happened to her and asks a question, and they walk out to see for themselves.",
+        asks: [
+          "What do you notice about how she invites people? How is it different from arguing with them?",
+          "Whose story first made you want to look for yourself?",
+        ],
+      },
+      {
+        verses: "43-54",
+        title: "Take His word for it",
+        quote: "The man took Jesus at His word and departed.",
+        read: "A royal official has a dying boy and a long way to come. He asks Jesus to go home with him. Jesus sends him home with a sentence instead. The father has a long walk with nothing to hold but those words, until his servants meet him on the road.",
+        asks: [
+          "What is the longest you've had to wait for news? What did you hold on to?",
+          "What is the difference between believing something and walking home on it?",
+        ],
+      },
+    ],
+    today: {
+      title: "Still walking to the well",
+      read: "For about 1.8 billion people, water still isn't something that comes out of a tap at home. A 2023 report from the World Health Organization and UNICEF looked at who goes to get it. In 7 out of 10 of those homes, it's mostly women and older girls. They often go farther than the men do, and it takes time from school, work and rest.\n“Every step a girl takes to collect water is a step away from learning, play, and safety,” said UNICEF's Cecilia Sharp. The woman in this chapter had made that walk so often that she asked Jesus for a way never to make it again.",
+      from: [
+        {
+          who: "World Health Organization, July 2023",
+          url: "https://www.who.int/news/item/06-07-2023-women-and-girls-bear-brunt-of-water-and-sanitation-crisis---new-unicef-who-report",
+        },
+      ],
+      ask: "What everyday thing do you have that someone else has to walk for? What could you do with the time it gives you?",
+    },
   },
   5: {
     think: [

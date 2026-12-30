@@ -13,7 +13,13 @@
 //     extra: [{ about, ask, blip }]     the ones behind "More questions"
 //     more: [{ who, what, url }]        optional: other free studies to go further with. Links only: their
 //                                       words are not ours to copy. Every chapter also gets studyGuide()
+//     parts: [{ verses, title, quote,   optional, for a fuller study: the chapter in three to six parts, each
+//       read, blip, asks }]             folded to one line. `quote` is from those verses; two `asks` in each
+//     today: { title, read, from, ask } optional: how the passage meets later history, art, work or life now.
+//                                       `from` is [{ who, url }], the pages it came from;
+//                                       a "\n" in `read` starts a new paragraph
 //   }
+// Bible-time customs, places and finds belong in the chapter's History notes (js/chapters), not here.
 // Keep it light, for one person or a group. The questions are our own, and never hint at a right answer
 // or take a side. A blip is our own short summary of a page we have read, with its date and a link.
 // Skip politics and tragedies, and replace a news blip once it feels old (tests/unit/devotionals.test.js

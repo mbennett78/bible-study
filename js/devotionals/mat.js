@@ -68,6 +68,69 @@ export default {
     extra: [
       { about: "A harder one", ask: "“Love your enemies and pray for those who persecute you” (verse 44). What would a first small step look like?" },
     ],
+    parts: [
+      {
+        verses: "1-12",
+        title: "Who is blessed?",
+        quote: "Blessed are those who mourn, for they will be comforted.",
+        read: "Jesus sits down and starts with the people nobody envies: the poor in spirit, the grieving, the meek, the hungry. He doesn't tell them to cheer up. He tells them that something is coming to them.",
+        asks: [
+          "If you listened only to ads and social media, who would you say is blessed? How is this list different?",
+          "Which line would you read to a friend who is having a hard year? Why that one?",
+        ],
+      },
+      {
+        verses: "13-16",
+        title: "Where people can see",
+        quote: "Neither do people light a lamp and put it under a basket.",
+        read: "One lamp could light a whole small house, but only from the stand. Jesus says the light belongs where people live. And what they're meant to notice in the end is not the lamp. It's the Father.",
+        asks: [
+          "What good thing do you tend to keep under a basket? What makes you cover it?",
+          "How can someone let good deeds be seen without doing them to be seen?",
+        ],
+      },
+      {
+        verses: "17-26",
+        title: "Before it gets that far",
+        quote: "First go and be reconciled to your brother; then come and offer your gift.",
+        read: "Everyone listening agreed that murder is wrong. Jesus goes back to where it starts, with anger and a cutting word. He says to go now, while you're still on the way, before a quarrel turns into a case in court.",
+        asks: [
+          "What does anger look like in you when it's still small? What helps at that point?",
+          "When has a quick “I'm sorry” kept something from growing? What made it possible?",
+        ],
+      },
+      {
+        verses: "27-37",
+        title: "Meaning what we say",
+        quote: "Simply let your ‘Yes’ be ‘Yes,’ and your ‘No,’ ‘No.’",
+        read: "These verses touch tender places: desire, marriage, divorce and promises. Many people read them with a story of their own. Jesus keeps looking past what can be seen from outside to the heart, and to whether a word can be trusted.",
+        asks: [
+          "Whose word do you trust without needing it in writing? How did they earn that?",
+          "Where do you say yes when you mean maybe? What would a plain answer cost you?",
+        ],
+      },
+      {
+        verses: "38-48",
+        title: "The second mile",
+        quote: "He causes His sun to rise on the evil and the good, and sends rain on the righteous and the unrighteous.",
+        read: "A slap, a lawsuit, a load you're forced to carry, someone asking to borrow. The examples are ordinary and annoying. Each time, Jesus describes doing something nobody could have made you do. The reason He gives is what the Father is like.",
+        asks: [
+          "Christians have long talked about how to live out “turn to him the other also.” What questions does it raise for you?",
+          "When has someone gone a second mile for you? What did it do to you?",
+        ],
+      },
+    ],
+    today: {
+      title: "A sermon from a sickbed",
+      read: "In November 1957 Martin Luther King Jr. was pastor of a church in Montgomery, Alabama. His doctor told him to stay in bed that Sunday. He came anyway, to preach on “Love your enemies.”\nHe kept it practical. Start with yourself, he said, and ask what part you may have played. Look for the good in the other person. And when the chance comes to defeat them, don't take it. He pointed out that Jesus said to love our enemies, not to like them. Liking is a feeling. Love, he said, is goodwill toward a person, even while you hate what they did.",
+      from: [
+        {
+          who: "Stanford University, the King Papers: the sermon",
+          url: "https://kinginstitute.stanford.edu/king-papers/documents/loving-your-enemies-sermon-delivered-dexter-avenue-baptist-church",
+        },
+      ],
+      ask: "Does it help you to separate loving someone from liking them? Where would you try one of King's three steps?",
+    },
   },
   6: {
     think: [

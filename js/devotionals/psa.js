@@ -290,6 +290,44 @@ export default {
     more: [
       { who: "BibleProject", what: "What does Psalm 23 mean?", url: "https://bibleproject.com/articles/what-does-psalm-23-lord-my-shepherd-mean/" },
     ],
+    parts: [
+      {
+        verses: "1-3",
+        title: "Being led",
+        quote: "He makes me lie down in green pastures; He leads me beside quiet waters.",
+        read: "Look at the verbs. The shepherd makes, leads, restores and guides. The sheep rests, drinks and follows. David had been a shepherd himself, so he knew who does the worrying about grass and water.",
+        asks: [
+          "Which of those do you need most this week: to rest, to be restored, or to be guided?",
+          "Resting can be hard to do on purpose. What usually has to happen before you will lie down?",
+        ],
+      },
+      {
+        verses: "4",
+        title: "Through the valley",
+        quote: "Your rod and Your staff, they comfort me.",
+        read: "The shepherd doesn't promise a road around the valley. The psalm says “walk through.” What changes the valley is company, and the tools in the shepherd's hands: one to guard with, one to guide with.",
+        asks: [
+          "What has comforted you in a hard time that surprised you?",
+          "Who is in a valley right now that you could walk a little way with? What would that look like, in practice?",
+        ],
+      },
+      {
+        verses: "5-6",
+        title: "A place set for you",
+        quote: "You prepare a table before me in the presence of my enemies.",
+        read: "The picture changes from a field to a meal. God is the host now, and there is oil, a full cup and a seat. The enemies haven't left. The table is set anyway. The last line looks as far ahead as anyone can.",
+        asks: [
+          "Whose table has made you feel welcome? What did they do?",
+          "“Goodness and mercy will follow me.” Looking back over the last year, where can you see that they did?",
+        ],
+      },
+    ],
+    today: {
+      title: "A psalm that traveled",
+      read: "In 1650 the Church of Scotland approved a version of this psalm made to be sung: “The Lord's My Shepherd.” Around 1871 a new tune was written for it and named after Crimond, a village church in the north of Scotland. For years people have disagreed about who wrote it. Many hymnals now name Jessie Seymour Irvine. The tune was sung at Princess Elizabeth's wedding in 1947. In 2022, seventy-five years later, it was sung again at her funeral.\nThe same few lines, for one of the happiest days and one of the saddest.",
+      from: [{ who: "Wikipedia: The Lord's My Shepherd", url: "https://en.wikipedia.org/wiki/The_Lord%27s_My_Shepherd" }],
+      ask: "Where have you heard this psalm? Which line would you most like to have with you, and for what day?",
+    },
   },
   24: {
     think: [
@@ -1534,6 +1572,59 @@ export default {
     extra: [
       { about: "Family", ask: "David says he was woven together in his mother's womb (verse 13). What were you told about the day you were born?" },
     ],
+    parts: [
+      {
+        verses: "1-6",
+        title: "Known on an ordinary day",
+        quote: "You know when I sit and when I rise; You understand my thoughts from afar.",
+        read: "David starts with small things: sitting down, getting up, going out, going to bed, a word he hasn't said yet. God knows all of it. David doesn't explain how. He says it's too high for him to reach.",
+        asks: [
+          "Which ordinary part of your day would you be glad to know God notices?",
+          "What do you usually keep back when someone asks how you are? Who gets the longer answer?",
+        ],
+      },
+      {
+        verses: "7-12",
+        title: "Nowhere too far",
+        quote: "even there Your hand will guide me; Your right hand will hold me fast.",
+        read: "David imagines the highest place, the lowest, the farthest sea and the darkest night. In each one he finds the same thing. The hand he can't get away from turns out to be a hand that guides and holds.",
+        asks: [
+          "Have you ever wanted to get away from everything, even from God? What was going on then?",
+          "Who do you love that is far away, or in a dark place? What does verse 10 say to you about them?",
+        ],
+      },
+      {
+        verses: "13-18",
+        title: "Made with care",
+        quote: "I praise You, for I am fearfully and wonderfully made.",
+        read: "Now David goes back to before he was born. He pictures God knitting and weaving, slow work done by hand. He was seen before anyone else could see him. Then he tries to count God's thoughts and gives up, because sand would be easier.",
+        asks: [
+          "What is one thing about how you were made that you have come to be thankful for?",
+          "Who might need to hear that they were made with care? How could you tell them without it sounding like a card?",
+        ],
+      },
+      {
+        verses: "19-24",
+        title: "The hard lines, and the last ones",
+        quote: "Search me, O God, and know my heart; test me and know my concerns.",
+        read: "The psalm turns suddenly. David is angry at violent people, and he says so to God in strong words. Then he turns the light on himself. He asks God to look for anything wrong in him, too, and to lead him.",
+        asks: [
+          "David brings his anger to God just as it is. What do you usually do with yours?",
+          "What makes it hard to ask someone, “Is there something I'm not seeing about myself?”",
+        ],
+      },
+    ],
+    today: {
+      title: "Three billion letters",
+      read: "Inside your cells is a set of instructions about three billion letters long. Scientists published a first draft of it two decades before they could read it all. About 8 percent was still missing, in stretches that were very hard to put in order. On March 31, 2022, a large team announced the first complete human genome, with no gaps.\nDavid knew nothing about cells. He looked at his own body and said, “Marvelous are Your works, and I know this very well.” Reading the letters tells us a great deal about how we are made. The psalm is about being known by the One who made us.",
+      from: [
+        {
+          who: "National Human Genome Research Institute, March 31, 2022",
+          url: "https://www.genome.gov/news/news-release/researchers-generate-the-first-complete-gapless-sequence-of-a-human-genome",
+        },
+      ],
+      ask: "What is the difference between knowing a lot of facts about a person and knowing them?",
+    },
   },
   140: {
     think: [

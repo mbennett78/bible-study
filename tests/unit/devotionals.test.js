@@ -36,7 +36,13 @@ test("every devotional is complete, short and sourced", async () => {
       assert.equal(d.think.length, 2, `${at}: two thought questions`);
       assert.ok(d.extra.length <= 2, `${at}: at most two more`);
       const rows = [...d.think, ...d.extra],
-        asks = [...rows.map((x) => x.ask), d.reflect];
+        parts = d.parts || [],
+        asks = [
+          ...rows.map((x) => x.ask),
+          d.reflect,
+          ...parts.flatMap((p) => p.asks),
+          ...(d.today ? [d.today.ask] : []),
+        ];
       assert.equal(new Set(asks).size, asks.length, `${at}: the same question twice`);
       for (const ask of asks) {
         assert.ok(ask.includes("?"), `${at}: not a question: ${ask}`);
@@ -44,7 +50,25 @@ test("every devotional is complete, short and sourced", async () => {
       }
       assert.ok(d.title && /^\d+(-\d+)?$/.test(d.verse) && d.quote, `${at}: title, verse and quote`);
       assert.ok(words(d.read) <= 70, `${at}: the reading is too long`);
-      for (const { blip } of rows)
+      // The fuller study: parts that follow the chapter in order, and life then and now with its sources.
+      let last = 0;
+      if (d.parts) assert.ok(parts.length >= 3 && parts.length <= 6, `${at}: three to six parts`);
+      for (const p of parts) {
+        const [from, to = from] = p.verses.split("-").map(Number);
+        assert.ok(from > last && to >= from, `${at}: ${p.verses} is out of order`);
+        last = to;
+        assert.ok(
+          p.title && p.quote && p.asks.length === 2,
+          `${at}:${p.verses}: title, quote, two questions`,
+        );
+        assert.ok(words(p.read) <= 70, `${at}:${p.verses}: the reading is too long`);
+      }
+      if (d.today) {
+        assert.ok(d.parts && d.today.title && words(d.today.read) <= 130, `${at}: then and now`);
+        assert.ok(d.today.from.length, `${at}: then and now needs its sources`);
+        for (const f of d.today.from) assert.ok(f.who && f.url.startsWith("https://"), `${at}: a source`);
+      }
+      for (const { blip } of [...rows, ...parts])
         if (blip) {
           assert.ok(blip.from && /\d{4}|BC/.test(blip.date), `${at}: a blip needs its source and date`);
           assert.ok(blip.url.startsWith("https://"), `${at}: a blip needs its link`);

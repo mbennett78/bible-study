@@ -10,7 +10,7 @@ import { updateFollow } from "./follow-along.js";
 import { keyRef } from "./my-reading.js";
 import { railMode } from "./navigation.js";
 import { passTabs, tabFor } from "./open-passages.js";
-import { openPicker } from "./passage-picker.js";
+import { goToVerse, openPicker } from "./passage-picker.js";
 import { goToPlace } from "./place.js";
 import {
   fullNotes,
@@ -140,6 +140,13 @@ function pickReadMode(mode) {
     checkRefSide();
   });
   updateFollow();
+}
+
+// Opens the split screen on one of its pages, with the chapter beside it from the first verse.
+export function showBeside(page) {
+  pickReadMode("split");
+  splitChoose(page);
+  goToVerse(1);
 }
 
 // Someone new, who has read nothing yet, starts on Bible only, so the first page isn't too much at once.

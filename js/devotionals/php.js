@@ -73,5 +73,53 @@ export default {
       { about: "Enough", ask: "What is one thing you have right now that is enough?" },
     ],
     more: [{ who: "BibleProject", what: "Guide to Philippians", url: "https://bibleproject.com/guides/book-of-philippians/" }],
+    parts: [
+      {
+        verses: "1-3",
+        title: "Two friends who disagree",
+        quote: "I urge Euodia and Syntyche to agree with each other in the Lord.",
+        read: "Two women who worked hard beside Paul have fallen out. He doesn't say what it was about, or who was right. He speaks to each of them, reminds everyone what they have done together, and asks a friend to help.",
+        asks: [
+          "Which disagreement near you could use a kind helper? Is that your place, or someone else's?",
+          "What good have you and someone you disagree with done together?",
+        ],
+      },
+      {
+        verses: "4-7",
+        title: "Somewhere to put it",
+        quote: "but in everything, by prayer and petition, with thanksgiving, present your requests to God.",
+        read: "“Be anxious for nothing” can sound like a scolding. Paul follows it right away with something to do: tell God, ask, and give thanks. The peace he describes stands guard over the heart like a soldier at a gate. He doesn't say it will make sense.",
+        asks: [
+          "What would you put on the list today if you prayed about “everything,” even the small things?",
+          "When has worry needed more than one kind of help: prayer, a friend, a doctor, a good night's sleep?",
+        ],
+      },
+      {
+        verses: "8-9",
+        title: "Think on these things",
+        quote: "if anything is excellent or praiseworthy—think on these things.",
+        read: "Paul gives a list to hold up beside whatever fills our minds: true, honorable, right, pure, lovely, admirable. He doesn't say to pretend that hard things aren't there. The first word on the list is “true.”",
+        asks: [
+          "What is one true and lovely thing you saw this week that almost got past you?",
+          "Paul says to practice what they saw in him. Who do you learn from just by watching?",
+        ],
+      },
+      {
+        verses: "10-23",
+        title: "Enough",
+        quote: "I am accustomed to any and every situation—to being filled and being hungry, to having plenty and having need.",
+        read: "This is a thank-you note. The church at Philippi had sent help again and again. Paul is grateful, and he says he would have been all right. “I can do all things” sits here, in the middle of being full and being hungry.",
+        asks: [
+          "How does verse 13 sound to you when you read it together with verse 12?",
+          "Who has helped you “again and again”? Have they heard about it from you lately?",
+        ],
+      },
+    ],
+    today: {
+      title: "A few sentences a week",
+      read: "Two psychologists, Robert Emmons and Michael McCullough, asked people to write a few sentences each week. One group wrote about things they were thankful for. Another wrote about what had irritated them. After ten weeks the thankful group felt better about their lives. They had also exercised more, and gone to the doctor less.\nIn another study, people wrote a letter to someone they had never properly thanked, and delivered it themselves. They were happier right away, and it lasted about a month. Harvard Health notes that studies like these can't prove that one thing causes the other.\nPaul's letter is a thank-you, too, and he wrote it as a prisoner.",
+      from: [{ who: "Harvard Health Publishing", url: "https://health.harvard.edu/healthbeat/giving-thanks-can-make-you-happier" }],
+      ask: "Who have you never properly thanked? What would the first sentence of the letter be?",
+    },
   },
 };
