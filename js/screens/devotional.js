@@ -116,13 +116,16 @@ function questionHtml(ref, { about, ask, blip }, locked) {
   </section>`;
 }
 
+// A Bible quote in quotation marks. Someone speaking inside it gets single ones, as in print.
+const quoted = (text) => `“${esc(text.replaceAll("“", "‘").replaceAll("”", "’"))}”`;
+
 // One step of a fuller study, folded to a line: a little to read, then its questions. "open" is where
 // to offer to take them, such as "GEN.12.1".
 function studyRow({ name, title, open, quote, read, blip, from = [], asks = [] }, show) {
   const link = (url, words) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(words)} ↗</a>`;
   return `<details class="dv-part"><summary><span><small>${esc(name)}</small>${esc(title)}</span></summary>
     ${open ? `<button type="button" class="small" data-dv-open="${esc(open)}">📖 Open ${esc(keyRef(open).name)}</button>` : ""}
-    ${quote ? `<blockquote>“${esc(quote)}”</blockquote>` : ""}
+    ${quote ? `<blockquote>${quoted(quote)}</blockquote>` : ""}
     ${read
       .split("\n")
       .map((p) => `<p>${esc(p)}</p>`)
@@ -192,7 +195,7 @@ function devotionalHtml(ref, d, { close, locked }) {
     ${locked ? `<div data-dv-lock></div>` : ""}
     ${d.think.map(show).join("")}
     <div class="dv-read"><h3>${esc(d.title)}</h3>
-      <blockquote>“${esc(d.quote)}” <cite>${esc(keyRef(chapterOf(ref)).name)}:${esc(d.verse)}, BSB</cite></blockquote>
+      <blockquote>${quoted(d.quote)} <cite>${esc(keyRef(chapterOf(ref)).name)}:${esc(d.verse)}, BSB</cite></blockquote>
       <p>${esc(d.read)}</p></div>
     ${show({ about: "To reflect on", ask: d.reflect })}
     ${studyHtml(ref, d, show, close)}
