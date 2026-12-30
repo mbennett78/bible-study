@@ -84,14 +84,12 @@ function showStatus(row) {
 
 /* ----- My answers in this study ----- */
 
+const answersNow = () => store.allEntries().filter((e) => e.kind === "devotion" && !e.walk && e.text);
+
 // Every devotional in this study with something written on it, in the study's order: [{ key, name, stage }].
-function answeredIn(pathId) {
-  const written = new Set(
-    store
-      .allEntries()
-      .filter((e) => e.kind === "devotion" && e.text)
-      .map((e) => e.part || e.ref),
-  );
+// It looks among this round's answers, or among the ones it's given.
+function answeredIn(pathId, answers = answersNow()) {
+  const written = new Set(answers.map((e) => e.part || e.ref));
   const chapters = pathChapters(pathId);
   return PATH_BY_ID[pathId].stages
     .flatMap((s, stage) => [
@@ -139,6 +137,56 @@ async function goToAnswer(view, key, stage) {
   if (more) more.open = true;
   row.open = true;
   row.scrollIntoView({ block: "start" });
+}
+
+/* ----- Saving a study and starting it over ----- */
+
+// Which devotional entries belong to this time through a study: every answer, skip and finish on its parts,
+// and the ones on chapters that were written while on this study. Answers from before Dec 30, 2026 don't say
+// which study that was, so those go by whether the chapter is checked off in it.
+function writtenIn(pathId) {
+  const reads = store.get("pathRead")[pathId] || {},
+    parts = new Set(PATH_BY_ID[pathId].stages.map((_, stage) => partKey(pathId, stage)));
+  return Object.entries(store.get("entries") || {})
+    .filter(([, e]) => e.kind === "devotion" && !e.deleted && !e.walk)
+    .filter(([, e]) => (e.part ? parts.has(e.part) : e.study ? e.study === pathId : reads[e.ref]))
+    .map(([id]) => id);
+}
+
+// Saves a study with everything answered in it, and starts it from the beginning.
+export async function startOver(pathId) {
+  keepAnswers();
+  await loadParts();
+  store.archivePath(pathId, writtenIn(pathId));
+  renderDevotional(); // the chapter left open on the Read page is blank again too
+}
+
+// The answers that go with one saved study. A study saved before answers were kept with it shows the ones
+// written during it, which are still in the study too.
+function answersFrom(saved) {
+  const all = store.allEntries().filter((e) => e.kind === "devotion" && e.text);
+  if (saved.answersKept) return all.filter((e) => e.walk === saved.id);
+  const during = (e) => e.updated >= saved.started && e.updated <= saved.ended;
+  return all.filter((e) => !e.walk && during(e) && (e.part || saved.reads[e.ref]));
+}
+
+// Those answers for the saved study's page, each under its question, in the study's order. The journal
+// passcode covers them.
+export async function savedAnswersHtml(saved) {
+  await loadParts();
+  const answers = answersFrom(saved).reverse(),
+    places = answeredIn(saved.pathId, answers);
+  if (!places.length) return `<p class="muted">No devotional answers were written in this one.</p>`;
+  if (journalLocked()) return `<div data-saved-lock></div>`;
+  return `<details class="my-answers" id="savedAnswers"><summary><strong>💭 My answers in this study</strong><span class="count">${answers.length}</span></summary><div class="ma-list">${places
+    .map(
+      ({ key, name }) =>
+        `<section><h3>${esc(name)}</h3>${answers
+          .filter((e) => (e.part || e.ref) === key)
+          .map((e) => `<p class="ma-ask">${esc(e.title)}</p><p class="ma-text">${esc(e.text)}</p>`)
+          .join("")}</section>`,
+    )
+    .join("")}</div></details>`;
 }
 
 /* ----- On the page ----- */

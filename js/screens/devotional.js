@@ -34,18 +34,21 @@ const answerId = (ref, ask) => {
   return `dv-${ref}-${h.toString(36)}`;
 };
 
-// Everything answered on one devotional, in the order it was first written.
+// Everything answered on one devotional, in the order it was first written. Answers kept with a saved study
+// ("walk") belong to that study's page, not to this round.
 export const answersOn = (ref) =>
   store
     .allEntries()
-    .filter((e) => e.kind === "devotion" && (e.part || e.ref) === ref)
+    .filter((e) => e.kind === "devotion" && !e.walk && (e.part || e.ref) === ref)
     .reverse();
 
 // What every saved answer says about where it belongs. An answer about a part of a study is also filed under
-// the chapter its verse is from, so the lists of notes can name a passage.
-const filedUnder = (ref) => ({
+// the chapter its verse is from, so the lists of notes can name a passage. "study" is the study they were on
+// when they first wrote it, so starting that one over leaves the answers of the other three alone.
+const filedUnder = (ref, id) => ({
   kind: "devotion",
   ref: chapterOf(ref),
+  study: store.entry(id)?.study || store.get("activePath") || "",
   ...(ref.startsWith("part:") ? { part: ref } : {}),
 });
 
@@ -57,7 +60,7 @@ const markId = (ref) => `dv-${ref}-marks`;
 const marksOn = (ref) => ({ skipped: [], done: null, ...store.entry(markId(ref)) });
 const setMarks = (ref, changes) => {
   const { skipped, done } = { ...marksOn(ref), ...changes };
-  store.saveEntry(markId(ref), { ...filedUnder(ref), skipped, done });
+  store.saveEntry(markId(ref), { ...filedUnder(ref, markId(ref)), skipped, done });
 };
 
 // "done", "started", or "" for a devotional. The questions behind "More questions" aren't needed to finish.
@@ -330,7 +333,7 @@ function wireAnswer(host, ref, q, redraw, changed) {
     row.querySelector("[role=status]").textContent = "Saving…";
     saveSoon(() => {
       const text = box.value.trim();
-      if (text) store.saveEntry(id, { ...filedUnder(ref), title: ask, text });
+      if (text) store.saveEntry(id, { ...filedUnder(ref, id), title: ask, text });
       else if (store.entry(id)) store.deleteEntry(id);
       row.querySelector("[role=status]").textContent = text ? "Saved ✓" : "Saves by itself";
       refresh();

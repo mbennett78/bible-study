@@ -125,6 +125,29 @@ test("starting a study over, clearing the knowledge record and emptying a note s
   assert.equal(store.get("trivia").answered, 1);
 });
 
+test("starting a study over moves its answers to the saved study, and no backup brings them back", async () => {
+  const { store } = await import(`../../js/core/store.js?walk=${Date.now()}`);
+  store.saveEntry("dv-GEN.1-a", { kind: "devotion", ref: "GEN.1", title: "Why?", text: "Because" });
+  store.saveEntry("dv-GEN.1-marks", { kind: "devotion", ref: "GEN.1", skipped: ["x"], done: true });
+  store.saveEntry("dv-GEN.2-b", { kind: "devotion", ref: "GEN.2", title: "Who?", text: "Another study's" });
+  const account = store.snapshot();
+  await new Promise((r) => setTimeout(r, 5));
+  const saved = store.archivePath("general", ["dv-GEN.1-a", "dv-GEN.1-marks", "gone"]);
+  store.mergeFrom(account);
+  assert.equal(store.entry("dv-GEN.1-a"), null);
+  assert.equal(store.entry("dv-GEN.1-marks"), null);
+  assert.equal(store.entry("dv-GEN.2-b").text, "Another study's");
+  const kept = store.allEntries().filter((e) => e.walk === saved.id);
+  assert.deepEqual(
+    kept.map((e) => [e.title, e.text]),
+    [["Why?", "Because"]],
+  );
+  // The same question answered again is a second answer. The saved one stays as it was.
+  store.saveEntry("dv-GEN.1-a", { kind: "devotion", ref: "GEN.1", title: "Why?", text: "Now I think" });
+  assert.equal(store.entry("dv-GEN.1-a").walk, undefined);
+  assert.equal(store.allEntries().filter((e) => e.title === "Why?").length, 2);
+});
+
 test("a backup that comes late brings back choices, without undoing ones just made here", async () => {
   const { store } = await import(`../../js/core/store.js?late=${Date.now()}`);
   store.set("textSize", 30); // chosen here a moment ago

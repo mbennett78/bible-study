@@ -19,6 +19,7 @@ export const NEWS = [
       "📚 Study it part by part: 19 chapters now have a fuller Bible study inside the devotional, with short readings, more questions, and how the passage meets history and life today. Try Ruth 2, Exodus 3 or Matthew 6. More are on the way.",
       "👣 Study paths, step by step: in the first part of each of the four studies, open the Devotional to find passages to read, what the world was like back then, how it meets life today, and one thing to try that week. More parts are on the way.",
       "🧭 The Bible study page opens with just your four studies and the one you're on. Tap My study path to see what you've checked off. Every part of all four studies has its own devotional. Answer right there, and find it all again under My answers in this study.",
+      "🗂️ Save a study and start over: your checked-off chapters and your devotional answers stay together under My saved studies, and the new round begins with blank questions. It's at the bottom of My study path.",
       "🎉 Get every Quick check question right and confetti falls.",
       "◫ Split screen opens below the text on phones and to the right on wider screens. One button moves it.",
       "📝 Quick notes: tap the ＋ Note tab beside the Bible text and start typing. A small 📝 shows on chapters you have notes on.",

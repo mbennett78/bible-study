@@ -1,17 +1,18 @@
-// My history: progress, favorites, visit history and finished read-throughs.
+// My history: progress, favorites, visit history and saved studies.
 import { headerScene } from "../art/art.js";
 import { BOOK_BY_ID } from "../core/books.js";
 import { $, esc } from "../core/dom.js";
 import { PATH_BY_ID, pathChapters } from "../core/paths.js";
 import { store } from "../core/store.js";
 import { shownLook } from "./appearance.js";
-import { renderDiaryToday, renderJournalList } from "./journal.js";
+import { renderDiaryToday, renderJournalList, unlockButton } from "./journal.js";
 import { markNav } from "./navigation.js";
 import { goPassage } from "./open-passages.js";
 import { goToPlace } from "./place.js";
 import { renderKnowledge } from "./quick-check.js";
 import { playHere } from "./resources.js";
 import { drawSavedSongs } from "./songs.js";
+import { savedAnswersHtml } from "./study-devotionals.js";
 import { renderPath, renderProgress } from "./study-paths.js";
 import { renderVerseMarks } from "./verse-tools.js";
 
@@ -116,28 +117,28 @@ function renderLog(sel, items, row, emptyText) {
   );
 }
 
-/* ---------- Archive of past walks ---------- */
+/* ---------- Saved studies: each time a study was saved and started over ---------- */
 export function archiveHtml() {
   const list = store.get("archives");
   if (!list.length) return "";
-  return `<div class="archive"><h2>My past walks</h2>${list
+  return `<div class="archive"><h2>My saved studies</h2>${list
     .map((a) => {
       const total = pathChapters(a.pathId).length;
       const n = Object.keys(a.reads).length;
-      return `<button class="archive-row" data-archive="${esc(a.id)}"><strong>${esc(PATH_BY_ID[a.pathId].name)} path</strong><span class="tag">${n === total ? "Finished ✓" : `${n} of ${total}`}</span><small>${fmtDate(a.started)} to ${fmtDate(a.ended)}</small></button>`;
+      return `<button class="archive-row" data-archive="${esc(a.id)}"><strong>${esc(PATH_BY_ID[a.pathId].name)}</strong><span class="tag">${n === total ? "Finished ✓" : `${n} of ${total}`}</span><small>${fmtDate(a.started)} to ${fmtDate(a.ended)}</small></button>`;
     })
     .join("")}</div>`;
 }
 
-// Connects the finished read-throughs.
+// Connects the saved studies.
 export function wireArchive(root) {
   root
     .querySelectorAll("[data-archive]")
     .forEach((b) => b.addEventListener("click", () => showArchive(b.dataset.archive)));
 }
 
-// Opens one finished read-through: its dates, its chapters and what was written.
-function showArchive(id) {
+// Opens one saved study: its dates, its answers and its chapters.
+async function showArchive(id) {
   const a = store.get("archives").find((x) => x.id === id);
   if (!a) return;
   const p = PATH_BY_ID[a.pathId];
@@ -147,9 +148,10 @@ function showArchive(id) {
   const rounds = store.get("trivia").sessions.filter((t) => inRange(t.at));
   const view = $("#pathView");
   view.innerHTML = `${headerScene(shownLook())}
-    <button class="quiet-link" id="archiveBack">‹ Back to my path</button>
-    <h1>${esc(p.name)} path</h1>
-    <p class="readonly-note">A past walk from ${fmtDate(a.started)} to ${fmtDate(a.ended)}: ${Object.keys(a.reads).length} of ${list.length} chapters read${journals ? `, ${journals} journal entr${journals === 1 ? "y" : "ies"} written` : ""}${rounds.length ? `, ${rounds.length} trivia round${rounds.length === 1 ? "" : "s"} played` : ""}. Tap any chapter to read it again.</p>
+    <button class="small" id="archiveBack">‹ Back to my studies</button>
+    <h1>${esc(p.name)}</h1>
+    <p class="readonly-note">Saved study, from ${fmtDate(a.started)} to ${fmtDate(a.ended)}: ${Object.keys(a.reads).length} of ${list.length} chapters read${journals ? `, ${journals} journal entr${journals === 1 ? "y" : "ies"} written` : ""}${rounds.length ? `, ${rounds.length} trivia round${rounds.length === 1 ? "" : "s"} played` : ""}. Tap any chapter to read it again.</p>
+    <div id="archiveAnswers"></div>
     ${p.stages
       .map((s, si) => {
         const chs = list.filter((c) => c.stage === si);
@@ -158,13 +160,23 @@ function showArchive(id) {
         <div class="chapter-grid">${chs.map((c) => `<button class="${a.reads[`${c.book}.${c.chapter}`] ? "is-read" : ""}" data-b="${c.book}" data-c="${c.chapter}" aria-label="${esc(BOOK_BY_ID[c.book].name)} ${c.chapter}">${c.chapter}</button>`).join("")}</div></details>`;
       })
       .join("")}`;
-  $("#archiveBack").addEventListener("click", () => renderPath());
+  $("#archiveBack").addEventListener("click", () => {
+    renderPath();
+    if ($("#myPath")) $("#myPath").open = true;
+    $("#pathView .archive")?.scrollIntoView({ block: "center" });
+  });
   view.querySelectorAll("[data-b]").forEach((b) =>
     b.addEventListener("click", () => {
       goPassage(b.dataset.b, Number(b.dataset.c));
     }),
   );
   window.scrollTo(0, 0);
+  const answers = await savedAnswersHtml(a),
+    box = $("#archiveAnswers");
+  if (!box) return; // they've already gone back
+  box.innerHTML = answers;
+  const lock = box.querySelector("[data-saved-lock]");
+  lock?.replaceWith(unlockButton("journal", () => showArchive(id)));
 }
 
 // Chooses which tab of My history is showing.

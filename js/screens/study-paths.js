@@ -16,7 +16,7 @@ import { chapterButtons } from "./passage-picker.js";
 import { startTrivia } from "./quick-check.js";
 import { openChapter } from "./reader.js";
 import { showRefList } from "./resources.js";
-import { myAnswersHtml, partDevotionsHtml, wireStudyDevotionals } from "./study-devotionals.js";
+import { myAnswersHtml, partDevotionsHtml, startOver, wireStudyDevotionals } from "./study-devotionals.js";
 import { audienceNoteHtml } from "./study-sheet.js";
 
 /* ---------- Progress tracker ---------- */
@@ -269,7 +269,7 @@ export function renderPath(justDone = null) {
     ${next ? `<button class="sn-helps" id="pathHelps"><span aria-hidden="true">📚</span> Reference &amp; Resources for ${esc(BOOK_BY_ID[next.book].name)} ${next.chapter}</button>` : ""}
     <p class="path-note">${plan ? esc(plan.note) : paceText} Started ${fmtDate(started)}.</p>
     <p class="path-note">${esc(p.note)}</p>
-    <div class="walk-again"><button class="small" id="walkAgain">Start this study over</button></div>
+    <div class="walk-again"><button class="small" id="walkAgain">Save this study and start over</button></div>
     <div id="walkConfirm"></div>
     ${archiveHtml()}
     </details>`;
@@ -296,13 +296,13 @@ export function renderPath(justDone = null) {
       startTrivia("new", { book, chapter: Number(chapter) });
     }),
   );
-  // Starting over asks first, and keeps the finished read-through.
+  // Starting over asks first, and saves this time through with its answers.
   $("#walkAgain").addEventListener("click", () => {
     $("#walkConfirm").innerHTML =
-      `<div class="confirm-box">This saves what you've read so far (${chapters(done)} chapters) under My past walks and starts ${esc(p.name)} from the beginning. Your journal, notes and saved verses stay as they are.
+      `<div class="confirm-box">This saves the ${chapters(done)} chapter${done === 1 ? "" : "s"} you've checked off and your devotional answers under My saved studies, to look back on any time. Then ${esc(p.name)} starts from the beginning, with blank questions. Your journal, notes and saved verses stay as they are.
       <div class="row"><button class="small" id="walkYes">Save it and start over</button><button class="quiet-link" id="walkNo">Keep going instead</button></div></div>`;
-    $("#walkYes").addEventListener("click", () => {
-      store.archivePath(active);
+    $("#walkYes").addEventListener("click", async () => {
+      await startOver(active);
       renderPath();
       updatePathBits();
       celebrate();
