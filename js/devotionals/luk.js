@@ -160,6 +160,54 @@ export default {
       { about: "A harder one", ask: "Is there someone you find it hard to think of as a neighbor? What might one small kindness be?" },
     ],
     more: [{ who: "BibleProject", what: "Guide to Luke", url: "https://bibleproject.com/guides/book-of-luke/" }],
+    parts: [
+      {
+        verses: "1-16",
+        title: "Sent two by two",
+        quote: "Whatever house you enter, begin by saying, ‘Peace to this house.’",
+        read: "Jesus sends out seventy-two people with no purse, no bag and no sandals. They go in pairs. They're to bring peace to the door, eat what they're given, and heal the sick. Some towns will say no, and they're told what to do then, too.",
+        asks: [
+          "Who would you want beside you if you were sent somewhere hard? Why that person?",
+          "What do you bring in with you when you walk through a door: peace, hurry, worry, something else?",
+        ],
+      },
+      {
+        verses: "17-24",
+        title: "A better reason to be glad",
+        quote: "rejoice that your names are written in heaven.",
+        read: "They come back full of joy, because it worked. Jesus points them to something steadier than a good week. Results go up and down. Being known by God does not depend on them.",
+        asks: [
+          "How much does a good or bad day at work decide how you feel about yourself?",
+          "What would change if being known by God were the first thing you remembered in the morning?",
+        ],
+      },
+      {
+        verses: "25-37",
+        title: "On the road to Jericho",
+        quote: "But when a Samaritan on a journey came upon him, he looked at him and had compassion.",
+        read: "All three men see him. Two cross to the other side. The third comes close, and it costs him: his oil and wine, his animal, his time, two denarii, and a promise to come back. Jews and Samaritans avoided each other, which makes him the last person the listeners expected.",
+        asks: [
+          "Count the things the Samaritan does. Which of them could you do for someone this week?",
+          "Whom would Jesus put in the Samaritan's place if He told this story in your town?",
+        ],
+      },
+      {
+        verses: "38-42",
+        title: "Two sisters",
+        quote: "Martha, Martha,” the Lord replied, “you are worried and upset about many things.",
+        read: "Martha opened her home, and there's a lot to do. She says what many tired people think: doesn't anyone care that I'm doing this alone? Jesus says her name twice. He doesn't call her work worthless. He speaks to the worry.",
+        asks: [
+          "When do you feel that you're the only one doing the work? Whom do you tell?",
+          "What would sitting down for ten minutes with Jesus look like on your busiest day?",
+        ],
+      },
+    ],
+    today: {
+      title: "A name in the law books",
+      read: "The man in this story never gets a name, but we use the word for him all the time. In the United States all fifty states and Washington, D.C., have what are called Good Samaritan laws. The details differ from place to place. In general, they protect a person who stops to help in an emergency, without expecting to be paid, from being sued over an honest mistake.\nThe laws exist because people hesitate. They worry about getting it wrong, or getting in trouble. In the story, too, the first two men had their reasons to keep walking. Jesus doesn't tell us what they were.",
+      from: [{ who: "StatPearls, National Library of Medicine: Good Samaritan laws", url: "https://ncbi.nlm.nih.gov/books/NBK542176" }],
+      ask: "What makes you hesitate to step in and help? What would make it easier to cross the road?",
+    },
   },
   11: {
     think: [
@@ -243,6 +291,60 @@ export default {
         url: "https://followthebible.com/devotional/the-prodigal-son-the-younger-brother",
       },
     ],
+    parts: [
+      {
+        verses: "1-7",
+        title: "One out of a hundred",
+        quote: "And when he finds it, he joyfully puts it on his shoulders,",
+        read: "People are grumbling that Jesus welcomes sinners and eats with them. He answers with a shepherd who is missing one sheep out of a hundred. There's no lecture for the sheep. It gets a ride home, and the neighbors get invited over.",
+        asks: [
+          "Ninety-nine is a good number. Why do you think the one matters so much here?",
+          "When have you been the one somebody came looking for?",
+        ],
+      },
+      {
+        verses: "8-10",
+        title: "Light a lamp and sweep",
+        quote: "light a lamp, sweep her house, and search carefully until she finds it?",
+        read: "The second story happens indoors. A woman has ten coins and loses one, and she turns the house over to find it. The coin can't cry out or come home on its own. All the effort in this story is hers.",
+        asks: [
+          "What have you searched the whole house for? What did that say about what it was worth to you?",
+          "She calls her friends over to be happy with her. Whom do you call when something good happens?",
+        ],
+      },
+      {
+        verses: "11-24",
+        title: "The long walk home",
+        quote: "I am no longer worthy to be called your son.",
+        read: "He has a speech ready before he sets out: he'll ask to be a hired servant. His father runs, hugs him, and calls for the servants before he can finish. He never gets to ask for the job. Instead, he's wearing a robe, a ring and sandals.",
+        asks: [
+          "What speech have you rehearsed, for God or for someone else? What are you afraid they'll say?",
+          "Is it harder for you to say you're sorry, or to be forgiven? Why?",
+        ],
+      },
+      {
+        verses: "25-32",
+        title: "Outside the party",
+        quote: "all that is mine is yours.",
+        read: "The older son hears music, asks a servant, and won't go in. He's done everything right, and he's angry. Notice how he says “this son of yours,” and how his father answers with “this brother of yours.”",
+        asks: [
+          "When has mercy for someone else felt unfair to you? What was underneath that feeling?",
+          "Is there a “this son of yours” in your family? What would it take to say “brother” or “sister” again?",
+        ],
+      },
+    ],
+    today: {
+      title: "A few hours with a painting",
+      read: "Near the end of his life, in the 1660s, Rembrandt painted this homecoming. The son is on his knees in worn-out clothes. The father bends over him with both hands on him, and people have long noticed that the two hands don't match. One is broad and strong, and the other is softer. The older brother stands at the side, his hands folded.\nIn 1986 a Dutch priest, Henri Nouwen, sat with the painting for hours in a museum in Saint Petersburg, and later wrote a book about it. The hardest change of heart, he wrote, may be for “the one who stayed home.”",
+      from: [
+        {
+          who: "Wikipedia: The Return of the Prodigal Son (Rembrandt)",
+          url: "https://en.wikipedia.org/wiki/The_Return_of_the_Prodigal_Son_(Rembrandt)",
+        },
+        { who: "Anglican Journal: Quality time with the Prodigal Son", url: "https://anglicanjournal.com/quality-time-with-the-prodigal-son/" },
+      ],
+      ask: "If you stood in that painting today, where would you be: on your knees, at the side, or with your hands on someone's shoulders?",
+    },
   },
   16: {
     think: [

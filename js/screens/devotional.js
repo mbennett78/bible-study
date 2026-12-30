@@ -23,6 +23,7 @@ import { journalLocked, notesLocked } from "./journal-lock.js";
 import { renderJournal, renderJournalList, unlockButton } from "./journal.js";
 import { renderNotesList } from "./my-notes.js";
 import { keyRef } from "./my-reading.js";
+import { showBeside } from "./read-modes.js";
 
 // The entry that holds the answer to one question. It's the same on every device, so two devices
 // never end up with two answers to one question: "dv-RUT.2-1x9k3f".
@@ -111,6 +112,41 @@ function questionHtml(ref, { about, ask, blip }, locked) {
   </section>`;
 }
 
+// One part of the chapter, or how it meets life today, folded to a line: a little to read, then its questions.
+function studyRow({ name, title, quote, read, blip, from = [], asks }, show) {
+  const link = (url, words) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(words)} ↗</a>`;
+  return `<details class="dv-part"><summary><span><small>${esc(name)}</small>${esc(title)}</span></summary>
+    ${quote ? `<blockquote>“${esc(quote)}”</blockquote>` : ""}
+    ${read
+      .split("\n")
+      .map((p) => `<p>${esc(p)}</p>`)
+      .join("")}
+    ${blip ? `<p class="dv-blip">${esc(blip.text)} ${link(blip.url, blip.from)} <small>${esc(blip.date)}</small></p>` : ""}
+    ${from.length ? `<p class="dv-from">From: ${from.map((f) => link(f.url, f.who)).join(" · ")}</p>` : ""}
+    ${asks.map((ask) => show({ ask })).join("")}</details>`;
+}
+
+// The fuller study, for a chapter that has one: the chapter part by part, then how it meets life today. In the
+// card it also offers the split screen, to read and think at the same time.
+function studyHtml(ref, { parts, today }, show, card) {
+  if (!parts) return "";
+  const { name } = keyRef(ref);
+  return `<section class="dv-study"><h3>Study it part by part</h3>
+    <p class="muted dv-say">Open any part. Read a little, think a little, and come back whenever you like.</p>
+    ${card ? `<button type="button" class="small" data-dv="beside">◫ Keep it beside the Bible</button>` : ""}
+    ${parts.map((p) => studyRow({ ...p, name: `${name}:${p.verses.replace("-", "–")}` }, show)).join("")}
+    ${today ? studyRow({ ...today, name: "Then and now", asks: [today.ask] }, show) : ""}</section>`;
+}
+
+// Every question on a devotional, in the order of the page.
+const allAsks = (d) => [
+  ...d.think.map((x) => x.ask),
+  d.reflect,
+  ...(d.parts || []).flatMap((p) => p.asks),
+  ...(d.today ? [d.today.ask] : []),
+  ...(d.extra || []).map((x) => x.ask),
+];
+
 // The end of the page: finishing, and what can be done with the answers. Everything is always there, and
 // showEnding hides what doesn't apply.
 const ENDING = `<p class="dv-done" role="status" hidden><b>✓ Finished</b><button type="button" data-dv-undone>↩ Undo</button></p>
@@ -131,9 +167,7 @@ function showEnding(host, ref) {
 // The whole devotional for one chapter. "close" adds a row on top with Quick check and an ✕, for the card
 // under the chapter; the split screen has its own.
 function devotionalHtml(ref, d, { close, locked }) {
-  const asks = [...d.think.map((x) => x.ask), d.reflect, ...(d.extra || []).map((x) => x.ask)].map((ask) =>
-    answerId(ref, ask),
-  );
+  const asks = allAsks(d).map((ask) => answerId(ref, ask));
   // A question that has been changed since they answered it: their answer still shows, with the old words.
   const earlier = locked ? [] : answersOn(ref).filter((e) => !asks.includes(e.id));
   const show = (x) => questionHtml(ref, x, locked);
@@ -151,6 +185,7 @@ function devotionalHtml(ref, d, { close, locked }) {
       <blockquote>“${esc(d.quote)}” <cite>${esc(keyRef(chapterOf(ref)).name)}:${esc(d.verse)}, BSB</cite></blockquote>
       <p>${esc(d.read)}</p></div>
     ${show({ about: "To reflect on", ask: d.reflect })}
+    ${studyHtml(ref, d, show, close)}
     ${earlier.length ? `<h3>Your earlier answers</h3>${earlier.map((e) => show({ ask: e.title })).join("")}` : ""}
     <details class="dv-extra"><summary>${d.extra ? "More questions, if you'd like them" : "Go further"}</summary>${(d.extra || []).map(show).join("")}
       <p class="dv-more">${d.extra ? "<b>Go further:</b> " : ""}${[...(d.more || []), studyGuide(keyRef(chapterOf(ref)).book)].map((m) => `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.who)}: ${esc(m.what)} ↗</a>`).join(" · ")}</p>
@@ -169,19 +204,25 @@ export function drawDevotional(host, ref, { close = false, onChange = () => {} }
   const d = devotionalAt(ref);
   drawnWith.set(host, { close, onChange });
   host.classList.add("devotional");
+  const sameOne = host.dataset.devotional === ref;
   host.dataset.devotional = ref;
   if (!d) {
     host.innerHTML = `<p class="muted dv-say">There isn't a devotional for ${esc(keyRef(ref).name)} yet. You can still write about it: pick My notes or My journal in the list above.</p>`;
     return;
   }
   const locked = journalLocked();
-  // Drawing it again (after a skip, say) leaves "More questions" and the answers' menu as they were.
-  const wasOpen = [".dv-extra", ".dv-keep"].filter((x) => host.querySelector(x)?.open);
+  // Drawing it again (after a skip, say) leaves everything that was unfolded as it was.
+  const folds = () => [...host.querySelectorAll("details")],
+    wasOpen = folds().map((x) => x.open);
   host.innerHTML = devotionalHtml(ref, d, { close, locked });
-  for (const x of wasOpen) if (host.querySelector(x)) host.querySelector(x).open = true;
+  if (sameOne) folds().forEach((x, i) => (x.open = Boolean(wasOpen[i])));
   host.querySelector("[data-dv-lock]")?.replaceWith(unlockButton("journal"));
   host.querySelector('[data-dv="check"]')?.addEventListener("click", () => $("#triviaBtn").click());
   host.querySelector('[data-dv="close"]')?.addEventListener("click", closeCard);
+  host.querySelector('[data-dv="beside"]')?.addEventListener("click", () => {
+    keepAnswers();
+    showBeside("devotional");
+  });
   // "redraw" shows a skip, a finish or a delete everywhere the devotional is showing.
   const redraw = () => {
     drawDevotional(host, ref, { close, onChange });

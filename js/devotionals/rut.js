@@ -40,6 +40,64 @@ export default {
       { about: "Today", ask: "What is the next small, ordinary thing in front of you?" },
     ],
     more: [{ who: "BibleProject", what: "Guide to Ruth", url: "https://bibleproject.com/guides/book-of-ruth/" }],
+    parts: [
+      {
+        verses: "1-7",
+        title: "Asking for a chance",
+        quote: "Please let me glean and gather among the sheaves after the harvesters.",
+        read: "Ruth is widowed, poor and new in town. She doesn't wait to be noticed. She tells Naomi her plan, then asks the foreman before she picks up a single stalk. By the time Boaz comes, she has been working since morning, with one short rest.",
+        asks: [
+          "When were you the new person at a job, a school or a church? What made it easier, or harder?",
+          "What have you been needing to ask for? What would the first sentence be?",
+        ],
+      },
+      {
+        verses: "8-13",
+        title: "Someone notices",
+        quote: "Why have I found such favor in your eyes that you should take notice of me, even though I am a foreigner?",
+        read: "Boaz does more than say yes. He tells his men to leave her alone, points out the water, and gives her people to stay close to. Then he tells her what he has heard: what she did for Naomi, and what she gave up to come.",
+        asks: [
+          "Look at each thing Boaz does here. Which of them would matter most to someone starting over in your town today?",
+          "Boaz names the good he has heard about Ruth. Who could use hearing that from you this week, and what would you say?",
+        ],
+      },
+      {
+        verses: "14-17",
+        title: "Room at the table",
+        quote: "Come over here; have some bread and dip it into the vinegar sauce.",
+        read: "At lunch the owner calls the newcomer over to eat with everyone else. Afterward he quietly tells his men to pull out extra stalks and leave them where she will find them. She still does the work. She goes home with far more than leftovers.",
+        blip: {
+          text: "Researchers asked 395 fire department supervisors about their crews. The crews that ate together more often were also rated as working better together.",
+          from: "Cornell Chronicle",
+          date: "November 2015",
+          url: "https://news.cornell.edu/stories/2015/11/groups-eat-together-perform-better-together",
+        },
+        asks: [
+          "Who eats alone where you work, study or live? What would “come over here” sound like there?",
+          "Boaz helps without making a show of it. How do you like to be helped, and how do you usually help?",
+        ],
+      },
+      {
+        verses: "18-23",
+        title: "Telling it at home",
+        quote: "Where did you glean today, and where did you work? Blessed be the man who noticed you.",
+        read: "Ruth brings home grain and the lunch she saved. Naomi, who came back to town calling herself bitter, starts asking questions, and then she blesses God. Nothing they lost has come back. But there is food in the house, and a name to talk about.",
+        asks: [
+          "What has changed for Naomi by this evening, and what hasn't? When have you had a day like that?",
+          "Who asks about your day? What good thing from today would you tell them?",
+        ],
+      },
+    ],
+    today: {
+      title: "Three women in a painting",
+      read: "Gleaning didn't end with Ruth. In 1857 Jean-François Millet showed a large painting of three poor women bent over a cut field, picking up stray wheat while a rich harvest is loaded behind them. Many well-off viewers disliked it. Paintings that size were usually kept for religion and myth, not for field workers. Millet sold it for 3,000 francs. In 1889, after his death, it brought 300,000.\nIn 2000 the filmmaker Agnès Varda went looking for the gleaners of our own time. She found people gathering what fields, markets and city streets leave behind, some because they needed it and some because they couldn't stand to see it wasted.",
+      from: [
+        { who: "Musée d'Orsay, Paris: the painting", url: "https://artsandculture.google.com/asset/gleaners/GgHsT2RumWxbtw" },
+        { who: "Wikipedia: how people received it", url: "https://en.wikipedia.org/wiki/The_Gleaners" },
+        { who: "Wikipedia: The Gleaners and I, the film", url: "https://en.wikipedia.org/wiki/The_Gleaners_and_I" },
+      ],
+      ask: "Whose work do you depend on but rarely see? If someone painted them large, what would you want people to notice?",
+    },
   },
   3: {
     think: [

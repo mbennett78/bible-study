@@ -79,6 +79,23 @@ async function run([label, viewport]) {
     !(await page.isVisible("#devotionInner .dv-done")) && !(await page.isVisible("#devotionInner .dv-keep")),
   );
 
+  // The fuller study: folded lines, each with a reading and questions, that finishing never waits for
+  const part = page.locator("#devotionInner .dv-part");
+  says("the chapter part by part, each folded to a line", (await part.count()) === 5);
+  await part.nth(0).locator("summary").click();
+  says(
+    "a part opens to a reading and two questions",
+    (await part.nth(0).locator(".dv-q:visible").count()) === 2,
+  );
+  await part.nth(0).locator("[data-dv-skip]").first().click();
+  says("it stays open after a skip", await part.nth(0).evaluate((x) => x.open));
+  await part.nth(0).locator("[data-dv-back]").click();
+  await part.nth(0).locator("summary").click();
+  says(
+    "and folds away again",
+    !(await status()) && (await page.locator("#devotionInner .dv-q:visible").count()) === 3,
+  );
+
   // 2. Skipping, answering, and the color
   await q(0).locator("[data-dv-skip]").click();
   says("a skipped question turns the card yellow", (await status()) === "started");
@@ -199,6 +216,20 @@ async function run([label, viewport]) {
     )) === 3,
   );
 
+  // The fuller study's way into the split screen, at the first verse
+  await page.click('#devotionInner [data-dv="beside"]');
+  await page.waitForTimeout(500);
+  says(
+    "Keep it beside the Bible opens the split screen on it",
+    (await page.locator(".split-pane .dv-part").count()) === 5 &&
+      (await page.evaluate(() => {
+        const v = document.querySelector('#reader [data-number="1"]').getBoundingClientRect();
+        return v.top > 0 && v.top < innerHeight;
+      })),
+  );
+  await page.click('[data-readmode="study"]');
+  await page.waitForTimeout(400);
+
   // 7. The split screen: devotional
   await page.click('[data-readmode="split"]');
   await page.waitForTimeout(400);
@@ -206,7 +237,7 @@ async function run([label, viewport]) {
   await page.waitForTimeout(300);
   says("split screen shows the devotional", (await page.locator(".split-pane .dv-q:visible").count()) === 3);
   await page.click(".split-pane .dv-extra summary");
-  await write(4, "Call my sister.", ".split-pane");
+  await write(1, "Call my sister.", ".split-pane .dv-extra");
   await page.waitForTimeout(600);
   says("and saves answers", (await answers()).includes("Call my sister."));
   says("the Bible text is still beside it", await page.isVisible("#reader"));

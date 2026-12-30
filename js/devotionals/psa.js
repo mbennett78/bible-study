@@ -290,6 +290,44 @@ export default {
     more: [
       { who: "BibleProject", what: "What does Psalm 23 mean?", url: "https://bibleproject.com/articles/what-does-psalm-23-lord-my-shepherd-mean/" },
     ],
+    parts: [
+      {
+        verses: "1-3",
+        title: "Being led",
+        quote: "He makes me lie down in green pastures; He leads me beside quiet waters.",
+        read: "Look at the verbs. The shepherd makes, leads, restores and guides. The sheep rests, drinks and follows. David had been a shepherd himself, so he knew who does the worrying about grass and water.",
+        asks: [
+          "Which of those do you need most this week: to rest, to be restored, or to be guided?",
+          "Resting can be hard to do on purpose. What usually has to happen before you will lie down?",
+        ],
+      },
+      {
+        verses: "4",
+        title: "Through the valley",
+        quote: "Your rod and Your staff, they comfort me.",
+        read: "The shepherd doesn't promise a road around the valley. The psalm says “walk through.” What changes the valley is company, and the tools in the shepherd's hands: one to guard with, one to guide with.",
+        asks: [
+          "What has comforted you in a hard time that surprised you?",
+          "Who is in a valley right now that you could walk a little way with? What would that look like, in practice?",
+        ],
+      },
+      {
+        verses: "5-6",
+        title: "A place set for you",
+        quote: "You prepare a table before me in the presence of my enemies.",
+        read: "The picture changes from a field to a meal. God is the host now, and there is oil, a full cup and a seat. The enemies haven't left. The table is set anyway. The last line looks as far ahead as anyone can.",
+        asks: [
+          "Whose table has made you feel welcome? What did they do?",
+          "“Goodness and mercy will follow me.” Looking back over the last year, where can you see that they did?",
+        ],
+      },
+    ],
+    today: {
+      title: "A psalm that traveled",
+      read: "In 1650 the Church of Scotland approved a version of this psalm made to be sung: “The Lord's My Shepherd.” Around 1871 a new tune was written for it and named after Crimond, a village church in the north of Scotland. For years people have disagreed about who wrote it. Many hymnals now name Jessie Seymour Irvine. The tune was sung at Princess Elizabeth's wedding in 1947. In 2022, seventy-five years later, it was sung again at her funeral.\nThe same few lines, for one of the happiest days and one of the saddest.",
+      from: [{ who: "Wikipedia: The Lord's My Shepherd", url: "https://en.wikipedia.org/wiki/The_Lord%27s_My_Shepherd" }],
+      ask: "Where have you heard this psalm? Which line would you most like to have with you, and for what day?",
+    },
   },
   24: {
     think: [
