@@ -918,12 +918,14 @@ const OLD_TESTAMENT = {
     [12, "Some old people remember the first temple, and they cry. Others shout for joy, and you cannot tell one sound from the other.", "hills_dusk", [["old_man_joyful", 72, 108], ["elder_red_sad", 136, 108, { ...cries, bows: true }], ["temple_foundation", 212, 150, { loop: "" }], ["young_man_joyful_rust", 288, 108, { ...LEFT, hops: true }]]],
   ]],
   "EZR.4": ["The builders have to stop", [
-    [4, "Some people do not want the temple to be built. They scare the builders and make trouble for them.", "hills_dusk", [["man_blue_angry", 56, 112, { shakes: true }], ["man_green_angry", 122, 108, { talks: true }], ["temple_foundation", 212, 150, { loop: "" }], ["elder_red_sad", 304, 110, LEFT]]],
+    [1, "Enemies of God’s people hear about the new temple. They ask to help build it, but the leaders tell them no.", "hills_dusk", [["elder_red", 74, 114, { talks: true, start: 4 }], ["temple_foundation", 170, 150, { loop: "" }], ["man_blue", 246, 110, { ...LEFT, comes: 1 }], ["man_green", 308, 108, { ...LEFT, comes: 1 }]]],
+    [4, "So they do not want the temple to be built. They scare the builders and make trouble for them.", "hills_dusk", [["man_blue_angry", 56, 112, { shakes: true }], ["man_green_angry", 122, 108, { talks: true }], ["temple_foundation", 212, 150, { loop: "" }], ["elder_red_sad", 304, 110, LEFT]]],
     [24, "The work stops for years. Nobody builds God’s house.", "hills_dusk", [["temple_foundation", 196, 150, { loop: "" }], ["elder_red_sad", 84, 110]], { hush: true }],
   ]],
   "EZR.5": ["God’s people start again", [
     [1, "Then God sends two prophets, Haggai and Zechariah. They tell the people to begin again, and they help them.", "hills_dusk", [["elder_red", 66, 114, { talks: true }], ["temple_foundation", 176, 150, { loop: "" }], ["man_green", 256, 108, { ...LEFT, comes: 1 }], ["young_man_joyful_rust", 316, 106, { ...LEFT, comes: 1 }]]],
-    [3, "The governor asks who told them they could build. He writes to King Darius to find out. But they keep on building!", "hills_dusk", [["man_blue", 62, 112, { talks: true }], ["temple_half_built", 180, 150, { loop: "" }], ["elder_red", 292, 112, { ...LEFT, talks: true, start: 4 }]]],
+    [3, "The governor asks who told them they could build. He writes to King Darius to find out.", "hills_dusk", [["man_blue", 62, 112, { talks: true }], ["temple_half_built", 180, 150, { loop: "" }], ["elder_red", 292, 112, { ...LEFT, talks: true, start: 4 }]]],
+    [5, "God is watching over them. So they keep on building while they wait for the king’s answer.", "hills_dusk", [["man_green", 72, 110, { comes: -1 }], ["temple_half_built", 180, 150, { loop: "" }], ["stones_bare", 258, 56, { y: 194, loop: "" }], ["young_man_joyful_rust", 308, 106, { ...LEFT, bows: true, start: 3 }]], { light: 180 }],
   ]],
   "EZR.6": ["The temple is finished", [
     [1, "King Darius has his helpers look for an old scroll. It says that King Cyrus told God’s people to build the temple.", "palace_throne", [["king_red", 116, 122, { talks: true }], ["scroll_on_reading_stand", 176, 62, { y: 194, loop: "" }], ["youth_rust", 244, 100, { ...LEFT, comes: 1 }]]],
