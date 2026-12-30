@@ -141,7 +141,47 @@ async function run([label, viewport, uiScale]) {
   await page.waitForTimeout(600);
   says("a change shows in My answers", /first apartment/.test(await page.textContent("#myAnswers")));
 
-  // 4. Every part has one, in every study
+  // 4. Saving the study and starting over: blank questions, and the old answers kept with the saved study.
+  // An answer written while on another study stays where it is.
+  await page.evaluate(async () => {
+    const { store } = await import("/js/core/store.js");
+    const about = { kind: "devotion", ref: "GEN.3", study: "general" };
+    store.saveEntry("dv-GEN.3-other", { ...about, title: "Other", text: "From Traditional." });
+  });
+  await page.click("#walkAgain");
+  await page.click("#walkYes");
+  await page.waitForTimeout(500);
+  await page.click("#myPath > summary");
+  await page.click("#myAnswers > summary");
+  const fresh = await page.textContent("#myAnswers");
+  says("starting over leaves only the other study's answer", !/apartment|garden/.test(fresh), fresh);
+  says("and it's still there", /From Traditional/.test(fresh), fresh);
+  await stage(0).locator("summary").first().click();
+  await part.locator("summary").first().click();
+  await part.locator(".dv-q").first().waitFor();
+  says(
+    "its questions are blank again",
+    await part.locator("textarea").evaluateAll((all) => all.every((t) => !t.value)),
+  );
+  await answer(part, 0, "Second time through.");
+  await page.click("[data-archive]");
+  await page.waitForTimeout(300);
+  await page.click("#savedAnswers > summary");
+  const kept = await page.textContent("#savedAnswers");
+  says(
+    "the saved study has the answers from then, not the new one",
+    /first apartment/.test(kept) && /The garden/.test(kept) && !/Second time|Traditional/.test(kept),
+    kept,
+  );
+  await page.click("#archiveBack");
+  says("back to the list of saved studies", await page.isVisible("[data-archive]"));
+  says(
+    "with the new answer safe",
+    (await saved()).some((e) => e.text === "Second time through."),
+  );
+  await page.click("#myPath > summary");
+
+  // 5. Every part has one, in every study
   for (const id of ["general", "audience", "themes", "chronological"]) {
     await page.click(`[data-switch=${id}]`);
     await page.waitForTimeout(150);
@@ -174,7 +214,7 @@ async function run([label, viewport, uiScale]) {
   ]);
   says("nothing slides sideways or is cut off", !cut.length, cut.slice(0, 4).join(" | "));
 
-  // 5. Locked with the journal
+  // 6. Locked with the journal
   await page.evaluate(() => {
     const s = JSON.parse(localStorage.getItem("bible-study:v1"));
     localStorage.setItem(
@@ -192,6 +232,14 @@ async function run([label, viewport, uiScale]) {
     "locked: the questions show, the answers don't",
     (await part.locator(".dv-q").count()) === 3 &&
       !(await page.isVisible("#myAnswers")) &&
+      !/first apartment/.test(await page.innerHTML("#pathView")),
+  );
+  await page.evaluate(() => (document.querySelector("#myPath").open = true));
+  await page.click("[data-archive]");
+  await page.waitForTimeout(300);
+  says(
+    "locked: a saved study keeps its answers locked too",
+    /locked/.test(await page.textContent("#archiveAnswers")) &&
       !/first apartment/.test(await page.innerHTML("#pathView")),
   );
   says("no errors", !errors.length, errors.join("; "));
