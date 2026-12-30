@@ -309,6 +309,37 @@ async function quotes() {
   await ctx.close();
 }
 
+// A phone has only so much memory for pictures. While a book is open, nothing behind it is kept moving,
+// and closing the book brings everything back.
+async function nothingBehind() {
+  const { ctx, page, errors } = await start({ width: 626, height: 890 }, true);
+  await page.evaluate(() => document.querySelector(".tabbar [data-view=home]").click());
+  await page.waitForTimeout(800);
+  const behind = () =>
+    page.evaluate(
+      () => document.getAnimations().filter((a) => !a.effect.target.closest(".story-book")).length,
+    );
+  const before = await behind();
+  await openBook(page, "creation");
+  check("Behind an open book, nothing is kept moving", before > 0 && !(await behind()), `${before} before`);
+  await page.click(".story-book .ws-close");
+  await page.waitForTimeout(300);
+  const back = await page.evaluate(() => ({
+    library: getComputedStyle(document.querySelector(".story-list")).visibility,
+    onIt: Boolean(document.activeElement?.closest(".story-list")),
+  }));
+  check(
+    "Closing the book brings the library back, on the same story",
+    back.library === "visible" && back.onIt,
+    JSON.stringify(back),
+  );
+  await page.click(".story-list .ws-close");
+  await page.waitForTimeout(400);
+  check("And the pictures on the page move again", (await behind()) > before / 2, `${before} before`);
+  check("Nothing behind a book: no page errors", !errors.length, errors.join(" | "));
+  await ctx.close();
+}
+
 // Some first pages share the cover's picture, and some of those pictures move by themselves.
 async function firstPages() {
   const { ctx, page, errors } = await start({ width: 820, height: 1180 }, true);
@@ -348,6 +379,7 @@ try {
     gentler(),
     quotes(),
     firstPages(),
+    nothingBehind(),
   ]);
 } catch (e) {
   stopped = e;
