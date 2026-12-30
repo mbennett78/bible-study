@@ -343,6 +343,44 @@ export const PARTS = {
     reflect: "What would you like the people after you to remember about God?",
   },
   "saul-david": {
+    focus: {
+      heading: "Along the way",
+      at: "2SA.7",
+      verses: "1-17",
+      title: "Which house?",
+      quote: "I took you from the pasture",
+      read: "The wars have quieted down, and David has a palace made of cedar. He looks out and notices that the ark is still in a tent. He wants to build God a house. That night the answer comes back turned around: God will build David a house, and He means a family. David wanted to give something, and he's given something instead.",
+      asks: [
+        [
+          "A way in",
+          "Nathan says yes right away, and by morning he has to go back and say something different. When has a good plan of yours been turned around?",
+        ],
+        [
+          "Then and now",
+          "Kings carved their victories in stone so they'd be remembered. How do people try to make their names last today? How does that compare with what God promises David in verses 8 to 16?",
+        ],
+        ["Connect it", "Read Luke 1:30–33. Which words from God's promise to David do you hear again there? What has grown larger?"],
+        [
+          "Pull it together",
+          "God reminds David of the pasture before He speaks of the throne. Why might that order matter? What does it tell you about how David came to be king?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "A name on a broken stone",
+        read: "In 1993, diggers at Tel Dan in northern Israel found pieces of a stone put up by an enemy king, dated to the 800s BC. Most scholars read one line as naming the “House of David,” which would make it the earliest mention of his family found outside the Bible. A few scholars have read that line differently.",
+        from: [
+          {
+            who: "Biblical Archaeology Society staff, Bible History Daily",
+            url: "https://www.biblicalarchaeology.org/daily/biblical-artifacts/the-tel-dan-inscription-the-first-historical-evidence-of-the-king-david-bible-story/",
+          },
+        ],
+      },
+      live: {
+        try: "Write down where you started and one person or moment that helped bring you here. Keep it where you'll see it.",
+        pray: "Tell God about something you'd like to do for Him. Then leave some quiet for what He has done for you.",
+      },
+    },
     at: "PSA.18",
     think: [
       { about: "Music", ask: "If someone made a list of the songs of your life, what would be on it?" },
@@ -743,6 +781,41 @@ export const PARTS = {
     reflect: "What would you pour out today if you had nobody to impress?",
   },
   "major-prophets": {
+    focus: {
+      heading: "Look closely",
+      at: "JER.29",
+      verses: "1-14",
+      title: "A letter to people far from home",
+      quote: "Build houses and settle down.",
+      read: "One line of this chapter is on mugs, cards and graduation gifts. It comes from a letter. The people opening it had been marched to Babylon, and other prophets were telling them they'd be home soon. Jeremiah tells them to plant gardens, raise families and pray for the city. The good promise is real, and it's seventy years long.",
+      asks: [
+        ["What does it say?", "Make a list of what God tells the exiles to do in verses 5 to 7. Which one would have been the hardest to hear?"],
+        ["What does it mean?", "Read verse 11 alone, and then read it after verse 10. What changes for you? What stays the same?"],
+        [
+          "Connect it",
+          "In Jeremiah 28:1–4, Hananiah promises everyone home in two years. Compare his message with this letter. Why might people have liked his better? What does Jeremiah's give them that his doesn't?",
+        ],
+        [
+          "Pull it together",
+          "Some of the people who heard this letter read would not live to see the return. What was in it for them? Use a verse to explain your answer.",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "The verse everyone looks up",
+        read: "In 2018, Jeremiah 29:11 was the most-read verse on the website Bible Gateway. Christianity Today reported that it or John 3:16 had topped that list every year. The magazine also noted that many people think the verse is often misunderstood.",
+        from: [
+          {
+            who: "Christianity Today, December 10, 2018",
+            url: "https://www.christianitytoday.com/2018/12/most-popular-bible-verse-2018-youversion-app-bible-gateway",
+          },
+        ],
+      },
+      live: {
+        try: "Do one small thing for the place where you live now, even if you don't plan to stay.",
+        pray: "Pray for your town by name (verse 7). Then tell God about something you've been waiting for.",
+      },
+    },
     at: "JER.31",
     think: [
       { about: "Everyday life", ask: "When has someone warned you because they cared about you?" },
@@ -988,6 +1061,41 @@ export const PARTS = {
     reflect: "What makes it easy, or hard, for you to come near?",
   },
   wilderness: {
+    focus: {
+      heading: "The whole person",
+      at: "DEU.8",
+      verses: "2-18",
+      title: "Hungry, and then full",
+      quote: "man does not live on bread alone",
+      read: "Moses talks about bodies here: hunger, bread, thirst, clothes, feet that didn't swell. He talks about hearts too, and what forty years on the road showed people about their own. Then he looks ahead to good land and full tables. He worries less about the hungry years than about the comfortable ones, when it's easy to forget who helped.",
+      asks: [
+        ["A way in", "What simple thing did your body enjoy today: a meal, a chair, warm water, a good stretch?"],
+        [
+          "Think it through",
+          "The study and Moses both link remembering with how we live. What does Moses want people to remember, and whom does he want them to thank? How is that different from counting good things?",
+        ],
+        [
+          "Connect it",
+          "Read Matthew 4:1–4. Jesus is hungry in a wilderness and quotes this chapter. What does knowing Deuteronomy 8 add to His answer?",
+        ],
+        [
+          "Pull it together",
+          "Which does this chapter treat as the harder test, having too little or having plenty? Find the verses that led you there. Does your own life agree?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "Writing it down",
+        read: "Psychologist Robert Emmons asked some students to keep a diary of things they were grateful for, while others wrote down hassles or ordinary events. The grateful group reported fewer physical complaints, exercised more, and were more likely to offer someone support.",
+        from: [
+          { who: "University of California, Davis, March 4, 2003", url: "https://www.ucdavis.edu/news/people-are-happier-when-they-feel-grateful" },
+        ],
+      },
+      live: {
+        try: "After one meal today, stay at the table for a minute and name what you're thankful for (verse 10).",
+        pray: "Thank God for one thing from a hard stretch of your life that you can only see now, looking back. If you can't see one yet, tell Him that.",
+      },
+    },
     at: "DEU.8",
     think: [
       { about: "Everyday life", ask: "What long wait have you been through, or are you in now?" },
@@ -1332,6 +1440,47 @@ export const PARTS = {
     reflect: "Which psalm or proverb would you like to know by heart?",
   },
   northern: {
+    focus: {
+      heading: "Inside the scene",
+      at: "AMO.7",
+      verses: "10-15",
+      title: "Go home, Amos",
+      quote: "I was a herdsman and a tender of sycamore-fig trees.",
+      read: "You're at Bethel, where the king worships. A man from the south has been saying that the nation will fall. The priest in charge has already sent a report to the king. Now he tells the stranger to go home and earn his bread there. Amos answers that this isn't how he earns his bread. He was looking after animals when God sent him.",
+      asks: [
+        [
+          "A way in",
+          "You're standing in the crowd and you live here. Which of these two men would you have been more likely to believe that day, and why?",
+        ],
+        [
+          "Think it through",
+          "Look at what Amaziah tells the king and what he tells Amos. What seems to matter most to him? What might he have been afraid of losing?",
+        ],
+        [
+          "Change places",
+          "Now stand where Amos is. He has no title and no one backing him. What does he say to explain why he came? What does he leave out?",
+        ],
+        [
+          "Pull it together",
+          "Read Amos 5:21–24. What was Amos asking people to hear? Why do you think it was easier to send him away than to answer him?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "Why people keep quiet",
+        read: "Amy Edmondson of Harvard and James Detert studied why people at large companies hold back what they know. They describe the fear of offending those above us as both natural and widespread. People depend on their place at work, and they tend to overestimate the risk of speaking.",
+        from: [
+          {
+            who: "Interview by Sarah Jane Gilbert, Harvard Business School Working Knowledge, March 2006",
+            url: "https://www.library.hbs.edu/working-knowledge/do-i-dare-say-something",
+          },
+        ],
+      },
+      live: {
+        try: "The next time someone brings you a complaint, ask one question before you defend yourself.",
+        pray: "Ask God if there's something true you've been avoiding, or something kind and true you need to say.",
+      },
+    },
     at: "HOS.6",
     think: [
       { about: "The first readers", ask: "How might it feel to hear this when business was good?" },

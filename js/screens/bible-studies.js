@@ -43,16 +43,14 @@ const paragraphs = (words) =>
 
 /* ----- The way in, on the Bible study page ----- */
 
-// With one study so far, its name is on the button and one tap opens it. With more, the button opens the list.
-const only = STUDIES.length === 1 ? STUDIES[0] : null;
-
-export const shortStudiesCardHtml = () =>
-  `<button type="button" class="short-studies" id="toShortStudies"><span aria-hidden="true">🌿</span><span><strong>${only ? `Short study: ${esc(only.title)}` : "Short Bible studies"}</strong><small>${only ? howFar(only) : "One topic, a few sessions, real life"}</small></span></button>`;
+// The button that opens the list. It names the study they're in the middle of, if there is one.
+export const shortStudiesCardHtml = () => {
+  const going = STUDIES.find((s) => doneIn(s) && nextIn(s));
+  return `<button type="button" class="short-studies" id="toShortStudies"><span aria-hidden="true">🌿</span><span><strong>Short Bible studies</strong><small>${going ? `${esc(going.title)}: ${howFar(going)}` : STUDIES.map((s) => esc(s.title)).join(" · ")}</small></span></button>`;
+};
 
 export const wireShortStudiesCard = (view) =>
-  view
-    .querySelector("#toShortStudies")
-    .addEventListener("click", () => (only ? drawStudy(view, only.id) : drawList(view)));
+  view.querySelector("#toShortStudies").addEventListener("click", () => drawList(view));
 
 // Back from reading a session's passage: shows that session again. Answers whether it did.
 export function backToShortStudy(view) {
@@ -95,8 +93,8 @@ function drawStudy(view, id) {
   const s = STUDY_BY_ID[id],
     next = nextIn(s);
   drawPage(view, {
-    back: only ? "Bible study" : "Short Bible studies",
-    onBack: () => (only ? renderPath() : drawList(view)),
+    back: "Short Bible studies",
+    onBack: () => drawList(view),
     html: `<h1>${esc(s.title)}</h1><p>${esc(s.about)}</p>
       ${next ? `<button type="button" class="continue-btn" data-session="${next}">${doneIn(s) ? "Continue" : "Start"}: Session ${next}<small>${esc(s.sessions[next - 1].title)}</small></button>` : `<p class="sn-done">You've finished this study. 🎉</p>`}
       <h2 class="study-h">The ${s.sessions.length} sessions</h2>
