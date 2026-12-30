@@ -1,6 +1,7 @@
 // The kids' picture books for the New Testament. Tools: js/art/picture-book.js and scenery.js.
 // Each page follows its passage, in order. God the Father is never drawn as a person.
 import { beforeTheBirth, jesusIsBorn } from "./birth-of-jesus.js";
+import { fiveLoaves } from "./five-loaves.js";
 import { goodSamaritan } from "./good-samaritan.js";
 import { jesusIsAlive } from "./jesus-is-alive.js";
 import { breakfastOnTheShore, marySeesJesus } from "./jesus-with-his-friends.js";
@@ -119,10 +120,10 @@ const loaves = (chapter) =>
     { from: { "MRK.6": 1 }, words: "Jesus teaches in His hometown. People there know Him as the carpenter, Mary’s son. The picture shows what His younger days might have looked like.", seconds: 11, parts: [backdrop("joseph_carpentry")] },
     { from: { "MRK.6": 14 }, words: "John the Baptist is in prison, because he told King Herod what was right.", seconds: 10, parts: [backdrop("john_baptist_in_prison")] },
     { from: { "MRK.6": 21 }, words: "At his birthday feast King Herod makes a foolish promise, and because of it John is put to death. John’s friends lay him in a tomb.", seconds: 10, parts: [backdrop("herod_banquet_covered_platter", { hush: true })], gentle: [backdrop("john_baptist_in_prison", { hush: true })] },
-    { from: { "MRK.6": 30, "LUK.9": 1, "JHN.6": 1 }, words: "A big crowd is hungry, and there are only five loaves and two fish.", seconds: 10, parts: [backdrop("sea_of_galilee"), someone("jesus", 224, { size: 112 }), someone("samuel_boy", 120, { size: 82 }), put("five_loaves_two_fish", 166, 198, 52, { at: shows(45, 58) }), someone("peter_open", 312, { size: 104, flip: true })] },
-    { from: { "MRK.6": 41, "LUK.9": 16, "JHN.6": 10 }, words: "Jesus thanks God for the food.", seconds: 9, parts: [backdrop("feeding_five_thousand")] },
-    { from: { "MRK.6": 42, "JHN.6": 11 }, words: "There is bread and fish for everyone.", seconds: 10, parts: [backdrop("feeding_distribution_baskets")] },
-    { from: { "MRK.6": 43, "LUK.9": 17, "JHN.6": 12 }, words: "Everyone has enough, with twelve baskets left over!", seconds: 12, parts: [backdrop("feeding_twelve_baskets_leftovers")] },
+    { from: { "MRK.6": 30, "LUK.9": 1 }, words: "A big crowd is hungry, and there are only five loaves and two fish.", seconds: 10, parts: [backdrop("sea_of_galilee"), someone("jesus", 224, { size: 112 }), someone("samuel_boy", 120, { size: 82 }), put("five_loaves_two_fish", 166, 198, 52, { at: shows(45, 58) }), someone("peter_open", 312, { size: 104, flip: true })] },
+    { from: { "MRK.6": 41, "LUK.9": 16 }, words: "Jesus thanks God for the food.", seconds: 9, parts: [backdrop("feeding_five_thousand")] },
+    { from: { "MRK.6": 42 }, words: "There is bread and fish for everyone.", seconds: 10, parts: [backdrop("feeding_distribution_baskets")] },
+    { from: { "MRK.6": 43, "LUK.9": 17 }, words: "Everyone has enough, with twelve baskets left over!", seconds: 12, parts: [backdrop("feeding_twelve_baskets_leftovers")] },
     { from: { "LUK.9": 28 }, words: "On a mountain, Jesus shines with bright light. Moses and Elijah talk with Him, and Peter, James and John see it.", seconds: 12, parts: [backdrop("transfiguration")] },
     { from: { "LUK.9": 37 }, words: "The next day a father asks Jesus to help his only son, and Jesus makes the boy well.", seconds: 11, parts: [backdrop("boy_restored_mark9")] },
   ]);
@@ -595,7 +596,7 @@ export const NEW_TESTAMENT_PAGES = {
   sermon: { caption: "Jesus teaches the people on the mountain", draw: sermon },
   storm: { caption: "Jesus calms the storm", draw: storm },
   water: { caption: "Jesus walks on the water and saves Peter", draw: walksOnWater },
-  loaves: { caption: "Jesus feeds the crowd", draw: loaves },
+  loaves: { caption: "Jesus feeds the crowd", draw: (chapter) => (chapter === "JHN.6" ? fiveLoaves : loaves)(chapter) },
   jairus: { caption: "Jesus makes people well", draw: jairus },
   fourthousand: { caption: "Jesus feeds another hungry crowd", draw: fourThousand },
   breakfast: { caption: "Jesus makes breakfast on the shore", draw: breakfastOnTheShore },
