@@ -1010,7 +1010,7 @@ const OLD_TESTAMENT = {
     [15, "Mordecai comes out in royal robes, and the whole city shouts for joy.", mordecaiComesOut],
   ]],
   "EST.9": ["Sadness turns to joy", [
-    [1, "The day comes when enemies planned to hurt God’s people. But everything is turned around, and God’s people win.", "ancient_city_street", [["mordecai_royal", 110, 118], ["man_blue", 216, 108, LEFT], ["young_man_standing", 280, 108, LEFT]]],
+    [1, "The day comes when enemies planned to hurt God’s people. But everything is turned around, and God’s people win.", "ancient_city_street", [["mordecai_royal", 110, 118], ["young_man_joyful_rust", 216, 108, LEFT], ["young_man_standing", 280, 108, LEFT]]],
     [17, "The next day they rest. It is a day of feasting and joy!", feastOfJoy(CLOTH)],
     [20, "Mordecai writes letters to God’s people near and far. They will keep these days every year, share food and give gifts to the poor.", "persian_palace_room", [["mordecai_royal", 154, 122], ["scroll_on_reading_stand", 226, 62, { y: 194, loop: "" }]]],
     [29, "Queen Esther writes too. The days are called Purim, so no one will ever forget.", "persian_palace_room", [["esther_relieved", 124, 120], ["scroll_on_reading_stand", 184, 62, { y: 194, loop: "" }], ["mordecai_royal", 244, 118, LEFT]]],

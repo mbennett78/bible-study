@@ -49,7 +49,7 @@ const SCENES = [
   ["2SA.22", "David’s song of thanks", "God has saved King David from all his enemies. David sings a song of thanks. The LORD is like a strong rock, he sings, and He saves him.", "hills_dusk", [["david_king_joyful", 150, 122], ["harp", 222, 62, { y: 190, loop: "" }]]],
   ["2CH.3", "Solomon starts the temple", "In Jerusalem, on Mount Moriah, Solomon begins to build a beautiful house for God.", "temple_courtyard", [["solomon", 100, 118], ["man_blue", 206, 108, LEFT], ["youth_rust", 270, 94, LEFT]]],
   // Ezra to Esther
-  ["EST.10", "Mordecai helps his people", "Mordecai becomes second only to the king. He works for the good of his people and speaks up for them.", "palace_throne", [["king_red", 118, 122], ["man_green", 236, 116, LEFT]]],
+  ["EST.10", "Mordecai helps his people", "Mordecai becomes second only to the king. He works for the good of his people and speaks up for them.", "palace_throne", [["king_red", 118, 122], ["mordecai_royal", 236, 116, LEFT]]],
   // Psalms to Song of Solomon
   ["PSA.4", "Sleeping in peace", "David says he can lie down and sleep in peace, because the LORD keeps him safe.", "home_night", [["david", 180, 112]]],
   ["PSA.16", "God shows the way of life", "David says that God is always beside him. God shows him the way of life, and being near Him brings joy.", "wilderness_desert_road", [["david", 180, 116]]],
