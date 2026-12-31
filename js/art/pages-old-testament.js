@@ -151,7 +151,7 @@ import { rebekahAtTheWell } from "./rebekah-at-the-well.js";
 import { ruthAndBoaz } from "./ruth-and-boaz.js";
 import { wiseKingSolomon } from "./wise-king-solomon.js";
 import { naamanInTheRiver } from "./naaman-in-the-river.js";
-import { babyMosesPages } from "./baby-moses.js";
+import { babyMosesPages, seenFrom } from "./baby-moses.js";
 import { davidPages } from "./david-and-goliath.js";
 import { samsonStory } from "./samson.js";
 import { BREAK_SECONDS, tabletsBreak } from "./tablets-break.js";
@@ -815,7 +815,7 @@ const jonah = (chapter) =>
         from: { "JON.1": 1 },
         words: "God tells Jonah to go to the big city of Nineveh. The people there are doing wrong.",
         seconds: 9,
-        parts: [backdrop("hills_dusk"), paint(beam(180, 170)), someone("jonah", 180, { size: 118 })],
+        parts: [seenFrom([180, 100, 1], [180, 116, 1.34], [backdrop("hills_dusk"), paint(beam(180, 170)), someone("jonah", 180, { size: 118 })])],
       },
       {
         from: { "JON.1": 3 },
