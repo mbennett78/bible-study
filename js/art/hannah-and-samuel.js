@@ -2,7 +2,7 @@
 import { backdrop, changes, paint, put, someone, storybook } from "./picture-book.js";
 import { timeline, traveling, walking } from "./real-motion.js";
 import { downTheRoad, GREEN_ROAD } from "./on-the-road.js";
-import { beam, shadow, shine } from "./scenery.js";
+import { beam, crowd, shadow, shine } from "./scenery.js";
 
 const LEFT = { flip: true };
 const still = { loop: "" };
@@ -86,7 +86,7 @@ const PAGES = {
     { from: 10, words: "God comes and calls again, “Samuel! Samuel!” And Samuel answers, “Speak, for Your servant is listening.”", seconds: 11, parts: listens() },
     { from: 15, words: "In the morning Samuel opens the doors of God’s house. He is afraid to tell Eli what God said, because it is sad news for Eli’s family.", seconds: MORNING, parts: opensDoors() },
     { from: 18, words: "But Samuel tells him everything. “He is the LORD,” says Eli. “Let Him do what is good in His eyes.”", seconds: 11, parts: at(HOUSE, someone("samuel_boy", 118, { size: 92 }), someone("elder_red", 238, { size: 118, ...LEFT })) },
-    { from: 19, words: "Samuel grows up, and the LORD is with him. All the people know that he is God’s prophet.", seconds: 10, parts: at("hills_dusk", paint(shine(150, 70, 140, "#fff0b8", 0.8), { loop: "glow" }), someone("samuel_boy", 150, { size: 112 }), someone("man_green", 238, { size: 106, ...LEFT }), someone("young_woman_standing_gold", 290, { size: 104, ...LEFT }), someone("youth_rust", 334, { size: 90, ...LEFT })) },
+    { from: 19, words: "Samuel grows up, and the LORD is with him. All the people know that he is God’s prophet.", seconds: 10, parts: at("hills_dusk", paint(shine(150, 70, 140, "#fff0b8", 0.8), { loop: "glow" }), paint(crowd(190, 150, 330)), someone("young_man_standing", 134, { size: 118 }), someone("man_green", 236, { size: 110, ...LEFT }), someone("young_woman_standing_gold", 296, { size: 106, ...LEFT })) },
   ],
 };
 const LABELS = {
