@@ -172,7 +172,7 @@ export const GROWING = {
           ["man_blue_sad", 142, 106, { shakes: true, start: 2 }],
           ["young_woman_worried_plum", 230, 104, LEFT],
           ["elder_red_sad", 302, 108, LEFT],
-        ],
+        ], { many: "worried" },
       ],
     ],
   },

@@ -199,7 +199,7 @@ const OLD_TESTAMENT = {
           ["man_blue", 182, 110, { comes: -1 }],
           ["young_woman_joyful_gold", 112, 106, { comes: -1 }],
           ["girl_joyful", 56, 82, { comes: -1 }],
-        ],
+        ], { many: "glad" },
       ],
       [
         18,
@@ -1005,7 +1005,7 @@ const OLD_TESTAMENT = {
           ["jacob_older_staff", 226, 112, LEFT],
           ["girl_joyful", 282, 82, { ...LEFT, hops: true }],
           ["lamb", 330, 50, { y: 194 }],
-        ],
+        ], { many: "glad" },
       ],
     ],
   ],
@@ -2427,7 +2427,7 @@ const OLD_TESTAMENT = {
         [
           ["moses_staff_solemn", 132, 122, { talks: true }],
           ["joshua_armored_neutral", 226, 118, { ...LEFT, bows: true, start: 5 }],
-        ],
+        ], { many: "calm" },
       ],
       [
         9,
@@ -3362,7 +3362,7 @@ const OLD_TESTAMENT = {
           ["ark_of_covenant_gold", 180, 110, { y: 184, loop: "" }],
           ["young_man_joyful_rust", 72, 110, { hops: true }],
           ["old_man_joyful", 292, 108, { ...LEFT, hops: true, start: 1.5 }],
-        ],
+        ], { many: "israel" },
       ],
       [
         10,
@@ -3497,7 +3497,7 @@ const OLD_TESTAMENT = {
         "Samuel tells the people to put away their false gods and serve only the LORD, and they do.",
         "village_road",
         [
-          ["elder_red", 102, 118],
+          ["samuel_old", 102, 118],
           ["man_green", 206, 108, LEFT],
           ["young_woman_standing_gold", 268, 106, LEFT],
           ["youth_rust", 322, 92, LEFT],
@@ -3508,7 +3508,7 @@ const OLD_TESTAMENT = {
         "They come together and say that they have done wrong. Samuel prays for them.",
         "hills_dusk",
         [
-          ["elder_red", 180, 120],
+          ["samuel_old", 180, 120],
           ["young_man_kneeling_rust", 86, 98],
           ["paul_praying", 276, 100, LEFT],
         ],
@@ -3531,7 +3531,7 @@ const OLD_TESTAMENT = {
         "hill_country_olive_fig_trees",
         [
           ["stones", 196, 124, { loop: "" }],
-          ["elder_red", 102, 118],
+          ["samuel_old", 102, 118],
           ["youth_rust", 288, 100, LEFT],
         ],
       ],
@@ -3545,7 +3545,7 @@ const OLD_TESTAMENT = {
         "Samuel is old, and his sons are not honest like him.",
         "village_road",
         [
-          ["elder_red_sad", 124, 118],
+          ["samuel_old_sad", 124, 118],
           ["levi", 224, 110, LEFT],
           ["asher", 294, 108, LEFT],
         ],
@@ -3555,7 +3555,7 @@ const OLD_TESTAMENT = {
         "The elders ask for a king, so that they can be like all the other nations.",
         "village_road",
         [
-          ["elder_red_sad", 96, 118],
+          ["samuel_old_sad", 96, 118],
           ["man_green", 196, 106, { ...LEFT, comes: 1 }],
           ["man_blue", 250, 106, { ...LEFT, comes: 1 }],
           ["young_woman_standing_rust", 318, 110, { ...LEFT, comes: 1 }],
@@ -3565,7 +3565,7 @@ const OLD_TESTAMENT = {
         6,
         "Samuel is troubled, and he prays. God says that it is not Samuel they are turning away from, but God.",
         "hills_dusk",
-        [["elder_red_sad", 180, 122]],
+        [["samuel_old_sad", 180, 122]],
         { light: 180 },
       ],
       [
@@ -3573,7 +3573,7 @@ const OLD_TESTAMENT = {
         "Samuel warns them. A king will take their sons, their fields and their animals.",
         "village_road",
         [
-          ["elder_red", 112, 118, { talks: true }],
+          ["samuel_old", 112, 118, { talks: true }],
           ["man_green_sad", 216, 108, LEFT],
           ["man_blue", 286, 106, LEFT],
         ],
@@ -3583,7 +3583,7 @@ const OLD_TESTAMENT = {
         "But the people will not listen. God tells Samuel to give them a king.",
         "village_road",
         [
-          ["elder_red_sad", 98, 118],
+          ["samuel_old_sad", 98, 118],
           ["man_blue_angry", 200, 108, { ...LEFT, talks: true }],
           ["levi", 264, 108, { ...LEFT, talks: true, start: 3 }],
           ["youth_rust", 320, 92, LEFT],
@@ -3618,7 +3618,7 @@ const OLD_TESTAMENT = {
         "God has told Samuel that this is the man who will lead His people.",
         "ancient_fortress_gate",
         [
-          ["elder_red", 104, 118],
+          ["samuel_old", 104, 118],
           ["young_man_standing_blue", 212, 122, { ...LEFT, comes: 1 }],
           ["youth_rust", 280, 94, { ...LEFT, comes: 1 }],
         ],
@@ -3628,12 +3628,12 @@ const OLD_TESTAMENT = {
         "Samuel says that the donkeys have been found. Then he gives Saul the best seat at a big meal.",
         "home_room",
         [
-          ["elder_red", 76, 112, { talks: true }],
-          ["young_man_standing_blue", 160, 116],
-          ["man_blue", 238, 106, LEFT],
-          ["youth_rust", 300, 92, LEFT],
+          ["samuel_old", 76, 112, { y: 178, shade: false, talks: true }],
+          ["young_man_standing_blue", 160, 116, { y: 178, shade: false }],
+          ["man_blue", 238, 106, { ...LEFT, y: 178, shade: false }],
+          ["youth_rust", 300, 92, { ...LEFT, y: 178, shade: false }],
+          feast("feast_table_2"),
         ],
-        { front: table(180, 198, 230) },
       ],
     ],
   ],
@@ -3645,7 +3645,7 @@ const OLD_TESTAMENT = {
         "Samuel pours oil on Saul’s head. God has chosen him to lead His people.",
         "hills_dusk",
         [
-          ["elder_red", 128, 118, { bows: true }],
+          ["samuel_old", 128, 118, { bows: true }],
           ["young_man_kneeling_rust", 226, 114, LEFT],
         ],
         { light: 226 },
@@ -3666,7 +3666,7 @@ const OLD_TESTAMENT = {
         "Samuel calls the people together to show them their king. But where is Saul? He is hiding among the baggage!",
         "wilderness_desert_road",
         [
-          ["elder_red", 62, 114, { talks: true }],
+          ["samuel_old", 62, 114, { talks: true }],
           ["man_blue", 140, 106, { ...LEFT, talks: true, start: 3 }],
           ["young_man_standing_blue", 276, 108],
           ["vegetable_basket", 246, 66, { y: 196, loop: "" }],
@@ -3695,7 +3695,7 @@ const OLD_TESTAMENT = {
         "Samuel is old, with gray hair. He asks if he ever cheated anyone, and the people say no.",
         "hill_country_olive_fig_trees",
         [
-          ["elder_red", 104, 120, { talks: true }],
+          ["samuel_old", 104, 120, { talks: true }],
           ["man_blue", 210, 108, LEFT],
           ["young_woman_standing_gold", 272, 108, LEFT],
           ["youth_rust", 324, 92, LEFT],
@@ -3705,14 +3705,14 @@ const OLD_TESTAMENT = {
         6,
         "He tells them all that God has done, ever since He brought their families out of Egypt.",
         "hill_country_olive_fig_trees",
-        [["elder_red", 180, 122, { talks: true }]],
+        [["samuel_old", 180, 122, { talks: true }]],
       ],
       [
         13,
         "Now the people have a king, just as they asked. If they and their king follow the LORD, all will be well.",
         "hill_country_olive_fig_trees",
         [
-          ["elder_red", 104, 120, { talks: true }],
+          ["samuel_old", 104, 120, { talks: true }],
           ["saul_talking", 206, 118, { ...LEFT, bows: true }],
           ["man_blue", 290, 106, LEFT],
         ], { many: "calm" },
@@ -3722,7 +3722,7 @@ const OLD_TESTAMENT = {
         "It is time for the wheat harvest, when it does not rain. Samuel prays, and God sends thunder and rain!",
         "wheat_field_gold",
         [
-          ["elder_red", 150, 118],
+          ["samuel_old", 150, 118],
         ],
         { dark: 0.3, wet: true },
       ],
@@ -3731,7 +3731,7 @@ const OLD_TESTAMENT = {
         "The people are afraid. They know it was wrong to ask for a king, and they beg Samuel to pray for them.",
         "green_pasture",
         [
-          ["elder_red", 90, 118],
+          ["samuel_old", 90, 118],
           ["man_blue_sad", 194, 108, { ...LEFT, shakes: true }],
           ["young_woman_worried_rust", 256, 106, { ...LEFT, shakes: true }],
           ["man_green_sad", 316, 108, { ...LEFT, bows: true }],
@@ -3743,7 +3743,7 @@ const OLD_TESTAMENT = {
         "Samuel tells the people not to be afraid. They should serve God with all their heart, and he will never stop praying for them.",
         "hills_dusk",
         [
-          ["elder_red", 120, 120, { talks: true }],
+          ["samuel_old", 120, 120, { talks: true }],
           ["man_blue", 220, 108, LEFT],
           ["young_woman_standing_gold", 284, 106, LEFT],
         ],
@@ -3797,7 +3797,7 @@ const OLD_TESTAMENT = {
         "Just as he finishes, Samuel comes! Saul goes out to meet him.",
         "hills_dusk",
         [
-          ["elder_red_sad", 92, 116, { comes: -1 }],
+          ["samuel_old_sad", 92, 116, { comes: -1 }],
           ["saul_sad", 284, 118, LEFT],
         ],
         { behind: altar(192, 184, 0.9) },
@@ -3807,7 +3807,7 @@ const OLD_TESTAMENT = {
         "Samuel asks Saul what he has done. Saul makes excuses. His men were leaving, Samuel was not there, and the enemy was coming.",
         "hills_dusk",
         [
-          ["elder_red_sad", 104, 116],
+          ["samuel_old_sad", 104, 116],
           ["saul_talking", 244, 120, { ...LEFT, talks: true }],
         ],
       ],
@@ -3816,7 +3816,7 @@ const OLD_TESTAMENT = {
         "Samuel says that was foolish. Saul did not keep the LORD’s command, so his family will not go on being kings.",
         "hills_dusk",
         [
-          ["elder_red_sad", 122, 118, { talks: true }],
+          ["samuel_old_sad", 122, 118, { talks: true }],
           ["saul_sad", 236, 120, { ...LEFT, bows: true }],
         ],
         { hush: true },
@@ -3825,7 +3825,7 @@ const OLD_TESTAMENT = {
         14,
         "God will look for another king, a man after His own heart.",
         "hills_dusk",
-        [["elder_red", 180, 120]],
+        [["samuel_old", 180, 120]],
         { light: 180 },
       ],
       [
@@ -3946,7 +3946,7 @@ const OLD_TESTAMENT = {
         "God gives King Saul a job to do. Samuel tells him to do all of it.",
         "stone_hall",
         [
-          ["elder_red", 122, 118, { talks: true }],
+          ["samuel_old", 122, 118, { talks: true }],
           ["saul_talking", 236, 122, LEFT],
         ],
       ],
@@ -3975,7 +3975,7 @@ const OLD_TESTAMENT = {
         10,
         "God tells Samuel that Saul has not obeyed Him. Samuel is so upset that he cries out to the LORD all night long.",
         "hills_night",
-        [["elder_red_sad", 180, 118]],
+        [["samuel_old_sad", 180, 118]],
         { light: 180 },
       ],
       [
@@ -3983,7 +3983,7 @@ const OLD_TESTAMENT = {
         "Early in the morning Samuel goes to find Saul. People tell him that Saul has put up a monument to himself!",
         "desert_road_dawn",
         [
-          ["elder_red", 112, 116, { comes: -1 }],
+          ["samuel_old", 112, 116, { comes: -1 }],
           ["man_blue", 226, 108, { ...LEFT, talks: true, start: 4 }],
           ["youth_rust", 288, 94, LEFT],
         ],
@@ -3993,7 +3993,7 @@ const OLD_TESTAMENT = {
         "Saul says that he did it all. Samuel asks why he hears sheep and cows!",
         "hills_dusk",
         [
-          ["elder_red_sad", 118, 118],
+          ["samuel_old_sad", 118, 118],
           ["saul_talking", 232, 122, { ...LEFT, talks: true }],
           ["lamb", 314, 58, { y: 186 }],
         ],
@@ -4003,7 +4003,7 @@ const OLD_TESTAMENT = {
         "Saul says the soldiers kept the best animals to give to God. But that is not what God told him to do.",
         "hills_dusk",
         [
-          ["elder_red_sad", 66, 116],
+          ["samuel_old_sad", 66, 116],
           ["saul_talking", 164, 120, { ...LEFT, talks: true }],
           ["cow", 246, 82, { y: 186 }],
           ["lamb", 316, 56, { y: 192 }],
@@ -4014,7 +4014,7 @@ const OLD_TESTAMENT = {
         "Samuel says that listening to God is better than any gift. Saul will not always be king.",
         "hills_dusk",
         [
-          ["elder_red_sad", 122, 118, { talks: true }],
+          ["samuel_old_sad", 122, 118, { talks: true }],
           ["saul_sad", 236, 120, { ...LEFT, bows: true }],
         ],
       ],
@@ -4034,7 +4034,7 @@ const OLD_TESTAMENT = {
         35,
         "Samuel goes home. He is very sad about Saul.",
         "hills_dusk",
-        [["elder_red_sad", 180, 122, { ...cries, comes: 1 }]],
+        [["samuel_old_sad", 180, 122, { ...cries, comes: 1 }]],
         { hush: true },
       ],
     ],
@@ -4127,7 +4127,7 @@ const OLD_TESTAMENT = {
         "David runs to Samuel and tells him everything.",
         "hill_country_olive_fig_trees",
         [
-          ["elder_red", 118, 118],
+          ["samuel_old", 118, 118],
           ["david_ready", 226, 112, { ...LEFT, comes: 1 }],
         ],
       ],
@@ -5359,7 +5359,7 @@ const OLD_TESTAMENT = {
           ["young_man_troubled_blue", 144, 106, { talks: true, start: 3 }],
           ["man_green_sad", 256, 112, { ...LEFT, shakes: true }],
         ],
-        { hush: true },
+        { many: "worried", hush: true },
       ],
       [
         16,
@@ -5792,10 +5792,10 @@ const OLD_TESTAMENT = {
         "Many years later, a new king of Babylon is kind to King Jehoiachin. He lets him out of prison, and he eats at the king’s table.",
         "palace_windows",
         [
-          ["king_red", 90, 118, { talks: true }],
-          ["man_green", 270, 110, { ...LEFT, comes: 1 }],
+          ["king_red", 90, 118, { y: 178, shade: false, talks: true }],
+          ["man_green", 270, 110, { y: 178, shade: false, ...LEFT, comes: 1 }],
+          feast("feast_table_2"),
         ],
-        { front: table(180, 198, 210) },
       ],
       [
         29,
@@ -6062,7 +6062,7 @@ const OLD_TESTAMENT = {
           ["harp", 170, 60, { y: 192, loop: "" }],
           ["girl_joyful", 226, 84, { ...LEFT, hops: true }],
           ["boy_standing", 280, 82, { ...LEFT, hops: true, start: 3 }],
-        ],
+        ], { many: "glad" },
       ],
       [
         26,
@@ -7700,11 +7700,11 @@ const OLD_TESTAMENT = {
         "He asks what she would like. Esther invites the king and Haman to a dinner, and then to another one the next day.",
         "persian_palace_room",
         [
-          ["esther", 80, 114],
-          ["king_red", 184, 116, LEFT],
-          ["man_blue", 272, 110, LEFT],
+          ["esther", 80, 114, { y: 178, shade: false }],
+          ["king_red", 184, 116, { ...LEFT, y: 178, shade: false }],
+          ["man_blue", 272, 110, { ...LEFT, y: 178, shade: false }],
+          feast("feast_table_2"),
         ],
-        { front: table(190, 198, 220) },
       ],
       [
         9,
@@ -7754,11 +7754,11 @@ const OLD_TESTAMENT = {
         "At the second dinner, the king asks Esther once more what she would like.",
         "persian_palace_room",
         [
-          ["king_red", 92, 118],
-          ["esther", 186, 114, LEFT],
-          ["man_blue", 278, 110, LEFT],
+          ["king_red", 92, 118, { y: 178, shade: false }],
+          ["esther", 186, 114, { ...LEFT, y: 178, shade: false }],
+          ["man_blue", 278, 110, { ...LEFT, y: 178, shade: false }],
+          feast("feast_table_2"),
         ],
-        { front: table(190, 198, 220) },
       ],
       [
         3,

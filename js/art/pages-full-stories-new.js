@@ -237,7 +237,7 @@ export const NEW_TESTAMENT = {
           ["sick_man_standing_joyful", 196, 110, { ...LEFT, hops: true }],
           ["old_woman_standing", 260, 106, { ...LEFT, comes: 1 }],
           ["girl_joyful", 316, 84, { ...LEFT, hops: true, start: 2 }],
-        ],
+        ], { many: "calm" },
       ],
       [
         18,
@@ -332,7 +332,7 @@ export const NEW_TESTAMENT = {
           ["sick_man_standing_joyful", 194, 110, { ...LEFT, hops: true }],
           ["young_woman_joyful_gold", 258, 106, { ...LEFT, comes: 1 }],
           ["old_man_joyful", 316, 106, { ...LEFT, hops: true, start: 2 }],
-        ],
+        ], { many: "calm" },
       ],
       [
         32,
@@ -804,7 +804,7 @@ export const NEW_TESTAMENT = {
           ["man_blue_angry", 84, 112, { ...angry, shakes: true }],
           ["levi", 146, 110, { shakes: true }],
           ["jesus_adult_solemn", 262, 122],
-        ],
+        ], { many: "worried" },
       ],
       [
         38,
@@ -2421,7 +2421,7 @@ export const NEW_TESTAMENT = {
           ["man_blue_angry", 132, 114, { ...angry, talks: true, shakes: true }],
           ["levi", 220, 110, { ...LEFT, shakes: true }],
           ["man_green", 288, 108, LEFT],
-        ],
+        ], { many: "worried" },
       ],
       [
         26,
@@ -2437,7 +2437,7 @@ export const NEW_TESTAMENT = {
           ["silas_worried", 112, 110],
           ["paul_sad", 188, 114, { shakes: true }],
           ["man_green_sad", 262, 108, { ...LEFT, comes: 1, talks: true }],
-        ],
+        ], { many: "worried" },
       ],
       [
         34,

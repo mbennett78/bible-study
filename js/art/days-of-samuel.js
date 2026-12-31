@@ -36,7 +36,7 @@ export const idolFalls = () => {
 
 /* ---------- The cows bring the ark home (6:12) ---------- */
 // The new cart, with its floor in the middle of x and a pole to the cows.
-const WHEEL = (x, wood = "#b98448") => `<g stroke="#5b3a1a" stroke-width="2"><circle cx="${x}" cy="172" r="17" fill="${wood}"/><circle cx="${x}" cy="172" r="11.5" fill="none" stroke-width="1.2"/><path d="M${x - 12} 172 h24 M${x} 160 v24" stroke-width="2.4"/><circle cx="${x}" cy="172" r="3.6" fill="#5b3a1a"/></g>`;
+const WHEEL = (x) => `<image href="img/kids/cart_wheel.webp" x="${x - 19}" y="153" width="38" height="38"/>`;
 const bed = (x) => shaded(["#d3a262", "#a06d36", "#7a4e24"], (wood) => `<g stroke="#5b3a1a" stroke-width="2" stroke-linejoin="round"><path d="M${x + 50} 163 L${x + 128} 158 l0 5 L${x + 50} 169 Z" fill="${wood}"/><path d="M${x - 58} 157 h116 v11 h-116 Z" fill="${wood}"/></g>`);
 export const cart = (x) => bed(x) + WHEEL(x - 34) + WHEEL(x + 34);
 export const ROLLS = 14;
@@ -59,7 +59,7 @@ export const TEARS = 11;
 export const robeTears = () => {
   const [grabs, tears] = [2.6, 3.6];
   return [backdrop("hills_dusk"),
-    walking(TEARS, [put("elder_red_sad", 178, 194, 118, still)], [[grabs, 178, 194], [tears, 184, 194], [tears + 2.2, 262, 194]], { step: 0.55, hop: 1.4, held: [84, 0] }),
+    walking(TEARS, [put("samuel_old_sad", 178, 194, 118, still)], [[grabs, 178, 194], [tears, 184, 194], [tears + 2.2, 262, 194]], { step: 0.55, hop: 1.4, held: [84, 0] }),
     together([put("saul_sad", 112, 194, 120, still), paint(cloth(143, 152), seen(TEARS, tears, TEARS, 1))], { pace: "linear", around: [112, 194], held: [0, 0], at: timeline(TEARS)([0, 1.6, grabs, tears, tears + 0.4, TEARS], (t) => (t >= grabs && t <= tears ? [6, 0, 1, 1, 9] : [0, 0, 1, 1, t === tears + 0.4 ? -3 : 0])) }),
   ];
 };

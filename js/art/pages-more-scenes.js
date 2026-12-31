@@ -2396,7 +2396,7 @@ const MORE_SCENES = {
           ["boy_standing", 146, 84, { hops: true }],
           ["young_woman_joyful_gold", 208, 108, LEFT],
         ],
-        { behind: tent(296, 168, 0.8) },
+        { many: "calm", behind: tent(296, 168, 0.8) },
       ],
       [
         27,
@@ -5027,7 +5027,7 @@ const MORE_SCENES = {
           ["old_woman_standing", 200, 106, { ...LEFT, comes: 1 }],
           ["boy_standing", 252, 82, { ...LEFT, comes: 1 }],
           ["man_green", 308, 108, { ...LEFT, comes: 1 }],
-        ],
+        ], { many: "calm" },
       ],
       [
         13,

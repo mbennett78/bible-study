@@ -265,7 +265,7 @@ export const GROWING_GOSPELS = {
       [33, "Jesus takes him away from the crowd. He puts His fingers in the man’s ears, and He touches his tongue.", "orchard_road", [
         ["jesus", 146, 122],
         ["young_man_troubled_blue", 214, 112, LEFT],
-      ]],
+      ], { many: "calm" }],
       [34, "Jesus looks up to heaven. “Ephphatha!” He says. That means, “Be opened!”", "orchard_road", [
         ["jesus", 134, 122, { talks: true }],
         ["young_man_troubled_blue", 226, 112, LEFT],
