@@ -308,7 +308,7 @@ export const BIG_STORIES = [
       "LUK 2:46",
       ["LUK 2:49", "“Did you not know that I had to be in My Father’s house?” Jesus asks. Mary does not understand yet. But she treasures it all in her heart."],
       ["JHN 2:3", "Jesus grows up. One day He and Mary are at a wedding. The wine runs out, and Mary tells Jesus."],
-      ["JHN 2:5", "Mary trusts Him. “Do whatever He tells you,” she says to the servants. And Jesus makes water into good wine!"],
+      ["JHN 2:7", "Mary trusts Him. “Do whatever He tells you,” she says to the servants. And Jesus makes water into good wine!"],
       "MRK 3:31",
       "MRK 3:34",
       ["JHN 19:25", "Then comes the hardest day of all. Jesus is on the cross, and Mary stands near Him. He sees her, and He says, “Woman, here is your son.”"],

@@ -534,23 +534,18 @@ const cana = (chapter) =>
         from: 1,
         words: "At a wedding the wine runs out, and Mary tells Jesus.",
         seconds: 9,
-        parts: [
-          backdrop("home_room"),
-          someone("mary_sad", 118, { size: 108 }),
-          someone("jesus", 206, { size: 112 }),
-          someone("man_blue", 304, { flip: true, size: 104 }),
-        ],
+        parts: [seenFrom([99, 62, 1.9], [99, 64, 2.05], [backdrop("cana_wedding")])],
       },
       {
         from: 5,
         words: "Mary says to the servants, “Do whatever He tells you.”",
         seconds: 8,
         parts: [
-          backdrop("home_room_2"),
+          backdrop("flat_roof_home"),
           someone("jesus", 58, { size: 110 }),
           put("mary_cana_directing", 158, 188, 114, { loop: "breathe", talks: true }),
-          someone("youth_rust", 262, { size: 92, flip: true, bows: true }),
-          someone("man_green", 326, { size: 104, flip: true, bows: true }),
+          someone("servant_male_jug", 248, { size: 100, flip: true }),
+          someone("servant_female_basket", 318, { size: 104, flip: true }),
         ],
       },
       {

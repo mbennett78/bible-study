@@ -6315,25 +6315,18 @@ const MORE_SCENES = {
       [
         1,
         "There is a wedding in the town of Cana. Mary is there. Jesus and His disciples are invited too.",
-        "home_room",
-        [
-          ...seated(["mary", 82], ["jesus", 146], ["peter_open", 212], ["john_apostle", 276]),
-          feast("feast_table_2"),
-        ],
+        "wedding_couple",
+        [],
       ],
       [
         4,
         "“My hour has not yet come,” Jesus tells her.",
-        "home_room",
-        [
-          ["mary_sad", 134, 110],
-          ["jesus", 228, 118, { ...LEFT, talks: true }],
-        ],
+        { seconds: 9, parts: [seenFrom([99, 62, 2], [128, 62, 2.4], [backdrop("cana_wedding")])] },
       ],
       [
         8,
         "“Now draw some out,” Jesus says, “and take it to the master of the banquet.” The servants do just what He says.",
-        "home_room_2",
+        "flat_roof_home",
         [
           ["jesus", 84, 120, { talks: true }],
           ["servant_male_jug", 190, 112, LEFT],
@@ -6353,10 +6346,10 @@ const MORE_SCENES = {
       [
         9,
         "The master of the feast tastes it. “But you have saved the fine wine until now!” he says to the bridegroom.",
-        "home_room_2",
+        "flat_roof_home",
         [
           ["old_man_joyful", 122, 114, { talks: true }],
-          ["young_man_standing_gold", 238, 110, { ...LEFT, hops: true }],
+          ["bridegroom", 238, 116],
         ],
       ],
     ],
