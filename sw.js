@@ -22,7 +22,7 @@ const SHELL = [
   ...inFolder("js/screens", [
     "account", "account-changes", "add-to-lesson", "app-places", "appearance", "ask-first", "back-button", "bible-studies", "bible-keys", "bible-versions", "buddy-chat", "buddy-visits", "celebrations", "completed",
     "delete-line", "devotional", "drawers", "entry-editor", "everything-written", "find-verse", "follow-along", "games", "heart", "help", "home",
-    "ink", "install", "invite", "journal", "journal-book", "journal-lock", "kids-look", "lesson-parts", "lively", "looks", "maps", "microphone", "my-notes",
+    "ink", "install", "invite", "journal", "journal-book", "journal-lock", "kids-look", "kids-visit", "lesson-parts", "lively", "looks", "maps", "microphone", "my-notes",
     "my-reading", "navigation", "note-paper", "note-passages", "open-passages", "page-spot", "organizer", "passage-picker", "place", "places",
     "popups", "print-chooser", "printing", "quick-check", "quick-menu", "read-aloud", "read-modes", "reader", "resolution", "resources",
     "scripture-links", "seasonal-prayers", "settings", "settings-layout", "setup", "sign-in", "split", "split-writing", "strongs",

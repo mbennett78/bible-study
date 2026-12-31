@@ -28,7 +28,7 @@ import { applyInvite } from "./invite.js";
 import { renderJournal } from "./journal.js";
 import { isKidsLook } from "./looks.js";
 import { updateFavorite, updateVisitLine } from "./my-reading.js";
-import { showView } from "./navigation.js";
+import { fitBookName, showView } from "./navigation.js";
 import { tabFollows } from "./open-passages.js";
 import { placeOpened, restorePlace } from "./place.js";
 import { enlargeButton, storyReady } from "./story-pages.js";
@@ -102,6 +102,7 @@ export async function openChapter(book, chapter, { scroll = true } = {}) {
   // 2. Everything around the text
   const version = store.get("version");
   $("#refLabel").textContent = `${BOOK_BY_ID[book].name} ${chapter}`;
+  fitBookName();
   document.title = `${BOOK_BY_ID[book].name} ${chapter} · Bible Study`;
   $("#gatewayLink").href = bibleGatewayUrl(version, book, chapter);
   updateDone();

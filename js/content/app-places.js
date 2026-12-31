@@ -4,9 +4,24 @@
 //   words   other words people might type for it
 //   where   the small line under the name, which teaches them the way there
 //   say     what Buddy answers when asked for it, if the way there needs more than "where"
-//   go      a page ("notes"), "ref:" and a part of Reference & Resources, or "tap:" and a button to press
+//   go      a page ("notes"), "ref:" and a part of Reference & Resources, "tap:" and a button to press, or
+//           "bible:kids" and "bible:adult" to change Bibles
 export const PLACES = [
   { name: "Read the Bible", words: "chapter verse text open", where: "Read", go: "read" },
+  {
+    name: "Kids' Bible",
+    words: "kids kid children child animated cartoon stories switch change",
+    where: "Beside the book's name at the top",
+    say: "While you're reading, tap Adult at the top, beside the book's name, and pick Kids' Bible. To go back, tap Kids there and pick Adult Bible. Your own look and your place are kept.",
+    go: "bible:kids",
+  },
+  {
+    name: "Adult Bible",
+    words: "go back my own bible look leave kids switch change",
+    where: "Beside the book's name at the top",
+    say: "Tap Kids at the top, beside the book's name, and pick Adult Bible. You'll be right where you left off.",
+    go: "bible:adult",
+  },
   { name: "Find a verse", words: "search look up word topic", where: "🔍 at the top", go: "tap:#findTop" },
   { name: "Journal", words: "diary prayer gratitude write entry", where: "Journal", go: "journal" },
   {

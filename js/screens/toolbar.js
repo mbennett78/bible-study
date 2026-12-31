@@ -15,13 +15,16 @@ const BUTTONS = [
 ];
 // Has this button been taken off? By its page's name, or "games".
 export const isOff = (id) => (store.get("toolbarOff") || []).includes(id);
+// Private writing steps aside while a child may be holding the device (js/screens/kids-visit.js).
+const PRIVATE = ["journal", "notes", "teaching"];
+export const isPrivatePage = (id) => PRIVATE.includes(id);
 const buttonFor = (id) =>
   $(id === "games" ? ".tabbar [data-open-games]" : `.tabbar button[data-view="${id}"]`);
 
 // Shows or hides each button, and matches the switches in Settings.
 export function applyToolbar() {
   for (const [id] of BUTTONS) {
-    buttonFor(id).hidden = isOff(id);
+    buttonFor(id).hidden = isOff(id) || (store.kidsVisit() && isPrivatePage(id));
     const box = $(`[data-toolbar="${id}"]`);
     if (box) box.checked = !isOff(id);
   }

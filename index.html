@@ -70,6 +70,14 @@
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <button class="step-btn" id="topNext" aria-label="Next chapter">›</button>
+    <!-- Beside the book: Adult or Kids (only from a grown-up look), then the Bible version -->
+    <div class="type-switch pick-pill" hidden>
+      <span class="pick-now" aria-hidden="true">Adult</span>
+      <select aria-label="Adult or Kids' Bible"><option value="adult">Adult Bible</option><option value="kids">Kids' Bible</option></select>
+    </div>
+    <div class="version-switch" role="group" aria-label="Bible version">
+      <button data-version="NASB" aria-pressed="true">NASB</button>
+    </div>
     <button type="button" class="page-close" id="pageClose" aria-label="Close this page and go back" hidden>✕<span> Close</span></button>
     </span>
     </div>
@@ -80,9 +88,6 @@
     <button class="icon-btn" id="listenBtn" aria-label="Read aloud">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <div class="version-switch" role="group" aria-label="Bible version">
-      <button data-version="NASB" aria-pressed="true">NASB</button>
-    </div>
     <button class="help-btn" id="helpBtn" aria-label="Help with this screen">?</button>
     <button class="acct-btn" id="acctBtn" aria-label="My account: sign in or out" hidden><span id="acctInitial">👤</span></button>
     <button class="icon-btn gear-btn" id="gearBtn" data-view="settings" aria-label="Settings">
