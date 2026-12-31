@@ -526,7 +526,7 @@ export default {
       ],
       today: [{ who: "David Guzik", say: "Jesus sent them ahead to get the towns ready for Him. They were to pray, live simply and accept the welcome that people gave them.", url: "https://enduringword.com/bible-commentary/luke-10/" }],
     },
-    { v: [13, 16], head: "The one who listens to you",
+    { v: [13, 16], head: "Whoever listens to you",
       text: "Towns that saw the most were not changed by it. Jesus is sad and stern about that. Listening to His messengers is listening to Him.",
       old: [
         ["mhenry", "\"Christ's mighty works were done in them, and they were all gracious works, works of mercy.\""],
@@ -743,7 +743,7 @@ export default {
         ["johnson", "\"To give dinners for the sake of earthly reward is worldly.\""],
       ],
     },
-    { v: [15, 24], head: "Come, for everything is ready",
+    { v: [15, 24], head: "Come, for everything is now ready",
       text: "The invited guests are too busy. So the master fills his house with people who never expected to be asked. There is still room.",
       agree: "God keeps on inviting people to come.",
       old: [
@@ -895,7 +895,7 @@ export default {
       ],
       today: [{ who: "David Jeremiah", say: "Prayer is an act of faith. Keep praying, and trust God whether He says yes, no or wait.", url: "https://www.davidjeremiah.org/magazine/article/keep-the-faith-when-your-prayers-seem-to-go-unanswered-329" }],
     },
-    { v: [9, 14], head: "God, be merciful to me",
+    { v: [9, 14], head: "God, have mercy on me",
       text: "One man tells God how good he is. The other can't even look up, and asks for mercy. It is the second man who goes home right with God.",
       agree: "God welcomes people who are humble and ask for mercy.",
       old: [
@@ -913,7 +913,7 @@ export default {
       ],
       today: [{ who: "Alistair Begg", say: "God welcomes people who know that they have no claim on Him, he says. Small children are a good picture of that.", url: "https://www.truthforlife.org/resources/sermon/how-to-enter-the-kingdom/" }],
     },
-    { v: [18, 30], head: "What is impossible with people",
+    { v: [18, 30], head: "What is impossible with man",
       text: "A rich ruler has kept the rules since he was a boy, and one thing still has hold of him. He goes away sad. It is hard, Jesus says, but God can do what we can't.",
       old: [
         ["jfb", "\"To part with his riches would have cost him a pang more.\""],
@@ -959,7 +959,7 @@ export default {
       ],
       today: [{ who: "David Guzik", say: "While Jesus is away, His servants put to good use what He gave them. Being faithful leads to being trusted with more.", url: "https://enduringword.com/bible-commentary/luke-19/" }],
     },
-    { v: [28, 40], head: "The stones will cry out",
+    { v: [28, 40], head: "The very stones will cry out",
       text: "Jesus rides into Jerusalem on a borrowed colt, and His followers can't keep quiet. Told to hush them, He says that if they did, the stones would shout.",
       old: [
         ["jfb", "\"Hitherto the Lord had discouraged all demonstrations in His favor.\""],
@@ -1037,7 +1037,7 @@ export default {
         ["gill", "The others \"gave in much, and yet had a great deal left.\""],
       ],
     },
-    { v: [5, 19], head: "Do not be terrified",
+    { v: [5, 19], head: "Do not be alarmed",
       text: "The temple is beautiful, and Jesus says that it won't last. Hard days are coming. He tells them not to follow false leaders, not to panic, and not to worry about what to say.",
       old: [
         ["moody", "\"Be not terrified.\""],
@@ -1249,7 +1249,7 @@ export default {
       ],
       today: [{ who: "Tony Evans", say: "They knew Him when He broke the bread with them. Staying close to Jesus is what makes prayer strong.", url: "https://go.tonyevans.org/blog/breaking-bread-with-jesus" }, { who: "David Jeremiah", say: "Jesus gave thanks at this table too, just as He did when He fed the crowds and at the Last Supper.", url: "https://www.davidjeremiah.org/magazine/article/thank-you-jesus-the-guide-of-gratitude-291" }],
     },
-    { v: [36, 43], head: "Have you anything to eat?",
+    { v: [36, 43], head: "Do you have anything here to eat?",
       text: "They think He is a ghost. He says, \"Peace be with you,\" shows them His hands and feet, and eats a piece of fish. He is really alive, with a real body.",
       agree: "Jesus rose with a real body.",
       old: [

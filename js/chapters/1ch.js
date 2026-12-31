@@ -36,7 +36,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
     intro: "The sons of Israel, then the family of Judah, given first and in the most detail, leading to Jesse and his seven sons, including David.",
     v: [
       ["2:1-2", "The sons of Israel", "The twelve sons of Israel (Jacob) head the twelve tribes. The whole nation is one family."],
-      ["2:3", "Er... was wicked in the sight of the LORD", "Even a family list remembers that God sees."],
+      ["2:3", "Er was wicked in the sight of the LORD", "Even a family list remembers that God sees."],
       ["2:7", "Achar, who brought trouble upon Israel", "Achan of Joshua 7; his name is spelled to sound like trouble (achar)."],
       ["2:15", "David seventh", "David is named as Jesse's seventh son, the youngest, just as in 1 Samuel 16:10-11. God often chooses the least likely one."],
       ["2:34-35", "Sheshan gave his daughter in marriage to his servant Jarha", "A foreign servant becomes part of Judah's family line."],
@@ -151,7 +151,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
     intro: "Men from every tribe come to David, even during Saul's lifetime, including skilled Benjaminite archers who could shoot with either hand and men of Issachar \"who understood the times.\" A huge army gathers at Hebron with three days of feasting and joy.",
     v: [
       ["12:18", "Peace, peace to you, and peace to your helpers, for your God helps you", "The Spirit came on Amasai, and he pledged loyalty to David: \"Peace, peace to you, and peace to your helpers, for your God helps you.\""],
-      ["12:32", "Men who understood the times", "\"Understood the times and knew what Israel should do.\""],
+      ["12:32", "Men who understood the times", "The men of Issachar \"understood the times and knew what Israel should do.\""],
       ["12:40", "There was joy in Israel", "People brought food on donkeys, camels and oxen from as far as Issachar and Naphtali. David's kingdom begins in celebration."],
     ],
     bg: [["Men who understood the times", "Thousands from every tribe came to make David king. The men of Issachar are remembered as those \"men who understood the times and knew what Israel should do\" (12:32).", "good", ["selman", "thompson"]]],
@@ -276,7 +276,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
       ["23:30", "To stand every morning to give thanks and praise to the LORD", "The Levites stood every morning and every evening to thank and praise the LORD. Praise was part of the daily rhythm."],
     ],
     bg: [["Thirty or twenty?", "In Numbers 4 Levites served from age thirty; here David counts from thirty, then lowers the age to twenty (23:24, 27). A permanent temple with daily music, gatekeeping and care of the courts needed many more helpers than carrying the tabernacle had.", "good", ["selman", "williamson"]]],
-    refs: [["NUM.4", "Numbers 4:3", "Levites' service ages"], ["PSA.92", "Psalm 92:1-2", "To declare Your lovingkindness in the morning"]],
+    refs: [["NUM.4", "Numbers 4:3", "Levites' service ages"], ["PSA.92", "Psalm 92:1-2", "To proclaim Your loving devotion in the morning"]],
   },
   24: {
     intro: "The priests, descendants of Aaron through Eleazar and Ithamar, are divided by lot into twenty-four divisions to take turns serving at the temple.",

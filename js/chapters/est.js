@@ -105,7 +105,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["jobes", "baldwin"] }, 
       ["6:1", "That night sleep escaped the king", "That night the king could not sleep, so he had the royal records read to him. He heard how Mordecai once saved his life (2:21-23). This is the turning point."],
       ["6:6", "Whom would the king be delighted to honor more than me?", "Asked how to honor a man the king delights in, Haman thinks: whom would the king want to honor more than me? Pride blinds him."],
       ["6:11", "This is what is done for the man whom the king is delighted to honor!", "Haman has to dress Mordecai in royal robes, lead him on the king's horse through the city, and shout his honor."],
-      ["6:13", "You will... surely you will fall before him", "Haman's wife and advisers tell him: if Mordecai is a Jew, you cannot win against him; you will surely fall."],
+      ["6:13", "Surely you will fall before him", "Haman's wife and advisers tell him: if Mordecai is a Jew, you cannot win against him; you will surely fall."],
     ],
     bg: [
       ["Reversals", "The book is built on reversals: the honor Haman wanted goes to Mordecai, the gallows he built is used for him, and the day meant for the Jews' destruction becomes a day of victory. Scholars see this pattern as the book's way of showing hidden providence.", "good", ["jobes", "bush"]],

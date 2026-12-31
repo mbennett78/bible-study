@@ -2,6 +2,8 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  bar_job_35: { text: "Barnes' Notes on Job 35, Bible Hub", url: "https://biblehub.com/commentaries/barnes/job/35.htm" },
+  pul_job_35: { text: "The Pulpit Commentary on Job 35, Bible Hub", url: "https://biblehub.com/commentaries/pulpit/job/35.htm" },
   web_ludlul: { text: "Ludlul bel nemeqi, World History Encyclopedia", url: "https://www.worldhistory.org/article/226/ludlul-bel-nemeqi/" },
   dict_gate: { text: "Bible dictionaries on \"Gate\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/g/gate.htm" },
   dict_umpire: { text: "Bible dictionaries on \"Umpire\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/u/umpire.htm" },
@@ -200,7 +202,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
     v: [
       ["11:6", "God exacts from you less than your iniquity deserves", "Zophar says Job deserves even worse than he got. It is the harshest thing any of the friends has said."],
       ["11:7", "Can you fathom the deep things of God", "No one can find out the depths of God. That is true, but it humbles Zophar's confident answers too."],
-      ["11:13-15", "If you prepare your heart", "Zophar's advice to turn back to God sounds good, but it assumes Job is guilty."],
+      ["11:13-15", "If you direct your heart", "Zophar's advice to turn back to God sounds good, but it assumes Job is guilty."],
     ],
     bg: [["The harshest friend", "Zophar speaks most bluntly of the three: \"Know then that God exacts from you less than your iniquity deserves\" (11:6), meaning Job deserves even worse. The reader knows from chapters 1 and 2 that Zophar is wrong about the cause of Job's suffering.", "good", ["andersen", "alden"]]],
     refs: [["ROM.11", "Romans 11:33", "How unsearchable are His judgments"], ["ISA.55", "Isaiah 55:8-9", "My ways are higher than your ways"]],
@@ -493,14 +495,14 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
     refs: [["GEN.18", "Genesis 18:25", "Shall not the Judge of all the earth deal justly?"], ["ROM.2", "Romans 2:11", "No partiality with God"]],
   },
   35: {
-    intro: "Elihu asks what Job's righteousness gives God, or his sin takes from Him. God is far above. People cry out in oppression but do not say, \"Where is God my Maker, who gives us songs in the night.\"",
+    intro: "Elihu asks what God gains if Job is good, or loses if he sins. God is so high above us, he says, that our behavior helps or hurts other people, not Him. When people cry out because they are treated cruelly, few of them ask, \"Where is God my Maker, who gives us songs in the night?\" Elihu thinks that Job is talking without understanding.",
     v: [
       ["35:7", "What do you give Him", "If you are righteous, what do you give to God? God does not need anything from us."],
       ["35:10", "Who gives us songs in the night", "God gives songs in the night. Even in the darkest times He can bring hope and praise (Acts 16:25)."],
       ["35:11", "Who teaches us more than the beasts of the earth", "God gives people understanding to call on Him, more than animals that only cry out."],
       ["35:13", "Surely God does not listen to empty pleas", "Elihu warns against crying out without turning to God Himself."],
     ],
-    bg: [["Who is Elihu?", "Elihu is a young man who speaks after Job's three friends fall silent (chapters 32-37). Some readers see him as preparing the way for God's speeches; others think he mostly repeats the friends. God rebukes the three friends at the end (42:7) but does not mention Elihu.", "debated", ["hartley", "walton"]]],
+    bg: [["Songs in the night", "Elihu knows that cruelly treated people cry out (35:9). He says few of them ask, \"Where is God my Maker, who gives us songs in the night\" (35:10). Older commentators explained the songs as praise in the middle of trouble, like Paul and Silas singing in jail at midnight (Acts 16:25). One of them, Albert Barnes, doubted that Elihu's answer fits Job.", "good", ["hartley", "walton", "pul_job_35", "bar_job_35"]]],
     refs: [["PSA.42", "Psalm 42:8", "His song will be with me in the night"], ["ACT.16", "Acts 16:25", "Paul and Silas sang at midnight"]],
   },
   36: {
