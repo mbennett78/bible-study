@@ -465,9 +465,9 @@ export const PSALMS_AND_LETTERS = {
         "“Praise Him with tambourine and dancing; praise Him with strings and flute.”",
         "hills_dusk",
         [
-          ["young_man_joyful_rust", 122, 104, { hops: true }],
-          ["girl_joyful", 192, 88, { hops: true, start: 1 }],
-          ["young_woman_joyful_gold", 262, 110, { ...LEFT, hops: true, start: 2 }],
+          ["young_man_joyful_rust", 216, 100, { y: 178, hops: true }],
+          ["girl_joyful", 272, 88, { ...LEFT, y: 182, hops: true, start: 1 }],
+          ["miriam", 98, 158, { y: 203, shade: false }],
         ],
       ],
       [

@@ -5751,9 +5751,9 @@ const OLD_TESTAMENT = {
       [
         8,
         "They burn God’s temple and the houses, and they break down the walls.",
-        "hills_dusk",
-        [["city_ruins", 180, 372, { y: 218, loop: "", shade: false }]],
-        { hush: true },
+        "wall_ruined",
+        [["city_smoke", 180, 400, { y: 236, loop: "drift", shade: false }]],
+        { hush: true, dark: 0.24 },
       ],
       [
         11,
@@ -5785,7 +5785,7 @@ const OLD_TESTAMENT = {
         "wilderness_desert_road",
         [
           ["soldier_standing", 70, 108, { comes: -1 }],
-          ["donkey_saddled", 168, 92, { y: 194, comes: -1 }],
+          ["donkey_with_gold", 168, 112, { y: 194, comes: -1 }],
           ["soldier_standing", 262, 108, { comes: -1 }],
         ],
         { hush: true },
@@ -7006,9 +7006,9 @@ const OLD_TESTAMENT = {
       [
         19,
         "Then the temple is burned, and the city wall is broken down.",
-        "hills_dusk",
-        [["city_ruins", 180, 372, { y: 218, loop: "", shade: false }]],
-        { hush: true },
+        "wall_ruined",
+        [["city_smoke", 180, 400, { y: 236, loop: "drift", shade: false }]],
+        { hush: true, dark: 0.24 },
       ],
       [
         20,

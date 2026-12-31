@@ -3,7 +3,7 @@
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { MOMENT, fromTo, puff, shaking, timeline, walking } from "./real-motion.js";
 import { DESERT_ROAD, downTheRoad, GREEN_ROAD } from "./on-the-road.js";
-import { cityWall, shaded, shadow, shine, starlight } from "./scenery.js";
+import { shaded, shadow, shine } from "./scenery.js";
 
 const LEFT = { flip: true };
 const still = { loop: "" };
@@ -12,12 +12,10 @@ const EDGE = 'stroke="#5b3a1e" stroke-width="1.8" stroke-linejoin="round" stroke
 const seen = (seconds, from, to, held = 0) => ({ held: [0, 0, held], at: timeline(seconds)([0, from, from + MOMENT, to, to + MOMENT, seconds], (t) => [0, 0, t > from && t <= to ? 1 : 0]) });
 
 /* ---------- The idol falls (1 Samuel 5:3-4) ---------- */
-// Dagon's stone statue, face down on the floor. The second morning its head and hands have broken off.
-export const idol = (x, { broken = false } = {}) => shaded(["#cfc7b8", "#a89e8d", "#7d7466"], (stone) => {
-  const head = broken ? `translate(${x - 74} 184) rotate(-24)` : `translate(${x - 47} 177) rotate(8)`;
-  const hand = (hx, hy) => `<ellipse cx="${hx}" cy="${hy}" rx="7" ry="5"/>`;
-  return `<g fill="${stone}" stroke="#4f473c" stroke-width="2" stroke-linejoin="round"><path d="M${x + 52} 160 h16 v34 h-16 Z"/><path d="M${x - 34} 172 C ${x - 26} 158, ${x + 18} 160, ${x + 54} 166 V190 C ${x + 18} 194, ${x - 26} 195, ${x - 34} 188 Z"/><path d="M${x - 24} 180 C ${x - 36} 184, ${x - 40} 190, ${x - 36} 193 L${x - 6} 193 C ${x - 4} 186, ${x - 14} 180, ${x - 24} 180 Z"/>${broken ? hand(x - 48, 192) + hand(x + 6, 197) : hand(x - 38, 192)}<g transform="${head}"><circle r="15"/><path d="M-13 -7 C -12 -24, 12 -24, 13 -7 Z"/><path d="M8 4 C 16 8, 16 16, 6 18 C -2 18, -8 14, -9 10 Z"/><path d="M-9 4 q 4 3 8 0" fill="none" stroke-width="1.6"/></g></g><path d="M${x + 14} 166 l5 9 l-3 7 M${x + 34} 168 l-4 10" fill="none" stroke="#4f473c" stroke-width="1.4"/>`;
-});
+// Dagon's stone statue on the floor. The second morning its head and hands have broken off.
+const piece = (name, x, y, size) => `<image href="img/kids/${name}.webp" x="${x - size / 2}" y="${y - size}" width="${size}" height="${size}"/>`;
+export const idol = (x, { broken = false } = {}) =>
+  broken ? piece("dagon_broken", x, 196, 136) + piece("dagon_head", x - 98, 194, 44) + piece("dagon_hands", x - 48, 199, 34) : piece("dagon", x, 196, 136);
 
 export const FALLS = 11;
 export const idolFalls = () => {
@@ -98,20 +96,19 @@ export const upTheCliff = () => {
 /* ---------- David gets away (19:12-13) ---------- */
 export const ESCAPES = 12;
 export const downFromTheWindow = () => {
-  const [x, top] = [236, 30]; // the window: its middle and the top of its opening
+  const [x, top] = [112, 30]; // the window: its middle and the top of its opening
   const [start, down] = [1.6, 7.4];
   const sill = top + 46;
   const drop = (t) => (t <= start ? -86 : t >= down ? 0 : -86 * (1 - (t - start) / (down - start)));
   const rope = (length) => `<path d="M${x} ${sill - 4 - length} V ${sill + 34}" stroke="#7a5a34" stroke-width="3.4" stroke-linecap="round"/><path d="M${x} ${sill - 4 - length} V ${sill + 34}" stroke="#d8b680" stroke-width="2" stroke-dasharray="3 2.4"/>`;
-  return [backdrop("hills_night"), paint(starlight(24, 60), { loop: "glow" }),
-    paint(cityWall(262, 200, 220, 190, false)), paint(shadow(0.34)),
+  return [backdrop("city_wall_night"),
     paint(`<path d="M${x - 24} ${sill} V ${top + 14} Q ${x - 24} ${top - 6} ${x} ${top - 6} T ${x + 24} ${top + 14} V ${sill} Z" fill="#e8b45e" ${EDGE}/>`), paint(shine(x, top + 20, 54, "#ffd98a", 0.5), { loop: "glow" }),
     together([put("young_woman_worried_rust", x, sill + 52, 100, { ...still, shade: false })], { within: [[x - 23, top - 4], [x + 23, top - 4], [x + 23, sill], [x - 23, sill]] }),
     paint(`<path d="M${x - 30} ${sill} h60 v7 h-60 Z" fill="#c9a263" ${EDGE}/>`),
     // The rope runs out over the sill as he goes down, and he swings a little.
     together([
       together([paint(rope(110)), put("david_nervous", x, 194, 84, { ...still, shade: false })], { pace: "linear", around: [x, sill], held: [0, 0], at: timeline(ESCAPES)([0, ...fromTo(start, down, 40), ESCAPES], (t) => [0, drop(t), 1, 1, t > start && t < down ? 2 * Math.sin(t * 3.1) : 0]) }),
-    ], { within: [[150, sill + 1], [350, sill + 1], [350, 200], [150, 200]] }),
+    ], { within: [[30, sill + 1], [210, sill + 1], [210, 200], [30, 200]] }),
     puff(ESCAPES, [[x - 12, 194, 4], [x + 12, 194, 4]], [x, 194], [0, -5], 1.7, down, 1.3),
   ];
 };
