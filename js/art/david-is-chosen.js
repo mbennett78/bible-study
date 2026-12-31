@@ -42,7 +42,7 @@ const ARRIVES = 12;
 const heIsTheOne = () => at(HILLS,
   paint(beam(196, 150), { held: [0, 0, 1], at: timeline(ARRIVES)([0, 5, 7, ARRIVES], (t) => [0, 0, t < 6 ? 0 : 1]) }),
   someone(JESSE, 330, { size: 108, ...LEFT }), someone(SAMUEL, 66, { size: 118, ...LEFT }),
-  walking(ARRIVES, [put("david", 400, 196, 90, { ...LEFT, ...still })], [[0.3, 400, 196], [5, 196, 196]], { step: 0.4, hop: 3, held: [-204, 0] }),
+  walking(ARRIVES, [put("david_ready", 400, 196, 90, { ...LEFT, ...still })], [[0.3, 400, 196], [5, 196, 196]], { step: 0.4, hop: 3, held: [-204, 0] }),
 );
 const POURS = 13;
 const pours = () => {
@@ -53,7 +53,7 @@ const pours = () => {
     paint(beam(ox, 150), { held: [0, 0, 1], at: timeline(POURS)([0, 5, 8, POURS], (t) => [0, 0, t < 6 ? 0 : 1]) }),
     ...[["man_blue", 24, 88], ["simeon", 250, 84], ["young_man_standing", 288, 84], ["silas", 326, 86]].map(([name, sx, big]) => someone(name, sx, { y: 166, size: big, flip: sx > 200 })),
     someone(JESSE, 338, { size: 104, ...LEFT }),
-    someone("david", ox + 6, { y: 198, size: 74, ...LEFT }),
+    someone("david_ready", ox + 6, { y: 198, size: 74, ...LEFT }),
     put(SAMUEL, x, y, size, { ...LEFT, ...still }),
     // The oil runs down in a thin golden stream onto his hair.
     paint(`<path d="M${ox} ${oy} C ${ox + 5} ${oy + 3}, ${ox + 5} ${oy + 9}, ${ox + 5} ${oy + 17} M${ox + 5} ${oy + 17} C ${ox - 1} ${oy + 19}, ${ox - 4} ${oy + 23}, ${ox - 6} ${oy + 29} M${ox + 5} ${oy + 17} C ${ox + 11} ${oy + 19}, ${ox + 14} ${oy + 23}, ${ox + 15} ${oy + 28}" fill="none" stroke="#b8791f" stroke-width="4.600" stroke-linecap="round"/><path d="M${ox} ${oy} C ${ox + 5} ${oy + 3}, ${ox + 5} ${oy + 9}, ${ox + 5} ${oy + 17} M${ox + 5} ${oy + 17} C ${ox - 1} ${oy + 19}, ${ox - 4} ${oy + 23}, ${ox - 6} ${oy + 29} M${ox + 5} ${oy + 17} C ${ox + 11} ${oy + 19}, ${ox + 14} ${oy + 23}, ${ox + 15} ${oy + 28}" fill="none" stroke="#f6c945" stroke-width="3" stroke-linecap="round"/>`,
@@ -65,7 +65,7 @@ const pours = () => {
 /* ---------- The king's harp player ---------- */
 const TRIP = 13;
 const setsOff = () => downTheRoad(TRIP, GREEN_ROAD, [
-  ["donkey", 166, 92, 193, [put("bread_basket", 156, 156, 34, { shade: false, ...still })]], ["david", 240, 94], ["goat", 82, 54, 197],
+  ["donkey", 166, 92, 193, [put("bread_basket", 156, 156, 34, { shade: false, ...still })]], ["david_ready", 240, 94], ["goat", 82, 54, 197],
 ], { hop: 1.2 });
 const PLAYS = 14;
 const playsForSaul = () => at("stone_hall",
@@ -90,7 +90,7 @@ const PAGES = [
   { from: 14, words: "The Spirit of the LORD has left King Saul, and now he is very troubled. His servants want to help him.", seconds: 11, parts: at("stone_hall", put("saul_sad_on_throne", 200, 196, 130, still), someone("servant_empty_hands", 76, { size: 102 }), someone("servant_male_jug", 318, { size: 98, ...LEFT })) },
   { from: 18, words: "“I have seen a son of Jesse of Bethlehem who knows how to play the harp,” says one of them. So Saul sends for David.", seconds: 11, parts: at("stone_hall", someone("servant_empty_hands", 118, { size: 106 }), someone("saul_talking", 238, { size: 124, ...LEFT })) },
   { from: 20, words: "Jesse sends gifts for the king: bread, wine and a young goat. David sets off, and a donkey carries the load.", seconds: TRIP, parts: setsOff() },
-  { from: 21, words: "Saul loves David very much, and he asks Jesse to let him stay.", seconds: 10, parts: at("stone_hall", someone("saul_talking", 136, { size: 122 }), someone("david", 222, { size: 96, ...LEFT })) },
+  { from: 21, words: "Saul loves David very much, and he asks Jesse to let him stay.", seconds: 10, parts: at("stone_hall", someone("saul_talking", 136, { size: 122 }), someone("david_ready", 222, { size: 96, ...LEFT })) },
   { from: 23, words: "Whenever the king is troubled, David picks up his harp and plays. Then Saul feels better.", seconds: PLAYS, parts: playsForSaul() },
 ];
 export const davidIsChosen = (chapter) =>

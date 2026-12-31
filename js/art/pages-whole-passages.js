@@ -312,8 +312,10 @@ export const WHOLE_PASSAGES = {
         "“You must not strip your vineyard bare or gather its fallen grapes. Leave them for the poor and the foreigner. I am the LORD your God.”",
         "hill_country_olive_fig_trees",
         [
+          ["grapevine", 38, 62, { y: 92, shade: false, loop: "" }],
+          ["grapevine", 322, 62, { y: 86, shade: false, loop: "" }],
           ["old_woman_standing", 104, 106, { talks: true, start: 5 }],
-          ["bread_basket", 168, 52, { y: 194, loop: "" }],
+          ["grapevine", 170, 44, { y: 197, loop: "" }],
           ["young_woman_joyful_gold", 236, 108, { ...LEFT, bows: true }],
           ["boy_standing", 292, 84, LEFT],
         ],
@@ -373,7 +375,7 @@ export const WHOLE_PASSAGES = {
         [
           ["wilderness_tents", 180, 104, SKY],
           ["moses_staff_solemn", 122, 120],
-          ["elder_red", 232, 114, LEFT],
+          ["aaron_priest", 232, 114, LEFT],
         ],
       ],
       [
@@ -382,7 +384,7 @@ export const WHOLE_PASSAGES = {
         "wilderness_desert_road",
         [
           ["wilderness_tents", 180, 104, SKY],
-          ["elder_red", 82, 116, { talks: true }],
+          ["aaron_priest", 82, 116, { talks: true }],
           ["young_woman_standing_rust", 182, 108, LEFT],
           ["boy_standing", 234, 84, LEFT],
           ["man_green", 290, 110, LEFT],
@@ -419,7 +421,7 @@ export const WHOLE_PASSAGES = {
         "“So they shall put My name on the Israelites, and I will bless them.”",
         "hill_country_olive_fig_trees",
         [
-          ["elder_red", 84, 112],
+          ["aaron_priest", 84, 112],
           ["young_man_joyful_rust", 160, 108],
           ["young_woman_joyful_plum", 224, 106],
           ["girl_joyful", 282, 84, { ...LEFT, hops: true }],

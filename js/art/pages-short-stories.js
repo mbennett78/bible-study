@@ -130,9 +130,9 @@ const SCENES = [
     "Skilled workers make beautiful clothes for Aaron, the priest. The names of Israel’s twelve tribes go over his heart.",
     "wilderness_desert_road",
     [
-      ["servant_female_basket", 84, 108, { talks: true }],
+      ["woman_brings_thread", 84, 108, { talks: true }],
       ["moses_staff_solemn", 172, 116],
-      ["elder_red", 266, 116, LEFT],
+      ["aaron_priest", 266, 116, LEFT],
     ],
   ],
   [
@@ -152,7 +152,7 @@ const SCENES = [
     "wilderness_desert_road",
     [
       ["moses_staff_solemn", 92, 118, { talks: true }],
-      ["servant_female_basket", 180, 104, LEFT],
+      ["woman_brings_gifts", 180, 104, LEFT],
       ["man_blue", 246, 108, { ...LEFT, hops: true }],
       ["servant_male_jug", 308, 104, LEFT],
     ],
@@ -163,7 +163,7 @@ const SCENES = [
     "Once a year, the priest asks God to forgive all the people. A goat is sent far away, to show that their sins are carried off.",
     "desert_dusk",
     [
-      ["elder_red", 110, 116],
+      ["aaron_priest", 110, 116],
       ["goat", 252, 80],
     ],
   ],
@@ -200,7 +200,7 @@ const SCENES = [
     [
       ["wilderness_tents", 180, 104, { y: 142, shade: false, loop: "" }],
       ["moses_staff_solemn", 92, 116],
-      ["elder_red", 160, 110],
+      ["aaron_priest", 160, 110],
       ["man_blue", 236, 104, LEFT],
       ["man_green", 296, 106, LEFT],
     ],

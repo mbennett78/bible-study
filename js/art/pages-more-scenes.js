@@ -1046,7 +1046,7 @@ const MORE_SCENES = {
         [
           ["abraham_praying", 118, 104, { bows: true }],
           ["man_blue", 214, 110, { ...LEFT, talks: true }],
-          ["elder_red", 284, 112, LEFT],
+          ["leader_gray", 284, 112, LEFT],
         ],
       ],
       [
@@ -1055,7 +1055,7 @@ const MORE_SCENES = {
         "ancient_fortress_gate",
         [
           ["abraham", 112, 118],
-          ["elder_red", 226, 114, { ...LEFT, talks: true }],
+          ["leader_gray", 226, 114, { ...LEFT, talks: true }],
           ["man_green", 300, 108, LEFT],
         ],
       ],
@@ -1065,7 +1065,7 @@ const MORE_SCENES = {
         "ancient_fortress_gate",
         [
           ["abraham_praying", 112, 104, { bows: true }],
-          ["elder_red", 226, 114, LEFT],
+          ["leader_gray", 226, 114, LEFT],
           ["man_green", 300, 108, LEFT],
         ],
       ],
@@ -1075,7 +1075,7 @@ const MORE_SCENES = {
         "ancient_fortress_gate",
         [
           ["abraham", 112, 118],
-          ["elder_red", 226, 114, { ...LEFT, talks: true }],
+          ["leader_gray", 226, 114, { ...LEFT, talks: true }],
           ["man_green", 300, 108, LEFT],
         ],
       ],
@@ -1085,7 +1085,7 @@ const MORE_SCENES = {
         "village_road",
         [
           ["abraham", 92, 118, { bows: true }],
-          ["elder_red", 248, 114, LEFT],
+          ["leader_gray", 248, 114, LEFT],
           ["man_blue", 316, 106, LEFT],
         ],
         { front: scales(170, 190) },
@@ -2360,7 +2360,7 @@ const MORE_SCENES = {
         [
           ["man_blue", 92, 110, { bows: true }],
           ["wheat_tall", 172, 84, { y: 194, loop: "" }],
-          ["elder_red", 258, 116, LEFT],
+          ["aaron_priest", 258, 116, LEFT],
         ],
       ],
       [
@@ -2370,7 +2370,7 @@ const MORE_SCENES = {
         [
           ["young_woman_standing_gold", 104, 108, { bows: true }],
           ["bread_basket", 176, 52, { y: 194, loop: "" }],
-          ["elder_red", 256, 116, LEFT],
+          ["aaron_priest", 256, 116, LEFT],
         ],
       ],
       [
@@ -2396,7 +2396,7 @@ const MORE_SCENES = {
         27,
         "Then comes the Day of Atonement. It is a quiet, serious day. Nobody works, and the priest makes an offering for the people’s sins.",
         "desert_dusk",
-        [["elder_red", 180, 120, { bows: true }]],
+        [["aaron_priest", 180, 120, { bows: true }]],
         { light: 180 },
       ],
       [

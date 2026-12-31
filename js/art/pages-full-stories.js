@@ -15,7 +15,7 @@ import {
   throneOfFire,
   withTheClouds,
 } from "./the-prophets.js";
-import { storybook } from "./picture-book.js";
+import { backdrop, storybook } from "./picture-book.js";
 import {
   CLIMBS,
   ESCAPES,
@@ -96,6 +96,10 @@ const cries = { mood: "cry" };
 const angry = { mood: "blush" };
 const criesLeft = { flip: true, mood: "cry" };
 const angryLeft = { flip: true, mood: "blush" };
+
+// The tent where Moses met with God, with the tall cloud at its door (Exodus 33:9).
+const tentOfMeeting = (x, y, size) =>
+  `${tent(x, y, size)}<image href="img/kids/pillar_of_cloud.webp" x="${x - 74}" y="${y - 138}" width="66" height="142"/>`;
 
 // Saul's spear, standing in the ground (1 Samuel 26:7).
 const SPEAR = (x) => `<path d="M${x} 192 L ${x + 4} 92" stroke="#4a2c18" stroke-width="5" stroke-linecap="round"/><path d="M${x} 192 L ${x + 4} 92" stroke="#9a6232" stroke-width="3" stroke-linecap="round"/><path d="M${x + 4} 70 L ${x + 10} 86 L ${x + 4} 95 L ${x - 2} 86 Z" fill="#c3c9cc" stroke="#4a4038" stroke-width="1.6" stroke-linejoin="round"/>`;
@@ -451,14 +455,14 @@ const OLD_TESTAMENT = {
         2,
         "King Abimelech sends for Sarah. In a dream, God tells him that she is married.",
         "palace_night",
-        [["king_red_sad", 180, 122]],
+        [["solomon_asleep", 180, 136, { loop: "breathe" }]],
         { light: 180 },
       ],
       [
         4,
         "The king did not know that Sarah was married. God knows that he did not mean to do wrong.",
         "palace_night",
-        [["king_red_sad", 180, 122]],
+        [["solomon_asleep", 180, 136, { loop: "breathe" }]],
         { light: 180 },
       ],
       [
@@ -738,8 +742,8 @@ const OLD_TESTAMENT = {
         22,
         "Laban chases after them for seven days. In a dream, God warns him to be careful what he says to Jacob.",
         "hills_night",
-        [["elder_red_sad", 180, 120, { shakes: true }]],
-        { behind: tent(296, 170, 0.8, true) },
+        [["eli_asleep", 176, 128, { loop: "breathe" }]],
+        { behind: tent(296, 170, 0.8, true), light: 176 },
       ],
       [
         44,
@@ -857,7 +861,7 @@ const OLD_TESTAMENT = {
         [
           ["jacob_sad", 122, 116, { bows: true }],
           ["young_woman_crying_plum", 210, 108, criesLeft],
-          ["man_green_sad", 278, 108, LEFT],
+          ["old_man_worried", 278, 108, LEFT],
         ],
         { hush: true },
       ],
@@ -1213,12 +1217,10 @@ const OLD_TESTAMENT = {
       [
         12,
         "Jethro brings offerings to God. Then the leaders of Israel come and eat with him.",
-        "desert_bend",
+        "desert_dusk",
         [
-          ["elder_red", 82, 114],
-          ["bread_on_table", 156, 54, { y: 196, loop: "" }],
-          ["moses_staff_solemn", 226, 118, { ...LEFT, comes: 1 }],
-          ["man_green", 298, 108, { ...LEFT, comes: 1 }],
+          ...seated(["elder_red", 62], ["moses_staff_solemn", 132], ["man_green", 234, LEFT], ["man_blue", 304, LEFT]),
+          feast(),
         ],
       ],
       [
@@ -1232,6 +1234,7 @@ const OLD_TESTAMENT = {
           ["man_green", 262, 106, LEFT],
           ["elisha", 322, 104, LEFT],
         ],
+        { many: "worried" },
       ],
       [
         15,
@@ -1386,20 +1389,15 @@ const OLD_TESTAMENT = {
         "God does not hurt them. They see Him, and they eat and drink.",
         "mountain_top",
         [
-          ["moses_staff_solemn", 48, 112],
-          ["elder_red", 112, 110],
-          ["bread_on_table", 180, 56, { y: 196, loop: "" }],
-          ["man_green", 256, 108, LEFT],
-          ["old_man_joyful", 318, 106, LEFT],
+          ...seated(["moses_staff_solemn", 60], ["elder_red", 128], ["man_green", 230, LEFT], ["old_man_joyful", 300, LEFT]),
+          feast(),
         ],
-        { light: 180, many: "calm" },
+        { light: 180 },
       ],
       [
         12,
         "God calls Moses to come higher. He will give him stone tablets with the commandments on them.",
-        "mountain_top",
-        [["moses_staff_solemn", 180, 120]],
-        { light: 180 },
+        { seconds: 9, parts: [backdrop("moses_ascends_sinai")] },
       ],
       [
         13,
@@ -1440,9 +1438,12 @@ const OLD_TESTAMENT = {
       [
         1,
         "God tells Moses to lead the people to the land He promised to Abraham, Isaac and Jacob.",
-        "desert_road_dawn",
-        [["moses_staff_solemn", 180, 120, { bows: true }]],
-        { light: 180 },
+        "wilderness_desert_road",
+        [
+          ["wilderness_tents", 240, 110, { y: 146, shade: false, loop: "" }],
+          ["moses_staff_solemn", 112, 120, { bows: true }],
+        ],
+        { light: 112 },
       ],
       [
         4,
@@ -1462,7 +1463,7 @@ const OLD_TESTAMENT = {
         [
           ["moses_staff_solemn", 122, 118, { comes: -1 }],
         ],
-        { behind: `${tent(262, 172, 1)}<image href="img/kids/pillar_of_cloud.webp" x="188" y="34" width="66" height="142"/>`, light: 222 },
+        { behind: tentOfMeeting(262, 172, 1), light: 222 },
       ],
       [
         10,
@@ -1479,34 +1480,37 @@ const OLD_TESTAMENT = {
         11,
         "The LORD talks with Moses the way a person talks with a friend.",
         "desert_night",
-        [["moses_kneeling_prayer", 180, 118]],
-        { light: 180 },
+        [["moses_kneeling_prayer", 122, 114]],
+        { behind: tentOfMeeting(270, 178, 1.15), light: 230 },
       ],
       [
         12,
         "Moses asks God to go with them. God promises that He will, and that He will give Moses rest.",
         "wilderness_desert_road",
-        [["moses_staff_solemn", 180, 122, { talks: true }]],
-        { light: 180 },
+        [["moses_staff_solemn", 232, 124, { ...LEFT, talks: true }]],
+        { behind: tentOfMeeting(112, 170, 0.95), light: 150 },
       ],
       [
         15,
         "Moses does not want to go anywhere unless God comes with them.",
         "desert_dusk",
-        [["moses_kneeling_prayer", 180, 116, { bows: true }]],
-        { light: 180 },
+        [
+          ["wilderness_tents", 100, 100, { y: 144, shade: false, loop: "" }],
+          ["moses_kneeling_prayer", 226, 118, { bows: true }],
+        ],
+        { light: 226 },
       ],
       [
         17,
         "The LORD says yes. He is pleased with Moses, and He knows him by name.",
         "desert_night",
-        [["moses_staff_solemn", 180, 120]],
-        { light: 180 },
+        [["moses_staff_solemn", 124, 122]],
+        { behind: tentOfMeeting(278, 170, 0.95), light: 150 },
       ],
       [
         18,
         "Moses asks to see God’s glory. God says that nobody can see His face and live.",
-        "desert_road_dawn",
+        "mountain_top",
         [["moses_kneeling_prayer", 180, 116, { bows: true }]],
         { light: 180 },
       ],
@@ -1614,7 +1618,7 @@ const OLD_TESTAMENT = {
         [
           ["moses_staff_solemn", 126, 122, { talks: true }],
           ["man_green", 234, 110, LEFT],
-          ["servant_female_basket", 304, 106, LEFT],
+          ["woman_brings_gifts", 304, 106, LEFT],
         ],
       ],
       [
@@ -1625,7 +1629,7 @@ const OLD_TESTAMENT = {
           ["young_woman_joyful_gold", 60, 106, { comes: -1 }],
           ["water_pitcher", 114, 52, { y: 194, loop: "", comes: -1 }],
           ["old_man_joyful", 176, 110, { comes: -1 }],
-          ["servant_female_basket", 246, 106, { ...LEFT, comes: 1 }],
+          ["woman_brings_gifts", 246, 106, { ...LEFT, comes: 1 }],
           ["young_man_joyful_rust", 312, 108, { ...LEFT, comes: 1 }],
         ],
       ],
@@ -1634,9 +1638,9 @@ const OLD_TESTAMENT = {
         "Women who are good at spinning make thread of blue, purple and red.",
         "desert_palm_road",
         [
-          ["young_woman_standing_blue", 64, 110, { bows: true }],
-          ["young_woman_standing_plum", 134, 110, { bows: true, start: 2 }],
-          ["young_woman_standing_rust", 204, 110, { ...LEFT, bows: true, start: 3 }],
+          ["woman_brings_thread", 60, 112, { talks: true }],
+          ["young_woman_standing_plum", 142, 108, { bows: true, start: 2 }],
+          ["young_woman_standing_rust", 226, 108, { ...LEFT, bows: true, start: 5 }],
         ],
         { behind: tent(292, 172, 0.7) },
       ],
@@ -1671,8 +1675,8 @@ const OLD_TESTAMENT = {
         "Every morning the people bring more gifts, and more, and more!",
         "desert_road_dawn",
         [
-          ["servant_female_basket", 74, 108, { comes: -1 }],
-          ["vegetable_basket", 128, 50, { y: 195, loop: "" }],
+          ["woman_brings_gifts", 74, 108, { comes: -1 }],
+          ["gold_bowls", 128, 50, { y: 195, loop: "" }],
           ["old_man_joyful", 188, 110, { comes: -1 }],
           ["young_woman_joyful_gold", 252, 106, { ...LEFT, comes: 1 }],
           ["servant_male_jug", 316, 106, { ...LEFT, comes: 1 }],
@@ -1684,7 +1688,7 @@ const OLD_TESTAMENT = {
         "wilderness_desert_road",
         [
           ["moses_staff_raised", 116, 120, { talks: true, start: 5 }],
-          ["servant_female_basket", 224, 108, { ...LEFT, comes: 1 }],
+          ["woman_brings_gifts", 224, 108, { ...LEFT, comes: 1 }],
           ["servant_male_jug", 294, 108, { ...LEFT, comes: 1 }],
         ], { many: "calm" },
       ],
@@ -1694,7 +1698,8 @@ const OLD_TESTAMENT = {
         "wilderness_desert_road",
         [
           ["tabernacle_sanctuary", 214, 180, { y: 186, loop: "" }],
-          ["man_blue", 56, 108, { bows: true }],
+          ["man_blue", 44, 106, { bows: true }],
+          ["woman_brings_thread", 104, 100, { y: 194, bows: true, start: 3 }],
         ],
       ],
     ],
@@ -1754,8 +1759,9 @@ const OLD_TESTAMENT = {
         "desert_bend",
         [
           ["wilderness_tents", 180, 104, { y: 142, shade: false, loop: "" }],
-          ["moses_staff_solemn", 126, 120],
-          ["elder_red", 238, 112, LEFT],
+          ["moses_staff_solemn", 96, 120, { talks: true }],
+          ["silver_trumpets", 180, 96, { y: 190, loop: "" }],
+          ["aaron_priest", 264, 112, LEFT],
         ],
       ],
       [
@@ -1826,7 +1832,7 @@ const OLD_TESTAMENT = {
         "wilderness_desert_road",
         [
           ["moses_staff_solemn", 90, 118, { talks: true }],
-          ["elder_red", 190, 112, { ...LEFT, comes: 1 }],
+          ["aaron_priest", 190, 112, { ...LEFT, comes: 1 }],
           ["man_green", 254, 108, { ...LEFT, comes: 1 }],
           ["man_blue", 314, 104, { ...LEFT, comes: 1 }],
         ],
@@ -1849,7 +1855,7 @@ const OLD_TESTAMENT = {
         "desert_palm_road",
         [
           ["young_woman_worried_blue", 76, 114, { talks: true }],
-          ["elder_red_sad", 148, 112, { talks: true, start: 4 }],
+          ["aaron_priest_sad", 148, 112, { talks: true, start: 4 }],
           ["moses_staff_solemn", 270, 118, LEFT],
         ],
         { behind: tent(330, 160, 0.6) },
@@ -1867,7 +1873,7 @@ const OLD_TESTAMENT = {
         [
           ["miriam_ill", 104, 118],
           ["moses_kneeling_prayer", 214, 120, { bows: true }],
-          ["elder_red_sad", 304, 110, LEFT],
+          ["aaron_priest_sad", 304, 110, LEFT],
         ],
       ],
       [
@@ -1877,7 +1883,7 @@ const OLD_TESTAMENT = {
         [
           ["moses_staff_solemn", 92, 116, { comes: -1 }],
           ["young_woman_joyful_blue", 172, 112, { comes: -1 }],
-          ["elder_red", 242, 110, { comes: -1 }],
+          ["aaron_priest", 242, 110, { comes: -1 }],
           ["girl_joyful", 306, 84, { hops: true }],
         ], { many: "calm" },
       ],
@@ -1894,7 +1900,7 @@ const OLD_TESTAMENT = {
           ["young_woman_crying_rust", 64, 110, cries],
           ["man_blue_sad", 134, 108],
           ["girl_scared", 192, 84, { shakes: true }],
-          ["elder_red_sad", 252, 110, LEFT],
+          ["aaron_priest_sad", 252, 110, LEFT],
           ["youth_rust_sad", 318, 94, { ...LEFT, shakes: true }],
         ], { many: "worried" },
       ],
@@ -1938,7 +1944,7 @@ const OLD_TESTAMENT = {
         "desert_bend",
         [
           ["moses_staff_solemn", 90, 118],
-          ["elder_red", 190, 114, { ...LEFT, comes: 1 }],
+          ["aaron_priest", 190, 114, { ...LEFT, comes: 1 }],
           ["man_green", 262, 108, { ...LEFT, talks: true }],
         ],
       ],
@@ -1955,7 +1961,7 @@ const OLD_TESTAMENT = {
         "desert_bend",
         [
           ["moses_staff_solemn", 78, 118, { talks: true }],
-          ["elder_red", 170, 114, LEFT],
+          ["aaron_priest", 170, 114, LEFT],
           ["man_green", 240, 110, { ...LEFT, comes: 1, talks: true, start: 3 }],
           ["old_man_joyful", 304, 108, LEFT],
         ],
@@ -1975,7 +1981,7 @@ const OLD_TESTAMENT = {
         "desert_bend",
         [
           ["moses_staff_solemn", 110, 116, { talks: true }],
-          ["elder_red", 292, 116, { ...LEFT, bows: true }],
+          ["aaron_priest", 292, 116, { ...LEFT, bows: true }],
         ],
         { behind: buddingStaff(204, 190) },
       ],
@@ -2012,7 +2018,7 @@ const OLD_TESTAMENT = {
         "desert_dusk",
         [
           ["moses_staff_solemn", 124, 116, { bows: true }],
-          ["elder_red_sad", 226, 112, { ...LEFT, bows: true }],
+          ["aaron_priest_sad", 226, 112, { ...LEFT, bows: true }],
         ],
         { hush: true },
       ],
@@ -2022,7 +2028,7 @@ const OLD_TESTAMENT = {
         "wilderness_desert_road",
         [
           ["moses_staff_solemn", 74, 116],
-          ["elder_red_sad", 138, 110],
+          ["aaron_priest_sad", 138, 110],
           ["man_blue_angry", 238, 110, { ...angryLeft, talks: true }],
           ["man_green_sad", 306, 108, { ...LEFT, talks: true, start: 3 }],
         ], { many: "worried" },
@@ -2033,7 +2039,7 @@ const OLD_TESTAMENT = {
         "desert_road_dawn",
         [
           ["moses_kneeling_prayer", 112, 112, { bows: true }],
-          ["elder_red_sad", 58, 108, { bows: true }],
+          ["aaron_priest_sad", 58, 108, { bows: true }],
         ],
         { behind: farTabernacle, light: 270 },
       ],
@@ -2057,7 +2063,7 @@ const OLD_TESTAMENT = {
         12,
         "Moses did not trust God enough to do it God’s way. God says that he will not lead the people into the new land.",
         "desert_dusk",
-        [["moses_staff_solemn", 150, 120], ["elder_red_sad", 226, 112, LEFT]],
+        [["moses_staff_solemn", 150, 120], ["aaron_priest_sad", 226, 112, LEFT]],
         { hush: true, many: "calm" },
       ],
       [
@@ -2066,7 +2072,7 @@ const OLD_TESTAMENT = {
         "desert_hills",
         [
           ["moses_staff_solemn", 236, 112, { comes: -1 }],
-          ["elder_red_sad", 166, 106, { comes: -1 }],
+          ["aaron_priest_sad", 166, 106, { comes: -1 }],
           ["young_man_troubled_blue", 100, 104, { comes: -1 }],
         ],
         { hush: true },
@@ -2077,7 +2083,7 @@ const OLD_TESTAMENT = {
         "mountain_top",
         [
           ["moses_staff_solemn", 134, 116],
-          ["young_man_troubled_blue", 236, 110, LEFT],
+          ["eleazar_priest", 236, 110, LEFT],
         ],
         { hush: true },
       ],
@@ -4047,7 +4053,7 @@ const OLD_TESTAMENT = {
           ["young_woman_joyful_blue", 74, 108, { hops: true }],
           ["young_woman_joyful_gold", 140, 106, { hops: true, start: 1.4 }],
           ["girl_joyful", 194, 84, { hops: true, start: 2 }],
-          ["david", 274, 114, { ...LEFT, comes: 1 }],
+          ["david_glad", 274, 114, { ...LEFT, comes: 1 }],
         ],
       ],
       [
@@ -4056,7 +4062,7 @@ const OLD_TESTAMENT = {
         "stone_hall",
         [
           ["saul_angry", 116, 122, { mood: "blush" }],
-          ["david", 250, 108, { ...LEFT, bows: true }],
+          ["david_ready", 250, 108, { ...LEFT, bows: true }],
         ],
       ],
       [
@@ -4072,7 +4078,7 @@ const OLD_TESTAMENT = {
         28,
         "Saul is afraid of David, because he can see that the LORD is with him.",
         "hills_dusk",
-        [["david", 180, 122]],
+        [["david_ready", 180, 122]],
         { light: 180 },
       ],
     ],
@@ -4659,7 +4665,7 @@ const OLD_TESTAMENT = {
         "A man comes from the battle with torn clothes. He says that King Saul and his son Jonathan are dead.",
         "desert_dusk",
         [
-          ["david_sad", 118, 114],
+          ["david_ready_sad", 118, 114],
           ["youth_rust_sad", 226, 98, { ...LEFT, comes: 1 }],
         ],
         { hush: true },
@@ -5047,7 +5053,7 @@ const OLD_TESTAMENT = {
         "palace_windows",
         [
           ["solomon", 96, 120, { talks: true }],
-          ["youth_rust", 200, 98, { ...LEFT, bows: true, start: 5 }],
+          ["youth_rust_scroll", 200, 98, { ...LEFT, bows: true, start: 5 }],
         ],
       ],
       [
@@ -6800,7 +6806,7 @@ const OLD_TESTAMENT = {
         [
           ["king_red", 112, 120, { talks: true }],
           ["scroll_on_reading_stand", 174, 62, { y: 194, loop: "" }],
-          ["youth_rust", 238, 100, { ...LEFT, bows: true, start: 5 }],
+          ["youth_rust_scroll", 238, 100, { ...LEFT, bows: true, start: 5 }],
         ],
       ],
       [
@@ -6808,7 +6814,7 @@ const OLD_TESTAMENT = {
         "Messengers carry the letters from town to town. Come back to the LORD, the letters say. He is kind, and He will not turn away from you.",
         "village_road",
         [
-          ["youth_rust", 116, 100, { comes: -1, talks: true }],
+          ["youth_rust_scroll", 116, 100, { comes: -1, talks: true }],
           ["man_blue", 220, 110, LEFT],
           ["young_woman_standing_gold", 284, 106, LEFT],
         ],
@@ -7215,7 +7221,7 @@ const OLD_TESTAMENT = {
         [
           ["king_red", 116, 122, { talks: true }],
           ["scroll_on_reading_stand", 176, 62, { y: 194, loop: "" }],
-          ["youth_rust", 244, 100, { ...LEFT, comes: 1 }],
+          ["youth_rust_scroll", 244, 100, { ...LEFT, comes: 1 }],
         ],
       ],
       [
@@ -7739,7 +7745,7 @@ const OLD_TESTAMENT = {
         "palace_night",
         [
           ["king_red", 122, 120],
-          ["youth_rust", 232, 100, LEFT],
+          ["youth_rust_scroll", 232, 100, LEFT],
         ],
       ],
       [
@@ -8061,7 +8067,7 @@ const OLD_TESTAMENT = {
         [
           ["joshua", 130, 118, { talks: true }],
           ["scroll_on_reading_stand", 192, 62, { y: 194, loop: "" }],
-          ["youth_rust", 254, 98, LEFT],
+          ["youth_rust_scroll", 254, 98, LEFT],
         ],
       ],
       [3, "Two men carry the letter all the way to Babylon.", letterCarried],

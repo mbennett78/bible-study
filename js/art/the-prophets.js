@@ -63,7 +63,7 @@ export const eaglesWings = { seconds: SOARS, parts: [
 export const runNotWeary = { seconds: SOARS, parts: downTheRoad(SOARS, GREEN_ROAD, [["youth_rust", 252, 100], ["man_green", 176, 110], ["girl_joyful", 104, 84]], { hop: 5 }) };
 export const straightHighway = { seconds: SOARS, parts: downTheRoad(SOARS, DESERT_ROAD, [["isaiah", 160, 114]]) };
 export const homeAgain = { seconds: SOARS, parts: downTheRoad(SOARS, DESERT_ROAD, [["man_green", 262, 110], ["boy_standing", 206, 84], ["donkey", 136, 92], ["young_woman_joyful_plum", 60, 106]]) };
-export const letterCarried = { seconds: SOARS, parts: downTheRoad(SOARS, DESERT_ROAD, [["youth_rust", 258, 102], ["man_blue", 196, 112], ["camel_saddled", 92, 112]]) };
+export const letterCarried = { seconds: SOARS, parts: downTheRoad(SOARS, DESERT_ROAD, [["youth_rust_scroll", 258, 102], ["man_blue", 196, 112], ["camel_saddled", 92, 112]]) };
 
 // Rain waters the ground, and the seed grows up into wheat.
 const GROWS = 11;

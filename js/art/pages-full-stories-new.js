@@ -2151,7 +2151,7 @@ export const NEW_TESTAMENT = {
         "Barnabas and Saul carry the gifts to the leaders in Judea.",
         "hills_road",
         [
-          ["man_blue", 128, 114, { comes: -1 }],
+          ["man_blue_jar", 128, 114, { comes: -1 }],
           ["paul", 214, 116, { comes: -1 }],
         ],
       ],

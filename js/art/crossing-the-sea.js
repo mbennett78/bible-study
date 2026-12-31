@@ -173,7 +173,7 @@ export const cloudBetweenThem = () => {
   const goes = timeline(BETWEEN_SECONDS)(fromTo(0, BETWEEN_SECONDS, 60), (t) => [178 * (1 - during(t, 0.8, 7)) + 1.2 * Math.sin(t * 0.6), 0]);
   return [
     backdrop("red_sea_camp_night"),
-    picture("egyptian_army_night", 8, 126, 200, 44),
+    picture("egyptian_army_night", 6, 152, 270, 59.2),
     together([pillar("pillar_of_cloud", 142, 158, 196), pillar("pillar_of_fire_tall", 152, 158, 188, { ...appears(BETWEEN_SECONDS, 5.6, 9, 0.82) })], { pace: "linear", held: [0, 0], at: goes }),
     paint(firelight(196, 120, 150, 0.42), appears(BETWEEN_SECONDS, 5.6, 9)),
     turned("israel_crowd_night", 292, 197, 292, 73, stir(BETWEEN_SECONDS)),
@@ -244,13 +244,26 @@ const wobbling = (late, strong = 1) => ({
     return [2 * jolt * Math.sin(t * 3), -1.6 * jolt * Math.abs(Math.sin(t * 12)), 1, 1, strong * (-3.5 + 4.5 * jolt * Math.sin(t * 8.5))];
   }),
 });
+// Its wheel leans one way and the other, deep in the wet sand.
+const loose = {
+  pace: "linear",
+  held: [0, 0, 1, 1, 16],
+  at: timeline(WOBBLE_SECONDS)(fromTo(0, WOBBLE_SECONDS, 90), (t) => [0.8 * Math.sin(t * 3.1), 0, 1, 1, 20 * Math.sin(t * 2.6) + 4 * Math.sin(t * 6.1)]),
+};
+const wetSand = (x, y, wide) => paint(`<image href="img/kids/wet_sand.webp" x="${x - wide / 2}" y="${y}" width="${wide}" height="${(wide * 0.262).toFixed(1)}"/>`);
 export const wheelsWobble = () => [
   backdrop("red_sea_dawn"),
   picture("egyptian_army", 214, 128, 100, 22),
-  turned("war_chariot", 268, 156, 92, 61, wobbling(2.2, -1)),
-  chariot(120, 160, 98, wobbling(1)),
-  chariot(196, 199, 172, wobbling(0)),
-  ...[0.7, 4.4, 8.1].map((start) => puff(WOBBLE_SECONDS, [[128, 194, 9], [144, 197, 11], [164, 196, 9]], [144, 196], [-14, -7], 1.7, start, 1.6)),
+  turned("war_chariot", 278, 160, 100, 66, wobbling(2.2, -2.6)),
+  chariot(106, 158, 100, wobbling(1, 2.2)),
+  wetSand(90, 143, 116),
+  wetSand(290, 145, 120),
+  together(
+    [picture("war_chariot_body", 196, 196, 172, 113.7), paint('<image href="img/kids/war_wheel.webp" x="110" y="132.2" width="27.7" height="49.9"/>', { around: [123.4, 157.6], ...loose })],
+    { around: [190, 190], ...wobbling(0, 1.7) },
+  ),
+  wetSand(166, 163, 230),
+  ...[0.7, 4.4, 8.1].map((start) => puff(WOBBLE_SECONDS, [[112, 184, 8], [126, 187, 10], [142, 186, 8]], [126, 186], [-14, -7], 1.7, start, 1.6)),
 ];
 
 // "In the morning, Moses stretches out his hand": first Moses, then the sea he looks at.

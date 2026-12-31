@@ -91,12 +91,13 @@ const promise = () => [
 const ROCK = `<image href="img/kids/bethel_stone.webp" x="-18.5" y="-66" width="37" height="66.6"/>`;
 const OIL = `<path d="M-8 -60 C -4 -66, 7 -65, 11 -57 C 12 -48, 8 -46, 7 -34 C 6 -28, 3 -28, 2 -36 C 1 -44, -2 -44, -3 -30 C -4 -22, -8 -24, -8 -34 Z" fill="#f2c14a" opacity=".85"/>`;
 const PILLAR = 13;
+const STONE = [216, 0.66];
 const setsUpStone = () => at("desert_road_dawn",
-  someone("jacob", 146, { size: 122 }),
-  paint(ROCK, { around: [0, 0], held: [226, 194, 1, 0.84, 0], at: timeline(PILLAR)([0, 1, 3.4, PILLAR], (t) => [226, t < 2 ? 184 : 194, 1, 0.84, t < 2 ? 88 : 0]) }),
-  paint(`<g transform="translate(226 194) scale(.84)">${OIL}</g>`, { held: [0, 0, 1], at: timeline(PILLAR)([0, 6.8, 8.6, PILLAR], (t) => [0, 0, t < 7 ? 0 : 1]) }),
-  paint('<path d="M211 122 C 219 123, 224 129, 225 142" fill="none" stroke="#f2c14a" stroke-width="3.4" stroke-linecap="round"/>', { held: [0, 0, 0], at: timeline(PILLAR)([0, 6, 6.3, 9.6, 10, PILLAR], (t) => [0, 0, t > 6.1 && t < 9.8 ? 1 : 0]) }),
-  paint('<image href="img/kids/small_jar.webp" x="-16" y="-18" width="32" height="32"/>', { around: [0, 0], held: [190, 130, 0, 0.8, 0], at: timeline(PILLAR)([0, 4.2, 4.6, 5.2, 6, 9.8, 10.6, 11.2, 11.6, PILLAR], (t) => [t > 5.5 && t < 10 ? 196 : 186, t > 5.5 && t < 10 ? 122 : 142, t < 4.4 || t > 11.4 ? 0 : 1, 0.8, t > 5.5 && t < 10 ? 78 : 0]) }),
+  someone("jacob", 146, { size: 122, held: [0, 0, 0], at: timeline(PILLAR)([0, 5, 5.05, PILLAR], (t) => [0, 0, t > 5 ? 0 : 1]) }),
+  someone("jacob_pours", 146, { size: 122, held: [0, 0, 1], at: timeline(PILLAR)([0, 5, 5.05, PILLAR], (t) => [0, 0, t > 5 ? 1 : 0]) }),
+  paint(ROCK, { around: [0, 0], held: [STONE[0], 194, 1, STONE[1], 0], at: timeline(PILLAR)([0, 1, 3.4, PILLAR], (t) => [STONE[0], t < 2 ? 184 : 194, 1, STONE[1], t < 2 ? 88 : 0]) }),
+  paint(`<g transform="translate(${STONE[0]} 194) scale(${STONE[1]})">${OIL}</g>`, { held: [0, 0, 1], at: timeline(PILLAR)([0, 6.8, 8.6, PILLAR], (t) => [0, 0, t < 7 ? 0 : 1]) }),
+  paint('<path d="M193 136 C 204 135, 214 141, 216 154" fill="none" stroke="#f2c14a" stroke-width="3" stroke-linecap="round"/>', { held: [0, 0, 0], at: timeline(PILLAR)([0, 6, 6.4, 10, 10.6, PILLAR], (t) => [0, 0, t > 6.1 && t < 10.2 ? 1 : 0]) }),
 );
 
 const PAGES = {
