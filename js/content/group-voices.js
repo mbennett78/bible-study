@@ -12,24 +12,49 @@ export const GROUP_VOICES = {
   // Walking Through Time: history and the world back then, and what has changed.
   chronological: {
     "GEN.4": {
-      outside: {
-        title: "Where the two rivers meet",
-        read: "Genesis 2 names the Tigris and the Euphrates among Eden's rivers. In southern Iraq, those two feed what was once the largest wetland in Eurasia. Late in the last century most of it was drained. An engineer named Azzam Alwash set out to help bring the water back.",
-        more: "When this article was first printed, in 2004, about 40 percent of the marshes had been flooded again, and tens of thousands of people had returned. It was far from finished. Dams upstream held back much of the water, and what there was could be too salty to drink. Alwash didn't expect to get everything back. He called his project Eden Again. The Bible doesn't tell us where the garden was, only that these rivers were part of its story.",
-        by: "Azzam Alwash worked as an engineer in Los Angeles. He and his wife, Suzie, started Eden Again in 2001.",
-        from: [{ who: "Pat McDonnell Iwair, AramcoWorld, first printed May 2004", url: "https://aramcoworld.com/articles/2023/reviving-eden" }],
+      guide: {
+        heading: "Along the way",
+        at: "GEN.2",
+        verses: "8-15",
+        title: "A garden between rivers",
+        quote: "Now a river flowed out of Eden to water the garden",
+        read: "The first four chapters of Genesis cover the beginning of the world, the first people, and the first family. This study goes through the Bible in the order that things happened, so our walk through time starts here.\nGenesis doesn't give a date for any of this, and Christians have understood the timing in different ways. It does give us some place names. It says that a river flowed out of Eden and divided into four. Two of those four have names that you can still find on a map, the Tigris and the Euphrates, which run through Iraq today. Nobody knows where the garden was.\nAs you look back over these chapters, notice how much of the story is about the land. God plants a garden and puts the man there to take care of it. After Adam and Eve disobey Him, the ground becomes hard to work, and they have to leave. Their son Cain is a farmer. After he kills his brother, God tells him that the ground will no longer grow crops for him.",
+        asks: [
+          ["Look closely", "Read Genesis 2:15 and then 3:17–19. How does Adam's work change?"],
+          ["Then and now", "What place have you lost, or watched change, that you wish you could have back?"],
+          ["Compare", "What did the garden in Genesis 2 have that you find again in Revelation 22?"],
+          ["Look again", "What do you see in Revelation 22 that the garden didn't have?"],
+          [
+            "Pull it together",
+            "From what you've read so far, what has gone wrong that the rest of the story will need to put right?",
+            "The Bible has a long way to go between these two chapters, and this study will take you through all of it.",
+          ],
+        ],
+        outside: {
+          before: 2,
+          title: "Bringing back the water",
+          read: "The Tigris and the Euphrates come together in southern Iraq. For thousands of years they fed a huge wetland there, and the people who lived in it built their houses out of reeds, traveled in slim boats, fished, and kept water buffalo. In the 1990s Saddam Hussein's government drained the marshes on purpose, because rebels could hide in the reeds. An estimated 250,000 people were killed or scattered.",
+          more: "Azzam Alwash had loved the marshes since his father took him there as a boy. By then he was an engineer in Los Angeles. In 2001 he and his wife, Suzie, started a project to bring the water back, and they called it Eden Again. By 2004, when this article was first printed, about 40 percent of the marshes had been flooded again. Thousands of families had come home, and the reeds were growing.\nIt wasn't simple. Dams upstream held back much of the water, and a lot of what did arrive was salty. “We can never expect to restore all the original wetlands,” Alwash said. The article isn't about the garden in the Bible. It does show what it is like for people to lose a place like that, and how hard some will work to get part of it back.",
+          by: "Azzam Alwash is an engineer who grew up in Iraq and moved to the United States.",
+          from: [
+            {
+              who: "Pat McDonnell Iwair, AramcoWorld, first printed May 2004",
+              url: "https://aramcoworld.com/articles/2023/reviving-eden",
+            },
+          ],
+        },
+        connect: {
+          before: 3,
+          at: "REV.22",
+          verses: "1-5",
+          title: "The river at the end of the Bible",
+          read: "The Bible starts with a garden, a river and a tree of life, and it comes back to them on its last page. In Revelation 22, John sees a river as clear as crystal, flowing from the throne of God through the middle of a city. The tree of life grows on both sides of it, and its leaves are “for the healing of the nations.”\nJohn says that there will no longer be any curse. In Genesis 3, Adam and Eve hid from God. Here, His people will see His face.",
+        },
+        live: {
+          try: "Take care of one small piece of ground this week: a pot, a yard, a stretch of sidewalk.",
+          pray: "Tell God about a place or a time that you miss. Thank Him for one good thing that you had there.",
+        },
       },
-      asks: [
-        [
-          "Then and now",
-          "In Genesis 2:15 the man is put in the garden “to cultivate and keep it.” In 3:23 he is sent out to work the ground. What has changed between those two verses, and what is still the same?",
-        ],
-        [
-          "Connect it",
-          "Alwash worked on something he knew he couldn't fully restore. What makes that kind of work worth doing? Where do you see hope for something broken in Genesis 3 and 4?",
-        ],
-      ],
-      live: "Take care of one small piece of ground this week: a pot, a yard, a stretch of sidewalk.",
     },
     "GEN.9": {
       outside: {
@@ -2394,6 +2419,57 @@ export const GROUP_VOICES = {
         ["Look closely", "Read 5:6–11. What comes just before verse 7 and just after it? What does that add?"],
       ],
       live: "Write down three worries and today's date, and pray over the list. Look at it again in a month.",
+    },
+  },
+  general: {
+    "GEN.4": {
+      guide: {
+        heading: "Look closely",
+        at: "GEN.4",
+        verses: "1-16",
+        title: "My brother's keeper",
+        quote: "Am I my brother’s keeper?",
+        read: "The first four chapters of Genesis tell about the beginning of the world and its first family. This study is called The Great Commandments. When someone asked Jesus which commandment was the greatest, He named two: love God with all your heart, soul and mind, and love your neighbor as yourself. He said that all the Law and the Prophets depend on them (Matthew 22:36–40). We'll look for both as we read, beginning here.\nIn the garden, Adam and Eve have what they need, and one command to keep. They break it, and then they hide from God. In the next chapter the trouble spreads to the family. Cain and Abel each bring God an offering, and God accepts Abel's and not Cain's. Cain is angry. God talks with him and warns him, but Cain kills his brother. When God asks him where Abel is, Cain answers with a question of his own.\nAs you read, notice what happens between people and God, and then what happens between one person and another.",
+        asks: [
+          ["Look closely", "Read Genesis 4:3–9 again. What does God say to Cain before Cain hurts anyone?"],
+          [
+            "What it means",
+            "How would you answer Cain's question?",
+            "God had put Adam in the garden “to cultivate and keep it” (2:15). “Keep” there and “keeper” here come from the same Hebrew word, which is about watching over something.",
+          ],
+          ["Your own life", "Who do you know that might need somebody to check on them?"],
+          ["Compare", "John puts Cain and Jesus side by side. What is the biggest difference that you see between them?"],
+          [
+            "Pull it together",
+            "How do you see loving God and loving other people connected in these four chapters?",
+            "Adam and Eve turned away from God in chapter 3, and one of their sons turned on his brother in chapter 4.",
+          ],
+        ],
+        outside: {
+          before: 3,
+          title: "Who would have knocked on the door?",
+          read: "In July 1995 a week of terrible heat hit Chicago. By one count, 739 more people died than in a usual week. Eric Klinenberg, a sociologist, wanted to know why some people lived through it and others didn't. The heat was only part of the answer. Hundreds of those who died were alone.",
+          more: "He found that it mattered a great deal whether other people were close by. A neighborhood with a busy street life had a much lower death rate than one that stores, employers and many of the neighbors had left. The people in the most danger lived by themselves, didn't go out every day, or had nobody near them to call on. Older women did better than older men, and he thinks that one reason is that they had kept up their friendships.\nHe also says that fear made things worse, because many people in the city didn't trust their neighbors. His study is about a city in a heat wave, and Genesis 4 is about two brothers in a field. Both of them leave us with the same question about who is looking out for whom.",
+          by: "Eric Klinenberg is a sociologist who wrote the book Heat Wave.",
+          from: [
+            {
+              who: "An interview with Eric Klinenberg, University of Chicago Press, 2002",
+              url: "https://www.press.uchicago.edu/Misc/Chicago/443213in.html",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "1JN.3",
+          verses: "11-18",
+          title: "John remembers Cain",
+          read: "Near the end of the Bible, John writes to some Christians about loving one another, and he brings up Cain. He tells them not to be like him. Then he tells them what love looks like instead: “Jesus laid down His life for us, and we ought to lay down our lives for our brothers” (3:16).\nJohn doesn't leave it there. He gives an everyday example. If we have what we need, and we see someone who doesn't, love does something about it.",
+        },
+        live: {
+          try: "Check on one person this week who lives alone or has been quiet lately. A call or a knock is enough.",
+          pray: "Ask God to show you one person He would like you to look out for.",
+        },
+      },
     },
   },
 };

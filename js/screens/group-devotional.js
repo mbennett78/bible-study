@@ -4,18 +4,21 @@
 //
 // Every answer is kept with the chapter or the study its question came from, just as it always was. So answers
 // written before there were groups are still here, and starting a study over finds them all.
-import { devotionalFor, sceneFor, studyGuide, voiceFor } from "../content/devotionals.js";
+import { devotionalAt, devotionalFor, sceneFor, studyGuide, voiceFor } from "../content/devotionals.js";
 import { groupAt } from "../content/reading-groups.js";
 import { esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 import {
+  answersOn,
   drawDevotional,
+  drawGuide,
   drawQuestions,
   isHandled,
   keepAnswers,
   outsideHtml,
   statusOf,
 } from "./devotional.js";
+import { journalLocked } from "./journal-lock.js";
 
 // The group being read, or null when they aren't on a path, or the group is one chapter with no study of its own.
 export function groupHere(book, chapter) {
@@ -64,14 +67,20 @@ const voiceRef = (group, voice) => voice.at || `${group.book}.${group.last}`;
 // to finish it.
 const voiceStarted = (group) => {
   const voice = voiceFor(group);
-  return !!voice?.asks.some(([, ask]) => isHandled(voiceRef(group, voice), ask));
+  return !!asksOf(voice)?.some(([, ask]) => isHandled(voiceRef(group, voice), ask));
 };
+
+// A voice that has been written as a whole study to follow from top to bottom has a "guide".
+const asksOf = (voice) => voice?.guide?.asks || voice?.asks;
 
 // "done", "started" or "" for a group. A chapter finished on its own counts as handled here too.
 export function groupStatus(group) {
   if (group.study) return statusOf(group.study);
-  const { done } = store.entry(markId(group)) || {};
+  const { done } = store.entry(markId(group)) || {},
+    voice = voiceFor(group);
   if (done) return "done";
+  if (done !== false && voice?.guide?.asks.every(([, ask]) => isHandled(voiceRef(group, voice), ask)))
+    return "done";
   const handled = pick(group).flatMap(({ chapter, questions }) => {
     const ref = `${group.book}.${chapter}`;
     return questions.map((q) => statusOf(ref) === "done" || isHandled(ref, q.ask));
@@ -80,8 +89,15 @@ export function groupStatus(group) {
   return handled.some(Boolean) || voiceStarted(group) ? "started" : "";
 }
 
+// The study to follow for this group, from its part or its voice, once it has been written that way.
+function guideFor(group) {
+  const focus = group.study && devotionalAt(group.study)?.focus;
+  return focus?.connect ? focus : voiceFor(group)?.guide;
+}
+
 // How many questions wait at the end of a group.
 export const groupCount = (group) =>
+  guideFor(group)?.asks.length ||
   Math.min(
     8,
     pick(group).reduce((n, p) => n + p.questions.length, 0) +
@@ -90,7 +106,7 @@ export const groupCount = (group) =>
 
 // Draws the chapters' questions, each under its chapter's name.
 function drawPicked(box, group, onChange) {
-  const picked = group.study ? pick(group).slice(0, 4) : pick(group);
+  const picked = guideFor(group) || group.study ? pick(group).slice(0, 4) : pick(group);
   for (const { chapter, questions } of picked) {
     const part = document.createElement("section");
     part.innerHTML = `<h3 class="dg-chapter">${esc(group.name.replace(/ [\d–]+$/, ""))} ${chapter}</h3><div></div>`;
@@ -104,15 +120,41 @@ function drawPicked(box, group, onChange) {
 function drawVoice(box, group, onChange) {
   const voice = voiceFor(group);
   if (!voice) return;
+  if (voice.guide) return drawGuide(box, voiceRef(group, voice), voice.guide, onChange);
   box.innerHTML = `${outsideHtml(voice.outside)}<div class="dg-asks"></div>
     <p class="dg-try"><b>One thing to try:</b> ${esc(voice.live)}</p>`;
   const asks = voice.asks.map(([about, ask]) => ({ about, ask }));
   drawQuestions(box.querySelector(".dg-asks"), voiceRef(group, voice), asks, onChange);
 }
 
+// What they answered on these chapters before the questions changed, with the words they were answering.
+function drawEarlier(box, group, onChange) {
+  if (!box || journalLocked()) return;
+  const voice = voiceFor(group),
+    now = new Set([
+      ...pick(group).flatMap((p) => p.questions.map((q) => q.ask)),
+      ...asksOf(voice).map(([, ask]) => ask),
+    ]);
+  for (const chapter of group.chapters) {
+    const ref = `${group.book}.${chapter}`,
+      old = answersOn(ref).filter((e) => e.text && !now.has(e.title));
+    if (!old.length) continue;
+    if (!box.children.length) box.innerHTML = "<h3>Your earlier answers</h3>";
+    const part = document.createElement("div");
+    drawQuestions(
+      part,
+      ref,
+      old.map((e) => ({ ask: e.title })),
+      onChange,
+    );
+    box.append(part);
+  }
+}
+
 // Where these chapters are in the story: who, when and why. It comes first, so nobody starts in the middle.
+// A study to follow begins with that itself.
 const sceneHtml = (group) => {
-  const scene = sceneFor(group)?.scene;
+  const scene = !guideFor(group) && sceneFor(group)?.scene;
   return scene
     ? `<section class="dg-scene"><p class="dv-about">Where we are</p><p>${esc(scene)}</p></section>`
     : "";
@@ -127,6 +169,16 @@ const storyHtml = (group) => {
     : "";
 };
 
+// The places for a group's questions, in order. Next to a whole study, the chapters' own questions are folded away.
+function bodyHtml(group) {
+  const guide = guideFor(group),
+    folded = `${storyHtml(group)}<details class="dv-extra"><summary>One more from each chapter</summary><div class="dg-picked"></div></details>`;
+  if (group.study) return `<div class="dg-study"></div>${folded}`;
+  if (guide) return `<div class="dg-voice dv-study dv-focus"></div>${folded}<div class="dg-earlier"></div>`;
+  return `<p class="muted dv-say">You've read ${esc(group.name)}. Think it over, talk about it, or write. Skip any you like.</p>
+    <div class="dg-picked"></div><div class="dg-voice"></div>${storyHtml(group)}`;
+}
+
 // Puts a group's questions in the card, or in the split screen ("card" false), which has a list and an ✕ of its
 // own. "onChange" is told when something is answered, skipped or finished.
 export function drawGroup(host, group, { card = true, onChange, onCheck, onClose }) {
@@ -139,7 +191,7 @@ export function drawGroup(host, group, { card = true, onChange, onCheck, onClose
       : ""
   }
     ${sceneHtml(group)}
-    ${group.study ? `<div class="dg-study"></div>${storyHtml(group)}<details class="dv-extra"><summary>One more from each chapter</summary><div class="dg-picked"></div></details>` : `<p class="muted dv-say">You've read ${esc(group.name)}. Think it over, talk about it, or write. Skip any you like.</p><div class="dg-picked"></div><div class="dg-voice"></div>${storyHtml(group)}`}
+    ${bodyHtml(group)}
     ${group.study ? "" : `<div class="dg-end"></div>`}`;
   host.querySelector("[data-dg=check]")?.addEventListener("click", onCheck);
   host.querySelector("[data-dg=close]")?.addEventListener("click", onClose);
@@ -164,5 +216,6 @@ export function drawGroup(host, group, { card = true, onChange, onCheck, onClose
   if (group.study) drawDevotional(host.querySelector(".dg-study"), group.study, { onChange });
   else drawVoice(host.querySelector(".dg-voice"), group, changed);
   drawPicked(host.querySelector(".dg-picked"), group, changed);
+  drawEarlier(host.querySelector(".dg-earlier"), group, changed);
   showEnd();
 }

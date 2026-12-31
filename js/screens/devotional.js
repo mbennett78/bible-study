@@ -29,7 +29,7 @@ import { renderJournal, renderJournalList, unlockButton } from "./journal.js";
 import { renderNotesList } from "./my-notes.js";
 import { keyRef } from "./my-reading.js";
 import { goPassage } from "./open-passages.js";
-import { showBeside } from "./read-modes.js";
+import { showBeside, showPassageBeside } from "./read-modes.js";
 
 // The entry that holds the answer to one question. It's the same on every device, so two devices
 // never end up with two answers to one question: "dv-RUT.2-1x9k3f".
@@ -85,7 +85,8 @@ export function statusOf(ref) {
   const handled = (ask) => [...answered, ...skipped].includes(answerId(ref, ask));
   const short = [...d.think.map((x) => x.ask), d.reflect],
     focus = d.focus?.asks.map(([, ask]) => ask);
-  if (done !== false && (short.every(handled) || focus?.every(handled))) return "done";
+  // "was" holds the questions a study had before it was rewritten: whoever finished those stays finished.
+  if (done !== false && [short, focus, d.focus?.was].some((asks) => asks?.every(handled))) return "done";
   return answered.length || skipped.length ? "started" : "";
 }
 
@@ -191,6 +192,13 @@ const shortHtml = (ref, d, show) => `${d.think.map(show).join("")}
       <p>${esc(d.read)}</p></div>
     ${show({ about: "To reflect on", ask: d.reflect })}`;
 
+// A text with a line break between its paragraphs.
+const paragraphs = (text) =>
+  text
+    .split("\n")
+    .map((p) => `<p>${esc(p)}</p>`)
+    .join("");
+
 // The outside piece of a study: who said it, what it says in our own short words, and where to read it.
 export const outsideHtml = ({
   title,
@@ -200,25 +208,36 @@ export const outsideHtml = ({
   from,
   kind = "Another voice",
 }) => `<aside class="dv-voice"><p class="dv-about">${esc(kind)}</p><h4>${esc(title)}</h4>
-    <p>${esc(read)}</p>${more ? `<p>${esc(more)}</p>` : ""}${by ? `<p class="dv-by">${esc(by)}</p>` : ""}<p class="dv-from">From: ${from.map(({ who, url }) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(who)} ↗</a>`).join(" · ")}</p></aside>`;
+    ${paragraphs(read)}${more ? paragraphs(more) : ""}${by ? `<p class="dv-by">${esc(by)}</p>` : ""}<p class="dv-from">From: ${from.map(({ who, url }) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(who)} ↗</a>`).join(" · ")}</p></aside>`;
 
-// A part of a study path with that path's own focus ("Inside the scene"): one passage and three or four
-// questions that go deeper as they go, with a writer, an article or some research just above the question that
-// builds on it. It is one sitting, so everything else the part has is folded below.
-function focusHtml(ref, d, show, card) {
-  const f = d.focus;
-  const question = ([about, ask], i) =>
-    `${f.outside?.before === i + 1 ? outsideHtml(f.outside) : ""}${show({ about, ask })}`;
-  return `<section class="dv-study dv-focus"><p class="dv-about">${esc(f.heading)}</p>
-    <div class="dv-read"><h3>${esc(f.title)}</h3>
-      <blockquote>${quoted(f.quote)} <cite>${esc(rangeOf(ref, f))}, BSB</cite></blockquote>
-      <p>${esc(f.read)}</p></div>
+// Another passage to put next to this one: a short summary for whoever doesn't read it all, and a button that
+// opens it beside the page.
+const connectHtml = ({ at, verses, title, read }) => `<aside class="dv-connect">
+    <p class="dv-about">Making connections</p><h4>${esc(title)}</h4>
+    <p>Read ${esc(rangeOf(at, { verses }))}. Here is what happens there.</p>${paragraphs(read)}
+    <button type="button" class="small" data-dv-beside="${esc(`${at}.${parseInt(verses)}`)}">◫ Open ${esc(keyRef(at).name)} in split screen</button></aside>`;
+
+// One study with its path's own focus ("Inside the scene"), written to be followed from top to bottom: what
+// these chapters are about, then one question at a time. An article or some research, and another passage to
+// compare, each come just before the question that builds on them ("before"). A question may have a line or two
+// that leads into it. An older one, not rewritten yet, has its quote first and no passage to compare.
+export function guideHtml(f, show) {
+  const comesFirst = (x, i) => x?.before === i + 1;
+  const question = ([about, ask, lead], i) =>
+    `${comesFirst(f.outside, i) ? outsideHtml(f.outside) : ""}${comesFirst(f.connect, i) ? connectHtml(f.connect) : ""}
+    ${lead ? `<p class="dv-lead">${esc(lead)}</p>` : ""}${show({ about, ask })}`;
+  const quote = `<blockquote>${quoted(f.quote)} <cite>${esc(rangeOf(f.at, f))}, BSB</cite></blockquote>`,
+    read = paragraphs(f.read);
+  return `<p class="dv-about">${esc(f.heading)}</p>
+    <div class="dv-read"><h3>${esc(f.title)}</h3>${f.connect ? read + quote : quote + read}</div>
     <button type="button" class="small" data-dv-open="${esc(`${f.at}.${parseInt(f.verses)}`)}">📖 Open ${esc(keyRef(f.at).name)}</button>
-    ${card ? besideButton : ""}
     ${f.asks.map(question).join("")}
-    ${weekRow(f, show)}</section>
-    <details class="dv-extra"><summary>More to explore</summary>${shortHtml(ref, d, show)}${passageRows(ref, d, show)}${weekRow(d, show)}</details>`;
+    ${weekRow(f, show)}`;
 }
+
+// A part of a study path that has its own focus. It is one sitting, so everything else the part has is folded below.
+const focusHtml = (ref, d, show) => `<section class="dv-study dv-focus">${guideHtml(d.focus, show)}</section>
+    <details class="dv-extra"><summary>More to explore</summary>${shortHtml(ref, d, show)}${passageRows(ref, d, show)}${weekRow(d, show)}</details>`;
 
 // Every question on a devotional, in the order of the page.
 const allAsks = (d) => [
@@ -264,7 +283,7 @@ function devotionalHtml(ref, d, { close, locked }) {
   }
     <p class="muted dv-say">On your own or with others. Think it over, talk about it, or write. Skip any you like.</p>
     ${locked ? `<div data-dv-lock></div>` : ""}
-    ${d.focus ? focusHtml(ref, d, show, close) : `${shortHtml(ref, d, show)}${studyHtml(ref, d, show, close)}`}
+    ${d.focus ? focusHtml(ref, d, show) : `${shortHtml(ref, d, show)}${studyHtml(ref, d, show, close)}`}
     ${earlier.length ? `<h3>Your earlier answers</h3>${earlier.map((e) => show({ ask: e.title })).join("")}` : ""}
     <details class="dv-extra"><summary>${d.extra ? "More questions, if you'd like them" : "Go further"}</summary>${(d.extra || []).map(show).join("")}
       <p class="dv-more">${d.extra ? "<b>Go further:</b> " : ""}${[...(d.more || []), studyGuide(keyRef(chapterOf(ref)).book)].map((m) => `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.who)}: ${esc(m.what)} ↗</a>`).join(" · ")}</p>
@@ -302,13 +321,7 @@ export function drawDevotional(host, ref, { close = false, onChange = () => {} }
     keepAnswers();
     showBeside("devotional");
   });
-  host.querySelectorAll("[data-dv-open]").forEach((b) =>
-    b.addEventListener("click", () => {
-      keepAnswers();
-      const [book, chapter, verse] = b.dataset.dvOpen.split(".");
-      goPassage(book, Number(chapter), Number(verse));
-    }),
-  );
+  wirePassages(host);
   // "redraw" shows a skip, a finish or a delete everywhere the devotional is showing.
   const redraw = () => {
     drawDevotional(host, ref, { close, onChange });
@@ -324,10 +337,44 @@ export function drawDevotional(host, ref, { close = false, onChange = () => {} }
   showEnding(host, ref);
 }
 
+// Connects the buttons that open a passage: in its own place, or beside what they're doing.
+function wirePassages(host) {
+  const on = (attr, go) =>
+    host.querySelectorAll(`[${attr}]`).forEach((b) =>
+      b.addEventListener("click", () => {
+        keepAnswers();
+        const [book, chapter, verse] = b.getAttribute(attr).split(".");
+        go(book, Number(chapter), Number(verse), b);
+      }),
+    );
+  on("data-dv-open", (book, chapter, verse) => goPassage(book, chapter, verse));
+  // Under the chapter being read, the passage opens in the split screen, next to that chapter.
+  // Anywhere else there is no room beside them, so it opens as usual.
+  on("data-dv-beside", (book, chapter, verse, b) => {
+    if (!b.closest("#devotionInner")) return goPassage(book, chapter, verse);
+    // Closing the split screen brings them back to this spot.
+    showPassageBeside(book, chapter, verse, () => {
+      $("#devotionBox").open = true;
+      $(`#devotionInner [data-dv-beside="${book}.${chapter}.${verse}"]`)?.scrollIntoView({ block: "center" });
+    });
+  });
+}
+
+// One study to follow from top to bottom, for a group of chapters that isn't the main one of its part.
+export const drawGuide = (host, ref, guide, onChange) =>
+  drawAsks(host, ref, (show) => guideHtml(guide, show), onChange);
+
 // Just some questions ({ ask, blip }), for a page that has its own layout, such as a session of a short Bible study.
-export function drawQuestions(host, ref, questions, onChange = () => {}) {
+export const drawQuestions = (host, ref, questions, onChange) =>
+  drawAsks(host, ref, (show) => questions.map(show).join(""), onChange);
+
+// Draws questions and connects them. "html" is given what turns one question into its card.
+function drawAsks(host, ref, html, onChange = () => {}) {
   const draw = () => {
-    host.innerHTML = questions.map((q) => questionHtml(ref, q, journalLocked())).join("");
+    const wasOpen = [...host.querySelectorAll("details")].map((x) => x.open);
+    host.innerHTML = html((q) => questionHtml(ref, q, journalLocked()));
+    host.querySelectorAll("details").forEach((x, i) => (x.open = Boolean(wasOpen[i])));
+    wirePassages(host);
     host.querySelectorAll(".dv-q").forEach((q) => wireAnswer(host, ref, q, redraw, onChange));
   };
   const redraw = () => {
