@@ -1936,7 +1936,7 @@ const OLD_TESTAMENT = {
     [
       [
         1,
-        "Miriam and Aaron speak against their brother Moses. They are jealous, because God speaks to him.",
+        "Miriam and Aaron speak against their brother Moses. They say that God speaks through them too.",
         "desert_palm_road",
         [
           ["young_woman_worried_blue", 76, 114, { talks: true }],
@@ -1995,7 +1995,7 @@ const OLD_TESTAMENT = {
         "wilderness_desert_road",
         [
           ["joshua", 128, 118, { talks: true }],
-          ["old_man_joyful", 62, 112, { talks: true, start: 3 }],
+          ["man_green", 62, 112, { talks: true, start: 3 }],
           ["man_blue_sad", 236, 108, LEFT],
           ["boy_scared", 300, 84, LEFT],
         ],
@@ -2574,6 +2574,17 @@ const OLD_TESTAMENT = {
           ["old_woman_standing", 262, 106, LEFT],
         ],
         { behind: RED_CORD },
+      ],
+      [
+        23,
+        "For three days the two men hide in the hills. Then they come back to Joshua and tell him everything. The LORD is giving them the land!",
+        "hill_country_olive_fig_trees",
+        [
+          ["man_blue", 60, 108, { comes: -1, talks: true, start: 4 }],
+          ["man_green", 128, 110, { comes: -1 }],
+          ["joshua", 266, 118, LEFT],
+        ],
+        { light: 200 },
       ],
     ],
   ],
@@ -3313,22 +3324,12 @@ const OLD_TESTAMENT = {
     [
       [
         4,
-        "Gideon and his three hundred men are very tired, but they keep going.",
+        "Gideon and his three hundred men are very tired. Two towns will not give them any bread, but they keep going.",
         "desert_dusk",
         [
           ["gideon", 176, 116],
           ["man_green", 100, 108],
           ["youth_rust", 248, 96],
-        ],
-      ],
-      [
-        5,
-        "They ask two towns for bread, and the towns will not help them.",
-        "ancient_fortress_gate",
-        [
-          ["gideon_worried", 110, 116],
-          ["elder_red", 216, 112, LEFT],
-          ["levi", 286, 108, LEFT],
         ],
       ],
       [
@@ -3357,6 +3358,18 @@ const OLD_TESTAMENT = {
           ["gideon_worried", 226, 114, LEFT],
         ],
         { hush: true },
+      ],
+      [
+        28,
+        "But the enemy never comes back in Gideon’s time. God gives the land peace for forty years.",
+        "hill_country_olive_fig_trees",
+        [
+          ["gideon", 96, 118],
+          ["man_green", 176, 108],
+          ["young_woman_standing_rust", 240, 104, LEFT],
+          ["boy_standing", 296, 80, { flip: true, hops: true }],
+        ],
+        { light: 190 },
       ],
     ],
   ],
@@ -5633,7 +5646,7 @@ const OLD_TESTAMENT = {
       ],
       [
         8,
-        "Hezekiah asks for a sign, and God makes the shadow on the steps go backward!",
+        "Hezekiah asks for a sign, and God makes the shadow on the steps go backward! And the king gets well.",
         "palace_windows",
         [
           ["king_red", 122, 120],

@@ -209,7 +209,7 @@ const parables = (chapter) =>
       {
         from: 53,
         words:
-          "Jesus teaches in His hometown. People there know Him as the carpenter’s son. The picture shows what that might have looked like.",
+          "Jesus teaches in His hometown. People there remember Him as the carpenter’s son, and they do not believe Him.",
         seconds: 11,
         parts: [backdrop("joseph_carpentry")],
       },
@@ -303,7 +303,7 @@ const loaves = (chapter) =>
       {
         from: { "MRK.6": 1 },
         words:
-          "Jesus teaches in His hometown. People there know Him as the carpenter, Mary’s son. The picture shows what His younger days might have looked like.",
+          "Jesus teaches in His hometown. People there remember Him as the carpenter, Mary’s son, and they do not believe Him.",
         seconds: 11,
         parts: [backdrop("joseph_carpentry")],
       },
@@ -435,7 +435,7 @@ const nets = (chapter) =>
       {
         from: 10,
         words:
-          "Jesus says to Simon Peter, “Do not be afraid.” He tells him, “From now on you will catch men.” They leave everything and follow Him.",
+          "Jesus says to Simon Peter, “Do not be afraid.” He tells him, “From now on you will catch men.”",
         seconds: 11,
         parts: [backdrop("calling_fishermen")],
       },
@@ -1290,7 +1290,7 @@ const well = (chapter) =>
       {
         from: 1,
         words:
-          "Jesus is tired and rests beside a well. “Give Me a drink,” He says to a woman. He tells her, “But whoever drinks the water I give him will never thirst.”",
+          "A woman comes to the well to get water. “Give Me a drink,” Jesus says to her.",
         seconds: 12,
         parts: [backdrop("woman_at_jacobs_well")],
       },
@@ -1519,7 +1519,7 @@ const calling = (chapter) =>
       {
         from: 1,
         words:
-          "Jesus is in the wilderness without food for forty days. The devil tempts Him, but He answers with God’s word.",
+          "God’s Spirit leads Jesus into the wilderness. He has no food for forty days. Then the devil comes to tempt Him to do wrong.",
         seconds: 11,
         parts: [backdrop("jesus_temptation_wilderness")],
       },
@@ -2054,7 +2054,7 @@ const malta = onePicture(
 );
 const lambScroll = onePicture(
   "John sees a Lamb beside a scroll with seven seals, in front of a bright throne.",
-  "In his vision, John sees a scroll with seven seals. Only the Lamb, Jesus, is worthy to open it.",
+  "Then John sees the Lamb, Jesus, who died and is alive. He takes the scroll. Only He is worthy to open it!",
   "revelation_lamb_scroll",
 );
 const shore = onePicture(

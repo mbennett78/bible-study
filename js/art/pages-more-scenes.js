@@ -4,6 +4,7 @@
 //   one-scene story (js/art/pages-short-stories.js)
 // `starts` says where the first page of the older story starts now, when new pages come before it.
 import { elijahSeesRain, farmerWaits, homeAgain, seedGrows } from "./the-prophets.js";
+import { GROWING } from "./growing-books.js";
 import { WALK, runsUp, takeAwayTheStone, toEmmaus, toJerusalem } from "./along-the-way.js";
 import { inTraining, onesimusGoes } from "./the-letters.js";
 import {
@@ -6520,7 +6521,7 @@ const MORE_SCENES = {
       ],
       [
         15,
-        "“Sir, give me this water so that I will not get thirsty,” she says. Jesus tells her things about her life that no stranger could know.",
+        "“But whoever drinks the water I give him will never thirst,” Jesus says. She wants that water! Then He tells her things about her life that no stranger could know.",
         "hill_country_olive_fig_trees",
         [
           ["jesus_sitting_talking", 156, 106, { talks: true, start: 5 }],
@@ -6809,6 +6810,8 @@ function stump(x, y) {
 
 // For one chapter: where its first pages start now, and the pages that join it.
 export const moreScenes = (chapter) => {
-  const { starts = {}, pages = [] } = MORE_SCENES[chapter] || {};
+  const added = [MORE_SCENES[chapter], GROWING[chapter]].filter(Boolean);
+  const starts = Object.assign({}, ...added.map((scenes) => scenes.starts));
+  const pages = added.flatMap((scenes) => scenes.pages);
   return { starts, pages: pagesOf(pages).map((page) => ({ ...page, joins: true })) };
 };
