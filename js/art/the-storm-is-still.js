@@ -40,5 +40,5 @@ export const whoIsThis = () => quiet([["peter_open", 92, 164, 98], ["john_apostl
 // He teaches the people on the shore from the boat (4:1).
 export const teachesFromTheBoat = () => {
   const [lake, ...rest] = quiet([["jesus_sitting_talking", 180, 168, 110]]);
-  return [lake, paint(crowd(88, 92, 190, "calm") + crowd(272, 92, 190, "calm")), ...rest];
+  return [lake, paint(crowd(88, 83, 176, "calm") + crowd(272, 83, 176, "calm")), ...rest];
 };

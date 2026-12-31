@@ -244,7 +244,7 @@ const MORE_SCENES = {
         "palace_throne",
         [
           ["king_red", 116, 122, { talks: true }],
-          ["daniel_older", 234, 116, { ...LEFT, bows: true }],
+          ["daniel_older_purple", 234, 116, { ...LEFT, bows: true }],
         ],
       ],
       [

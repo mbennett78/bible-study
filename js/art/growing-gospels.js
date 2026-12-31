@@ -518,12 +518,12 @@ export const GROWING_GOSPELS = {
   "LUK.2": {
     starts: { 48: 49 },
     pages: [
-      [44, "They think He is with the other travelers. They look for Him among their family and friends, but He is not there.", "desert_road_dawn", [
+      [44, "They think He is with the other travelers. They look for Him among their family and friends, but He is not there.", "desert_palm_road", [
         ["old_man_worried", 62, 106],
         ["young_woman_worried_gold", 124, 102],
         ["mary_sad", 216, 108, { ...LEFT, talks: true }],
         ["joseph_sad", 290, 112, { ...LEFT, talks: true, start: 4 }],
-      ]],
+      ], { many: "calm" }],
       [48, "“Child, why have You done this to us?” Mary asks. “Your father and I have been anxiously searching for You.”", "temple_courtyard", [
         ["mary_sad", 112, 108, { talks: true }],
         ["joseph_sad", 56, 112],

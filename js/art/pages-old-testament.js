@@ -2174,10 +2174,11 @@ const rock = (chapter) =>
         seconds: 11,
         parts: [
           backdrop("desert_dusk"),
-          put("stones", 330, 186, 80),
-          someone("elder_red", 106, { size: 104 }),
-          someone("moses_staff_raised", 180, { size: 118 }),
-          someone("man_blue", 256, { size: 102, flip: true }),
+          // He sits on the stone they brought, and one of them stands on each side, a hand under each arm.
+          put("stones_bare", 184, 204, 146, { loop: "" }),
+          put("moses_hands_up_tired", 180, 180, 128, { loop: "breathe" }),
+          someone("man_blue", 111, { size: 108 }),
+          someone("elder_red", 258, { size: 114 }),
         ],
       },
     ],

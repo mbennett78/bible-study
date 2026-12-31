@@ -74,12 +74,12 @@ import { FLOATS, SINKS, ironFloats, ironSinks } from "./the-iron-floats.js";
 import { JOB } from "./job-the-faithful.js";
 import { NEHEMIAH, wallTop } from "./the-wall-goes-up.js";
 import { IN_EGYPT } from "./baby-moses.js";
+import { downTheRope, redCord } from "./rahabs-window.js";
 import { GOD_LEADS } from "./crossing-the-sea.js";
 import { feast, pagesOf, seated } from "./pages-short-stories.js";
 import { WHOLE_PASSAGES } from "./pages-whole-passages.js";
 import {
   altar,
-  cityWall,
   dreamCloud,
   flames,
   herds,
@@ -103,8 +103,6 @@ const SPEAR = (x) => `<path d="M${x} 192 L ${x + 4} 92" stroke="#4a2c18" stroke-
 // Naboth's vineyard (1 Kings 21:1).
 const VINEYARD = [["grapevine_growing", 40, 78, { y: 154, loop: "" }], ["grapevine_growing", 176, 66, { y: 142, loop: "" }], ["grapevine_growing", 318, 96, { y: 164, loop: "" }]];
 
-// The red cord in Rahab's window (Joshua 2:18-21).
-const RED_CORD = `<path d="M92 90 C 88 104, 97 116, 91 130 C 87 140, 94 146, 92 154" fill="none" stroke="#5e1712" stroke-width="5" stroke-linecap="round"/><path d="M92 90 C 88 104, 97 116, 91 130 C 87 140, 94 146, 92 154" fill="none" stroke="#c5342b" stroke-width="3.4" stroke-linecap="round"/>`;
 // A cloth with bread and a jug set out on the ground, for a shared meal.
 const CLOTH = `<path d="M128 176 h108 l 14 20 h-136 Z" fill="#e9d6ad" stroke="#5b3a1e" stroke-width="1.8" stroke-linejoin="round"/><path d="M121 186 h122" stroke="#b9713f" stroke-width="2" opacity=".6"/>`;
 
@@ -2490,9 +2488,9 @@ const OLD_TESTAMENT = {
         "Joshua sends two men to look over the city of Jericho. They stay at the house of a woman named Rahab.",
         "ancient_fortress_gate",
         [
-          ["man_blue", 96, 108, { comes: -1 }],
+          ["spy_blue", 96, 108, { comes: -1 }],
           ["man_green", 160, 110, { comes: -1 }],
-          ["young_woman_standing_rust", 268, 112, LEFT],
+          ["rahab_standing", 268, 112, LEFT],
         ],
       ],
       [
@@ -2506,37 +2504,27 @@ const OLD_TESTAMENT = {
         "Rahab has heard what the LORD has done, and she believes in Him. She asks the men to keep her family safe, and they promise.",
         "home_night",
         [
-          ["young_woman_standing_rust", 196, 118, { ...LEFT, talks: true }],
-          ["man_blue", 78, 108, { talks: true, start: 5 }],
+          ["rahab_standing", 196, 118, { ...LEFT, talks: true }],
+          ["spy_blue", 78, 108, { talks: true, start: 5 }],
           ["man_green", 280, 110, LEFT],
         ],
       ],
       [
         15,
         "Her house is part of the city wall. She lets the men down by a rope through the window, and they get away.",
-        "hills_night",
-        [
-          ["man_blue", 220, 108, { comes: -1, start: 2 }],
-          ["man_green", 286, 110, { comes: -1, start: 2 }],
-        ],
-        { behind: cityWall(70, 192, 150, 130) },
+        downTheRope(),
       ],
       [
         18,
         "Rahab ties a red cord in her window, so that they will know her house when they come back.",
-        "home_room",
-        [
-          ["young_woman_standing_rust", 176, 120, LEFT],
-          ["old_woman_standing", 262, 106, LEFT],
-        ],
-        { behind: RED_CORD },
+        redCord(),
       ],
       [
         23,
         "For three days the two men hide in the hills. Then they come back to Joshua and tell him everything. The LORD is giving them the land!",
         "hill_country_olive_fig_trees",
         [
-          ["man_blue", 60, 108, { comes: -1, talks: true, start: 4 }],
+          ["spy_blue", 60, 108, { comes: -1, talks: true, start: 4 }],
           ["man_green", 128, 110, { comes: -1 }],
           ["joshua", 266, 118, LEFT],
         ],
@@ -8472,13 +8460,13 @@ const OLD_TESTAMENT = {
       [
         28,
         "A year later the king walks on his roof. He says that he made this great city all by himself.",
-        "palace_windows",
-        [["nebuchadnezzar_angry", 150, 118, { comes: -1, talks: true }]],
+        "babylon_roof",
+        [["nebuchadnezzar_awed", 176, 118, { comes: -1, talks: true }]],
       ],
       [
         31,
         "He loses his kingdom that very hour, just as God said.",
-        "palace_windows",
+        "babylon_roof",
         [["nebuchadnezzar_startled", 180, 118, { shakes: true }]],
       ],
       [
