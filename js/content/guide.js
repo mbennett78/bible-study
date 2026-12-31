@@ -46,7 +46,7 @@ export const GUIDE = [
     "Reading with a child? Tap Adult at the top, beside the book's name, and pick Kids' Bible. Your notes and journal step aside, and lock if you use a passcode. Pick Adult Bible in the same spot, and you're back where you were, in your own look. If nobody uses it for an hour, it goes back by itself.",
     "The For kids look is made for children under 12, so it's lighter: tap Stories on the right edge, on Home or beside the Bible, for the picture stories, and Reference & Resources for songs, cartoons, verse by verse, Setting the stage, history and maps. Notes, split screen and the deeper studies are waiting in every other look.",
     "Tap 🔍 at the top of any screen to find a verse by what it's about or the words you remember.",
-    "Tap Read aloud to hear the chapter. The part being read is highlighted. Tap More beside it for the volume, speed, a sleep timer, Repeat, and Read to me (keeps reading chapter after chapter).",
+    "Tap Read aloud to hear the chapter. The part being read is highlighted. The voices read the Berean Bible, and you can keep your own version on the page. Open the next chapter and it keeps reading, until you tap Stop. Tap More for the male or female voice, speed, a sleep timer, Repeat, and Read to me (goes on to the next chapter by itself).",
     "Tap a verse number for more: highlight it, add it to your notes, Compare versions to see it in every version your family has, or Share it as words or a verse picture.",
     "To learn a verse by heart, tap its number and choose Learn by heart. Four steps take you from reading it to saying it with every word hidden.",
   ] },

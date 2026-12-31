@@ -1,7 +1,8 @@
 // Pages that let a short story grow into a whole one: how it starts, the moments that lead to its high
 // point, and how it ends. Written like the pages in pages-more-scenes.js, which adds them to theirs.
 import { backdrop, paint } from "./picture-book.js";
-import { starlight, tent, waves } from "./scenery.js";
+import { boat, sail, starlight, tent, waves } from "./scenery.js";
+import { GROWING_GOSPELS } from "./growing-gospels.js";
 import { boatOf } from "./walks-on-the-water.js";
 import { teachesFromTheBoat } from "./the-storm-is-still.js";
 
@@ -23,6 +24,7 @@ const twoFullBoats = () => ({
 });
 
 export const GROWING = {
+  ...GROWING_GOSPELS,
   "GEN.12": {
     pages: [
       [
@@ -291,10 +293,11 @@ export const GROWING = {
         "sea_of_galilee",
         [
           ["jesus", 100, 120, { talks: true }],
-          ["james_son_of_zebedee", 206, 108, { ...LEFT, comes: 1, start: 3 }],
-          ["john_apostle", 268, 106, { ...LEFT, comes: 1, start: 3 }],
-          ["elder_red", 330, 104, LEFT],
+          ["james_son_of_zebedee", 214, 84, { ...LEFT, y: 170, shade: false }],
+          ["john_apostle", 256, 82, { ...LEFT, y: 170, shade: false }],
+          ["elder_red", 304, 84, { ...LEFT, y: 170, shade: false }],
         ],
+        { behind: sail(262, 150, 0.76, "furled"), front: boat(262, 150, 0.76) },
       ],
       [
         23,

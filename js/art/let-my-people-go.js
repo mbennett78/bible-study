@@ -57,8 +57,12 @@ const digForWater = () => at("nile_shore_red",
 
 /* ---------- Frogs, gnats and flies ---------- */
 const HOPS = 12;
-// A frog sits, then leaps along from place to place: [x, y], a leap at each time.
+// A frog hops along from place to place: [x, y], a hop at each time. It blinks, crouches, springs up,
+// stretches out in the air, and lands on its front feet.
 const LEAP = 0.55;
+const CROUCH = 0.22;
+const FROG = ["frog_sits", "frog_sits_blink", "frog_crouches", "frog_jumps", "frog_lands"];
+const [SITS, BLINKS, CROUCHES, JUMPS, LANDS] = FROG.keys();
 const frog = (places, size, first, every = 1.3) => {
   const [[sx, sy]] = places;
   const hops = places.length - 1;
@@ -72,17 +76,24 @@ const frog = (places, size, first, every = 1.3) => {
   const times = [0, ...Array.from({ length: hops }, (_, i) => {
     const start = first + i * every;
     return [start - MOMENT, start, start + MOMENT, ...fromTo(start, start + LEAP, 8).slice(1, -1), start + LEAP - MOMENT, start + LEAP];
-  }).flat(), HOPS];
-  // Which way it faces changes where it lands, so each way it looks is its own drawing.
-  const all = [["frog", false], ["frog", true], ["frog_leaping", false], ["frog_leaping", true]];
+  }).flat().filter((t) => t > 0), HOPS];
   const left = (i) => places[i + 1][0] < places[i][0];
-  const looks = all.filter(([, flip]) => places.slice(1).some((_, i) => left(i) === flip));
-  const look = (name, i) => looks.findIndex(([of, flip]) => of === name && flip === left(i));
-  const turns = [[0, look("frog", 0)], ...Array.from({ length: hops }, (_, i) => [[first + i * every, look("frog_leaping", i)], [first + i * every + LEAP, look("frog", i)]]).flat()];
+  const held = spot(first + every * 0.8);
+  // The frog takes up two thirds of its picture, so there is room to stretch out.
+  const one = (name, flip) => put(name, sx, sy + size * 0.045, size * 1.4, { flip, loop: "", shade: false });
   // Far away it is small, and keeps one look.
-  if (size <= 21) return [put("frog", sx, sy, size, { flip: left(0), loop: "", shade: false, pace: "linear", held: spot(first + every * 0.8), at: timeline(HOPS)(times, spot) })];
-  // The strip is as big as the leaping frog, and the sitting one is smaller in it.
-  return [together([inTurn(HOPS, looks.map(([name, flip]) => put(name, sx, sy, size * 1.4, { flip, loop: "", shade: false, small: name === "frog" ? 1 / 1.4 : undefined })), { turns, held: look("frog", step(first + every * 0.8)) })], { pace: "linear", around: [sx, sy], held: spot(first + every * 0.8), at: timeline(HOPS)(times, spot) })];
+  if (size <= 21) return [{ ...one("frog_sits", left(0)), pace: "linear", held, at: timeline(HOPS)(times, spot) }];
+  const ways = [false, true].filter((flip) => places.slice(1).some((_, i) => left(i) === flip));
+  const looks = ways.flatMap((flip) => FROG.map((name) => one(name, flip)));
+  const look = (pose, i) => ways.indexOf(left(i)) * FROG.length + pose;
+  const turns = [[0, look(SITS, 0)], ...Array.from({ length: hops }, (_, i) => {
+    const start = first + i * every;
+    const sits = [[start + LEAP + 0.12, look(SITS, i)]];
+    const rest = every - LEAP - CROUCH;
+    if (rest > 0.7) sits.push([start + LEAP + rest * 0.55, look(BLINKS, i)], [start + LEAP + rest * 0.55 + 0.14, look(SITS, i)]);
+    return [[start - CROUCH, look(CROUCHES, i)], [start, look(JUMPS, i)], [start + LEAP * 0.82, look(LANDS, i)], ...sits];
+  }).flat()];
+  return [together([inTurn(HOPS, looks, { turns, held: look(SITS, step(first + every * 0.8)) })], { pace: "linear", around: [sx, sy], held, at: timeline(HOPS)(times, spot) })];
 };
 // Up out of the river, over the bank and all along the sand. Every frog is the same painted frog.
 const NEARBY = [

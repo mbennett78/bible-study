@@ -61,10 +61,10 @@ const goesUp = () => hill([walking(ALONE, [put("jesus", 116, 192, 116)], [[0.4, 
 // The boat on the sea at night, rocked by the wind.
 const CREW = [["james_son_of_zebedee_worried", -58, 82], ["peter_open_sad", -12, 90], ["john_apostle_sorrow", 38, 84, LEFT]];
 const CALM = [["james_son_of_zebedee", -58, 82], ["peter_open", -12, 90], ["john_apostle", 38, 84, LEFT]];
-const boatAt = (x, names, scale = 1) => [
-  paint(sail(x, 142, 0.9 * scale)),
+const boatAt = (x, names, scale = 1, how = "torn") => [
+  paint(sail(x, 140, 1.04 * scale, how)),
   ...names.map(([name, dx, size, options]) => put(name, x + dx * scale, 164, size * scale, { ...air, loop: "breathe", ...options })),
-  paint(boat(x, 138, 1.02 * scale)),
+  paint(boat(x, 140, 1.04 * scale)),
 ];
 const rocks = (seconds, x, strong) => ({
   pace: "linear",
@@ -109,7 +109,7 @@ export const fiveLoaves = (chapter) =>
     { from: 13, words: "Twelve full baskets are left over, and it all came from five loaves of bread!", seconds: 11, parts: [backdrop("feeding_twelve_baskets_leftovers")] },
     { from: 14, words: "The people see what Jesus has done. “Truly this is the Prophet who is to come into the world,” they say.", seconds: 11, parts: hill([someone("old_man_joyful", 66, { size: 108 }), someone("young_woman_joyful_gold", 134, { size: 108 }), someone("girl_joyful", 194, { size: 86 }), someone("man_green", 254, { size: 108, ...LEFT }), someone("boy_lunch", 312, { size: 82, ...LEFT })]) },
     { from: 15, words: "Jesus knows they want to make Him king by force. So He goes up the mountain again, by Himself.", seconds: ALONE, parts: goesUp() },
-    { from: 16, words: "In the evening His disciples get into a boat to cross the sea. It is dark, and Jesus has not come to them yet.", seconds: 11, parts: [backdrop("calm_sea"), paint(shadow(0.5)), together(boatAt(180, CALM), rocks(11, 180, 1.6)), front("calm_waves"), paint(shadow(0.28))] },
+    { from: 16, words: "In the evening His disciples get into a boat to cross the sea. It is dark, and Jesus has not come to them yet.", seconds: 11, parts: [backdrop("calm_sea"), paint(shadow(0.5)), together(boatAt(180, CALM, 1, "up"), rocks(11, 180, 1.6)), front("calm_waves"), paint(shadow(0.28))] },
     { from: 18, words: "A strong wind begins to blow, and the waves get rough.", seconds: STORM, parts: storm() },
     { from: 19, words: "Then they see Jesus coming near the boat. He is walking on the sea! They are terrified.", seconds: STORM, parts: onTheSea(true, CREW) },
     { from: 20, words: "But Jesus says to them, “It is I; do not be afraid.”", seconds: STORM, parts: onTheSea(false, CALM) },

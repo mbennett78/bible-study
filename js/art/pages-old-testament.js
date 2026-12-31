@@ -1,7 +1,8 @@
 // The kids' picture books for the Old Testament. Tools: js/art/picture-book.js and scenery.js.
 // Each page follows its passage, in order. God is never drawn as a person.
+import { upTheMountain } from "./abraham-and-isaac.js";
+import { jarsOfOil } from "./elisha-and-the-oil.js";
 import { bonesRattle } from "./the-prophets.js";
-import { BUILDS, RIDES, ridesByNight, startToBuild } from "./the-wall-goes-up.js";
 import { RISES, towerRises } from "./tower-of-babel.js";
 import { DESERT_ROAD, downTheRoad } from "./on-the-road.js";
 import {
@@ -700,8 +701,7 @@ const babyMoses = (chapter) =>
         parts: [
           backdrop("nile_bank"),
           put("palm_tree", 340, 156, 126, { loop: "sway" }),
-          someone("esther", 116, { size: 124 }),
-          put("baby_in_basket", 184, 197, 76, { loop: "breathe" }),
+          someone("pharaohs_daughter_with_baby", 122, { size: 126 }),
           someone("girl_joyful", 252, { size: 96, flip: true }),
         ],
       },
@@ -714,10 +714,9 @@ const babyMoses = (chapter) =>
           backdrop("nile_bank"),
           put("palm_tree", 340, 156, 126, { loop: "sway" }),
           put("palm_tree", 296, 142, 92, { loop: "sway", wait: 3 }),
-          someone("esther", 96, { size: 122 }),
+          someone("pharaohs_daughter_with_baby", 100, { size: 124 }),
           someone("girl_joyful", 316, { size: 96, flip: true }),
           someone("young_woman_joyful_plum", 236, { flip: true, size: 110 }),
-          put("baby_in_basket", 166, 197, 76, { loop: "breathe" }),
         ],
       },
       {
@@ -729,7 +728,7 @@ const babyMoses = (chapter) =>
           backdrop("egypt_hall"),
           someone("young_woman_standing_plum", 88, { size: 112 }),
           someone("samuel_boy", 164, { size: 74, y: 192 }),
-          someone("esther", 246, { size: 124, flip: true }),
+          someone("pharaohs_daughter", 246, { size: 124, flip: true }),
         ],
       },
     ],
@@ -1501,60 +1500,7 @@ const oil = (chapter) =>
     chapter,
     "oil",
     "A widow may lose her two sons, for she cannot pay what she owes. Elisha tells her to borrow empty jars. She pours her little bit of oil, and it fills every jar.",
-    [
-      {
-        from: 1,
-        words: "A widow cannot pay what she owes, and she may lose her two sons.",
-        seconds: 9,
-        parts: [
-          backdrop("flat_roof_home"),
-          someone("elisha", 240, { flip: true, size: 110 }),
-          someone("young_woman_crying_rust", 122, { mood: "cry", size: 110, talks: true }),
-          someone("samuel_boy_sad", 36, { size: 74 }),
-          someone("isaac_sad", 188, { size: 70, y: 180 }),
-        ],
-      },
-      {
-        from: 5,
-        words: "She pours her little bit of oil, and it fills every jar.",
-        seconds: 14,
-        parts: [
-          backdrop("home_room"),
-          someone("young_woman_standing_rust", 92, { size: 110 }),
-          someone("samuel_boy", 330, { size: 80, y: 172 }),
-          someone("isaac", 196, { size: 78, y: 170 }),
-          ...[160, 198, 236, 274, 312].flatMap((x, i) => [
-            put("water_pitcher", x, 198, 48),
-            paint(
-              `<ellipse cx="${x - 4}" cy="153" rx="9" ry="3.2" fill="#f2c94c"/><path d="M${x - 4} 144 v-10 M${x - 13} 147 l-5 -7 M${x + 5} 147 l5 -7" stroke="#ffe680" stroke-width="2.4" stroke-linecap="round"/>`,
-              { at: shows(12 + i * 13, 20 + i * 13) },
-            ),
-          ]),
-        ],
-      },
-    ],
-  );
-
-// Nehemiah looks at the broken wall by night (2:12-15), then everyone helps build it (2:17-18; 4:6).
-const wall = (chapter) =>
-  storybook(
-    chapter,
-    "rebuild",
-    "Nehemiah rides around Jerusalem at night and looks over the broken wall. Then the people work side by side, and the wall goes up again.",
-    [
-      {
-        from: { "NEH.2": 1 },
-        words: "Nehemiah rides around Jerusalem at night and looks over the broken wall.",
-        seconds: RIDES,
-        parts: ridesByNight(),
-      },
-      {
-        from: { "NEH.2": 17 },
-        words: "Nehemiah asks the people to help, and they start to build.",
-        seconds: BUILDS,
-        parts: startToBuild(),
-      },
-    ],
+    jarsOfOil(),
   );
 
 // The Book of the Law is found (22:8) and read to the king, who grieves (22:10-11). He reads it to
@@ -1613,10 +1559,10 @@ const jobFriends = () =>
         parts: [
           backdrop("desert_dusk"),
           put("stones", 334, 174, 60),
-          someone("job_grieving", 256, { mood: "cry", size: 112 }),
-          someone("elder_red_sad", 60, { size: 104 }),
-          someone("man_green_sad", 124, { size: 104 }),
-          someone("elisha_sad", 184, { size: 100 }),
+          someone("job_sits_ill", 262, { size: 112, flip: true }),
+          someone("job_friend_blue", 56, { size: 104 }),
+          someone("job_friend_brown", 118, { size: 104 }),
+          someone("job_friend_gray", 180, { size: 104 }),
         ],
       },
     ],
@@ -1637,7 +1583,7 @@ const jobStorm = (chapter) =>
           backdrop("hills_night"),
           paint(rain, { loop: "rain" }),
           paint(beam(180, 150)),
-          someone("job_kneeling", 180, { size: 116 }),
+          someone("job_looks_up", 180, { size: 114 }),
         ],
       },
       {
@@ -1647,7 +1593,7 @@ const jobStorm = (chapter) =>
         parts: [
           backdrop("lake_night"),
           put("whale", 292, 74, 48, { ...air, loop: "float" }),
-          someone("job_neutral", 180, { size: 108 }),
+          someone("job_open_arms", 180, { size: 110 }),
           put("lion_calm", 70, 196, 104, { loop: "breathe" }),
           put("horse", 270, 196, 78, { loop: "breathe", wait: 2 }),
           put("goat", 330, 198, 58, { flip: true, loop: "breathe", wait: 3 }),
@@ -1906,48 +1852,13 @@ const visitors = (chapter) =>
     ],
   );
 
-// Abraham and Isaac go up the mountain (22:1-8). The angel stops Abraham, and Isaac is not harmed
-// (22:11-12). A ram is caught in the bushes (22:13-14).
+// Abraham and Isaac go up the mountain (js/art/abraham-and-isaac.js).
 const moriah = (chapter) =>
   storybook(
     chapter,
     "moriah",
     "God tests Abraham. He walks to a mountain with his son Isaac, and Isaac asks where the lamb is. An angel calls to Abraham to stop, and Isaac is safe. God provides a ram instead.",
-    [
-      {
-        from: 1,
-        words:
-          "God tests Abraham. He asks him to give Isaac, the son he loves, as an offering on a mountain far away. Abraham gets up early and goes.",
-        seconds: 10,
-        parts: [backdrop("abraham_isaac_travel_to_mountain")],
-      },
-      {
-        from: 6,
-        words:
-          "Isaac carries the wood. He asks his father where the lamb is, and Abraham says God will provide it.",
-        seconds: 10,
-        parts: [backdrop("isaac_carrying_wood_asks_father")],
-      },
-      {
-        from: 9,
-        words: "Abraham builds an altar and lays the wood on it.",
-        seconds: 8,
-        parts: [backdrop("abraham_prepares_stone_altar")],
-      },
-      {
-        from: 11,
-        words: "Just then the angel of the LORD calls to Abraham and tells him not to hurt the boy. Abraham stops. Isaac is safe!",
-        seconds: 10,
-        parts: [backdrop("angel_stops_abraham_ram_in_brush")],
-      },
-      {
-        from: 13,
-        words:
-          "God has provided a ram, caught in the bushes. Abraham names that place The LORD Will Provide.",
-        seconds: 10,
-        parts: [backdrop("father_son_relieved_after_rescue")],
-      },
-    ],
+    upTheMountain(),
   );
 
 // Daniel and his friends are taken to Babylon (1:1-7). They ask for vegetables and water (1:8-16),
@@ -2799,7 +2710,6 @@ export const OLD_TESTAMENT_PAGES = {
   oil: { caption: "God fills every jar with oil for the widow", draw: oil },
   naaman: { caption: "Naaman dips seven times in the Jordan and is healed", draw: naamanInTheRiver },
   josiah: { caption: "King Josiah hears God’s Word read aloud", draw: josiah },
-  wall: { caption: "Nehemiah and the people rebuild Jerusalem’s wall", draw: wall },
   jobfriends: { caption: "Three friends come to sit with Job in his sadness", draw: jobFriends },
   jobstorm: { caption: "God speaks to Job out of the storm", draw: jobStorm },
   furnace: { caption: "God keeps three friends safe in the fire", draw: furnace },

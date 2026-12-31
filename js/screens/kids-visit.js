@@ -11,6 +11,7 @@ import { lockNow } from "./journal-lock.js";
 import { isKidsLook } from "./looks.js";
 import { goBackTo, setTrail, showView, whereNow } from "./navigation.js";
 import { savePlace, setPlaceVerse } from "./place.js";
+import { turnOff } from "./read-aloud.js";
 import { openChapter } from "./reader.js";
 
 let before = null; // where they were in their own Bible, for as long as the app stays open
@@ -18,6 +19,7 @@ let before = null; // where they were in their own Bible, for as long as the app
 // Changes the whole app over. Anything being written is saved first, and what a passcode locks is
 // locked again, so neither the child nor whoever is there when it changes back finds it open.
 function change(start) {
+  turnOff();
   savePlace();
   lockNow();
   document.querySelectorAll("dialog[open]").forEach((d) => d.close());

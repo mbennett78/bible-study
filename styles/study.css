@@ -1,7 +1,44 @@
 /* Study tools: notes, Reference & Resources, maps, cross-references, word study and split screen. */
 
 /* Study tools under a chapter */
-.study-tools { display: grid; gap: 10px; margin-top: 22px; }
+.study-tools { display: grid; gap: 12px; margin-top: 22px; padding: 14px 12px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
+.tools-title { margin: 0; font-family: var(--serif); font-size: 1.3rem; text-align: center; }
+/* One box, with a labeled part for each kind of help */
+.tool-group { border: 2px solid var(--tone); border-radius: 16px; overflow: hidden; }
+.tool-group > .tool-card { border: 0; border-radius: 0; }
+.tool-group > .tool-card ~ .tool-card { border-top: 1px solid var(--line); }
+body.hide-trivia.hide-devotional .tool-group.is-check { display: none; }
+/* Small buttons to pick from; an odd one out fills its row */
+.picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px; }
+.picks > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.pick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 72px;
+  padding: 8px 6px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--text);
+  font: 600 1rem/1.25 var(--sans);
+  text-align: center;
+  cursor: pointer;
+}
+.pick > span { font-size: 1.4rem; }
+@media (max-width: 480px) {
+  .study-tools { gap: 10px; padding: 12px 8px; }
+  .tool-group > .ref-group small { display: none; }
+  .tool-group > .tool-card { padding: 11px 12px; }
+  .pick { min-height: 64px; }
+}
+.pick:active { border-color: var(--accent); background: var(--accent-soft); }
+@media (min-width: 700px) {
+  .picks { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+  .picks > :last-child:nth-child(odd) { grid-column: auto; }
+}
 .tool-card {
   display: flex;
   align-items: center;

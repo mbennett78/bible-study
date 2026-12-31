@@ -1597,7 +1597,7 @@ const mercy = (chapter) =>
       {
         from: 9,
         words:
-          "One by one they leave. “Then neither do I condemn you,” Jesus tells her. “Now go and sin no more.”",
+          "“No one, Lord,” she answers. “Then neither do I condemn you,” Jesus tells her. “Now go and sin no more.”",
         seconds: 11,
         parts: [
           backdrop("temple_courtyard"),
@@ -1770,7 +1770,7 @@ const healings = (chapter) =>
       },
       {
         from: 23,
-        words: "A leader’s little girl has died. Jesus takes her by the hand, and she gets up.",
+        words: "At the leader’s house, people laugh when Jesus says that the girl is only asleep. He takes her by the hand, and she gets up!",
         seconds: 11,
         parts: [backdrop("jairus_daughter_restored")],
       },
@@ -1894,7 +1894,7 @@ const forgiven = (chapter) =>
       {
         from: 11,
         words:
-          "A widow’s only son has died, and she is crying. Jesus says, “Do not weep.” “Young man,” He says, “I tell you, get up!” And he is alive again!",
+          "“Young man,” Jesus says, “I tell you, get up!” The young man sits up and begins to talk! Jesus gives him back to his mother.",
         seconds: 12,
         parts: [backdrop("jesus_raises_widows_son")],
       },
@@ -1902,7 +1902,7 @@ const forgiven = (chapter) =>
       {
         from: 36,
         words:
-          "A woman cries at Jesus’ feet and pours perfume on them. Jesus says to her, “Your faith has saved you; go in peace.”",
+          "A woman comes in, crying. Her tears fall on Jesus’ feet. She wipes them with her hair and pours perfume on them.",
         seconds: 12,
         parts: [backdrop("unnamed_woman_anoints", { hush: true })],
       },

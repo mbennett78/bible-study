@@ -1,6 +1,7 @@
 // Small signs of life in the painted places (img/kids/place_<name>), wherever a story uses them: light
 // that glows softly, a lamp or a fire, a cloud's shadow passing, a tear on a sad face. Everything sits
 // at its spot in the 360 x 200 scene. js/art/picture-book.js draws them on top of the painting.
+import { EYES } from "./blinking-eyes.js";
 import { cloudShadow, flush, shine, tear } from "./scenery.js";
 
 const holy = (x, y, r, color, strength) => [shine(x, y, r, color, strength), "shine"];
@@ -8,7 +9,68 @@ const ember = (x, y, r) => [shine(x, y, r, "#ffb04a", 0.5), "ember"];
 const tears = (...spots) => [spots.map(([x, y, s]) => tear(x, y, s)).join("")];
 const passing = (y, dark) => () => [[cloudShadow(y, dark), "clouds"]];
 
-export const LIVING_PLACES = {
+// Part of the painting stirs: a cloth that hangs, or leaves in the wind, from the point (px, py).
+const cloth = (x, y, w, h) => ["", "hang", [x, y, w, h]];
+const leaves = (x, y, w, h, px = x + w / 2, py = y + h) => ["", "wave", [x, y, w, h], [px, py]];
+// Small stars, or light on the water, brighter and softer in turn.
+const stars = (...spots) => {
+  const [xs, ys] = [0, 1].map((k) => spots.map((spot) => spot[k]));
+  const [x, y] = [Math.min(...xs) - 3, Math.min(...ys) - 3];
+  return [spots.map(([sx, sy, r = 0.8]) => `<circle cx="${sx}" cy="${sy}" r="${r}" fill="#fff8dc"/>`).join(""), "shine", [x, y, Math.max(...xs) + 3 - x, Math.max(...ys) + 3 - y]];
+};
+const glints = (color, ...spots) => {
+  const [xs, ys] = [0, 1].map((k) => spots.map((spot) => spot[k]));
+  const [x, y] = [Math.min(...xs) - 1, Math.min(...ys) - 2];
+  return [spots.map(([sx, sy, w = 9]) => `<path d="M${sx} ${sy} q ${w / 2} -1.6 ${w} 0 q ${-w / 2} 1.2 ${-w} 0 Z" fill="${color}"/>`).join(""), "shine", [x, y, Math.max(...xs) + 14 - x, Math.max(...ys) + 2 - y]];
+};
+const lake = (top, bottom) => () => {
+  const some = (from) => Array.from({ length: 11 }, (_, i) => [70 + ((i * 97 + from) % 250), top + ((i * 31 + from) % (bottom - top)), 7 + (i % 3) * 2]);
+  return [glints("#ffffffb0", ...some(0)), glints("#ffffff90", ...some(53))];
+};
+// A small clay lamp with its flame.
+const lamp = (x, y) => [
+  [`<path d="M${x - 7} ${y - 5} h13 l4 -1.500 l-2 3.500 c -2 3, -12 4, -15 -2 Z" fill="#b5703f" stroke="#5b3a1e" stroke-width="1"/>`, "", [x - 10, y - 10, 24, 13]],
+  [`<path d="M${x + 9} ${y - 6} c -3 -3, -1 -6, 0.500 -9 c 1.500 3, 3 6, -0.500 9 Z" fill="#ffc24d"/><path d="M${x + 9} ${y - 6} c -1.500 -1.500, -.5 -3, 0.200 -4.500 c 0.700 1.500, 1.500 3, -0.200 4.500 Z" fill="#fff3c0"/>`, "flicker", [x + 4, y - 17, 10, 12]],
+  [shine(x + 9, y - 10, 34, "#ffb04a", 0.5), "ember", [x - 26, y - 45, 70, 70]],
+];
+
+// Closed eyes over the open ones of one face, for a blink.
+const lids = (face) => {
+  const seen = face.split(" ");
+  const eyes = [seen.slice(0, 4), seen.slice(4, 8)].map((eye) => eye.map(Number));
+  const [x, y] = [Math.min(...eyes.map(([ex, , w]) => ex - w / 2)) - 2, Math.min(...eyes.map(([, ey, , h]) => ey - h / 2)) - 2];
+  const [right, low] = [Math.max(...eyes.map(([ex, , w]) => ex + w / 2)) + 2, Math.max(...eyes.map(([, ey, , h]) => ey + h / 2)) + 2];
+  const lid = ([ex, ey, w, h], color) => {
+    const [rx, ry] = [w / 2 + 0.9, h / 2 + 0.9];
+    return `<ellipse cx="${ex}" cy="${ey}" rx="${rx}" ry="${ry}" fill="#${color}"/><path d="M${ex - rx * 0.9} ${ey + ry * 0.1} Q ${ex} ${ey + ry * 1.05} ${ex + rx * 0.9} ${ey + ry * 0.1}" fill="none" stroke="#3a2014" stroke-width="${Math.max(0.6, h * 0.13)}" stroke-linecap="round"/>`;
+  };
+  return [lid(eyes[0], seen[8]) + lid(eyes[1], seen[9]), "lids", [x, y, right - x, low - y]];
+};
+export const signsOfLife = (place) => [...(LIVING_PLACES[place]?.() || []), ...(EYES[place] || []).map(lids)];
+
+const LIVING_PLACES = {
+  // Rooms, streets and roads that many stories use
+  home_room: () => [cloth(152, 34, 44, 52)],
+  home_room_2: () => [cloth(164, 34, 44, 52)],
+  home_night: () => [cloth(152, 34, 44, 52), stars([72, 62], [85, 52, 0.7], [97, 70, 1], [78, 80, 0.7], [112, 78, 0.9]), ...lamp(293, 66)],
+  stone_hall: () => [cloth(222, 14, 96, 128)],
+  ancient_city_street: () => [leaves(66, 4, 76, 56, 102, 50)],
+  flat_roof_home: () => [leaves(250, 2, 102, 78, 302, 84)],
+  hills_night: () => [stars([128, 8], [176, 30, 0.7], [206, 12, 1], [242, 34, 0.7], [255, 6, 0.8], [330, 9, 0.9], [22, 6, 0.8]), stars([150, 34, 0.7], [190, 6, 0.8], [232, 22, 0.9], [345, 24, 0.7], [118, 24, 0.8])],
+  desert_night: () => [stars([12, 14], [34, 30, 0.7], [92, 8, 1], [140, 22, 0.8], [186, 10, 0.9], [230, 32, 0.7], [334, 12, 0.9]), stars([100, 44, 0.7], [118, 14, 0.8], [164, 38, 0.8], [210, 14, 1], [252, 8, 0.7], [348, 30, 0.8])],
+  temple_courtyard: passing(160, 0.1),
+  ancient_fortress_gate: () => [leaves(-14, -26, 118, 78, 20, 60)],
+  palace_throne: () => [leaves(80, 20, 50, 38, 104, 54), leaves(219, 20, 50, 38, 243, 54)],
+  desert_palm_road: () => [leaves(208, -8, 104, 68, 262, 60)],
+  palace_night: () => [leaves(286, 54, 54, 34, 314, 88)],
+  palace_windows: () => [leaves(286, 54, 54, 34, 314, 88)],
+  persian_palace_room: () => [leaves(172, 64, 34, 24, 189, 86), leaves(253, 64, 34, 24, 270, 86)],
+  village_road: () => [leaves(20, 58, 96, 44, 60, 60), leaves(196, -20, 130, 70, 300, 20)],
+  orchard_road: () => [leaves(-24, -26, 160, 90, 40, 74), leaves(270, -22, 90, 74, 325, 66)],
+  rocky_spring_oasis: () => [leaves(102, -8, 88, 58, 146, 48), leaves(152, 26, 64, 38, 184, 62), glints("#ffffffc0", [66, 72, 4], [70, 84, 4], [74, 94, 4], [90, 116, 12], [150, 119, 10], [220, 112, 12], [262, 108, 9], [300, 106, 10])],
+  lake_dawn: lake(50, 108),
+  nile_bank: lake(50, 108),
+  nile_shore: lake(16, 92),
   // Light from God, or around angels
   transfiguration: () => [holy(178, 50, 122, "#fffbe8", 0.55)],
   ascension: () => [holy(178, 48, 100, "#fffbe8", 0.6)],

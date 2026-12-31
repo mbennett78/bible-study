@@ -77,9 +77,9 @@ const line = `stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-li
 const place = (x, y, s, inner) => `<g transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
 
 // A wooden fishing boat; (x, y) is the middle of its rim, so people stand behind it.
-export const boat = (x, y, s = 1) => place(x, y, s, `<image href="img/kids/fishing_boat.webp" x="-110" y="-24" width="224" height="76"/>`);
-// Its mast and sail, to go behind the people.
-export const sail = (x, y, s = 1) => place(x, y, s, `<image href="img/kids/fishing_sail.webp" x="-30" y="-138" width="150" height="146"/>`);
+export const boat = (x, y, s = 1) => place(x, y, s, `<image href="img/kids/fishing_boat_near.webp" x="-120" y="-49.750" width="240" height="93"/>`);
+// The rest of it, to go behind the people: the mast, and the sail "up", "furled" or "torn" by the wind.
+export const sail = (x, y, s = 1, how = "up") => place(x, y, s, `<image href="img/kids/fishing_boat_${how}.webp" x="-120" y="-140.500" width="240" height="183.750"/>`);
 
 // A strip of wheat across the scene, rooted at `y`: "wheat_row" is ripe, and "wheat_green" is still growing.
 export const wheat = (y, kind = "wheat_row", high = 96) => `<image href="img/kids/${kind}.webp" x="-6" y="${y - high}" width="372" height="${high}" preserveAspectRatio="none"/>`;

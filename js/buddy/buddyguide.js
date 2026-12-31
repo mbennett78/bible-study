@@ -171,7 +171,7 @@ export const APP_GUIDE = [
   },
   {
     keys: /reading speed|read (faster|slower)|voice|talks? too (fast|slow)/,
-    say: "Reader voice and reading speed are in Settings, under Reading.",
+    say: "To choose the male or female voice, tap More beside Read aloud. The reading speed is there too, and in Settings, under Reading.",
     go: ["settings", "#voiceRate"],
     label: "Show me",
   },
