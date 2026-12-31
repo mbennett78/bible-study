@@ -21,7 +21,7 @@ const commandments = {
       ["man_green", 176, 104, LEFT],
       ["girl_standing", 224, 82, LEFT],
     ],
-    { light: 92 },
+    { light: 92, many: "calm" },
   ],
   oneGod: [
     "hills_dusk",
@@ -573,9 +573,9 @@ export const WHOLE_PASSAGES = {
         "“a time to kill and a time to heal, a time to break down and a time to build,”",
         "ancient_city_street",
         [
-          ["man_blue", 104, 112, { talks: true }],
-          ["building_stones", 190, 96, { y: 197, loop: "" }],
-          ["youth_rust", 276, 98, { ...LEFT, comes: 1 }],
+          ["wall_builder", 134, 104, { bows: true }],
+          ["building_stones", 206, 72, { y: 192, loop: "" }],
+          ["carries_stone_blue", 278, 110, { ...LEFT, comes: 1 }],
         ],
       ],
       [
@@ -605,7 +605,7 @@ export const WHOLE_PASSAGES = {
         [
           ["man_green", 108, 112, { bows: true }],
           ["stones_bare", 186, 74, { y: 194, loop: "" }],
-          ["man_blue", 266, 112, { ...LEFT, comes: 1 }],
+          ["carries_stone_blue", 266, 112, { ...LEFT, comes: 1 }],
         ],
       ],
       [

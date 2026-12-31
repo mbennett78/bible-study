@@ -923,7 +923,7 @@ const MORE_SCENES = {
         5,
         "David remembers how afraid he was. It felt like big, wild waves going over him.",
         "lake_night",
-        [["david_sad", 180, 108, { y: 172, shade: false }]],
+        [["david_ready_sad", 180, 108, { y: 172, shade: false }]],
         { front: waves("storm_waves", 150) },
       ],
       [
@@ -2079,8 +2079,8 @@ const MORE_SCENES = {
         "Starting a fight is like letting out a flood of water. Stop before it begins.",
         "rocky_spring_oasis",
         [
-          ["boy_standing", 150, 90],
-          ["youth_rust", 226, 98, { ...LEFT, shakes: true }],
+          ["man_blue_angry", 128, 108, { talks: true }],
+          ["man_green_angry", 236, 108, { ...LEFT, shakes: true }],
         ],
       ],
       [
@@ -2528,8 +2528,8 @@ const MORE_SCENES = {
         "Give thanks to the LORD, and play for Him on the harp.",
         "flat_roof_home",
         [
-          ["young_man_joyful_rust", 134, 110, { hops: true }],
-          ["harp", 226, 80, { y: 194, loop: "" }],
+          ["david", 148, 116, { talks: true }],
+          ["girl_joyful", 232, 86, { ...LEFT, hops: true, start: 2 }],
         ],
       ],
       [
@@ -5119,7 +5119,7 @@ const MORE_SCENES = {
         "Nathan’s story begins. There was a rich man who had a great many sheep and cows.",
         "green_pasture",
         [
-          ["king_red", 92, 114, { talks: true }],
+          ["leader_gray", 92, 114, { talks: true }],
           ["cow", 186, 84, { y: 186 }],
           ["lamb", 252, 56, { y: 192 }],
           ["lamb", 314, 60, { y: 196, flip: true }],
@@ -5141,7 +5141,7 @@ const MORE_SCENES = {
         "One day a visitor came. The rich man did not use one of his own sheep for dinner. He took the poor man’s little lamb!",
         "hills_dusk",
         [
-          ["king_red", 92, 116, { goes: -1, comes: -1 }],
+          ["leader_gray", 92, 116, { goes: -1, comes: -1 }],
           ["lamb", 164, 58, { y: 194, goes: -1, comes: -1 }],
           ["man_green_sad", 256, 108, LEFT],
           ["girl_scared", 316, 82, { ...LEFT, shakes: true }],
@@ -5501,6 +5501,7 @@ const MORE_SCENES = {
           ["boy_standing", 266, 82, { ...LEFT, comes: 1 }],
           ["man_green", 320, 108, { ...LEFT, comes: 1 }],
         ],
+        { many: "calm" },
       ],
       [
         2,
@@ -5513,6 +5514,7 @@ const MORE_SCENES = {
           ["old_woman_standing", 256, 104, LEFT],
           ["girl_standing", 312, 82, LEFT],
         ],
+        { many: "calm" },
       ],
       [
         3,
@@ -5524,7 +5526,7 @@ const MORE_SCENES = {
           ["young_woman_standing_gold", 254, 106, { ...LEFT, bows: true, start: 5 }],
           ["youth_rust", 314, 94, { ...LEFT, bows: true, start: 4 }],
         ],
-        { light: 100 },
+        { light: 100, many: "calm" },
       ],
       [
         4,
@@ -6169,7 +6171,7 @@ const MORE_SCENES = {
         1,
         "Josiah becomes king when he is only eight years old. He does what is right in God’s eyes.",
         "palace_throne",
-        [["boy_standing", 180, 104, { bows: true }]],
+        [["boy_king_josiah", 180, 104, { bows: true }]],
       ],
       [
         3,
@@ -6179,7 +6181,7 @@ const MORE_SCENES = {
           ["solomon", 84, 118, { talks: true }],
           ["man_blue", 204, 110, { ...LEFT, bows: true }],
           ["building_stones", 256, 78, { y: 198, loop: "" }],
-          ["youth_rust", 306, 96, { ...LEFT, bows: true, start: 2 }],
+          ["carries_stone_rust", 312, 110, { ...LEFT, comes: 1 }],
         ],
       ],
     ],

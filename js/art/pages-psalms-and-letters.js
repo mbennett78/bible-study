@@ -16,7 +16,6 @@ import { PRAISE, hornAndHarp } from "./walls-of-jericho.js";
 
 const LEFT = { flip: true };
 const lamb = (x, y, size, options) => ["lamb", x, size, { y, ...options }];
-const HARP = (x) => ["harp", x, 56, { y: 192, loop: "" }];
 const STARS = ["stars", 180, 60];
 const BESIDE = { y: 194, loop: "" };
 
@@ -239,9 +238,10 @@ export const PSALMS_AND_LETTERS = {
         [
           ["young_man_joyful_rust", 92, 112, { hops: true }],
           ["girl_joyful", 156, 88, { hops: true, start: 1.5 }],
-          HARP(208),
+          ["david_glad", 212, 100, { talks: true }],
           ["young_woman_joyful_gold", 278, 110, { ...LEFT, hops: true, start: 3 }],
         ],
+        { many: "glad" },
       ],
       [
         2,
@@ -523,7 +523,7 @@ export const PSALMS_AND_LETTERS = {
         11,
         "“He tends His flock like a shepherd; He gathers the lambs in His arms and carries them close to His heart.”",
         "green_pasture",
-        [lamb(94, 194, 60), lamb(164, 188, 48), lamb(226, 196, 54, LEFT), lamb(290, 190, 46, LEFT)],
+        [["shepherd_blue", 150, 112, { talks: true }], lamb(94, 194, 60), lamb(206, 186, 46), lamb(226, 196, 54, LEFT), lamb(290, 190, 46, LEFT)],
         { light: 180 },
       ],
       [

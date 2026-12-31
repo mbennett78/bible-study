@@ -132,20 +132,21 @@ export const sheepComeHome = { seconds: SOARS, parts: [
 
 /* ---------- Daniel's dream (Daniel 7) ---------- */
 
-// Four beasts, only shapes in the dark, come up out of the sea one after another: a lion's mane, a bear,
-// a leopard's four heads, and ten horns.
-const BEASTS = [
-  [54, "M-34 60 L -44 48 L -36 38 L -46 24 L -34 16 L -40 0 L -26 -2 L -26 -18 L -12 -12 L 0 -24 L 12 -12 L 26 -18 L 26 -2 L 40 0 L 34 16 L 46 24 L 36 38 L 44 48 L 34 60 Z"],
-  [142, "M-32 60 C -36 26, -30 2, -20 -6 C -28 -18, -14 -26, -8 -14 H 8 C 14 -26, 28 -18, 20 -6 C 30 2, 36 26, 32 60 Z"],
-  [220, "M-38 60 V 24 C -46 14, -42 0, -32 2 C -30 -12, -14 -14, -10 -2 C -6 -10, 6 -10, 10 -2 C 14 -14, 30 -12, 32 2 C 42 0, 46 14, 38 24 V 60 Z"],
-  [302, "M-34 60 C -38 28, -32 8, -24 2 L -30 -22 L -18 -4 L -20 -30 L -10 -8 L -8 -34 L 0 -10 L 8 -34 L 10 -8 L 20 -30 L 18 -4 L 30 -22 L 24 2 C 32 8, 38 28, 34 60 Z"],
-];
+// Four beasts come up out of the sea one after another, dark against the storm.
+const beast = (name, x, y, size) => put(name, x, y, size, { ...still, shade: false });
+const SEA_LINE = 158;
+const rises = (parts, x, start) => together(parts, { around: [x, 160], held: [0, 0], at: timeline(12)([0, start, start + 2.4, 12], (t) => [0, t <= start ? 110 : 0]) });
 export const fourBeasts = { seconds: 12, hush: true, parts: [
   backdrop("storm_sea"),
-  ...BEASTS.map(([x, shape], i) => {
-    const start = 0.6 + i * 1.1;
-    return paint(`<g transform="translate(${x} ${x > 280 ? 92 : 112})"><path d="${shape}" fill="#16283a" stroke="#0d1a27" stroke-width="1.6" stroke-linejoin="round"/><g fill="#f0c95a"><circle cx="-8" cy="10" r="2.2"/><circle cx="8" cy="10" r="2.2"/></g></g>`, { around: [x, 160], held: [0, 0], at: timeline(12)([0, start, start + 2.4, 12], (t) => [0, t <= start ? 92 : 0]) });
-  }),
+  ...[["lion", 50, 108], ["bear", 138, 104], ["leopard", 222, 106], ["beast_horns", 310, 122]].map(([name, x, size], i) =>
+    rises([paint(`<image href="img/kids/dream_${name}.webp" x="${x - size / 2}" y="${SEA_LINE - size}" width="${size}" height="${size}" style="filter:brightness(.42) saturate(.6)"/>`)], x, 0.6 + i * 1.1)),
+  paint(waves("storm_waves", 146)),
+] };
+
+// The bear, the leopard with four heads, and the last one with its ten horns.
+export const threeBeasts = { seconds: 12, hush: true, parts: [
+  backdrop("storm_sea"),
+  ...[["dream_bear", 66, 120, 0.4], ["dream_leopard", 182, 128, 2.6], ["dream_beast_horns", 300, 144, 5.2]].map(([name, x, size, start]) => rises([beast(name, x, SEA_LINE + 4, size)], x, start)),
   paint(waves("storm_waves", 146)),
 ] };
 
@@ -166,6 +167,6 @@ export const withTheClouds = { seconds: 12, hush: true, parts: [
   paint(shine(180, 84, 150, "#fff3c8", 0.95), { loop: "glow" }),
   together([
     put("jesus", 180, 156, 124, { ...still, shade: false }),
-    put("white_cloud", 122, 180, 84, { ...still, shade: false }), put("white_cloud", 238, 180, 84, { ...still, shade: false }), put("white_cloud", 180, 192, 96, { ...still, shade: false }),
+    paint([[92, 128, 116], [186, 128, 116], [120, 138, 128]].map(([x, y, wide]) => `<image href="img/kids/cloud_bank.webp" x="${x - 10}" y="${y}" width="${wide}" height="${wide * 0.49}"/>`).join("")),
   ], { around: [180, 100], held: [0, 0, 1, 1], at: timeline(12)([0, 0.4, 5.4, 12], (t) => [0, t < 1 ? -26 : 0, 1, t < 1 ? 0.75 : 1]) }),
 ] };

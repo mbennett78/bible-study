@@ -237,6 +237,7 @@ const SCENES = [
       ["boy_standing", 256, 84, LEFT],
       ["young_woman_standing_blue", 312, 108, LEFT],
     ],
+    { many: "calm" },
   ],
   [
     "DEU.4",
@@ -282,6 +283,7 @@ const SCENES = [
       ["man_blue", 214, 108, LEFT],
       ["young_woman_standing_rust", 282, 108, LEFT],
     ],
+    { many: "calm" },
   ],
   [
     "DEU.30",
@@ -294,6 +296,7 @@ const SCENES = [
       ["girl_standing", 264, 84, { ...LEFT, hops: true }],
       ["boy_standing", 312, 84, LEFT],
     ],
+    { many: "calm" },
   ],
   [
     "DEU.32",
@@ -305,6 +308,7 @@ const SCENES = [
       ["joshua", 206, 114, LEFT],
       ["man_blue", 286, 106, LEFT],
     ],
+    { many: "calm" },
   ],
   [
     "DEU.33",
@@ -317,7 +321,7 @@ const SCENES = [
       ["man_blue", 258, 106, LEFT],
       ["young_man_standing_gold", 314, 108, LEFT],
     ],
-    { light: 100 },
+    { light: 100, many: "calm" },
   ],
   // Joshua to 2 Chronicles
   [
@@ -740,8 +744,8 @@ const SCENES = [
     "A gentle answer calms anger, but hurtful words stir it up.",
     "flat_roof_home",
     [
-      ["boy_standing", 190, 92],
-      ["girl_standing", 250, 90, { ...LEFT, talks: true }],
+      ["man_blue_angry", 190, 110, { shakes: true }],
+      ["old_woman_standing", 262, 106, { ...LEFT, talks: true }],
     ],
   ],
   [

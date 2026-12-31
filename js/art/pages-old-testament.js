@@ -1677,10 +1677,11 @@ const kingDavid = (chapter) =>
         seconds: 11,
         parts: [
           town(),
+          paint(crowd(180, 150, 340, "glad")),
           put("ark_of_covenant_gold", 270, 176, 82),
           someone("david_king_joyful", 156, { size: 122 }),
           someone("young_woman_joyful_plum", 48, { size: 92 }),
-          someone("youth_rust", 332, { size: 88, flip: true }),
+          someone("youth_rust", 322, { size: 88, flip: true }),
         ],
       },
     ],

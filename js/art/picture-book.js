@@ -14,7 +14,7 @@ import { tear } from "./scenery.js";
 const POSES = new Set(["daniel_worried", "goliath", "lion_fierce", "lion_calm"]);
 // These hold two: eyes open, eyes closed. So does every worried or sad face, "<name>_sad".
 const TWO_POSES = new Set([
-  "david_ready", "david_glad", "man_blue_jar", "youth_rust_scroll", "aaron_priest",
+  "david_ready", "david_glad", "man_blue_jar", "youth_rust_scroll", "joshua_old", "caleb_old", "boy_king_joash", "man_green_patched", "youth_rust_patched", "aaron_priest",
   "paul_speaking", "peter_reaching", "peter_kneeling", "peter_kneeling_sorry",
   "david_with_bread", "job_sick_kneeling", "wise_man_green", "wise_man_red",
   "noah_calm", "noah_nervous", "noah_angry", "noahs_wife_calm", "noahs_wife_nervous", "noahs_wife_basket", "noah_daughter_rose_basket", "noah_son_gold_basket", "noah_son_blue_calm", "noah_son_blue_nervous", "noah_son_blue_frightened", "noah_daughter_teal_calm", "noah_daughter_teal_nervous", "noah_son_gold_calm", "noah_son_gold_nervous", "noah_son_gold_embarrassed", "noah_daughter_rose_calm", "noah_daughter_rose_nervous", "noah_son_green_calm", "noah_son_green_nervous", "noah_son_green_frightened", "noah_daughter_green_calm", "noah_daughter_green_nervous", "david_frightened", "david_nervous", "esther_frightened", "esther_nervous", "mary_nervous", "mary_frightened",

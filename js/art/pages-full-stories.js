@@ -12,6 +12,7 @@ import {
   riverDeepens,
   riverTrees,
   sheepComeHome,
+  threeBeasts,
   throneOfFire,
   withTheClouds,
 } from "./the-prophets.js";
@@ -113,12 +114,16 @@ const CLOTH = `<path d="M128 176 h108 l 14 20 h-136 Z" fill="#e9d6ad" stroke="#5
 // The wings on the lion in Daniel's dream (Daniel 7:4)
 const WINGS = [1, -1].map((side) => `<image href="img/kids/eagle_wing.webp" x="-104" y="-92" width="106" height="110" transform="translate(${180 - side * 14} 142) scale(${side} 1)"/>`).join("");
 
-// The heap of ashes where Job sits (Job 2:8).
-
-// "Gather around so that I can tell you what will happen to you" (Genesis 49:1): all twelve, the ones in the back first.
 // The LORD's tent, a little way off behind the people.
 const farTabernacle = '<image href="img/kids/tabernacle_sanctuary.webp" x="196" y="42" width="140" height="140"/>';
 
+// Honeycomb on the ground, dripping with honey (1 Samuel 14:26).
+const HONEY = `<g transform="translate(204 175)" stroke-linejoin="round"><path d="M-22 8 q8 7 24 5 q18 2 22 -6 q-6 -7 -22 -6 q-20 0 -24 7 Z" fill="#f0a21c" stroke="#8a4f10" stroke-width="1.6"/><path d="M-15 4 l3 -15 l9 -6 l13 3 l6 11 l-5 9 q-14 4 -26 -2 Z" fill="#f6c64a" stroke="#7a4710" stroke-width="2"/>${[[-7, -7], [1, -9], [9, -5], [-9, 0], [-1, -1], [7, 2]].map(([x, y]) => `<path d="M${x - 3.4} ${y} l1.7 -3 h3.4 l1.7 3 l-1.7 3 h-3.4 Z" fill="#d98a16" stroke="#9c5f12" stroke-width=".9"/>`).join("")}</g>`;
+
+// What Achan took from Jericho: a robe, silver coins and a bar of gold (Joshua 7:21).
+const hidden = (x, y) => `<g transform="translate(${x} ${y})" stroke-linejoin="round"><path d="M12 0 q-3 -11 6 -12 l14 -1 q9 1 7 13 Z" fill="#8d4a78" stroke="#432038" stroke-width="1.6"/><path d="M15 -7 h22 M14 -3 h24" stroke="#e2b765" stroke-width="1.6"/><image href="img/kids/silver_coins.webp" x="-38" y="-27" width="32" height="32"/><path d="M-10 0 l4 -8 h16 l4 8 Z" fill="#e9b53c" stroke="#7a4f12" stroke-width="1.8"/><path d="M-5 -7 h14" stroke="#fbe08a" stroke-width="2"/></g>`;
+
+// "Gather around so that I can tell you what will happen to you" (Genesis 49:1): all twelve, the ones in the back first.
 const TWELVE_SONS = [
   ...["simeon", "levi", "asher", "elisha", "man_blue", "joshua"].map((name, i) => [name, 32 + i * 59, 84, { y: 166, flip: i > 2 }]),
   ["reuben", 28, 98], ["judah", 78, 100], ["dan", 126, 96, { y: 180 }], ["joseph_egypt", 236, 100, { ...LEFT, y: 182 }], ["benjamin", 286, 92, LEFT], ["youth_rust", 334, 92, LEFT],
@@ -2638,7 +2643,7 @@ const OLD_TESTAMENT = {
         "God said not to take anything from Jericho for themselves. But a man named Achan does.",
         "desert_night",
         [["man_blue_sad", 126, 112, { comes: -1 }]],
-        { behind: tent(250, 172, 1, true) },
+        { behind: tent(250, 172, 1, true), front: hidden(188, 190) },
       ],
       [
         2,
@@ -2699,7 +2704,7 @@ const OLD_TESTAMENT = {
         ],
         {
           behind: tent(180, 164, 1.1),
-          front: '<ellipse cx="184" cy="181" rx="50" ry="11" fill="#5b3a22"/><ellipse cx="184" cy="182" rx="43" ry="8" fill="#3c2414"/><image href="img/kids/silver_coins.webp" x="146" y="156" width="32" height="32"/><path d="M178 183 l5 -10 h22 l5 10 Z" fill="#e9b53c" stroke="#7a4f12" stroke-width="1.8" stroke-linejoin="round"/><path d="M184 174 h20" stroke="#fbe08a" stroke-width="2"/>',
+          front: '<ellipse cx="184" cy="181" rx="50" ry="11" fill="#5b3a22"/><ellipse cx="184" cy="182" rx="43" ry="8" fill="#3c2414"/>' + hidden(184, 183),
           hush: true,
         },
       ],
@@ -2720,7 +2725,7 @@ const OLD_TESTAMENT = {
         "The people of Gibeon are afraid of Israel. They put on old, patched clothes and pack dry, moldy bread.",
         "flat_roof_home",
         [
-          ["man_green", 166, 110],
+          ["man_green_patched", 166, 110],
           ["bread_basket", 222, 48, { y: 194, loop: "" }],
           ["donkey", 300, 86, { y: 190 }],
         ],
@@ -2730,9 +2735,9 @@ const OLD_TESTAMENT = {
         "They load worn-out sacks and cracked old wineskins on their donkeys, and off they go.",
         "desert_road_dawn",
         [
-          ["man_green", 80, 110, { comes: -1 }],
+          ["man_green_patched", 80, 110, { comes: -1 }],
           ["donkey_saddled", 164, 88, { y: 194, comes: -1 }],
-          ["youth_rust", 244, 96, { comes: -1 }],
+          ["youth_rust_patched", 244, 96, { comes: -1 }],
         ],
       ],
       [
@@ -2742,7 +2747,7 @@ const OLD_TESTAMENT = {
         [
           ["joshua", 92, 118],
           ["bread_basket", 164, 48, { y: 194, loop: "" }],
-          ["man_green", 226, 108, { ...LEFT, bows: true }],
+          ["man_green_patched", 226, 108, { ...LEFT, bows: true }],
           ["donkey_saddled", 304, 88, { comes: 1 }],
         ],
       ],
@@ -2753,8 +2758,8 @@ const OLD_TESTAMENT = {
         [
           ["joshua", 86, 116],
           ["man_blue", 158, 108, { talks: true }],
-          ["man_green", 248, 108, { ...LEFT, talks: true, start: 3 }],
-          ["youth_rust", 310, 94, LEFT],
+          ["man_green_patched", 248, 108, { ...LEFT, talks: true, start: 3 }],
+          ["youth_rust_patched", 310, 94, LEFT],
         ],
       ],
       [
@@ -2763,7 +2768,7 @@ const OLD_TESTAMENT = {
         "hills_road",
         [
           ["joshua", 104, 118],
-          ["man_green", 216, 110, { ...LEFT, talks: true }],
+          ["man_green_patched", 216, 110, { ...LEFT, talks: true }],
           ["donkey_saddled", 300, 88, { flip: true }],
         ],
       ],
@@ -2774,8 +2779,8 @@ const OLD_TESTAMENT = {
         [
           ["joshua", 104, 118],
           ["bread_basket", 172, 48, { y: 194, loop: "" }],
-          ["youth_rust", 230, 96, LEFT],
-          ["man_green", 296, 108, { ...LEFT, talks: true }],
+          ["youth_rust_patched", 230, 96, LEFT],
+          ["man_green_patched", 296, 108, { ...LEFT, talks: true }],
         ],
       ],
       [
@@ -2784,7 +2789,7 @@ const OLD_TESTAMENT = {
         "hills_road",
         [
           ["joshua", 120, 118, { talks: true }],
-          ["man_green", 222, 110, LEFT],
+          ["man_green_patched", 222, 110, LEFT],
           ["elder_red", 296, 108, LEFT],
         ],
       ],
@@ -2795,7 +2800,7 @@ const OLD_TESTAMENT = {
         [
           ["joshua_sad", 122, 118],
           ["man_blue_angry", 224, 110, { ...angryLeft, talks: true }],
-          ["youth_rust", 294, 96, LEFT],
+          ["youth_rust_patched", 294, 96, LEFT],
         ],
       ],
       [
@@ -2814,8 +2819,8 @@ const OLD_TESTAMENT = {
         "hills_road",
         [
           ["joshua", 112, 118, { talks: true }],
-          ["man_green_sad", 220, 108, { ...LEFT, bows: true, start: 4 }],
-          ["youth_rust_sad", 286, 94, LEFT],
+          ["man_green_patched_sad", 220, 108, { ...LEFT, bows: true, start: 4 }],
+          ["youth_rust_patched_sad", 286, 94, LEFT],
         ],
       ],
       [
@@ -2942,8 +2947,8 @@ const OLD_TESTAMENT = {
         "Caleb comes to see Joshua. Long ago, they were two of the twelve men who went to look at the land.",
         "hills_road",
         [
-          ["joshua", 112, 118],
-          ["old_man_joyful", 222, 114, { ...LEFT, comes: 1 }],
+          ["joshua_old", 112, 118],
+          ["caleb_old", 222, 114, { ...LEFT, comes: 1 }],
         ],
       ],
       [
@@ -2965,15 +2970,15 @@ const OLD_TESTAMENT = {
         10,
         "Now Caleb is eighty-five years old, and he is as strong as he was then!",
         "hill_country_olive_fig_trees",
-        [["old_man_joyful", 180, 122, { hops: true }]],
+        [["caleb_old", 180, 122, { hops: true }]],
       ],
       [
         12,
         "Joshua blesses Caleb and gives him the land of Hebron.",
         "hill_country_olive_fig_trees",
         [
-          ["joshua", 124, 118, { talks: true }],
-          ["old_man_joyful", 228, 116, { ...LEFT, bows: true, start: 4 }],
+          ["joshua_old", 124, 118, { talks: true }],
+          ["caleb_old", 228, 116, { ...LEFT, bows: true, start: 4 }],
         ],
         { light: 180 },
       ],
@@ -2982,7 +2987,7 @@ const OLD_TESTAMENT = {
         "So Hebron belongs to Caleb’s family, because he followed the LORD with his whole heart.",
         "hill_country_olive_fig_trees",
         [
-          ["old_man_joyful", 92, 114],
+          ["caleb_old", 92, 114],
           ["young_woman_joyful_gold", 176, 108],
           ["boy_standing", 236, 82, { ...LEFT, hops: true }],
           ["man_blue", 296, 108, LEFT],
@@ -2998,7 +3003,7 @@ const OLD_TESTAMENT = {
         "Joshua is old. He calls all the people together at Shechem.",
         "hill_country_olive_fig_trees",
         [
-          ["old_man_joyful", 104, 120],
+          ["joshua_old", 104, 120],
           ["man_blue", 206, 108, { ...LEFT, comes: 1 }],
           ["young_woman_standing_gold", 262, 106, { ...LEFT, comes: 1 }],
           ["youth_rust", 318, 94, { ...LEFT, comes: 1 }],
@@ -3009,7 +3014,7 @@ const OLD_TESTAMENT = {
         "He reminds them of all God has done: He led Abraham, He brought them out of Egypt, and He gave them this land.",
         "hills_dusk",
         [
-          ["old_man_joyful", 116, 120, { talks: true }],
+          ["joshua_old", 116, 120, { talks: true }],
           ["girl_standing", 200, 86, LEFT],
           ["boy_standing", 250, 86, LEFT],
           ["man_green", 310, 110, LEFT],
@@ -3021,7 +3026,7 @@ const OLD_TESTAMENT = {
         "hill_country_olive_fig_trees",
         [
           ["grapevine_growing", 74, 116, { y: 194, loop: "" }],
-          ["old_man_joyful", 180, 120],
+          ["joshua_old", 180, 120],
           ["olive_tree", 298, 128, { y: 190, loop: "" }],
         ],
       ],
@@ -3030,7 +3035,7 @@ const OLD_TESTAMENT = {
         "Joshua says to choose today whom they will serve. He and his family will serve the LORD.",
         "hill_country_olive_fig_trees",
         [
-          ["old_man_joyful", 172, 120, { talks: true }],
+          ["joshua_old", 172, 120, { talks: true }],
           ["old_woman_standing", 234, 108, LEFT],
           ["man_blue", 60, 106],
           ["youth_rust", 312, 96, LEFT],
@@ -3042,7 +3047,7 @@ const OLD_TESTAMENT = {
         "hill_country_olive_fig_trees",
         [
           ["stones", 188, 112, { loop: "" }],
-          ["old_man_joyful", 92, 116],
+          ["joshua_old", 92, 116],
           ["young_man_joyful_rust", 278, 110, { ...LEFT, talks: true }],
           ["girl_joyful", 330, 82, { ...LEFT, hops: true }],
         ], { many: "glad" },
@@ -3052,7 +3057,7 @@ const OLD_TESTAMENT = {
         "Joshua tells them that it is not easy. The LORD is holy, and they must serve only Him.",
         "hills_dusk",
         [
-          ["old_man_worried", 110, 120, { talks: true }],
+          ["joshua_old", 110, 120, { talks: true }],
           ["man_green", 212, 110, LEFT],
           ["young_woman_standing_gold", 276, 106, LEFT],
         ],
@@ -3074,7 +3079,7 @@ const OLD_TESTAMENT = {
         "The big stone will remind them of what they said. Then Joshua sends everyone home.",
         "hill_country_olive_fig_trees",
         [
-          ["old_man_joyful", 108, 118, { talks: true }],
+          ["joshua_old", 108, 118, { talks: true }],
           ["stones", 210, 112, { loop: "" }],
         ], { many: "calm" },
       ],
@@ -3129,7 +3134,7 @@ const OLD_TESTAMENT = {
         "As long as Joshua lives, the people serve the LORD.",
         "hill_country_olive_fig_trees",
         [
-          ["joshua", 96, 118],
+          ["joshua_old", 96, 118],
           ["man_green", 190, 108, LEFT],
           ["young_woman_joyful_gold", 254, 108, LEFT],
           ["boy_standing", 308, 82, { ...LEFT, hops: true }],
@@ -3512,7 +3517,7 @@ const OLD_TESTAMENT = {
           ["soldier_standing", 226, 110],
           ["soldier_standing", 290, 110],
         ],
-        { dark: 0.45 },
+        { dark: 0.45, many: "enemy" },
       ],
       [
         12,
@@ -3898,6 +3903,7 @@ const OLD_TESTAMENT = {
           ["jonathan", 150, 118, { bows: true }],
           ["soldier_standing", 250, 110, LEFT],
         ],
+        { front: HONEY },
       ],
       [
         29,
@@ -4534,18 +4540,18 @@ const OLD_TESTAMENT = {
       [
         1,
         "David and his men come home. Their town is burned, and their families have been taken away.",
-        "desert_dusk",
+        "wall_ruined",
         [
           ["david_crying", 116, 116, { comes: -1 }],
           ["man_green_sad", 204, 108, { comes: -1 }],
           ["man_blue_sad", 276, 108, LEFT],
         ],
-        { behind: '<image href="img/kids/far_smoke.webp" x="196" y="8" width="96" height="96"/><image href="img/kids/far_smoke.webp" x="262" y="22" width="80" height="80"/>', hush: true },
+        { hush: true },
       ],
       [
         4,
         "They cry and cry until they have no strength left.",
-        "desert_dusk",
+        "wall_ruined",
         [
           ["man_green_sad", 92, 108, { bows: true }],
           ["david_crying", 176, 114],
@@ -4821,7 +4827,7 @@ const OLD_TESTAMENT = {
         18,
         "David sits down before the LORD and thanks Him for being so good.",
         "home_night",
-        [["david_king_standing", 180, 122]],
+        [["david_king_kneeling_sorry", 180, 112]],
         { light: 180 },
       ],
       [
@@ -4835,7 +4841,7 @@ const OLD_TESTAMENT = {
         29,
         "David asks God to bless his family forever, just as He has promised.",
         "home_night",
-        [["david_king_joyful", 180, 122]],
+        [["david_king_kneeling_sorry", 180, 112]],
         { light: 180 },
       ],
     ],
@@ -4876,7 +4882,7 @@ const OLD_TESTAMENT = {
         "stone_hall",
         [
           ...seated(
-            ["david_king_joyful", 88],
+            ["david_king_standing", 88],
             ["sick_man_standing_joyful", 154],
             ["youth_rust", 218],
             ["young_man_standing_gold", 276],
@@ -5234,8 +5240,9 @@ const OLD_TESTAMENT = {
         "Some people are so angry that the king runs to his chariot and hurries back to Jerusalem.",
         "wilderness_desert_road",
         [
-          ["king_red_sad", 104, 118, { comes: -1 }],
-          ["chariot", 232, 112, { y: 196, loop: "" }],
+          ["king_red_sad", 96, 118, { comes: -1 }],
+          ["horse", 312, 116, { y: 192, loop: "" }],
+          ["chariot", 224, 108, { y: 196, loop: "" }],
         ],
       ],
       [
@@ -5567,7 +5574,7 @@ const OLD_TESTAMENT = {
         "ancient_temple_interior",
         [
           ["elder_red", 118, 118, { bows: true }],
-          ["samuel_boy", 190, 96],
+          ["boy_king_joash", 190, 96],
           ["soldier_standing", 292, 118, { ...LEFT, hops: true }],
         ],
       ],
@@ -5577,7 +5584,7 @@ const OLD_TESTAMENT = {
         "ancient_city_street",
         [
           ["elder_red", 72, 112],
-          ["samuel_boy", 144, 90],
+          ["boy_king_joash", 144, 90],
           ["young_woman_joyful_gold", 214, 106, { ...LEFT, hops: true }],
           ["old_man_joyful", 278, 106, { ...LEFT, hops: true }],
           ["girl_joyful", 328, 80, { ...LEFT, hops: true }],
@@ -5829,6 +5836,7 @@ const OLD_TESTAMENT = {
           ["man_blue", 254, 108, { ...LEFT, bows: true }],
           ["man_green", 314, 108, { ...LEFT, bows: true, start: 2 }],
         ],
+        { many: "glad" },
       ],
       [
         5,
@@ -6363,6 +6371,7 @@ const OLD_TESTAMENT = {
           ["man_green", 84, 108],
           ["young_woman_standing_gold", 276, 106, LEFT],
         ],
+        { many: "calm" },
       ],
       [
         6,
@@ -6396,7 +6405,7 @@ const OLD_TESTAMENT = {
           ["man_blue", 256, 102, LEFT],
           ["young_man_standing_gold", 306, 100, LEFT],
         ],
-        { light: 180 },
+        { light: 180, many: "glad" },
       ],
       [
         18,
@@ -6506,9 +6515,11 @@ const OLD_TESTAMENT = {
         "Solomon goes back to Jerusalem and rules over Israel. Soon he has many chariots and horses, and lots of silver and gold.",
         "ancient_city_street",
         [
-          ["solomon_arm_out", 92, 118, { talks: true }],
-          ["horse", 196, 88, { shakes: true }],
-          ["chariot", 288, 90, { y: 192, loop: "" }],
+          ["solomon_arm_out", 64, 118, { talks: true }],
+          ["horse", 326, 104, { y: 192, loop: "" }],
+          ["chariot", 250, 96, { y: 195, loop: "" }],
+          ["horse", 196, 72, { y: 156, loop: "", shade: false }],
+          ["chariot", 143, 66, { y: 158, loop: "", shade: false }],
         ],
       ],
     ],
@@ -6631,7 +6642,7 @@ const OLD_TESTAMENT = {
         "King Jehoshaphat stands up in front of God’s house. He says that God rules over everything, and nobody is stronger than He is.",
         "temple_courtyard",
         [["king_red_arm_out", 180, 122, { talks: true }]],
-        { light: 180 },
+        { light: 180, many: "worried" },
       ],
       [
         12,
@@ -6678,7 +6689,7 @@ const OLD_TESTAMENT = {
           ["old_man_joyful", 262, 106, { ...LEFT, hops: true, start: 2 }],
           ["young_woman_joyful_blue", 320, 104, { ...LEFT, hops: true, start: 3 }],
         ],
-        { light: 180 },
+        { light: 180, many: "calm" },
       ],
       [
         20,
@@ -6749,7 +6760,7 @@ const OLD_TESTAMENT = {
         "stone_hall",
         [
           ["elder_red", 122, 118, { talks: true }],
-          ["samuel_boy", 218, 96, LEFT],
+          ["boy_king_joash", 218, 96, LEFT],
         ],
       ],
       [
@@ -6766,10 +6777,11 @@ const OLD_TESTAMENT = {
         "A box is set by the gate, and the people gladly bring their gifts until it is full.",
         "temple_courtyard",
         [
-          ["king_red", 92, 116],
-          ["elder_red", 172, 112],
-          ["old_man_joyful", 256, 108, { ...LEFT, comes: 1 }],
-          ["girl_joyful", 312, 84, { ...LEFT, comes: 1 }],
+          ["king_red", 72, 116],
+          ["elder_red", 146, 112],
+          ["temple_money_box", 214, 56, { y: 194, loop: "" }],
+          ["old_man_joyful", 272, 108, { ...LEFT, comes: 1 }],
+          ["girl_joyful", 324, 84, { ...LEFT, comes: 1 }],
         ],
       ],
       [
@@ -6779,8 +6791,7 @@ const OLD_TESTAMENT = {
         [
           ["man_green", 92, 110],
           ["building_stones", 170, 86, { y: 198, loop: "" }],
-          ["man_blue", 250, 108, { ...LEFT, hops: true }],
-          ["youth_rust", 312, 94, { ...LEFT, comes: 1 }],
+          ["carries_stone_blue", 268, 112, { ...LEFT, comes: 1 }],
         ],
       ],
       [
@@ -7119,6 +7130,7 @@ const OLD_TESTAMENT = {
         [
           ["elder_red", 78, 110, { talks: true }],
           ["temple_foundation", 180, 150, { loop: "" }],
+          ["carries_stone_blue", 212, 92, { ...LEFT, comes: 1 }],
           ["young_man_joyful_rust", 270, 108, { ...LEFT, hops: true }],
           ["girl_joyful", 324, 84, { ...LEFT, hops: true, start: 2 }],
         ], { many: "glad" },
@@ -7183,6 +7195,7 @@ const OLD_TESTAMENT = {
         [
           ["elder_red", 66, 114, { talks: true }],
           ["temple_foundation", 176, 150, { loop: "" }],
+          ["old_man_joyful", 116, 104, { talks: true, start: 5 }],
           ["man_green", 256, 108, { ...LEFT, comes: 1 }],
           ["young_man_joyful_rust", 316, 106, { ...LEFT, comes: 1 }],
         ], { many: "calm" },
@@ -7202,10 +7215,10 @@ const OLD_TESTAMENT = {
         "God is watching over them. So they keep on building while they wait for the king’s answer.",
         "hills_dusk",
         [
-          ["man_green", 72, 110, { comes: -1 }],
+          ["carries_stone_rust", 78, 108, { comes: -1 }],
           ["temple_half_built", 180, 150, { loop: "" }],
           ["building_stones", 258, 84, { y: 197, loop: "" }],
-          ["young_man_joyful_rust", 308, 106, { ...LEFT, bows: true, start: 3 }],
+          ["wall_builder", 312, 96, { ...LEFT, bows: true, start: 3 }],
         ],
         { light: 180 },
       ],
@@ -7231,7 +7244,8 @@ const OLD_TESTAMENT = {
         [
           ["man_green", 92, 110, { bows: true }],
           ["temple_half_built", 172, 150, { loop: "" }],
-          ["man_blue", 262, 108, { ...LEFT, comes: 1 }],
+          ["carries_stone_rust", 252, 104, { ...LEFT, comes: 1 }],
+          ["woman_carries_stones", 314, 98, { ...LEFT, comes: 1, start: 2 }],
         ],
       ],
       [
@@ -7242,7 +7256,7 @@ const OLD_TESTAMENT = {
           ["elder_red", 126, 114, { talks: true }],
           ["man_green", 234, 110, { ...LEFT, bows: true }],
         ],
-        { light: 180 },
+        { light: 180, many: "glad" },
       ],
       [
         16,
@@ -7511,19 +7525,22 @@ const OLD_TESTAMENT = {
         [
           ["nehemiah_joyful", 92, 114],
           ["young_woman_joyful_blue", 168, 108, { talks: true }],
-          ["harp", 222, 50, { y: 192, loop: "" }],
-          ["young_man_joyful_rust", 288, 108, { ...LEFT, hops: true }],
+                    ["young_man_joyful_rust", 272, 108, { ...LEFT, talks: true }],
+          ["harp", 256, 44, { y: 181, loop: "", shade: false }],
         ],
+        { many: "glad" },
       ],
       [
         31,
         "Two big choirs walk along the top of the wall, singing thanks.",
         "hill_country_olive_fig_trees",
         [
-          ["young_woman_joyful_blue", 76, 98, { y: 126, talks: true }],
+          ["old_man_joyful", 34, 84, { y: 118, talks: true }],
+          ["young_woman_joyful_blue", 88, 86, { y: 118, talks: true }],
           ["nehemiah_joyful", 142, 86, { y: 118, talks: true }],
           ["young_man_joyful_rust", 214, 84, { y: 118, talks: true }],
-          ["harp", 262, 40, { y: 118, loop: "" }],
+          ["harp", 226, 32, { y: 111, loop: "", shade: false }],
+          ["girl_joyful", 262, 66, { y: 118, talks: true }],
           ["man_blue", 304, 84, { y: 118, talks: true }],
         ],
         { behind: wallTop(84) },
@@ -7539,7 +7556,7 @@ const OLD_TESTAMENT = {
           ["boy_standing", 250, 82, { ...LEFT, hops: true }],
           ["young_woman_joyful_plum", 310, 108, LEFT],
         ],
-        { light: 180 },
+        { light: 180, many: "glad" },
       ],
     ],
   ],
@@ -8346,7 +8363,7 @@ const OLD_TESTAMENT = {
       [
         1,
         "In a vision, Ezekiel sees water flowing out from under the door of the temple.",
-        "temple_courtyard",
+        "temple_stream",
         [["ezekiel", 110, 116, { comes: -1 }]],
         { light: 180 },
       ],
@@ -8361,8 +8378,9 @@ const OLD_TESTAMENT = {
         "lake_dawn",
         [
           ["man_blue", 104, 108, { hops: true }],
-          ["fish", 178, 30, { y: 118, loop: "float", shade: false }],
-          ["fish", 212, 24, { y: 104, loop: "float", shade: false, flip: true, wait: 2 }],
+          ["fishing_boat_up", 186, 84, { y: 124, loop: "float", shade: false }],
+          ["fish", 140, 28, { y: 104, loop: "float", shade: false }],
+          ["fish", 300, 24, { y: 96, loop: "float", shade: false, flip: true, wait: 2 }],
           ["youth_rust", 252, 96, LEFT],
         ],
       ],
@@ -8535,9 +8553,7 @@ const OLD_TESTAMENT = {
       [
         5,
         "The next one looks like a bear. The third is like a leopard, with four wings and four heads. The last one is the scariest. It has iron teeth and ten horns.",
-        "home_night",
-        [["daniel_asleep", 92, 158, { y: 200, loop: "breathe" }]],
-        { behind: dreamCloud("storm_sea"), dark: 0.25 },
+        threeBeasts,
       ],
       [
         9,
@@ -8619,7 +8635,7 @@ const OLD_TESTAMENT = {
         [
           ["elder_red", 110, 118, { talks: true }],
           ["cedar_logs", 168, 66, { y: 197, loop: "" }],
-          ["man_green", 226, 110, { ...LEFT, comes: 1 }],
+          ["isaac_carries_wood", 234, 100, { ...LEFT, comes: 1 }],
           ["man_blue", 280, 108, { ...LEFT, comes: 1 }],
         ],
         { light: 110 },
@@ -8653,9 +8669,12 @@ const OLD_TESTAMENT = {
         "ancient_city_street",
         [
           ["temple_half_built", 196, 150, { loop: "" }],
-          ["man_green", 96, 112, { hops: true }],
-          ["man_blue", 296, 108, { ...LEFT, hops: true, start: 2 }],
+          ["carries_stone_rust", 74, 108, { comes: -1 }],
+          ["wall_builder", 134, 92, { y: 197, bows: true }],
+          ["carries_stone_blue", 268, 106, { ...LEFT, comes: 1, start: 2 }],
+          ["woman_carries_stones", 322, 98, { ...LEFT, comes: 1, start: 3 }],
         ],
+        { many: "calm" },
       ],
     ],
   ],
