@@ -4578,7 +4578,7 @@ const MORE_SCENES = {
         ],
       ],
       [
-        3,
+        4,
         "Some Jewish leaders come to ask Jesus for help. They say the officer loves their people, and so Jesus goes with them.",
         "ancient_city_street",
         [

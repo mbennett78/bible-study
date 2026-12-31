@@ -306,7 +306,7 @@ export const BIG_STORIES = [
       ["LUK 2:41", "When Jesus is twelve, they go to Jerusalem for the Passover. On the way home, Mary and Joseph can’t find Him! They are so worried."],
       "LUK 2:45",
       "LUK 2:46",
-      ["LUK 2:48", "“Did you not know that I had to be in My Father’s house?” Jesus asks. Mary does not understand yet. But she treasures it all in her heart."],
+      ["LUK 2:49", "“Did you not know that I had to be in My Father’s house?” Jesus asks. Mary does not understand yet. But she treasures it all in her heart."],
       ["JHN 2:3", "Jesus grows up. One day He and Mary are at a wedding. The wine runs out, and Mary tells Jesus."],
       ["JHN 2:5", "Mary trusts Him. “Do whatever He tells you,” she says to the servants. And Jesus makes water into good wine!"],
       "MRK 3:31",

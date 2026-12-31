@@ -7,6 +7,7 @@ import { STORY_BOOKS } from "../content/story-books.js";
 import { BOOK_BY_ID } from "../core/books.js";
 import { passageStrip, storyChapters, storyTitle } from "./art.js";
 import { ownPages } from "./pages-big-stories.js";
+import { drawOnly } from "./picture-book.js";
 
 const FEWEST = 5; // with fewer pages it doesn't feel like a story
 
@@ -19,6 +20,10 @@ export function storyChapter(key) {
   const sentence = /[.!?”]$/.test(caption) ? caption : `${caption}.`;
   return { svg, verses, words: words.length ? words : [sentence] };
 }
+
+// Only its words, or only one of its pages drawn: much quicker, for the library.
+const wordsOf = (key) => drawOnly(null, () => storyChapter(key));
+export const storyPage = (key, page) => drawOnly(page, () => storyChapter(key)).svg;
 
 // "GEN 37, GEN 40-41, DEU 10:5-12" → [["GEN", 37, 37], ["GEN", 40, 41], ["DEU", 10, 10, [5, 12]]]
 const spansOf = (chapters) =>
@@ -55,7 +60,7 @@ function makeBook(id, [title, spans, cover = 1]) {
       const key = `${book}.${chapter}`;
       if (!storyTitle(key)) continue;
       // Some neighbors share one picture; a book shows it once.
-      const { words: lines, verses } = storyChapter(key);
+      const { words: lines, verses } = wordsOf(key);
       lines.forEach((words, page) => {
         const verse = verses[page] || 1;
         if (verse < first || verse > last) return;
@@ -71,7 +76,7 @@ function makeBook(id, [title, spans, cover = 1]) {
 function pageAt(where, chapters) {
   const [, key, verse, nth = 1, from] = where.match(/^(\w+ \d+):(\d+)(?:#(\d))?(?: (\w+))?$/);
   const id = key.replace(" ", ".");
-  if (!chapters.has(id)) chapters.set(id, storyChapter(id));
+  if (!chapters.has(id)) chapters.set(id, wordsOf(id));
   const { verses, words } = chapters.get(id);
   const starts = verses.length ? verses : [1]; // a chapter with one picture
   const page = starts.flatMap((start, i) => (start === Number(verse) ? [i] : []))[nth - 1];

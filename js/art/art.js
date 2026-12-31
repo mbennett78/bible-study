@@ -1279,7 +1279,8 @@ const STORIES = {
 };
 
 // The chapters with a kids' story, in Bible order ("GEN.1"), and the short name of a chapter's story.
-const drawingOf = (key) => Object.keys(STORIES).find((name) => STORIES[name].includes(key));
+const DRAWINGS = new Map(Object.entries(STORIES).reverse().flatMap(([name, keys]) => keys.map((key) => [key, name])));
+const drawingOf = (key) => DRAWINGS.get(key);
 export const storyChapters = () =>
   BOOKS.flatMap(({ id, chapters }) => Array.from({ length: chapters }, (_, i) => `${id}.${i + 1}`)).filter(drawingOf);
 export function storyTitle(key) {
