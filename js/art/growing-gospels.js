@@ -181,8 +181,8 @@ export const GROWING_GOSPELS = {
       [5, "He puts His hands on a few sick people and heals them. But He is amazed that the people do not believe.", "ancient_city_street", [
         ["jesus", 116, 122],
         ["old_woman_standing", 200, 104, { ...LEFT, bows: true }],
-        ["man_blue", 268, 108, LEFT],
-        ["elder_red", 328, 106, LEFT],
+        ["man_blue", 256, 108, LEFT],
+        ["elder_red", 314, 106, LEFT],
       ]],
       [12, "They go from place to place and tell people to turn back to God. Many sick people are made well!", "village_road", [
         ["peter_open", 78, 110, { talks: true }],
