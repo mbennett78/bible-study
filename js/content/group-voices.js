@@ -1081,91 +1081,199 @@ export const GROUP_VOICES = {
       },
     },
     "EXO.4": {
-      outside: {
-        title: "A brick to be born on",
-        read: "Exodus 1:16 mentions the birthstools that Hebrew mothers used. In 2001, archaeologists at Abydos in Egypt found something close to that: a mud brick, about 3,700 years old, that would have held up a mother as she squatted to give birth. It was the first one ever found.",
-        more: "It was painted. One scene shows a mother holding her newborn, with two women helping her. Around them are gods and other figures that were meant to keep the baby safe. Birth was dangerous, and people reached for all the protection they knew. The brick comes from a wealthy house, long before Moses. It helps us picture the room where women like Shiphrah and Puah did their work.",
-        by: "Josef Wegner wrote about the find for the Penn Museum's magazine.",
-        from: [
-          {
-            who: "Josef Wegner, Expedition Magazine, July 2006",
-            url: "https://www.penn.museum/sites/expedition/the-magical-birth-brick/",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "EXO.1",
+        verses: "15-21",
+        title: "Whose names we know",
+        quote: "Then the king of Egypt said to the Hebrew midwives, whose names were Shiphrah and Puah,",
+        read: "Exodus 1 to 4 opens with a new king in Egypt, “who did not know Joseph.” He sees how many Israelites there are, and he's afraid of them. So he makes them slaves, and then he orders the death of their baby boys.\nPeople have argued for a long time about which king he was. Egypt's kings had their names carved in stone, on temples and on statues, so that nobody would ever forget them. Exodus doesn't tell us this one's name. It just calls him the king of Egypt, or Pharaoh.\nBut it does tell us the names of two midwives. They were called Shiphrah and Puah. They helped mothers have their babies, and they wouldn't kill the little boys.\nThis study compares the people whom the world remembers with the people whom God remembers. As you read chapters 1 and 2, notice how many of the people who save lives are women.",
+        asks: [
+          ["Look closely", "Read Exodus 1:15–2:10. Which women protect a child, and how does each of them do it?"],
+          ["Then and now", "Whose names get remembered today, and whose work goes unnoticed?"],
+          ["Think it through", "Why do you think the writer leaves out the king's name and gives us the midwives' names?"],
+          ["Compare", "What does Mary sing about rulers, and about people like her?"],
+          ["Your own life", "Who has done something important for you that nobody else knows about?"],
+          ["Pull it together", "How would you live this week if you were sure that God sees what nobody else does?"],
         ],
+        outside: {
+          before: 2,
+          title: "A brick to be born on",
+          read: "Exodus says that Hebrew mothers used “birthstools.” In 2001, archaeologists found something like that at Abydos, in the south of Egypt. It's a painted mud brick, about 14 inches long, made around 1750 to 1700 BC. When a woman was giving birth, she squatted down on bricks like this one. They held her up.",
+          more: "People had read about birth bricks, but nobody had found one before. It was in the house of the town's mayor, and it may have belonged to a princess named Reniseneb.\nThe paintings on it tell us what they hoped for. There's a mother with her new baby, sitting on a throne, and two people are helping her. Around the sides are gods and strange creatures that were meant to keep evil away from the child. Josef Wegner, who wrote about the find, calls the picture a kind of spell.\nSo even in a rich house, birth was a time to be afraid, and people looked for help wherever they thought they could find it. The Hebrew mothers in Exodus had no palace and no painted brick, as far as we're told. They had two midwives who feared God.",
+          by: "Josef Wegner is an Egyptologist at the University of Pennsylvania.",
+          from: [
+            {
+              who: "Josef Wegner, Expedition Magazine, July 2006",
+              url: "https://www.penn.museum/sites/expedition/the-magical-birth-brick/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.1",
+          verses: "46-55",
+          title: "Mary's song",
+          read: "More than a thousand years later, another king will order the baby boys of Bethlehem to be killed. Before that, a young woman named Mary finds out that she's going to be the mother of Jesus.\nShe goes to see Elizabeth, who is also expecting a baby, and she sings. God “has looked with favor on the humble state of His servant,” she says.\nThen her song gets bigger. “He has brought down rulers from their thrones, but has exalted the humble.” She says that God is keeping the promise He made to Abraham. It's the same promise that He remembers in Exodus 2.",
+        },
+        side: {
+          before: 5,
+          title: "The king with no name",
+          read: "If you had asked anyone in Egypt who mattered most, they'd have pointed to the palace. The king had the army, the builders and the stone. He did everything he could to be remembered.\nGod was looking at a different place. He was watching two midwives, a mother with a basket, and a girl standing in the reeds. When He told the story, He wrote down who helped the babies.\nMary saw the same thing about Him. He notices the people whom the powerful walk past.\nSo that's the way to follow. We don't have to spend our lives trying to be noticed. We can do the next right thing for the person in front of us, and leave the remembering to God. He's good at it. More than three thousand years later, we still know their names.",
+        },
+        live: {
+          try: "Thank a nurse, a midwife, or anyone else who takes care of mothers and babies.",
+          pray: "Tell God about something good that you did and nobody saw. Let it be enough that He saw it.",
+        },
       },
-      asks: [
-        [
-          "Look closely",
-          "Exodus names the two midwives, but it calls the king only “the king of Egypt” or Pharaoh. What might that choice say about who matters in this story?",
-        ],
-        ["Then and now", "Birth, danger and hope stand close together in Exodus 1 and 2. Where do you see women protecting life in these chapters?"],
-      ],
-      live: "Thank a nurse, a midwife or anyone who takes care of mothers and babies.",
     },
     "EXO.7": {
-      outside: {
-        title: "Brickmakers on a tomb wall",
-        read: "A painting in the tomb of Rekhmire, a high official in Egypt, shows how bricks were made around 1450 BC. Workers fetch water, mix the mud, press it into molds, leave the bricks to dry and carry them away. Overseers with rods look on.",
-        more: "The workers in the painting are slaves from Nubia and from the lands around Syria and Canaan. It isn't a picture of the Israelites, and nobody has found an Egyptian record of them in the Delta, where mud brick and papyrus rarely last. But the Egypt expert Kenneth Kitchen calls the scene “a vivid visual commentary” on the Bible's account. It shows a kind of work, and a kind of fear, that Exodus 5 describes from the inside.",
-        from: [
-          {
-            who: "Tyndale House, Cambridge, December 7, 2021",
-            url: "https://tyndale.cam.ac.uk/explore/articles/the-rekhmire-tomb-scenes/",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "EXO.5",
+        verses: "6-19",
+        title: "The other side of the picture",
+        quote: "No straw has been given to your servants, yet we are told, ‘Make bricks!’",
+        read: "In Exodus 5 to 7, Moses brings God's message to Pharaoh. “Let My people go.” Pharaoh says no, and he makes their work even harder. They have to gather their own straw, and they still have to make the same number of bricks.\nEgypt is famous for what it built. We can still see its temples and its painted tombs. Most of what we know about them was written or painted for the people in charge.\nExodus tells us the story from the other end. It tells us who mixed the mud. It tells us what the overseers said to them, and what happened to them when they fell behind. It even lets us hear them ask, “Why are you treating your servants this way?”\nThis study compares counting the bricks with seeing the people who make them. As you read, notice what Pharaoh counts, and what God hears.",
+        asks: [
+          ["Look closely", "Read Exodus 5:6–19. What does Pharaoh want to know about his workers, and what does he never ask?"],
+          ["Then and now", "Who makes the things that you use every day, and how much do you know about them?"],
+          ["Think it through", "What does Exodus let you hear that a painting in an official's tomb wouldn't?"],
+          ["Compare", "What does the law in Deuteronomy 24 ask Israel to remember, and what are they told to do because of it?"],
+          ["Your own life", "Whose hard work do you count on without ever thinking about it?"],
+          [
+            "Pull it together",
+            "God says, “I have heard the groaning of the Israelites.” What does that tell you about whose side of the story He listens to?",
+          ],
         ],
+        outside: {
+          before: 2,
+          title: "Brickmakers on a tomb wall",
+          read: "Rekhmire was one of the most powerful men in Egypt. Around 1450 BC, his tomb was painted with scenes from his work, and one of them shows how bricks were made. Men fetch water and mix the mud. They press it into molds, set the bricks out to dry, and carry them away. Overseers with rods are watching them.",
+          more: "The men in the painting are slaves from Nubia, in the south, and from Syria and Canaan, in the north. Nobody has shown that any of them were Israelites, and the painting doesn't say so. But it looks so much like Exodus 5 that one well-known expert on Egypt, Kenneth Kitchen, called it “a vivid visual commentary” on the Bible's words.\nWhy don't we have the Israelites' own bricks and letters? They lived in the wet ground of the Nile Delta, and mud brick and papyrus rot away there.\nSo here's a fair way to put it. The painting doesn't prove the story. It does show that the story knows what it's talking about. There were foreign slaves in Egypt, and there were bricks and men with rods. Another record even has an overseer who couldn't get enough straw to make his number.",
+          by: "Tyndale House in Cambridge, England, is a center for research on the Bible.",
+          from: [
+            {
+              who: "Tyndale House, Cambridge, December 7, 2021",
+              url: "https://tyndale.cam.ac.uk/explore/articles/the-rekhmire-tomb-scenes/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "DEU.24",
+          verses: "14-22",
+          title: "“Remember that you were slaves”",
+          read: "Forty years after Egypt, Moses is talking to the children of those brickmakers. Soon they'll have land of their own, and some of them will have people working for them.\nSo he tells them how to treat a worker. Pay him the same day, before the sun goes down, “because he is poor and depends on them.” It doesn't matter whether he's an Israelite or a foreigner. When you harvest, leave some for people who don't have a field.\nAnd he gives them the reason, twice. “Remember that you were slaves in the land of Egypt. Therefore I am commanding you to do this.”",
+        },
+        side: {
+          before: 5,
+          title: "Counting bricks, or seeing people",
+          read: "Pharaoh knows exactly how many bricks he should get in a day. He doesn't know, or doesn't care, what it costs the men who make them. When they tell him, he calls them lazy.\nGod's law starts somewhere else. It pictures one worker at the end of one day, who needs his pay in order to eat that night. The people who had been counted were told never to treat others that way.\nTheirs is the way to follow, even when we're only the ones who buy the bricks. Behind nearly everything we use is a person whom we'll never meet. God knows that person's name. He doesn't look at the wall and admire how high it is. He listens for the ones who built it, and He asks us to remember them, too.",
+        },
+        live: {
+          try: "Find out who made one thing that you use every day, or where it was made.",
+          pray: "Pray for people who are being forced to work today. Ask God to hear them the way He heard Israel.",
+        },
       },
-      asks: [
-        [
-          "Compare",
-          "The painting was made for an official, and Exodus 5 is told from the workers' side. What does Exodus let you hear that a painting on his wall wouldn't?",
-        ],
-        ["Weigh it", "The painting fits the story, but it doesn't prove it. How much do you want a find like this to do for you, and why?"],
-      ],
-      live: "Find out who made one thing you use every day, or where it was made.",
     },
     "EXO.11": {
       at: "EXO.9",
-      outside: {
-        title: "The well that measured the river",
-        read: "In 2016, archaeologists described a stone well with stairs, found in the ruins of Thmuis in the Nile Delta. It was a nilometer, made to measure how high the river had risen. About seven cubits, or 10 feet, meant a good year. Officials used it to decide how much tax to ask for.",
-        more: "Too little water could mean hunger. Too much swept houses away. In the time of the pharaohs, the river got it wrong about one year in five. This well is from much later than Moses, but the need behind it was old: everything in Egypt hung on the Nile. That is the river that turns to blood in Exodus 7, and the land around it is struck again and again in the chapters that follow.",
-        by: "Jay Silverstein and Robert Littman of the University of Hawaii worked on the dig.",
-        from: [
-          {
-            who: "Nick Romeo, National Geographic, May 18, 2016",
-            url: "https://www.nationalgeographic.com/history/article/160517-nilometer-discovered-ancient-egypt-nile-river-archaeology",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "EXO.9",
+        verses: "22-33",
+        title: "What Egypt counted on",
+        quote: "The thunder will cease, and there will be no more hail, so that you may know that the earth is the LORD’s.",
+        read: "Exodus 8 to 11 goes on with the plagues that began in chapter 7. God strikes Egypt again and again, and Pharaoh won't give in.\nThe first plague was on the Nile. It would be hard to say how much that river meant. Egypt gets almost no rain. Every summer the river flooded, and it left good black soil behind. A good flood meant bread. A bad one meant hunger.\nThen, one by one, the other things that Egypt counted on are shaken, too. There are the animals, the crops and the people's health. For three days, even the sun is dark.\nGod isn't only punishing Egypt. He says why He's doing it. It's so that they will know that He is the LORD, and that “the earth is the LORD’s” (9:29). This study compares trusting what we can measure with trusting the One who made it. As you read, notice what each plague touches, and what Egypt can't fix.",
+        asks: [
+          [
+            "Look closely",
+            "Read Exodus 9:22–33. What does the hail destroy, what is left, and what does Moses say that Pharaoh should learn from it?",
+          ],
+          ["Then and now", "What do we measure and watch today because so much depends on it?"],
+          ["Think it through", "When does planning ahead turn into thinking that we're in control?"],
+          ["Compare", "In Psalm 104, where do the water and the food come from?"],
+          ["Your own life", "What would shake you the most if it failed?"],
+          ["Pull it together", "How would you like to know God in the good years, before anything is shaken?"],
         ],
+        outside: {
+          before: 2,
+          title: "The well that measured the river",
+          read: "In 2016, archaeologists told about a stone well that they had found in the ruins of Thmuis, a city in the Nile Delta. It was about eight feet across, and it had stairs that led down inside. It was made to measure the river. The Egyptians needed to know every year how high the flood was going to be.",
+          more: "About seven cubits, or ten feet, was just right. If the water didn't come up that far, there wouldn't be enough to eat. If it went much higher, it washed away houses and ruined the crops. In the time of the pharaohs, about one year in five went wrong.\nThe number mattered to the king, too, because he used it to set the taxes. “If the water level indicated there would be a strong harvest, taxes would be higher,” said Robert Littman, one of the archaeologists.\nThis well was built in the 200s BC, long after Moses. But it shows us how Egypt had always lived. “Without the river, there was no life in Egypt,” said Jay Silverstein, who worked there, too. People could measure the water. They couldn't make it rise.",
+          by: "Both men were archaeologists at the University of Hawaii.",
+          from: [
+            {
+              who: "Nick Romeo, National Geographic, May 18, 2016",
+              url: "https://www.nationalgeographic.com/history/article/160517-nilometer-discovered-ancient-egypt-nile-river-archaeology",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "PSA.104",
+          verses: "10-30",
+          title: "The open hand",
+          read: "This psalm is a long walk through the world, and all the way along, the writer is talking to God. God sends the springs down into the valleys. He makes the grass grow for the cattle, and He brings food out of the earth for people. The lions ask Him for their dinner, and even the great sea is full of creatures that He made.\n“All creatures look to You to give them their food in due season,” it says. “When You open Your hand, they are satisfied with good things.”\nPeople still go out to work in this psalm, “until evening.” Farmers still plant. But they know whose hand it comes from.",
+        },
+        side: {
+          before: 5,
+          title: "“The Nile is mine,” or “You open Your hand”",
+          read: "Hundreds of years after Moses, God told the prophet Ezekiel what another pharaoh was saying. “The Nile is mine; I made it myself” (Ezekiel 29:3). When things go well for a long time, it's easy to start talking like that.\nThe writer of the psalm looks at the same kind of world, with rivers, fields and bread, and he sees a gift. He works just as hard. He says thank you.\nHis is the way to follow. There's nothing wrong with measuring the water, because it's wise to plan. The trouble comes when we think that because we can measure something, we're holding it up. In Exodus, God shakes what Egypt trusted, so that they would know who He is. We don't have to wait until then. We can know Him today, with a glass of clean water in our hands.",
+        },
+        live: {
+          try: "Drink a glass of clean water slowly today, and give thanks for it.",
+          pray: "Name three things that you count on every day. Thank God for each one, and tell Him that you know it comes from Him.",
+        },
       },
-      asks: [
-        [
-          "Look closely",
-          "Go through the plagues in Exodus 7–11 and note what each one touches: water, food, animals, health, light. What did Egypt count on that is shaken?",
-        ],
-        ["Then and now", "What do we measure and watch today because so much depends on it? What would shake us if it failed?"],
-      ],
-      live: "Drink a glass of clean water slowly today, and give thanks for it.",
     },
     "EXO.15": {
-      outside: {
-        title: "A name cut in stone",
-        read: "About 1205 BC, Pharaoh Merneptah had his victories carved in stone. Near the bottom he says that he has wiped out a people called Israel. It has long been known as the oldest mention of Israel outside the Bible.",
-        more: "It may not be the oldest. Three scholars think that a broken stone in a Berlin museum has the name too, from about 1400 BC. Others aren't convinced, because the spelling is a little different. Neither stone tells about the sea or the escape from Egypt. What the first one does show is that a pharaoh knew Israel by name. He said that they were gone, and people are still singing the song in Exodus 15.",
-        from: [
-          {
-            who: "Biblical Archaeology Society, first published February 26, 2012",
-            url: "https://www.biblicalarchaeology.org/daily/ancient-cultures/ancient-israel/does-the-merneptah-stele-contain-the-first-mention-of-israel/",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "EXO.15",
+        verses: "1-18",
+        title: "Whose victory was it?",
+        quote: "I will sing to the LORD, for He is highly exalted. The horse and rider He has thrown into the sea.",
+        read: "Exodus 12 to 15 is the night that Israel never stopped remembering. They eat the Passover with their shoes on. They leave Egypt in a hurry. Then they're caught between the sea and the finest army in the world, and God opens a road through the water.\nWhen it's over, they sing. This was a time when winning a battle was something to write about. Kings had their victories carved in stone, with their own names on them in big letters.\nSo listen to what Israel puts in its song. There isn't one word about how brave they were. That's honest, because they had been terrified. Moses isn't praised, and he isn't even mentioned. The song is about the LORD, from the first line to the last.\nThis study compares making a name for ourselves with giving God the credit. As you read, look for the word “I” in the enemy's part of the song.",
+        asks: [
+          ["Look closely", "Read Exodus 15:1–18. What does the song say that God did, and what does the enemy say in verse 9?"],
+          ["Then and now", "How do people today make sure that everyone knows about their victories?"],
+          ["Think it through", "What do we lose when we tell a story and leave out the help that we got?"],
+          ["Compare", "How does Psalm 115 begin, and why might someone need to say it twice?"],
+          ["Your own life", "Which good thing in your life do you usually take the credit for?"],
+          ["Pull it together", "How would you tell that story if God were the main person in it?"],
         ],
+        outside: {
+          before: 2,
+          title: "A name cut in stone",
+          read: "In 1896, Flinders Petrie was digging at a temple in Thebes, in Egypt, when he found a tall stone covered in writing. Pharaoh Merneptah had put it up around 1208 BC to tell about his victories. Most of it is about a war with the Libyans. Near the end there's a list of enemies, and one of them is Israel.",
+          more: "“Israel is laid waste,” it says. “Its seed is no more.”\nIt's the only writing from ancient Egypt that everyone agrees is about Israel. The other names near it, such as Ashkelon and Gezer, are marked with a sign that means a city. Israel is marked with a little man and woman, the sign for a people. So by then there were people called Israel in that part of the world, and Egypt knew about them.\nPetrie knew at once how much it would mean to people who read the Bible. “Won't the Reverends be pleased!” he is supposed to have said.\nThe stone doesn't mention Moses or the sea. But think about what it does say. A great king told the whole world that Israel was finished. Today his boast is in a museum, and it's famous because of the people he said were gone.",
+          by: "The stone is in the Egyptian Museum in Cairo.",
+          from: [
+            {
+              who: "Ancient Egypt magazine, issue 148, April 13, 2025",
+              url: "https://the-past.com/ancient-egypt/148/the-picture-desk/the-israel-stela-of-merenptah/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "PSA.115",
+          verses: "1-11",
+          title: "“Not to us”",
+          read: "“Not to us, O LORD, not to us, but to Your name be the glory.” That's how this psalm begins, and the writer says it twice.\nThe nations around them have gods that you can see, made out of silver and gold. They ask Israel, “Where is their God?” The writer isn't bothered. Those gods have mouths, he says, and they can't speak. They have hands, and they can't feel. Then he adds a warning. People become like the things they trust.\nSo he calls to everybody, one group after another. “Trust in the LORD! He is their help and shield.”",
+        },
+        side: {
+          before: 5,
+          title: "My name, or Yours",
+          read: "The enemy in Israel's song talks a lot about himself. “I will pursue, I will overtake. I will divide the spoils.” Merneptah's stone sounds like that, too. It's how kings talked, and it isn't only kings.\nIsrael's song says “You.” “You blew with Your breath, and the sea covered them.” They had walked across that sea on their own feet, but they knew who had opened it.\nThat's the way to follow. It isn't pretending that you did nothing, because God often lets us walk. It's telling the truth about who made the road. And there's freedom in it. If the victory was mine, I have to keep on winning. If it was His, I can sing. And you can start singing before you've done anything great at all.",
+        },
+        live: {
+          try: "Tell someone about something good that happened to you, and say who helped.",
+          pray: "Write down one thing that God has brought you through. Sign it, “Not to us, O LORD.”",
+        },
       },
-      asks: [
-        [
-          "Compare",
-          "A pharaoh praises himself for his victory. Whom does the song in Exodus 15:1–18 praise, and what does it leave out about Israel's own part?",
-        ],
-        ["Look closely", "The song starts with what just happened and then looks ahead (15:13–18). What do the people expect God to do next?"],
-      ],
-      live: "Write down one thing God has brought you through, so that someone can read it later.",
     },
     "EXO.20": {
       outside: {
@@ -3015,90 +3123,195 @@ export const GROUP_VOICES = {
       },
     },
     "EXO.4": {
-      outside: {
-        title: "People who don't go along",
-        read: "Why do some people refuse to do wrong when everyone around them gives in? Catherine Sanderson, a psychologist, calls them moral rebels. They tend to trust their own judgment, and they worry less about fitting in.",
-        more: "Part of it is learned. Many Germans who rescued Jews during the Holocaust had parents who had shown them courage at home. Caring about others matters too, and that grows when we get to know people whose lives aren't like ours. And it takes practice. The midwives in Exodus 1 don't make a speech. The Bible gives one reason for what they did: they “feared God” (1:17).",
-        by: "Catherine Sanderson is a professor of psychology at Amherst College.",
-        from: [
-          {
-            who: "Catherine A. Sanderson, Greater Good Magazine, November 5, 2020",
-            url: "https://greatergood.berkeley.edu/article/item/heres_why_some_people_can_stand_up_to_social_pressure",
-          },
+      guide: {
+        heading: "The whole person",
+        at: "EXO.1",
+        verses: "8-21",
+        title: "Two women who said no",
+        quote: "The midwives, however, feared God and did not do as the king of Egypt had instructed; they let the boys live.",
+        read: "Exodus 1 to 4 begins hundreds of years after Joseph. His family has become a whole people, and a new king is afraid of them. He makes them slaves. When that doesn't stop them from growing, he gives an order to the midwives. If a Hebrew mother has a boy, they are to kill him.\nThe king is the most powerful person in Egypt. The Bible gives us the names of two midwives, Shiphrah and Puah. They don't do it. Later the king orders all of his people to throw the baby boys into the river, and we aren't told of a crowd that stood up to him.\nThe rest of these chapters happen because some people said no. A baby named Moses lives, and one day God speaks to him from a burning bush.\nThis study compares going along with something wrong and refusing it. As you read, look for the reason that the Bible gives for the midwives' courage. It comes up twice.",
+        asks: [
+          ["Look closely", "Read Exodus 1:8–21. What does the king ask, what do the midwives do, and what reason are we given?"],
+          ["Mind and body", "What does it feel like when you know that you should speak up and everyone else is quiet?"],
+          ["Think it through", "How does “feared God” explain their courage in a way that confidence can't?"],
+          ["Compare", "What do the apostles say to the council, and how is it like what the midwives did?"],
+          ["Your own life", "Where are you under pressure to go along with something that you know is wrong?"],
+          ["Pull it together", "How might being sure of God make a person less afraid of other people?"],
         ],
+        outside: {
+          before: 3,
+          title: "Moral rebels",
+          read: "Why do some people refuse to go along when everyone else does? Catherine Sanderson, a psychologist, writes about people whom researchers call moral rebels. They speak up when something is wrong, even if it costs them. They tend to feel sure of their own judgment, and they aren't as worried as most of us about fitting in.",
+          more: "Fitting in is powerful. For many of us, being left out really hurts, and studies of the brain suggest that some people feel that kind of pain more than others do. So it isn't strange if you've ever stayed quiet.\nBut Sanderson says that courage can be learned. It helps to have seen it. Many people who stood up for others had watched their parents do the same. It helps to know people who are different from you, because then it's harder to stand by when somebody insults them. And it helps to practice. In one study, the teenagers who could argue well with their mothers, using reasons and not insults, were the best at saying no to drugs and alcohol.\nExodus agrees that courage can be found in ordinary people. It also tells us something that a study can't measure. These two women knew that there was Someone greater than the king.",
+          by: "Catherine Sanderson teaches psychology at Amherst College.",
+          from: [
+            {
+              who: "Catherine A. Sanderson, Greater Good Magazine, November 5, 2020",
+              url: "https://greatergood.berkeley.edu/article/item/heres_why_some_people_can_stand_up_to_social_pressure",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ACT.5",
+          verses: "27-42",
+          title: "“We must obey God”",
+          read: "After Jesus rises from the dead, His apostles tell everybody in Jerusalem about Him. The leaders of the council order them to stop. They're arrested, and they're brought in to explain themselves.\nNot long before, Peter had been so afraid that he told a servant girl he didn't know Jesus. Now he stands in front of the same kind of men, and he says, “We must obey God rather than men.”\nThey're beaten, and they're told again to keep quiet. They go home full of joy, and every day they're back at it. “They did not stop teaching and proclaiming the good news that Jesus is the Christ.”",
+        },
+        side: {
+          before: 5,
+          title: "Going along, or standing firm",
+          read: "Going along is easier, and it usually feels safer. You can tell yourself that it wasn't your idea, and that one person couldn't have changed anything.\nThe midwives and the apostles don't have an army or a vote. They just won't do it. And they aren't looking for a fight. They simply know whom they belong to.\nTheirs is the response to follow. It doesn't always turn out well right away, because the apostles were beaten for it. But God saw what those women did, and He was good to them. The king of Egypt never gets a name in this story. They do. When you're more sure of God than you are afraid of people, you can say a quiet no, and mean it.",
+        },
+        live: {
+          try: "Say one honest, kind thing this week that you would usually keep to yourself.",
+          pray: "Tell God whose opinion you're most afraid of. Ask Him to be bigger in your mind than that person is.",
+        },
       },
-      asks: [
-        [
-          "Mind",
-          "Sanderson looks for courage in confidence, upbringing and practice. Exodus 1:17 gives a different reason. How might they fit together?",
-        ],
-        ["Heart", "Who showed you what courage looks like? Was it loud or quiet?"],
-      ],
-      live: "Say one kind or honest thing this week that you would usually keep to yourself.",
     },
     "EXO.7": {
-      outside: {
-        title: "When the load is the problem",
-        read: "Pharaoh takes away the straw, asks for just as many bricks, and calls the people lazy. Social psychologist Shanna Tiayon writes about burnout: feeling worn out, bitter and less able to do your work. She says it isn't “an individual problem requiring personal coping mechanisms.”",
-        more: "A review of studies in 2020 pointed to other causes: too much work, too little say in how it's done, and poor guidance from the people in charge. Breathing exercises can help you feel better, but they don't take a brick off the pile. In Exodus 6:9, the people can't even listen to good news, because of their “broken spirit and cruel bondage.” God doesn't scold them for it. He keeps going with what He has promised to do.",
-        by: "Shanna B. Tiayon is a social psychologist who writes and speaks about well-being at work.",
-        from: [
-          {
-            who: "Shanna B. Tiayon, Greater Good Magazine, April 3, 2024",
-            url: "https://greatergood.berkeley.edu/article/item/self_care_cant_fix_employee_burnout",
-          },
+      guide: {
+        heading: "The whole person",
+        at: "EXO.5",
+        verses: "6-19",
+        title: "More bricks, less straw",
+        quote: "Fulfill your quota each day, just as you did when straw was provided.",
+        read: "In Exodus 5 to 7, Moses asks Pharaoh to let the people go and worship God in the wilderness. Pharaoh's answer is to make the work harder. They'll have to find their own straw now, and they still have to make just as many bricks.\nThe men can't do it, and they're beaten. When they go to Pharaoh and ask why, he has his answer ready. “You are slackers!” he says. He has made a load that nobody could carry, and he blames them for being tired.\nYou can hear what it does to them. When Moses comes with a promise from God, they can't even take it in, “on account of their broken spirit and cruel bondage” (6:9). Their bodies are worn out, and their hope is, too.\nThis study compares two voices. One says that you're tired because you aren't trying hard enough. The other says that He has heard you groaning. As you read, notice who is speaking, and what each of them wants.",
+        asks: [
+          ["Look closely", "Read Exodus 5:6–19 and 6:5–9. What does Pharaoh say about the people, and what does God say about them?"],
+          ["Body", "How does your body tell you that a load is too heavy?"],
+          ["Think it through", "Why is it so easy to believe that we're lazy when we're really worn out?"],
+          ["Compare", "How is what Jesus offers in Matthew 11 different from what Pharaoh demands?"],
+          ["Your own life", "Whose voice do you hear when you stop to rest?"],
+          [
+            "Pull it together",
+            "God counts what He will do for these people, not what they have done for Him. What does that change for someone who is tired?",
+          ],
         ],
+        outside: {
+          before: 3,
+          title: "It may not be you",
+          read: "Burnout is what can happen when stress goes on for months or years. A person feels worn out, gets bitter about the work, and can't do as much of it. Shanna Tiayon, a social psychologist, says that we often treat it like a private problem. We tell tired people to breathe deeply or keep a list of things they're thankful for.",
+          more: "Those things are good, she says, but they don't fix the cause. A review of the research in 2020 found three main causes. There was too much work, people had too little say in how to do it, and nobody had a fair way of telling them how they were doing.\nThose are nearly the same three things that Pharaoh did. He raised the load. He gave the people no choice about it. And when they fell behind, he called them lazy.\nTiayon tells leaders to look at the work before they blame the worker. “It's likely the structure is broken, not the people,” she writes.\nThere are some loads that you can't put down this week, such as caring for a baby or someone who is sick. But it can still help to call a heavy load heavy. If you've been worn out for a long time, talk to someone about it, and a doctor is a good place to start.",
+          by: "Shanna Tiayon writes and teaches about well-being.",
+          from: [
+            {
+              who: "Shanna B. Tiayon, Greater Good Magazine, April 3, 2024",
+              url: "https://greatergood.berkeley.edu/article/item/self_care_cant_fix_employee_burnout",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MAT.11",
+          verses: "25-30",
+          title: "“I will give you rest”",
+          read: "Jesus is talking to a crowd. He has just thanked His Father for showing Himself to people who are like little children, and not only to people who are wise.\nThen He says to all of them, “Come to Me, all you who are weary and burdened, and I will give you rest.” He doesn't ask first why they're so tired, or whether they've earned it.\nHe does talk about a yoke. That was a wooden bar that joined two animals so that they could pull together. Following Jesus still means work. But He says, “Learn from Me, for I am gentle and humble in heart.” He's a different kind of master.",
+        },
+        side: {
+          before: 5,
+          title: "“You are slackers,” or “Come to Me”",
+          read: "Pharaoh looks at tired people and sees bricks that didn't get made. He makes the work harder on purpose, so that they won't have time to think about God.\nGod looks at the same people and hears them groaning. “I will redeem you with an outstretched arm,” He says. Jesus speaks in the same way. He sees the person before He sees the work.\nHis is the voice to listen to, and it's the one to use with other people, too. Work is good, and sometimes we do need to hear that we should try harder. But a voice that only ever says “more” isn't His. He made the seventh day, and later He gives it to these very people. You're worth more to Him than what you got done today.",
+        },
+        live: {
+          try: "Take one thing off somebody's list this week, or let someone take one off yours.",
+          pray: "Say Matthew 11:28 slowly, and put your own name in it. Then sit still for two minutes and don't do anything.",
+        },
       },
-      asks: [
-        ["Body", "How does your body tell you that the load is too heavy? What do you usually do when it does?"],
-        ["Soul", "Read God's promises in Exodus 6:6–8 and count how many times He says “I will.” What does He ask the tired people to do?"],
-      ],
-      live: "Take one thing off somebody's list this week, or let someone take one off yours.",
     },
     "EXO.11": {
       at: "EXO.9",
-      outside: {
-        title: "The three words nobody likes to say",
-        read: "Is it embarrassing to say “I was wrong”? In a study, people read a made-up argument on Facebook. In one version, the person who was losing admitted it. In others, that person refused to, or just went quiet.",
-        more: "Readers liked the one who admitted it more. They also thought that person was more capable, and would sooner talk with them again. The researcher, Adam Fetterman, says the results are early ones, and that it can backfire if it's only done to look good. Pharaoh does say “I have sinned,” twice (9:27 and 10:16). Then the trouble stops, and he goes back to where he was.",
-        by: "Jill Suttie is a psychologist who writes for Greater Good, a magazine from the University of California, Berkeley.",
-        from: [
-          {
-            who: "Jill Suttie, Greater Good Magazine, June 27, 2022",
-            url: "https://greatergood.berkeley.edu/article/item/the_upside_to_admitting_you_were_wrong_online",
-          },
+      guide: {
+        heading: "The whole person",
+        at: "EXO.9",
+        verses: "27-35",
+        title: "Sorry until it stops",
+        quote: "When Pharaoh saw that the rain and hail and thunder had ceased, he sinned again and hardened his heart—he and his officials.",
+        read: "Exodus 8 to 11 tells about most of the plagues that God sends on Egypt. There are frogs, gnats, flies, hail, locusts and darkness. Each time, God says the same thing to Pharaoh. “Let My people go.”\nWatch what Pharaoh does. When it hurts, he sends for Moses, and he sounds sorry. “This time I have sinned,” he says after the hail. Moses prays, and the hail stops. Then, as soon as the sky is clear, Pharaoh changes his mind.\nIt happens over and over. Sometimes Exodus says that he hardened his own heart (8:15), and sometimes it says that the LORD hardened it (10:20). Christians have thought hard about how those fit together, and the Bible says both. What we can all see is a man who wants the trouble to end, and doesn't want to change.\nThis study compares being sorry about the trouble with being sorry about the wrong. As you read, count the times that Pharaoh makes a promise.",
+        asks: [
+          ["Look closely", "Read Exodus 9:27–35 and 10:16–20. What does Pharaoh say, and what does he do when the plague is over?"],
+          ["Mind", "What makes “I was wrong” so hard to say?"],
+          ["Think it through", "How can you tell whether you're sorry for what you did, or only for what it cost you?"],
+          ["Compare", "Pharaoh and the son in Luke 15 both say, “I have sinned.” What does each of them do next?"],
+          ["Your own life", "What have you said sorry for, and then gone back to?"],
+          ["Pull it together", "The father runs to meet his son. What does that tell you about coming back to God?"],
         ],
+        outside: {
+          before: 3,
+          title: "“I guess I am wrong”",
+          read: "Most of us are afraid that we'll look weak if we admit a mistake. Adam Fetterman, a psychologist at the University of Houston, tested it. He showed people an argument on Facebook that his team had made up. One person had better facts. The other person was losing, and that person's last answer came in four different versions.",
+          more: "In one version, the person wrote, “I guess I am wrong,” and said thank you. In another, the person thanked the other one for the facts, but didn't quite admit it. In the third, the person dug in. “I still think I am right and you are wrong.” In the last, the person didn't answer at all.\nThe one who admitted it came out best. People thought that this person was more likable and more capable, and they'd rather talk with him or her again.\nSo the thing that we're afraid of may be the wrong way around. Fetterman says that these are early results, and that real life is more complicated. He also gives a warning that would have fit Pharaoh. If you only say it to end the argument or to look good, people can usually tell, and it's likely to backfire.",
+          from: [
+            {
+              who: "Jill Suttie, Greater Good Magazine, June 27, 2022",
+              url: "https://greatergood.berkeley.edu/article/item/the_upside_to_admitting_you_were_wrong_online",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.15",
+          verses: "11-24",
+          title: "The son who got up",
+          read: "Jesus tells a story about a young man who asks for his share of his father's money and leaves home. He wastes all of it. Then there's a famine, and he ends up feeding pigs, so hungry that their food looks good to him.\nIt's the trouble that wakes him up. But listen to what he decides to say. “Father, I have sinned against heaven and against you.” He isn't trying to get his old life back. He'd be glad just to work there.\nThen he gets up and goes. His father sees him while he's still far away, and he runs to him, hugs him, and calls for a feast.",
+        },
+        side: {
+          before: 5,
+          title: "The same words, two different hearts",
+          read: "Pharaoh and the son use the same words. “I have sinned.” Both of them say it when they're in trouble, too, so that isn't the difference.\nPharaoh wants something taken away. When it's gone, so is his sorrow. The son owns what he did, and he turns around. He goes back to the person he hurt, ready to live differently.\nThat's the way to follow. Being sorry that it hurts is often where we start, and there's nothing wrong with starting there. The question is what we do when the hail stops. And we don't have to be afraid of the walk home. Moses prayed for Pharaoh every time he asked, and God took the plagues away. He is far more ready to forgive than we are to ask. The father in the story was already looking down the road.",
+        },
+        live: {
+          try: "When you're wrong about something small this week, say so out loud, without a “but.”",
+          pray: "Tell God about one thing that you keep going back to. Ask Him for a changed heart, and not only for relief.",
+        },
       },
-      asks: [
-        [
-          "Mind",
-          "Follow Pharaoh through chapters 8 to 11. What does he offer each time, and what does he hold back? What does that show you about how a heart gets hard?",
-        ],
-        ["Heart", "When has admitting you were wrong brought you closer to someone?"],
-      ],
-      live: "The next time you're wrong about something small, say so out loud, without a “but.”",
     },
     "EXO.15": {
-      outside: {
-        title: "Why singing breaks the ice",
-        read: "On the far side of the sea, the first thing Israel does is sing. At Oxford, researchers followed seven adult classes for seven months. Some sang, some did crafts, and one did creative writing. Every class grew closer, but the singers got there first.",
-        more: "In the first month, they already felt much closer to each other. “Singing broke the ice better than the other activities,” said Eiluned Pearce, who led the study. By the end, the others had caught up, mostly by talking to each other. So it isn't the only way to become close, but it is a quick one, and it works with people you hardly know.",
-        by: "Eiluned Pearce led the study at the University of Oxford.",
-        from: [
-          {
-            who: "University of Oxford, October 28, 2015",
-            url: "https://www.ox.ac.uk/node/91534",
-          },
+      guide: {
+        heading: "The whole person",
+        at: "EXO.15",
+        verses: "1-21",
+        title: "From crying out to singing",
+        quote: "The LORD is my strength and my song, and He has become my salvation.",
+        read: "Exodus 12 to 15 begins on the night of the first Passover. Israel leaves Egypt in a hurry. Then the road ends at the sea, and Pharaoh's army is coming up behind them.\nThey're terrified. They cry out to the LORD, and then they turn on Moses. Weren't there enough graves in Egypt, they ask him, that you had to bring us out here to die? Fear does that. It looks for someone to blame.\nMoses says, “The LORD will fight for you; you need only to be still.” God opens the sea, and they walk through it.\nOn the other side, the very same people start to sing. They sing together, with Miriam and the women playing tambourines and dancing. The song isn't about how brave they were. It's about what God did.\nThis study compares what fear does to people with what praise does. As you read, notice how many times the song says “You” to God.",
+        asks: [
+          ["Look closely", "Read Exodus 14:10–14 and 15:1–13. How do the people talk when they're afraid, and how do they talk afterward?"],
+          ["Body", "What happens in you when you sing with other people, or listen to them sing?"],
+          ["Think it through", "What can singing the truth do for you that just knowing it doesn't?"],
+          ["Compare", "When do Paul and Silas sing, and what is different about their night?"],
+          ["Your own life", "What are you afraid of right now, and whom do you tend to blame?"],
+          ["Pull it together", "What has God already done for you that would make a good first line of a song?"],
         ],
+        outside: {
+          before: 3,
+          title: "Why singing breaks the ice",
+          read: "Researchers at Oxford University wanted to know what singing does for a group of strangers. They followed seven evening classes for adults, for seven months. Four of the classes learned to sing together. Two did crafts, and one did creative writing. Before and after class, they asked people how close they felt to each other.",
+          more: "By the end, all of the classes felt about as close as each other. Doing something together every week is good for people, whatever it is.\nBut the singers got there first. In the very first month, they already felt much closer after just one class. Eiluned Pearce, who led the study, says that singing can “kick start the bonding process.” She thinks that it may be one reason why people sing all over the world.\nThink about who was standing on that beach. The day before, they'd been blaming Moses. Some of them weren't even Israelites (12:38). They didn't have a home yet, or a law, or a plan for tomorrow. They had one song, and they all knew what it was about.",
+          by: "Eiluned Pearce and Jacques Launay worked on this study at Oxford.",
+          from: [
+            {
+              who: "University of Oxford, October 28, 2015",
+              url: "https://www.ox.ac.uk/node/91534",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ACT.16",
+          verses: "22-34",
+          title: "Singing at midnight",
+          read: "Paul and Silas have been telling people in Philippi about Jesus. A crowd turns against them. They're beaten with rods and locked up in the inside room of the jail, with their feet in stocks.\nIt's about midnight. Nothing has changed, and nobody has come to help. They pray, and they sing to God, and the other prisoners listen to them in the dark.\nThen there's an earthquake, and the doors fly open. The jailer thinks that everyone has escaped, and he's ready to kill himself. Paul stops him. Before the night is over, the jailer has washed their wounds, he and all his household have believed in Jesus, and they've been baptized.",
+        },
+        side: {
+          before: 5,
+          title: "After the sea, or before the door opens",
+          read: "Fear turns Israel against Moses. It happens to all of us. When we're scared, we often hurt the people who are standing closest.\nPraise does the opposite. It turns everybody to look the same way. On the beach, God's people sing because they've seen what He did. In the jail, Paul and Silas sing before anything has happened at all, because they know who He is.\nPraise is the response to follow, on both sides of the sea. It doesn't mean pretending that you aren't scared. Israel cried out to the LORD first, and He heard that, too. But you don't have to wait until everything is all right to sing. God is the same in the middle of the night as He is in the morning. And you never know who is listening.",
+        },
+        live: {
+          try: "Sing one song with somebody this week, in the car, at church or over the dishes.",
+          pray: "Read Exodus 15:2 out loud. Then tell God one thing that you're afraid of, and read it again.",
+        },
       },
-      asks: [
-        ["Body", "What happens in you when you sing with other people, or listen to them sing?"],
-        [
-          "Soul",
-          "These people were terrified in chapter 14, and in chapter 15 they sing. What does singing it together do that simply knowing it wouldn't?",
-        ],
-      ],
-      live: "Sing one song with somebody this week: in the car, at church or over the dishes.",
     },
     "EXO.18": {
       outside: {
