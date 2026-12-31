@@ -495,7 +495,7 @@ export const NEW_TESTAMENT = {
       ],
       [
         8,
-        "In the evening everyone gets the same pay. The ones who worked all day grumble.",
+        "The ones who worked all day grumble. “These men who were hired last worked only one hour,” they say.",
         "hills_dusk",
         [
           ["old_man_joyful", 92, 114],

@@ -34,6 +34,7 @@ body.hide-trivia.hide-devotional .tool-group.is-check { display: none; }
   .tool-group > .tool-card { padding: 11px 12px; }
   .pick { min-height: 64px; }
 }
+@media (max-width: 350px) { .pick { padding: 8px 2px; font-size: .92rem; } } /* room for "Background" */
 .pick:active { border-color: var(--accent); background: var(--accent-soft); }
 @media (min-width: 700px) {
   .picks { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }

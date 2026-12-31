@@ -108,7 +108,9 @@ export function createSplit({
   const kind = () => screenKind(window.innerWidth, window.innerHeight);
   const sideways = () => (spot()?.[kind()] || splitStart(kind())) === "side";
   const key = () => (sideways() ? "wide" : "tall");
-  const share = () => Math.min(MAX, Math.max(MIN, size()?.[key()] || 0.42));
+  // Until someone sizes them. Less below the text on a short phone or a closed Duo, so the Bible words show too.
+  const startSize = () => (!sideways() && window.innerHeight < 700 ? 0.3 : 0.42);
+  const share = () => Math.min(MAX, Math.max(MIN, size()?.[key()] || startSize()));
 
   // Sizes everything to fit the screen.
   function layout() {
@@ -442,7 +444,7 @@ export function createSplit({
       if (share() < BIG - 0.02) {
         before = share();
         resize(BIG);
-      } else resize(before || 0.42);
+      } else resize(before || startSize());
     } else lastTap = e.timeStamp;
   };
   bar.addEventListener("pointerup", drop);
