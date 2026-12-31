@@ -25,12 +25,13 @@ const view = (seconds, parts, stops) =>
   });
 
 // who: [name, x, size, y], and `carries` and `behind`, more parts that go with them, in front or behind. They walk where they are while the road
-// goes by, and stop at the end. `night` is what shines in a night sky (shapes, as in scenery.js).
-export const downTheRoad = (seconds, parts, who, { step = 0.55, hop = 1.8, night = "" } = {}) => {
+// goes by, and stop at the end. `night` is what shines in a night sky (shapes, as in scenery.js); `behind` are those who follow far off.
+export const downTheRoad = (seconds, parts, who, { step = 0.55, hop = 1.8, night = "", behind = [] } = {}) => {
   const stops = seconds - 0.8;
   return [
     ...view(seconds, parts, stops),
     ...(night ? [paint(shadow(0.58)), paint(night, { loop: "glow" })] : []),
+    ...behind,
     ...who.map(([name, x, size, y = 194, carries = [], behind = []], i) => {
       const beat = step * (1 + 0.06 * ((i * 2) % 3));
       const at = (t) => {

@@ -1,6 +1,6 @@
 // Naaman, the commander from Aram, washes in the Jordan seven times and is healed (2 Kings 5).
 import { backdrop, inTurn, paint, put, someone, storybook, together } from "./picture-book.js";
-import { MOMENT, fromTo, onFoot, timeline, traveling, walking } from "./real-motion.js";
+import { MOMENT, fromTo, onFoot, timeline, walking } from "./real-motion.js";
 import { downTheRoad, GREEN_ROAD } from "./on-the-road.js";
 
 const LEFT = { flip: true };
@@ -23,8 +23,12 @@ const setsOut = () => downTheRoad(TRIP, GREEN_ROAD, [
 ], { hop: 1.2 });
 const COMES = 12;
 const comesToTheHouse = () => at(HOUSE,
-  walking(COMES, [put("chariot", -72, 192, 104, still), ...onFoot(COMES, "horse", 14, 194, 114, [0.2, 5.6], { step: 0.3 })], [[0.2, -72, 192], [5.6, 30, 192]], { step: 0.36, hop: 1.2, held: [94, 0] }),
-  ...traveling(COMES, [["naaman_ill", 190 - 260, 110]], 260, [0.2, 7.4], { held: 260 }),
+  // He rides up in his chariot, gets down, and goes to the door.
+  walking(COMES, [
+    together(onFoot(COMES, "chariot_naaman", 460, 194, 270, [0.2, 5], { flip: true }), { held: [0, 0, 0], at: { "0-52": [0, 0, 1], "56-100": [0, 0, 0] } }),
+    put("chariot_empty_walk_a", 460, 194, 270, { ...still, flip: true, held: [0, 0, 1], at: { "0-52": [0, 0, 0], "56-100": [0, 0, 1] } }),
+  ], [[0.2, 460, 194], [5, 266, 194]], { step: 0.36, hop: 0.8, held: [-194, 0] }),
+  walking(COMES, [put("naaman_ill", 262, 190, 112, { ...LEFT, ...still })], [[6.3, 262, 190], [8.4, 104, 196]], { step: 0.36, hop: 2.4, inside: "start", held: [-158, 6, 1] }),
 );
 const STOMPS = 11;
 const goesAwayAngry = () => at(ROAD,
@@ -74,7 +78,7 @@ const goesHomeGlad = () => downTheRoad(HOME, [...GREEN_ROAD].reverse(), [
 ], { hop: 1.2 });
 const RUNS = 11;
 const gehaziRuns = () => at(ROAD,
-  put("chariot", 262, 186, 104, still), put("horse", 334, 188, 116, { loop: "nod" }), someone("naaman", 196, { size: 112, ...LEFT }),
+  put("chariot_empty_walk_a", 292, 188, 250, still), someone("naaman", 186, { size: 112, ...LEFT }),
   walking(RUNS, [put(GEHAZI, -40, 194, 98, still)], [[0.4, -40, 194], [4.2, 112, 194]], { step: 0.24, hop: 6, held: [152, 0] }),
 );
 

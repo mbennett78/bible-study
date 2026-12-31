@@ -182,7 +182,8 @@ const WALKS_AS = { lamb: "sheep", jesus: "jesus", joseph: "joseph", mary: "mary"
 // Animals that stand in one drawing and walk in others: [the walking ones, how much larger those are
 // drawn to be the same animal, and whether they stand facing left].
 const STANDS = { lamb: ["sheep", 1.1], camel: ["camel", 1.05, true], camel_saddled: ["camel_saddled", 1.26, true], cow: ["cow_brown", 1.12], ox: ["ox", 1.1], goat: ["goat", 1.1], donkey: ["donkey", 1.02], donkey_saddled: ["donkey_saddled", 0.86], pig_adult: ["pig_adult", 1] };
-export const paceOf = (name) => STEP[WALKS_AS[name] || name];
+// (A chariot and its horse are one drawing with the rider inside, such as chariot_joseph, and so are the oxen and their wagon.)
+export const paceOf = (name) => STEP[WALKS_AS[name] || name] || { chariot: 0.32, ox: 0.44 }[/^(chariot|ox)_/.exec(name)?.[1]];
 // An animal that walks in or out, and stands and looks around before or after.
 export const animalWalks = (seconds, name, x, y, size, times, { flip, ...options }) => {
   if (!STANDS[name]) return null;
