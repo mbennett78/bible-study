@@ -61,7 +61,7 @@ export const STORY_BOOKS = [
   ["David will not hurt King Saul", "1SA 24, 1SA 26"],
   ["David becomes king", "2SA 1, 2SA 5-6"],
   ["David is sorry", "2SA 11-12"],
-  ["Solomon is made king", "1KI 1-2"],
+  ["Solomon is made king", "1KI 1, 1KI 2:1-12"],
   ["Wise King Solomon", "1KI 3-4, 1KI 10"],
   ["Solomon builds the temple", "1KI 6, 1KI 8"],
   ["The story of Elijah", "1KI 17-18"],
