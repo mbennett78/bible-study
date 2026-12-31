@@ -39,7 +39,7 @@ function entryOnPaper(e, under = "") {
   return `<section class="pn-note nk-${e.kind}${words.length > LONG_ENTRY ? " is-long" : ""}">
       <p class="pn-meta">${esc(NOTE_LABEL[e.kind] || KIND[e.kind]?.label || "Note")} · ${esc(stampNow(new Date(e.created)))}</p>
       <h2>${esc(e.title || (isNote ? defaultHeading(e) : entryLabel(e)))}</h2>
-      ${e.kind === "study" && PATH_BY_ID[e.path] ? `<p class="pn-path">${esc(PATH_BY_ID[e.path].name)} path</p>` : ""}
+      ${e.kind === "study" && PATH_BY_ID[e.path] ? `<p class="pn-path">Bible study: ${esc(PATH_BY_ID[e.path].title)}</p>` : ""}
       ${about.length ? `<p class="pn-sub">${about.map(esc).join(" · ")}</p>` : ""}
       ${(e.quotes || []).map((q, i) => quoteCardHtml(q, i, false)).join("")}
       ${e.text ? `<div class="pb-lines nf-${esc(e.font || "classic")}">${paraInk(e.text, e.pics, paragraphs)}</div>` : ""}

@@ -13,11 +13,14 @@ import {
   chapterOf,
   devotionalAt,
   devotionalFor,
+  hasLoaded,
   loadDevotionals,
   loadParts,
+  loadVoices,
   studyGuide,
 } from "../content/devotionals.js";
 import { $, esc } from "../core/dom.js";
+import { PATH_BY_ID } from "../core/paths.js";
 import { store } from "../core/store.js";
 import { undoLine } from "./delete-line.js";
 import { drawGroup, groupCount, groupHere, groupStatus } from "./group-devotional.js";
@@ -189,7 +192,7 @@ const shortHtml = (ref, d, show) => `${d.think.map(show).join("")}
     ${show({ about: "To reflect on", ask: d.reflect })}`;
 
 // The outside piece of a study: who said it, what it says in our own short words, and where to read it.
-const outsideHtml = ({
+export const outsideHtml = ({
   title,
   read,
   more,
@@ -527,7 +530,7 @@ export async function drawBeside(el, book, chapter) {
   await loadDevotionals(book);
   const group = groupEndingAt(book, chapter);
   if (!group) return drawDevotional(el, `${book}.${chapter}`);
-  if (group.study) await loadParts();
+  await (group.study ? loadParts() : loadVoices());
   drawGroup(el, group, { card: false, onChange: () => renderDevotional({ except: el }) });
 }
 
@@ -536,14 +539,15 @@ async function showGroup(inner, group) {
   const box = $("#devotionBox"),
     { showing } = inner.dataset;
   box.hidden = false;
-  if (group.study) await loadParts();
+  box.dataset.study = group.path; // the study's own color; a chapter's own devotional stays plain
+  await (group.study ? loadParts() : loadVoices());
   if (inner.dataset.showing !== showing) return; // they moved on while it loaded
   const hint = () => {
     const status = groupStatus(group);
     box.dataset.status = status;
-    $("#devotionHint").textContent =
-      { done: "Finished ✓", started: "Started" }[status] ||
-      `${group.name}: ${groupCount(group)} questions to think about, alone or together`;
+    $("#devotionHint").textContent = `${PATH_BY_ID[group.path].title} · ${group.name}: ${
+      { done: "Finished ✓", started: "Started" }[status] || `${groupCount(group)} questions to think about`
+    }`;
   };
   delete inner.dataset.devotional;
   drawGroup(inner, group, { onChange: hint, onCheck: () => $("#triviaBtn").click(), onClose: closeCard });
@@ -567,6 +571,7 @@ export function renderDevotional({ except } = {}) {
   else {
     // In the middle of a group a chapter's own card stays away, unless they've already begun it.
     $("#devotionBox").hidden = !ready || Boolean(group && !statusOf(ref));
+    delete $("#devotionBox").dataset.study;
     if (ready) drawDevotional(inner, ref, { close: true });
     showHint();
   }
@@ -574,11 +579,11 @@ export function renderDevotional({ except } = {}) {
     if (host !== except && !except?.contains(host))
       drawDevotional(host, host.dataset.devotional, drawnWith.get(host));
   });
-  // The first chapter opened in a book: its devotionals are still on their way.
-  if (!ready)
+  // The first chapter opened in a book: its devotionals are still on their way. A chapter without one of its
+  // own needs them too, because the questions for its whole group may come after it.
+  if (!hasLoaded(book))
     loadDevotionals(book).then(() => {
-      const now = store.get("last");
-      if (now.book === book && devotionalFor(now.book, now.chapter)) renderDevotional();
+      if (hasLoaded(book) && store.get("last").book === book) renderDevotional();
     });
 }
 

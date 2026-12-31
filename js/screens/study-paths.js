@@ -245,8 +245,9 @@ export function renderPath(justDone = null) {
       ${plan ? `<p class="sn-today"><strong>${plan.left ? `Today's reading: ${esc(plan.label)}` : "Today's reading is done ✓"}</strong></p>` : ""}
     </section>
     <details class="my-path" id="myPath" data-study="${active}">
-    <summary><span aria-hidden="true">🗺️</span><span><strong>My study path</strong><small>What you've checked off, and every part of this study</small></span></summary>
-    <p class="path-count"><strong>${chapters(done)} of ${chapters(list.length)}</strong> chapters checked off</p>
+    <summary><span aria-hidden="true">🗺️</span><span><strong>My study path</strong><small>Only what you've done in ${esc(p.title)}</small></span></summary>
+    <p class="path-count"><strong>${chapters(done)} of ${chapters(list.length)}</strong> chapters checked off in this Bible study</p>
+    <p class="margin-says"><em>My Bible, the tab on the right edge, shows everywhere you've read.</em></p>
     ${myAnswersHtml(active)}
     <h2 class="study-h" id="partsTitle">The ${p.stages.length} parts of this study</h2>
     <div id="stageList" data-study="${active}">${p.stages
@@ -317,7 +318,7 @@ export function renderPath(justDone = null) {
   // Starting over asks first, and saves this time through with its answers.
   $("#walkAgain").addEventListener("click", () => {
     $("#walkConfirm").innerHTML =
-      `<div class="confirm-box">This saves the ${chapters(done)} chapter${done === 1 ? "" : "s"} you've checked off and your devotional answers under My saved studies, to look back on any time. Then ${esc(p.name)} starts from the beginning, with blank questions. Your journal, notes and saved verses stay as they are.
+      `<div class="confirm-box">This saves the ${chapters(done)} chapter${done === 1 ? "" : "s"} you've checked off and your devotional answers under My saved studies, to look back on any time. Then ${esc(p.title)} starts from the beginning, with blank questions. Your journal, notes and saved verses stay as they are.
       <div class="row"><button class="continue-btn" id="walkYes">Save it and start over</button><button class="quiet-link" id="walkNo">Keep going instead</button></div></div>`;
     $("#walkYes").addEventListener("click", async () => {
       await startOver(active);
