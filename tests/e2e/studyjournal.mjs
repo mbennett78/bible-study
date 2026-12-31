@@ -9,6 +9,9 @@ const browser = await chromium.launch();
 let stopped = null;
 const DAY = "2026-12-20T00:00:00Z";
 const answer = (more) => ({ kind: "devotion", created: DAY, updated: DAY, ...more });
+// The id an answer is saved under, as in js/screens/devotional.js.
+const idOf = (ref, ask) =>
+  `dv-${ref}-${[...ask].reduce((h, c) => ((h * 33) ^ c.charCodeAt(0)) >>> 0, 5381).toString(36)}`;
 // An account from before there were study journals.
 const SAVED = {
   apiBibleKey: "k",
@@ -26,7 +29,7 @@ const SAVED = {
   last: { book: "GEN", chapter: 4 },
   journalLock: createHash("sha256").update("bible-study:1234").digest("hex"),
   entries: {
-    old1: answer({
+    [idOf("part:new-creation", "An older question?")]: answer({
       ref: "GEN.3",
       part: "part:new-creation",
       study: "themes",

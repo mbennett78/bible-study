@@ -1422,9 +1422,9 @@ body.journal-only #view-books > :is(h1, .mybible-sub, .mybible-go, .segments) { 
 
 /* A journal for each Bible study: the row on the Journal page, and the window, like a filled-in workbook */
 #studyJournals h2 { margin: 18px 0 8px; font-size: 1.15rem; }
-.sj-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 8px; }
-.sj-list button { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 8px 14px; border: 1px solid var(--line); border-left: 8px solid var(--st, var(--accent)); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
-.sj-list small { flex: none; color: var(--muted); font-size: .9rem; }
+.sj-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 8px; }
+.sj-list button { display: flex; flex-direction: column; justify-content: center; min-height: 52px; padding: 8px 14px; border: 1px solid var(--line); border-left: 8px solid var(--st, var(--accent)); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.sj-list small { color: var(--muted); font-size: .9rem; }
 .sj-page { margin: 16px 0 0; padding: 16px; border: 1px solid var(--line); border-top: 6px solid var(--st, var(--accent)); border-radius: 14px; }
 .sj-page h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 1.4rem; }
 .sj-study { margin: 0; color: var(--muted); font-size: .9rem; font-weight: 700; }
