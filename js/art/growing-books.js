@@ -295,7 +295,7 @@ export const GROWING = {
         "wilderness_desert_road",
         [
           ["jesus_adult_solemn", 142, 122, { talks: true }],
-          ["stones_bare", 248, 80, { y: 196, loop: "" }],
+          ["building_stones", 248, 92, { y: 198, loop: "" }],
         ],
       ],
       [

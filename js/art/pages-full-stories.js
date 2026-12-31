@@ -84,7 +84,6 @@ import {
   flames,
   herds,
   shine,
-  table,
   tent,
   waves,
   buddingStaff,
@@ -100,6 +99,9 @@ const angryLeft = { flip: true, mood: "blush" };
 
 // Saul's spear, standing in the ground (1 Samuel 26:7).
 const SPEAR = (x) => `<path d="M${x} 192 L ${x + 4} 92" stroke="#4a2c18" stroke-width="5" stroke-linecap="round"/><path d="M${x} 192 L ${x + 4} 92" stroke="#9a6232" stroke-width="3" stroke-linecap="round"/><path d="M${x + 4} 70 L ${x + 10} 86 L ${x + 4} 95 L ${x - 2} 86 Z" fill="#c3c9cc" stroke="#4a4038" stroke-width="1.6" stroke-linejoin="round"/>`;
+
+// Naboth's vineyard (1 Kings 21:1).
+const VINEYARD = [["grapevine_growing", 40, 78, { y: 154, loop: "" }], ["grapevine_growing", 176, 66, { y: 142, loop: "" }], ["grapevine_growing", 318, 96, { y: 164, loop: "" }]];
 
 // The red cord in Rahab's window (Joshua 2:18-21).
 const RED_CORD = `<path d="M92 90 C 88 104, 97 116, 91 130 C 87 140, 94 146, 92 154" fill="none" stroke="#5e1712" stroke-width="5" stroke-linecap="round"/><path d="M92 90 C 88 104, 97 116, 91 130 C 87 140, 94 146, 92 154" fill="none" stroke="#c5342b" stroke-width="3.4" stroke-linecap="round"/>`;
@@ -4717,6 +4719,7 @@ const OLD_TESTAMENT = {
           ["elder_red", 74, 108, { bows: true }],
           ["man_blue", 286, 108, { ...LEFT, bows: true }],
         ],
+        { many: "glad" },
       ],
       [
         6,
@@ -5097,7 +5100,7 @@ const OLD_TESTAMENT = {
         [
           ["solomon", 104, 120, { talks: true }],
           ["man_blue", 214, 108, { ...LEFT, bows: true }],
-          ["stones", 296, 90, { loop: "" }],
+          ["building_stones", 296, 96, { y: 198, loop: "" }],
         ],
       ],
       [
@@ -5105,7 +5108,7 @@ const OLD_TESTAMENT = {
         "The stones are cut far away, so no one hears a hammer at the temple while it is being built.",
         "wilderness_desert_road",
         [
-          ["stones", 196, 112, { loop: "" }],
+          ["building_stones", 196, 118, { y: 196, loop: "" }],
           ["man_green", 96, 110, { bows: true }],
           ["youth_rust", 292, 96, { ...LEFT, bows: true, start: 3 }],
         ],
@@ -5312,7 +5315,7 @@ const OLD_TESTAMENT = {
         "Naboth has a vineyard right beside the palace of King Ahab. The king wants it for a vegetable garden.",
         "hill_country_olive_fig_trees",
         [
-          ["grapevine", 322, 62, { y: 82, shade: false, loop: "" }],
+          ...VINEYARD,
           ["man_green", 126, 112, { bows: true }],
           ["king_red", 244, 118, { ...LEFT, comes: 1 }],
         ],
@@ -5322,7 +5325,7 @@ const OLD_TESTAMENT = {
         "Ahab offers him a better vineyard, or money. But Naboth says no. This land has always been in his family.",
         "hill_country_olive_fig_trees",
         [
-          ["grapevine", 322, 62, { y: 82, shade: false, loop: "" }],
+          ...VINEYARD,
           ["king_red", 116, 118, { talks: true }],
           ["man_green", 226, 112, { ...LEFT, talks: true, start: 5 }],
         ],
@@ -5331,7 +5334,7 @@ const OLD_TESTAMENT = {
         4,
         "Ahab goes home angry. He lies down on his bed and will not eat.",
         "palace_night",
-        [["king_red_sad", 180, 120, { comes: -1 }]],
+        [["bread_on_table", 82, 52, { y: 194, loop: "" }], ["king_red_ill", 210, 178, { y: 200, loop: "", shade: false }]],
       ],
       [
         5,
@@ -5339,7 +5342,7 @@ const OLD_TESTAMENT = {
         "palace_night",
         [
           ["jezebel", 116, 114, { comes: -1 }],
-          ["king_red_sad", 226, 118, LEFT],
+          ["king_red_ill", 242, 160, { y: 200, loop: "", shade: false }],
         ],
       ],
       [
@@ -5377,7 +5380,7 @@ const OLD_TESTAMENT = {
         "Naboth is killed, though he did nothing wrong. Then Ahab goes and takes the vineyard.",
         "hill_country_olive_fig_trees",
         [
-          ["grapevine", 322, 62, { y: 82, shade: false, loop: "" }],
+          ...VINEYARD,
           ["king_red", 186, 118, { comes: -1 }],
         ],
         { hush: true, dark: 0.25 },
@@ -5387,7 +5390,7 @@ const OLD_TESTAMENT = {
         "God sends Elijah to tell Ahab that he has done a terrible wrong. God saw it all.",
         "hill_country_olive_fig_trees",
         [
-          ["grapevine", 322, 62, { y: 82, shade: false, loop: "" }],
+          ...VINEYARD,
           ["king_red", 136, 118],
           ["elijah_staff_serious", 246, 118, { ...LEFT, comes: 1 }],
         ],
@@ -5397,7 +5400,7 @@ const OLD_TESTAMENT = {
         "Ahab calls Elijah his enemy. But Elijah tells him just what the LORD has said.",
         "hill_country_olive_fig_trees",
         [
-          ["grapevine", 322, 62, { y: 82, shade: false, loop: "" }],
+          ...VINEYARD,
           ["king_red_angry", 122, 118, { ...angry, talks: true }],
           ["elijah_staff_serious", 232, 118, { ...LEFT, talks: true, start: 5 }],
         ],
@@ -5476,10 +5479,10 @@ const OLD_TESTAMENT = {
         [
           ["elisha", 58, 112, { talks: true }],
           ["king_red", 130, 114],
-          ["soldier_standing", 220, 104, { ...LEFT, comes: 1 }],
-          ["soldier_standing", 292, 104, { ...LEFT, comes: 1 }],
+          ["soldier_standing", 230, 104, { ...LEFT, y: 182 }],
+          ["soldier_standing", 292, 104, { ...LEFT, y: 182 }],
+          ["feast_table_2", 262, 176, { y: 206, loop: "", shade: false }],
         ],
-        { front: table(256, 198, 170) },
       ],
       [
         23,
@@ -5512,10 +5515,10 @@ const OLD_TESTAMENT = {
         "Four men with a skin disease sit by the gate. They are starving, so they go to the enemy camp to look for food.",
         "desert_dusk",
         [
-          ["man_blue_sad", 82, 108, { comes: -1 }],
+          ["man_blue_ill", 82, 108, { comes: -1 }],
           ["youth_rust_sad", 148, 96, { comes: -1 }],
-          ["man_green_sad", 214, 108, { comes: -1 }],
-          ["elisha_sad", 284, 108, { comes: -1 }],
+          ["man_green_ill", 214, 108, { comes: -1 }],
+          ["sick_man_standing_worried", 284, 108, { comes: -1 }],
         ],
       ],
       [
@@ -5605,7 +5608,7 @@ const OLD_TESTAMENT = {
         "hill_country_olive_fig_trees",
         [
           ["king_red", 122, 118, { bows: true }],
-          ["stones", 236, 96, { loop: "" }],
+          ["broken_idol", 248, 108, { y: 198, loop: "", shade: false }],
         ],
       ],
       [
@@ -6258,7 +6261,7 @@ const OLD_TESTAMENT = {
         "ancient_city_street",
         [
           ["david_king_old", 92, 116, { talks: true }],
-          ["stones_bare", 168, 78, { y: 192, loop: "" }],
+          ["building_stones", 168, 84, { y: 194, loop: "" }],
           ["cedar_logs", 236, 78, { y: 194, loop: "" }],
           ["man_blue", 312, 108, { ...LEFT, comes: 1 }],
         ],
@@ -6326,7 +6329,7 @@ const OLD_TESTAMENT = {
         "ancient_city_street",
         [
           ["man_green", 74, 108, { comes: -1 }],
-          ["stones_bare", 158, 72, { y: 196, loop: "" }],
+          ["building_stones", 158, 84, { y: 197, loop: "" }],
           ["man_blue", 238, 108, { ...LEFT, comes: 1 }],
           ["servant_male_jug", 304, 104, { ...LEFT, comes: 1 }],
         ],
@@ -6421,7 +6424,7 @@ const OLD_TESTAMENT = {
           ["david_king_kneeling_sorry", 184, 108, { bows: true }],
           ["young_man_kneeling_rust", 258, 104, { ...LEFT, bows: true, start: 2 }],
         ],
-        { light: 180 },
+        { many: "calm", light: 180 },
       ],
       [
         22,
@@ -6433,6 +6436,7 @@ const OLD_TESTAMENT = {
           ["solomon", 204, 118],
           ["young_woman_joyful_gold", 280, 108, { ...LEFT, hops: true, start: 2 }],
         ],
+        { many: "glad" },
       ],
       [
         23,
@@ -6535,7 +6539,7 @@ const OLD_TESTAMENT = {
           ["solomon_kneeling", 180, 112, { bows: true }],
           ["young_woman_standing_gold", 290, 106, LEFT],
         ],
-        { light: 180 },
+        { many: "calm", light: 180 },
       ],
       [
         21,
@@ -6570,7 +6574,7 @@ const OLD_TESTAMENT = {
           ["solomon", 90, 116],
           ["young_man_kneeling_rust", 288, 104, LEFT],
         ],
-        { behind: altar(190, 178, 0.9), front: flames(190, 140, 0.9) },
+        { many: "calm", behind: altar(190, 178, 0.9), front: flames(190, 140, 0.9) },
       ],
       [
         3,
@@ -6581,7 +6585,7 @@ const OLD_TESTAMENT = {
           ["paul_praying", 176, 106, { bows: true, start: 2 }],
           ["young_man_kneeling_rust", 270, 100, { ...LEFT, bows: true, start: 3 }],
         ],
-        { light: 180 },
+        { many: "calm", light: 180 },
       ],
       [
         8,
@@ -6593,6 +6597,7 @@ const OLD_TESTAMENT = {
           ["girl_joyful", 216, 84, { ...LEFT, hops: true, start: 1 }],
           ["young_man_joyful_rust", 288, 110, { ...LEFT, hops: true, start: 3 }],
         ],
+        { many: "glad" },
       ],
       [
         12,
@@ -6645,7 +6650,7 @@ const OLD_TESTAMENT = {
           ["young_woman_standing_gold", 238, 106, LEFT],
           ["boy_standing", 286, 80, LEFT],
         ],
-        { light: 160 },
+        { many: "worried", light: 160 },
       ],
       [
         14,
@@ -6656,6 +6661,7 @@ const OLD_TESTAMENT = {
           ["king_red", 216, 118, { ...LEFT, bows: true, start: 5 }],
           ["elder_red", 294, 110, LEFT],
         ],
+        { many: "worried" },
       ],
       [
         17,
@@ -6667,7 +6673,7 @@ const OLD_TESTAMENT = {
           ["young_woman_standing_gold", 266, 106, LEFT],
           ["girl_standing", 320, 82, { ...LEFT, hops: true, start: 5 }],
         ],
-        { light: 96 },
+        { many: "calm", light: 96 },
       ],
       [
         18,
@@ -6724,6 +6730,7 @@ const OLD_TESTAMENT = {
           ["boy_standing", 286, 82, { ...LEFT, hops: true, start: 2 }],
           ["young_man_joyful_rust", 330, 104, { ...LEFT, hops: true, start: 3 }],
         ],
+        { many: "glad" },
       ],
       [
         27,
@@ -6736,6 +6743,7 @@ const OLD_TESTAMENT = {
           ["girl_joyful", 276, 84, { ...LEFT, hops: true, start: 2 }],
           ["old_man_joyful", 326, 106, { ...LEFT, hops: true, start: 3 }],
         ],
+        { many: "glad" },
       ],
     ],
   ],
@@ -6777,7 +6785,7 @@ const OLD_TESTAMENT = {
         "temple_courtyard",
         [
           ["man_green", 92, 110],
-          ["stones_bare", 170, 72, { loop: "" }],
+          ["building_stones", 170, 86, { y: 198, loop: "" }],
           ["man_blue", 250, 108, { ...LEFT, hops: true }],
           ["youth_rust", 312, 94, { ...LEFT, comes: 1 }],
         ],
@@ -6845,7 +6853,7 @@ const OLD_TESTAMENT = {
         "Some of them did not get ready the right way. Hezekiah prays for them, and God forgives them.",
         "temple_courtyard",
         [["king_red_kneeling", 180, 116, { bows: true }]],
-        { light: 180 },
+        { many: "calm", light: 180 },
       ],
       [
         21,
@@ -6857,6 +6865,7 @@ const OLD_TESTAMENT = {
           ["young_man_joyful_rust", 236, 108, { ...LEFT, hops: true, start: 2 }],
           ["girl_joyful", 294, 86, { ...LEFT, hops: true, start: 3 }],
         ],
+        { many: "glad" },
       ],
       [
         26,
@@ -6869,6 +6878,7 @@ const OLD_TESTAMENT = {
           ["girl_joyful", 262, 84, { ...LEFT, hops: true, start: 3 }],
           ["man_green", 320, 108, LEFT],
         ],
+        { many: "glad" },
       ],
       [
         27,
@@ -6879,7 +6889,7 @@ const OLD_TESTAMENT = {
           ["young_man_kneeling_rust", 210, 98, { ...LEFT, bows: true }],
           ["old_woman_standing", 286, 104, { ...LEFT, bows: true, start: 3 }],
         ],
-        { light: 100 },
+        { many: "calm", light: 100 },
       ],
     ],
   ],
@@ -6893,6 +6903,7 @@ const OLD_TESTAMENT = {
         [
           ["king_red_angry", 126, 120, { shakes: true }],
           ["man_green_sad", 238, 108, { ...LEFT, bows: true }],
+          ["gold_calf", 186, 70, { y: 188, loop: "", shade: false }],
         ],
         { hush: true },
       ],
@@ -6903,6 +6914,7 @@ const OLD_TESTAMENT = {
         [
           ["king_red_angry", 112, 120, { shakes: true }],
           ["man_blue_sad", 246, 110, { ...LEFT, shakes: true, start: 3 }],
+          ["gold_calf", 180, 70, { y: 142, loop: "", shade: false }],
         ],
         { hush: true, behind: altar(180, 184, 0.7) },
       ],
@@ -6944,6 +6956,7 @@ const OLD_TESTAMENT = {
           ["young_woman_standing_gold", 260, 106, { ...LEFT, bows: true, start: 3 }],
           ["boy_standing", 316, 82, LEFT],
         ],
+        { many: "calm" },
       ],
     ],
   ],
@@ -7198,7 +7211,7 @@ const OLD_TESTAMENT = {
         [
           ["man_green", 72, 110, { comes: -1 }],
           ["temple_half_built", 180, 150, { loop: "" }],
-          ["stones_bare", 258, 56, { y: 194, loop: "" }],
+          ["building_stones", 258, 84, { y: 197, loop: "" }],
           ["young_man_joyful_rust", 308, 106, { ...LEFT, bows: true, start: 3 }],
         ],
         { light: 180 },
@@ -7248,6 +7261,7 @@ const OLD_TESTAMENT = {
           ["girl_joyful", 218, 86, { hops: true, start: 2 }],
           ["young_woman_joyful_gold", 296, 112, { hops: true, start: 3 }],
         ],
+        { many: "glad" },
       ],
     ],
   ],
@@ -7320,7 +7334,7 @@ const OLD_TESTAMENT = {
           ["young_man_kneeling_rust", 86, 98, { bows: true, start: 2 }],
           ["paul_praying", 276, 100, { ...LEFT, bows: true, start: 3 }],
         ],
-        { light: 180 },
+        { many: "calm", light: 180 },
       ],
       [
         22,

@@ -5543,7 +5543,7 @@ const MORE_SCENES = {
         [
           ["solomon", 92, 118, { talks: true }],
           ["man_blue", 192, 108, { bows: true }],
-          ["stones_bare", 246, 58, { y: 194, loop: "" }],
+          ["broken_idol", 250, 76, { y: 198, loop: "", shade: false }],
           ["elder_red", 308, 108, LEFT],
         ],
       ],
@@ -6187,7 +6187,7 @@ const MORE_SCENES = {
         [
           ["solomon", 84, 118, { talks: true }],
           ["man_blue", 204, 110, { ...LEFT, bows: true }],
-          ["stones_bare", 256, 60, { y: 194, loop: "" }],
+          ["building_stones", 256, 78, { y: 198, loop: "" }],
           ["youth_rust", 306, 96, { ...LEFT, bows: true, start: 2 }],
         ],
       ],
