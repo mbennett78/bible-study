@@ -1900,7 +1900,7 @@ export const NEW_TESTAMENT = {
         [
           ["peter_open", 70, 112, { talks: true }],
           ["john_apostle", 128, 106],
-          ["young_man_standing_gold", 214, 110, { ...LEFT, hops: true, start: 5 }],
+          ["sick_man_standing_joyful", 214, 124, { ...LEFT, hops: true, start: 5 }],
           ["philip_apostle", 276, 108, LEFT],
           ["man_blue", 330, 104, LEFT],
         ],
@@ -1910,7 +1910,7 @@ export const NEW_TESTAMENT = {
         "Everybody likes that idea! They choose Stephen, Philip, Prochorus, Nicanor, Timon, Parmenas and Nicolas.",
         "flat_roof_home",
         [
-          ["young_man_standing_gold", 48, 104],
+          ["sick_man_standing_worried", 48, 118],
           ["philip_evangelist_scroll", 104, 104],
           ["man_blue", 158, 104],
           ["levi", 212, 104],
@@ -1924,7 +1924,7 @@ export const NEW_TESTAMENT = {
         "home_room",
         [
           ["peter_open", 104, 114],
-          ["young_man_standing_gold", 180, 110, { ...LEFT, bows: true }],
+          ["sick_man_standing_joyful", 180, 124, { ...LEFT, bows: true }],
           ["old_woman_standing", 256, 108, LEFT],
           ["bread_on_table", 308, 58, { y: 194, loop: "" }],
         ],
@@ -1947,7 +1947,7 @@ export const NEW_TESTAMENT = {
         "Stephen does wonderful things by God’s power. Some men argue with him, but they cannot win. The Holy Spirit gives him wise words.",
         "ancient_city_street",
         [
-          ["young_man_standing_gold", 112, 114, { talks: true }],
+          ["sick_man_standing_joyful", 112, 129, { talks: true }],
           ["man_blue_angry", 224, 108, { ...LEFT, shakes: true }],
           ["elder_red", 292, 110, LEFT],
         ],
@@ -1959,7 +1959,7 @@ export const NEW_TESTAMENT = {
         "stone_hall",
         [
           ["man_blue_angry", 72, 112, { talks: true }],
-          ["young_man_troubled_gold", 164, 112],
+          ["sick_man_standing_worried", 164, 127],
           ["zechariah_priest_neutral", 278, 114, LEFT],
         ],
       ],
@@ -1968,7 +1968,7 @@ export const NEW_TESTAMENT = {
         "Everyone there looks at Stephen. His face is like the face of an angel.",
         "stone_hall",
         [
-          ["young_man_standing_gold", 180, 122],
+          ["sick_man_standing_joyful", 180, 138],
           ["zechariah_startled", 300, 112, { ...LEFT, shakes: true }],
         ],
         { light: 180 },
@@ -1983,7 +1983,7 @@ export const NEW_TESTAMENT = {
         "The high priest asks if what people said about Stephen is true. So Stephen tells the story of God and His people.",
         "stone_hall",
         [
-          ["young_man_standing_gold", 112, 114, { talks: true }],
+          ["sick_man_standing_worried", 112, 129, { talks: true }],
           ["zechariah_priest_neutral", 220, 114, LEFT],
           ["elder_red", 292, 110, LEFT],
         ],
@@ -2006,7 +2006,7 @@ export const NEW_TESTAMENT = {
         "Then Stephen says that they are not listening to God, and that they killed the One God promised to send.",
         "stone_hall",
         [
-          ["young_man_standing_gold", 104, 116, { talks: true }],
+          ["sick_man_standing_worried", 104, 131, { talks: true }],
           ["zechariah_startled", 214, 114, LEFT],
           ["man_blue_angry", 288, 110, { ...angryLeft, shakes: true }],
         ],
@@ -2028,7 +2028,7 @@ export const NEW_TESTAMENT = {
         59,
         "Stephen asks the Lord Jesus to receive his spirit. He asks God to forgive the people who are hurting him, and then he dies.",
         "hills_dusk",
-        [["young_man_kneeling_gold", 180, 118]],
+        [["bearded_man_kneeling", 180, 118]],
         { hush: true, light: 180 },
       ],
     ],

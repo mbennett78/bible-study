@@ -145,18 +145,18 @@ const peterKnocks = () => {
 };
 const TELLS = 11;
 const tellsThem = () => at("home_night",
-  someone("mary", 176, { size: 106, ...LEFT }), someone("man_green", 250, { size: 108, ...LEFT }), someone("old_woman_standing", 318, { size: 102, ...LEFT }),
+  someone("young_woman_worried_blue", 176, { size: 106, ...LEFT }), someone("man_green", 250, { size: 108, ...LEFT }), someone("old_woman_standing", 318, { size: 102, ...LEFT }),
   walking(TELLS, [put("young_woman_joyful_gold", -40, 195, 106, still)], [[0.2, -40, 195], [2.8, 92, 195]], { step: 0.3, hop: 3, held: [132, 0] }),
 );
 const comesIn = () => at("home_night", paint(shine(296, 110, 90, "#ffe2a0", 0.6), { loop: "glow" }),
-  someone("young_woman_joyful_gold", 54, { size: 108 }), someone("mary", 116, { size: 104 }), someone("man_green", 184, { size: 104 }),
+  someone("young_woman_joyful_gold", 54, { size: 108 }), someone("young_woman_joyful_blue", 116, { size: 104 }), someone("man_green", 184, { size: 104 }),
   walking(TELLS, [put("peter_open", 400, 196, 112, { ...LEFT, ...still })], [[0.6, 400, 196], [4.4, 282, 196]], { step: 0.5, hop: 2, held: [-118, 0] }),
 );
 
 export const peterSetFree = (chapter) =>
   storybook(chapter, "freed", "Peter sleeps in a dark prison, in chains. An angel comes in a bright light and wakes him, and the chains fall off. The iron gate opens by itself, and he walks out free. His friends, who were praying for him, are amazed to see him.", [
     { from: 1, words: "King Herod puts Peter in prison, and many soldiers guard him.", seconds: 9, parts: cell(shut, someone("soldier_standing", 76, { size: 114 }), someone("peter_open_sad", 188, { size: 108 }), someone("soldier_standing", 292, { size: 114, ...LEFT })) },
-    { from: 5, words: "Peter’s friends in the church keep praying to God for him.", seconds: 9, parts: at("home_night", someone("young_man_kneeling_rust", 92, { size: 98 }), someone("mary_sad", 180, { size: 106 }), someone("old_woman_standing", 272, { size: 104, ...LEFT })) },
+    { from: 5, words: "Peter’s friends in the church keep praying to God for him.", seconds: 9, parts: at("home_night", someone("young_man_kneeling_rust", 92, { size: 98 }), someone("young_woman_worried_blue", 180, { size: 106 }), someone("old_woman_standing", 272, { size: 104, ...LEFT })) },
     { from: 6, words: "It is night. Peter is asleep between two soldiers, with chains on his hands. More guards watch the door.", seconds: SLEEPS, parts: asleepInChains() },
     { from: 7, words: "Suddenly an angel stands there, and light shines in the prison! The angel wakes Peter up, and the chains fall off his hands.", seconds: WAKES, parts: chainsFall() },
     { from: 8, words: "“Get dressed and put on your sandals,” the angel says. “Wrap your cloak around you and follow me.”", seconds: 10, parts: [backdrop("peter_angel_freed_prison")] },
@@ -166,7 +166,7 @@ export const peterSetFree = (chapter) =>
     { from: 13, words: "Peter knocks at the gate of a house. A servant girl named Rhoda hears his voice. She is so happy that she forgets to let him in!", seconds: KNOCKS, parts: peterKnocks() },
     { from: 14, words: "“Peter is standing at the gate!” Rhoda tells everyone. They do not believe her, but Peter keeps on knocking.", seconds: TELLS, parts: tellsThem() },
     { from: 16, words: "His friends have been praying for him, and they are amazed to see him.", seconds: TELLS, parts: comesIn() },
-    { from: 17, words: "Peter waves his hand to ask them to be quiet. He tells them how the Lord brought him out of prison.", seconds: 11, parts: at("home_night", paint(shine(102, 110, 90, "#ffe2a0", 0.6), { loop: "glow" }), someone("peter_open", 102, { size: 114 }), someone("mary", 204, { size: 106, ...LEFT }), someone("young_woman_joyful_gold", 264, { size: 104, ...LEFT }), someone("man_green", 322, { size: 106, ...LEFT })) },
+    { from: 17, words: "Peter waves his hand to ask them to be quiet. He tells them how the Lord brought him out of prison.", seconds: 11, parts: at("home_night", paint(shine(102, 110, 90, "#ffe2a0", 0.6), { loop: "glow" }), someone("peter_open", 102, { size: 114 }), someone("young_woman_joyful_blue", 204, { size: 106, ...LEFT }), someone("young_woman_joyful_gold", 264, { size: 104, ...LEFT }), someone("man_green", 322, { size: 106, ...LEFT })) },
   ]);
 
 /* ---------- Paul and Silas ---------- */

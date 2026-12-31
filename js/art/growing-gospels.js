@@ -634,14 +634,14 @@ export const GROWING_GOSPELS = {
         ["young_woman_joyful_gold", 226, 106, LEFT],
         ["old_man_joyful", 288, 108, LEFT],
         ["boy_standing", 336, 82, LEFT],
-      ]],
+      ], { many: "glad" }],
       [12, "Everyone runs to see. “Why are you surprised by this?” Peter asks. He tells them that it was Jesus who made the man strong.", "temple_courtyard", [
         ["sick_man_standing_joyful", 54, 108],
         ["peter_open", 126, 116, { talks: true }],
         ["man_green", 222, 108, comesLeft],
         ["young_woman_standing_plum", 278, 106, comesLeft],
         ["youth_rust", 330, 94, comesLeft],
-      ]],
+      ], { many: "glad" }],
     ],
   },
   "ACT.20": {

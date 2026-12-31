@@ -19,7 +19,7 @@ export const toEmmaus = () => downTheRoad(WALK, GREEN_ROAD, [["friend_gold", 92,
 export const sheepFollow = () => downTheRoad(WALK, GREEN_ROAD, [["lamb", 44, 50, 190], ["lamb", 92, 56, 197], ["lamb", 146, 54, 189], ["jesus", 238, 122]], { step: 0.6, hop: 2 });
 
 // The Ethiopian rides home, reading, and Philip runs up to the chariot (Acts 8:27-30).
-const RIDE = [["horse", 292, 96, 190], ["chariot", 206, 104, 194, [], [put("ethiopian_eunuch_questioning", 188, 163, 98, air)]]];
+const RIDE = [["horse", 296, 118, 190], ["chariot", 206, 104, 194, [], [put("ethiopian_eunuch_questioning", 188, 163, 98, air)]]];
 export const ridesHome = () => downTheRoad(WALK, DESERT_ROAD, RIDE, { step: 0.4, hop: 0.7 });
 export const runsUp = () => downTheRoad(WALK, DESERT_ROAD, [...RIDE, ["philip_evangelist_scroll", 76, 106, 196]], { step: 0.32, hop: 2.4 });
 
