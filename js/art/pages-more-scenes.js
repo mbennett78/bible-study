@@ -870,7 +870,7 @@ const MORE_SCENES = {
         "home_night",
         [
           ["young_man_joyful_rust", 86, 108, { hops: true, start: 2 }],
-          ["harp", 152, 66, { y: 194, loop: "" }],
+          ["levite_harp", 152, 100],
           ["young_woman_joyful_blue", 220, 106, LEFT],
           ["girl_joyful", 280, 86, { ...LEFT, hops: true }],
         ],
@@ -965,7 +965,7 @@ const MORE_SCENES = {
         "palace_windows",
         [
           ["david_king_joyful", 132, 120],
-          ["harp", 200, 66, { y: 192, loop: "" }],
+          ["levite_harp", 200, 100],
           ["girl_joyful", 256, 86, { ...LEFT, hops: true }],
           ["man_blue", 312, 106, LEFT],
         ],
@@ -1708,7 +1708,7 @@ const MORE_SCENES = {
         "home_room",
         [
           ["young_man_joyful_rust", 84, 110, { hops: true, start: 2 }],
-          ["harp", 158, 72, { y: 194, loop: "" }],
+          ["levite_harp", 156, 102],
           ["girl_joyful", 226, 86, { ...LEFT, hops: true }],
           ["young_woman_joyful_gold", 288, 108, LEFT],
         ],
