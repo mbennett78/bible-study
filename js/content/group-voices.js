@@ -2683,6 +2683,107 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "NUM.14": {
+      guide: {
+        heading: "Along the way",
+        at: "NUM.10",
+        verses: "1-10",
+        title: "When the trumpet sounds",
+        quote: "Make two trumpets of hammered silver to be used for calling the congregation and for having the camps set out.",
+        read: "After almost a year at Mount Sinai, it's time to go. God has Moses make two silver trumpets. One kind of blast calls the people together. Another kind tells them to march. The cloud lifts, and for the first time the whole camp sets out in order.\nIt goes wrong very quickly. In chapter 11 the people complain, and they cry for the food they had in Egypt. God sends quail, and a plague with it, and many die. In chapter 12 Miriam and Aaron speak against Moses, and Miriam is struck with a skin disease for seven days.\nThen twelve men are sent to look at the land. Ten of them say that it can't be taken. The people refuse to go, and they talk of stoning Joshua and Caleb. God forgives them, but He says that the grown men who were counted won't enter the land. They'll be in the wilderness for forty years. The next morning they decide to go after all, without Him, and they're beaten.\nThis study compares hearing God's call and going with hearing it and staying where we are. As you read, notice when the people move, and when they don't.",
+        asks: [
+          ["Look closely", "Read Numbers 10:1–10. What are the trumpets for, and what does God promise when they're blown?"],
+          ["Then and now", "What sounds or messages tell you to move today, and which ones have you learned to ignore?"],
+          ["Think it through", "In Numbers 14:39–45 the people finally go. What is different about going then?"],
+          ["Compare", "How do the workers in Nehemiah 4 get ready to answer the horn, and what are they told that God will do?"],
+          ["Your own life", "What have you known for a while that God wants you to do, and what keeps you sitting still?"],
+          ["Pull it together", "What helps a person trust God enough to go when it's time?"],
+        ],
+        outside: {
+          before: 2,
+          title: "A sound from a king's tomb",
+          read: "What did a silver trumpet look like in those days? We don't have Israel's, but we do have an Egyptian one. Two trumpets were found in the tomb of King Tutankhamun, who ruled more than 3,000 years ago. One is made of silver. It's straight and thin, and it's almost two feet long.",
+          more: "Old wall paintings show a man blowing a trumpet like this one. People who have studied it think that it was used to signal soldiers, or to keep groups of workers in order.\nIn 1939 the BBC decided to let the world hear it. During a rehearsal, the silver bell broke in pieces, and the player was left holding the stem. It was repaired just in time. On April 16, a soldier named James Tappern stood in the museum in Cairo and played. About 150 million people may have been listening. One expert called the sound “raucous and powerful.”\nIt must have been a strange thing to hear. A sound that once told men what to do had been silent for all those centuries.\nBut nobody listening in 1939 had to get up and go anywhere. That's the difference in Numbers 10. When Israel's trumpets blew, the sound was a call from God, and it asked for an answer. A signal can't do anything for people who only listen to it.",
+          from: [
+            {
+              who: "Iwan Fox, 4barsrest, June 21, 2020",
+              url: "https://4barsrest.com/articles/2020/1881.asp",
+            },
+            {
+              who: "Alasdair Wilkins, Gizmodo, April 18, 2011",
+              url: "https://gizmodo.com/hear-king-tutankhamuns-trumpets-played-for-the-first-ti-5793270",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "NEH.4",
+          verses: "13-23",
+          title: "Rally to us there",
+          read: "Hundreds of years later, Nehemiah and the people are building up the wall of Jerusalem. Their enemies have said that they'll come and kill them. The workers are tired, and they're spread out along the wall.\nNehemiah doesn't tell them that there's nothing to fear. He tells them to remember the Lord, “who is great and awesome.” Then he keeps a trumpeter beside him. “Wherever you hear the sound of the horn, rally to us there. Our God will fight for us!”\nSo they work with one hand and hold a weapon with the other, from dawn until the stars come out. They're ready to move, and they don't stop building.",
+        },
+        side: {
+          before: 5,
+          title: "Listening, or going",
+          read: "Both groups had real enemies. At Kadesh, the people heard that God would give them the land, and they looked for a leader to take them back to Egypt. In Jerusalem, the people heard that God would fight for them, and they picked up their tools.\nThe second way is the one to follow. They went on because of who God is.\nNumbers shows us something else, too. The day after they refused, Israel went without God, and that wasn't faith either. Trusting Him means going when He says to go, and staying when He says to stay.\nIf you've missed a moment, it isn't the end. God stayed with these people for forty years, and He fed them every day. The writer of Hebrews remembers them, and he says to us, “Today, if you hear His voice, do not harden your hearts” (Hebrews 3:15).",
+        },
+        live: {
+          try: "Choose one thing that you already know God wants you to do. Take the first small step before the day is over.",
+          pray: "Tell God what you're afraid of. Ask Him to help you hear Him, and to help you get up when you do.",
+        },
+      },
+    },
+    "NUM.19": {
+      at: "NUM.17",
+      guide: {
+        heading: "Along the way",
+        at: "NUM.15",
+        verses: "37-41",
+        title: "A thread of blue",
+        quote: "These will serve as tassels for you to look at, so that you may remember all the commandments of the LORD,",
+        read: "Israel has just been turned back into the wilderness. Even so, God says, “When you enter the land.” He still means to take them there. He tells them about offerings, and about sinning by accident and sinning on purpose. A man who gathers wood on the Sabbath is put to death. Then God tells the people to sew tassels on their clothes, with a blue cord in each one, to help them remember.\nIn chapter 16, Korah, Dathan and Abiram rebel against Moses and Aaron. The earth swallows them, with their families, and fire kills 250 men. The next day the people blame Moses, and 14,700 of them die in a plague before Aaron stops it.\nThese are hard chapters. But look at what's kept afterward. The rebels' bronze censers are hammered into a cover for the altar. Aaron's staff, which bloomed overnight, is put in front of the ark. Like the tassels, they're there to remind people. Chapters 18 and 19 tell about the priests' work, and about being made clean after a death.\nThis study compares forgetting God and following our own eyes with keeping something near that helps us remember. As you read, look for the reminders.",
+        asks: [
+          ["Look closely", "Read Numbers 15:37–41. What were the tassels for, and what were they meant to keep people from doing?"],
+          ["Then and now", "What do you keep in your house or your pocket so that you won't forget someone or something?"],
+          ["Think it through", "How could a reminder stop working after a while, though it's still there?"],
+          ["Compare", "In Joshua 4, who is supposed to ask about the stones, and what is the answer?"],
+          ["Your own life", "Which part of the day are you most likely to forget about God?"],
+          ["Pull it together", "What has God done for you that you'd want your family to still be talking about in fifty years?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Blue from the sea",
+          read: "In the 1950s, some small pieces of old cloth were found in caves near the Dead Sea. They're about 2,000 years old. Many years later, a researcher named Naama Sukenik tested them, to see how the colors had been made. One little piece of wool was blue.",
+          more: "The dye had come from a sea snail. The color starts out as purple. It seems that somebody had put this piece in the sun, or heated it, until it turned blue.\nBlue like that may be very close to the blue in Numbers 15. The Bible has a special word for it, tekhelet. People still argue about the exact shade, because for hundreds of years nobody knew how to make it. The Israel Antiquities Authority said that there was almost nothing else like this piece of cloth.\nDye from sea snails wasn't cheap. In Roman times it was said to cost as much as gold, and at times only the emperor and his family could wear purple.\nThat makes the tassel in Numbers 15 surprising. God didn't give the blue cord only to kings and priests. He told all the people of Israel to wear it. A shepherd could look down at the edge of his coat, see one blue thread, and remember whose he was.",
+          from: [
+            {
+              who: "Robin Ngo, Bible History Daily, Biblical Archaeology Society, January 2, 2014",
+              url: "https://www.biblicalarchaeology.org/daily/news/ancient-fabric-dyed-biblical-blue/",
+            },
+            {
+              who: "Live Science, on the cloth from Wadi Murabba'at, read December 2026",
+              url: "https://www.livescience.com/42265-ancient-israeli-fabrics-regal-dye.html",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JOS.4",
+          verses: "1-9",
+          title: "What do these stones mean?",
+          read: "The forty years are over. Israel has just walked across the Jordan River on dry ground, because God held back the water.\nBefore the river comes back, He has twelve men pick up twelve stones from the middle of it. Each man carries one on his shoulder to the place where they'll sleep that night, and Joshua sets them up at Gilgal.\nThey aren't there to look nice. One day a child will see them and ask, “What do these stones mean to you?” Then somebody is to tell the story. “The waters of the Jordan were cut off before the ark of the covenant of the LORD.”",
+        },
+        side: {
+          before: 5,
+          title: "Our own eyes, or a reminder",
+          read: "God knew how easily people forget. These had seen the sea open, and they were already saying that Egypt had been better. He says that they'd be “following your own heart and your own eyes.”\nSo He gave them something to look at. A blue thread, and later a pile of stones.\nThat's the way to live, with something near us that points to Him. The thread couldn't make anybody obey, and it wasn't magic. It only asked a question each time someone saw it. Do you remember who brought you out?\nJesus gave His friends a reminder, too. The night before He died, He took bread and broke it. “This is My body, given for you; do this in remembrance of Me” (Luke 22:19).",
+        },
+        live: {
+          try: "Put one small thing where you'll see it every day, such as a verse by the sink. Each time you see it, thank God for one thing He has done.",
+          pray: "Thank God for something that He did for you long ago. Ask Him to keep you from forgetting it.",
+        },
+      },
+    },
   },
   // Heart, Mind and Soul: the whole person, and finding joy in Christ.
   themes: {
@@ -4189,26 +4290,54 @@ export const GROUP_VOICES = {
       },
     },
     "LEV.7": {
-      outside: {
-        title: "Letting yourself off, or making it right",
-        read: "What do you do with guilt? The psychologist Juliana Breines read the research on forgiving yourself and found a surprise. It can bring relief, but if it comes too soon, people may care less about whoever they hurt and do less to fix it. It works best when a person first says, “I did this.”",
-        more: "She says guilt and shame aren't alike. Guilt about something we did can move us to change. Shame about who we are tends to make us defend ourselves. And forgiveness lasts better when we've tried to repair the harm. Leviticus had an order for that long ago. In chapter 5, a person says what they did. In chapter 6, someone who has cheated a neighbor gives it all back, and a fifth more, and then goes to the altar.",
-        by: "Juliana Breines wrote this while she was doing research at Brandeis University.",
-        from: [
-          {
-            who: "Juliana Breines, Greater Good Magazine, August 23, 2012",
-            url: "https://greatergood.berkeley.edu/article/item/the_healthy_way_to_forgive_yourself",
-          },
+      guide: {
+        heading: "The whole person",
+        at: "LEV.5",
+        verses: "1-6",
+        title: "When I kept silent",
+        quote: "If someone incurs guilt in one of these ways, he must confess the sin he has committed,",
+        read: "What do you do when you've done something wrong? Leviticus 4 to 7 is about that. The chapters are long, and they repeat a lot, but the idea is simple. God gives people a way to come back.\nChapter 4 is about sins that people didn't mean to do. There's a way for the priest, for the whole people, for a leader, and for anyone else. In chapter 5 a person has to say it out loud. If he can't afford a lamb, he can bring two birds, or a little flour. In chapter 6, someone who has cheated a neighbor must give back all of it, and a fifth more. Then come directions for the priests, and for a meal to give thanks.\nLook for the word “confess.” And look for how each part ends. Again and again it says, “he will be forgiven.”\nThis study compares keeping our wrongs hidden with bringing them into the open. As you read, notice what the person has to say, what he has to do, and what God does.",
+        asks: [
+          ["Look closely", "Read Leviticus 5:1–6. What kinds of wrongs are listed here, and what does the person do when he realizes it?"],
+          ["Mind", "When something is weighing on you, at what times of day does it come back?"],
+          ["Think it through", "What do we hope will happen if we keep a wrong to ourselves, and what usually happens?"],
+          ["Compare", "What was it like for David in Psalm 32 before he told God, and what changed afterward?"],
+          ["Your own life", "Is there something that you need to say to God, and who might need to hear it besides Him?"],
+          ["Pull it together", "Why might God ask us to say it, when He already knows?"],
         ],
+        outside: {
+          before: 3,
+          title: "What a secret does",
+          read: "Nearly everyone has a secret. Michael Slepian, a psychologist at Columbia University, has studied thousands of them. You might think that the hard part is hiding it when somebody asks. He found that it's usually something else.",
+          more: "“It's not how much you hide a secret that's harmful,” he says, “but how often you find yourself thinking about it.” Your mind goes back to it when nobody else is around. People who thought about their secrets felt more tired, and more alone. It was worse when they were ashamed.\nHe also found something that helps. People who told one person whom they trusted did better, because they weren't going over it by themselves any more. Talking to one person, he says, “can make a world of difference.”\nNot every secret is a sin. If someone has hurt you, that isn't your guilt, and you deserve help. You can choose a safe person to tell.\nBut some of what we hide is something we've done. That's where Leviticus 5 comes in. God didn't leave people alone with it. He told them to say it, and there was a priest to hear it, and an offering, and an end. The study can tell us that it helps to speak. God tells us that we can be forgiven.",
+          from: [
+            {
+              who: "Kirsten Weir, Monitor on Psychology, September 2020",
+              url: "https://www.apa.org/monitor/2020/09/hidden-world-secrets",
+            },
+            {
+              who: "David J. Craig, Columbia Magazine, Summer 2019",
+              url: "https://magazine.columbia.edu/article/secret-research-could-make-you-healthier?view=card",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "PSA.32",
+          verses: "1-7",
+          title: "My bones became brittle",
+          read: "David knows what it's like to hide something. We aren't told here what it was. “When I kept silent, my bones became brittle from my groaning all day long.” Day and night it's on him. He's worn out, “as in the summer heat.”\nThen he stops. “I acknowledged my sin to You and did not hide my iniquity.” He says that he'll confess it, and in the very same verse, God forgives him.\nNow listen to him. He had been hiding from God, and he ends up hiding in Him. “You are my hiding place,” he sings. The whole song starts with the word “blessed.”",
+        },
+        side: {
+          before: 5,
+          title: "Hidden, or in the open",
+          read: "Hiding feels safe at first. Nobody knows, so nothing has to change. But David says what it did to him. His body felt it, and so did his mind, all day and all night.\nTelling the truth is harder for a minute, and then it's lighter. That's the way to follow. Leviticus shows us how. Say what you did. If you took something, or hurt someone, make it right as far as you can.\nThen believe what God says. We don't bring a lamb or a handful of flour now, because Jesus has given Himself for us. “If we confess our sins, He is faithful and just to forgive us our sins and to cleanse us from all unrighteousness” (1 John 1:9).\nIf you're sick or worn out, that doesn't mean that you're hiding a sin. There are many reasons for it, and a doctor can help.",
+        },
+        live: {
+          try: "Tell God one thing in plain words, with no excuses. If you owe someone the truth, or something you took, plan when you'll go.",
+          pray: "Read Psalm 32:5 out loud as your own prayer. Then stop, and let yourself be forgiven.",
+        },
       },
-      asks: [
-        [
-          "Think it through",
-          "Read 6:1–7. Something goes back to the neighbor, and something is brought to God. What would be missing if only one of the two were done?",
-        ],
-        ["Heart", "How can you tell when it's time to stop punishing yourself for something you've tried to make right?"],
-      ],
-      live: "Give back one thing you owe: an apology, a borrowed book, a call.",
     },
     "NUM.14": {
       outside: {
@@ -5133,6 +5262,102 @@ export const GROUP_VOICES = {
         live: {
           try: "Ask one person this week to do something ordinary with you, such as a walk, a cup of coffee or an errand.",
           pray: "Go through your own list of names, and thank God for each one. If the list feels short, ask Him for a friend, and ask Him to make you one.",
+        },
+      },
+    },
+    "LEV.3": {
+      at: "LEV.1",
+      guide: {
+        heading: "The whole person",
+        at: "LEV.1",
+        verses: "1-9",
+        title: "With your own hands",
+        quote: "He is to lay his hand on the head of the burnt offering, so it can be accepted on his behalf to make atonement for him.",
+        read: "Leviticus is a hard book for many people. It helps to know what it's for. God has come to live in a tent in the middle of Israel. Now He tells the people how they can come near to Him.\nThe first three chapters are about three offerings. The burnt offering is all given to God. The grain offering is made of flour, oil and salt, and most of it feeds the priests. The peace offering is partly burned, and as we learn later, people eat the rest of it together.\nThere's blood in these chapters, and it isn't easy to read. It showed that sin costs a life, and that God would accept another in the person's place.\nBut notice how much the person does. He walks there with his own animal. He puts his hand on its head. He kills it himself. He couldn't have worshiped with only half his mind. His hands, his eyes and his heart were all there.\nThis study compares worship that stays in our heads with worship that takes all of us. As you read, look for everything that the person does with his body.",
+        asks: [
+          ["Look closely", "Read Leviticus 1:1–9. What does the person do, and what do the priests do?"],
+          ["Body", "How do you use your body when you worship or pray, and what does it do for your attention?"],
+          ["Think it through", "What might a person feel with a hand on the animal's head that he wouldn't feel by watching from far away?"],
+          ["Compare", "What happens to the man with the mirror in James 1, and what does the doer do differently?"],
+          ["Your own life", "Where has your faith become something that you mostly think about?"],
+          ["Pull it together", "What is one way to bring your mind, your heart and your hands to God together?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The pen and the keyboard",
+          read: "Does it matter whether we use our hands? In Norway, Audrey van der Meer and her team put a cap with 256 sensors on 36 university students. A word came up on a screen. Sometimes the students wrote it by hand, with a digital pen. Sometimes they typed it.",
+          more: "When they wrote by hand, much more of the brain was working together. “Handwriting activates almost the whole brain,” van der Meer said. To write a word, you have to see it, plan each letter and feel your hand move. With typing, every key feels nearly the same.\nShe thinks that this may help people to learn and remember. Other scientists aren't sure yet. The study looked at brain activity, and it didn't test what the students remembered later. So nobody needs to throw away a keyboard.\nStill, it's something that we know from our own lives. Reading about bread isn't like kneading it.\nA word on a screen is a small thing, and Leviticus 1 is about something very great. But they're alike in this way. When our hands take part, more of us is there. God could have let His people think about being forgiven. He had them come, and touch, and see what it cost.",
+          from: [
+            {
+              who: "NBC News, on a study in Frontiers in Psychology, January 2024",
+              url: "https://www.nbcnews.com/health/health-news/writing-by-hand-may-increase-brain-connectivity-rcna135880",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JAS.1",
+          verses: "22-27",
+          title: "The man with the mirror",
+          read: "James is writing to people who already know a lot about God. He's worried that they'll stop there. “Be doers of the word, and not hearers only. Otherwise, you are deceiving yourselves.”\nHe tells about a man who looks at his face in a mirror, and then goes away “and immediately forgets what he looks like.” He saw it. It just didn't change anything.\nThen James gets very practical. Watch what you say. Go and care for “orphans and widows in their distress.” Keep yourself clean from the evil around you. He says that the one who does what God says “will be blessed in what he does.”",
+        },
+        side: {
+          before: 5,
+          title: "In my head, or all of me",
+          read: "We can know every fact about Leviticus and never come near to God. We can sing on Sunday and be planning lunch. James says that hearing is only the beginning.\nThe person at the altar couldn't do it that way. All of him had to come.\nThat's the way to follow, though we don't bring animals now. John the Baptist looked at Jesus and said, “Look, the Lamb of God, who takes away the sin of the world!” (John 1:29). He gave His body for us, once. We can't add to that.\nBut we can answer Him with all that we are. We can kneel, or sing out loud, or carry a meal to somebody. If your body is sick or tired, He knows that, too, and a whispered prayer is enough. Jesus said to love God with all your heart, soul, mind and strength (Mark 12:30).",
+        },
+        live: {
+          try: "Write out one Bible verse by hand today, slowly. Then do one thing that it says.",
+          pray: "Pray with your body as well as your words. Kneel, or open your hands, and offer God this whole day.",
+        },
+      },
+    },
+    "LEV.10": {
+      guide: {
+        heading: "The whole person",
+        at: "LEV.10",
+        verses: "1-11",
+        title: "A clear head for a holy place",
+        quote: "You must distinguish between the holy and the common, between the clean and the unclean,",
+        read: "In Leviticus 8, Aaron and his sons become priests. They're washed, dressed and anointed with oil, and they stay at the door of God's tent for seven days. On the eighth day they begin. Fire comes from God and burns up the offering, and the people shout for joy and bow down.\nThen something terrible happens. Two of Aaron's sons, Nadab and Abihu, bring fire that God hadn't told them to bring. Fire comes out from Him again, and they die. Aaron says nothing. Later that day, he can't bring himself to eat the holy meal, and Moses understands.\nIn the middle of it, God speaks to Aaron. When the priests go into His tent, they mustn't drink wine or strong drink. They have to be able to tell what is holy, and to teach it to others. The Bible doesn't say that the two sons had been drinking, so we shouldn't say it either. But God wanted the priests to be fully awake when they came to Him.\nThis study compares coming to God with a clouded mind with coming to Him with a clear one. As you read, notice how many times it says that they did “as the LORD had commanded.”",
+        asks: [
+          [
+            "Look closely",
+            "Read Leviticus 10:1–11. What did Nadab and Abihu do, and what reasons does God give in verses 10 and 11 for His command about wine?",
+          ],
+          ["Body and mind", "What clouds your mind most often, and how can you tell?"],
+          ["Think it through", "Why might we be the last to notice that we aren't thinking clearly?"],
+          ["Compare", "What does Daniel decide about the king's food and wine, and what does God give the four young men?"],
+          ["Your own life", "When in the day does God usually get you, and what shape are you in by then?"],
+          ["Pull it together", "What would it look like to give God your best attention, and not only what's left of it?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Too tired to know it",
+          read: "What happens to a mind that gets a little less sleep than it needs, night after night? At the University of Pennsylvania, Hans Van Dongen and David Dinges followed healthy adults for two weeks. Some of them were only allowed to sleep for four or six hours a night. Every day, they were tested.",
+          more: "Each day they did a little worse. They missed more and more signals on the test. By the end, some were doing as badly as people who had been kept awake for more than three nights in a row. They'd have been in danger on the road.\nBut here's what surprised people. They didn't know it. When their scores were at their worst, they said that they felt “only slightly sleepy.” They thought that they'd gotten used to it. The university's report said that some people may be “too sleep-deprived to know it.”\nIt isn't always easy to fix. A new baby, a night job, pain or worry can keep a person awake, and nobody should be blamed for that.\nTiredness isn't the same as wine, but it can do something similar. It clouds the mind, and it also clouds the part of us that would notice. That's why God's words to Aaron make so much sense. The priests had to tell the holy from the common, and they needed a clear head to do it.",
+          from: [
+            {
+              who: "University of Pennsylvania School of Medicine, March 13, 2003",
+              url: "https://eurekalert.org/news-releases/802650",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "DAN.1",
+          verses: "8-20",
+          title: "Ten days of vegetables",
+          read: "Daniel and his three friends have been taken from Jerusalem to Babylon. The king wants them trained for his service. He sends them food and wine from his own table.\nBut Daniel “made up his mind that he would not defile himself.” He isn't rude about it. He asks the man in charge, very politely, if they can have vegetables and water for ten days, and then be looked at.\nAfter ten days they look healthier than the others. And God gives them “knowledge and understanding.” The king finds no one equal to them.\nThe story isn't a diet plan. It was God who gave them their wisdom. But they had decided what they would let in.",
+        },
+        side: {
+          before: 5,
+          title: "Clouded, or awake",
+          read: "Nadab and Abihu treated something holy as if it were ordinary. The Bible doesn't tell us what they were thinking. Daniel had thought about it ahead of time, and he knew what he would say when the plate came.\nHis way is the one to follow. We aren't earning anything from God by being awake. He hears tired people, and He hears people in tears. But He's worth more than the last two minutes of the day.\nSo take care of the mind that He gave you. Rest, if you can. If wine, or anything else, has a hold on you, you don't have to fight it alone. Tell a doctor or someone you trust today. It isn't shameful to ask.\nGod doesn't only want us to be careful. He wants us there. “Draw near to God, and He will draw near to you” (James 4:8).",
+        },
+        live: {
+          try: "Choose the time of day when your mind is clearest, and give God ten minutes of it tomorrow. Go to bed a little earlier tonight, if you can.",
+          pray: "Ask God to show you what clouds your mind. Thank Him that He listens, even when you're tired.",
         },
       },
     },
@@ -6815,6 +7040,103 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "NUM.14": {
+      guide: {
+        heading: "Look closely",
+        at: "NUM.11",
+        verses: "24-30",
+        title: "Room for someone else",
+        quote: "Are you jealous on my account? I wish that all the LORD’s people were prophets and that the LORD would place His Spirit on them!",
+        read: "Israel leaves Mount Sinai at last. The people complain almost at once, and fire burns at the edge of the camp. They want meat. Moses tells God that he can't carry all these people by himself. So God gives His Spirit to seventy elders, to help him.\nTwo of them, Eldad and Medad, aren't at the tent with the others, but the Spirit comes on them anyway. Joshua wants them stopped. Moses doesn't. The meat comes, too, and with it a terrible plague.\nIn chapter 12 it's Moses' own sister and brother. “Does the LORD speak only through Moses?” they ask. God is angry, and Miriam is struck with a skin disease. Moses prays for her, and she's kept outside the camp for seven days.\nThen the people hear about the land, and they're too afraid to go in. They'll spend forty years in the wilderness, and only Caleb and Joshua, of all the grown men who were counted, will live to enter it.\nThis study compares being jealous when God uses someone else with being glad about it. As you read chapters 11 and 12, notice how Moses answers each time.",
+        asks: [
+          ["Look closely", "Read Numbers 11:24–30. What is Joshua worried about, and what does Moses wish for?"],
+          ["What it means", "What does Moses' answer tell you about whose work this is?"],
+          ["Think it through", "Why can somebody else's good news feel like a loss to us?"],
+          ["Compare", "What do John's followers tell him in John 3, and how does he explain his joy?"],
+          ["Your own life", "Whose gift or success is hard for you to be happy about right now?"],
+          ["Pull it together", "How does loving God make it easier to be glad for other people?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Two golds",
+          read: "At the Tokyo Olympics in 2021, two high jumpers finished exactly even. Mutaz Barshim was from Qatar, and Gianmarco Tamberi was from Italy. An official asked if they wanted to keep jumping until one of them won. Barshim had a question of his own. “Can we have two golds?”",
+          more: "They could.\n“Neither of us wanted to take this immense joy away from the other,” Tamberi said afterward. “We didn't even need to discuss it.”\nThere was a story behind it. Five years earlier, Tamberi had torn a ligament in his ankle and missed the Olympics. When he tried to come back, he did so badly at a meet in Paris that he shut himself in his hotel room. The next day Barshim came and knocked. He kept on knocking until Tamberi let him in. Tamberi cried, and Barshim told him not to rush. A year later, Barshim had the same injury.\nUsually only one person can win a gold medal, and athletes know that better than anybody. But each of these two had wanted the other one to do well.\nMoses felt that way in Numbers 11, about something much bigger than a medal. Joshua was afraid that there'd be less honor for Moses. Moses wished that God would give His Spirit to everyone.",
+          from: [
+            {
+              who: "Nicole Jeffery, World Athletics, August 2, 2021",
+              url: "https://worldathletics.org/news/feature/barshim-tamberi-friendship-tokyo-olympics-gold",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JHN.3",
+          verses: "22-30",
+          title: "That joy is mine",
+          read: "John the Baptist has had great crowds. Now they're leaving him to go to Jesus. His followers come to him about it, and they sound upset. “Everyone is going to Him,” they say.\nJohn isn't upset. “A man can receive only what is given him from heaven,” he tells them. He has always said that he isn't the Christ. He was sent ahead of Him.\nThen he talks about a wedding. The bride isn't there for the bridegroom's friend. The friend stands and listens, and when he hears the bridegroom's voice, he's full of joy. “That joy is mine, and it is now complete. He must increase; I must decrease.”",
+        },
+        side: {
+          before: 5,
+          title: "Less for me, or more for God",
+          read: "Joshua loved Moses, and John's followers loved John. They were trying to look out for them. But they were counting, as if there were only so much to go around.\nMiriam and Aaron were counting, too. God had spoken through them, and it didn't seem to be enough.\nMoses and John show us the way to follow. The work was God's. If He gave some of it to other people, then more of it would get done. They could lose their place in the front and not lose anything that mattered.\nIt may take practice. We can tell God the truth when we feel jealous, and then ask Him to bless that very person. That's what Moses did for Miriam. She had spoken against him, and he “cried out to the LORD, ‘O God, please heal her!’”",
+        },
+        live: {
+          try: "Tell someone what they do well, especially if it's something that you wish you did as well. Mean it.",
+          pray: "Name the person whom you've been jealous of. Ask God to bless them today, and to make you glad about it.",
+        },
+      },
+    },
+    "NUM.19": {
+      at: "NUM.17",
+      guide: {
+        heading: "Look closely",
+        at: "NUM.16",
+        verses: "41-50",
+        title: "The man who ran in",
+        quote: "He stood between the living and the dead, and the plague was halted.",
+        read: "These chapters come right after Israel refuses to enter the land. Chapter 15 has rules about offerings, and a man is put to death for working on the Sabbath.\nThen Korah, Dathan and Abiram lead a rebellion. They tell Moses and Aaron, “You have taken too much upon yourselves!” God judges them. The earth opens under them and their families, and 250 men who offered incense are killed by fire. The next morning, the whole camp turns on Moses and Aaron and blames them for it.\nA plague begins. Moses tells Aaron to hurry, and Aaron runs. He takes his censer, and he runs into the middle of the very people who have just been shouting at him.\nAfter that, God makes Aaron's staff bloom, to show whom He has chosen. He gives the priests and Levites their work, and He gives the people a way to be made clean when they've touched the dead.\nThis study compares staying away from people in trouble with going to them. As you read, notice what the people have said to Aaron, and what he does for them.",
+        asks: [
+          ["Look closely", "Read Numbers 16:41–50. What do the people say about Moses and Aaron, and what do the two of them do next?"],
+          ["What it means", "Aaron was the high priest. What was he doing for the people that they couldn't do for themselves?"],
+          ["Think it through", "What makes it hard to help people who have been unfair to us?"],
+          ["Compare", "What did Epaphroditus risk in Philippians 2, and how does Paul ask the church to treat him?"],
+          ["Your own life", "Who is having trouble near you, and what has kept you from going closer?"],
+          ["Pull it together", "What do you see of Jesus in a priest who runs toward guilty people?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The ones who stayed",
+          read: "In 1793, yellow fever came to Philadelphia. People were dying every day, and nobody knew why. Between 10,000 and 20,000 people left the city, and so did most of the government. Then a newspaper asked the city's free Black people to come and help. Many of them did.",
+          more: "Two Christian leaders, Absalom Jones and Richard Allen, went out to visit the sick. They found nurses, and they carried away the dead when no one else would. They “sought not fee nor reward,” they wrote. Later they took some pay, but by their own count they lost money. They said that they'd buried several hundred poor people for nothing.\nA well-known doctor had thought that Black people couldn't catch the fever. He was wrong. More than two hundred of them died. Allen caught it, too, and he lived.\nWhen it was over, a printer named Mathew Carey wrote that some of the Black nurses had charged too much and had robbed the sick. Jones and Allen answered him in a little book, and told what their people had done. The mayor wrote that he approved of how they had worked.\nThey're like Aaron in Numbers 16. People were dying, and thousands had left. These two went in. Both of them had been born in slavery. They knew that not everyone in that city wished them well, and they helped its people anyway.",
+          from: [
+            {
+              who: "National Park Service, on Jones and Allen's Narrative of 1794, updated April 2, 2025",
+              url: "https://www.nps.gov/articles/000/inde-ajones-rallen-yellow-fever-1794.htm",
+            },
+            {
+              who: "Smithsonian Magazine, on the yellow fever epidemic of 1793",
+              url: "https://www.smithsonianmag.com/smithsonian-institution/how-politics-race-played-out-during-1793-yellow-fever-epidemic-180977133/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "PHP.2",
+          verses: "25-30",
+          title: "He nearly died for it",
+          read: "Paul is a prisoner, and the church in Philippi wants to help him. They send Epaphroditus with their gift. He gets so sick that he almost dies.\nNow Paul is sending him home. Epaphroditus isn't worried about himself. He's upset because his friends have heard that he was ill. “But God had mercy on him,” Paul says, “and not only on him but also on me, to spare me sorrow upon sorrow.”\nThen he tells them how to meet a man like that. “Welcome him in the Lord with great joy, and honor men like him, because he nearly died for the work of Christ.”",
+        },
+        side: {
+          before: 5,
+          title: "Keeping away, or going in",
+          read: "Nobody would have been surprised if Aaron had stood still. These people had just said that he was a killer.\nBut he didn't wait for them to be sorry. They needed someone to stand in front of God for them, and that was his work, so he ran.\nHis way is the one to follow. It doesn't have to be a plague. It might be a hospital room, or a friend whom others are avoiding. We should be wise about it, and we can't do everything. If someone is a danger to you, you can help by calling for help.\nAaron could only stop it for that day. Later on there came a better Priest. The Bible says that Jesus “is able to save completely those who draw near to God through Him, since He always lives to intercede for them” (Hebrews 7:25).",
+        },
+        live: {
+          try: "Go and see someone who is sick, or grieving, or left alone, or call them if you can't go. You don't have to know what to say.",
+          pray: "Thank Jesus that He came to you when you were in the wrong. Ask Him whom He wants you to go to.",
+        },
+      },
+    },
   },
   audience: {
     "GEN.9": {
@@ -8466,6 +8788,109 @@ export const GROUP_VOICES = {
         live: {
           try: "While you wait for something this week, do one small thing that you know God has already asked of you.",
           pray: "Tell God honestly how long it's been. Then say, “You're still here,” and sit with Him for a minute.",
+        },
+      },
+    },
+    "NUM.14": {
+      guide: {
+        heading: "Inside the scene",
+        at: "NUM.13",
+        verses: "25-33",
+        title: "Like grasshoppers",
+        quote: "We seemed like grasshoppers in our own sight, and we must have seemed the same to them!",
+        read: "Imagine that you've been walking since Mount Sinai. It's been a hard trip. There was fire at the edge of the camp, and then a craving for meat, and a plague. Even Miriam and Aaron turned against Moses, and everyone waited seven days until Miriam could come back into the camp.\nNow you're close to the land. Twelve men went in to look at it, and after forty days they're back. Two of them are carrying a pole with a single bunch of grapes on it.\nAll twelve have seen the same hills and the same walls. Ten of them say, “We can't.” Two of them, Caleb and Joshua, say, “The LORD is with us.” By night the whole camp is crying, and by morning they want to go back to Egypt. Because they won't trust Him, God turns them around for forty years. The ten men die in a plague.\nThis study compares measuring our trouble against ourselves with measuring it against God. As you read, notice what the ten say that is true, and what they leave out.",
+        asks: [
+          ["Look closely", "Read Numbers 13:25–33 and 14:6–9. What do all twelve men agree about, and where do they part?"],
+          ["Step inside", "You're a parent in that crowd, holding a child. Which report is easier to believe, and why?"],
+          [
+            "Think it through",
+            "The ten said that they “must have seemed” small to the people of the land. How do we come to think that we know how others see us?",
+          ],
+          ["Compare", "What does Elisha's servant see before the prayer, and what does he see after it?"],
+          ["Your own life", "What looks too big for you this month, and what have you been measuring it against?"],
+          ["Pull it together", "How can you be honest about a problem and still see it the way that Caleb did?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The hill beside a friend",
+          read: "At the University of Virginia, researchers stood at the bottom of a steep hill and stopped students who were walking by. Some students were alone, and some were with a friend. Each one put on a heavy backpack. Then they were asked how steep the hill was.",
+          more: "Most hills look steeper to us than they are, and this one did, too. But on average, the students who had a friend beside them saw it as less steep than the ones who were alone. The longer the two had been friends, the less steep it looked.\nIn a second study, in England, people looked at a hill while they only thought about somebody. For those who thought about a person who had been good to them, the hill looked less steep, too.\nThese were small studies, with about 35 people in each, and the researchers say that they couldn't rule out every other reason. But most of us have felt something like it. A long road is shorter with company.\nIt helps us to understand Numbers 13. The ten men looked at the walls, and they looked at themselves. Caleb and Joshua saw the same walls. But they said, “The LORD is with us,” and it changed what they saw. The difference is that God wasn't only a comforting thought. He was really there.",
+          from: [
+            {
+              who: "Simone Schnall and others, Journal of Experimental Social Psychology, 2008",
+              url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3291107",
+            },
+            {
+              who: "Tara Parker-Pope, The Citizen, November 4, 2019",
+              url: "https://citizen.co.za/lifestyle/friends-can-change-our-view-of-a-challenging-situation-study-suggests",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "2KI.6",
+          verses: "8-17",
+          title: "Open his eyes",
+          read: "The king of Aram wants to catch the prophet Elisha. He sends horses, chariots and a great army, and in the night they close in all around the city.\nElisha's servant gets up early and goes outside. There they are. “Oh, my master, what are we to do?”\n“Do not be afraid,” Elisha says, “for those who are with us are more than those who are with them.” The servant can't see anyone else.\nSo Elisha prays. “O LORD, please open his eyes that he may see.” And the young man looks again. The hills are full of horses and chariots of fire.\nThe army is still there. But now he can see who else is.",
+        },
+        side: {
+          before: 5,
+          title: "As big as me, or as big as God",
+          read: "The ten men weren't lying about the walls. The cities were strong. But they talked about the people, and the giants, and themselves, and in the end they never mentioned God.\nThe servant did the same thing that morning. He counted what he could see.\nCaleb and Elisha show us the better way to look. They saw the army and the walls. They saw God, too, and they started with Him.\nThat isn't the same as pretending. Some giants are real, such as an illness, or a debt, or a loss. God may not take it away when we ask. But we aren't facing it as grasshoppers, and we aren't facing it alone. Paul asks, “If God is for us, who can be against us?” (Romans 8:31).",
+        },
+        live: {
+          try: "Write down what worries you most. Under it, write three things that you know are true about God. Read the list from the bottom up.",
+          pray: "Pray Elisha's prayer for yourself. Ask the Lord to open your eyes. Then tell Him what you're looking at.",
+        },
+      },
+    },
+    "NUM.19": {
+      at: "NUM.17",
+      guide: {
+        heading: "Inside the scene",
+        at: "NUM.16",
+        verses: "1-11",
+        title: "Is it not enough?",
+        quote: "Is it not enough for you that the God of Israel has separated you from the congregation of Israel and brought you near to Himself",
+        read: "Imagine how the camp feels now. The land was right there, and you've been sent back. Everyone over twenty has been told that they'll die out here. People are sad, and they're angry.\nGod is still talking about the day when they'll live in the land. He gives them laws for it, and tassels to help them remember. A man who breaks the Sabbath is put to death. It's a heavy time.\nThen Korah stands up, with 250 leaders behind him. He's a Levite, from the family that carries the holy things. He looks at Aaron, who is a priest, and he wants that, too. Dathan and Abiram join in, and they call Egypt the land of milk and honey.\nIt ends in a disaster. They die, with their households, and a plague follows. Later, Aaron's staff blooms, and God says plainly what the priests are to do, and what the Levites are to do. He calls their work a gift.\nThis study is about our own eyes. It compares looking at what someone else has with seeing what God has given us. As you read, notice what Moses reminds Korah of.",
+        asks: [
+          ["Look closely", "Read Numbers 16:1–11. What does Korah say is wrong, and what does Moses say that Korah already has?"],
+          ["Step inside", "You've been one of Korah's neighbors for years. What might he have been talking about at supper?"],
+          [
+            "Think it through",
+            "Some of what Korah said was true, since God had called all the people holy. How can something true be used in a wrong way?",
+          ],
+          ["Compare", "What does the writer of Psalm 84 want most, and what job would he be happy to have?"],
+          ["Your own life", "What has God given you that you've stopped noticing?"],
+          ["Pull it together", "How would this week look if you began with what you've been given?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The wind at your back",
+          read: "Psychologist Tom Gilovich asks us to think of a bicycle ride. When the wind is in your face, you notice it all the way. Then the road turns, and the wind is behind you. “You're grateful for about a minute,” he says. After that, you forget that it's there.",
+          more: "He and Shai Davidai think that we go through life like that. We see what's in our way very clearly, because we have to push against it. What helps us along is easy to miss.\nThey found it in many places. When a new football schedule came out, most of the fans who wrote about it talked about how hard their own team's games were. When people with one brother or sister were asked about growing up, each one thought that the other had had it easier.\nIt doesn't mean that nobody has a hard road. Some people have the wind in their faces most of the way, and it's right to say so and to help them.\nBut it helps us to see Korah. God had chosen his family out of all Israel to work at His own tent. That was the wind at his back. In Numbers 16, all that he talks about is the one place that he didn't have. Moses asks him to turn around and look. “Is it not enough for you?”",
+          from: [
+            {
+              who: "Stephen J. Dubner, Freakonomics Radio, “Why Is My Life So Hard?”, March 15, 2017",
+              url: "https://freakonomics.com/podcast/why-is-my-life-so-hard/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "PSA.84",
+          verses: "1-12",
+          title: "Happy to hold the door",
+          read: "Korah died, but his family didn't come to an end. Numbers 26:11 says so. Many years later, Psalm 84 has their name on it. It's called a psalm of the sons of Korah.\nListen to how it sounds. “How lovely is Your dwelling place, O LORD of Hosts!” The singer is homesick for God's house. He even envies the birds that have a nest there.\nThen he says what he'd be glad to do. “I would rather be a doorkeeper in the house of my God than dwell in the tents of the wicked.”\nTheir ancestor had stood at the door of that tent and wanted more. Later on, some of the family really were doorkeepers there (1 Chronicles 9:19).",
+        },
+        side: {
+          before: 5,
+          title: "What I'm missing, or what I have",
+          read: "It's the same family, and the same God. One of them looked at the priest's place, and nothing else would do. The others saw how good it was to be near God at all.\nThe second way is the better one to see. It isn't pretending to be happy. The psalm knows about crying for God, too.\nAnd it doesn't mean keeping quiet when something is wrong. If a leader is hurting people, it's right to tell the truth and get help. That wasn't Korah's trouble. He wanted a place that God had given to somebody else.\nWhen we start with what God has given us, we can be glad for the person who has something different. “The LORD gives grace and glory,” the psalm says. We've been brought near, too. Paul says that it happened “through the blood of Christ” (Ephesians 2:13).",
+        },
+        live: {
+          try: "Before bed, write down three things that helped you along today and that you didn't have to earn.",
+          pray: "Tell God what you wish you had. Then thank Him, slowly, for what's already in your hands.",
         },
       },
     },
