@@ -163,7 +163,7 @@ export default {
       old: [],
       today: [{ who: "Mark Copeland", say: "This dream adds to the one about the statue in chapter 2.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/dan/dan_07.htm" }, { who: "Clyde M. Miller", say: "The number four often stands for the whole earth, as in the four winds.", url: "https://archive.org/details/BibleStudyTextbookSeriesTheWorldAndLiteratureOfTheOldTestament" }],
     },
-    { v: [9, 14], head: "One like a son of man",
+    { v: [9, 14], head: "One like the Son of Man",
       text: "God sits on a throne of fire. Someone \"like the Son of man\" comes with the clouds, and God gives Him a kingdom that never ends. Jesus used this name for Himself.",
       old: [],
       today: [{ who: "David Guzik", say: "Most readers take the Ancient of Days to be God the Father, because the Son of Man comes to Him. Jesus often called Himself the Son of Man.", url: "https://enduringword.com/bible-commentary/daniel-7/" }, { who: "Paul T. Butler", say: "\"Son of man\" shows that the king is one of us, and coming on the clouds shows that He's God. This may be why Jesus used the name so often.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
@@ -266,7 +266,7 @@ export default {
       ],
       today: [{ who: "Paul T. Butler", say: "The angel told Daniel this to give hope to people who were going to have a hard time.", url: "https://www.abiblecommentary.com/biblecommentaryondaniel.pdf" }],
     },
-    { v: [5, 13], head: "Go your way, Daniel",
+    { v: [5, 13], head: "Go on your way, Daniel",
       text: "Daniel asks how it will all end, and he's told that he doesn't have to know. He can go on with his life and rest, and God will keep a place for him.",
       old: [
         ["gill", "these things bring \"great joy and comfort of the saints.\""],

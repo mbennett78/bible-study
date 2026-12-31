@@ -16,7 +16,7 @@ export default {
         ["spurgeon", "It is one thing to love God's ways \"when all is fair, and quite another to cleave to them under all discouragements.\""],
       ],
     },
-    { v: [16, 18], head: "Where you go, I will go",
+    { v: [16, 18], head: "Wherever you go, I will go",
       text: "Ruth won't leave. She chooses Naomi, Naomi's people and Naomi's God, for the rest of her life.",
       agree: "Ruth chose to stay with Naomi, and she chose Naomi's God too.",
       old: [

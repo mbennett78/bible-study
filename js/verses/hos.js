@@ -30,7 +30,7 @@ export default {
       ],
       today: [{ who: "Bob Utley", say: "God has real feelings here. What people choose matters to Him.", url: "https://archive.org/details/EighthCenturyMinorProphetsAmosHoseaJonahMicah" }],
     },
-    { v: [14, 23], head: "A door of hope",
+    { v: [14, 23], head: "A gateway of hope",
       text: "God will speak kindly to her in the desert and win her back. The valley of trouble will become \"a gateway of hope,\" and He'll promise Himself to her forever.",
       agree: "God would be kind to His people and give them hope again.",
       old: [

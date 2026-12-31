@@ -318,7 +318,7 @@ export default {
       ],
       today: [{ who: "Paul T. Butler", say: "This is a picture of what happens to people when they belong to the Messiah: they stop hurting each other.", url: "https://www.abiblecommentary.com/commentaryonisaiah11.pdf" }],
     },
-    { v: [10, 16], head: "A flag for the nations",
+    { v: [10, 16], head: "A banner for the peoples",
       text: "The root of Jesse will be like a flag that all nations come to. God will gather His scattered people from far away, and old enemies will stop fighting.",
       agree: "God brings people together from many places.",
       old: [

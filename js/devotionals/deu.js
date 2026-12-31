@@ -113,6 +113,42 @@ export default {
     reflect: "Is your hand open or closed right now? What would help it open?",
     extra: [{ about: "Work", ask: "When people leave a job, what helps them make a good start?" }],
   },
+  17: {
+    think: [
+      { about: "Leading", ask: "What goes wrong for people who have power and nobody to tell them no?" },
+      { about: "Everyday life", ask: "What have you copied out by hand because you wanted to keep it?" },
+    ],
+    title: "The king's own copy",
+    verse: "18",
+    quote: "When he is seated on his royal throne, he must write for himself a copy of this instruction on a scroll in the presence of the Levitical priests.",
+    read: "Israel doesn't have a king yet, but one day they'll want one. So Moses sets the limits early. Not too many horses, not too many wives, not too much gold. There's one thing the king must do: write out God's instruction for himself, keep it with him, and read it every day.",
+    reflect: "What would you want every leader to read each morning?",
+    extra: [{ about: "A closer look", ask: "Verse 20 says what the reading is for. How might it keep a king's heart from being “exalted above his countrymen”?" }],
+  },
+  20: {
+    think: [
+      { about: "Fear", ask: "When has someone else's fear, or courage, spread to you?" },
+      { about: "Home", ask: "What would you hate to leave unfinished?" },
+    ],
+    title: "Go home and enjoy it",
+    verse: "5",
+    quote: "Has any man built a new house and not dedicated it? Let him return home, or he may die in battle and another man dedicate it.",
+    read: "This is a chapter about war, and parts of it are very hard to read. But before a battle, the officers send people home. Have you built a house and not moved in? Planted a vineyard and not tasted it? Are you engaged? Are you afraid? Then go home.",
+    reflect: "What do these four reasons say about what God counts as worth protecting?",
+    extra: [{ about: "Hard questions", ask: "What troubles you in this chapter? Whom could you talk it over with?" }],
+  },
+  21: {
+    think: [
+      { about: "In the news", ask: "When someone dies and nobody knows who did it, who should care?" },
+      { about: "With others", ask: "What goes on near you that people would rather not know about?" },
+    ],
+    title: "The nearest town",
+    verse: "8",
+    quote: "Accept this atonement, O LORD, for Your people Israel whom You have redeemed, and do not hold the shedding of innocent blood against them.",
+    read: "Someone is found dead in a field, and nobody knows who did it. It would be easy to walk on. Moses says to measure. The elders of the nearest town must come out, stand by a stream, and pray about it before God. No one there is accused, but no one may act as if it didn't happen.",
+    reflect: "What is close enough to you that it's partly yours to care about?",
+    extra: [{ about: "A closer look", ask: "What do the elders say, and what do they ask God for (21:7–8)? Why might both be needed?" }],
+  },
   24: {
     think: [
       { about: "Work", ask: "Have you ever waited on a paycheck? What did that teach you?" },

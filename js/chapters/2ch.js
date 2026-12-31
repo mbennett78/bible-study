@@ -214,7 +214,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
     intro: "Jehoshaphat allies with Ahab of Israel by marriage and agrees to fight at Ramoth-gilead. Ahab's 400 prophets promise victory; the prophet Micaiah foresees disaster. In battle Jehoshaphat cries out and God helps him, but Ahab is killed by a random arrow.",
     v: [
       ["18:4", "Inquire first for the word of the LORD", "Before going to war with King Ahab, Jehoshaphat asks first for the word of the LORD. His instinct is right, even though he goes anyway."],
-      ["18:13", "I will speak whatever my God tells me", "\"As surely as the LORD lives, I will speak.\" The prophet Micaiah stands alone against four hundred prophets."],
+      ["18:13", "I will speak whatever my God tells me", "\"As surely as the LORD lives, I will speak whatever my God tells me.\" The prophet Micaiah stands alone against four hundred prophets."],
       ["18:31", "Jehoshaphat cried out, and the LORD helped him", "When the enemy chariots surrounded him, Jehoshaphat cried out, \"and the LORD helped him.\" Chronicles adds these words to the account in 1 Kings 22:32."],
     ],
     bg: [["An arrow drawn at random", "Ahab disguised himself in battle so the enemy would aim at Jehoshaphat in his royal robes. But \"a certain man drew his bow\" and struck Ahab between the joints of his armor (18:33), just as Micaiah had warned.", "good", ["selman", "thompson"]]],

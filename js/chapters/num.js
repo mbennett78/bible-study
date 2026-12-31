@@ -264,7 +264,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ashley"] }, 
     refs: [["MAT.9", "Matthew 9:20", "She touched the fringe of His cloak"], ["HEB.10", "Hebrews 10:26", "Sinning willfully"]],
   },
   16: {
-    intro: "Korah, a Levite, with Dathan, Abiram and 250 leaders, rebels against Moses and Aaron: \"Everyone in the entire congregation is holy... why then do you exalt yourselves.\" Moses proposes a test with censers of incense. The ground opens and swallows the rebels' households, and fire consumes the 250. When the people blame Moses, a plague breaks out, and Aaron runs with incense to stand between the dead and the living.",
+    intro: "Korah, a Levite, with Dathan, Abiram and 250 leaders, rebels against Moses and Aaron: \"Everyone in the entire congregation is holy... Why then do you exalt yourselves above the assembly of the LORD?\" Moses proposes a test with censers of incense. The ground opens and swallows the rebels' households, and fire consumes the 250. When the people blame Moses, a plague breaks out, and Aaron runs with incense to stand between the dead and the living.",
     v: [
       ["16:3", "You have taken too much upon yourselves!", "Korah's words sound humble, but he wants the priesthood (16:10)."],
       ["16:13", "A land flowing with milk and honey", "Dathan and Abiram call Egypt the promised land."],
