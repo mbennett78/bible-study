@@ -428,3 +428,49 @@ export async function signInPage(
   page.on("dialog", (d) => d.accept());
   return { ctx, page };
 }
+
+// Four seconds of quiet, as a sound file.
+const quiet = () => {
+  const size = 32000;
+  const wav = Buffer.alloc(44 + size, 128);
+  wav.write("RIFF", 0);
+  wav.writeUInt32LE(36 + size, 4);
+  wav.write("WAVEfmt ", 8);
+  wav.writeUInt32LE(16, 16);
+  wav.writeUInt16LE(1, 20);
+  wav.writeUInt16LE(1, 22);
+  wav.writeUInt32LE(8000, 24);
+  wav.writeUInt32LE(8000, 28);
+  wav.writeUInt16LE(1, 32);
+  wav.writeUInt16LE(8, 34);
+  wav.write("data", 36);
+  wav.writeUInt32LE(size, 40);
+  return wav;
+};
+
+// Pretend recordings of the Bible's chapters: four quiet seconds each, with verses 1, 2 and 3 starting at
+// 0.4, 1.2 and 2.4. "asked" lists what the app asked for; set "broken" and the website answers 404.
+export async function fakeRecordings(ctx) {
+  const site = { asked: [], broken: false };
+  await ctx.route(/\/audio\/a[mf]_\w+\//, (r) => {
+    const url = r.request().url();
+    site.asked.push(url.split("/audio/")[1]);
+    const headers = { "access-control-allow-origin": "*" };
+    if (site.broken) return r.fulfill({ status: 404, headers });
+    if (url.endsWith("json")) return r.fulfill({ headers, json: { 1: 0.4, 2: 1.2, 3: 2.4 } });
+    // In parts, the way the real website sends it, so the player can jump ahead.
+    const sound = quiet();
+    const from = Number(/bytes=(\d+)/.exec(r.request().headers().range || "")?.[1] || 0);
+    return r.fulfill({
+      status: 206,
+      headers: {
+        ...headers,
+        "accept-ranges": "bytes",
+        "content-range": `bytes ${from}-${sound.length - 1}/${sound.length}`,
+      },
+      contentType: "audio/wav",
+      body: sound.subarray(from),
+    });
+  });
+  return site;
+}

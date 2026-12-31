@@ -3,7 +3,7 @@
 // 15 quiet minutes or on the next fresh open, and
 // everyone's place and journal are still there afterwards.
 // Run: node tests/e2e/updates.mjs
-import { chromium, serve, check, finish } from "./harness.mjs";
+import { chromium, serve, check, fakeRecordings, finish } from "./harness.mjs";
 
 const site = await serve();
 const browser = await chromium.launch();
@@ -16,6 +16,7 @@ try {
   await ctx.route(/api\.bible/, (r) =>
     r.fulfill({ json: { data: { content: `<p><span class="v" data-number="1">1</span>Words.</p>` } } }),
   );
+  await fakeRecordings(ctx);
   await ctx.addInitScript(() => {
     if (!localStorage.getItem("bible-study:v1"))
       localStorage.setItem(
@@ -24,17 +25,16 @@ try {
           apiBibleKey: "k",
           nasbBibleId: "x",
           setup: { done: true },
-          bereanOffered: true,
+          listenAs: "mine",
+          listenOn: true,
           last: { book: "ROM", chapter: 8 },
         }),
       );
-    // Speech that keeps going until stopped, like a long chapter being read aloud.
-    Object.defineProperty(window, "speechSynthesis", {
-      configurable: true,
-      value: { speak() {}, cancel() {}, getVoices: () => [], addEventListener() {} },
-    });
-    window.SpeechSynthesisUtterance = function (t) {
-      this.text = t;
+    // A recording that keeps going until stopped, like a long chapter being read aloud.
+    const { play } = HTMLMediaElement.prototype;
+    HTMLMediaElement.prototype.play = function () {
+      this.loop = true;
+      return play.call(this);
     };
   });
   const page = await ctx.newPage();
@@ -139,7 +139,8 @@ try {
         apiBibleKey: "k",
         nasbBibleId: "x",
         setup: { done: true },
-        bereanOffered: true,
+        listenAs: "mine",
+        listenOn: true,
         buddyMet: true,
         style: "animated",
         last: { book: "ROM", chapter: 8 },

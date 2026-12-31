@@ -46,8 +46,10 @@ const defaults = {
   dataVersion: DATA_VERSION,
   savedAt: "",
   version: "NASB", // "NASB" | "ESV" | "BSB" (Berean) | "B:<API.Bible id>" for an extra version
-  bibleVoice: "male", // the natural voice for the Berean: "male" | "female"
-  bereanOffered: false, // they were asked once if they'd like the Berean read in a natural voice
+  bibleVoice: "male", // who reads the Bible aloud: "male" | "female"
+  listenAs: "", // on the page while Read aloud reads the Berean: "mine" (their version) | "berean"
+  listenOn: false, // they answered that question, and haven't turned Read aloud off since
+  ownVersion: "", // their own version, while the page shows the Berean to go with the reading
   extraBibles: [],
   teachSize: 24, // how big the words are while teaching from a note, in pixels
   toolbarOff: ["teaching"], // toolbar buttons that are hidden (js/screens/toolbar.js)

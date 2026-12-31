@@ -7,6 +7,7 @@ import { FAMILY, listEnglishBibles, versionLoads, versionName } from "../core/te
 import { signedInUser } from "./account.js";
 import { organizerHere, saveForFamily } from "./organizer.js";
 import { goToVerse, verseInView } from "./passage-picker.js";
+import { keepReading } from "./read-aloud.js";
 import { openChapter } from "./reader.js";
 
 export const MAX_EXTRA_BIBLES = 8; // extra versions on the reader's switch, beside the NASB and ESV
@@ -147,17 +148,24 @@ export function syncVersionSwitch() {
       : list
           .map(([v, l]) => `<button data-version="${esc(v)}" aria-pressed="${v === cur}">${esc(l)}</button>`)
           .join("");
-  const pick = async (v) => {
-    // Switching versions mid-chapter keeps you on the verse you were reading.
-    const verse = $("#view-read").hidden ? 0 : verseInView();
-    store.set("version", v);
-    syncVersionSwitch();
-    const { book, chapter } = store.get("last");
-    await openChapter(book, chapter, { scroll: false });
-    if (verse > 1) goToVerse(verse);
+  const pick = (v) => {
+    // They picked their own version while the page showed the Berean to go with the reading.
+    if (store.get("ownVersion") && v !== BEREAN) store.set("listenAs", "mine");
+    keepReading(() => showVersion(v));
   };
   el.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => pick(b.dataset.version)));
   el.querySelector("select")?.addEventListener("change", (e) => pick(e.target.value));
+}
+
+// Puts a version on the page. Mid-chapter, it keeps them on the verse they were reading.
+export async function showVersion(v) {
+  const verse = $("#view-read").hidden ? 0 : verseInView();
+  store.set("version", v);
+  store.set("ownVersion", "");
+  syncVersionSwitch();
+  const { book, chapter } = store.get("last");
+  await openChapter(book, chapter, { scroll: false });
+  if (verse > 1) goToVerse(verse);
 }
 
 // Called when the list was loaded with the button, so it doesn't load by itself again.
@@ -169,9 +177,6 @@ export const setPlanVersionsLoaded = (value) => {
 export function initBibleVersions() {
   document.addEventListener("look-changed", syncVersionSwitch); // the Kids' Bible keeps a version of its own
   $("#myVersion")?.addEventListener("change", (e) => {
-    store.set("version", e.target.value);
-    syncVersionSwitch();
-    const { book, chapter } = store.get("last");
-    openChapter(book, chapter, { scroll: false });
+    showVersion(e.target.value);
   });
 }
