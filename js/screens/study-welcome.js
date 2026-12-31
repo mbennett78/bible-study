@@ -21,12 +21,12 @@ export function welcomeDue(id) {
   return !seen || seen < (store.get("pathStarted")[id] || "");
 }
 
-// How many chapters usually go together in a study, such as "2 to 4": all but its shortest and longest groups.
+// How many chapters usually go together in a study, such as "2 to 4". About one group in five is longer or shorter.
 export function usualGroup(id) {
   const groups = new Set(pathChapters(id).map((c) => groupAt(id, c.book, c.chapter)));
   const sizes = [...groups].map((g) => g.chapters.length).sort((a, b) => a - b);
   const at = (part) => sizes[Math.floor(sizes.length * part)];
-  return `${at(0.1)} to ${at(0.9)}`;
+  return `${at(0.1)} to ${at(0.75)}`;
 }
 
 // How long a study takes, with a month to spare for days people miss: "about 10 to 14 months, reading 3 or 4 chapters most days".
@@ -53,7 +53,7 @@ function welcomeHtml(id, next) {
     [
       "💭",
       "Devotionals",
-      `A Devotional usually comes after every ${usualGroup(id)} chapters.${next ? ` Your ${begun ? "next" : "first"} one is after ${bookName} ${group.last}.` : ""} It helps you think more deeply and connect what you've read to other stories and ideas in the Bible. ${p.devotionals} Tap ＋ Write my answer under any question, and your answer is kept in this study's own journal, on the Journal page.`,
+      `A Devotional usually comes after every ${usualGroup(id)} chapters, sometimes a little more or less, and takes about 10 to 30 minutes.${next ? ` Your ${begun ? "next" : "first"} one is after ${bookName} ${group.last}.` : ""} It helps you think more deeply and connect what you've read to other stories and ideas in the Bible. ${p.devotionals} Tap ＋ Write my answer under any question, and your answer is kept in this study's own journal, on the Journal page.`,
     ],
   ];
   const tips = `This study takes ${howLong(id)}. Your pace is up to you: some days you may do several devotionals, and other days one or none. If you do all four studies, you'll go through the whole Bible four times in about 3 to 5 years. When a question names another passage, tap it to read it, or use Split screen to read two passages side by side.`;
