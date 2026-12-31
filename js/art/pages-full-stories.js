@@ -1823,7 +1823,7 @@ const OLD_TESTAMENT = {
         "desert_road_dawn",
         [
           ["servant_female_basket", 74, 108, { comes: -1 }],
-          ["vegetable_basket", 128, 50, { y: 195, loop: "", comes: -1 }],
+          ["vegetable_basket", 128, 50, { y: 195, loop: "" }],
           ["old_man_joyful", 188, 110, { comes: -1 }],
           ["young_woman_joyful_gold", 252, 106, { ...LEFT, comes: 1 }],
           ["servant_male_jug", 316, 106, { ...LEFT, comes: 1 }],
@@ -3118,7 +3118,7 @@ const OLD_TESTAMENT = {
       ],
       [
         12,
-        "He asks for the hill country God promised him. Joshua blesses him and gives him the land of Hebron.",
+        "Joshua blesses Caleb and gives him the land of Hebron.",
         "hill_country_olive_fig_trees",
         [
           ["joshua", 124, 118, { talks: true }],
@@ -5677,7 +5677,7 @@ const OLD_TESTAMENT = {
         "palace_night",
         [
           ["young_woman_standing_blue", 152, 118, { comes: -1 }],
-          ["baby_in_basket", 220, 74, { y: 198, loop: "", comes: -1 }],
+          ["baby_in_basket", 158, 58, { y: 174, loop: "", shade: false, comes: -1 }],
         ],
       ],
       [

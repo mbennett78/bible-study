@@ -482,8 +482,36 @@ export const GROWING_GOSPELS = {
       ], { light: 236 }],
     ],
   },
+  "ACT.11": {
+    pages: [
+      [27, "Some prophets come to Antioch from Jerusalem. One of them, Agabus, stands up. The Holy Spirit has shown him that a time is coming when there will not be enough food.", "home_room", [
+        ["silas", 96, 114, { talks: true }],
+        ["man_blue", 192, 110, LEFT],
+        ["paul", 256, 114, LEFT],
+        ["young_woman_worried_rust", 320, 106, LEFT],
+      ]],
+    ],
+  },
   "ACT.15": {
     pages: [
+      [4, "In Jerusalem, the church welcomes them. Paul and Barnabas tell everyone what God has done.", "ancient_city_street", [
+        ["man_blue", 72, 112, { comes: -1 }],
+        ["paul", 140, 116, { comes: -1, talks: true }],
+        ["elder_red", 232, 112, LEFT],
+        ["old_man_joyful", 302, 108, hopsLeft(3)],
+      ]],
+      [13, "Then James speaks. “Brothers, listen to me!” he says. We should not make it hard for people of other nations who are turning to God.", "home_room", [
+        ["reuben", 106, 118, { talks: true }],
+        ["peter_open", 206, 112, LEFT],
+        ["elder_red", 272, 110, LEFT],
+        ["man_blue", 328, 106, LEFT],
+      ], { light: 106 }],
+      [32, "Judas and Silas stay with them for a while. They say many things to cheer them on and make them strong.", "home_room_2", [
+        ["silas", 84, 114, { talks: true }],
+        ["man_green", 150, 110],
+        ["young_woman_joyful_gold", 226, 108, LEFT],
+        ["old_man_joyful", 290, 108, LEFT],
+      ]],
       [3, "So they set out for Jerusalem to ask the apostles. On the way they tell how people of other nations are following God, and it makes the believers very happy.", "hills_road", [
         ["man_blue", 78, 112, { comes: -1 }],
         ["paul", 144, 116, { comes: -1, talks: true }],

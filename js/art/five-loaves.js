@@ -41,7 +41,7 @@ const GATHER = 11;
 const gathers = () => grass([
   someone("jesus", 64, { size: 120 }),
   ...[["peter_open", 330, 188, 108, 0.5], ["andrew", 400, 192, 104, 1.1], ["john_apostle", 470, 188, 102, 1.7]].map(([name, x, y, size, start], i) =>
-    walking(GATHER, [put(name, x, y, size, LEFT), put("bread_basket", x - 34, y + 6, 40, air)], [[start, x, y], [start + 7, x - 164 - i * 2, y]], { step: 0.48 + i * 0.05, held: [-164, 0] }),
+    walking(GATHER, [put(name, x, y, size, LEFT), put("bread_basket", x - 3, y - 20, 42, air)], [[start, x, y], [start + 7, x - 164 - i * 2, y]], { step: 0.48 + i * 0.05, held: [-164, 0] }),
   ),
 ]);
 
