@@ -30,6 +30,22 @@
 #listenMore[aria-expanded="true"] svg { rotate: 180deg; }
 body.reads-aloud #listenMore { margin-left: auto; }
 
+/* Off, on a phone: a little closer together, so it all fits in one row. */
+@media (max-width: 430px) {
+  body:not(.reads-aloud) .listen-play { gap: 4px; padding: 6px 12px 6px 8px; font-size: .92rem; }
+  body:not(.reads-aloud) #listenMore { padding: 6px 10px; font-size: .92rem; }
+  body:not(.reads-aloud) #listenMore svg { display: none; }
+}
+@media (max-width: 374.98px) {
+  body:not(.reads-aloud) .listen-play { padding-inline: 5px 9px; font-size: .86rem; }
+  body:not(.reads-aloud) #listenMore { padding-inline: 8px; }
+}
+@media (max-width: 339.98px) {
+  body:not(.reads-aloud) .listen-play { padding-inline: 8px; }
+  body:not(.reads-aloud) .listen-play svg { display: none; }
+  body:not(.reads-aloud) #listenMore { padding-inline: 5px; font-size: .86rem; }
+}
+
 /* On: the bar stays just under the top of the page, while the words scroll under it. */
 body.reads-aloud .listen-bar {
   position: sticky;
