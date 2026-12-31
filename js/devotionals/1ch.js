@@ -1,5 +1,29 @@
 // 1 Chronicles: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  9: {
+    think: [
+      { about: "At work", ask: "Who opens up in the morning where you work, live or worship? Have you ever thanked them?" },
+      { about: "Family", ask: "What did the people before you do that you're still doing?" },
+    ],
+    title: "The people who opened the doors",
+    verse: "27",
+    quote: "They would spend the night stationed around the house of God, because they were responsible for guarding it and opening it every morning.",
+    read: "These chapters are mostly names, written down for people who had come home from exile and needed to know where they belonged. Then the list slows down for the gatekeepers. Someone unlocks the doors every morning. Someone counts the dishes. A man named Mattithiah bakes the bread. The writer thinks that you should know that.",
+    reflect: "Which small job of yours would you like God to have written down?",
+    extra: [{ about: "A closer look", ask: "In the middle of all the names, 4:9–10 stops for a man called Jabez. What does he ask for? Why might the writer have stopped there?" }],
+  },
+  12: {
+    think: [
+      { about: "Friends", ask: "Who came to stand with you before it was clear how things would turn out?" },
+      { about: "With others", ask: "What do you bring when people get together: food, music, jokes, folding chairs?" },
+    ],
+    title: "There was joy in Israel",
+    verse: "40",
+    quote: "Indeed, there was joy in Israel.",
+    read: "David has been a hunted man. Little by little people come over to him, even from Saul's own family. When the first ones arrive, he goes out to meet them, not sure whether they're friends. By the end, soldiers from every tribe have come to make him king, and the neighbors bring fig cakes, raisins, wine and oil for three days.",
+    reflect: "What brings people together who used to be on different sides?",
+    extra: [{ about: "A closer look", ask: "Verse 32 says that the men of Issachar “understood the times and knew what Israel should do.” Who is like that in your life?" }],
+  },
   16: {
     think: [
       { about: "Thanks", ask: "If you wrote a thank-you song, what would be in the first verse?" },

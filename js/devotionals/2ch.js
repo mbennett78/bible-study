@@ -41,6 +41,30 @@ export default {
     reflect: "What needs healing where you live?",
     extra: [{ about: "Thinking it through", ask: "God said this to Israel about the temple. How do you think it speaks to people today?" }],
   },
+  9: {
+    think: [
+      { about: "Learning", ask: "What hard question would you like to ask a truly wise person?" },
+      { about: "Everyday life", ask: "When did you have to see something for yourself before you believed it?" },
+    ],
+    title: "All that was on her mind",
+    verse: "1",
+    quote: "And she came to Solomon and spoke with him about all that was on her mind.",
+    read: "The queen of Sheba has heard stories about Solomon and doesn't believe them. So she packs camels with spices and gold and travels a very long way to ask him herself. She brings hard questions, and he answers them all. It takes her breath away. She ends by praising the God who made him king.",
+    reflect: "To whom can you say everything that's on your mind?",
+    extra: [{ about: "Connect it", ask: "Jesus remembers this queen in Matthew 12:42. What does He admire in her?" }],
+  },
+  12: {
+    think: [
+      { about: "Pride", ask: "When do you find it easy to forget that you need help?" },
+      { about: "Everyday life", ask: "What have you replaced with a cheaper copy, and hoped that nobody would notice?" },
+    ],
+    title: "Bronze instead of gold",
+    verse: "6",
+    quote: "The LORD is righteous.",
+    read: "Once Rehoboam feels strong, he lets go of God's law. Then the king of Egypt comes with a huge army and carries off the treasures, even Solomon's gold shields. Rehoboam has new ones made of bronze, and the guards still carry them in and out as before. But something else happens first. He and the leaders stop, and admit that God is right.",
+    reflect: "What changes when someone in charge can say, “We were wrong”?",
+    extra: [{ about: "A closer look", ask: "In verse 8, God says that they will learn a difference. Between what and what? How do people learn that today?" }],
+  },
   15: {
     think: [
       { about: "Work", ask: "Which part of your work feels as if nobody sees it?" },
@@ -64,6 +88,18 @@ export default {
     read: "The king is frightened, and he says so in front of everyone. Families are standing there with their little ones. His prayer ends without a plan. The next day he sends singers out ahead of the army.",
     reflect: "Where are your eyes when you don't know what to do?",
     extra: [{ about: "Music", ask: "What song would you send out ahead of you?" }],
+  },
+  24: {
+    think: [
+      { about: "Giving", ask: "When have you been glad to give? What made it different from the times when you weren't?" },
+      { about: "Growing up", ask: "Whose voice kept you on track when you were young? What happened when it was gone?" },
+    ],
+    title: "As long as Jehoiada lived",
+    verse: "2",
+    quote: "And Joash did what was right in the eyes of the LORD all the days of Jehoiada the priest.",
+    read: "Joash was hidden as a baby and crowned at seven. The old priest who saved him stays at his side, and together they repair the temple with money that people are glad to give. Then Jehoiada dies. New advisers come, and Joash listens to them instead. The end of the chapter is hard to read.",
+    reflect: "What do you believe because someone you love does, and what have you made your own?",
+    extra: [{ about: "A closer look", ask: "Read 24:17–22. What does the writer say that Joash forgot?" }],
   },
   26: {
     think: [

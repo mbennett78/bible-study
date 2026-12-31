@@ -1682,21 +1682,20 @@ export const GROUP_VOICES = {
           "Soul",
           "God fills Bezalel with His Spirit so that he can make things (35:30–35). What does that do to the line between church work and everyday work?",
         ],
+        [
+          "Mind",
+          "In 36:3–7 people bring so much that Moses has to stop them. What do you think made them so glad to give? When have you had more than enough to share?",
+        ],
       ],
-      live: "Make something small this week, and give it away.",
+      live: "Think of one thing you have more than enough of, and pass some on.",
     },
     "EXO.31": {
       outside: {
-        title: "As good as having a job",
-        read: "God fills Bezalel with His Spirit so that he can work with his hands. Researchers at Anglia Ruskin University looked at answers from 7,182 people in the United Kingdom. Those who had done some kind of craft in the past year were a little happier, and felt more strongly that their life was worthwhile. For that last feeling, making things mattered as much as having a job.",
-        more: "Helen Keyes, who led the study, is careful about it. “We can't know for certain whether crafting is directly causing this increase in wellbeing,” she says. The effects were small, and people who made things weren't any less lonely. Bezalel wasn't working for a feeling, either. He and Oholiab were making a place where God would live among the people, and they had others to work with.",
-        by: "Helen Keyes teaches at Anglia Ruskin University in Cambridge, England.",
-        from: [
-          {
-            who: "Angharad Brewer Gillham, Frontiers, August 16, 2024",
-            url: "https://www.frontiersin.org/news/2024/08/16/arts-and-crafts-improves-mental-health-frontiers-public-health",
-          },
-        ],
+        title: "The day after",
+        read: "In New Zealand, 658 students kept a diary for thirteen days. Each day they wrote down how they felt, and whether they'd done anything creative. A pattern showed up. On the day after they had been more creative, they had more energy and enthusiasm than usual, and felt more that their lives were going well.",
+        more: "It didn't work the other way around. A good mood one day didn't lead to more creating the next. In an earlier survey, people had told the researchers what they liked to do: knitting, trying new recipes, drawing, writing songs. These were ordinary things, done by ordinary people. Bezalel's work was bigger, but it began with hands as well. And after six days of it, God told them to stop and rest (31:12–17).",
+        by: "The psychologist Tamlin Conner led the study.",
+        from: [{ who: "University of Otago, November 23, 2016", url: "https://www.eurekalert.org/news-releases/823595" }],
       },
       asks: [
         ["Body and soul", "What happens in you when you make, mend, cook or grow something?"],
