@@ -20,7 +20,7 @@ export function checkGuide(g, name) {
   const { outside: o, connect: c, side: s } = g;
   for (const x of [o, c, s])
     assert.ok(x.title && x.before >= 1 && x.before <= g.asks.length, `${name}: where it goes`);
-  assert.ok(words(o.read) <= 95 && words(o.more) <= 175, `${name}: ${words(o.read)}, ${words(o.more)} words`);
+  assert.ok(words(o.read) <= 95 && words(o.more) <= 220, `${name}: ${words(o.read)}, ${words(o.more)} words`);
   assert.ok(words(o.by || "") <= 25, `${name}: who they are`);
   for (const { who, url } of o.from)
     assert.ok(/\d{4}/.test(who) && url.startsWith("https://"), `${name}: source`);

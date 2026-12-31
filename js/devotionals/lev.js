@@ -1,5 +1,17 @@
 // Leviticus: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  1: {
+    think: [
+      { about: "Giving", ask: "When did a gift cost you something, and you were still glad that you gave it?" },
+      { about: "Church life", ask: "What helps you to feel that you're coming near to God, and not just going through the motions?" },
+    ],
+    title: "A hand on the head",
+    verse: "4",
+    quote: "He is to lay his hand on the head of the burnt offering, so it can be accepted on his behalf to make atonement for him.",
+    read: "God has come to live in the middle of the camp. Now He tells people how to come near Him. They bring an animal of their own, and they lay a hand on its head. Someone with a herd brings a bull. Someone with less may bring a bird. All of it is given, and nothing is kept back.",
+    reflect: "What would it mean to give God something without keeping part of it back?",
+    extra: [{ about: "A closer look", ask: "Read Romans 12:1. What does Paul do with the idea of an offering?" }],
+  },
   5: {
     think: [
       { about: "Money", ask: "When has the cost of something kept you, or someone you know, on the outside?" },
@@ -19,7 +31,8 @@ export default {
     ],
     title: "A thank-you to be shared",
     verse: "15",
-    quote: "The meat of the sacrifice of his peace offering of thanksgiving must be eaten on the day he offers it; none of it may be left until morning.",
+    quote:
+      "The meat of the sacrifice of his peace offering of thanksgiving must be eaten on the day he offers it; none of it may be left until morning.",
     read: "Some offerings in Leviticus are for sin. This one is for saying thank you. There is meat and there are plenty of cakes, some goes to the priest, and all of the meat has to be eaten that same day. It would be a lot for one person. The chapter doesn't say who else was at the table.",
     reflect: "Whom would you invite if you had to finish a feast by tonight?",
     extra: [{ about: "A closer look", ask: "Why might God ask that thanks be given the same day, and not saved for later?" }],
@@ -34,7 +47,9 @@ export default {
     quote: "But Aaron remained silent.",
     read: "The priests have hardly begun when two of Aaron's sons bring fire that God hasn't asked for, and they die. Aaron has just lost two children, and he doesn't speak. Later that day he doesn't eat the offering that he should have eaten. Moses is angry. Aaron explains, and Moses listens and is satisfied.",
     reflect: "When has someone listened to you and changed their mind about you?",
-    extra: [{ about: "A closer look", ask: "Aaron says, “Since these things have happened to me.” What does he seem to be asking Moses to understand?" }],
+    extra: [
+      { about: "A closer look", ask: "Aaron says, “Since these things have happened to me.” What does he seem to be asking Moses to understand?" },
+    ],
   },
   14: {
     think: [
@@ -82,7 +97,12 @@ export default {
     quote: "You are to be holy to Me because I, the LORD, am holy, and I have set you apart from the nations to be My own.",
     read: "This is a hard chapter, with severe penalties for things that the nations around Israel did, giving children to Molech among them. Near the end God gives the reason behind the rules. He has chosen this people to be His own, and He wants them to be like Him.",
     reflect: "What is one way in which you would like to be more like God?",
-    extra: [{ about: "A closer look", ask: "Verse 7 says “consecrate yourselves,” and verse 8 says that the LORD sanctifies them. How might both be true?" }],
+    extra: [
+      {
+        about: "A closer look",
+        ask: "Verse 7 says “consecrate yourselves,” and verse 8 says that the LORD sanctifies them. How might both be true?",
+      },
+    ],
   },
   25: {
     think: [
@@ -103,7 +123,8 @@ export default {
     ],
     title: "In spite of this",
     verse: "44",
-    quote: "Yet in spite of this, when they are in the land of their enemies, I will not reject or despise them so as to destroy them and break My covenant with them; for I am the LORD their God.",
+    quote:
+      "Yet in spite of this, when they are in the land of their enemies, I will not reject or despise them so as to destroy them and break My covenant with them; for I am the LORD their God.",
     read: "God tells Israel what will happen if they listen to Him: rain, bread, peace, and God walking among them. Then He tells them what will happen if they don't, and it gets worse and worse, until they are driven off their land. But the chapter doesn't stop there. If they confess, God will remember His promise.",
     reflect: "Where have you seen a door left open for someone who had gone a long way off?",
     extra: [{ about: "A closer look", ask: "Compare 26:12 with Revelation 21:3. What has God wanted all along?" }],

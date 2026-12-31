@@ -70,7 +70,9 @@ export default {
     quote: "When a man dies, will he live again?",
     read: "Job thinks about how short life is. A person is like a flower or a passing shadow. A tree can be cut down and still sprout when it smells water, but what about a man? He longs for God to hide him for a while and then remember him. The hope flickers, and then the sadness comes back.",
     reflect: "What would it mean to you for God to call and for you to answer?",
-    extra: [{ about: "“Will he live again?”", ask: "John 11:25-26 gives Jesus' words about this question. How do the two passages speak to each other?" }],
+    extra: [
+      { about: "“Will he live again?”", ask: "John 11:25-26 gives Jesus' words about this question. How do the two passages speak to each other?" },
+    ],
   },
   19: {
     think: [
@@ -118,7 +120,21 @@ export default {
     quote: "but no stranger had to lodge on the street, for my door has been open to the traveler",
     read: "This is the last long speech Job makes. He goes back over his life: his eyes, his money, his workers, the poor, even his enemies. If he has done wrong, he says, let it be shown. Then he signs his name and waits for God to answer.",
     reflect: "If you looked back over your own life the way Job does, where would you start?",
-    extra: [{ about: "A closer look", ask: "In verse 15 Job gives his reason for being fair to his servants. What is it, and where else does it apply?" }],
+    extra: [
+      { about: "A closer look", ask: "In verse 15 Job gives his reason for being fair to his servants. What is it, and where else does it apply?" },
+    ],
+  },
+  33: {
+    think: [
+      { about: "Listening", ask: "How can you tell when someone really wants to hear your answer?" },
+      { about: "Being young", ask: "When did a younger person see something that the older ones had missed?" },
+    ],
+    title: "The one who waited to speak",
+    verse: "6",
+    quote: "I am just like you before God; I was also formed from clay.",
+    read: "Elihu is younger than the others, and he has waited for them to finish. He calls Job by name, which the three friends never did. He says that God does speak, in dreams and even in pain, though people don't notice. He invites Job to answer him. Then he keeps on talking, and Job never gets a turn.",
+    reflect: "When might God have been speaking to you, and you didn't notice until later?",
+    extra: [{ about: "A closer look", ask: "What does Elihu do better than the three friends? Where does he sound just like them?" }],
   },
   37: {
     think: [
@@ -130,7 +146,12 @@ export default {
     quote: "Listen to this, O Job; stand still and consider the wonders of God.",
     read: "Elihu is still talking, and he points at the sky: thunder, lightning, snow, ice and wind. We can't take it all in, he says, and we can't take in God either. In the very next chapter, God speaks to Job out of a whirlwind.",
     reflect: "What helps you to stand still long enough to notice?",
-    extra: [{ about: "A closer look", ask: "Verse 13 gives more than one reason why God might send a storm. What does that say to anyone who is sure they know why?" }],
+    extra: [
+      {
+        about: "A closer look",
+        ask: "Verse 13 gives more than one reason why God might send a storm. What does that say to anyone who is sure they know why?",
+      },
+    ],
   },
   38: {
     think: [

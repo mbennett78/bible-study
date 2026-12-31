@@ -224,6 +224,28 @@ try {
     await page.context().close();
   }
 
+  // Someone who finished a long group before it was cut in two.
+  {
+    const mark = { kind: "devotion", created: DAY, updated: DAY, title: "", text: "", study: "themes" };
+    const page = await open(
+      { width: 390, height: 844 },
+      on("themes", ["EXO", 27], {
+        entries: { "dv-group-themes-EXO.31-marks": { ...mark, ref: "EXO.31", done: true } },
+      }),
+    );
+    await page.view("read");
+    const status = () => page.getAttribute("#devotionBox", "data-status");
+    const first = await status();
+    await page.go("EXO", 31);
+    check(
+      "both halves of a group finished before the cut are finished",
+      first === "done" && (await status()) === "done",
+    );
+    await page.go("EXO", 37);
+    check("a half that nobody finished is not", (await status()) !== "done");
+    await page.context().close();
+  }
+
   // Someone who began before there were groups.
   {
     const mark = { kind: "devotion", created: DAY, updated: DAY, title: "", text: "" };
