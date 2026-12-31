@@ -1,6 +1,6 @@
 // Movement with weight, for the pages that play out a whole moment (js/art/goliath-falls.js,
 // js/art/tablets-break.js): timelines written in seconds, dust that puffs up, and ground that shakes.
-import { inTurn, paint, put, together } from "./picture-book.js";
+import { drawsNothing, inTurn, paint, put, together } from "./picture-book.js";
 import { shaded } from "./scenery.js";
 
 export const MOMENT = 0.002;
@@ -11,7 +11,7 @@ export const fromTo = (from, to, steps) => Array.from({ length: steps + 1 }, (_,
 export const ease = (s) => (1 - Math.cos(Math.PI * Math.min(1, Math.max(0, s)))) / 2;
 
 // A timeline (see picture-book.js) for a page of `seconds`, from times in seconds.
-export const timeline = (seconds) => (times, look) => Object.fromEntries(times.map((t) => [`${+((t * 100) / seconds).toFixed(2)}`, look(t)]));
+export const timeline = (seconds) => (times, look) => (drawsNothing() ? {} : Object.fromEntries(times.map((t) => [`${+((t * 100) / seconds).toFixed(2)}`, look(t)])));
 
 // Puffs of dust or spray, side by side: [x, y, size]. Their colors: far edge, middle, light. Each one is a
 // few soft clouds with no outline, thick in the middle and fading out.

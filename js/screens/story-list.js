@@ -2,7 +2,7 @@
 // theme), and then every book in Bible order, with a box to find one by name and buttons that jump to each
 // part. A story's cover is drawn when its row is opened. It opens from any [data-stories] button. Tapping a story opens its book on top, so
 // closing the book comes back to the same place in the library.
-import { storyBooks, storyChapter } from "../art/story-books.js";
+import { storyBooks, storyPage } from "../art/story-books.js";
 import { FAVORITES } from "../content/story-books.js";
 import { BOOKS } from "../core/books.js";
 import { $, esc } from "../core/dom.js";
@@ -24,7 +24,7 @@ const storyRow = (story) =>
 function coverOf({ pages, cover }) {
   const { key, page } = pages[cover];
   const holder = document.createElement("template");
-  holder.innerHTML = storyChapter(key).svg;
+  holder.innerHTML = storyPage(key, page);
   const picture = holder.content.querySelector(".picture-book");
   picture.querySelector("style")?.remove();
   picture
