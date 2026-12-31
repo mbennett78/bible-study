@@ -60,16 +60,33 @@ import {
   twoByTwo,
 } from "./noah-and-the-ark.js";
 import {
-  CROSS_SECONDS,
-  OPENS_SECONDS,
-  RETURNS_SECONDS,
-  WOBBLE_SECONDS,
+  AFRAID_SECONDS,
+  armyBehindThem,
+  armyFollows,
+  BETWEEN_SECONDS,
   chariotsHurry,
+  cloudBetweenThem,
+  COVERS_SECONDS,
+  CROSS_SECONDS,
+  doNotBeAfraid,
   everyoneCrosses,
+  HURRY_SECONDS,
+  KING_SECONDS,
+  kingChangesHisMind,
+  miriamSings,
+  OPENS_SECONDS,
+  PURSUE_SECONDS,
+  RETURNS_SECONDS,
+  seaIsStill,
   seaOpens,
   seaReturns,
+  SONG_SECONDS,
+  STILL_SECONDS,
+  theyTrustHim,
+  TRUST_SECONDS,
   wheelsWobble,
-} from "./red-sea.js";
+  WOBBLE_SECONDS,
+} from "./crossing-the-sea.js";
 import {
   CARGO_SECONDS,
   OVERBOARD_SECONDS,
@@ -133,7 +150,6 @@ import { babyMosesPages } from "./baby-moses.js";
 import { samsonStory } from "./samson.js";
 import { BREAK_SECONDS, tabletsBreak } from "./tablets-break.js";
 import {
-  FIRE_PILLAR,
   altar,
   beam,
   dreamCloud,
@@ -666,61 +682,35 @@ const sea = (chapter) =>
         from: 5,
         words:
           "The king of Egypt changes his mind. “What have we done?” he says. He wants God’s people back.",
-        seconds: 9,
-        parts: [
-          backdrop("palace_throne"),
-          someone("pharaoh_angry", 128, { size: 132 }),
-          someone("man_blue_sad", 250, { size: 108, flip: true }),
-        ],
+        seconds: KING_SECONDS,
+        parts: kingChangesHisMind(),
       },
       {
         from: 7,
         words:
           "He takes his whole army with him, and 600 of his best chariots. They hurry after God’s people!",
-        seconds: 10,
+        seconds: HURRY_SECONDS,
         parts: chariotsHurry(),
       },
       {
         from: 10,
         words: "The sea is in front of God’s people, and Pharaoh’s army is behind. They are very afraid.",
-        seconds: 9,
-        parts: [
-          backdrop("lake_dawn"),
-          put("chariot", 42, 150, 50, { flip: false }),
-          put("horse", 84, 150, 40, { loop: "breathe" }),
-          someone("man_green_sad", 120, { size: 94 }),
-          someone("moses_staff_solemn", 228, { size: 106 }),
-          someone("young_woman_worried_rust", 60, { size: 94 }),
-          someone("old_woman_grieving", 172, { size: 92 }),
-        ],
+        seconds: AFRAID_SECONDS,
+        parts: armyBehindThem(),
       },
       {
         from: 13,
         words:
           "“Do not be afraid,” Moses tells them. “The LORD will fight for you; you need only to be still.”",
-        seconds: 10,
-        parts: [
-          backdrop("lake_dawn"),
-          someone("moses_staff_solemn", 104, { size: 120 }),
-          someone("young_woman_worried_rust", 200, { size: 100, flip: true }),
-          someone("boy_standing", 246, { size: 80, flip: true }),
-          someone("man_green_sad", 298, { size: 104, flip: true }),
-        ],
+        seconds: STILL_SECONDS,
+        parts: doNotBeAfraid(),
       },
       {
         from: 19,
         words:
           "The tall cloud moves behind God’s people. It stands between them and the army all night, and it gives light in the dark.",
-        seconds: 12,
-        parts: [
-          backdrop("desert_night"),
-          put("chariot", 44, 168, 50),
-          put("horse", 84, 168, 42, { loop: "breathe" }),
-          paint(FIRE_PILLAR, { loop: "flicker", at: { 0: [-46], 100: [-104] } }),
-          someone("man_green", 236, { size: 104 }),
-          someone("girl_standing", 282, { size: 78, flip: true }),
-          someone("young_woman_standing_blue", 326, { size: 100, flip: true }),
-        ],
+        seconds: BETWEEN_SECONDS,
+        parts: cloudBetweenThem(),
       },
       {
         from: 21,
@@ -738,8 +728,8 @@ const sea = (chapter) =>
       {
         from: 23,
         words: "Pharaoh’s army follows them into the sea with horses and chariots.",
-        seconds: 10,
-        parts: [backdrop("red_sea_chariots_pursue")],
+        seconds: PURSUE_SECONDS,
+        parts: armyFollows(),
       },
       {
         from: 25,
@@ -757,22 +747,14 @@ const sea = (chapter) =>
       {
         from: 28,
         words: "The water covers the whole army. God has saved His people.",
-        seconds: 11,
-        parts: [backdrop("red_sea_waters_return")],
+        seconds: COVERS_SECONDS,
+        parts: seaIsStill(),
       },
       {
         from: 31,
         words: "The people see how powerful the LORD is. They trust Him, and they trust Moses too.",
-        seconds: 9,
-        parts: [
-          backdrop("lake_dawn"),
-          paint(beam(180, 170)),
-          someone("moses_staff_solemn", 92, { size: 116 }),
-          someone("old_man_joyful", 168, { size: 104 }),
-          someone("girl_joyful", 218, { size: 80, flip: true }),
-          someone("young_woman_joyful_gold", 268, { size: 102, flip: true }),
-          someone("youth_rust", 320, { size: 94, flip: true }),
-        ],
+        seconds: TRUST_SECONDS,
+        parts: theyTrustHim(),
       },
     ],
   );
@@ -784,15 +766,8 @@ const miriam = () =>
     "Safe beside the sea, Miriam plays her tambourine. The women dance and sing to thank God.",
     [
       {
-        seconds: 16,
-        parts: [
-          backdrop("lake_dawn"),
-          put("palm_tree", 28, 168, 112, { loop: "sway" }),
-          someone("moses_staff_solemn", 316, { y: 180, size: 88, flip: true }),
-          someone("young_woman_joyful_plum", 78, { size: 108 }),
-          someone("young_woman_joyful_blue", 262, { flip: true, size: 108 }),
-          someone("miriam", 172, { size: 136 }),
-        ],
+        seconds: SONG_SECONDS,
+        parts: miriamSings(),
       },
     ],
   );
