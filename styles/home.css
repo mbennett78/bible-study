@@ -319,6 +319,7 @@
 .setup-path[data-study][aria-pressed="true"] small { color: #fff; }
 .path-card[data-study] .bar span { background: var(--st); }
 .continue-btn[data-study] { background: var(--st); color: #fff; }
+.path-banner[data-study], .next-in-path[data-study] { background: var(--st); color: #fff; }
 
 /* ---------- Bible study page: the four studies, the one you're on, then the rest folded ---------- */
 .study-h { margin: 22px 0 8px; font-family: var(--sans); font-size: 1.1rem; font-weight: 700; }
@@ -331,7 +332,6 @@
   overflow: hidden;
 }
 .sn-top {
-  position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -353,7 +353,9 @@
   background: rgb(255 255 255 / .18);
 }
 .sn-top .pc-icon svg { width: 26px; height: 26px; }
-.sn-top .sn-pct { position: absolute; top: 11px; right: 16px; font-size: .88rem; font-weight: 700; }
+.parts-row { display: flex; align-items: center; gap: 10px; }
+.parts-row .parts-bar { flex: 1; }
+.sn-pct { flex: none; font-size: .88rem; font-weight: 700; }
 /* One piece per part, filled as it's read; the part they're in has a ring */
 .parts-bar { display: flex; gap: 4px; margin: 2px 0; }
 .parts-bar span { flex: 1; height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
@@ -556,6 +558,7 @@ body:is([data-view="path"], [data-view="books"]) .read-mode { display: none; }
   .ps-kind { grid-row: 1; grid-column: 2; font-size: .74rem; }
   /* Too narrow for "3 read" beside the name; You're on says it below. */
   .ps-pct.is-count { display: none; }
+  #pathView#pathView .ps-row[data-study] .ps-pct { font-size: .72rem; min-width: 0; }
   .four-studies { padding: 7px 0 9px; }
   .four-studies .study-h { margin-bottom: 6px; }
   .study-now { margin-top: 10px; }

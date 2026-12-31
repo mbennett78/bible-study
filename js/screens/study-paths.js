@@ -75,11 +75,13 @@ export function updatePathBits() {
   const i = pathIndex(pathId, book, chapter);
   const p = PATH_BY_ID[pathId];
   banner.hidden = false;
-  banner.textContent = `${p.title} · Part ${list[i].stage + 1}: ${p.stages[list[i].stage].title} · ${store.pathReadCount(pathId)} of ${list.length.toLocaleString("en-US")} chapters`;
+  banner.dataset.study = pathId; // the study's own color, here and on its Next button
+  btn.dataset.study = pathId;
+  banner.textContent = `Bible study: ${p.title} · Part ${list[i].stage + 1}: ${p.stages[list[i].stage].title} · ${store.pathReadCount(pathId)} of ${list.length.toLocaleString("en-US")} chapters`;
   const next = list[i + 1];
   btn.hidden = !next;
   if (next) {
-    btn.textContent = `Next on your ${p.short} path: ${BOOK_BY_ID[next.book].name} ${next.chapter} ›`;
+    btn.textContent = `Next in your Bible study: ${BOOK_BY_ID[next.book].name} ${next.chapter} ›`;
     btn.onclick = () => openChapter(next.book, next.chapter);
   }
   // Wandered off to read something else? One tap goes back to your place on the path.
@@ -233,8 +235,8 @@ export function renderPath(justDone = null) {
       ${switcher}
     </section>
     <section class="study-now" data-study="${active}" aria-label="The study you're on">
-      <div class="sn-top"><span class="pc-icon">${PATH_ICONS[active]}</span><div><small>You're on · ${esc(p.kind)}</small><h1>${esc(p.title)}</h1><small>${esc(p.lens)}</small></div><span class="sn-pct">${howFar(done, list.length)}</span></div>
-      ${partsBarHtml(counts, next?.stage)}
+      <div class="sn-top"><span class="pc-icon">${PATH_ICONS[active]}</span><div><small>Bible study · ${esc(p.kind)}</small><h1>${esc(p.title)}</h1><small>${esc(p.lens)}</small></div></div>
+      <div class="parts-row">${partsBarHtml(counts, next?.stage)}<span class="sn-pct">${howFar(done, list.length)}</span></div>
       ${next ? `<button class="continue-btn" id="continuePath" data-study="${active}">${done ? "Continue" : "Start reading"}: ${esc(BOOK_BY_ID[next.book].name)} ${next.chapter}<small>Part ${next.stage + 1} of ${p.stages.length}: ${esc(p.stages[next.stage].title)}</small></button>` : `<p class="sn-done">You've finished the whole Bible in this study. 🎉</p>`}
       ${justDone ? `<div class="done-line">${doneLineHtml(justDone.book, justDone.chapter)}</div>` : ""}
       ${next ? `<button class="mark-read" id="pathDone"><span class="mr-box" aria-hidden="true"></span><span class="mr-words">Mark ${esc(BOOK_BY_ID[next.book].name)} ${next.chapter} completed</span></button>` : ""}

@@ -18,27 +18,35 @@ export function groupHere(book, chapter) {
   return group.study || pick(group).length ? group : null;
 }
 
+// Every chapter's devotional has a few questions. Each study starts from a different one, so someone doing all
+// four at once isn't asked the same things four times.
+const START = { themes: 0, audience: 1, chronological: 2, general: 3 };
+
 // Which questions to ask from the chapters' own devotionals: one from each, then a second from each while
 // there are fewer than four, and never more than eight. In the order of the chapters.
-function pick({ book, chapters }) {
-  const ready = chapters.map((chapter) => [chapter, devotionalFor(book, chapter)]).filter(([, d]) => d);
-  const picked = ready.slice(0, 8).map(([chapter, d]) => ({ chapter, questions: [d.think[0]] }));
-  let count = picked.length;
-  ready.slice(0, 8).forEach(([, d], i) => {
-    if (count >= 4 || !d.think[1]) return;
-    picked[i].questions.push(d.think[1]);
-    count++;
+function pick({ path, book, chapters }) {
+  const ready = chapters
+    .map((chapter) => [chapter, devotionalFor(book, chapter)])
+    .filter(([, d]) => d)
+    .slice(0, 8)
+    .map(([chapter, d]) => ({ chapter, pool: [...d.think, ...(d.extra || [])] }));
+  let count = ready.length;
+  return ready.map(({ chapter, pool }) => {
+    const nth = (n) => pool[(START[path] + n) % pool.length];
+    const second = count < 4 && pool.length > 1;
+    if (second) count++;
+    return { chapter, questions: second ? [nth(0), nth(1)] : [nth(0)] };
   });
-  return picked;
 }
 
 // "I've finished" on a group is kept as an entry with no words in it, like the ones for a chapter.
-const markId = ({ book, last }) => `dv-group-${book}.${last}-marks`;
+// Each study has its own.
+const markId = ({ path, book, last }) => `dv-group-${path}-${book}.${last}-marks`;
 const setDone = (group, done) =>
   store.saveEntry(markId(group), {
     kind: "devotion",
     ref: `${group.book}.${group.last}`,
-    study: store.get("activePath"),
+    study: group.path,
     done,
   });
 

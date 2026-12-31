@@ -120,14 +120,14 @@ export const GROUP_STUDIES = {
 
 const made = {}; // each path's groups, once worked out: "GEN.2" -> its group
 
-// Works out one path's groups: { book, chapters: [1, 2, 3, 4], last: 4, name: "Genesis 1–4", study }.
+// Works out one path's groups: { path, book, chapters: [1, 2, 3, 4], last: 4, name: "Genesis 1–4", study }.
 function groupsOf(pathId) {
   const groups = {};
   let group = null;
   for (const { book, chapter, stage } of pathChapters(pathId)) {
     const before = group?.chapters.at(-1);
     if (!group || group.book !== book || group.stage !== stage || ENDS[book].includes(before))
-      group = { book, stage, chapters: [] };
+      group = { path: pathId, book, stage, chapters: [] };
     group.chapters.push(chapter);
     groups[`${book}.${chapter}`] = group;
   }

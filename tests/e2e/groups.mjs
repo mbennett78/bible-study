@@ -153,6 +153,48 @@ try {
     await page.context().close();
   }
 
+  // Doing two studies at once: each keeps its own place, color, answers and finished groups.
+  {
+    const page = await open(
+      { width: 390, height: 844 },
+      on("themes", ["GEN", 9], { pathRead: { themes: { "GEN.1": DAY }, audience: {} } }),
+    );
+    await page.view("read");
+    const firstAsk = () => page.locator("#devotionInner .dv-ask").first().textContent();
+    const color = () =>
+      page.evaluate(() => getComputedStyle(document.querySelector("#pathBanner")).backgroundColor);
+    const asked = await firstAsk(),
+      blue = await color();
+    await page.click("#devotionBox > summary");
+    await page.write(0, "from the first study");
+    await page.click("#devotionInner .dv-finish");
+    const jump = async (id) => {
+      await page.view("path");
+      await page.click(`#pathView [data-switch=${id}]`);
+      await page.waitForTimeout(500);
+    };
+    await jump("audience");
+    const start = await page.textContent("#continuePath");
+    check("another study keeps its own place", /Genesis 1(?!\d)/.test(start), start);
+    await page.go("GEN", 9);
+    check(
+      "it has its own questions, its own color, and isn't finished",
+      (await firstAsk()) !== asked &&
+        (await color()) !== blue &&
+        (await page.getAttribute("#devotionBox", "data-status")) !== "done",
+      `${await firstAsk()} / ${await color()}`,
+    );
+    await jump("themes");
+    check("back in the first: the same place", /Genesis 2/.test(await page.textContent("#continuePath")));
+    await page.go("GEN", 9);
+    check(
+      "the same answer, still finished",
+      (await page.locator("#devotionInner textarea").first().inputValue()) === "from the first study" &&
+        (await page.getAttribute("#devotionBox", "data-status")) === "done",
+    );
+    await page.context().close();
+  }
+
   // Someone who began before there were groups.
   {
     const mark = { kind: "devotion", created: DAY, updated: DAY, title: "", text: "" };

@@ -127,7 +127,7 @@ export function renderMargin() {
     : "";
   if (active && showStudy) {
     const p = PATH_BY_ID[active];
-    $("#marginTitle").textContent = p.title;
+    $("#marginTitle").textContent = `Bible study: ${p.title}`;
     const plan = store.get("yearPace") ? todayPlan(active) : null;
     if (plan)
       html += `<div class="margin-today">${plan.left ? `Today: ${esc(plan.label)}` : "Today's reading is done ✓"}</div>`;
