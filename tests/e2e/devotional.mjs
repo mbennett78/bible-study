@@ -307,10 +307,10 @@ async function run([label, viewport]) {
   await page.evaluate(() => (document.querySelector("#devotionBox").open = true));
   const text = await page.textContent("#devotionBox");
   says(
-    "locked: questions without answers",
+    "locked: questions to answer, without the answers from before",
     /Boaz greets/.test(text) &&
       !/tomatoes/.test(await page.innerHTML("#devotionBox")) &&
-      !(await page.$("#devotionInner textarea")) &&
+      (await page.$$eval("#devotionInner textarea", (all) => all.every((t) => !t.value))) &&
       /locked/.test(text),
   );
   await page.click('[data-readmode="split"]');
