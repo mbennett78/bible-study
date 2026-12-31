@@ -1134,7 +1134,7 @@ const MORE_SCENES = {
         "After that, more than five hundred people saw Him, all at one time!",
         "green_pasture",
         [
-          ["jesus", 180, 118, { y: 170, talks: true }],
+          ["jesus", 180, 122, { y: 186, talks: true }],
           ["young_woman_joyful_gold", 54, 104, { y: 198 }],
           ["man_green", 112, 100, { y: 194 }],
           ["old_man_joyful", 252, 102, { ...LEFT, y: 194 }],
@@ -1169,9 +1169,9 @@ const MORE_SCENES = {
       [
         57,
         "“Thanks be to God, who gives us the victory through our Lord Jesus Christ!” Paul writes.",
-        "hills_dusk",
-        [["paul", 180, 118, { hops: true }]],
-        { light: 180 },
+        "home_night",
+        [["paul_writing", 176, 196, { y: 198, loop: "" }]],
+        { light: 140 },
       ],
       [
         58,
@@ -4590,8 +4590,8 @@ const MORE_SCENES = {
         "Very early on Sunday morning, the women bring spices to the tomb. The stone has been rolled away!",
         "empty_tomb_sunrise",
         [
-          ["young_woman_worried_gold", 92, 106, { comes: -1 }],
-          ["mary_magdalene_awe", 160, 100, { comes: -1 }],
+          ["mary_magdalene_worried", 150, 108, { comes: -1 }],
+          ["young_woman_worried_gold", 84, 106, { comes: -1 }],
         ],
       ],
       [
@@ -4638,7 +4638,7 @@ const MORE_SCENES = {
         "hill_country_olive_fig_trees",
         [
           ["friend_gold_worried", 84, 110],
-          ["friend_red_sad", 156, 108],
+          ["friend_red_sad", 156, 108, LEFT],
           ["jesus", 262, 120, { ...LEFT, talks: true }],
         ],
       ],
@@ -4653,7 +4653,7 @@ const MORE_SCENES = {
         "flat_roof_home",
         [
           ["friend_gold", 84, 110, { talks: true }],
-          ["friend_red", 154, 108],
+          ["friend_red", 154, 108, LEFT],
           ["jesus", 262, 120, LEFT],
         ],
         { dark: 0.15 },
@@ -4665,7 +4665,7 @@ const MORE_SCENES = {
         [
           ["friend_gold", 124, 114, { talks: true }],
           ["bread_on_table", 180, 54, { y: 196, loop: "" }],
-          ["friend_red", 240, 112, { ...LEFT, talks: true, start: 5 }],
+          ["friend_red", 240, 112, { talks: true, start: 5 }],
         ],
       ],
       [
@@ -4674,7 +4674,7 @@ const MORE_SCENES = {
         "home_night",
         [
           ["friend_gold", 62, 108, { comes: -1 }],
-          ["friend_red", 122, 106, { comes: -1 }],
+          ["friend_red", 122, 106, { ...LEFT, comes: -1 }],
           ["james_son_of_zebedee", 262, 94, { ...LEFT, y: 172 }],
           ["andrew", 218, 108, { ...LEFT, y: 188, hops: true }],
           ["thomas_red", 316, 110, { ...LEFT, y: 193, talks: true }],
