@@ -100,13 +100,13 @@ export default {
   },
   10: {
     think: [
-      { about: "Hard questions", ask: "When has doing what people thought was right hurt somebody who had no say in it?" },
+      { about: "Hard questions", ask: "When have you seen a decision that was meant to put things right cost somebody dearly?" },
       { about: "With others", ask: "How do you act when almost everyone agrees and you aren't sure?" },
     ],
     title: "In the rain",
     verse: "9",
     quote: "all the people sat in the square at the house of God, trembling regarding this matter and because of the heavy rain.",
-    read: "Ezra has learned that many men married women who worship other gods, as the people had done before the exile. He weeps, and the people weep with him. Then they agree to send the wives and children away. The Bible doesn't tell us what became of them. Four men are named who spoke up or stood apart. It's a painful chapter, and readers still wrestle with it.",
+    read: "Ezra has learned that many men married women who worship other gods, as the people had done before the exile. He weeps, and the people weep with him. Then they agree to send the wives and children away. The Bible doesn't tell us what became of them. Two men oppose the plan, and two more stand with them. It's a painful chapter, and readers still wrestle with it.",
     reflect: "Whom do you find yourself thinking about at the end of this chapter?",
     extra: [{ about: "Connect it", ask: "Ruth was from Moab, one of the peoples named in 9:1. Read Ruth 1:16. What does her story add to this one?" }],
   },

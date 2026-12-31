@@ -20,7 +20,7 @@ export default {
     title: "There was joy in Israel",
     verse: "40",
     quote: "Indeed, there was joy in Israel.",
-    read: "David has been a hunted man. Little by little people come over to him, even from Saul's own family. When the first ones arrive, he goes out to meet them, not sure whether they're friends. By the end, soldiers from every tribe have come to make him king, and the neighbors bring fig cakes, raisins, wine and oil for three days.",
+    read: "David has been a hunted man. Little by little people come over to him, even from Saul's own family. When some of them arrive, he goes out to meet them, not sure whether they're friends. By the end, soldiers from every tribe have come to make him king, and the neighbors bring fig cakes, raisins, wine and oil for three days.",
     reflect: "What brings people together who used to be on different sides?",
     extra: [{ about: "A closer look", ask: "Verse 32 says that the men of Issachar “understood the times and knew what Israel should do.” Who is like that in your life?" }],
   },

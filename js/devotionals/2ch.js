@@ -97,7 +97,7 @@ export default {
     title: "As long as Jehoiada lived",
     verse: "2",
     quote: "And Joash did what was right in the eyes of the LORD all the days of Jehoiada the priest.",
-    read: "Joash was hidden as a baby and crowned at seven. The old priest who saved him stays at his side, and together they repair the temple with money that people are glad to give. Then Jehoiada dies. New advisers come, and Joash listens to them instead. The end of the chapter is hard to read.",
+    read: "Joash was hidden as a baby and crowned at seven. The old priest whose wife hid him stays at his side, and together they repair the temple with money that people are glad to give. Then Jehoiada dies. New advisers come, and Joash listens to them instead. The end of the chapter is hard to read.",
     reflect: "What do you believe because someone you love does, and what have you made your own?",
     extra: [{ about: "A closer look", ask: "Read 24:17–22. What does the writer say that Joash forgot?" }],
   },
