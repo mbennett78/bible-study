@@ -191,6 +191,56 @@ try {
     const last = await page.evaluate(() => window.__jumps.at(-1));
     check(`${name}: tapped while loading, it starts at that verse`, last === 2.4, String(last));
 
+    // Buddy never covers the settings.
+    await page.click("#listenMore");
+    const buddyShows = () =>
+      page.$$eval(".buddy, .buddy-say", (all) =>
+        all.some((el) => el.offsetWidth && getComputedStyle(el).visibility === "visible"),
+      );
+    check(`${name}: Buddy steps aside for the settings`, !(await buddyShows()));
+    await page.click("#listenClose");
+    check(`${name}: and comes back`, await buddyShows());
+
+    // Beside the notes in a split screen, also with the divider dragged: every button fits.
+    if (name !== "phone") {
+      const fits = async (tallest = 62) =>
+        (await inReach()) &&
+        (await page.$eval(
+          "#listenBar",
+          (el, h) => el.scrollWidth <= el.clientWidth && el.offsetHeight <= h,
+          tallest,
+        ));
+      await page.click("[data-readmode=split]");
+      await page.waitForTimeout(600);
+      const side = page.locator(".split-pane button", { hasText: "Right" });
+      if (await side.isVisible()) await side.click();
+      await page.waitForTimeout(600);
+      check(
+        `${name}: split screen is side by side`,
+        await page.evaluate(() => document.body.matches(".split-side")),
+      );
+      check(`${name}: beside the notes, all four buttons fit`, await fits());
+      const grip = await page.locator(".sp-bar").boundingBox();
+      await page.mouse.move(grip.x + 14, grip.y + 300);
+      await page.mouse.down();
+      await page.mouse.move(grip.x - 80, grip.y + 300, { steps: 6 });
+      await page.mouse.up();
+      await page.waitForTimeout(400);
+      const width = await page.$eval("#listenBar", (el) => el.offsetWidth);
+      check(`${name}: with the divider dragged, they still fit`, await fits(120), `${width} wide`);
+      await page.click("#readOff");
+      await page.waitForTimeout(300);
+      check(
+        `${name}: and off, Read aloud, the word sizes and More fit`,
+        await page.$eval("#listenBar", (el) => el.scrollWidth <= el.clientWidth),
+        `${width} wide`,
+      );
+      await page.click("#playBtn");
+      if (await page.isVisible("#listenAsk[open]")) await page.click("#listenAsk [data-page=mine]");
+      await page.click("[data-readmode=study]");
+      await page.waitForTimeout(600);
+    }
+
     await page.click("#readOff");
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(500);
