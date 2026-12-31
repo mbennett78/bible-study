@@ -18,6 +18,7 @@ import {
   studyGuide,
 } from "../content/devotionals.js";
 import { $, esc } from "../core/dom.js";
+import { PATH_BY_ID } from "../core/paths.js";
 import { store } from "../core/store.js";
 import { undoLine } from "./delete-line.js";
 import { drawGroup, groupCount, groupHere, groupStatus } from "./group-devotional.js";
@@ -536,14 +537,15 @@ async function showGroup(inner, group) {
   const box = $("#devotionBox"),
     { showing } = inner.dataset;
   box.hidden = false;
+  box.dataset.study = group.path; // the study's own color; a chapter's own devotional stays plain
   if (group.study) await loadParts();
   if (inner.dataset.showing !== showing) return; // they moved on while it loaded
   const hint = () => {
     const status = groupStatus(group);
     box.dataset.status = status;
-    $("#devotionHint").textContent =
-      { done: "Finished ✓", started: "Started" }[status] ||
-      `${group.name}: ${groupCount(group)} questions to think about, alone or together`;
+    $("#devotionHint").textContent = `${PATH_BY_ID[group.path].title} · ${group.name}: ${
+      { done: "Finished ✓", started: "Started" }[status] || `${groupCount(group)} questions to think about`
+    }`;
   };
   delete inner.dataset.devotional;
   drawGroup(inner, group, { onChange: hint, onCheck: () => $("#triviaBtn").click(), onClose: closeCard });
@@ -567,6 +569,7 @@ export function renderDevotional({ except } = {}) {
   else {
     // In the middle of a group a chapter's own card stays away, unless they've already begun it.
     $("#devotionBox").hidden = !ready || Boolean(group && !statusOf(ref));
+    delete $("#devotionBox").dataset.study;
     if (ready) drawDevotional(inner, ref, { close: true });
     showHint();
   }

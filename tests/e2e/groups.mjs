@@ -165,6 +165,15 @@ try {
       page.evaluate(() => getComputedStyle(document.querySelector("#pathBanner")).backgroundColor);
     const asked = await firstAsk(),
       blue = await color();
+    const card = await page.evaluate(() => ({
+      study: document.querySelector("#devotionBox").dataset.study,
+      hint: document.querySelector("#devotionHint").textContent,
+    }));
+    check(
+      "the devotional wears its study's color and name",
+      card.study === "themes" && card.hint.startsWith("Heart, Mind and Soul · Genesis"),
+      JSON.stringify(card),
+    );
     await page.click("#devotionBox > summary");
     await page.write(0, "from the first study");
     await page.click("#devotionInner .dv-finish");
@@ -241,7 +250,9 @@ try {
     await page.view("read");
     check(
       "without a study, each chapter has its own devotional",
-      (await page.isVisible("#devotionBox")) && !(await page.isVisible("#groupLine")),
+      (await page.isVisible("#devotionBox")) &&
+        !(await page.isVisible("#groupLine")) &&
+        !(await page.getAttribute("#devotionBox", "data-study")),
     );
     await page.context().close();
   }
