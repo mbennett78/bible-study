@@ -550,7 +550,7 @@ const OLD_TESTAMENT = {
         "There is not enough food in the land. Isaac and his family go to Gerar, where Abimelech is king.",
         "desert_road_dawn",
         [
-          ["isaac_grown", 128, 116, { comes: -1 }],
+          ["isaac_grown_thinking", 128, 116, { comes: -1 }],
           ["rebekah_standing", 206, 108, { comes: -1 }],
           ["lamb", 274, 52, { y: 194, comes: -1 }],
         ],
@@ -568,7 +568,7 @@ const OLD_TESTAMENT = {
         "village_road",
         [
           ["rebekah_standing", 90, 108],
-          ["isaac_grown_worried", 160, 116, { talks: true }],
+          ["isaac_grown_thinking", 160, 116, { talks: true }],
           ["man_blue", 262, 110, LEFT],
         ],
       ],
@@ -578,7 +578,7 @@ const OLD_TESTAMENT = {
         "green_pasture",
         [
           ["king_red", 100, 120, { talks: true }],
-          ["isaac_grown_worried", 214, 114, LEFT],
+          ["isaac_grown_thinking", 214, 114, LEFT],
           ["rebekah_standing", 286, 108, LEFT],
         ],
       ],
@@ -587,9 +587,12 @@ const OLD_TESTAMENT = {
         "God blesses Isaac. He has big crops and many sheep and cows. His neighbors are jealous, and they fill his wells with dirt.",
         "hill_country_olive_fig_trees",
         [
-          ["isaac_grown", 128, 116],
-          ["wheat_tall", 56, 88, { y: 194, loop: "sway" }],
-          ["lamb", 206, 54, { y: 194 }],
+          ["wheat_tall", 26, 84, { y: 186, loop: "sway" }],
+          ["wheat_tall", 60, 88, { y: 194, loop: "sway" }],
+          ["cow", 228, 88, { y: 176 }],
+          ["lamb", 178, 48, { y: 178 }],
+          ["isaac_grown_glad", 124, 116],
+          ["lamb", 210, 56, { y: 196 }],
           ["man_green_sad", 292, 112, { ...LEFT, shakes: true }],
         ],
       ],
@@ -609,7 +612,7 @@ const OLD_TESTAMENT = {
         "desert_bend",
         [
           ["cistern", 188, 96, { loop: "" }],
-          ["isaac_grown_worried", 96, 114],
+          ["isaac_grown_thinking", 96, 114],
           ["man_green_angry", 262, 112, { ...LEFT, talks: true }],
           ["elisha_sad", 324, 106, { ...LEFT, talks: true, start: 3 }],
         ],
@@ -637,18 +640,16 @@ const OLD_TESTAMENT = {
         "The king comes to make peace. Isaac makes a feast for him, and they promise not to hurt each other.",
         "hills_dusk",
         [
-          ["isaac_grown", 82, 114, { talks: true }],
-          ["king_red", 284, 118, { ...LEFT, talks: true, start: 5 }],
-          ["flatbread_plate", 182, 44, { y: 190, loop: "" }],
+          ...seated(["isaac_grown_glad", 116, { talks: true }], ["king_red", 246, { ...LEFT, talks: true, start: 5 }]),
+          feast(),
         ],
-        { behind: CLOTH },
       ],
       [
         31,
         "Early the next morning they make their promises, and the king goes home in peace.",
         "desert_road_dawn",
         [
-          ["isaac_grown", 112, 116],
+          ["isaac_grown_glad", 112, 116],
           ["king_red", 240, 118, { goes: 1 }],
         ],
       ],
@@ -658,7 +659,7 @@ const OLD_TESTAMENT = {
         "desert_bend",
         [
           ["cistern", 188, 96, { loop: "" }],
-          ["isaac_grown", 96, 118],
+          ["isaac_grown_glad", 96, 118],
           ["servant_male_jug", 268, 106, { ...LEFT, comes: 1 }],
           ["youth_rust", 324, 94, { ...LEFT, comes: 1, start: 1 }],
         ],
