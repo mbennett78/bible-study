@@ -65,6 +65,7 @@ const defaults = {
   passTabs: null, // { list: [{ book, chapter, v, used }], at }: the passages open on this device
   splitSize: null, // the split screen's notes, as shares of the screen: { tall, wide }
   splitSpots: null, // which side the split screen was moved to, for each kind of screen: { phone, duo, tall, wide, ... }: "side" or "below"
+  splitVersion: "", // the version last read beside the main one, in Two versions
   refFolded: false, // Reference & Resources put away, giving the Bible text its room
   buddyMet: false, // Buddy has introduced himself (once ever)
   place: null, // { book, chapter, v, at }: the verse they were last reading, and when; the newest wins across devices

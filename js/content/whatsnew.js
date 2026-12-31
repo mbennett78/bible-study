@@ -23,6 +23,7 @@ export const NEWS = [
       "📖 My Bible, the tab on the right edge, now opens on every book you've read in, whichever study it was for. Tap This study for just the study you're on.",
       "🗂️ Save a study and start over: your checked-off chapters and your devotional answers stay together under My saved studies, and the new round begins with blank questions. It's at the bottom of My study path.",
       "🎉 Get every Quick check question right and confetti falls.",
+      "📖 Read two versions side by side: in Split screen, open the list and pick Two versions. Both sides stay on the same verse.",
       "◫ Split screen opens below the text on phones and to the right on wider screens. One button moves it.",
       "📝 Quick notes: tap the ＋ Note tab beside the Bible text and start typing. A small 📝 shows on chapters you have notes on.",
       "🗂️ Sort or print your notes by date or by book and chapter, or show just one book. Tap 🗑 or swipe left to delete, with Undo.",
