@@ -2968,6 +2968,99 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "DEU.4": {
+      guide: {
+        heading: "Along the way",
+        at: "DEU.4",
+        verses: "5-14",
+        title: "Don't let it slip away",
+        quote:
+          "Only be on your guard and diligently watch yourselves, so that you do not forget the things your eyes have seen, and so that they do not slip from your heart as long as you live.",
+        read: "Deuteronomy is mostly Moses talking. Israel is camped beside the Jordan, and he knows that he won't be crossing it. So he tells the people their own story.\nHe reminds them that they were once this close before. Their parents were afraid and wouldn't go in, and it cost them forty years. God told them to leave Edom, Moab and Ammon alone. They did fight two kings, Sihon and Og, and they killed everyone in those cities, women and children too. That's hard to read, and Moses doesn't hide it.\nIn chapter 4 he comes to what worries him. The day will come when nobody is left who stood at Mount Sinai. So he tells them to remember what they saw and heard, and to teach it to their children and grandchildren. He warns them that if they forget and turn to idols, they'll lose the land. Even then, he says, they can look for God and find Him.\nThis study compares letting the past slip away with handing it on. As you read, notice who is supposed to be told.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 4:5–14. What did the people see and hear at the mountain, and what are they to do with it?"],
+          ["Then and now", "How do countries and families today keep people from forgetting something important?"],
+          ["Think it through", "How can a person know a story about God and still let it slip from the heart?"],
+          ["Compare", "In Judges 2, what did the next generation not know, and what did they do?"],
+          ["Your own life", "What has God done for you that the people after you should hear about?"],
+          ["Pull it together", "What would help you to remember it, and to tell it well?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Names in the sidewalk",
+          read: "In more than twenty countries in Europe, you might look down and see a small brass square in the sidewalk. There's a name on it. It's in front of the house where that person last lived, before the Nazis took them away or they had to run for their lives. A German sculptor named Gunter Demnig began the project in 1996.",
+          more: "Each stone gives a name and a date of birth, and what happened to that person, if anyone knows. In May 2023 the 100,000th was put down, in Nuremberg. People call them stumbling stones.\nHigh school students often look up the person's life. Sometimes the family comes from far away to see the stone laid.\nAmy Gutmann had eight of them laid for her relatives in the town that her father had left in 1934. She said that there had been a “wall of silence” about it in her family. She'd learned more in that one year than they had ever told her.\nTerrible things can be lost if nobody talks about them, and so can wonderful ones. Moses knew it. The people who had stood at the mountain wouldn't live forever. He told them to do just what those stones do, and keep putting the story where the next person would come across it.",
+          from: [
+            {
+              who: "Pauline Curtet and Deborah Cole, AFP, in The Times of Israel, June 1, 2023",
+              url: "https://www.timesofisrael.com/holocaust-memorial-project-marks-milestone-with-100000-stumbling-blocks/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JDG.2",
+          verses: "7-12",
+          title: "Another generation",
+          read: "Joshua led Israel into the land, and he's buried there. The leaders who had worked with him lived on for a while. They “had seen all the great works that the LORD had done,” and as long as they were alive, the people served Him.\nThen that whole generation was gone. Another one grew up, “who did not know the LORD or the works that He had done for Israel.”\nJudges doesn't tell us how it happened. It doesn't say who stopped telling, or who stopped listening. But it does say what came next. They left the LORD, who had brought their families out of Egypt, and they bowed down to the gods of the people around them.",
+        },
+        side: {
+          before: 5,
+          title: "Letting it slip, or handing it on",
+          read: "Nobody decides to forget. It slips, as Moses says, a little at a time. In Judges we see where that can lead.\nHanding it on is the way to follow. It doesn't take a teacher. Moses is speaking to everyone who has seen something, and he says to tell the children and the grandchildren. We can tell what God has done in the Bible, and we can tell what He has done for us.\nWe can't make anybody believe. Each person still has to answer God for himself. But we can make sure that they've heard.\nChristians have this to hand on, too. On the night before He died, Jesus gave His friends bread and a cup. “Do this in remembrance of Me,” He said (Luke 22:19). He knew that we'd need help to remember.",
+        },
+        live: {
+          try: "Tell someone younger than you one thing that God has done in your life. If nobody's near, write it down for them.",
+          pray: "Thank God for whoever first told you about Him. Ask Him whom you should tell.",
+        },
+      },
+    },
+    "DEU.7": {
+      guide: {
+        heading: "Along the way",
+        at: "DEU.6",
+        verses: "4-9",
+        title: "On the heart and on the doorpost",
+        quote: "These words I am commanding you today are to be upon your hearts.",
+        read: "Moses is getting a new generation ready for a new home. Many of them were children when God spoke at Mount Sinai, and many weren't born yet. So he says the Ten Commandments again.\nThen, in chapter 6, he says the words that Jewish families still pray today. “Hear, O Israel: The LORD our God, the LORD is One.” They're called the Shema, from the Hebrew word for “hear.” The people are to love God with everything they are. They're to talk about His words at home and on the road, and write them on the doorposts.\nChapter 7 has some of the hardest commands in the Bible. God tells Israel to destroy the nations in the land, with their altars and idols, so that Israel won't be drawn into worshiping their gods. He also says why He chose Israel. It wasn't for their size, because they were the fewest. It was because He loved them, and had made a promise.\nThis study compares keeping God's words where we can see them with keeping them in our hearts. As you read, count the places where the words are supposed to go.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 6:4–9. Where are these words to be kept, and when are people to talk about them?"],
+          ["Then and now", "Where do you see Bible words written today, and how much do people notice them?"],
+          ["Think it through", "Why does Moses put “upon your hearts” before the hands and the doorposts?"],
+          ["Compare", "What does Jesus add when He's asked for the most important commandment, and what does He tell the scribe?"],
+          ["Your own life", "Which of God's words do you know well but find it hard to live by?"],
+          ["Pull it together", "What would loving God with your strength, and not only your thoughts, look like on a normal day?"],
+        ],
+        outside: {
+          before: 3,
+          title: "A scrap from Egypt",
+          read: "In 1902 a man named Walter Nash bought some small pieces of old papyrus from a dealer in Egypt. The next year they went to the library at Cambridge University in England. Somebody had copied two things on them, one after the other. First came the Ten Commandments. Then came “Hear, O Israel.”",
+          more: "Those are the very passages that you've just read, from Deuteronomy 5 and 6.\nScholars at Cambridge date it to about 150 years before Jesus, in the second century BC. Until the Dead Sea Scrolls were found, it was the oldest known copy of any words from the Hebrew Bible.\nWhat was it for? Nobody is sure. It may have been used in worship. It may also have been rolled up inside a tefillin, a small leather box that Jewish people tie on for prayer, because of what Moses said about hands and foreheads.\nEither way, somebody in Egypt, far from Jerusalem, wanted these words close by. That's what Moses had asked for. The papyrus shows us how carefully people kept the words. It can't tell us what was in that person's heart. Only God sees that, and it's the first place where Moses said to put them.",
+          from: [
+            {
+              who: "Cambridge University Library, on the Nash Papyrus, read December 2026",
+              url: "https://cudl.lib.cam.ac.uk/view/MS-OR-00233/3",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MRK.12",
+          verses: "28-34",
+          title: "Not far from the kingdom",
+          read: "It's the last week before the cross, and people have been trying to trap Jesus with hard questions. A scribe who has been listening asks Him a good one. “Which commandment is the most important of all?”\nJesus answers with the words from Deuteronomy. “Hear, O Israel, the Lord our God, the Lord is One.” Love Him with all that you are. Then He puts another beside it, from Leviticus. “Love your neighbor as yourself.”\nThe scribe agrees with Him. He says that this matters more than all the burnt offerings.\nJesus sees that he has answered wisely. “You are not far from the kingdom of God,” He tells him. Mark doesn't say what the man did next.",
+        },
+        side: {
+          before: 5,
+          title: "On the wall, or in the heart",
+          read: "There's nothing wrong with words on a wall. God told them to write His words on their doorposts, because people need reminding. But a person can walk through a door a thousand times and not read what's over it.\nThe scribe knew the right answer, and he said it well. Jesus told him that he wasn't far. There was still a step to take.\nSo let the words come in. That's the way to follow. We say them, we think about them while we're washing dishes, and then we do what they say.\nWe won't do it perfectly. God knew that about Israel, and He said, “If only they had such a heart” (Deuteronomy 5:29). Later He promised to give what they didn't have. “I will put My law in their minds and inscribe it on their hearts” (Jeremiah 31:33).",
+        },
+        live: {
+          try: "Write Deuteronomy 6:5 on a piece of paper and put it by a door that you use. Say it each time you go through, all week.",
+          pray: "Tell God that you love Him, in your own words. Ask Him to write His words on your heart.",
+        },
+      },
+    },
   },
   // Heart, Mind and Soul: the whole person, and finding joy in Christ.
   themes: {
@@ -4700,23 +4793,51 @@ export const GROUP_VOICES = {
       },
     },
     "HEB.4": {
-      outside: {
-        title: "They'll be gladder than you think",
-        read: "Hebrews 3:13 says to exhort one another daily: to urge and encourage each other. Why don't we? Amit Kumar and Nicholas Epley had people write a letter of thanks to someone who had touched their lives. First the writers guessed how it would go. Then the researchers asked those who got the letters.",
-        more: "The writers guessed wrong. They thought it would be more awkward than it was. They didn't expect the other person to be so surprised, or so happy. They worried about finding the right words, while the people who read them cared mostly about the warmth. If we wait until we can say it well, somebody goes without it. “Daily, as long as it is called today,” says Hebrews.",
-        by: "Sandra Jones reported this for the University of Chicago.",
-        from: [
-          {
-            who: "Sandra M. Jones, University of Chicago News, September 5, 2018",
-            url: "https://news.uchicago.edu/story/people-underestimate-value-sending-letters-appreciation",
-          },
+      guide: {
+        heading: "The whole person",
+        at: "HEB.4",
+        verses: "14-16",
+        title: "He knows what it's like",
+        quote:
+          "Let us then approach the throne of grace with confidence, so that we may receive mercy and find grace to help us in our time of need.",
+        read: "Nobody knows who wrote Hebrews. It was written to believers who were getting tired, and some of them were starting to drift.\nThe writer wants them to look at Jesus. In chapter 1 He made the universe, and He holds it all together. In chapter 2 He became a human being like us, with flesh and blood. He suffered and died, to set us free from the fear of death. In chapter 3 He's greater than Moses. The writer warns us not to harden our hearts, as Israel did in the wilderness, and in chapter 4 he says that God still has a rest for His people. God's word sees all the way into us. Nothing is hidden.\nYou might expect the next line to say, “So be afraid.” It says to come closer. Our high priest has been tempted in every way that we are, and He never sinned.\nThis study compares hiding our weakness from God with bringing it to Someone who understands. As you read, notice what we're told that we'll find there.",
+        asks: [
+          ["Look closely", "Read Hebrews 4:14–16. What does it say about Jesus, and what does it tell us to do because of it?"],
+          ["Body and mind", "Where in your body do you notice it when you're trying to hold everything together by yourself?"],
+          ["Think it through", "Why is it easier to talk to someone who's been through the same thing?"],
+          ["Compare", "What does Jesus say to His friends in the garden, and what does He ask His Father?"],
+          ["Your own life", "What have you been keeping away from God because you thought that you should be stronger by now?"],
+          ["Pull it together", "How would you pray about it if you were sure that Jesus understood?"],
         ],
+        outside: {
+          before: 3,
+          title: "Two people waiting to give a speech",
+          read: "Few things scare people as much as giving a speech. So researchers used one to study stress. They had 52 young women get ready to speak in front of a camera. First, each one sat with a partner, and the two of them talked about how they felt. The researchers measured cortisol, which goes up in our bodies when we're under stress.",
+          more: "Some of the pairs felt much the same way about what was coming, and some didn't. When a woman's partner felt the way she did, her body showed less stress.\nSarah Townsend, who led the study, says that being with someone “in a similar emotional state” can protect us from some of the strain.\nIt was one small study of college women, so we shouldn't make too much of it. But most of us have felt it. A friend who says “I know” helps in a way that good advice can't.\nHebrews says something like that about Jesus, and a great deal more. He doesn't only feel sorry for us from far away. He's been hungry and tired and tempted, and deeply distressed. And unlike a partner in a study, He isn't as helpless as we are. He understands, and He's also on the throne, where the help is.",
+          from: [
+            {
+              who: "USC Marshall School of Business, January 29, 2014",
+              url: "https://www.eurekalert.org/news-releases/538752",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MAT.26",
+          verses: "36-46",
+          title: "Keep watch with Me",
+          read: "It's late, and Jesus knows what will happen in the morning. He takes three of His friends into a garden, and He doesn't hide how He is. “My soul is consumed with sorrow to the point of death. Stay here and keep watch with Me.”\nHe goes a little farther and falls on His face. “My Father, if it is possible, let this cup pass from Me. Yet not as I will, but as You will.”\nHe comes back, and they're asleep. It happens three times.\nHis friends couldn't stay awake with Him. He prayed, and He prayed again. Then He got up and went to meet the people who were coming for Him.",
+        },
+        side: {
+          before: 5,
+          title: "Keep it hidden, or come closer",
+          read: "We might think that God wants to see us only when we've pulled ourselves together. But Hebrews has just said that He sees everything already. There's nothing left to hide, so we may as well come.\nJesus came to His Father with His face on the ground. He told Him what He wanted, and then He trusted Him. That's the way to follow.\nComing with confidence doesn't mean that we feel brave. It means that we know who's there. The word that He gives us is “mercy.” He was tempted and didn't sin, so He can help us when we're tempted, and He died for the times when we did.\nHe gives us each other, too. If you're carrying something heavy, let a person sit with you. If you can't cope, tell a doctor or a counselor.",
+        },
+        live: {
+          try: "Set aside ten minutes. Say out loud to Jesus the thing that you usually leave out of your prayers.",
+          pray: "Come as you are. Tell Him where you're weak, and ask Him for mercy, and for help today.",
+        },
       },
-      asks: [
-        ["Heart", "What stops you when you think of something kind to say and don't say it?"],
-        ["Look closely", "In 3:12–13, what is the danger if nobody encourages us? How would you tell encouraging someone from flattering them?"],
-      ],
-      live: "Write three lines of thanks to somebody, and send them before you can polish them.",
     },
     "1SA.20": {
       outside: {
@@ -5729,6 +5850,52 @@ export const GROUP_VOICES = {
         live: {
           try: "If you slip this week, say so to God right away. Then do the next right thing, however small it is.",
           pray: "Use Hosea's words. “Take away all our iniquity and receive us graciously.” Then thank God that He hasn't given up on you.",
+        },
+      },
+    },
+    "HEB.7": {
+      guide: {
+        heading: "The whole person",
+        at: "HEB.5",
+        verses: "11-14",
+        title: "Time for solid food",
+        quote: "But solid food is for the mature, who by constant use have trained their senses to distinguish good from evil.",
+        read: "In these chapters the writer says that Jesus is our high priest forever. He reaches back to Genesis for a man named Melchizedek, who was both a king and a priest. Jesus is a priest like that, not from Aaron's family, and He'll never die or need to be replaced.\nThen he stops in the middle. He has more to say, and his readers aren't ready. They've believed for a long time. By now they should be teaching others, and they still need to be fed like babies.\nChapter 6 gives a serious warning about falling away. Christians have long read it in different ways. Some believe that it's about people who truly belonged to Christ and left Him. Others believe that such people had never really known Him. Either way, it's meant to be taken seriously.\nBut he doesn't end there. “We are convinced of better things in your case.” God's promise is an anchor for the soul.\nThis study compares staying where we started with going on to grow. As you read, notice how he says that people grow up.",
+        asks: [
+          ["Look closely", "Read Hebrews 5:11–14. What's the trouble with these readers, and how do people become mature?"],
+          ["Mind", "What's the last new thing that you worked hard to learn, and what was the beginning like?"],
+          ["Think it through", "How could a person be a Christian for many years and stop growing?"],
+          ["Compare", "What does the boy Jesus do in the temple, and what does Luke say about Him in the last verse?"],
+          ["Your own life", "Which part of following Jesus have you been leaving to other people?"],
+          ["Pull it together", "What would going on, one step past where you are, look like for you?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Three new things at once",
+          read: "Are some people too old to learn? Rachel Wu, a psychologist in California, wanted to find out. Her team invited people between the ages of 58 and 86 to take classes, and not only one. They took three or more at the same time, for about fifteen hours a week. They could learn Spanish, or drawing, or music, or how to use an iPad.",
+          more: "Babies and children learn many things at once, she thought, and nobody tells them to slow down. What if older people lived that way for a while?\nAfter about six weeks, they did much better on tests of memory and attention. Their scores were like those of people thirty years younger. Another group that took no classes didn't change.\nIt was only one study, and scores on a test aren't everything. Fifteen hours a week is a lot, too. But these people had put themselves back at the beginning, where you make mistakes, and they'd kept at it.\nThat's how Hebrews says we grow. It doesn't say that time does it. It says “by constant use.” Somebody can sit in church for forty years and still be on milk. And somebody who's eighty can start today to use what God has given.",
+          from: [
+            {
+              who: "John Warren, University of California, Riverside, July 17, 2019",
+              url: "https://news.ucr.edu/articles/2019/07/17/older-adults-daunted-learning-new-task-learn-three",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.2",
+          verses: "41-52",
+          title: "Listening and asking",
+          read: "Jesus is twelve. His family has been to Jerusalem for Passover, and they've started for home. After a day they find that He isn't with them. It takes three days to find Him.\nHe's in the temple, “sitting among the teachers, listening to them and asking them questions.” Everybody is amazed at how well He understands.\nHis mother tells Him how worried they've been. “Did you not know that I had to be in My Father's house?” He says. Then He goes home with them, and He obeys them.\nLuke finishes with this. “And Jesus grew in wisdom and stature, and in favor with God and man.”",
+        },
+        side: {
+          before: 5,
+          title: "Stay on milk, or go on",
+          read: "Milk isn't bad. Everyone starts there, and a new believer should have plenty of it. The trouble comes when we decide that it's enough.\nThink about it. God's own Son sat and listened and asked questions, and Luke says that He grew. If He did, we don't need to be ashamed of being learners.\nGoing on is the way to follow. We read a little more than we did before. We ask what we don't understand. We practice telling right from wrong in small things, so that we're ready for bigger ones.\nAnd we aren't holding ourselves up while we do it. The anchor is in Jesus, who “always lives to intercede” for us (Hebrews 7:25). A child who's learning to walk falls down a lot, and nobody sends him away.",
+        },
+        live: {
+          try: "Pick one part of the Bible that has always puzzled you. Spend fifteen minutes on it, and ask someone about it.",
+          pray: "Ask God to show you your next step. Thank Him that Jesus is praying for you while you learn.",
         },
       },
     },
@@ -7706,6 +7873,106 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "DEU.4": {
+      guide: {
+        heading: "Look closely",
+        at: "DEU.1",
+        verses: "26-33",
+        title: "As a man carries his son",
+        quote: "where the LORD your God carried you, as a man carries his son, all the way by which you traveled until you reached this place.",
+        read: "Moses is old, and he's talking to the people for the last time. He begins with a story that hurts. Forty years ago, their parents came to the edge of the land. Spies went in and brought back good fruit. But they'd seen tall people and high walls, too, and everyone was frightened.\nListen to what they said in their tents. “Because the LORD hates us, He has brought us out of the land of Egypt.” Moses answers them with a picture that nobody would expect. God had carried them, he says, as a father carries his son.\nThey didn't believe it, and they spent forty years in the wilderness. Then came the wars with Sihon and Og. Israel destroyed those cities, men, women and children. That's hard to read. In chapter 4 Moses begs the people to remember God, because no other god is like Him or has ever been so near.\nThis study compares thinking that God is against us with seeing how He has carried us. As you read, notice what the people say about God, and what He'd really been doing.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 1:26–33. What did the people say that God felt about them, and what does Moses say that God had done?"],
+          ["What it means", "What does a father do for a son whom he's carrying that the son may not notice?"],
+          ["Think it through", "Why does fear make it easy to believe that God doesn't love us?"],
+          ["Compare", "In Isaiah 46, what's the difference between the idols and the LORD?"],
+          ["Your own life", "When have you been carried, and how did you find out?"],
+          ["Pull it together", "Who around you is tired, and how could you carry something for them?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The father who ran",
+          read: "Rick Hoyt had cerebral palsy. He used a wheelchair, and a computer to say what he wanted to say. One day he heard about a five-mile race to help a young man who'd been paralyzed. He wanted to be in it. His father, Dick, only ran a couple of miles a week, but he said that he would push him.",
+          more: "They came in “next to last, but not last,” Dick remembered.\nAfterward Rick wrote something on his computer. “Dad, when I'm running, it feels like my disability disappears.”\nAfter that, his father kept running. They were in more than 1,000 races together, and they finished 32 Boston Marathons. Today there's a statue of the two of them near the starting line.\nDick Hoyt died in 2021. All those miles, Rick had been out in front, with the wind in his face. The strength came from behind him, where he couldn't see it.\nIt's a picture of what Moses was telling Israel. They'd come a long way across the desert, and they were sure that God hated them. He had been carrying them all the time. A father like that isn't trying to get rid of his son.",
+          from: [
+            {
+              who: "Audie Cornish and Ailsa Chang, NPR, March 2021",
+              url: "https://www.npr.org/transcripts/979340006",
+            },
+            {
+              who: "CBS Boston, on Rick and Dick Hoyt, 2021",
+              url: "https://www.cbsnews.com/amp/boston/news/rick-hoyt-remembers-father-dick-hoyt-boston-marathon-legacy",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ISA.46",
+          verses: "1-4",
+          title: "Carried since birth",
+          read: "Isaiah describes the gods of Babylon being moved. They're called Bel and Nebo, and they're statues. Somebody has loaded them onto animals, and the animals are worn out. These gods can't even save themselves. They have to be carried.\nThen the LORD speaks to His people. They're the ones who “have been sustained from the womb, carried along since birth.”\nHe isn't going to put them down now. “Even to your old age, I will be the same, and I will bear you up when you turn gray.”\nHe says why, too. “I have made you, and I will carry you; I will sustain you and deliver you.”",
+        },
+        side: {
+          before: 5,
+          title: "He hates us, or He's carrying us",
+          read: "The people had real trouble in front of them. The walls were high. But they looked at the trouble and decided what God must feel about them, and they were wrong.\nMoses told them to look back instead. There had been fire at night and cloud by day, to show them the way and to find them a place to camp.\nThat's the way to follow. When we're afraid, we can go over what God has already done, and trust Him with what's next.\nFor us, there's one more place to look. “God proves His love for us in this: While we were still sinners, Christ died for us” (Romans 5:8). A hard week can't change that. And when we've been carried, we know how to do it for someone else.",
+        },
+        live: {
+          try: "Carry something for someone this week. It could be groceries, or a chore, or an hour of sitting with them.",
+          pray: "Tell your Father what you're afraid of. Thank Him for one part of the road where He carried you.",
+        },
+      },
+    },
+    "DEU.7": {
+      guide: {
+        heading: "Look closely",
+        at: "DEU.6",
+        verses: "4-9",
+        title: "When you sit, when you walk",
+        quote: "And you shall love the LORD your God with all your heart and with all your soul and with all your strength.",
+        read: "When someone asked Jesus which commandment was the greatest, He went to these chapters. This is where it's written.\nMoses starts with the Ten Commandments, because some of the people weren't born when God first gave them. Then he sums it all up. Love God with all your heart and soul and strength. He tells them how to begin, and it's very simple. Talk about it. Do it when you sit at home and when you're walking, when you lie down and when you get up.\nIn chapter 7 God commands Israel to destroy the nations in the land, and their idols with them. It's one of the hardest parts of the Bible. The reason given is that they would turn Israel's children to other gods. In the same chapter, God tells Israel that He loved them first, though they were the fewest of all peoples.\nThis study compares loving God at special times with loving Him all through the day. As you read, look for all the ordinary moments that Moses names.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 6:4–9. Which parts of an ordinary day does Moses name?"],
+          ["What it means", "God loved Israel before He asked for their love. How does that change the way you hear this command?"],
+          ["Think it through", "What do children learn about God from the way that grown-ups talk at home?"],
+          ["Compare", "Which second commandment does Jesus put beside this one, and why do you think the two belong together?"],
+          ["Your own life", "Which part of your day has the least of God in it now?"],
+          ["Pull it together", "How could you show love to God in that part of the day, and to the person who's there with you?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Thursday belonged to Jacky",
+          read: "Susanna Wesley ran a crowded house in England three hundred years ago. She raised ten children, and nine more had died very young. Every morning and afternoon she taught them their lessons. But she wanted time with each of them alone, too, so she made a plan and wrote it down in 1711.",
+          more: "“Molly on Monday; Hetty on Tuesday; Nancy on Wednesday; Jacky, Thursday; Patty, Friday; Charles, Saturday.” Two more shared Sunday.\nSome of her rules would seem very strict to us now. But every child in that full house knew which day was theirs.\nJacky was a little boy then. He grew up to be John Wesley, the preacher who began the Methodist movement. Charles, who had Saturday, wrote hymns that people still sing. When their mother had died, John called her, in her own way, “a preacher of righteousness.”\nShe hadn't needed a pulpit for that. She had a table and an hour.\nIt's what Moses was asking for. He didn't tell the people to build a school. He told them to love God, and to talk about Him with their children in the middle of the day that they already had.",
+          from: [
+            {
+              who: "Charles Wallace Jr., Christian History, issue 69, 2001",
+              url: "https://christianhistoryinstitute.org/magazine/article/like-mother-like-son",
+            },
+            {
+              who: "Joe Iovino, United Methodist Communications, April 30, 2018",
+              url: "https://www.umc.org/content/mother-knows-best-parenting-tips-from-susanna-wesley",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MAT.22",
+          verses: "34-40",
+          title: "The second is like it",
+          read: "The leaders have been testing Jesus all day. Now an expert in the law tries. “Teacher, which commandment is the greatest in the Law?”\nJesus doesn't have to think it over. He gives him the words that every Jewish child knew. Love the Lord your God with all your heart, and soul, and mind. “This is the first and greatest commandment.”\nHe's been asked for one, but He gives two. “And the second is like it: ‘Love your neighbor as yourself.’”\nThen He says that everything else in the Law and the Prophets hangs on these two. If you took them away, the rest would fall to the floor.",
+        },
+        side: {
+          before: 5,
+          title: "Once a week, or all day long",
+          read: "It's good to have special times for God. Israel had feasts, and Christians gather for worship. But Moses didn't stop there. Most of our lives happen in between, in kitchens and cars and hallways.\nLoving God all through the day is the way to follow. It doesn't mean talking about Him every minute. It means that He's welcome in every minute, and that the people beside us can tell.\nWe love because He first loved us (1 John 4:19). That was true for Israel, and it's true for us in Jesus. So it isn't a chore to get through. It's an answer.\nAnd if you're by yourself, or your children are grown, or your house isn't peaceful, you can still do this. He's there when you lie down, and there when you get up.",
+        },
+        live: {
+          try: "Give one person their own time this week, with nothing else going on. Ask what they've been thinking about.",
+          pray: "Before you get up tomorrow, tell God that you love Him. Say it again when you lie down.",
+        },
+      },
+    },
   },
   audience: {
     "GEN.9": {
@@ -9646,6 +9913,107 @@ export const GROUP_VOICES = {
         live: {
           try: "Draw a line for your life and mark five stops on it. Beside each one, write how God helped you there, if you can see it.",
           pray: "Thank God for one place where He helped you. Then tell Him about the river that's in front of you now.",
+        },
+      },
+    },
+    "DEU.4": {
+      guide: {
+        heading: "Inside the scene",
+        at: "DEU.1",
+        verses: "34-40",
+        title: "The little ones",
+        quote:
+          "And the little ones you said would become captives—your children who on that day did not know good from evil—will enter the land that I will give them, and they will possess it.",
+        read: "Look around the crowd before you listen to Moses. Nearly everyone here is under sixty. Their parents and grandparents are buried in the wilderness.\nHe starts with the worst day in the family. Forty years ago, the grown-ups reached the edge of this land and wouldn't go in. They said that their children would be captured. God said that those children were the ones who would get there. Then the grown-ups changed their minds and went up without Him, and they were beaten.\nThe people hearing this were the children. Now they're about to go in.\nMoses tells them about the later years, too, and the wars with Sihon and Og, when Israel killed everyone in those cities. It's hard to read. He says that he won't be going in himself. In chapter 4 he asks them not to forget any of it, and to teach their own children.\nThis study compares hiding our failures with telling the truth so that others can learn. As you read, notice what Moses says about himself.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 1:34–40. Who won't see the land, and who will?"],
+          ["Step inside", "You were a small child on that day, and you're hearing about it now. What do you think as you look at the river?"],
+          ["Think it through", "What's the difference between telling about a failure to shame someone and telling about it to help someone?"],
+          ["Compare", "What does Psalm 78 say to tell the children, and what does it hope will happen?"],
+          ["Your own life", "What mistake taught you something that you could pass on?"],
+          [
+            "Pull it together",
+            "How does it change the way you see your own family's story, to know that God kept His promise to children like these?",
+          ],
+        ],
+        outside: {
+          before: 3,
+          title: "The list of things that didn't work",
+          read: "In 2016 a professor at Princeton named Johannes Haushofer put an unusual list on the internet. When people look for a job, they write down everything that they've done well. He wrote down what had gone wrong. There were the schools that hadn't let him in, and the jobs and the awards that he didn't get.",
+          more: "“Most of what I try fails, but these failures are often invisible, while the successes are visible,” he wrote. He thought that it could mislead people. When things went wrong for them, they might think that they were the only ones.\nHe'd gotten the idea from another scientist, Melanie Stefan.\nThe list went around the world. He joked that it had gotten more attention than all of his real work. About two hundred people wrote to him, and he said that it seemed to help students most of all.\nMoses was doing something braver. The people he spoke to weren't looking at missed jobs. Their parents had refused to trust God, and he himself had been told that he wouldn't cross the river. He could have told only about the Red Sea. He told them all of it, so that when their turn came, they'd know what fear had done, and who had been faithful.",
+          from: [
+            {
+              who: "Princeton Alumni Weekly, June 1, 2016",
+              url: "https://paw.princeton.edu/article/cv-failures-goes-viral",
+            },
+            {
+              who: "Michael Hotchkiss, Princeton University, July 14, 2016",
+              url: "https://www.princeton.edu/news/2016/07/14/failures-aside-haushofer-reaches-across-disciplines-tackle-poverty",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "PSA.78",
+          verses: "1-8",
+          title: "We will not hide them",
+          read: "This is a long song about Israel's history, and it's for the children. The singer has heard these things from his own parents, and he won't keep them to himself. “We will not hide them from their children.”\nFirst he wants to tell about God, “His might and the wonders He has performed.” He's thinking of children who aren't even born yet, and of their children after them.\nBut he won't leave out the rest. He wants them to trust God so that “they will not be like their fathers, a stubborn and rebellious generation.”\nHe isn't telling it to make anyone look bad. He wants the children to do better.",
+        },
+        side: {
+          before: 5,
+          title: "Hide it, or tell it to help",
+          read: "Most families have something that nobody mentions. Sometimes there's a good reason. Not everything has to be told to everyone, and we shouldn't tell what belongs to somebody else. If you were hurt, you get to choose whom you tell.\nBut when we act as if we never fell, the people behind us think that they're the only ones who do.\nMoses shows us the better way. He told the truth, and he didn't leave himself out. And he didn't stop at the failure. He went on to what God did next.\nPaul told his own story like that. He called himself the worst of sinners, and said that he was shown mercy so that others could see how patient Jesus is (1 Timothy 1:15–16). A failure can become a signpost. It can point the next person to Him.",
+        },
+        live: {
+          try: "Tell someone younger about a mistake that you made, and what you learned from it. Leave other people's secrets out of it.",
+          pray: "Tell God about a failure that you usually hide. Ask Him if there's someone whom it could help.",
+        },
+      },
+    },
+    "DEU.7": {
+      guide: {
+        heading: "Inside the scene",
+        at: "DEU.6",
+        verses: "20-25",
+        title: "What does it mean?",
+        quote:
+          "In the future, when your son asks, “What is the meaning of the decrees and statutes and ordinances that the LORD our God has commanded you?”",
+        read: "Imagine a kitchen in Israel, years after this. The family is settled now, and there's food on the table that somebody else planted. A child looks up and asks why they do all these things. Why do they rest on this day? Why are there words on the door?\nMoses thinks of that child before the child is born. He's teaching a whole nation the Ten Commandments and the call to love God. Still, he stops to tell parents what to say.\nHe doesn't tell them to answer, “Because I said so.” He tells them to begin with a story. “We were slaves of Pharaoh in Egypt, but the LORD brought us out.”\nChapter 7 is hard to hear. God commands Israel to destroy the nations in the land, with their altars, so that their children won't be led to other gods. He also says that He chose Israel because He loved them.\nThis study compares brushing off a question with answering it with the story. As you read, listen for how the parent's answer begins.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 6:20–25. What does the child want to know, and what does the parent tell about first?"],
+          ["Step inside", "You're the child at that table. How does hearing about Egypt change the way you see the rules?"],
+          ["Think it through", "What do we do, without meaning to, that makes people stop asking us about God?"],
+          ["Compare", "What does the man in the chariot ask in Acts 8, and how does Philip answer him?"],
+          ["Your own life", "What question about God did somebody take the time to answer for you, or what do you wish they had?"],
+          ["Pull it together", "If a child asked why you believe, where would your story begin?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Why do they keep asking why?",
+          read: "If you've spent a day with a three-year-old, you've heard the word “why.” Some people think that children only do it to keep us talking. Researchers at the University of Michigan listened closely. They studied what six children said at home between the ages of two and four, and then they talked with 42 more.",
+          more: "They watched what the children did after the grown-up answered.\nWhen they got a real explanation, they were satisfied. They agreed, or they asked something new. When they got an answer that didn't explain anything, they asked the same thing again, or made up a reason of their own.\n“They're trying to get to the bottom of things,” the researchers said.\nIt was a small study, and it can't speak for every child. But many of us have met one who fits.\nMoses seems to know that child. He expects the question, and he isn't bothered by it. He doesn't hand the parents a longer list of rules. He gives them the reason, and the reason is what God did for them. That's a real explanation. A child who has been told about Egypt can see that these commands came from Someone who had already rescued them.",
+          from: [
+            {
+              who: "Society for Research in Child Development, on a study by Frazier, Gelman and Wellman, November 13, 2009",
+              url: "https://www.eurekalert.org/news-releases/545228",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ACT.8",
+          verses: "26-39",
+          title: "Unless someone guides me",
+          read: "An important man from Ethiopia has been to Jerusalem to worship. He's on the long road home, sitting in his chariot and reading aloud from Isaiah. God sends Philip to walk beside him.\n“Do you understand what you are reading?” Philip asks.\n“How can I,” he says, “unless someone guides me?” He makes room for him on the seat. Then he asks who the prophet is talking about.\nPhilip starts right there, where the man is reading, and tells him the good news about Jesus. When they come to some water, the man asks to be baptized. They both go down into it, and Philip baptizes him. He goes on his way rejoicing.",
+        },
+        side: {
+          before: 5,
+          title: "Because I said so, or let me tell you",
+          read: "Sometimes a tired parent says “because I said so,” and everyone lives. But if that's all a child ever hears about God, the rules are left standing there without Him.\nPhilip didn't laugh at the question or hurry past it. He climbed up, sat down, and began where the man was. That's the way to follow, with a child or with anybody.\nWe don't need to know everything. “I don't know, but let's find out” is an honest answer. Peter tells us to be ready to give the reason for our hope, and to do it “with gentleness and respect” (1 Peter 3:15).\nAnd like Israel's parents, we can begin with what God has done. For us, that story leads to Jesus. We were slaves to sin, and He brought us out.",
+        },
+        live: {
+          try: "Ask a child, or a friend, what they wonder about God. Listen to all of it before you answer.",
+          pray: "Ask God one honest question of your own. Then thank Him that He doesn't get tired of being asked.",
         },
       },
     },
