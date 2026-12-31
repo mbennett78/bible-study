@@ -1,8 +1,8 @@
 // After Jesus rises: Peter and John run to the tomb, Mary Magdalene sees Jesus, and He comes to His friends
 // behind locked doors (John 20). Then the great catch of fish, and breakfast on the shore (John 21).
-import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
+import { backdrop, inTurn, paint, put, someone, storybook, together } from "./picture-book.js";
 import { seenFrom } from "./camera.js";
-import { MOMENT, fromTo, splash, timeline, walking } from "./real-motion.js";
+import { MOMENT, fromTo, splash, strides, timeline, walking } from "./real-motion.js";
 import { boat, sail, shadow, shine, waves } from "./scenery.js";
 
 const air = { shade: false };
@@ -31,8 +31,14 @@ const maryTells = () => [
 const RUN = 9;
 const race = () => [
   backdrop("hill_country_olive_fig_trees"),
-  walking(RUN, [put("peter_open", 40, 188, 108)], [[0.2, 40, 188], [7.4, 170, 188]], { step: 0.3, hop: 5, held: [110, 0] }),
-  walking(RUN, [put("john_apostle", 66, 194, 106)], [[0.2, 66, 194], [7.2, 304, 194]], { step: 0.24, hop: 6.5, held: [210, 0] }),
+  night(0.22),
+  strides(RUN, "peter", [[0.2, 20, 186], [7.8, 170, 186]], 106, { step: 0.24, hop: 3, held: [150, 0] }),
+  strides(RUN, "john_apostle", [[0.2, 44, 194], [6.6, 420, 194]], 106, { step: 0.2, hop: 3.4, held: [230, 0] }),
+];
+
+// He bends down at the opening and looks in, but he stays outside.
+const looksIn = () => [
+  walking(10, [inTurn(10, [put("john_apostle_walk_b", 60, 180, 100, { loop: "" }), put("john_apostle_bends", 60, 180, 100, { loop: "" })], { turns: [[0, 0], [3, 1]], held: 1 })], [[0.2, 60, 180], [2.8, 212, 176]], { step: 0.4, hop: 3, held: [152, -4] }),
 ];
 
 // Inside the tomb: the stone bench, the linen cloths lying there, and the cloth for His head by itself.
@@ -132,7 +138,7 @@ export const marySeesJesus = (chapter) =>
     { from: 1, words: "It is early, and still dark. Mary Magdalene comes to the tomb. The stone has been moved away!", seconds: COMES, parts: maryComes() },
     { from: 2, words: "She runs to Peter and another disciple. “They have taken the Lord out of the tomb,” she says, “and we do not know where they have put Him!”", seconds: TELLS, parts: maryTells() },
     { from: 3, words: "Peter and the other disciple run to the tomb. The other disciple runs faster than Peter!", seconds: RUN, parts: race() },
-    { from: 5, words: "The other disciple gets there first. He bends down and looks in. The linen cloths are lying there, but he does not go in.", seconds: 10, parts: garden([someone("john_apostle", 196, { y: 170, size: 98, loop: "", at: { "0-22": [0, 0, 1, 1, 0], "40-100": [0, 0, 1, 1, 13] } })]) },
+    { from: 5, words: "The other disciple gets there first. He bends down and looks in. The linen cloths are lying there, but he does not go in.", seconds: 10, parts: garden(looksIn()) },
     { from: 6, words: "Peter goes right in. He sees the linen cloths. The cloth from Jesus’ head is rolled up, lying by itself.", seconds: 11, parts: inside([someone("peter_open_sad", 106, { size: 120 })]) },
     { from: 8, words: "Then the other disciple goes in too. He sees, and he believes.", seconds: 10, parts: inside([someone("peter_open", 48, { size: 112 }), someone("john_apostle", 124, { size: 114 })]) },
     { from: 11, words: "Mary stands outside, crying. She looks in and sees two angels in white. “Woman, why are you weeping?” they ask.", seconds: 11, parts: [backdrop("angels_at_tomb")] },

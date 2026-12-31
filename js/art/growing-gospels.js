@@ -402,12 +402,12 @@ export const GROWING_GOSPELS = {
         ["john_apostle", 312, 102, LEFT],
       ], { front: basin(186, 192), light: 160 }],
       [6, "“Lord, are You going to wash my feet?” Peter asks. “Never shall You wash my feet!”", "home_night", [
-        ["jesus", 112, 122],
+        ["jesus_writes", 132, 112, { y: 184, loop: "breathe" }],
         ["peter_open_sad", 254, 114, { ...LEFT, talks: true, shakes: true }],
         ["john_apostle", 322, 102, LEFT],
-      ], { front: basin(180, 190) }],
+      ], { front: basin(180, 192) }],
       [9, "“Unless I wash you, you have no part with Me,” Jesus says. “Then, Lord,” Peter answers, “not only my feet, but my hands and my head as well!”", "home_night", [
-        ["jesus", 112, 122, { talks: true }],
+        ["jesus_sitting_talking", 112, 122, { talks: true }],
         ["peter_reaching", 254, 114, { ...LEFT, talks: true, start: 5 }],
         ["john_apostle", 322, 102, LEFT],
       ], { front: basin(180, 190), light: 112 }],
