@@ -5,12 +5,12 @@ export default {
       text: "John is given a message from Jesus for seven churches. God promises to bless people who read it and take it to heart.",
       sides: { replaces: true, ask: "How should we read this book?",
         share: "Christians agree on the main thing. Jesus wins, evil doesn't last, and God will live with His people. Faithful Christians read the pictures in different ways, and many use more than one of these.",
-        differ: "The views put the book in different times: mostly the past, all through history, mostly the future, or every age.",
+        differ: "The views put the book in different times: mostly the past, all through history, mostly the future, or every age. They also differ on how much is literal and how much is a picture.",
         views: [
-          { say: "Most of it has already happened", why: "The pictures were about Rome and the troubles that John's first readers were living through. We learn from how God helped them.", old: [] },
+          { say: "Most of it has already happened", why: "The pictures were about Rome and the troubles that John's first readers were living through. We learn from how God helped them.", old: [], today: [{ who: "Daniel Abrahams", say: "He explains that readers who hold this view see most of the book as fulfilled in the first decades of the church.", url: "https://africa.thegospelcoalition.org/article/4-ways-to-read-the-book-of-revelation/" }] },
           { say: "It has been happening all through history", why: "The pictures follow the story of the church in order, from John's day until Jesus comes back.", old: [["johnson", "\"The series of events began to unfold in a few years after John wrote, and has rolled on through all the centuries.\""]] },
-          { say: "Most of it is still ahead", why: "From chapter 4 on, the book tells what will happen just before Jesus returns.", src: ["thomasR"], old: [] },
-          { say: "It is true in every age", why: "The pictures aren't a timeline. They show the fight between good and evil that every generation sees, and they show that God wins it.", src: ["beale"], old: [] },
+          { say: "Most of it is still ahead", why: "From chapter 4 on, the book tells what will happen just before Jesus returns. These readers take the words as literally as they can.", src: ["thomasR"], old: [] },
+          { say: "It is true in every age", why: "The pictures aren't a timeline. They show the fight between good and evil that every generation sees, and they show that God wins it.", src: ["beale"], old: [], today: [{ who: "Cornelis Venema", say: "He explains that readers who hold this view see the church's struggle through the whole time until Jesus returns, not single events.", url: "https://learn.ligonier.org/articles/interpreting-revelation" }] },
         ] },
       old: [
         ["johnson", "\"The numeral seven indicates fulness, perfection.\""],
@@ -134,7 +134,13 @@ export default {
     },
     { v: [9, 17], head: "More people than anyone could count",
       text: "They come from every country and language. The Lamb is their shepherd, and God wipes away every tear.",
-      agree: "God brought these people through terrible trouble, and now He takes care of them.",
+      sides: { ask: "When is \"the great tribulation\" (7:14)?",
+        share: "These people came through great trouble. The Lamb made their robes white, and He takes care of them now.",
+        differ: "One view keeps it for a time just before Jesus returns. The other sees the troubles of God's people in every age.",
+        views: [
+          { say: "A time of trouble still to come", why: "John is told about \"the great tribulation,\" as if it were one certain time. Many who hold this view expect it to last seven years.", src: ["thomasR"], old: [], today: [{ who: "David Guzik", say: "He takes it as a real period of judgment on the earth, and says many of these people may have died for their faith in it.", url: "https://enduringword.com/bible-commentary/revelation-7/" }] },
+          { say: "The troubles of God's people in every age", why: "John's first readers were already suffering for their faith, and believers have suffered ever since. The crowd is everyone God has brought through.", src: ["beale"], old: [["gill", "It \"is not to be restrained to any particular time of trouble, but includes all that has been, is, or shall be.\""]] },
+        ] },
       old: [
         ["moody", "\"Washed white, not whitewashed.\""],
         ["gill", "These people had been through terrible trouble, and \"they were brought through them, and out of them, by the grace and power of God.\""],
@@ -229,7 +235,15 @@ export default {
   ],
   13: [
     { v: [1, 10], head: "A beast from the sea",
-      text: "The beast is a picture of power that wants to be worshiped in the place of God. God's people are asked to be patient and faithful.",
+      text: "John sees a beast rise out of the sea. People all over the earth worship it, and it is allowed to fight against God's people. They are called to keep going and stay faithful.",
+      sides: { ask: "Who or what is the beast from the sea?",
+        share: "The beast takes worship that belongs to God, and it doesn't win in the end. God's people are called to stay faithful.",
+        differ: "The views name different things: the Roman Empire long ago, one man still to come, or any power that sets itself against God.",
+        views: [
+          { say: "The Roman Empire of John's day", why: "Rome ruled John's world, and some of its emperors were worshiped and hurt Christians.", old: [], today: [{ who: "Mark Copeland", say: "He takes the beast as the Roman Empire, seen most clearly in the emperors who persecuted the church.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/rev/rev_13.htm" }] },
+          { say: "A ruler still to come", why: "The chapter describes the beast speaking and ruling the way a person does. These readers call him the Antichrist.", src: ["thomasR"], old: [], today: [{ who: "David Guzik", say: "He believes the chapter points to a man and not only a system, and he explains the other views too.", url: "https://enduringword.com/bible-commentary/revelation-13/" }] },
+          { say: "Any power that takes God's place", why: "The beast is a picture that fits more than one time. Governments in every age have asked for the loyalty that belongs to God.", src: ["beale"], old: [] },
+        ] },
       old: [
         ["johnson", "\"The assurance that God will, in the end, right all their wrongs gives them faith and patience.\""],
         ["gill", "\"The Lamb's book\" holds the names of those who have life with Him."],
