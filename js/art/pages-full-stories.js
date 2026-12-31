@@ -52,6 +52,7 @@ import { cloudCoversIt, godCallsFromIt, intoTheCloud, likeAFire,
   theyPromise,
   theyTremble,
 } from "./at-mount-sinai.js";
+import { GREEN_ROAD, downTheRoad } from "./on-the-road.js";
 import { COMES, ROUT, chariotsCome, theyRunAway } from "./deborah-and-barak.js";
 import { LIMPS, WRESTLES, limps, wrestles } from "./jacob-wrestles.js";
 import { FAR_OFF, farOff, smokeOnThePlain } from "./lot-is-led-out.js";
@@ -5237,12 +5238,7 @@ const OLD_TESTAMENT = {
       [
         18,
         "Some people are so angry that the king runs to his chariot and hurries back to Jerusalem.",
-        "wilderness_desert_road",
-        [
-          ["king_red_sad", 96, 118, { comes: -1 }],
-          ["horse", 312, 116, { y: 192, loop: "" }],
-          ["chariot", 224, 108, { y: 196, loop: "" }],
-        ],
+        { seconds: 11, parts: downTheRoad(11, GREEN_ROAD, [["chariot_king_sad", 184, 300, 196]], { hop: 1 }) },
       ],
       [
         20,
@@ -6515,10 +6511,10 @@ const OLD_TESTAMENT = {
         "ancient_city_street",
         [
           ["solomon_arm_out", 64, 118, { talks: true }],
-          ["horse", 326, 104, { y: 192, loop: "" }],
-          ["chariot", 250, 96, { y: 195, loop: "" }],
-          ["horse", 196, 72, { y: 156, loop: "", shade: false }],
-          ["chariot", 143, 66, { y: 158, loop: "", shade: false }],
+          ["chariot_empty_walk_a", 176, 128, { y: 158, loop: "", shade: false }],
+          ["chariot_empty_walk_b", 248, 128, { y: 156, loop: "", shade: false }],
+          ["chariot_empty_walk_a", 322, 128, { y: 158, loop: "", shade: false }],
+          ["chariot_empty_walk_a", 250, 216, { y: 194, loop: "" }],
         ],
       ],
     ],

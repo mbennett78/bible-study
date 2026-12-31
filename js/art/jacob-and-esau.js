@@ -2,7 +2,7 @@
 import { backdrop, changes, paint, put, someone, storybook } from "./picture-book.js";
 import { seenFrom } from "./camera.js";
 import { timeline, traveling, walking } from "./real-motion.js";
-import { beam, shaded, shadow, shine, starlight, tent, prop } from "./scenery.js";
+import { beam, shadow, shine, starlight, tent, prop } from "./scenery.js";
 
 const LEFT = { flip: true };
 const still = { loop: "" };
@@ -67,12 +67,7 @@ const liesDown = () => at("desert_night",
   paint(starlight(), { loop: "twinkle" }), paint(shadow(0.3), { held: [0, 0, 0.5], at: timeline(SUNSET)([0, SUNSET], (t) => [0, 0, t < 1 ? 0 : 1]) }),
   put("jacob_asleep_on_stone", 180, 202, 176, { loop: "breathe" }),
 );
-// The stairway narrows as it climbs: [half its width, height] at each step.
-const STEPS = Array.from({ length: 17 }, (_, i) => [62 * 0.905 ** i, 186 - 196 * (1 - 0.905 ** i) / (1 - 0.905 ** 17)]);
-const STAIRWAY = shaded([["#fffbe6", 0.95], ["#ffe9a8", 0.9], ["#f2c766", 0.88]], (gold) => STEPS.slice(0, -1).map(([w, y], i) => {
-  const [w2, y2] = STEPS[i + 1];
-  return `<path d="M${216 - w} ${y.toFixed(1)} H ${216 + w} L ${216 + w2} ${(y - (y - y2) * 0.42).toFixed(1)} H ${216 - w2} Z" fill="#fff8d8" opacity=".95"/><path d="M${216 - w2} ${(y - (y - y2) * 0.42).toFixed(1)} H ${216 + w2} V ${y2.toFixed(1)} H ${216 - w2} Z" fill="${gold}" stroke="#d9a441" stroke-width=".7"/>`;
-}).join(""));
+const STAIRWAY = prop("stairway", 150, -9.4, 132, 199.4);
 const DREAM = 16;
 const angel = (x, y, s, x2, y2, s2, flip) => walking(DREAM, [put("angel_standing", x, y, 76, { ...still, flip })], [[0, x, y, s], [DREAM, x2, y2, s2]], { step: 0.8, hop: 1.4, held: [(x2 - x) / 2, (y2 - y) / 2, 1, (s + s2) / 2] });
 const heaven = () => [
