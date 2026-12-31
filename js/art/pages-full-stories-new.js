@@ -159,9 +159,8 @@ export const NEW_TESTAMENT = {
       [
         1,
         "On the Sabbath, the day of rest, Jesus’ friends are hungry. They pick some grain to eat, and some leaders say that is wrong.",
-        "green_pasture",
+        "wheat_field_gold",
         [
-          ["wheat_clump", 40, 92, { y: 194, loop: "sway" }],
           ["peter_open", 106, 108, { bows: true }],
           ["john_apostle", 160, 104, { comes: -1 }],
           ["jesus", 226, 120, { comes: -1 }],
@@ -848,9 +847,8 @@ export const NEW_TESTAMENT = {
       [
         1,
         "On the Sabbath, Jesus’ friends pick some grain to eat. Some leaders do not like it. Jesus says, “The Son of Man is Lord of the Sabbath.”",
-        "green_pasture",
+        "wheat_field_gold",
         [
-          ["wheat_clump", 42, 92, { y: 194, loop: "sway" }],
           ["peter_open", 110, 108, { bows: true }],
           ["jesus", 192, 122, { ...LEFT, talks: true }],
           ["zechariah_priest_neutral", 288, 112, { ...LEFT, comes: 1 }],
@@ -947,12 +945,10 @@ export const NEW_TESTAMENT = {
       [
         16,
         "He tells a story. A rich man grows so much food that he plans to build bigger barns and keep it all for himself.",
-        "hill_country_olive_fig_trees",
+        "wheat_field_gold",
         [
-          ["wheat_clump", 62, 100, { y: 194, loop: "sway" }],
           ["young_man_standing_gold", 166, 116, { hops: true }],
           ["vegetable_basket", 242, 58, { y: 194, loop: "" }],
-          ["wheat_clump", 304, 92, { y: 194, loop: "sway" }],
         ],
       ],
       [
