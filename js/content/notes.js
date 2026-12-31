@@ -695,7 +695,7 @@ export const NOTES = {
       ["1PE.2", "1 Peter 2:22-25", "By His wounds you were healed"],
       ["MAT.8", "Matthew 8:16-17", "He took up our infirmities"],
       ["LUK.22", "Luke 22:37", "He was numbered with the transgressors"],
-      ["MRK.15", "Mark 15:27-28", "Crucified between two robbers"],
+      ["MRK.15", "Mark 15:27", "Crucified between two robbers"],
     ],
     intro: "The fourth and best-known Servant Song (52:13-53:12). A servant of the LORD is despised, wounded and silent like a lamb, and dies for the sins of others. Then, astonishingly, he sees light and is raised high. The New Testament quotes or echoes this chapter more than any other passage in Isaiah.",
     sections: [
