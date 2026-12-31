@@ -1,7 +1,7 @@
 // Joseph (Genesis 37 and 39 to 41): the coat, the dreams, the pit, the prison, and Pharaoh's palace.
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { flying, fromTo, legs, MOMENT, onFoot, STEP, timeline, walking } from "./real-motion.js";
-import { beam, dreamCloud, dreamEdge, shaded, shine, starlight } from "./scenery.js";
+import { dreamCloud, dreamEdge, shaded, shine, starlight } from "./scenery.js";
 
 const LEFT = { flip: true };
 const air = { shade: false };
@@ -89,13 +89,10 @@ const camelsCome = () => at("desert_palm_road",
 
 /* ---------- Egypt ---------- */
 
-const bars = paint(`<g stroke="#4b4038" stroke-width="6" stroke-linecap="round"><path d="M246 26 V 78 M262 26 V 78 M278 26 V 78"/></g><path d="M234 22 H 290 M234 82 H 290" stroke="#6b5a4a" stroke-width="7" stroke-linecap="round"/>`);
-const straw = paint(`<path d="M20 196 q 30 -12 66 -2 q 40 -10 84 0 q 50 -10 96 0 q 40 -8 74 0 L 340 204 H 20 Z" fill="#c9a35a" stroke="#7e6130" stroke-width="1.4"/><path d="M40 194 l 14 -5 M70 197 l 16 -6 M120 195 l 12 -5 M176 197 l 15 -5 M232 195 l 14 -6 M286 197 l 15 -5" stroke="#8d6f34" stroke-width="1.6" stroke-linecap="round"/>`);
+// The light from the barred window falls across the room.
 const cell = (...parts) => [
-  paint(`<rect x="-10" y="-10" width="380" height="220" fill="#8a7868"/><g stroke="#6a5a4c" stroke-width="1.6" fill="none">${[0, 1, 2, 3, 4].map((r) => `<path d="M-10 ${8 + r * 32} H 370"/>${[0, 1, 2, 3, 4, 5].map((c) => `<path d="M${c * 76 + (r % 2) * 38 - 8} ${8 + r * 32} v 32"/>`).join("")}`).join("")}</g><rect x="-10" y="164" width="380" height="50" fill="#a08a70"/><path d="M-10 164 H 370" stroke="#5c4c3e" stroke-width="2"/><rect x="238" y="24" width="48" height="56" fill="#9cc3dc"/>`),
-  bars,
-  paint(beam(190, 110), { loop: "glow" }),
-  straw,
+  backdrop("egypt_prison"),
+  paint(`<path d="M218 32 L 344 24 L 250 214 L 96 214 Z" fill="#ffdf9a" opacity=".2"/>`, { loop: "glow", light: true }),
   ...parts,
 ];
 const LOCKED = 11;
