@@ -86,8 +86,8 @@ export const APP_GUIDE = [
     sure: true,
   },
   {
-    keys: /split ?screen|side by side|two (passages|chapters|pages|things) at (once|the same time)/,
-    say: "Tap Split screen above the Bible text. It puts notes, your journal or another passage beside what you're reading. Bible only turns it off again.",
+    keys: /split ?screen|side by side|two (passages|chapters|pages|things|versions|bibles) at (once|the same time)/,
+    say: "Tap Split screen above the Bible text. It puts notes, your journal, another passage, or the same chapter in a second version beside what you're reading. Bible only turns it off again.",
     go: ["read", "[data-readmode=split]"],
     label: "Show me",
     sure: true,
