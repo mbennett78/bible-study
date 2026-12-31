@@ -518,7 +518,9 @@ const OLD_TESTAMENT = {
           ["king_red", 112, 120, { talks: true }],
           ["sarah_older_neutral", 216, 112, LEFT],
           ["abraham", 288, 114, LEFT],
-          ["silver_coins", 164, 34],
+          ["silver_coins", 146, 46, { y: 186 }],
+          ["silver_coins", 184, 46, { y: 192, flip: true }],
+          ["silver_coins", 162, 52, { y: 199 }],
         ],
       ],
       [
@@ -535,7 +537,7 @@ const OLD_TESTAMENT = {
         [
           ["young_woman_joyful_gold", 128, 112, { hops: true }],
           ["baby_in_basket", 196, 62, { y: 196, loop: "" }],
-          ["old_woman_standing", 262, 104, LEFT],
+          ["king_red", 268, 118, LEFT],
         ],
       ],
     ],
