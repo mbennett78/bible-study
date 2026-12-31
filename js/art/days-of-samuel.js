@@ -32,6 +32,21 @@ export const idolFalls = () => {
   ];
 };
 
+/* ---------- The ark is taken (4:10-11) ---------- */
+// Two soldiers carry it away on its poles, smaller and smaller, while the men of Israel look on.
+export const TAKEN = 12;
+export const arkIsTaken = () => [
+  backdrop("ancient_battle_empty_aftermath"),
+  together([
+    put("ark_of_covenant_gold", 214, 158, 60, { ...still, shade: false }),
+    put("soldier_standing", 182, 176, 72, { ...still, shade: false }), put("soldier_standing", 250, 176, 72, { ...still, shade: false }),
+  ], { pace: "linear", around: [214, 130], held: [96, -34, 1, 0.5], at: timeline(TAKEN)(fromTo(0, TAKEN, 60), (t) => {
+    const s = Math.min(1, t / (TAKEN - 1));
+    return [96 * s, -34 * s - 1.2 * Math.abs(Math.sin(t * 5)), 1, 1 - 0.5 * s];
+  }) }),
+  someone("man_green_sad", 70, { size: 110 }), someone("youth_rust_sad", 128, { y: 198, size: 94 }),
+];
+
 /* ---------- The cows bring the ark home (6:12) ---------- */
 // The new cart, with its floor in the middle of x and a pole to the cows.
 const WHEEL = (x) => `<image href="img/kids/cart_wheel.webp" x="${x - 19}" y="153" width="38" height="38"/>`;

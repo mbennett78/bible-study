@@ -4,7 +4,7 @@ import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { WALK, dogsCome, sheepFollow, wolfComes } from "./along-the-way.js";
 import { abrahamGoes } from "./the-letters.js";
 import { feast, seated } from "./pages-short-stories.js";
-import { boat, sail, waves, pit, prop } from "./scenery.js";
+import { boat, sail, waves, prop } from "./scenery.js";
 import { jesusAndTheTwelve } from "./the-twelve.js";
 
 const LEFT = { flip: true };
@@ -213,8 +213,8 @@ export const NEW_TESTAMENT = {
           seconds: 11,
           parts: [
             backdrop("green_pasture"),
-            paint(pit(246, 182, 92)),
-            together([put("lamb", 246, 200, 60, { loop: "breathe", shade: false })], { within: [[200, 100], [292, 100], [292, 184], [276, 189], [246, 192], [216, 189], [200, 184]] }),
+            paint(prop("dug_hole", 180, 152, 150, 60)),
+            together([put("lamb", 240, 198, 56, { loop: "breathe", shade: false })], { within: [[200, 100], [292, 100], [284, 178], [268, 186], [246, 189], [222, 187], [204, 178]] }),
             someone("jesus_adult_solemn", 126, { size: 122, talks: true }),
           ],
         },
@@ -512,7 +512,7 @@ export const NEW_TESTAMENT = {
           ["old_man_joyful", 92, 114],
           ["youth_rust", 166, 96, { ...LEFT, hops: true }],
           ["man_blue_angry", 250, 110, { ...angryLeft, shakes: true }],
-          ["levi", 318, 108, LEFT],
+          ["reuben_angry", 318, 108, LEFT],
         ],
       ],
       [
@@ -2023,7 +2023,7 @@ export const NEW_TESTAMENT = {
         58,
         "They take Stephen out of the city to kill him. A young man named Saul watches their coats.",
         "desert_dusk",
-        [["paul", 150, 116]],
+        [["paul_calm", 150, 116]],
         { hush: true, front: pileOfCoats(236, 192) },
       ],
       [
@@ -2979,9 +2979,12 @@ export const NEW_TESTAMENT = {
         "After the shipwreck, everyone is safe on an island called Malta. It is cold and raining, and the people there are very kind. They make a fire.",
         "lake_dawn",
         [
-          ["campfire", 180, 76, { y: 194 }],
-          ["paul", 98, 112],
-          ["old_man_joyful", 258, 110, LEFT],
+          ["young_woman_joyful_gold", 304, 92, { ...LEFT, y: 176 }],
+          ["sailor_rope", 52, 92, { y: 176 }],
+          ["soldier_standing", 136, 90, { y: 172 }],
+          ["campfire", 184, 76, { y: 196 }],
+          ["paul_calm", 104, 112, { y: 198 }],
+          ["old_man_joyful", 258, 110, { ...LEFT, y: 196 }],
         ],
         { wet: true },
       ],
@@ -2996,8 +2999,9 @@ export const NEW_TESTAMENT = {
         "Publius, the leader of the island, welcomes them. His father is sick in bed. Paul prays, puts his hands on him, and he is well.",
         "home_room",
         [
-          ["sick_man_ill", 236, 150, { flip: true, y: 200, loop: "" }],
-          ["paul", 100, 114],
+          ["father_red_sad", 312, 106, { ...LEFT, y: 184 }],
+          ["sick_man_ill", 208, 150, { y: 200, loop: "" }],
+          ["paul_praying", 92, 112, { y: 200 }],
         ],
         { light: 180 },
       ],
@@ -3006,7 +3010,7 @@ export const NEW_TESTAMENT = {
         "Then the other sick people on the island come, and they are made well too.",
         "flat_roof_home",
         [
-          ["paul", 92, 114],
+          ["paul_calm", 92, 114],
           ["sick_man_standing_joyful", 186, 108, LEFT],
           ["young_woman_joyful_gold", 250, 106, LEFT],
           ["boy_standing", 304, 84, LEFT],
@@ -3017,9 +3021,10 @@ export const NEW_TESTAMENT = {
         "Three months later they sail on. At last they come to Rome! Believers walk out to meet Paul, and he thanks God.",
         "hills_road",
         [
-          ["paul", 104, 116],
-          ["man_green", 204, 110, LEFT],
-          ["young_woman_joyful_blue", 268, 106, LEFT],
+          ["paul_calm", 104, 116],
+          ["man_green", 210, 110, LEFT],
+          ["young_man_joyful_rust", 252, 92, { ...LEFT, y: 180 }],
+          ["young_woman_joyful_blue", 300, 106, LEFT],
         ],
       ],
       [
@@ -3027,7 +3032,7 @@ export const NEW_TESTAMENT = {
         "In Rome, Paul may live in a house by himself, with a soldier to guard him.",
         "home_room",
         [
-          ["paul", 134, 116],
+          ["paul_calm", 134, 116],
           ["soldier_standing", 238, 116, LEFT],
         ],
       ],
