@@ -1,7 +1,7 @@
 // Jesus is alive! (Matthew 28): the earthquake, the angel and the stone, the women who hurry away and meet
 // Jesus, the guards, and the mountain in Galilee.
+import { seenFrom } from "./camera.js";
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
-import { drawScene } from "./pages-short-stories.js";
 import { fromTo, puff, timeline, walking } from "./real-motion.js";
 import { beam, shine } from "./scenery.js";
 
@@ -13,7 +13,7 @@ const otherMary = (mood, x, options = {}) => someone(`young_woman_${mood}_blue`,
 // The two women come along the road, sad and slow.
 const COME = 11;
 const toTheTomb = () => [
-  backdrop("desert_road_dawn"),
+  backdrop("quiet_landscape"),
   walking(COME, [put("young_woman_worried_blue", 40, 188, 104)], [[0.3, 40, 188], [10, 178, 188]], { step: 0.62, hop: 2.2, held: [90, 0] }),
   walking(COME, [put("mary_magdalene_worried", 104, 192, 106)], [[0.3, 104, 192], [10, 242, 192]], { step: 0.6, hop: 2.2, held: [90, 0] }),
 ];
@@ -104,16 +104,20 @@ const greetings = () => [
 
 const SMALL_TABLE = `<g stroke="#5b2e16" stroke-width="1.8" stroke-linejoin="round"><path d="M184 172 v20 h5 v-20 Z M213 172 v20 h5 v-20 Z" fill="#8f5a30"/><path d="M178 166 h46 v7 h-46 Z" fill="#b97b45"/></g>`;
 const leaders = (parts) => [backdrop("stone_hall"), ...parts];
-const FRIENDS = [["andrew", 42, 104], ["peter_open", 96, 108], ["john_apostle", 264, 106, LEFT], ["matthew", 318, 104, LEFT]];
-const mountain = () => drawScene(["hill_country_olive_fig_trees", [["jesus", 180, 124], ...FRIENDS], { light: 180 }]);
+// The eleven, some nearer and some farther off, on the mountain.
+const BACK = [["levi", 26, 156, 70], ["thomas", 62, 152, 70], ["reuben", 98, 155, 70], ["simeon", 258, 153, 70, LEFT], ["philip_apostle", 294, 156, 72, LEFT], ["benjamin", 330, 153, 70, LEFT]];
+const FRONT = [["matthew", 40, 180, 92, LEFT], ["john_apostle", 96, 190, 102], ["peter_open", 254, 192, 108, LEFT], ["andrew", 308, 184, 98, LEFT], ["james_son_of_zebedee", 344, 194, 104, LEFT]];
+const group = (friends) => together(friends.map(([name, x, y, size, options]) => put(name, x, y, size, { loop: "", ...options })));
+const mountain = (from, to) => [seenFrom(from, to, [
+  backdrop("hill_country_olive_fig_trees"), group(BACK), shines(180, 104), someone("jesus", 176, { size: 122, y: 182 }), ...FRONT.map(([name, x, y, size, options]) => put(name, x, y, size, { loop: "breathe", ...options })),
+])];
 
 // The friends climb the hill road to the mountain.
 const CLIMB = 11;
 const toGalilee = () => [
   backdrop("hill_country_olive_fig_trees"),
-  ...["matthew", "john_apostle", "andrew", "peter_open"].map((name, i) =>
-    walking(CLIMB, [put(name, 24 + i * 58, 188 + (i % 2) * 4, 100)], [[0.3, 24 + i * 58, 188 + (i % 2) * 4], [10, 134 + i * 58, 188 + (i % 2) * 4]], { step: 0.5 + i * 0.03, hop: 2.6, held: [70, 0] }),
-  ),
+  walking(CLIMB, BACK.map(([name, x, y, size], i) => put(name, -10 + i * 34, y, size, { loop: "" })), [[0.3, 0, 0], [10, 150, -6]], { step: 0.56, hop: 1.8, held: [120, -4] }),
+  walking(CLIMB, FRONT.map(([name, x, y, size], i) => put(name, 8 + i * 44, 184 + (i % 2) * 9, size, { loop: "" })), [[0.3, 0, 0], [10, 128, 0]], { step: 0.5, hop: 2.4, held: [90, 0] }),
 ];
 
 export const jesusIsAlive = (chapter) =>
@@ -123,18 +127,20 @@ export const jesusIsAlive = (chapter) =>
     { from: 2, words: "An angel of the Lord comes down from heaven and rolls the stone away.", seconds: ROLL, parts: rollsAway() },
     { from: 3, words: "The angel shines like lightning, and his clothes are white as snow.", seconds: 9, parts: [openTomb(), shines(180, 108), put("angel_standing", 180, 190, 146, { ...air, loop: "breathe" })] },
     { from: 4, words: "The guards are so afraid of him that they shake. Then they fall down like dead men.", seconds: FALL, parts: guardsFall() },
-    { from: 5, words: "“Do not be afraid,” the angel tells the women, “for I know that you are looking for Jesus, who was crucified.”", seconds: 11, parts: [openTomb(), shines(286), mary("worried", 116), otherMary("worried", 52), put("angel_standing", 286, 188, 116, { ...air, flip: true, loop: "breathe" })] },
-    { from: 6, words: "“He is not here; He has risen, just as He said! Come, see the place where He lay.”", seconds: 11, parts: [openTomb(), paint(beam(262, 90), { loop: "glow" }), someone("mary_magdalene_awe", 116, { size: 104 }), otherMary("joyful", 50), put("angel_standing", 326, 188, 112, { ...air, flip: true, loop: "breathe" })] },
-    { from: 7, words: "“Then go quickly and tell His disciples, ‘He has risen from the dead and is going ahead of you into Galilee. There you will see Him.’”", seconds: 12, parts: [openTomb(), shines(286), mary("joyful", 122), otherMary("joyful", 52), put("angel_standing", 286, 188, 116, { ...air, flip: true, loop: "breathe" })] },
+    { from: 5, words: "“Do not be afraid,” the angel tells the women, “for I know that you are looking for Jesus, who was crucified.”", seconds: 11, parts: [seenFrom([286, 96, 1.6], [180, 100, 1.02], [openTomb(), shines(286), mary("worried", 116), otherMary("worried", 58, { y: 180 }), put("angel_standing", 286, 188, 116, { ...air, flip: true, loop: "breathe" })])] },
+    { from: 6, words: "“He is not here; He has risen, just as He said! Come, see the place where He lay.”", seconds: 11, parts: [seenFrom([150, 104, 1.08], [176, 104, 1.14], [openTomb(), paint(beam(262, 90), { loop: "glow" }), someone("mary_magdalene_awe", 116, { size: 104 }), otherMary("joyful", 50), put("angel_standing", 296, 188, 112, { ...air, flip: true, loop: "breathe" })])] },
+    { from: 7, words: "“Then go quickly and tell His disciples, ‘He has risen from the dead and is going ahead of you into Galilee. There you will see Him.’”", seconds: 12, parts: [seenFrom([180, 100, 1.02], [150, 104, 1.3], [openTomb(), shines(286), otherMary("joyful", 62, { y: 180 }), mary("joyful", 122), put("angel_standing", 262, 188, 116, { ...air, flip: true, loop: "breathe" })])] },
     { from: 8, words: "The women hurry away and run to tell the disciples. They are afraid, and full of joy too!", seconds: RUN, parts: hurry() },
     { from: 9, words: "Suddenly Jesus meets them! “Greetings!” He says.", seconds: MEET, parts: greetings() },
-    { from: 9, words: "Jesus is alive! The women come to Him, hold on to His feet, and worship Him.", seconds: 12, parts: [backdrop("hill_country_olive_fig_trees"), shines(214, 116), someone("jesus", 214, { size: 126, flip: true }), someone("mary_magdalene_awe", 142, { y: 194, size: 98 }), otherMary("joyful", 62)] },
-    { from: 10, words: "“Do not be afraid,” says Jesus. “Go and tell My brothers to go to Galilee. There they will see Me.”", seconds: 11, parts: [backdrop("risen_jesus_tomb_sunrise")] },
-    { from: 11, words: "Some of the guards go into the city. They tell the chief priests everything that happened.", seconds: 10, parts: leaders([someone("zechariah_priest_neutral", 82, { size: 114 }), someone("elder_red", 152, { size: 108 }), someone("roman_tomb_guard_a_frightened", 244, { size: 108, flip: true }), someone("roman_tomb_guard_b_alert", 312, { size: 108, flip: true })]) },
-    { from: 12, words: "The leaders give them a lot of money to say that the disciples took Jesus’ body in the night. But that is not true.", seconds: 11, parts: leaders([someone("zechariah_priest_neutral", 78, { size: 114 }), someone("elder_red", 154, { size: 112 }), someone("roman_tomb_guard_a_alert", 248, { size: 108, flip: true }), someone("roman_tomb_guard_b_alert", 314, { size: 108, flip: true }), paint(SMALL_TABLE), put("silver_coins", 201, 168, 24, air)]) },
+    { from: 9, words: "Jesus is alive! The women come to Him, hold on to His feet, and worship Him.", seconds: 12, parts: [seenFrom([180, 100, 1], [184, 114, 1.4], [
+      backdrop("hill_country_olive_fig_trees"), shines(214, 116), put("other_mary_kneeling", 262, 186, 88, { ...LEFT, loop: "breathe" }), someone("jesus", 208, { size: 126, y: 186, flip: true }), someone("mary_magdalene_awe", 146, { y: 196, size: 98 }),
+    ])] },
+    { from: 10, words: "“Do not be afraid,” says Jesus. “Go and tell My brothers to go to Galilee. There they will see Me.”", seconds: 11, parts: [seenFrom([180, 74, 1.7], [180, 100, 1], [backdrop("risen_jesus_tomb_sunrise")])] },
+    { from: 11, words: "Some of the guards go into the city. They tell the chief priests everything that happened.", seconds: 10, parts: leaders([someone("elder_red", 146, { size: 104, y: 180 }), someone("zechariah_priest_neutral", 78, { size: 116, y: 194 }), someone("roman_tomb_guard_b_alert", 306, { size: 100, y: 180, flip: true }), someone("roman_tomb_guard_a_frightened", 236, { size: 110, y: 194, flip: true })]) },
+    { from: 12, words: "The leaders give them a lot of money to say that the disciples took Jesus’ body in the night. But that is not true.", seconds: 11, parts: [seenFrom([180, 100, 1], [200, 124, 1.5], leaders([someone("roman_tomb_guard_b_alert", 316, { size: 100, y: 180, flip: true }), someone("elder_red", 84, { size: 104, y: 180 }), someone("zechariah_priest_neutral", 144, { size: 116, y: 194 }), paint(SMALL_TABLE), put("silver_coins", 201, 168, 24, air), someone("roman_tomb_guard_a_alert", 254, { size: 110, y: 194, flip: true })]))] },
     { from: 16, words: "The eleven disciples go to Galilee, to the mountain where Jesus told them to go.", seconds: CLIMB, parts: toGalilee() },
-    { from: 17, words: "When they see Jesus, they worship Him. But some of them are not sure.", seconds: 11, parts: mountain() },
-    { from: 18, words: "Jesus comes to them and says, “All authority in heaven and on earth has been given to Me.”", seconds: 11, parts: drawScene(["hill_country_olive_fig_trees", [["jesus", 116, 132], ["peter_open", 214, 110, LEFT], ["john_apostle", 270, 106, LEFT], ["andrew", 324, 104, LEFT]], { light: 116 }]) },
-    { from: 19, words: "“Therefore go and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit,”", seconds: 12, parts: [backdrop("peter_baptizing_believers")] },
-    { from: 20, words: "“and teaching them to obey all that I have commanded you. And surely I am with you always, even to the end of the age.”", seconds: 12, parts: mountain() },
+    { from: 17, words: "When they see Jesus, they worship Him. But some of them are not sure.", seconds: 11, parts: mountain([180, 100, 1], [180, 106, 1.14]) },
+    { from: 18, words: "Jesus comes to them and says, “All authority in heaven and on earth has been given to Me.”", seconds: 11, parts: mountain([176, 92, 1.3], [178, 84, 1.8]) },
+    { from: 19, words: "“Therefore go and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit,”", seconds: 12, parts: [seenFrom([120, 100, 1.4], [180, 100, 1], [backdrop("peter_baptizing_believers")])] },
+    { from: 20, words: "“and teaching them to obey all that I have commanded you. And surely I am with you always, even to the end of the age.”", seconds: 12, parts: mountain([178, 88, 1.6], [180, 100, 1]) },
   ]);

@@ -357,7 +357,7 @@ export default {
       ],
       today: [{ who: "David Guzik", say: "This time Jesus asked the disciples to give up their own food. They handed Him the little they had, and He fed the crowd with it.", url: "https://enduringword.com/bible-commentary/mark-8/" }],
     },
-    { v: [11, 21], head: "Do you not yet understand?",
+    { v: [11, 21], head: "Do you still not understand?",
       text: "The Pharisees want a sign, and Jesus sighs deeply. In the boat His friends are fretting that they have only one loaf. He reminds them of the baskets left over. We can forget very quickly too.",
       old: [
         ["jfb", "\"These glimpses into the interior of the Redeemer's heart, in which our Evangelist abounds, are more precious than rubies.\""],
@@ -551,7 +551,7 @@ export default {
         ["mhenry", "\"God did at length send them his Son, his well-beloved.\""],
       ],
     },
-    { v: [13, 17], head: "Whose picture is this?",
+    { v: [13, 17], head: "Whose image is this?",
       text: "The coin has Caesar's face on it, so give it back to him. People have God's image on them. Give Him yourself.",
       old: [
         ["jfb", "His answer is unmatched \"for fulness, brevity, clearness, weight!\""],
@@ -600,7 +600,7 @@ export default {
         ["mhenry", "\"How little Christ values external pomp, where there is not real purity.\""],
       ],
     },
-    { v: [5, 13], head: "Do not be frightened",
+    { v: [5, 13], head: "Do not be alarmed",
       text: "Jesus tells them ahead of time so that they won't be fooled or panic. When they are put on trial for Him, the Holy Spirit will help them speak. This was first of all for them, and it has comforted many believers since.",
       old: [
         ["fourfold", "\"This is the third time Jesus has given this promise.\""],
@@ -748,7 +748,7 @@ export default {
     },
   ],
   16: [
-    { v: [1, 4], head: "Who will roll the stone away?",
+    { v: [1, 4], head: "Who will roll away the stone?",
       text: "Three women come at sunrise with spices. They are worried about the stone, and they go anyway. When they look up, it has already been moved. Background tells about stones like this.",
       old: [
         ["mhenry", "\"The respect which others have showed to Christ's name, should not hinder us from showing our respect to it.\""],

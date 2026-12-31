@@ -52,7 +52,7 @@ export default {
       ],
       today: [{ who: "Mark Copeland", say: "The first disciples came to Jesus because someone told them about Him. Then they went and told someone else.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/jn/jn1_35.htm" }],
     },
-    { v: [43, 51], head: "Can anything good come out of Nazareth?",
+    { v: [43, 51], head: "Can anything good come from Nazareth?",
       text: "Nathanael has his doubts, and Philip doesn't argue. He says, \"Come and see.\" It turns out that Jesus had seen Nathanael first.",
       agree: "Philip doesn't argue. He takes his friend to meet Jesus.",
       old: [
@@ -144,7 +144,7 @@ export default {
       ],
       today: [{ who: "Mark Copeland", say: "Many people went out of their way to avoid Samaria. Jesus went there, started a friendly conversation, and a whole town came to hear Him.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/jn/jn4_1.htm" }],
     },
-    { v: [16, 26], head: "In spirit and truth",
+    { v: [16, 26], head: "In spirit and in truth",
       text: "Jesus knows her whole story, and He keeps talking with her. She asks which mountain is the right one. He says that God is looking for people who worship Him from the heart. Then He tells her who He is.",
       agree: "Jesus knew all about her, and He was still glad to talk with her.",
       old: [
@@ -170,7 +170,7 @@ export default {
       ],
     },
     { v: [43, 54], head: "Your son lives",
-      text: "A worried father has walked all day to find Jesus. Jesus only gives him a sentence to take home. He believes it, and his boy got better at that very hour.",
+      text: "A worried father comes from another town to find Jesus. Jesus only gives him a sentence to take home. He believes it, and his boy got better at that very hour.",
       agree: "Jesus only had to say the word, even from far away.",
       old: [
         ["gill", "He hears Jesus say, \"leave it with me, I will take care of it.\""],
@@ -179,7 +179,7 @@ export default {
     },
   ],
   5: [
-    { v: [1, 9], head: "Do you wish to get well?",
+    { v: [1, 9], head: "Do you want to get well?",
       text: "A man has been lying by a pool for thirty-eight years with no one to help him. Jesus notices him, and asks him what he wants. The end of verse 3 and verse 4, about an angel stirring the water, aren't in the oldest copies.",
       agree: "The man had waited a very long time, and Jesus cared about him and gave him hope.",
       old: [
@@ -302,7 +302,7 @@ export default {
       ],
       today: [{ who: "David Guzik", say: "Anyone at all is invited. The people who come are the ones who know that they are thirsty, and coming means trusting Jesus.", url: "https://enduringword.com/bible-commentary/john-7/" }],
     },
-    { v: [40, 53], head: "Never has a man spoken this way",
+    { v: [40, 53], head: "Never has anyone spoken like this man",
       text: "The officers come back without Him. They had stopped to listen. Nicodemus speaks up for fairness and gets laughed at. Most of the oldest copies don't have 7:53 to 8:11; Scholars and views in chapter 8 tells more.",
       old: [
         ["fourfold", "Their words are \"as true now as when first spoken.\""],
@@ -312,7 +312,7 @@ export default {
   ],
   8: [
     { v: [1, 11], head: "Neither do I condemn you",
-      text: "They drag a woman in front of everyone and use her to trap Jesus. He bends down and writes on the ground. One by one, they drop their stones. He doesn't say that what she did was all right. He gives her a new start.",
+      text: "They drag a woman in front of everyone and use her to trap Jesus. He bends down and writes on the ground. One by one, they walk away. He doesn't say that what she did was all right. He gives her a new start.",
       old: [
         ["johnson", "\"He is very merciful, but does not excuse sin.\""],
         ["moody", "It was early morning when \"Jesus shone into this poor woman's heart.\""],
@@ -355,7 +355,7 @@ export default {
   ],
   9: [
     { v: [1, 5], head: "Whose fault is it?",
-      text: "The disciples see a blind man and want to know who sinned. Jesus says it was nobody's fault. He sees somebody God is about to help.",
+      text: "The disciples see a blind man and want to know who sinned. Jesus says that neither the man nor his parents had caused it. He sees somebody God is about to help.",
       agree: "When someone suffers, it doesn't mean that they did something wrong.",
       old: [
         ["johnson", "\"We are not justified in asserting that the sufferer is a sinner.\""],
@@ -398,7 +398,7 @@ export default {
       ],
     },
     { v: [11, 21], head: "The good shepherd",
-      text: "A hired man runs when the wolf comes. The good shepherd gives his life for the sheep. He has other sheep as well, from every nation, and He will bring them together into one flock.",
+      text: "A hired man runs when the wolf comes. The good shepherd gives his life for the sheep. He has other sheep as well, and He will bring them together into one flock. Most readers take them to be people of other nations.",
       agree: "Jesus is the good shepherd, and He gave His life for His sheep.",
       old: [
         ["johnson", "\"This title, applied to Jehovah,\" is one that Jesus \"here applies to himself.\""],
@@ -454,7 +454,7 @@ export default {
       ],
       today: [{ who: "Alistair Begg", say: "Jesus cried at His friend's grave. Believers grieve too, and grief and hope can live side by side.", url: "https://www.truthforlife.org/devotionals/alistair-begg/6/14/2026/" }, { who: "Paul T. Butler", say: "Jesus was not pretending to be sad. When He wept with Mary and Martha, He was sharing in the sorrow that every family knows.", url: "https://archive.org/details/TheGospelOfJohnVol2" }],
     },
-    { v: [38, 44], head: "Lazarus, come forth",
+    { v: [38, 44], head: "Lazarus, come out!",
       text: "Lazarus has been dead for four days. Jesus prays out loud so that the people will believe, and then He calls him by name. Lazarus walks out, still wrapped up.",
       agree: "Jesus brought Lazarus back to life.",
       old: [
@@ -488,7 +488,7 @@ export default {
         ["gill", "The palm \"was a sign of joy and victory\"."],
       ],
     },
-    { v: [20, 26], head: "A grain of wheat",
+    { v: [20, 26], head: "A kernel of wheat",
       text: "Some Greeks ask to see Jesus. He talks about a seed that goes into the ground and dies, and then there is a whole harvest.",
       agree: "Jesus would die, and many people would come to God because of it.",
       old: [
@@ -497,8 +497,8 @@ export default {
       ],
       today: [{ who: "David Jeremiah", say: "Jeremiah sets this beside other sayings of Jesus that turn things around: life is found by way of dying.", url: "https://www.davidjeremiah.org/magazine/article/last-in-lineand-other-unlikely-strengths-241" }],
     },
-    { v: [27, 36], head: "I will draw all people",
-      text: "Jesus is troubled, and He doesn't ask to be let off. When He is lifted up, He will draw all kinds of people to Himself.",
+    { v: [27, 36], head: "I will draw everyone to Myself",
+      text: "Jesus is troubled, and He doesn't ask to be let off. When He is lifted up, He says that He will draw everyone to Himself.",
       agree: "Jesus draws people to Himself through the cross.",
       old: [
         ["mhenry", "\"The cross of Christ, though to some a stumbling-stone, is to others a loadstone.\" (A loadstone is a magnet.)"],
@@ -526,7 +526,7 @@ export default {
       ],
       today: [{ who: "Max Lucado", say: "Jesus knew what these men would do that night, and He washed all their feet, even those of Judas. He offered mercy before they asked.", url: "https://maxlucado.com/listen/a-passionate-moment/" }],
     },
-    { v: [12, 20], head: "As I did to you",
+    { v: [12, 20], head: "As I have done for you",
       text: "If our Lord got down on His knees to serve, none of us is too important to do it.",
       sides: { ask: "Should Christians still wash each other's feet?",
         share: "Christians agree that Jesus gave us an example, that no job is beneath us, and that love shows itself in serving.",
@@ -621,8 +621,8 @@ export default {
         ["gill", "Laying down one's life is \"the highest instance of love among men.\""],
       ],
     },
-    { v: [18, 27], head: "If they don't like you",
-      text: "Some people didn't like Jesus, so we shouldn't be surprised if they don't always like us. We won't be alone in it, because the Helper is coming.",
+    { v: [18, 27], head: "If the world hates you",
+      text: "Jesus is honest with His friends. The world hated Him, so it may hate them too, because they belong to Him. They won't be alone in it. The Holy Spirit is coming to help them.",
       agree: "Some people will turn against us for following Jesus, and He went through it first.",
       old: [
         ["mhenry", "\"A malicious, spiteful, envious spirit, is not the spirit of Christ, but of the world.\""],
@@ -721,7 +721,7 @@ export default {
     },
   ],
   19: [
-    { v: [1, 16], head: "Behold, the Man",
+    { v: [1, 16], head: "Here is the man!",
       text: "Soldiers dress Jesus up as a king to make fun of Him. Pilate says over and over that He has done nothing wrong. He is afraid of losing his job, so he gives in.",
       agree: "Pilate knew that Jesus had done nothing wrong, and he gave in anyway.",
       old: [
@@ -738,7 +738,7 @@ export default {
         ["mhenry", "\"He was led forth for us, that we might escape.\""],
       ],
     },
-    { v: [25, 27], head: "Behold, your mother",
+    { v: [25, 27], head: "Here is your mother",
       text: "Even on the cross, Jesus makes sure that His mother will be looked after.",
       agree: "Even while He was dying, Jesus took care of His mother.",
       old: [
@@ -805,7 +805,7 @@ export default {
     },
   ],
   21: [
-    { v: [1, 14], head: "Come and have breakfast",
+    { v: [1, 14], head: "Come, have breakfast",
       text: "They have fished all night and caught nothing. Someone on the beach tells them where to throw the net. It is Jesus, and He has a fire going and breakfast ready.",
       agree: "Jesus was really alive. He cooked breakfast, and they ate it with Him.",
       old: [

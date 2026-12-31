@@ -211,7 +211,7 @@ export default {
     },
   ],
   17: [
-    { v: [1, 16], head: "Where is my hope?",
+    { v: [1, 16], head: "Where then is my hope?",
       text: "Job is worn out, and people make jokes about him. He thinks that he's going to die soon.",
       agree: "Job was sad enough to talk about his grave, and he was still praying.",
       old: [

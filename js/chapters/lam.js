@@ -52,10 +52,10 @@ export default makeBook({ lang: "Hebrew", sources, use: ["harrison", "house"] },
     refs: [["DEU.28", "Deuteronomy 28:15-68", "The warnings"], ["PSA.62", "Psalm 62:8", "Pour out your hearts before Him"]],
   },
   3: {
-    intro: "A man speaks: \"I am the man who has seen affliction.\" God has walled him in, made his chains heavy, and shut out his prayer. Then, at the center of the book: \"This to mind, and therefore I have hope: Because of the loving devotion of the LORD we are not consumed, for His mercies never fail. They are new every morning; great is Your faithfulness!\" \"The LORD is good to those who wait for Him.\" \"Let us examine and test our ways, and turn back to the LORD.\"",
+    intro: "A man speaks: \"I am the man who has seen affliction.\" God has walled him in, made his chains heavy, and shut out his prayer. Then, at the center of the book: \"Yet I call this to mind, and therefore I have hope: Because of the loving devotion of the LORD we are not consumed, for His mercies never fail. They are new every morning; great is Your faithfulness!\" \"The LORD is good to those who wait for Him.\" \"Let us examine and test our ways, and turn back to the LORD.\"",
     v: [
       ["3:1", "I am the man who has seen affliction", "The poet speaks as one man who has seen suffering. His pain is personal, not just the nation's."],
-      ["3:21", "This to mind, and therefore I have hope", "In the middle of the book's darkness the poet says: yet this I call to mind, and so I have hope. Hope starts with remembering who God is."],
+      ["3:21", "Yet I call this to mind, and therefore I have hope", "In the middle of the book's darkness the poet says: yet this I call to mind, and so I have hope. Hope starts with remembering who God is."],
       ["3:22-23", "His mercies never fail. They are new every morning", "The hymn \"Great Is Thy Faithfulness\" comes from here."],
       ["3:25-26", "It is good to wait quietly for the salvation of the LORD", "The LORD is good to those who wait for Him. It is good to wait quietly for His salvation."],
       ["3:33", "He does not willingly", "God does not willingly bring suffering or grief to anyone. Even His discipline is not His delight."],

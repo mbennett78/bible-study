@@ -102,7 +102,7 @@ export default {
       today: [{ who: "C. C. Crawford", say: "Cain's question is one that every person has to answer by how they live.", url: "https://www.abiblecommentary.com/the%20beginning%20of%20true%20religion.pdf" }],
     },
     { v: [17, 26], head: "Music, tools and prayer",
-      text: "Cain's family builds a city and makes music and metal tools. Adam and Eve have another son, named Seth, and people start to call on God's name.",
+      text: "Cain builds a city, and people in his family line make music and metal tools. Adam and Eve have another son, named Seth, and people start to call on God's name.",
       old: [
         ["jfb", "He calls Lamech's words \"probably the fragment of an old poem, transmitted to the time of Moses.\""],
         ["clarke", "\"As the power to get wealth is from God, so also is the invention of useful arts.\""],

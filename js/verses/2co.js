@@ -299,7 +299,7 @@ export default {
         ["mcgarvey", "He seeks \"only that goodwill and esteem which my conduct merits.\""],
       ],
     },
-    { v: [7, 10], head: "My grace is enough",
+    { v: [7, 10], head: "My grace is sufficient for you",
       text: "Paul had a \"thorn,\" something that hurt and wouldn't go away. He begged God three times to take it. God didn't, and He said, \"My grace is sufficient for you.\" On what the thorn was, see Scholars and views.",
       agree: "God's strength helps us when we feel weak.",
       old: [

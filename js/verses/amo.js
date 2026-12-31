@@ -56,7 +56,7 @@ export default {
       ],
       today: [{ who: "Bob Utley", say: "It was as if they were saying, \"Bring us more to drink.\"", url: "https://archive.org/details/EighthCenturyMinorProphetsAmosHoseaJonahMicah" }],
     },
-    { v: [6, 13], head: "Yet you did not come back",
+    { v: [6, 13], head: "Yet you did not return to Me",
       text: "God sent hard times to get their attention, and five times He says, \"Yet you did not return to Me.\" Then He says, \"Prepare to meet your God.\"",
       old: [
         ["moody", "\"We need preparation to meet him.\""],
@@ -117,7 +117,7 @@ export default {
     },
   ],
   8: [
-    { v: [1, 10], head: "A basket of ripe fruit",
+    { v: [1, 10], head: "A basket of summer fruit",
       text: "Amos sees summer fruit. It's ripe, and so the time is up. Shopkeepers can't wait for the holy day to end so that they can cheat people again.",
       old: [
         ["gill", "they'd lose \"all their outward happiness and glory.\""],

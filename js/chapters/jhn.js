@@ -134,7 +134,7 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
     refs: [["LEV.23", "Leviticus 23:33-43", "The Feast of Booths"], ["ISA.12", "Isaiah 12:3", "Draw water from the springs of salvation"], ["EZK.47", "Ezekiel 47:1-12", "Water from the temple"], ["1CO.15", "1 Corinthians 15:7", "He appeared to James"]],
   },
   8: {
-    intro: "Leaders bring a woman caught in adultery and ask whether to stone her. Jesus writes on the ground, then says, \"Let him who is without sin among you be the first to cast a stone at her.\" One by one they leave. \"Then neither do I condemn you... Now go and sin no more.\" Jesus declares, \"I am the Light of the world.\" \"If you continue in My word... you will know the truth, and the truth will set you free.\" \"If the Son sets you free, you will be free indeed.\" The debate ends with \"Before Abraham was born, I am,\" and they pick up stones.",
+    intro: "Leaders bring in a woman caught in adultery and ask if she should be stoned. Jesus tells them that whoever is without sin may throw the first stone, and one by one they leave. Later He says, \"I am the Light of the world,\" and promises that the truth will set people free. The argument ends when He says, \"Before Abraham was born, I am,\" and they pick up stones.",
     v: [
       ["8:7", "Let him who is without sin among you be the first to cast a stone at her", "The leaders used the woman to trap Jesus. His answer turned their eyes to their own sin, and one by one, oldest first, they walked away."],
       ["8:11", "Now go and sin no more", "Jesus, the only one without sin, does not condemn her. But grace is not permission to keep sinning: go, and sin no more."],
@@ -172,7 +172,7 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
     ],
   },
   10: {
-    intro: "Jesus describes the sheepfold: the shepherd enters by the door, calls his own sheep by name, and they follow because they know his voice. \"I am the gate.\" \"I have come that they may have life, and have it in all its fullness.\" \"I am the good shepherd; the good shepherd lays down His life for the sheep.\" He has other sheep, not of this fold, who will become one flock. \"My sheep listen to My voice; I know them, and they follow Me. I give them eternal life... no one can snatch them out of My hand.\" \"I and the Father are one.\"",
+    intro: "Jesus compares Himself to a shepherd whose sheep know his voice, and to the gate that keeps them safe. \"I am the good shepherd; the good shepherd lays down His life for the sheep.\" He has other sheep too, and there will be one flock. No one can take His sheep out of His hand. When He says, \"I and the Father are one,\" some want to stone Him.",
     v: [
       ["10:3", "He calls his own sheep by name", "Eastern shepherds knew each sheep and called them by name, and the sheep followed his voice. Jesus knows each of His people personally."],
       ["10:10", "I have come that they may have life, and have it in all its fullness", "The thief comes to steal and destroy. Jesus comes to give life, full and overflowing."],
@@ -220,7 +220,7 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
     refs: [["PHP.2", "Philippians 2:5-8", "Taking the form of a servant"], ["LUK.22", "Luke 22:24-27", "I am among you as one who serves"], ["1JN.3", "1 John 3:16-18", "Love in deed and truth"]],
   },
   15: {
-    intro: "\"I am the true vine, and My Father is the keeper of the vineyard.\" Branches that abide in the vine bear much fruit; \"apart from Me you can do nothing.\" The Father prunes fruitful branches to make them more fruitful. \"As the Father has loved Me, so have I loved you. Remain in My love.\" \"Greater love has no one than this, that he lay down his life for his friends.\" \"You are My friends if you do what I command you... You did not choose Me but I chose you.\" The world may hate them as it hated Him, but the Spirit of truth will testify about Him.",
+    intro: "On the night before He dies, Jesus says that He is the true vine and His followers are the branches. They can bear fruit only by staying joined to Him. He tells them to love each other as He has loved them, and He calls them friends. The world may hate them as it hated Him, but the Spirit of truth will tell about Him.",
     v: [
       ["15:4", "Remain in Me, and I will remain in you", "A branch lives only while it stays joined to the vine. Abide means to remain: stay close to Jesus, as He stays with you."],
       ["15:5", "Apart from Me you can do nothing", "Jesus is the vine and we are the branches. The fruit of a Christian life grows from Him, not from our own effort alone."],
@@ -280,7 +280,7 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
     refs: [["MAT.26", "Matthew 26:47-75", "Arrest and denial"], ["JHN.21", "John 21:9-17", "Another charcoal fire, and restoration"], ["LUK.23", "Luke 23:1-25", "Before Pilate"]],
   },
   19: {
-    intro: "Pilate has Jesus scourged; soldiers mock Him with thorns and purple. \"Behold, the Man!\" Pilate tries to release Him, but the crowd cries, \"We have no king but Caesar.\" Jesus carries His own cross to Golgotha. Pilate's sign says, in Hebrew, Latin and Greek, \"JESUS OF NAZARETH, THE KING OF THE JEWS.\" Soldiers cast lots for His seamless tunic. Jesus gives His mother into the care of the beloved disciple. He says, \"I am thirsty,\" and then, \"It is finished!\" and gives up His spirit. A soldier pierces His side, and blood and water flow out. Joseph of Arimathea and Nicodemus bury Him in a new tomb in a garden.",
+    intro: "Pilate has Jesus scourged; soldiers mock Him with thorns and purple. \"Here is the man!\" Pilate tries to release Him, but the crowd cries, \"We have no king but Caesar.\" Jesus carries His own cross to Golgotha. Pilate's sign says, in Hebrew, Latin and Greek, \"JESUS OF NAZARETH, THE KING OF THE JEWS.\" Soldiers cast lots for His seamless tunic. Jesus gives His mother into the care of the beloved disciple. He says, \"I am thirsty,\" and then, \"It is finished!\" and gives up His spirit. A soldier pierces His side, and blood and water flow out. Joseph of Arimathea and Nicodemus bury Him in a new tomb in a garden.",
     v: [
       ["19:5", "Here is the man!", "Pilate brings out Jesus, beaten and wearing a crown of thorns and a purple robe, hoping the crowd will pity Him. They shout, Crucify!"],
       ["19:19", "JESUS OF NAZARETH, THE KING OF THE JEWS", "Pilate wrote the charge in Hebrew, Latin and Greek so everyone could read it (19:20). He meant it as an insult, but it was true."],

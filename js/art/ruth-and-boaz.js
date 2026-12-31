@@ -2,7 +2,7 @@
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { MOMENT, fromTo, timeline, traveling, walking } from "./real-motion.js";
 import { DESERT_ROAD, downTheRoad } from "./on-the-road.js";
-import { beam, shine } from "./scenery.js";
+import { crowd, beam, shine } from "./scenery.js";
 
 const LEFT = { flip: true };
 const still = { loop: "" };
@@ -23,7 +23,7 @@ const BOAZ = "man_green";
 /* ---------- Things in the pictures ---------- */
 const sheaf = (x, y = 188, size = 58) => put("sheaf_standing", x, y, size, still);
 const stalk = (x, y, turn = 0) => `<g transform="translate(${x} ${y}) rotate(${turn})"><path d="M0 0 Q -3 -15 2 -28" fill="none" stroke="#b98524" stroke-width="2.200" stroke-linecap="round"/><ellipse cx="3" cy="-32" rx="3.400" ry="7.500" fill="#edc04f" stroke="#a97a1f" stroke-width="1"/></g>`;
-const heap = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-62 0 C -44 -8, -24 -46, 0 -48 C 26 -46, 44 -8, 62 0 Q 0 9 -62 0 Z" fill="#dfae48" stroke="${INK}" stroke-width="1.800"/><g fill="#f6d680">${Array.from({ length: 34 }, (_, i) => `<ellipse cx="${(((i * 37) % 80) - 40) * (0.35 + ((i * 7) % 10) / 16)}" cy="${-5 - ((i * 7) % 10) * 3.1}" rx="2.600" ry="1.300" transform="rotate(${(i * 40) % 90 - 45} ${(((i * 37) % 80) - 40) * (0.35 + ((i * 7) % 10) / 16)} ${-5 - ((i * 7) % 10) * 3.1})"/>`).join("")}</g></g>`;
+const heap = (x, y, s = 1) => `<image href="img/kids/barley_heap.webp" x="${x - 66 * s}" y="${y - 46 * s}" width="${132 * s}" height="${49.5 * s}"/>`;
 const cloth = (x, y) => `<path d="M${x - 58} ${y - 12} h116 l 16 20 h-148 Z" fill="#e9d6ad" stroke="${INK}" stroke-width="1.800" stroke-linejoin="round"/><path d="M${x - 66} ${y - 2} h132" stroke="#b9713f" stroke-width="2" opacity=".6"/>`;
 
 /* ---------- Ruth 1 ---------- */
@@ -150,9 +150,9 @@ const PAGES = {
     { from: 16, words: "Ruth tells Naomi everything. Now wait, says Naomi. Boaz will not rest until he has settled it today.", seconds: 11, parts: at(HOME, someone(RUTH_GLAD, 108, { size: 112 }), put("grain_basket", 180, 196, 62, still), someone(NAOMI, 252, { size: 112, ...LEFT })) },
   ],
   "RUT.4": [
-    { from: 1, words: "Boaz goes to the town gate. Another man is an even closer relative, so Boaz asks him first, in front of the elders.", seconds: 11, parts: at("ancient_fortress_gate", someone(BOAZ, 82, { size: 116 }), someone("man_blue", 172, { size: 112, ...LEFT }), someone("elder_red", 252, { size: 108, ...LEFT }), someone("old_man_joyful", 320, { size: 106, ...LEFT })) },
+    { from: 1, words: "Boaz goes to the town gate. Another man is an even closer relative, so Boaz asks him first, in front of the elders.", seconds: 11, parts: at("ancient_fortress_gate", paint(crowd(180, 152, 330)), someone(BOAZ, 82, { size: 116 }), someone("man_blue", 172, { size: 112, ...LEFT }), someone("elder_red", 252, { size: 108, ...LEFT }), someone("old_man_joyful", 320, { size: 106, ...LEFT })) },
     { from: 6, words: "The other man cannot do it. He takes off his sandal and gives it to Boaz. In those days, that was how people made a promise sure.", seconds: DEAL, parts: givesHisSandal() },
-    { from: 9, words: "Now Boaz can marry Ruth and take care of the family! “We are witnesses,” say the elders and all the people.", seconds: 11, parts: at("ancient_fortress_gate", someone("young_woman_joyful_gold", 52, { size: 102 }), someone(BOAZ, 136, { size: 118 }), someone("elder_red", 232, { size: 110, ...LEFT }), someone("old_man_joyful", 312, { size: 108, ...LEFT })) },
+    { from: 9, words: "Now Boaz can marry Ruth and take care of the family! “We are witnesses,” say the elders and all the people.", seconds: 11, parts: at("ancient_fortress_gate", paint(crowd(180, 152, 330)), someone("young_woman_joyful_gold", 52, { size: 102 }), someone(BOAZ, 136, { size: 118 }), someone("elder_red", 232, { size: 110, ...LEFT }), someone("old_man_joyful", 312, { size: 108, ...LEFT })) },
     { from: 13, words: "Boaz and Ruth are married, and the LORD gives them a baby boy!", seconds: 10, parts: at(HOME, paint(beam(184, 170), { loop: "glow" }), someone(RUTH_GLAD, 112, { size: 110 }), put("baby_in_basket", 184, 198, 74, still), someone(BOAZ, 262, { size: 118, ...LEFT })) },
     { from: 16, words: "Naomi holds the baby close and takes care of him. She was so sad before. Now her neighbors praise the LORD with her!", seconds: 11, parts: at(HOME, someone("young_woman_joyful_gold", 76, { size: 108 }), someone("sarah_infant_isaac", 180, { size: 124 }), someone("young_woman_joyful_plum", 284, { size: 108, ...LEFT })) },
     { from: 17, words: "They name him Obed. When he grows up he will have a son named Jesse, and Jesse will be the father of King David!", seconds: 11, parts: at("hills_dusk", paint(shine(184, 120, 110, "#fff0b8", 0.700), { loop: "glow" }), someone(RUTH_GLAD, 106, { size: 110 }), put("baby_in_basket", 184, 198, 74, still), someone(BOAZ, 262, { size: 116, ...LEFT })) },

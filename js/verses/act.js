@@ -226,7 +226,7 @@ export default {
         ["mcgacts", "If they had seen it coming, \"they would have stopped his mouth at the beginning.\""],
       ],
     },
-    { v: [54, 60], head: "Do not hold this against them",
+    { v: [54, 60], head: "Do not hold this sin against them",
       text: "As they throw the stones, Stephen sees Jesus standing. He prays for the people who are killing him. A young man named Saul is watching.",
       agree: "Stephen died the way Jesus did, by forgiving the people who hurt him.",
       old: [
@@ -265,7 +265,7 @@ export default {
     },
   ],
   9: [
-    { v: [1, 9], head: "Why are you persecuting Me?",
+    { v: [1, 9], head: "Why do you persecute Me?",
       text: "Saul is on his way to arrest Christians when a light knocks him down. Jesus calls him by name. When you hurt His people, He says, you are hurting Him.",
       old: [
         ["johnson", "\"Observe how Christ sympathizes with his persecuted followers.\""],
@@ -320,7 +320,7 @@ export default {
         ["mcgacts", "He imagines Peter saying, \"God has cleansed the Gentiles.\""],
       ],
     },
-    { v: [24, 33], head: "I am just a man too",
+    { v: [24, 33], head: "I am only a man myself",
       text: "Cornelius has filled his house with family and friends. He kneels, and Peter tells him to stand up.",
       agree: "Peter wouldn't let anyone worship him.",
       old: [
@@ -516,7 +516,7 @@ export default {
     },
   ],
   16: [
-    { v: [1, 10], head: "Come over and help us",
+    { v: [1, 10], head: "Come over to Macedonia and help us",
       text: "Timothy joins them. Doors keep closing, until Paul dreams of a man asking for help. They leave at once.",
       agree: "God led Paul, sometimes by closing a door.",
       old: [
@@ -631,7 +631,7 @@ export default {
     },
   ],
   19: [
-    { v: [1, 7], head: "Have you received the Spirit?",
+    { v: [1, 7], head: "Did you receive the Holy Spirit?",
       text: "Paul meets twelve men who know only about John the Baptist. He tells them about Jesus, and they are baptized in His name.",
       old: [
         ["johnson", "Christian baptism is into \"a Savior that has come, died, risen, and been exalted to the heavens\"."],

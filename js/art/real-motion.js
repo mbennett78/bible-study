@@ -121,21 +121,40 @@ export const flying = (name, seconds, size, places, flip, until = seconds + 1) =
   return together([inTurn(seconds, wings, { every: 0.15, held: 1 })], { pace: "linear", around: [sx, sy - size / 2], at: timeline(seconds)(fromTo(0, seconds, seconds * 8), where) });
 };
 
+// Nobody is at full speed at once: they set off, walk on, and slow down before they stop. For a walk from
+// time a to b this gives where in it they are at the time t, and how fast they go, from 0 to 1.
+// Whoever is already walking when the page shows them (out of a door, or into one) doesn't slow there.
+const GETS_GOING = 0.4; // seconds
+const strolls = (t, a, b, [slowStart, slowEnd]) => {
+  const long = b - a;
+  const s = Math.min(long, Math.max(0, t - a));
+  const [up, down] = [slowStart, slowEnd].map((slow) => (slow ? Math.min(GETS_GOING, long / 4) : 0));
+  const speed = long / (long - (up + down) / 2);
+  if (s < up) return [a + (speed * s * s) / (2 * up), s / up];
+  if (s > long - down) return [b - (speed * (long - s) ** 2) / (2 * down), (long - s) / down];
+  return [a + speed * (s - up / 2), 1];
+};
+
 // Parts that walk along a line of places [time, x, y, size], as one. The first is where they stand now;
 // they step while they go from one place to the next, and rest when two places are the same.
 // inside: they come out of a door (at the start) or go into one (at the end), so they show only between.
 export const walking = (seconds, parts, places, { step = 0.52, hop = 3.4, inside = "", held } = {}) => {
   const [, sx, sy] = places[0];
-  const where = (t) => {
+  // From where they set off to where they stop, over all the places they only pass.
+  const moves = (i) => i > 0 && i < places.length && (places[i][1] !== places[i - 1][1] || places[i][2] !== places[i - 1][2]);
+  const walks = places.flatMap((_, i) => (moves(i) && !moves(i - 1) ? [[i - 1, places.findIndex((_, k) => k >= i && !moves(k + 1))]] : []));
+  const where = (now) => {
+    const walk = walks.find(([from, to]) => now > places[from][0] && now < places[to][0]);
+    const [t, fast] = walk ? strolls(now, places[walk[0]][0], places[walk[1]][0], [inside !== "start" || walk[0] > 0, inside !== "end" || walk[1] < places.length - 1]) : [now, 1];
     const next = places.findIndex(([when]) => when >= t);
     const i = next < 0 ? places.length - 1 : Math.max(1, next);
     const [[t0, x0, y0, s0 = 1], [t1, x1, y1, s1 = 1]] = [places[i - 1], places[i]];
     const s = Math.min(1, Math.max(0, (t - t0) / (t1 - t0 || 1)));
     const size = s0 + (s1 - s0) * s;
     const goes = x0 !== x1 || y0 !== y1;
-    const beat = (t / step) * Math.PI;
-    const shows = (inside === "end" && t > places.at(-1)[0] - 0.05) || (inside === "start" && t < places[0][0] + 0.05) ? 0 : 1;
-    return [x0 + (x1 - x0) * s - sx, y0 + (y1 - y0) * s - sy - (goes ? hop * size * Math.abs(Math.sin(beat)) : 0), shows, size, goes ? 2.6 * Math.sin(beat) : 0];
+    const beat = (now / step) * Math.PI;
+    const shows = (inside === "end" && now > places.at(-1)[0] - 0.05) || (inside === "start" && now < places[0][0] + 0.05) ? 0 : 1;
+    return [x0 + (x1 - x0) * s - sx, y0 + (y1 - y0) * s - sy - (goes ? hop * fast * size * Math.abs(Math.sin(beat)) : 0), shows, size, goes ? 2.6 * fast * Math.sin(beat) : 0];
   };
   return together(parts, { pace: "linear", around: [sx, sy], held: held || where(seconds * 0.45), at: timeline(seconds)(fromTo(0, seconds, Math.round(seconds * 9)), where) });
 };
@@ -157,9 +176,9 @@ export const strides = (seconds, name, places, size, { step = 0.34, flip = false
   return walking(seconds, legs(seconds, name, x, y, size, [start, end], { step, flip }), places, { step: step * 2, hop, held, inside });
 };
 // Seconds a step takes, for the animals and people that have walking drawings.
-export const STEP = { horse: 0.4, camel: 0.46, camel_saddled: 0.46, goat: 0.3, cow: 0.4, sheep: 0.28, donkey: 0.36, lion: 0.4, fox: 0.26, wolf: 0.32, pig_adult: 0.3, ox: 0.42, donkey_saddled: 0.38, jesus: 0.42, joseph: 0.42, moses_staff: 0.44, paul: 0.42, ruth: 0.36, mary: 0.36, rebekah: 0.3, abrahams_servant: 0.44 };
+export const STEP = { horse: 0.4, camel: 0.46, camel_saddled: 0.46, goat: 0.3, cow: 0.4, sheep: 0.28, donkey: 0.36, lion: 0.4, fox: 0.26, wolf: 0.32, pig_adult: 0.3, ox: 0.42, donkey_saddled: 0.38, jesus: 0.42, joseph: 0.42, moses_staff: 0.44, moses_younger: 0.44, paul: 0.42, ruth: 0.36, mary: 0.36, rebekah: 0.3, abrahams_servant: 0.44 };
 // Those who stand in one drawing and walk in others: the name of the walking ones.
-const WALKS_AS = { lamb: "sheep", jesus: "jesus", joseph: "joseph", mary: "mary", paul: "paul", ruth: "ruth", moses_staff_solemn: "moses_staff", moses_staff_raised: "moses_staff" };
+const WALKS_AS = { lamb: "sheep", jesus: "jesus", joseph: "joseph", mary: "mary", paul: "paul", ruth: "ruth", moses_staff_solemn: "moses_staff", moses_staff_raised: "moses_staff", moses_younger_worried: "moses_younger" };
 // Animals that stand in one drawing and walk in others: [the walking ones, how much larger those are
 // drawn to be the same animal, and whether they stand facing left].
 const STANDS = { lamb: ["sheep", 1.1], camel: ["camel", 1.05, true], camel_saddled: ["camel_saddled", 1.26, true], cow: ["cow_brown", 1.12], ox: ["ox", 1.1], goat: ["goat", 1.1], donkey: ["donkey", 1.02], donkey_saddled: ["donkey_saddled", 0.86], pig_adult: ["pig_adult", 1] };

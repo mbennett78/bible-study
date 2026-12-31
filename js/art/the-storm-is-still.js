@@ -1,7 +1,7 @@
 // Jesus sleeps in the boat in a great storm, and tells the wind and the sea to be still (Mark 4:35-41).
 import { backdrop, paint, together } from "./picture-book.js";
 import { ease, foam, splash, timeline } from "./real-motion.js";
-import { rain, shine, waves } from "./scenery.js";
+import { crowd, rain, shine, waves } from "./scenery.js";
 import { GUSTS, boatOf, near, wind } from "./walks-on-the-water.js";
 
 const LEFT = { flip: true };
@@ -29,13 +29,16 @@ export const allIsCalm = () => {
   const wild = (t) => 0.95 - 0.82 * ease((t - from) / (to - from));
   const goes = (parts) => together(parts, { held: [0, 0, 0], at: timeline(CALMS)([0, from, to, CALMS], (t) => [0, 0, t <= from ? 1 : 0]) });
   return [
-    backdrop("calm_sea"), paint(shine(180, 70, 130, "#fff3c4", 0.5), { loop: "glow" }), goes([backdrop("storm_sea")]), goes([paint(rain, { loop: "rain" })]), ...wind(CALMS, GUSTS.slice(0, 2)),
+    backdrop("calm_lake"), paint(shine(180, 70, 130, "#fff3c4", 0.5), { loop: "glow" }), goes([backdrop("storm_sea")]), goes([paint(rain, { loop: "rain" })]), ...wind(CALMS, GUSTS.slice(0, 2)),
     boatOf(CALMS, ...BOAT, [["john_apostle", 92, 164, 92], ["jesus", 170, 166, 110], ["peter_open", 244, 164, 98, LEFT]], wild),
-    paint(waves("calm_waves", 168), { loop: "drift", wait: 8 }), goes([near(CALMS, wild, 164)]),
+    paint(waves("lake_waves", 168), { loop: "drift", wait: 8 }), goes([near(CALMS, wild, 164)]),
   ];
 };
-const quiet = (people) => [backdrop("calm_sea"), boatOf(STORM, ...BOAT, people, () => 0.12), paint(waves("calm_waves", 168), { loop: "drift", wait: 8 })];
+const quiet = (people) => [backdrop("calm_lake"), boatOf(STORM, ...BOAT, people, () => 0.12), paint(waves("lake_waves", 168), { loop: "drift", wait: 8 })];
 // "Who is this, that even the wind and the sea obey Him?" (4:41)
 export const whoIsThis = () => quiet([["peter_open", 92, 164, 98], ["john_apostle", 150, 164, 92, LEFT], ["jesus", 244, 166, 106, LEFT]]);
 // He teaches the people on the shore from the boat (4:1).
-export const teachesFromTheBoat = () => quiet([["jesus_sitting_talking", 180, 168, 110]]);
+export const teachesFromTheBoat = () => {
+  const [lake, ...rest] = quiet([["jesus_sitting_talking", 180, 168, 110]]);
+  return [lake, paint(crowd(88, 92, 190, "calm") + crowd(272, 92, 190, "calm")), ...rest];
+};

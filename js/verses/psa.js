@@ -96,7 +96,7 @@ export default {
     },
   ],
   10: [
-    { v: [1, 18], head: "Why do You stand far away?",
+    { v: [1, 18], head: "Why do You stand far off?",
       text: "Bullies hurt poor people and think that God can't see. The writer asks God to do something, and he remembers that God does see. He helps children who have no father.",
       agree: "God can seem far away, but He hasn't forgotten people who are hurting.",
       old: [
@@ -234,7 +234,7 @@ export default {
     },
   ],
   22: [
-    { v: [1, 21], head: "Why have You left me?",
+    { v: [1, 21], head: "Why have You forsaken me?",
       text: "David feels alone, and people make fun of him. Jesus said the first line on the cross (Matthew 27:46). Christians see Jesus in many of these lines, such as the one about the soldiers sharing His clothes.",
       agree: "This psalm tells us about Jesus on the cross.",
       old: [
@@ -780,7 +780,7 @@ export default {
     },
   ],
   69: [
-    { v: [1, 18], head: "The water is up to my neck",
+    { v: [1, 18], head: "The waters are up to my neck",
       text: "David feels as if he's drowning. People hate him for no reason, and even his brothers stay away. The New Testament uses several of these lines about Jesus (John 2:17).",
       old: [
         ["spurgeon", "\"Prayer is never out of season, it stands us in good stead in every evil day.\""],

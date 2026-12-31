@@ -47,8 +47,8 @@ export const EYES = {
     "65.2 56.9 12.3 11.2 85.7 51.2 8 9.5 fabc89 f4b784",
   ],
   cana_wedding: [
-    "191.2 94.7 6.3 9.2 200.3 95.4 4 6.6 b77c51 a96a4b",
-    "85.5 23.5 2.3 4.9 103.3 18.8 4.7 7.2 7e5037 e5ab71",
+    "79.7 67 11.6 13.5 95.8 60.7 6 11 f8b183 f6ab7c",
+    "131.5 55 11.8 12.6 151 49 11.8 12.4 f8b47e f8b47e",
     "293.2 86.8 4.3 5.3 304.7 83.4 8 6.2 f3a464 f5a766",
   ],
   centurion_asks_jesus: [
@@ -73,7 +73,6 @@ export const EYES = {
   deborah_under_palm: [
     "132 86.7 9.3 8.9 145.8 81.1 5.7 8.2 fcab5e fbaf64",
     "75 57.1 4.7 4.3 83 55.3 2.7 3.9 fbab61 fab96c",
-    "1.7 71.2 3.3 4.3 8 71.4 2.7 3.9 a56f44 e2a764",
     "28 64.8 4.7 3.9 36.8 63.2 3 3.3 f8a056 f7a859",
   ],
   early_believers_corinth_home: [
@@ -141,10 +140,6 @@ export const EYES = {
     "37.5 70.2 7.7 7.6 52.2 65 5.7 7.6 fcb679 f7b683",
   ],
   good_samaritan: ["170.2 89 13 10.2 192.3 86.7 6.7 9.5 fcb474 f9b273"],
-  hail: [
-    "345 135.9 2.7 4.6 350 137.5 2 3.9 c9a45a d4a95c",
-    "352.3 192.8 2 3.9 359.2 194.6 1.7 3.6 cb9a58 d7ad6f",
-  ],
   herod_banquet_covered_platter: [
     "328.2 60.5 5 5.9 340.7 61 6 6.2 e1864c e5874e",
     "52.5 49 4.3 5.3 62.3 47.2 4 5.6 d9804b d97e4a",
@@ -246,7 +241,6 @@ export const EYES = {
   ],
   john_patmos_island: [
     "100.8 63 9.7 10.2 115.3 59.5 5.3 7.9 fcac6b f5a969",
-    "17 3.3 6 6.6 28.8 2.6 3 5.3 866b45 7d6c43",
   ],
   jonah_great_fish: ["79.5 104.4 9 8.9 94.2 99.2 5.7 7.6 fbbb86 f1b685"],
   jonah_nineveh_warning: [
@@ -280,7 +274,6 @@ export const EYES = {
     "63.5 74.3 5 5.3 72 75.7 3.3 5.3 e98a44 e68d46",
   ],
   joseph_in_the_pit: ["123.3 119.7 10 8.6 139.7 115.1 6 7.2 fbb37a eeab79"],
-  joseph_interprets_pharaoh_dreams: ["50.2 7.4 7 14.8 71.7 7.1 8.7 14.1 c98140 c17836"],
   joseph_meets_benjamin: [
     "175.2 66.4 9 11.2 198.8 73 13.7 12.5 f4b183 fab885",
     "109 65.3 14 12.2 130.2 56.4 8.3 10.9 f7ab73 ec9f6f",
@@ -289,7 +282,6 @@ export const EYES = {
   joseph_requests_body_from_pilate: ["102.2 47.5 11 10.2 118.2 42.8 5.7 8.6 fbb67e f7b481"],
   joseph_reunites_with_jacob: [
     "161.7 56.1 12 9.5 182 47.9 7.3 8.9 f9ae6f f4a669",
-    "88.7 64.3 4.7 4.3 103 69.7 3.3 5.3 ce975c c89358",
   ],
   joseph_reveals_himself: [
     "64.2 75 13.7 11.2 83.7 68.9 8.7 10.9 fdb983 f0b381",
@@ -299,14 +291,12 @@ export const EYES = {
     "151.7 83.6 8 7.9 164.5 80.9 5 6.6 fab37c fab17a",
     "64.5 45.7 5 5.3 75.3 41.9 4 4.3 f8ad75 f8ae78",
   ],
-  last_supper: ["57.2 61.3 2.3 3.6 61.5 62.7 5 5.6 be824b b57645"],
   lazarus_raised: [
     "60.7 72.5 11.3 10.9 81.7 66.6 7.3 9.5 fbaf78 f7ad7a",
     "262.5 58.9 5.7 6.6 278.5 62.5 9 7.9 f4b17d fbb07b",
     "179.8 104.4 8.3 7.6 194.3 100.3 6 5.9 fab684 eeae81",
     "143.3 57.2 8 7.2 158.5 53.6 5 5.9 fbb17b eea77a",
   ],
-  locusts: ["14.7 134.9 3.3 3.3 25.8 130.4 1.7 3.6 eab86a c99b55"],
   lost_sheep: ["164.3 53.9 15.3 11.2 188.2 47.5 10.3 12.8 f5b67f eeab7a"],
   love_patient_kind: [
     "77.7 108.9 10.7 10.5 93.8 102.3 5 9.2 fdb672 f7b170",
@@ -344,8 +334,8 @@ export const EYES = {
     "277.5 57.2 8.3 9.9 297.7 48.7 13.3 11.2 f9b07b fcb47a",
     "64.5 50.8 11.7 10.2 81.2 44.6 5.7 8.9 fbb87d f7b582",
   ],
-  moses_ascends_sinai: ["142.2 71.9 9 8.9 157 66.6 4.7 6.2 f9bb7c d1a97c"],
-  moses_descends_with_tablets: ["173 48.7 10 9.2 193.3 47.9 6.7 8.9 f5ba7e f0ba86"],
+  moses_ascends_sinai: ["110.5 106.1 9 7.3 137.8 98.5 5.4 6.6 f8ba7a efb077"],
+  moses_descends_with_tablets: ["167 72.9 10.2 9 204.2 71.5 7.4 8.6 f3ba7d f4b882"],
   moses_promised_land: ["97.2 56.1 12.3 9.5 115.8 52.3 6.3 9.2 fbb96b f9b769"],
   moses_water_from_rock: ["293.7 101.8 4.7 5.6 306.2 104.8 8.3 8.2 efaf7a fcb174"],
   nicodemus_listens_to_jesus: ["243.8 63.3 8.3 10.2 267.2 58.2 13 11.2 f8ab71 f6ab73"],
@@ -362,7 +352,6 @@ export const EYES = {
   official_son_recovers: [
     "244 81.6 5.3 7.2 262.3 83.2 10 7.9 f5a777 fab178",
     "53.7 38.2 4.7 5.3 64.5 39 3 4.9 f8a068 f2a374",
-    "12.2 116.8 2.3 3.9 19.5 115.6 2.3 4.3 b77e5c c48864",
   ],
   one_leper_returns_grateful: [
     "107 59 10 8.9 126.5 55.3 7.7 8.6 fab274 f9a96e",
@@ -578,7 +567,6 @@ export const EYES = {
   temple_cleansing_money_tables: [
     "317.5 68.8 6.3 6.6 334.5 75 9 7.9 f2a772 f6b38a",
     "34.8 53 7.7 7.2 48.3 48.4 4.7 5.9 f7ad77 f2ab77",
-    "12 162 4.7 6.2 20 164.5 4.7 5.3 b87c4b c68754",
     "244.3 54.3 4.7 4.6 256.3 58.2 5.3 5.3 f1a875 f7b87e",
   ],
   ten_bridesmaids: [
@@ -601,7 +589,6 @@ export const EYES = {
   transfiguration: ["107.8 40.1 7 5.9 119.3 36.3 4 4.9 f8c07f f8c184"],
   unnamed_woman_anoints: [
     "92.7 60.9 9.3 11.2 113.5 54.4 6.3 10.9 f9a565 f8a867",
-    "6.5 181.7 3.7 8.2 32.5 185.7 4.3 8.2 c5773a d88a4c",
   ],
   wise_men_visit_young_jesus_house: [
     "162.3 61.3 6 6.2 171.8 57.2 2.3 5.3 fa9858 f99c5d",

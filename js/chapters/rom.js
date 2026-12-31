@@ -225,7 +225,7 @@ export default makeBook({ lang: "Greek", sources, use: ["mooR", "schreinerR"] },
       ["14:4", "Who are you to judge someone else's servant?", "Every believer is the Lord's servant, and He is the One they answer to. He is able to make them stand."],
       ["14:8", "Whether we live or die, we belong to the Lord", "In life and in death, believers belong to the Lord. That truth matters more than any disagreement about food or days."],
       ["14:13", "Not to put any stumbling block or obstacle in your brother's way", "Instead of judging each other, decide not to do anything that would make a brother or sister fall."],
-      ["14:17", "The kingdom of God is... of righteousness, peace, and joy in the Holy Spirit", "God's kingdom is not about food and drink. It is about doing right, living at peace and the joy the Holy Spirit gives."],
+      ["14:17", "The kingdom of God is about righteousness, peace, and joy in the Holy Spirit", "God's kingdom is not about food and drink. It is about doing right, living at peace and the joy the Holy Spirit gives."],
       ["14:19", "Let us pursue what leads to peace", "Make every effort to do what brings peace and builds each other up."],
     ],
     bg: [
