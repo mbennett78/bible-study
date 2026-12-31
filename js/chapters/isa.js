@@ -307,7 +307,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
     refs: [["REV.14", "Revelation 14:8", "Fallen is Babylon the great"], ["REV.18", "Revelation 18:2", "Babylon has fallen"]],
   },
   22: {
-    intro: "Jerusalem celebrates on the rooftops while disaster comes. They check their weapons and water supply \"but you did not look to the One who made it.\" Instead of repenting they say, \"Let us eat and drink, for tomorrow we die!\" The proud steward Shebna will be replaced by Eliakim, on whose shoulder God will place the key of the house of David.",
+    intro: "Jerusalem celebrates on the rooftops while disaster comes. They check their weapons and water supply, \"but you did not look to the One who made it.\" Instead of repenting they say, \"Let us eat and drink, for tomorrow we die!\" The proud steward Shebna will be replaced by Eliakim, on whose shoulder God will place the key of the house of David.",
     v: [
       ["22:11", "You did not look to the One who made it", "Jerusalem prepared for siege by storing water and fixing walls, but they never looked to the God who planned it all."],
       ["22:13", "Let us eat and drink, for tomorrow we die!", "God called for weeping and repentance, but the people feasted instead: let us eat and drink, for tomorrow we die. Paul quotes this in 1 Corinthians 15:32."],

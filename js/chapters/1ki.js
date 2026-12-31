@@ -137,7 +137,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
       ["8:56", "Not one word has failed", "Of all God's good promises through Moses."],
     ],
     bg: [
-      ["Heavens, cannot contain You", "At the temple's dedication, Solomon prayed, \"The heavens, even the highest heavens, cannot contain You, much less this temple I have built.\" (8:27). He asked God to hear prayers toward this place, even from foreigners (8:41-43).", "good", ["house", "provan"]],
+      ["Heavens, cannot contain You", "At the temple's dedication, Solomon prayed, \"The heavens, even the highest heavens, cannot contain You, much less this temple I have built\" (8:27). He asked God to hear prayers toward this place, even from foreigners (8:41-43).", "good", ["house", "provan"]],
       ["A feast in the fall", "The dedication came at the Feast of Tabernacles, when the harvest was in and families camped in shelters to remember the wilderness years. People came from the far north to the border of Egypt (8:65). The cloud that filled the temple was the same sign Israel had seen over the tabernacle (Exodus 40:34).", "strong", ["cam_1ki_8"]],
     ],
     refs: [["2CH.6", "2 Chronicles 6", "Solomon's prayer"], ["2CH.7", "2 Chronicles 7:1-3", "Fire falls"], ["DAN.6", "Daniel 6:10", "Daniel prays toward Jerusalem"]],

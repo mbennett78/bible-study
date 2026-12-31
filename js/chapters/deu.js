@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_nash_cul: { text: "Nash Papyrus, Lines of Thought, Cambridge University Library", url: "https://exhibitions.lib.cam.ac.uk/linesofthought/?p=104" },
   web_jews_jesus: { text: "What Do Jews Believe About Jesus?, My Jewish Learning", url: "https://www.myjewishlearning.com/article/what-do-jews-believe-about-jesus/" },
   web_yale_hammurabi: { text: "The Code of Hammurabi, in English, Yale Law School", url: "https://avalon.law.yale.edu/ancient/hamcode.asp" },
   web_louvre_mesha: { text: "Stele of Mesha, Louvre Museum", url: "https://collections.louvre.fr/en/ark:/53355/cl010120339" },
@@ -126,7 +127,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["craigie", "block"] }, 
   6: {
     intro: "The heart of Deuteronomy: \"Hear, O Israel: The LORD our God, the LORD is One. And you shall love the LORD your God with all your heart and with all your soul and with all your strength.\" Parents must teach these words to their children at home and on the road, at bedtime and at breakfast, and never forget the God who brought them out of slavery.",
     bg: [
-      ["A small, very old paper", "People have carried these words for a long time. A scrap called the Nash Papyrus, from Egypt, has the Ten Commandments and \"Hear, O Israel\" on it (6:4). It is about 2,100 years old. Before the Dead Sea Scrolls were found, it was the oldest piece of Hebrew Bible text known.", "strong", ["web_nash"]],
+      ["A small, very old paper", "People have carried these words for a long time. A scrap called the Nash Papyrus, from Egypt, has the Ten Commandments and \"Hear, O Israel\" on it (6:4). It is about 2,100 years old. Before the Dead Sea Scrolls were found, it was the oldest piece of Hebrew Bible text known.", "strong", ["web_nash", "web_nash_cul"]],
     ],
     views: [["The Shema (6:4-9)", "Jewish people call these verses the Shema, from the Hebrew word for \"hear.\" Many say them every morning and evening, as verse 7 describes. For many Jewish people these are the most important words of their faith. They believe that God is one and could not also be a man. Christians also believe in one God, and believe that He is Father, Son and Holy Spirit.", ["web_shema", "web_jews_jesus"], true]],
     v: [
@@ -246,7 +247,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["craigie", "block"] }, 
     refs: [["LEV.11", "Leviticus 11", "Clean and unclean animals"], ["1TH.4", "1 Thessalonians 4:13", "Do not grieve as those who have no hope"]],
   },
   15: {
-    intro: "Every seventh year debts are cancelled. Do not be hardhearted or tightfisted toward a poor brother; give freely. Hebrew servants go free in the seventh year, sent away generously, because \"remember that you were slaves in the land of Egypt, and the LORD your God redeemed you.\"",
+    intro: "Every seventh year debts are cancelled. Do not be hardhearted or tightfisted toward a poor brother; give freely. Hebrew servants go free in the seventh year, sent away generously, for God tells them, \"Remember that you were slaves in the land of Egypt, and the LORD your God redeemed you.\"",
     v: [
       ["15:4", "There will be no poor among you", "There need be no poor among you, God says, if you fully obey. It was the goal God set before His people."],
       ["15:7-8", "You are to open your hand", "If a fellow Israelite is in need, do not be hard-hearted or tight-fisted. Open your hand wide and lend whatever they need."],

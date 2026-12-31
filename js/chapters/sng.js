@@ -57,7 +57,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["carr", "duguid"] }, {
       ["The rose of Sharon", "The Sharon was the fertile coastal plain of Israel, covered with wildflowers in spring. The \"rose of Sharon\" (2:1) was probably a crocus or similar bulb flower rather than a rose. She calls herself a simple wildflower; he calls her a lily among thorns (2:2).", "good", ["longmanS", "carr"]],
       ["Spring in Israel", "\"The winter is past, the rain is over and gone\" (2:11). It rains in Israel mostly in the cool months, and then hardly at all until fall. For a few weeks in spring the hills are covered with flowers. Turtledoves are away for the winter and come back in early April, so their voice meant that spring was here (2:12).", "strong", ["cam_sng_2", "ell_sng_2"]],
     ],
-    w: [["חֲבַצֶּלֶת", "chavatselet", "H2261", "crocus, meadow flower", "A spring flower. Isaiah 35:1 uses the same word: the desert will \"it will bloom profusely.\"", ["halot", "duguid"]]],
+    w: [["חֲבַצֶּלֶת", "chavatselet", "H2261", "crocus, meadow flower", "A spring flower. Isaiah 35:1 uses the same word: the desert will \"bloom profusely.\"", ["halot", "duguid"]]],
     refs: [["SNG.8", "Song of Songs 8:4", "The refrain repeated"], ["1CO.13", "1 Corinthians 13:4-7", "Love is patient"]],
   },
   3: {

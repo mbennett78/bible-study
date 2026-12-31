@@ -193,7 +193,7 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "carson"] }, {
     ],
     bg: [
       ["Chorazin, Bethsaida and Capernaum", "The three towns Jesus warns lay within a few miles of each other at the north end of the Sea of Galilee, where He did most of His miracles. At Chorazin, archaeologists found a black basalt synagogue and a carved stone seat like the \"Moses' seat\" Jesus mentions in 23:2.", "good", ["keener", "blomberg"]],
-      ["John in prison", "John was being held at Machaerus, Herod Antipas's fortress east of the Dead Sea, because he had spoken against the ruler's marriage. When Jesus asked about \"A man dressed in fine clothes?\" in kings' palaces (11:8), people may well have thought of Herod's court, the very place where John was a prisoner.", "good", ["cam_mat_14", "jos_18_5_2", "cam_mat_11"]],
+      ["John in prison", "John was being held at Machaerus, Herod Antipas's fortress east of the Dead Sea, because he had spoken against the ruler's marriage. When Jesus spoke of \"a man dressed in fine clothes\" and of kings' palaces (11:8), people may well have thought of Herod's court, the very place where John was a prisoner.", "good", ["cam_mat_14", "jos_18_5_2", "cam_mat_11"]],
     ],
     w: [["ζυγός", "zygos", "G2218", "yoke", "The wooden bar that joined oxen for work. Jewish teachers spoke of taking on \"the yoke of the Law.\" Jesus offers His own yoke, which is easy, because He walks beside us.", ["bdag", "carson"]]],
     refs: [["ISA.35", "Isaiah 35:5-6", "The blind see"], ["MAL.3", "Malachi 3:1", "My messenger"], ["JER.6", "Jeremiah 6:16", "Rest for your souls"], ["LUK.7", "Luke 7:18-35", "The same"]],
@@ -468,7 +468,7 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "carson"] }, {
     bg: [
       ["Pontius Pilate in history", "Pilate governed Judea for Rome from AD 26 to 36. In 1961 a stone found at Caesarea on the coast was found to name \"Pontius Pilate, prefect of Judea.\" Josephus and the Roman historian Tacitus also mention him; Tacitus says Christ was executed under Pilate (Annals 15.44).", "strong", ["keener", "blomberg"]],
       ["A nail that was found", "Crucifixion was so shameful that ancient writers said little about it. In 1968 a tomb in Jerusalem was found to hold the bones of a man named Yehohanan, with an iron nail still through his heel. It shows that a crucified man could be given a family burial, just as Joseph of Arimathea gave Jesus.", "strong", ["zias"]],
-      ["Pilate's name in stone", "For a long time, Pilate was known only from books. In 1961 a block of limestone found at Caesarea, on the coast, turned out to have his name carved in Latin, with his title, prefect of Judea. It dates from his own lifetime and is now in the Israel Museum.", "strong", ["web_im_pilate", "web_pilate"]],
+      
     ],
     w: [["Γολγοθᾶ", "Golgotha", "G1115", "Golgotha, place of a skull", "An Aramaic name meaning \"skull.\" The Latin word for skull, calvaria, gives us the name Calvary.", ["bdag", "france"]]],
     refs: [["PSA.22", "Psalm 22", "Forsaken, pierced, mocked"], ["ISA.53", "Isaiah 53:7-9", "Silent like a lamb; buried with the rich"], ["MRK.15", "Mark 15", "The crucifixion"], ["HEB.10", "Hebrews 10:19-22", "Through the veil"]],

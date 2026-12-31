@@ -66,7 +66,7 @@ export default makeBook({ lang: "Greek", sources, use: ["mooJ", "mcknight"] }, {
       ["3:4", "They are steered by a very small rudder", "A tiny rudder steers a huge ship. The tongue is small but can steer the direction of a whole life."],
       ["3:5", "Consider how small a spark sets a great forest ablaze", "One spark can burn a whole forest. One careless word can do damage that spreads far beyond what we meant."],
       ["3:8", "No man can tame the tongue", "People have tamed every kind of animal, but no one can tame the tongue alone. We need God's help with our words."],
-      ["3:10", "Out of the same mouth come blessing and cursing", "Praising God and then cursing people made in His image (3:9) from the same mouth \"this should not be.\""],
+      ["3:10", "Out of the same mouth come blessing and cursing", "Praising God and then cursing people made in His image (3:9) from the same mouth: \"this should not be!\""],
       ["3:17", "The wisdom from above is first of all pure, then peace-loving, gentle", "True wisdom is shown less by cleverness than by character: pure, peaceful, gentle, open to reason, merciful and sincere."],
       ["3:18", "Peacemakers who sow in peace reap the fruit of righteousness", "Peacemakers are like farmers. They plant peace, and a harvest of righteousness grows from it."],
     ],
