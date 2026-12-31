@@ -38,19 +38,44 @@ export function lookCloser(parts, before) {
   return [painting.hush ? seenFrom([...spot, 1.5], [...spot, 1.5], parts) : seenFrom([...spot, 1.7], [...spot, 1.3], parts)];
 }
 
-// Where to look from to see these people from close by, [x, y, zoom]: cast is [name, x, size, options], as in
-// drawScene (pages-short-stories.js). Nothing when someone walks in or out, or when they fill the scene already.
-export function closeTo(cast) {
-  if (!cast.length || cast.some(([, , , { comes, goes } = {}]) => comes || goes)) return undefined;
-  const edges = cast.flatMap(([, x, size]) => [x - size * 0.42, x + size * 0.42]);
+/* ---------- A page with people who stand and talk ---------- */
+// The people of a page, when that is all there is in front of the painting and nobody walks in or out: anything
+// drawn over them, or a movement of its own, means the page was put together by hand and stays as it is.
+const cast = (parts) => {
+  const first = parts.findIndex(({ name }) => name);
+  const people = first < 0 ? [] : parts.slice(first);
+  const changesFace = ({ at, x }) => !at || people.some((other) => !other.at && other.x === x);
+  return parts[0].place && people.every((one) => one.name && changesFace(one)) ? people : [];
+};
+
+// Three or more people never stand in a straight row: beside the main one, the largest, every other person stands a
+// little farther back and the next a little nearer. Whoever has a place of their own (y) keeps it.
+const ROW = 187;
+export function inGroups(parts) {
+  const people = cast(parts);
+  const row = people.filter(({ y, at }) => y === ROW && !at);
+  if (row.length < 3) return parts;
+  const main = row.reduce((most, { size }, i) => (size > row[most].size ? i : most), 0);
+  const placed = people.map((one) => {
+    const beside = one.y === ROW ? Math.abs(row.findIndex(({ x }) => x === one.x) - main) : 0;
+    if (!beside) return one;
+    return beside % 2 ? { ...one, y: 178, size: Math.round(one.size * 0.94) } : { ...one, y: 192 };
+  });
+  return [...parts.slice(0, parts.length - people.length), ...placed.sort((a, b) => a.y - b.y)];
+}
+
+// Where to look from to see the people from close by, [x, y, zoom]. Nothing when they fill the scene already.
+function closeTo(parts) {
+  const people = cast(parts);
+  if (!people.length || people.some(({ comes, goes }) => comes || goes)) return undefined;
+  const edges = people.flatMap(({ x, size }) => [x - size * 0.42, x + size * 0.42]);
   const [left, right] = [Math.max(0, Math.min(...edges)), Math.min(360, Math.max(...edges))];
-  const top = Math.min(...cast.map(([, , size, { y = 187 } = {}]) => y - size));
-  const zoom = Math.min(1.5, 360 / (right - left + 16), 200 / (200 - top + 14));
+  const zoom = Math.min(1.5, 360 / (right - left + 16), 200 / (214 - Math.min(...people.map(({ y, size }) => y - size))));
   return zoom < 1.14 ? undefined : [(left + right) / 2, 200, zoom];
 }
 // Pages in the same place take turns: the whole place, and then its people from close by, so a talk that goes on
 // for some pages isn't seen from one spot all the time.
 export function comeNear(parts, seenWhole) {
-  const { closer } = parts[0] || {};
-  return closer && seenWhole ? [{ group: parts, around: [180, 100], at: { 0: view(closer) } }] : parts;
+  const closer = seenWhole && closeTo(parts);
+  return closer ? [{ group: parts, around: [180, 100], at: { 0: view(closer) } }] : parts;
 }

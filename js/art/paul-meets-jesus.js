@@ -52,8 +52,7 @@ const isBaptized = () => {
   // He goes down under the water and comes up again.
   const down = (t) => (t < 3 || t > 7.4 ? 0 : 92 * Math.sin((Math.PI * (t - 3)) / 4.4) ** 0.8);
   const line = (y) => (LINE - y);
-  return at("rocky_spring_oasis",
-    paint(shaded(["#8fdce0", "#4fb4c2", "#2f8ba3"], (water) => `<path d="M-10 136 C 40 122, 110 128, 180 124 S 320 122, 370 138 V 210 H -10 Z" fill="${water}" stroke="#d9f3f3" stroke-width="2"/>`)),
+  return at("spring_pool",
     together([put(ANANIAS, 126, 200, 120, { ...air, ...still })], { held: [0, 0, 1, 1, 0, line(0)], at: timeline(DIPS)([0, DIPS], () => [0, 0, 1, 1, 0, line(0)]) }),
     together([put("paul_praying", 196, 198, 116, { ...air, ...still })], { held: [0, 0, 1, 1, 0, line(0)], at: timeline(DIPS)([0, 3, ...fromTo(3.1, 7.4, 14), DIPS], (t) => [0, down(t), 1, 1, 0, line(down(t))]) }),
     ...[126, 196].map((x) => paint(`<path d="M${x - 42} ${LINE} q 10 -4 21 0 t 21 0 t 21 0 t 21 0" fill="none" stroke="#e8fbfb" stroke-width="2" stroke-linecap="round"/><path d="M${x - 30} ${LINE + 8} q 10 -3 20 0 t 20 0 t 20 0" fill="none" stroke="#d3f1f3" stroke-width="1.500" stroke-linecap="round"/>`, { loop: "drift" })),
@@ -64,17 +63,12 @@ const isBaptized = () => {
 /* ---------- Down the wall in a basket ---------- */
 const DOWN = 14;
 const WALL_X = 116;
-const stones = Array.from({ length: 11 }, (_, row) => `<path d="M0 ${row * 18 + 4} H 214 ${Array.from({ length: 6 }, (_, i) => `M${i * 40 + (row % 2) * 20} ${row * 18 + 4} v18`).join(" ")}"/>`).join("");
-const WALL = shaded(["#8d88b4", "#6c6897", "#4f4b78"], (stone) => `<path d="M-6 -6 H 214 V 188 H -6 Z" fill="${stone}" stroke="#2f2b50" stroke-width="2.200"/><g fill="none" stroke="#45416c" stroke-width="1.300" opacity=".75">${stones}</g>`);
-// The window, and the wall above it, are drawn over the rope, so that it comes out at the sill.
-const ABOVE = `<path d="M${WALL_X - 34} -4 h68 v24 h-68 Z" fill="#8984b1"/><path d="M${WALL_X - 34} 4 h68 M${WALL_X - 6} 4 v16" stroke="#45416c" stroke-width="1.300"/>`;
-const WINDOW = `<path d="M${WALL_X - 30} 62 V 34 C ${WALL_X - 30} 6, ${WALL_X + 30} 6, ${WALL_X + 30} 34 V 62 Z" fill="#f0bf68" stroke="#2f2b50" stroke-width="3"/>`;
-const SILL = `<path d="M${WALL_X - 37} 60 h74 v8 h-74 Z" fill="#9a95bd" stroke="#2f2b50" stroke-width="2"/>`;
+const WINDOW = `<path d="M${WALL_X - 30} 62 V 34 C ${WALL_X - 30} 6, ${WALL_X + 30} 6, ${WALL_X + 30} 34 V 62 Z" fill="#f0bf68" stroke="#3a2f3c" stroke-width="3"/>`;
+const SILL = `<path d="M${WALL_X - 37} 60 h74 v8 h-74 Z" fill="#8f86a0" stroke="#3a2f3c" stroke-width="2"/>`;
 const BASKET_BACK = `<ellipse cx="${WALL_X}" cy="98" rx="30" ry="7" fill="#6e4420" stroke="${INK}" stroke-width="1.600"/>`;
 const BASKET = shaded(["#e2b574", "#c08c4c", "#8a5a2b"], (straw) => `<path d="M${WALL_X - 30} 98 C ${WALL_X - 28} 118, ${WALL_X - 24} 128, ${WALL_X - 18} 130 H ${WALL_X + 18} C ${WALL_X + 24} 128, ${WALL_X + 28} 118, ${WALL_X + 30} 98 C ${WALL_X + 18} 106, ${WALL_X - 18} 106, ${WALL_X - 30} 98 Z" fill="${straw}" stroke="${INK}" stroke-width="1.800"/><path d="M${WALL_X - 28} 110 q 28 9 56 0 M${WALL_X - 25} 120 q 25 7 50 0 M${WALL_X - 14} 104 v26 M${WALL_X} 105 v25 M${WALL_X + 14} 104 v26" fill="none" stroke="#7a4f24" stroke-width="1.300" opacity=".8"/>`);
 const ROPES = `<path d="M${WALL_X - 20} -60 L ${WALL_X - 29} 98 M${WALL_X + 20} -60 L ${WALL_X + 29} 98" stroke="#5a3a1c" stroke-width="3.400" stroke-linecap="round"/><path d="M${WALL_X - 20} -60 L ${WALL_X - 29} 98 M${WALL_X + 20} -60 L ${WALL_X + 29} 98" stroke="#d3a566" stroke-width="1.900" stroke-linecap="round"/>`;
-const downTheWall = () => at("desert_night",
-  paint(WALL),
+const downTheWall = () => at("city_wall_night",
   together([paint(BASKET_BACK), together([put("paul", WALL_X, 142, 80, { ...air, ...still })], { within: [[WALL_X - 40, 20], [WALL_X + 40, 20], [WALL_X + 40, 116], [WALL_X - 40, 116]] }), paint(BASKET), paint(ROPES)], {
     around: [WALL_X, 40], held: [0, 30, 1],
     // Hand over hand, a little at a time, swinging just a bit.
@@ -83,8 +77,9 @@ const downTheWall = () => at("desert_night",
       return [0, 56 * (s - Math.sin(s * 6 * 2 * Math.PI) / (6 * 2 * Math.PI)), 1, 1, s > 0 && s < 1 ? 0.9 * Math.sin(t * 1.9) : 0];
     }),
   }),
-  paint(ABOVE), paint(WINDOW),
-together([put("young_man_standing_blue", WALL_X - 13, 92, 72, { ...air, ...still }), put("young_man_standing_gold", WALL_X + 14, 90, 72, { ...air, ...still, ...LEFT })], { within: [[WALL_X - 28, 14], [WALL_X + 28, 14], [WALL_X + 28, 61], [WALL_X - 28, 61]] }),
+  // The window, and the wall above it, come over the rope, so that it comes out at the sill.
+  together([backdrop("city_wall_night")], { within: [[WALL_X - 30, 0], [WALL_X + 30, 0], [WALL_X + 30, 22], [WALL_X - 30, 22]] }), paint(WINDOW),
+  together([put("young_man_standing_blue", WALL_X - 13, 92, 72, { ...air, ...still }), put("young_man_standing_gold", WALL_X + 14, 90, 72, { ...air, ...still, ...LEFT })], { within: [[WALL_X - 28, 14], [WALL_X + 28, 14], [WALL_X + 28, 61], [WALL_X - 28, 61]] }),
   paint(SILL),
 );
 
