@@ -172,8 +172,9 @@ const sceneHtml = (group) => {
 };
 
 // A true story, or a scene from a film, that fits these chapters. Folded, for whoever wants more to read.
+// A guide about something else in the same chapters leaves it out (`story: false`).
 const storyHtml = (group) => {
-  const story = sceneFor(group)?.story;
+  const story = guideFor(group)?.story !== false && sceneFor(group)?.story;
   return story
     ? `<details class="dv-extra dg-story"><summary>A story to go with it: ${esc(story.title)}</summary>${outsideHtml(story)}
       <p class="dg-try"><b>Talk about it:</b> ${esc(story.talk)}</p></details>`
