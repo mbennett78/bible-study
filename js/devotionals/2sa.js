@@ -145,7 +145,7 @@ export default {
     title: "Beans, blankets and honey",
     verse: "29",
     quote: "The people have become hungry, exhausted, and thirsty in the wilderness.",
-    read: "Absalom gets two pieces of advice, and he takes the one that sounds grander. A servant girl, two young men and a woman with a well help David get away. Ahithophel, whose advice is turned down, takes his own life. At the end, three men bring David beds, bowls, bread, honey and cheese, because they've seen that everyone is worn out.",
+    read: "Absalom gets two pieces of advice, and he takes the one that sounds grander. A servant girl, two young men and a woman with a well help David get away. Ahithophel, whose advice is turned down, takes his own life. At the end, three men bring David beds, bowls, beans, honey and cheese, because they've seen that everyone is worn out.",
     reflect: "Who has been there with the beds and beans in your life?",
     extra: [{ about: "Everyday life", ask: "Which advice do you like: the kind that flatters you or the kind that works?" }],
   },

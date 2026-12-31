@@ -301,7 +301,7 @@ export default {
     title: "A well in the desert",
     verse: "19",
     quote: "Then God opened her eyes, and she saw a well of water.",
-    read: "There is laughter in one tent, and sorrow outside it. Hagar has been sent away with her boy and a skin of water, and the water is gone. She sits a little way off because she can't bear to watch. God asks her what's wrong.",
+    read: "There is laughter in one tent, and sorrow outside it. Hagar has been sent away with her boy and a skin of water, and the water is gone. She sits a little way off because she can't bear to watch. God hears the boy, and an angel calls to her and tells her not to be afraid.",
     reflect: "Who may be sitting a little way off today, where nobody can see?",
     extra: [{ about: "A closer look", ask: "God hears the boy's voice. The name Ishmael means “God hears.” When have you felt heard?" }],
   },

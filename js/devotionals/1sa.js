@@ -194,7 +194,7 @@ export default {
     title: "The one they forgot to mention",
     verse: "7",
     quote: "For man sees the outward appearance, but the LORD sees the heart.",
-    read: "Jesse brings out seven sons, one after another, and each looks like a king. Samuel has to ask if there are any more. “There is still the youngest,” Jesse says, “but he is tending the sheep.”",
+    read: "Jesse brings out seven sons, one after another, and Samuel is sure at first that the oldest is the one. God says no, and no again to each of the others. Samuel has to ask if there are any more. “There is still the youngest,” Jesse says, “but he is tending the sheep.”",
     reflect: "What do you wish that people could see in you?",
     extra: [{ about: "Music", ask: "Later in the chapter, David's playing helps Saul feel better. What music does that for you?" }],
     more: [{ who: "Orange View Church of Christ", what: "David", url: "https://followthebible.com/devotional/david-a-heart-after-god" }],
