@@ -30,3 +30,21 @@ export const templeGoesUp = () => [
   someone("solomon", 62, { size: 116 }),
   someone("old_man_joyful", 232, { size: 96, ...LEFT, hops: true, start: 9 }), someone("young_woman_joyful_gold", 280, { size: 94, ...LEFT, hops: true, start: 9.4 }), 
 ];
+
+// Hiram's logs, tied together in rafts, float down the sea past the men who watch (1 Kings 5:8-9).
+export const ON_THE_SEA = 14;
+const log = (y, x) =>
+  `<path d="M${x} ${y - 3.4} H ${x + 62} C ${x + 65} ${y - 3}, ${x + 65} ${y + 3}, ${x + 62} ${y + 3.4} H ${x} Z" fill="#a5613c"/><ellipse cx="${x}" cy="${y}" rx="2.4" ry="3.4" fill="#e2b483"/>`;
+const RAFT = `<g stroke="#4f2c18" stroke-width="1.2" stroke-linejoin="round"><path d="M-6 9 C 10 13, 56 13, 74 8" fill="none" stroke="#eaf7fb" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>${log(-4, 6)}${log(1, 3)}${log(6, 0)}<path d="M20 -8 L 15 10 M52 -8 L 47 10" fill="none" stroke="#e8d5a4" stroke-width="2.2"/></g>`;
+const floats = (x, y, size) =>
+  paint(`<g transform="translate(${x} ${y}) scale(${size})">${RAFT}</g>`, {
+    pace: "linear", around: [x, y],
+    at: timeline(ON_THE_SEA)(fromTo(0, ON_THE_SEA, 14), (t) => [(t / ON_THE_SEA) * 88, Math.sin(t * 1.6 + x) * 1.1, 1, 1]),
+  });
+export const logsAtSea = () => [
+  backdrop("sea_of_galilee"),
+  floats(150, 84, 0.62),
+  floats(62, 98, 0.95),
+  someone("man_green", 60, { size: 108 }),
+  someone("man_blue", 306, { size: 106, flip: true }),
+];

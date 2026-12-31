@@ -52,8 +52,8 @@ import {
 } from "./at-mount-sinai.js";
 import { COMES, ROUT, chariotsCome, theyRunAway } from "./deborah-and-barak.js";
 import { LIMPS, WRESTLES, limps, wrestles } from "./jacob-wrestles.js";
-import { FAR_OFF, farOff } from "./lot-is-led-out.js";
-import { GOES_UP, templeGoesUp } from "./the-temple-goes-up.js";
+import { FAR_OFF, farOff, smokeOnThePlain } from "./lot-is-led-out.js";
+import { GOES_UP, ON_THE_SEA, logsAtSea, templeGoesUp } from "./the-temple-goes-up.js";
 import { NEW_TESTAMENT } from "./pages-full-stories-new.js";
 import { PSALMS_AND_LETTERS } from "./pages-psalms-and-letters.js";
 import {
@@ -363,6 +363,17 @@ const OLD_TESTAMENT = {
         ],
       ],
       [
+        3,
+        "Lot makes a big meal for them. He bakes bread, and they eat together.",
+        "home_night",
+        [
+          ["man_blue", 78, 112, { talks: true }],
+          ["bread_on_table", 160, 66, { y: 198, loop: "" }],
+          ["young_man_standing_gold", 236, 112, LEFT],
+          ["young_man_standing_blue", 300, 112, LEFT],
+        ],
+      ],
+      [
         12,
         "The people of the city have done terrible things. The angels tell Lot to take his family and get out.",
         "home_night",
@@ -387,7 +398,7 @@ const OLD_TESTAMENT = {
       ],
       [
         17,
-        "The angels say to run and not look back. God lets Lot go to a little town nearby.",
+        "The angels tell them to run for their lives. They must not look back, and they must not stop!",
         "desert_road_dawn",
         [
           ["man_blue", 230, 112, { comes: -1 }],
@@ -396,9 +407,35 @@ const OLD_TESTAMENT = {
         ],
       ],
       [
+        20,
+        "The mountains are too far away for Lot. He asks if he may run to a little town nearby, and the angel says yes.",
+        "desert_hills",
+        [
+          ["man_blue_sad", 128, 112, { talks: true }],
+          ["girl_scared", 68, 86],
+          ["young_man_standing_gold", 232, 114, { ...LEFT, talks: true, start: 5 }],
+        ],
+      ],
+      [
+        23,
+        "When the sun comes up, Lot is at the little town. It is called Zoar.",
+        "village_road",
+        [
+          ["man_blue", 150, 112, { comes: -1 }],
+          ["girl_standing", 96, 88, { comes: -1 }],
+          ["girl_scared", 52, 86, { comes: -1 }],
+        ],
+        { light: 200 },
+      ],
+      [
         24,
         "The LORD sends fire on the city, and it is gone. Lot’s wife looks back, and she becomes a pillar of salt.",
         { seconds: FAR_OFF, hush: true, parts: farOff() },
+      ],
+      [
+        27,
+        "Early the next morning, Abraham looks down at the plain. He sees thick smoke going up, far away.",
+        { seconds: FAR_OFF, hush: true, parts: smokeOnThePlain() },
       ],
       [
         29,
@@ -924,10 +961,31 @@ const OLD_TESTAMENT = {
         ],
       ],
       [
+        6,
+        "They bring their sheep and cattle too, and everything they own. It is a long way to Egypt!",
+        "desert_palm_road",
+        [
+          ["lamb", 74, 58, { y: 194, comes: -1 }],
+          ["cow", 158, 96, { y: 196, comes: -1 }],
+          ["man_green", 244, 110, { comes: -1 }],
+          ["boy_standing", 306, 80, { comes: -1 }],
+        ],
+      ],
+      [
         28,
         "Joseph rides out to meet his father. He hugs him and cries for a long time.",
         "joseph_reunites_with_jacob",
         [],
+      ],
+      [
+        30,
+        "At last Jacob has seen Joseph’s face again. Now he knows that his son is still alive!",
+        "desert_oasis",
+        [
+          ["jacob_older_staff", 132, 118, { talks: true }],
+          ["joseph_egypt", 226, 120, LEFT],
+        ],
+        { light: 180 },
       ],
     ],
   ],
@@ -5090,6 +5148,55 @@ const OLD_TESTAMENT = {
           ["lamb", 200, 50, { y: 194 }],
           ["man_green", 252, 106, LEFT],
           ["young_woman_standing_rust", 312, 106, LEFT],
+        ],
+      ],
+    ],
+  ],
+  "1KI.5": [
+    "Solomon gets ready to build",
+    [
+      [
+        1,
+        "Hiram, the king of Tyre, was always a friend of David. Now he sends men to greet Solomon.",
+        "palace_throne",
+        [
+          ["solomon", 266, 120, LEFT],
+          ["man_blue", 60, 108, { comes: -1, bows: true, start: 3 }],
+          ["man_green", 128, 110, { comes: -1 }],
+        ],
+      ],
+      [
+        5,
+        "Solomon sends back a message. He is going to build a house for the LORD, and he needs tall, strong cedar trees.",
+        "palace_windows",
+        [
+          ["solomon", 96, 120, { talks: true }],
+          ["youth_rust", 200, 98, { ...LEFT, bows: true, start: 5 }],
+        ],
+      ],
+      [
+        7,
+        "King Hiram is so glad! He thanks the LORD for giving David such a wise son. Solomon may have all the wood he needs.",
+        "palace_throne",
+        [
+          ["king_red_arm_out", 112, 120, { talks: true }],
+          ["youth_rust", 230, 98, LEFT],
+        ],
+      ],
+      [
+        9,
+        "Hiram’s men tie the logs together and float them down the sea, all the way to Solomon.",
+        { seconds: ON_THE_SEA, parts: logsAtSea() },
+      ],
+      [
+        11,
+        "Year after year, Solomon gives Hiram wheat and olive oil for his family. The two kings are friends.",
+        "hill_country_olive_fig_trees",
+        [
+          ["solomon", 92, 118, { talks: true }],
+          ["grain_basket", 160, 56, { y: 196, loop: "" }],
+          ["grain_basket", 206, 56, { y: 196, loop: "" }],
+          ["king_red", 280, 118, LEFT],
         ],
       ],
     ],

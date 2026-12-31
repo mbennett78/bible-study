@@ -21,3 +21,11 @@ export const farOff = () => {
     walking(FAR_OFF, walkers.map(([name, x, size]) => put(name, x, 194, size, still)), [[0.8, 180, 194], [6.4, 180 + far, 194]], { step: 0.56, hop: 1.4, held: [far, 0] }),
   ];
 };
+
+// The next morning Abraham looks down from far away and sees the smoke go up (Genesis 19:27-28).
+export const smokeOnThePlain = () => [
+  backdrop("mountain_top"),
+  ...[[238, 62], [262, 50]].map(([x, size]) => put("far_smoke", x, 112, size, { ...still, shade: false, pace: "linear", around: [x, 112], held: [0, 0, 0.9, 1],
+    at: timeline(FAR_OFF)([0, 6, FAR_OFF], (t) => [0, 0, 0.9, 0.78 + (0.22 * t) / FAR_OFF]) })),
+  put("abraham", 110, 194, 122),
+];
