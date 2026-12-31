@@ -2,7 +2,7 @@
 import { backdrop, inTurn, paint, put, someone, storybook, together } from "./picture-book.js";
 import { WORKS, effort } from "./baby-moses.js";
 import { fromTo, MOMENT, onFoot, puff, splash, timeline, walking } from "./real-motion.js";
-import { beam, shadow, shine, table, prop } from "./scenery.js";
+import { beam, lightning as stroke, shadow, shine, table, prop } from "./scenery.js";
 
 const LEFT = { flip: true };
 const air = { shade: false };
@@ -149,7 +149,7 @@ const throwsSoot = () => palace(
 // Hail, drawn twice as tall as the scene so that it can fall without an end (do-rain in picture-book.css).
 const hail = Array.from({ length: 2 }, (_, half) => Array.from({ length: 24 }, (_, i) => `<circle cx="${((i * 59) % 210) + 150}" cy="${((i * 47) % 200) - half * 200}" r="${2.4 + (i % 3) * 0.9}"/>`).join("")).join("").replace(/^/, '<g fill="#f4f9ff" stroke="#8ea6bd" stroke-width=".9">') + "</g>";
 const STORM = 10;
-const BOLT = `<path d="M286 -4 L 268 34 L 282 32 L 262 74 L 300 28 L 285 30 L 302 -4 Z" fill="#fff6b8" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>`;
+const BOLT = stroke(282, -6, 40, 96);
 const strikes = [2.2, 6.4];
 const lightning = (svg, bright) => paint(svg, { held: [0, 0, bright > 0.5 ? 1 : 0], at: timeline(STORM)([0, ...strikes.flatMap((t) => [t - MOMENT, t, t + 0.5, t + 0.9]), STORM], (t) => [0, 0, strikes.some((s) => t >= s && t <= s + 0.5) ? bright : 0]) });
 const hailFalls = () => at("hail", together([paint(hail, { loop: "rain" })], { within: [[152, 0], [360, 0], [360, 200], [150, 200]] }), lightning(BOLT, 1), lightning(`<rect x="146" y="-10" width="224" height="130" fill="#ffffff"/>`, 0.22));
