@@ -84,14 +84,12 @@ export const GROUP_SCENES = {
     scene:
       "Jacob's family has grown into a people, and a new king who doesn't know about Joseph makes them slaves. He orders their baby boys killed. One is hidden in a basket on the Nile, and Pharaoh's own daughter raises him. Moses grows up, kills an Egyptian, and runs away. Forty years later, he sees a bush that burns and doesn't burn up.",
     story: {
-      kind: "A true story",
-      title: "The woman they called Moses",
-      read: "In 1849, Harriet Tubman escaped from slavery in Maryland. She was free, and she could have stayed safe. Instead she went back about thirteen times over ten years, and led some seventy people out. She told fifty or sixty more how to go. William Lloyd Garrison, who fought against slavery, called her “Moses.”",
-      more: "After 1850, the law made it even more dangerous, because people who escaped could be hunted down and sent back. In 1857 she brought out her own parents, who were old by then. Thomas Garrett, who helped many people get away, said that he had never met anyone with “more confidence in the voice of God.” Moses had gotten away from Egypt too. In Exodus 3 and 4, God asks him to go back for the others, and he has every reason ready why it should be someone else.",
-      from: [
-        { who: "National Park Service, updated March 11, 2017", url: "https://www.nps.gov/articles/harriet-tubman-and-the-underground-railroad.htm" },
-      ],
-      talk: "What would make a person go back to a place they had barely escaped from?",
+      kind: "From a film",
+      title: "A king who dreaded the microphone",
+      read: "“The King's Speech” won the Oscar for best picture. It's about King George VI, who had stuttered since he was eight. Now people everywhere could hear him on the radio, and a war was coming. Colin Firth, who played him, said that he'd “rather have been facing machine gun fire” than the microphone.",
+      more: "The king really did have help, from a speech therapist named Lionel Logue. Logue marked up the speeches with lines to show where to pause, and traded the hardest words for easier ones. The lessons in the film are partly guesses, since Logue never wrote down how he taught. David Seidler, who wrote the film, had stuttered as a boy himself. Moses tells God that he is “slow of speech and tongue” (4:10). God doesn't take that away in this chapter. He promises to be with his mouth, and sends his brother to stand next to him. The film is rated R for language.",
+      from: [{ who: "CBS News, 60 Minutes, February 20, 2011", url: "https://www.cbsnews.com/news/the-story-behind-the-kings-speech-12-06-2011" }],
+      talk: "What have you been able to do only because someone stood next to you?",
     },
   },
   "EXO.7": {
@@ -109,7 +107,7 @@ export const GROUP_SCENES = {
       kind: "From a film",
       title: "Two brothers and a sea",
       read: "“The Prince of Egypt” is an animated film from 1998. It tells the story through Moses and Rameses, who grow up as brothers and end up on opposite sides. The people who made it asked hundreds of religious leaders for advice along the way, and dozens and dozens of changes came out of it.",
-      more: "One was in a song. It had said that you can work miracles when you believe. Religious groups objected, and it became “There can be miracles when you believe.” It's a small change, but it moves the miracle out of our hands. The film also adds to the Bible and leaves things out. Exodus never says that Moses and the new Pharaoh were close, Aaron has a much bigger part there, and Moses is eighty, not a young man.",
+      more: "One was in a song. It had said that you can work miracles when you believe. Religious groups objected, and it became “There can be miracles when you believe.” It's a small change, but it moves the miracle out of our hands. The film also adds to the Bible and leaves things out. Exodus never says that Moses and the new Pharaoh were close. Aaron has a much bigger part in Exodus than in the film, and Moses is eighty.",
       from: [
         { who: "Christianity Today, December 1998", url: "https://www.christianitytoday.com/1998/12/hollywood-on-holy-ground/" },
         {
@@ -126,7 +124,7 @@ export const GROUP_SCENES = {
   },
   "EXO.20": {
     scene:
-      "In the third month after leaving Egypt, Israel camps at the foot of Mount Sinai. God reminds the people how He carried them, and asks if they will be His. They say yes. Three days later there is thunder, thick smoke and the sound of a horn, and God speaks the Ten Commandments. The people stand far away and tremble.",
+      "In the third month after leaving Egypt, Israel camps at the foot of Mount Sinai. God reminds the people how He carried them, and asks if they will be His. They say yes. On the third day there is thunder, thick smoke and the sound of a horn, and God speaks the Ten Commandments. The people stand far away and tremble.",
     story: {
       kind: "From a film, and a true story",
       title: "The runner who wouldn't race on Sunday",
@@ -145,6 +143,10 @@ export const GROUP_SCENES = {
     scene:
       "The people are still at Sinai. After the Ten Commandments come laws for ordinary life: servants, accidents, stolen animals, loans, foreigners, festivals. Moses writes it all down and reads it aloud, and the people promise to obey. Then he goes up the mountain into the cloud, and stays there forty days and forty nights.",
   },
+  "EXO.31": {
+    scene:
+      "Moses is alone with God on Mount Sinai, covered in cloud, for forty days and forty nights. God tells him how to build a tent where He will live among the people, down to the lampstand and the priests' clothes. Down below, everyone is waiting. In chapter 32 we find out how that goes.",
+  },
   "EXO.34": {
     scene:
       "Moses has been up on the mountain for forty days. The people think he isn't coming back, and Aaron makes them a golden calf. Moses comes down with the stone tablets and breaks them. Then he pleads with God for the people. God stays with them, tells Moses who He is, and writes the words again on new stone.",
@@ -152,6 +154,70 @@ export const GROUP_SCENES = {
   "EXO.40": {
     scene:
       "Now they build. The people bring gold, cloth, wood and yarn until Moses has to tell them to stop. Bezalel, Oholiab and many others make the tent, the ark, the lamp and the priests' clothes, just as God had said. It goes up on the first day of the second year. A cloud covers it, and God's glory fills it.",
+  },
+  "LEV.7": {
+    scene:
+      "The tent is finished, and God's glory has filled it. Israel is still camped at Mount Sinai. Now God speaks to Moses from the tent and tells him how people may come near: with animals, grain, oil and bread, to say sorry, to say thank you, or to give themselves to Him.",
+  },
+  "LEV.10": {
+    scene:
+      "Aaron and his four sons become Israel's priests. Moses washes them, dresses them and pours oil on them, and they stay at the tent for seven days. On the eighth day they begin, God's fire comes down, and the people shout and bow low. Then, all at once, it goes terribly wrong.",
+  },
+  "LEV.15": {
+    scene:
+      "The next chapters are about daily life in the camp: which animals may be eaten, what a mother does after giving birth, what to do about a skin disease or mold in a house. “Unclean” here isn't the same as sinful. It means that a person can't come to God's tent yet, and there's a way back.",
+  },
+  "LEV.17": {
+    scene:
+      "Two of Aaron's sons have died at the tent. Now God tells Aaron how he may come in. Once a year, on the Day of Atonement, he goes behind the curtain, for himself first and then for everyone. A goat carries the people's sins off into the wilderness. Chapter 17 says why blood is not to be eaten.",
+  },
+  "LEV.20": {
+    scene:
+      "Israel used to live in Egypt, and is on the way to Canaan. God tells them not to live as people do in either place. The rules reach into the family, the field, the market and the court. In the middle of them stands a sentence that Jesus will quote: “Love your neighbor as yourself.”",
+  },
+  "LEV.25": {
+    scene:
+      "First come rules for the priests. Then God gives Israel a calendar: a rest every seventh day, feasts in spring and fall, a rest for the land every seventh year. After seven times seven years comes the Jubilee, when land goes back to the families that sold it, and people who sold themselves go free.",
+  },
+  "LEV.27": {
+    scene:
+      "Israel is still at Mount Sinai, and Leviticus is nearly done. God lays out two roads. If they listen, there will be rain, bread and peace. If they won't, they will lose the land. Even then He leaves a way back. A last chapter is about promises made to God, and keeping them.",
+  },
+  "NUM.4": {
+    scene:
+      "It's a little more than a year since Israel left Egypt, and they're about to leave Mount Sinai. Before they go, they're counted and given places. God's tent stands in the middle, with the Levites around it and three tribes on each side. The Levites learn who will carry what.",
+  },
+  "NUM.9": {
+    scene:
+      "The people are still camped at Sinai, getting ready. God gives the priests the words to bless them with. Leaders from all twelve tribes bring gifts, one each day, and every gift is the same. They keep the Passover again. When the cloud over the tent lifts, they'll go. When it settles, they'll stop.",
+  },
+  "NUM.12": {
+    scene:
+      "After almost a year at Mount Sinai the cloud lifts, and Israel sets out. Before long the people are complaining. They miss the fish and cucumbers of Egypt. Moses is so tired of it that he asks God to let him die. Then his own sister and brother speak against him.",
+  },
+  "NUM.14": {
+    scene:
+      "Israel reaches the edge of the land that God has promised. Twelve men go in to look at it for forty days. They all see the same land, but they don't all say the same thing about it. The whole camp stays up that night, crying. What they decide will cost them forty years.",
+  },
+  "NUM.17": {
+    scene:
+      "The people have been turned back into the wilderness. A Levite named Korah and 250 leaders stand up to Moses and Aaron. Who says these two should be in charge? Many people die. At the end, a dry stick with Aaron's name on it grows blossoms and almonds.",
+  },
+  "NUM.21": {
+    scene:
+      "The long years in the wilderness are nearly over. Miriam dies, and there's no water. Moses strikes a rock that he was told to speak to, and God tells him that he won't lead the people into the land. Aaron dies on a mountain. Then come poisonous snakes, a bronze one on a pole, and the first battles on the way in.",
+  },
+  "NUM.25": {
+    scene:
+      "Israel is camped on the plains of Moab, across the Jordan from Jericho. Balak, the king of Moab, is afraid of them. He sends far away for a man named Balaam to put a curse on them. Israel seems to know nothing about it. But afterward, in their own camp, they get into trouble by themselves.",
+  },
+  "NUM.30": {
+    scene:
+      "The people who came out of Egypt as adults have died in the wilderness, all but a few. Israel is counted again, and these are their children. Five sisters ask for their father's land. Moses climbs a mountain to see the country he won't enter, and lays his hands on Joshua, who will lead after him.",
+  },
+  "NUM.36": {
+    scene:
+      "Israel is still on the plains of Moab, with only the river left to cross. They fight Midian, in a chapter that is hard to read. Two tribes ask to settle on this side. Moses lists every place they've camped since Egypt, and God marks out the borders, the Levites' towns and the cities of refuge.",
   },
   "JOB.3": {
     scene:
@@ -226,7 +292,7 @@ export const GROUP_SCENES = {
   },
   "JHN.7": {
     scene:
-      "In Jerusalem, Jesus heals a man who has been ill for thirty-eight years, and because it's the Sabbath, some people want to kill Him for it. In Galilee He feeds more than five thousand from one boy's lunch and walks on the water. He says that He is the bread of life, and many leave Him. At the next feast, people argue about Him.",
+      "In Jerusalem, Jesus heals a man who has been ill for thirty-eight years, and because it's the Sabbath, some people want to kill Him for it. In Galilee He feeds more than five thousand from one boy's lunch and walks on the water. He says that He is the bread of life, and many leave Him. At a later feast, people argue about Him.",
   },
   "JHN.10": {
     scene:
@@ -234,8 +300,8 @@ export const GROUP_SCENES = {
     story: {
       kind: "A true story",
       title: "“Was blind, but now I see”",
-      read: "The man in John 9 says, “I was blind, but now I see!” (9:25). John Newton put nearly the same words into “Amazing Grace.” He had worked on slave ships. In 1747, a terrible storm at sea turned him toward God. But he didn't see everything at once.",
-      more: "After that storm he went back, and became the captain of slave ships himself. He left the sea in 1755, and later he became a minister. The hymn came out in 1779. It was 1787, forty years after the storm, when he wrote publicly against the slave trade, “a business at which my heart now shudders.” The healed man's eyes were opened in a day, but he too understands who Jesus is only step by step.",
+      read: "The man in John 9 says, “I was blind, but now I see!” (9:25). John Newton put nearly the same words into “Amazing Grace.” He had worked on slave ships. A terrible storm at sea turned him toward God. But he didn't see everything at once.",
+      more: "After that storm he went back, and became the captain of slave ships himself. He left the sea in 1755, and later he became a minister. The hymn came out in 1779. It was 1787, about forty years after the storm, when he wrote publicly against the slave trade, “a business at which my heart now shudders.” The healed man's eyes were opened in a day, but he too understands who Jesus is only step by step.",
       from: [
         { who: "Christianity Today, August 8, 2008", url: "https://www.christianitytoday.com/history/people/pastorsandpreachers/john-newton.html" },
         {

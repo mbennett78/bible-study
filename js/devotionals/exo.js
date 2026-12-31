@@ -310,6 +310,42 @@ export default {
     reflect: "What would you say to God about a promise you'd like to try again?",
     extra: [{ about: "Waiting", ask: "The people had to wait forty days without news. What do you tend to do when you're left waiting?" }],
   },
+  25: {
+    think: [
+      { about: "Giving", ask: "When have you given something because you wanted to, and not because you had to?" },
+      { about: "Home", ask: "What makes a place feel like someone really lives there?" },
+    ],
+    title: "A place to live among them",
+    verse: "8",
+    quote: "And they are to make a sanctuary for Me, so that I may dwell among them.",
+    read: "Moses is up on Mount Sinai. God asks for gifts, but only from people whose hearts move them to give: gold, yarn, goat hair, wood, oil. Out of those things they'll make a tent. The people live in tents, and God says that He'll live among them.",
+    reflect: "Where in an ordinary week are you most aware that God is near?",
+    extra: [{ about: "A closer look", ask: "God could have asked for anything from everyone. Why might He ask only the willing?" }],
+  },
+  28: {
+    think: [
+      { about: "Work", ask: "What do you wear that tells people what you do, or who you are?" },
+      { about: "Family", ask: "Whose names do you carry with you?" },
+    ],
+    title: "Names over his heart",
+    verse: "29",
+    quote: "Whenever Aaron enters the Holy Place, he shall bear the names of the sons of Israel over his heart on the breastpiece of judgment, as a continual reminder before the LORD.",
+    read: "Aaron's clothes are made with great care, in gold, blue, purple and scarlet. On his chest are twelve stones, each with the name of a tribe. When he goes in to God, he doesn't go in alone. He takes everybody's name with him, over his heart.",
+    reflect: "If you wore twelve names over your heart, whose would they be?",
+    extra: [{ about: "Everyday life", ask: "How do you remember to pray for the people you said you would pray for?" }],
+  },
+  31: {
+    think: [
+      { about: "Work", ask: "What are you good at with your hands?" },
+      { about: "Rest", ask: "What do you find hard to stop doing, even for one day?" },
+    ],
+    title: "Called by name to make things",
+    verse: "3",
+    quote: "And I have filled him with the Spirit of God, with skill, ability, and knowledge in all kinds of craftsmanship,",
+    read: "God calls a craftsman by his name, Bezalel. He fills him with His Spirit so that he can work in gold, stone and wood, and gives him a partner, Oholiab. Right after that, God speaks about the Sabbath. Even this work, on God's own tent, stops for a day of rest.",
+    reflect: "What would change in your day if you thought of your work as something God had given you the skill for?",
+    extra: [{ about: "A closer look", ask: "The instructions for building end with instructions to rest. What do the two have to do with each other?" }],
+  },
   32: {
     think: [
       { about: "Everyday life", ask: "What do you reach for when you're tired of waiting?" },
