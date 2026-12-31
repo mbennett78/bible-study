@@ -220,6 +220,27 @@ function strip({ looks, turns, every, seconds, heldLook }, css, { start, share, 
   return { ...first, shade: area ? false : looks[0].shade !== false, art: `<span class="pb-window"><span class="pb-strip ${css.id}-turns" style="width:${looks.length * 100}%;${slide(heldLook)}">${shown}</span></span>` };
 }
 
+// One drawing takes the place of another where it stands (a new pose, or a thing picked up): the new one
+// comes up over the old one, and only then the old one goes, so it is never a sudden change and nobody
+// turns see-through. looks: a part's timeline, all in one place. seconds: how long the page is.
+const [COMES_UP, WAITS, GOES] = [0.22, 0.14, 0.2]; // seconds
+function changesSoftly(looks, seconds) {
+  const [[, [x0 = 0, y0 = 0, , size0 = 1, turn0 = 0]]] = looks;
+  if (!looks.every(([range, [x = 0, y = 0, shows = 1, size = 1, turn = 0]]) => !range.includes("-") && (shows === 0 || shows === 1) && x === x0 && y === y0 && size === size0 && turn === turn0)) return looks;
+  const percent = (s) => (s * 100) / seconds;
+  const shows = (i) => looks[i][1][2] ?? 1;
+  const time = (i) => parseFloat(looks[i][0]);
+  return looks.flatMap(([range, look], i) => {
+    const before = i > 0 && shows(i - 1) !== shows(i) && time(i) - time(i - 1) < percent(0.1);
+    if (!before) return [[range, look]];
+    const from = time(i - 1);
+    const room = (i + 1 < looks.length ? time(i + 1) : 100) - from;
+    const [stays, done] = shows(i) ? [0, COMES_UP] : [WAITS, WAITS + GOES];
+    if (percent(done) >= room) return [[range, look]];
+    return [...(stays ? [[`${num(from + percent(stays))}`, looks[i - 1][1]]] : []), [`${num(from + percent(done))}`, look]];
+  });
+}
+
 // The parts of one page. Their moves become styles, given to `addCss`; start and share are the page's
 // place in the whole loop, in percent, and runs says how the moves play.
 function drawParts(id, parts, addCss, { start = 0, share = 100, runs, when = "" }) {
@@ -231,7 +252,8 @@ function drawParts(id, parts, addCss, { start = 0, share = 100, runs, when = "" 
       return signs ? `<div class="pb-part pb-scene${item.hush ? " hush" : ""}">${place}${signs}</div>` : place;
     }
       const { box = "", art, shade, area } = group ? { art: group } : place ? { art: place } : item.svg ? drawing(item) : item.looks ? strip(item, { id: `${id}-${i}`, when, add: addCss }, { start, share, runs }) : picture(item);
-      const looks = Object.entries(item.at || {}).sort(([a], [b]) => parseFloat(a) - parseFloat(b));
+      const written = Object.entries(item.at || {}).sort(([a], [b]) => parseFloat(a) - parseFloat(b));
+      const looks = item.name && when && written.length ? changesSoftly(written, parseFloat(runs)) : written;
       const times = looks.some(([, look]) => pose(look) !== pose(looks[0][1])) ? looks : []; // some only stand in another place
       if (times.length) {
         const during = (range) => range.split("-").map((n) => `${num(start + (share * n) / 100)}%`).join(", ");

@@ -129,14 +129,7 @@ import { rebekahAtTheWell } from "./rebekah-at-the-well.js";
 import { ruthAndBoaz } from "./ruth-and-boaz.js";
 import { wiseKingSolomon } from "./wise-king-solomon.js";
 import { naamanInTheRiver } from "./naaman-in-the-river.js";
-import {
-  RIVER_SECONDS,
-  amongTheReeds,
-  heIsCrying,
-  makingTheBasket,
-  princessSees,
-  sisterWatches,
-} from "./moses-basket.js";
+import { babyMosesPages } from "./baby-moses.js";
 import { samsonStory } from "./samson.js";
 import { BREAK_SECONDS, tabletsBreak } from "./tablets-break.js";
 import {
@@ -657,92 +650,8 @@ const babyMoses = (chapter) =>
   storybook(
     chapter,
     "basket",
-    "A mother sets her baby in a basket among the reeds, sad to let him go, while his sister watches. The king's daughter finds the baby. His own mother gets to care for him.",
-    [
-      {
-        from: 1,
-        words:
-          "A Hebrew mother has a beautiful baby boy. Pharaoh wants to hurt the baby boys, so she hides him for three months. Shh!",
-        seconds: 10,
-        parts: [
-          backdrop("home_night"),
-          someone("young_woman_worried_plum", 126, { size: 118 }),
-          put("baby_in_basket", 208, 197, 80, { loop: "breathe" }),
-          someone("girl_standing", 284, { size: 90, flip: true }),
-        ],
-      },
-      {
-        from: 3,
-        words:
-          "Soon he is too big to hide. So she takes a basket made of reeds and covers it with tar, to keep the water out.",
-        seconds: 10,
-        parts: makingTheBasket(),
-      },
-      {
-        from: 3,
-        words: "She lays her baby in the basket and sets it among the reeds by the river.",
-        seconds: RIVER_SECONDS,
-        parts: amongTheReeds(),
-      },
-      {
-        from: 4,
-        words: "His sister stands a little way off and watches. What will happen to him?",
-        seconds: RIVER_SECONDS,
-        parts: sisterWatches(),
-      },
-      {
-        from: 5,
-        words:
-          "Pharaoh’s daughter comes down to the river to bathe. She sees the basket in the reeds, and she sends her servant to get it.",
-        seconds: RIVER_SECONDS,
-        parts: princessSees(),
-      },
-      {
-        from: 6,
-        words:
-          "She opens it, and there is a baby, and he is crying! She feels sorry for him. “This is one of the Hebrew children,” she says.",
-        seconds: RIVER_SECONDS,
-        parts: heIsCrying(),
-      },
-      {
-        from: 7,
-        words:
-          "His sister has an idea! She asks if she should find a Hebrew woman to feed the baby. “Go ahead,” Pharaoh’s daughter tells her.",
-        seconds: 10,
-        parts: [
-          backdrop("nile_bank"),
-          put("palm_tree", 340, 156, 126, { loop: "sway" }),
-          someone("pharaohs_daughter_with_baby", 122, { size: 126 }),
-          someone("girl_joyful", 252, { size: 96, flip: true }),
-        ],
-      },
-      {
-        from: 8,
-        words:
-          "The girl runs and gets the baby’s own mother! Now she can take care of him, and Pharaoh’s daughter will even pay her.",
-        seconds: 11,
-        parts: [
-          backdrop("nile_bank"),
-          put("palm_tree", 340, 156, 126, { loop: "sway" }),
-          put("palm_tree", 296, 142, 92, { loop: "sway", wait: 3 }),
-          someone("pharaohs_daughter_with_baby", 100, { size: 124 }),
-          someone("girl_joyful", 316, { size: 96, flip: true }),
-          someone("young_woman_joyful_plum", 236, { flip: true, size: 110 }),
-        ],
-      },
-      {
-        from: 10,
-        words:
-          "When he is older, his mother brings him to Pharaoh’s daughter, and he becomes her son. She names him Moses. “I drew him out of the water,” she says.",
-        seconds: 11,
-        parts: [
-          backdrop("egypt_hall"),
-          someone("young_woman_standing_plum", 88, { size: 112 }),
-          someone("samuel_boy", 164, { size: 74, y: 192 }),
-          someone("pharaohs_daughter", 246, { size: 124, flip: true }),
-        ],
-      },
-    ],
+    "A mother hides her baby in a covered basket among the reeds, sad to let him go, while his sister watches. The king's daughter opens it and finds him crying. His own mother gets to care for him.",
+    babyMosesPages(),
   );
 
 // Trapped at the sea and afraid (14:9-12), Moses stretches out his hand and the water stands like a
