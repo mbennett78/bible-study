@@ -3085,7 +3085,7 @@ export const NEW_TESTAMENT = {
         "There is no time to tell about them all: Gideon, Samson, David, Samuel and many more. They trusted God!",
         "hills_dusk",
         [
-          ["samson_strong", 76, 116],
+          ["samson_calm", 76, 116],
           ["david", 160, 106],
           ["joshua_armored_neutral", 236, 112, LEFT],
           ["elder_red", 308, 110, LEFT],
