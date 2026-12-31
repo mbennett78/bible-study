@@ -157,7 +157,7 @@ try {
     await page.waitForTimeout(300);
     says(
       "another study has its own welcome",
-      (await page.welcomed()) && /Heart, Mind and Soul/.test(await page.textContent("#studyWelcome")),
+      (await page.welcomed()) && /Body, Heart, Mind and Soul/.test(await page.textContent("#studyWelcome")),
     );
     await page.click("#studyWelcome .dlg-x");
     await page.click("[data-switch=general]");

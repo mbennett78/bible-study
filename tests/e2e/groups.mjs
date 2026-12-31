@@ -191,7 +191,7 @@ try {
     }));
     check(
       "the devotional wears its study's color and name",
-      card.study === "themes" && card.hint.startsWith("Heart, Mind and Soul · Genesis"),
+      card.study === "themes" && card.hint.startsWith("Body, Heart, Mind and Soul · Genesis"),
       JSON.stringify(card),
     );
     await page.click("#devotionBox > summary");

@@ -260,7 +260,7 @@ try {
     await page.waitForTimeout(400);
     check(
       "starting one makes it the study you're on",
-      /Heart, Mind and Soul/.test(await page.textContent(".study-now h1")),
+      /Body, Heart, Mind and Soul/.test(await page.textContent(".study-now h1")),
     );
     await ctx.close();
   }

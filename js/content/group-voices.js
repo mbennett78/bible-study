@@ -1897,7 +1897,7 @@ export const GROUP_VOICES = {
       },
     },
   },
-  // Heart, Mind and Soul: the whole person, and finding joy in Christ.
+  // Body, Heart, Mind and Soul: the whole person, and finding joy in Christ.
   themes: {
     "GEN.9": {
       guide: {
