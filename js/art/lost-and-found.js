@@ -1,4 +1,5 @@
 // The lost sheep, the lost coin and the lost son (Luke 15).
+import { seenFrom } from "./camera.js";
 import { backdrop, changes, paint, put, someone, storybook } from "./picture-book.js";
 import { fromTo, timeline, walking } from "./real-motion.js";
 import { shaded, shine, starlight } from "./scenery.js";
@@ -81,36 +82,34 @@ const asksForHis = () => [
   someone("man_green", 52, { size: 108 }),
   ...changes(FATHER, `${FATHER}_sad`, 146, 30, { size: 118 }),
   put("silver_coins", 214, 192, 54, { ...air, loop: "", held: [30, 0, 1], at: timeline(SHARE)([0, 3.4, 5, SHARE], (t) => [t < 4 ? 0 : 30, 0, 1]) }),
-  someone("young_man_standing_gold", 302, { size: 104, ...LEFT }),
+  someone("young_man_standing_blue", 302, { size: 104, ...LEFT }),
 ];
 const GO = 12;
 const farAway = () => [
   backdrop("hills_road"),
   someone(`${FATHER}_sad`, 60, { size: 104, y: 192 }),
-  walking(GO, [put("young_man_standing_gold", 112, 192, 100, { loop: "" }), paint(shaded(["#c98d55", "#9a6232", "#64391a"], (hide) => `<path d="M88 158 C 80 158, 76 176, 84 180 H 102 C 110 176, 106 158, 98 158 Z" fill="${hide}" stroke="#3f2411" stroke-width="1.6"/><path d="M88 159 h 10" stroke="#e6c48c" stroke-width="2.4"/>`))], [[0.5, 112, 192, 1], [9.5, 214, 108, 0.24]], { step: 0.5, held: [76, -50, 1, 0.5] }),
+  walking(GO, [put("young_man_standing_blue", 112, 192, 100, { loop: "" }), paint(shaded(["#c98d55", "#9a6232", "#64391a"], (hide) => `<path d="M88 158 C 80 158, 76 176, 84 180 H 102 C 110 176, 106 158, 98 158 Z" fill="${hide}" stroke="#3f2411" stroke-width="1.6"/><path d="M88 159 h 10" stroke="#e6c48c" stroke-width="2.4"/>`))], [[0.5, 112, 192, 1], [9.5, 214, 108, 0.24]], { step: 0.5, held: [76, -50, 1, 0.5] }),
 ];
-// His money flies away, coin after coin.
+// He hands his coins around the table, one after another, and his pile of money is gone.
 const WASTE = 12;
 const wastesIt = () => [
-  backdrop("home_night"),
-  paint(shine(180, 90, 150, "#ffcf7a", 0.6), { loop: "flicker" }),
-  seated("man_blue", 76),
-  seated("young_man_standing_gold", 176, { size: 104 }),
-  seated("young_woman_joyful_blue", 276, LEFT),
-  table,
-  ...Array.from({ length: 9 }, (_, i) => {
-    const [x, y, start] = [196 + (i % 3) * 6, 132, 0.6 + i * 0.95];
-    const to = i % 2 ? 150 : -170;
-    return paint(coin(x, y, 0.9), {
-      pace: "linear",
-      around: [x, y],
-      held: [i * 9 - 60, 20, i < 5 ? 1 : 0, 1],
-      at: timeline(WASTE)([0, start, ...fromTo(start + 0.05, start + 1.5, 8), WASTE], (t) => {
-        const s = Math.max(0, Math.min(1, (t - start) / 1.5));
-        return [to * s, -260 * s * (1 - s * 0.75), s === 0 || s === 1 ? 0 : 1, 1, 420 * s];
-      }),
-    });
-  }),
+  seenFrom([180, 100, 1], [180, 116, 1.26], [
+    backdrop("home_night"),
+    paint(shine(180, 90, 150, "#ffcf7a", 0.6), { loop: "ember" }),
+    seated("youth_rust", 76),
+    seated("young_man_standing_blue", 176, { size: 104 }),
+    seated("young_woman_joyful_blue", 276, LEFT),
+    table,
+    ...Array.from({ length: 7 }, (_, i) => {
+      const [x, y, start] = [166 + (i % 4) * 9, 150 + (i % 2) * 4, 1 + i * 1.25];
+      const to = i % 2 ? 78 : -72;
+      return paint(coin(x, y, 0.85, 0.6), {
+        around: [x, y],
+        held: [0, 0, i < 2 ? 1 : 0],
+        at: timeline(WASTE)([0, start, start + 0.9, start + 1.2, WASTE], (t) => [t > start ? to : 0, 0, t > start + 1 ? 0 : 1]),
+      });
+    }),
+  ]),
 ];
 const pigs = () => [
   backdrop("desert_dusk"),
@@ -136,23 +135,31 @@ const runsToHim = () => [
   walking(HOME, [put("young_man_ragged", 216, 108, 30, { ...LEFT, loop: "" })], [[0.4, 216, 108, 1], [7.4, 222, 188, 3.4]], { step: 0.62, hop: 1.4, held: [4, 40, 1, 2.3] }),
   walking(HOME, [put(FATHER, 52, 192, 114, { loop: "" })], [[2.6, 52, 192], [7.4, 146, 192]], { step: 0.26, hop: 6, held: [40, 0] }),
 ];
+const ROBE = 11;
+const folded = shaded(["#2f9a7a", "#1f7a60", "#145443"], (cloth) => `<path d="M282 146 q 18 -7 36 0 l 2 13 q -20 7 -40 0 Z" fill="${cloth}" stroke="#0e3a2e" stroke-width="1.6" stroke-linejoin="round"/><path d="M284 152 q 16 -5 33 0" stroke="#e3b84a" stroke-width="2.6" fill="none"/>`);
 const robe = () => [
-  backdrop("flat_roof_home"),
-  someone(FATHER, 116, { size: 118 }),
-  someone("young_man_ragged", 204, { size: 106, ...LEFT, held: [0, 0, 0], at: { "0-34": [0, 0, 1], "42-100": [0, 0, 0] } }),
-  paint(shine(204, 136, 70, "#fff3c4", 0.95), { held: [0, 0, 0.6], at: { "0-28": [0, 0, 0], "38-44": [0, 0, 1], "70-100": [0, 0, 0.5] } }),
-  someone("young_man_robe", 204, { size: 106, ...LEFT, ...air, held: [0, 0, 1], at: { "0-34": [0, 0, 0], "42-100": [0, 0, 1] } }),
-  someone("man_blue", 306, { size: 106, ...LEFT }),
+  seenFrom([180, 100, 1.02], [176, 116, 1.3], [
+    backdrop("flat_roof_home"),
+    someone(FATHER, 110, { size: 118 }),
+    walking(ROBE, [put("man_blue", 306, 192, 106, { ...LEFT, loop: "" }), paint(folded, { held: [0, 0, 0], at: { "0-52": [0, 0, 1], "58-100": [0, 0, 0] } })], [[0.8, 306, 192], [4.4, 262, 192]], { step: 0.5, held: [-44, 0] }),
+    someone("young_man_ragged", 194, { size: 106, y: 196, held: [0, 0, 0], at: { "0-52": [0, 0, 1], "62-100": [0, 0, 0] } }),
+    someone("young_man_robe", 194, { size: 106, y: 196, ...air, held: [0, 0, 1], at: { "0-50": [0, 0, 0], "60-100": [0, 0, 1] } }),
+  ]),
 ];
 
 export const prodigal = (chapter) =>
   storybook(chapter, "prodigal", "A son leaves home and wastes all his money. He is hungry, alone and sorry, and he starts home. His father sees him far away, runs to him and hugs him, and the family celebrates.", [
-    { from: 1, words: "All kinds of people come to listen to Jesus. Some leaders grumble. “This man welcomes sinners and eats with them,” they say. So Jesus tells them three stories.", seconds: 10, parts: [backdrop("ancient_city_street"), someone("jesus", 88, { size: 120 }), someone("zacchaeus_joyful", 152, { size: 88, ...LEFT }), someone("young_woman_standing_gold", 204, { size: 100, ...LEFT }), someone("zechariah_priest_neutral", 266, { size: 106, ...LEFT }), someone("man_blue_angry", 324, { size: 106, ...LEFT })] },
+    { from: 1, words: "All kinds of people come to listen to Jesus. Some leaders grumble. “This man welcomes sinners and eats with them,” they say. So Jesus tells them three stories.", seconds: 10, parts: [seenFrom([130, 104, 1.2], [196, 100, 1.02], [
+      backdrop("ancient_city_street"), someone("zechariah_priest_neutral", 326, { size: 78, y: 158, ...LEFT }), someone("elder_red_sad", 284, { size: 80, y: 160, ...LEFT }),
+      someone("jesus", 100, { size: 118 }), someone("young_woman_standing_gold", 236, { size: 100, y: 184, ...LEFT }), someone("zacchaeus_joyful", 184, { size: 92, y: 197, ...LEFT }),
+    ])] },
     { from: 4, words: "A shepherd has a hundred sheep. But one of them is lost! He leaves the ninety-nine in the pasture and goes to look for the one.", seconds: 11, parts: [backdrop("green_pasture"), ...flock(), someone("young_man_troubled", 84, { size: 116 })] },
     { from: 4, words: "He looks and looks, until he finds it. Can you see it?", seconds: LOOK, parts: looking() },
-    { from: 5, words: "There it is! He is so glad. He puts it on his shoulders and carries it home.", seconds: 11, parts: [backdrop("lost_sheep")] },
-    { from: 6, words: "“Rejoice with me,” he tells his friends, “for I have found my lost sheep!”", seconds: 10, parts: [backdrop("flat_roof_home"), someone("young_man_standing", 92, { size: 114 }), put("lamb", 148, 194, 52), someone("man_green", 214, { size: 108, ...LEFT }), someone("young_woman_joyful_gold", 270, { size: 102, ...LEFT }), someone("old_man_joyful", 326, { size: 104, ...LEFT })] },
-    { from: 7, words: "Jesus says there is joy like that in heaven when one person who has done wrong turns back to God.", seconds: 11, parts: [backdrop("hills_dusk"), paint(shine(180, 70, 130, "#fff0c0", 0.8), { loop: "glow" }), someone("jesus", 180, { size: 134 })] },
+    { from: 5, words: "There it is! He is so glad. He puts it on his shoulders and carries it home.", seconds: 11, parts: [seenFrom([224, 76, 1.8], [186, 100, 1], [backdrop("lost_sheep")])] },
+    { from: 6, words: "“Rejoice with me,” he tells his friends, “for I have found my lost sheep!”", seconds: 10, parts: [seenFrom([120, 110, 1.3], [180, 100, 1.02], [
+      backdrop("flat_roof_home"), someone("young_man_standing", 92, { size: 114 }), put("lamb", 146, 196, 50), someone("youth_rust", 268, { size: 104, y: 180, ...LEFT }), someone("young_woman_joyful_gold", 218, { size: 102, y: 184, ...LEFT }), someone("old_man_joyful", 312, { size: 106, y: 197, ...LEFT }),
+    ])] },
+    { from: 7, words: "Jesus says there is joy like that in heaven when one person who has done wrong turns back to God.", seconds: 11, parts: [seenFrom([180, 100, 1], [180, 104, 1.3], [backdrop("hills_dusk"), paint(shine(180, 70, 130, "#fff0c0", 0.8), { loop: "glow" }), someone("jesus", 180, { size: 126 })])] },
     { from: 8, words: "A woman has ten silver coins. Oh no! One rolls away, and now it is lost.", seconds: ROLL, parts: rollsAway() },
     { from: 8, words: "She lights a lamp. She sweeps the whole house, and she looks carefully everywhere.", seconds: SWEEP, parts: sweeps() },
     { from: 9, words: "She finds it! “Rejoice with me,” she tells her friends, “for I have found my lost coin.”", seconds: 10, parts: found() },
@@ -162,11 +169,11 @@ export const prodigal = (chapter) =>
     { from: 14, words: "Now he has nothing. He gets a job feeding pigs. He is so hungry that even the pigs’ food looks good to him, but no one gives him anything.", seconds: 10, parts: pigs() },
     { from: 17, words: "Then he thinks about home. Even his father’s servants have plenty of food! He will go back and say that he is sorry.", seconds: 11, parts: thinks() },
     { from: 20, words: "So he gets up and goes home. While he is still far away, his father sees him, and he runs to his son!", seconds: HOME, parts: runsToHim() },
-    { from: 20, words: "He hugs him and kisses him.", seconds: 11, parts: [backdrop("prodigal_son_returning")] },
-    { from: 21, words: "“Father, I have sinned against heaven and against you,” says the son. “I am no longer worthy to be called your son.”", seconds: 10, parts: [backdrop("flat_roof_home"), someone(FATHER, 130, { size: 120 }), someone("young_man_ragged", 224, { size: 108, ...LEFT, mood: "cry" })] },
+    { from: 20, words: "He hugs him and kisses him.", seconds: 11, parts: [seenFrom([186, 100, 1], [172, 92, 1.3], [backdrop("prodigal_son_returning")])] },
+    { from: 21, words: "“Father, I have sinned against heaven and against you,” says the son. “I am no longer worthy to be called your son.”", seconds: 10, parts: [seenFrom([172, 92, 1.3], [146, 84, 2.1], [backdrop("prodigal_son_returning")])] },
     { from: 22, words: "But his father says to the servants, “Quick! Bring the best robe and put it on him. Put a ring on his finger and sandals on his feet.”", seconds: 11, parts: robe() },
     { from: 23, words: "They have a feast! “For this son of mine was dead and is alive again! He was lost and is found!” says his father.", seconds: 10, parts: [backdrop("home_room"), seated("man_blue", 80), seated(FATHER, 146), seated("young_man_robe", 214, { size: 104 }), seated("young_woman_joyful_plum", 278, LEFT), table] },
-    { from: 25, words: "The older son is out in the field. He comes near the house and hears music and dancing. He asks a servant what is going on.", seconds: 10, parts: [backdrop("hill_country_olive_fig_trees"), someone("man_green", 122, { size: 114 }), someone("man_blue", 236, { size: 108, ...LEFT })] },
-    { from: 28, words: "He is angry, and he will not go in. So his father comes outside and pleads with him.", seconds: 10, parts: [backdrop("flat_roof_home"), someone(`${FATHER}_sad`, 150, { size: 118 }), someone("man_green_angry", 252, { size: 112, ...LEFT, mood: "blush" })] },
+    { from: 25, words: "The older son is out in the field. He comes near the house and hears music and dancing. He asks a servant what is going on.", seconds: 10, parts: [seenFrom([180, 100, 1], [180, 114, 1.24], [backdrop("wheat_field_gold"), someone("man_green", 122, { size: 114 }), someone("man_blue", 236, { size: 108, ...LEFT })])] },
+    { from: 28, words: "He is angry, and he will not go in. So his father comes outside and pleads with him.", seconds: 10, parts: [seenFrom([180, 100, 1], [200, 112, 1.26], [backdrop("flat_roof_home"), someone(`${FATHER}_sad`, 150, { size: 118 }), someone("man_green_angry", 262, { size: 112, ...LEFT, mood: "blush" })])] },
     { from: 31, words: "“Son, you are always with me,” his father says, “and all that is mine is yours.” But they had to celebrate, for his brother “was lost and is found.”", seconds: 11, parts: [backdrop("flat_roof_home"), paint(shine(200, 110, 110, "#fff0c0", 0.6), { loop: "glow" }), someone(FATHER, 152, { size: 118 }), someone("man_green", 244, { size: 112, ...LEFT })] },
   ]);

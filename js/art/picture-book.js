@@ -5,6 +5,7 @@
 
 import { actTogether } from "./acting.js";
 import { FACES } from "./faces.js";
+import { comeNear, inGroups, lookCloser } from "./camera.js";
 import { signsOfLife } from "./living-places.js";
 import { tear } from "./scenery.js";
 
@@ -13,10 +14,15 @@ import { tear } from "./scenery.js";
 const POSES = new Set(["daniel_worried", "goliath", "lion_fierce", "lion_calm"]);
 // These hold two: eyes open, eyes closed. So does every worried or sad face, "<name>_sad".
 const TWO_POSES = new Set([
-  "david_ready", "job_sick_kneeling", "wise_man_green", "wise_man_red",
+  "david_ready",
+  "david_with_bread", "job_sick_kneeling", "wise_man_green", "wise_man_red",
   "noah_calm", "noah_nervous", "noah_angry", "noahs_wife_calm", "noahs_wife_nervous", "noahs_wife_basket", "noah_daughter_rose_basket", "noah_son_gold_basket", "noah_son_blue_calm", "noah_son_blue_nervous", "noah_son_blue_frightened", "noah_daughter_teal_calm", "noah_daughter_teal_nervous", "noah_son_gold_calm", "noah_son_gold_nervous", "noah_son_gold_embarrassed", "noah_daughter_rose_calm", "noah_daughter_rose_nervous", "noah_son_green_calm", "noah_son_green_nervous", "noah_son_green_frightened", "noah_daughter_green_calm", "noah_daughter_green_nervous", "david_frightened", "david_nervous", "esther_frightened", "esther_nervous", "mary_nervous", "mary_frightened",
   "naaman", "naaman_ill", "naaman_angry", "joseph_egypt_serious", "paul_angry", "paul_blind", "fox", "ox", "pig_adult", "piglet", "cow_thin", "man_green_angry", "isaiah", "nicodemus", "abraham", "adam", "adam_bare", "eve_bare", "eve_with_fruit", "adam_skins", "eve_skins", "eve_empty_hands", "angel", "camel", "camel_saddled", "cow", "daniel", "daniel_afraid", "daniel_joyful", "daniel_kneeling", "daniel_standing", "daniel_troubled", "david", "deborah", "donkey", "donkey_saddled", "donkey_worried", "donkey_foal", "elder_red", "father_red", "rich_young_man", "elijah", "elisha", "gideon", "gideon_worried", "esther", "ethiopian_eunuch", "eve", "goat", "horse",
-  "paul_riding", "isaac", "jacob", "jesus", "jesus_boy", "jesus_manger", "job", "job_kneeling", "john_the_baptist", "jonah", "jonah_angry", "joseph", "joseph_colorful_coat", "joseph_egypt", "joshua", "joshua_angry", "joshua_puzzled", "king_red", "king_red_angry", "lamb", "leah", "lion", "man_blue", "man_blue_angry", "man_green", "mary", "mary_magdalene", "mordecai_royal", "king_arm_out", "king_holding_scepter", "moses", "moses_written_tablets", "noah", "paul", "peter", "peter_open", "queen_of_sheba", "rachel", "rebekah", "ruth", "samuel_boy", "sarah", "saul_angry", "solomon", "solomon_arm_out", "king_red_arm_out", "timothy", "whale", "youth_rust",
+  "paul_riding", "samuel_old", "isaac", "ezekiel", "jacob", "jesus", "jesus_boy", "jesus_manger", "job", "job_kneeling", "john_the_baptist", "jonah", "jonah_angry", "joseph", "joseph_colorful_coat", "joseph_egypt", "joshua", "joshua_angry", "joshua_puzzled", "king_red", "king_red_angry", "lamb", "leah", "lion", "man_blue", "man_blue_angry", "man_green",
+  "friend_red",
+  "shepherd_red",
+  "shepherd_blue",
+  "shepherd_old", "mary", "mary_magdalene", "mordecai_royal", "king_arm_out", "king_holding_scepter", "moses", "moses_written_tablets", "noah", "paul", "peter", "peter_open", "queen_of_sheba", "rachel", "rebekah", "ruth", "samuel_boy", "sarah", "saul_angry", "solomon", "solomon_arm_out", "king_red_arm_out", "timothy", "whale", "youth_rust",
 ]);
 // Drawn from the waist up, so they stand at the very front, cut off by the edge of the scene.
 const HALF = new Set(["deborah", "hannah", "leah", "mary_magdalene", "miriam", "naomi", "rachel", "rebekah", "ruth", "sarah"]);
@@ -220,6 +226,27 @@ function strip({ looks, turns, every, seconds, heldLook }, css, { start, share, 
   return { ...first, shade: area ? false : looks[0].shade !== false, art: `<span class="pb-window"><span class="pb-strip ${css.id}-turns" style="width:${looks.length * 100}%;${slide(heldLook)}">${shown}</span></span>` };
 }
 
+// One drawing takes the place of another where it stands (a new pose, or a thing picked up): the new one
+// comes up over the old one, and only then the old one goes, so it is never a sudden change and nobody
+// turns see-through. looks: a part's timeline, all in one place. seconds: how long the page is.
+const [COMES_UP, WAITS, GOES] = [0.22, 0.14, 0.2]; // seconds
+function changesSoftly(looks, seconds) {
+  const [[, [x0 = 0, y0 = 0, , size0 = 1, turn0 = 0]]] = looks;
+  if (!looks.every(([range, [x = 0, y = 0, shows = 1, size = 1, turn = 0]]) => !range.includes("-") && (shows === 0 || shows === 1) && x === x0 && y === y0 && size === size0 && turn === turn0)) return looks;
+  const percent = (s) => (s * 100) / seconds;
+  const shows = (i) => looks[i][1][2] ?? 1;
+  const time = (i) => parseFloat(looks[i][0]);
+  return looks.flatMap(([range, look], i) => {
+    const before = i > 0 && shows(i - 1) !== shows(i) && time(i) - time(i - 1) < percent(0.1);
+    if (!before) return [[range, look]];
+    const from = time(i - 1);
+    const room = (i + 1 < looks.length ? time(i + 1) : 100) - from;
+    const [stays, done] = shows(i) ? [0, COMES_UP] : [WAITS, WAITS + GOES];
+    if (percent(done) >= room) return [[range, look]];
+    return [...(stays ? [[`${num(from + percent(stays))}`, looks[i - 1][1]]] : []), [`${num(from + percent(done))}`, look]];
+  });
+}
+
 // The parts of one page. Their moves become styles, given to `addCss`; start and share are the page's
 // place in the whole loop, in percent, and runs says how the moves play.
 function drawParts(id, parts, addCss, { start = 0, share = 100, runs, when = "" }) {
@@ -231,7 +258,8 @@ function drawParts(id, parts, addCss, { start = 0, share = 100, runs, when = "" 
       return signs ? `<div class="pb-part pb-scene${item.hush ? " hush" : ""}">${place}${signs}</div>` : place;
     }
       const { box = "", art, shade, area } = group ? { art: group } : place ? { art: place } : item.svg ? drawing(item) : item.looks ? strip(item, { id: `${id}-${i}`, when, add: addCss }, { start, share, runs }) : picture(item);
-      const looks = Object.entries(item.at || {}).sort(([a], [b]) => parseFloat(a) - parseFloat(b));
+      const written = Object.entries(item.at || {}).sort(([a], [b]) => parseFloat(a) - parseFloat(b));
+      const looks = item.name && when && written.length ? changesSoftly(written, parseFloat(runs)) : written;
       const times = looks.some(([, look]) => pose(look) !== pose(looks[0][1])) ? looks : []; // some only stand in another place
       if (times.length) {
         const during = (range) => range.split("-").map((n) => `${num(start + (share * n) / 100)}%`).join(", ");
@@ -312,15 +340,21 @@ export function storybook(chapter, name, label, pages, rest) {
     return pictureBook(name, label, acted, rest) + told;
   }
   let css = "";
+  const seen = {};
+  let whole; // the place that the page before showed as a whole
   const sheets = here.map((page, p) => {
+    const painting = page.parts[0]?.place;
+    const parts = comeNear(lookCloser(inGroups(page.parts), seen[painting] || 0), whole === painting);
+    whole = parts[0]?.place;
+    seen[painting] = (seen[painting] || 0) + 1;
     const id = `${name}-${p}`;
     const runs = `${page.seconds || 8}s ease-in-out both`;
     const draw = (parts, name) => drawParts(name, actTogether(parts, page.seconds || 8), (line) => (css += line), { runs, when: ".now " }).join("");
     const inside = !wanted(p)
       ? ""
       : page.gentle
-      ? `<div class="pb-told">${draw(page.parts, id)}</div><div class="pb-gentle">${draw(page.gentle, `${id}g`)}</div>`
-      : draw(page.parts, id);
+      ? `<div class="pb-told">${draw(parts, id)}</div><div class="pb-gentle">${draw(page.gentle, `${id}g`)}</div>`
+      : draw(parts, id);
     // A long verse can have more than one page.
     const last = p + 1 < here.length ? Math.max(startOf(page), startOf(here[p + 1]) - 1) : 999;
     return `<div class="pb-page ${id}${p ? "" : " now"}" data-from="${p ? startOf(page) : 1}" data-to="${last}" data-words="${page.words}">${inside}</div>`;

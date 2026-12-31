@@ -2,7 +2,7 @@
 // comes to his house.
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { dent, ease, fromTo, puff, springs, timeline, walking } from "./real-motion.js";
-import { shaded, shine } from "./scenery.js";
+import { crowd, shaded, shine } from "./scenery.js";
 
 const LEFT = { flip: true };
 const air = { shade: false };
@@ -61,7 +61,9 @@ const house = (...people) => [
 ];
 
 const HERE = 11;
+const many = (mood = "calm") => paint(crowd(180, 152, 330, mood));
 const jesusComes = () => street(
+  many("glad"),
   ...[["jesus", 214, 116], ["peter_open", 152, 108], ["man_green", 98, 106], ["young_woman_joyful_gold", 44, 100]].map(([name, x, size], i) =>
     walking(HERE, [put(name, x - 260, 190, size)], [[0.3, x - 260, 190], [7 + i * 0.15, x, 190]], { step: 0.5 + i * 0.03, held: [260, 0] }),
   ),
@@ -98,6 +100,7 @@ const richMan = () => [
 const HOPS = 10;
 const jumps = [1, 1.9, 2.8, 4.8, 5.7, 6.6];
 const tooShort = () => street(
+  many("glad"),
   put("zacchaeus_standing_upward_gaze", 176, 176, 78, {
     loop: "",
     at: timeline(HOPS)([0, ...jumps.flatMap((j) => [j - 0.12, j, j + 0.2, j + 0.35, j + 0.5, j + 0.7]), HOPS], (t) => {
@@ -149,12 +152,14 @@ const climbs = () => {
 
 const WAITS = 10;
 const waits = () => street(
+  many("glad"),
   ...sycamore(WAITS, [[1, 0.7], [4.5, 0.6]], [perched]),
   ...[["man_green", 44, 104], ["young_woman_standing_gold", 104, 100]].map(([name, x, size]) => someone(name, x, { size, ...LEFT })),
 );
 
 const CALL = 13;
 const calls = () => street(
+  many("glad"),
   ...sycamore(CALL, [[5.6, 0.9]], [perched]),
   ...[["jesus", 166, 116], ["peter_open", 98, 106], ["man_green", 40, 104]].map(([name, x, size], i) =>
     walking(CALL, [put(name, x - 210, 194, size)], [[0.3, x - 210, 194], [5 + i * 0.2, x, 194]], { step: 0.5 + i * 0.03, held: [210, 0] }),
@@ -207,25 +212,20 @@ const goHome = () => [
   ),
 ];
 
+// Four heaps of coins go across the table, one after another, to the man he cheated.
 const FOUR = 11;
-const fourfold = () => {
-  const [x, y, s] = [104, 108, 2.3];
-  const back = [[196, 78], [252, 78], [196, 134], [252, 134]];
-  return [
-    backdrop("home_room"),
-    paint(`<rect width="360" height="200" fill="#4a2d18" opacity=".35"/>`),
-    paint(shine(224, 106, 100, "#fff0b8", 0.8), { loop: "glow" }),
-    paint(coinAt(x, y, s)),
-    paint(`<path d="M138 108 h 18 m -7 -7 l 8 7 l -8 7" fill="none" stroke="#fff3cf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`),
-    ...back.map(([bx, by], i) => {
-      const start = 1.6 + i * 1.3;
-      return paint(coinAt(bx, by, s), {
-        around: [bx, by],
-        at: timeline(FOUR)([0, start, start + 0.02, start + 0.45, start + 0.75, FOUR], (t) => (t <= start ? [x - bx, y - by, 0, 0.6] : t < start + 0.4 ? [x - bx, y - by, 1, 0.6] : [0, 0, 1, t < start + 0.6 ? 1.16 : 1])),
-      });
-    }),
-  ];
-};
+const fourfold = () => [
+  backdrop("home_room"),
+  someone("jesus", 180, { y: 172, size: 106 }),
+  put("zacchaeus_joyful", 88, 178, 104, { ...air, loop: "breathe" }),
+  put("man_green", 280, 178, 108, { ...air, ...LEFT, loop: "breathe" }),
+  put("feast_table", 180, 207, 270, { ...air, loop: "" }),
+  paint(`<rect x="76" y="128" width="216" height="30" rx="6" fill="#efe3c6" stroke="#9d8252" stroke-width="1.6"/>`),
+  ...[156, 188, 220, 252].map((x, i) => {
+    const start = 1.4 + i * 1.8;
+    return put("silver_coins", x, 156, 40, { ...air, loop: "", held: [0, 0, 1], at: timeline(FOUR)([0, start - 0.4, start, start + 1.3, FOUR], (t) => [t <= start ? 108 - x : 0, 0, t < start ? 0 : 1]) });
+  }),
+];
 
 export const zacchaeus = (chapter) =>
   storybook(chapter, "zacchaeus", "Zacchaeus is too short to see over the crowd, so he climbs a tree. Jesus looks up and says He is coming to his house. Zacchaeus is glad, and he promises to give back what he took.", [

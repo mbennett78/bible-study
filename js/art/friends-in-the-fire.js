@@ -2,23 +2,23 @@
 // safe in the fire.
 import { backdrop, changes, paint, put, someone, storybook, together } from "./picture-book.js";
 import { fromTo, timeline, walking } from "./real-motion.js";
-import { beam, lick, shaded, shine } from "./scenery.js";
+import { beam, crowd, shaded, shine } from "./scenery.js";
 
 const LEFT = { flip: true };
 const air = { shade: false };
 const FRIENDS = ["shadrach", "meshach", "abednego"];
 const three = (mood, xs, options) => FRIENDS.map((name, i) => someone(`${name}_${mood}`, xs[i], { size: 104, ...options }));
 
-// The king's gold statue (3:1), standing 160 units tall at (0, 0).
-const STATUE = shaded(["#ffeaa0", "#e6b23a", "#8f6114"], (gold) => `<g transform="translate(-65 -182)"><g stroke="#6f4a10" stroke-width="1.6" stroke-linejoin="round" fill="${gold}"><path d="M34 182 v-9 h62 v9 Z M41 173 v-10 h48 v10 Z"/><path d="M50 163 C 51 140, 51 128, 49 112 H 81 C 79 128, 79 140, 80 163 Z"/><path d="M42 92 C 42 80, 54 76, 65 76 C 76 76, 88 80, 88 92 C 88 104, 82 114, 65 114 C 48 114, 42 104, 42 92 Z"/><path d="M53 58 C 53 46, 77 46, 77 58 V 66 C 77 80, 53 80, 53 66 Z"/><path d="M50 57 C 50 36, 80 36, 80 57 Z"/></g><path d="M46 100 C 56 90, 74 90, 84 100 M50 106 C 60 98, 70 98, 80 106 M57 116 V 162 M65 116 V 162 M73 116 V 162 M50 57 H 80 M59 65 h3 M68 65 h3 M61 71 h8" fill="none" stroke="#6f4a10" stroke-width="1.2" stroke-linecap="round" opacity=".7"/></g>`);
-const statue = (x, y, s) => paint(`<g transform="translate(${x} ${y}) scale(${s})">${STATUE}</g>`);
+// The king's gold statue (3:1), `tall` units high from its stone base, which stands at (x, y).
+const statue = (x, y, tall) => paint(`<ellipse cx="${x}" cy="${y - 1}" rx="${tall * 0.3}" ry="5" fill="#3a2414" opacity=".25"/><image href="img/kids/gold_statue.webp" x="${x - tall * 0.229}" y="${y - tall}" width="${tall * 0.458}" height="${tall}"/>`);
 const glint = (x, y, r) => paint(shine(x, y, r, "#fffbe0", 0.95), { loop: "twinkle" });
 const plain = (...parts) => [backdrop("wilderness_desert_road"), ...parts];
 
 const COME = 11;
 const leadersCome = () => plain(
-  statue(78, 176, 1.12),
-  glint(70, 32, 13),
+  paint(crowd(214, 146, 280, "calm")),
+  statue(70, 186, 172),
+  glint(76, 24, 13),
   ...[["official_plum", 154, 104], ["elder_red", 208, 104], ["man_blue", 262, 104], ["reuben", 316, 104]].map(([name, x, size], i) =>
     walking(COME, [put(name, x + 230, 188 + (i % 2) * 5, size, LEFT)], [[0.3, x + 230, 188], [5 + i * 0.5, x, 188]], { step: 0.48 + (i % 3) * 0.04, held: [-230, 0] }),
   ),
@@ -40,7 +40,8 @@ export const music = (seconds, spots) =>
 const flute = (x, y, turn) => shaded(["#e9c58c", "#c08a4c", "#7f5427"], (wood) => `<g transform="translate(${x} ${y}) rotate(${turn})"><rect x="-26" y="-3" width="52" height="6" rx="3" fill="${wood}" stroke="#4f3216" stroke-width="1.3"/><path d="M-10 0 h.1 M-2 0 h.1 M6 0 h.1 M14 0 h.1" stroke="#3a2410" stroke-width="2.4" stroke-linecap="round"/></g>`);
 const horn = (x, y) => shaded(["#f3e2ba", "#d9b780", "#a97a45"], (bone) => `<path d="M${x} ${y} C ${x + 9} ${y + 12}, ${x + 30} ${y + 14}, ${x + 42} ${y - 18} L ${x + 60} ${y - 12} C ${x + 50} ${y + 26}, ${x + 14} ${y + 30}, ${x - 2} ${y + 6} Z" fill="${bone}" stroke="#5b3a1e" stroke-width="2" stroke-linejoin="round"/><ellipse cx="${x + 51}" cy="${y - 15}" rx="9.4" ry="3.6" transform="rotate(18 ${x + 51} ${y - 15})" fill="#5b3a1e"/>`);
 const tellsThem = () => plain(
-  statue(52, 172, 0.9),
+  paint(crowd(180, 146, 340, "calm")),
+  statue(52, 180, 158),
   someone("man_green", 134, { size: 114 }),
   put("harp", 214, 190, 62, { ...air, loop: "breathe" }),
   // The horn and the flute lie on a stand.
@@ -52,9 +53,17 @@ const tellsThem = () => plain(
 
 // The music plays and everyone goes down.
 const BOW = 11;
+// Far behind them, all the others on their knees.
+const farOffBowing = Array.from({ length: 22 }, (_, i) => {
+  const back = i < 12;
+  const [x, y, size] = back ? [12 + i * 30.5, 132 + (i % 3) * 2, 34] : [18 + (i - 12) * 36, 148 + (i % 2) * 3, 42];
+  return `<image href="img/kids/young_man_kneeling_${["plum", "green", "blue", "rust", "gold"][(i * 3) % 5]}.webp" x="${-size / 2}" y="${-size}" width="${size}" height="${size}" transform="translate(${x} ${y})${x > 180 ? " scale(-1 1)" : ""}"/>`;
+}).join("");
 const bowDown = () => plain(
-  statue(180, 150, 0.96),
-  glint(174, 28, 12),
+  paint(crowd(180, 142, 340, "calm"), { at: timeline(BOW)([0, 2.1, 2.7, BOW], (t) => [0, t > 2.2 ? 10 : 0, t > 2.6 ? 0 : 1]) }),
+  paint(farOffBowing, { held: [0, 0, 0], at: timeline(BOW)([0, 2.1, 2.6, BOW], (t) => [0, 0, t > 2.2 ? 1 : 0]) }),
+  statue(180, 160, 150),
+  glint(186, 20, 12),
   ...music(BOW, [[60, 84, 0.4], [296, 88, 1], [102, 78, 1.8], [262, 80, 2.6], [40, 88, 4], [322, 86, 4.8], [90, 80, 6], [280, 82, 6.8]]),
   ...[["official_plum", 40, 188, "plum"], ["young_man_standing", 98, 194, "green"], ["man_blue", 266, 194, "blue"], ["reuben", 322, 188, "green"]].flatMap(([name, x, y, clothes], i) => {
     const when = 2 + i * 0.25;
@@ -71,20 +80,15 @@ const [FX, FS] = [156, 204]; // where the front begins, and its size
 const at = (x, y) => [FX + (x * FS) / 1000, (y * FS) / 1000 - 3];
 const MOUTH = [[78, 938], [78, 540], [100, 420], [150, 315], [225, 230], [320, 170], [420, 140], [515, 133], [610, 140], [710, 170], [805, 230], [880, 315], [932, 420], [953, 540], [953, 938]].map(([x, y]) => at(x, y));
 const FLOOR = at(0, 938)[1];
-const flames = (n, height, phase, colors) =>
-  shaded(colors, (fire) =>
-    Array.from({ length: n }, (_, i) => {
-      const [x, w, h, bend] = [MOUTH[0][0] + ((i + 0.5) * 179) / n, 96 / n, height * (0.76 + 0.24 * Math.sin(i * 2.4 + phase)), i % 2 ? 0.5 : -0.5];
-      return `<path d="${lick(x, FLOOR + 4, w, h, bend)}" fill="${fire}"/><path d="${lick(x, FLOOR + 4, w * 0.5, h * 0.55, bend)}" fill="#fff0a0" opacity=".5"/>`;
-    }).join(""),
-  );
-const HOT = ["#fff2a0", "#ffb92e", "#f06a12"];
-const DEEP = ["#ffa42a", "#e4560f", "#a82a0a"];
-// Two drawings of each row of flames, changing places, so the fire keeps moving.
-const burning = (n, height, colors, big = {}) => [
-  paint(flames(n, height, 0, colors), { ...big, loop: "flicker" }),
-  paint(flames(n + 1, height * 0.92, 2, colors), { ...big, loop: "sway" }),
-];
+// A row of painted flames standing on its floor.
+const flames = (n, tall, phase) =>
+  Array.from({ length: n }, (_, i) => {
+    const h = tall * (0.8 + 0.2 * Math.sin(i * 2.4 + phase));
+    const x = MOUTH[0][0] + ((i + 0.5) * 179) / n;
+    return `<image href="img/kids/big_flame.webp" x="${-h * 0.46}" y="${-h}" width="${h * 0.92}" height="${h}" transform="translate(${x} ${FLOOR + 5})${i % 2 ? " scale(-1 1)" : ""}"/>`;
+  }).join("");
+// Two rows of flames that move against each other.
+const burning = (n, tall) => [paint(flames(n, tall, 0), { loop: "flicker" }), paint(flames(n + 1, tall * 0.86, 2), { loop: "sway" })];
 const front = (within, { wall = [], before = [] } = {}) => [
   backdrop("stone_hall"),
   paint(`<rect width="360" height="200" fill="#3a1c0c" opacity=".38"/>`),
@@ -96,7 +100,7 @@ const front = (within, { wall = [], before = [] } = {}) => [
 ];
 const glow = paint(shaded(["#7c1f08", "#d9500f", "#ffbe3c"], (fire) => `<rect x="150" y="0" width="210" height="200" fill="${fire}"/>`));
 
-// Hotter, and hotter: seven times, one bar for each.
+// Hotter, and hotter: the fire leaps up seven times.
 const HEAT = 14;
 const hotter = Array.from({ length: 7 }, (_, i) => 1 + i * 1.35);
 const sevenTimes = () => {
@@ -108,14 +112,10 @@ const sevenTimes = () => {
       return [0, 0, 1, 0.34 + n * 0.11];
     }),
   };
-  const row = (n, h, colors) => together(burning(n, h, colors), grows);
-  return front([paint(`<rect x="150" y="0" width="210" height="200" fill="#3b1408"/>`), paint(shine(mx, 170, 130, "#ff7a1c", 0.95), grows), row(5, 158, DEEP), row(6, 112, HOT)], {
+  const row = (n, tall) => together(burning(n, tall), grows);
+  return front([paint(`<rect x="150" y="0" width="210" height="200" fill="#3b1408"/>`), paint(shine(mx, 170, 130, "#ff7a1c", 0.95), grows), row(3, 160), row(5, 96)], {
     before: [
       someone("nebuchadnezzar_angry", 62, { size: 124, y: 190, mood: "blush" }),
-      ...hotter.map((when, i) => {
-        const [x, y] = [24 + i * 17, 24];
-        return paint(`<g transform="translate(${x} ${y})"><path d="M-6.4 8 C -8 0, -2 -2, 0 -12 C 3 -4, 8 0, 6.4 8 C 4 12, -4 12, -6.4 8 Z" fill="#ff8a1c" stroke="#8a2f0a" stroke-width="1.3"/><path d="M-3 8 C -4 4, 0 2, 0 -3 C 2 2, 4 4, 3 8 Z" fill="#ffe27a"/></g>`, { around: [x, y], at: timeline(HEAT)([0, when, when + 0.25, when + 0.5, HEAT], (t) => (t <= when ? [0, 0, 0, 0.4] : [0, 0, 1, t < when + 0.4 ? 1.35 : 1])) });
-      }),
     ],
   });
 };
@@ -150,7 +150,7 @@ const intoTheFire = () => {
   return front(
     [
       glow,
-      ...burning(5, 150, DEEP),
+      ...burning(3, 150),
       ...[-48, 0, 48].map((dx, i) => {
         const [x, start] = [mx + dx, 0.8 + i * 0.7];
         return together(tied(x, FLOOR - 4, 84, i), {
@@ -162,7 +162,7 @@ const intoTheFire = () => {
           }),
         });
       }),
-      ...burning(8, 40, HOT),
+      ...burning(8, 40),
       ...[-48, 0, 48].flatMap((dx, i) => [-22, -9, 8, 20].map((far, k) => spark(FALL, mx + dx, FLOOR - 8, far, 16 + k * 5, 1.5 + i * 0.7 + k * 0.06))),
     ],
     { before: [someone("nebuchadnezzar_angry", 66, { size: 122, y: 190 })] },
@@ -180,12 +180,12 @@ const fourInTheFire = (before) => {
   return front(
     [
       glow,
-      ...burning(5, 156, DEEP),
+      ...burning(3, 156),
       paint(shine(312, 104, 66, "#fffbe0", 0.95), { loop: "glow" }),
       strolls([put("shadrach_joyful", 206, y, 82, { ...air, loop: "" })], 206, 10, 1),
       strolls([put("fourth_in_the_fire", 312, y + 4, 112, { ...air, loop: "" }), put("abednego_joyful", 279, y, 82, { ...air, loop: "" })], 312, -8, 1.6),
       strolls([put("meshach_joyful", 242, y, 82, { ...air, loop: "" })], 242, 8, 1.3),
-      ...burning(9, 30, HOT),
+      ...burning(9, 30),
     ],
     { before },
   );
@@ -194,7 +194,7 @@ const fourInTheFire = (before) => {
 const OUT = 12;
 const comeOut = () => {
   const [mx] = at(515, 0);
-  return front([glow, ...burning(5, 150, DEEP), ...burning(8, 44, HOT)], {
+  return front([glow, ...burning(3, 150), ...burning(8, 44)], {
     before: [
       someone("nebuchadnezzar_awed", 42, { size: 112, y: 188 }),
       ...FRIENDS.map((name, i) => {
@@ -209,11 +209,11 @@ const comeOut = () => {
 
 export const furnace = (chapter) =>
   storybook(chapter, "furnace", "Three friends will not bow to the king's gold statue, and the king is furious. They are thrown into a blazing furnace. The king sees a fourth one with them in the fire, and they are not hurt. They come out safe.", [
-    { from: 1, words: "King Nebuchadnezzar makes a gold statue. It is huge! It stands about ninety feet tall.", seconds: 10, parts: plain(statue(236, 190, 1.24), glint(228, 28, 15), someone("nebuchadnezzar_awed", 104, { size: 84 }), someone("official_plum", 160, { size: 66, ...LEFT })) },
+    { from: 1, words: "King Nebuchadnezzar makes a gold statue. It is huge! It stands about ninety feet tall.", seconds: 10, parts: plain(statue(238, 194, 188), glint(246, 18, 15), someone("nebuchadnezzar_awed", 104, { size: 84 }), someone("official_plum", 160, { size: 66, ...LEFT })) },
     { from: 3, words: "All the leaders of the land come and stand in front of it.", seconds: COME, parts: leadersCome() },
     { from: 4, words: "A man calls out, “As soon as you hear the sound of the horn, flute, zither, lyre, harp, pipes, and all kinds of music, you must fall down and worship.”", seconds: 11, parts: tellsThem() },
     { from: 7, words: "The music plays, and down they all go! They bow to the statue.", seconds: BOW, parts: bowDown() },
-    { from: 8, words: "But three friends do not bow. Shadrach, Meshach and Abednego worship only God.", seconds: 10, parts: plain(statue(52, 172, 0.9), ...three("calm", [150, 222, 294], { size: 116 })) },
+    { from: 8, words: "But three friends do not bow. Shadrach, Meshach and Abednego worship only God.", seconds: 10, parts: plain(statue(52, 180, 158), ...three("calm", [150, 222, 294], { size: 116 })) },
     { from: 12, words: "Some men go and tell the king that the three friends “have refused to serve your gods or worship the golden statue.”", seconds: 10, parts: [backdrop("palace_throne"), someone("nebuchadnezzar_startled", 98, { size: 120 }), someone("reuben", 216, { size: 108, ...LEFT }), someone("official_plum", 290, { size: 108, ...LEFT })] },
     { from: 13, words: "The king is furious! He sends for the three friends. “Is it true?” he asks.", seconds: 10, parts: [backdrop("palace_throne"), someone("nebuchadnezzar_angry", 84, { size: 122, mood: "blush" }), ...three("calm", [192, 254, 316], LEFT)] },
     { from: 15, words: "He gives them one more chance to bow. If they do not, he will throw them into a furnace of fire. “Then what god will be able to deliver you from my hands?” he says.", seconds: 11, parts: [backdrop("palace_throne"), paint(`<rect width="360" height="200" fill="#2c1440" opacity=".28"/>`), someone("nebuchadnezzar_angry", 180, { size: 148, y: 196 })] },
@@ -225,7 +225,7 @@ export const furnace = (chapter) =>
     { from: 24, words: "All at once the king jumps up. “Did we not throw three men, firmly bound, into the fire?” he asks.", seconds: 10, parts: fourInTheFire([...changes("nebuchadnezzar_angry", "nebuchadnezzar_startled", 64, 12, { size: 122, y: 190 }).slice(1), someone("nebuchadnezzar_angry", 64, { size: 122, y: 190, held: [0, 0, 0], at: { "0-12": [0, 0, 1], "16-100": [0, 0, 0] } })]) },
     { from: 25, words: "“Look!” he says. “I see four men, unbound and unharmed, walking around in the fire—and the fourth looks like a son of the gods!”", seconds: WALK, parts: fourInTheFire([someone("nebuchadnezzar_startled", 64, { size: 122, y: 190 })]) },
     { from: 26, words: "“Shadrach, Meshach, and Abednego, servants of the Most High God, come out!” he calls. And out they walk!", seconds: OUT, parts: comeOut() },
-    { from: 27, words: "Everyone gathers around to look. Not one hair is burned. Their clothes are fine, and they do not even smell like fire!", seconds: 10, parts: [backdrop("stone_hall"), someone("official_plum", 42, { size: 104 }), ...three("joyful", [118, 182, 246]), someone("elder_red", 316, { size: 104, ...LEFT })] },
+    { from: 27, words: "Everyone gathers around to look. Not one hair is burned. Their clothes are fine, and they do not even smell like fire!", seconds: 10, parts: [backdrop("stone_hall"), someone("reuben", 82, { size: 92, y: 172 }), someone("man_blue", 214, { size: 92, y: 168, ...LEFT }), someone("man_green", 150, { size: 90, y: 168 }), someone("old_man_joyful", 282, { size: 90, y: 170, ...LEFT }), someone("official_plum", 42, { size: 104 }), ...three("calm", [118, 182, 246]), someone("elder_red", 316, { size: 104, ...LEFT })] },
     { from: 28, words: "“Blessed be the God of Shadrach, Meshach, and Abednego,” says the king. God “has sent His angel and delivered His servants who trusted in Him.”", seconds: 11, parts: plain(paint(beam(180, 180)), someone("nebuchadnezzar_awed", 76, { size: 118 }), ...three("joyful", [176, 242, 308])) },
-    { from: 30, words: "Then the king gives the three friends even more important work to do in Babylon.", seconds: 10, parts: [backdrop("palace_throne"), someone("nebuchadnezzar_awed", 88, { size: 120 }), ...three("joyful", [196, 256, 316])] },
+    { from: 30, words: "Then the king gives the three friends even more important work to do in Babylon.", seconds: 10, parts: [backdrop("palace_throne"), someone("nebuchadnezzar_awed", 88, { size: 120 }), ...three("calm", [196, 256, 316])] },
   ]);

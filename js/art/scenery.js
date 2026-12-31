@@ -135,7 +135,7 @@ export const lick = (x, y, w, h, bend) => {
   const p = (dx, up) => `${(x + dx * w + bend * up * up * w).toFixed(1)} ${(y - up * h).toFixed(1)}`;
   return `M${p(-0.8, 0)} C ${p(-1.35, 0.22)}, ${p(-1.1, 0.42)}, ${p(-0.55, 0.58)} C ${p(-0.1, 0.72)}, ${p(-0.35, 0.86)}, ${p(0.1, 1)} C ${p(0.25, 0.86)}, ${p(0.75, 0.78)}, ${p(0.7, 0.56)} C ${p(1.0, 0.62)}, ${p(1.05, 0.7)}, ${p(1.0, 0.76)} C ${p(1.5, 0.5)}, ${p(1.45, 0.2)}, ${p(0.85, 0)} Z`;
 };
-export const flames = (x, y, s = 1) => place(x, y, s, shaded(["#ffb03a", "#f28a22", "#d9531c"], (outer) => shaded(["#ffd45a", "#ffe58a", "#fff6cf"], (inner) => `<path d="M0 0 C -34 -4, -30 -34, -16 -48 C -16 -34, -8 -34, -6 -44 C -8 -62, 0 -76, 8 -86 C 8 -66, 22 -58, 20 -40 C 26 -44, 26 -50, 26 -54 C 40 -30, 34 -2, 0 0 Z" fill="${outer}"/><path d="M0 -2 C -20 -6, -16 -26, -6 -36 C -2 -28, 4 -36, 6 -50 C 16 -36, 24 -8, 0 -2 Z" fill="${inner}"/>`)));
+export const flames = (x, y, s = 1) => place(x, y, s, `<image href="img/kids/altar_flame.webp" x="-60" y="-89" width="117" height="117"/>`);
 
 // A low table with bread and a cup.
 export const table = (x, y, w = 200) => `<path d="M${x - w / 2} ${y - 26} h${w} v9 h-${w} Z" fill="#a86d3c" ${line}/><path d="M${x - w / 2 + 16} ${y - 17} v17 M${x + w / 2 - 16} ${y - 17} v17" stroke="#7a4c28" stroke-width="7"/>
@@ -147,8 +147,17 @@ export const grain = (y = 160) => Array.from({ length: 26 }, (_, i) => `<path d=
 // Darkness, to lift or fall over a whole scene.
 export const shadow = (opacity = 0.5) => `<rect width="360" height="200" fill="#1b2142" opacity="${opacity}"/>`;
 
-// A small house with a flat roof and an open door; `mark` paints the doorframe, as on Passover night.
-export const house = (x, y, s = 1, mark = "") => place(x, y, s, shaded(["#f2dfb6", "#e3c893", "#c2a06a"], (clay) => `<path d="M-62 0 V -84 H 62 V 0 Z" fill="${clay}" ${line}/><path d="M-68 -84 h136 v-9 h-136 Z" fill="#c9a263" ${line}/><path d="M-20 0 V -50 H 20 V 0 Z" fill="#6b4630" ${line}/>${mark ? `<path d="M-24 0 V -54 H 24 V 0" fill="none" stroke="${mark}" stroke-width="6"/>` : ""}<path d="M36 -62 h14 v16 h-14 Z M-50 -62 h14 v16 h-14 Z" fill="#ffd98a" ${line}/>`));
+// Herds far off on a pasture, in small groups: [kind, x, y, size]. herds(2) shows twice as many.
+const FAR_HERDS = [
+  ["camel", 134, 112, 30], ["camel", 158, 116, 32], ["camel", 118, 120, 32], ["ox", 236, 114, 27], ["ox", 262, 118, 28], ["donkey", 318, 116, 24], ["donkey", 338, 120, 25],
+  ["sheep", 182, 126, 15], ["sheep", 196, 122, 14], ["sheep", 208, 128, 15], ["sheep", 220, 124, 14], ["sheep", 190, 134, 16], ["sheep", 286, 128, 15], ["sheep", 300, 132, 16],
+];
+const MORE_HERDS = [
+  ["camel", 84, 116, 31], ["camel", 176, 111, 29], ["ox", 214, 111, 26], ["ox", 286, 113, 27], ["donkey", 300, 111, 23], ["donkey", 270, 128, 26],
+  ["sheep", 150, 131, 16], ["sheep", 164, 136, 17], ["sheep", 224, 135, 17], ["sheep", 240, 131, 16], ["sheep", 320, 133, 16], ["sheep", 334, 138, 17], ["sheep", 206, 139, 17],
+];
+export const herds = (n = 1) =>
+  [...(n > 1 ? MORE_HERDS : []), ...FAR_HERDS].map(([name, x, y, size], i) => `<image href="img/kids/${name}_walk_a.webp" x="${-size / 2}" y="${-size}" width="${size}" height="${size}" transform="translate(${x} ${y})${i % 3 === 1 ? " scale(-1 1)" : ""}"/>`).join("");
 
 // A tower of baked brick, `n` of its five steps built so far.
 export const tower = (x, y, n = 5) => {
@@ -174,4 +183,19 @@ export const dreamEdge = [[1.35, 0.4], [1, 0.95]].map(([size, opacity]) => `<g f
 ].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${num(r * size)}"/>`).join("")}</g>`).join("");
 
 // The tall fire that led God's people at night (Exodus 13:21)
-export const FIRE_PILLAR = shaded([["#ffe9a0", 0.2], "#ffb545", "#f0762e"], (fire) => `<ellipse cx="266" cy="146" rx="62" ry="16" fill="#ffb545" opacity=".16"/><path d="M244 146 C 226 110, 256 92, 242 60 C 236 40, 252 22, 262 0 H 282 C 296 24, 282 42, 290 66 C 298 92, 280 110, 292 146 Z" fill="${fire}"/><path d="M256 144 C 248 112, 268 96, 260 66 C 262 50, 270 40, 272 24 C 284 48, 272 62, 278 84 C 284 108, 270 118, 280 144 Z" fill="#fff0b0" opacity=".75"/>`);
+export const FIRE_PILLAR = `<ellipse cx="266" cy="146" rx="62" ry="16" fill="#ffb545" opacity=".2"/><image href="img/kids/pillar_of_fire_tall.webp" x="224" y="-28" width="84" height="180"/>`;
+
+// Many people far off, whose feet are at (x, y).
+const farOff = (name, x, y, wide) => `<image href="img/kids/${name}.webp" x="${x - wide / 2}" y="${y - wide / 4}" width="${wide}" height="${wide / 4}"/>`;
+export const crowd = (x, y, wide, mood = "calm") => farOff(`israel_crowd_${mood}`, x, y, wide);
+export const army = (x, y, wide, side = "israel") => farOff(`army_${side}`, x, y, wide);
+
+// A hole in the ground, with loose earth and small stones around its edge.
+export const pit = (x, y, wide) => {
+  const tall = wide * 0.24;
+  const rim = Array.from({ length: 15 }, (_, i) => {
+    const a = (i / 15) * 2 * Math.PI;
+    return `<ellipse cx="${(x + wide * 0.52 * Math.cos(a)).toFixed(1)}" cy="${(y + tall * 0.6 * Math.sin(a)).toFixed(1)}" rx="${4.5 + (i % 3)}" ry="${3 + (i % 2)}" fill="${["#9a6e42", "#b18250", "#86603a"][i % 3]}" stroke="#5a3d22" stroke-width="1"/>`;
+  });
+  return `<ellipse cx="${x}" cy="${y}" rx="${wide / 2}" ry="${tall / 2 + 3}" fill="#6b4726"/><ellipse cx="${x}" cy="${y + 3}" rx="${wide * 0.45}" ry="${tall / 2 - 1}" fill="#2e1c0e"/>${rim.join("")}`;
+};

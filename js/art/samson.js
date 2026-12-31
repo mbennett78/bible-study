@@ -2,13 +2,14 @@
 // the city gates, Delilah, and the falling pillars. The fighting and his blindness are told gently.
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { ease, fromTo, puff, shaking, splash, timeline, walking } from "./real-motion.js";
-import { beam, flames, grain, shaded, shadow, shine } from "./scenery.js";
+import { army, beam, crowd, flames, shadow, shine } from "./scenery.js";
 
 const air = { shade: false };
 const INK = "#5b2e16";
 const shows = (start, end) => ({ [`0-${start}`]: [0, 0, 0], [`${end}-100`]: [0, 0, 1] });
 const clamp = (s) => Math.min(1, Math.max(0, s));
 const strong = (x, size = 122, options = {}) => someone("samson_strong", x, { size, ...options });
+const calm = (x, size = 122, options = {}) => someone("samson_calm", x, { size, ...options });
 
 // --- The angel goes up in the flame of the offering (13:19-20).
 const OFFERING = 12;
@@ -77,18 +78,17 @@ const honey = () => [
   paint(comb(262, 152, 1.15)),
   put("grass", 312, 194, 44),
   put("grass", 208, 197, 34),
-  strong(112),
+  calm(112),
   ...bees(HONEY, [266, 136]),
 ];
 
 // --- Foxes in the grain (15:4-5).
 const FOXES = 11;
 const foxes = () => [
-  backdrop("hills_dusk"),
+  backdrop("wheat_field_gold"),
   ...[[64, 5.2], [132, 4.2], [204, 3.2], [286, 2.2]].map(([x, start]) => together([paint(flames(x, 172, 0.5), { loop: "flicker" })], { around: [x, 172], at: timeline(FOXES)([0, start, start + 2, FOXES], (t) => [0, 0, t <= start ? 0 : 1, t <= start ? 0.3 : 1]) })),
   ...[[0.2, 150], [1.1, 158], [2, 152], [2.8, 160]].map(([start, y], i) =>
     walking(FOXES, [paint(`<path d="M-62 ${y + 6} q -10 -4 -15 -10" stroke="#7a4c28" stroke-width="2.4" fill="none"/>`), paint(flames(-78, y - 2, 0.2), { loop: "flicker" }), put("fox", -40, y + 28, 50, { still: true })], [[start, -40, y + 28], [start + 6.4, 420, y + 28]], { step: 0.44, hop: 11, held: [90 + i * 88, 0] })),
-  paint(grain(158)), paint(`<g transform="translate(7 0)">${grain(172)}</g>`),
 ];
 
 // --- Ropes round his chest and arms that snap at `when` and fly apart (15:13-14, 16:8-12).
@@ -129,6 +129,8 @@ const battle = () => {
   const runs = [["soldier_standing", 236, 0.9], ["roman_tomb_guard_a_alert", 292, 0.6], ["soldier_standing", 336, 0.3]];
   return [
     backdrop("wilderness_desert_road"),
+    // Row behind row, his enemies turn and run.
+    walking(BATTLE, [paint(army(262, 152, 330, "enemy"))], [[1, 0, 152], [6.6, 330, 146]], { step: 0.34, hop: 2, held: [70, 0] }),
     strong(92, 126),
     // The jawbone in his hand.
     paint(`<g transform="translate(124 103) rotate(-28)"><path d="M0 0 C 8 -6, 22 -8, 32 -16 C 37 -17, 38 -11, 34 -7 C 26 0, 14 6, 2 7 Z" fill="#f4ead2" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 -4 l 1.4 -4 l 2.4 3 l 1.6 -4 l 2.4 3 l 1.8 -4 l 2.2 3" fill="#fffaf0" stroke="${INK}" stroke-width="1"/></g>`),
@@ -142,13 +144,12 @@ const WATER = 11;
 const water = () => {
   const opens = 3.4;
   const [x, y] = [254, 172];
-  const pool = shaded(["#bfe9ee", "#6fbfd0", "#3f8fae"], (blue) => `<ellipse cx="${x}" cy="${y + 8}" rx="62" ry="13" fill="#8a7458" stroke="${INK}" stroke-width="2"/><ellipse cx="${x}" cy="${y + 7}" rx="54" ry="9.5" fill="${blue}"/><path d="M${x - 34} ${y + 6} q 8 -3 16 0 M${x + 6} ${y + 10} q 9 -3 18 0" stroke="#e9fbff" stroke-width="1.6" fill="none"/>`);
   return [
     backdrop("wilderness_desert_road"),
     paint(beam(x, 130), { at: shows(20, 34) }),
-    together([paint(pool)], { pace: "linear", around: [x, y + 8], at: timeline(WATER)([0, opens, ...fromTo(opens + 0.1, opens + 2.2, 8), WATER], (t) => [0, 0, t <= opens ? 0 : 1, 0.25 + 0.75 * ease((t - opens) / 2.2)]) }),
+put("spring", x, y + 24, 108, { still: true, at: shows(30, 48) }),
     ...[0, 1.1, 2.3, 3.7, 5.2].flatMap((more, i) => splash(WATER, [x, y + 4], opens + 0.1 + more, { high: 62 - i * 9, wide: 42, drops: 11 })),
-    strong(110, 122),
+    calm(110, 122),
   ];
 };
 
@@ -223,9 +224,9 @@ export const samsonStory = (chapter) => {
     page(14, 6, "The Spirit of the LORD comes on Samson, and he is stronger than the lion. He has nothing in his hands!", FIGHT, lionBeaten()),
     page(14, 8, "Later he goes back to look at the dead lion. Bees have made honey in it! He eats some and shares it with his parents.", HONEY, honey()),
     page(14, 12, "At his wedding feast he tells a riddle: “Out of the eater came something to eat, and out of the strong came something sweet.”", 11, [
-      backdrop("home_room_2"), ...[["young_man_standing_blue", 70], ["samson_strong", 150], ["young_woman_standing_plum", 228], ["youth_rust", 298]].map(([name, x]) => someone(name, x, { size: name === "samson_strong" ? 116 : 104, y: 178, shade: false })), put("feast_table", 180, 207, 270, air),
+      backdrop("home_room_2"), ...[["young_man_standing_blue", 70], ["samson_calm", 150], ["young_woman_standing_plum", 228], ["youth_rust", 298]].map(([name, x]) => someone(name, x, { size: name === "samson_calm" ? 116 : 104, y: 178, shade: false })), put("feast_table", 180, 207, 270, air),
     ]),
-    page(14, 16, "No one can guess it. His wife cries until he tells her the answer. Then she tells the others, and Samson is very angry.", 10, [backdrop("home_room_2"), someone("young_woman_crying_plum", 118, { size: 110 }), strong(238, 122, { flip: true })]),
+    page(14, 16, "No one can guess it. His wife cries until he tells her the answer. Then she tells the others, and Samson is very angry.", 10, [backdrop("home_room_2"), someone("young_woman_crying_plum", 118, { size: 110 }), calm(238, 122, { flip: true })]),
     page(15, 4, "Samson ties torches to the tails of foxes. They run through the fields of his enemies, and the grain burns.", FOXES, foxes()),
     page(15, 14, "Men tie Samson up with two new ropes. But the Spirit of the LORD comes on him, and the ropes break!", ROPES, [
       backdrop("wilderness_desert_road"), someone("man_green_sad", 70, { size: 102 }), someone("soldier_standing", 312, { size: 104, flip: true }), ...snaps(ROPES),
@@ -235,14 +236,14 @@ export const samsonStory = (chapter) => {
     page(16, 3, "In the middle of the night, Samson pulls up the gates of the city of Gaza. He carries them to the top of a hill!", GATES, gates()),
     page(16, 4, "Samson loves a woman named Delilah. His enemies promise her silver if she finds out why he is so strong.", 10, [backdrop("home_room_2"), someone("delilah", 112, { size: 114 }), someone("king_red", 218, { size: 118, flip: true }), someone("soldier_standing", 306, { size: 106, flip: true })]),
     page(16, 9, "She ties him up while men hide in her room. “Samson, the Philistines are here!” she calls. He snaps the ropes like thread!", ROPES, [backdrop("home_room_2"), someone("delilah", 78, { size: 114 }), ...snaps(ROPES)]),
-    page(16, 16, "Delilah asks him again, day after day. At last he tells her: his hair has never been cut, because he belongs to God.", 10, [backdrop("home_room_2"), someone("delilah", 112, { size: 114 }), strong(246, 122, { flip: true })]),
+    page(16, 16, "Delilah asks him again, day after day. At last he tells her: his hair has never been cut, because he belongs to God.", 10, [backdrop("home_room_2"), someone("delilah", 112, { size: 114 }), calm(246, 122, { flip: true })]),
     page(16, 19, "While Samson sleeps, his hair is cut. When he wakes up, his strength is gone. The LORD has left him.", HAIR, haircut()),
     page(16, 21, "Now Samson cannot see. His enemies make him grind grain in the prison. But his hair begins to grow again.", GRIND, grinding()),
     page(16, 25, "The Philistines bring Samson to their temple to laugh at him. A servant leads him by the hand to the pillars.", 11, [
-      backdrop("stone_hall"), someone("king_red", 262, { size: 106, flip: true }), someone("young_man_joyful_rust", 324, { size: 98, flip: true }),
+      backdrop("stone_hall"), paint(crowd(196, 152, 330, "glad")), someone("king_red", 262, { size: 106, flip: true }), someone("young_man_joyful_rust", 324, { size: 98, flip: true }),
       walking(11, [put("samson_blind", -76, 192, 116), put("youth_rust", -26, 194, 92)], [[0.3, -76, 192], [7, 76, 192]], { step: 0.75, held: [152, 0] }),
     ]),
-    page(16, 28, "Samson prays, “O Lord GOD, please remember me. Strengthen me, O God, just once more.”", 11, [backdrop("stone_hall"), paint(beam(180, 110), { at: shows(20, 45) }), someone("samson_praying", 180, { size: 118 })]),
+    page(16, 28, "Samson prays, “O Lord GOD, please remember me. Strengthen me, O God, just once more.”", 11, [backdrop("stone_hall"), paint(crowd(180, 152, 330)), paint(beam(180, 110), { at: shows(20, 45) }), someone("samson_praying", 180, { size: 118 })]),
     page(16, 29, "He pushes the two great pillars with all his might, and the temple falls.", PUSH, pushes()),
     page(16, 31, "Samson has died, and so have his enemies. His family comes and takes him home to be buried.", 9, [backdrop("samson_temple_ruins", { hush: true })]),
   ]);

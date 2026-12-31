@@ -7,7 +7,7 @@ import { boatOf } from "./walks-on-the-water.js";
 import { teachesFromTheBoat } from "./the-storm-is-still.js";
 
 const LEFT = { flip: true };
-const quietWaves = () => paint(waves("calm_waves", 170), { loop: "drift", wait: 8 });
+const quietWaves = () => paint(waves("lake_waves", 170), { loop: "drift", wait: 8 });
 
 // Two boats side by side, so full of fish that they sit low in the water (Luke 5:7).
 const FULL = 11;
@@ -16,15 +16,14 @@ const heap = (x) =>
 const twoFullBoats = () => ({
   seconds: FULL,
   parts: [
-    backdrop("calm_sea"),
+    backdrop("calm_lake"),
     boatOf(FULL, 92, 150, 0.78, [["peter_open", 50, 164, 76], ["jesus", 138, 166, 84, LEFT], ...heap(94)], () => 0.12),
     boatOf(FULL, 272, 152, 0.78, [["james_son_of_zebedee", 230, 166, 76], ["john_apostle", 318, 166, 74, LEFT], ...heap(274)], () => 0.14),
     quietWaves(),
   ],
 });
 
-// The top of the temple, high above the city: a stone roof with a golden edge (Matthew 4:5).
-const templeRoof = `<g stroke="#7a5530" stroke-width="1.6" stroke-linejoin="round"><path d="M-4 126 H 364 V 206 H -4 Z" fill="#ecd9b0"/><path d="M-4 66 H 66 V 206 H -4 Z" fill="#e3cd9f"/><path d="M-4 56 H 72 V 67 H -4 Z" fill="#e8b84a"/><path d="M-4 67 H 72 V 72 H -4 Z" fill="#c9973a"/><path d="M-4 98 H 66 M30 72 V 98" fill="none" stroke="#c6a878" stroke-width="1.3"/><path d="M-4 118 H 364 V 128 H -4 Z" fill="#e8b84a"/><path d="M-4 128 H 364 V 133 H -4 Z" fill="#c9973a"/>${Array.from({ length: 9 }, (_, i) => `<path d="M${i * 45 - 9} 118 L ${i * 45} 104 L ${i * 45 + 9} 118 Z" fill="#f2cc66"/>`).join("")}<path d="M-4 156 H 364 M-4 182 H 364 M52 133 L 44 156 M150 133 L 148 156 M246 133 L 250 156 M336 133 L 344 156 M8 156 L -2 182 M98 156 L 92 182 M264 156 L 270 182 M52 182 L 46 206 M176 182 V 206 M304 182 L 312 206" fill="none" stroke="#c6a878" stroke-width="1.3"/></g>`;
+
 
 export const GROWING = {
   "JOS.14": {
@@ -67,7 +66,7 @@ export const GROWING = {
           ["young_woman_joyful_gold", 214, 106, { goes: 1, start: 3 }],
           ["boy_standing", 156, 82, { hops: true }],
           ["old_man_joyful", 92, 108, { talks: true }],
-        ],
+        ], { many: "glad" },
       ],
     ],
   },
@@ -138,7 +137,7 @@ export const GROWING = {
           ["joshua", 188, 108, LEFT],
           ["man_green", 252, 108, LEFT],
           ["man_blue", 316, 104, LEFT],
-        ],
+        ], { many: "calm" },
       ],
       [
         21,
@@ -161,7 +160,7 @@ export const GROWING = {
           ["vegetable_basket", 206, 52, { y: 196, loop: "" }],
           ["moses_staff_solemn", 272, 116, LEFT],
           ["girl_joyful", 330, 82, { ...LEFT, hops: true }],
-        ],
+        ], { many: "glad" },
       ],
       [
         31,
@@ -172,7 +171,7 @@ export const GROWING = {
           ["man_blue_sad", 142, 106, { shakes: true, start: 2 }],
           ["young_woman_worried_plum", 230, 104, LEFT],
           ["elder_red_sad", 302, 108, LEFT],
-        ],
+        ], { many: "worried" },
       ],
     ],
   },
@@ -188,7 +187,7 @@ export const GROWING = {
           ["tabernacle_sanctuary", 228, 128, { y: 178, loop: "" }],
           ["man_blue_sad", 328, 104, LEFT],
         ],
-        { light: 228 },
+        { many: "worried", light: 228 },
       ],
     ],
   },
@@ -198,7 +197,7 @@ export const GROWING = {
       [
         1,
         "Joshua and all the people camp beside the Jordan River. The land God promised is on the other side.",
-        "nile_shore",
+        "river_bank",
         [
           ["joshua_armored_neutral", 84, 114, { talks: true }],
           ["man_green", 186, 106, LEFT],
@@ -216,7 +215,7 @@ export const GROWING = {
           ["man_blue", 220, 106, LEFT],
           ["young_woman_standing_rust", 278, 104, LEFT],
           ["girl_standing", 328, 80, LEFT],
-        ],
+        ], { many: "calm" },
       ],
       [
         5,
@@ -227,7 +226,7 @@ export const GROWING = {
           ["elder_red", 214, 108, LEFT],
           ["young_woman_joyful_gold", 272, 106, LEFT],
           ["boy_standing", 324, 82, { ...LEFT, hops: true, start: 4 }],
-        ],
+        ], { many: "calm" },
       ],
     ],
   },
@@ -243,7 +242,7 @@ export const GROWING = {
           ["young_woman_joyful_gold", 262, 106, LEFT],
           ["girl_joyful", 314, 82, { ...LEFT, hops: true }],
         ],
-        { light: 180 },
+        { many: "calm", light: 180 },
       ],
     ],
   },
@@ -296,22 +295,20 @@ export const GROWING = {
         "wilderness_desert_road",
         [
           ["jesus_adult_solemn", 142, 122, { talks: true }],
-          ["stones_bare", 248, 80, { y: 196, loop: "" }],
+          ["building_stones", 248, 92, { y: 198, loop: "" }],
         ],
       ],
       [
         5,
         "Next they are at the very top of the temple. The devil tells Jesus to jump off. He says God’s angels will catch Him.",
-        "mountain_top",
-        [["jesus_adult_solemn", 180, 118, { y: 176 }]],
-        { behind: templeRoof },
+        "temple_roof",
+        [["jesus_adult_solemn", 180, 118, { y: 184 }]],
       ],
       [
         7,
         "Jesus will not do it. “Do not put the Lord your God to the test,” He says.",
-        "mountain_top",
-        [["jesus_adult_solemn", 180, 118, { y: 176, talks: true }]],
-        { behind: templeRoof },
+        "temple_roof",
+        [["jesus_adult_solemn", 180, 118, { y: 184, talks: true }]],
       ],
       [
         8,
@@ -380,7 +377,7 @@ export const GROWING = {
           ["andrew", 144, 106, { goes: 1 }],
           ["young_woman_joyful_blue", 92, 102, { goes: 1 }],
           ["youth_rust", 42, 90, { goes: 1 }],
-        ],
+        ], { many: "glad" },
       ],
     ],
   },
@@ -403,7 +400,7 @@ export const GROWING = {
         "palace_throne",
         [
           ["king_red", 106, 122, { talks: true }],
-          ["man_green_sad", 252, 108, { ...LEFT, comes: 1 }],
+          ["man_blue_sad", 252, 108, { ...LEFT, comes: 1 }],
         ],
       ],
       [
@@ -412,7 +409,7 @@ export const GROWING = {
         "palace_throne",
         [
           ["king_red", 112, 122],
-          ["young_man_kneeling_green", 236, 98, { ...LEFT, bows: true }],
+          ["man_blue_kneeling", 236, 98, LEFT],
         ],
       ],
       [
@@ -421,7 +418,7 @@ export const GROWING = {
         "palace_throne",
         [
           ["king_red", 112, 122, { talks: true }],
-          ["man_green", 248, 108, { ...LEFT, hops: true }],
+          ["man_blue", 248, 108, { ...LEFT, hops: true }],
         ],
         { light: 180 },
       ],
@@ -430,8 +427,8 @@ export const GROWING = {
         "But then he meets a friend who owes him only a little money. He grabs him. “Pay back what you owe me!” he says.",
         "ancient_city_street",
         [
-          ["man_green_angry", 150, 112, { talks: true }],
-          ["man_blue_sad", 224, 106, { ...LEFT, shakes: true }],
+          ["man_blue_angry", 150, 112, { talks: true }],
+          ["man_green_sad", 224, 106, { ...LEFT, shakes: true }],
         ],
       ],
       [
@@ -439,8 +436,8 @@ export const GROWING = {
         "His friend begs him to be patient too. But he will not forgive, and he has his friend put in prison.",
         "ancient_city_street",
         [
-          ["man_green_angry", 98, 112],
-          ["young_man_kneeling_blue", 178, 96, LEFT],
+          ["man_blue_angry", 98, 112],
+          ["man_green_sad", 178, 104, { ...LEFT, bows: true }],
           ["soldier_standing", 288, 116, { ...LEFT, comes: 1 }],
         ],
       ],
@@ -450,7 +447,7 @@ export const GROWING = {
         "palace_throne",
         [
           ["king_red_angry", 112, 122, { talks: true }],
-          ["man_green_sad", 250, 108, { ...LEFT, shakes: true }],
+          ["man_blue_sad", 250, 108, { ...LEFT, shakes: true }],
         ],
       ],
       [
@@ -493,10 +490,10 @@ export const GROWING = {
         "They bring their boats to land, leave everything, and follow Jesus.",
         "sea_of_galilee",
         [
-          ["jesus", 250, 118, { goes: 1 }],
-          ["peter_open", 180, 108, { goes: 1 }],
-          ["james_son_of_zebedee", 120, 106, { goes: 1 }],
-          ["john_apostle", 62, 104, { goes: 1 }],
+          ["james_son_of_zebedee", 132, 96, { y: 174, comes: -1 }],
+          ["peter_open", 178, 110, { y: 192, comes: -1 }],
+          ["john_apostle", 88, 106, { y: 194, comes: -1 }],
+          ["jesus", 256, 120, { comes: -1 }],
         ],
       ],
     ],

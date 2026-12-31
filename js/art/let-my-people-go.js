@@ -180,8 +180,6 @@ const lightInside = () => at("home_room",
   paint(table(182, 198, 128)), put("oil_lamp", 182, 176, 36, { ...air, ...still }), paint(shine(182, 154, 34, "#ffd978", 0.9), { loop: "flicker" }),
 );
 
-// The palace window at night.
-const NIGHT = `<path d="M24 34 H 86 V 120 H 24 Z" fill="#22305e"/><circle cx="66" cy="54" r="8" fill="#f4f0dc"/><g fill="#fff6cf"><circle cx="36" cy="48" r="1.2"/><circle cx="48" cy="70" r="1"/><circle cx="34" cy="86" r="1.2"/><circle cx="76" cy="84" r="1"/></g>`;
 /* ---------- Out of Egypt ---------- */
 const MARCH = 14;
 const CROWD = [["boy_standing", -46, 196, 80], ["donkey", -96, 194, 90], ["young_woman_joyful_gold", -150, 194, 106], ["sheep", -188, 196, 52], ["man_blue", -236, 194, 110], ["girl_joyful", -280, 196, 80], ["goat", -316, 196, 54], ["old_man_joyful", -362, 194, 106]];
@@ -237,7 +235,7 @@ const PAGES = {
     { from: 7, words: "They put some of the lamb’s blood around the door. God will see it, and He will pass over that house.", seconds: 10, parts: at("passover_doorway") },
     { from: 8, words: "That night they eat quickly, with their sandals on, ready to go. This meal is called the Passover.", seconds: 11, parts: [backdrop("home_night"), someone("father_red", 58, { ...air, size: 110 }), someone("girl_standing", 122, { ...air, size: 80 }), someone("man_green", 270, { ...air, size: 108, flip: true }), someone("youth_rust", 212, { ...air, size: 86, flip: true }), paint(table(170, 198, 250)), put("flatbread_plate", 170, 176, 46, { ...air, ...still }), someone("young_woman_standing_plum", 322, { size: 104, flip: true })] },
     { from: 29, words: "At midnight there is loud crying in Egypt, for in every home someone has died. God’s people are safe.", seconds: 11, parts: [backdrop("passover_mourning", { hush: true })], gentle: [backdrop("passover_doorway", { hush: true })] },
-    { from: 31, words: "Pharaoh calls for Moses and Aaron in the night. “Get up, leave my people!” he says. “Go, worship the LORD as you have requested.”", seconds: 10, parts: [...palace(paint(NIGHT), someone("elder_red", 54, { size: 112 }), someone("moses_staff_solemn", 122, { size: 120 })), paint(shadow(0.42)), paint(shine(280, 120, 90, "#ffd98c", 0.55), { loop: "flicker" }), someone("pharaoh_troubled", 282, { size: 124, ...LEFT })] },
+    { from: 31, words: "Pharaoh calls for Moses and Aaron in the night. “Get up, leave my people!” he says. “Go, worship the LORD as you have requested.”", seconds: 10, parts: [...palace(someone("elder_red", 54, { size: 112 }), someone("moses_staff_solemn", 122, { size: 120 })), paint(shadow(0.5)), paint(shine(280, 120, 90, "#ffd98c", 0.6), { loop: "flicker" }), someone("pharaoh_troubled", 282, { size: 124, ...LEFT })] },
     { from: 37, words: "God’s people walk out of Egypt with their children, their animals and their bread. After 430 years, they are free!", seconds: MARCH, parts: marchOut() },
   ],
 };

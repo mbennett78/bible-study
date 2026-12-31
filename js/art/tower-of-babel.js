@@ -29,8 +29,8 @@ export const towerRises = () => {
     step(1), step(2), dust(2), step(3), dust(3), step(4), dust(4),
     paint(bricks(286, 184, 0.9)),
     someone("man_green", 54, { size: 100, talks: true, start: 1 }),
-    someone("youth_rust", 108, { size: 88, bows: true, start: 3 }),
-    someone("joshua", 336, { size: 100, ...LEFT, bows: true, start: 5.5 }),
+    put("man_lays_bricks", 104, 192, 86),
+    someone("joshua", 336, { size: 100, ...LEFT, talks: true, start: 5.5 }),
     put("water_pitcher", 238, 195, 34, { loop: "" }),
   ];
 };

@@ -1,5 +1,6 @@
 // Walks, rides and a rolled stone in the Gospels and Acts: people go along a road that passes by them
 // (js/art/on-the-road.js).
+import { seenFrom } from "./camera.js";
 import { DESERT_ROAD, GREEN_ROAD, downTheRoad } from "./on-the-road.js";
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { fromTo, strides, timeline } from "./real-motion.js";
@@ -14,14 +15,25 @@ export const toJerusalem = () => downTheRoad(WALK, GREEN_ROAD, [["john_apostle",
 // "And as they were on their way, they were cleansed." (17:14)
 export const madeWell = () => downTheRoad(WALK, GREEN_ROAD, [["old_man_joyful", 52, 104, 188], ["man_green", 116, 108], ["young_man_joyful_rust", 184, 106, 189], ["sick_man_standing_joyful", 248, 108], ["youth_rust", 312, 94, 190]], { step: 0.42, hop: 3 });
 // "Beginning with Moses and all the Prophets, He explained to them." (24:27)
-export const toEmmaus = () => downTheRoad(WALK, GREEN_ROAD, [["man_green", 92, 110], ["jesus", 176, 122], ["man_blue", 266, 108]], { step: 0.66 });
+export const toEmmaus = () => downTheRoad(WALK, GREEN_ROAD, [["friend_gold", 92, 112], ["jesus", 176, 122], ["friend_red", 266, 110]], { step: 0.66 });
 // "He goes on ahead of them, and his sheep follow him." (John 10:4)
 export const sheepFollow = () => downTheRoad(WALK, GREEN_ROAD, [["lamb", 44, 50, 190], ["lamb", 92, 56, 197], ["lamb", 146, 54, 189], ["jesus", 238, 122]], { step: 0.6, hop: 2 });
 
 // The Ethiopian rides home, reading, and Philip runs up to the chariot (Acts 8:27-30).
-const RIDE = [["horse", 292, 96, 190], ["chariot", 206, 104, 194, [], [put("ethiopian_eunuch_questioning", 188, 163, 98, air)]]];
+const RIDE = [["horse", 296, 118, 190], ["chariot", 206, 104, 194, [], [put("ethiopian_eunuch_questioning", 188, 163, 98, air)]]];
 export const ridesHome = () => downTheRoad(WALK, DESERT_ROAD, RIDE, { step: 0.4, hop: 0.7 });
 export const runsUp = () => downTheRoad(WALK, DESERT_ROAD, [...RIDE, ["philip_evangelist_scroll", 76, 106, 196]], { step: 0.32, hop: 2.4 });
+
+// The chariot stands still by the road, and Philip climbs up and sits with the man (Acts 8:30-35).
+const ETHIOPIAN = "ethiopian_eunuch_questioning";
+const PHILIP = "philip_evangelist_scroll";
+const chariotWaits = (...people) => [backdrop("desert_bend"), put("horse", 312, 188, 118, { loop: "" }), ...people, put("chariot", 206, 196, 172, { loop: "" })];
+export const asksTheReader = () => [
+  seenFrom([180, 100, 1], [160, 104, 1.14], chariotWaits(put(ETHIOPIAN, 190, 146, 108, { ...air, flip: true, talks: true, start: 4 }), someone(PHILIP, 62, { size: 112, y: 196, talks: true }))),
+];
+const bothRide = (talks) => [put(ETHIOPIAN, 214, 143, 106, { ...air, flip: true, ...(talks === ETHIOPIAN && { talks: true }) }), put(PHILIP, 166, 150, 108, { ...air, ...(talks === PHILIP && { talks: true }) })];
+export const sitsWithHim = () => [seenFrom([180, 100, 1.05], [184, 100, 1.3], chariotWaits(...bothRide(ETHIOPIAN)))];
+export const tellsTheGoodNews = () => [seenFrom([184, 100, 1.5], [184, 100, 1.2], chariotWaits(...bothRide(PHILIP)))];
 
 // "So they took away the stone. Then Jesus lifted His eyes upward." (John 11:41)
 export const takeAwayTheStone = () => {

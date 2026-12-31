@@ -1,7 +1,8 @@
 // Moses and the burning bush (Exodus 3 and 4): the bush that does not burn up, the signs, and the way back to Egypt.
-import { backdrop, paint, put, someone, storybook } from "./picture-book.js";
+import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
+import { makingBricks } from "./baby-moses.js";
 import { onFoot, timeline, walking } from "./real-motion.js";
-import { beam, lick, shaded, shine, tent } from "./scenery.js";
+import { beam, shine, tent } from "./scenery.js";
 
 const LEFT = { flip: true };
 const still = { loop: "" };
@@ -9,33 +10,18 @@ const at = (place, ...parts) => [backdrop(place), ...parts];
 const desert = (...parts) => at("wilderness_desert_road", ...parts);
 
 /* ---------- The bush ---------- */
-// It stands on (0, 0), about 90 wide and 80 high. Its leaves stay green in the fire.
-const TWIGS = ["M0 0 C -2 -14, -10 -24, -26 -34 M-12 -23 C -22 -24, -32 -20, -40 -22", "M0 -4 C 0 -24, -4 -40, -10 -58", "M2 -4 C 8 -26, 14 -40, 16 -62", "M0 0 C 6 -14, 18 -24, 32 -36 M16 -22 C 26 -22, 34 -18, 42 -20", "M0 -20 C 2 -34, 2 -46, 4 -52"];
-const LEAVES = [[-40, -22], [-33, -29], [-26, -36], [-32, -42], [-20, -44], [-14, -52], [-10, -62], [-3, -56], [4, -56], [3, -66], [11, -58], [17, -66], [22, -56], [24, -46], [33, -40], [31, -30], [42, -22], [40, -32], [-22, -27], [-12, -38], [-1, -42], [10, -44], [18, -34], [24, -24], [-30, -17], [31, -15], [-8, -26], [8, -28]];
-const leaves = (look, only) => LEAVES.filter((_, i) => only(i)).map(([x, y], i) => `<path transform="translate(${x} ${y}) rotate(${((i * 67) % 150) - 75}) scale(${look})" d="M0 5 C -6 2, -6 -6, 0 -10 C 6 -6, 6 2, 0 5 Z M0 4 V -6"/>`).join("");
-const BUSH = `<path d="${TWIGS.join(" ")}" fill="none" stroke="#5c3a20" stroke-width="6" stroke-linecap="round"/><path d="${TWIGS.join(" ")}" fill="none" stroke="#96693c" stroke-width="3" stroke-linecap="round"/><g fill="#5d9440" stroke="#2f5a24" stroke-width="1.2">${leaves(1.1, () => true)}</g><g fill="#86bb55" stroke="#2f5a24" stroke-width="1.1">${leaves(0.8, (i) => i % 3 === 0)}</g>`;
-// Tongues of fire behind the bush and in front of it: [x, y, width, height, how it bends].
-const BEHIND = [[-38, -6, 13, 66, -0.4], [-19, -4, 16, 96, 0.4], [4, -4, 18, 116, -0.3], [25, -4, 16, 92, 0.5], [42, -6, 12, 62, -0.4]];
-const BETWEEN = [[-28, -4, 14, 82, 0.5], [-7, -4, 17, 108, 0.35], [15, -4, 17, 104, -0.5], [35, -4, 13, 76, 0.4]];
-const FRONT = [[-30, 2, 7, 30, 0.4], [-10, 3, 8, 38, -0.4], [12, 3, 8, 34, 0.5], [31, 2, 7, 28, -0.4]];
-const fire = (tongues, colors, opacity = 1) =>
-  shaded(colors, (hot) => `<g opacity="${opacity}">${tongues.map(([x, y, w, h, bend]) => `<path d="${lick(x, y, w, h, bend)}" fill="${hot}"/><path d="${lick(x, y, w * 0.5, h * 0.56, bend)}" fill="#fff2a8" opacity=".6"/>`).join("")}</g>`);
-const HOT = ["#ffc93c", "#ff9420", "#e2500f"];
-const SPARKS = [[-24, -92, 1.6], [8, -118, 1.9], [30, -96, 1.5], [-6, -104, 1.3], [18, -84, 1.7]];
+// A painted bush in painted fire, on the right, with the path that leads up to it. The light of the fire flickers.
 const placed = (x, y, s, svg) => `<g transform="translate(${x} ${y}) scale(${s})">${svg}</g>`;
-const burningBush = (x = 268, y = 176, s = 1.2) => [
-  paint(shine(x, y - 50 * s, 118 * s, "#ffd27a", 0.85), { loop: "flicker" }),
-  paint(placed(x, y, s, fire(BEHIND, HOT)), { loop: "flicker" }),
-  paint(placed(x, y, s, fire(BETWEEN, HOT)), { loop: "sway" }),
-  paint(placed(x, y, s, BUSH)),
-  paint(placed(x, y, s, fire(FRONT, HOT, 0.85)), { loop: "flicker" }),
-  paint(placed(x, y, s, SPARKS.map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="#ffd45a"/>`).join("")), { loop: "twinkle" }),
-];
-const MOUNTAIN = put("mount_sinai", 118, 134, 128, { shade: false, loop: "" });
-const holyGround = (...parts) => desert(MOUNTAIN, ...burningBush(), ...parts);
+const SPARKS = [[232, 34, 1.5], [266, 20, 1.7], [300, 38, 1.4], [250, 52, 1.2], [318, 62, 1.3]];
+const holyGround = (...parts) => at(
+  "burning_bush",
+  paint(shine(268, 96, 104, "#ffd27a", 0.4), { loop: "flicker", light: true }),
+  paint(SPARKS.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#ffe08a"/>`).join(""), { loop: "twinkle", light: true }),
+  ...parts,
+);
 // Nearer to the bush, for the moments when they talk.
-const near = (name, options) => desert(...burningBush(262, 190, 1.55), put(name, 92, 198, 150, options));
-const SANDALS = paint([[34, 190, -8], [56, 193, 6]].map(([x, y, turn]) => `<g transform="translate(${x} ${y}) rotate(${turn})"><ellipse rx="10" ry="4.4" fill="#7a4a26" stroke="#4a2c18" stroke-width="1.5"/><path d="M-3 -4 C 0 -8, 5 -7, 6 -2 M-6 -1 C -3 -6, 2 -6, 3 1" fill="none" stroke="#a9713f" stroke-width="2.4" stroke-linecap="round"/></g>`).join(""));
+const near = (name, options) => [together(holyGround(put(name, 122, 194, 124, options)), { around: [230, 150], at: { 0: [-34, -6, 1, 1.3] } })];
+const SANDALS = put("sandals", 50, 199, 48, still);
 const barefoot = (name, x = 122, options) => [SANDALS, someone(name, x, { size: 124, ...options })];
 
 /* ---------- The flock ---------- */
@@ -48,8 +34,7 @@ const leadsTheFlock = () => desert(
   walking(FLOCK, [put("moses_staff_solemn", 84, 194, 122, still)], [[0.3, 84, 194], [8.6, 196, 194]], { step: 0.62, hop: 1.6, held: [112, 0] }),
 );
 const GOES = 11;
-const goesToLook = () => desert(
-  MOUNTAIN, ...burningBush(),
+const goesToLook = () => holyGround(
   put("lamb", 40, 178, 46, LEFT), put("lamb", 78, 190, 50), put("goat", 16, 194, 50),
   walking(GOES, [put("moses_staff_solemn", 70, 194, 122, still)], [[1.4, 70, 194], [7, 162, 194]], { step: 0.62, hop: 1.6, held: [80, 0] }),
 );
@@ -120,12 +105,12 @@ const theyBow = () => desert(
 const PAGES = {
   "EXO.3": [
     { from: 1, words: "Moses takes care of sheep for Jethro, his wife’s father. One day he leads them far across the desert, to Horeb, the mountain of God.", seconds: FLOCK, parts: leadsTheFlock() },
-    { from: 2, words: "Moses sees a bush on fire. But look! It does not burn up. Its leaves are still green.", seconds: 10, parts: desert(MOUNTAIN, ...burningBush(), put("lamb", 32, 178, 46), put("goat", 18, 196, 50), someone("moses_staff_solemn", 110, { size: 122 })) },
+    { from: 2, words: "Moses sees a bush on fire. But look! It does not burn up. Its leaves are still green.", seconds: 10, parts: holyGround(put("lamb", 32, 178, 46), put("goat", 18, 196, 50), someone("moses_staff_solemn", 110, { size: 122 })) },
     { from: 3, words: "“I must go over and see this marvelous sight,” he says. “Why is the bush not burning up?”", seconds: GOES, parts: goesToLook() },
     { from: 4, words: "God calls to him from inside the bush, “Moses, Moses!” “Here I am,” Moses answers.", seconds: 10, parts: near("moses_staff_worried") },
     { from: 5, words: "“Take off your sandals,” God says, “for the place where you are standing is holy ground.” So Moses stands there in his bare feet.", seconds: 11, parts: holyGround(...barefoot("moses_barefoot")) },
     { from: 6, words: "“I am the God of your father, the God of Abraham, the God of Isaac, and the God of Jacob.” Moses hides his face. He is afraid to look at God.", seconds: 11, parts: holyGround(...barefoot("moses_hides_face", 126, { size: 118 })) },
-    { from: 7, words: "God has seen how His people are hurting in Egypt. “I have heard them crying out,” He says. “I have come down to rescue them.”", seconds: 11, parts: [backdrop("wilderness_desert_road", { hush: true }), put("stones", 46, 194, 84, still), someone("man_blue_sad", 120, { size: 108 }), someone("youth_rust_sad", 186, { size: 96 }), someone("young_woman_worried_rust", 246, { size: 104, ...LEFT }), someone("old_man_worried", 310, { size: 106, ...LEFT })] },
+    { from: 7, words: "God has seen how His people are hurting in Egypt. “I have heard them crying out,” He says. “I have come down to rescue them.”", ...makingBricks() },
     { from: 10, words: "“Therefore, go!” God says. “I am sending you to Pharaoh to bring My people the Israelites out of Egypt.”", seconds: 10, parts: holyGround(...barefoot("moses_barefoot")) },
     { from: 11, words: "“Who am I, that I should go to Pharaoh?” Moses asks. “I will surely be with you,” God says.", seconds: 10, parts: near("moses_barefoot_worried") },
     { from: 13, words: "Moses asks what God’s name is. “I AM WHO I AM,” God says. He is the LORD. “This is My name forever.”", seconds: 11, parts: [...near("moses_hides_face", { ...still, loop: "breathe" }), paint(beam(250, 220, "#fff3c4"), { loop: "glow" })] },

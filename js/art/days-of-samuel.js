@@ -2,8 +2,8 @@
 // Jonathan climbs the cliff, and David gets away from Saul.
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { MOMENT, fromTo, puff, shaking, timeline, walking } from "./real-motion.js";
-import { downTheRoad, GREEN_ROAD } from "./on-the-road.js";
-import { cityWall, shaded, shadow, shine, starlight } from "./scenery.js";
+import { DESERT_ROAD, downTheRoad, GREEN_ROAD } from "./on-the-road.js";
+import { shaded, shadow, shine } from "./scenery.js";
 
 const LEFT = { flip: true };
 const still = { loop: "" };
@@ -12,12 +12,10 @@ const EDGE = 'stroke="#5b3a1e" stroke-width="1.8" stroke-linejoin="round" stroke
 const seen = (seconds, from, to, held = 0) => ({ held: [0, 0, held], at: timeline(seconds)([0, from, from + MOMENT, to, to + MOMENT, seconds], (t) => [0, 0, t > from && t <= to ? 1 : 0]) });
 
 /* ---------- The idol falls (1 Samuel 5:3-4) ---------- */
-// Dagon's stone statue, face down on the floor. The second morning its head and hands have broken off.
-export const idol = (x, { broken = false } = {}) => shaded(["#cfc7b8", "#a89e8d", "#7d7466"], (stone) => {
-  const head = broken ? `translate(${x - 74} 184) rotate(-24)` : `translate(${x - 47} 177) rotate(8)`;
-  const hand = (hx, hy) => `<ellipse cx="${hx}" cy="${hy}" rx="7" ry="5"/>`;
-  return `<g fill="${stone}" stroke="#4f473c" stroke-width="2" stroke-linejoin="round"><path d="M${x + 52} 160 h16 v34 h-16 Z"/><path d="M${x - 34} 172 C ${x - 26} 158, ${x + 18} 160, ${x + 54} 166 V190 C ${x + 18} 194, ${x - 26} 195, ${x - 34} 188 Z"/><path d="M${x - 24} 180 C ${x - 36} 184, ${x - 40} 190, ${x - 36} 193 L${x - 6} 193 C ${x - 4} 186, ${x - 14} 180, ${x - 24} 180 Z"/>${broken ? hand(x - 48, 192) + hand(x + 6, 197) : hand(x - 38, 192)}<g transform="${head}"><circle r="15"/><path d="M-13 -7 C -12 -24, 12 -24, 13 -7 Z"/><path d="M8 4 C 16 8, 16 16, 6 18 C -2 18, -8 14, -9 10 Z"/><path d="M-9 4 q 4 3 8 0" fill="none" stroke-width="1.6"/></g></g><path d="M${x + 14} 166 l5 9 l-3 7 M${x + 34} 168 l-4 10" fill="none" stroke="#4f473c" stroke-width="1.4"/>`;
-});
+// Dagon's stone statue on the floor. The second morning its head and hands have broken off.
+const piece = (name, x, y, size) => `<image href="img/kids/${name}.webp" x="${x - size / 2}" y="${y - size}" width="${size}" height="${size}"/>`;
+export const idol = (x, { broken = false } = {}) =>
+  broken ? piece("dagon_broken", x, 196, 136) + piece("dagon_head", x - 98, 194, 44) + piece("dagon_hands", x - 48, 199, 34) : piece("dagon", x, 196, 136);
 
 export const FALLS = 11;
 export const idolFalls = () => {
@@ -36,20 +34,29 @@ export const idolFalls = () => {
 
 /* ---------- The cows bring the ark home (6:12) ---------- */
 // The new cart, with its floor in the middle of x and a pole to the cows.
-const WHEEL = (x, wood = "#b98448") => `<g stroke="#5b3a1a" stroke-width="2"><circle cx="${x}" cy="172" r="17" fill="${wood}"/><circle cx="${x}" cy="172" r="11.5" fill="none" stroke-width="1.2"/><path d="M${x - 12} 172 h24 M${x} 160 v24" stroke-width="2.4"/><circle cx="${x}" cy="172" r="3.6" fill="#5b3a1a"/></g>`;
+const WHEEL = (x) => `<image href="img/kids/cart_wheel.webp" x="${x - 19}" y="153" width="38" height="38"/>`;
 const bed = (x) => shaded(["#d3a262", "#a06d36", "#7a4e24"], (wood) => `<g stroke="#5b3a1a" stroke-width="2" stroke-linejoin="round"><path d="M${x + 50} 163 L${x + 128} 158 l0 5 L${x + 50} 169 Z" fill="${wood}"/><path d="M${x - 58} 157 h116 v11 h-116 Z" fill="${wood}"/></g>`);
 export const cart = (x) => bed(x) + WHEEL(x - 34) + WHEEL(x + 34);
+// It rolls along a road that goes by, until the page ends. The riders stand in it, so they are drawn first; a load stands on top.
+export const rollingCart = (seconds, x, { riders = [], load = [] }) => {
+  const stops = seconds - 0.8;
+  const jolt = (t) => (t > stops ? [0, 0] : [0, -0.9 * Math.abs(Math.sin(t * 5.2)), 1, 1, 0.5 * Math.sin(t * 5.2)]);
+  const wheel = (at) => together([paint(WHEEL(at))], { pace: "linear", around: [at, 172], held: [0, 0, 1, 1, 0], at: timeline(seconds)([0, stops, seconds], (t) => [0, 0, 1, 1, t ? 0 : -1440]) });
+  return together([...riders, paint(bed(x)), wheel(x - 34), wheel(x + 34), ...load], { pace: "linear", around: [x, 188], at: timeline(seconds)(fromTo(0, seconds, 110), jolt) });
+};
 export const ROLLS = 14;
 export const cowsBringTheArk = () => {
-  const x = 92;
   const scene = downTheRoad(ROLLS, GREEN_ROAD, [["cow", 226, 92, 182], ["cow", 286, 96, 194]], { step: 0.6, hop: 0.7 });
-  const jolt = (t) => (t > ROLLS - 0.8 ? [0, 0] : [0, -0.9 * Math.abs(Math.sin(t * 5.2)), 1, 1, 0.5 * Math.sin(t * 5.2)]);
-  const rolling = together([
-    paint(bed(x)),
-    ...[-34, 34].map((side) => together([paint(WHEEL(x + side))], { pace: "linear", around: [x + side, 172], held: [0, 0, 1, 1, 0], at: timeline(ROLLS)([0, ROLLS - 0.8, ROLLS], (t) => [0, 0, 1, 1, t ? 0 : -1440]) })),
-    put("ark_of_covenant_gold", x, 159, 84, { ...still, shade: false }),
-  ], { pace: "linear", around: [x, 188], at: timeline(ROLLS)(fromTo(0, ROLLS, 110), jolt) });
+  const rolling = rollingCart(ROLLS, 92, { load: [put("ark_of_covenant_gold", 92, 159, 84, { ...still, shade: false })] });
   return [...scene.slice(0, -2), rolling, ...scene.slice(-2)];
+};
+// "The sons of Israel took their father Jacob in the carts Pharaoh had sent to carry him, along with their children and
+// wives." (Genesis 46:5)
+export const wagonsToEgypt = () => {
+  const inWagon = (name, x, size, options) => put(name, x, 163, size, { ...still, shade: false, ...options });
+  const scene = downTheRoad(ROLLS, DESERT_ROAD, [["ox", 236, 92, 182], ["ox", 296, 96, 194]], { step: 0.6, hop: 0.7 });
+  const wagon = rollingCart(ROLLS, 98, { riders: [inWagon("young_woman_standing_gold", 60, 84), inWagon("jacob_older_staff", 104, 92), inWagon("boy_standing", 142, 66)] });
+  return [...scene.slice(0, -2), wagon, ...scene.slice(-2)];
 };
 
 /* ---------- Samuel's robe tears (15:27) ---------- */
@@ -59,7 +66,7 @@ export const TEARS = 11;
 export const robeTears = () => {
   const [grabs, tears] = [2.6, 3.6];
   return [backdrop("hills_dusk"),
-    walking(TEARS, [put("elder_red_sad", 178, 194, 118, still)], [[grabs, 178, 194], [tears, 184, 194], [tears + 2.2, 262, 194]], { step: 0.55, hop: 1.4, held: [84, 0] }),
+    walking(TEARS, [put("samuel_old_sad", 178, 194, 118, still)], [[grabs, 178, 194], [tears, 184, 194], [tears + 2.2, 262, 194]], { step: 0.55, hop: 1.4, held: [84, 0] }),
     together([put("saul_sad", 112, 194, 120, still), paint(cloth(143, 152), seen(TEARS, tears, TEARS, 1))], { pace: "linear", around: [112, 194], held: [0, 0], at: timeline(TEARS)([0, 1.6, grabs, tears, tears + 0.4, TEARS], (t) => (t >= grabs && t <= tears ? [6, 0, 1, 1, 9] : [0, 0, 1, 1, t === tears + 0.4 ? -3 : 0])) }),
   ];
 };
@@ -67,8 +74,8 @@ export const robeTears = () => {
 /* ---------- Up the cliff (14:4-15) ---------- */
 const CLIFF = `<image href="img/kids/cliff.webp" x="166" y="76" width="210" height="132"/>`;
 const guards = (options = {}) => [[270, 0], [322, 0.3]].map(([x, late], i) => put("soldier_standing", x, 88 + i * 3, 74, { ...LEFT, ...still, ...options, start: 1 + late }));
-export const lookUpTheCliff = () => [backdrop("desert_road_dawn"), paint(CLIFF), ...guards(), someone("youth_rust", 54, { size: 92 }), someone("young_man_standing_blue", 116, { size: 108, talks: true })];
-export const guardsCall = () => [backdrop("desert_road_dawn"), paint(CLIFF), ...guards({ talks: true }), someone("youth_rust", 54, { size: 92 }), someone("young_man_standing_blue", 116, { size: 108 })];
+export const lookUpTheCliff = () => [backdrop("desert_road_dawn"), paint(CLIFF), ...guards(), someone("youth_rust", 54, { size: 92 }), someone("jonathan", 116, { size: 108, talks: true })];
+export const guardsCall = () => [backdrop("desert_road_dawn"), paint(CLIFF), ...guards({ talks: true }), someone("youth_rust", 54, { size: 92 }), someone("jonathan", 116, { size: 108 })];
 export const CLIMBS = 14;
 export const upTheCliff = () => {
   const shakes = 8.2;
@@ -79,7 +86,7 @@ export const upTheCliff = () => {
     backdrop("desert_road_dawn"), paint(CLIFF),
     flees(326, 91, 0), flees(290, 88, 1),
     climb("youth_rust", 48, 76, 1.4, [[1.6, 160, 192], [2.8, 188, 162], [4, 206, 136], [5.4, 212, 132]]),
-    climb("young_man_standing_blue", 104, 88, 0.4, [[1.4, 170, 188], [2.7, 194, 160], [4, 212, 134], [5.3, 230, 106], [6.4, 250, 86]]),
+    climb("jonathan", 104, 88, 0.4, [[1.4, 170, 188], [2.7, 194, 160], [4, 212, 134], [5.3, 230, 106], [6.4, 250, 86]]),
     puff(CLIMBS, [[196, 164, 4], [214, 138, 4], [232, 110, 4]], [214, 138], [-10, 14], 1.6, 3.2, 1.8),
     puff(CLIMBS, [[270, 86, 5], [300, 88, 7], [336, 90, 6]], [300, 88], [0, -9], 2, shakes, 2),
     puff(CLIMBS, [[196, 200, 6], [250, 202, 8], [320, 202, 7]], [260, 202], [-6, -8], 1.8, shakes + 0.2, 2),
@@ -89,20 +96,19 @@ export const upTheCliff = () => {
 /* ---------- David gets away (19:12-13) ---------- */
 export const ESCAPES = 12;
 export const downFromTheWindow = () => {
-  const [x, top] = [236, 30]; // the window: its middle and the top of its opening
+  const [x, top] = [112, 30]; // the window: its middle and the top of its opening
   const [start, down] = [1.6, 7.4];
   const sill = top + 46;
   const drop = (t) => (t <= start ? -86 : t >= down ? 0 : -86 * (1 - (t - start) / (down - start)));
   const rope = (length) => `<path d="M${x} ${sill - 4 - length} V ${sill + 34}" stroke="#7a5a34" stroke-width="3.4" stroke-linecap="round"/><path d="M${x} ${sill - 4 - length} V ${sill + 34}" stroke="#d8b680" stroke-width="2" stroke-dasharray="3 2.4"/>`;
-  return [backdrop("hills_night"), paint(starlight(24, 60), { loop: "glow" }),
-    paint(cityWall(262, 200, 220, 190, false)), paint(shadow(0.34)),
+  return [backdrop("city_wall_night"),
     paint(`<path d="M${x - 24} ${sill} V ${top + 14} Q ${x - 24} ${top - 6} ${x} ${top - 6} T ${x + 24} ${top + 14} V ${sill} Z" fill="#e8b45e" ${EDGE}/>`), paint(shine(x, top + 20, 54, "#ffd98a", 0.5), { loop: "glow" }),
     together([put("young_woman_worried_rust", x, sill + 52, 100, { ...still, shade: false })], { within: [[x - 23, top - 4], [x + 23, top - 4], [x + 23, sill], [x - 23, sill]] }),
     paint(`<path d="M${x - 30} ${sill} h60 v7 h-60 Z" fill="#c9a263" ${EDGE}/>`),
     // The rope runs out over the sill as he goes down, and he swings a little.
     together([
       together([paint(rope(110)), put("david_nervous", x, 194, 84, { ...still, shade: false })], { pace: "linear", around: [x, sill], held: [0, 0], at: timeline(ESCAPES)([0, ...fromTo(start, down, 40), ESCAPES], (t) => [0, drop(t), 1, 1, t > start && t < down ? 2 * Math.sin(t * 3.1) : 0]) }),
-    ], { within: [[150, sill + 1], [350, sill + 1], [350, 200], [150, 200]] }),
+    ], { within: [[30, sill + 1], [210, sill + 1], [210, 200], [30, 200]] }),
     puff(ESCAPES, [[x - 12, 194, 4], [x + 12, 194, 4]], [x, 194], [0, -5], 1.7, down, 1.3),
   ];
 };
@@ -113,7 +119,7 @@ export const STATUE_IN_BED = `<g ${EDGE}><path d="M44 186 v12 M164 186 v12" stro
 const BOW = (x, y) => `<path d="M${x} ${y - 34} C ${x + 17} ${y - 18}, ${x + 17} ${y + 18}, ${x} ${y + 34}" fill="none" stroke="#5a371f" stroke-width="4.4" stroke-linecap="round"/><path d="M${x} ${y - 34} C ${x + 17} ${y - 18}, ${x + 17} ${y + 18}, ${x} ${y + 34}" fill="none" stroke="#a8703c" stroke-width="2.4" stroke-linecap="round"/><path d="M${x} ${y - 34} V ${y + 34}" stroke="#f3e6c8" stroke-width="1"/>`;
 const ARROW = `<path d="M-17 0 H 15" stroke="#6f4424" stroke-width="2.2" stroke-linecap="round"/><path d="M13 -3.4 L 22 0 L 13 3.4 Z" fill="#8d8a86" stroke="#4a4038" stroke-width="1"/><path d="M-18 0 l -6 -4 h 7 l 5 4 l -5 4 h -7 Z" fill="#f2ead8" stroke="#6f4424" stroke-width=".9"/>`;
 const hiding = (mood, options = {}) => [put(mood, 318, 184, 92, { ...LEFT, ...options }), put("stones", 292, 196, 116, still)];
-export const secretPlan = () => [backdrop("green_pasture"), ...hiding("david_ready"), someone("young_man_standing_blue", 106, { size: 116, talks: true })];
+export const secretPlan = () => [backdrop("green_pasture"), ...hiding("david_ready"), someone("jonathan", 106, { size: 116, talks: true })];
 export const SHOOTS = 12;
 export const arrowSign = () => {
   const [shoots, lands] = [2.4, 3.7];
@@ -125,7 +131,7 @@ export const arrowSign = () => {
   };
   return [backdrop("green_pasture"),
     ...hiding("david_ready_sad", still),
-    together([someone("young_man_standing_blue", 62, { size: 116, loop: "" }), paint(BOW(84, 138))], { pace: "linear", around: [62, 194], held: [0, 0], at: timeline(SHOOTS)([0, 0.8, shoots - 0.2, shoots, shoots + 0.5, 5, 5.4, 5.8, 6.2, SHOOTS], (t) => [0, 0, 1, 1, t === shoots - 0.2 ? -5 : t === shoots ? 2 : t === 5.4 || t === 6.2 ? 3 : 0]) }),
+    together([someone("jonathan", 62, { size: 116, loop: "" }), paint(BOW(84, 138))], { pace: "linear", around: [62, 194], held: [0, 0], at: timeline(SHOOTS)([0, 0.8, shoots - 0.2, shoots, shoots + 0.5, 5, 5.4, 5.8, 6.2, SHOOTS], (t) => [0, 0, 1, 1, t === shoots - 0.2 ? -5 : t === shoots ? 2 : t === 5.4 || t === 6.2 ? 3 : 0]) }),
     paint(ARROW, { pace: "linear", around: [0, 0], held: flight(lands), at: timeline(SHOOTS)([0, shoots, shoots + MOMENT, ...fromTo(shoots, lands, 16).slice(1), SHOOTS], (t) => (t <= shoots ? [...from, 0, 1, 0] : flight(t))) }),
     puff(SHOOTS, [[222, 196, 3], [232, 197, 3]], [226, 196], [3, -4], 1.5, lands, 1),
     walking(SHOOTS, [put("boy_standing", 140, 198, 82, still)], [[lands + 1.6, 140, 198], [lands + 3.4, 186, 198]], { step: 0.36, hop: 3, held: [46, 0] }),

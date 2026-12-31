@@ -3,7 +3,7 @@
 import { DESERT_ROAD, downTheRoad } from "./on-the-road.js";
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { fromTo, MOMENT, onFoot, splash, timeline, walking } from "./real-motion.js";
-import { beam, dreamCloud, shaded, shine, table, tent } from "./scenery.js";
+import { beam, dreamCloud, shine, table, tent } from "./scenery.js";
 
 const LEFT = { flip: true };
 const air = { shade: false };
@@ -28,7 +28,7 @@ const comesWithJar = () => at(WELL, evening,
 
 // The drinking trough, and the water that rises in it each time she pours.
 const TROUGH = [236, 176];
-const trough = shaded(["#d8c7a6", "#b7a27d", "#8c7754"], (stone) => `<path d="M196 160 H276 L282 194 H190 Z" fill="${stone}" stroke="#4e3a22" stroke-width="2" stroke-linejoin="round"/><path d="M200 160 H272 L269 167 H203 Z" fill="#5fb4cf" stroke="#4e3a22" stroke-width="1.600"/><path d="M194 178 h84 M216 178 v16 M250 178 v16 M232 168 v10" stroke="#4e3a22" stroke-width="1.200" opacity=".6"/>`);
+const trough = put("stone_trough", TROUGH[0], 196, 96, { ...still, shade: false });
 // She fills the jar at the spring, runs over, pours it out, and runs back for more (24:20).
 const WATERS = 14;
 const RUNS = [[0.6, 2.4], [6.6, 8.4]]; // from the spring to the trough
@@ -52,7 +52,7 @@ const watersCamels = () => {
     paint(`<path d="M${pours + 38} 146 C ${pours + 47} 148, ${pours + 48} 156, ${pours + 47} 164 h7 C ${pours + 56} 154, ${pours + 52} 143, ${pours + 40} 141 Z" fill="#8fd3e6" stroke="#4f9fb4" stroke-width="1"/>`, { held: [0, 0, 0], at: move([0, from + 0.6, from + 0.75, from + 1.8, from + 1.9, WATERS], (t) => [0, 0, t > from + 0.7 && t < from + 1.85 ? 1 : 0]) }));
   return at(WELL, evening,
     put("camel_saddled", 252, 168, 88, { loop: "nod", wait: 1 }), put("camel_saddled", 324, 188, 108, { loop: "nod", wait: 3 }),
-    paint(trough), run(RUNS[0]), run(BACK[0], true), run(RUNS[1]), run(BACK[1], true), ...waits, ...pour, ...tips,
+    trough, run(RUNS[0]), run(BACK[0], true), run(RUNS[1]), run(BACK[1], true), ...waits, ...pour, ...tips,
     ...splash(WATERS, [TROUGH[0] - 6, 162], [RUNS[0][1], RUNS[1][1]].map((from) => from + 0.9), { high: 16, wide: 22, drops: 8 }),
   );
 };
@@ -72,13 +72,13 @@ const FIELD = "hills_dusk";
 const isaacSees = () => at(FIELD,
   walking(SEES, [...onFoot(SEES, "camel_saddled", -10, 140, 34, [0, SEES - 1])], [[0, -10, 140], [SEES - 1, 150, 158, 1.9]], { step: 0.92, hop: 0.6, held: [90, 10, 1, 1.5] }),
   walking(SEES, [...onFoot(SEES, "camel_saddled", -60, 138, 34, [0, SEES - 1])], [[0, -60, 138], [SEES - 1, 82, 154, 1.8]], { step: 0.92, hop: 0.6, held: [80, 10, 1, 1.4] }),
-  someone("isaac", 268, { size: 116, ...LEFT }),
+  someone("isaac_grown", 268, { size: 116, ...LEFT }),
 );
 const MEETS = 11;
 const theyMeet = () => at(FIELD,
   put("camel_saddled", 52, 186, 112, { loop: "breathe" }), someone(SERVANT, 116, { size: 108 }),
   someone("rebekah_hands_folded", 188, { size: 110 }),
-  walking(MEETS, [put("isaac", 380, 195, 114, { ...LEFT, ...still })], [[0.6, 380, 195], [5.4, 272, 195]], { step: 0.55, hop: 1.6, held: [-108, 0] }),
+  walking(MEETS, [put("isaac_grown", 380, 195, 114, { ...LEFT, ...still })], [[0.6, 380, 195], [5.4, 272, 195]], { step: 0.55, hop: 1.6, held: [-108, 0] }),
 );
 
 const GIVES = 11;
@@ -100,7 +100,7 @@ const PAGES = [
   { from: 61, words: "So Rebekah says goodbye to her family. She rides away on a camel, all the way to a new land.", seconds: ROAD, parts: ridesAway() },
   { from: 63, words: "One evening, Isaac goes out to the field to think. He looks up, and he sees camels coming!", seconds: SEES, parts: isaacSees() },
   { from: 64, words: "Rebekah sees Isaac too. She gets down from her camel and covers herself with her veil, and he comes to meet her.", seconds: MEETS, parts: theyMeet() },
-  { from: 67, words: "Isaac marries Rebekah, and he loves her. He had been sad since his mother died, and now he is comforted.", seconds: 11, parts: at("green_pasture", paint(tent(292, 176, 1)), paint(shine(152, 124, 100, "#ffe9a8", 0.6), { loop: "glow" }), someone("isaac", 116, { size: 116 }), someone("rebekah_laughing", 200, { size: 110, ...LEFT })) },
+  { from: 67, words: "Isaac marries Rebekah, and he loves her. He had been sad since his mother died, and now he is comforted.", seconds: 11, parts: at("green_pasture", paint(tent(292, 176, 1)), paint(shine(152, 124, 100, "#ffe9a8", 0.6), { loop: "glow" }), someone("isaac_grown", 116, { size: 116 }), someone("rebekah_laughing", 200, { size: 110, ...LEFT })) },
 ];
 
 export const rebekahAtTheWell = (chapter) =>
