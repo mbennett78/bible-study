@@ -482,26 +482,55 @@ export const GROUP_VOICES = {
       },
     },
     "JOB.42": {
-      outside: {
-        title: "The goats came back",
-        read: "God asks Job if he knows when the mountain goats give birth (39:1). About a hundred years ago, zoologists looked for those goats, called ibex, in the same hills. They couldn't find any. Guns had become common after World War I, and people had hunted them almost out of existence there.",
-        more: "Later, hunting was banned, and little by little the herds grew. In good times there have been as many as a thousand. Then a drought that lasted from 2000 to 2009 cut them down to about a quarter of that. Alon Tal, who tells the story, also finds the goats in Psalm 104 and in the story of David hiding from Saul. God asks Job about creatures that Job doesn't take care of, and that God does.",
-        by: "Alon Tal is a professor of public policy at Tel Aviv University.",
-        from: [
-          { who: "Alon Tal, The Times of Israel blogs, October 16, 2019", url: "https://blogs.timesofisrael.com/the-remarkable-return-of-the-ibex/" },
+      guide: {
+        heading: "Along the way",
+        at: "JOB.38",
+        verses: "31-33",
+        title: "Out of the whirlwind",
+        quote: "Can you bind the chains of the Pleiades or loosen the belt of Orion?",
+        read: "Job 38 to 42 is what the whole book has been waiting for. Job has asked for an answer from God, over and over, and now God speaks to him out of a storm. But He doesn't explain. He asks questions, and there are dozens of them. Where was Job when the earth was made? Who feeds the ravens? Can he tie up the stars?\nPeople in every part of the ancient world watched the Pleiades. Farmers and sailors told time by them. In many places they worshiped the sun, the moon and the stars. In this speech, the stars aren't gods. They are something that God takes care of.\nJob never finds out why he suffered. We know something about it from chapter 1, and he isn't told. Yet by the end he is at peace. This study is about the difference between hearing about God and meeting Him. As you read, notice what Job receives in place of an explanation.",
+        asks: [
+          ["Look closely", "Read Job 38:1–11 and 31–33. Which of God's questions stays with you?"],
+          ["Then and now", "What do we know about the stars that Job didn't, and what is still the same?"],
+          [
+            "Think it through",
+            "Why might God answer Job with questions?",
+            "People who study this book have understood it in different ways. Some hear a rebuke, some hear an invitation, and some hear both.",
+          ],
+          ["Compare", "What do Job and Thomas each say after they have met God for themselves?"],
+          ["Your own life", "What question would you still like God to answer?"],
+          ["Pull it together", "What would help you to trust God without having the answer?"],
         ],
+        outside: {
+          before: 2,
+          title: "The sisters who had wandered off",
+          read: "On a clear winter night, most people can see six or seven stars in the Pleiades, close together like a small cloud. The Greeks called them seven sisters. The Māori people of New Zealand call them Matariki, and when the stars rise again, their new year begins. In November 2025, astronomers told us that we'd been missing most of the family.",
+          more: "Andy Boyle is a graduate student at the University of North Carolina. His team used two space telescopes. One of them measures how fast stars spin, and stars that are born together slow down together. The other one maps where they are and how they move. When they put the two together, they found stars from the same family scattered across the sky. They had been drifting apart for millions of years.\nThe family is about 20 times bigger than anyone had known. Their list has about 3,000 stars, and Boyle thinks that there may be 8,000 to 10,000.\n“There are still discoveries that are sitting out there that we can make,” he said. God asked Job if he could tie the Pleiades together. We can now say how they come apart, but nobody can hold them.",
+          by: "Andy Boyle's study was published in The Astrophysical Journal in 2025.",
+          from: [
+            {
+              who: "University of North Carolina at Chapel Hill, November 20, 2025",
+              url: "https://www.unc.edu/posts/2025/11/20/stubborn-astronomer-makes-major-lost-sisters-finding/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JHN.20",
+          verses: "24-31",
+          title: "Thomas and the locked door",
+          read: "Jesus has risen, and the other disciples have seen Him. Thomas wasn't there. “We have seen the Lord!” they tell him, but it isn't enough for him to hear it from somebody else. He wants to see the marks of the nails for himself.\nEight days later they're together again, with the doors locked, and Jesus stands among them. He turns to Thomas and offers him just what he asked for. “Put your finger here and look at My hands.” Thomas says, “My Lord and my God!” Then Jesus speaks about everyone who will come after him. “Blessed are those who have not seen and yet have believed.”",
+        },
+        side: {
+          before: 5,
+          title: "Hearing about Him, or knowing Him",
+          read: "At the end, Job says what has changed. “My ears had heard of You, but now my eyes have seen You.” He had always believed in God. Now he has met Him, and his questions aren't as loud. He stops arguing, and he prays for the friends who had hurt him.\nThomas has heard about the risen Jesus, too. When he meets Him, he doesn't talk about proof any more. He worships.\nGod didn't turn either of them away for asking. He even says that Job has spoken accurately about Him, and that the friends, who had all the answers, haven't. So bring Him your questions. But the better thing to want is what Job got at the end. It wasn't the reason. It was God Himself.",
+        },
+        live: {
+          try: "Find the Pleiades on a clear night this winter. Read Job 38:31 out loud under them.",
+          pray: "Tell God the question you've never had an answer to. Then sit with Him for a little while without one.",
+        },
       },
-      asks: [
-        [
-          "Think it through",
-          "Job asked why he was suffering. God answers with stars, snow, goats and wild donkeys. Why do you think God answers that way? What does Job seem to receive, even without a reason?",
-        ],
-        [
-          "Pull it together",
-          "Job says, “My ears had heard of You, but now my eyes have seen You” (42:5). After the whole book, what would you tell a friend who asks why good people suffer? What would you leave unsaid?",
-        ],
-      ],
-      live: "Spend ten minutes watching something wild: a bird, a squirrel, the sky. God looks after it without your help.",
     },
     "GEN.25": {
       outside: {
@@ -593,26 +622,55 @@ export const GROUP_VOICES = {
       live: "Ask how your own family came to live where it does. Write down what you learn.",
     },
     "GEN.18": {
-      outside: {
-        title: "A marriage contract from Abraham's world",
-        read: "A clay tablet about 4,000 years old, found at Kültepe in Turkey, records a marriage. It plans for a sorrow that Sarah would have known. If the couple had no child within two years, the wife was to hire a slave woman to have one for her husband.",
-        more: "The contract looked after the couple with care. Four people witnessed it. The husband couldn't simply marry someone else, and whichever of them asked for a divorce had to pay the other in silver. One researcher says that the slave woman would have been freed after the birth of a first son. Nobody knows if it ever came to that. It helps explain why Sarah's idea in Genesis 16 may not have shocked her neighbors.",
-        by: "The tablet was studied by a team led by Harran University in Turkey.",
-        from: [
-          {
-            who: "Vittoria Traverso, Atlas Obscura, November 10, 2017",
-            url: "https://www.atlasobscura.com/articles/cuneiform-tablet-marriage-contract-infertility-surrogate-mother-assyrian",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "GEN.16",
+        verses: "1-14",
+        title: "The God who sees Hagar",
+        quote: "You are the God who sees me,",
+        read: "In Genesis 15 to 18, God makes a covenant with Abram and gives him a new name. God promises him a son, but years pass, and there is no baby. So Abram and Sarai try to help things along.\nSarai has an Egyptian servant named Hagar. She tells Abram to have a child with her, so that she can build a family that way. It sounds strange to us, but marriage contracts from the ancient Near East show that other people did the same. It was legal. Nobody in the story asks Hagar about it. In fact, Abram and Sarai never use her name. They call her “my maidservant” and “your servant.”\nWhen she becomes pregnant, there is contempt on one side and cruelty on the other, and she runs away into the desert. Someone finds her there, and He knows her name. As you read, compare how people speak about Hagar with how God speaks to her.",
+        asks: [
+          ["Look closely", "Read Genesis 16:1–14. What do people call Hagar, and what does the angel of the LORD call her?"],
+          ["Then and now", "Why do you think an artist in 1875 chose to carve Hagar?"],
+          ["Think it through", "How can something be legal, and normal, and still hurt someone?"],
+          ["Compare", "What do Hagar and the woman at the well each find out about the One who is talking to them?"],
+          ["Your own life", "When have you felt that God saw you?"],
+          ["Pull it together", "Who is close to you that you see only for what they do?"],
         ],
+        outside: {
+          before: 2,
+          title: "A woman in marble",
+          read: "In the Smithsonian American Art Museum there is a marble statue of a woman, a little more than four feet tall. An empty water jug sits at her feet. She is Hagar in the wilderness. The artist, Edmonia Lewis, carved her in 1875, ten years after the end of the American Civil War.",
+          more: "Lewis's father is said to have come from Haiti, and her mother was part Chippewa. Both of them died when she was young. She went to Oberlin College in Ohio, and while she was there a white mob attacked her after she was accused of poisoning two students. A court cleared her. She moved to Boston, and then to Rome, where she did most of her own carving. She wanted people to judge her work honestly. “I had rather you would point out my defects, for that will teach me something,” she said.\nThe museum says that her Hagar would have made people think of someone else. Slavery had only just ended, and many Black women had been used by the men who owned them, and had borne their children.\nLewis found them in the Bible. God had already met a woman like that by a spring in the desert, and He had asked her where she was going.",
+          by: "Edmonia Lewis died in London in 1907. Alice George wrote about her for Smithsonian magazine.",
+          from: [
+            {
+              who: "Alice George, Smithsonian Magazine, August 22, 2019",
+              url: "https://www.smithsonianmag.com/smithsonian-institution/sculptor-edmonia-lewis-shattered-gender-race-expectations-19th-century-america-180972934/",
+            },
+            {
+              who: "Smithsonian American Art Museum, Hagar, 1875",
+              url: "https://americanart.si.edu/artwork/hagar-14627",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JHN.4",
+          verses: "5-30",
+          title: "Another woman at another well",
+          read: "Jesus is tired from His journey, and He sits down by a well in Samaria. A woman comes to draw water. He asks her for a drink, and she is surprised, because Jews and Samaritans didn't have much to do with each other.\nThey talk for a long time. He tells her about living water. He also knows about her life. She has had five husbands, and the man she lives with now isn't her husband. He says it plainly, and He doesn't walk away. When she speaks of the Messiah, He tells her who He is. She leaves her jar and runs back to town. “Come, see a man who told me everything I ever did,” she says.",
+        },
+        side: {
+          before: 5,
+          title: "What she's good for, or who she is",
+          read: "To Sarai, Hagar was a way to get a child. To the people of that time, there was nothing odd about it. The disciples were surprised that Jesus was talking to a woman at all.\nGod sees something else. The angel calls Hagar by her name, and he asks for her story. “Where have you come from, and where are you going?” Jesus sits down with a woman, and He asks her for help before He offers her any.\nBoth women have hard things in their lives, and neither one is told that they don't matter. Hagar is told to go back, and that isn't easy to read. But she goes knowing that she has been heard. Hers is the response to remember. She gives God a name, “the God who sees me.” When we see people the way He does, we ask their names, too.",
+        },
+        live: {
+          try: "Ask someone you see all the time, but don't really know, about their story.",
+          pray: "Tell God where you've come from and where you think you're going. He sees you.",
+        },
       },
-      asks: [
-        [
-          "Then and now",
-          "The contract settles what the husband and wife owe each other. In Genesis 16, who asks Hagar where she has come from and where she is going? Why might that matter?",
-        ],
-        ["Connect it", "Sarah's plan was an accepted way of doing things. What is widely accepted today that can still leave somebody hurt?"],
-      ],
-      live: "Learn the name of someone whose work you count on, and use it when you thank them.",
     },
     "GEN.31": {
       outside: {
@@ -769,7 +827,7 @@ export const GROUP_VOICES = {
           before: 2,
           title: "“Am I not a man and a brother?”",
           read: "In 1787, British ships were carrying enslaved Africans across the ocean, and most people in Britain didn't think about it much. That year Josiah Wedgwood, who owned a famous pottery, made a small medallion. It showed an African man in chains, down on one knee. Around him were the words, “Am I not a man and a brother?”",
-          more: "He didn't sell the medallions. He gave them away at meetings, probably thousands of them. People wore them as bracelets and hairpins, or had them set into the lids of boxes. The Victoria and Albert Museum in London calls them an ancestor of the protest badge. In 1788 Wedgwood sent some to Benjamin Franklin in America.\nThe question worked on people's minds. Olaudah Equiano, who had been enslaved himself, wrote to Wedgwood, and so did William Wilberforce, a Christian in Parliament who fought the trade for years. Britain ended its slave trade in 1807, and slavery in its colonies began to end in 1834.\nThe museum also points out what is uncomfortable about it. The man is kneeling and asking, as though his being a brother were up to somebody else. And Wedgwood himself sold pottery in the West Indies, where slavery was making people rich. He saw something true, and he didn't see all of it.",
+          more: "He didn't sell the medallions. He gave them away at meetings, probably thousands of them. People wore them as bracelets and hairpins, or had them set into the lids of boxes. The Victoria and Albert Museum in London calls them an ancestor of the protest badge. In 1788 Wedgwood sent some to Benjamin Franklin in America.\nOlaudah Equiano, a famous writer who had been enslaved himself, turned to Wedgwood when he was afraid of being seized and forced onto a navy ship. Wedgwood also wrote to William Wilberforce, who fought the trade in Parliament for years. Britain ended its slave trade in 1807, and slavery in its colonies began to end in 1834.\nThe museum also points out what is uncomfortable about it. The man is shown on his knees, so that he wouldn't seem like a threat. And Wedgwood himself sold pottery in the West Indies, where slavery was making people rich. He saw something true, and he didn't see all of it.",
           by: "The Victoria and Albert Museum in London cares for a large collection of Wedgwood's work.",
           from: [
             {
@@ -1652,7 +1710,7 @@ export const GROUP_VOICES = {
         side: {
           before: 5,
           title: "Loud, or worth listening to",
-          read: "Elihu is right that God can give wisdom to a young person. He is also right to be bothered that the friends condemned Job without an answer. But his anger runs ahead of him. By the end of chapter 34 he is saying that Job talks like a wicked man, and that he should be tested even further. He began by defending the truth, and he ended up hurting a man who was already hurting.\nPaul gives Timothy a better way. Speak, and don't let your age stop you. But let people see how you love, so that they can hear what you say.\nJames puts it in one line. Be “quick to listen, slow to speak, and slow to anger” (James 1:19). That's good advice at any age.",
+          read: "Elihu is right that God can give wisdom to a young person. He is also right to be bothered that the friends condemned Job without an answer. But his anger runs ahead of him. By the end of chapter 34 he is saying that Job talks like a wicked man, and that he should be tested even further. He began by defending the truth, and his words landed on a man who was already hurting.\nPaul gives Timothy a better way. Speak, and don't let your age stop you. But let people see how you love, so that they can hear what you say.\nJames puts it in one line. Be “quick to listen, slow to speak, and slow to anger” (James 1:19). That's good advice at any age.",
         },
         live: {
           try: "Ask someone much younger or much older than you what they think about something, and only listen.",
@@ -2152,48 +2210,102 @@ export const GROUP_VOICES = {
       },
     },
     "GEN.41": {
-      outside: {
-        title: "Hope, more than happiness",
-        read: "Joseph helps a man in prison and asks him to put in a good word. The man forgets, for two whole years. What keeps a person going? Researchers at the University of Missouri ran six studies with more than 2,300 people. Of all the good feelings they looked at, hope had the most to do with finding life meaningful.",
-        more: "Happiness, contentment and excitement didn't do the same thing as steadily. The researchers think that hope can be built up, too. Notice good moments, even small ones. Look for growth in yourself and in others. Take care of something or someone. And remember that things can change. Genesis tells us what Joseph did in prison and not how he felt, but he was taking care of people there, and he noticed when they looked sad.",
-        by: "Laura King is a professor of psychology at the University of Missouri. Megan Edwards led the research as a doctoral student.",
-        from: [
-          {
-            who: "Eric Stann, University of Missouri, June 18, 2025",
-            url: "https://showme.missouri.edu/2025/hope-is-the-key-to-a-meaningful-life-according-to-new-research/",
-          },
+      guide: {
+        heading: "The whole person",
+        at: "GEN.39",
+        verses: "6-12",
+        title: "He left his cloak and ran",
+        quote: "But leaving his cloak in her hand, he escaped and ran outside.",
+        read: "Genesis 37 to 41 is the first half of Joseph's story. His brothers hate him, and they sell him. In Egypt he works for a man named Potiphar, and he does so well that he is put in charge of the whole house. Then he goes to prison for something he didn't do. Two years after he helps Pharaoh's cupbearer, he is finally brought out, and he ends up feeding Egypt.\nIn the middle of all that is a test that many people will recognize. Potiphar's wife wants him, and she asks him “day after day.” He is young, he is a long way from home, and nobody would have to know.\nJoseph says no, and he says why. But he also does something practical. He won't even be near her. When she finally grabs him, he doesn't stand there and argue. He runs. This study compares a man who got away from temptation with a man who stayed and kept looking. As you read, notice what Joseph does with his feet.",
+        asks: [
+          ["Look closely", "Read Genesis 39:6–12. What reasons does Joseph give, and what does he do?"],
+          ["Body and mind", "When are you most likely to give in, such as when you're tired, lonely or hungry?"],
+          ["Think it through", "Why might moving away work better than trying to be strong?"],
+          ["Compare", "At what points could David have turned around?"],
+          ["Your own life", "What could you move farther away from yourself this week?"],
+          [
+            "Pull it together",
+            "How does God help someone who wants to do what is right?",
+            "First Corinthians 10:13 says that when we are tempted, God “will also provide an escape, so that you can stand up under it.”",
+          ],
         ],
+        outside: {
+          before: 3,
+          title: "Willpower is overrated",
+          read: "Angela Duckworth is a psychologist who has studied self-control for many years. You might expect her to say that we should all try harder. She says the opposite. “Willpower is overrated,” she wrote in 2025. People who do well don't usually win a battle inside themselves. They set things up so that there isn't much of a battle.",
+          more: "One of her surveys asked thousands of teenagers where they put their phones while they studied. The farther away the phone was, the better their grades were at the end of the year. In other experiments, adults who were told to keep unhealthy food at a distance ate better. Students who did the same with whatever distracted them felt less tempted.\n“Physical distance creates psychological distance,” she says. “Draw close what you want more of; push away what you want less.”\nThat is good news if you've ever felt weak. It doesn't take a hero to put the phone in another room, to take a different way home, or to be somewhere else when that person is around. You can do it ahead of time, while you're thinking clearly. Joseph seems to have known it. He had decided to stay away from her long before the day that she caught his cloak.",
+          by: "Angela Duckworth is a professor at the University of Pennsylvania and the author of Grit.",
+          from: [
+            {
+              who: "Angela Duckworth, Knowledge at Wharton, December 28, 2025",
+              url: "https://knowledge.wharton.upenn.edu/opinion/willpower-doesnt-work-this-does/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "2SA.11",
+          verses: "1-5",
+          title: "The king who kept looking",
+          read: "It's spring, when kings go out with their armies, but King David has stayed home in Jerusalem. One evening he gets up and walks around on the roof of the palace. From there he sees a beautiful woman bathing.\nHe could go back inside. Instead he sends someone to find out who she is. The answer should have stopped him. She is Bathsheba, the wife of Uriah, one of his own soldiers. David sends messengers to get her anyway, and he sleeps with her. Then word comes that she is pregnant. The rest of the chapter tells how David tries to hide it, and in the end he has Uriah killed.",
+        },
+        side: {
+          before: 5,
+          title: "Running, or one more look",
+          read: "Joseph and David were both men who loved God, and both of them faced something that they knew was wrong. The difference is in the small steps. David took one step closer each time. He looked, he asked, he sent, and each step made the next one easier.\nJoseph took steps in the other direction. He said no out loud. He stayed away from her. And when that wasn't enough, he ran, and it cost him his cloak, his job and his freedom.\nJoseph's is the better response. It didn't look brave, and it didn't go well for him at first. But “the LORD was with him,” even in prison. If you have been David in this story, his isn't over either. When he was faced with what he had done, he told God the truth, and God forgave him.",
+        },
+        live: {
+          try: "Pick one thing that pulls at you, and put some distance between you and it before you need to.",
+          pray: "Tell God about it plainly. Ask Him to show you the way out sooner next time.",
+        },
       },
-      asks: [
-        ["Mind", "What is the difference, for you, between hoping and wishing? What has kept your hope alive in a long wait?"],
-        [
-          "Connect it",
-          "Joseph names his sons for what he has been through (41:51–52). Read Romans 5:3–5 beside that. What does each one say that trouble can lead to?",
-        ],
-      ],
-      live: "Do one small, caring thing in the middle of whatever you're waiting for.",
     },
     "GEN.50": {
-      outside: {
-        title: "A muscle we can build",
-        read: "Joseph has every reason to stay angry. A study led from Harvard followed more than 200,000 people in 22 countries. Those who said they tended to forgive were doing a bit better a year later, mostly in how they felt inside. The article calls the link “not strong but not trivial either.”",
-        more: "Richard Cowden, who led the study, was looking at forgiveness as a habit, something people do over and over, more than as one big moment. He calls it a “muscle we can build.” In an earlier trial, people worked through a short workbook on forgiveness by themselves, in about three hours. Joseph's forgiving isn't quick either. He weeps many times along the way, and seventeen years after the reunion his brothers still need to hear it again.",
-        by: "Richard Cowden is a research scientist with the Human Flourishing Program at Harvard.",
-        from: [
-          {
-            who: "Alvin Powell, Harvard Gazette, April 8, 2026",
-            url: "https://news.harvard.edu/gazette/story/2026/04/how-forgiving-can-improve-well-being",
-          },
+      guide: {
+        heading: "The whole person",
+        at: "GEN.48",
+        verses: "8-16",
+        title: "Looking back over a life",
+        quote: "the God who has been my shepherd all my life to this day,",
+        read: "Genesis 46 to 50 brings an old man to the end of his journey. Jacob is 130 when he goes down to Egypt, and he gets to see Joseph again. Then he is taken to meet Pharaoh, who asks how old he is.\nJacob's answer is honest, and it's sad. “My years have been few and hard,” he says. You can see why. He ran away from home. He lost Rachel. For more than twenty years he believed that Joseph was dead.\nSeventeen years later he is dying, and Joseph brings his two boys to be blessed. Jacob looks back again. This time he talks about “the God who has been my shepherd all my life to this day.” It is the same life, and nothing in the past has changed. What is different is who he sees in it. This study is about those two ways of telling your story. As you read, notice what Jacob says each time.",
+        asks: [
+          ["Look closely", "Read Genesis 47:7–10 and 48:8–16. How are Jacob's two answers different?"],
+          ["Mind", "What story do you tell yourself about your own life?"],
+          ["Think it through", "How can looking back on something painful change the way we carry it?"],
+          ["Compare", "What does the writer of Psalm 71 remember, and what does he ask for?"],
+          ["Your own life", "Where can you see now that God was with you, though you didn't see it then?"],
+          ["Pull it together", "Who needs to hear your story, and what would you want them to know?"],
         ],
+        outside: {
+          before: 3,
+          title: "The stories we live by",
+          read: "Researchers in the Netherlands wondered if looking back could help people who were feeling low. They asked 174 adults, all of them over 40, to take part in a study. Some of them worked through a book at home for ten weeks. It's called The Stories We Live By.",
+          more: "Each week had a theme, such as childhood, family or friendship. People wrote about one good memory and one hard one. Counselors sent them messages and helped them to look at the hard memories in another way. Near the end, they put it all together and thought about the years ahead.\nAfter three months, their depression scores had dropped from about 24 to about 16. People who were still on the waiting list had improved less. A year later, the scores were still lower. A third group had done a different kind of writing about their feelings, and it helped them about as much. “Life-review is taking perspective,” one of the researchers said.\nThis isn't a treatment to try in place of a doctor's care. But it does say something about telling the whole story, with the good and the hard side by side.",
+          by: "The study was led by Sanne Lamers at the University of Twente in the Netherlands.",
+          from: [
+            {
+              who: "Krystnell Storr, Reuters Health, May 7, 2014",
+              url: "https://www.yahoo.com/news/guided-life-review-helps-moderate-depression-163002353.html",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "PSA.71",
+          verses: "5-18",
+          title: "“Even when I am old and gray”",
+          read: "Psalm 71 is the prayer of someone who is getting old. He is worried. His strength is failing, and he has enemies who say that God has left him. “Do not discard me in my old age,” he asks.\nThen he looks back, and he goes back as far as he can. “I have leaned on You since birth,” he says. God has been teaching him since he was young.\nIt gives him something to do with the time he has left. He wants to tell people about it. “Even when I am old and gray, do not forsake me, O God, until I proclaim Your power to the next generation.”",
+        },
+        side: {
+          before: 5,
+          title: "Few and hard, or never alone",
+          read: "When Jacob talks to Pharaoh, he adds up the years, and they don't come to much. He isn't lying. They were hard. When he talks to his grandsons, he doesn't pretend that they weren't. He says that God has redeemed him “from all harm,” and you don't need that unless there has been some.\nThe psalm does the same thing. It says that God has shown him “many troubles and misfortunes,” and in the same breath it says that God will revive him.\nThe second way of telling it is the better one, because it's fuller. It leaves the pain in, and it puts the Shepherd in, too. Some of us aren't there yet. It took Jacob most of his life. But when he could see it, he used it to bless two boys.",
+        },
+        live: {
+          try: "Write down one hard time and one good time from your life. Under each, write where help came from.",
+          pray: "Walk back through your life with God, one part at a time. Thank Him for one thing in each.",
+        },
       },
-      asks: [
-        [
-          "Heart",
-          "In 50:20 Joseph calls what they did evil, and in 50:21 he speaks kindly to them. How can both be part of forgiving? What do people sometimes confuse with it?",
-        ],
-        ["Pull it together", "Look back over Joseph's life, from the robe to these last words. Where do you see joy in it? Where did it come from?"],
-      ],
-      live: "Pick something small to forgive this week. If a big one comes to mind, you can simply tell God about it.",
     },
     "JHN.4": {
       outside: {
@@ -2278,23 +2390,55 @@ export const GROUP_VOICES = {
       live: "Ask somebody to eat with you this week. Breakfast counts.",
     },
     "GEN.45": {
-      outside: {
-        title: "What makes an apology work",
-        read: "Researchers asked 755 people to judge different apologies. Six things can go into one: regret, an explanation, taking responsibility, promising to change, offering to repair the harm, and asking for forgiveness. One mattered most. “Say it is your fault, that you made a mistake,” says Roy Lewicki.",
-        more: "Offering to put things right came second. Asking to be forgiven mattered least. “That's the one you can leave out if you have to,” he says. Read Genesis 44 with that in mind. Judah doesn't explain what happened years ago, and he doesn't ask to be let off. He offers to stay as a slave so that his youngest brother can go home. He doesn't know yet that he is talking to Joseph.",
-        by: "Roy Lewicki is professor emeritus of management and human resources at Ohio State University.",
-        from: [
-          {
-            who: "Jeff Grabmeier, Ohio State News, April 12, 2016",
-            url: "https://news.osu.edu/the-6-elements-of-an-effective-apology-according-to-science/",
-          },
+      guide: {
+        heading: "The whole person",
+        at: "GEN.45",
+        verses: "1-15",
+        title: "He couldn't hold it in",
+        quote: "But he wept so loudly that the Egyptians heard him, and Pharaoh’s household soon heard of it.",
+        read: "Genesis 42 to 45 is about a family that hasn't spoken the truth for more than twenty years. There is a famine, and Joseph's brothers come to Egypt to buy food. They bow down to the governor, and they don't know who he is. He knows them right away.\nJoseph doesn't tell them. He speaks through an interpreter, and he tests them to find out what kind of men they have become. But his feelings keep getting ahead of him. When he hears them say that they're sorry about their brother, he turns away and weeps. When he sees Benjamin, he hurries to another room, cries there, washes his face, and comes back out as if nothing had happened.\nThe third time, he can't do it. This study compares tears that are hidden with tears that are shared. As you read, notice how long he holds them in, and what happens in the room when he stops.",
+        asks: [
+          ["Look closely", "Read Genesis 42:24, 43:30–31 and 45:1–2. How does Joseph's crying change?"],
+          ["Body", "What does your body do when you're holding something in?"],
+          ["Think it through", "Why does it matter who is with us when we cry?"],
+          ["Compare", "What do Paul and his friends have at the harbor that Joseph didn't have in his private room?"],
+          ["Your own life", "Who could you let see how you're really doing?"],
+          ["Pull it together", "What did Joseph's tears make possible for his brothers?"],
         ],
+        outside: {
+          before: 3,
+          title: "When a good cry helps",
+          read: "Leo Newhouse, a counselor writing for Harvard Medical School, calls crying “an important safety valve.” Always holding hard feelings in isn't good for us, he says. It has been linked with high blood pressure, heart disease, anxiety and depression. Crying can also draw other people closer to us.",
+          more: "But does it always make you feel better? A researcher named Lauren Bylsma asked students to keep a diary about it. About 30 percent said that their mood was better after they cried. About 60 percent said that it was the same, and around 9 percent felt worse.\nWhat made the difference was often the people around them. Crying was more likely to help when someone supportive was there, or when it led to understanding something new. It was less likely to help when they felt ashamed, or when the people with them weren't kind.\nSo nobody has to cry, and some people hardly ever do. If you cry very often and can't tell why, or you can't stop, it's a good idea to talk with a doctor. But if tears come, they don't need an apology. And if someone cries in front of you, you may be able to help just by staying.",
+          by: "Leo Newhouse is a social worker. Lorna Collier wrote about the research for the American Psychological Association.",
+          from: [
+            {
+              who: "Leo Newhouse, Harvard Health Publishing, March 1, 2021",
+              url: "https://www.harvardhealth.org/blog/is-crying-good-for-you-2021030122020",
+            },
+            {
+              who: "Lorna Collier, Monitor on Psychology, February 2014",
+              url: "https://www.apa.org/monitor/2014/02/cry",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ACT.20",
+          verses: "31-38",
+          title: "Goodbye at the harbor",
+          read: "Paul is on his way to Jerusalem, and he knows that trouble is waiting for him there. He stops along the coast and sends for the elders of the church in Ephesus. He had lived among them for three years, and he reminds them that he often taught them “with tears.”\nHe tells them that they won't see him again. Then he kneels down with all of them and prays. Luke says that “they all wept openly as they embraced Paul and kissed him.” What hurt the most was hearing that they would never see his face again. Then they walk him to the ship.",
+        },
+        side: {
+          before: 5,
+          title: "In another room, or with each other",
+          read: "Joseph had good reasons to hide at first. He didn't know yet if his brothers were safe. Not everyone needs to see our tears, and it isn't wrong to choose the time and the place.\nBut the private room couldn't heal anything between them. He washed his face, and he was alone again. When he finally weeps in front of them, the truth comes out with the tears. “I am Joseph!” He holds Benjamin, and he kisses every one of them. “And afterward his brothers talked with him.”\nAt the harbor, no one hides at all. These are grown men and church leaders, and they cry together and pray together. That's the better way when we have people we can trust. Tears that are shared don't take away the sorrow, but we aren't carrying it by ourselves.",
+        },
+        live: {
+          try: "When someone asks how you are this week, tell one safe person the true answer.",
+          pray: "Tell God about something you've been holding in. You don't have to find good words for it.",
+        },
       },
-      asks: [
-        ["Mind", "Which of the six parts can you find in Genesis 42–45? Which ones are missing, and does Joseph seem to need them?"],
-        ["Heart", "Which part of an apology is the hardest for you to say? Which one do you most need to hear?"],
-      ],
-      live: "If there's something small you've been meaning to make right, take the first step this week.",
     },
     "JHN.2": {
       outside: {
@@ -3568,6 +3712,151 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "GEN.41": {
+      guide: {
+        heading: "Look closely",
+        at: "GEN.40",
+        verses: "1-23",
+        title: "The man who forgot",
+        quote: "The chief cupbearer, however, did not remember Joseph; he forgot all about him.",
+        read: "Genesis 37 to 41 takes Joseph from his father's house to a pit, to a slave's quarters, to a prison, and at last to Pharaoh's side. Nearly everyone fails him along the way. But look at what he is doing while he waits.\nIn prison, two of the king's men are put in his care. One morning he sees that something is wrong. “Why are your faces so downcast today?” he asks. He has every reason to think only about himself, and he notices them. He listens to their dreams, and he gives God the credit for what they mean.\nThen he asks the cupbearer for one thing. “Please remember me.” The man gets out, he goes back to his good job, and he forgets. Joseph waits two more years. Serving God often looks like this, with small kindnesses that nobody sees. As you read, notice who pays attention, and who doesn't.",
+        asks: [
+          ["Look closely", "Read Genesis 40:6–15 and 23. What does Joseph do for the two men, and what does he ask for?"],
+          ["What it means", "What does it tell you about Joseph that he noticed their faces?"],
+          ["Think it through", "Why is it so easy to forget people once we're all right ourselves?"],
+          ["Compare", "What does Onesiphorus do for Paul that the cupbearer doesn't do for Joseph?"],
+          ["Your own life", "Who has helped you that you've never thanked?"],
+          ["Pull it together", "Who could you remember this week, and how?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Remembered at Christmas",
+          read: "Mary Kay Beard robbed banks. She was angry at life, and she ended up in an Alabama prison with a long sentence. In jail, a church group gave her a Christmas present, and in those years God changed her. She also noticed something. At Christmas, church groups brought the women small things such as soap and toothpaste.",
+          more: "Many of the mothers didn't keep them. They wrapped them up and gave them to their children. It was all they had to give.\nBeard got out, and she finished school. Then she went to work for Prison Fellowship, and she was asked to plan a Christmas project. She remembered those mothers. In 1982 she put up trees in two shopping malls, with paper angels on them. Each angel had the name of a child on it, whose mother or father was in prison. People took an angel and bought the gift, and it was given to the child from the parent. That first year, 556 children got presents.\nIt's called Angel Tree, and it's still going. In 2023 it was expected to reach 250,000 children. When children get a gift like that, Beard said, “they know that they are loved and remembered.”",
+          by: "Mary Kay Beard told her story to Janet Chismar in 2002.",
+          from: [
+            {
+              who: "Janet Chismar, Crosswalk, December 2002",
+              url: "https://www.crosswalk.com/faith/spiritual-life/an-interview-with-angel-tree-founder-mary-kay-beard-1176428.html",
+            },
+            {
+              who: "The Washington Times, December 21, 2023",
+              url: "https://m.washingtontimes.com/news/2023/dec/21/fellowships-angel-tree-christmas-program-helps-kee/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "2TI.1",
+          verses: "15-18",
+          title: "The friend who kept looking",
+          read: "Paul is in prison in Rome, and he is writing to Timothy. It's a lonely letter. “Everyone in the province of Asia has deserted me,” he says, and he names two of them.\nThen he names somebody else. Onesiphorus had already helped Paul back in Ephesus. When he came to Rome, he could have left Paul alone, because it could be dangerous to be the friend of a prisoner. But he “was unashamed of my chains,” Paul says. “He searched diligently until he found me.” He had often refreshed Paul. Paul never forgot it, and he prays for him and for his whole family.",
+        },
+        side: {
+          before: 5,
+          title: "Moving on, or going back",
+          read: "The cupbearer wasn't cruel. He got his life back, and he was busy again, and Joseph slipped his mind. When he does remember, two years later, he calls it by its right name. “Today I recall my failures,” he says.\nOnesiphorus had a life, too. He went looking anyway. It took time to find one prisoner in a city as big as Rome, and he kept at it.\nHe is the one to follow. We love our neighbor when we're the ones who remember, after everybody else has gone back to normal. And if you're the one who has been forgotten, look at the line that comes again and again in Joseph's story. “The LORD was with Joseph.” God didn't forget him for a single day.",
+        },
+        live: {
+          try: "Write or call someone who helped you once, and tell them what it meant.",
+          pray: "Ask God to bring one forgotten person to your mind. Then ask what you can do for them.",
+        },
+      },
+    },
+    "GEN.45": {
+      guide: {
+        heading: "Look closely",
+        at: "GEN.44",
+        verses: "18-34",
+        title: "“In place of the boy”",
+        quote: "Now please let your servant stay here as my lord’s slave in place of the boy.",
+        read: "Genesis 42 to 45 is one long scene of recognition, and the turning point is a speech by Judah. To feel its weight, remember where he has been. In chapter 37, when Joseph was in the pit, it was Judah who said, “Come, let us sell him.” He saw his father's grief, and he said nothing.\nNow, more than twenty years later, it's happening again. Joseph has had his silver cup hidden in Benjamin's sack. By the governor's order, Benjamin is to stay in Egypt as a slave, and the rest are free to go home. Once again the brothers could leave their father's favorite son behind.\nThis time Judah steps forward. He tells the governor about his father. Then he offers himself. Take me, he says, and let the boy go home. This study compares the man who sold his brother with the man who takes his brother's place. As you read, notice whom he is thinking about.",
+        asks: [
+          ["Look closely", "Read Genesis 37:26–27 and 44:30–34. How has Judah changed?"],
+          ["What it means", "What does Judah see now that he didn't seem to see before?"],
+          ["Think it through", "What helps a person to put someone else first when it really costs something?"],
+          ["Compare", "How is what Judah offers like what Jesus does, and how is it different?"],
+          ["Your own life", "What have you done in the past that you'd like to answer differently now?"],
+          ["Pull it together", "What would it look like to lay down something of your own for somebody this week?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Four men and four life jackets",
+          read: "In February 1943, a ship called the Dorchester was carrying 902 people to a base in Greenland. Just after midnight, a German submarine hit it with a torpedo. The lights went out, and the ship began to sink into freezing water. Four Army chaplains were on board. George Fox was a Methodist, Clark Poling was Dutch Reformed, John Washington was a Catholic priest, and Alexander Goode was a rabbi.",
+          more: "They went among the men in the dark. They calmed them, looked after the wounded, and showed them the way out. On deck they opened a locker and handed out life jackets. When the jackets were gone, all four of them took off their own and gave them to four frightened young men.\nMen in the rafts looked back as the ship went down. They saw the chaplains standing with their arms linked, praying and singing. “It was the finest thing I have seen or hope to see this side of heaven,” one of them said. Only 230 people lived.\nBefore he left home, Poling had asked his father to pray for him. “Not for my safe return, that wouldn't be fair,” he said. In 1961 the chaplains were given a special medal that Congress had approved just for them.",
+          by: "John Brinsfield wrote this account for the U.S. Army.",
+          from: [
+            {
+              who: "John Brinsfield, U.S. Army, January 28, 2014",
+              url: "https://www.army.mil/article/34090/chaplain_corps_history_the_four_chaplains",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JHN.15",
+          verses: "9-17",
+          title: "“Greater love has no one than this”",
+          read: "It's the night before Jesus dies, and He is talking with His disciples. “Love one another as I have loved you,” He says. Then He tells them how far that love goes. “Greater love has no one than this, that he lay down his life for his friends.”\nHe calls them His friends, and He means it. He doesn't treat them like servants who are only told what to do. He has told them everything that He heard from His Father. He chose them, He says, and they didn't choose Him. By the next afternoon He will have done what He was talking about.",
+        },
+        side: {
+          before: 5,
+          title: "What will we gain, or take me instead",
+          read: "When he was younger, Judah asked, “What profit will we gain?” Joseph was worth twenty pieces of silver to him. He knew that Joseph was his brother, and he even said so, but it didn't stop him.\nIn chapter 44 he doesn't ask what he will gain. He thinks about his father, and he can't bear to hurt him again. He is ready to be a slave for the rest of his life so that Benjamin can go home. That is the Judah to follow, and it's good to know that people can change that much.\nJudah offered, and Joseph didn't let him do it. Jesus offered, and He went through with it. He came from Judah's family, many generations later. What Judah said for one brother, Jesus did for all of us.",
+        },
+        live: {
+          try: "Take someone's place this week in something small, such as a chore, a shift or a long wait.",
+          pray: "Thank Jesus for taking your place. Ask Him who needs you to step forward.",
+        },
+      },
+    },
+    "GEN.50": {
+      guide: {
+        heading: "Look closely",
+        at: "GEN.50",
+        verses: "15-21",
+        title: "“Am I in the place of God?”",
+        quote: "As for you, what you intended against me for evil, God intended for good,",
+        read: "Genesis 46 to 50 closes the first book of the Bible. The whole family moves to Egypt. Jacob blesses his sons, he dies, and they carry him home to be buried. Then the brothers get worried. What if Joseph was only being kind for their father's sake? What if he pays them back now?\nThey send him a message, and they throw themselves down in front of him. He could do whatever he wants with them. Nobody would stop him.\nJoseph cries. Then he says one of the most important things in Genesis. He doesn't say that it wasn't so bad. He calls it evil. He also says that God was working in it for good, to keep many people alive. And he won't take the job of judging them. “Am I in the place of God?” As you read, notice that Joseph tells the truth and shows mercy at the same time.",
+        asks: [
+          ["Look closely", "Read Genesis 50:15–21. What are the brothers afraid of, and what does Joseph promise them?"],
+          ["What it means", "What is the difference between saying that God used something for good and saying that it was good?"],
+          ["Think it through", "Can we forgive someone before we feel like it?"],
+          ["Compare", "Which of Paul's instructions in Romans 12 do you see in what Joseph does?"],
+          ["Your own life", "Is there anyone you're still waiting to see paid back?"],
+          ["Pull it together", "What changes when we leave the judging to God?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The hand she didn't want to shake",
+          read: "Corrie ten Boom and her family hid Jewish people in their home in the Netherlands during the Second World War. They were caught. She and her sister Betsie were sent to a concentration camp called Ravensbrück, and Betsie died there. In 1947, Corrie was speaking about God's forgiveness in a church in Munich. Afterward, a man came toward her, and she knew him. He had been a guard at the camp.",
+          more: "He told her that he had become a Christian. He held out his hand and asked her to forgive him. Everything she had just said was true, and she couldn't do it. She stood there. She felt cold.\n“Forgiveness is an act of the will,” she wrote later, “and the will can function regardless of the temperature of the heart.” So she prayed for help. She could lift her hand, she told Jesus. She could do that much. God would have to give her the feeling.\nShe put her hand in his. She said that warmth seemed to flood through her, and she was in tears. “I forgive you, brother!” she cried. She was honest about what came later, too. When some friends hurt her, she had to learn it all over again.",
+          by: "Corrie ten Boom told the story of her family in The Hiding Place. She wrote this article in 1972.",
+          from: [
+            {
+              who: "Corrie ten Boom, Guideposts, November 1972",
+              url: "https://guideposts.org/?p=21828",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ROM.12",
+          verses: "14-21",
+          title: "“Overcome evil with good”",
+          read: "Paul is writing to Christians in Rome about how to live with people who hurt them. He doesn't say that it will always work out. “If it is possible on your part,” he says, “live at peace with everyone.”\nHe tells them not to pay back evil with evil, and not to take revenge. That belongs to God. “Vengeance is Mine; I will repay, says the Lord.” Then he goes further. If your enemy is hungry, feed him. If he is thirsty, give him something to drink. “Do not be overcome by evil, but overcome evil with good.”",
+        },
+        side: {
+          before: 5,
+          title: "Getting even, or getting free",
+          read: "The brothers expected Joseph to do what they might have done. All through Genesis, people have been getting even. Cain kills Abel. Lamech brags about revenge. Dinah's brothers destroy a whole town.\nJoseph does what Paul would write about hundreds of years later. He leaves the judging to God. He feeds the men who once sat down to eat while he was in a pit. And he speaks kindly to them.\nHis is the way to follow. It doesn't mean pretending, or going back to a place where you aren't safe. It means that you put down the job of paying them back, because it was never yours. Corrie ten Boom found out that you can begin with your hand, and ask God for the rest.",
+        },
+        live: {
+          try: "Do one quiet kindness for someone who has been unkind to you. Don't tell anyone.",
+          pray: "Give God the name of the person who hurt you. Ask Him to be the judge, and ask Him to help you.",
+        },
+      },
+    },
   },
   audience: {
     "GEN.9": {
@@ -3960,8 +4249,8 @@ export const GROUP_VOICES = {
         outside: {
           before: 3,
           title: "One pie, or a different way to look",
-          read: "Jennifer Lerner studies feelings and decisions at Harvard. She describes envy as a mix of feeling smaller than somebody, being angry about it, and resenting them for it. It doesn't pass quickly. It can hang on and take over. And it's often worst with the people closest to us.",
-          more: "She says that it feeds on one idea, which is that life is like a pie. If you get a bigger piece, there must be less for me. Sometimes that's true, but usually it isn't. A friend's good news doesn't use up all the good news.\nLerner doesn't say to stop comparing. Nearly everyone does it, and seeing so much of other people's lives online makes it worse. She suggests that we compare ourselves with someone else, with the person we used to be. She has lupus, and there was a time when she was much sicker than she is now. When she looks back at that, she isn't envious of anybody. She is thankful.\nLeah and Rachel didn't have an easy way out. They lived in one household, with one husband between them. But by the time Judah is born, Leah has stopped measuring. For that moment, at least, she isn't looking at Rachel or at Jacob.",
+          read: "Jennifer Lerner studies feelings and decisions at Harvard. She describes envy as a mix of feeling smaller than somebody, being angry about it, and resenting them for it. It doesn't pass quickly. It can hang on and take over.",
+          more: "She says that it feeds on one idea, which is that life is like a pie. If you get a bigger piece, there must be less for me. Sometimes that's true, but usually it isn't. A friend's good news doesn't use up all the good news.\nLerner doesn't say to stop comparing. Nearly everyone does it, and seeing so much of other people's lives online makes it worse. She suggests that we compare ourselves with the person we used to be, instead of with other people. She has lupus, and there was a time when she was much sicker than she is now. When she looks back at that, she isn't envious of anybody. She is thankful.\nLeah and Rachel didn't have an easy way out. They lived in one household, with one husband between them. But by the time Judah is born, Leah has stopped measuring. For that moment, at least, she isn't looking at Rachel or at Jacob.",
           by: "Jennifer Lerner is a psychologist at the Harvard Kennedy School.",
           from: [
             {
@@ -3995,26 +4284,26 @@ export const GROUP_VOICES = {
         story: false,
         at: "GEN.34",
         verses: "1-7",
-        title: "Nobody asked Dinah",
+        title: "What about Dinah?",
         quote: "a thing that should not be done.",
-        read: "Genesis 32 to 36 has some happy scenes. Jacob and Esau meet and weep. The family goes back to Bethel. But chapter 34 is one of the saddest in the book, and people often hurry past it. If it's too close to something in your own life, you can skip this one.\nDinah is Jacob's daughter. She goes out to visit the young women who live nearby, and the prince of that place, Shechem, takes her by force. The Bible is plain about it. It calls it an outrage, “a thing that should not be done.”\nThen everybody starts talking. Shechem wants to marry her. His father talks about land and trade. Jacob keeps silent until his sons get home. Her brothers are full of grief and fury, and they make a cruel plan. In thirty-one verses, nobody speaks to Dinah about what she needs, and we never hear a word from her. As you read, listen for the one who is missing from the conversation.",
+        read: "Genesis 32 to 36 has some happy scenes. Jacob and Esau meet and weep. The family goes back to Bethel. But chapter 34 is one of the saddest in the book, and people often hurry past it. If it's too close to something in your own life, you can skip this one.\nDinah is Jacob's daughter. She goes out to visit the young women who live nearby, and the prince of that place, Shechem, takes her by force. The Bible is plain about it. It calls it an outrage, “a thing that should not be done.”\nThen everybody starts talking. Shechem wants to marry her. His father talks about land and trade. Jacob keeps silent until his sons get home. Her brothers are full of grief and fury, and they make a cruel plan. Shechem does speak to her tenderly, after what he has done. But the chapter never shows anyone asking her what she needs, and we never hear a word from her. As you read, listen for the one who is missing from the conversation.",
         asks: [
           ["Look closely", "Read Genesis 34:1–7 and 30–31. Who speaks, and what is each of them worried about?"],
           ["Change places", "What do you wish that someone had said to Dinah?"],
           ["Think it through", "Why do people sometimes stay silent when someone has been hurt this way?"],
-          ["Compare", "What does Jesus do for the woman in the synagogue that nobody does for Dinah?"],
+          ["Compare", "What does Jesus do for the woman in the synagogue that we never see anyone do for Dinah?"],
           ["Your own life", "How could you become a person who is safe to tell?"],
           ["Pull it together", "What does it say about God that He kept Dinah's story in the Bible?"],
         ],
         outside: {
           before: 3,
           title: "What helps someone who has been hurt",
-          read: "RAINN is a group in the United States that helps people who have been sexually assaulted. Its staff are often asked what to say to a friend. They say that you don't need perfect words. What helps is to listen, and to let the person know that you believe them.",
-          more: "They suggest a few plain sentences. “I believe you.” “It's not your fault.” “You are not alone.” “I'm sorry this happened.” Many people who have been hurt are afraid that nobody will believe them, or that they'll be blamed, so those words matter a great deal.\nThen keep on being there. Check in again after a few weeks, and after a few months. Don't tell the person that they should be over it by now. Learn what help there is, so that you can tell them about it. Dinah's brothers were angry for her sake, but what they did wasn't about helping her. Many people died, and she still wasn't asked.\nIf this has happened to you, it wasn't your fault. In the United States you can call RAINN at 1-800-656-4673, and somebody will listen.",
+          read: "RAINN is a group in the United States that helps people who have been sexually assaulted. Its staff are often asked what to say to a friend. They say that what helps is to listen, and to let the person know that you believe them.",
+          more: "They suggest a few plain sentences. “I believe you.” “It's not your fault.” “You are not alone.” “I'm sorry this happened.” Many people who have been hurt are afraid that nobody will believe them, or that they'll be blamed, so those words matter a great deal.\nThen keep on being there. Check in from time to time. There isn't a timetable for healing, so don't tell the person that they should be over it by now. Learn what help there is, so that you can tell them about it. Dinah's brothers were angry for her sake, but what they did wasn't about helping her. Many people died, and we aren't told that anyone asked her.\nIf this has happened to you, it wasn't your fault. In the United States you can call RAINN at 1-800-656-4673, and somebody will listen.",
           by: "RAINN stands for the Rape, Abuse & Incest National Network. It runs the National Sexual Assault Hotline.",
           from: [
             {
-              who: "RAINN, “Tips for Talking with Survivors,” read in December 2026",
+              who: "RAINN, “Tips for Talking with Survivors of Sexual Assault,” read in December 2026",
               url: "https://rainn.org/node/2157",
             },
           ],
@@ -4029,11 +4318,164 @@ export const GROUP_VOICES = {
         side: {
           before: 5,
           title: "Talking about her, or talking to her",
-          read: "In Genesis 34, everyone talks about Dinah. To Shechem she is somebody to get. To his father she is part of a trade. Her own father thinks about the danger to the family, and her brothers think about the insult. Some of them do care about her. But no one turns around and speaks to her.\nIn Luke 13 there is also a crowd, and a woman, and men who are arguing. The difference is Jesus. He sees her first, and He speaks to her before He speaks to them.\nHe is the one to follow. When someone has been hurt, the first question isn't what it means for the rest of us. It's what they need. Dinah was a daughter of Abraham, too, and she mattered to God, even when nobody thought to ask her.",
+          read: "In Genesis 34, everyone talks about Dinah. To Shechem she is somebody to get. To his father she is part of a trade. Her own father thinks about the danger to the family, and her brothers think about the insult. Some of them do care about her. But we aren't told that any of them asked her what she needed.\nIn Luke 13 there is also a crowd, and a woman, and men who are arguing. The difference is Jesus. He sees her first, and He speaks to her before He speaks to them.\nHe is the one to follow. When someone has been hurt, the first question isn't what it means for the rest of us. It's what they need. Dinah was a daughter of Abraham, too, and she mattered to God, even if nobody thought to ask her.",
         },
         live: {
           try: "Save a helpline number in your phone, so that you'll have it if a friend ever needs it.",
           pray: "Pray for someone whose story has never been heard. If it's yours, God is listening.",
+        },
+      },
+    },
+    "GEN.41": {
+      guide: {
+        heading: "Inside the scene",
+        at: "GEN.38",
+        verses: "24-26",
+        title: "“More righteous than I”",
+        quote: "She is more righteous than I, since I did not give her to my son Shelah.",
+        read: "Genesis 37 to 41 follows Joseph, except for one chapter. Chapter 38 stops and tells us about his brother Judah and a woman named Tamar. It's an uncomfortable story. Try reading it from where she stands.\nTamar has been married to two of Judah's sons, and both have died. In that world a widow without a child had very little to live on. The custom was that the next brother would marry her and care for her. Judah promises that he will see to it, and then he doesn't. He sends her back to her father's house, and she waits for years.\nSo she takes a desperate step. She covers her face, and Judah doesn't know her, and he sleeps with her. When he hears that she is pregnant, he is ready to have her put to death. Then she sends him his own seal and staff. As you read, notice how sure he is, and how fast it changes.",
+        asks: [
+          ["Look closely", "Read Genesis 38:11–14 and 24–26. What did Judah promise, and what did he do?"],
+          ["Change places", "What do you think those years of waiting may have been like for Tamar?"],
+          ["Think it through", "Why is it easier to be angry about someone else's wrong than about our own?"],
+          ["Compare", "What helps Judah and David each to see themselves?"],
+          ["Your own life", "When has someone shown you something true about yourself?"],
+          ["Pull it together", "How would you like to respond the next time you find out that you were wrong?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The lawyer who wrote a letter",
+          read: "In 1984 a man named Glenn Ford was sentenced to death in Louisiana for a murder that he didn't commit. He spent almost thirty years on death row. In 2014 new evidence showed that somebody else had done it, and he was let go. A year later, a letter was printed in the Shreveport newspaper. It came from Marty Stroud, the lawyer who had put him there.",
+          more: "Stroud didn't make excuses. He said that he hadn't hidden any evidence, but that this didn't clear him. He had heard rumors about other men, and he should have looked into them. “I was arrogant, judgmental, narcissistic and very full of myself,” he wrote. “I was not as interested in justice as I was in winning.”\nHe apologized to Ford “for all the misery I have caused him and his family.” He apologized to the family of the man who was killed, too, for the false hope he had given them. He asked the state to pay Ford for the years he had lost. As for himself, he said that he didn't deserve forgiveness.\nFord was very sick by then. A letter couldn't give him back thirty years. But Stroud told the truth about it in public, with his name on it.",
+          by: "Debra Cassens Weiss wrote about the letter for the American Bar Association's magazine.",
+          from: [
+            {
+              who: "Debra Cassens Weiss, ABA Journal, March 25, 2015",
+              url: "https://www.abajournal.com/news/article/prosecutor_i_was_arrogant_judgmental_narcissistic_in_capital_prosecution_of",
+            },
+            {
+              who: "Equal Justice Initiative, March 27, 2015",
+              url: "https://eji.org/news/prosecutor-apologizes-for-sending-innocent-glenn-ford-to-death-row",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "2SA.12",
+          verses: "1-13",
+          title: "“You are that man!”",
+          read: "King David has taken another man's wife, and he has had the man killed. Months go by, and he hasn't said a word about it. God sends the prophet Nathan, who tells him a story.\nA rich man had many sheep, he says. A poor man had only one little lamb, and it was like a daughter to him. The rich man took it and served it for dinner. David is furious. “The man who did this deserves to die!” he says.\n“You are that man!” says Nathan. David could have sent him away, or worse. He says, “I have sinned against the LORD.”",
+        },
+        side: {
+          before: 5,
+          title: "“Burn her,” or “I was wrong”",
+          read: "Judah and David both start out as judges. Each of them is told about somebody's sin, and each of them wants the harshest punishment. Neither one sees that he is talking about himself.\nThen each of them is shown the truth, and this is the moment to watch. Judah had the power to say that the staff was stolen. David had the power to silence Nathan. Neither of them does it. Judah says it in front of everyone, that she is more in the right than he is. David says, “I have sinned.”\nThat second response is the one to follow. It's much better to be quick to say “I was wrong” than to be quick to judge. The Bible remembers Tamar. When Matthew lists the family of Jesus, her name is in it.",
+        },
+        live: {
+          try: "If there's something you need to own up to, say it this week. Leave out the word “but.”",
+          pray: "Ask God to show you what you can't see about yourself. Then listen for a minute.",
+        },
+      },
+    },
+    "GEN.45": {
+      guide: {
+        heading: "Inside the scene",
+        at: "GEN.45",
+        verses: "1-8",
+        title: "“Please come near me”",
+        quote: "But they were unable to answer him, because they were terrified in his presence.",
+        read: "Genesis 42 to 45 is usually told from Joseph's side. This time, stand with the brothers. They have come to Egypt because their families are hungry. The governor is a hard man to understand. He accuses them, he feeds them, he puts them in order by age, and he seems to know too much.\nThey have carried a secret for more than twenty years. When things go wrong, it's the first thing they think of. “Surely we are being punished because of our brother,” they say. They remember how he begged.\nThen the governor sends everybody else out of the room. He is weeping, and he says the last thing they ever expected to hear. “I am Joseph!” No one can speak. The person they hurt the most is standing in front of them, and he has all the power now. As you read, imagine what each of them may have been thinking, and notice what Joseph asks them to do.",
+        asks: [
+          ["Look closely", "Read Genesis 42:21–23 and 45:1–5. What are the brothers carrying, and how does Joseph speak to them?"],
+          ["Change places", "If you were one of the brothers, what would you be most afraid of?"],
+          ["Think it through", "What does it take for two people to live near each other again after a great wrong?"],
+          ["Compare", "How does Jesus calm His disciples, and how does Joseph calm his brothers?"],
+          ["Your own life", "Is there somebody who may be afraid of what you'll say to them?"],
+          ["Pull it together", "What does God do with people who are afraid to face Him?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Neighbors in Rwanda",
+          read: "In 1994, in the African country of Rwanda, about 800,000 people were killed in a hundred days. Most of them were Tutsi, and many of the killers were Hutu people who had lived near them. Years later, a Christian group called Prison Fellowship Rwanda started a village where people from both sides could live next to each other.",
+          more: "Jeanette Mukabyagaju is Tutsi, and she lost most of her family. Afterward, she hated Hutu people so much that she wouldn't meet them. Anastasie Nyirabashyitsi is Hutu. In 1994 she saw Tutsi people being stopped at the roadblocks, and she knew that they would be killed.\nThey ended up as neighbors in the village. One day in 2007, Jeanette needed somebody to watch her child, and she asked Anastasie. “If she can ask me to keep her child, it's because she trusts me,” Anastasie said. They have been friends ever since.\nWomen from both sides meet every week to weave baskets. It hasn't been quick, and not everyone in Rwanda feels able to do it. No one there says that it didn't happen. They talk about it, and they go on living side by side.",
+          by: "The Associated Press visited the village thirty years after the killing began.",
+          from: [
+            {
+              who: "Associated Press, in Voice of America, April 6, 2024",
+              url: "https://www.voanews.com/a/women-s-collaborative-efforts-at-rwandan-reconciliation-village-give-hope-for-unity-/7559953.html",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.24",
+          verses: "36-49",
+          title: "“Peace be with you”",
+          read: "It's the evening of the day that Jesus rose. His disciples are together in a room. Only a few days ago, most of them ran away when He was arrested, and Peter said that he didn't know Him. Now they are hearing that He is alive.\nSuddenly He is standing there. The first thing He says is “Peace be with you.” They're terrified, and they think that they're seeing a ghost. He tells them to look at His hands and feet, and to touch Him. He asks if they have anything to eat, and He eats a piece of fish in front of them. Then He sends them out to tell the world about forgiveness.",
+        },
+        side: {
+          before: 5,
+          title: "What they expected, and what they heard",
+          read: "In both of these rooms, there are people who have let down somebody they should have stood by. In both of them, he is suddenly right there, alive. And in both of them, the first feeling is fear.\nListen to what is said to them. Joseph says, “Please come near me.” Jesus says, “Touch Me and see.” Neither one keeps his distance, and neither one begins with a list of what they did. Joseph does name it. He says, “the one you sold into Egypt.” But he says “your brother” first.\nIf you've been hurt, and it's safe, theirs is a way to begin. And if you're the one who is afraid, look at the brothers. They couldn't say a word, and they came near anyway. That was enough for a start.",
+        },
+        live: {
+          try: "Think of someone who may feel awkward around you. Be the first one to say something kind.",
+          pray: "Tell God what you've been afraid to face with Him. Imagine Him saying, “Peace be with you.”",
+        },
+      },
+    },
+    "GEN.50": {
+      guide: {
+        heading: "Inside the scene",
+        at: "GEN.50",
+        verses: "15-21",
+        title: "Seventeen years, and still afraid",
+        quote: "What if Joseph bears a grudge?",
+        read: "Genesis 46 to 50 has a move to a new country, a family blessing and a great funeral. Then, at the very end, there is a small scene that is easy to miss. It's about the brothers.\nJoseph forgave them back in chapter 45. He kissed each one of them, and he gave them homes and food. That was seventeen years ago. All that time, it seems, they have been wondering if he meant it. When their father dies, the fear comes right back. They send Joseph a message, because they don't dare to go themselves at first. Then they come, and they offer to be his slaves.\nJoseph weeps when he hears it. The Bible doesn't tell us why. This study is about the difference between being forgiven and believing it. Stand with the brothers as you read, and then with Joseph. What might each of them have been carrying?",
+        asks: [
+          ["Look closely", "Read Genesis 50:15–21. How do the brothers try to protect themselves?"],
+          ["Change places", "Why do you think Joseph wept when he got their message?"],
+          ["Think it through", "What makes it hard to believe that we've really been forgiven?"],
+          ["Compare", "What does Jesus give the man on the mat before he can do anything for himself?"],
+          ["Your own life", "Is there something that you still offer to pay for, though it's been forgiven?"],
+          ["Pull it together", "What would you do differently if you were sure that God had forgiven you?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The young man next door",
+          read: "In 1993, Mary Johnson's only child, Laramiun Byrd, was shot at a party in Minneapolis. He was 20. The boy who did it, Oshea Israel, was 16, and he went to prison. Mary was angry at him for twelve years. Then she asked if she could meet him.",
+          more: "They met in the prison, and they talked. She told him about her son, and he began to see her son as a real person. “He became human to me,” he said. When she left, she knew that the anger was gone. After he got out, he moved into the building where she lived, right next door. She called him her son.\nYou might think that this would be the end of it for him. But listen to what he told her. “Sometimes I still don't know how to take it,” he said, “because I haven't totally forgiven myself yet.” He told her that it was amazing to have her still believe in him, after all the pain he had caused, and that it helped him to stay on the right path.\nShe had truly forgiven him. It was real, whether he could feel it that day or not. It takes some of us a long time to live as if it's true.",
+          by: "Mary Johnson started a group for mothers whose children had been killed. She died in 2024.",
+          from: [
+            {
+              who: "NPR staff, on WUNC, May 20, 2011",
+              url: "https://www.wunc.org/2011-05-20/forgiving-her-sons-killer-not-an-easy-thing",
+            },
+            {
+              who: "Steve Hartman, CBS News, June 8, 2011",
+              url: "https://www.cbsnews.com/news/love-thy-neighbor-sons-killer-moves-next-door",
+            },
+            {
+              who: "MPR News, April 9, 2024",
+              url: "https://www.mprnews.org/episode/2024/04/09/mary-johnson-roy-dies-71",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MRK.2",
+          verses: "1-12",
+          title: "“Son, your sins are forgiven”",
+          read: "Jesus is teaching in a house in Capernaum, and it's so crowded that no one else can get in. Four men come with a friend who can't walk. They climb up, open the roof, and let him down on his mat, right in front of Jesus.\nEveryone can see what he needs. Jesus says something they don't expect. “Son, your sins are forgiven.” The man hasn't said anything. He can't get up yet. Some of the teachers of the law are thinking that only God can forgive sins. Jesus knows it. So that they will know that He has the right to do it, He tells the man to get up, take his mat, and go home. And he does.",
+        },
+        side: {
+          before: 5,
+          title: "“We are your slaves,” or walking home",
+          read: "The brothers have already been forgiven, and they're still trying to pay. “We are your slaves!” they say. They're offering Joseph the very thing that they did to him. He doesn't want it. He tells them twice not to be afraid.\nThe man on the mat has nothing to offer. He is told that he is forgiven, and he is told to get up. He takes Jesus at His word, and he walks out carrying the thing that used to carry him.\nHis is the response to follow. Being sorry is right, and so is making things right when we can. But forgiveness isn't a loan. When God gives it, He isn't waiting for the day when He can take it back. We can get up and go home.",
+        },
+        live: {
+          try: "Write down one thing you know God has forgiven. Under it, write “forgiven,” and put it away.",
+          pray: "Thank God for forgiving you. If you can't feel it yet, tell Him that, too.",
         },
       },
     },
