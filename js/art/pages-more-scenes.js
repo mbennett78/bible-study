@@ -823,7 +823,7 @@ const MORE_SCENES = {
         "Two friends, Tychicus and Onesimus, carry the letter to Colossae and tell everyone the news about Paul.",
         "wilderness_desert_road",
         [
-          ["levi", 138, 110, { comes: -1 }],
+          ["matthew", 138, 110, { comes: -1 }],
           ["young_man_standing", 216, 108, { comes: -1 }],
         ],
       ],
@@ -832,7 +832,7 @@ const MORE_SCENES = {
         "The letter is read out loud to the whole church. Then they send it on, so that another church can hear it too.",
         "home_room_2",
         [
-          ["levi", 84, 110, { talks: true }],
+          ["matthew", 84, 110, { talks: true }],
           ["old_man_joyful", 176, 106, LEFT],
           ["young_woman_joyful_gold", 236, 106, LEFT],
           ["boy_standing", 292, 84, LEFT],
