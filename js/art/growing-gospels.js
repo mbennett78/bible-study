@@ -419,7 +419,7 @@ export const GROWING_GOSPELS = {
         ["mary_sad", 112, 108, { talks: true }],
         ["joseph_sad", 56, 112],
         ["jesus_boy", 206, 86, LEFT],
-        ["elder_white", 298, 110, LEFT],
+        ["elder_red", 298, 110, LEFT],
       ]],
       [51, "Mary keeps all these things in her heart, like a treasure.", "home_room", [
         ["mary", 128, 112],
@@ -428,7 +428,7 @@ export const GROWING_GOSPELS = {
       ], { light: 128 }],
       [52, "Jesus grows taller and wiser. God is pleased with Him, and so are the people around Him.", "village_road", [
         ["young_woman_standing_gold", 82, 104],
-        ["jesus_boy", 176, 92, { comes: -1 }],
+        ["jesus_boy", 176, 92, LEFT],
         ["old_man_joyful", 258, 108, LEFT],
         ["man_blue", 322, 108, LEFT],
       ]],

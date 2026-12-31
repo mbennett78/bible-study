@@ -6326,7 +6326,7 @@ const MORE_SCENES = {
         "temple_courtyard",
         [
           ["jesus_adult_solemn", 100, 120, { talks: true }],
-          ["elder_white", 226, 112, LEFT],
+          ["elder_red", 226, 112, LEFT],
           ["elder_red", 298, 110, LEFT],
         ],
       ],
