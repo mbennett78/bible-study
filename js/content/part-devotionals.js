@@ -170,7 +170,10 @@ export const PARTS = {
           who: "National Geographic, March 2016",
           url: "https://www.nationalgeographic.com/adventure/article/160311-ur-iraq-trade-royal-cemetery-woolley-archaeology",
         },
-        { who: "Biblical Archaeology Review, 2000: which Ur was it?", url: "https://library.biblicalarchaeology.org/?p=71023" },
+        {
+          who: "Bülent Ortakçı, Bible History Daily, September 2026: which Ur was it?",
+          url: "https://www.biblicalarchaeology.org/daily/biblical-sites-places/biblical-archaeology-places/exploring-land-abrahams-birth/",
+        },
       ],
     },
     today: {
@@ -393,6 +396,41 @@ export const PARTS = {
     reflect: "What feeling do you find hardest to bring to God?",
   },
   solomon: {
+    focus: {
+      heading: "Along the way",
+      at: "1KI.8",
+      verses: "22-30",
+      title: "A house that can't hold Him",
+      quote: "But will God indeed dwell upon the earth?",
+      read: "The temple is finished after seven years of work. Solomon stands in front of everyone and spreads out his hands. He could have talked about the cedar and the gold. He asks a question instead, and answers it himself: even the highest heaven can't contain God. So he asks for something smaller. Look this way, and listen when we pray.",
+      asks: [
+        ["A way in", "Is there a building, a room or a spot outdoors where you find it easier to pray? What is it about that place?"],
+        [
+          "Then and now",
+          "The temple in Syria pictured a god with giant feet, stepping inside. Set that beside verse 27. What was familiar about Solomon's temple in its own time, and what was different?",
+        ],
+        [
+          "Connect it",
+          "Read 1 Kings 8:41–43 and Acts 17:24–25. Whom does Solomon expect to come and pray? What does Paul say that Solomon had already seen?",
+        ],
+        ["Pull it together", "If God can't be contained, why build Him a house at all? Use something from Solomon's prayer in your answer."],
+      ],
+      outside: {
+        before: 2,
+        title: "Giant footprints",
+        read: "At 'Ain Dara in Syria, archaeologists found a temple built around 1300 BC with a plan much like Solomon's: a porch with two columns, a main hall and a raised inner room. Footprints about three feet long are carved into the stone floor, one after another, as if a god had walked in.",
+        from: [
+          {
+            who: "Biblical Archaeology Society staff, Bible History Daily, June 2025",
+            url: "https://www.biblicalarchaeology.org/daily/biblical-sites-places/temple-at-jerusalem/searching-for-the-temple-of-king-solomon/",
+          },
+        ],
+      },
+      live: {
+        try: "Choose a place to pray this week, even a chair by a window. Go back to it on three different days.",
+        pray: "Open your hands, as Solomon did, and ask God to hear one thing that's on your mind.",
+      },
+    },
     at: "1KI.3",
     think: [
       { about: "Everyday life", ask: "If you could ask for one thing tonight, what would it be?" },
@@ -405,6 +443,44 @@ export const PARTS = {
     reflect: "Is there a difference between knowing what is wise and doing it? Where do you see that in yourself?",
   },
   divided: {
+    focus: {
+      heading: "Along the way",
+      at: "1KI.12",
+      verses: "1-20",
+      title: "Three days to answer",
+      quote: "Your father put a heavy yoke on us.",
+      read: "Solomon built a great deal, and people carried it on their backs. Now he's gone, and they ask his son for a lighter load. Rehoboam takes three days. The older men tell him to serve the people and speak kindly. The friends he grew up with tell him to sound tough. By the end of the chapter, one nation has become two.",
+      asks: [
+        ["A way in", "When you have a hard decision to make, whom do you ask first? Why that person?"],
+        [
+          "Then and now",
+          "Those bits of pottery show what was sent up to the capital. What do people today hand over to those in charge, and what makes a load feel fair or too heavy?",
+        ],
+        [
+          "Connect it",
+          "Compare the older men's advice in verse 7 with what Jesus tells His disciples in Mark 10:42–45. What do they agree on? Where does Jesus go further?",
+        ],
+        [
+          "Pull it together",
+          "Rehoboam listened to advice, and it still went wrong. From this chapter, how would you tell good advice from advice you simply like hearing?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "A pile of old receipts",
+        read: "In 1910, archaeologists at Samaria, the northern kingdom's capital, found more than 100 pieces of broken pottery with writing on them. They're delivery notes from the 700s BC, long after Rehoboam: wine and olive oil, the district and family it came from, and the year. In 2020, researchers used computers to study the handwriting and found only two writers.",
+        from: [
+          {
+            who: "Amanda Borschel-Dan, The Times of Israel, January 22, 2020",
+            url: "https://www.timesofisrael.com/illiterate-israelites-hi-tech-review-of-ancient-sherds-suggests-few-scribes/",
+          },
+        ],
+      },
+      live: {
+        try: "Ask someone who works with you or lives with you, “What could I do to make this easier?” Then listen to the whole answer.",
+        pray: "Ask God for one person who will tell you the truth kindly, and for the patience to hear them.",
+      },
+    },
     at: "HOS.11",
     think: [
       { about: "Family", ask: "What pulls families or friends apart? What has brought yours back together?" },
@@ -417,6 +493,44 @@ export const PARTS = {
     reflect: "Who has led you with kindness when they could have used force?",
   },
   "last-kings": {
+    focus: {
+      heading: "Along the way",
+      at: "2KI.19",
+      verses: "9-20",
+      title: "A letter laid open",
+      quote: "spread it out before the LORD",
+      read: "Assyria has taken every walled town in Judah, and Jerusalem is next. A letter comes: your God won't save you, and no one else's did. Hezekiah reads it, carries it to the temple and lays it out before God. He doesn't pretend the letter is wrong about the other nations. He asks for help.",
+      asks: [
+        ["A way in", "What news or message have you had to read twice because it frightened you? What did you do with it?"],
+        [
+          "Then and now",
+          "We have both sides of this story. Compare Sennacherib's account with 2 Kings 18:13–16 and 19:35–36. Where do they agree? What does each one leave out?",
+        ],
+        [
+          "Connect it",
+          "In 2 Kings 18:28–35 the Assyrian spokesman gives reasons to give up. Which of them would have worked on you? How does Hezekiah's prayer answer them?",
+        ],
+        [
+          "Pull it together",
+          "Hezekiah gives a reason for his request in verse 19. What is it? How might a reason like that change the way a person prays when they're afraid?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "Like a bird in a cage",
+        read: "King Sennacherib of Assyria had his own version written down. He says he shut Hezekiah up in Jerusalem “like a bird in a cage,” and he lists the gold and silver Hezekiah sent him. He doesn't say that he took the city.",
+        from: [
+          {
+            who: "Ira Spar, The Metropolitan Museum of Art, November 24, 2014",
+            url: "https://www.metmuseum.org/exhibitions/listings/2014/assyria-to-iberia/blog/posts/sennacherib-and-jerusalem",
+          },
+        ],
+      },
+      live: {
+        try: "Take a worry that's on paper or on your phone: a bill, a letter, a message. Put it on the table in front of you and pray before you answer it.",
+        pray: "Tell God what the message says, in plain words. Then tell Him what you're asking for.",
+      },
+    },
     at: "LAM.3",
     think: [
       { about: "Hard times", ask: "What do people usually say to someone who has lost something? What really helps?" },
@@ -1108,6 +1222,41 @@ export const PARTS = {
     reflect: "What have you learned in a slow season that you couldn't have learned in a fast one?",
   },
   "faithful-love": {
+    focus: {
+      heading: "The whole person",
+      at: "RUT.1",
+      verses: "6-22",
+      title: "The road to Bethlehem",
+      quote: "wherever you go, I will go",
+      read: "Three women are standing on a road, and all of them have lost husbands. Naomi has lost her sons as well. She tells the younger two to go home, and she means it kindly. Orpah kisses her and goes. Ruth stays. When they reach Bethlehem, Naomi tells everyone she has come back empty, and Ruth is standing right there.",
+      asks: [
+        ["A way in", "Who has gone somewhere hard with you: a hospital, a funeral, a new town? What did having them there do for you?"],
+        [
+          "Think it through",
+          "The Harvard study says close relationships are good for us. Ruth isn't promised anything good. What do you think moves her to stay? Which of her words make you think so?",
+        ],
+        ["Connect it", "Read 1 John 4:19–21. John says where love begins and where it has to show up. Where do you see either of those in Ruth 1?"],
+        [
+          "Pull it together",
+          "Naomi says she came back empty (verse 21). What does grief let her see, and what might it be hiding from her? What would you say to her, or would you say nothing?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "Eighty years of paying attention",
+        read: "In 1938, researchers at Harvard began following 268 students through their whole lives. One of the clearest things they found is that close relationships, more than money or fame, keep people happy. How satisfied the men were in their relationships at 50 said more about their later health than their cholesterol did.",
+        from: [
+          {
+            who: "Liz Mineo, The Harvard Gazette, April 11, 2017",
+            url: "https://news.harvard.edu/gazette/story/2017/04/over-nearly-80-years-harvard-study-has-been-showing-how-to-live-a-healthy-and-happy-life/",
+          },
+        ],
+      },
+      live: {
+        try: "Go along with someone this week: to an appointment, an errand, or just for a walk.",
+        pray: "Thank God for a person who stayed. If you're feeling empty, tell Him so. Naomi did.",
+      },
+    },
     at: "1JN.4",
     think: [
       { about: "Family", ask: "Who taught you what love looks like?" },
@@ -1120,6 +1269,44 @@ export const PARTS = {
     reflect: "Where is love asking something of you right now?",
   },
   king: {
+    focus: {
+      heading: "The whole person",
+      at: "1SA.16",
+      verses: "1-13",
+      title: "Seven sons, and one more",
+      quote: "the LORD sees the heart",
+      read: "Samuel has been grieving over Saul, the tall king who didn't last. Now he's sent to Bethlehem to find another. The oldest son walks in, and Samuel is sure at once. The LORD says no to him, and to six more after him. Then Samuel asks if there's anybody else, and somebody remembers the youngest, who is out with the sheep.",
+      asks: [
+        ["A way in", "What do people usually get wrong about you when they first meet you?"],
+        [
+          "Think it through",
+          "Samuel is a prophet, and he still judges by looks. What does the Princeton research help you understand about that? What does God say in verse 7 that research can't measure?",
+        ],
+        [
+          "Connect it",
+          "The writer also tells us that David was good-looking (verse 12). Read Isaiah 53:2–3. What do you make of these passages side by side? What might they say about how much looks matter to God?",
+        ],
+        [
+          "Pull it together",
+          "Nobody thought to call David in. Why might his own family have left him out? What would it take, in a home or a church, to notice the person who isn't in the room?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "A tenth of a second",
+        read: "At Princeton, Janine Willis and Alex Todorov showed people photos of strangers. In about a tenth of a second, people had decided how trustworthy a face was. More time mostly made them surer of what they already thought. Todorov says that the link between a face and a person's character may be “tenuous at best.”",
+        from: [
+          {
+            who: "Chad Boutin, Princeton University, August 22, 2006",
+            url: "https://www.princeton.edu/news/2006/08/22/snap-judgments-decide-faces-character-psychologist-finds",
+          },
+        ],
+      },
+      live: {
+        try: "Talk for five minutes with someone you've only ever nodded to. See what you didn't know.",
+        pray: "Ask God to show you one person the way He sees them. Then ask how He sees you.",
+      },
+    },
     at: "1SA.16",
     think: [
       { about: "Everyday life", ask: "When have you been wrong about someone at first sight?" },
@@ -1132,6 +1319,41 @@ export const PARTS = {
     reflect: "What do you hope God sees when He looks at your heart?",
   },
   wisdom: {
+    focus: {
+      heading: "The whole person",
+      at: "PRO.15",
+      verses: "1-18",
+      title: "A gentle answer",
+      quote: "A gentle answer turns away wrath, but a harsh word stirs up anger.",
+      read: "These sayings go back and forth between the mouth, the heart, the face and the dinner table. A soothing tongue is like a tree. A joyful heart shows up on a person's face. A plate of vegetables with love beats a feast with hatred. The writer keeps noticing how what's inside us gets out, and what it does to the people nearby.",
+      asks: [
+        ["A way in", "Which one of these sayings would you put on your kitchen wall? Who in your family would laugh?"],
+        [
+          "Think it through",
+          "The researchers looked at what calms the person who is angry. Which verses here are about that, and which are about what our words do to someone else?",
+        ],
+        [
+          "Connect it",
+          "Read James 1:19–20. James puts listening, speaking and anger in a certain order. How does Proverbs 15 help explain why the order matters?",
+        ],
+        [
+          "Pull it together",
+          "Is a gentle answer always a quiet one? Think of a time when something hard needed to be said. How would you put verses 1 and 10 together?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "Does letting it out help?",
+        read: "Researchers at Ohio State looked at 154 studies of anger, with more than 10,000 people. Venting didn't bring anger down, and jogging tended to raise it. Things that slow the body did help, such as deep breathing, relaxing the muscles, or taking a time-out.",
+        from: [
+          { who: "Ohio State News, March 18, 2024", url: "https://news.osu.edu/breathe-dont-vent-turning-down-the-heat-is-key-to-managing-anger/" },
+        ],
+      },
+      live: {
+        try: "The next time you feel your temper rising, take three slow breaths before you answer.",
+        pray: "Tell God about a conversation you'd like to have over again. Ask Him for the words, and for the tone.",
+      },
+    },
     at: "PRO.4",
     think: [
       { about: "Everyday life", ask: "What saying from your family do you still live by?" },
