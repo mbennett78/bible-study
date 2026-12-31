@@ -104,10 +104,10 @@ const MORE_SCENES = {
         "God is with Ishmael. He grows up in the desert, and he becomes a great archer.",
         "desert_road_dawn",
         [
-          ["youth_rust", 150, 112, { hops: true }],
+          ["young_man_joyful_rust", 146, 116],
           ["young_woman_joyful_rust", 270, 108, LEFT],
         ],
-        { front: bow(186, 158), light: 180 },
+        { front: bow(176, 154), light: 146 },
       ],
     ],
   },
@@ -184,14 +184,20 @@ const MORE_SCENES = {
         ],
       ],
       [
+        5,
+        "Suddenly the fingers of a hand write on the wall! The king turns pale, and his knees knock together.",
+        "hand_on_wall",
+        [],
+      ],
+      [
         8,
         "The king’s wise men come in, but not one of them can read the words. The king is even more afraid.",
         "persian_palace_room",
         [
           ["king_red_sad", 80, 122, { shakes: true }],
-          ["magician_plum", 184, 112, { ...LEFT, comes: 1 }],
-          ["elder_white", 250, 110, { ...LEFT, comes: 1 }],
-          ["man_blue_sad", 314, 108, { ...LEFT, comes: 1 }],
+          ["elder_red_sad", 184, 112, { ...LEFT, comes: 1 }],
+          ["man_green_sad", 252, 110, { ...LEFT, comes: 1 }],
+          ["man_blue_sad", 318, 108, { ...LEFT, comes: 1 }],
         ],
       ],
       [
@@ -200,7 +206,7 @@ const MORE_SCENES = {
         "persian_palace_room",
         [
           ["king_red_sad", 104, 122],
-          ["queen_of_sheba", 236, 116, { ...LEFT, comes: 1, talks: true, start: 4 }],
+          ["queen_of_sheba", 236, 116, { ...LEFT, comes: 1, talks: true }],
         ],
       ],
       [
@@ -224,12 +230,8 @@ const MORE_SCENES = {
       [
         25,
         "Daniel reads the words on the wall. They say that God has brought the king’s time to an end, and that others will have his kingdom.",
-        "persian_palace_room",
-        [
-          ["daniel_serious", 124, 118, { talks: true }],
-          ["king_red_sad", 262, 122, { ...LEFT, shakes: true }],
-        ],
-        { light: 180 },
+        "writing_on_wall",
+        [],
       ],
       [
         29,
@@ -6400,10 +6402,10 @@ const MORE_SCENES = {
         [
           ["cow", 60, 82, { flip: true }],
           ["lamb", 128, 56],
-          ["man_green", 190, 108, { talks: true }],
-          ["silver_coins", 244, 42, { y: 194, loop: "" }],
-          ["jesus_adult_solemn", 312, 118, { ...LEFT, comes: 1 }],
+          ["man_green", 184, 108, { talks: true }],
+          ["jesus_adult_solemn", 324, 118, { ...LEFT, comes: 1 }],
         ],
+        { front: moneyTable(256, 193) },
       ],
       [
         17,
@@ -6766,6 +6768,16 @@ const MORE_SCENES = {
 // Ishmael's bow (Genesis 21:20)
 function bow(x, y) {
   return `<g transform="translate(${x} ${y})"><path d="M0 -30 C 17 -20, 17 20, 0 30" fill="none" stroke="#5b3a1e" stroke-width="4.6" stroke-linecap="round"/><path d="M0 -30 C 17 -20, 17 20, 0 30" fill="none" stroke="#a86d3c" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -30 V 30" stroke="#f3e6c8" stroke-width="1.2"/></g>`;
+}
+
+// A low table with piles of coins, and a cage with two doves beside it (John 2:14)
+function moneyTable(x, y) {
+  const pile = (px, n) =>
+    Array.from({ length: n }, (_, i) => `<ellipse cx="${px}" cy="${-27 - i * 3}" rx="5.5" ry="2.2" fill="#e9c35a" stroke="#7a5418" stroke-width="1"/>`).join("");
+  const dove = (dx) =>
+    `<path d="M${dx} -6 q 2 -8 8 -6 q 3 -5 6 -1 l 3 1 l -3 1 q 0 6 -7 6 z" fill="#fdfaf2" stroke="#5b3a1e" stroke-width="1"/><circle cx="${dx + 11.5}" cy="-12" r=".8" fill="#3a2414"/>`;
+  const bars = [0, 7, 14, 21, 28, 35].map((b) => `M${b} -20 V 0`).join(" ");
+  return `<g transform="translate(${x} ${y})" stroke-linejoin="round"><ellipse cx="0" cy="1" rx="40" ry="4" fill="#3a2414" opacity=".2"/><path d="M-28 -22 V 0 M28 -22 V 0" stroke="#5b3a1e" stroke-width="6"/><path d="M-28 -22 V 0 M28 -22 V 0" stroke="#96623a" stroke-width="3.4"/><rect x="-36" y="-26" width="72" height="7" rx="2" fill="#a9713f" stroke="#5b3a1e" stroke-width="1.6"/>${pile(-22, 4)}${pile(-8, 2)}${pile(7, 5)}${pile(22, 3)}<g transform="translate(-17 0)">${dove(1)}${dove(17)}<path d="${bars}" stroke="#7a4e28" stroke-width="1.4" fill="none"/><path d="M-1 -20 H 36 M-1 0 H 36" stroke="#7a4e28" stroke-width="2.6"/></g></g>`;
 }
 
 // The glowing coal from the altar, held in tongs from the right (Isaiah 6:6-7).

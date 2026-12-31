@@ -2638,13 +2638,6 @@ const writing = (chapter) =>
         ],
       },
       {
-        from: 5,
-        words:
-          "The fingers of a hand write on the wall! The king is so frightened that his knees knock together. They send for Daniel.",
-        seconds: 12,
-        parts: [backdrop("writing_on_wall")],
-      },
-      {
         from: 17,
         words:
           "Daniel tells the king the truth. He knew what God did when Nebuchadnezzar was proud. But he was proud too, and he did not honor God.",
