@@ -66,6 +66,7 @@ try {
         /A Quick Check comes after every chapter/.test(words) &&
         /usually comes after every 2 to 5 chapters. Your next one is after Genesis 4/.test(words) &&
         /About 3 or 4 chapters a day/.test(words) &&
+        /kept in this study's own journal/.test(words) &&
         /updated regularly/.test(words),
       words,
     );

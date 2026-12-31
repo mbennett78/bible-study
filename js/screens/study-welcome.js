@@ -53,7 +53,7 @@ function welcomeHtml(id, next) {
     [
       "💭",
       "Devotionals",
-      `A Devotional usually comes after every ${usualGroup(id)} chapters.${next ? ` Your ${begun ? "next" : "first"} one is after ${bookName} ${group.last}.` : ""} It helps you think more deeply and connect what you've read to other stories and ideas in the Bible. ${p.devotionals}`,
+      `A Devotional usually comes after every ${usualGroup(id)} chapters.${next ? ` Your ${begun ? "next" : "first"} one is after ${bookName} ${group.last}.` : ""} It helps you think more deeply and connect what you've read to other stories and ideas in the Bible. ${p.devotionals} Tap ＋ Write my answer under any question, and your answer is kept in this study's own journal, on the Journal page.`,
     ],
   ];
   const tips = `When a question names another passage, tap it to read it, or use Split screen to read two passages side by side. About ${dailyChapters(id)} chapters a day takes you through the whole Bible in a year, and any pace is fine.`;
