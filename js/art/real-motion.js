@@ -57,21 +57,18 @@ export const springs = (pulls, t) =>
 // fly the same way are one moving piece, which spreads out as it goes: a phone can't keep up with a
 // piece for every drop.
 const HANGS = 1.15; // seconds in the air, for the highest
-const TOGETHER = 5; // drops in a piece, or about that
-const drop = (x, y, r) => `<path d="M${num(x)} ${num(y - r * 2)} C ${num(x + r * 0.7)} ${num(y - r)}, ${num(x + r)} ${num(y - r * 0.4)}, ${num(x + r)} ${num(y)} A ${num(r)} ${num(r)} 0 1 1 ${num(x - r)} ${num(y)} C ${num(x - r)} ${num(y - r * 0.4)}, ${num(x - r * 0.7)} ${num(y - r)}, ${num(x)} ${num(y - r * 2)} Z" fill="#f3f7ee" stroke="#4f9fb4" stroke-width=".7"/>`;
+const TOGETHER = 5; // `drops` for each moving piece, or about that
 export const splash = (seconds, [x, y], start, { high = 70, wide = 80, drops = 16 } = {}) => {
   const pieces = Math.max(1, Math.min(3, Math.round(drops / TOGETHER)));
   return Array.from({ length: pieces }, (_, p) => {
-    const mine = Array.from({ length: drops }, (_, i) => i).filter((i) => Math.min(pieces - 1, Math.floor((i / drops) * pieces)) === p);
     const side = ((p + 0.5) / pieces) * 2 - 1; // from the left to the right
     const up = high * (1 - 0.6 * side * side) * (p % 2 ? 0.96 : 0.8);
     const long = HANGS * Math.sqrt(up / high);
     const from = [start].flat().map((begins) => begins + 0.04 * ((p * 3) % 4));
-    // Where each drop is beside the middle of its piece, once the piece has spread out.
-    const art = mine.map((i) => {
-      const [along, r] = [(i / (drops - 1)) * 2 - 1 - side, 1.6 + ((i * 3) % 4) * 0.8];
-      return drop(x + along * wide * 0.8, y + (((i * 7) % 5) / 4 - 0.5) * up * 0.5, r);
-    }).join("");
+    // Painted drops (spray.webp), a different part of the throw for each piece.
+    const [w, h] = [Math.max(12, wide * (1.9 / pieces)), Math.max(10, up * 0.9)];
+    const at = `x="${num(x - w / 2)}" y="${num(y - h * 0.6)}" width="${num(w)}" height="${num(h)}"`;
+    const art = `<image href="img/kids/spray.webp" ${at} preserveAspectRatio="none"${p % 2 ? ` transform="translate(${num(2 * x)} 0) scale(-1 1)"` : ""}/>`;
     return paint(art, {
       pace: "linear",
       around: [x, y],

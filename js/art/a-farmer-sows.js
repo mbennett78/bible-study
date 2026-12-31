@@ -21,7 +21,7 @@ export const noRoots = () => {
   const rises = (t) => ease((t - 3.6) / 3.6);
   return [
     backdrop("wilderness_desert_road"),
-    paint(sun(286, 34, 17, "#ffe08a"), { pace: "linear", around: [286, 34], held: [0, 0, 1, 1.35], at: timeline(DRIES)([0, ...fromTo(3.6, 7.2, 10), DRIES], (t) => [-60 * (1 - rises(t)), 44 * (1 - rises(t)), 1, 0.9 + 0.45 * rises(t)]) }),
+    paint(sun(286, 34, 17, "#ffe08a"), { pace: "linear", around: [286, 34], held: [0, 0, 1, 1.35], at: timeline(DRIES)([0, ...fromTo(3.6, 7.2, 10), DRIES], (t) => [-60 * (1 - rises(t)), 14 * (1 - rises(t)), 1, 0.9 + 0.45 * rises(t)]) }),
     paint(shine(286, 34, 190, "#ffd98a", 0.75), { held: [0, 0, 1], at: timeline(DRIES)([0, 3.6, 7.2, DRIES], (t) => [0, 0, t <= 3.6 ? 0 : 1]) }),
     ...[[60, 198, 74], [214, 199, 84], [326, 197, 70]].map(([x, y, size]) => put("rocky_ground", x, y, size, still)),
     ...SPROUTS.flatMap(([x, y, s], i) => {

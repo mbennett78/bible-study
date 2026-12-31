@@ -5,7 +5,6 @@ import { MOMENT, foam, fromTo, splash, timeline } from "./real-motion.js";
 
 const LEFT = { flip: true };
 const IRON = prop("iron_axe", -16, -15, 33.8, 32);
-const HANDLE = `<path d="M0 6 C 1 -10, -1 -24, 1 -38" fill="none" stroke="#4a2c18" stroke-width="6" stroke-linecap="round"/><path d="M0 6 C 1 -10, -1 -24, 1 -38" fill="none" stroke="#a8703c" stroke-width="3.6" stroke-linecap="round"/>`;
 const WATER = [184, 104]; // where it falls in
 const arc = (from, to, high, start, end) => (t) => {
   const s = Math.min(1, Math.max(0, (t - start) / (end - start)));
@@ -24,7 +23,7 @@ export const ironSinks = () => {
   return [backdrop("river_bank"),
     ...splash(SINKS, WATER, lands, { high: 34, wide: 44, drops: 9 }), foam(SINKS, WATER, lands + 0.1, 30, [0, 2]),
     thrown(SINKS, IRON, [138, 108], WATER, 26, flies, lands, 420),
-    together([someone("youth_rust_sad", 104, { size: 100, loop: "" }), paint(`<g transform="translate(128 150)">${HANDLE}</g>`), paint(`<g transform="translate(129 112)">${IRON}</g>`, { held: [0, 0, 0], at: timeline(SINKS)([0, flies, flies + MOMENT, SINKS], (t) => [0, 0, t <= flies ? 1 : 0]) })], { pace: "linear", around: [104, 194], held: [0, 0], at: timeline(SINKS)(fromTo(0, SINKS, 40), (t) => [0, 0, 1, 1, swing(t) * 0.5]) }),
+    together([someone("youth_rust_axe_sad", 104, { size: 100, loop: "" }), paint(`<g transform="translate(129 112)">${IRON}</g>`, { held: [0, 0, 0], at: timeline(SINKS)([0, flies, flies + MOMENT, SINKS], (t) => [0, 0, t <= flies ? 1 : 0]) })], { pace: "linear", around: [104, 194], held: [0, 0], at: timeline(SINKS)(fromTo(0, SINKS, 40), (t) => [0, 0, 1, 1, swing(t) * 0.5]) }),
     someone("elisha", 262, { size: 114, ...LEFT }), someone("young_man_standing", 326, { size: 108, ...LEFT }),
   ];
 };
