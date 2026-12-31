@@ -31,7 +31,8 @@ export default {
     ],
     title: "A heart that can feel",
     verse: "19",
-    quote: "And I will give them singleness of heart and put a new spirit within them; I will remove their heart of stone and give them a heart of flesh",
+    quote:
+      "And I will give them singleness of heart and put a new spirit within them; I will remove their heart of stone and give them a heart of flesh",
     read: "The people still in Jerusalem say that the ones who were taken away are far from God. In a vision, Ezekiel hears God say something else: I have been a sanctuary for them, there, in those other countries. He'll bring them home, and give them a heart that can feel. Then Ezekiel sees God's glory leave the city.",
     reflect: "What would it mean to people far from the temple that God Himself was their sanctuary?",
     extra: [{ about: "Connect it", ask: "Compare this promise with Ezekiel 36:26–27. What is the same, and what is added?" }],
@@ -43,7 +44,8 @@ export default {
     ],
     title: "A packed bag",
     verse: "3",
-    quote: "Therefore, son of man, pack your bags for exile. In broad daylight, set out from your place and go to another as they watch. Perhaps they will understand, though they are a rebellious house.",
+    quote:
+      "Therefore, son of man, pack your bags for exile. In broad daylight, set out from your place and go to another as they watch. Perhaps they will understand, though they are a rebellious house.",
     read: "His neighbors have already lost their homes once. Now they watch Ezekiel pack a bag in the daytime, dig through a wall in the evening, and carry it off on his shoulder with his face covered. They ask what he's doing. That is what he was waiting for. More people will have to leave Jerusalem, he says, and so will its ruler.",
     reflect: "What do you hear in the word “perhaps” in this verse?",
     extra: [{ about: "A closer look", ask: "People had a saying that the visions never come true (12:22). How does God answer it?" }],
@@ -60,6 +62,18 @@ export default {
     reflect: "What would a new heart and a new spirit change for you?",
     extra: [{ about: "With others", ask: "Whom do people still judge by their past, or by their family's? How could you see them as they are now?" }],
   },
+  20: {
+    think: [
+      { about: "Family", ask: "What pattern in your family would you like to be the last one to repeat?" },
+      { about: "Rest", ask: "When does your week remind you who you are?" },
+    ],
+    title: "The same story, again and again",
+    verse: "17",
+    quote: "Yet I looked on them with pity and did not destroy them or bring them to an end in the wilderness.",
+    read: "Some leaders sit down in front of Ezekiel with a question for God. Instead of an answer, they get their own history. God rescued their people, they turned away, and He held back His anger. Then it happened again with their children. It's a hard thing to listen to. But mercy keeps turning up in the story, too.",
+    reflect: "If God told you the story of your life so far, where would His mercy show up?",
+    extra: [{ about: "A closer look", ask: "Read verses 18 and 19. What does God ask of the children that their parents hadn't done?" }],
+  },
   22: {
     think: [
       { about: "With others", ask: "Who steps in where you live when something is going wrong?" },
@@ -67,7 +81,8 @@ export default {
     ],
     title: "Someone to stand in the gap",
     verse: "30",
-    quote: "I searched for a man among them to repair the wall and stand in the gap before Me on behalf of the land, so that I should not destroy it. But I found no one.",
+    quote:
+      "I searched for a man among them to repair the wall and stand in the gap before Me on behalf of the land, so that I should not destroy it. But I found no one.",
     read: "This chapter reads like a list of charges. Rulers take what they want, priests no longer care, and prophets paint over the cracks. The poor and the foreigner are cheated. A city wall with a hole in it is only safe if somebody stands there. God looks for one person who will, and finds nobody.",
     reflect: "What might it look like to stand in a gap without making yourself the hero?",
     extra: [{ about: "Connect it", ask: "Read Psalm 106:23. Who stood in the breach there, and what did he do?" }],
@@ -82,7 +97,12 @@ export default {
     quote: "Yet you are a man and not a god, though you have regarded your heart as that of a god.",
     read: "Tyre was a rich trading city, built on an island off the coast of what is now Lebanon. Its ships went everywhere. Nobody says that its ruler was stupid or lazy. He was wise, and good at business. But his heart had grown so proud of it that he thought he was a god. Ezekiel is told to sing a funeral song for him.",
     reflect: "What helps a successful person to remember that they're only a person?",
-    extra: [{ about: "Hard questions", ask: "The song in 28:12–19 speaks of Eden and a cherub. Some Christians hear only the king of Tyre in it, and others hear more. What do you notice?" }],
+    extra: [
+      {
+        about: "Hard questions",
+        ask: "The song in 28:12–19 speaks of Eden and a cherub. Some Christians hear only the king of Tyre in it, and others hear more. What do you notice?",
+      },
+    ],
   },
   31: {
     think: [
@@ -91,10 +111,16 @@ export default {
     ],
     title: "The tallest tree",
     verse: "6",
-    quote: "All the birds of the air nested in its branches, and all the beasts of the field gave birth beneath its boughs; all the great nations lived in its shade.",
+    quote:
+      "All the birds of the air nested in its branches, and all the beasts of the field gave birth beneath its boughs; all the great nations lived in its shade.",
     read: "Egypt's king thinks that nobody can be compared with him. Ezekiel tells him about another giant. Assyria was like a cedar, so tall that its top was in the clouds, with birds in its branches and whole nations in its shade. It was beautiful, and water had made it grow. It became proud of its height, and it was cut down.",
     reflect: "The tree didn't make the water. What has made you grow?",
-    extra: [{ about: "Connect it", ask: "Jesus also tells about birds in the branches of a tree, in Matthew 13:31–32. How is that tree different from this one?" }],
+    extra: [
+      {
+        about: "Connect it",
+        ask: "Jesus also tells about birds in the branches of a tree, in Matthew 13:31–32. How is that tree different from this one?",
+      },
+    ],
   },
   34: {
     think: [

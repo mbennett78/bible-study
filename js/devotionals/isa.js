@@ -74,6 +74,18 @@ export default {
     reflect: "What are you afraid of? What would it be to say, “I will trust and not be afraid”?",
     extra: [{ about: "With others", ask: "Isaiah says to tell others what God has done. What would you tell?" }],
   },
+  14: {
+    think: [
+      { about: "Power", ask: "Who seemed as if they'd be in charge forever, when you were young?" },
+      { about: "Everyday life", ask: "What does pride look like on an ordinary day?" },
+    ],
+    title: "Even the trees are glad",
+    verse: "7",
+    quote: "All the earth is at peace and at rest; they break out in song.",
+    read: "Babylon was a name that frightened people. Isaiah tells Israel that they will sing about its king one day. He had cut down nations, and he had cut down forests, too. When he is gone, even the cedars are happy. In his heart he had said that he would climb above the stars. He ends up as low as anyone.",
+    reflect: "What would be able to rest if someone's hard rule came to an end?",
+    extra: [{ about: "A closer look", ask: "Read Philippians 2:5–11. How is Jesus' story the opposite of this king's?" }],
+  },
   17: {
     think: [
       { about: "Everyday life", ask: "What have you put a lot of care into that didn't turn out?" },
@@ -84,7 +96,9 @@ export default {
     quote: "In that day men will look to their Maker and turn their eyes to the Holy One of Israel.",
     read: "Isaiah turns to the nations around Judah, one after another: Babylon, Moab, Damascus. Then he comes to northern Israel, which has made friends with Damascus to feel safe. He describes a gardener who does everything right. The plants are lovely and come up in a morning, and there is still no harvest. The people have forgotten the Rock who kept them safe.",
     reflect: "What is the difference between working hard and forgetting God while you do?",
-    extra: [{ about: "A closer look", ask: "Verses 7 and 8 say what people will look at, and what they won't. What did they make with their own hands?" }],
+    extra: [
+      { about: "A closer look", ask: "Verses 7 and 8 say what people will look at, and what they won't. What did they make with their own hands?" },
+    ],
   },
   19: {
     think: [

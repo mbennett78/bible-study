@@ -2,37 +2,37 @@
 // questions on all of them, instead of questions after every chapter.
 //
 // ENDS lists the last chapter of each group, book by book. The breaks follow the story, so groups aren't all the
-// same size. A new part of a path always starts a new group too.
+// same size: usually three or four chapters, and never more than five (tests/unit/groups.test.js checks). A new part of a path always starts a new group too.
 import { BOOK_BY_ID } from "../core/books.js";
 import { pathChapters } from "../core/paths.js";
 
 const ENDS = {
   GEN: [4, 9, 11, 14, 18, 22, 25, 28, 31, 36, 41, 45, 50],
-  EXO: [4, 7, 11, 15, 18, 20, 24, 31, 34, 40],
-  LEV: [7, 10, 15, 17, 20, 25, 27],
-  NUM: [4, 9, 12, 14, 17, 21, 25, 30, 36],
+  EXO: [4, 7, 11, 15, 18, 20, 24, 27, 31, 34, 37, 40],
+  LEV: [3, 7, 10, 15, 17, 20, 25, 27],
+  NUM: [4, 9, 12, 14, 17, 21, 25, 30, 33, 36],
   DEU: [4, 7, 11, 16, 21, 26, 30, 34],
-  JOS: [2, 5, 8, 12, 19, 22, 24],
+  JOS: [2, 5, 8, 12, 15, 19, 22, 24],
   JDG: [3, 5, 8, 12, 16, 21],
   RUT: [4],
   "1SA": [3, 7, 10, 15, 17, 20, 24, 27, 31],
   "2SA": [5, 7, 10, 12, 15, 19, 24],
   "1KI": [4, 8, 11, 14, 16, 19, 22],
   "2KI": [2, 5, 8, 12, 17, 20, 23, 25],
-  "1CH": [9, 12, 16, 21, 27, 29],
+  "1CH": [5, 9, 12, 16, 21, 24, 27, 29],
   "2CH": [5, 7, 9, 12, 16, 20, 24, 28, 32, 36],
   EZR: [3, 6, 8, 10],
   NEH: [2, 4, 7, 10, 13],
   EST: [2, 4, 7, 10],
-  JOB: [3, 7, 11, 14, 19, 24, 28, 31, 37, 42],
-  PSA: [4, 8, 12, 16, 19, 24, 28, 32, 37, 41, 45, 50, 54, 59, 64, 68, 72, 76, 80, 84, 89, 90, 94, 100, 104, 107, 112, 118, 119, 124, 129, 134, 139, 145, 150],
+  JOB: [3, 7, 11, 14, 19, 24, 28, 31, 34, 37, 42],
+  PSA: [4, 8, 12, 16, 19, 24, 28, 32, 37, 41, 45, 50, 54, 59, 64, 68, 72, 76, 80, 84, 89, 90, 94, 97, 100, 104, 107, 112, 115, 118, 119, 124, 129, 134, 139, 142, 145, 150],
   PRO: [4, 9, 12, 15, 18, 21, 24, 27, 31],
   ECC: [3, 6, 9, 12],
   SNG: [4, 8],
-  ISA: [5, 9, 12, 18, 23, 27, 31, 35, 39, 42, 45, 48, 52, 55, 59, 62, 66],
-  JER: [3, 6, 10, 15, 20, 25, 29, 33, 36, 39, 45, 49, 52],
+  ISA: [5, 9, 12, 14, 18, 23, 27, 31, 35, 39, 42, 45, 48, 52, 55, 59, 62, 66],
+  JER: [3, 6, 10, 15, 20, 25, 29, 33, 36, 39, 42, 45, 49, 52],
   LAM: [2, 5],
-  EZK: [3, 7, 11, 15, 18, 24, 28, 32, 34, 37, 39, 43, 48],
+  EZK: [3, 7, 11, 15, 18, 21, 24, 28, 32, 34, 37, 39, 43, 48],
   DAN: [3, 6, 9, 12],
   HOS: [3, 7, 11, 14],
   JOL: [3],
@@ -74,6 +74,26 @@ const ENDS = {
   JUD: [1],
   REV: [3, 5, 9, 14, 18, 22],
 };
+
+// Groups that were longer once, and were cut in two on December 31, 2026. The first half's last chapter, and the
+// last chapter of the group it came from: whoever had finished the whole has finished this half.
+export const CUT_FROM = {
+  "EXO.27": 31,
+  "EXO.37": 40,
+  "LEV.3": 7,
+  "NUM.33": 36,
+  "JOS.15": 19,
+  "1CH.5": 9,
+  "1CH.24": 27,
+  "JOB.34": 37,
+  "PSA.97": 100,
+  "PSA.115": 118,
+  "PSA.142": 145,
+  "ISA.14": 18,
+  "JER.42": 45,
+  "EZK.21": 24,
+};
+export const CUT_ON = "2027-01-01T02:00:00.000Z";
 
 // The groups that have a study written for them: a part's study in js/content/part-devotionals.js comes after the
 // group its passage is in, kept here under that group's last chapter. Every other group gathers a question or two

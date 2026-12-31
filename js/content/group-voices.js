@@ -372,29 +372,59 @@ export const GROUP_VOICES = {
       },
     },
     "JOB.19": {
-      outside: {
-        title: "The oldest sentence is about lice",
-        read: "Job wants his words written down, even “chiseled in stone forever” (19:23–24). In 2016, archaeologists at Lachish in Israel dug up a tiny ivory comb. Five years later, someone noticed letters on it. It's the first whole sentence ever found in the old Canaanite alphabet, from perhaps 1700 to 1550 BC.",
-        more: "It says, “May this tusk root out the lice of the hair and the beard.” The comb is smaller than a matchbox, and its letters are only a few millimeters tall. Not everyone is sure of the date, but other scholars have praised the work. Kings had great things carved about themselves. Here is somebody with an itch, and those are the words that lasted. Job's words, the ones he feared would be lost, are still being read too.",
-        by: "Madeleine Mumcuoglu spotted the letters in a photograph. Yosef Garfinkel of Hebrew University worked on the translation.",
-        from: [
-          {
-            who: "Margaret Osborne, Smithsonian Magazine, November 10, 2022",
-            url: "https://www.smithsonianmag.com/smart-news/scientists-translate-the-oldest-sentence-written-in-the-first-alphabet-180981101/",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "JOB.19",
+        verses: "13-27",
+        title: "Words that wouldn't be lost",
+        quote: "But I know that my Redeemer lives, and in the end He will stand upon the earth.",
+        read: "In Job 15 to 19, the friends start over. Eliphaz and Bildad speak again, and they are harsher than before. Job calls them “miserable comforters.” He tells them that he could talk like that, too, if they were the ones who were suffering, but he would try to encourage them instead.\nChapter 19 may be the loneliest chapter in the book. Job goes through the list of people who have turned away. His brothers are gone. His friends have forgotten him. His servant doesn't come when he calls, and little boys make fun of him.\nThen he wishes for something. He wants his words to be written down, cut into rock with an iron tool, so that they'll last. He is afraid that nobody will ever know the truth about him. And right after that comes the sentence that people have been repeating ever since. A redeemer, in Israel, was a close relative who stepped in when you couldn't help yourself. As you read, notice what Job is still sure of when everyone has left.",
+        asks: [
+          ["Look closely", "Read Job 19:13–27. Where does Job's voice change?"],
+          ["Then and now", "What words do you know that people have kept for hundreds of years?"],
+          ["Think it through", "How might music help people to remember something true?"],
+          ["Compare", "What do Job and Paul both hold on to when their friends are gone?"],
+          ["Your own life", "How would you finish a sentence that starts with “But I know”?"],
+          [
+            "Pull it together",
+            "What does the word “Redeemer” mean to you after hearing Job say it?",
+            "Many Christians hear a promise of Jesus here. Others hear Job asking for someone, perhaps God Himself, to clear his name.",
+          ],
         ],
+        outside: {
+          before: 3,
+          title: "Carved in stone after all",
+          read: "In 1741 the composer George Frideric Handel was having a bad year. London audiences had been cool to his music. A friend, Charles Jennens, sent him a set of Bible verses, and Handel turned them into Messiah in less than a month. One of the best-loved songs in it begins with Job's words, “I know that my Redeemer liveth.”",
+          more: "He first performed it in Dublin in 1742, and he gave his share of the money to a debtors' prison and a hospital. Later, in London, it was sung every year to raise money for the Foundling Hospital, a home for abandoned and orphaned children.\nIn April 1759, blind and very sick, he went to hear it one more time. He died eight days later. He is buried in Westminster Abbey, and there's a statue of him above the grave with a sheet of music in front of it. The words on that music are “I know that my Redeemer liveth.”\nJob had wished that his words could be “chiseled in stone forever.” He couldn't have known how many people would carve them, sing them, and lean on them.",
+          by: "George Frideric Handel was born in Germany in 1685 and spent most of his life in England.",
+          from: [
+            {
+              who: "Jonathan Kandell, Smithsonian Magazine, December 2009",
+              url: "https://www.smithsonianmag.com/arts-culture/the-glorious-history-of-handels-messiah-148168540/",
+            },
+            {
+              who: "Westminster Abbey, on the monument of 1762",
+              url: "https://www.westminster-abbey.org/abbey-commemorations/commemorations/george-frederic-handel",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "2TI.4",
+          verses: "9-18",
+          title: "Paul, near the end",
+          read: "Paul is in prison, and he thinks that he will die soon. He writes to Timothy and asks him to come quickly. One friend has deserted him, others have been sent away, and only Luke is there. He asks Timothy to bring his cloak and his scrolls.\nThen he looks back at the first time he had to defend himself. “No one stood with me,” he says, “but everyone deserted me.” He asks that it not be held against them. And he goes on: “But the Lord stood by me and strengthened me.” He is sure that the Lord will bring him safely home.",
+        },
+        side: {
+          before: 5,
+          title: "“But I know”",
+          read: "Job and Paul have both been left alone, and neither one pretends that it doesn't hurt. They name what happened. Then each of them says “but,” and turns to what he is still sure of. Job knows that his Redeemer lives. Paul knows that the Lord stood by him.\nThat is worth following. They don't wait until they feel better to say what they believe, and they don't use what they believe to cover up the pain. Both are there, one right after the other.\nThey're different, too. Job is still angry with his friends, and Paul has already asked for them to be forgiven. Paul had learned that from Jesus. It may take a person a long time to get there.",
+        },
+        live: {
+          try: "Listen to “I Know That My Redeemer Liveth” from Handel's Messiah. Follow the words in Job 19.",
+          pray: "Tell God plainly who or what you miss. Then say one thing that you still know about Him.",
+        },
       },
-      asks: [
-        [
-          "Then and now",
-          "Most of what we write today is gone by tomorrow. What do you have in writing that you'd never throw away? What does Job most want people to know (19:25–27)?",
-        ],
-        [
-          "Think it through",
-          "Look at how alone Job feels in 19:13–20, just before he says “I know that my Redeemer lives.” What do you make of those two standing side by side?",
-        ],
-      ],
-      live: "Write down one sentence of what you believe, by hand. Keep it where somebody could find it.",
     },
     "JOB.28": {
       outside: {
@@ -1677,26 +1707,63 @@ export const GROUP_VOICES = {
       },
     },
     "GEN.22": {
-      outside: {
-        title: "To know that you matter",
-        read: "Twice Hagar ends up alone in the desert, and twice God finds her. She is the one who calls Him “the God who sees me” (16:13). The psychologist Gordon Flett studies that need. He describes mattering as “that feeling of being significant to others, that others see you as important.”",
-        more: "In a small study of 60 people working from home, the ones who felt invisible were also less satisfied with their work and less well in general. It was only a first look, and the researchers say so. Flett's advice is simple: “We shouldn't assume people know they are important. We need to show them.”",
-        by: "Gordon Flett is a professor emeritus of psychology at York University in Canada. He did this study with Tsorng-Yeh Lee, who teaches nursing.",
-        from: [
-          {
-            who: "YFile, York University, June 7, 2026",
-            url: "https://www.yorku.ca/yfile/2026/06/07/york-study-feeling-invisible-at-work-has-consequences/",
-          },
+      guide: {
+        heading: "The whole person",
+        at: "GEN.21",
+        verses: "1-9",
+        title: "Two kinds of laughter",
+        quote: "God has made me laugh, and everyone who hears of this will laugh with me.",
+        read: "Genesis 19 to 22 has some of the heaviest chapters in the book. Sodom is destroyed. Abraham gives in to an old fear. Hagar and her son nearly die of thirst, and Abraham faces the hardest thing he is ever asked to do. In the middle of all that, a baby is born, and an old woman laughs.\nYou've heard Sarah laugh before. In chapter 18 she laughed quietly behind the tent door, because she didn't believe that it could happen. When God asked about it, she was afraid and said that she hadn't. Now she is holding her son, and she isn't hiding anything. She wants everybody to laugh with her. Even the baby's name, Isaac, means “he laughs.”\nA few verses later there is another kind of laughter. At the feast for Isaac, his half brother makes fun of him, and it tears the family apart. As you go through this study, notice what laughter can do to people, for good and for harm.",
+        asks: [
+          ["Look closely", "Read Genesis 18:12–15 and then 21:1–7. What has changed in the way that Sarah laughs?"],
+          ["Body", "How do you feel in your body after a really good laugh?"],
+          ["Compare", "How is the laughter in Jairus' house different from Sarah's?"],
+          ["Mind and heart", "How can you tell when joking has started to hurt someone?"],
+          ["Your own life", "Who could you share a good laugh with this week?"],
+          [
+            "Pull it together",
+            "How can a person make room for joy when life is also hard?",
+            "In Genesis 21, a feast and a mother's tears come only a few verses apart.",
+          ],
         ],
+        outside: {
+          before: 2,
+          title: "What a good laugh does for you",
+          read: "The Mayo Clinic says that laughter is good for more than your mood. When you laugh, you take in more air, and your heart, lungs and muscles get to work. Your heart rate and blood pressure go up, and then they come back down, and you feel relaxed. It can ease some of the ways that stress shows up in the body.",
+          more: "In 2023, two researchers put together eight studies on laughter and cortisol, a hormone that our bodies make under stress. On average, it was about a third lower in people who had been laughing than in people who hadn't. The studies were small, and the researchers say that better ones are needed.\nCompany matters, too. Robin Dunbar of Oxford University found that people could stand more pain after about fifteen minutes of comedy with others. The ones who watched alone got a little less out of it.\nNobody is saying that a laugh will cure an illness. The Mayo Clinic also adds a warning that fits this chapter: don't laugh at the expense of others.",
+          by: "The Mayo Clinic is a group of hospitals known for its research and its health advice.",
+          from: [
+            {
+              who: "Mayo Clinic, July 22, 2026",
+              url: "https://www.mayoclinic.org/healthy-lifestyle/stress-management/in-depth/stress-relief/art-20044456",
+            },
+            {
+              who: "Kramer and Leitao, PLOS ONE, May 23, 2023",
+              url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10204943/",
+            },
+            {
+              who: "Jennifer Welsh, Live Science, on Dunbar's 2011 study",
+              url: "https://www.livescience.com/16038-laughter-soothes-pain.html",
+            },
+          ],
+        },
+        connect: {
+          before: 3,
+          at: "LUK.8",
+          verses: "49-56",
+          title: "They laughed at Him",
+          read: "A man named Jairus has come to Jesus because his only daughter is dying. Before they can get there, somebody brings the news that she is dead. “Do not be afraid,” Jesus tells him. “Just believe, and she will be healed.”\nThe house is full of people crying. Jesus tells them to stop, and says that the girl is asleep. They laugh at Him, because they know that she is dead. He doesn't argue with them. He takes the girl by the hand and says, “Child, get up!” She gets up at once, and Jesus tells her parents to give her something to eat.",
+        },
+        side: {
+          before: 4,
+          title: "Laughing at, or laughing with",
+          read: "The people in Jairus' house laughed at Jesus because they were sure of what couldn't happen. Sarah's first laugh was a little like that, though hers was quieter and sadder. Ishmael's laughter was at a small child. That kind of laughter shuts somebody out.\nSarah's second laugh is the better one. It comes from thankfulness, and there's room in it for everybody. “Everyone who hears of this will laugh with me,” she says.\nNotice that God didn't take the baby back because of how she laughed the first time. He was patient with her. He turned the laugh that she was ashamed of into one that she could share, and every time she called her son's name, she could remember it.",
+        },
+        live: {
+          try: "Laugh with someone this week, in person if you can. Skip the joke that has a target.",
+          pray: "Thank God for something that made you laugh. If it's been a long time, tell Him that, too.",
+        },
       },
-      asks: [
-        ["Heart", "When did somebody make you feel seen? What exactly did they do?"],
-        [
-          "Look closely",
-          "In 21:14–19, who gives up, who cries, and whom does God hear? The well shows up only after God opens Hagar's eyes. What do you make of that?",
-        ],
-      ],
-      live: "Pick someone whose work usually goes unnoticed. Tell them what you've noticed.",
     },
     "GEN.25": {
       outside: {
@@ -2325,7 +2392,7 @@ export const GROUP_VOICES = {
       ],
       live: "Copy one verse by hand, slowly, and carry it with you today.",
     },
-    "JOS.19": {
+    "JOS.15": {
       at: "JOS.14",
       outside: {
         title: "A reason to get up",
@@ -2940,6 +3007,61 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "GEN.22": {
+      guide: {
+        heading: "Look closely",
+        at: "GEN.20",
+        verses: "8-18",
+        title: "Making it right",
+        quote: "Then Abraham prayed to God, and God healed Abimelech and his wife and his maidservants",
+        read: "Genesis 19 to 22 goes from the end of Sodom to the mountain where Abraham's faith is tested. In between there is a chapter that people often skip, and it's about doing wrong to a neighbor.\nAbraham moves to a place called Gerar, and he is afraid again. He tells people that Sarah is his sister, just as he did in Egypt. The king, Abimelech, takes her into his house. He has no idea that she is married. God warns him in a dream, and early the next morning Abimelech gives her back. Then he asks Abraham a fair question: “What have you done to us?”\nListen carefully to the answer. Abraham explains what he was thinking, and why, and how it was partly true. He never says that he was wrong. But by the end of the chapter he is praying for the man he hurt, and God heals Abimelech's household. As you read, notice what it takes to love a neighbor after you've harmed him.",
+        asks: [
+          ["Look closely", "Read Genesis 20:9–13. What reasons does Abraham give for what he did?"],
+          ["What it means", "What do you think Abimelech needed to hear from Abraham?"],
+          ["Think it through", "Why is it so hard to say “I was wrong” and then stop talking?"],
+          ["Compare", "What does the younger son say to his father that Abraham doesn't say to Abimelech?"],
+          ["Your own life", "Is there someone who is still waiting to hear you say that you're sorry?"],
+          [
+            "Pull it together",
+            "How is making things right with a person part of loving God?",
+            "In Matthew 5:23–24, Jesus says to leave your gift at the altar and go make peace with your brother first.",
+          ],
+        ],
+        outside: {
+          before: 3,
+          title: "Why “sorry” gets stuck",
+          read: "The psychologist Karina Schumann studies apologies. She says that we avoid good ones because they threaten something we care about, which is seeing ourselves as a good person. So we protect ourselves. We make excuses, or we explain why it was reasonable. We say that it wasn't that bad, or we blame the person we hurt.",
+          more: "All of that helps us feel better for a moment, and it makes things worse with the other person. What helps most, she says, is to be sincere, to take responsibility, and to say what the harm was. That last part is nearly always missing. In the apologies she has studied, 85 to 90 percent leave it out.\nShe also looked for something that would make it easier. In two studies, some people first spent time thinking about the values that matter most to them. Afterward they gave fuller apologies, with fewer excuses. When we remember who we want to be, one mistake doesn't feel like the whole story, and we can afford to be honest about it.",
+          by: "Karina Schumann is a psychology professor at the University of Pittsburgh.",
+          from: [
+            {
+              who: "Speaking of Psychology, American Psychological Association, October 2022",
+              url: "https://www.apa.org/news/podcasts/speaking-of-psychology/apologize",
+            },
+            {
+              who: "Karina Schumann, Society for Personality and Social Psychology, June 23, 2015",
+              url: "https://spsp.org/news-center/character-context-blog/self-affirmation-promotes-better-apologies",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.15",
+          verses: "17-24",
+          title: "What the son had to say",
+          read: "Jesus tells a story about a young man who asks for his share of the family's money, leaves home, and wastes all of it. When he is hungry enough to want the pigs' food, he comes to his senses and decides what he will say.\nIt's short. “Father, I have sinned against heaven and against you.” He doesn't mention the famine, or the people who wouldn't help him. He says that he doesn't deserve to be called a son any more. His father sees him while he is still a long way off, and runs to him. The son says his piece anyway. Then his father calls for the best robe, and they begin to celebrate.",
+        },
+        side: {
+          before: 5,
+          title: "Explaining, or owning it",
+          read: "Abraham gives reasons. Every one of them may be true, and none of them helps Abimelech. The son gives no reasons at all. He says what he did, and he says who was hurt by it.\nThe son's is the better response. It's harder, because there is nothing to hide behind. But it's the kind of answer that lets two people start again.\nAbraham's story in this chapter doesn't stop with his excuses, though. He prays for Abimelech, and God uses that prayer to heal the family. That is a second lesson from the same day. When we've hurt someone, words are only the beginning. Loving them means that we want good things for them, and that we do what we can to bring those about.",
+        },
+        live: {
+          try: "Make one plain apology this week. Say what you did and how it hurt them, and leave out the “but.”",
+          pray: "Pray for someone you've hurt, by name. Ask God to do them good.",
+        },
+      },
+    },
   },
   audience: {
     "GEN.9": {
@@ -3157,6 +3279,61 @@ export const GROUP_VOICES = {
         live: {
           try: "Learn the name of someone who serves you this week. Ask them one real question.",
           pray: "Thank God that He sees you. Then ask Him who else He would like you to see.",
+        },
+      },
+    },
+    "GEN.22": {
+      guide: {
+        heading: "Inside the scene",
+        at: "GEN.22",
+        verses: "1-14",
+        title: "The two walked on together",
+        quote: "And the two walked on together.",
+        read: "Genesis 19 to 22 ends on a mountain. People have thought about this chapter for thousands of years, and it is still hard to read. God tests Abraham, and He asks him to offer Isaac, the son he waited for all those years. We know from the first line that it's a test. Abraham doesn't.\nMost of the time we follow Abraham. This time, walk beside Isaac. He is carrying the wood, so he is old enough to climb with a load on his back. The Bible doesn't tell us his age. He can see the fire and the knife, and he has noticed that something is missing. “My father!” he says. “Where is the lamb?”\nAbraham answers him gently, and the two of them walk on together. The chapter says that twice. It doesn't tell us what either of them was feeling. God stops Abraham before any harm is done, and there is a ram caught in the bushes. As you read, notice how much is carried by those few words, “together.”",
+        asks: [
+          ["Look closely", "Read Genesis 22:6–8. What do Abraham and Isaac say to each other on the way up?"],
+          ["Change places", "What do you think Isaac may have noticed about his father that morning?"],
+          ["Think it through", "Why does it help to have someone near us, even when they can't change what is happening?"],
+          ["Compare", "How do Jesus' friends and Isaac's father each answer when someone needs them near?"],
+          ["Your own life", "Who is walking through something hard right now, and might like some company?"],
+          [
+            "Pull it together",
+            "What does the name “The LORD Will Provide” mean to you after reading this chapter?",
+            "Many Christians also think of Jesus here, a beloved Son who carried the wood up a hill.",
+          ],
+        ],
+        outside: {
+          before: 3,
+          title: "What a hand can do",
+          read: "James Coan is a psychologist who wanted to know what happens in us when somebody is near. In 2006 he and his team asked sixteen married women to lie in a brain scanner. They were told that a mild electric shock might be coming. Some of the time they lay there alone. Some of the time they held a stranger's hand, or their husband's.",
+          more: "Their brains were watching for danger. With a stranger's hand to hold, that response went down a little. With their husband's hand, it went down a lot, and it went down most for the women who were happiest in their marriages.\nIt was a very small study, so Coan's team did it again later with a larger and more varied group of people, and it held up. They've seen it with mothers and children, too.\nThe threat of the shock was just the same each time. Nobody took it away. What changed was that someone was there. We often stay away from people in trouble because we don't know what to say. This suggests that we may not need to say much.",
+          by: "James Coan is a psychologist at the University of Virginia.",
+          from: [
+            {
+              who: "Chris Palmer, Monitor on Psychology, June 2019",
+              url: "https://www.apa.org/monitor/2019/06/power-love",
+            },
+            {
+              who: "University of Virginia, December 19, 2006",
+              url: "https://news.virginia.edu/node/133028",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MRK.14",
+          verses: "32-42",
+          title: "“Stay here and keep watch”",
+          read: "It's the night before Jesus dies. He takes Peter, James and John into a garden with Him, and He tells them how He feels. “My soul is consumed with sorrow to the point of death,” He says. “Stay here and keep watch.”\nThen He goes a little farther and prays. He asks His Father to take the cup of suffering away, and He says, “Yet not what I will, but what You will.” When He comes back, His friends are asleep. “Were you not able to keep watch for one hour?” He asks Peter. It happens twice more. They don't know what to say to Him.",
+        },
+        side: {
+          before: 5,
+          title: "Near, or near and awake",
+          read: "Jesus' friends were only a few steps away, but they weren't really with Him. They were tired, and Jesus knew that. “The spirit is willing,” He said, “but the body is weak.” Still, He had asked them for one thing, and it was to stay awake with Him.\nAbraham and Isaac walk side by side. When Isaac speaks, his father answers, “Here I am, my son.” That is the better way to be near someone. You don't have to explain what is happening, and you may not be able to. You can listen, and you can keep walking.\nAnd when even good friends fall asleep, God doesn't. He was on the mountain before Abraham and Isaac got there.",
+        },
+        live: {
+          try: "Sit with someone who is having a hard time. Put your phone away, and don't try to fix it.",
+          pray: "Tell God about a walk that you're on now. Ask Him to help you notice that He is with you.",
         },
       },
     },

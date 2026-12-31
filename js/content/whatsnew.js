@@ -21,7 +21,7 @@ export const NEWS = [
       "🎵 Songs and radio, in Reference & Resources: hymns, a cappella singing, songs of today and Bible school songs for kids, by chapter or topic. Tap ♡ to keep a favorite.",
       "🧒 For kids look is lighter: a Stories tab, songs and 84 Bible cartoons, and only the simple study helps. Notes and the deeper studies are in every other look.",
       "✅ Check a chapter off with the big Mark completed button under the last verse. The top of the chapter shows it's done, with Undo.",
-      "💭 Devotional: a few thought questions and a short story from the news, just below Quick check. 849 chapters have one so far, from Genesis 1 to Revelation 22, and more are on the way.",
+      "💭 Devotional: a few thought questions and a short story from the news, just below Quick check. 857 chapters have one so far, from Genesis 1 to Revelation 22, and more are on the way.",
       "📚 Study it part by part: 19 chapters now have a fuller Bible study inside the devotional, with short readings, more questions, and how the passage meets history and life today. Try Ruth 2, Exodus 3 or Matthew 6. More are on the way.",
       "👣 Bible studies with more to think about: the first studies in each of the four paths, and the ones on the life of Jesus, have one passage, four questions that go deeper, a writer or article to build on, and one thing to try that week. Open Bible study, then the Devotional in a part of your path. More are on the way.",
       "🧭 The Bible study page opens with just your four studies and the one you're on. Tap My study path to see what you've checked off. Every part of all four studies has its own devotional. Answer right there, and find it all again under My answers in this study.",
