@@ -2115,7 +2115,7 @@ export const NEW_TESTAMENT = {
       ],
       [
         28,
-        "They hear that food will run out all over, so everyone gives what they can for the believers in Judea.",
+        "So everyone gives what they can to help the believers in Judea.",
         "home_room",
         [
           ["paul", 90, 114],
@@ -2311,7 +2311,7 @@ export const NEW_TESTAMENT = {
       ],
       [
         22,
-        "James agrees, and they write a letter. Judas and Silas help take it to Antioch.",
+        "They all agree and write a letter. Judas and Silas help take it to Antioch.",
         "home_room",
         [
           ["reuben", 100, 114, { talks: true }],

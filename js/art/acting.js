@@ -13,13 +13,19 @@ const PACE = 46; // how far someone walks in a second
 
 // Everyone who comes or goes the same way walks together, so they keep their places beside each other.
 const outside = ({ size }, side) => (side < 0 ? -size * 0.55 : 360 + size * 0.55);
+// One who jumps for joy on a page that is written out part by part. start: the second they begin.
+export const jumpsForJoy = (part, seconds, start, beat) => act({ ...part, hops: true, start, beat }, seconds, 0);
+
 export function actTogether(parts, seconds) {
   const far = (what, side) => Math.max(0, ...parts.filter((part) => part[what] === side).map((part) => Math.abs(outside(part, side) - part.x)));
+  // Nobody jumps at the same moment as someone else.
+  let jumping = 0;
+  parts = parts.map((part) => { if (!part.hops) return part; const nth = jumping++; return { ...part, start: (part.start ?? 0.8) + (nth % 3) * 0.23, beat: 0.6 + (nth % 3) * 0.07 }; });
   return parts.map((part) => (acts(part) ? act(part, seconds, part.comes ? far("comes", part.comes) : part.goes ? far("goes", part.goes) : 0) : part));
 }
 
 function act(part, seconds, far) {
-  const { comes, goes, talks, hops, shakes, bows, start = comes ? 0.3 : goes ? seconds * 0.4 : 0.8, ...who } = part;
+  const { comes, goes, talks, hops, shakes, bows, beat = 0.6, start = comes ? 0.3 : goes ? seconds * 0.4 : 0.8, ...who } = part;
   const { name, x, y, size, flip } = who;
   const feet = { pace: "linear", around: [x, y] };
   if (comes || goes) {
@@ -37,7 +43,7 @@ function act(part, seconds, far) {
   const during = (look) => together([{ ...who, loop: hops ? "" : who.loop }], { ...feet, held: [0, 0], at: timeline(seconds)(fromTo(0, seconds, Math.round(seconds * (hops || shakes ? 10 : 5))), look) });
   const turn = flip ? -1 : 1;
   if (talks) return during((t) => (t < start || t > seconds - 1 ? [0, 0] : [0, 0, 1, 1, turn * (1.6 * Math.max(0, Math.sin((t - start) * 1.9)) + 0.9 * Math.sin((t - start) * 3.1))]));
-  if (hops) return during((t) => [0, t < start || t > start + 4.2 ? 0 : -9 * Math.abs(Math.sin(((t - start) / 0.6) * Math.PI)) * (1 - (t - start) / 6)]);
+  if (hops) return during((t) => [0, t < start || t > start + 7 * beat ? 0 : -9 * Math.abs(Math.sin(((t - start) / beat) * Math.PI)) * (1 - (t - start) / 6)]);
   if (shakes) return during((t) => [t < start ? 0 : 0.9 * Math.sin(t * 27), 0]);
   if (!bows) return part;
   // Down, a while there, and up again.

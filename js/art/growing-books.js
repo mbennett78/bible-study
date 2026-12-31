@@ -27,6 +27,15 @@ const twoFullBoats = () => ({
 const templeRoof = `<g stroke="#7a5530" stroke-width="1.6" stroke-linejoin="round"><path d="M-4 126 H 364 V 206 H -4 Z" fill="#ecd9b0"/><path d="M-4 66 H 66 V 206 H -4 Z" fill="#e3cd9f"/><path d="M-4 56 H 72 V 67 H -4 Z" fill="#e8b84a"/><path d="M-4 67 H 72 V 72 H -4 Z" fill="#c9973a"/><path d="M-4 98 H 66 M30 72 V 98" fill="none" stroke="#c6a878" stroke-width="1.3"/><path d="M-4 118 H 364 V 128 H -4 Z" fill="#e8b84a"/><path d="M-4 128 H 364 V 133 H -4 Z" fill="#c9973a"/>${Array.from({ length: 9 }, (_, i) => `<path d="M${i * 45 - 9} 118 L ${i * 45} 104 L ${i * 45 + 9} 118 Z" fill="#f2cc66"/>`).join("")}<path d="M-4 156 H 364 M-4 182 H 364 M52 133 L 44 156 M150 133 L 148 156 M246 133 L 250 156 M336 133 L 344 156 M8 156 L -2 182 M98 156 L 92 182 M264 156 L 270 182 M52 182 L 46 206 M176 182 V 206 M304 182 L 312 206" fill="none" stroke="#c6a878" stroke-width="1.3"/></g>`;
 
 export const GROWING = {
+  "JOS.14": {
+    starts: { 12: 13 },
+    pages: [
+      [12, "Caleb asks for the hill country that God promised him. Strong people live there, in big cities with high walls. But Caleb hopes to win it with the LORD’s help.", "hill_country_olive_fig_trees", [
+        ["old_man_joyful", 124, 118, { talks: true }],
+        ["joshua", 238, 118, { flip: true }],
+      ]],
+    ],
+  },
   ...GROWING_GOSPELS,
   "1KI.8": {
     pages: [

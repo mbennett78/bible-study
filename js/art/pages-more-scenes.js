@@ -1049,10 +1049,30 @@ const MORE_SCENES = {
       ],
       [
         11,
-        "Ephron says that he will give Abraham the field and the cave. But Abraham wants to pay the full price.",
+        "Ephron says that he will give Abraham the field and the cave. He says it in front of all his people.",
         "ancient_fortress_gate",
         [
-          ["abraham", 112, 118, { talks: true, start: 5 }],
+          ["abraham", 112, 118],
+          ["elder_red", 226, 114, { ...LEFT, talks: true }],
+          ["man_green", 300, 108, LEFT],
+        ],
+      ],
+      [
+        13,
+        "Abraham bows down again. He asks Ephron to let him pay for the field.",
+        "ancient_fortress_gate",
+        [
+          ["abraham_praying", 112, 104, { bows: true }],
+          ["elder_red", 226, 114, LEFT],
+          ["man_green", 300, 108, LEFT],
+        ],
+      ],
+      [
+        15,
+        "Ephron says that the land is worth four hundred pieces of silver. Abraham agrees.",
+        "ancient_fortress_gate",
+        [
+          ["abraham", 112, 118],
           ["elder_red", 226, 114, { ...LEFT, talks: true }],
           ["man_green", 300, 108, LEFT],
         ],
