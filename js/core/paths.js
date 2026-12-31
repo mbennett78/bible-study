@@ -3,9 +3,15 @@
 // Reading strings: "GEN" (whole book) or "GEN 1-11" / "PSA 90" (chapter range).
 import { BOOKS, BOOK_BY_ID, TOTAL_CHAPTERS } from "./books.js";
 
+//
+// Each has a `title` and a `lens`, one short line on how it looks at the Bible. `kind` is the plain word for it,
+// shown small beside the title, and `name` is what notes and saved studies call it.
 export const PATHS = [
   {
     id: "chronological",
+    title: "Walking Through Time",
+    lens: "Where history meets God's Word",
+    kind: "Chronological",
     name: "Chronological Study",
     short: "Chronological",
     blurb:
@@ -109,6 +115,9 @@ export const PATHS = [
   },
   {
     id: "audience",
+    title: "Through Their Eyes",
+    lens: "Seeing others as God sees them",
+    kind: "By audience",
     name: "Study by Audience/Type",
     short: "Audience",
     blurb:
@@ -189,6 +198,9 @@ export const PATHS = [
   },
   {
     id: "themes",
+    title: "Heart, Mind and Soul",
+    lens: "Finding joy in Christ",
+    kind: "By theme",
     name: "Study by Theme",
     short: "Themes",
     blurb:
@@ -269,6 +281,9 @@ export const PATHS = [
   },
   {
     id: "general",
+    title: "The Great Commandments",
+    lens: "Serving the Lord",
+    kind: "Traditional",
     name: "Traditional Study",
     short: "Traditional",
     blurb:

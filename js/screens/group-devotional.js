@@ -1,0 +1,109 @@
+// The questions after a group of chapters. Someone on a study path reads, say, Genesis 1 to 4, and the
+// Devotional card waits until chapter 4. Then it holds four to eight questions on what they've just read: the
+// study written for that group, if it has one, and a question or two from each chapter's own devotional.
+//
+// Every answer is kept with the chapter or the study its question came from, just as it always was. So answers
+// written before there were groups are still here, and starting a study over finds them all.
+import { devotionalFor, studyGuide } from "../content/devotionals.js";
+import { groupAt } from "../content/reading-groups.js";
+import { esc } from "../core/dom.js";
+import { store } from "../core/store.js";
+import { drawDevotional, drawQuestions, isHandled, keepAnswers, statusOf } from "./devotional.js";
+
+// The group being read, or null when they aren't on a path, or the group is one chapter with no study of its own.
+export function groupHere(book, chapter) {
+  const path = store.get("activePath"),
+    group = path && groupAt(path, book, chapter);
+  if (!group || (group.chapters.length === 1 && !group.study)) return null;
+  return group.study || pick(group).length ? group : null;
+}
+
+// Which questions to ask from the chapters' own devotionals: one from each, then a second from each while
+// there are fewer than four, and never more than eight. In the order of the chapters.
+function pick({ book, chapters }) {
+  const ready = chapters.map((chapter) => [chapter, devotionalFor(book, chapter)]).filter(([, d]) => d);
+  const picked = ready.slice(0, 8).map(([chapter, d]) => ({ chapter, questions: [d.think[0]] }));
+  let count = picked.length;
+  ready.slice(0, 8).forEach(([, d], i) => {
+    if (count >= 4 || !d.think[1]) return;
+    picked[i].questions.push(d.think[1]);
+    count++;
+  });
+  return picked;
+}
+
+// "I've finished" on a group is kept as an entry with no words in it, like the ones for a chapter.
+const markId = ({ book, last }) => `dv-group-${book}.${last}-marks`;
+const setDone = (group, done) =>
+  store.saveEntry(markId(group), {
+    kind: "devotion",
+    ref: `${group.book}.${group.last}`,
+    study: store.get("activePath"),
+    done,
+  });
+
+// "done", "started" or "" for a group. A chapter finished on its own counts as handled here too.
+export function groupStatus(group) {
+  if (group.study) return statusOf(group.study);
+  const { done } = store.entry(markId(group)) || {};
+  if (done) return "done";
+  const handled = pick(group).flatMap(({ chapter, questions }) => {
+    const ref = `${group.book}.${chapter}`;
+    return questions.map((q) => statusOf(ref) === "done" || isHandled(ref, q.ask));
+  });
+  if (done !== false && handled.every(Boolean)) return "done";
+  return handled.some(Boolean) ? "started" : "";
+}
+
+// How many questions wait at the end of a group.
+export const groupCount = (group) =>
+  Math.min(8, pick(group).reduce((n, p) => n + p.questions.length, 0) + (group.study ? 4 : 0));
+
+// Draws the chapters' questions, each under its chapter's name.
+function drawPicked(box, group, onChange) {
+  const picked = group.study ? pick(group).slice(0, 4) : pick(group);
+  for (const { chapter, questions } of picked) {
+    const part = document.createElement("section");
+    part.innerHTML = `<h3 class="dg-chapter">${esc(group.name.replace(/ [\d–]+$/, ""))} ${chapter}</h3><div></div>`;
+    drawQuestions(part.lastElementChild, `${group.book}.${chapter}`, questions, onChange);
+    box.append(part);
+  }
+}
+
+// Puts a group's questions in the card, or in the split screen ("card" false), which has a list and an ✕ of its
+// own. "onChange" is told when something is answered, skipped or finished.
+export function drawGroup(host, group, { card = true, onChange, onCheck, onClose }) {
+  host.classList.add("devotional");
+  host.innerHTML = `${
+    card
+      ? `<div class="dv-top"><div class="dv-pick" role="group" aria-label="What to do now">
+      <button type="button" aria-pressed="true">Devotional</button><button type="button" aria-pressed="false" data-dg="check">Quick check</button></div>
+      <button type="button" class="ws-close" data-dg="close" aria-label="Close the devotional">✕</button></div>`
+      : ""
+  }
+    ${group.study ? `<div class="dg-study"></div><details class="dv-extra"><summary>One more from each chapter</summary><div class="dg-picked"></div></details>` : `<p class="muted dv-say">You've read ${esc(group.name)}. Think it over, talk about it, or write. Skip any you like.</p><div class="dg-picked"></div>`}
+    ${group.study ? "" : `<div class="dg-end"></div>`}`;
+  host.querySelector("[data-dg=check]")?.addEventListener("click", onCheck);
+  host.querySelector("[data-dg=close]")?.addEventListener("click", onClose);
+  const changed = () => {
+    showEnd();
+    onChange();
+  };
+  // The end of a group without its own study: finishing, and a guide to go further with.
+  const showEnd = () => {
+    const end = host.querySelector(".dg-end");
+    if (!end) return;
+    const done = groupStatus(group) === "done",
+      guide = studyGuide(group.book);
+    end.innerHTML = `${done ? `<p class="dv-done" role="status"><b>✓ Finished</b><button type="button">↩ Undo</button></p>` : `<button type="button" class="dv-finish">✓ I've finished these</button>`}
+      <p class="dv-more"><b>Go further:</b> <a href="${esc(guide.url)}" target="_blank" rel="noopener">${esc(guide.who)}: ${esc(guide.what)} ↗</a></p>`;
+    end.querySelector("button").addEventListener("click", () => {
+      keepAnswers();
+      setDone(group, !done);
+      changed();
+    });
+  };
+  if (group.study) drawDevotional(host.querySelector(".dg-study"), group.study, { onChange });
+  drawPicked(host.querySelector(".dg-picked"), group, changed);
+  showEnd();
+}

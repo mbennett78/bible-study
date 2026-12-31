@@ -331,6 +331,7 @@
   overflow: hidden;
 }
 .sn-top {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -341,7 +342,7 @@
 }
 .sn-top > div { flex: 1; min-width: 0; }
 .sn-top small { display: block; font-size: .88rem; color: #fff; }
-.study-now .sn-top h1 { margin: 0; font-size: 1.35rem; line-height: 1.2; color: #fff; }
+.study-now .sn-top h1 { margin: 0; font-size: 1.25rem; line-height: 1.2; color: #fff; }
 .sn-top .pc-icon {
   flex: none;
   display: grid;
@@ -352,7 +353,7 @@
   background: rgb(255 255 255 / .18);
 }
 .sn-top .pc-icon svg { width: 26px; height: 26px; }
-.sn-pct { flex: none; font-weight: 700; }
+.sn-top .sn-pct { position: absolute; top: 11px; right: 16px; font-size: .88rem; font-weight: 700; }
 /* One piece per part, filled as it's read; the part they're in has a ring */
 .parts-bar { display: flex; gap: 4px; margin: 2px 0; }
 .parts-bar span { flex: 1; height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
@@ -541,16 +542,25 @@ body:is([data-view="path"], [data-view="books"]) .read-mode { display: none; }
 .four-studies .study-h { margin-top: 0; }
 .path-switch { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
 #pathView#pathView .ps-row[data-study] {
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto 1fr auto;
   align-content: start;
   gap: 4px 8px;
   padding: 10px;
   font-size: .94rem;
 }
-#pathView#pathView .ps-row[data-study] .ps-pct { justify-self: end; }
-#pathView#pathView .ps-row[data-study] .ps-name { grid-row: 2; grid-column: 1 / -1; line-height: 1.25; }
+.ps-kind { grid-row: 2; grid-column: 1 / -1; align-self: center; white-space: nowrap; font-size: .8rem; font-weight: 500; line-height: 1.15; }
+#pathView#pathView .ps-row[data-study] .ps-pct { justify-self: end; font-size: .8rem; white-space: nowrap; }
+#pathView#pathView .ps-row[data-study] .ps-name { grid-row: 3; grid-column: 1 / -1; line-height: 1.25; }
 @media (max-width: 559.98px) {
-  #pathView#pathView .ps-row[data-study] { padding: 7px 10px; gap: 2px 8px; }
+  #pathView#pathView .ps-row[data-study] { padding: 5px 9px; gap: 1px 6px; }
+  .ps-kind { grid-row: 1; grid-column: 2; font-size: .74rem; }
+  /* Too narrow for "3 read" beside the name; You're on says it below. */
+  .ps-pct.is-count { display: none; }
+  .four-studies { padding: 7px 0 9px; }
+  .four-studies .study-h { margin-bottom: 6px; }
+  .study-now { margin-top: 10px; }
+  .sn-top { margin-bottom: 9px; padding: 9px 16px; }
+  .study-now .continue-btn { margin-top: 11px; }
   #pathView#pathView .ps-row[data-study] .pc-icon, #pathView#pathView .ps-row[data-study] .pc-icon svg { width: 22px; height: 22px; }
 }
 @container (min-width: 36em) { .path-switch { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -558,6 +568,7 @@ body:is([data-view="path"], [data-view="books"]) .read-mode { display: none; }
   .path-switch { grid-template-columns: minmax(0, 1fr); }
   #pathView#pathView .ps-row[data-study] { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 6px; padding: 8px; font-size: .92rem; }
   #pathView#pathView .ps-row[data-study] .ps-name { grid-row: 1; grid-column: 2; }
+  .ps-kind { grid-row: 2; grid-column: 2; }
 }
 
 /* A long book name on a small phone with the largest text: its count goes under it */

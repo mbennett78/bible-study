@@ -271,7 +271,7 @@ body:not([data-view="read"]) .topbar .step-btn { display: none; }
 }
 
 /* Features someone switched off */
-body.hide-listen .listen-bar, body.hide-notes .notes-card, body.hide-trivia #triviaBtn, body.hide-devotional :is(#devotionBox, .part-devotions, #myAnswers),
+body.hide-listen .listen-bar, body.hide-notes .notes-card, body.hide-trivia #triviaBtn, body.hide-devotional :is(#devotionBox, #groupLine, .sn-group, .part-devotions, #myAnswers),
 body.hide-journal #journalBox, body.hide-vines #vines, body.hide-pathmargin #marginBtn {
   display: none !important;
 }

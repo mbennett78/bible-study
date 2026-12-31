@@ -267,7 +267,7 @@ export function renderSetup() {
     const active = store.get("activePath");
     body.innerHTML = `<h2 class="setup-h">Choose your study path</h2>
       <p class="muted small-print">Each path covers the whole Bible in a different order. You can switch any time.</p>
-      <div class="setup-paths">${PATH_ORDER.map((id) => `<button class="setup-path" data-study="${id}" data-s-path="${id}" aria-pressed="${active === id}"><span class="pc-icon">${PATH_ICONS[id]}</span><span><strong>${esc(PATH_BY_ID[id].name)}</strong><small>${esc(PATH_BY_ID[id].blurb)}</small></span></button>`).join("")}</div>`;
+      <div class="setup-paths">${PATH_ORDER.map((id) => `<button class="setup-path" data-study="${id}" data-s-path="${id}" aria-pressed="${active === id}"><span class="pc-icon">${PATH_ICONS[id]}</span><span><strong>${esc(PATH_BY_ID[id].title)}</strong><small>${esc(PATH_BY_ID[id].kind)}: ${esc(PATH_BY_ID[id].blurb)}</small></span></button>`).join("")}</div>`;
     body.querySelectorAll("[data-s-path]").forEach((b) =>
       b.addEventListener("click", () => {
         store.startPath(b.dataset.sPath);

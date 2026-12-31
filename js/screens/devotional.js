@@ -14,11 +14,13 @@ import {
   devotionalAt,
   devotionalFor,
   loadDevotionals,
+  loadParts,
   studyGuide,
 } from "../content/devotionals.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 import { undoLine } from "./delete-line.js";
+import { drawGroup, groupCount, groupHere, groupStatus } from "./group-devotional.js";
 import { journalLocked, notesLocked } from "./journal-lock.js";
 import { renderJournal, renderJournalList, unlockButton } from "./journal.js";
 import { renderNotesList } from "./my-notes.js";
@@ -61,6 +63,12 @@ const marksOn = (ref) => ({ skipped: [], done: null, ...store.entry(markId(ref))
 const setMarks = (ref, changes) => {
   const { skipped, done } = { ...marksOn(ref), ...changes };
   store.saveEntry(markId(ref), { ...filedUnder(ref, markId(ref)), skipped, done });
+};
+
+// Whether one question has been answered or skipped.
+export const isHandled = (ref, ask) => {
+  const id = answerId(ref, ask);
+  return Boolean(store.entry(id)?.text) || marksOn(ref).skipped.includes(id);
 };
 
 // "done", "started", or "" for a devotional. The questions behind "More questions" aren't needed to finish.
@@ -498,6 +506,48 @@ function closeCard() {
   $("#devotionBox").scrollIntoView({ block: "center" });
 }
 
+// The quiet line for someone on a study path: which chapters go together, and when the questions come.
+function showGroupLine(group, chapter) {
+  const line = $("#groupLine");
+  line.hidden = !group || chapter === group.last;
+  if (!line.hidden)
+    line.innerHTML = `<span aria-hidden="true">💭</span> <span><strong>${esc(group.name)}</strong> go together. Questions come after chapter ${group.last}.</span>`;
+}
+
+// The group whose questions come after this chapter, or null.
+export const groupEndingAt = (book, chapter) => {
+  const group = groupHere(book, chapter);
+  return group?.last === chapter ? group : null;
+};
+
+// The devotional for the split screen: the group's questions after its last chapter, or the chapter's own.
+export async function drawBeside(el, book, chapter) {
+  await loadDevotionals(book);
+  const group = groupEndingAt(book, chapter);
+  if (!group) return drawDevotional(el, `${book}.${chapter}`);
+  if (group.study) await loadParts();
+  drawGroup(el, group, { card: false, onChange: () => renderDevotional({ except: el }) });
+}
+
+// The card at the end of a group of chapters.
+async function showGroup(inner, group) {
+  const box = $("#devotionBox"),
+    { showing } = inner.dataset;
+  box.hidden = false;
+  if (group.study) await loadParts();
+  if (inner.dataset.showing !== showing) return; // they moved on while it loaded
+  const hint = () => {
+    const status = groupStatus(group);
+    box.dataset.status = status;
+    $("#devotionHint").textContent =
+      { done: "Finished ✓", started: "Started" }[status] ||
+      `${group.name}: ${groupCount(group)} questions to think about, alone or together`;
+  };
+  delete inner.dataset.devotional;
+  drawGroup(inner, group, { onChange: hint, onCheck: () => $("#triviaBtn").click(), onClose: closeCard });
+  hint();
+}
+
 // Draws the card for the chapter being read, and every other copy that is showing. Called whenever the chapter
 // changes, or something they've written does. "except" is a copy to leave alone, because they're writing in it.
 export function renderDevotional({ except } = {}) {
@@ -505,13 +555,23 @@ export function renderDevotional({ except } = {}) {
   const { book, chapter } = store.get("last"),
     ref = `${book}.${chapter}`,
     ready = Boolean(devotionalFor(book, chapter));
-  $("#devotionBox").hidden = !ready;
-  if ($("#devotionInner").dataset.devotional !== ref) $("#devotionBox").open = false;
-  if (ready) drawDevotional($("#devotionInner"), ref, { close: true });
+  const inner = $("#devotionInner"),
+    group = groupHere(book, chapter),
+    showing = groupEndingAt(book, chapter) ? `group:${ref}` : ref;
+  showGroupLine(group, chapter);
+  if (inner.dataset.showing !== showing) $("#devotionBox").open = false;
+  inner.dataset.showing = showing;
+  if (showing !== ref) showGroup(inner, group);
+  else {
+    // In the middle of a group a chapter's own card stays away, unless they've already begun it.
+    $("#devotionBox").hidden = !ready || Boolean(group && !statusOf(ref));
+    if (ready) drawDevotional(inner, ref, { close: true });
+    showHint();
+  }
   document.querySelectorAll(":is(.split-pane, #pathView) [data-devotional]").forEach((host) => {
-    if (host !== except) drawDevotional(host, host.dataset.devotional, drawnWith.get(host));
+    if (host !== except && !except?.contains(host))
+      drawDevotional(host, host.dataset.devotional, drawnWith.get(host));
   });
-  showHint();
   // The first chapter opened in a book: its devotionals are still on their way.
   if (!ready)
     loadDevotionals(book).then(() => {
