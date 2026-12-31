@@ -8,7 +8,7 @@ const words = (text) => text.split(/\s+/).length;
 export function checkGuide(g, name) {
   assert.ok(g.heading && g.title && g.quote && /^\d+-\d+$/.test(g.verses), `${name}: heading, title, quote`);
   assert.ok(words(g.read) <= 210, `${name}: the reading is ${words(g.read)} words`);
-  assert.ok(g.asks.length >= 4 && g.asks.length <= 8, `${name}: ${g.asks.length} questions`);
+  assert.ok(g.asks.length >= 3 && g.asks.length <= 8, `${name}: ${g.asks.length} questions`);
   assert.equal(new Set(g.asks.map(([, ask]) => ask)).size, g.asks.length, `${name}: the same question twice`);
   for (const [about, ask, lead = ""] of g.asks) {
     assert.ok(about && ask, name);

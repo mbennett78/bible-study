@@ -179,13 +179,9 @@ export const GROUP_SCENES = {
     scene:
       "The next chapters are about daily life in the camp: which animals may be eaten, what a mother does after giving birth, what to do about a skin disease or mold in a house. “Unclean” here isn't the same as sinful. It means that a person can't come to God's tent yet, and there's a way back.",
   },
-  "LEV.17": {
-    scene:
-      "Two of Aaron's sons have died at the tent. Now God tells Aaron how he may come in. Once a year, on the Day of Atonement, he goes behind the curtain, for himself first and then for everyone. A goat carries the people's sins off into the wilderness. Chapter 17 says why blood is not to be eaten.",
-  },
   "LEV.20": {
     scene:
-      "Israel used to live in Egypt, and is on the way to Canaan. God tells them not to live as people do in either place. The rules reach into the family, the field, the market and the court. In the middle of them stands a sentence that Jesus will quote: “Love your neighbor as yourself.”",
+      "Two of Aaron's sons have died at the tent. God tells Aaron how to come in safely, once a year, on the Day of Atonement. Then He speaks to everyone. They aren't to live as Egypt or Canaan does. The rules reach into the family, the field and the market. In the middle stands a sentence that Jesus will quote: “Love your neighbor as yourself.”",
   },
   "LEV.25": {
     scene:
@@ -203,17 +199,13 @@ export const GROUP_SCENES = {
     scene:
       "The people are still camped at Sinai, getting ready. God gives the priests the words to bless them with. Leaders from all twelve tribes bring gifts, one each day, and every gift is the same. They keep the Passover again. When the cloud over the tent lifts, they'll go. When it settles, they'll stop.",
   },
-  "NUM.12": {
-    scene:
-      "After almost a year at Mount Sinai the cloud lifts, and Israel sets out. Before long the people are complaining. They miss the fish and cucumbers of Egypt. Moses is so tired of it that he asks God to let him die. Then his own sister and brother speak against him.",
-  },
   "NUM.14": {
     scene:
-      "Israel reaches the edge of the land that God has promised. Twelve men go in to look at it for forty days. They all see the same land, but they don't all say the same thing about it. The whole camp stays up that night, crying. What they decide will cost them forty years.",
+      "After almost a year at Mount Sinai, Israel sets out. Soon the people are complaining, and Moses is worn out. Even his sister and brother turn on him. Then twelve men go in to look at the land that God has promised. They all see the same land, but they don't say the same thing about it. What they decide will cost forty years.",
   },
-  "NUM.17": {
+  "NUM.19": {
     scene:
-      "The people have been turned back into the wilderness. A Levite named Korah and 250 leaders stand up to Moses and Aaron. Who says these two should be in charge? Many people die. At the end, a dry stick with Aaron's name on it grows blossoms and almonds.",
+      "The people have been turned back into the wilderness. A Levite named Korah and 250 leaders stand up to Moses and Aaron. Who says that these two should be in charge? Many people die. A dry stick with Aaron's name grows blossoms and almonds. Then God tells the priests and Levites what their work is, and how to be clean after a death.",
   },
   "NUM.21": {
     scene:
@@ -227,13 +219,9 @@ export const GROUP_SCENES = {
     scene:
       "The people who came out of Egypt as adults have died in the wilderness, all but a few. Israel is counted again, and these are their children. Five sisters ask for their father's land. God tells Moses that he will see the country from a mountain, but not enter it. Moses lays his hands on Joshua, who will lead after him.",
   },
-  "NUM.33": {
-    scene:
-      "Israel is still on the plains of Moab, with only the river left to cross. They fight Midian, in a chapter that is hard to read. Two tribes ask to settle on this side. Then Moses writes down every place they have camped since they left Egypt, one after another.",
-  },
   "NUM.36": {
     scene:
-      "Israel is camped across from Jericho, and the long walk is over. God marks out the borders of the land and names the people who will divide it. The Levites get towns to live in, and there are cities where someone who has killed by accident can be safe. Five sisters have one more question.",
+      "Israel is camped on the plains of Moab, with only the river left to cross. They fight Midian, in a chapter that is hard to read. Two tribes ask to settle on this side. Moses writes down every place they've camped. God marks out the borders of the land, with towns for the Levites and safe cities. Five sisters have one more question.",
   },
   "DEU.4": {
     scene:

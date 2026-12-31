@@ -2108,7 +2108,7 @@ export const GROUP_VOICES = {
         verses: "1-13",
         title: "Is God hungry?",
         quote: "And you shall season each of your grain offerings with salt.",
-        read: "Leviticus 1 to 3 describes gifts that Israel could bring to God. There's a burnt offering of a bull, a sheep or a bird. There's grain, with oil, frankincense and salt. There's a peace offering, and only part of that one goes on the altar.\nIsrael's neighbors brought food to their gods, too. If you had walked from Egypt to Babylon, you'd have seen temples and altars and priests all along the way. Some of it would have looked very much alike.\nSo what was different? These chapters call the gifts “a food offering, a pleasing aroma to the LORD.” Does that mean that God gets hungry?\nThe Bible answers that question itself, in a psalm. This study compares feeding a god who needs you with thanking the God who feeds you. As you read, notice who eats most of the grain offering.",
+        read: "Leviticus 1 to 3 describes gifts that Israel could bring to God. There's a burnt offering of a bull, a sheep or a bird, “to make atonement for him,” so that a person who has sinned can come near. There's grain, with oil, frankincense and salt. There's a peace offering, and only part of that one goes on the altar.\nIsrael's neighbors brought food to their gods, too. If you had walked from Egypt to Babylon, you'd have seen temples and altars and priests all along the way. Some of it would have looked very much alike.\nSo what was different? These chapters call the gifts “a food offering, a pleasing aroma to the LORD.” Does that mean that God gets hungry?\nThe Bible answers that question itself, in a psalm. This study compares feeding a god who needs you with thanking the God who feeds you. As you read, notice who eats most of the grain offering.",
         asks: [
           ["Look closely", "Read Leviticus 2:1–13. What goes into the grain offering, how much of it is burned, and what happens to the rest?"],
           ["Then and now", "How might your life be different if you believed that God needed you to feed Him?"],
@@ -3640,24 +3640,6 @@ export const GROUP_VOICES = {
       ],
       live: "Give back one thing you owe: an apology, a borrowed book, a call.",
     },
-    "NUM.12": {
-      outside: {
-        title: "The hill looks smaller with a friend",
-        read: "Moses tells God that he can't carry all these people by himself. At the University of Virginia, students with heavy backpacks stood at the bottom of a hill and guessed how steep it was. Those who stood there with a friend thought it was less steep than those who were alone. The closer the friendship, the easier the hill looked.",
-        more: "One of the researchers, Dennis Proffitt, put it this way: “Social support changes how we perceive the world and how our bodies work.” It was a small test, about a hill and not about a life like Moses' life. But look at how God answers him in chapter 11. He doesn't tell Moses to be stronger, and He doesn't take the people away. He finds him seventy others to help carry the load.",
-        from: [
-          {
-            who: "Virginia Magazine, University of Virginia, Fall 2009",
-            url: "https://uvamagazine.org/articles/jack_needs_jill_to_get_up_the_hill",
-          },
-        ],
-      },
-      asks: [
-        ["Body and soul", "How does your body tell you that you're carrying too much? Who else can tell?"],
-        ["Look closely", "Compare what Moses says in 11:11–15 with what he says in 11:29. What has changed? What do you think made the difference?"],
-      ],
-      live: "Ask one person to help you with one thing. Or offer it before they ask.",
-    },
     "NUM.14": {
       outside: {
         title: "It only took one other",
@@ -3985,7 +3967,7 @@ export const GROUP_VOICES = {
         verses: "16-25",
         title: "Fruit takes time",
         quote: "Since we live by the Spirit, let us walk in step with the Spirit.",
-        read: "“It is for freedom that Christ has set us free.” That's how Galatians 5 begins. Paul has spent four chapters saying that we can't earn our way to God. Now he answers the next question. What do we do with our freedom?\nWe use it to love, he says. He gives two lists. One is what comes out of us when we follow every desire, such as hatred, jealousy and rage. The other is what the Spirit grows in us, and he calls it fruit. It has nine parts, from love to self-control.\nFruit is a good word for it. Nobody can glue an apple to a branch. In chapter 6 he talks about planting and harvest, and he tells tired people not to give up. He also tells them to carry one another's burdens.\nThis study compares trying to change overnight with growing in step with the Spirit. As you read, notice how many of the words are about walking, planting and waiting.",
+        read: "“It is for freedom that Christ has set us free.” That's how Galatians 5 begins. Paul has spent four chapters saying that we can't earn our way to God. Now he answers the next question. What do we do with our freedom?\nWe use it to love, he says. He gives two lists. One is the acts of the flesh. It begins with sexual immorality, and hatred, rage and drunkenness are on it, too. Paul is plain about it. “Those who practice such things will not inherit the kingdom of God.” The other is what the Spirit grows in us, from love to self-control, and he calls it fruit.\nFruit is a good word for it. Nobody can glue an apple to a branch. In chapter 6 he talks about planting and harvest, and he tells tired people not to give up. He also tells them to carry one another's burdens.\nThis study compares trying to change overnight with growing in step with the Spirit. As you read, notice how many of the words are about walking, planting and waiting.",
         asks: [
           ["Look closely", "Read Galatians 5:16–25. What does Paul say about where the good things in the second list come from?"],
           ["Mind and body", "Which part of the fruit is hardest for you when you're tired or hungry?"],
@@ -4192,7 +4174,7 @@ export const GROUP_VOICES = {
         verses: "11-21",
         title: "Whose approval?",
         quote: "I do not set aside the grace of God. For if righteousness comes through the law, then Christ died for nothing.",
-        read: "Paul is writing to churches that he loves, and he's alarmed. Some people have told these new Christians that trusting Jesus isn't enough. They have to be circumcised, too. In Galatians 1 and 2, Paul says that this is no gospel at all. He tells how he used to attack the church, how Jesus was revealed to him, and how the leaders in Jerusalem gave him their hand.\nThen he tells a story about Peter, whom he calls Cephas. Peter had been eating with Christians who weren't Jews. When some other men arrived, he began to pull away from the table. Paul says why. It was fear.\nPeter knew better. He just didn't want those men to think badly of him. Others followed him, even Barnabas. So Paul spoke up in front of them all.\nThis study compares living for people's approval with resting in what Christ has already done. As you read, notice what fear did to one meal.",
+        read: "Paul is writing to churches that he loves, and he's alarmed. Some people have told these new Christians that trusting Jesus isn't enough. They have to be circumcised, too. Paul says that this is no gospel at all. He tells how he used to attack the church, how Jesus was revealed to him, and how the leaders in Jerusalem gave him their hand.\nThen he tells a story about Peter, whom he calls Cephas. Peter had been eating with Christians who weren't Jews. When some other men arrived, he began to pull away from the table. Paul says why. It was fear.\nOthers followed him, even Barnabas. Paul spoke up in front of them all, because they “were not walking in line with the truth of the gospel.” Then he says what that truth is. “A man is not justified by works of the law, but by faith in Jesus Christ.”\nThis study compares living for people's approval with resting in what Christ has already done. As you read, notice what fear did to one meal.",
         asks: [
           ["Look closely", "Read Galatians 2:11–21. What does Peter do when the other men arrive, and who else is changed by it?"],
           ["Mind and body", "What happens in you when you think that someone disapproves of you?"],
@@ -4226,7 +4208,7 @@ export const GROUP_VOICES = {
         side: {
           before: 5,
           title: "Pulling back, or standing up",
-          read: "At the table in Antioch, Peter was thinking about the men at the door. In Jerusalem, he was thinking about what God had done. It was the same Peter, and the same question. What was different was where he was looking.\nStanding up is the way to follow. That doesn't mean that we stop caring about people. Peter's words in Jerusalem were good for everybody in the room. It means that their opinion isn't what holds us up.\nPaul wasn't trying to shame his friend. He wanted him back at the table. And if you've pulled away from someone because you were afraid, you can go back, too. Christ didn't love you because you were brave. He loved you first.",
+          read: "At the table in Antioch, Peter was thinking about the men at the door. In Jerusalem, he was thinking about what God had done. It was the same Peter, and the same question. What was different was where he was looking.\nStanding up is the way to follow. That doesn't mean that we stop caring about people. Peter's words in Jerusalem were good for everybody in the room. It means that their opinion isn't what holds us up.\nPaul said it to Peter's face, because the truth of the gospel was at stake at that table. If you've pulled away from someone because you were afraid, you can go back, too. Christ didn't love you because you were brave. He loved you first.",
         },
         live: {
           try: "Sit with someone this week whom you'd usually leave to sit alone, whoever may be watching.",
@@ -5591,7 +5573,7 @@ export const GROUP_VOICES = {
           before: 3,
           title: "The five-dollar doctor",
           read: "In 1955, Dr. Russell Dohner opened his office in the little town of Rushville, Illinois. A visit cost two dollars. Years later he raised it to five, so that he could pay his nurses. Then he left it there for the rest of his working life.",
-          more: "He saw patients every day of the week. Nobody needed an appointment. You came in, sat down and waited your turn, and it was five dollars whether or not you had insurance. Sometimes he paid for a patient's care out of his own pocket.\nHis nephew remembers that a woman once drove in from another town at half past midnight. The doctor saw her.\nHe could do it because most of his income came from a family farm. When a reporter asked him about it, he said that if there were things he could do for people, “that's what I'm here for.”\n“Money isn't the object,” he once said. “Taking care of people is my job – and I love it.”\nHe worked there for 59 years. There's a statue of him in the park now, with a little girl.",
+          more: "He saw patients every day of the week. Nobody needed an appointment. You came in, sat down and waited your turn, and it was five dollars whether or not you had insurance. Sometimes he paid for a patient's care out of his own pocket.\nHis nephew remembers a woman from another town who needed him at half past midnight. She drove in, and he saw her.\nHe could do it because most of his income came from a family farm. When a reporter asked him about it, he said that if there were things he could do for people, “that's what I'm here for.”\n“Money isn't the object,” he once said. “Taking care of people is my job – and I love it.”\nHe worked there for 59 years. There's a statue of him in the park now, with a little girl.",
           from: [
             {
               who: "Rich Egger, Tri States Public Radio, October 1, 2024",
@@ -6779,7 +6761,7 @@ export const GROUP_VOICES = {
         side: {
           before: 5,
           title: "One more thing, or the one thing",
-          read: "From where Martha stood, there was too much to do and nobody to help. From where Jesus sat, there was a friend whom He'd come to see.\nMore looks good. It looks generous and hard-working. That's why it's so easy to miss when it gets in the way. The workers in Exodus had to leave the building, because of all the gifts for it.\nKnowing what is enough is the way to follow. It isn't about being lazy, or giving less than we should. Israel gave with all their hearts, and Moses blessed them for it (39:43). But he kept his eyes on what God had asked them to do. When you don't know what to cut, start where Mary did. Sit down first and listen. It helps you to see the rest.",
+          read: "From where Martha stood, there was too much to do and nobody to help. From where Jesus sat, there was a friend whom He'd come to see.\nMore looks good. It looks generous and hard-working. That's why it's so easy to miss when it gets in the way. The workers in Exodus had to stop their work, because of all the gifts for it.\nKnowing what is enough is the way to follow. It isn't about being lazy, or giving less than we should. Israel gave with all their hearts, and Moses blessed them for it (39:43). But he kept his eyes on what God had asked them to do. When you don't know what to cut, start where Mary did. Sit down first and listen. It helps you to see the rest.",
         },
         live: {
           try: "Take one thing off your list this week, and don't put another in its place.",
@@ -6858,7 +6840,7 @@ export const GROUP_VOICES = {
           before: 3,
           title: "The same thing, done two ways",
           read: "Michael Norton teaches at Harvard Business School, and he wrote a book called The Ritual Effect. He says that two people can do exactly the same thing, and for one of them it's only a habit. For the other it's a ritual. What is different is what it means to them.",
-          more: "A habit gets something done. You could do it “like a robot.” A ritual has feeling in it. It can be as small as the way that a runner ties his shoes before a race, or a family that says what they're thankful for before they eat.\nNorton found that couples and families who have rituals like these say that they're happier together. He's careful about it. It may be that happy families are the ones who start them. And he says that rituals don't always help.\nHe suggests looking at the things that you already do, and naming them. Sometimes when we notice them, they begin to mean something again.\nHe's writing about people in general, and not about worship. But the question is a good one to carry into church. You can sing the same song in both ways.",
+          more: "A habit gets something done. You could do it “like a robot.” A ritual has feeling in it. It can be as small as the way that an athlete ties his shoes, or a family that says what they're thankful for before they eat.\nNorton found that couples and families who have rituals like these say that they're happier together. He's careful about it. It may be that happy families are the ones who start them. And he says that rituals don't always help.\nHe suggests looking at the things that you already do, and naming them. Sometimes when we notice them, they begin to mean something again.\nHe's writing about people in general, and not about worship. But the question is a good one to carry into church. You can sing the same song in both ways.",
           from: [
             {
               who: "Emiliana R. Simon-Thomas, Greater Good Magazine, May 6, 2024",
