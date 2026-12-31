@@ -473,6 +473,56 @@ export const GROWING_GOSPELS = {
       ]],
     ],
   },
+  "MRK.10": {
+    pages: [
+      [28, "“Look, we have left everything and followed You,” Peter tells Him. Jesus promises that God will give them so much more, and life that never ends.", "desert_road_dawn", [
+        ["jesus", 104, 122, { talks: true, start: 4 }],
+        ["peter_open", 206, 112, { ...LEFT, talks: true }],
+        ["andrew", 270, 106, LEFT],
+        ["john_apostle", 326, 102, LEFT],
+      ], { light: 104 }],
+    ],
+  },
+  "LUK.4": {
+    pages: [
+      [14, "Jesus goes back to Galilee, and the Spirit gives Him power. He teaches in the synagogues, and everyone hears about Him.", "stone_hall", [
+        ["jesus", 100, 122, { talks: true }],
+        ["man_green", 200, 108, LEFT],
+        ["old_woman_standing", 260, 104, LEFT],
+        ["youth_rust", 318, 96, LEFT],
+      ]],
+      [42, "Early in the morning, Jesus goes to a quiet place by Himself. But the crowds look for Him, and they do not want Him to leave.", "desert_road_dawn", [
+        ["jesus", 92, 122],
+        ["man_blue", 200, 108, { ...LEFT, comes: 1, talks: true }],
+        ["young_woman_worried_gold", 262, 104, comesLeft],
+        ["boy_standing", 318, 82, comesLeft],
+      ]],
+      [43, "“I must preach the good news of the kingdom of God to the other towns as well,” Jesus says. And so He goes on, from town to town.", "hills_road", [
+        ["man_blue", 56, 106],
+        ["young_woman_joyful_gold", 116, 104],
+        ["jesus", 214, 122, { goes: 1, start: 5 }],
+      ]],
+    ],
+  },
+  "MRK.3": {
+    pages: [
+      [9, "So many people push close to touch Him! Jesus asks His friends to have a boat ready.", "sea_of_galilee", [
+        ["peter_open", 58, 108, { talks: true, start: 5 }],
+        ["jesus", 136, 122, { talks: true }],
+        ["sick_man_standing_worried", 226, 108, comesLeft],
+        ["old_woman_standing", 282, 104, comesLeft],
+        ["man_blue", 334, 106, comesLeft],
+      ]],
+      [16, "The twelve are Peter, James, John, Andrew, Philip, Bartholomew, Matthew, Thomas, another James, Thaddaeus, Simon, and Judas, who will turn against Him.", "hill_country_olive_fig_trees", [
+        ["peter_open", 46, 104],
+        ["james_son_of_zebedee", 98, 102],
+        ["john_apostle", 146, 102],
+        ["jesus", 206, 120],
+        ["andrew", 264, 102, LEFT],
+        ["philip_apostle", 314, 102, LEFT],
+      ], { light: 206 }],
+    ],
+  },
   "ACT.3": {
     starts: { 6: 7 },
     pages: [

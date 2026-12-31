@@ -2099,6 +2099,17 @@ const OLD_TESTAMENT = {
         { light: 180 },
       ],
       [
+        6,
+        "Each leader gives Moses his staff. Now there are twelve, and Aaron’s staff is one of them.",
+        "desert_bend",
+        [
+          ["moses_staff_solemn", 78, 118, { talks: true }],
+          ["elder_red", 170, 114, LEFT],
+          ["man_green", 240, 110, { ...LEFT, comes: 1, talks: true, start: 3 }],
+          ["old_man_joyful", 304, 108, LEFT],
+        ],
+      ],
+      [
         7,
         "Moses leaves the staffs in God’s tent overnight.",
         "desert_night",
@@ -5849,6 +5860,17 @@ const OLD_TESTAMENT = {
         { hush: true },
       ],
       [
+        4,
+        "One night the king of Judah and his soldiers run away through a gate. But the army of Babylon catches him.",
+        "hills_night",
+        [
+          ["soldier_standing", 74, 106, { comes: -1 }],
+          ["king_red_sad", 156, 116, { comes: -1 }],
+          ["soldier_standing", 236, 106, { comes: -1 }],
+        ],
+        { hush: true },
+      ],
+      [
         8,
         "They burn God’s temple and the houses, and they break down the walls.",
         "hills_dusk",
@@ -5877,6 +5899,28 @@ const OLD_TESTAMENT = {
           ["man_green_sad", 164, 110, { bows: true }],
           ["old_woman_standing", 236, 104, LEFT],
           ["wheat_tall", 314, 90, { y: 194, loop: "" }],
+        ],
+      ],
+      [
+        13,
+        "The soldiers carry away the gold, the silver and the bronze from God’s temple. They take it all to Babylon.",
+        "wilderness_desert_road",
+        [
+          ["soldier_standing", 70, 108, { comes: -1 }],
+          ["donkey_saddled", 168, 92, { y: 194, comes: -1 }],
+          ["soldier_standing", 262, 108, { comes: -1 }],
+        ],
+        { hush: true },
+      ],
+      [
+        24,
+        "A man named Gedaliah takes care of the people who are left. He tells them not to be afraid. They can live in the land.",
+        "hill_country_olive_fig_trees",
+        [
+          ["man_blue", 92, 114, { talks: true }],
+          ["man_green_sad", 194, 108, LEFT],
+          ["old_woman_standing", 256, 104, LEFT],
+          ["youth_rust", 314, 96, LEFT],
         ],
       ],
       [
