@@ -23,6 +23,9 @@ const twoFullBoats = () => ({
   ],
 });
 
+// The top of the temple, high above the city: a stone roof with a golden edge (Matthew 4:5).
+const templeRoof = `<g stroke="#7a5530" stroke-width="1.6" stroke-linejoin="round"><path d="M-4 126 H 364 V 206 H -4 Z" fill="#ecd9b0"/><path d="M-4 66 H 66 V 206 H -4 Z" fill="#e3cd9f"/><path d="M-4 56 H 72 V 67 H -4 Z" fill="#e8b84a"/><path d="M-4 67 H 72 V 72 H -4 Z" fill="#c9973a"/><path d="M-4 98 H 66 M30 72 V 98" fill="none" stroke="#c6a878" stroke-width="1.3"/><path d="M-4 118 H 364 V 128 H -4 Z" fill="#e8b84a"/><path d="M-4 128 H 364 V 133 H -4 Z" fill="#c9973a"/>${Array.from({ length: 9 }, (_, i) => `<path d="M${i * 45 - 9} 118 L ${i * 45} 104 L ${i * 45 + 9} 118 Z" fill="#f2cc66"/>`).join("")}<path d="M-4 156 H 364 M-4 182 H 364 M52 133 L 44 156 M150 133 L 148 156 M246 133 L 250 156 M336 133 L 344 156 M8 156 L -2 182 M98 156 L 92 182 M264 156 L 270 182 M52 182 L 46 206 M176 182 V 206 M304 182 L 312 206" fill="none" stroke="#c6a878" stroke-width="1.3"/></g>`;
+
 export const GROWING = {
   ...GROWING_GOSPELS,
   "GEN.12": {
@@ -255,15 +258,29 @@ export const GROWING = {
       ],
       [
         5,
-        "Next they are at the very top of the temple. The devil tells Jesus to jump. “Do not put the Lord your God to the test,” Jesus says.",
-        "temple_courtyard",
-        [["jesus_adult_solemn", 180, 124, { talks: true }]],
+        "Next they are at the very top of the temple. The devil tells Jesus to jump off. He says God’s angels will catch Him.",
+        "mountain_top",
+        [["jesus_adult_solemn", 180, 118, { y: 176 }]],
+        { behind: templeRoof },
+      ],
+      [
+        7,
+        "Jesus will not do it. “Do not put the Lord your God to the test,” He says.",
+        "mountain_top",
+        [["jesus_adult_solemn", 180, 118, { y: 176, talks: true }]],
+        { behind: templeRoof },
       ],
       [
         8,
-        "From a very high mountain, the devil shows Jesus all the kingdoms of the world. “Worship the Lord your God and serve Him only,” Jesus says.",
+        "From a very high mountain, the devil shows Jesus all the kingdoms of the world. He says he will give them all to Jesus, if Jesus will worship him.",
         "mountain_top",
-        [["jesus_adult_solemn", 180, 122, { talks: true }]],
+        [["jesus_adult_solemn", 236, 116, LEFT]],
+      ],
+      [
+        10,
+        "Jesus tells him to go away! “Worship the Lord your God and serve Him only,” He says.",
+        "mountain_top",
+        [["jesus_adult_solemn", 180, 126, { talks: true }]],
       ],
       [
         11,

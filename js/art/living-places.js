@@ -48,6 +48,11 @@ const lids = (face) => {
 };
 export const signsOfLife = (place) => [...(LIVING_PLACES[place]?.() || []), ...(EYES[place] || []).map(lids)];
 
+// The two olive trees in the hills by day, at dusk and at night, and the tree and bush by the desert road.
+const twoOlives = () => [leaves(2, 0, 124, 72, 62, 74), leaves(270, 20, 84, 54, 318, 78)];
+const desertTrees = () => [leaves(-2, 40, 70, 44, 34, 82), leaves(310, 66, 54, 34, 336, 98)];
+const byTheTomb = () => [leaves(-14, -14, 104, 82, 30, 82), leaves(266, -16, 112, 60, 368, 8)];
+
 const LIVING_PLACES = {
   // Rooms, streets and roads that many stories use
   home_room: () => [cloth(152, 34, 44, 52)],
@@ -56,8 +61,8 @@ const LIVING_PLACES = {
   stone_hall: () => [cloth(222, 14, 96, 128)],
   ancient_city_street: () => [leaves(66, 4, 76, 56, 102, 50)],
   flat_roof_home: () => [leaves(250, 2, 102, 78, 302, 84)],
-  hills_night: () => [stars([128, 8], [176, 30, 0.7], [206, 12, 1], [242, 34, 0.7], [255, 6, 0.8], [330, 9, 0.9], [22, 6, 0.8]), stars([150, 34, 0.7], [190, 6, 0.8], [232, 22, 0.9], [345, 24, 0.7], [118, 24, 0.8])],
-  desert_night: () => [stars([12, 14], [34, 30, 0.7], [92, 8, 1], [140, 22, 0.8], [186, 10, 0.9], [230, 32, 0.7], [334, 12, 0.9]), stars([100, 44, 0.7], [118, 14, 0.8], [164, 38, 0.8], [210, 14, 1], [252, 8, 0.7], [348, 30, 0.8])],
+  hills_night: () => [...twoOlives(), stars([128, 8], [176, 30, 0.7], [206, 12, 1], [242, 34, 0.7], [255, 6, 0.8], [330, 9, 0.9], [22, 6, 0.8]), stars([150, 34, 0.7], [190, 6, 0.8], [232, 22, 0.9], [345, 24, 0.7], [118, 24, 0.8])],
+  desert_night: () => [...desertTrees(), stars([12, 14], [34, 30, 0.7], [92, 8, 1], [140, 22, 0.8], [186, 10, 0.9], [230, 32, 0.7], [334, 12, 0.9]), stars([100, 44, 0.7], [118, 14, 0.8], [164, 38, 0.8], [210, 14, 1], [252, 8, 0.7], [348, 30, 0.8])],
   temple_courtyard: passing(160, 0.1),
   ancient_fortress_gate: () => [leaves(-14, -26, 118, 78, 20, 60)],
   palace_throne: () => [leaves(80, 20, 50, 38, 104, 54), leaves(219, 20, 50, 38, 243, 54)],
@@ -68,6 +73,45 @@ const LIVING_PLACES = {
   village_road: () => [leaves(20, 58, 96, 44, 60, 60), leaves(196, -20, 130, 70, 300, 20)],
   orchard_road: () => [leaves(-24, -26, 160, 90, 40, 74), leaves(270, -22, 90, 74, 325, 66)],
   rocky_spring_oasis: () => [leaves(102, -8, 88, 58, 146, 48), leaves(152, 26, 64, 38, 184, 62), glints("#ffffffc0", [66, 72, 4], [70, 84, 4], [74, 94, 4], [90, 116, 12], [150, 119, 10], [220, 112, 12], [262, 108, 9], [300, 106, 10])],
+  hills_road: () => [leaves(-24, -26, 142, 88, 40, 62), leaves(284, -4, 90, 62, 334, 60)],
+  river_road: () => [leaves(-24, -26, 142, 88, 40, 62), leaves(268, -14, 104, 72, 328, 58), glints("#ffffffb0", [180, 78, 7], [206, 84], [238, 92], [266, 100], [300, 106], [330, 112, 8])],
+  creation_meadow: () => [leaves(-24, -26, 142, 88, 40, 62), leaves(266, -20, 104, 74, 330, 56), glints("#ffffffb0", [168, 82, 7], [186, 88, 8], [204, 74, 6], [212, 90, 7])],
+  stream_ford: () => [leaves(-24, -26, 142, 88, 40, 62), leaves(284, -16, 90, 72, 344, 56), glints("#ffffffb0", [150, 88], [182, 96], [216, 102], [250, 108], [286, 114], [322, 120])],
+  river_bank: () => [leaves(-4, 6, 82, 56, 40, 60), leaves(248, -22, 120, 82, 318, 62), glints("#ffffffc0", [96, 96], [150, 88, 11], [176, 104], [206, 92], [120, 122], [186, 124, 11], [226, 116]), glints("#ffffff90", [72, 104], [134, 76, 8], [214, 72, 8], [164, 134, 11], [240, 128])],
+  desert_hills: () => [leaves(-20, -18, 112, 76, 30, 62), leaves(264, 38, 102, 44, 324, 80)],
+  dark_valley: () => [stars([128, 10], [150, 22, 0.7], [186, 8, 0.9], [214, 26, 0.7], [240, 12, 0.8])],
+  wheat_field_gold: () => [leaves(-16, 24, 74, 84, 14, 104), leaves(-22, 88, 100, 84, 12, 168), leaves(296, 88, 88, 74, 348, 158)],
+  barley_field: () => [...twoOlives()],
+  mountain_in_flood: () => [glints("#ffffffb0", [96, 84], [150, 92, 11], [214, 80], [262, 90, 11], [300, 100], [184, 112, 12], [240, 124, 12], [120, 108]), glints("#ffffff90", [80, 96], [170, 80], [230, 104, 12], [290, 118, 12], [206, 130, 11], [140, 120, 10])],
+  lake_night: () => [glints("#dfe6ff80", [40, 30], [96, 52, 11], [150, 24], [210, 60, 11], [260, 36], [300, 74, 10], [60, 84, 10], [180, 88, 11]), glints("#dfe6ff60", [70, 40, 10], [128, 70, 10], [186, 44], [240, 80, 11], [320, 50], [20, 62], [220, 22])],
+  mountain_after_flood: () => [glints("#ffffffc0", [92, 162, 12], [120, 166, 9], [186, 154, 7], [304, 140, 10], [322, 176, 14], [340, 180, 8])],
+  // Lamps and torches, brighter and softer in turn
+  ancient_temple_interior: () => [ember(43, 72, 40), ember(319, 72, 40), ember(97, 82, 26), ember(266, 82, 26)],
+  temple_night: () => [ember(180, 92, 34)],
+  prison_cell: () => [ember(44, 36, 46), stars([262, 42, 0.8], [318, 26, 0.7], [326, 56, 0.8], [346, 12, 0.7], [286, 20, 0.7])],
+  john_baptist_in_prison: () => [ember(45, 34, 44)],
+  judas_betrayal: () => [ember(293, 68, 26), ember(329, 71, 24)],
+  joseph_interprets_prison_dreams: () => [holy(300, 20, 70, "#fff3c4", 0.35)],
+  mary_with_believers_praying: () => [ember(241, 174, 44), ember(82, 34, 20)],
+  esau_sells_birthright: () => [ember(172, 172, 46)],
+  darkness: () => [ember(155, 128, 44)],
+  passover_mourning: () => [ember(264, 92, 26)],
+  heaven: () => [holy(180, 58, 84, "#fff6cf", 0.6)],
+  // Leaves in the finished paintings, away from everyone in them
+  gethsemane_jesus_praying: () => [leaves(120, -26, 124, 66, 100, 2), leaves(310, 22, 66, 58, 350, 78)],
+  gethsemane_disciples_sleeping: () => [leaves(150, -30, 150, 64, 150, -4)],
+  quiet_landscape: () => [leaves(218, -4, 142, 74, 300, 74)],
+  abraham_promised_land: () => [leaves(54, -28, 116, 56, 60, 0)],
+  mustard_seed_and_tree: () => [leaves(-20, -26, 158, 66, -10, 6)],
+  mary_joseph_journey_bethlehem: () => [leaves(-18, -26, 80, 56, -6, 10)],
+  spies_giant_grapes: () => [leaves(28, -30, 120, 44, 40, -8)],
+  jesus_temptation_wilderness: () => [leaves(-10, -26, 150, 62, 6, 6)],
+  hezekiah_prays_letter: () => [leaves(-24, -22, 122, 62, -10, 14)],
+  creation_day6_animals_people: () => [glints("#ffffffd0", [326, 46, 5], [332, 58, 5], [328, 68, 5], [312, 86, 9], [338, 92, 9])],
+  garden_eden_four_rivers: () => [glints("#ffffffc0", [168, 90, 6], [150, 100, 10], [130, 116, 8], [214, 114, 9], [236, 122, 9], [86, 128, 10], [60, 142, 10], [262, 134, 10], [292, 146, 10], [300, 72, 8]), glints("#ffffffa0", [176, 96, 6], [110, 122, 10], [226, 104, 8], [48, 130, 9], [276, 122, 9], [312, 134, 10], [54, 56, 8], [310, 62, 8])],
+  desert_bend: () => [leaves(28, 28, 78, 44, 62, 74), leaves(270, 36, 84, 42, 318, 78)],
+  tomb_open_without_stone: byTheTomb,
+  tomb_closed: byTheTomb,
   lake_dawn: lake(50, 108),
   nile_bank: lake(50, 108),
   nile_shore: lake(16, 92),
@@ -120,11 +164,11 @@ const LIVING_PLACES = {
   crucifixion_witnesses: () => [tears([123, 114, 1.3])],
   cain_abel_offerings: () => [[flush(62, 88, 11) + flush(92, 84, 8)]],
   // A cloud's shadow passing over open land
-  green_pasture: passing(142),
-  hill_country_olive_fig_trees: passing(140),
-  wilderness_desert_road: passing(146),
-  desert_road_dawn: passing(146, 0.13),
-  desert_dusk: passing(146, 0.13),
-  hills_dusk: passing(144, 0.13),
-  sea_of_galilee: passing(156),
+  green_pasture: () => [...passing(142)(), ...twoOlives()],
+  hill_country_olive_fig_trees: () => [...passing(140)(), leaves(-18, -24, 156, 96, 30, 62), leaves(262, -24, 110, 82, 346, 62)],
+  wilderness_desert_road: () => [...passing(146)(), ...desertTrees()],
+  desert_road_dawn: () => [...passing(146, 0.13)(), ...desertTrees()],
+  desert_dusk: () => [...passing(146, 0.13)(), ...desertTrees()],
+  hills_dusk: () => [...passing(144, 0.13)(), ...twoOlives()],
+  sea_of_galilee: () => [...passing(156)(), leaves(-22, -22, 128, 82, 10, 60), leaves(296, -18, 90, 70, 366, 18), glints("#ffffffb0", [60, 80], [96, 92, 8], [128, 78, 7], [150, 100], [184, 86, 8], [206, 104, 7], [226, 78])],
 };

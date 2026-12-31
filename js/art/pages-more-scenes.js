@@ -4578,7 +4578,7 @@ const MORE_SCENES = {
         ],
       ],
       [
-        3,
+        4,
         "Some Jewish leaders come to ask Jesus for help. They say the officer loves their people, and so Jesus goes with them.",
         "ancient_city_street",
         [
@@ -6326,7 +6326,7 @@ const MORE_SCENES = {
         "temple_courtyard",
         [
           ["jesus_adult_solemn", 100, 120, { talks: true }],
-          ["elder_white", 226, 112, LEFT],
+          ["man_blue", 226, 112, LEFT],
           ["elder_red", 298, 110, LEFT],
         ],
       ],
