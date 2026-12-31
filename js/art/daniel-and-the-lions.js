@@ -1,5 +1,6 @@
 // Daniel and the lions' den, the whole of Daniel 6: the unfair law, the open window, the night in the den,
 // and the king who runs there at dawn. The moment he is thrown in is in lions-den.js.
+import { seenFrom } from "./baby-moses.js";
 import { DEN_SECONDS, daniel } from "./lions-den.js";
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { fromTo, puff, timeline, walking } from "./real-motion.js";
@@ -11,8 +12,11 @@ const shows = (start, end) => ({ [`0-${start}`]: [0, 0, 0], [`${end}-100`]: [0, 
 const leaves = (start, end) => ({ [`0-${start}`]: [0, 0, 1], [`${end}-100`]: [0, 0, 0] });
 
 // The three leaders who are against Daniel.
-const MEN = [["official_plum", 0, 190, 116], ["levi", 54, 192, 114], ["judah", 104, 190, 112]];
+const MEN = [["levi", 58, 178, 104], ["official_plum", 0, 190, 116], ["dan", 104, 195, 116]];
 const men = (x, { flip = true, size = 1 } = {}) => MEN.map(([name, dx, y, tall], i) => put(name, x + dx * size, y, tall * size, { flip, loop: "breathe", wait: i * 2 }));
+// The leaders of the whole kingdom, many of them, in groups before the throne: [name, x, y, size, faces left].
+const LEADERS = [["reuben", 226, 136, 50], ["simeon", 246, 140, 54, true], ["benjamin", 270, 136, 50], ["judah", 292, 141, 54, true], ["simeon", 318, 137, 52], ["reuben", 340, 142, 56, true], ["benjamin", 24, 140, 54], ["reuben", 44, 136, 50, true], ["judah", 150, 134, 48], ["simeon", 172, 138, 50, true], ["benjamin", 306, 154, 64, true], ["reuben", 332, 160, 68, true], ["simeon", 256, 154, 62, true]];
+const leaders = (some = LEADERS) => some.map(([name, x, y, size, flip], i) => put(name, x, y, size, { flip, still: true, loop: i % 3 ? "" : "breathe" }));
 const menWalk = (seconds, x, along, [from, to]) =>
   MEN.map(([name, dx, y, size], i) => walking(seconds, [put(name, x + dx, y, size, LEFT)], [[from + i * 0.3, x + dx, y], [to + i * 0.3, x + dx + along, y]], { step: 0.46 + i * 0.05, held: [along, 0] }));
 
@@ -120,7 +124,7 @@ const angelComes = () => {
     ...turning(BACK, 4.4),
     put("angel_standing", 238, 176, 128, { ...air, ...LEFT, loop: "breathe", at: shows(10, 30) }),
     put("daniel_troubled", 146, 182, 114, { at: leaves(30, 36), held: [0, 0, 0] }),
-    put("daniel_relief", 146, 182, 114, { loop: "breathe", at: shows(30, 36) }),
+    put("daniel_standing", 146, 182, 114, { loop: "breathe", at: shows(30, 36) }),
     ...turning(FRONT, 6.2),
   ];
 };
@@ -158,31 +162,31 @@ const liftedOut = () => [
 ];
 
 const DAN_6 = [
-  { from: 1, words: "Darius is king. He chooses 120 leaders to help him rule, and three men to watch over them. Daniel is one of the three.", seconds: 10, parts: [backdrop("palace_throne"), someone("darius_talking", 92, { size: 144 }), someone("daniel_standing", 192, { size: 122, ...LEFT }), someone("levi", 254, { size: 116, ...LEFT }), someone("judah", 316, { size: 114, ...LEFT })] },
-  { from: 3, words: "Daniel does such good work that the king plans to put him in charge of the whole kingdom.", seconds: 9, parts: [backdrop("palace_throne"), someone("darius_talking", 116, { size: 146 }), someone("daniel_standing", 246, { size: 128, ...LEFT })] },
-  { from: 4, words: "The other leaders look for something Daniel has done wrong. They can’t find anything! He can be trusted, and he is careful in his work.", seconds: 10, parts: [backdrop("palace_windows"), someone("daniel_serious", 74, { size: 122 }), put("scroll_on_reading_stand", 142, 190, 70), ...men(222)] },
-  { from: 5, words: "So they think of Daniel’s God. They know he will always obey God first. They make a plan to trap him.", seconds: 10, parts: [backdrop("palace_windows"), paint(shadow(0.26)), put("official_plum", 112, 190, 124, { loop: "breathe" }), put("levi", 196, 192, 122, { ...LEFT, loop: "breathe", wait: 2 }), put("judah", 268, 190, 120, { ...LEFT, loop: "breathe", wait: 4 })] },
+  { from: 1, words: "Darius is king. He chooses 120 leaders to help him rule, and three men to watch over them. Daniel is one of the three.", seconds: 10, parts: [seenFrom([180, 100, 1], [186, 108, 1.12], [backdrop("palace_throne"), ...leaders(), someone("darius_talking", 96, { size: 144 }), someone("daniel_standing", 188, { size: 114, ...LEFT }), someone("levi", 238, { size: 108, y: 186, ...LEFT }), someone("dan", 292, { size: 114, y: 196, ...LEFT })])] },
+  { from: 3, words: "Daniel does such good work that the king plans to put him in charge of the whole kingdom.", seconds: 9, parts: [seenFrom([180, 100, 1.1], [184, 112, 1.4], [backdrop("palace_throne"), someone("darius_talking", 130, { size: 140, talks: true }), someone("daniel_standing", 232, { size: 118, ...LEFT })])] },
+  { from: 4, words: "The other leaders look for something Daniel has done wrong. They can’t find anything! He can be trusted, and he is careful in his work.", seconds: 10, parts: [seenFrom([200, 100, 1.02], [186, 104, 1.12], [backdrop("palace_windows"), put("scroll_on_reading_stand", 134, 194, 74), someone("daniel_standing", 72, { size: 122 }), ...men(222)])] },
+  { from: 5, words: "So they think of Daniel’s God. They know he will always obey God first. They make a plan to trap him.", seconds: 10, parts: [seenFrom([180, 100, 1.1], [180, 108, 1.42], [backdrop("palace_windows"), paint(shadow(0.26)), put("dan", 182, 180, 112, { loop: "breathe", wait: 1 }), someone("official_plum", 118, { size: 122, y: 192, talks: true }), put("levi", 240, 194, 118, { ...LEFT, loop: "breathe", wait: 2 })])] },
   { from: 6, words: "They go to the king. “O King Darius, may you live forever!” they say. They ask him to make a new law.", seconds: COME, parts: askTheKing() },
   { from: 7, words: "For thirty days, everyone may pray only to the king. Anyone who prays to someone else must go to the lions! And King Darius signs it.", seconds: LAW, parts: theLaw() },
   { from: 10, words: "Daniel hears about the new law. He goes home to his upstairs room, where the windows open toward Jerusalem.", seconds: HOME, parts: goesHome() },
   { from: 10, words: "He gets down on his knees, prays, and thanks God. He does it three times a day, just as he always has.", seconds: 12, parts: threeTimes() },
   { from: 11, words: "The men come together, and they find Daniel praying and asking God for help.", seconds: FIND, parts: theyFindHim() },
-  { from: 13, words: "They hurry to tell the king. “He still makes his petition three times a day,” they say. That means Daniel is still praying!", seconds: 10, parts: [backdrop("palace_throne"), someone("darius_worried", 88, { size: 144 }), ...men(208)] },
+  { from: 13, words: "They hurry to tell the king. “He still makes his petition three times a day,” they say. That means Daniel is still praying!", seconds: 10, parts: [seenFrom([200, 100, 1.02], [186, 106, 1.16], [backdrop("palace_throne"), someone("darius_worried", 88, { size: 144 }), ...men(208)])] },
   { from: 14, words: "The king is very upset. He wants to save Daniel, and he tries everything he can until the sun goes down.", seconds: PACE, parts: untilSundown() },
-  { from: 15, words: "But the men come back. They tell him the king’s law can never be changed.", seconds: 10, parts: [backdrop("palace_throne"), paint(sunset), someone("darius_worried", 88, { size: 144 }), ...men(208)] },
-  { from: 16, words: "The king has to obey his own law. “May your God, whom you serve continually, deliver you!” he tells Daniel.", seconds: 10, parts: [backdrop("desert_dusk"), ...opening(284, 178), someone("darius_worried", 104, { size: 142 }), someone("daniel_troubled", 214, { size: 124, ...LEFT })] },
+  { from: 15, words: "But the men come back. They tell him the king’s law can never be changed.", seconds: 10, parts: [seenFrom([120, 104, 1.34], [186, 100, 1.02], [backdrop("palace_throne"), paint(sunset), someone("darius_worried", 88, { size: 144 }), ...men(208)])] },
+  { from: 16, words: "The king has to obey his own law. “May your God, whom you serve continually, deliver you!” he tells Daniel.", seconds: 10, parts: [seenFrom([180, 100, 1.02], [176, 108, 1.2], [backdrop("desert_dusk"), ...opening(290, 180), put("soldier_standing_worried", 262, 160, 92, { ...LEFT, loop: "breathe" }), someone("darius_worried", 104, { size: 142 }), someone("daniel_troubled", 206, { size: 118, ...LEFT })])] },
   { from: 16, words: "Daniel is thrown into the lions’ den, and a stone covers the opening.", seconds: DEN_SECONDS, parts: daniel() },
   { from: 17, words: "The king presses his ring into the stone to seal it, and his nobles do too. Now nobody can change anything.", seconds: SEAL, parts: sealed() },
   { from: 18, words: "The king goes back to his palace. He will not eat, he wants no music, and he cannot sleep all night.", seconds: NIGHT, parts: noSleep() },
   { from: 18, words: "But Daniel is not alone. God sends His angel to shut the lions’ mouths, and they do not hurt him.", seconds: ANGEL, parts: angelComes() },
   { from: 19, words: "As soon as it begins to get light, the king gets up and hurries to the lions’ den.", seconds: HURRY, parts: hurries() },
-  { from: 20, words: "He calls out sadly, “O Daniel, servant of the living God, has your God, whom you serve continually, been able to deliver you from the lions?”", seconds: 11, parts: [backdrop("desert_road_dawn"), ...stone(292, 170, 118), someone("darius_worried", 150, { size: 150 })] },
+  { from: 20, words: "He calls out sadly, “O Daniel, servant of the living God, has your God, whom you serve continually, been able to deliver you from the lions?”", seconds: 11, parts: [seenFrom([200, 104, 1.1], [222, 118, 1.4], [backdrop("desert_road_dawn"), ...stone(292, 170, 118), someone("darius_worried", 196, { size: 144, talks: true })])] },
   { from: 21, words: "Then a voice comes from the den! “O king, may you live forever! My God sent His angel and shut the mouths of the lions.”", seconds: 11, parts: answers() },
   { from: 23, words: "The king is overjoyed! He tells his men to lift Daniel out of the den.", seconds: LIFT, parts: liftedOut() },
-  { from: 23, words: "There is not a scratch on him, because Daniel trusted in his God.", seconds: 10, parts: [backdrop("desert_road_dawn"), ...opening(284, 178), someone("darius_joyful", 112, { size: 144 }), someone("daniel_joyful", 218, { size: 126, ...LEFT })] },
-  { from: 25, words: "King Darius writes to people in every land. He tells them to honor the God of Daniel. “For He is the living God, and He endures forever.”", seconds: 11, parts: [backdrop("palace_windows"), someone("darius_talking", 92, { size: 142 }), put("scroll_on_reading_stand", 164, 190, 74), someone("daniel_standing", 246, { size: 126, ...LEFT })] },
-  { from: 27, words: "“He delivers and rescues; He performs signs and wonders in the heavens and on the earth,” the king writes.", seconds: 11, parts: [backdrop("desert_night"), paint(starlight(30, 80), { loop: "glow" }), someone("darius_joyful", 126, { size: 144 }), someone("daniel_relief", 234, { size: 126, ...LEFT })] },
-  { from: 28, words: "And Daniel does well all through the time that Darius is king.", seconds: 10, parts: [backdrop("palace_windows"), someone("daniel_joyful", 180, { size: 146 })] },
+  { from: 23, words: "There is not a scratch on him, because Daniel trusted in his God.", seconds: 10, parts: [seenFrom([180, 100, 1.02], [168, 108, 1.22], [backdrop("desert_road_dawn"), ...opening(290, 180), put("soldier_standing", 256, 160, 92, { ...LEFT, loop: "breathe" }), someone("darius_joyful", 112, { size: 144 }), someone("daniel_joyful", 204, { size: 120, ...LEFT })])] },
+  { from: 25, words: "King Darius writes to people in every land. He tells them to honor the God of Daniel. “For He is the living God, and He endures forever.”", seconds: 11, parts: [seenFrom([176, 100, 1.02], [166, 114, 1.34], [backdrop("palace_windows"), someone("darius_talking", 98, { size: 140, talks: true }), put("scroll_on_reading_stand", 172, 194, 78), someone("daniel_standing", 246, { size: 122, ...LEFT })])] },
+  { from: 27, words: "“He delivers and rescues; He performs signs and wonders in the heavens and on the earth,” the king writes.", seconds: 11, parts: [seenFrom([180, 120, 1.24], [180, 84, 1.06], [backdrop("desert_night"), paint(starlight(30, 80), { loop: "glow" }), someone("darius_talking", 120, { size: 138 }), someone("daniel_standing", 208, { size: 118 })])] },
+  { from: 28, words: "And Daniel does well all through the time that Darius is king.", seconds: 10, parts: [seenFrom([180, 110, 1.3], [180, 100, 1.02], [backdrop("palace_throne"), ...leaders(LEADERS.slice(0, 10)), someone("darius_talking", 88, { size: 134 }), someone("reuben", 312, { size: 108, y: 194, ...LEFT }), someone("benjamin", 262, { size: 104, y: 186, ...LEFT }), someone("daniel_joyful", 182, { size: 130 })])] },
 ];
 
 export const danielAndTheLions = (chapter) =>
