@@ -544,6 +544,41 @@ export const PARTS = {
     reflect: "What do you call to mind when you need hope?",
   },
   exile: {
+    focus: {
+      heading: "Along the way",
+      at: "DAN.1",
+      verses: "1-21",
+      title: "New names, new city",
+      quote: "But Daniel made up his mind that he would not defile himself with the king’s food or wine.",
+      read: "Babylon has taken the best young men of Judah and set out to make them its own. They get new names, a new language, new books and food from the king's table. Daniel learns the language and answers to the name. At the food, he stops. Even then he asks politely, and he offers a test. He'll be in that city for the rest of his working life.",
+      asks: [
+        ["A way in", "What would you miss first if you had to start over in a country you didn't choose?"],
+        [
+          "Think it through",
+          "Daniel accepts some of what Babylon gives him and refuses one thing. What do you notice about where he draws the line, and how he goes about it?",
+        ],
+        [
+          "Connect it",
+          "Read Jeremiah 29:4–7, a letter to people taken to Babylon. How do Daniel and the families in the tablets fit with what it tells them to do? What might have been hard about hearing it?",
+        ],
+        ["Pull it together", "How can someone belong to a place, work for its good, and still not be shaped by it? Where do you face that yourself?"],
+      ],
+      outside: {
+        before: 3,
+        title: "The ones who stayed",
+        read: "Clay tablets from Babylonia show Judean families living there long after the exile began. A new study led by Tova Ganzel looks at why many stayed when they could have gone home. Some had land and property to pass on to their children. Even so, many still owed the state taxes and labor.",
+        from: [
+          {
+            who: "Nisha Zahid, Greek Reporter, November 20, 2026",
+            url: "https://greekreporter.com/2026/11/20/new-study-ancient-judeans-persian-rule/",
+          },
+        ],
+      },
+      live: {
+        try: "Do one good thing for the place where you live, even if it has never quite felt like home.",
+        pray: "Pray for your town by name. Then ask God to show you the one thing you shouldn't give up.",
+      },
+    },
     at: "ISA.43",
     think: [
       { about: "Everyday life", ask: "Where have you felt far from home, even if you hadn't moved?" },
@@ -556,6 +591,44 @@ export const PARTS = {
     reflect: "What are you going through that you'd rather go around?",
   },
   return: {
+    focus: {
+      heading: "Along the way",
+      at: "EZR.3",
+      verses: "8-13",
+      title: "One sound, two feelings",
+      quote: "The people could not distinguish the shouts of joy from the sound of weeping",
+      read: "The first temple has been gone for about fifty years. Now a small group has come home, and the foundation of a new one is down. The trumpets play. Younger people, who never saw the old temple, shout for joy. Many of the oldest people, who did, weep out loud. Nobody tells either group to stop.",
+      asks: [
+        ["A way in", "Have you ever gone back to a place that had changed? What did you feel first?"],
+        [
+          "Think it through",
+          "Ezra tells us that the old people wept, but not why. What reasons can you think of? Which ones fit best with verses 11 to 13?",
+        ],
+        [
+          "Connect it",
+          "The carpenters in Paris had drawings to follow, and could make the roof the same again. Read Haggai 2:3–9. What does God say to people whose new building will never look like the old one?",
+        ],
+        [
+          "Pull it together",
+          "When something precious is lost, when is it right to rebuild it as it was, and when is it time for something new? How would you decide?",
+        ],
+      ],
+      outside: {
+        before: 3,
+        title: "A roof made twice",
+        read: "Fire destroyed most of the oak roof frame of Notre-Dame in Paris in 2019. More than 60 carpenters made it again, with about 1,300 oaks and hand axes, following drawings made before the fire. One of them, Rémy Desmonts, remembered everyone gathered around something “bigger than all of us.”",
+        from: [
+          {
+            who: "Hannah McGivern, The Art Newspaper, December 2, 2024",
+            url: "https://theartnewspaper.com/2024/12/02/green-wood-axes-and-oaks-how-ancient-skills-helped-to-raise-notre-dames-new-roof",
+          },
+        ],
+      },
+      live: {
+        try: "Ask someone older what they miss, and someone younger what they're excited about. Just listen.",
+        pray: "Bring God something you've lost and something you're glad about, both in the same prayer.",
+      },
+    },
     at: "EZR.3",
     think: [
       { about: "Everyday life", ask: "When have you felt glad and sad at the very same moment?" },
@@ -1404,6 +1477,44 @@ export const PARTS = {
     reflect: "What is one small, wise thing you could do today?",
   },
   suffering: {
+    focus: {
+      heading: "The whole person",
+      at: "JOB.2",
+      verses: "11-13",
+      title: "Seven days on the ground",
+      quote: "no one spoke a word to him because they saw how intense his suffering was",
+      read: "Job has lost his children, his work and his health. Three friends hear about it, leave home and meet up so they can go to him together. From far off, they hardly know him. They weep, they tear their robes, and they sit down on the ground beside him. For a week, nobody says a word. The talking comes later, and it goes badly.",
+      asks: [
+        ["A way in", "When you were hurting, what did somebody do that you still remember?"],
+        [
+          "Think it through",
+          "Make a list of everything the friends do in these three verses. Which of those things would the writers of the article recommend? What did the friends understand here without being taught?",
+        ],
+        [
+          "Connect it",
+          "Read Job 16:1–6. These are the same friends, and now Job calls them “miserable comforters.” What do you think went wrong between chapter 2 and chapter 16?",
+        ],
+        [
+          "Pull it together",
+          "Read 2 Corinthians 1:3–5. Paul says that comfort is something we receive and pass on. What have you received that could help someone else? How would you know when to speak, and when to sit?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "More grounding than words",
+        read: "Two teachers at the University of Nevada, Reno, were asked what to say when someone has died. They suggest naming the person, offering to listen, and coming back when you said you would. Rides, groceries and errands count too. “Concrete help,” they write, “is often more grounding than words.”",
+        from: [
+          {
+            who: "Jenna Dewar and Emilio Parga, Nevada Today, November 20, 2025",
+            url: "https://www.unr.edu/nevada-today/news/2025/atp-what-should-you-say-when-someone-has-died",
+          },
+        ],
+      },
+      live: {
+        try: "Think of someone who is having a hard time. Offer one definite thing, on a definite day.",
+        pray: "Sit quietly with God for a few minutes. You don't have to find any words.",
+      },
+    },
     at: "2CO.4",
     think: [
       { about: "With others", ask: "When you were hurting, who helped just by being there?" },
@@ -1416,6 +1527,44 @@ export const PARTS = {
     reflect: "What has kept you going when you had no answers?",
   },
   justice: {
+    focus: {
+      heading: "The whole person",
+      at: "LUK.10",
+      verses: "25-37",
+      title: "On the same road",
+      quote: "But when a Samaritan on a journey came upon him, he looked at him and had compassion.",
+      read: "A man who knows the law well asks who his neighbor is. Jesus answers with a road, a robbery and three travelers. All three see the wounded man. Two cross to the other side. The third is a Samaritan, from a people the man asking would not have expected to be the hero. He stops, and it costs him oil, wine, time and money.",
+      asks: [
+        ["A way in", "When did a stranger last help you? What did it cost them?"],
+        [
+          "Think it through",
+          "Jesus doesn't say why the priest and the Levite passed by. What does the seminary experiment make you wonder about them? What does it make you wonder about yourself?",
+        ],
+        [
+          "Connect it",
+          "Read Leviticus 19:33–34 and Micah 6:8. What do these add to the answer the man gave Jesus in verse 27? Where do you see them happening on this road?",
+        ],
+        [
+          "Pull it together",
+          "The man asks, “Who is my neighbor?” Jesus asks who was a neighbor. What changes when the question is turned around? Who comes to mind when you ask it that way?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "Late for a talk on helping",
+        read: "In a study published in 1973, theology students were on their way to a talk about helping others. Each one passed a person slumped over in pain. Of those who had been told they had time to spare, 63 percent stopped to help. Of those who had been told they were late, 10 percent did.",
+        from: [
+          {
+            who: "Emiliana R. Simon-Thomas, Greater Good Magazine, November 13, 2019",
+            url: "https://greatergood.berkeley.edu/article/item/do_we_have_an_instinctive_urge_to_be_kind",
+          },
+        ],
+      },
+      live: {
+        try: "Leave ten minutes early one day this week. Use them for whoever needs them.",
+        pray: "Ask God whom you've been walking past. Ask Him for the time, and for the heart, to stop.",
+      },
+    },
     at: "AMO.5",
     think: [
       { about: "In the world", ask: "Dr. Martin Luther King Jr. used this verse in his 1963 speech in Washington. Why do you think he chose it?" },

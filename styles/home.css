@@ -552,7 +552,7 @@ body:is([data-view="path"], [data-view="books"]) .read-mode { display: none; }
 #pathView#pathView .ps-row[data-study] .ps-pct { justify-self: end; font-size: .8rem; white-space: nowrap; }
 #pathView#pathView .ps-row[data-study] .ps-name { grid-row: 3; grid-column: 1 / -1; line-height: 1.25; }
 @media (max-width: 559.98px) {
-  #pathView#pathView .ps-row[data-study] { padding: 5px 9px; gap: 1px 6px; }
+  #pathView#pathView .ps-row[data-study] { padding: 5px 8px; gap: 1px 5px; }
   .ps-kind { grid-row: 1; grid-column: 2; font-size: .74rem; }
   /* Too narrow for "3 read" beside the name; You're on says it below. */
   .ps-pct.is-count { display: none; }

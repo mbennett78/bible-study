@@ -87,6 +87,8 @@ export const GROUP_STUDIES = {
     "RUT.4": "part:faithful-love",
     "1SA.17": "part:king",
     "PRO.15": "part:wisdom",
+    "JOB.3": "part:suffering",
+    "LUK.12": "part:justice",
   },
   chronological: {
     "GEN.14": "part:beginnings",
@@ -96,6 +98,8 @@ export const GROUP_STUDIES = {
     "1KI.8": "part:solomon",
     "1KI.14": "part:divided",
     "2KI.20": "part:last-kings",
+    "DAN.3": "part:exile",
+    "EZR.3": "part:return",
     "LUK.21": "part:jesus",
   },
   audience: {
