@@ -74,6 +74,7 @@ const FILES = [
   "js/art/picture-book.js",
   "js/art/prison-doors.js",
   "js/art/queen-esther.js",
+  "js/art/rahabs-window.js",
   "js/art/real-motion.js",
   "js/art/rebekah-at-the-well.js",
   "js/art/ruth-and-boaz.js",
