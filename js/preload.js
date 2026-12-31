@@ -24,6 +24,7 @@ const FILES = [
   "js/art/gideon.js",
   "js/art/goliath-falls.js",
   "js/art/good-samaritan.js",
+  "js/art/growing-books.js",
   "js/art/hannah-and-samuel.js",
   "js/art/in-the-beginning.js",
   "js/art/jacob-and-esau.js",
