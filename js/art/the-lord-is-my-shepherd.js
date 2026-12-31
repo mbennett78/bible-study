@@ -39,26 +39,20 @@ const drops = [[104, 0.8], [118, 1.7], [110, 2.7], [124, 3.6], [112, 4.6]].map((
 
 // The cup fills to the brim, and runs over.
 const OVER = 11;
-// Wine over the front of the rim in soft drips: [x, how far down, half its width] for each one.
-const spill = (drips, start) => {
-  const edge = (x) => 88 + 11 * Math.sqrt(Math.max(0, 1 - ((x - 180) / 52) ** 2)); // the front of the rim
-  const shape = drips.map(([x, low, w]) => `L ${x - w * 1.7} ${edge(x - w * 1.7) + 5} C ${x - w} ${edge(x) + 7}, ${x - w} ${edge(x) + 14}, ${x - w} ${low - w} A ${w} ${w} 0 0 0 ${x + w} ${low - w} C ${x + w} ${edge(x) + 14}, ${x + w} ${edge(x) + 7}, ${x + w * 1.7} ${edge(x + w * 1.7) + 5}`).join(" ");
-  const light = drips.map(([x, low, w]) => `M ${x - w * 0.3} ${edge(x) + 10} V ${low - w * 1.4}`).join(" ");
-  return paint(`<path d="M132 86 ${shape} L 228 86 Q 180 112 132 86 Z" fill="#8c1c3f" stroke="#4d0c22" stroke-width="1.6" stroke-linejoin="round"/><path d="${light}" fill="none" stroke="#d0708c" stroke-width="2" stroke-linecap="round" opacity=".8"/>`, {
-    around: [180, 90],
-    at: timeline(OVER)([0, start, start + 1.3, OVER], (t) => [0, 0, t > start ? 1 : 0]),
-  });
-};
+// Wine over the front of the rim, a little farther down each time.
+const picture = (name, x, y, width, height) => `<image href="img/kids/${name}.webp" x="${x}" y="${y}" width="${width}" height="${height}"/>`;
+const spill = (stage, start) =>
+  paint(picture(`cup_overflows_${stage}`, 125, 82, 110, 106), { at: timeline(OVER)([0, start, start + 1.3, OVER], (t) => [0, 0, t > start ? 1 : 0]) });
 const cup = [
   backdrop("home_room"),
   paint(shadow(0.12)),
-  paint(`<rect x="60" y="170" width="240" height="30" fill="#9a6234" stroke="#5b3a1e" stroke-width="2"/><path d="M60 178 H300" stroke="#6f4424" stroke-width="1.6"/>`),
+  paint(prop("wide_table", 56, 166, 248, 45)),
   paint(shine(180, 96, 92, "#ffe9a8", 0.8), { loop: "glow" }),
-  paint(`<ellipse cx="180" cy="176" rx="70" ry="7" fill="#7d1636"/><path d="M130 174 q 20 -3 42 0" fill="none" stroke="#c96a86" stroke-width="1.6" stroke-linecap="round"/>`, { around: [180, 176], at: timeline(OVER)([0, 5, 8.6, OVER], (t) => [0, 0, t > 5 ? 1 : 0, t > 8 ? 1 : 0.4]) }),
+  paint(picture("cup_pool", 104, 167, 152, 21), { around: [180, 176], at: timeline(OVER)([0, 5, 8.6, OVER], (t) => [0, 0, t > 5 ? 1 : 0, t > 8 ? 1 : 0.4]) }),
   put("cup_wine", 180, 180, 130, { ...air, loop: "" }),
-  spill([[148, 108, 5], [170, 112, 6], [194, 110, 5], [213, 107, 4]], 1.6),
-  spill([[148, 128, 6], [170, 142, 7], [194, 124, 6], [213, 134, 5]], 3.2),
-  spill([[148, 158, 7], [170, 178, 8], [194, 146, 7], [213, 174, 6]], 4.8),
+  spill(1, 1.6),
+  spill(2, 3.2),
+  spill(3, 4.8),
 ];
 
 const enemies = [[312, 146], [340, 149]].map(([x, y], i) => put("soldier_standing", x, y, 46, { ...LEFT, loop: "breathe", wait: i }));
@@ -76,16 +70,16 @@ export const SHEPHERD = {
   paths: scene(12, backdrop("wilderness_desert_road"), ...flock(12, 110, 262, { size: 112, end: 0.5, up: -66 })),
   valley: scene(12, backdrop("dark_valley"), paint(shadow(0.2)), ...flock(12, 30, 206, { size: 110, sheep: FLOCK.slice(0, 2) })),
   withMe: scene(11, seenFrom([180, 100, 1], [186, 116, 1.26], [
-    backdrop("dark_valley"), paint(beam(186, 210), { at: shows(5, 45) }), paint(shine(186, 130, 110, "#ffeeb8", 0.7), { at: shows(5, 45) }), put("lamb", 252, 186, 52, { ...LEFT, loop: "breathe", wait: 2 }), someone("david", 186, { size: 118 }), put("lamb", 128, 197, 60, { loop: "breathe" }),
+    backdrop("dark_valley"), paint(beam(186, 210), { at: shows(5, 45) }), paint(shine(186, 130, 110, "#ffeeb8", 0.7), { at: shows(5, 45) }), put("lamb", 252, 186, 52, { ...LEFT, loop: "breathe", wait: 2 }), someone("david_ready", 186, { size: 118 }), put("lamb", 128, 197, 60, { loop: "breathe" }),
   ])),
   staff: scene(10, seenFrom([180, 100, 1], [172, 112, 1.34], [
     backdrop("dark_valley"), paint(starlight(26, 70), { loop: "glow" }), paint(beam(180, 220)), put("lamb", 262, 180, 50, { ...LEFT, loop: "breathe", wait: 2 }), put("david_shepherd", 162, 194, 124, { loop: "breathe" }), put("lamb", 226, 197, 62, { ...LEFT, loop: "breathe" }),
   ])),
-  table: scene(10, backdrop("hills_dusk"), paint(beam(160, 170)), ...enemies, someone("david", 72, { size: 116 }), put("feast_table", 196, 198, 178, { ...air, loop: "" })),
+  table: scene(10, backdrop("hills_dusk"), paint(beam(160, 170)), ...enemies, put("david_glad", 176, 176, 104, { ...air, loop: "breathe" }), put("feast_table", 176, 206, 240, { ...air, loop: "" })),
   oil: scene(POUR, seenFrom([180, 100, 1], [122, 104, 1.7], [
-    backdrop("home_room"), paint(beam(114, 120)), paint(shine(114, 92, 62, "#ffe08a", 0.85), { loop: "glow" }), paint(OIL), someone("david", 114, { size: 124 }), ...drops,
+    backdrop("home_room"), paint(beam(114, 120)), paint(shine(114, 92, 62, "#ffe08a", 0.85), { loop: "glow" }), paint(OIL), someone("david_glad", 114, { size: 124 }), ...drops,
   ])),
-  cup: scene(OVER, seenFrom([180, 116, 1.25], [180, 112, 1.75], cup)),
+  cup: scene(OVER, seenFrom([180, 104, 1], [180, 118, 1.3], cup)),
   goodness: scene(12, backdrop("desert_road_dawn"), paint(shine(300, 60, 120, "#fff0b8", 0.7), { loop: "glow" }), ...flock(12, 40, 246, { size: 116 })),
   house: scene(12, backdrop("hills_dusk"), paint(beam(236, 190)), together([put("tabernacle_sanctuary", 252, 178, 176, { ...air, loop: "" })]), ...flock(12, 10, 112, { size: 112, sheep: [[-54, 197, 50]] })),
 };

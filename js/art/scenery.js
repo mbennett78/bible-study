@@ -178,6 +178,9 @@ const farOff = (name, x, y, wide) => `<image href="img/kids/${name}.webp" x="${x
 export const crowd = (x, y, wide, mood = "calm") => farOff(`israel_crowd_${mood}`, x, y, wide);
 export const army = (x, y, wide, side = "israel") => farOff(`army_${side}`, x, y, wide);
 
+// A stroke of lightning; x: its middle, y: where it leaves the cloud.
+export const lightning = (x, y, wide, high) => `<image href="img/kids/lightning_stroke.webp" x="${x - wide / 2}" y="${y}" width="${wide}" height="${high}"/>`;
+
 // A hole in the ground, with loose earth and small stones around its edge.
 export const pit = (x, y, wide) => {
   const tall = wide * 0.24;
