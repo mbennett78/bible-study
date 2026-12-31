@@ -3,7 +3,7 @@
 import { backdrop, changes, paint, put, someone, storybook, together } from "./picture-book.js";
 import { flying, foam, fromTo, MOMENT, onFoot, puff, shaking, splash, timeline, walking } from "./real-motion.js";
 import { seenFrom } from "./camera.js";
-import { altar, beam, crowd, rain, shaded, shadow, shine } from "./scenery.js";
+import { altar, beam, crowd, rain, shaded, shadow, shine, prop } from "./scenery.js";
 
 const LEFT = { flip: true };
 const air = { shade: false };
@@ -18,7 +18,7 @@ const seen = (seconds, from, to = seconds + 1) => ({
 
 /* ---------- The brook ---------- */
 const BRINGS = 12;
-const LOAF = `<path d="M-9 0 C -9 -7, 9 -7, 9 0 C 9 4, -9 4, -9 0 Z" fill="#d9a35c" stroke="${INK}" stroke-width="1.4"/><path d="M-4 -4 l2 4 M1 -5 l2 4" stroke="#8a5a2c" stroke-width="1.2"/>`;
+const LOAF = prop("elijah_loaf", -13, -9.2, 26, 16.2);
 const ravenWithBread = (size, places, flip) => [
   flying("raven", BRINGS, size, places, flip),
 ];
@@ -38,7 +38,7 @@ const brookDries = () => [
 ];
 
 /* ---------- The widow ---------- */
-const STICKS = `<g stroke="${INK}" stroke-width="5.4" stroke-linecap="round"><path d="M-18 0 L 16 -5 M-14 -5 L 18 0 M-16 -9 L 12 -10"/></g><g stroke="#9a6b3c" stroke-width="3" stroke-linecap="round"><path d="M-18 0 L 16 -5 M-14 -5 L 18 0 M-16 -9 L 12 -10"/></g>`;
+const STICKS = prop("elijah_sticks", -22, -14, 44, 18);
 const sticks = (x, y) => paint(`<g transform="translate(${x} ${y})">${STICKS}</g>`);
 const flourJar = (x, y, size = 46) => put("flour_jar", x, y, size, still);
 

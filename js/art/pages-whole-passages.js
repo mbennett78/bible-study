@@ -312,8 +312,8 @@ export const WHOLE_PASSAGES = {
         "“You must not strip your vineyard bare or gather its fallen grapes. Leave them for the poor and the foreigner. I am the LORD your God.”",
         "hill_country_olive_fig_trees",
         [
-          ["grapevine", 38, 62, { y: 92, shade: false, loop: "" }],
-          ["grapevine", 322, 62, { y: 86, shade: false, loop: "" }],
+          ["grapevine_growing", 38, 88, { y: 150, loop: "" }],
+          ["grapevine_growing", 322, 88, { y: 150, loop: "" }],
           ["old_woman_standing", 104, 106, { talks: true, start: 5 }],
           ["grapevine", 170, 44, { y: 197, loop: "" }],
           ["young_woman_joyful_gold", 236, 108, { ...LEFT, bows: true }],

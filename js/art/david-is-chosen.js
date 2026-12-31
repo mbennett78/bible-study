@@ -3,18 +3,17 @@ import { music } from "./friends-in-the-fire.js";
 import { backdrop, paint, put, someone, storybook } from "./picture-book.js";
 import { MOMENT, timeline, traveling, walking } from "./real-motion.js";
 import { downTheRoad, GREEN_ROAD } from "./on-the-road.js";
-import { beam, shaded, shine } from "./scenery.js";
+import { beam, shine, prop } from "./scenery.js";
 
 const LEFT = { flip: true };
 const still = { loop: "" };
 const at = (place, ...parts) => [backdrop(place), ...parts];
-const INK = "#4a2c18";
 const HILLS = "hill_country_olive_fig_trees";
 const SAMUEL = "samuel_old";
 const JESSE = "old_man_joyful";
 
 // The horn of oil, lying in an open hand at (0, 0) with its wide end to the right.
-const HORN = shaded(["#f3e2ba", "#d9b780", "#a97a45"], (bone) => `<path d="M-15 -4 C -10 4, 6 6, 17 -4 L 20 -14 C 8 -7, -4 -6, -13 -9 Z" fill="${bone}" stroke="${INK}" stroke-width="1.7" stroke-linejoin="round"/><ellipse cx="18.500" cy="-9" rx="3" ry="5.6" transform="rotate(14 18.500 -9)" fill="#6b4423" stroke="${INK}" stroke-width="1.3"/><path d="M-6 -7.500 V 1.500 M4 -7.500 V 1.500" stroke="#7a2f5c" stroke-width="1.8"/>`);
+const HORN = prop("horn_oil", -19, -19.2, 45.8, 25.9);
 // Samuel holds it out in his open hand; `flip` when he faces right.
 const palm = (x, y, size, flip) => [x + (flip ? 0.36 : -0.36) * size, y - 0.475 * size];
 const samuelWithHorn = (x, size) => {

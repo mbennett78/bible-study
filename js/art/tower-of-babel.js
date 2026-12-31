@@ -3,17 +3,10 @@ import { backdrop, paint, put, someone } from "./picture-book.js";
 import { WORKS, carries, effort } from "./baby-moses.js";
 import { seenFrom } from "./camera.js";
 import { puff } from "./real-motion.js";
-import { tower } from "./scenery.js";
+import { tower, prop } from "./scenery.js";
 
 // A pile of new bricks; (x, y) is the middle of its foot.
-const BRICKS = ["#d9a062", "#c98a4e", "#e3b075", "#cf9558"];
-export const bricks = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="42" ry="4" fill="#3a2414" opacity=".25"/>${[4, 3, 2].flatMap((n, row) =>
-  Array.from({ length: n }, (_, i) => {
-    const left = (i - n / 2) * 19;
-    const top = -(row + 1) * 10;
-    return `<path d="M${left} ${top} l 4 -4 h 18 l -4 4 Z" fill="#efc793" stroke="#5b3a1e" stroke-width="1" stroke-linejoin="round"/><rect x="${left}" y="${top}" width="18" height="10" rx="1.5" fill="${BRICKS[(i + row * 2) % 4]}" stroke="#5b3a1e" stroke-width="1.2"/>`;
-  }),
-).join("")}</g>`;
+export const bricks = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${prop("bricks", -46, -38, 92, 46)}</g>`;
 
 export const RISES = WORKS;
 export const towerRises = () => {

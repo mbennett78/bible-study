@@ -2,7 +2,7 @@
 // water, and the night the jars break.
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { fromTo, MOMENT, onFoot, puff, shaking, timeline, walking } from "./real-motion.js";
-import { altar, army, dreamCloud, flames, shaded, shine, starlight, tent } from "./scenery.js";
+import { altar, army, dreamCloud, flames, shine, starlight, tent, prop } from "./scenery.js";
 
 const LEFT = { flip: true };
 const still = { loop: "" };
@@ -26,7 +26,7 @@ const beatsWheat = () => at(OAK,
   paint(shine(290, 120, 90, "#fff3c4", 0.8), seen(BEATS, 4.5)),
 );
 const FIRE = 12;
-const ROCK = `<path d="M150 194 C 146 178, 158 168, 176 169 C 196 164, 224 168, 226 182 C 230 194, 222 198, 188 198 C 164 199, 152 199, 150 194 Z" fill="#b7a78f" stroke="${INK}" stroke-width="2"/><path d="M164 176 C 176 172, 196 171, 208 174 M170 188 q 12 -4 22 0" stroke="#e0d5c2" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+const ROCK = prop("rock_gideon", 145.2, 162.9, 85.7, 39.6);
 const FOOD = `<ellipse cx="176" cy="169" rx="13" ry="5.5" fill="#d9a35c" stroke="${INK}" stroke-width="1.5"/><ellipse cx="199" cy="168" rx="12" ry="5.5" fill="#a9623c" stroke="${INK}" stroke-width="1.5"/>`;
 const fireFromRock = () => at(OAK,
   someone("gideon_worried", 72, { size: 114 }), paint(ROCK),
@@ -82,7 +82,7 @@ const drinkers = () => at("rocky_spring_oasis",
 );
 const camp = (sway = {}) => [[176, 138, 0.44], [222, 146, 0.5], [270, 138, 0.44], [318, 146, 0.52]].map(([x, y, s]) => paint(tent(x, y, s, true), sway));
 const ROLLS = 12;
-const LOAF = shaded(["#eebf72", "#c98d45", "#9a6129"], (crust) => `<circle r="13" fill="${crust}" stroke="${INK}" stroke-width="1.8"/><path d="M-7 -4 L 3 -8 M-7 3 L 7 -3 M-3 8 L 8 3" stroke="#8a5423" stroke-width="1.8" stroke-linecap="round"/>`);
+const LOAF = prop("loaf_gideon", -17, -17, 34, 34);
 const HITS = 5;
 const breadDream = () => at("hills_night",
   paint(starlight(), { loop: "twinkle" }),
@@ -95,8 +95,8 @@ const breadDream = () => at("hills_night",
 /* ---------- The jars break ---------- */
 const BLAZE = 14;
 const CRASH = 3.6;
-const TORCH = `<path d="M0 0 V -34" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M0 0 V -34" stroke="#94602f" stroke-width="4.2" stroke-linecap="round"/><path d="M-5 -30 h10 l-2 -9 h-6 Z" fill="#6d4526" stroke="${INK}" stroke-width="1.4"/>`;
-const HORN = shaded(["#f6ead0", "#dcbf8c", "#a87a45"], (bone) => `<path d="M0 0 C 9 4, 18 2, 24 -10 L 34 -14 C 34 4, 20 15, 1 6 Z" fill="${bone}" stroke="${INK}" stroke-width="1.7" stroke-linejoin="round"/>`);
+const TORCH = prop("torch", -9, -43, 18, 47);
+const HORN = prop("horn_gideon", -4, -18, 42, 31.2);
 const SHARDS = [[-15, -26, -26, 30], [-6, -32, -10, 34], [8, -30, 14, 34], [16, -22, 28, 30], [-10, -10, -20, 14], [11, -10, 20, 14]];
 const shard = (i) => `<path d="M-8 -1 C -4 -6, 3 -7, 8 -4 L 5 2 L 1 1 L -3 5 Z" transform="rotate(${i * 50})" fill="#c4814c" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>`;
 const shards = (x, y, i) => {

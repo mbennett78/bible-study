@@ -3,7 +3,7 @@
 import { seenFrom } from "./camera.js";
 import { backdrop, changes, paint, put, someone, together } from "./picture-book.js";
 import { ease, fromTo, timeline, walking } from "./real-motion.js";
-import { shaded } from "./scenery.js";
+import { shaded, prop } from "./scenery.js";
 
 const LEFT = { flip: true };
 const AIR = { shade: false };
@@ -108,7 +108,7 @@ const hidden = () => ({
 });
 
 const TARS = 11;
-const tarPot = shaded(["#a8683c", "#7c4a2c", "#4f2c18"], (clay) => `<ellipse cx="276" cy="190" rx="25" ry="4.500" fill="#2b170c" opacity=".3"/><path d="M256 164 C 250 192, 302 192, 296 164 Z" fill="${clay}" stroke="#4b2a15" stroke-width="1.600"/><ellipse cx="276" cy="164" rx="20" ry="5.400" fill="#1d1410" stroke="#4b2a15" stroke-width="1.600"/><path d="M284 164 L302 138" stroke="#8a5a2e" stroke-width="3.400" stroke-linecap="round"/>`);
+const tarPot = prop("tar_pot", 247, 134, 59, 64.5);
 const makesTheBasket = () => ({
   seconds: TARS,
   parts: [

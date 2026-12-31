@@ -87,8 +87,7 @@ import {
   shine,
   tent,
   waves,
-  buddingStaff,
-} from "./scenery.js";
+  buddingStaff, prop } from "./scenery.js";
 import { pouredOut } from "./the-chronicles.js";
 import { birdsAndGoats } from "./sky-and-weather.js";
 
@@ -118,7 +117,7 @@ const WINGS = [1, -1].map((side) => `<image href="img/kids/eagle_wing.webp" x="-
 const farTabernacle = '<image href="img/kids/tabernacle_sanctuary.webp" x="196" y="42" width="140" height="140"/>';
 
 // Honeycomb on the ground, dripping with honey (1 Samuel 14:26).
-const HONEY = `<g transform="translate(204 175)" stroke-linejoin="round"><path d="M-22 8 q8 7 24 5 q18 2 22 -6 q-6 -7 -22 -6 q-20 0 -24 7 Z" fill="#f0a21c" stroke="#8a4f10" stroke-width="1.6"/><path d="M-15 4 l3 -15 l9 -6 l13 3 l6 11 l-5 9 q-14 4 -26 -2 Z" fill="#f6c64a" stroke="#7a4710" stroke-width="2"/>${[[-7, -7], [1, -9], [9, -5], [-9, 0], [-1, -1], [7, 2]].map(([x, y]) => `<path d="M${x - 3.4} ${y} l1.7 -3 h3.4 l1.7 3 l-1.7 3 h-3.4 Z" fill="#d98a16" stroke="#9c5f12" stroke-width=".9"/>`).join("")}</g>`;
+const HONEY = prop("honey", 178, 154, 54, 38.4);
 
 // What Achan took from Jericho: a robe, silver coins and a bar of gold (Joshua 7:21).
 const hidden = (x, y) => `<g transform="translate(${x} ${y})" stroke-linejoin="round"><path d="M12 0 q-3 -11 6 -12 l14 -1 q9 1 7 13 Z" fill="#8d4a78" stroke="#432038" stroke-width="1.6"/><path d="M15 -7 h22 M14 -3 h24" stroke="#e2b765" stroke-width="1.6"/><image href="img/kids/silver_coins.webp" x="-38" y="-27" width="32" height="32"/><path d="M-10 0 l4 -8 h16 l4 8 Z" fill="#e9b53c" stroke="#7a4f12" stroke-width="1.8"/><path d="M-5 -7 h14" stroke="#fbe08a" stroke-width="2"/></g>`;
@@ -2328,7 +2327,7 @@ const OLD_TESTAMENT = {
         "God is bringing them to a good land, with streams, wheat, grapes, figs and honey.",
         "hill_country_olive_fig_trees",
         [
-          ["grapevine", 322, 62, { y: 82, shade: false, loop: "" }],
+          ["grapevine_growing", 322, 88, { y: 150, loop: "" }],
           ["wheat_tall", 72, 92, { y: 194, loop: "sway" }],
           ["young_woman_joyful_gold", 182, 112, { hops: true }],
         ],
@@ -5004,7 +5003,7 @@ const OLD_TESTAMENT = {
         "There is peace all around. Families live safely, each with their own grapevine and fig tree.",
         "hill_country_olive_fig_trees",
         [
-          ["grapevine", 322, 62, { y: 82, shade: false, loop: "" }],
+          ["grapevine_growing", 322, 88, { y: 150, loop: "" }],
           ["man_blue", 150, 110],
           ["young_woman_standing_gold", 216, 106, LEFT],
           ["boy_standing", 268, 84, LEFT],

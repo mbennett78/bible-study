@@ -187,3 +187,6 @@ export const pit = (x, y, wide) => {
   });
   return `<ellipse cx="${x}" cy="${y}" rx="${wide / 2}" ry="${tall / 2 + 3}" fill="#6b4726"/><ellipse cx="${x}" cy="${y + 3}" rx="${wide * 0.45}" ry="${tall / 2 - 1}" fill="#2e1c0e"/>${rim.join("")}`;
 };
+
+// A small painted thing (img/kids/prop_<name>.webp) in the box it is meant to fill.
+export const prop = (name, x, y, width, height) => `<image href="img/kids/prop_${name}.webp" x="${x}" y="${y}" width="${width}" height="${height}"/>`;

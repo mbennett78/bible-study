@@ -27,7 +27,9 @@ import { bricks } from "./tower-of-babel.js";
 import { SPEAKS, SQUEEZES, TURNS, pressesTheWall, sheSpeaks, turnsAside } from "./balaams-donkey.js";
 import { BRINGS, bringsTheDonkey } from "./bring-the-donkey.js";
 import { feast, pagesOf, seated } from "./pages-short-stories.js";
-import { altar, boat, crowd, flames, sail, starlight, tent, tower, waves, pit } from "./scenery.js";
+import { jesusAndTheTwelve } from "./the-twelve.js";
+import { silver } from "./zacchaeus.js";
+import { altar, bareTable, boat, crowd, flames, sail, starlight, tent, tower, waves, pit } from "./scenery.js";
 import {
   rainAndGrass,
   ravensFed,
@@ -3006,8 +3008,8 @@ const MORE_SCENES = {
         "Mary Magdalene and her friends bring spices to the tomb. “Who will roll away the stone?” they wonder.",
         "hills_dusk",
         [
-          ["mary_magdalene_awe", 92, 110, { comes: -1 }],
-          ["young_woman_worried_blue", 180, 106, { comes: -1 }],
+          ["mary_magdalene_worried", 92, 110, { comes: -1 }],
+          ["woman_carries_spices", 180, 106, { comes: -1 }],
           ["old_woman_standing", 262, 104, { comes: -1 }],
         ],
       ],
@@ -3036,7 +3038,7 @@ const MORE_SCENES = {
         "Mary goes to tell His friends, who are crying. She says that Jesus is alive, but they do not believe her!",
         "home_room",
         [
-          ["mary_magdalene_awe", 96, 112, { comes: -1, talks: true }],
+          ["mary_magdalene_joyful", 96, 112, { comes: -1, talks: true }],
           ["peter_open_sad", 212, 110, LEFT],
           ["john_apostle_sorrow", 280, 106, LEFT],
         ],
@@ -3124,10 +3126,11 @@ const MORE_SCENES = {
       [
         21,
         "In the morning, Peter sees the fig tree. It has dried up, all the way down to its roots! “Have faith in God,” Jesus tells them.",
-        "wilderness_desert_road",
+        "green_pasture",
         [
-          ["jesus", 120, 122, { talks: true, start: 4 }],
-          ["peter_reaching", 236, 112, { ...LEFT, talks: true }],
+          ["jesus", 78, 122, { talks: true, start: 4 }],
+          ["fig_tree_dry", 262, 132, { y: 188, loop: "" }],
+          ["peter_reaching", 172, 112, { talks: true }],
         ],
       ],
       [
@@ -3481,10 +3484,9 @@ const MORE_SCENES = {
         "Jesus comes to Bethany, and His friends make Him a dinner. Martha serves the food. Lazarus is there too!",
         "home_room",
         [
-          ["martha_serving", 66, 110, { comes: -1 }],
-          ["bread_on_table", 150, 62, { y: 196, loop: "" }],
-          ["jesus", 228, 118, LEFT],
-          ["lazarus_alive_joyful", 306, 110, LEFT],
+          ...seated(["andrew", 124], ["jesus", 186, { y: 176, talks: true }], ["lazarus_alive_joyful", 250, LEFT], ["thomas", 308, LEFT]),
+          feast("feast_table_2"),
+          ["martha_serving", 48, 118, { comes: -1 }],
         ],
       ],
       [
@@ -4590,6 +4592,7 @@ const MORE_SCENES = {
         "empty_tomb_sunrise",
         [
           ["mary_magdalene_worried", 150, 108, { comes: -1 }],
+          ["woman_carries_spices", 34, 102, { comes: -1 }],
           ["young_woman_worried_gold", 84, 106, { comes: -1 }],
         ],
       ],
@@ -5000,12 +5003,7 @@ const MORE_SCENES = {
         1,
         "Jesus calls His twelve friends together. He gives them power to make sick people well, and He sends them out to tell about God’s kingdom.",
         "hill_country_olive_fig_trees",
-        [
-          ["jesus", 104, 120, { talks: true }],
-          ["peter_open", 200, 110, { ...LEFT, comes: 1 }],
-          ["james_son_of_zebedee", 258, 106, { ...LEFT, comes: 1 }],
-          ["philip_apostle", 314, 104, LEFT],
-        ],
+        jesusAndTheTwelve,
       ],
       [
         6,
@@ -5043,12 +5041,8 @@ const MORE_SCENES = {
       [
         14,
         "“Have them sit down in groups of about fifty each,” Jesus says. So everyone sits down.",
-        "green_pasture",
-        [
-          ["jesus", 180, 122, { talks: true }],
-          ["andrew", 82, 106],
-          ["philip_apostle", 274, 106, LEFT],
-        ], { many: "calm" },
+        "sermon_on_mount",
+        [],
       ],
       [
         20,
@@ -6269,12 +6263,12 @@ const MORE_SCENES = {
         "In the temple He finds people selling cattle, sheep and doves. Others sit at tables full of money.",
         "temple_courtyard",
         [
-          ["cow", 60, 82, { flip: true }],
-          ["lamb", 128, 56],
-          ["man_green", 184, 108, { talks: true }],
+          ["cow", 46, 82, { flip: true }],
+          ["lamb", 104, 54],
+          ["man_green", 196, 108, { talks: true }],
           ["jesus_adult_solemn", 324, 118, { ...LEFT, comes: 1 }],
         ],
-        { front: moneyTable(256, 193) },
+        { front: moneyTable(262, 193) },
       ],
       [
         17,
@@ -6616,14 +6610,11 @@ function bow(x, y) {
   return `<g transform="translate(${x} ${y})"><path d="M0 -30 C 17 -20, 17 20, 0 30" fill="none" stroke="#5b3a1e" stroke-width="4.6" stroke-linecap="round"/><path d="M0 -30 C 17 -20, 17 20, 0 30" fill="none" stroke="#a86d3c" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -30 V 30" stroke="#f3e6c8" stroke-width="1.2"/></g>`;
 }
 
-// A low table with piles of coins, and a cage with two doves beside it (John 2:14)
+// A low table with piles of silver coins, and a cage with two doves beside it (John 2:14)
 function moneyTable(x, y) {
   const pile = (px, n) =>
-    Array.from({ length: n }, (_, i) => `<ellipse cx="${px}" cy="${-27 - i * 3}" rx="5.5" ry="2.2" fill="#e9c35a" stroke="#7a5418" stroke-width="1"/>`).join("");
-  const dove = (dx) =>
-    `<path d="M${dx} -6 q 2 -8 8 -6 q 3 -5 6 -1 l 3 1 l -3 1 q 0 6 -7 6 z" fill="#fdfaf2" stroke="#5b3a1e" stroke-width="1"/><circle cx="${dx + 11.5}" cy="-12" r=".8" fill="#3a2414"/>`;
-  const bars = [0, 7, 14, 21, 28, 35].map((b) => `M${b} -20 V 0`).join(" ");
-  return `<g transform="translate(${x} ${y})" stroke-linejoin="round"><ellipse cx="0" cy="1" rx="40" ry="4" fill="#3a2414" opacity=".2"/><path d="M-28 -22 V 0 M28 -22 V 0" stroke="#5b3a1e" stroke-width="6"/><path d="M-28 -22 V 0 M28 -22 V 0" stroke="#96623a" stroke-width="3.4"/><rect x="-36" y="-26" width="72" height="7" rx="2" fill="#a9713f" stroke="#5b3a1e" stroke-width="1.6"/>${pile(-22, 4)}${pile(-8, 2)}${pile(7, 5)}${pile(22, 3)}<g transform="translate(-17 0)">${dove(1)}${dove(17)}<path d="${bars}" stroke="#7a4e28" stroke-width="1.4" fill="none"/><path d="M-1 -20 H 36 M-1 0 H 36" stroke="#7a4e28" stroke-width="2.6"/></g></g>`;
+    Array.from({ length: n }, (_, i) => `<g transform="translate(${px} ${y - 14 - i * 2.4}) scale(1 .5)">${silver(0.62)}</g>`).join("");
+  return `${bareTable(x, y, 84)}${pile(x - 24, 5)}${pile(x - 8, 3)}${pile(x + 8, 6)}${pile(x + 23, 4)}<image href="img/kids/dove_cage.webp" x="${x - 138}" y="${y - 43}" width="48" height="48"/>`;
 }
 
 // The glowing coal from the altar, held in tongs from the right (Isaiah 6:6-7).

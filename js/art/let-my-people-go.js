@@ -2,13 +2,12 @@
 import { backdrop, inTurn, paint, put, someone, storybook, together } from "./picture-book.js";
 import { WORKS, effort } from "./baby-moses.js";
 import { fromTo, MOMENT, onFoot, puff, splash, timeline, walking } from "./real-motion.js";
-import { beam, shadow, shine, table } from "./scenery.js";
+import { beam, shadow, shine, table, prop } from "./scenery.js";
 
 const LEFT = { flip: true };
 const air = { shade: false };
 const still = { loop: "" };
 const at = (place, ...parts) => [backdrop(place), ...parts];
-const INK = "#3a2a1c";
 const palace = (...parts) => at("egypt_hall", ...parts);
 // Moses and Aaron before Pharaoh.
 const before = (pharaoh, moses = "moses_staff_solemn", look = {}) => palace(
@@ -116,7 +115,7 @@ const frogsEverywhere = () => at("nile_shore",
   someone("potiphar", 326, { size: 100, y: 176, flip: true }),
   ...NEARBY.filter(([[[, y]]]) => y >= 160).flatMap((one) => frog(...one)),
 );
-const BED = `<path d="M150 194 V 158 H 318 V 194 M156 194 v6 M312 194 v6" fill="#a9713f" stroke="${INK}" stroke-width="2"/><path d="M146 160 C 150 144, 176 146, 200 146 H 296 C 318 146, 324 152, 322 162 V 176 C 280 182, 200 182, 146 174 Z" fill="#e8dcc0" stroke="${INK}" stroke-width="2"/><path d="M196 146 H 296 C 318 146, 324 152, 322 162 V 176 C 290 181, 240 182, 196 179 Z" fill="#3f6fa8" stroke="${INK}" stroke-width="2"/><path d="M222 146 V 181 M250 146 V 182 M278 146 V 181 M304 147 V 179" stroke="#e2b64a" stroke-width="4"/>`;
+const BED = prop("bed_egypt", 142, 141.9, 184.4, 62.1);
 const frogsInBed = () => palace(
   paint(`<g transform="translate(0 -10)">${BED}</g>`),
   // Along the bed, down to the floor, and all around.

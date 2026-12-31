@@ -3,7 +3,7 @@
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { MOMENT, fromTo, timeline, traveling } from "./real-motion.js";
 import { DESERT_ROAD, downTheRoad } from "./on-the-road.js";
-import { beam, shaded, shine } from "./scenery.js";
+import { beam, shine, prop } from "./scenery.js";
 
 const LEFT = { flip: true };
 const still = { loop: "" };
@@ -72,7 +72,7 @@ export const wallWindow = (...people) => [
   paint(SILL),
 ];
 const BASKET_BACK = `<ellipse cx="${WALL_X}" cy="98" rx="30" ry="7" fill="#6e4420" stroke="${INK}" stroke-width="1.600"/>`;
-const BASKET = shaded(["#e2b574", "#c08c4c", "#8a5a2b"], (straw) => `<path d="M${WALL_X - 30} 98 C ${WALL_X - 28} 118, ${WALL_X - 24} 128, ${WALL_X - 18} 130 H ${WALL_X + 18} C ${WALL_X + 24} 128, ${WALL_X + 28} 118, ${WALL_X + 30} 98 C ${WALL_X + 18} 106, ${WALL_X - 18} 106, ${WALL_X - 30} 98 Z" fill="${straw}" stroke="${INK}" stroke-width="1.800"/><path d="M${WALL_X - 28} 110 q 28 9 56 0 M${WALL_X - 25} 120 q 25 7 50 0 M${WALL_X - 14} 104 v26 M${WALL_X} 105 v25 M${WALL_X + 14} 104 v26" fill="none" stroke="#7a4f24" stroke-width="1.300" opacity=".8"/>`);
+const BASKET = prop("paul_basket", 82, 94, 68, 40);
 const ROPES = `<path d="M${WALL_X - 20} -60 L ${WALL_X - 29} 98 M${WALL_X + 20} -60 L ${WALL_X + 29} 98" stroke="#5a3a1c" stroke-width="3.400" stroke-linecap="round"/><path d="M${WALL_X - 20} -60 L ${WALL_X - 29} 98 M${WALL_X + 20} -60 L ${WALL_X + 29} 98" stroke="#d3a566" stroke-width="1.900" stroke-linecap="round"/>`;
 const downTheWall = () => at("city_wall_night",
   together([paint(BASKET_BACK), together([put("paul", WALL_X, 142, 80, { ...air, ...still })], { within: [[WALL_X - 40, 20], [WALL_X + 40, 20], [WALL_X + 40, 116], [WALL_X - 40, 116]] }), paint(BASKET), paint(ROPES)], {
