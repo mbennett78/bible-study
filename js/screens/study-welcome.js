@@ -56,7 +56,7 @@ function welcomeHtml(id, next) {
       `A Devotional usually comes after every ${usualGroup(id)} chapters.${next ? ` Your ${begun ? "next" : "first"} one is after ${bookName} ${group.last}.` : ""} It helps you think more deeply and connect what you've read to other stories and ideas in the Bible. ${p.devotionals} Tap ＋ Write my answer under any question, and your answer is kept in this study's own journal, on the Journal page.`,
     ],
   ];
-  const tips = `This study takes ${howLong(id)}. Your pace is up to you: some days you may do several devotionals, and other days one or none. When a question names another passage, tap it to read it, or use Split screen to read two passages side by side.`;
+  const tips = `This study takes ${howLong(id)}. Your pace is up to you: some days you may do several devotionals, and other days one or none. If you do all four studies, you'll go through the whole Bible four times in about 3 to 5 years. When a question names another passage, tap it to read it, or use Split screen to read two passages side by side.`;
   return `<div class="sw-top" data-study="${id}"><span class="pc-icon">${PATH_ICONS[id]}</span><small>Bible study · ${esc(p.kind)}</small>
       <h2 id="studyWelcomeTitle">${esc(p.title)}</h2><p>${esc(p.lens)}</p></div>
     <p>${esc(p.welcome)}</p>

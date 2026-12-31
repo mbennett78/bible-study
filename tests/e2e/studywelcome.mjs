@@ -65,6 +65,7 @@ try {
         /Serving the Lord/.test(words) &&
         /A Quick Check comes after every chapter/.test(words) &&
         /usually comes after every 2 to 5 chapters. Your next one is after Genesis 4/.test(words) &&
+        /all four studies, you'll go through the whole Bible four times/.test(words) &&
         /takes about 10 to 14 months, reading 3 or 4 chapters most days\. Your pace is up to you/.test(
           words,
         ) &&
