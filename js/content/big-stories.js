@@ -181,7 +181,7 @@ export const BIG_STORIES = [
       "JHN 21:17",
       "JHN 21:19",
       ["ACT 2:13", "And Peter does! Filled with the Holy Spirit, he stands up and tells a big crowd that Jesus is alive."],
-      ["ACT 3:6", "In the name of Jesus, Peter tells a man who has never walked to get up and walk. The man jumps up and praises God!"],
+      ["ACT 3:7", "In the name of Jesus, Peter tells a man who has never walked to get up and walk. The man jumps up and praises God!"],
       ["ACT 12:7", "Peter is put in prison because he follows Jesus. But God sends an angel, and the chains fall off his hands!"],
       ["1PE 5:1", "Peter writes letters to help other people who follow Jesus. He saw what happened to Jesus with his own eyes."],
       ["1PE 5:7", "Peter tells them to give all their worries to God, “because He cares for you.” Peter knows how much Jesus loves us."],

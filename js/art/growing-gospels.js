@@ -463,4 +463,70 @@ export const GROWING_GOSPELS = {
       ]],
     ],
   },
+  "MRK.14": {
+    pages: [
+      [31, "“Even if I have to die with You, I will never deny You,” Peter says. All the other friends say the same thing.", "hills_night", [
+        ["jesus_adult_solemn", 84, 122],
+        ["peter_open_sad", 172, 114, { ...LEFT, talks: true }],
+        ["andrew", 246, 106, { ...LEFT, talks: true, start: 5 }],
+        ["james_son_of_zebedee_worried", 310, 104, LEFT],
+      ]],
+    ],
+  },
+  "ACT.3": {
+    starts: { 6: 7 },
+    pages: [
+      [4, "Peter and John stop. “Look at us!” Peter says. The man looks up, and he hopes that they will give him something.", "temple_courtyard", [
+        ["sick_man_sitting_begging", 116, 104],
+        ["peter_open", 210, 114, { ...LEFT, talks: true }],
+        ["john_apostle", 280, 108, LEFT],
+      ]],
+      [6, "“Silver or gold I do not have, but what I have I give you,” Peter says. “In the name of Jesus Christ of Nazareth, get up and walk!”", "temple_courtyard", [
+        ["sick_man_sitting_begging", 116, 104],
+        ["peter_open", 200, 118, { ...LEFT, talks: true }],
+        ["john_apostle", 280, 108, LEFT],
+      ], { light: 140 }],
+      [8, "He goes into the temple with them, walking and jumping and praising God!", "temple_courtyard", [
+        ["peter_open", 66, 112, { comes: -1 }],
+        ["sick_man_standing_joyful", 168, 112, { hops: true, start: 1 }],
+        ["john_apostle", 262, 108, LEFT],
+      ], { light: 168 }],
+      [10, "All the people know this man. He is the one who used to sit and beg at the gate! They are amazed.", "temple_courtyard", [
+        ["sick_man_standing_joyful", 72, 110],
+        ["man_blue", 164, 108, { ...LEFT, talks: true }],
+        ["young_woman_joyful_gold", 226, 106, LEFT],
+        ["old_man_joyful", 288, 108, LEFT],
+        ["boy_standing", 336, 82, LEFT],
+      ]],
+      [12, "Everyone runs to see. “Why are you surprised by this?” Peter asks. He tells them that it was Jesus who made the man strong.", "temple_courtyard", [
+        ["sick_man_standing_joyful", 54, 108],
+        ["peter_open", 126, 116, { talks: true }],
+        ["man_green", 222, 108, comesLeft],
+        ["young_woman_standing_plum", 278, 106, comesLeft],
+        ["youth_rust", 330, 94, comesLeft],
+      ]],
+    ],
+  },
+  "ACT.20": {
+    pages: [
+      [10, "“Do not be alarmed!” Paul tells everyone. “He is still alive!”", "village_road", [
+        ["paul", 96, 116, { talks: true }],
+        ["youth_rust", 172, 98],
+        ["young_woman_joyful_plum", 246, 106, LEFT],
+        ["man_blue", 312, 108, LEFT],
+      ], { light: 172 }],
+      [24, "Paul must go to Jerusalem, and hard things may happen to him there. But he wants to finish the work Jesus gave him, telling people the good news.", "sea_of_galilee", [
+        ["paul", 92, 116, { talks: true }],
+        ["elder_red", 200, 110, LEFT],
+        ["man_green", 262, 108, LEFT],
+        ["levi", 322, 106, LEFT],
+      ]],
+      [38, "They are sad, for they will not see Paul again. They walk with him to the ship.", "sea_of_galilee", [
+        ["man_blue_sad", 60, 106],
+        ["young_woman_crying_plum", 122, 104, { mood: "cry" }],
+        ["elder_red_sad", 188, 108],
+        ["paul", 276, 112, { goes: 1, start: 4 }],
+      ], { hush: true }],
+    ],
+  },
 };
