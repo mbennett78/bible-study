@@ -290,7 +290,7 @@ html[data-contrast] .sc-group > summary .count {
   }
 }
 .buddy.on-right { margin-right: env(safe-area-inset-right); }
-dialog:modal:not(.quest, .side, .ink-sheet) {
+dialog:modal:not(.quest, .side, .ink-sheet, .story-book) {
   left: env(safe-area-inset-left);
   right: env(safe-area-inset-right);
 }
@@ -785,7 +785,7 @@ body:not([data-view="read"]) .pass-bar .pt-go { padding-right: 14px; }
 .pass-bar .pt { flex: none; min-height: 40px; }
 .pass-bar .pt button { white-space: nowrap; }
 /* The three ways to read, in a bar of their own under the open passages. The one in use is filled in.
-   Wide screens, and phones held sideways, have room for it at the end of the same row. */
+   Wide or short screens, and phones held sideways, have room for it at the end of the same row. */
 .pass-bar .read-mode {
   flex: 1 0 100%;
   gap: 4px;
@@ -803,7 +803,7 @@ body:not([data-view="read"]) .pass-bar .pt-go { padding-right: 14px; }
   white-space: nowrap;
 }
 .pass-bar .read-mode button[aria-pressed="true"] { background: var(--on-page); color: var(--page-deep); }
-@media (min-width: 1000px), (min-width: 560px) and (max-height: 499.98px) {
+@media (min-width: 1000px), (min-width: 700px) and (max-height: 760px), (min-width: 560px) and (max-height: 499.98px) {
   .pass-bar { flex-wrap: nowrap; }
   .pass-bar .read-mode { flex: none; }
   .pass-bar .read-mode button { font-size: .95rem; }

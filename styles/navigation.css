@@ -413,6 +413,11 @@ body.bars-away .follow { bottom: calc(52px + env(safe-area-inset-bottom)); }
 
 /* ---------- Pull-out tabs on the right edge: Reference & Resources, and My Bible ---------- */
 
+/* The room for them, between the header and the bottom menu (or the bottom of the screen, where the menu is a
+   rail). Their words shrink when the tabs would run past it, so they fit with any screen and any text size. */
+body { --tab-room: calc(100dvh - var(--top-h, 114px) - var(--tabbar-total)); }
+@media (min-width: 700px) and (min-height: 500px) { body { --tab-room: calc(100dvh - var(--top-h, 62px) - 42px); } }
+
 /* The tabs themselves: a slim handle on the panel when it's out, a named tab when it's away. */
 .pull-out {
   position: relative;
@@ -440,7 +445,7 @@ body.bars-away .follow { bottom: calc(52px + env(safe-area-inset-bottom)); }
 #refTab, #refEdge { min-height: 250px; }
 .po-arrow::before { content: "›"; font-size: 1.7rem; line-height: 1; }
 .pull-out:not(.is-out) .po-arrow::before { content: "‹"; }
-.po-words { writing-mode: vertical-rl; font-size: .95rem; letter-spacing: .02em; white-space: nowrap; }
+.po-words { writing-mode: vertical-rl; font-size: min(.95rem, calc((var(--tab-room) - 245px) / 21)); letter-spacing: .02em; white-space: nowrap; }
 .pull-out.is-out .po-words { visibility: hidden; } /* it keeps its height, so the tabs never jump */
 
 /* ＋ Note: always there beside the Bible text, with how many notes this chapter has. */
@@ -487,28 +492,47 @@ body.ref-side #refEdge { visibility: hidden; } /* #refTab, beside the text, is t
   } /* light, to stand out on the dark border */
   .pull-out:not(.is-out)::after { content: ""; position: absolute; inset: 0 0 0 -17px; }
   /* a wider spot for a finger, still short of the words */
-  .pull-out .po-words { font-size: .8rem; }
-  .pull-out .po-arrow::before { font-size: 1.3rem; }
+  .pull-out .po-words { font-size: min(.8rem, calc((var(--tab-room) - 134px) / 20)); }
+  .pull-out .po-arrow::before { font-size: min(1.3rem, max(0px, (var(--tab-room) - 27rem) * 99)); } /* all or nothing */
+  .pull-out .po-arrow { line-height: 0; }
   .margin, .margin-scrim { bottom: var(--tabbar-total); }
   .margin { width: min(320px, 100vw - 44px); }
+}
+/* Wide but short: a folding phone opened sideways, a Chromebook, a small laptop. The words are sized by the
+   screen's height, so all three tabs always fit above its bottom edge. */
+@media (min-width: 700px) and (min-height: 500px) and (max-height: 760px) {
+  .pull-tabs { gap: 8px; }
+  #refTab, #refEdge, #booksTab, #noteTab, #storiesTab { min-height: 0; padding: 8px 0; gap: 6px; }
+  .pull-out .po-words { font-size: min(.95rem, calc((var(--tab-room) - 45px - 8.3rem) / 20)); }
+  .pull-out .po-arrow::before { font-size: 1.3rem; }
+}
+@media (min-width: 700px) and (min-height: 500px) and (max-height: 580px) {
+  .pull-tabs { gap: 5px; }
+  .pull-out .po-words { font-size: min(.95rem, calc((var(--tab-room) - 50px - 3rem) / 20)); }
+  #refTab, #refEdge, #booksTab, #noteTab, #storiesTab { padding: 5px 0; }
+  :is(#refTab, #refEdge, #booksTab):not(.is-out) .po-arrow { display: none; }
 }
 /* Short phones, or a browser with its bars showing: smaller, so all three tabs still fit. */
 @media (max-width: 699.98px) and (max-height: 690px) {
   .pull-tabs { gap: 4px; }
-  #noteTab .po-count { display: none; }
-}
-@media (max-width: 699.98px) and (max-height: 620px) {
-  .pull-out .po-words { font-size: .72rem; letter-spacing: 0; }
-  :is(#refEdge, #booksTab):not(.is-out) .po-arrow { display: none; }
+  #refTab, #refEdge, #booksTab { padding: 5px 0; }
+  #noteTab .po-count, :is(#refEdge, #booksTab):not(.is-out) .po-arrow { display: none; }
+  .pull-out .po-words { font-size: min(.8rem, calc((var(--tab-room) - 80px) / 20)); letter-spacing: 0; }
 }
 @media (max-height: 430px) {
   /* phones held sideways */
   .pull-tabs { gap: 2px; top: calc(var(--top-h, 62px) + 2px); }
   #refTab, #refEdge, #booksTab, #noteTab { padding: 3px 0; }
   body[data-view] #noteTab { display: none; } /* it moves to the row under the header */
-  .pull-out .po-words { font-size: .7rem; letter-spacing: 0; }
+  .pull-out .po-words { font-size: min(.7rem, calc((var(--tab-room) - 20px) / 16.5)); letter-spacing: 0; }
   .pull-out:not(.is-out) .po-arrow { display: none; }
 }
+/* On short screens an open tab's arrow sits over its hidden words, so opening it never makes it taller */
+@media (max-height: 760px) {
+  .pull-tabs .is-out .po-arrow { position: absolute; inset: 0; display: grid; place-items: center; }
+}
+/* The very shortest have room for one tab. ☰ at the top opens My Bible there. */
+@media (max-height: 350px) { .pull-tabs #booksTab { display: none; } .pull-out .po-words { font-size: min(.7rem, calc((var(--tab-room) - 20px) / 12.5)); } }
 
 /* ---------- Every popup's Close button: easy to see, and always on the screen ---------- */
 
