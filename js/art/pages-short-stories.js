@@ -3,6 +3,7 @@
 //   [chapter, name for screen readers, words under the picture, painted place, people and things, options]
 //   people: [name, x, size, { y, flip, mood ... }], as `someone` takes them (js/art/picture-book.js);
 //   becomes: the face they change to on the page
+import { closeTo } from "./camera.js";
 import { pressOn, theRace } from "./the-letters.js";
 import { backdrop, changes, paint, someone, storybook } from "./picture-book.js";
 import { FIRE_PILLAR, beam, moon, rain, shaded, starlight, sun } from "./scenery.js";
@@ -1368,7 +1369,7 @@ const IN_SKY = {
 
 // Draws one of them: something behind, the people, something in front, and a light or a darkness over it.
 export const drawScene = ([place, cast, { behind, front, light, dark, fire, wet, hush } = {}]) => [
-  backdrop(place, { hush }),
+  backdrop(place, { hush, closer: behind || front || fire || cast.some(([name]) => IN_SKY[name]) ? undefined : closeTo(cast) }),
   ...(dark ? [paint(`<rect width="360" height="200" fill="#1c1a33" opacity="${dark}"/>`)] : []),
   ...(light ? [paint(beam(light, 170))] : []),
   ...(fire ? [paint(FIRE_PILLAR, { loop: "flicker" })] : []),

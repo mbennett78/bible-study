@@ -37,3 +37,20 @@ export function lookCloser(parts, before) {
   const spot = people[(before - 1) % (people.length || 1)] || [180, 100];
   return [painting.hush ? seenFrom([...spot, 1.5], [...spot, 1.5], parts) : seenFrom([...spot, 1.7], [...spot, 1.3], parts)];
 }
+
+// Where to look from to see these people from close by, [x, y, zoom]: cast is [name, x, size, options], as in
+// drawScene (pages-short-stories.js). Nothing when someone walks in or out, or when they fill the scene already.
+export function closeTo(cast) {
+  if (!cast.length || cast.some(([, , , { comes, goes } = {}]) => comes || goes)) return undefined;
+  const edges = cast.flatMap(([, x, size]) => [x - size * 0.42, x + size * 0.42]);
+  const [left, right] = [Math.max(0, Math.min(...edges)), Math.min(360, Math.max(...edges))];
+  const top = Math.min(...cast.map(([, , size, { y = 187 } = {}]) => y - size));
+  const zoom = Math.min(1.5, 360 / (right - left + 16), 200 / (200 - top + 14));
+  return zoom < 1.14 ? undefined : [(left + right) / 2, 200, zoom];
+}
+// Pages in the same place take turns: the whole place, and then its people from close by, so a talk that goes on
+// for some pages isn't seen from one spot all the time.
+export function comeNear(parts, seenWhole) {
+  const { closer } = parts[0] || {};
+  return closer && seenWhole ? [{ group: parts, around: [180, 100], at: { 0: view(closer) } }] : parts;
+}

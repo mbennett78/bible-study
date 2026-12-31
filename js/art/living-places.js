@@ -27,12 +27,6 @@ const lake = (top, bottom) => () => {
   const some = (from) => Array.from({ length: 11 }, (_, i) => [70 + ((i * 97 + from) % 250), top + ((i * 31 + from) % (bottom - top)), 7 + (i % 3) * 2]);
   return [glints("#ffffffb0", ...some(0)), glints("#ffffff90", ...some(53))];
 };
-// A small clay lamp with its flame.
-const lamp = (x, y) => [
-  [`<path d="M${x - 7} ${y - 5} h13 l4 -1.500 l-2 3.500 c -2 3, -12 4, -15 -2 Z" fill="#b5703f" stroke="#5b3a1e" stroke-width="1"/>`, "", [x - 10, y - 10, 24, 13]],
-  [`<path d="M${x + 9} ${y - 6} c -3 -3, -1 -6, 0.500 -9 c 1.500 3, 3 6, -0.500 9 Z" fill="#ffc24d"/><path d="M${x + 9} ${y - 6} c -1.500 -1.500, -.5 -3, 0.200 -4.500 c 0.700 1.500, 1.500 3, -0.200 4.500 Z" fill="#fff3c0"/>`, "flicker", [x + 4, y - 17, 10, 12]],
-  [shine(x + 9, y - 10, 34, "#ffb04a", 0.5), "ember", [x - 26, y - 45, 70, 70]],
-];
 
 // Closed eyes over the open ones of one face, for a blink.
 const lids = (face) => {
@@ -55,9 +49,9 @@ const byTheTomb = () => [leaves(-14, -14, 104, 82, 30, 82), leaves(266, -16, 112
 
 const LIVING_PLACES = {
   // Rooms, streets and roads that many stories use
-  home_room: () => [cloth(152, 34, 44, 52)],
-  home_room_2: () => [cloth(164, 34, 44, 52)],
-  home_night: () => [cloth(152, 34, 44, 52), stars([72, 62], [85, 52, 0.7], [97, 70, 1], [78, 80, 0.7], [112, 78, 0.9]), ...lamp(293, 66)],
+  home_room: () => [cloth(48, 0, 30, 66)],
+  home_room_2: () => [cloth(282, 0, 30, 66)],
+  home_night: () => [cloth(48, 0, 30, 66), ember(107, 31, 30), ember(255, 32, 30)],
   stone_hall: () => [cloth(222, 14, 96, 128)],
   ancient_city_street: () => [leaves(66, 4, 76, 56, 102, 50)],
   flat_roof_home: () => [leaves(250, 2, 102, 78, 302, 84)],

@@ -5,7 +5,7 @@
 
 import { actTogether } from "./acting.js";
 import { FACES } from "./faces.js";
-import { lookCloser } from "./camera.js";
+import { comeNear, lookCloser } from "./camera.js";
 import { signsOfLife } from "./living-places.js";
 import { tear } from "./scenery.js";
 
@@ -340,9 +340,11 @@ export function storybook(chapter, name, label, pages, rest) {
   }
   let css = "";
   const seen = {};
+  let whole; // the place that the page before showed as a whole
   const sheets = here.map((page, p) => {
     const painting = page.parts[0]?.place;
-    const parts = lookCloser(page.parts, seen[painting] || 0);
+    const parts = comeNear(lookCloser(page.parts, seen[painting] || 0), whole === painting);
+    whole = parts[0]?.place;
     seen[painting] = (seen[painting] || 0) + 1;
     const id = `${name}-${p}`;
     const runs = `${page.seconds || 8}s ease-in-out both`;
