@@ -1049,7 +1049,7 @@ export default {
       ],
       today: [{ who: "Mark Copeland", say: "People with strong opinions should not look down on others, and people with tender consciences should not judge. Peace and building each other up matter more than getting our own way.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ro/ro_14.htm" }],
     },
-    { v: [19, 23], head: "Build each other up", text: "Look for what makes peace and helps others grow. And do not push anyone to go against their conscience, or go against your own. If you are not sure something is right, it is wise to wait.",
+    { v: [19, 23], head: "Build each other up", text: "Look for what makes peace and helps others grow. And do not push anyone to go against their conscience, or go against your own. Paul is talking about food and special days, and he says the food is clean in itself. But if someone believes that eating it is wrong and eats anyway, then for that person it is sin (14:14, 23). He isn't talking about things the Bible plainly calls sin.",
       old: [
         ["johnson", "\"Deny yourself rather than offend a brother.\""],
         ["ironside", "\"Every right-thinking person appreciates sincerity.\""],

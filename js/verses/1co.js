@@ -300,7 +300,7 @@ export default {
       ],
     },
     { v: [23, 26], head: "Do this in remembrance of Me",
-      text: "Paul repeats what Jesus had said on His last night. When we eat the bread and drink the cup, we look back to His death and ahead to His coming.",
+      text: "Paul repeats what Jesus had said on His last night. When we eat the bread and drink the cup, we look back to His death and ahead to His coming. Paul says \"as often as\" and doesn't name a schedule. Acts 20:7 tells why some churches do this every Sunday.",
       agree: "The Lord's Supper remembers Jesus, and it also looks ahead to the day He comes back.",
       old: [
         ["mcgarvey", "\"The supper looks forward, as well as backward.\""],
@@ -463,7 +463,7 @@ export default {
   ],
   16: [
     { v: [1, 4], head: "A little every week",
-      text: "The believers in Jerusalem were poor. Paul asks everybody to put something aside on the first day of each week, as much as they are able.",
+      text: "The believers in Jerusalem were poor. Paul asks everybody to put something aside on the first day of every week, as much as they are able. Some churches see that day as part of a weekly pattern, along with Acts 20:7.",
       old: [
         ["johnson", "\"Each week every one is to give according to his ability.\""],
         ["mcgarvey", "The gift turned out to be \"large enough\" that Paul went along with it."],
