@@ -32,7 +32,7 @@ export const heaving = (seconds, wild = () => 1, y = 158) =>
 // Water breaking over the front of the ship each time it dips.
 const breaking = (seconds, times) => [64, 300].flatMap((x, side) => {
   const mine = times.filter((_, i) => i % 2 === side);
-  return mine.length ? splash(seconds, [x, 178], mine, { high: 44, wide: 34, drops: 10 }) : [];
+  return mine.length ? splash(seconds, [x, 184], mine, { high: 34, wide: 40, drops: 8 }) : [];
 });
 
 // "Such a violent storm arose that the ship was in danger of breaking apart."
