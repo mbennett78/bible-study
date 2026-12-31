@@ -6521,7 +6521,7 @@ const MORE_SCENES = {
       ],
       [
         15,
-        "“Sir, give me this water so that I will not get thirsty,” she says. Jesus tells her things about her life that no stranger could know.",
+        "“But whoever drinks the water I give him will never thirst,” Jesus says. She wants that water! Then He tells her things about her life that no stranger could know.",
         "hill_country_olive_fig_trees",
         [
           ["jesus_sitting_talking", 156, 106, { talks: true, start: 5 }],

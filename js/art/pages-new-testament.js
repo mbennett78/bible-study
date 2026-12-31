@@ -209,7 +209,7 @@ const parables = (chapter) =>
       {
         from: 53,
         words:
-          "Jesus teaches in His hometown. People there know Him as the carpenter’s son. The picture shows what that might have looked like.",
+          "Jesus teaches in His hometown. People there remember Him as the carpenter’s son, and they do not believe Him.",
         seconds: 11,
         parts: [backdrop("joseph_carpentry")],
       },
@@ -303,7 +303,7 @@ const loaves = (chapter) =>
       {
         from: { "MRK.6": 1 },
         words:
-          "Jesus teaches in His hometown. People there know Him as the carpenter, Mary’s son. The picture shows what His younger days might have looked like.",
+          "Jesus teaches in His hometown. People there remember Him as the carpenter, Mary’s son, and they do not believe Him.",
         seconds: 11,
         parts: [backdrop("joseph_carpentry")],
       },
@@ -1290,7 +1290,7 @@ const well = (chapter) =>
       {
         from: 1,
         words:
-          "Jesus is tired and rests beside a well. “Give Me a drink,” He says to a woman. He tells her, “But whoever drinks the water I give him will never thirst.”",
+          "A woman comes to the well to get water. “Give Me a drink,” Jesus says to her.",
         seconds: 12,
         parts: [backdrop("woman_at_jacobs_well")],
       },
