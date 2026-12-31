@@ -1,5 +1,17 @@
 // Amos: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  2: {
+    think: [
+      { about: "Money", ask: "What do we pay little for because somebody else is paying for it?" },
+      { about: "Listening", ask: "When has someone been right about others, and then turned to you?" },
+    ],
+    title: "For a pair of sandals",
+    verse: "6",
+    quote: "they sell the righteous for silver and the needy for a pair of sandals.",
+    read: "Amos keeps sheep in Judah, and God sends him north. He begins with the neighbors: Damascus, Gaza, Tyre, Edom. You can imagine people nodding along. Then he comes to Judah, and then to the ones who are listening. What God holds against them isn't far away or long ago. It's how they treat poor people, right there in town.",
+    reflect: "Why might he have saved them for last?",
+    extra: [{ about: "A closer look", ask: "Verse 8 mentions coats taken as a pledge. Read Exodus 22:26–27. What was supposed to happen by sunset?" }],
+  },
   5: {
     think: [
       { about: "History", ask: "Whose words about justice have stayed with you?" },

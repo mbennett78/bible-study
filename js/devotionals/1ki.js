@@ -39,6 +39,18 @@ export default {
     reflect: "What would you ask for if you thought only about the people who depend on you?",
     extra: [{ about: "Prayer", ask: "What do you ask God for most often?" }],
   },
+  4: {
+    think: [
+      { about: "Work", ask: "Who does the work that lets the rest of your day run smoothly?" },
+      { about: "At home", ask: "What would “under your own vine” look like for you: where, and with whom?" },
+    ],
+    title: "Under his own vine",
+    verse: "25",
+    quote: "Throughout the days of Solomon, Judah and Israel dwelt securely from Dan to Beersheba, each man under his own vine and his own fig tree.",
+    read: "This chapter begins like an office phone list: priests, scribes, tax men, twelve governors. Then it counts the flour and the oxen for one day at Solomon's table. In the middle of all that is one quiet line. From one end of the country to the other, people felt safe at home.",
+    reflect: "What makes a place feel safe to you?",
+    extra: [{ about: "A closer look", ask: "Each governor fed the king's house for one month a year (4:7). Who in the kingdom might describe these good years differently?" }],
+  },
   5: {
     think: [
       { about: "With others", ask: "Which friendship did you inherit from your parents?" },
@@ -115,6 +127,30 @@ export default {
     read: "A man of God speaks bravely to a king, prays for him, and turns down a reward. God has told him not to eat there. Then an old prophet says that an angel has given him a different message. It isn't true, and the man believes him. It costs him his life. It's a strange, sad story, and even the old prophet mourns.",
     reflect: "What has God already made clear to you, whatever anyone else may say?",
     extra: [{ about: "With others", ask: "Has someone misled you by using God's name? What has helped you since?" }],
+  },
+  15: {
+    think: [
+      { about: "Family", ask: "When is it hardest to tell someone in your own family no?" },
+      { about: "Looking back", ask: "How would you like your heart to be described, even with some things left undone?" },
+    ],
+    title: "Not finished, and still whole",
+    verse: "14",
+    quote: "The high places were not removed, but Asa’s heart was fully devoted to the LORD all his days.",
+    read: "The kings go by quickly now, and most get only a few lines. Asa gets a good word. He clears out the idols, even the one that belonged to his own grandmother. He doesn't get everything done. The writer says that too, in the same sentence that calls his heart fully devoted.",
+    reflect: "What does it tell you that both halves of that sentence are there?",
+    extra: [{ about: "A closer look", ask: "What does Asa do with the temple's silver and gold in 15:18–19? How does that fit with the rest of what you've read about him?" }],
+  },
+  16: {
+    think: [
+      { about: "History", ask: "What do history books leave out about powerful people that you'd want to know?" },
+      { about: "Habits", ask: "Which small “everybody does it” has turned into something bigger?" },
+    ],
+    title: "As if it were not enough",
+    verse: "30",
+    quote: "However, Ahab son of Omri did evil in the sight of the LORD, more than all who were before him.",
+    read: "One king lasts seven days. Another buys a hill and builds a capital on it. By worldly measures Omri did well, but the writer gives him a few verses and moves on. What this book wants to know about each king is whom he served. Then Ahab comes, and it gets worse.",
+    reflect: "If someone summed up your year in two verses, what do you hope they would say?",
+    extra: [{ about: "A closer look", ask: "Read how Omri is described in 16:25 and Ahab in 16:30. What is the writer showing us by repeating those words?" }],
   },
   17: {
     think: [
