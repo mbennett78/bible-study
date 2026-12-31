@@ -228,7 +228,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
       ["19:7", "With the LORD our God there is no injustice or partiality or bribery", "Jehoshaphat tells his judges to judge without injustice, favoritism or bribes, because the LORD our God has none of these."],
     ],
     bg: [["Judges in every city", "Jehoshaphat appointed judges in all the fortified cities of Judah and a high court in Jerusalem of Levites, priests and family heads (19:5, 8). \"Act resolutely; may the LORD be with the upright!\" (19:11).", "good", ["selman", "williamson"]]],
-    refs: [["DEU.16", "Deuteronomy 16:18-20", "Appoint judges"], ["2CO.6", "2 Corinthians 6:14", "Do not be bound together with unbelievers"]],
+    refs: [["DEU.16", "Deuteronomy 16:18-20", "Appoint judges"], ["2CO.6", "2 Corinthians 6:14", "Do not be unequally yoked with unbelievers"]],
   },
   20: {
     intro: "A vast army of Moabites, Ammonites and others comes against Judah. Jehoshaphat proclaims a fast and prays: \"For we are powerless before this vast army that comes against us... we do not know what to do, but our eyes are upon You.\" A Levite prophesies, \"The battle does not belong to you, but to God.\" Singers go out in front of the army praising God, and the enemies destroy each other. Judah names the place the Valley of Beracah, \"blessing.\"",
@@ -242,7 +242,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
       ["The Valley of Beracah", "After God routed the invading armies, Judah gathered in a valley and blessed the LORD, so it was named Beracah, \"blessing\" (20:26). The battle began in the wilderness of Tekoa, south of Bethlehem.", "good", ["selman", "thompson"]],
       ["The road up from En-gedi", "The invaders came around the Dead Sea to En-gedi, and up a steep path called Ziz (20:2, 16). It was a road few would think to guard. Judah went out with singers in front of the soldiers, which no army would normally do, and found the battle already over.", "strong", ["cam_2ch_20"]],
     ],
-    refs: [["1SA.17", "1 Samuel 17:47", "The battle is the LORD's"], ["PSA.123", "Psalm 123:1-2", "Our eyes look to the LORD"], ["EXO.14", "Exodus 14:13-14", "Stand by and see the salvation of the LORD"]],
+    refs: [["1SA.17", "1 Samuel 17:47", "The battle is the LORD's"], ["PSA.123", "Psalm 123:1-2", "Our eyes are on the LORD our God"], ["EXO.14", "Exodus 14:13-14", "Stand by and see the salvation of the LORD"]],
   },
   21: {
     intro: "Jehoram, Jehoshaphat's son, kills his brothers and walks in the ways of Ahab's house, having married Ahab's daughter. Edom and Libnah revolt, a letter from Elijah announces judgment, and Jehoram dies of a painful disease, \"to no one's regret.\"",

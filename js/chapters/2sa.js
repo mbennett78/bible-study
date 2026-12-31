@@ -230,7 +230,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["bergen", "baldwin"] },
       ["16:22", "In the sight of all Israel", "Absalom took his father's concubines publicly on the palace roof. Nathan's warning to David came true (12:11-12)."],
     ],
     bg: [["Shimei throws stones", "At Bahurim, a man from Saul's family named Shimei cursed David and threw stones and dust at him. David would not let his men kill him: \"Perhaps the LORD will see my affliction\" (16:12).", "good", ["bergen", "baldwin"]]],
-    refs: [["1PE.2", "1 Peter 2:23", "While being reviled, He did not revile in return"], ["2SA.12", "2 Samuel 12:11-12", "Nathan's warning"]],
+    refs: [["1PE.2", "1 Peter 2:23", "When they heaped abuse on Him, He did not retaliate"], ["2SA.12", "2 Samuel 12:11-12", "Nathan's warning"]],
   },
   17: {
     intro: "Ahithophel advises attacking David at once. Hushai gives different advice, to gather all Israel first, and Absalom follows it, \"for the LORD had purposed to thwart the good counsel of Ahithophel.\" Priests' sons carry warning to David, who crosses the Jordan. Ahithophel goes home and hangs himself.",

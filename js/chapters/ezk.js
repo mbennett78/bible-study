@@ -411,7 +411,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
       ["The last date in the book", "Ezekiel 29:17 is dated to the twenty-seventh year of exile, 571 BC, the latest date in the book. It came after Nebuchadnezzar's long siege of Tyre ended. Ezekiel carefully dates his messages, which helps readers place them in history.", "strong", ["block", "kitchen"]],
       ["A crocodile in the Nile", "The \"great monster\" lying in the river (29:3) sounds like a crocodile, which Egyptians both feared and honored as a god. Pharaoh Hophra had promised to help Jerusalem and failed. A reed breaks when you lean on it and cuts your hand (29:6-7). An Assyrian officer had once said the same thing about Egypt (Isaiah 36:6).", "strong", ["cam_ezk_29"]],
     ],
-    refs: [["ISA.36", "Isaiah 36:6", "A crushed reed"], ["JER.46", "Jeremiah 46", "Egypt's defeat"]],
+    refs: [["ISA.36", "Isaiah 36:6", "That splintered reed of a staff"], ["JER.46", "Jeremiah 46", "Egypt's defeat"]],
   },
   30: {
     intro: "\"Wail, 'Alas for that day!' For the day is near, the Day of the LORD is near.\" Egypt and her allies will fall to Nebuchadnezzar. God has broken Pharaoh's arm, and will strengthen the arms of the king of Babylon.",
@@ -617,7 +617,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
       ["Sacrifices in a future temple", "The vision includes sin offerings and other sacrifices (45:17-25). Readers differ on how to understand this: as memorials of Christ's finished work, as the vision's way of picturing perfect worship in the terms Ezekiel knew, or in other ways. Hebrews 10:10-14 teaches that Christ's sacrifice was offered once for all.", "good", ["block", "taylor", "cooper"]],
       ["Honest scales", "There were no factory-made measures, so a seller could use a small cup to sell and a large one to buy. God gives rules for fair ones: the bath for oil, the ephah for grain, the shekel for silver (45:10-12). In a chapter about worship, He cares about what happens in the market too.", "strong", ["cam_ezk_45"]],
     ],
-    refs: [["MIC.6", "Micah 6:8, 11", "Do justice; dishonest scales"], ["PRO.11", "Proverbs 11:1", "A false balance"]],
+    refs: [["MIC.6", "Micah 6:8, 11", "Act justly; dishonest scales"], ["PRO.11", "Proverbs 11:1", "Dishonest scales"]],
   },
   46: {
     intro: "Rules for worship on Sabbaths and new moons. The people enter by one gate and leave by the opposite gate, so no one turns back. The prince worships among the people. Kitchens are set in the corners of the court for cooking the offerings.",
@@ -627,7 +627,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
       ["46:16-18", "The prince must not take any of the inheritance", "Leaders may not seize family land, the very sin of Ahab against Naboth (1 Kings 21)."],
     ],
     bg: [["Reading Ezekiel's temple", "Chapters 40-48 describe a temple and its worship in great detail. Careful readers understand it in different ways: as a future temple, as a picture of God dwelling with a restored people, or as fulfilled in Christ and the new creation. The note on Ezekiel 40 sets out these views fairly.", "good", ["block", "duguidE"]]],
-    refs: [["1KI.21", "1 Kings 21", "Naboth's vineyard"], ["PSA.42", "Psalm 42:4", "Going with the throng to the house of God"]],
+    refs: [["1KI.21", "1 Kings 21", "Naboth's vineyard"], ["PSA.42", "Psalm 42:4", "Leading the festive procession to the house of God"]],
   },
   47: {
     intro: "Water flows from under the threshold of the temple toward the east. Ezekiel's guide measures it: ankle-deep, knee-deep, waist-deep, then a river too deep to cross. Where it flows into the Dead Sea, the water becomes fresh and teems with fish, and fishermen spread nets. Trees on both banks bear fruit every month, \"and their leaves for healing.\" The land's borders are drawn, and foreigners living among Israel receive an inheritance too.",

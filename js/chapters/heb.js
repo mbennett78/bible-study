@@ -58,7 +58,7 @@ export default makeBook({ lang: "Greek", sources, use: ["lane", "bruceH"] }, {
       ["Drifting like a boat", "The word for \"drift away\" (2:1) could be used of something carried off by moving water. A boat that isn't tied up doesn't leave the dock all at once. It moves a little at a time, and no one notices.", "good", ["com_hebrews_2_1"]],
     ],
     w: [["drift away", "pararreō", "G3901", "to flow past, drift away", "Like a boat slowly drifting past the harbor when no one is paying attention. Faith is more often lost by drifting than by sudden rebellion.", ["bdag", "lane"]]],
-    refs: [["PSA.8", "Psalm 8:4-6", "What is man?"], ["PSA.22", "Psalm 22:22", "I will proclaim Your name to my brothers"], ["PHP.2", "Philippians 2:7-8", "Made like men"]],
+    refs: [["PSA.8", "Psalm 8:4-6", "What is man?"], ["PSA.22", "Psalm 22:22", "I will proclaim Your name to my brothers"], ["PHP.2", "Philippians 2:7-8", "Being made in human likeness"]],
   },
   3: {
     intro: "\"The apostle and high priest whom we confess.\" Moses was faithful as a servant in God's house, but Christ is faithful as a Son over God's house, \"we are His house, if we hold firmly to our confidence.\" Then a warning from Psalm 95: \"Today if you hear His voice, do not harden your hearts\" as Israel did in the wilderness, when they did not enter God's rest because of unbelief. \"Exhort one another daily, as long as it is called today, so that none of you may be hardened by sin's deceitfulness.\"",
@@ -240,6 +240,6 @@ export default makeBook({ lang: "Greek", sources, use: ["lane", "bruceH"] }, {
       ["Strangers at the door and friends in prison", "Inns were few and often unsafe, so traveling believers depended on other believers for a bed (13:2). People in jail were not always fed, and friends had to bring them food (13:3). \"Those from Italy send you greetings\" (13:24) suggests that the letter was sent either to Italy or from there.", "good", ["ell_heb_13", "cam_heb_13"]],
     ],
     w: [["φιλοξενία", "philoxenia", "G5381", "hospitality", "Literally \"love of strangers.\" Travelers depended on the kindness of others, and some who welcomed strangers entertained angels without knowing it, as Abraham did (13:2; Genesis 18).", ["bdag", "guthrieH"]]],
-    refs: [["GEN.18", "Genesis 18:1-8", "Abraham welcomes visitors"], ["DEU.31", "Deuteronomy 31:6", "He will not fail you"], ["JHN.10", "John 10:11", "The good shepherd"], ["MAL.3", "Malachi 3:6", "I, the LORD, do not change"]],
+    refs: [["GEN.18", "Genesis 18:1-8", "Abraham welcomes visitors"], ["DEU.31", "Deuteronomy 31:6", "He will never leave you nor forsake you"], ["JHN.10", "John 10:11", "The good shepherd"], ["MAL.3", "Malachi 3:6", "I, the LORD, do not change"]],
   },
 });

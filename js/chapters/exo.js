@@ -156,7 +156,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["Brick quotas", "An Egyptian leather scroll from the reign of Ramesses II records brick quotas for work teams, and letters complain of missing straw.", "strong", ["kitchen", "hoffmeier"]],
       ["Time off to worship", "Moses first asks for three days in the wilderness to hold a feast (5:1-3). A work record from Egypt, written about 1250 BC, lists why each man was away: sickness, a death in the family, even \"his festival.\" So it wasn't a strange request. Pharaoh was treated as a god himself. His question, \"Who is the LORD?\" (5:2), is the one the plagues will answer.", "strong", ["cam_exo_5", "web_absences"]],
     ],
-    refs: [["EXO.6", "Exodus 6:1", "Now you shall see what I will do"], ["PSA.13", "Psalm 13:1-2", "How long, O LORD?"]],
+    refs: [["EXO.6", "Exodus 6:1", "Now you will see what I will do"], ["PSA.13", "Psalm 13:1-2", "How long, O LORD?"]],
   },
   6: {
     intro: "God answers Moses: \"Now you will see what I will do to Pharaoh.\" He repeats His covenant name and gives seven \"I will\" promises: to bring out, deliver, redeem, take Israel as His people, be their God, bring them in and give them the land. The people are too crushed to listen. A family record of Moses and Aaron follows.",
@@ -399,7 +399,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["Laws like other ancient laws", "Several of Israel's laws on oxen, theft and damages look like laws in the Code of Hammurabi, written in Babylon about 1750 BC. But Israel's laws stand out for their care for the stranger, the widow and the orphan, \"for you yourselves were foreigners in the land of Egypt\" (22:21-22).", "strong", ["stuart", "anet"]],
       ["A poor man's coat", "A person's cloak was also his blanket. If a poor man gave it as a promise to repay a loan, the lender had to give it back by sunset (22:26-27). Around 630 BC a farm worker in Judah wrote a complaint on a piece of pottery that someone had taken his cloak and not returned it.", "strong", ["cam_exo_22", "web_yavne"]],
     ],
-    refs: [["LUK.19", "Luke 19:8", "I will give back four times as much"], ["JAS.1", "James 1:27", "Visit orphans and widows"]],
+    refs: [["LUK.19", "Luke 19:8", "I will repay it fourfold"], ["JAS.1", "James 1:27", "Visit orphans and widows"]],
   },
   23: {
     intro: "Laws for justice in court, kindness even to an enemy's animal, the Sabbath year for the land, and three yearly feasts: Unleavened Bread, Harvest and Ingathering. God promises to send His angel before Israel to guard them and bring them into the land, little by little.",
@@ -470,7 +470,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["The courtyard and the altar", "The tabernacle courtyard was about 150 feet by 75 feet (100 by 50 cubits), enclosed by linen curtains. Inside the entrance stood the bronze altar, so every worshiper's way to God passed first by sacrifice.", "good", ["stuart", "cole"]],
       ["A lamp that burned every night", "Clear oil for the lamp came from olives beaten by hand, the purest kind (27:20). There were no windows in the tabernacle, so the lampstand was its light. The four raised corners of the altar were called horns. Later, people in danger ran to hold on to them (1 Kings 1:50).", "strong", ["cam_exo_27"]],
     ],
-    refs: [["JHN.10", "John 10:9", "I am the door"], ["HEB.13", "Hebrews 13:10", "We have an altar"]],
+    refs: [["JHN.10", "John 10:9", "I am the gate"], ["HEB.13", "Hebrews 13:10", "We have an altar"]],
   },
   28: {
     intro: "God appoints Aaron and his sons as priests and describes their holy garments \"to give him glory and splendor\": the ephod with two onyx stones engraved with the tribes' names, the breastpiece with twelve gems and the Urim and Thummim, the blue robe with bells and pomegranates, and the gold plate on the turban engraved \"Holy to the LORD.\"",
@@ -553,7 +553,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["The tent outside the camp", "Moses pitched a tent outside the camp, and when he went in, the pillar of cloud stood at its door, and \"thus the LORD would speak to Moses face to face, as a man speaks to his friend\" (33:11). Then Moses asks to see God's glory, and God hides him in the cleft of a rock (33:22).", "good", ["stuart", "cole"]],
       ["Taking off their jewelry", "The people took off their ornaments as a sign of sorrow (33:4-6), much as others tore their clothes. God had said that an angel would go with them but that He would not. Moses would not accept that. He says that God's presence is the one thing that makes Israel different from every other nation (33:15-16).", "scripture", ["cam_exo_33"]],
     ],
-    refs: [["JHN.1", "John 1:18", "No one has seen God at any time; the only begotten God has explained Him"], ["2CO.4", "2 Corinthians 4:6", "The glory of God in the face of Jesus Christ"]],
+    refs: [["JHN.1", "John 1:18", "No one has ever seen God, but the one and only Son"], ["2CO.4", "2 Corinthians 4:6", "The glory of God in the face of Jesus Christ"]],
   },
   34: {
     intro: "God renews the covenant. Moses cuts two new tablets, and the LORD passes by proclaiming His name: \"The LORD, the LORD God, is compassionate and gracious, slow to anger.\" After forty more days, Moses comes down, and his face shines, so he wears a veil.",
@@ -631,7 +631,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["39:43", "Moses blessed them", "Like God viewing creation, Moses inspects the finished work and blesses it."],
     ],
     bg: [["\"Just as the LORD had commanded Moses\"", "This phrase comes seven times in chapter 39 and seven times again in chapter 40. Moses inspected the work and blessed the people, much as God saw all He had made and called it very good (39:43; Genesis 1:31).", "strong", ["stuart", "durham"]]],
-    refs: [["GEN.1", "Genesis 1:31", "God saw all that He had made"], ["EXO.28", "Exodus 28", "The instructions for the garments"]],
+    refs: [["GEN.1", "Genesis 1:31", "God looked upon all that He had made"], ["EXO.28", "Exodus 28", "The instructions for the garments"]],
   },
   40: {
     intro: "On the first day of the second year, Moses sets up the tabernacle, puts everything in place and anoints it. When the work is finished, the cloud covers the tent and the glory of the LORD fills the tabernacle, so that even Moses cannot enter. From then on, the cloud leads Israel on all their journeys.",

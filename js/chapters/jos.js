@@ -170,7 +170,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
       ["Moldy bread and worn sandals", "The Gibeonites came with dry, moldy bread, patched wineskins and worn-out sandals, pretending to be from a far country (9:4-5). Israel's leaders \"did not seek the counsel of the LORD\" (9:14). Even so, Israel kept its oath, and later God judged Saul for breaking it (2 Samuel 21:1).", "good", ["howard", "hess"]],
       ["A promise made before God", "In the ancient world an oath called on God as a witness, so breaking it was an offense against Him, even if the other side had lied. That's why Israel's leaders kept their word (9:19). Gibeon was an important city and the head of a group of four towns (9:17), run by elders instead of a king.", "strong", ["cam_jos_9"]],
     ],
-    refs: [["2SA.21", "2 Samuel 21:1-2", "Saul broke the oath to Gibeon"], ["PSA.15", "Psalm 15:4", "He swears to his own hurt and does not change"]],
+    refs: [["2SA.21", "2 Samuel 21:1-2", "Saul broke the oath to Gibeon"], ["PSA.15", "Psalm 15:4", "Who does not revise a costly oath"]],
   },
   10: {
     intro: "Five Amorite kings attack Gibeon, and Israel marches all night to defend their new ally. God throws the enemy into panic and sends huge hailstones. Joshua prays, \"O sun, stand still over Gibeon,\" and the sun stays in the sky about a whole day. Joshua then takes the cities of the south.",
@@ -311,7 +311,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
       ["Before there were police", "There were no police or prisons then. If someone was killed, the closest male relative had the duty to punish the killer. These cities put a stop to quick revenge. A person who had killed by accident could tell his story to the elders at the gate and wait safely for a fair hearing.", "strong", ["cam_jos_20"]],
     ],
     w: [["miqlat", "mik-LAHT", "H4733", "refuge, place of safety", "From a root meaning to take in. It is used only for these cities: a place that takes in the one who flees.", ["halot"]]],
-    refs: [["NUM.35", "Numbers 35:9-34", "Cities of refuge commanded"], ["HEB.6", "Hebrews 6:18", "We who have taken refuge"]],
+    refs: [["NUM.35", "Numbers 35:9-34", "Cities of refuge commanded"], ["HEB.6", "Hebrews 6:18", "We who have fled to take hold of the hope set before us"]],
   },
   21: {
     intro: "The Levites receive forty-eight towns with pasturelands scattered through all the tribes. The chapter ends: \"Not one of all the LORD's good promises to the house of Israel had failed.\"",
@@ -341,7 +341,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["howard", "hess"] }, {
       ["23:14", "The way of all the earth", "Joshua is about to go the way of all the earth. He reminds them that not one of God's good promises has failed."],
     ],
     bg: [["Joshua's farewell", "In his old age Joshua reminded Israel that \"not one of the good promises the LORD your God made to you has failed\" (23:14). He warned them against mixing with the nations' gods.", "good", ["howard", "butler"]]],
-    refs: [["DEU.10", "Deuteronomy 10:20", "Cling to Him"], ["ACT.11", "Acts 11:23", "Remain true to the Lord"]],
+    refs: [["DEU.10", "Deuteronomy 10:20", "Hold fast to Him"], ["ACT.11", "Acts 11:23", "Abide in the Lord with all their hearts"]],
   },
   24: {
     intro: "At Shechem Joshua retells Israel's story from Abraham to the conquest, all God's doing. Then he calls for a choice: \"Choose for yourselves this day whom you will serve... as for me and my house, we will serve the LORD!\" The people promise, Joshua writes it down and sets up a stone as witness. Joshua dies at 110, and Joseph's bones are buried at Shechem.",
