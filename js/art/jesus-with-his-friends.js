@@ -1,6 +1,7 @@
 // After Jesus rises: Peter and John run to the tomb, Mary Magdalene sees Jesus, and He comes to His friends
 // behind locked doors (John 20). Then the great catch of fish, and breakfast on the shore (John 21).
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
+import { seenFrom } from "./camera.js";
 import { MOMENT, fromTo, splash, timeline, walking } from "./real-motion.js";
 import { boat, cave, sail, shadow, shine, waves } from "./scenery.js";
 
@@ -51,7 +52,13 @@ const home = (people, dark = 0) => [backdrop("home_night"), ...(dark ? [night(da
 
 // Jesus is suddenly there, among them.
 const jesusComes = (x, friends) => home([paint(shine(x, 112, 104, "#fff6cf", 0.9), SHOWS), ...friends, put("jesus", x, 190, 122, { ...air, loop: "breathe", ...SHOWS })]);
-const friends = () => [someone("peter_open", 92, { size: 108 }), someone("andrew", 36, { size: 102 }), someone("john_apostle", 268, { size: 104, ...LEFT }), someone("james_son_of_zebedee", 324, { size: 102, ...LEFT })];
+// Most of them stand farther back, as one group on each side.
+const BEHIND = [["matthew", 24, 92], ["philip_apostle", 78, 92], ["simeon", 128, 90], ["levi", 248, 90, LEFT], ["reuben", 296, 92, LEFT], ["benjamin", 340, 90, LEFT]];
+const others = () => together(BEHIND.map(([name, x, size, options]) => put(name, x, 168, size, { loop: "", ...options })));
+const friends = () => [
+  others(),
+  someone("andrew", 44, { size: 106, y: 192 }), someone("peter_open", 102, { size: 110, y: 188 }), someone("john_apostle", 270, { size: 106, y: 188, ...LEFT }), someone("james_son_of_zebedee", 326, { size: 106, y: 193, ...LEFT }),
+];
 
 // The boat, with the friends in it; the waves come last, in front of it.
 const inBoat = (names, x = 180, y = 166) => names.map(([name, dx, size, options]) => put(name, x + dx, y, size, { ...air, loop: "breathe", ...options }));
@@ -146,11 +153,11 @@ export const marySeesJesus = (chapter) =>
     { from: 14, words: "Mary turns around and sees Jesus standing there. But she does not know it is Him! She thinks He is the gardener.", seconds: 11, parts: garden([someone("mary_magdalene_worried", 236, { size: 108, ...LEFT }), someone("jesus", 96, { size: 120 })]) },
     { from: 16, words: "Jesus says to her, “Mary.” Now she knows Him! “Rabboni!” she says. That means “Teacher.”", seconds: 12, parts: [backdrop("mary_magdalene_risen_jesus")] },
     { from: 18, words: "Mary goes to tell the disciples, “I have seen the Lord!”", seconds: 10, parts: [backdrop("flat_roof_home"), someone("mary_magdalene_joyful", 122, { size: 110 }), someone("peter_open", 218, { size: 110, ...LEFT }), someone("john_apostle", 284, { size: 106, ...LEFT })] },
-    { from: 19, words: "That evening the disciples are together. They are afraid, so the doors are locked.", seconds: 10, parts: home([someone("andrew", 52, { size: 102 }), someone("peter_open_sad", 132, { size: 110 }), someone("john_apostle_sorrow", 210, { size: 106, ...LEFT }), someone("james_son_of_zebedee", 286, { size: 102, ...LEFT })], 0.12) },
+    { from: 19, words: "That evening the disciples are together. They are afraid, so the doors are locked.", seconds: 10, parts: home([others(), someone("andrew", 52, { size: 102 }), someone("peter_open_sad", 132, { size: 110 }), someone("john_apostle_sorrow", 210, { size: 106, ...LEFT }), someone("james_son_of_zebedee", 286, { size: 102, ...LEFT })], 0.12) },
     { from: 19, words: "Then Jesus comes and stands among them! “Peace be with you!” He says.", seconds: 11, parts: jesusComes(180, friends()) },
     { from: 20, words: "He shows them His hands and His side. The disciples are so happy to see the Lord!", seconds: 11, parts: home([paint(shine(180, 112, 104, "#fff6cf", 0.8), { loop: "glow" }), ...friends(), someone("jesus", 180, { size: 126 })]) },
     { from: 24, words: "Thomas was not there. “We have seen the Lord!” they tell him. But Thomas will not believe it unless he sees for himself.", seconds: 11, parts: home([someone("peter_open", 78, { size: 110 }), someone("john_apostle", 146, { size: 106 }), someone("thomas_red", 252, { size: 112, ...LEFT })]) },
-    { from: 26, words: "Eight days later Thomas is with them, and the doors are locked. Jesus comes and stands among them. “Peace be with you,” He says.", seconds: 11, parts: jesusComes(168, [someone("peter_open", 88, { size: 108 }), someone("andrew", 34, { size: 102 }), someone("thomas_red", 252, { size: 108, ...LEFT }), someone("john_apostle", 320, { size: 102, ...LEFT })]) },
+    { from: 26, words: "Eight days later Thomas is with them, and the doors are locked. Jesus comes and stands among them. “Peace be with you,” He says.", seconds: 11, parts: jesusComes(168, [others(), someone("peter_open", 88, { size: 108 }), someone("andrew", 34, { size: 102 }), someone("thomas_red", 252, { size: 108, ...LEFT }), someone("john_apostle", 320, { size: 102, ...LEFT })]) },
     { from: 27, words: "“Put your finger here and look at My hands,” Jesus tells Thomas. “Stop doubting and believe.” Thomas answers, “My Lord and my God!”", seconds: 12, parts: [backdrop("jesus_and_thomas")] },
     { from: 29, words: "“Because you have seen Me, you have believed,” Jesus says. “Blessed are those who have not seen and yet have believed.”", seconds: 11, parts: home([paint(shine(136, 112, 104, "#fff6cf", 0.8), { loop: "glow" }), someone("jesus", 136, { size: 124 }), someone("john_apostle", 300, { size: 104, ...LEFT }), someone("peter_open", 232, { size: 108, ...LEFT })]) },
   ]);
@@ -167,6 +174,6 @@ export const breakfastOnTheShore = (chapter) =>
     { from: 11, words: "Peter pulls the net onto the shore. It is full of big fish, 153 of them! But the net is not torn.", seconds: HAUL, parts: hauls() },
     { from: 12, words: "“Come, have breakfast,” Jesus says to them. He gives them the bread, and the fish too.", seconds: 12, parts: [backdrop("resurrection_breakfast_shore")] },
     { from: 15, words: "After breakfast, Jesus asks Peter, “Simon son of John, do you love Me?” Jesus asks him three times, and Peter is hurt.", seconds: 11, parts: shore(lastPages("peter_open_sad")) },
-    { from: 17, words: "“Lord, You know all things,” Peter says. “You know I love You.” Jesus tells him, “Feed My sheep.”", seconds: 11, parts: shore(lastPages("peter_open")) },
+    { from: 17, words: "“Lord, You know all things,” Peter says. “You know I love You.” Jesus tells him, “Feed My sheep.”", seconds: 11, parts: [seenFrom([150, 130, 1.5], [150, 130, 1.65], shore(lastPages("peter_open")))] },
     { from: 19, words: "Then Jesus tells him, “Follow Me.”", seconds: 10, parts: shore([walking(10, [put("peter_open", 70, 190, 110)], [[0.8, 70, 190], [8.6, 176, 190]], { step: 0.55, hop: 2.4, held: [90, 0] }), walking(10, [put("jesus", 158, 190, 122)], [[0.4, 158, 190], [8.4, 268, 190]], { step: 0.58, hop: 2.4, held: [90, 0] })]) },
   ]);

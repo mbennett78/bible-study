@@ -1,6 +1,6 @@
 // The day of Pentecost (Acts 2): the Holy Spirit comes, Peter tells the crowd about Jesus, and
 // about three thousand people are baptized.
-import { backdrop, paint, put, someone, storybook } from "./picture-book.js";
+import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { fromTo, timeline, traveling } from "./real-motion.js";
 import { shine } from "./scenery.js";
 
@@ -43,6 +43,9 @@ const flamesRest = () => at("pentecost_waiting",
   }),
 );
 
+// Some of the other eleven, close behind Peter.
+const theEleven = () => together([["matthew", 20, 86], ["philip_apostle", 62, 88], ["andrew", 112, 88], ["thomas_red", 186, 86]].map(([name, x, size]) => put(name, x, 164, size, { loop: "" })));
+
 /* ---------- The crowd ---------- */
 const RUN = 12;
 const theyCome = () => at(TOWN,
@@ -75,7 +78,7 @@ const PAGES = [
   { from: 3, words: "What look like little flames of fire come to rest on each of them. They are all filled with the Holy Spirit!", seconds: FIRE, parts: flamesRest() },
   { from: 5, words: "People from many lands are staying in Jerusalem. They hear the sound, and a crowd comes together.", seconds: RUN, parts: theyCome() },
   { from: 6, words: "The friends of Jesus tell about the wonders of God, and everyone hears it in his own language! “What does this mean?” the people ask.", seconds: HEAR, parts: ownWords() },
-  { from: 13, words: "Some people make fun of them. But Peter stands up with the other eleven, and he speaks in a loud voice.", seconds: 11, parts: at(TOWN, someone("john_apostle", 40, { y: 184, size: 98 }), someone("james_son_of_zebedee", 86, { y: 184, size: 100 }), someone("peter_open", 148, { size: 120 }), someone("man_green_angry", 250, { size: 108, ...LEFT }), someone("official_plum", 312, { size: 106, ...LEFT })) },
+  { from: 13, words: "Some people make fun of them. But Peter stands up with the other eleven, and he speaks in a loud voice.", seconds: 11, parts: at(TOWN, theEleven(), someone("john_apostle", 40, { y: 184, size: 98 }), someone("james_son_of_zebedee", 86, { y: 184, size: 100 }), someone("peter_open", 148, { size: 120 }), someone("man_green_angry", 250, { size: 108, ...LEFT }), someone("official_plum", 312, { size: 106, ...LEFT })) },
   { from: 16, words: "He tells them what God said through the prophet Joel: “And everyone who calls on the name of the Lord will be saved.”", seconds: 11, parts: at(TOWN, someone("peter_open", 118, { size: 134 }), ...crowd()) },
   { from: 22, words: "Peter tells them about Jesus. He died on the cross. “But God raised Him from the dead,” and His friends have seen Him!", seconds: 11, parts: at("empty_tomb_sunrise") },
   { from: 37, words: "The people are very sorry. “Brothers, what shall we do?” they ask.", seconds: 10, parts: at(TOWN, someone("peter_open_sad", 92, { size: 120 }), someone("father_red_sad", 196, { size: 112, ...LEFT }), someone("young_woman_worried_plum", 256, { size: 100, ...LEFT }), someone("reuben_worried", 316, { size: 110, ...LEFT })) },

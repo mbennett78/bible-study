@@ -25,7 +25,7 @@ import { bricks } from "./tower-of-babel.js";
 import { SPEAKS, SQUEEZES, TURNS, pressesTheWall, sheSpeaks, turnsAside } from "./balaams-donkey.js";
 import { BRINGS, bringsTheDonkey } from "./bring-the-donkey.js";
 import { feast, pagesOf, seated } from "./pages-short-stories.js";
-import { altar, boat, flames, sail, starlight, tent, tower, waves } from "./scenery.js";
+import { altar, boat, crowd, flames, sail, starlight, tent, tower, waves } from "./scenery.js";
 import {
   rainAndGrass,
   ravensFed,
@@ -1133,15 +1133,13 @@ const MORE_SCENES = {
         "After that, more than five hundred people saw Him, all at one time!",
         "green_pasture",
         [
-          ["jesus", 180, 122, { talks: true }],
-          ["man_blue", 36, 100],
-          ["young_woman_joyful_gold", 84, 98, { hops: true }],
-          ["man_green", 130, 100],
-          ["old_man_joyful", 236, 98, { ...LEFT, hops: true, start: 2 }],
-          ["young_woman_joyful_plum", 282, 98, LEFT],
-          ["young_man_joyful_rust", 328, 100, LEFT],
+          ["jesus", 180, 118, { y: 170, talks: true }],
+          ["young_woman_joyful_gold", 54, 104, { y: 198 }],
+          ["man_green", 112, 100, { y: 194 }],
+          ["old_man_joyful", 252, 102, { ...LEFT, y: 194 }],
+          ["young_woman_joyful_plum", 310, 104, { ...LEFT, y: 198 }],
         ],
-        { light: 180 },
+        { light: 180, behind: crowd(70, 142, 210) + crowd(290, 142, 210) + crowd(56, 164, 250) + crowd(304, 164, 250) },
       ],
       [
         8,
@@ -3996,7 +3994,7 @@ const MORE_SCENES = {
         "sea_of_galilee",
         [
           ["jesus_adult_solemn", 122, 120],
-          ["man_green_sad", 238, 108, { ...LEFT, comes: 1, bows: true }],
+          ["jairus_sad", 238, 108, { ...LEFT, comes: 1, bows: true }],
         ],
       ],
       [
@@ -4642,8 +4640,8 @@ const MORE_SCENES = {
         "“What are you discussing so intently as you walk along?” Jesus asks. They stop, and their faces are sad.",
         "hill_country_olive_fig_trees",
         [
-          ["man_green_sad", 84, 110],
-          ["man_blue_sad", 156, 108],
+          ["friend_gold_worried", 84, 110],
+          ["friend_red_sad", 156, 108],
           ["jesus", 262, 120, { ...LEFT, talks: true }],
         ],
       ],
@@ -4657,8 +4655,8 @@ const MORE_SCENES = {
         "“Stay with us, for it is nearly evening,” they say. So Jesus goes in to stay with them.",
         "flat_roof_home",
         [
-          ["man_green", 84, 110, { talks: true }],
-          ["man_blue", 154, 108],
+          ["friend_gold", 84, 110, { talks: true }],
+          ["friend_red", 154, 108],
           ["jesus", 262, 120, LEFT],
         ],
         { dark: 0.15 },
@@ -4668,9 +4666,9 @@ const MORE_SCENES = {
         "Then Jesus is gone! “Were not our hearts burning within us as He spoke with us on the road?” they ask each other.",
         "home_night",
         [
-          ["man_green", 124, 114, { talks: true }],
+          ["friend_gold", 124, 114, { talks: true }],
           ["bread_on_table", 180, 54, { y: 196, loop: "" }],
-          ["man_blue", 240, 112, { ...LEFT, talks: true, start: 5 }],
+          ["friend_red", 240, 112, { ...LEFT, talks: true, start: 5 }],
         ],
       ],
       [
@@ -4678,11 +4676,11 @@ const MORE_SCENES = {
         "They get up and hurry back to Jerusalem to tell the others. “The Lord has indeed risen,” everyone is saying.",
         "home_night",
         [
-          ["man_green", 62, 108, { comes: -1 }],
-          ["man_blue", 122, 106, { comes: -1 }],
-          ["andrew", 226, 108, { ...LEFT, hops: true }],
-          ["james_son_of_zebedee", 280, 106, LEFT],
-          ["thomas", 330, 106, { ...LEFT, talks: true }],
+          ["friend_gold", 62, 108, { comes: -1 }],
+          ["friend_red", 122, 106, { comes: -1 }],
+          ["james_son_of_zebedee", 262, 94, { ...LEFT, y: 172 }],
+          ["andrew", 218, 108, { ...LEFT, y: 188, hops: true }],
+          ["thomas_red", 316, 110, { ...LEFT, y: 193, talks: true }],
         ],
       ],
       [
@@ -4690,10 +4688,12 @@ const MORE_SCENES = {
         "He asks if they have anything to eat. They give Him a piece of broiled fish, and He eats it in front of them.",
         "home_night",
         [
-          ["jesus", 116, 120],
+          ["andrew", 48, 96, { y: 176 }],
+          ["james_son_of_zebedee", 222, 92, { ...LEFT, y: 170 }],
+          ["jesus", 118, 122],
           ["loaves_and_fish", 180, 48, { y: 196, loop: "" }],
-          ["peter_open", 246, 112, { ...LEFT, hops: true }],
-          ["john_apostle", 306, 106, LEFT],
+          ["peter_open", 260, 112, { ...LEFT, y: 190 }],
+          ["john_apostle", 320, 108, { ...LEFT, y: 194 }],
         ],
       ],
       [
@@ -4707,10 +4707,13 @@ const MORE_SCENES = {
         "They worship Him, and they go back to Jerusalem full of joy. They are in the temple all the time, praising God.",
         "temple_courtyard",
         [
-          ["peter_open", 76, 112, { hops: true }],
-          ["john_apostle", 142, 108, { bows: true }],
-          ["andrew", 214, 108, LEFT],
-          ["young_woman_joyful_gold", 284, 106, { ...LEFT, hops: true }],
+          ["matthew", 46, 88, { y: 166 }],
+          ["james_son_of_zebedee", 118, 90, { y: 164 }],
+          ["thomas_red", 252, 90, { ...LEFT, y: 164 }],
+          ["young_woman_joyful_gold", 318, 90, { ...LEFT, y: 168, hops: true }],
+          ["peter_open", 80, 114, { y: 192, hops: true }],
+          ["john_apostle", 176, 112, { y: 194, bows: true }],
+          ["andrew", 284, 112, { ...LEFT, y: 193 }],
         ],
         { light: 180 },
       ],

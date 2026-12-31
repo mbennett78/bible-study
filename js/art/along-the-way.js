@@ -14,7 +14,7 @@ export const toJerusalem = () => downTheRoad(WALK, GREEN_ROAD, [["john_apostle",
 // "And as they were on their way, they were cleansed." (17:14)
 export const madeWell = () => downTheRoad(WALK, GREEN_ROAD, [["old_man_joyful", 52, 104, 188], ["man_green", 116, 108], ["young_man_joyful_rust", 184, 106, 189], ["sick_man_standing_joyful", 248, 108], ["youth_rust", 312, 94, 190]], { step: 0.42, hop: 3 });
 // "Beginning with Moses and all the Prophets, He explained to them." (24:27)
-export const toEmmaus = () => downTheRoad(WALK, GREEN_ROAD, [["man_green", 92, 110], ["jesus", 176, 122], ["man_blue", 266, 108]], { step: 0.66 });
+export const toEmmaus = () => downTheRoad(WALK, GREEN_ROAD, [["friend_gold", 92, 112], ["jesus", 176, 122], ["friend_red", 266, 110]], { step: 0.66 });
 // "He goes on ahead of them, and his sheep follow him." (John 10:4)
 export const sheepFollow = () => downTheRoad(WALK, GREEN_ROAD, [["lamb", 44, 50, 190], ["lamb", 92, 56, 197], ["lamb", 146, 54, 189], ["jesus", 238, 122]], { step: 0.6, hop: 2 });
 

@@ -14,6 +14,7 @@ import { CALMS, STORM, allIsCalm, heSleeps } from "./the-storm-is-still.js";
 import { DESERT_ROAD, downTheRoad } from "./on-the-road.js";
 import { paulMeetsJesus } from "./paul-meets-jesus.js";
 import { theHolySpiritComes } from "./the-holy-spirit-comes.js";
+import { seenFrom } from "./camera.js";
 import { childrenAndBartimaeus } from "./let-the-children-come.js";
 import { prodigal } from "./lost-and-found.js";
 import { roof } from "./through-the-roof.js";
@@ -29,7 +30,7 @@ import { breakfastOnTheShore, marySeesJesus } from "./jesus-with-his-friends.js"
 import { backdrop, onePicture, paint, pictureBook, put, someone, storybook } from "./picture-book.js";
 import { drawScene } from "./pages-short-stories.js";
 import { LOVE_GOD, LOVE_NEIGHBOR } from "./pages-whole-passages.js";
-import { WOOD, beam, moon, shaded, shadow, starlight, sun, table } from "./scenery.js";
+import { WOOD, beam, moon, shaded, shadow, starlight, sun } from "./scenery.js";
 
 // Changes used often: appearing, fading away. People stand in their places and never slide.
 const shows = (start, end) => ({ [`0-${start}`]: [0, 0, 0], [`${end}-100`]: [0, 0, 1] });
@@ -430,7 +431,7 @@ const nets = (chapter) =>
         from: 8,
         words: "Peter falls at Jesus’ knees. “Go away from me, Lord,” he says, “for I am a sinful man.”",
         seconds: LETS_DOWN,
-        parts: fallsAtHisKnees(),
+        parts: [seenFrom([140, 110, 1.35], [128, 108, 1.7], fallsAtHisKnees())],
       },
       {
         from: 10,
@@ -988,7 +989,7 @@ const cross = (chapter) =>
         from: { "MAT.27": 59, "MRK.15": 46, "LUK.23": 53 },
         words: "Joseph wraps Jesus in linen and lays Him in a tomb.",
         seconds: 9,
-        parts: [backdrop("tomb_closed"), someone("mary_magdalene_grief", 92, { size: 108 })],
+        parts: [seenFrom([72, 112, 1.6], [72, 112, 1.6], [backdrop("nicodemus_spices_burial", { hush: true })])],
       },
       {
         from: { "JHN.19": 39 },
@@ -1047,10 +1048,10 @@ const risen = (chapter) =>
         seconds: 10,
         parts: [
           backdrop("home_night"),
-          someone("man_green", 84, { ...air, y: 182, size: 104 }),
+          someone("friend_gold", 84, { ...air, y: 182, size: 108 }),
           someone("jesus", 180, { ...air, y: 180, size: 114 }),
-          someone("man_blue", 276, { ...air, y: 182, size: 102, flip: true }),
-          paint(table(180, 198, 280)),
+          someone("friend_red", 276, { ...air, y: 182, size: 104, flip: true }),
+          put("feast_table", 180, 207, 270, { loop: "", shade: false }),
         ],
       },
       {
@@ -1065,11 +1066,13 @@ const risen = (chapter) =>
         seconds: 11,
         parts: [
           backdrop("home_night"),
-          someone("jesus", 180, { size: 118 }),
-          someone("peter_open", 88, { size: 104, hops: true }),
-          someone("john_apostle", 36, { size: 98, bows: true }),
-          someone("man_blue", 270, { size: 102, flip: true }),
-          someone("man_green", 326, { size: 98, flip: true, bows: true }),
+          someone("james_son_of_zebedee", 98, { size: 92, y: 168 }),
+          someone("matthew", 256, { size: 92, y: 168, flip: true }),
+          someone("friend_red", 330, { size: 94, y: 174, flip: true }),
+          someone("jesus", 180, { size: 122 }),
+          someone("john_apostle", 40, { size: 104, y: 190 }),
+          someone("peter_open", 100, { size: 108, y: 195, bows: true }),
+          someone("andrew", 288, { size: 106, y: 194, flip: true, bows: true }),
         ],
       },
     ],
