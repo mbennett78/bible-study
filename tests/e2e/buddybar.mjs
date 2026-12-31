@@ -160,6 +160,20 @@ const margins = async () => {
     await page.$eval(".buddy", (el) => el.classList.add("reading"));
     b = await drag(width - 4, height * 0.3);
     check(`${tag}: busy when he's moved, he still lands there`, Math.abs(b.y - height * 0.3) < 40, `${b.y}`);
+    // Turned on its side, and when the phone is slow to say its new size.
+    await page.setViewportSize({ width: height, height: width });
+    await page.waitForTimeout(600);
+    b = await box();
+    check(`${tag}: turned, he's still at the edge`, b.r >= height - 1 && b.b <= width, JSON.stringify(b));
+    await page.setViewportSize({ width, height });
+    await page.waitForTimeout(1200);
+    await page.evaluate(() => {
+      dispatchEvent(new Event("orientationchange"));
+      setTimeout(() => (document.querySelector(".buddy").style.left = "120px"), 50);
+    });
+    await page.waitForTimeout(1500);
+    b = await box();
+    check(`${tag}: turned back, he settles at the edge`, b.r >= width - 1, JSON.stringify(b));
     await page.evaluate(() => document.body.classList.add("split-on"));
     b = await box();
     check(`${tag}: he stays in view in the split screen`, b.r - b.l > 40, JSON.stringify(b));

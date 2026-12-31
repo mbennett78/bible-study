@@ -1757,7 +1757,15 @@ export function createBuddy({
   }, 60000);
   back();
 
-  addEventListener("resize", place);
+  // Turned, folded or resized: he moves with the page. A phone can still give the old size for a
+  // moment after it's turned, so he checks again once it has settled.
+  let turnTimers = [];
+  const turned = () => {
+    turnTimers.forEach(clearTimeout);
+    turnTimers = [0, 400, 1000].map((ms) => setTimeout(() => drag || place(), ms));
+  };
+  addEventListener("resize", turned);
+  addEventListener("orientationchange", turned);
   // While someone scrolls through the reading he sits and fades a little, so he never
   // distracts from the words. He's still there to tap.
   const tuck = (on) => {
