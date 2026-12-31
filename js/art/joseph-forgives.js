@@ -1,4 +1,5 @@
 // Joseph's brothers come to Egypt for food, and he forgives them (Genesis 42 to 45).
+import { prop } from "./scenery.js";
 import { backdrop, changes, paint, put, someone, storybook } from "./picture-book.js";
 import { MOMENT, onFoot, timeline, traveling, walking } from "./real-motion.js";
 import { DESERT_ROAD, downTheRoad } from "./on-the-road.js";
@@ -6,12 +7,11 @@ import { DESERT_ROAD, downTheRoad } from "./on-the-road.js";
 const LEFT = { flip: true };
 const still = { loop: "" };
 const at = (place, ...parts) => [backdrop(place), ...parts];
-const INK = "#4a2c18";
 
 // A sack stands on (x, y): full of grain, or empty.
 const sackArt = (full = true) => `<image href="img/kids/grain_sack${full ? "" : "_empty"}.webp" x="-29" y="-43" width="58" height="44.6"/>`;
 const sack = (x, y, s = 1, full = true) => paint(`<g transform="translate(${x} ${y}) scale(${s})">${sackArt(full)}</g>`);
-const PURSE = `<path d="M-8 6 C -11 -1, -6 -6, -4 -8 L -6 -12 L 0 -10 L 6 -12 L 4 -8 C 6 -6, 11 -1, 8 6 C 4 8, -4 8, -8 6 Z" fill="#8d5f3c" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/><path d="M-4 -8 H 4" stroke="#e7c983" stroke-width="1.8"/><circle cx="9" cy="6" r="3" fill="#dfe5e8" stroke="#66717a" stroke-width="1"/><circle cx="-1" cy="8" r="3" fill="#dfe5e8" stroke="#66717a" stroke-width="1"/>`;
+const PURSE = prop("purse", -12.9, -16, 28.9, 31);
 // A servant leans over an open sack, puts in what he is holding, and stands up again with empty hands.
 const LEAN = 30;
 const putsIn = (seconds, holding, x, size, start, { flip, full = 1.15 } = {}) => {

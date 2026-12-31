@@ -130,9 +130,9 @@ const SCENES = [
     "Skilled workers make beautiful clothes for Aaron, the priest. The names of Israel’s twelve tribes go over his heart.",
     "wilderness_desert_road",
     [
-      ["servant_female_basket", 84, 108, { talks: true }],
+      ["woman_brings_thread", 84, 108, { talks: true }],
       ["moses_staff_solemn", 172, 116],
-      ["elder_red", 266, 116, LEFT],
+      ["aaron_priest", 266, 116, LEFT],
     ],
   ],
   [
@@ -152,7 +152,7 @@ const SCENES = [
     "wilderness_desert_road",
     [
       ["moses_staff_solemn", 92, 118, { talks: true }],
-      ["servant_female_basket", 180, 104, LEFT],
+      ["woman_brings_gifts", 180, 104, LEFT],
       ["man_blue", 246, 108, { ...LEFT, hops: true }],
       ["servant_male_jug", 308, 104, LEFT],
     ],
@@ -163,7 +163,7 @@ const SCENES = [
     "Once a year, the priest asks God to forgive all the people. A goat is sent far away, to show that their sins are carried off.",
     "desert_dusk",
     [
-      ["elder_red", 110, 116],
+      ["aaron_priest", 110, 116],
       ["goat", 252, 80],
     ],
   ],
@@ -200,7 +200,7 @@ const SCENES = [
     [
       ["wilderness_tents", 180, 104, { y: 142, shade: false, loop: "" }],
       ["moses_staff_solemn", 92, 116],
-      ["elder_red", 160, 110],
+      ["aaron_priest", 160, 110],
       ["man_blue", 236, 104, LEFT],
       ["man_green", 296, 106, LEFT],
     ],
@@ -237,6 +237,7 @@ const SCENES = [
       ["boy_standing", 256, 84, LEFT],
       ["young_woman_standing_blue", 312, 108, LEFT],
     ],
+    { many: "calm" },
   ],
   [
     "DEU.4",
@@ -282,6 +283,7 @@ const SCENES = [
       ["man_blue", 214, 108, LEFT],
       ["young_woman_standing_rust", 282, 108, LEFT],
     ],
+    { many: "calm" },
   ],
   [
     "DEU.30",
@@ -294,6 +296,7 @@ const SCENES = [
       ["girl_standing", 264, 84, { ...LEFT, hops: true }],
       ["boy_standing", 312, 84, LEFT],
     ],
+    { many: "calm" },
   ],
   [
     "DEU.32",
@@ -305,6 +308,7 @@ const SCENES = [
       ["joshua", 206, 114, LEFT],
       ["man_blue", 286, 106, LEFT],
     ],
+    { many: "calm" },
   ],
   [
     "DEU.33",
@@ -317,7 +321,7 @@ const SCENES = [
       ["man_blue", 258, 106, LEFT],
       ["young_man_standing_gold", 314, 108, LEFT],
     ],
-    { light: 100 },
+    { light: 100, many: "calm" },
   ],
   // Joshua to 2 Chronicles
   [
@@ -740,8 +744,8 @@ const SCENES = [
     "A gentle answer calms anger, but hurtful words stir it up.",
     "flat_roof_home",
     [
-      ["boy_standing", 190, 92],
-      ["girl_standing", 250, 90, { ...LEFT, talks: true }],
+      ["man_blue_angry", 190, 110, { shakes: true }],
+      ["old_woman_standing", 262, 106, { ...LEFT, talks: true }],
     ],
   ],
   [
@@ -1318,7 +1322,7 @@ const SCENES = [
     "Jesus knocks at the door",
     "Jesus says He stands at the door and knocks. If anyone hears Him and opens it, He will come in.",
     "flat_roof_home",
-    [["jesus", 124, 122]],
+    [["jesus_heals", 132, 98, { flip: true, y: 164 }]],
   ],
   [
     "REV.7",

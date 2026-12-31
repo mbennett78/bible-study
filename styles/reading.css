@@ -193,79 +193,7 @@ body.drive-open { overflow: hidden; }
 .drive-mark { min-height: 80px; background: var(--accent-soft); color: var(--accent); }
 .drive-mark[aria-pressed="true"]::before { content: "✓ "; }
 
-/* ---------- Listen bar: read aloud, volume, speed, drive mode ---------- */
-.listen-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 14px;
-  background: var(--accent-soft);
-  border-radius: 16px;
-  padding: 10px 12px;
-  margin: 0 0 14px;
-}
-.listen-play {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--bg);
-  padding: 9px 16px 9px 12px;
-  font-weight: 600;
-  font-size: .95rem;
-}
-.listen-play svg { width: 20px; height: 20px; }
-.listen-ctl { display: flex; align-items: center; gap: 6px; font-size: .82rem; color: var(--accent); }
-.listen-ctl[hidden] { display: none; }
-/* After a natural voice finishes a chapter: one big button for the next one */
-.read-on { display: block; width: 100%; min-height: 64px; margin: 18px 0 6px; border: 0; border-radius: 18px; background: var(--accent); color: var(--bg); font: 700 1.25rem var(--sans); }
-.read-on[hidden] { display: none; }
-.voice-pick { flex-basis: 100%; flex-wrap: wrap; }
-.listen-bar #readOff { order: 0; margin-left: 0; }
-.voice-pick button { min-height: 44px; padding: 8px 20px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font: 600 .95rem var(--sans); }
-.voice-pick button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--bg); }
-.listen-ctl input[type="range"] { width: 92px; accent-color: var(--accent); }
-.listen-ctl svg { width: 18px; height: 18px; }
-.listen-note { font-size: .78rem; color: var(--muted); }
-#hearing { font-size: .9rem; }
 .sound-hint { font-size: .95rem; color: var(--text); margin: 0 0 10px; }
-.drive-switch {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 600;
-  font-size: .9rem;
-  color: var(--accent);
-}
-.drive-switch input {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 50px;
-  height: 30px;
-  border-radius: 999px;
-  background: var(--line);
-  position: relative;
-  flex: none;
-  margin: 0;
-  transition: background .2s;
-}
-.drive-switch input::after {
-  content: "";
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 1px 3px rgb(0 0 0 / .25);
-  transition: transform .2s;
-}
-.drive-switch input:checked { background: var(--accent); }
-.drive-switch input:checked::after { transform: translateX(20px); }
 .top-left { display: flex; align-items: center; gap: 2px; }
 .step-btn {
   background: none;
@@ -607,17 +535,6 @@ mark.hl {
 
 /* Device pass: bigger read-aloud controls for older eyes and fingers, and on wide
    screens the header picture stays a band so the page itself shows up on the first screen. */
-.listen-ctl select {
-  min-height: 40px;
-  padding: 4px 8px;
-  font: 600 .95rem var(--sans);
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  color: var(--text);
-}
-.listen-ctl { font-size: .92rem; }
-.listen-repeat { min-height: 40px; padding: 8px 14px; font-size: .92rem; }
 .bi-ch { display: inline-block; padding: 6px 0; min-height: 32px; }
 @media (min-width: 700px) {
   .view .scene:not(.look-preview .scene):not(.print-book .scene) { max-height: min(320px, 38vh); }
@@ -654,22 +571,6 @@ mark.hl {
 .pt-go { padding: 8px 4px 8px 12px; font-weight: 600; }
 .pt-go:last-child { padding-right: 14px; }
 .pt .pt-x { padding: 8px 12px 8px 8px; color: var(--muted); min-width: 36px; }
-.listen-more {
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--text);
-  border-radius: 999px;
-  padding: 8px 14px;
-  font: inherit;
-  font-size: .9rem;
-  cursor: pointer;
-  margin-left: auto;
-}
-.listen-bar.is-folded { padding: 8px 10px; }
-.listen-bar.is-folded > :not(.listen-play):not(.listen-more):not(.text-btns):not(#sleepNote):not(#hearing):not(#readOff) {
-  display: none !important;
-}
-.listen-bar:not(.is-folded) .listen-more { order: 99; }
 .study-sheet { width: min(640px, 100vw); max-height: 92vh; padding: 0; }
 .study-sheet[open] { display: flex; flex-direction: column; }
 .study-sheet .ss-head {

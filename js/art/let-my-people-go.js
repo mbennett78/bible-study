@@ -1,13 +1,13 @@
 // Moses and Pharaoh (Exodus 5 to 12): the troubles that come to Egypt, the first Passover, and the way out.
 import { backdrop, inTurn, paint, put, someone, storybook, together } from "./picture-book.js";
+import { WORKS, effort } from "./baby-moses.js";
 import { fromTo, MOMENT, onFoot, puff, splash, timeline, walking } from "./real-motion.js";
-import { beam, shadow, shine, table } from "./scenery.js";
+import { beam, lightning as stroke, shadow, shine, table, prop } from "./scenery.js";
 
 const LEFT = { flip: true };
 const air = { shade: false };
 const still = { loop: "" };
 const at = (place, ...parts) => [backdrop(place), ...parts];
-const INK = "#3a2a1c";
 const palace = (...parts) => at("egypt_hall", ...parts);
 // Moses and Aaron before Pharaoh.
 const before = (pharaoh, moses = "moses_staff_solemn", look = {}) => palace(
@@ -15,16 +15,14 @@ const before = (pharaoh, moses = "moses_staff_solemn", look = {}) => palace(
 );
 
 /* ---------- Bricks without straw ---------- */
-const brick = (x, y) => `<path d="M${x} ${y} h22 v11 h-22 Z" fill="#b98352" stroke="#6b4526" stroke-width="1.4"/><path d="M${x + 4} ${y + 4} l5 1 M${x + 13} ${y + 7} l5 -1" stroke="#e0bb74" stroke-width="1.2"/>`;
-const BRICKS = [0, 1, 2, 3].flatMap((row) => Array.from({ length: 5 - row }, (_, i) => brick(4 + row * 11 + i * 22, 183 - row * 11))).join("");
-const STRAW = `<g stroke="#c39a3f" stroke-width="2.2" stroke-linecap="round">${Array.from({ length: 11 }, (_, i) => `<path d="M${-15 + i * 3} ${6 - (i % 3) * 2} L ${-11 + i * 2.2} ${-15 - (i % 4) * 2}"/>`).join("")}</g><path d="M-13 -4 Q 0 0 14 -4" stroke="#8a5f2a" stroke-width="3" fill="none" stroke-linecap="round"/>`;
 const STUBBLE = `<g stroke="#c9a04a" stroke-width="2" stroke-linecap="round">${[[206, 190], [232, 178], [262, 192], [292, 182], [322, 194], [344, 180]].map(([x, y]) => `<path d="M${x} ${y} l-4 -9 M${x + 3} ${y} l0 -12 M${x + 6} ${y} l4 -9"/>`).join("")}</g>`;
-const HAUL = 13;
-const gatherStraw = () => at("wilderness_desert_road",
-  paint(BRICKS), paint(STUBBLE),
-  ...[["man_blue_sad", 338, 194, 108, 0.4], ["youth_rust_sad", 286, 184, 92, 1.2], ["man_green_sad", 402, 190, 106, 0.8]].map(([name, x, y, size, start]) =>
-    walking(HAUL, [put(name, x, y, size, { ...LEFT, ...still }), paint(`<g transform="translate(${x - 12} ${y - size * 0.32})">${STRAW}</g>`)], [[start, x, y], [start + 9, x - 166, y]], { step: 0.78, hop: 1.2, held: [-110, 0] }),
-  ),
+const HAUL = WORKS;
+const gatherStraw = () => at("egypt_brickyard",
+  paint(STUBBLE),
+  put("man_lays_bricks", 74, 196, 96, { loop: "", at: effort(0.6, 3.8), pace: "linear", around: [42, 196] }),
+  put("egyptian_overseer", 326, 160, 72, { ...LEFT, loop: "nod" }),
+  walking(HAUL, [put("man_carries_straw", 400, 192, 112, { ...LEFT, ...still })], [[0.4, 400, 192], [9.8, 194, 192]], { step: 0.78, hop: 1.2, held: [-150, 0] }),
+  walking(HAUL, [put("man_carries_straw", 400, 166, 74, { ...LEFT, ...still })], [[2.4, 400, 166], [HAUL - 0.6, 244, 166]], { step: 0.8, hop: 0.9, held: [-120, 0] }),
 );
 
 /* ---------- The staffs ---------- */
@@ -117,7 +115,7 @@ const frogsEverywhere = () => at("nile_shore",
   someone("potiphar", 326, { size: 100, y: 176, flip: true }),
   ...NEARBY.filter(([[[, y]]]) => y >= 160).flatMap((one) => frog(...one)),
 );
-const BED = `<path d="M150 194 V 158 H 318 V 194 M156 194 v6 M312 194 v6" fill="#a9713f" stroke="${INK}" stroke-width="2"/><path d="M146 160 C 150 144, 176 146, 200 146 H 296 C 318 146, 324 152, 322 162 V 176 C 280 182, 200 182, 146 174 Z" fill="#e8dcc0" stroke="${INK}" stroke-width="2"/><path d="M196 146 H 296 C 318 146, 324 152, 322 162 V 176 C 290 181, 240 182, 196 179 Z" fill="#3f6fa8" stroke="${INK}" stroke-width="2"/><path d="M222 146 V 181 M250 146 V 182 M278 146 V 181 M304 147 V 179" stroke="#e2b64a" stroke-width="4"/>`;
+const BED = prop("bed_egypt", 142, 141.9, 184.4, 62.1);
 const frogsInBed = () => palace(
   paint(`<g transform="translate(0 -10)">${BED}</g>`),
   // Along the bed, down to the floor, and all around.
@@ -151,7 +149,7 @@ const throwsSoot = () => palace(
 // Hail, drawn twice as tall as the scene so that it can fall without an end (do-rain in picture-book.css).
 const hail = Array.from({ length: 2 }, (_, half) => Array.from({ length: 24 }, (_, i) => `<circle cx="${((i * 59) % 210) + 150}" cy="${((i * 47) % 200) - half * 200}" r="${2.4 + (i % 3) * 0.9}"/>`).join("")).join("").replace(/^/, '<g fill="#f4f9ff" stroke="#8ea6bd" stroke-width=".9">') + "</g>";
 const STORM = 10;
-const BOLT = `<path d="M286 -4 L 268 34 L 282 32 L 262 74 L 300 28 L 285 30 L 302 -4 Z" fill="#fff6b8" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>`;
+const BOLT = stroke(282, -6, 40, 96);
 const strikes = [2.2, 6.4];
 const lightning = (svg, bright) => paint(svg, { held: [0, 0, bright > 0.5 ? 1 : 0], at: timeline(STORM)([0, ...strikes.flatMap((t) => [t - MOMENT, t, t + 0.5, t + 0.9]), STORM], (t) => [0, 0, strikes.some((s) => t >= s && t <= s + 0.5) ? bright : 0]) });
 const hailFalls = () => at("hail", together([paint(hail, { loop: "rain" })], { within: [[152, 0], [360, 0], [360, 200], [150, 200]] }), lightning(BOLT, 1), lightning(`<rect x="146" y="-10" width="224" height="130" fill="#ffffff"/>`, 0.22));
@@ -199,7 +197,7 @@ const PAGES = {
   ],
   "EXO.6": [
     { from: 1, words: "“Now you will see what I will do to Pharaoh,” the LORD tells Moses. God has heard His people, and He remembers His promise.", seconds: 11, parts: at("desert_road_dawn", paint(beam(180, 190), { loop: "glow" }), someone("moses_staff_solemn", 180, { size: 126 })) },
-    { from: 9, words: "Moses tells the people. But they are so tired and so sad that they do not listen.", seconds: 10, parts: at("wilderness_desert_road", paint(BRICKS), someone("moses_staff_worried", 152, { size: 118 }), someone("man_blue_sad", 226, { size: 104, ...LEFT }), someone("young_woman_crying_rust", 284, { size: 102, mood: "cry", ...LEFT }), someone("youth_rust_sad", 336, { size: 92, ...LEFT })) },
+    { from: 9, words: "Moses tells the people. But they are so tired and so sad that they do not listen.", seconds: 10, parts: at("egypt_brickyard", someone("moses_staff_worried", 152, { size: 118 }), someone("man_blue_sad", 226, { size: 104, ...LEFT }), someone("young_woman_crying_rust", 284, { size: 102, mood: "cry", ...LEFT }), someone("youth_rust_sad", 336, { size: 92, ...LEFT })) },
   ],
   "EXO.7": [
     { from: 10, words: "Aaron throws down his staff in front of Pharaoh, and it becomes a snake!", seconds: 10, parts: palace(someone("moses_staff_solemn", 48, { size: 114 }), someone("elder_red", 112, { size: 112 }), put("serpent", 194, 196, 72, { ...LEFT, loop: "breathe" }), someone("pharaoh_troubled", 292, { size: 124, ...LEFT })) },

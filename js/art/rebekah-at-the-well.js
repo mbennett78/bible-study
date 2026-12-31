@@ -3,7 +3,7 @@
 import { DESERT_ROAD, downTheRoad } from "./on-the-road.js";
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { fromTo, MOMENT, onFoot, splash, timeline, walking } from "./real-motion.js";
-import { beam, dreamCloud, shine, table, tent } from "./scenery.js";
+import { beam, dreamCloud, shine, table, tent, prop } from "./scenery.js";
 
 const LEFT = { flip: true };
 const air = { shade: false };
@@ -13,8 +13,7 @@ const at = (place, ...parts) => [backdrop(place), ...parts];
 const WELL = "rocky_spring_oasis";
 const evening = paint(`<rect width="360" height="200" fill="#d9772f" opacity=".16"/>`);
 const jar = (x, y, size, options) => put("water_pitcher", x, y, size, { ...air, ...still, ...options });
-const GOLD = `stroke="#8a5a14" stroke-width="1.2"`;
-const GIFTS = `<g fill="none"><ellipse cx="-9" cy="0" rx="6" ry="4" stroke="#8a5a14" stroke-width="4.600"/><ellipse cx="-9" cy="0" rx="6" ry="4" stroke="#f3c843" stroke-width="2.600"/><ellipse cx="8" cy="1" rx="6" ry="4" stroke="#8a5a14" stroke-width="4.600"/><ellipse cx="8" cy="1" rx="6" ry="4" stroke="#f3c843" stroke-width="2.600"/></g><circle cx="0" cy="-6" r="3" fill="#ffe07a" ${GOLD}/>`;
+const GIFTS = prop("rebekah_gifts", -19, -13, 37, 22);
 
 const ROAD = 14;
 const longTrip = () => downTheRoad(ROAD, DESERT_ROAD, [["camel_saddled", 46, 104, 184], ["camel_saddled", 138, 112, 190], [SERVANT, 236, 116]]);

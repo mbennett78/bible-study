@@ -165,7 +165,7 @@ export const APP_GUIDE = [
   },
   {
     keys: /read (it |this )?(aloud|out loud|to me)|(stop|quit|turn off).*reading|listen|hear (it|the bible|the chapter)|audio/,
-    say: "On any chapter, tap the ▶ Read aloud button near the top. The part being read lights up as it goes. Tap it again to stop.",
+    say: "On any chapter, tap the ▶ Read aloud button near the top. The part being read lights up as it goes. To hear something again, tap that verse while it's reading, or tap Start over. Tap Stop to turn it off.",
     go: ["read", "#playBtn"],
     label: "Show me",
   },

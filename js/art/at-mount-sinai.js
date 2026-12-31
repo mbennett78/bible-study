@@ -2,7 +2,7 @@
 // top, smoke that goes up as from a furnace, and a mountain that shakes. God Himself is not drawn.
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { MOMENT, fromTo, timeline, walking } from "./real-motion.js";
-import { shadow, shine, tent } from "./scenery.js";
+import { lightning, shadow, shine, tent } from "./scenery.js";
 
 const LEFT = { flip: true };
 const air = { shade: false, loop: "" };
@@ -23,12 +23,12 @@ const smokeRises = (seconds, starts) => starts.map((start, i) => {
 
 const flash = (svg, bright) =>
   paint(svg, { held: [0, 0, 0], at: timeline(SINAI_SHAKES)([0, ...STRIKES.flatMap((t) => [t - MOMENT, t, t + 0.35, t + 0.8]), SINAI_SHAKES], (t) => [0, 0, STRIKES.some((s) => t >= s && t < s + 0.4) ? bright : 0]) });
-const BOLTS = `<path d="M150 44 L 136 72 L 148 74 L 132 106 M 338 40 L 328 66 L 339 69 L 326 98" fill="none" stroke="#fff6c8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+const BOLTS = lightning(140, 40, 34, 82) + lightning(332, 38, 28, 66);
 const trembles = (t) => [t > 3 ? 1.3 * Math.sin(t * 23) : 0, t > 3 ? 0.7 * Math.sin(t * 17) : 0];
 
 const mountainOnFire = (seconds) => [
   backdrop("desert_dusk"), paint(shadow(0.3)),
-  together([put("mount_sinai", X, Y, SIZE, air)], { pace: "linear", around: [X, Y], held: [0, 0], at: timeline(seconds)(fromTo(0, seconds, 100), trembles) }),
+  together([put("mount_sinai_dusk", X, Y, SIZE, air)], { pace: "linear", around: [X, Y], held: [0, 0], at: timeline(seconds)(fromTo(0, seconds, 100), trembles) }),
   paint(shine(TOP_X, TOP_Y + 10, 46, "#ffb04a", 0.95), { loop: "glow" }),
   ...smokeRises(seconds, [0.1, 2.2, 4.4, 6.6, 8.8]),
   paint(`<image href="img/kids/storm_bank.webp" x="-30" y="-46" width="440" height="122"/>`, { pace: "linear", around: [180, 0], held: [0, 0], at: timeline(seconds)(fromTo(0, seconds, 24), (t) => [6 * Math.sin((t / seconds) * 2 * Math.PI), 0]) }),

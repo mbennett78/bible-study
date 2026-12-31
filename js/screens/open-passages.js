@@ -180,11 +180,20 @@ function showOpenTab() {
     on = el.querySelector(".is-on");
   if (on && el.clientWidth)
     el.scrollLeft = on.offsetLeft - Math.max(0, (el.clientWidth - on.offsetWidth) / 2);
+  fadeRowEnds();
+}
+
+// Where more passages wait past an end of the row, that end fades out, so it reads as "slide me" and not as cut off.
+function fadeRowEnds() {
+  const el = $("#passTabs");
+  el.classList.toggle("more-before", el.scrollLeft > 2);
+  el.classList.toggle("more-after", el.scrollLeft + el.clientWidth < el.scrollWidth - 2);
 }
 
 // Connects the Jump button. Runs once, when the app starts.
 export function initOpenPassages() {
   if ("ResizeObserver" in window) new ResizeObserver(showOpenTab).observe($("#passTabs"));
+  $("#passTabs").addEventListener("scroll", fadeRowEnds, { passive: true });
   $("#jumpBtn")?.addEventListener("click", () => {
     setPickNewTab(true);
     openPicker();

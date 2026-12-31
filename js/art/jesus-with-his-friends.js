@@ -71,17 +71,8 @@ const sea = (names, { x = 180, behind = [], front = [], dark = 0 } = {}) => [
 const CREW = [["andrew", -62, 86], ["peter_open", -14, 92], ["john_apostle", 32, 86, LEFT], ["thomas_red", 72, 84, LEFT]];
 const TIRED = [["andrew", -62, 86], ["peter_open_sad", -14, 92], ["john_apostle_sorrow", 32, 86, LEFT], ["thomas_red", 72, 84, LEFT]];
 
-// A round net: slanting cords both ways, each cut off at the rim.
-const mesh = (x, y, w, h) => {
-  const cords = [-0.8, -0.55, -0.28, 0, 0.28, 0.55, 0.8].flatMap((c) =>
-    [1, -1].map((side) => {
-      const [half, slope] = [Math.sqrt(1 - c * c), Math.SQRT1_2];
-      const at = (d) => `${(x + (c + d) * slope * w).toFixed(1)} ${(y + (d - c) * slope * side * h).toFixed(1)}`;
-      return `M${at(-half)} L${at(half)}`;
-    }),
-  );
-  return `<g fill="none" stroke="#f0e3c4"><path d="${cords.join(" ")}" stroke-width="1.4"/><ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" stroke-width="2.6"/></g>`;
-};
+// The round net, w and h: half its width and height.
+const mesh = (x, y, w, h) => `<image href="img/kids/net_round.webp" x="${x - w * 1.103}" y="${y - h * 1.231}" width="${w * 2.207}" height="${h * 2.462}" preserveAspectRatio="none"/>`;
 const CATCH = [[-34, 4, 34], [-14, 12, 36], [10, 13, 36], [32, 6, 34], [-24, -4, 32], [0, 0, 36], [22, -4, 32]];
 const netOfFish = (x, y, w = 58, h = 26) => [
   ...CATCH.map(([dx, dy, size], i) => put("fish", x + dx, y + dy + 8, size, { ...air, flip: i % 2 > 0, loop: "float", wait: i * 0.5 })),

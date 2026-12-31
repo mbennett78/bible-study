@@ -1,5 +1,6 @@
 // Moving stories from the Old Testament, for the kids' look. Tools: js/art/moving-kit.js.
 // Each scene follows its passage, in order. God is never drawn as a person.
+import { prop } from "./scenery.js";
 import { effects, light, part, puff, sticker, story, who } from "./moving-kit.js";
 import {
   INK, L, L2, SKIN, basket, camel, datePalm, flip, g, goat, hills, jar, ox, person, reeds, rocks, sheep, sky, smallStars,
@@ -145,7 +146,7 @@ const dreams = () => story("dreams", 28, "Joseph stands before Pharaoh and expla
 /* ---------- Miriam's song, Exodus 15:1-21 ---------- */
 // Safe on the far side of the sea, Moses and the people sing. Miriam takes her tambourine, and all
 // the women go out after her with tambourines and dancing.
-const tambourine = (x, y, s) => g(x, y, s, `<circle r="11" fill="#f6ead0" stroke="${INK}" stroke-width="6.4"/><circle r="11" fill="#f6ead0" stroke="#b5652a" stroke-width="3.8"/>${[0, 60, 120, 180, 240, 300].map((r) => `<circle cx="11" r="2.4" fill="#f2c45a" ${L2} transform="rotate(${r})"/>`).join("")}`);
+const tambourine = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${prop("tambourine", -17.4, -16.8, 34.8, 33.6)}</g>`;
 const note = (x, y, n) => part([x - 6, y - 16, 18, 22], `<path d="M${x} ${y} L ${x} ${y - 12} L ${x + 8} ${y - 14} L ${x + 8} ${y - 2}" stroke="#7a4a8a" stroke-width="2" fill="none"/><ellipse cx="${x - 2.4}" cy="${y}" rx="3" ry="2.2" fill="#7a4a8a"/><ellipse cx="${x + 5.6}" cy="${y - 2}" rx="3" ry="2.2" fill="#7a4a8a"/>`, { [`0-${20 + n * 6}`]: [0, 8, 0], [`${25 + n * 6}`]: [2, 0, 1], [`${38 + n * 6}`]: [8, -20, 1], [`${44 + n * 6}-99`]: [10, -30, 0], "100": [10, -30, 0] }, { rest: [0, 0, n % 2 ? 1 : 0] });
 const dancer = (x, y, s, look, i) => {
   const at = { "0-8": [260], [`${26 + i * 3}`]: [0], [`${40 + i}`]: [i % 2 ? 6 : -6, -3], [`${54 + i}`]: [i % 2 ? -6 : 6], [`${68 + i}`]: [i % 2 ? 6 : -6, -3], [`${82 + i}`]: [0], "100": [0] };
