@@ -2587,6 +2587,102 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "NUM.4": {
+      guide: {
+        heading: "Along the way",
+        at: "NUM.1",
+        verses: "1-4",
+        title: "Every man by name",
+        quote: "Take a census of the whole congregation of Israel by their clans and families, listing every man by name, one by one.",
+        read: "The book of Numbers gets its name from the counting at the beginning. It's been a little more than a year since Israel left Egypt. They're still at Mount Sinai, and soon they'll move on. First, God has Moses count the men who are old enough to fight. There are 603,550.\nChapter 2 tells where each tribe will camp, with God's tent in the middle. In chapters 3 and 4 the Levites are counted separately. They'll take care of the tent, and each family is told what to carry. They serve in place of Israel's firstborn, whom God had claimed on the night that He spared them in Egypt.\nThese chapters are mostly lists, and it's all right to read them quickly. But look for two small words in the very first instructions. “By name.”\nRulers have always counted people, for armies and for taxes. This study compares being counted as a number with being known by name. As you read, notice how many people are named here.",
+        asks: [
+          ["Look closely", "Read Numbers 1:1–4, and then look over the names in 1:5–16. What does God ask Moses to write down, and who helps him?"],
+          ["Then and now", "Where are you mostly a number today, and where does somebody know your name?"],
+          ["Think it through", "Why might it matter to people who used to be slaves that God wanted their names?"],
+          ["Compare", "In Luke 2, what does the emperor want from his count, and what is God doing at the same time?"],
+          ["Your own life", "When has it meant something to you that a person remembered your name?"],
+          ["Pull it together", "What does it say about God that He put long lists of names in the Bible?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Five million names",
+          read: "In the Holocaust, the Nazis murdered about six million Jews. Whole families died, and often nobody was left who could say who they had been. In Jerusalem, a memorial called Yad Vashem has been working for seventy years to find out their names, one at a time.",
+          more: "In November 2025 it announced that it had found five million of them.\nThe names come from papers, films, gravestones and people's memories. Lately computers have helped to search through records that nobody would have had time to read. Around a million names are still missing, and many of those may never be found.\nAlexander Avram directs the Hall of Names there. By finding a name, he said, “we are restoring their human identities.” The chairman, Dani Dayan, calls it a moral duty that every victim should be remembered.\nWe can't really take in a number like six million. But one name is a person. Somebody once chose it for a baby.\nYad Vashem and the book of Numbers are doing the same thing here. They won't stop at the total. They write down the names, because each one was a person.",
+          from: [
+            {
+              who: "Steven Scheer, Reuters, in TribLive, November 3, 2025",
+              url: "https://triblive.com/news/world/names-of-5-million-of-6-million-jews-killed-in-holocaust-now-identified",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.2",
+          verses: "1-14",
+          title: "The emperor's count",
+          read: "Caesar Augustus gives an order. The whole empire is to be counted. So a man named Joseph takes Mary, who is expecting a child, and goes all the way to Bethlehem to register. To Rome, they're two more people on a list.\nWhile they're there, the baby is born. There's no room for them in the inn, and Mary lays Him in a manger.\nThe emperor doesn't know about it. But God sends an angel to some shepherds in the fields nearby. “Today in the city of David a Savior has been born to you.” They were sent to look for one baby, in one manger. God had used the emperor's great count to bring Him to the right town.",
+        },
+        side: {
+          before: 5,
+          title: "A number, or a name",
+          read: "There's nothing wrong with counting. God asked for it Himself, and the leaders needed to know how many men they had. But a number is all that some rulers want. How many soldiers? How much tax?\nGod had them write down the names. He knew what these people had been through, and He knew whose sons they were.\nHis way is the one to learn from. Jesus said that a good shepherd “calls his own sheep by name” (John 10:3). He says that He's that Shepherd.\nWe all have to deal with numbers, at work and at school and at church. We can still stop and look up. The person at the counter has a name, too. When we use it kindly, we treat them a little more the way that God does.",
+        },
+        live: {
+          try: "Learn the name of one person whom you see often and have never asked. Use it the next time you see them.",
+          pray: "Thank God that He knows your name. Then pray for three people by theirs.",
+        },
+      },
+    },
+    "NUM.9": {
+      guide: {
+        heading: "Along the way",
+        at: "NUM.6",
+        verses: "22-27",
+        title: "A blessing in silver",
+        quote: "may the LORD cause His face to shine upon you and be gracious to you;",
+        read: "Israel is getting ready to leave Sinai. Numbers 5 to 9 is about how to live close to a holy God. People who are unclean stay outside the camp for a time. Someone who has cheated another person has to confess it and pay it back, with a fifth more. There's a hard passage about a wife whose husband suspects her, and how the case is brought before God. A man or woman may take a special vow, called the vow of a Nazirite.\nThen, at the end of chapter 6, God gives the priests some words to say over the people. You may have heard them in church. “May the LORD bless you and keep you.”\nAfter that the tribes bring gifts, the Levites are set apart, and the people keep the Passover. A cloud over the tent shows them when to go.\nThis study compares holding on to a blessing like a charm with looking to the One who gives it. As you read, notice who does the blessing.",
+        asks: [
+          ["Look closely", "Read Numbers 6:22–27. What does each line ask God to do, and who does God say will bless the people?"],
+          ["Then and now", "What do people carry or wear today because they hope that it will keep them safe?"],
+          ["Think it through", "What is it like when someone's face lights up at the sight of you?"],
+          ["Compare", "Psalm 67 uses the same words. Why does the writer want God's blessing, and for whom?"],
+          ["Your own life", "What do you reach for first when you're afraid?"],
+          ["Pull it together", "How would you put this blessing in your own words, for someone you love?"],
+        ],
+        outside: {
+          before: 2,
+          title: "Two tiny scrolls",
+          read: "In 1979, archaeologist Gabriel Barkay was digging in some old burial caves on a hill beside Jerusalem. In one small room that robbers had missed, a thirteen-year-old helper found two little rolls of silver. They looked like nothing much. The larger one is less than four inches long.",
+          more: "The silver was so old that it could have crumbled. It took three years to find a way to open the rolls. Inside there was writing, scratched in very small letters, and it was the blessing from Numbers 6. The LORD's own name was on both of them.\nScientists later took special photographs to be sure of the date. The scrolls are about 2,600 years old. That's around four hundred years older than the Dead Sea Scrolls, and it's the oldest writing we have with words that are also in the Bible.\nPeople seem to have worn them around the neck, and they were buried with them. They're believed to have been charms, to keep evil away.\nSo the words of Numbers 6 were already loved in Jerusalem 2,600 years ago, and we still say them. But were people trusting the silver, or the LORD whose name was on it? That's a good question for us, too.",
+          from: [
+            {
+              who: "CBS News and Associated Press, March 25, 2005",
+              url: "https://www.cbsnews.com/news/science-unlocks-biblical-secrets",
+            },
+            {
+              who: "Daniel Esparza, Aleteia, September 12, 2026",
+              url: "https://aleteia.org/2026/09/12/the-oldest-bible-text-ever-found-fits-in-your-palm/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "PSA.67",
+          verses: "1-7",
+          title: "So that others may know",
+          read: "Someone in Israel took the priests' blessing and turned it into a song. “May God be gracious to us and bless us, and cause His face to shine upon us.” You can hear Numbers 6 in it.\nBut the song goes on. Why should God bless us? “That Your ways may be known on earth, Your salvation among all nations.” The singer doesn't want to keep it. He wants every people on earth to be glad and sing.\nAt the end there's a harvest. “God, our God, blesses us,” he says, and then he looks out again, to “all the ends of the earth.”",
+        },
+        side: {
+          before: 5,
+          title: "The words, or the One who says them",
+          read: "It would be easy to think that the power is in the silver. Then you'd have to be careful not to lose it.\nGod puts it differently. The priests say the words, but “I will bless them,” He says. The blessing is all about Him. He keeps us, and He's gracious to us. He turns His face toward us.\nThat's the way to receive it. A cross on a chain or a verse on the wall can help us to remember. But we don't trust the thing. We trust the Lord, and He's with us on the day that we leave it at home.\nAnd because it's His face and not our silver, there's plenty of it. We can pass it on. In Christ, Paul says, we've seen “the light of the knowledge of the glory of God in the face of Jesus Christ” (2 Corinthians 4:6).",
+        },
+        live: {
+          try: "Say the words of Numbers 6:24–26 to someone in your family, out loud, or write them in a card.",
+          pray: "Pray the blessing slowly for yourself. Then pray it again for someone who is hard for you to bless.",
+        },
+      },
+    },
   },
   // Heart, Mind and Soul: the whole person, and finding joy in Christ.
   themes: {
@@ -4245,23 +4341,50 @@ export const GROUP_VOICES = {
       },
     },
     "ROM.13": {
-      outside: {
-        title: "Who gets to hear your good news?",
-        read: "“Rejoice with those who rejoice; weep with those who weep” (12:15). We hear a lot about the second half. Researchers asked almost 300 people, six times a day for ten days, about the good things that had happened, whom they'd told, and how it went. When people shared good news, they felt more thankful and closer to the person they'd told.",
-        more: "It made a difference how the other person answered. Those who often got a warm, excited answer were the most thankful of all. “It doesn't really matter who the social partner is,” says Alexandra Gray, one of the researchers. A stranger can do it. But people told someone their good news only about a quarter of the time. Paul puts being glad for others right next to not being proud. It may take some humility.",
-        by: "Jill Suttie is a psychologist who writes for Greater Good.",
-        from: [
-          {
-            who: "Jill Suttie, Greater Good Magazine, January 23, 2024",
-            url: "https://greatergood.berkeley.edu/article/item/why_we_should_share_our_good_news_not_just_our_struggles",
-          },
+      guide: {
+        heading: "The whole person",
+        at: "ROM.12",
+        verses: "9-21",
+        title: "The sweetness that isn't",
+        quote: "Do not be overcome by evil, but overcome evil with good.",
+        read: "For eleven chapters Paul has told us about God's mercy. Now he says, “Therefore.” Because of that mercy, he asks us for our whole selves. We're to offer our bodies to God, and to be changed “by the renewing of your mind.” He talks about hearts, too, about love that's sincere, and joy, and tears.\nThen he gets to the hard part. What do you do when somebody hurts you? “Bless those who persecute you.” “Do not repay anyone evil for evil.” Leave it to God, who says, “Vengeance is Mine.”\nIn chapter 13 he says that rulers are God's servants, who are there to punish wrong. So we respect them and pay what we owe. And he sums up all the commandments in one. Love your neighbor.\nPaul isn't saying that evil is small. He's telling us how to keep it from getting inside us. This study compares paying people back with overcoming evil with good. As you read, notice what Paul says to do, and not only what to stop doing.",
+        asks: [
+          ["Look closely", "Read Romans 12:9–21. Which of these things is Paul asking of our hands, and which of our hearts?"],
+          ["Mind and body", "Where does it settle in your body when you go over and over what someone did to you?"],
+          ["Think it through", "If revenge doesn't make us feel better, why do we keep thinking that it will?"],
+          ["Compare", "What do David's men want him to do in the cave, and what does he do instead?"],
+          ["Your own life", "Whom are you still arguing with in your head, and what part of making peace is up to you?"],
+          ["Pull it together", "How is overcoming evil with good different from letting evil win?"],
         ],
+        outside: {
+          before: 3,
+          title: "Is revenge sweet?",
+          read: "Psychologist Kevin Carlsmith set up a game with money in it. If everyone put in the same amount, everyone did well. But one player, who was secretly working for him, talked the others into it and then cheated them. Some of the groups were given a chance to pay a little and punish the cheater.",
+          more: "Nearly everyone was angry, and everyone who had the chance took it. They were sure that they'd have felt worse if they hadn't.\nThen he asked them all how they felt. The ones who had gotten even felt worse than the ones who couldn't. And the ones who couldn't thought that they'd have been happier if they had.\nSo both groups were wrong about it. Why? Carlsmith thinks that when we can't pay someone back, we tell ourselves it wasn't such a big thing, and we go on. When we do pay them back, we have to keep thinking about it. Revenge, he says, “keeps the wound open and fresh.”\nIt was only a game, and a small amount of money. Real wounds go much deeper. But it fits with what Paul tells us in Romans 12. Paying someone back keeps the evil going, and now it's in us. That's part of what it means to be “overcome by evil.”",
+          from: [
+            {
+              who: "Michael Price, Monitor on Psychology, June 2009",
+              url: "https://www.apa.org/monitor/2009/06/revenge",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "1SA.24",
+          verses: "1-20",
+          title: "The man in the cave",
+          read: "King Saul is hunting David to kill him. He goes into a cave alone, and he doesn't know that David and his men are hiding at the back of it. “This is the day,” the men whisper.\nDavid creeps up and cuts off a corner of Saul's robe. Even that bothers him afterward. He won't lift his hand against the king whom God anointed, and he holds his men back.\nThen he goes outside and calls to him. He doesn't pretend that nothing is wrong. “You are hunting me down to take my life,” he says. But “may the LORD judge between you and me.”\nSaul weeps. “You have rewarded me with good, though I have rewarded you with evil.”",
+        },
+        side: {
+          before: 5,
+          title: "Getting even, or getting free",
+          read: "Revenge says that you'll have peace when they've paid. But it ties you to the person who hurt you, and you have to carry them around with you.\nDavid let go of the sword, and he put the matter in God's hands. He told the truth out loud, too, and he kept his distance. When Saul went home, David went back to his stronghold. Forgiving someone didn't mean that he had to trust him.\nThat's the way to follow. If someone is hurting you, get safe, and get help. Paul says that rulers are there to stop those who do wrong, so calling the police isn't revenge. Leaving it with God doesn't mean keeping quiet.\nThen, when you're ready, do some good. It might be a prayer, or only a kind word that you didn't have to say. God met us that way, when we were His enemies (Romans 5:10).",
+        },
+        live: {
+          try: "When the old argument starts up in your head, stop and pray one sentence for that person. Then do something with your hands.",
+          pray: "Tell God just what was done to you. Ask Him to be the judge of it, and to give you your mind back.",
+        },
       },
-      asks: [
-        ["Heart", "Whom do you call first with good news? What do they do that makes you want to?"],
-        ["Connect it", "Read Luke 15:25–32. What keeps the older brother from being glad? Which line in Romans 12 might he need?"],
-      ],
-      live: "Ask somebody, “What's the best thing that happened to you this week?” Then ask for more.",
     },
     "HEB.4": {
       outside: {
@@ -4964,6 +5087,52 @@ export const GROUP_VOICES = {
         live: {
           try: "Talk with a Christian who sees something differently from you. Ask one real question, and don't answer back right away.",
           pray: "Pray for someone you love who doesn't believe, as Paul did. Then tell God what you don't understand, and read Romans 11:33 aloud to Him.",
+        },
+      },
+    },
+    "ROM.16": {
+      guide: {
+        heading: "The whole person",
+        at: "ROM.15",
+        verses: "1-13",
+        title: "Not meant to go it alone",
+        quote: "Accept one another, then, just as Christ accepted you, in order to bring glory to God.",
+        read: "The Christians in Rome didn't all agree. Some ate only vegetables, and some ate everything. Some kept certain days as holy, and others didn't. In Romans 14 Paul tells them not to look down on one another over things like that, and not to judge. Each of them belongs to the Lord. If what I eat will make my brother stumble, I can go without it.\nIn chapter 15 he gives the reason. “Even Christ did not please Himself.”\nThen he tells them his plans, and he asks them to pray for him. And in chapter 16 he says hello to more than twenty people by name. Phoebe has been a great help to him. Prisca and Aquila risked their lives. The mother of Rufus has been a mother to him, too. The great apostle needed people.\nHe also warns them about those who cause divisions with false teaching. So he doesn't say that nothing matters.\nThis study compares going through life alone with letting people in, even when they're different from us. As you read chapter 16, notice what Paul remembers about each person.",
+        asks: [
+          ["Look closely", "Read Romans 15:1–13. What does Paul ask the strong to do, and whose example does he give?"],
+          ["Heart", "Who would be on your list, if you wrote a letter like Romans 16?"],
+          ["Think it through", "Why is it often small differences that keep people apart?"],
+          ["Compare", "What is wrong with the life of the man in Ecclesiastes 4, and what does he ask himself?"],
+          ["Your own life", "Where have you been trying to manage alone, and who could you let in a little?"],
+          ["Pull it together", "What would it look like to accept someone “just as Christ accepted you”?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Friends and a longer life",
+          read: "What helps people live longer? We think of exercise, or of giving up cigarettes. At Brigham Young University, Julianne Holt-Lunstad and Timothy Smith asked about something else. They put together 148 studies, which had followed people for about seven and a half years on average, and they looked at friends and family.",
+          more: "The people who had stronger ties to others were more likely to still be alive. Their chances were about 50 percent better. Having few ties seemed to be about as bad for people as smoking fifteen cigarettes a day, and worse than not exercising.\nIt was true at every age, and not only for the old.\nThe studies couldn't tell which friendships were good ones and which were hard. Good ones may do even more. And studies like these can't say what will happen to any one person. Some people who live alone live to be a hundred.\nThe Bible said it long before the studies did. We need each other. Paul says so in Romans 12, where he calls us one body, and his long list of friends in chapter 16 shows it. God said it at the beginning, before anything had gone wrong. “It is not good for the man to be alone” (Genesis 2:18).",
+          from: [
+            {
+              who: "Brett Lee, Brigham Young University News, July 26, 2010",
+              url: "https://news.byu.edu/news/stayin-alive-thats-what-friends-are",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ECC.4",
+          verses: "7-12",
+          title: "Two are better than one",
+          read: "The writer of Ecclesiastes sees a man “all alone, without even a son or brother.” He works all the time. He has money, and it's never enough. At last he asks himself, “For whom do I toil?”\n“Two are better than one,” the writer says. He doesn't make it sound grand. If one of them falls down, the other can help him up. On a cold night they can keep each other warm. If someone attacks them, they can stand together. “Pity the one who falls without another to help him up!”\nAnd if two are good, three are better. “A cord of three strands is not quickly broken.”",
+        },
+        side: {
+          before: 5,
+          title: "On my own, or one another",
+          read: "It can feel safer to do things alone. Nobody lets you down, and nobody eats the wrong thing at your table.\nBut the man in Ecclesiastes had it all to himself, and he didn't know what it was for. Paul, on his way to danger, had a whole page of people to write to.\nThat's the way to follow, and it takes some room. Paul's friends were Jews and Gentiles, and women and men. They didn't agree about supper. Christ had accepted every one of them, and it had cost Him more than going without meat.\nIf you're lonely, it isn't a sin, and it doesn't mean that something is wrong with you. Jesus asked His friends to stay awake with Him, and they fell asleep. Tell Him about it. Then take one small step toward someone. They may have been waiting for you to do it.",
+        },
+        live: {
+          try: "Ask one person this week to do something ordinary with you, such as a walk, a cup of coffee or an errand.",
+          pray: "Go through your own list of names, and thank God for each one. If the list feels short, ask Him for a friend, and ask Him to make you one.",
         },
       },
     },
@@ -6552,6 +6721,100 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "NUM.4": {
+      guide: {
+        heading: "Look closely",
+        at: "NUM.4",
+        verses: "4-20",
+        title: "Who carries the tent pegs?",
+        quote:
+          "In order that they may live and not die when they come near the most holy things, do this for them: Aaron and his sons are to go in and assign each man his task and what he is to carry.",
+        read: "Israel is about to leave Mount Sinai, and Numbers starts with a great deal of counting. The fighting men are counted, tribe by tribe. Every tribe is given its place to camp, on one of the four sides of God's tent.\nThen God gives the Levites their work. They belong to Him in a special way, and they'll take care of the tent. When the camp moves, somebody has to carry it. One family carries the holy things, such as the ark and the lampstand. They mustn't touch them or look at them, or they'll die. Another family carries the curtains. A third carries the frames, the posts, the pegs and the ropes.\nThese chapters can feel like a packing list. But this is worship, too. It's what loving God looked like on a moving day.\nThis study compares wanting the work that people notice with doing the work that God has given us. As you read, notice how carefully each job is described.",
+        asks: [
+          ["Look closely", "Read Numbers 4:4–20, and then 4:29–33. What does each family carry, and who decides?"],
+          ["What it means", "What would have happened on the first night if no one had brought the pegs?"],
+          ["Think it through", "What makes small jobs easy to look down on, even in a church?"],
+          ["Compare", "What does the foot say in 1 Corinthians 12, and how does Paul answer?"],
+          ["Your own life", "What are you carrying right now that hardly anybody sees?"],
+          ["Pull it together", "How can a plain, tiring job become a way to love God and other people?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The laundry trailer",
+          read: "In the spring of 2011, tornadoes tore through Alabama. Many people came to help. Some of them cleared trees and fixed roofs. And some of them did the wash. Baptist Disaster Relief sent trailers with a few washers and dryers inside, and two volunteers in each one.",
+          more: "People dropped off a bag of dirty clothes, and it was tagged with their name. The volunteers washed it, dried it, folded it and gave it back. A lot of the clothes belonged to other helpers, who had been out in the mud all day, and to soldiers and Red Cross workers.\nIn Tuscaloosa a huge pile came in one Tuesday, and they washed all night long.\nGary Green, who was in charge of those trailers, told why it mattered. “The feel and smell of clean clothes help your morale,” he said, “and you just rest better.”\nBob Norris had come from South Carolina to help run one of them. “We're happy to be here,” he said.\nWashing clothes in a trailer is a lot like carrying tent pegs in Numbers 4. Few people see it, and nothing works without it. Both are ways to serve God by doing the job that needs to be done.",
+          from: [
+            {
+              who: "Carrie Brown McWhorter, The Alabama Baptist, in Baptist Press, May 24, 2011",
+              url: "https://www.baptistpress.com/resource-library/news/laundry-units-boost-morale-after-disasters/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "1CO.12",
+          verses: "12-27",
+          title: "If the foot could talk",
+          read: "The church in Corinth is having trouble. Some people think that their gifts are the ones that count. Paul asks them to think about a body.\nSuppose that the foot said, “Because I am not a hand, I do not belong to the body.” That wouldn't make it true. Or suppose that the whole body were an eye. How would it hear?\nGod “has arranged the members of the body, every one of them, according to His design.” The eye can't tell the hand that it isn't needed. In fact, the parts that seem weaker are the ones we can't do without.\n“If one part suffers, every part suffers with it; if one part is honored, every part rejoices with it.”",
+        },
+        side: {
+          before: 5,
+          title: "To be seen, or to be faithful",
+          read: "If the Levites had voted on it, how many of them would have asked for the pegs? The ark was covered in gold. The pegs were pegs.\nBut the tent couldn't stand without them. And God had thought about it. He gave that job to a family by name, and He told Moses to write it down.\nThat's the way to follow. We don't need to have the job that everybody sees. We can take the one that's ours, and do it for God. He sees it. And when we notice someone else doing a hidden job, we can say thank you.\nIt works the other way, too. If your work does get noticed, somebody is probably carrying the pegs for you.\nJesus knew that He had come from God. Then He got up from supper and washed His friends' feet (John 13:3–5).",
+        },
+        live: {
+          try: "Thank someone who does a job that nobody talks about, and tell them what it has meant to you.",
+          pray: "Tell God about the thing you're carrying. Offer it to Him, and ask Him for strength to pick it up tomorrow.",
+        },
+      },
+    },
+    "NUM.9": {
+      guide: {
+        heading: "Look closely",
+        at: "NUM.9",
+        verses: "6-14",
+        title: "A place for those who missed it",
+        quote:
+          "We are unclean because of a dead body, but why should we be excluded from presenting the LORD’s offering with the other Israelites at the appointed time?",
+        read: "Israel is almost ready to leave Sinai. In Numbers 5 to 9, God gives them the last things they'll need.\nWhoever has wronged another person must confess it, and pay it back with something added. A husband who suspects his wife has to bring the matter to God, and a priest gives her water that carries a curse if she is guilty. Someone who wants to be set apart for a time may take a vow. The priests are given a blessing to say. The tribes bring gifts, the same from each one, and the Levites start their work.\nThen it's time for the Passover. But some men come to Moses with a problem. They've touched a dead body, so they're unclean, and they have to stay away. They want to be there. Why should they be left out?\nMoses tells them to wait while he asks God. And God makes a second Passover, a month later.\nThis study compares telling people that they've missed it with making a place for them. As you read, notice what Moses does before he answers.",
+        asks: [
+          ["Look closely", "Read Numbers 9:6–14. What do the men ask, what does Moses do, and whom does God include?"],
+          ["What it means", "God keeps the Passover holy and He makes room. How do these verses show both?"],
+          ["Think it through", "Who might want to come to your church, and find that something is in the way?"],
+          ["Compare", "What isn't right about the Passover in 2 Chronicles 30, and what does Hezekiah do about it?"],
+          ["Your own life", "When has someone made a place for you, though they didn't have to?"],
+          ["Pull it together", "How can a church hold on to what God says and still move the chairs so that someone can get in?"],
+        ],
+        outside: {
+          before: 3,
+          title: "A night with a crown",
+          read: "On a Friday in February 2026, Tomoka Christian Church in Ormond Beach, Florida, rolled out a red carpet. It was for people with disabilities, and it was their prom. More than six hundred volunteers came to help. Someone did the guests' hair and shined their shoes. They rode in limousines, danced and sang.",
+          more: "Churches all over the world do this on the same night. It's called Night to Shine, and the Tim Tebow Foundation helps them with it. In eleven years there have been more than half a million guests.\nWhat's lovely is how much the church had thought about. Loud music can be too much for some people, so there was a quiet room. The parents and caregivers, about eight hundred of them, had a place to rest.\nAnd before the night was over, every guest was crowned a king or a queen.\nOne party doesn't take care of everything. Those guests and their families need friends in March, too. But it's close to what happened in Numbers 9. Something was keeping people away from a celebration. Someone cared enough to notice, and a way was made for them to come.",
+          from: [
+            {
+              who: "Ormond Beach Observer, February 19, 2026",
+              url: "https://www.observerlocalnews.com/news/2026/feb/19/tomoka-christian-church-welcomes-hundreds-for-2026-night-to-shine-celebration",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "2CH.30",
+          verses: "1-20",
+          title: "The second month",
+          read: "Hundreds of years later, Hezekiah is king. The people haven't kept the Passover together as they should, and the priests aren't ready in time. So he does what Numbers 9 allows. He holds it in the second month.\nHe sends letters all over the land, even to the northern tribes, and asks them to come home to God. Many people laugh. But some of them come.\nMany of those who come haven't made themselves clean, and they eat the Passover anyway, “contrary to what was written.” Hezekiah doesn't pretend that it's all right, and he doesn't throw them out. He prays. “May the LORD, who is good, provide atonement for everyone who sets his heart on seeking God.”\nAnd God hears him, and heals them.",
+        },
+        side: {
+          before: 5,
+          title: "You missed it, or here's a place",
+          read: "Moses could have told those men, “I'm sorry. Those are the rules.” Many of us would have. It's quicker, and it sounds as if we're standing up for God.\nHe said something better. “Wait here until I find out what the LORD commands concerning you.” He went and asked. It turned out that God had a place for them.\nThat's the way to follow. God didn't cancel the Passover, or say that it didn't matter how it was kept. He still expected people to come. But He made a way for the ones who couldn't.\nLove God, and love your neighbor. We don't have to choose one of them. When someone is standing at the edge, we can go and find out what God has said, and we can go and get another chair.",
+        },
+        live: {
+          try: "Think of one person who's been missing from your church or your table. Ask them what would make it easier to come.",
+          pray: "Thank God for making a place for you. Ask Him to show you who is standing outside and wishing that they could come in.",
+        },
+      },
+    },
   },
   audience: {
     "GEN.9": {
@@ -8106,6 +8369,103 @@ export const GROUP_VOICES = {
         live: {
           try: "Send a short note to someone you've lost touch with. You don't have to explain why it's been so long.",
           pray: "If you've been away from God, just start talking. You can borrow Daniel's words: “O Lord, listen! O Lord, forgive!”",
+        },
+      },
+    },
+    "NUM.4": {
+      guide: {
+        heading: "Inside the scene",
+        at: "NUM.2",
+        verses: "1-9",
+        title: "What's in the middle?",
+        quote:
+          "The Israelites are to camp around the Tent of Meeting at a distance from it, each man under his standard, with the banners of his family.",
+        read: "Imagine the camp at Mount Sinai on the day when the orders came. There are more than six hundred thousand fighting men, and wives and children and old people besides. Everyone needs to know where to go.\nNumbers 1 counts the men. Chapter 2 tells each tribe where to put up its tents. In chapters 3 and 4 the Levites get their places, close around God's tent, and each family learns what it will carry on the road. They're warned not to touch the holy things, or to look at them even for a moment, or they'll die.\nNow stand in the door of your own tent. If you're from Judah, you're on the east side. If you're from Dan, you're on the north. Everybody sees the camp from a different place. But wherever you are, when you look toward the middle, you see the same thing.\nThis study compares seeing life with our own tent at the center with seeing it with God's tent there. As you read, notice who is where.",
+        asks: [
+          ["Look closely", "Read Numbers 2:1–9, and then 2:17. Where is each group, and where is the Tent of Meeting?"],
+          ["Step inside", "Choose a tribe. What might you see and hear from the door of your tent in the morning?"],
+          ["Think it through", "What do people usually put at the center, and how can you tell?"],
+          ["Compare", "What do the people in Haggai 1 say about God's house, and what does God notice about theirs?"],
+          ["Your own life", "If someone looked at your week from above, what would they say is in the middle?"],
+          ["Pull it together", "How do your problems look different when God is at the center and you aren't?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Earth from a window",
+          read: "When astronauts look back at the earth, something often happens to them. They had gone up to do a job. Then they saw the whole world at once, hanging there in the dark. Many of them came home talking about the wonder of it.",
+          more: "People call it the overview effect. At the University of Pennsylvania, David Yaden and other researchers read what astronauts from many countries had said. The same ideas kept coming up. They talked about how vast it was, and how everything belonged together.\nYaden thinks that it's a very strong form of something that all of us feel at times, as when we watch a sunset. For a moment we aren't the biggest thing in the picture.\nNothing had changed down on the ground. The bills were still there, and so were the arguments. But the astronauts had seen where they fit.\nThe camp in Numbers 2 could do that for people, too. From your own door, your tent looks like the center of everything. But God's tent was in the middle, and when you looked at it you could see where you really were.",
+          from: [
+            {
+              who: "Michele W. Berger, Penn Today, April 18, 2016",
+              url: "https://penntoday.upenn.edu/news/penn-psychologists-study-intense-awe-astronauts-feel-viewing-earth-space",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "HAG.1",
+          verses: "1-14",
+          title: "Busy with his own house",
+          read: "The exiles have come home from Babylon, and God's house in Jerusalem is still in ruins. The people have an answer ready. “The time has not yet come to rebuild.”\nGod sends the prophet Haggai with a question. “Is it a time for you yourselves to live in your paneled houses, while this house lies in ruins?” Twice He tells them, “Consider carefully your ways.” They work hard, and it's never enough. It's like putting money into a bag with holes in it. God says that He held back the harvest Himself, because each of them was “busy with his own house.”\nThey listen. They go up and start to build. And God says, “I am with you.”",
+        },
+        side: {
+          before: 5,
+          title: "My tent, or His",
+          read: "From inside our own tent, it's natural to think that we're in the middle. What I need seems the closest, so it seems the biggest. The people in Haggai's day had put God off until later.\nIn the camp, no tribe was in the center. God was in the middle, and they could find their own place by looking at Him.\nThat's the way to see things. It doesn't make our own needs unimportant. The God in the middle knew every tribe and where it slept. But when He's at the center, we stop asking the world to turn around us, and we can see our neighbors on the other side of the camp. They're looking at Him, too.\nJesus put it simply. “But seek first the kingdom of God and His righteousness, and all these things will be added unto you” (Matthew 6:33).",
+        },
+        live: {
+          try: "Look at your calendar for next week. Put time with God on it first, and then fit in the rest.",
+          pray: "Tell God what has been in the middle lately. Ask Him to take that place, and to help you see from there.",
+        },
+      },
+    },
+    "NUM.9": {
+      guide: {
+        heading: "Inside the scene",
+        at: "NUM.9",
+        verses: "15-23",
+        title: "Still here",
+        quote:
+          "Whether the cloud lingered for two days, a month, or longer, the Israelites camped and did not set out as long as the cloud remained over the tabernacle; but when it was lifted, they would set out.",
+        read: "A lot happens in Numbers 5 to 9, and it happens to different people. Someone with a skin disease has to live outside the camp. A person who has cheated a neighbor pays it back. A wife whose husband is jealous stands before the priest, whether she did anything or not, and God is the one who shows the truth. A man or a woman makes a vow. Leaders bring gifts for twelve days.\nAnd everyone, from the priests to the children, watches the cloud.\nIt covers God's tent, and at night it looks like fire. When it lifts, they pack. When it settles, they stop. Nobody tells them how long it will be. It might be one night. It might be a month, or more.\nImagine having just put your little ones to bed when it moves. Or imagine the third week in a place that you don't like, when it doesn't.\nThis study compares waiting as if nothing is happening with waiting for Someone who is leading. As you read, notice how often it says “at the LORD's command.”",
+        asks: [
+          [
+            "Look closely",
+            "Read Numbers 9:15–23. What are the different lengths of time that the cloud might stay, and what do the people do each time?",
+          ],
+          ["Step inside", "It's been a month, and the cloud hasn't moved. What might be said around the fire that night?"],
+          ["Think it through", "What makes a wait feel longer, or shorter?"],
+          ["Compare", "What are Simeon and Anna doing while they wait, and how do they know the moment when it comes?"],
+          ["Your own life", "What are you waiting for now, and how do you picture God while you wait?"],
+          ["Pull it together", "How would the wait look different to you if you believed that God was in the camp?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The longer walk",
+          read: "At the airport in Houston, passengers were unhappy. They had to wait too long for their bags. So the airport hired more people, and soon the bags came out in about eight minutes. That was as good as at other airports. But the passengers kept on complaining.",
+          more: "Someone looked more closely. It took people one minute to walk to the bags. Then they stood there for seven, with nothing to do but look at an empty belt.\nSo the airport tried something odd. It made the walk longer. The planes came in farther away, and the bags went to the farthest belt. Now people walked for about six times as long, and the bags were there soon after they were.\nThe complaints almost stopped. They hadn't gotten their bags any sooner. It only felt different.\nWhen we're standing still, every minute is long, and we think that something must have gone wrong. When we're on the way, we hardly notice.\nA cloud over a tent isn't a trick, of course. God wasn't trying to keep Israel busy. But the two are alike in one way. The wait itself didn't change, only how people saw it. Israel could see that God was with them, even on a day when they went nowhere.",
+          from: [
+            {
+              who: "Association for Psychological Science, September 5, 2012, from a story in The New York Times",
+              url: "https://www.psychologicalscience.org/news/why-waiting-is-torture.html",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.2",
+          verses: "25-38",
+          title: "Two people who waited",
+          read: "Mary and Joseph bring the baby Jesus to the temple. Two people there have been waiting for Him.\nSimeon has been told by the Holy Spirit that he won't die until he has seen the Lord's Christ. We aren't told how long ago that was. The Spirit leads him into the temple that day, and he takes the child in his arms. “My eyes have seen Your salvation,” he says.\nAnna is a widow, and she's very old. She “worshiped night and day, fasting and praying.” She comes up at that moment, and she starts to tell everyone.\nNeither of them had made it happen. But they were there, and they were looking.",
+        },
+        side: {
+          before: 5,
+          title: "Nothing is happening, or God is here",
+          read: "From the outside, Simeon and Anna might have looked like two people with nothing going on. From where they stood, every day could be the day.\nIt was the same in the desert. On a day when the cloud didn't move, you could say, “We're stuck.” Or you could look at it and say, “He's still here.” It was the same cloud.\nThe second way is the one to learn. Staying was obeying, just as much as going was. The people who stayed another month were doing exactly what God had asked.\nWe don't have a cloud to look at, and waiting can hurt. It's all right to tell God so. The Psalms do. But Jesus told His friends, “I am with you always, even to the end of the age” (Matthew 28:20). If He's here, then this place isn't nowhere.",
+        },
+        live: {
+          try: "While you wait for something this week, do one small thing that you know God has already asked of you.",
+          pray: "Tell God honestly how long it's been. Then say, “You're still here,” and sit with Him for a minute.",
         },
       },
     },
