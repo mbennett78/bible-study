@@ -345,6 +345,174 @@ export const GROUP_VOICES = {
       ],
       live: "Ask how your own family came to live where it does. Write down what you learn.",
     },
+    "GEN.18": {
+      outside: {
+        title: "A marriage contract from Abraham's world",
+        read: "A clay tablet about 4,000 years old, found at Kültepe in Turkey, records the marriage of Laqipum and Hatala. It plans for a sorrow that Sarah would have known. If they had no child within two years, Hatala was to buy a slave woman to have one for her husband.",
+        more: "The contract looked after the couple with care. Four people witnessed it. Laqipum couldn't simply marry someone else, and whichever of them asked for a divorce had to pay the other in silver. One researcher says that the slave woman would have been freed after the birth of a first son. Nobody knows if it ever came to that. It helps explain why Sarah's idea in Genesis 16 may not have shocked her neighbors.",
+        by: "The tablet was studied by a team led by Harran University in Turkey.",
+        from: [
+          {
+            who: "Vittoria Traverso, Atlas Obscura, November 10, 2017",
+            url: "https://www.atlasobscura.com/articles/cuneiform-tablet-marriage-contract-infertility-surrogate-mother-assyrian",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Then and now",
+          "The contract settles what the husband and wife owe each other. In Genesis 16, who asks Hagar where she has come from and where she is going? Why might that matter?",
+        ],
+        ["Connect it", "Sarah's plan was an accepted way of doing things. What is widely accepted today that can still leave somebody hurt?"],
+      ],
+      live: "Learn the name of someone whose work you count on, and use it when you thank them.",
+    },
+    "GEN.31": {
+      outside: {
+        title: "What a shepherd owed the owner",
+        read: "Jacob and Laban argue about wages and lost animals. Old laws and contracts from Mesopotamia deal with the same things. In the Code of Hammurabi, a herdsman had yearly pay. If he cheated the owner, he had to pay back ten times over. If a lion killed an animal, he could swear before God that he was innocent.",
+        more: "In that case, the loss was the owner's. In another contract, a shepherd named Dada agreed to replace any goat or sheep that went missing. So the Bible's first readers would have understood what Jacob was saying in Genesis 31:39: “I did not bring you anything torn by wild beasts; I bore the loss myself.” He is telling Laban that he did more than a shepherd had to do.",
+        from: [
+          {
+            who: "Biblical Archaeology Review, May/June 2009",
+            url: "https://library.biblicalarchaeology.org/sidebar/contracts-of-kings-and-shepherds/",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Weigh it",
+          "Read Genesis 31:38–42 as if you were settling the quarrel. What is Jacob's strongest point? What might Laban say back, looking at chapter 30?",
+        ],
+        [
+          "Then and now",
+          "Fair pay and honest work were argued over 4,000 years ago too. What helps two people trust each other when money is involved?",
+        ],
+      ],
+      live: "Thank someone who does more than their job asks, and say exactly what you noticed.",
+    },
+    "GEN.36": {
+      at: "GEN.35",
+      outside: {
+        title: "Looking for Esau's people",
+        read: "Genesis 36:31 lists “the kings who reigned in the land of Edom before any king reigned over the Israelites.” Were there really kings that early? In 2019, a team from Tel Aviv and San Diego looked for an answer in piles of slag, the waste left over from making copper.",
+        more: "They studied hundreds of samples from old mines in Jordan and Israel. Over about 500 years, less copper was left behind in the waste, so the workers were getting better at it. Later, sites far apart all worked the same way. The team sees one organized kingdom there, as early as the time that Genesis describes. Many archaeologists have pictured a loose group of tribes instead, so this is a finding to weigh, not the last word.",
+        by: "The study was led by Erez Ben-Yosef of Tel Aviv University and Tom Levy of the University of California, San Diego.",
+        from: [
+          {
+            who: "Tel Aviv University, September 18, 2019",
+            url: "https://www.aftau.org/news_item/tau-researchers-discover-evidence-of-biblical-kingdom-of-edom-in-arava-desert/",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Look closely",
+          "Genesis follows Jacob's family, and yet it gives a whole chapter to Esau's. Why might it matter that his children and kings are named?",
+        ],
+        [
+          "Connect passages",
+          "Read Genesis 25:23, Genesis 33:4 and Deuteronomy 23:7. What do they add up to about how these two families were meant to see each other?",
+        ],
+      ],
+      live: "Look up one name on the side of your family that you know the least about.",
+    },
+    "GEN.45": {
+      outside: {
+        title: "Newcomers in the Nile Delta",
+        read: "Teeth keep a record of where a person grew up. In 2020, researchers tested the teeth of 75 people buried long ago at Tell el-Dab'a, a city in Egypt's Nile Delta. More than half of them had spent their childhood somewhere else.",
+        more: "They hadn't all come from one homeland, and many were women. Most arrived before the Hyksos, rulers with foreign roots, took power there. The team thinks that those rulers rose from families already living in the Delta, and didn't invade. The study doesn't mention Joseph, and it can't tell us about him. It does show that the Egypt of long ago had room for newcomers, and that some of them rose very high.",
+        by: "Chris Stantis led the study at Bournemouth University in England.",
+        from: [
+          {
+            who: "Chris Stantis and others, PLOS ONE, July 15, 2020",
+            url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7363063",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Look closely",
+          "In Genesis 42:23 and 43:32 there is an interpreter in the room, and people eat at separate tables. What do those details tell you about Joseph's life in Egypt?",
+        ],
+        [
+          "Then and now",
+          "Joseph has an Egyptian name, a family and a high office, and he still weeps for his brothers. What do people carry with them when they make a life in a new place?",
+        ],
+      ],
+      live: "Ask someone who has moved far from home what they miss the most.",
+    },
+    "JOB.24": {
+      at: "JOB.23",
+      outside: {
+        title: "A stone that marked the line",
+        read: "“Men move boundary stones,” Job says in 24:2. It was a quiet way to steal land. Archaeologists in northern Israel found a real one, much later than Job, from Roman times. The Greek words cut into it mark the border between the fields of two villages.",
+        more: "It was found at Abel Beth Maacah and announced in 2025. The stone goes back to the emperor Diocletian, who changed how land was taxed. It names two villages, Tirthas and Golgol, that no one knew about before, and even the official who measured the land. Behind a stone like this were families who farmed there and paid the tax. If someone moved it, they were the ones who would feel it.",
+        by: "Naama Yahalom-Mack, Nava Panitz-Cohen and Robert Mullins led the dig. Avner Ecker and Uzi Leibner read the inscription.",
+        from: [
+          {
+            who: "The Hebrew University of Jerusalem, January 20, 2025",
+            url: "https://www.eurekalert.org/news-releases/1070698",
+          },
+        ],
+      },
+      asks: [
+        ["Look closely", "Make a list of the people who are wronged in Job 24:2–12. What do they have in common?"],
+        [
+          "Weigh it",
+          "Job's friends say that wicked people always pay for it. What does Job see in chapter 24 that doesn't fit? How would you answer him?",
+        ],
+        ["Then and now", "What would moving a boundary stone look like today?"],
+      ],
+      live: "Return something you borrowed, or settle something small that you owe.",
+    },
+    "JOB.31": {
+      outside: {
+        title: "“I have not”: a list from Egypt",
+        read: "In ancient Egypt, some people were buried with a list of 42 wrongs that they could say they had never done. “I have not stolen,” one of them says. “I have not uttered lies.” The soul was to say these words to 42 judges after death.",
+        more: "Then the heart was put on a scale, with the white feather of truth on the other side. In Job 31, Job goes through a list too, and in verse 6 he asks, “let God weigh me with honest scales.” But he isn't getting ready for the next world. He wants an answer now, while he is alive, from the God he knows. And a lot of his list is about how he treated people who had less than he did.",
+        by: "Joshua J. Mark wrote this for World History Encyclopedia.",
+        from: [
+          {
+            who: "Joshua J. Mark, World History Encyclopedia, April 27, 2017",
+            url: "https://worldhistory.org/The_Negative_Confession",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Compare",
+          "Put Job's list in 31:13–32 beside the Ten Commandments in Exodus 20. What does Job hold himself to that goes further than a rule?",
+        ],
+        ["Weigh it", "Job ends with “Here is my signature.” Do you hear confidence, pain, pride, or something else? Which verses make you think so?"],
+      ],
+      live: "Pick one line from Job's list, such as the open door in verse 32, and do it once this week.",
+    },
+    "JOB.37": {
+      outside: {
+        title: "The man who studies snowflakes",
+        read: "“For He says to the snow, ‘Fall on the earth,’” Elihu says in Job 37:6. Kenneth Libbrecht, a physics professor at Caltech, has spent years asking how a snowflake gets its shape. Each one starts as a tiny six-sided crystal of ice and grows as it gathers water from the air.",
+        more: "Why do some turn into thin, flat plates and others into slender columns? Libbrecht's idea is that a sharp edge grows faster, which makes it sharper still. Temperature decides which edges win. He called it “a real advance in snowflake science.” He also said that he couldn't yet explain just what the molecules are doing. An expert on something as small as a snowflake still had questions left.",
+        by: "Kenneth Libbrecht is a professor of physics at Caltech, known as “the snowflake guru.”",
+        from: [
+          {
+            who: "Kimm Fesenmaier, Caltech, December 6, 2011",
+            url: "https://caltech.edu/news/snowflake-science-2023",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Compare",
+          "Elihu asks, “Do you know how God dispatches the clouds?” (37:15). We know much more about the weather now. Does that make his question weaker, stronger or just different?",
+        ],
+        [
+          "Look back",
+          "Elihu is the youngest, and he waited to speak (32:4–7). Which of his points help Job, and which ones miss what Job has been saying?",
+        ],
+      ],
+      live: "Watch the sky for five minutes without your phone, and write down three things you see.",
+    },
   },
   // Heart, Mind and Soul: the whole person, and finding joy in Christ.
   themes: {
@@ -669,6 +837,131 @@ export const GROUP_VOICES = {
         ],
       ],
       live: "Ask somebody to eat with you this week. Breakfast counts.",
+    },
+    "GEN.45": {
+      outside: {
+        title: "What makes an apology work",
+        read: "Researchers asked 755 people to judge different apologies. Six things can go into one: regret, an explanation, taking responsibility, promising to change, offering to repair the harm, and asking for forgiveness. One mattered most. “Say it is your fault, that you made a mistake,” says Roy Lewicki.",
+        more: "Offering to put things right came second. Asking to be forgiven mattered least. “That's the one you can leave out if you have to,” he says. Read Genesis 44 with that in mind. Judah doesn't explain what happened years ago, and he doesn't ask to be let off. He offers to stay as a slave so that his youngest brother can go home. He doesn't know yet that he is talking to Joseph.",
+        by: "Roy Lewicki is professor emeritus of management and human resources at Ohio State University.",
+        from: [
+          {
+            who: "Jeff Grabmeier, Ohio State News, April 12, 2016",
+            url: "https://news.osu.edu/the-6-elements-of-an-effective-apology-according-to-science/",
+          },
+        ],
+      },
+      asks: [
+        ["Mind", "Which of the six parts can you find in Genesis 42–45? Which ones are missing, and does Joseph seem to need them?"],
+        ["Heart", "Which part of an apology is the hardest for you to say? Which one do you most need to hear?"],
+      ],
+      live: "If there's something small you've been meaning to make right, take the first step this week.",
+    },
+    "JHN.2": {
+      outside: {
+        title: "Joy grows when it's shared",
+        read: "For 10 days, almost 300 people, aged 25 to 85, answered short questions about their day, six times a day. When they had told someone about something good, they felt more grateful, and closer to the person they told.",
+        more: "It helped even more when the other person was glad with them. People who often shared good news, and were met with enthusiasm, were the most grateful of all. And yet people had shared something good only about a quarter of the times they were asked. “We should be sharing positive events,” says Alexandra Gray, who worked on the study. In John 1, Andrew and Philip each find something wonderful, and the first thing they do is go and tell someone.",
+        by: "Jill Suttie is a psychologist who writes for Greater Good, a magazine from the University of California, Berkeley.",
+        from: [
+          {
+            who: "Jill Suttie, Greater Good Magazine, January 23, 2024",
+            url: "https://greatergood.berkeley.edu/article/item/why_we_should_share_our_good_news_not_just_our_struggles",
+          },
+        ],
+      },
+      asks: [
+        ["Heart", "Who is the first person you call with good news? What do they do that makes you want to call them?"],
+        [
+          "Soul",
+          "Follow the good news from person to person in John 1:35–51. What does each one say, and what do they leave for the other to find out?",
+        ],
+      ],
+      live: "Tell someone about one good thing from your day. Then ask for theirs, and be glad with them.",
+    },
+    "JHN.7": {
+      outside: {
+        title: "Gathering what is left",
+        read: "After everyone had eaten, Jesus said, “Gather the pieces that are left over, so that nothing will be wasted” (John 6:12). In Cornwall, England, volunteers go into the fields after the harvest and gather what the farmers couldn't sell: potatoes, kale, carrots and more. It helps feed about 10,000 people a week.",
+        more: "It's called gleaning, and it is very old. In Leviticus 19, God tells farmers to leave the edges of the field for the poor and the foreigner. In 1788, an English court ruled that gleaning was trespassing, and later on machines left less behind to pick up. Now it is coming back. One network in Britain has 3,000 volunteers and has saved more than 500 metric tons of food. In the United States, church volunteers do it too.",
+        by: "Natasha Khullar Relph wrote this for Grist, a news site about the environment.",
+        from: [
+          {
+            who: "Natasha Khullar Relph, Grist, January 24, 2025",
+            url: "https://grist.org/food-and-agriculture/gleaning-the-ancient-practice-fighting-modern-food-waste/",
+          },
+        ],
+      },
+      asks: [
+        ["Body", "Jesus had just made more than enough. Why do you think He still wanted the leftovers picked up?"],
+        ["Soul", "The next day He talks about a different bread (6:26–35). What are people hungry for that food can't fill?"],
+      ],
+      live: "Make a meal this week from what you already have, or give some food to a pantry near you.",
+    },
+    "JHN.10": {
+      outside: {
+        title: "Do sheep know who you are?",
+        read: "Jesus says that sheep know their shepherd's voice. It turns out that they can know a face too. In 2017, scientists at Cambridge taught eight sheep to pick out photos of a few famous people. They chose the right face about 8 times out of 10.",
+        more: "Then the scientists slipped in a photo of the person who looked after the sheep every day. Nobody had trained them for that one. The sheep looked, looked again, and picked their keeper over a stranger about 7 times out of 10. They had learned that face just by spending time together, about two hours a day. In John 10:14, Jesus says that the knowing goes both ways: “I know My sheep and My sheep know Me.”",
+        by: "Professor Jenny Morton led the study at the University of Cambridge.",
+        from: [
+          {
+            who: "University of Cambridge, November 8, 2017",
+            url: "https://www.cam.ac.uk/research/news/sheep-are-able-to-recognise-human-faces-from-photographs",
+          },
+        ],
+      },
+      asks: [
+        ["Mind", "The sheep learned one face from ordinary days together. What does that suggest about how people come to know God?"],
+        [
+          "Soul",
+          "In chapter 9, the man who was healed knows more about Jesus each time he is asked. Trace what he says in verses 11, 17, 33 and 38. What changes?",
+        ],
+      ],
+      live: "Spend ten quiet minutes with a few verses from John 10. Read them slowly, without hurrying to the end.",
+    },
+    "JHN.17": {
+      outside: {
+        title: "What happens when you pray for a friend",
+        read: "John 17 is a prayer, and much of it is for other people. Can praying for someone change the one who prays? In one study, people did one of three things every day for four weeks: they prayed for a friend, prayed about anything, or thought good thoughts about a friend.",
+        more: "The ones who prayed for their friend were more forgiving at the end than both of the other groups. In another study, people who prayed for their partner were readier to forgive them. The article is careful about what this means. Research can look at the person who prays, but it can't measure God's answer. Still, it says, “prayer may not move a rock, but it often inspires people to move rocks.”",
+        by: "Annelise Jolley wrote this for the John Templeton Foundation, drawing on a review by the psychologist Kevin Ladd.",
+        from: [
+          {
+            who: "Annelise Jolley, John Templeton Foundation, April 14, 2026",
+            url: "https://www.templeton.org/news/research-the-surprising-power-of-prayer-in-relationships",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Soul",
+          "What does Jesus ask for His friends in John 17:11–23, and what does He not ask for? What does that show about what He wants most for them?",
+        ],
+        ["Heart", "Is there someone who is easier to be upset with than to pray for? What might change in you if you prayed for them all week?"],
+      ],
+      live: "Choose one friend and pray for them every day this week, by name.",
+    },
+    "JHN.19": {
+      outside: {
+        title: "So that no one dies alone",
+        read: "In 2001, a nurse in Oregon named Sandra Clarke was called away from a dying man who had no visitors. He died before she could get back. She started a program so that volunteers could sit with people like him. It is called No One Dies Alone, and it has spread around the world.",
+        more: "Volunteers don't give medical care. They read aloud, pray, play music or hold a hand. They tell the person their name, even if the person isn't awake. “There's dignity and love, even in death,” says Shawn Kiley, who works at a hospital near Los Angeles that has the program. In John 19, a few people stay near the cross. They can't stop what is happening. John tells us that they were there, and that Jesus saw them.",
+        from: [
+          {
+            who: "Valerie Schremp Hahn, Catholic Health World, July 21, 2025",
+            url: "https://www.chausa.org/news-and-publications/publications/catholic-health-world/archives/july-2025/compassionate-presence---no-one-dies-alone-volunteers-sit-with-patients-in-their-final-hours",
+          },
+        ],
+      },
+      asks: [
+        ["Heart", "When has somebody stayed with you when they couldn't fix anything? What did it mean to you?"],
+        [
+          "Soul",
+          "Joseph of Arimathea and Nicodemus had kept their distance, and now they come for the body (19:38–42). What might have moved them to come forward then?",
+        ],
+      ],
+      live: "Sit with someone who is sick, sad or on their own this week. You don't need the right words.",
     },
   },
 };

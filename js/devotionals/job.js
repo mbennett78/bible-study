@@ -108,6 +108,30 @@ export default {
     reflect: "Who is the wisest person you've known? How could you tell?",
     extra: [{ about: "In your words", ask: "Read the last verse. How would you say it to a friend?" }],
   },
+  31: {
+    think: [
+      { about: "At work", ask: "Job says that he listened when his workers had a complaint (verse 13). Who has listened to you like that?" },
+      { about: "Everyday life", ask: "What would you like people to be able to say about how you treated them?" },
+    ],
+    title: "An open door",
+    verse: "32",
+    quote: "but no stranger had to lodge on the street, for my door has been open to the traveler",
+    read: "This is the last long speech Job makes. He goes back over his life: his eyes, his money, his workers, the poor, even his enemies. If he has done wrong, he says, let it be shown. Then he signs his name and waits for God to answer.",
+    reflect: "If you looked back over your own life the way Job does, where would you start?",
+    extra: [{ about: "A closer look", ask: "In verse 15 Job gives his reason for being fair to his servants. What is it, and where else does it apply?" }],
+  },
+  37: {
+    think: [
+      { about: "Nature", ask: "What kind of weather makes you stop and look?" },
+      { about: "Hard times", ask: "Does a big sky make your troubles feel smaller, or make you feel smaller?" },
+    ],
+    title: "Stand still",
+    verse: "14",
+    quote: "Listen to this, O Job; stand still and consider the wonders of God.",
+    read: "Elihu is still talking, and he points at the sky: thunder, lightning, snow, ice and wind. We can't take it all in, he says, and we can't take in God either. In the very next chapter, God speaks to Job out of a whirlwind.",
+    reflect: "What helps you to stand still long enough to notice?",
+    extra: [{ about: "A closer look", ask: "Verse 13 gives more than one reason why God might send a storm. What does that say to anyone who is sure they know why?" }],
+  },
   38: {
     think: [
       { about: "Nature", ask: "What in nature makes you feel small, in a good way?" },
