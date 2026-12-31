@@ -281,7 +281,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
   24: {
     intro: "The priests, descendants of Aaron through Eleazar and Ithamar, are divided by lot into twenty-four divisions to take turns serving at the temple.",
     v: [
-      ["24:5", "By lot", "The priests were divided into twenty-four groups by casting lots, so no family was favored. In Luke 1:5-9, Zacharias serves in the eighth group, Abijah (24:10)."],
+      ["24:5", "By lot", "The priests were divided into twenty-four groups by casting lots, so no family was favored. In Luke 1:5-9, Zechariah serves in the eighth group, Abijah (24:10)."],
       ["24:10", "The eighth to Abijah", "Zechariah, father of John the Baptist, belonged to the division of Abijah (Luke 1:5)."],
     ],
     bg: [
