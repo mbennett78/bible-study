@@ -72,7 +72,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["harrison", "house"] },
       ["4:22", "He will not prolong your exile", "Your punishment will end, Zion; God will not keep you in exile. A ray of hope at the end."],
     ],
     bg: [["The horror of the siege", "Chapter 4, another acrostic, describes the Babylonian siege of 588-586 BC: children begging for bread, nobles once dressed in purple now thin and blackened (4:4-8). It ends with a word against Edom, which rejoiced over Jerusalem's fall (4:21-22; Obadiah 10-14).", "good", ["house", "harrison"]]],
-    refs: [["ISA.40", "Isaiah 40:2", "Her warfare has ended"], ["OBA.1", "Obadiah 10-15", "Edom's betrayal"]],
+    refs: [["ISA.40", "Isaiah 40:2", "Her forced labor has been completed"], ["OBA.1", "Obadiah 10-15", "Edom's betrayal"]],
   },
   5: {
     intro: "A community prayer: \"Remember, O LORD, what has happened to us. Look and see our disgrace!\" Their inheritance is given to strangers; they are orphans; they pay for their own water. \"Joy has left our hearts; our dancing has turned to mourning.\" \"You, O LORD, reign forever.\" \"Restore us to Yourself, O LORD, so we may return; renew our days as of old.\"",

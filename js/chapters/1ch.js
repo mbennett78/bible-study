@@ -344,6 +344,6 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
       ["\"Yours, O LORD, is the greatness\"", "David's prayer, \"Yours, O LORD, is the greatness and the power and the glory\" (29:11), has shaped Christian worship. Many think it inspired the closing words often added to the Lord's Prayer: \"Yours, O LORD, is the greatness and the power and the glory.\"", "good", ["selman", "thompson"]],
       ["A count of gold coins", "The writer measures the gifts partly in darics (29:7), a gold coin of the Persian kings from about five hundred years after David. He was putting the amount in money his own readers knew, as we might say \"dollars.\" It's one of the clues that Chronicles was written after the exile.", "strong", ["cam_1ch_29"]],
     ],
-    refs: [["2CO.9", "2 Corinthians 9:7", "God loves a cheerful giver"], ["MAT.6", "Matthew 6:13", "Yours is the kingdom and the power"], ["1KI.2", "1 Kings 2:10-12", "David's death"]],
+    refs: [["2CO.9", "2 Corinthians 9:7", "God loves a cheerful giver"], ["MAT.6", "Matthew 6:13", "Some copies of the Lord's Prayer end with similar words"], ["1KI.2", "1 Kings 2:10-12", "David's death"]],
   },
 });

@@ -397,7 +397,7 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "carson"] }, {
       ["Not all Pharisees", "The Pharisees were respected teachers who cared about God's Law, and some, like Nicodemus and Gamaliel, are shown favorably in the New Testament. Jesus' warnings target hypocrisy, which can creep into any religious person.", "strong", ["keener", "blomberg"]],
       ["Phylacteries and whitewashed tombs", "Phylacteries were small leather boxes, holding verses from the Law, tied to the arm and forehead (Deuteronomy 6:8). Tombs were whitewashed each year before Passover, so no one would touch one by accident and become unclean. Jesus doesn't fault the custom. He faults looking clean outside while the heart is not.", "strong", ["cam_mat_23"]],
     ],
-    refs: [["LUK.11", "Luke 11:37-52", "Woes"], ["MIC.6", "Micah 6:8", "Justice, kindness, humility"], ["PSA.91", "Psalm 91:4", "Under His wings"], ["LUK.13", "Luke 13:34-35", "Jerusalem, Jerusalem"]],
+    refs: [["LUK.11", "Luke 11:37-52", "Woes"], ["MIC.6", "Micah 6:8", "Justice, mercy, humility"], ["PSA.91", "Psalm 91:4", "Under His wings"], ["LUK.13", "Luke 13:34-35", "Jerusalem, Jerusalem"]],
   },
   24: {
     intro: "Jesus predicts the temple's destruction. On the Mount of Olives the disciples ask when, and what will be the sign of His coming. He warns of deceivers, wars, famines and persecution: \"The one who perseveres to the end will be saved,\" and the gospel will be preached to all nations. He speaks of the abomination of desolation, great tribulation, and the Son of Man coming on the clouds with power and great glory. \"Heaven and earth will pass away, but My words will never pass away.\" No one knows the day or hour; like the days of Noah, so be ready, like a faithful servant.",

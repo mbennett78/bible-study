@@ -74,7 +74,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["smithB", "hubbardD"] }
       ["Cows of Bashan", "Bashan, east of the Sea of Galilee, was famous for its rich pastures and fat cattle. Amos calls the wealthy women of Samaria \"cows of Bashan\" who oppress the poor and say to their husbands, \"Bring us more to drink\" (4:1).", "good", ["stuartM", "hubbardD"]],
       ["Rain on one town and not the next", "Rain in Israel falls in patches, and one valley may be soaked while the next stays dry. Amos lists hunger, drought, mildew, locusts, sickness and war (4:6-11). After each one God says the same sad words: \"Yet you did not return to Me.\" The troubles were meant to bring them home.", "strong", ["cam_amo_4"]],
     ],
-    refs: [["LEV.26", "Leviticus 26:14-39", "Warnings if they do not listen"], ["HAG.2", "Haggai 2:17", "Yet you did not come back to Me"]],
+    refs: [["LEV.26", "Leviticus 26:14-39", "Warnings if they do not listen"], ["HAG.2", "Haggai 2:17", "But you did not turn to Me"]],
   },
   5: {
     intro: "A funeral song for Israel. \"Seek Me and live!\" \"Seek good, not evil, so that you may live.\" \"Hate evil and love good; establish justice in the gate.\" Those who long for the day of the LORD should beware: it will be darkness, not light. God hates their religious feasts and noisy songs. \"But let justice roll on like a river, and righteousness like an ever-flowing stream.\"",
@@ -129,7 +129,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["smithB", "hubbardD"] }
       ["Waiting for the Sabbath to end", "The merchants kept the Sabbath, but they couldn't wait for it to be over so that they could sell again (8:5). They used a small measure for grain, a heavy weight for the buyer's silver, and scales that lied. They even mixed in the sweepings. The law of Moses had named each of these tricks and forbidden it (Leviticus 19:35-36).", "strong", ["cam_amo_8"]],
     ],
     w: [["קֵץ", "qets", "H7093", "end", "The end of a time. Israel's harvest season was over; judgment was ripe.", ["halot", "smithB"]]],
-    refs: [["PRO.11", "Proverbs 11:1", "A false balance"], ["MAT.4", "Matthew 4:4", "Man shall not live on bread alone"]],
+    refs: [["PRO.11", "Proverbs 11:1", "Dishonest scales"], ["MAT.4", "Matthew 4:4", "Man shall not live on bread alone"]],
   },
   9: {
     intro: "Amos sees the Lord standing by the altar. No one can hide from God, not in Sheol, heaven, Carmel or the bottom of the sea. Yet God will not totally destroy the house of Jacob. \"In that day I will restore the fallen tent of David... and rebuild it as in the days of old.\" The plowman will overtake the reaper; mountains will drip sweet wine; God's people will be planted and never again rooted out.",

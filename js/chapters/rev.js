@@ -246,7 +246,7 @@ export default makeBook({ lang: "Greek", sources, use: ["mounceR", "osborne"] },
       ["12:12", "Knowing he has only a short time", "Heaven rejoices, but the devil comes down in fury, because he knows his time is short."],
     ],
     bg: [["Signs in the sky", "John's readers knew stories of a dragon attacking a goddess and her newborn, and Rome used such myths to praise the emperor. John's vision retells the real story: the true King is Jesus, and the dragon has already lost.", "debated", ["keenerR", "osborne"]]],
-    refs: [["GEN.3", "Genesis 3:15", "The serpent and the woman's offspring"], ["PSA.2", "Psalm 2:9", "Rule with a rod of iron"], ["DAN.12", "Daniel 12:1", "Michael the great prince"], ["LUK.10", "Luke 10:18", "Satan falls like lightning"]],
+    refs: [["GEN.3", "Genesis 3:15", "The serpent and the woman's offspring"], ["PSA.2", "Psalm 2:9", "You will break them with an iron scepter"], ["DAN.12", "Daniel 12:1", "Michael the great prince"], ["LUK.10", "Luke 10:18", "Satan falls like lightning"]],
   },
   13: {
     intro: "John sees a beast rising from the sea with ten horns and seven heads, like a leopard, a bear and a lion together. The dragon gives it power, and one of its heads seems to have a fatal wound that is healed. The whole earth follows the beast and worships the dragon: \"Who is like the beast, and who can wage war against it?\" It speaks against God and makes war on the saints. Then a second beast rises from the earth, with two horns like a lamb but speaking like a dragon. It performs signs and makes everyone receive a mark on the right hand or forehead, so that no one can buy or sell without it. \"Here is a call for wisdom... the number of the beast... it is the number of a man, and that number is 666.\"",

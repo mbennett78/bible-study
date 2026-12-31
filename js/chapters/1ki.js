@@ -174,7 +174,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
       ["11:36", "A lamp before Me in Jerusalem", "God keeps David's line for His promise's sake."],
     ],
     bg: [["A torn cloak", "Solomon's many foreign wives turned his heart to other gods (11:4). The prophet Ahijah met Jeroboam, tore his own new cloak into twelve pieces, and gave him ten: God would tear ten tribes from Solomon's son (11:29-31).", "good", ["house", "provan"]]],
-    refs: [["NEH.13", "Nehemiah 13:26", "Did not Solomon sin regarding these things?"], ["DEU.17", "Deuteronomy 17:17", "Nor multiply wives"], ["ECC.2", "Ecclesiastes 2:10-11", "All was vanity"]],
+    refs: [["NEH.13", "Nehemiah 13:26", "Did not King Solomon of Israel sin in matters like this?"], ["DEU.17", "Deuteronomy 17:17", "Nor multiply wives"], ["ECC.2", "Ecclesiastes 2:10-11", "Solomon's own look back"]],
   },
   12: {
     intro: "Solomon's son Rehoboam rejects the elders' advice to lighten the people's load and follows his young friends: \"Whereas my father scourged you with whips, I will scourge you with scorpions.\" The ten northern tribes revolt and make Jeroboam king. To keep his people from going to Jerusalem, Jeroboam sets up golden calves at Bethel and Dan.",
@@ -283,7 +283,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
       ["A gentle whisper at Horeb", "Running from Jezebel, Elijah lay under a broom tree and asked to die, and an angel brought him food (19:4-8). At Horeb, God was not in the wind, earthquake or fire, but in \"a still, small voice\" (19:12). God was not done with him: 7,000 had not bowed to Baal.", "good", ["house", "provan"]],
       ["A long way to go", "Beersheba was at the southern edge of Judah, about a hundred miles from Jezreel, and Horeb was far beyond it. Horeb is another name for Sinai, where Moses met God. Elijah had seen fire on Carmel, but he was worn out. God's first answer was sleep and food, before any words.", "good", ["cam_1ki_19", "bar_1ki_19"]],
     ],
-    refs: [["ROM.11", "Romans 11:2-5", "A remnant according to God's choice"], ["EXO.33", "Exodus 33:21-22", "Moses in the cleft of the rock at the same mountain"], ["1KI.18", "1 Kings 18", "The victory just before"]],
+    refs: [["ROM.11", "Romans 11:2-5", "The remnant in Elijah's day and Paul's"], ["EXO.33", "Exodus 33:21-22", "Moses in the cleft of the rock at the same mountain"], ["1KI.18", "1 Kings 18", "The victory just before"]],
   },
   20: {
     intro: "Ben-hadad of Aram besieges Samaria. A prophet promises Ahab victory so he will know the LORD, and Israel wins twice. But Ahab lets Ben-hadad go with a treaty, and a prophet rebukes him with an acted-out parable.",
@@ -309,7 +309,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
       ["Naboth's vineyard", "Naboth refused to sell his vineyard: \"The LORD forbid that I should give you the inheritance of my fathers\" (21:3). Family land was a gift from God not to be sold away (Leviticus 25:23). Jezebel wrote letters in Ahab's name, sealed with his seal, to have Naboth falsely accused and killed.", "good", ["house", "provan"]],
       ["A palace in Jezreel", "Ahab had a second palace at Jezreel, on the edge of a wide, fertile valley. Letters were sealed with a ring or stamp pressed into clay, so Jezebel could give orders in the king's name. The law asked for two witnesses, and she hired two to lie (21:10). It all looked legal from the outside.", "strong", ["cam_1ki_21"]],
     ],
-    refs: [["LEV.25", "Leviticus 25:23", "The land is Mine"], ["2KI.9", "2 Kings 9:25-26, 36-37", "The judgment fulfilled"]],
+    refs: [["LEV.25", "Leviticus 25:23", "The land belongs to God"], ["2KI.9", "2 Kings 9:25-26, 36-37", "The judgment fulfilled"]],
   },
   22: {
     intro: "Ahab and Jehoshaphat of Judah plan to fight for Ramoth-gilead. Ahab's 400 prophets promise victory; Jehoshaphat asks for a prophet of the LORD. Micaiah, whom Ahab hates, foresees Israel scattered like sheep. Ahab disguises himself, but a random arrow strikes him between his armor, and he dies. Dogs lick his blood, as Elijah said.",

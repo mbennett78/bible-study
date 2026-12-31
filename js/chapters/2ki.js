@@ -58,7 +58,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
       ["He was a hairy man... with a leather belt around his waist", "King Ahaziah sent to ask Baal-zebub, god of Ekron, if he would recover. Elijah met the messengers. They described him as \"a hairy man... with a leather belt around his waist\" (1:8). John the Baptist dressed the same way (Mark 1:6), and Jesus said John was the Elijah who was to come (Matthew 11:14).", "good", ["house", "provan"]],
       ["Baal-zebub of Ekron", "Ekron was one of the five Philistine cities. Baal-zebub means \"lord of the flies,\" and it may be a mocking twist on the god's real name. By the time of Jesus the name had become a word for the prince of demons (Matthew 12:24). Asking that god for help meant treating Israel's God as absent.", "good", ["cam_2ki_1"]],
     ],
-    refs: [["LUK.9", "Luke 9:54-56", "Shall we command fire to come down?"], ["MRK.1", "Mark 1:6", "John wore a leather belt"]],
+    refs: [["LUK.9", "Luke 9:54-56", "Do You want us to call down fire from heaven"], ["MRK.1", "Mark 1:6", "John wore a leather belt"]],
   },
   2: {
     intro: "Elijah and Elisha walk from Gilgal to Bethel to Jericho to the Jordan. Elijah strikes the river with his cloak and they cross on dry ground. Elisha asks for a double portion of Elijah's spirit. A chariot of fire appears, and Elijah goes up by a whirlwind into heaven. Elisha takes up the cloak, parts the Jordan, heals Jericho's water, and is mocked by youths at Bethel.",
@@ -126,7 +126,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
       ["A borrowed axe head", "Iron tools were costly, so losing a borrowed axe head in the river meant a debt the young prophet could not pay (6:5). Elisha made the iron float. God cares about small, practical troubles too.", "good", ["house", "provan"]],
       ["A town under siege", "In a siege an army surrounded a walled city and waited for the food to run out. Prices rose until people were eating what they never would have touched before. This is one of the hardest stories in Kings, and it shows what war does to families. The king wore sackcloth under his robes, where few could see (6:30).", "strong", ["cam_2ki_6"]],
     ],
-    refs: [["PSA.34", "Psalm 34:7", "The angel of the LORD encamps around those who fear Him"], ["ROM.12", "Romans 12:20", "If your enemy is hungry, feed him"], ["2CO.4", "2 Corinthians 4:18", "The things which are not seen"]],
+    refs: [["PSA.34", "Psalm 34:7", "The angel of the LORD encamps around those who fear Him"], ["ROM.12", "Romans 12:20", "If your enemy is hungry, feed him"], ["2CO.4", "2 Corinthians 4:18", "What is unseen is eternal"]],
   },
   7: {
     intro: "Elisha promises food will be cheap in Samaria the next day. An officer scoffs. Four lepers at the gate decide to surrender to Aram and find the camp empty: God had made the Arameans hear the sound of a great army and flee. The lepers say, \"Today is a day of good news,\" and tell the city. The scoffing officer is trampled at the gate.",

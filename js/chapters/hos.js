@@ -183,7 +183,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["garrettH", "stuartM"] 
       ["Like Jacob", "Hosea reminds Israel of their ancestor Jacob, who grabbed his brother's heel and wrestled with the angel and wept and sought His favor (12:3-4; Genesis 25:26; 32:24-28). Like Jacob, they need to return to God.", "good", ["stuartM", "smithB"]],
       ["A dishonest scale", "Merchants weighed silver and grain on hand scales, and a cheat kept two sets of stones, one light and one heavy. The word for \"merchant\" in 12:7 is the same as \"Canaanite,\" since Canaan's coast was known for traders. Hosea says Israel had become just like them, and even bragged about it (12:8).", "strong", ["cam_hos_12"]],
     ],
-    refs: [["GEN.32", "Genesis 32:24-30", "Jacob wrestles"], ["MIC.6", "Micah 6:8", "Do justice, love kindness"], ["REV.3", "Revelation 3:17", "I am rich"]],
+    refs: [["GEN.32", "Genesis 32:24-30", "Jacob wrestles"], ["MIC.6", "Micah 6:8", "To act justly, to love mercy"], ["REV.3", "Revelation 3:17", "I am rich"]],
   },
   13: {
     intro: "Ephraim now kisses calves. They will be like morning mist and chaff. \"Yet I am the LORD your God ever since the land of Egypt; you know no God but Me.\" When they were satisfied, their hearts became proud and they forgot God. Yet: \"I will ransom them from the power of Sheol.... O Death, are your plagues? Where, O Sheol, is your sting?\"",
