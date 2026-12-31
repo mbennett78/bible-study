@@ -3,7 +3,7 @@
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { MOMENT, fromTo, timeline, traveling } from "./real-motion.js";
 import { DESERT_ROAD, downTheRoad } from "./on-the-road.js";
-import { beam, shaded, shine } from "./scenery.js";
+import { beam, shine, prop } from "./scenery.js";
 
 const LEFT = { flip: true };
 const still = { loop: "" };
@@ -62,11 +62,17 @@ const isBaptized = () => {
 
 /* ---------- Down the wall in a basket ---------- */
 const DOWN = 14;
-const WALL_X = 116;
+export const WALL_X = 116;
 const WINDOW = `<path d="M${WALL_X - 30} 62 V 34 C ${WALL_X - 30} 6, ${WALL_X + 30} 6, ${WALL_X + 30} 34 V 62 Z" fill="#f0bf68" stroke="#3a2f3c" stroke-width="3"/>`;
 const SILL = `<path d="M${WALL_X - 37} 60 h74 v8 h-74 Z" fill="#8f86a0" stroke="#3a2f3c" stroke-width="2"/>`;
+// The window in the city wall, and who stands in it.
+export const wallWindow = (...people) => [
+  paint(WINDOW),
+  together(people, { within: [[WALL_X - 28, 14], [WALL_X + 28, 14], [WALL_X + 28, 61], [WALL_X - 28, 61]] }),
+  paint(SILL),
+];
 const BASKET_BACK = `<ellipse cx="${WALL_X}" cy="98" rx="30" ry="7" fill="#6e4420" stroke="${INK}" stroke-width="1.600"/>`;
-const BASKET = shaded(["#e2b574", "#c08c4c", "#8a5a2b"], (straw) => `<path d="M${WALL_X - 30} 98 C ${WALL_X - 28} 118, ${WALL_X - 24} 128, ${WALL_X - 18} 130 H ${WALL_X + 18} C ${WALL_X + 24} 128, ${WALL_X + 28} 118, ${WALL_X + 30} 98 C ${WALL_X + 18} 106, ${WALL_X - 18} 106, ${WALL_X - 30} 98 Z" fill="${straw}" stroke="${INK}" stroke-width="1.800"/><path d="M${WALL_X - 28} 110 q 28 9 56 0 M${WALL_X - 25} 120 q 25 7 50 0 M${WALL_X - 14} 104 v26 M${WALL_X} 105 v25 M${WALL_X + 14} 104 v26" fill="none" stroke="#7a4f24" stroke-width="1.300" opacity=".8"/>`);
+const BASKET = prop("paul_basket", 82, 94, 68, 40);
 const ROPES = `<path d="M${WALL_X - 20} -60 L ${WALL_X - 29} 98 M${WALL_X + 20} -60 L ${WALL_X + 29} 98" stroke="#5a3a1c" stroke-width="3.400" stroke-linecap="round"/><path d="M${WALL_X - 20} -60 L ${WALL_X - 29} 98 M${WALL_X + 20} -60 L ${WALL_X + 29} 98" stroke="#d3a566" stroke-width="1.900" stroke-linecap="round"/>`;
 const downTheWall = () => at("city_wall_night",
   together([paint(BASKET_BACK), together([put("paul", WALL_X, 142, 80, { ...air, ...still })], { within: [[WALL_X - 40, 20], [WALL_X + 40, 20], [WALL_X + 40, 116], [WALL_X - 40, 116]] }), paint(BASKET), paint(ROPES)], {
@@ -78,9 +84,8 @@ const downTheWall = () => at("city_wall_night",
     }),
   }),
   // The window, and the wall above it, come over the rope, so that it comes out at the sill.
-  together([backdrop("city_wall_night")], { within: [[WALL_X - 30, 0], [WALL_X + 30, 0], [WALL_X + 30, 22], [WALL_X - 30, 22]] }), paint(WINDOW),
-  together([put("young_man_standing_blue", WALL_X - 13, 92, 72, { ...air, ...still }), put("young_man_standing_gold", WALL_X + 14, 90, 72, { ...air, ...still, ...LEFT })], { within: [[WALL_X - 28, 14], [WALL_X + 28, 14], [WALL_X + 28, 61], [WALL_X - 28, 61]] }),
-  paint(SILL),
+  together([backdrop("city_wall_night")], { within: [[WALL_X - 30, 0], [WALL_X + 30, 0], [WALL_X + 30, 22], [WALL_X - 30, 22]] }),
+  ...wallWindow(put("young_man_standing_blue", WALL_X - 13, 92, 72, { ...air, ...still }), put("young_man_standing_gold", WALL_X + 14, 90, 72, { ...air, ...still, ...LEFT })),
 );
 
 /* ---------- Peter, Aeneas and Tabitha ---------- */
@@ -101,7 +106,7 @@ const PAGES = [
   { from: 6, words: "Jesus tells him to go into the city. Saul gets up, but he cannot see! So the men lead him to Damascus.", seconds: LED, parts: ledByTheHand() },
   { from: 9, words: "For three days Saul cannot see. He does not eat or drink. He is praying.", seconds: 10, parts: at("home_night", someone("paul_praying", 190, { size: 112 }), put("bread_basket", 292, 192, 44, still), put("lamp_on_table", 82, 194, 66, still)) },
   { from: 10, words: "A man named Ananias follows Jesus. The Lord tells him, “Go to the house of Judas on Straight Street,” and ask for Saul.", seconds: 11, parts: at("flat_roof_home", paint(beam(180, 170), { loop: "glow" }), someone(ANANIAS, 180, { size: 126 })) },
-  { from: 13, words: "Ananias is afraid. He has heard about all the harm Saul has done. “Go!” says the Lord. “This man is My chosen instrument.”", seconds: 11, parts: at("flat_roof_home", paint(beam(180, 170), { loop: "glow" }), someone("reuben_worried", 180, { size: 126 })) },
+  { from: 13, words: "Ananias is afraid. He has heard about all the harm Saul has done. “Go!” says the Lord. “This man is My chosen instrument.”", seconds: 11, parts: at("flat_roof_home", paint(beam(120, 170), { loop: "glow" }), someone("reuben_worried", 120, { size: 150 })) },
   { from: 17, words: "So Ananias goes. He puts his hands on Saul and calls him “Brother Saul.” The Lord Jesus has sent him to help.", seconds: 11, parts: at("home_room", someone(ANANIAS, 150, { size: 118 }), someone("paul_praying", 208, { size: 104, ...LEFT })) },
   { from: 18, words: "Something like scales falls from Saul’s eyes, and he can see again!", seconds: SEES, parts: heSeesAgain() },
   { from: 18, words: "Saul gets up and is baptized.", seconds: DIPS, parts: isBaptized() },
@@ -116,7 +121,7 @@ const PAGES = [
   { from: 36, words: "In the town of Joppa lives Tabitha, who follows Jesus. She is always doing kind things, and she makes clothes for people.", seconds: 11, parts: at("home_room", paint(clothesLine), someone("young_woman_standing_plum", 180, { size: 112 }), someone("old_woman_standing", 316, { size: 104, ...LEFT })) },
   { from: 37, words: "But Tabitha gets sick and dies. Her friends lay her in an upstairs room and send for Peter. “Come to us without delay.”", seconds: 11, parts: at("home_room_2", put("tabitha_lying", 220, 200, 138, still), someone("old_woman_grieving", 60, { size: 104 }), someone("young_woman_crying_rust", 122, { size: 102 })) },
   { from: 39, words: "Peter comes. The women are crying, and they show him the clothes that Tabitha made for them.", seconds: 11, parts: at("home_room", paint(clothesLine), someone("peter_open_sad", 180, { size: 116 }), someone("young_woman_crying_rust", 272, { size: 104, ...LEFT }), someone("old_woman_grieving", 334, { size: 106, ...LEFT })) },
-  { from: 40, words: "Peter asks them all to go out. He kneels down and prays. Then he says, “Tabitha, get up!”", seconds: 11, parts: at("home_room_2", paint(beam(150, 170), { loop: "glow" }), someone("peter_open", 84, { size: 116 }), put("tabitha_lying", 232, 200, 138, still)) },
+  { from: 40, words: "Peter asks them all to go out. He kneels down and prays. Then he says, “Tabitha, get up!”", seconds: 11, parts: at("home_room_2", paint(beam(150, 170), { loop: "glow" }), put("peter_kneeling", 92, 196, 108, { loop: "breathe" }), put("tabitha_lying", 232, 200, 138, still)) },
   { from: 40, words: "She opens her eyes, sees Peter and sits up! He takes her by the hand. Tabitha is alive!", seconds: 11, parts: at("peter_tabitha") },
   { from: 42, words: "Everyone in Joppa hears about it, and many people believe in the Lord.", seconds: 10, parts: at(TOWN, someone("peter_open", 64, { size: 112 }), someone("young_woman_joyful_plum", 136, { size: 108 }), someone("old_woman_standing", 212, { size: 104, ...LEFT }), someone("young_man_joyful_rust", 270, { size: 104, ...LEFT }), someone("girl_joyful", 322, { size: 76, ...LEFT })) },
 ];

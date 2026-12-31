@@ -1,7 +1,8 @@
 // The pages that are drawn for the big stories only (js/content/big-stories.js), where no chapter has the
 // picture they need. Written like the pages in pages-short-stories.js; the number is the page's place here.
-import { backdrop, storybook } from "./picture-book.js";
+import { backdrop, paint, put, storybook } from "./picture-book.js";
 import { seenFrom } from "./camera.js";
+import { crowd } from "./scenery.js";
 import { pagesOf } from "./pages-short-stories.js";
 
 const LEFT = { flip: true };
@@ -12,7 +13,10 @@ const lilies = LILIES + `<g transform="translate(360 0) scale(-1 1)">${LILIES}</
 
 const PAGES = [
   // Easter now
-  [1, "Today, people all over the world still remember what Jesus did. At Easter they come together, and they sing, because Jesus is alive!", "green_pasture", [["stone_church", 180, 128, { y: 160, loop: "" }]], { many: "glad", front: lilies }],
+  [1, "Today, people all over the world still remember what Jesus did. At Easter they come together, and they sing, because Jesus is alive!", { seconds: 11, parts: [
+    backdrop("green_pasture"), put("stone_church", 184, 152, 148, { shade: false, loop: "" }),
+    paint(crowd(180, 172, 350, "glad")), paint(lilies),
+  ] }],
   [2, "They read the story again: “He is not here; He has risen, just as He said!” Love is stronger than death.", { seconds: 11, parts: [backdrop("risen_jesus_tomb_sunrise")] }],
   // Jesus' brothers James and Jude (1 Corinthians 15:7, Galatians 1:18-19, Jude 1, 21, 25)
   [3, "Jesus is alive! He appears to more than five hundred people at once. And then He appears to His own brother James.", "hill_country_olive_fig_trees", [

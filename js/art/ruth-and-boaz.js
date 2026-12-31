@@ -2,7 +2,7 @@
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { MOMENT, fromTo, timeline, traveling, walking } from "./real-motion.js";
 import { DESERT_ROAD, downTheRoad } from "./on-the-road.js";
-import { crowd, beam, shine } from "./scenery.js";
+import { crowd, beam, shine, prop } from "./scenery.js";
 
 const LEFT = { flip: true };
 const still = { loop: "" };
@@ -79,7 +79,7 @@ const leaveSomeForRuth = () => at(FIELD, someone("youth_rust", 112, { size: 98 }
 /* ---------- Ruth 3 ---------- */
 const TOSS = 12;
 // A wooden fork with a long handle, held at (0, 0).
-const FORK = `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 -6 L 52 26 M52 26 q 12 -3 24 4 M52 26 q 9 4 20 13 M52 26 q 3 9 12 20" stroke="${INK}" stroke-width="6.400"/><path d="M-14 -6 L 52 26 M52 26 q 12 -3 24 4 M52 26 q 9 4 20 13 M52 26 q 3 9 12 20" stroke="#b07b42" stroke-width="3.600"/></g>`;
+const FORK = prop("fork", -18, -10, 98, 60);
 const THROWS = [0.800, 3.400, 6, 8.600];
 const winnows = () => at("hills_dusk",
   paint(heap(232, 190, 0.900)), someone(BOAZ, 128, { size: 118 }),
@@ -113,7 +113,7 @@ const poursBarley = () => at("desert_road_dawn",
 );
 
 /* ---------- Ruth 4 ---------- */
-const SANDAL = `<g stroke="${INK}" stroke-width="1.600" stroke-linejoin="round"><path d="M-15 4 C -17 -2, -8 -3, 0 -2 C 8 -1, 17 -3, 16 3 C 15 8, -13 9, -15 4 Z" fill="#a8713f"/><path d="M-8 -1 C -7 -9, 0 -9, 2 -1 M4 -1 L 11 -6 L 13 0" fill="none" stroke="#6f4424" stroke-width="2.400"/></g>`;
+const SANDAL = prop("sandal", -19.3, -11, 39.4, 22.3);
 const DEAL = 12;
 const givesHisSandal = () => at("ancient_fortress_gate",
   someone(BOAZ, 118, { size: 116 }), someone("man_blue", 226, { size: 112, ...LEFT }), someone("elder_red", 318, { size: 108, ...LEFT }),
@@ -154,7 +154,7 @@ const PAGES = {
     { from: 6, words: "The other man cannot do it. He takes off his sandal and gives it to Boaz. In those days, that was how people made a promise sure.", seconds: DEAL, parts: givesHisSandal() },
     { from: 9, words: "Now Boaz can marry Ruth and take care of the family! “We are witnesses,” say the elders and all the people.", seconds: 11, parts: at("ancient_fortress_gate", paint(crowd(180, 152, 330)), someone("young_woman_joyful_gold", 52, { size: 102 }), someone(BOAZ, 136, { size: 118 }), someone("elder_red", 232, { size: 110, ...LEFT }), someone("old_man_joyful", 312, { size: 108, ...LEFT })) },
     { from: 13, words: "Boaz and Ruth are married, and the LORD gives them a baby boy!", seconds: 10, parts: at(HOME, paint(beam(184, 170), { loop: "glow" }), someone(RUTH_GLAD, 112, { size: 110 }), put("baby_in_basket", 184, 198, 74, still), someone(BOAZ, 262, { size: 118, ...LEFT })) },
-    { from: 16, words: "Naomi holds the baby close and takes care of him. She was so sad before. Now her neighbors praise the LORD with her!", seconds: 11, parts: at(HOME, someone("young_woman_joyful_gold", 76, { size: 108 }), someone("sarah_infant_isaac", 180, { size: 124 }), someone("young_woman_joyful_plum", 284, { size: 108, ...LEFT })) },
+    { from: 16, words: "Naomi holds the baby close and takes care of him. She was so sad before. Now her neighbors praise the LORD with her!", seconds: 11, parts: at(HOME, someone("young_woman_joyful_gold", 76, { size: 108 }), someone("naomi_with_obed", 180, { size: 124 }), someone("young_woman_joyful_plum", 284, { size: 108, ...LEFT })) },
     { from: 17, words: "They name him Obed. When he grows up he will have a son named Jesse, and Jesse will be the father of King David!", seconds: 11, parts: at("hills_dusk", paint(shine(184, 120, 110, "#fff0b8", 0.700), { loop: "glow" }), someone(RUTH_GLAD, 106, { size: 110 }), put("baby_in_basket", 184, 198, 74, still), someone(BOAZ, 262, { size: 116, ...LEFT })) },
   ],
 };

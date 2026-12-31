@@ -88,6 +88,15 @@ try {
     );
     await page.click("#devotionBox > summary");
     says(
+      "the row of buttons on top doesn't cover the first line",
+      await page.evaluate(() => {
+        const edge = (sel, side) =>
+          document.querySelector(`#devotionInner ${sel}`).getBoundingClientRect()[side];
+        window.scrollBy(0, edge(".dg-scene", "top") - innerHeight / 2);
+        return edge(".dv-top", "bottom") <= edge(".dg-scene p", "top") + 1;
+      }),
+    );
+    says(
       "the written study is first, and four more are folded away",
       (await page.locator("#devotionInner .dv-focus .dv-voice").count()) === 1 &&
         (await page.locator(".dg-picked .dv-q").count()) === 4 &&

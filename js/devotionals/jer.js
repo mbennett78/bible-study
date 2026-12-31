@@ -12,6 +12,42 @@ export default {
     reflect: "What excuse would you have given?",
     extra: [{ about: "Learning", ask: "God starts by asking him what he sees. What do you see right now that others may be missing?" }],
   },
+  6: {
+    think: [
+      { about: "Making choices", ask: "Which crossroads are you standing at, or which one do you remember best?" },
+      { about: "With others", ask: "When did somebody tell you that everything was fine, and it wasn't?" },
+    ],
+    title: "Ask for the good way",
+    verse: "16",
+    quote: "Stand at the crossroads and look. Ask for the ancient paths: ‘Where is the good way?’ Then walk in it, and you will find rest for your souls.",
+    read: "An army is coming from the north, and most people in Jerusalem don't want to hear about it. Their leaders cover the wound and say, “Peace, peace.” In the middle of the warnings God offers something simple. Stop where the roads meet. Look. Ask which way is good, and take it. They answer that they won't.",
+    reflect: "Why might someone turn down rest when it's offered?",
+    extra: [{ about: "Connect it", ask: "Jesus also speaks about rest for your souls, in Matthew 11:28–30. What does each passage ask a person to do?" }],
+  },
+  9: {
+    think: [
+      { about: "Everyday life", ask: "What do people like to be known for where you live?" },
+      { about: "Grief", ask: "Who has taught you, by the way they did it, that it's all right to cry?" },
+    ],
+    title: "Something worth boasting about",
+    verse: "24",
+    quote: "But let him who boasts boast in this, that he understands and knows Me, that I am the LORD, who exercises loving devotion, justice and righteousness on the earth",
+    read: "Jeremiah cries through much of this chapter. He sees what is coming to his city, and the women who lead the mourning are sent for. Then the talk turns to boasting. Being wise, strong or rich won't hold up in a time like this. One thing will: knowing God, who loves what is kind, just and right.",
+    reflect: "What is the difference between knowing about God and knowing Him?",
+    extra: [{ about: "A closer look", ask: "Verse 24 names three things that God delights in. Where have you seen one of them lately?" }],
+  },
+  15: {
+    think: [
+      { about: "Reading", ask: "Which words, from the Bible or anywhere else, have you gone back to again and again?" },
+      { about: "Hard times", ask: "When has doing the right thing left you by yourself?" },
+    ],
+    title: "Joy and pain on one page",
+    verse: "16",
+    quote: "Your words were found, and I ate them. Your words became my joy and my heart’s delight.",
+    read: "Jeremiah has said what God gave him to say, and people curse him for it. He tells God about it plainly. Your words were my joy, he says. And two verses later: You've become like water that isn't there. God doesn't send him away for that. He answers, and tells him again, “I am with you.”",
+    reflect: "What do you make of joy and complaint standing so close together in one prayer?",
+    extra: [{ about: "A closer look", ask: "What does God ask of Jeremiah in 15:19, and what does He promise in 15:20–21?" }],
+  },
   17: {
     think: [
       { about: "Nature", ask: "What plant have you kept alive for a long time? What does it need?" },
@@ -139,5 +175,41 @@ export default {
     extra: [
       { about: "A closer look", ask: "God sends Ebed-melech a promise in Jeremiah 39:15-18. What does it say about how God sees quiet courage?" },
     ],
+  },
+  45: {
+    think: [
+      { about: "Work", ask: "Who does the writing, typing or carrying behind someone you admire?" },
+      { about: "Health", ask: "What does being worn out sound like when you say it out loud?" },
+    ],
+    title: "A word for the man with the pen",
+    verse: "5",
+    quote: "But as for you, do you seek great things for yourself? Stop seeking!",
+    read: "This is one of the shortest chapters in the book, and it's for one tired man. Baruch wrote down Jeremiah's words, and it wore him out. God has heard what he said about it, and repeats it back to him. He doesn't promise Baruch an easy life or a big name. He promises him his life, wherever he goes.",
+    reflect: "How might these words have sounded to Baruch: hard, kind, or both?",
+    extra: [{ about: "Connect it", ask: "Jeremiah 36 begins in that same year. Read what happened to the scroll that Baruch wrote. What might he have been hoping for?" }],
+  },
+  48: {
+    think: [
+      { about: "With others", ask: "When have you felt sorry for someone who had brought it on themselves?" },
+      { about: "In the news", ask: "Whose sorrow do you find it easy to scroll past?" },
+    ],
+    title: "Weeping for the neighbors",
+    verse: "36",
+    quote: "Therefore My heart laments like a flute for Moab; it laments like a flute for the men of Kir-heres, because the wealth they acquired has perished.",
+    read: "These chapters turn to the nations around Judah, one by one. Moab lived just across the Dead Sea, and the two had a long, sore history. The chapter calls Moab proud and says that it will fall. But listen to the voice that says so. It wails and weeps, and it sounds like a flute at a funeral.",
+    reflect: "What does it tell you that judgment and tears are in the same chapter?",
+    extra: [{ about: "A closer look", ask: "How does the chapter end, in verse 47? What does that add to everything before it?" }],
+  },
+  51: {
+    think: [
+      { about: "In the world", ask: "What seems so big today that nobody can imagine it gone?" },
+      { about: "Letting go", ask: "What have you written down and then thrown away on purpose?" },
+    ],
+    title: "A stone tied to a scroll",
+    verse: "63",
+    quote: "When you finish reading this scroll, tie a stone to it and cast it into the Euphrates.",
+    read: "Babylon is at the height of its power, and Judah's king is traveling there. A man named Seraiah goes along with a scroll from Jeremiah. He is to read it out loud in Babylon, tie a stone to it, and drop it in the river. So will Babylon sink, he must say. The city was still standing all around him.",
+    reflect: "What would it be like to say those words while Babylon was still strong?",
+    extra: [{ about: "Connect it", ask: "Seraiah's father was Neriah (51:59). Who else is a son of Neriah, in 45:1? If they were brothers, what might they have talked about?" }],
   },
 };

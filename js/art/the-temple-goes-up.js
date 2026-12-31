@@ -1,4 +1,5 @@
 // Solomon's temple goes up, a piece at a time, for seven years (1 Kings 6:37-38).
+import { prop } from "./scenery.js";
 import { backdrop, paint, someone } from "./picture-book.js";
 import { fromTo, puff, timeline } from "./real-motion.js";
 
@@ -33,9 +34,7 @@ export const templeGoesUp = () => [
 
 // Hiram's logs, tied together in rafts, float down the sea past the men who watch (1 Kings 5:8-9).
 export const ON_THE_SEA = 14;
-const log = (y, x) =>
-  `<path d="M${x} ${y - 3.4} H ${x + 62} C ${x + 65} ${y - 3}, ${x + 65} ${y + 3}, ${x + 62} ${y + 3.4} H ${x} Z" fill="#a5613c"/><ellipse cx="${x}" cy="${y}" rx="2.4" ry="3.4" fill="#e2b483"/>`;
-const RAFT = `<g stroke="#4f2c18" stroke-width="1.2" stroke-linejoin="round"><path d="M-6 9 C 10 13, 56 13, 74 8" fill="none" stroke="#eaf7fb" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>${log(-4, 6)}${log(1, 3)}${log(6, 0)}<path d="M20 -8 L 15 10 M52 -8 L 47 10" fill="none" stroke="#e8d5a4" stroke-width="2.2"/></g>`;
+const RAFT = prop("raft", -10, -12, 88, 27.9);
 const floats = (x, y, size) =>
   paint(`<g transform="translate(${x} ${y}) scale(${size})">${RAFT}</g>`, {
     pace: "linear", around: [x, y],

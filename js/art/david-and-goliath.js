@@ -58,24 +58,11 @@ const foodForHisBrothers = () => ({
       someone("old_man_joyful", 92, { size: 122, talks: true }),
       someone("david_ready", 292, { size: 100, ...LEFT }),
       put("grain_basket", 158, 186, 54, STILL),
-      put("bread_basket", 200, 178, 48, STILL),
-      paint(cheeses(212, 191)),
+      put("bread_basket", 238, 186, 54, STILL),
+      put("cheese_basket", 198, 198, 62, STILL),
     ]),
   ],
 });
-// Ten round cheeses in a pile on a cloth, in front of (x, y).
-const cheeses = (x, y) =>
-  `<ellipse cx="${x}" cy="${y + 3}" rx="42" ry="7" fill="#f4ead6" stroke="#5b3a1e" stroke-width="1.2"/>` +
-  [4, 3, 2, 1]
-    .map((many, row) =>
-      Array.from(
-        { length: many },
-        (_, i) =>
-          `<g transform="translate(${x + (i - (many - 1) / 2) * 16} ${y - row * 8.6}) scale(.8)"><path d="M-9.5 -7 V 0 C -9.5 5, 9.5 5, 9.5 0 V -7 Z" fill="#edc463" stroke="#5b3a1e" stroke-width="1.4"/><ellipse cy="-7" rx="9.5" ry="3.8" fill="#fbe6a4" stroke="#5b3a1e" stroke-width="1.4"/></g>`,
-      ).join(""),
-    )
-    .join("");
-
 const setsOut = () => ({
   seconds: 12,
   parts: [
@@ -215,13 +202,13 @@ const theyShout = () => ({
   parts: [
     backdrop("valley_empty_hill"),
     backdrop("valley_israel_glad"),
-    charge("israel_soldier_runs", -50, 146, 58, 0.4, 268),
-    charge("israel_soldier_runs", -96, 152, 62, 0.8, 216),
+    charge("israel_soldier_shouts", -50, 146, 58, 0.4, 268),
+    charge("israel_soldier_shouts", -96, 152, 62, 0.8, 216),
     charge("israel_captain_shouts", -60, 164, 82, 1.6, 160),
-    charge("israel_soldier_runs", -110, 172, 78, 1.2, 318),
-    charge("israel_soldier_runs", -60, 196, 96, 3, 300),
+    charge("israel_soldier_shouts", -110, 172, 78, 1.2, 318),
+    charge("israel_soldier_shouts", -60, 196, 96, 3, 300),
     charge("israel_captain_shouts", -80, 197, 104, 3.4, 218),
-    someone("david_ready", 74, { size: 104, y: 193 }),
+    someone("david_glad", 74, { size: 104, y: 193 }),
   ],
 });
 

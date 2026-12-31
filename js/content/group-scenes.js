@@ -311,11 +311,177 @@ export const GROUP_SCENES = {
   },
   "JDG.16": {
     scene:
-      "The Philistines have ruled over Israel for forty years. An angel tells a couple who can't have children that they'll have a son, set apart for God from birth. Samson grows up strong enough to tear a lion apart. He is less good at walking away: from a fight, from a dare, or from the wrong person.",
+      "The Philistines rule over Israel, for forty years in all. An angel tells a couple who can't have children that they'll have a son, set apart for God from birth. Samson grows up strong enough to tear a lion apart. He is less good at walking away: from a fight, from a dare, or from the wrong person.",
   },
   "JDG.21": {
     scene:
       "No more heroes come. These last chapters show what life was like inside Israel. A man makes his own idols, a tribe steals them, and a woman is abused and killed. That leads to war between the tribes. It's meant to be hard to read. The book keeps saying why: everyone did what was right in his own eyes.",
+  },
+  "RUT.4": {
+    scene:
+      "This story happens in the days of the judges, when much was going wrong in Israel. There are no battles in it. A family from Bethlehem moves to Moab because there's no food at home. Three husbands die there, and three widows are left. A widow without sons had very little to live on. One of them goes home, and one won't leave her.",
+  },
+  "1SA.3": {
+    scene:
+      "Israel still has no king. People travel to Shiloh to worship, where the ark of God is kept in the house of the LORD. Eli the priest is old, and his sons are stealing from the offerings. A woman named Hannah comes there every year with the same sadness: she has no child. The book begins with her prayer.",
+  },
+  "1SA.7": {
+    scene:
+      "Samuel is a prophet now, but the leaders don't ask him before they carry the ark into battle, like a charm. The Philistines, who live down along the coast, capture it. Eli and his sons die on the same day. The ark travels through three Philistine cities and comes home on a cart, and it's twenty years before Israel turns back to God.",
+  },
+  "1SA.10": {
+    scene:
+      "Samuel has grown old, and his sons take bribes. So the leaders ask for a king, like every other nation has. It hurts Samuel. God tells him to warn them first, and then to do what they ask. Meanwhile a tall young man from Benjamin named Saul is out looking for his father's lost donkeys.",
+  },
+  "1SA.15": {
+    scene:
+      "Saul is king, and he begins well. He rescues a town, and lets his critics live. Samuel says goodbye as Israel's judge, and tells them that God is still their king. Then the army shrinks, Saul gets scared, and he begins to do things his own way. His son Jonathan is braver than he is.",
+  },
+  "1SA.17": {
+    scene:
+      "Saul is still on the throne, but God has already chosen the next king. Samuel goes to Bethlehem quietly, since Saul might kill him for it. He's looking for a son of Jesse, the grandson of Ruth and Boaz. Soon after that the Philistines line up across a valley, with a champion nobody will fight.",
+  },
+  "1SA.20": {
+    scene:
+      "David has killed the giant, and now everyone is singing about him. Saul hears the songs. David lives in the king's house, plays music for him, and marries his daughter Michal. The king's son Jonathan, who could have been the next king, becomes his closest friend. Saul begins to throw spears.",
+  },
+  "1SA.24": {
+    scene:
+      "David is on the run, with no weapon and nothing to eat. He tells a lie to a priest, and other people pay for it terribly. Debtors and unhappy people gather around him in a cave until he has four hundred men. Saul hunts him through the desert. In another cave, Saul walks in alone.",
+  },
+  "1SA.27": {
+    scene:
+      "Samuel has died, and David has lost the man who anointed him. He's still hiding in the desert, now with six hundred men to feed. A rich man insults him, and that man's wife hurries out to stop a bloodbath. David gets a second chance to kill Saul. Then, worn out, he goes to live among the Philistines.",
+    story: {
+      kind: "From a famous story",
+      title: "The knife that cut a rope",
+      read: "In Victor Hugo's Les Misérables, Inspector Javert has hunted Jean Valjean for years, over a loaf of bread and a broken parole. Then, in the middle of a street battle, Javert is caught, tied up and handed over to Valjean to be shot. Valjean takes him around a corner and pulls out a knife. “Take your revenge,” says Javert.",
+      more: "Valjean cuts the ropes. “You are free,” he says. He even gives Javert his address, though it could cost him everything. When Javert is gone, he fires into the air, so that the others will think it's done. It's a novel, and it was made into a musical and films. Hugo is asking what David's men asked him twice: why would you let him go?",
+      from: [
+        {
+          who: "Victor Hugo, Les Misérables, 1862, translated by Isabel F. Hapgood",
+          url: "https://standardebooks.org/ebooks/victor-hugo/les-miserables/isabel-f-hapgood/text/chapter-5-1-19",
+        },
+      ],
+      talk: "What does mercy cost the one who gives it, in the story and in 1 Samuel 26?",
+    },
+  },
+  "1SA.31": {
+    scene:
+      "The Philistines gather for a great battle. Saul has asked God what to do and hears nothing, so he goes in disguise to a medium, which he himself had outlawed. David is on the wrong side of the line, and gets sent home, only to find his town burned. On Mount Gilboa, Saul and three of his sons die.",
+  },
+  "2SA.5": {
+    scene:
+      "David hears that Saul is dead, and he weeps instead of celebrating. Judah makes him king, but the rest of Israel follows a son of Saul, so for years two houses are at war. There are murders David didn't order. At last all the tribes come to him. He's about thirty-seven when he takes Jerusalem.",
+  },
+  "2SA.7": {
+    scene:
+      "David has a new capital, and he wants the ark of God there. It's been in a house out in the country since before Saul was king. The first try goes badly wrong, and a man dies. On the second, David dances. Later, resting in his palace, he has an idea about building God a house.",
+  },
+  "2SA.10": {
+    scene:
+      "These are David's strongest years. He wins on every side, and he “administered justice and righteousness for all his people.” With time to think, he remembers a promise to his friend Jonathan, and asks whether anyone is left in that family. He tries to be kind to a neighboring king as well, and that turns into a war.",
+  },
+  "2SA.12": {
+    scene:
+      "It's spring, when kings go out to war. David sends the army and stays home. From his roof he sees Bathsheba, the wife of Uriah, one of his own soldiers. He sends for her, and then has Uriah killed to hide it. The writer adds one sentence: “the thing that David had done was evil in the sight of the LORD.”",
+  },
+  "2SA.15": {
+    scene:
+      "Trouble comes into David's own house, as Nathan said. One of his sons, Amnon, rapes his half sister Tamar. David is furious, and does nothing. Her brother Absalom tells her to keep quiet, says no word to Amnon, and two years later has him killed and flees. These painful chapters show what silence in a family can do.",
+  },
+  "2SA.19": {
+    scene:
+      "Absalom has taken Jerusalem, and David has left it on foot, barefoot and crying. Some people curse him on the road, and others bring him food and beds. Two advisers give Absalom opposite plans. The armies are going to meet in a forest, and David has asked his commanders for one thing: be gentle with my son.",
+  },
+  "2SA.24": {
+    scene:
+      "The last chapters of this book aren't all in order. They gather up what's left to tell about David: another revolt, a famine, a mother who won't leave her dead sons, his mighty men, two of his songs. The last story is about a census he shouldn't have taken, and a threshing floor that he insists on paying for.",
+  },
+  "1KI.4": {
+    scene:
+      "David is very old, and can't get warm. One of his sons has already begun to act like the king. Nathan and Bathsheba go in to remind David of his promise that Solomon would follow him. David gives his son his last advice and dies. Solomon is young, and when God asks what he wants, he asks for a heart that listens.",
+  },
+  "1KI.8": {
+    scene:
+      "There's peace, and Solomon can do what his father longed to do: build a house for God. He writes to Hiram, king of Tyre, who had loved David, for cedar and skilled workers. The work takes seven years and tens of thousands of laborers. When it's done, the ark is carried in, and Solomon prays before all the people.",
+  },
+  "1KI.11": {
+    scene:
+      "Solomon has been king for twenty years. The temple and the palace are finished, and God speaks to him a second time, with a promise and a warning. Ships bring gold. The queen of Sheba comes with hard questions. In Deuteronomy, Moses had told kings not to pile up horses, wives and gold. Watch for all three.",
+  },
+  "1KI.14": {
+    scene:
+      "Solomon is dead, and people were tired. They'd carried his buildings on their backs. Ten tribes break away and choose Jeroboam. From here on there are two kingdoms: Israel in the north, Judah in the south. Jeroboam worries that people will go back to Jerusalem to worship, so he sets up two golden calves closer to home.",
+  },
+  "1KI.16": {
+    scene:
+      "The story now goes back and forth between north and south, king after king. In Jerusalem, David's family keeps the throne. In the north, kings are murdered and replaced, and one of them lasts seven days. Then an army commander named Omri takes over and builds a new capital, Samaria. His son is Ahab.",
+  },
+  "1KI.19": {
+    scene:
+      "Ahab is king in the north. He has married Jezebel, a princess from Sidon, and built a temple for her god, Baal, who was thought to send the rain. Then a man from Gilead walks in with a message: there will be no rain. His name, Elijah, means “my God is the LORD.”",
+  },
+  "1KI.22": {
+    scene:
+      "Ahab is still king. A huge army comes down from Damascus, and God helps him anyway. But he lets the beaten king go, and sulks when he's told that it was wrong. Then he wants his neighbor's vineyard, and Jezebel gets it for him. After three quiet years, he decides to go to war again.",
+    story: {
+      kind: "From a film",
+      title: "One hand stays down",
+      read: "In the 1957 film Twelve Angry Men, a jury has to decide whether a teenager killed his father. It's hot, and they want to go home. Eleven of them vote guilty right away. One man, played by Henry Fonda, votes no. He isn't sure that the boy is innocent. He only thinks that they ought to talk about it first.",
+      more: "The others are annoyed. After a while he offers them a secret vote, and somebody else changes his mind: an old man, who thinks that he deserves to be heard. Then they begin to look at the evidence again, piece by piece. Micaiah's story goes differently. He tells the truth, nobody joins him, and he goes to prison for it.",
+      from: [
+        { who: "Thane Rosenbaum, The Criterion Collection, November 22, 2011", url: "https://www.criterion.com/current/posts/2076" },
+        { who: "Wikipedia, 12 Angry Men (1957 film), read December 2026", url: "https://en.wikipedia.org/wiki/12_Angry_Men_(1957_film)" },
+      ],
+      talk: "When you're the only one, how do you know whether to speak up? What helped Micaiah in 22:14?",
+    },
+  },
+  "2KI.2": {
+    scene:
+      "Ahab is dead, and his son is king in the north. The books of Kings were first one long book, so the story simply goes on. Elijah's work is almost done. He's walking from town to town for the last time, and everyone seems to know it. Elisha, who used to plow with oxen, won't leave his side.",
+  },
+  "2KI.5": {
+    scene:
+      "Elisha carries on in the north, wearing Elijah's cloak. The kings are at war with Moab, and Aram's soldiers raid the border. But much of what he does is in people's homes: a widow with debts, a couple who make up a room for him, a pot of bad stew. Then an enemy general comes to the door.",
+  },
+  "2KI.8": {
+    scene:
+      "The war with Aram gets worse. Soldiers come to arrest Elisha, and later a whole army surrounds Samaria until people are starving. Kings come and go here, and some of them aren't even named. The ones who bring the good news are four men with a skin disease, sitting outside the gate, who have nothing left to lose.",
+  },
+  "2KI.12": {
+    scene:
+      "A commander named Jehu is secretly anointed king, and he wipes out Ahab's whole family. It's a very violent chapter. In Jerusalem, Ahab's daughter Athaliah grabs the throne and tries to kill everyone in David's family. An aunt hides one baby. For six years the promise God made to David depends on a boy in a back room.",
+  },
+  "2KI.17": {
+    scene:
+      "Elisha is dying, and there's still a bit of help in him for a frightened king. Then the years speed up. In the north, kings are murdered one after another, while Assyria, far to the east, grows stronger. In the end its army comes to Samaria. After about two hundred years, the northern kingdom is gone.",
+  },
+  "2KI.20": {
+    scene:
+      "The north has fallen, and little Judah is alone with Assyria next door. Hezekiah is king in Jerusalem. He has cleaned out the temple and trusts God more than any king before or after him, the writer says. Then the Assyrian army takes his other cities, and an officer stands at the wall and shouts.",
+  },
+  "2KI.23": {
+    scene:
+      "Hezekiah's son Manasseh undoes everything his father did, for fifty-five years. Then his grandson Josiah becomes king at eight. When he's twenty-six, he has the temple repaired, and somebody finds a scroll in there. It's the book of the Law. The king hears it read, and tears his clothes.",
+    story: {
+      kind: "A true story",
+      title: "A stone in a dark cave",
+      read: "In 1947 a young Bedouin herder was out near the Dead Sea with his animals. He tossed a rock into a cave and heard something break. It was pottery. Inside the cave stood tall clay jars, and in a few of them lay old scrolls, some wrapped in linen and black with age.",
+      more: "He couldn't have known what they were. Seven scrolls were sold to dealers, and years later they came together again in Jerusalem. More caves were searched, and pieces of more than eight hundred manuscripts were found, some of them books of the Bible about two thousand years old. Hilkiah only went in to have the temple repaired. Both times, the words had been there all along.",
+      from: [
+        {
+          who: "Israel Antiquities Authority, Leon Levy Dead Sea Scrolls Digital Library, 2026",
+          url: "https://www.deadseascrolls.org.il/learn-about-the-scrolls/discovery-and-publication",
+        },
+        { who: "James Williford, National Endowment for the Humanities, read December 2026", url: "https://www.neh.gov/project/dead-sea-scrolls" },
+      ],
+      talk: "What would it be like to hear the Bible for the first time, as Josiah did?",
+    },
+  },
+  "2KI.25": {
+    scene:
+      "Assyria has fallen, and Babylon is the new power. Judah's last kings bow to Babylon, rebel, and pay for it. In 586 B.C. Nebuchadnezzar's army breaks through the wall, and burns the temple that Solomon built. Most of the people are marched away. The book could have stopped there. It has one more small scene.",
   },
   "JOB.3": {
     scene:

@@ -8,11 +8,14 @@ import { esvAudioUrl } from "../core/text.js";
 import { BEREAN, recordingUrl, verseStarts } from "../core/voices.js";
 import { showVersion, syncVersionSwitch } from "./bible-versions.js";
 import { chapterDone, toggleRead } from "./completed.js";
+import { keepingVerse } from "./drawers.js";
 import { showView } from "./navigation.js";
 import { holdLine } from "./place.js";
 import { neighbors, openChapter, setAutoplayNext } from "./reader.js";
 import { pauseSermon } from "./sermon-player.js";
 import { pathIndex } from "./study-paths.js";
+import { markNum } from "./verse-tools.js";
+import { verseAt } from "./word-study.js";
 
 /* ---------- Read aloud & drive mode ---------- */
 export const driveOn = () => store.get("modes").drive;
@@ -147,12 +150,25 @@ function syncChoices() {
   mark("#voicePick", "voice", store.get("bibleVoice"));
   $("#pagePick").hidden = !natural || !(otherVersion || store.get("ownVersion"));
   mark("#pagePick", "page", store.get("listenAs"));
-  $("#readOff").hidden = !on;
-  $("#hearing").hidden = !(on && natural && otherVersion);
+  showControls();
+  $("#hearing").hidden = !(on && natural);
+  $("#hearing").textContent =
+    `${otherVersion ? "Hearing the Berean. " : ""}While it reads, tap any verse to start there.`;
   $("#narrator").hidden = !on;
   $("#narrator").textContent = natural
     ? "Read from the Berean Standard Bible, in a natural voice made by a computer."
     : "Read by a recorded narrator. ESV audio © Crossway.";
+}
+
+// While Read aloud is on, the bar has Pause, Start over and Stop, and stays in view (styles/listen.css). The
+// size of the words moves into More, to leave room.
+function showControls() {
+  $("#readOff").hidden = $("#readAgain").hidden = $("#sizeRow").hidden = !on;
+  const size = $(".text-btns");
+  if (on) $("#sizeRow").append(size);
+  else if (size.parentElement.id === "sizeRow") $("#listenMore").before(size);
+  document.body.classList.toggle("reads-aloud", on);
+  noteHeight();
 }
 
 // Male or Female was tapped in More.
@@ -252,7 +268,7 @@ export function turnOff() {
   store.set("listenOn", false);
   reader.stop();
   reader.onState("paused");
-  syncChoices();
+  keepingVerse(syncChoices);
   const own = store.get("ownVersion");
   if (own) showVersion(own);
 }
@@ -291,9 +307,8 @@ function offerNext(next) {
   readNext = next;
   $("#readOn").hidden = !next;
   if (!next) return;
-  const words = `Read ${chapterName(next.book, next.chapter)}`;
-  $("#playBtn span").textContent = words;
-  $("#readOn span").textContent = `${words} to me`;
+  $("#playBtn span").textContent = "Next chapter";
+  $("#readOn span").textContent = `Read ${chapterName(next.book, next.chapter)} to me`;
   if (!$("#view-read").hidden) $("#readOn").scrollIntoView({ block: "center" });
 }
 
@@ -302,6 +317,43 @@ function playTapped() {
   if (readNext) openAndRead(readNext);
   else if (reader.playing) reader.pause();
   else start();
+}
+
+// While a chapter is being read, a tap anywhere in a verse reads from there, forward or back. Paused or off,
+// a tap opens the verse's or the word's window as always.
+function verseTapped(e) {
+  if (!reader.playing || byNarrator() || !window.getSelection().isCollapsed) return;
+  if (
+    e.target === e.currentTarget ||
+    e.target.closest("button, a, summary, h2, h3, .s, .s1, .message, .word-tip")
+  )
+    return;
+  const mark = e.target.closest(".v, .verse-num, .chapter-num, [data-number]");
+  const verse = Number(mark ? markNum(mark) : verseAt(e.clientX, e.clientY));
+  if (!verse) return;
+  e.stopPropagation();
+  reader.playVerse(verse);
+}
+
+// The bar's height while it stays in view, for the kids' picture that stays just under it.
+const noteHeight = () =>
+  document.body.style.setProperty("--listen-h", on ? `${$("#listenBar").offsetHeight}px` : "0px");
+
+// The settings reach down to the bottom menu, or to the notes in a split screen, and scroll if that's short.
+function fitChoices() {
+  const menu = $(".tabbar").getBoundingClientRect(),
+    notes = $(".split-pane")?.getBoundingClientRect(),
+    below = document.body.matches(".split-on:not(.split-side)") && notes?.height;
+  const floor = below ? notes.top : innerHeight - (menu.width > menu.height ? menu.height : 0);
+  const room = Math.round(floor - $("#listenBar").getBoundingClientRect().bottom - 14);
+  $("#listenChoices").style.setProperty("--room", `${Math.max(180, room)}px`);
+}
+
+// Opens or closes the settings under the bar.
+function showChoices(open) {
+  if (open) fitChoices();
+  $("#listenChoices").hidden = !open;
+  $("#listenMore").setAttribute("aria-expanded", String(open));
 }
 
 // Changes the reading speed everywhere it's shown.
@@ -345,12 +397,12 @@ function syncSleepNote() {
 export function initReadAloud() {
   reader = new Reader({
     // Follow along: the paragraph being read is highlighted, so people who can't hear well can keep their place.
-    onChunk(i) {
+    onChunk(i, stay = false) {
       document.querySelectorAll("#reader .speaking").forEach((el) => el.classList.remove("speaking"));
       const el = i >= 0 ? reader.blocks?.[i] : null;
       if (!el || !el.isConnected) return;
       el.classList.add("speaking");
-      if (!$("#view-read").hidden) {
+      if (!stay && !$("#view-read").hidden) {
         const r = el.getBoundingClientRect();
         if (r.top < Math.max(90, holdLine()) || r.bottom > window.innerHeight - 140)
           el.scrollIntoView({
@@ -383,7 +435,7 @@ export function initReadAloud() {
         return;
       }
       // Repeat: read the same chapter again from the top.
-      if ($("#repeatBtn")?.getAttribute("aria-pressed") === "true") {
+      if ($("#repeatBtn").checked) {
         reader.index = 0;
         setTimeout(() => listening && reader.play(), 900);
         return;
@@ -434,6 +486,25 @@ export function initReadAloud() {
   $("#playBtn").addEventListener("click", playTapped);
   $("#readOn").addEventListener("click", playTapped);
   $("#readOff").addEventListener("click", turnOff);
+  $("#reader").addEventListener("click", verseTapped, { capture: true }); // before the windows hear it
+  $("#readAgain").addEventListener("click", () => reader.restart());
+  $("#listenMore").addEventListener("click", () => showChoices($("#listenChoices").hidden));
+  $("#listenClose").addEventListener("click", () => {
+    showChoices(false);
+    $("#listenMore").focus();
+  });
+  new ResizeObserver(noteHeight).observe($("#listenBar"));
+  $("#listenBar").addEventListener("transitionend", fitChoices); // the header came back or went away
+  window.addEventListener("resize", fitChoices);
+  // Escape, or a tap anywhere else, closes the settings too.
+  document.addEventListener("keydown", (e) => e.key === "Escape" && showChoices(false));
+  document.addEventListener(
+    "click",
+    (e) => {
+      if (!e.target.closest("#listenBar, dialog")) showChoices(false);
+    },
+    { capture: true },
+  );
   $("#voicePick").addEventListener(
     "click",
     (e) => e.target.dataset.voice && pickVoice(e.target.dataset.voice),
@@ -459,10 +530,6 @@ export function initReadAloud() {
         Number(v) * 60e3,
       );
     syncSleepNote();
-  });
-  $("#repeatBtn")?.addEventListener("click", (e) => {
-    const on = e.currentTarget.getAttribute("aria-pressed") !== "true";
-    e.currentTarget.setAttribute("aria-pressed", String(on));
   });
   $("#driveQuick").addEventListener("change", (e) => {
     setDrive(e.target.checked);
