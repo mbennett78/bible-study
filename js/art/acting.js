@@ -40,5 +40,5 @@ function act(part, seconds, far) {
   if (shakes) return during((t) => [t < start ? 0 : 0.9 * Math.sin(t * 27), 0]);
   if (!bows) return part;
   // Down, a while there, and up again.
-  return during((t) => { const s = Math.min(1, Math.max(0, (t - start) / 1.1)) - Math.min(1, Math.max(0, (t - start - 3.4) / 1.2)); return [0, 0, 1, 1, turn * 20 * s]; });
+  return during((t) => { const s = Math.min(1, Math.max(0, (t - start) / 1.1)) - Math.min(1, Math.max(0, (t - start - 3.4) / 1.2)); return [0, 0, 1, 1, turn * (/kneel|praying/.test(name) ? 14 : 9) * s]; });
 }
