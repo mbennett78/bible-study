@@ -192,9 +192,11 @@ const shortHtml = (ref, d, show) => `${d.think.map(show).join("")}
 const outsideHtml = ({
   title,
   read,
+  more,
+  by,
   from,
 }) => `<aside class="dv-voice"><p class="dv-about">Another voice</p><h4>${esc(title)}</h4>
-    <p>${esc(read)}</p><p class="dv-from">From: ${from.map(({ who, url }) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(who)} ↗</a>`).join(" · ")}</p></aside>`;
+    <p>${esc(read)}</p>${more ? `<p>${esc(more)}</p>` : ""}${by ? `<p class="dv-by">${esc(by)}</p>` : ""}<p class="dv-from">From: ${from.map(({ who, url }) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(who)} ↗</a>`).join(" · ")}</p></aside>`;
 
 // A part of a study path with that path's own focus ("Inside the scene"): one passage and three or four
 // questions that go deeper as they go, with a writer, an article or some research just above the question that

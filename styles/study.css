@@ -1411,6 +1411,7 @@ body.split-side[data-view="read"] main { max-width: none; margin-right: var(--sp
 .dv-part > summary small { display: block; color: var(--accent); font-size: .85rem; }
 .dv-part > blockquote { margin: 4px 0 12px; font-family: var(--serif); font-size: 1.08em; }
 .dv-part > .dv-q:last-child { margin-bottom: 18px; }
+.dv-by { color: var(--muted); font-size: .9rem; }
 .dv-from { font-size: .9rem; }
 .dv-from a { color: var(--accent); font-weight: 700; }
 .devotional .dv-more { margin-top: 18px; }

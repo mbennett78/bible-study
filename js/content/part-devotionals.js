@@ -94,6 +94,8 @@ export const PARTS = {
         before: 2,
         title: "Three miles an hour",
         read: "In January 2013 the writer Paul Salopek set out from Ethiopia to walk about 24,000 miles across the world. He writes that at three miles an hour, time itself starts to feel different. He carried the key to a house on another continent, and in the end he mailed it back.",
+        more: "Salopek has walked through India, Pakistan, Myanmar and part of China, among other places. What stays with him is mostly people: farmers in Yunnan who shared fruit at harvest time, and friends in Islamabad who insisted on dressing him for a wedding. The key had reminded him of home. After months and years on foot, it no longer had a use.",
+        by: "Paul Salopek is a journalist who was born in the United States, grew up in Mexico, and has won two Pulitzer Prizes.",
         from: [
           {
             who: "Paul Salopek, “Walking Lessons,” National Geographic's Out of Eden Walk, January 2022",
@@ -214,6 +216,8 @@ export const PARTS = {
         before: 2,
         title: "A third of what we have",
         read: "The Food and Drug Administration says that 30 to 40 percent of the food supply in the United States is estimated to go to waste. In 2010, stores and homes lost about 133 billion pounds of it.",
+        more: "That much food was worth about $161 billion. The agency counts what was lost along with it: meals that could have helped families in need, and the water, energy and work that went into growing, moving and storing it. The country has set a goal of cutting food waste in half by 2030.",
+        by: "The Food and Drug Administration is the U.S. agency that looks after food safety.",
         from: [
           {
             who: "“Food Loss and Waste,” U.S. Food and Drug Administration, updated January 2025",
@@ -322,6 +326,8 @@ export const PARTS = {
         before: 2,
         title: "The stories families tell",
         read: "Researchers Robyn Fivush and Marshall Duke studied families with children aged 10 to 12, starting just before September 11, 2001. Where families talked openly and clearly about hard events they had been through, the children coped better over the next two years.",
+        more: "Those children also had better friendships, felt better about themselves and worried less. The stories didn't need a happy ending. While something hard is still going on, Fivush suggests saying that we don't know yet how this story will end. Parents can tell about a time they struggled too. It can happen in small moments, such as while cooking together.",
+        by: "Robyn Fivush and Marshall Duke are psychologists at Emory University who study the stories families tell.",
         from: [
           {
             who: "Carol Clark, Emory University, April 2020",
@@ -372,6 +378,8 @@ export const PARTS = {
         before: 2,
         title: "A name on a broken stone",
         read: "In 1993, diggers at Tel Dan in northern Israel found pieces of a stone put up by an enemy king, dated to the 800s BC. Most scholars read one line as naming the “House of David,” which would make it the earliest mention of his family found outside the Bible. A few scholars have read that line differently.",
+        more: "The stone is broken, so parts of the story are missing. In what's left, the king boasts that his god Hadad went ahead of him, and that he killed a king of Israel and a king of the House of David. Most scholars think he was Hazael of Damascus, whom the Bible also names. More than a century after David died, an enemy still called Judah's kings by his name.",
+        by: "Avraham Biran led the dig. Joseph Naveh, an expert in ancient writing, was the first to read the line.",
         from: [
           {
             who: "Biblical Archaeology Society staff, Bible History Daily",
@@ -419,6 +427,8 @@ export const PARTS = {
         before: 2,
         title: "Giant footprints",
         read: "At 'Ain Dara in Syria, archaeologists found a temple built around 1300 BC with a plan much like Solomon's: a porch with two columns, a main hall and a raised inner room. Footprints about three feet long are carved into the stone floor, one after another, as if a god had walked in.",
+        more: "Monson counted more than 30 things the two temples share. Both stood on a high platform at the top of their city, had rooms along three sides, and were decorated with cherubim, flowers and patterns. No one can dig on the Temple Mount in Jerusalem, so buildings like this one help people picture what 1 Kings describes.",
+        by: "The article draws on the work of John Monson, who compared the two buildings closely.",
         from: [
           {
             who: "Biblical Archaeology Society staff, Bible History Daily, June 2025",
@@ -469,6 +479,8 @@ export const PARTS = {
         before: 2,
         title: "A pile of old receipts",
         read: "In 1910, archaeologists at Samaria, the northern kingdom's capital, found more than 100 pieces of broken pottery with writing on them. They're delivery notes from the 700s BC, long after Rehoboam: wine and olive oil, the district and family it came from, and the year. In 2020, researchers used computers to study the handwriting and found only two writers.",
+        more: "The team taught a computer to compare the shapes of the letters, such as the angle of each stroke. If both writers worked in the capital, says archaeologist Israel Finkelstein, it points to palace officials keeping track of what came in when the kingdom was at its richest. The researchers think that in those days writing belonged mostly to the royal court.",
+        by: "The researchers, from Tel Aviv University, came from mathematics, physics and archaeology.",
         from: [
           {
             who: "Amanda Borschel-Dan, The Times of Israel, January 22, 2020",
@@ -519,6 +531,8 @@ export const PARTS = {
         before: 2,
         title: "Like a bird in a cage",
         read: "King Sennacherib of Assyria had his own version written down. He says he shut Hezekiah up in Jerusalem “like a bird in a cage,” and he lists the gold and silver Hezekiah sent him. He doesn't say that he took the city.",
+        more: "Sennacherib says he took 46 of Hezekiah's walled cities. Both accounts mention 30 talents of gold, but the Bible says 300 talents of silver and the king says 800. Why did the army leave? The Bible says that the angel of the Lord struck the camp. Spar adds that a new revolt in Babylonia may have called the king away, and says that what happened that night “is not clear.”",
+        by: "Ira Spar studies the writings of ancient Assyria at The Metropolitan Museum of Art.",
         from: [
           {
             who: "Ira Spar, The Metropolitan Museum of Art, November 24, 2014",
@@ -567,6 +581,8 @@ export const PARTS = {
         before: 3,
         title: "The ones who stayed",
         read: "Clay tablets from Babylonia show Judean families living there long after the exile began. A new study led by Tova Ganzel looks at why many stayed when they could have gone home. Some had land and property to pass on to their children. Even so, many still owed the state taxes and labor.",
+        more: "The tablets are everyday paperwork: land agreements, taxes, marriages and inheritances. One Judean managed a canal. Life in Babylonia could be steadier than life for those who went back to Judah, though it wasn't fully free. Ganzel also reminds readers that the Bible's books from this time were written to speak about faith, not to record daily life the way the tablets do.",
+        by: "Tova Ganzel teaches at Bar-Ilan University in Israel. The study is in the Journal of Hebrew Scriptures.",
         from: [
           {
             who: "Nisha Zahid, Greek Reporter, November 20, 2026",
@@ -617,6 +633,8 @@ export const PARTS = {
         before: 3,
         title: "A roof made twice",
         read: "Fire destroyed most of the oak roof frame of Notre-Dame in Paris in 2019. More than 60 carpenters made it again, with about 1,300 oaks and hand axes, following measurements taken before the fire. Desmonts, from the family firm that shared the work, remembered everyone gathered around something “bigger than all of us.”",
+        more: "The builders looked for oaks as close as they could find to those used in the 1200s, and had axes made for the job. Computers helped them plan, but they shaped the wood by hand, which Loïc said put “the hand and the person at the heart of the work.” When the frame was up, they set a bouquet of flowers on top, as carpenters have long done.",
+        by: "Two French carpentry firms shared the work. One is run by a father and son, Rémy and Loïc Desmonts.",
         from: [
           {
             who: "Hannah McGivern, The Art Newspaper, December 2, 2024",
@@ -668,6 +686,8 @@ export const PARTS = {
         before: 2,
         title: "More than he owed",
         read: "Writer Robin Gallaher Branch says that tax collectors were accused of cheating and widely seen as traitors. The Law asked a person who had cheated to pay it back with something added. Zacchaeus, she writes, promises to do more than that.",
+        more: "Branch looks at the crowd too. The people wouldn't let Zacchaeus through, and they grumbled when Jesus went to his house. She notices the word “must” in what Jesus tells him: “I must stay at your house today.” She also wonders whether Zacchaeus hoped to win back his place among his neighbors. Luke doesn't tell us what they thought afterward.",
+        by: "Robin Gallaher Branch teaches at Christian Brothers University in Memphis and has a doctorate in Hebrew studies.",
         from: [
           {
             who: "Robin Gallaher Branch, Bible History Daily, December 9, 2022",
@@ -823,6 +843,8 @@ export const PARTS = {
         before: 2,
         title: "Two readers, one laugh",
         read: "The writer and minister Frederick Buechner hears joy in this laughter: the promise was better than anything these two had dared to dream. An essay in Christianity Today hears disbelief, and an honest picture of how hard faith can be.",
+        more: "Buechner pictures Sarah laughing behind the tent door with tears running down her cheeks, and points out that the baby's name, Isaac, means laughter. The essay's writer, whose wife has multiple sclerosis, stays with God's question to Abraham about whether anything is too hard for Him. It isn't a way to make God do what we want, the writer says. It's a question each person has to answer.",
+        by: "Frederick Buechner was a minister and a novelist. The second piece is an essay in a Christian magazine.",
         from: [
           { who: "Frederick Buechner, “Sarah,” from Peculiar Treasures", url: "https://www.frederickbuechner.com/quote-of-the-day/2024/10/24/sarah" },
           { who: "“Laughing with Sarah,” Christianity Today, March 1992", url: "https://christianitytoday.com/1992/03/laughing-with-sarah" },
@@ -932,6 +954,8 @@ export const PARTS = {
         before: 2,
         title: "Was David the underdog?",
         read: "The writer Malcolm Gladwell thinks we have the story backward. A sling in trained hands, he says, was a devastating weapon and not a child's toy, and Goliath's great size was also his weakness. Once David decided to use his sling, he wasn't the underdog any more.",
+        more: "What makes someone look strong, Gladwell says, can also be what holds them back. If we count only size and resources, we expect the big one to win every time. He thinks we love stories about underdogs because they give hope to everyone who isn't on top. And he says that trying something when the odds look bad is really a way of acting on faith.",
+        by: "Malcolm Gladwell is a writer. This interview is about his book David and Goliath.",
         from: [
           {
             who: "Malcolm Gladwell, interviewed on the TED Blog, September 2013",
@@ -982,6 +1006,8 @@ export const PARTS = {
         before: 2,
         title: "It means more than you think",
         read: "Peggy Liu of the University of Pittsburgh and her colleagues ran experiments with more than 5,900 people. Those who reached out to someone kept underestimating how much it was appreciated. The more of a surprise it was, the more it meant.",
+        more: "The messages were small: a short note, sometimes with a little gift, to a friend the person hadn't been in touch with for a while. Liu knows what it's like to hesitate. The thing to remember then, Liu says, is how glad we would be if that friend wrote first, and that the friend may be holding back for the same reason.",
+        by: "Peggy Liu, of the University of Pittsburgh, led the research with three other scholars.",
         from: [
           {
             who: "American Psychological Association, July 11, 2022",
@@ -1029,6 +1055,8 @@ export const PARTS = {
         before: 2,
         title: "The verse everyone looks up",
         read: "In 2018, Jeremiah 29:11 was the most-read verse on the website Bible Gateway. Christianity Today reported that it or John 3:16 had topped that list every year. The magazine also noted that many people think the verse is often misunderstood.",
+        more: "Another Bible app, YouVersion, counted what people shared and saved that year. Its top verse was Isaiah 41:10, where God tells His people not to fear because He is with them. Joshua 1:9 came first in Brazil, Mexico, Colombia and Argentina, and 1 Peter 5:7 in India, Egypt and Iraq. Many of the verses people reach for speak to someone who is afraid or worried.",
+        by: "Christianity Today is a Christian magazine. The numbers come from the Bible websites themselves.",
         from: [
           {
             who: "Christianity Today, December 10, 2018",
@@ -1113,6 +1141,8 @@ export const PARTS = {
         before: 2,
         title: "Guilt, shame and what comes next",
         read: "Psychologist June Tangney studies two feelings that are easy to mix up. Guilt is about something we did, and tends to make people want to confess and put it right. Shame is about who we are, and tends to make people deny it or blame someone else.",
+        more: "Guilt, Tangney says, also makes us more likely to feel for the person we hurt, while shame keeps our eyes on ourselves and what others think of us. A person can be good and still do a bad thing. Seeing that can come as a relief, because the question changes from “What's wrong with me?” to what can be done about it now.",
+        by: "June Tangney is a psychology professor at George Mason University who studies the feelings behind right and wrong.",
         from: [
           {
             who: "June Tangney on Speaking of Psychology, American Psychological Association, September 2023",
@@ -1211,6 +1241,8 @@ export const PARTS = {
         before: 2,
         title: "Easier than willpower",
         read: "Psychologist Wendy Wood finds that about 43 percent of what people do each day is repeated in the same setting, much of it by habit. People who seem to have strong self-control, she says, often rely on it less than we think. They set up their days so that the good choice is the easy one.",
+        more: "In one of Wood's studies, people practiced moving a joystick to choose carrots on a screen. Later they could choose carrots or M&M's. With the screen set up the same way, more than 60 percent still picked carrots. When the layout changed, many more went for the candy. Wood says a new habit takes two or three months, not 21 days, and that a big change like a move can be a good time to begin.",
+        by: "Wendy Wood is a psychologist who has studied habits for about 30 years and wrote Good Habits, Bad Habits.",
         from: [
           {
             who: "Wendy Wood, talking with Michaela Barnett in Behavioral Scientist, October 2019",
@@ -1262,6 +1294,8 @@ export const PARTS = {
         before: 2,
         title: "One in six",
         read: "A World Health Organization commission reported that about 1 in 6 people in the world is affected by loneliness. It linked close ties with other people to better health in body and mind, at every age.",
+        more: "The report describes loneliness as the painful gap between the connections we have and the ones we want. It isn't only an older person's trouble: teenagers reported the most of it. The ideas for helping are small ones. Put the phone away during a conversation, greet a neighbor, join a group, volunteer, or reach out to a friend who needs someone.",
+        by: "The commission is led by Dr. Vivek Murthy, a former U.S. Surgeon General, and Chido Mpemba of the African Union.",
         from: [
           {
             who: "World Health Organization, June 30, 2025",
@@ -1312,6 +1346,8 @@ export const PARTS = {
         before: 2,
         title: "Writing it down",
         read: "Psychologist Robert Emmons asked some students to keep a diary of things they were grateful for, while others wrote down hassles or ordinary events. The grateful group reported fewer physical complaints, exercised more, and were more likely to offer someone support.",
+        more: "Emmons also worked with people living with diseases of the nerves and muscles. Those who practiced gratitude had more good feelings day to day and were more satisfied with their lives, and their husbands, wives or partners noticed it too. Emmons thinks happiness has more to do with how people see their lives than with what happens to them.",
+        by: "Robert Emmons is a psychologist at the University of California, Davis, who has studied happiness for many years.",
         from: [
           { who: "University of California, Davis, March 4, 2003", url: "https://www.ucdavis.edu/news/people-are-happier-when-they-feel-grateful" },
         ],
@@ -1356,6 +1392,8 @@ export const PARTS = {
         before: 2,
         title: "Eighty years of paying attention",
         read: "In 1938, researchers at Harvard began following 268 students through their whole lives. One of the clearest things they found is that close relationships, more than money or fame, keep people happy. How satisfied the men were in their relationships at 50 said more about their later health than their cholesterol did.",
+        more: "The study grew to include 456 people from Boston's poorer neighborhoods, and later wives and children. It didn't find that good couples never argue. Some bickered often, but if they felt they could count on each other when things got hard, the arguments didn't take a toll on their memories. Being able to depend on someone seemed to matter most.",
+        by: "Liz Mineo writes for Harvard's own newspaper. The study's director, Robert Waldinger, is a psychiatrist.",
         from: [
           {
             who: "Liz Mineo, The Harvard Gazette, April 11, 2017",
@@ -1406,6 +1444,8 @@ export const PARTS = {
         before: 2,
         title: "A tenth of a second",
         read: "At Princeton, Janine Willis and Alex Todorov showed people photos of strangers. In about a tenth of a second, people had decided how trustworthy a face was. More time mostly made them surer of what they already thought. Todorov says that the link between a face and a person's character may be “tenuous at best.”",
+        more: "About 200 people took part. Some saw a face for a tenth of a second, some for half a second, and some for a full second, and the quick answers closely matched the ones people gave with no time limit. Todorov didn't think we're stuck with them. As people get to know each other, he said, they form a rounder picture, and it helps to know how fast we judge.",
+        by: "Alex Todorov is a psychologist who was teaching at Princeton. Janine Willis was a student there.",
         from: [
           {
             who: "Chad Boutin, Princeton University, August 22, 2006",
@@ -1456,6 +1496,8 @@ export const PARTS = {
         before: 2,
         title: "Does letting it out help?",
         read: "Researchers at Ohio State looked at 154 studies of anger, with more than 10,000 people. Venting didn't bring anger down, and jogging tended to raise it. Things that slow the body did help, such as deep breathing, relaxing the muscles, or taking a time-out.",
+        more: "Many people believe that anger has to be let out. Bushman says there's “not a shred of scientific evidence” for that, and that the good feeling venting gives can even feed aggression. Exercise isn't all alike, though: ball games and gym classes seemed to calm people, perhaps because they're play. Most of what worked is free, and can be done nearly anywhere.",
+        by: "Brad Bushman teaches communication at Ohio State. Sophie Kjærvik led the review as a student there.",
         from: [
           { who: "Ohio State News, March 18, 2024", url: "https://news.osu.edu/breathe-dont-vent-turning-down-the-heat-is-key-to-managing-anger/" },
         ],
@@ -1503,6 +1545,8 @@ export const PARTS = {
         before: 2,
         title: "More grounding than words",
         read: "Two teachers at the University of Nevada, Reno, were asked what to say when someone has died. They suggest naming the person, offering to listen, and coming back when you said you would. Rides, groceries and errands count too. “Concrete help,” they write, “is often more grounding than words.”",
+        more: "They'd rather hear “I'm sad” than “I'm sorry,” as in, “I heard that your dad died, and it made me sad.” You might ask whether the person would like to share a favorite memory. If you say you'll check in again, they suggest naming the day, and then doing it. And they take one weight off the visitor: “Your goal is not to fix anything.”",
+        by: "Emilio Parga founded The Solace Tree, a grief support group. Jenna Dewar teaches family studies.",
         from: [
           {
             who: "Jenna Dewar and Emilio Parga, Nevada Today, November 20, 2025",
@@ -1553,6 +1597,8 @@ export const PARTS = {
         before: 2,
         title: "Late for a talk on helping",
         read: "In a study published in 1973, theology students were on their way to a talk about helping others. Each one passed a person slumped over in pain. Of those who had been told they had time to spare, 63 percent stopped to help. Of those who had been told they were late, 10 percent did.",
+        more: "The writer doesn't stop at that study. In newer research, people who had to answer quickly were often more generous and cooperative than people with time to think it over. Perhaps, the article suggests, kindness can become a habit, something we learn to reach for first. Hurry may shut out the person in front of us, and practice may help us see them.",
+        by: "Emiliana Simon-Thomas is the science director of the Greater Good Science Center at UC Berkeley.",
         from: [
           {
             who: "Emiliana R. Simon-Thomas, Greater Good Magazine, November 13, 2019",
@@ -1663,6 +1709,8 @@ export const PARTS = {
         before: 3,
         title: "Ask, don't guess",
         read: "Psychologist Nicholas Epley tells of a study of 104 couples. Those told to imagine their partner's point of view were a little worse at predicting the partner's answers. Those allowed to ask got much closer. The people who only imagined it didn't know they were off.",
+        more: "The couples who could interview each other first made about half as many mistakes. Epley learned this at home, too. He once planned a special day with dolphins as a gift for his wife, who had just had a baby and didn't want to go. His advice is simple: “If you want to know, ask rather than guess.”",
+        by: "Nicholas Epley is a psychologist at the University of Chicago who studies how well we understand each other.",
         from: [
           {
             who: "Nicholas Epley, from his book Mindwise, in Behavioral Scientist, April 2014",
@@ -1780,6 +1828,8 @@ export const PARTS = {
         before: 2,
         title: "Eleven seconds",
         read: "Researchers listened to 112 recorded doctor visits. When patients were asked what brought them in, half of them were interrupted within about 11 seconds. Left alone, people who told their story rarely needed more than two minutes.",
+        more: "Only about a third of the doctors began with an open question, such as “What brings you here today?” The researcher doesn't blame them for not caring. Short visits, tiredness, computer records and little training in how to listen can all get in the way. Still, a person who is cut off may leave feeling unheard, and part of the story may never be told.",
+        by: "Dr. Naykky Singh Ospina is a physician who teaches at the University of Florida.",
         from: [{ who: "Susan Noakes, CBC News, on research by Dr. Naykky Singh Ospina", url: "https://www.cbc.ca/1.4755498" }],
       },
       live: {
@@ -1822,6 +1872,8 @@ export const PARTS = {
         before: 2,
         title: "What we don't see",
         read: "Psychologist Alexander Jordan and his colleagues asked students how often their classmates had bad experiences. The students guessed too low, by an average of 17 percent. They also thought others were having a little more fun than they really were.",
+        more: "Why don't we see it? People told the researchers that their bad moments mostly came when they were alone, and that they often tried to hide them. Even close friends and partners guessed too low. Students who thought others had few troubles also tended to feel lonelier, though the study couldn't say which came first. Sad stories may help, the researchers suggest, because they show what people usually keep hidden.",
+        by: "Christian Jarrett wrote this report on work by Alexander Jordan and other psychologists.",
         from: [
           {
             who: "Christian Jarrett, British Psychological Society Research Digest, January 2011",
@@ -1878,6 +1930,8 @@ export const PARTS = {
         before: 2,
         title: "Why people keep quiet",
         read: "Amy Edmondson of Harvard and James Detert studied why people at large companies hold back what they know. They describe the fear of offending those above us as both natural and widespread. People depend on their place at work, and they tend to overestimate the risk of speaking.",
+        more: "The people they talked with weren't careless about their work. Some were hurt and frustrated by their own silence. The researchers think leaders can make it easier: be easy to approach, stop by and listen, act on what they hear or explain why they can't, and thank the person who speaks up instead of punishing them.",
+        by: "Amy Edmondson teaches at Harvard Business School. James Detert was teaching at Penn State.",
         from: [
           {
             who: "Interview by Sarah Jane Gilbert, Harvard Business School Working Knowledge, March 2006",
@@ -2003,6 +2057,8 @@ export const PARTS = {
         before: 2,
         title: "Imagine, and then ask",
         read: "Tal Eyal, Mary Steffel and Nicholas Epley tested how well we read other people. Imagining ourselves in someone's place made people less wrapped up in their own view, but it didn't make their guesses more accurate. Asking the person did.",
+        more: "In some of the experiments, people guessed feelings from a photo of someone's eyes, or tried to spot a fake smile. In others, pairs guessed what their partner liked, and knowing each other for years didn't help. What did help was a conversation. Epley says that understanding people is less about being a good guesser and more about “becoming a better journalist,” someone who asks and then listens.",
+        by: "Jill Suttie has a doctorate in psychology and writes about research for Greater Good Magazine.",
         from: [
           {
             who: "Jill Suttie, Greater Good Magazine, UC Berkeley, May 22, 2018",
