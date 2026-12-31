@@ -211,10 +211,10 @@ const sevenAndSeven = () => at("egypt_hall",
 
 const RIDE = 11;
 const rides = () => {
-  const roll = [[0.4, 0, 0], [8, 178, 0]];
+  const roll = [[0.4, 0, 0], [8, 162, 0]];
   return at("ancient_city_street",
-    someone("man_blue", 332, { size: 100, ...LEFT }), someone("young_woman_joyful_gold", 296, { size: 96, ...LEFT }),
-    walking(RIDE, [put("joseph_egypt", -72, 172, 92, { ...air, ...still }), put("chariot", -68, 192, 96, still), ...onFoot(RIDE, "horse", 8, 192, 92, [roll[0][0], roll.at(-1)[0]], { step: 0.24 })], roll, { step: 0.34, hop: 1.5, inside: true, held: [178, 0] }),
+    someone("young_woman_joyful_gold", 336, { size: 94, y: 176, ...LEFT }), someone("man_blue_kneeling", 306, { size: 86, y: 194, ...LEFT }),
+    walking(RIDE, onFoot(RIDE, "chariot_joseph", -44, 194, 270, [roll[0][0], roll.at(-1)[0]]), roll, { step: 0.34, hop: 0.8, inside: true, held: [162, 0] }),
   );
 };
 

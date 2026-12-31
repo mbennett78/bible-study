@@ -932,6 +932,9 @@ const jonah = (chapter) =>
     ],
   );
 
+// The garden "in the cool of the day" (Genesis 3:8).
+const edenEvening = [backdrop("creation_meadow"), paint(`<rect width="360" height="200" fill="#6a3a5c" opacity=".26"/>`)];
+
 // Eve listens to the serpent and they eat what God had told them not to (3:1-6). They hide among
 // the trees, and God calls to them (3:8-9).
 // The serpent's tongue flicks in and out now and then.
@@ -952,7 +955,7 @@ const fall = (chapter) =>
           put("fruit_tree", 262, 186, 166, { loop: "sway" }),
           put("serpent", 246, 200, 66, { loop: "sway", wait: 1 }),
           someone("eve_bare", 118, { size: 114 }),
-          put("tree_grove", 118, 212, 112, air),
+          put("eden_leaves", 118, 212, 112, air),
         ],
       },
       {
@@ -964,7 +967,7 @@ const fall = (chapter) =>
           backdrop("garden_eden_four_rivers"),
           put("serpent", 292, 196, 82, { loop: "sway" }),
           someone("eve_bare", 126, { size: 120 }),
-          put("tree_grove", 126, 212, 112, air),
+          put("eden_leaves", 126, 212, 112, air),
           put("wildflowers", 206, 200, 54, { loop: "sway" }),
         ],
       },
@@ -976,8 +979,8 @@ const fall = (chapter) =>
         parts: [
           backdrop("eden_serpent"),
           paint(tongue),
-          put("tree_grove", 56, 210, 112, air),
-          put("tree_grove", 148, 214, 112, air),
+          put("eden_leaves", 56, 210, 112, air),
+          put("eden_leaves", 148, 214, 112, air),
         ],
       },
       {
@@ -990,8 +993,8 @@ const fall = (chapter) =>
           put("fruit_tree", 60, 184, 158, { loop: "sway" }),
           someone("eve_with_fruit", 158, { size: 116 }),
           someone("adam_bare", 262, { size: 118, flip: true }),
-          put("tree_grove", 158, 225, 112, air),
-          put("tree_grove", 262, 212, 112, air),
+          put("eden_leaves", 158, 225, 112, air),
+          put("eden_leaves", 262, 212, 112, air),
         ],
       },
       {
@@ -1006,15 +1009,12 @@ const fall = (chapter) =>
         words: "Then they hear God in the garden. They are afraid, and they hide among the trees.",
         seconds: 13,
         parts: [
-          backdrop("hills_dusk"),
-          put("tree_grove", 60, 176, 130, { loop: "sway" }),
-          put("tree_grove", 316, 172, 120, { loop: "sway", wait: 2 }),
+          ...edenEvening,
           paint(beam(60, 120), { at: shows(30, 60) }),
           someone("adam_sad", 164, { ...air, size: 100 }),
           someone("eve_empty_hands_sad", 226, { ...air, size: 98 }),
-          put("tree_grove", 196, 206, 92, air),
-          put("grass", 130, 202, 74, { ...air, loop: "sway" }),
-          put("grass", 264, 202, 74, { ...air, loop: "sway", wait: 2 }),
+          put("eden_leaves", 152, 212, 104, air),
+          put("eden_leaves", 236, 216, 104, air),
         ],
       },
       {
@@ -1022,9 +1022,7 @@ const fall = (chapter) =>
         words: "“Where are you?” God calls. Adam says that he was afraid, so he hid.",
         seconds: 11,
         parts: [
-          backdrop("hills_dusk"),
-          put("tree_grove", 60, 176, 130, { loop: "sway" }),
-          put("tree_grove", 316, 172, 120, { loop: "sway", wait: 2 }),
+          ...edenEvening,
           paint(beam(180, 170)),
           someone("adam_sad", 150, { size: 116 }),
           someone("eve_empty_hands_sad", 226, { size: 112 }),
@@ -1037,7 +1035,7 @@ const fall = (chapter) =>
           "God asks if they ate from the tree. Adam says Eve gave him the fruit. Eve says, “The serpent deceived me.”",
         seconds: 11,
         parts: [
-          backdrop("hills_dusk"),
+          ...edenEvening,
           paint(beam(140, 170)),
           someone("adam_sad", 96, { size: 116 }),
           someone("eve_empty_hands_sad", 176, { size: 112 }),
@@ -1050,10 +1048,9 @@ const fall = (chapter) =>
           "God tells the serpent that it will crawl in the dust from now on. One day, a child from the woman’s family will crush its head.",
         seconds: 11,
         parts: [
-          backdrop("desert_dusk"),
+          ...edenEvening,
           paint(beam(180, 150)),
           put("serpent", 180, 198, 92, { loop: "sway" }),
-          put("stones_bare", 62, 200, 70),
           put("grass", 300, 202, 66, { loop: "sway" }),
         ],
       },
@@ -1077,7 +1074,7 @@ const fall = (chapter) =>
           "But God still takes care of them. He makes warm clothes of animal skin for Adam and Eve, and He dresses them.",
         seconds: 11,
         parts: [
-          backdrop("green_pasture"),
+          ...edenEvening,
           paint(beam(180, 190)),
           someone("adam_skins", 142, { size: 120 }),
           someone("eve_skins", 220, { size: 116 }),
@@ -1919,7 +1916,7 @@ const eden = (chapter) =>
           backdrop("garden_eden_four_rivers"),
           put("fruit_tree", 52, 174, 130, { loop: "sway" }),
           someone("adam_bare", 176, { size: 116 }),
-          put("tree_grove", 176, 212, 112, air),
+          put("eden_leaves", 176, 212, 112, air),
           put("wildflowers", 246, 200, 56, { loop: "sway" }),
         ],
       },
@@ -1932,7 +1929,7 @@ const eden = (chapter) =>
           backdrop("garden_eden_four_rivers"),
           paint(beam(112, 130)),
           someone("adam_bare", 112, { size: 114 }),
-          put("tree_grove", 112, 212, 112, air),
+          put("eden_leaves", 112, 212, 112, air),
           put("fruit_tree", 268, 188, 156, { loop: "sway" }),
         ],
       },
@@ -1945,7 +1942,7 @@ const eden = (chapter) =>
           backdrop("garden_eden_four_rivers"),
           put("fruit_tree", 40, 168, 120, { loop: "sway" }),
           someone("adam_bare", 132, { size: 108 }),
-          put("tree_grove", 132, 212, 108, air),
+          put("eden_leaves", 132, 212, 108, air),
           put("camel", 226, 172, 84, { flip: true, loop: "breathe" }),
           put("lamb", 196, 198, 48, { flip: true, ...HOPS }),
           put("cow", 310, 178, 82, { flip: true, loop: "breathe", wait: 1 }),
@@ -1963,8 +1960,8 @@ const eden = (chapter) =>
           paint(shadow(0.32)),
           paint(beam(190, 150)),
           put("adam_asleep", 150, 200, 108, { ...air, loop: "breathe" }),
-          put("tree_grove", 208, 214, 92, air),
-          put("tree_grove", 280, 218, 78, air),
+          put("eden_leaves", 208, 214, 92, air),
+          put("eden_leaves", 280, 218, 78, air),
           put("grass", 86, 210, 52, { ...air, loop: "sway" }),
           put("wildflowers", 280, 202, 54, { loop: "sway" }),
         ],
@@ -1976,8 +1973,8 @@ const eden = (chapter) =>
         seconds: 10,
         parts: [
           backdrop("adam_eve_eden"),
-          put("tree_grove", 78, 220, 116, air),
-          put("tree_grove", 156, 224, 112, air),
+          put("eden_leaves", 78, 220, 116, air),
+          put("eden_leaves", 156, 224, 112, air),
         ],
       },
     ],

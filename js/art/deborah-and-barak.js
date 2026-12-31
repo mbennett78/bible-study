@@ -6,8 +6,8 @@ import { rain, shadow } from "./scenery.js";
 
 const air = { shade: false, loop: "" };
 export const COMES = 12;
-const team = (x, y, s, rider) => [[`horse`, x + 74 * s, 88 * s, y - 3], ["chariot", x, 98 * s, y, [], [put(rider, x - 16 * s, y - 28 * s, 92 * s, air)]]];
-export const chariotsCome = () => downTheRoad(COMES, DESERT_ROAD, [...team(236, 172, 0.72, "soldier_standing"), ...team(76, 176, 0.72, "soldier_standing"), ...team(150, 197, 1.02, "commander_with_sword")], { step: 0.36, hop: 0.8 });
+
+export const chariotsCome = () => downTheRoad(COMES, DESERT_ROAD, [["chariot_soldier", 262, 176, 172], ["chariot_soldier", 74, 184, 176], ["chariot_sisera", 176, 262, 198]], { hop: 0.7, behind: [put("chariot_army", 180, 176, 372, air)] });
 
 // "The LORD routed... Sisera, all his charioteers, and all his army. Sisera abandoned his chariot and fled on foot."
 export const ROUT = 13;
