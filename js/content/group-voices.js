@@ -513,6 +513,181 @@ export const GROUP_VOICES = {
       ],
       live: "Watch the sky for five minutes without your phone, and write down three things you see.",
     },
+    "EXO.4": {
+      outside: {
+        title: "A brick to be born on",
+        read: "Exodus 1:16 mentions the birthstools that Hebrew mothers used. In 2001, archaeologists at Abydos in Egypt found something close to that: a mud brick, about 3,700 years old, that would have held up a mother as she squatted to give birth. It was the first one ever found.",
+        more: "It was painted. One scene shows a mother holding her newborn, with two women helping her. Around them are gods and other figures that were meant to keep the baby safe. Birth was dangerous, and people reached for all the protection they knew. The brick comes from a wealthy house, long before Moses. It helps us picture the room where women like Shiphrah and Puah did their work.",
+        by: "Josef Wegner wrote about the find for the Penn Museum's magazine.",
+        from: [
+          {
+            who: "Josef Wegner, Expedition Magazine, July 2006",
+            url: "https://www.penn.museum/sites/expedition/the-magical-birth-brick/",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Look closely",
+          "Exodus names the two midwives, but it calls the king only “the king of Egypt” or Pharaoh. What might that choice say about who matters in this story?",
+        ],
+        ["Then and now", "Birth, danger and hope stand close together in Exodus 1 and 2. Where do you see women protecting life in these chapters?"],
+      ],
+      live: "Thank a nurse, a midwife or anyone who takes care of mothers and babies.",
+    },
+    "EXO.7": {
+      outside: {
+        title: "Brickmakers on a tomb wall",
+        read: "A painting in the tomb of Rekhmire, a high official in Egypt, shows how bricks were made around 1450 BC. Workers fetch water, mix the mud, press it into molds, leave the bricks to dry and carry them away. Overseers with rods look on.",
+        more: "The workers in the painting are slaves from Nubia and from the lands around Syria and Canaan. It isn't a picture of the Israelites, and nobody has found an Egyptian record of them in the Delta, where mud brick and papyrus rarely last. But the Egypt expert Kenneth Kitchen calls the scene “a vivid visual commentary” on the Bible's account. It shows a kind of work, and a kind of fear, that Exodus 5 describes from the inside.",
+        from: [
+          {
+            who: "Tyndale House, Cambridge, December 7, 2021",
+            url: "https://tyndale.cam.ac.uk/explore/articles/the-rekhmire-tomb-scenes/",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Compare",
+          "The painting was made for an official, and Exodus 5 is told from the workers' side. What does Exodus let you hear that a painting on his wall wouldn't?",
+        ],
+        ["Weigh it", "The painting fits the story, but it doesn't prove it. How much do you want a find like this to do for you, and why?"],
+      ],
+      live: "Find out who made one thing you use every day, or where it was made.",
+    },
+    "EXO.11": {
+      at: "EXO.9",
+      outside: {
+        title: "The well that measured the river",
+        read: "In 2016, archaeologists described a stone well with stairs, found in the ruins of Thmuis in the Nile Delta. It was a nilometer, made to measure how high the river had risen. About seven cubits, or 10 feet, meant a good year. Officials used it to decide how much tax to ask for.",
+        more: "Too little water could mean hunger. Too much swept houses away. In the time of the pharaohs, the river got it wrong about one year in five. This well is from much later than Moses, but the need behind it was old: everything in Egypt hung on the Nile. That is the river that turns to blood in Exodus 7, and the land around it is struck again and again in the chapters that follow.",
+        by: "Jay Silverstein and Robert Littman of the University of Hawaii worked on the dig.",
+        from: [
+          {
+            who: "Nick Romeo, National Geographic, May 18, 2016",
+            url: "https://www.nationalgeographic.com/history/article/160517-nilometer-discovered-ancient-egypt-nile-river-archaeology",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Look closely",
+          "Go through the plagues in Exodus 7–11 and note what each one touches: water, food, animals, health, light. What did Egypt count on that is shaken?",
+        ],
+        ["Then and now", "What do we measure and watch today because so much depends on it? What would shake us if it failed?"],
+      ],
+      live: "Drink a glass of clean water slowly today, and give thanks for it.",
+    },
+    "EXO.15": {
+      outside: {
+        title: "A name cut in stone",
+        read: "About 1205 BC, Pharaoh Merneptah had his victories carved in stone. Near the bottom he says that he has wiped out a people called Israel. It has long been known as the oldest mention of Israel outside the Bible.",
+        more: "It may not be the oldest. Three scholars think that a broken stone in a Berlin museum has the name too, from about 1400 BC. Others aren't convinced, because the spelling is a little different. Neither stone tells about the sea or the escape from Egypt. What the first one does show is that a pharaoh knew Israel by name. He said that they were gone, and people are still singing the song in Exodus 15.",
+        from: [
+          {
+            who: "Biblical Archaeology Society, first published February 26, 2012",
+            url: "https://www.biblicalarchaeology.org/daily/ancient-cultures/ancient-israel/does-the-merneptah-stele-contain-the-first-mention-of-israel/",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Compare",
+          "A pharaoh praises himself for his victory. Whom does the song in Exodus 15:1–18 praise, and what does it leave out about Israel's own part?",
+        ],
+        ["Look closely", "The song starts with what just happened and then looks ahead (15:13–18). What do the people expect God to do next?"],
+      ],
+      live: "Write down one thing God has brought you through, so that someone can read it later.",
+    },
+    "EXO.20": {
+      outside: {
+        title: "Letters scratched in the Sinai",
+        read: "The Sinai is where God gives Israel His words. It is also where some of the oldest alphabet writing has been found. At Serabit el-Khadim, a turquoise mine, someone scratched simple signs on the walls around 4,000 years ago. The picture of an ox became the letter A.",
+        more: "The scholar Orly Goldwasser thinks that Canaanite miners who couldn't read Egyptian worked it out for themselves: draw a thing, and use only the first sound of its name. Christopher Rollston doubts that. He thinks it took people who already knew how to write. Either way, a small set of letters is much easier to learn than all of Egypt's picture-writing. Our own ABCs go back to those signs.",
+        by: "Lydia Wilson wrote this for Smithsonian Magazine.",
+        from: [
+          {
+            who: "Lydia Wilson, Smithsonian Magazine, January 5, 2021",
+            url: "https://www.smithsonianmag.com/history/inventing-alphabet-180976520/",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Connect passages",
+          "In Exodus 20 the people hear God's words, and in 24:4 and 24:12 those words are written down. What does writing do that hearing can't? What can be lost?",
+        ],
+        [
+          "Look closely",
+          "Before the first commandment, God says who He is and what He has done (20:2). How does that change the way you read the ten that follow?",
+        ],
+      ],
+      live: "Copy out one of the Ten Commandments by hand, and keep it where you'll see it.",
+    },
+    "EXO.24": {
+      outside: {
+        title: "The ox that was known to gore",
+        read: "What if an ox kills someone? Exodus 21:28–32 has an answer, and so does the Code of Hammurabi, a stone from Babylon that is centuries older than Moses. Both ask the same question: did the owner know that the ox was dangerous?",
+        more: "In Hammurabi's law, if the owner had been warned and did nothing, he paid 30 shekels of silver for the death of a free person's son. In Exodus, he could lose his own life. The aim is different too. Hammurabi's stone shows the king as a “king of justice.” In Exodus, the laws are part of a covenant between God and a whole people, and Moses reads them aloud to everyone (24:7).",
+        by: "Caleb Howard wrote this for Tyndale House, a Bible research center in Cambridge, England.",
+        from: [
+          {
+            who: "Caleb Howard, Tyndale House, November 22, 2023",
+            url: "https://tyndale.cam.ac.uk/explore/articles/hammurabi/",
+          },
+        ],
+      },
+      asks: [
+        ["Weigh it", "Both laws hold someone responsible for a danger they knew about. Where would that idea matter today?"],
+        ["Look closely", "Read Exodus 22:21–27 and 23:4–9. Who is being looked after there, and what reasons does God give?"],
+      ],
+      live: "Fix one small thing at home that could hurt somebody.",
+    },
+    "EXO.34": {
+      outside: {
+        title: "A little silver calf",
+        read: "In the summer of 1990, archaeologists digging at Ashkelon, on the coast of Israel, found a small silver calf. It had been kept in a pottery shrine shaped like a tiny building, near the old city wall. It was buried there about 1550 BC, before Moses' time.",
+        more: "It belonged to Canaanites, and a calf or a bull was linked with their gods El and Baal. So the calf in Exodus 32 wasn't a strange new idea. It was a shape that people in that part of the world knew. And look at what Aaron says when it is ready: “Tomorrow shall be a feast to the LORD” (32:5). The people may have thought that they were still worshiping the God who had brought them out.",
+        by: "Lawrence Stager led the dig at Ashkelon.",
+        from: [
+          {
+            who: "Lawrence E. Stager, Biblical Archaeology Review, March/April 1991",
+            url: "https://cojs.org/when-canaanites-and-philistines-ruled-ashkelon/",
+          },
+        ],
+      },
+      asks: [
+        ["Weigh it", "Read 32:1–8. Were the people replacing God, or trying to make Him easier to see? What in the text makes you think so?"],
+        ["Connect passages", "Compare Exodus 32:4 with 1 Kings 12:28. What came back, hundreds of years later, and why do you think it did?"],
+      ],
+      live: "Notice one thing you reach for when God seems far away. Just notice it, and tell Him.",
+    },
+    "EXO.40": {
+      outside: {
+        title: "Purple that lasted 3,000 years",
+        read: "The curtains of the tabernacle were made with “blue, purple, and scarlet yarn” (Exodus 26:1). In 2021, researchers announced that they had found scraps of purple cloth from about 1000 BC in the desert at Timna. The color had come from sea snails, and it was still there.",
+        more: "The dye comes from a small gland inside the snail. To learn how it was made, Professor Zohar Amar went to Italy, cracked open thousands of them and ran hundreds of tests. He found that light changes the result: in the light the dye turns blue, and without it, purple. It often cost more than gold. The cloth is from the time of David, not Moses, but it shows how much care and cost a purple thread could hold.",
+        by: "The team came from Tel Aviv University, Bar-Ilan University and the Israel Antiquities Authority.",
+        from: [
+          {
+            who: "Tel Aviv University, February 1, 2021",
+            url: "https://english.tau.ac.il/node/2740",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Look closely",
+          "These people had been slaves not long before. Look at what they give in Exodus 35:20–29. What might it have meant to them to bring it?",
+        ],
+        [
+          "Look back",
+          "Exodus starts with people forced to build for Pharaoh, and it ends with people building for God. What is different about the work?",
+        ],
+      ],
+      live: "Give something you value, or an hour of a skill you have, to someone who'll be glad of it.",
+    },
   },
   // Heart, Mind and Soul: the whole person, and finding joy in Christ.
   themes: {
@@ -962,6 +1137,171 @@ export const GROUP_VOICES = {
         ],
       ],
       live: "Sit with someone who is sick, sad or on their own this week. You don't need the right words.",
+    },
+    "EXO.4": {
+      outside: {
+        title: "People who don't go along",
+        read: "Why do some people refuse to do wrong when everyone around them gives in? Catherine Sanderson, a psychologist, calls them moral rebels. They tend to trust their own judgment, and they worry less about fitting in.",
+        more: "Part of it is learned. Many Germans who rescued Jews during the Holocaust had parents who had shown them courage at home. Caring about others matters too, and that grows when we get to know people whose lives aren't like ours. And it takes practice. The midwives in Exodus 1 don't make a speech. The Bible gives one reason for what they did: they “feared God” (1:17).",
+        by: "Catherine Sanderson is a professor of psychology at Amherst College.",
+        from: [
+          {
+            who: "Catherine A. Sanderson, Greater Good Magazine, November 5, 2020",
+            url: "https://greatergood.berkeley.edu/article/item/heres_why_some_people_can_stand_up_to_social_pressure",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Mind",
+          "Sanderson looks for courage in confidence, upbringing and practice. Exodus 1:17 gives a different reason. How might they fit together?",
+        ],
+        ["Heart", "Who showed you what courage looks like? Was it loud or quiet?"],
+      ],
+      live: "Say one kind or honest thing this week that you would usually keep to yourself.",
+    },
+    "EXO.7": {
+      outside: {
+        title: "When the load is the problem",
+        read: "Pharaoh takes away the straw, asks for just as many bricks, and calls the people lazy. Social psychologist Shanna Tiayon writes about burnout: feeling worn out, bitter and less able to do your work. She says it isn't “an individual problem requiring personal coping mechanisms.”",
+        more: "A review of studies in 2020 pointed to other causes: too much work, too little say in how it's done, and poor guidance from the people in charge. Breathing exercises can help you feel better, but they don't take a brick off the pile. In Exodus 6:9, the people can't even listen to good news, because of their “broken spirit and cruel bondage.” God doesn't scold them for it. He keeps going with what He has promised to do.",
+        by: "Shanna B. Tiayon is a social psychologist who writes and speaks about well-being at work.",
+        from: [
+          {
+            who: "Shanna B. Tiayon, Greater Good Magazine, April 3, 2024",
+            url: "https://greatergood.berkeley.edu/article/item/self_care_cant_fix_employee_burnout",
+          },
+        ],
+      },
+      asks: [
+        ["Body", "How does your body tell you that the load is too heavy? What do you usually do when it does?"],
+        ["Soul", "Read God's promises in Exodus 6:6–8 and count how many times He says “I will.” What does He ask the tired people to do?"],
+      ],
+      live: "Take one thing off somebody's list this week, or let someone take one off yours.",
+    },
+    "EXO.11": {
+      at: "EXO.9",
+      outside: {
+        title: "The three words nobody likes to say",
+        read: "Is it embarrassing to say “I was wrong”? In a study, people read a made-up argument on Facebook. In one version, the person who was losing admitted it. In others, that person refused to, or just went quiet.",
+        more: "Readers liked the one who admitted it more. They also thought that person was more capable, and would sooner talk with them again. The researcher, Adam Fetterman, says the results are early ones, and that it can backfire if it's only done to look good. Pharaoh does say “I have sinned,” twice (9:27 and 10:16). Then the trouble stops, and he goes back to where he was.",
+        by: "Jill Suttie is a psychologist who writes for Greater Good, a magazine from the University of California, Berkeley.",
+        from: [
+          {
+            who: "Jill Suttie, Greater Good Magazine, June 27, 2022",
+            url: "https://greatergood.berkeley.edu/article/item/the_upside_to_admitting_you_were_wrong_online",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Mind",
+          "Follow Pharaoh through chapters 8 to 11. What does he offer each time, and what does he hold back? What does that show you about how a heart gets hard?",
+        ],
+        ["Heart", "When has admitting you were wrong brought you closer to someone?"],
+      ],
+      live: "The next time you're wrong about something small, say so out loud, without a “but.”",
+    },
+    "EXO.15": {
+      outside: {
+        title: "Why singing breaks the ice",
+        read: "On the far side of the sea, the first thing Israel does is sing. At Oxford, researchers followed seven adult classes for seven months. Some sang, some did crafts, and one did creative writing. Every class grew closer, but the singers got there first.",
+        more: "In the first month, they already felt much closer to each other. “Singing broke the ice better than the other activities,” said Eiluned Pearce, who led the study. By the end, the others had caught up, mostly by talking to each other. So it isn't the only way to become close, but it is a quick one, and it works with people you hardly know.",
+        by: "Eiluned Pearce led the study at the University of Oxford.",
+        from: [
+          {
+            who: "University of Oxford, October 28, 2015",
+            url: "https://www.ox.ac.uk/node/91534",
+          },
+        ],
+      },
+      asks: [
+        ["Body", "What happens in you when you sing with other people, or listen to them sing?"],
+        [
+          "Soul",
+          "These people were terrified in chapter 14, and in chapter 15 they sing. What does singing it together do that simply knowing it wouldn't?",
+        ],
+      ],
+      live: "Sing one song with somebody this week: in the car, at church or over the dishes.",
+    },
+    "EXO.18": {
+      outside: {
+        title: "People want to help more than we think",
+        read: "Asking for help is hard. We think we'll be a bother. Xuan Zhao, a psychologist at Stanford, ran several experiments and found that we get it wrong. People were more willing to help than the ones asking expected, and they minded it less.",
+        more: "Zhao also points out that most help comes only after someone asks. It works better when you ask for something clear: what you need, why it matters and by when. Children as young as seven may already think that asking makes them look less able. In Exodus 17, Moses needs two friends to hold up his arms. In Exodus 18, he learns to share his work.",
+        by: "Xuan Zhao is a social psychologist and research scientist at Stanford University.",
+        from: [
+          {
+            who: "Stanford Report, September 8, 2022",
+            url: "https://news.stanford.edu/stories/2022/09/asking-help-hard-people-want-help-realize",
+          },
+        ],
+      },
+      asks: [
+        ["Mind", "Moses hadn't asked for help in chapter 18; Jethro noticed (18:13–18). What keeps a capable person from seeing that they need it?"],
+        ["Body", "In these chapters God gives food, water, rest and helpers. Which of them do you have the hardest time accepting?"],
+      ],
+      live: "Ask one person for one small, clear thing you could use help with.",
+    },
+    "EXO.20": {
+      outside: {
+        title: "What happened when pastors stopped resting",
+        read: "Do people whose job is to talk about rest get any? Researchers followed United Methodist pastors who went to workshops on keeping a Sabbath. They checked on them after three months, and again after nine.",
+        more: "Those who rested more felt a greater sense of accomplishment. Those who let it slip were more anxious, and felt less well in their ministry. The study can't prove that the rest was the cause, because there was no other group to compare them with, and some things didn't change at all. In Exodus 20, God doesn't give rest as a reward for finishing. He gives it to everyone in the house, workers and animals too.",
+        by: "R. J. Proeschold-Bell of Duke University is the first of the study's nine authors.",
+        from: [
+          {
+            who: "Journal of Psychology and Theology, June 1, 2022",
+            url: "https://scholars.duke.edu/publication/1498265",
+          },
+        ],
+      },
+      asks: [
+        ["Soul", "Exodus 20:11 and Deuteronomy 5:15 give two different reasons for the Sabbath. What are they, and which one speaks to you more?"],
+        ["Body", "What makes it hard for you to stop: the work itself, or what you think will happen if you do?"],
+      ],
+      live: "Set aside a few hours this week with nothing to finish. Decide beforehand what you'll leave alone.",
+    },
+    "EXO.34": {
+      outside: {
+        title: "Forty days without news",
+        read: "Kate Sweeny studies what waiting does to people. In one study, her team followed 50 law students who were waiting to hear if they had passed the bar exam. The hardest times were the beginning and the very end.",
+        more: "What helps? Getting so caught up in something that you lose track of time, even a game. In another study, of more than 5,000 people in China in 2020, those in a long quarantine who had that did as well as people who weren't shut in at all. In Exodus 32, the people have been waiting for Moses, and they don't know what has happened to him. They get busy too, but with the wrong thing.",
+        by: "Kate Sweeny is a professor of psychology at the University of California, Riverside.",
+        from: [
+          {
+            who: "Helen Santoro, Monitor on Psychology, November 1, 2021",
+            url: "https://www.apa.org/monitor/2021/11/lab-science-uncertainty",
+          },
+        ],
+      },
+      asks: [
+        ["Mind", "Look at what the people say in 32:1. What do they know, and what have they filled in for themselves? When do you do that?"],
+        ["Soul", "After the worst of it, God says who He is (34:6–7). How does that sound to you, coming right after the golden calf?"],
+      ],
+      live: "If you're waiting for something, choose one good thing to do with your hands while you wait.",
+    },
+    "EXO.40": {
+      outside: {
+        title: "The good of making things",
+        read: "Researchers in England looked at a survey of 7,182 people. More than a third of them had done some kind of craft in the past year. Those who had were happier, and felt more strongly that their life was worthwhile.",
+        more: "For that last feeling, making things counted as much as having a job did. That held even after the researchers allowed for people's health, age and work. A survey can't prove that crafts were the reason, though. In Exodus 35, God's Spirit fills a craftsman named Bezalel with “skill, ability, and knowledge in all kinds of craftsmanship” (35:31). The work of someone's hands is treated as a gift from God.",
+        by: "Helen Keyes, who spoke for the study, heads the School of Psychology and Sports Science at Anglia Ruskin University.",
+        from: [
+          {
+            who: "Anglia Ruskin University, August 16, 2024",
+            url: "https://aru.ac.uk/news/arts-and-crafts-boost-mental-wellbeing-new-study",
+          },
+        ],
+      },
+      asks: [
+        ["Body", "When do you feel most like yourself: making, fixing, cooking, growing or something else? What is it like while you're doing it?"],
+        [
+          "Soul",
+          "God fills Bezalel with His Spirit so that he can make things (35:30–35). What does that do to the line between church work and everyday work?",
+        ],
+      ],
+      live: "Make something small this week, and give it away.",
     },
   },
 };
