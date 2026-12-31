@@ -618,7 +618,7 @@ export const PSALMS_AND_LETTERS = {
         13,
         "“I can do all things through Christ who gives me strength.”",
         "roman_prison",
-        [["paul", 180, 120, { talks: true }]],
+        [["paul_speaking", 180, 120, { talks: true }]],
         { light: 180 },
       ],
       [
@@ -626,7 +626,7 @@ export const PSALMS_AND_LETTERS = {
         "The people of Philippi had sent Paul gifts to help him, and he thanks them.",
         "roman_prison",
         [
-          ["paul", 108, 116, { talks: true }],
+          ["paul_speaking", 108, 116, { talks: true }],
           ["vegetable_basket", 176, 56, BESIDE],
           ["man_blue", 248, 110, { ...LEFT, comes: 1 }],
         ],
@@ -635,7 +635,7 @@ export const PSALMS_AND_LETTERS = {
         19,
         "“And my God will supply all your needs according to His glorious riches in Christ Jesus.”",
         "roman_prison",
-        [["paul", 180, 120, { talks: true }]],
+        [["paul_speaking", 180, 120, { talks: true }]],
         { light: 180 },
       ],
     ],
