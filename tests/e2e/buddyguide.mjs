@@ -133,8 +133,16 @@ try {
     await page.waitForTimeout(200);
     await page.tap(".buddy:not(.buddy-inline)");
     await page.waitForTimeout(400);
+    const before = await page.$$eval("#chatLog .chat-row.them", (rows) => rows.length);
     await page.fill("#partnerQ", q);
     await page.click("#partnerGo");
+    // Wait for his new answer, so a slow machine doesn't tap the one before it.
+    await page.waitForFunction(
+      (n) =>
+        document.querySelectorAll("#chatLog .chat-row.them").length > n &&
+        document.querySelector("#chatLog .chat-row.them:last-child .chat-show"),
+      before,
+    );
     await page.waitForTimeout(250);
     const seen = await page.$eval("#chatLog .chat-row.them:last-child .chat-show", (b) => {
       const r = b.getBoundingClientRect();
