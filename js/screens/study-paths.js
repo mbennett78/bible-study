@@ -20,7 +20,7 @@ import { openChapter } from "./reader.js";
 import { showRefList } from "./resources.js";
 import { myAnswersHtml, partDevotionsHtml, startOver, wireStudyDevotionals } from "./study-devotionals.js";
 import { audienceNoteHtml } from "./study-sheet.js";
-import { welcomeToStudy } from "./study-welcome.js";
+import { aboutStudy, welcomeToStudy } from "./study-welcome.js";
 
 /* ---------- Progress tracker ---------- */
 export function renderProgress() {
@@ -301,7 +301,7 @@ export function renderPath(justDone = null) {
       ${switcher}
     </section>
     <section class="study-now" data-study="${active}" aria-label="The study you're on">
-      <div class="sn-top"><span class="pc-icon">${PATH_ICONS[active]}</span><div><small>Bible study · ${esc(p.kind)}</small><h1>${esc(p.title)}</h1><small>${esc(p.lens)}</small></div></div>
+      <div class="sn-top"><span class="pc-icon">${PATH_ICONS[active]}</span><div><small>Bible study · ${esc(p.kind)}</small><h1>${esc(p.title)}</h1><small>${esc(p.lens)}</small></div><button type="button" class="sn-about" id="aboutStudy" aria-label="About ${esc(p.title)}">About</button></div>
       <div class="parts-row">${partsBarHtml(counts, next?.stage)}<span class="sn-pct">${howFar(done, list.length)}</span></div>
       ${next ? `<button class="continue-btn" id="continuePath" data-study="${active}">${done ? "Continue" : "Start reading"}: ${esc(BOOK_BY_ID[next.book].name)} ${next.chapter}<small>Part ${next.stage + 1} of ${p.stages.length}: ${esc(p.stages[next.stage].title)}</small></button>` : `<p class="sn-done">You've finished the whole Bible in this study. 🎉</p>`}
       ${justDone ? `<div class="done-line">${doneLineHtml(justDone.book, justDone.chapter)}</div>` : ""}
@@ -429,6 +429,7 @@ export function renderPath(justDone = null) {
         .forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.tapTo === tapTo)));
     }),
   );
+  $("#aboutStudy").addEventListener("click", aboutStudy);
   $("#seePath").addEventListener("click", () => showInPath(next || list.at(-1)));
   view.querySelectorAll("[data-switch]").forEach((b) =>
     b.addEventListener("click", () => {

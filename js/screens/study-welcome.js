@@ -24,12 +24,12 @@ export function welcomeDue(id) {
 // "3 or 4", or "3" when both are the same.
 const between = (low, high) => (low === high ? `${low}` : `${low} or ${high}`);
 
-// How many chapters usually go together in a study: the middle half of its groups.
+// How many chapters usually go together in a study, such as "2 to 4": all but its shortest and longest groups.
 export function usualGroup(id) {
   const groups = new Set(pathChapters(id).map((c) => groupAt(id, c.book, c.chapter)));
   const sizes = [...groups].map((g) => g.chapters.length).sort((a, b) => a - b);
   const at = (part) => sizes[Math.floor(sizes.length * part)];
-  return between(at(0.25), at(0.75));
+  return `${at(0.1)} to ${at(0.75)}`;
 }
 
 // How many chapters a day finish a study in a year.
@@ -38,33 +38,50 @@ export function dailyChapters(id) {
   return between(Math.floor(aDay), Math.ceil(aDay));
 }
 
-// The welcome's words. "next" is the chapter they'll read when they tap the button.
+// The welcome's words. "next" is the chapter they'll read when they tap the button, or null once they've finished.
 function welcomeHtml(id, next) {
   const p = PATH_BY_ID[id],
     begun = store.pathReadCount(id) > 0,
-    group = groupAt(id, next.book, next.chapter),
-    bookName = BOOK_BY_ID[next.book].name;
-  const points = [
-    ["✅", "Quick check", "After every chapter."],
+    bookName = next && BOOK_BY_ID[next.book].name,
+    group = next && groupAt(id, next.book, next.chapter);
+  const parts = [
+    [
+      "✅",
+      "Quick Checks",
+      "A Quick Check comes after every chapter and helps you see what you remember. One or two questions may look back at chapters you've already completed. When you finish, you can ask for more.",
+    ],
     [
       "💭",
-      "Questions to think about",
-      `Your ${begun ? "next" : "first"} ones come after ${bookName} ${group.last}, then usually every ${usualGroup(id)} chapters. They're about ${p.topics}.`,
-    ],
-    ["📖", "A little each day", `About ${dailyChapters(id)} chapters a day takes a year. Any pace is fine.`],
-    [
-      "👣",
-      "One small section at a time",
-      `Chapters that go together make a section, like ${group.name}. The top of the page shows where you are.`,
+      "Devotionals",
+      `A Devotional usually comes after every ${usualGroup(id)} chapters.${next ? ` Your ${begun ? "next" : "first"} one is after ${bookName} ${group.last}.` : ""} It helps you think more deeply and connect what you've read to other stories and ideas in the Bible. ${p.devotionals}`,
     ],
   ];
+  const tips = `When a question names another passage, tap it to read it, or use Split screen to read two passages side by side. About ${dailyChapters(id)} chapters a day takes you through the whole Bible in a year, and any pace is fine.`;
   return `<div class="sw-top" data-study="${id}"><span class="pc-icon">${PATH_ICONS[id]}</span><small>Bible study · ${esc(p.kind)}</small>
       <h2 id="studyWelcomeTitle">${esc(p.title)}</h2><p>${esc(p.lens)}</p></div>
-    <p class="sw-focus">${esc(p.blurb)}</p>
-    <ul>${points.map(([icon, name, words]) => `<li><span aria-hidden="true">${icon}</span><span><strong>${name}</strong> ${esc(words)}</span></li>`).join("")}</ul>
-    <p class="sw-new">This study is updated regularly as we improve it.</p>
-    <div class="sw-go"><button type="button" class="continue-btn" data-study="${id}" data-go>${begun ? "Continue" : "Start"}: ${esc(bookName)} ${next.chapter}</button></div>`;
+    <p>${esc(p.welcome)}</p>
+    <h3>Two parts you'll see all through this study</h3>
+    <ul>${parts.map(([icon, name, words]) => `<li><span aria-hidden="true">${icon}</span><span><strong>${name}</strong> ${esc(words)}</span></li>`).join("")}</ul>
+    <h3>Reading at your own pace</h3>
+    <p>${esc(tips)}</p>
+    <p class="sw-new">This study is updated regularly as we improve it. You can read this again any time: tap About on the Bible study page.</p>
+    <div class="sw-go"><button type="button" class="continue-btn" data-study="${id}" data-go>${next ? `${begun ? "Continue" : "Start"}: ${esc(bookName)} ${next.chapter}` : "Close"}</button></div>`;
 }
+
+// Opens the window on one study's welcome.
+function openWelcome(id) {
+  const next = nextUnread(id);
+  sheet.innerHTML = welcomeHtml(id, next);
+  sheet.querySelector("[data-go]").addEventListener("click", () => {
+    sheet.close();
+    if (next) goPassage(next.book, next.chapter);
+  });
+  sheet.showModal();
+  sheet.scrollTop = 0;
+}
+
+// The About button on the study they're on: the same welcome, whenever they'd like it.
+export const aboutStudy = () => openWelcome(store.get("activePath"));
 
 // Shows the welcome to the study they're on, if it's due. Called when the Bible study page opens, and when a study
 // is chosen or started over. Closing it leaves them on the Bible study page.
@@ -77,13 +94,7 @@ export async function welcomeToStudy() {
     document.querySelector("dialog[open]") || !$("#myPath") || document.body.dataset.view !== "path";
   if (busy || !next || store.get("activePath") !== id || !welcomeDue(id)) return;
   store.set("studyWelcomed", { ...store.get("studyWelcomed"), [id]: new Date().toISOString() });
-  sheet.innerHTML = welcomeHtml(id, next);
-  sheet.querySelector("[data-go]").addEventListener("click", () => {
-    sheet.close();
-    goPassage(next.book, next.chapter);
-  });
-  sheet.showModal();
-  sheet.scrollTop = 0;
+  openWelcome(id);
 }
 
 // Adds the window to the page. Runs once, when the app starts.

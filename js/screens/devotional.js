@@ -30,6 +30,7 @@ import { renderNotesList } from "./my-notes.js";
 import { keyRef } from "./my-reading.js";
 import { goPassage } from "./open-passages.js";
 import { showBeside } from "./read-modes.js";
+import { linkRefs } from "./scripture-links.js";
 
 // The entry that holds the answer to one question. It's the same on every device, so two devices
 // never end up with two answers to one question: "dv-RUT.2-1x9k3f".
@@ -120,7 +121,7 @@ function questionHtml(ref, { about, ask, blip }, locked) {
   return `<section class="dv-q" data-answer="${id}">
     ${about ? `<p class="dv-about">${esc(about)}</p>` : ""}
     ${blip ? `<p class="dv-blip">${esc(blip.text)} <a href="${esc(blip.url)}" target="_blank" rel="noopener">${esc(blip.from)} ↗</a> <small>${esc(blip.date)}</small></p>` : ""}
-    <p class="dv-ask">${esc(ask)}</p>
+    <p class="dv-ask">${linkRefs(esc(ask))}</p>
     ${
       locked
         ? ""

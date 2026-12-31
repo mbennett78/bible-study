@@ -63,8 +63,8 @@ try {
       (await page.welcomed()) &&
         /The Great Commandments/.test(words) &&
         /Serving the Lord/.test(words) &&
-        /After every chapter/.test(words) &&
-        /next ones come after Genesis 4, then usually every 3 or 4 chapters/.test(words) &&
+        /A Quick Check comes after every chapter/.test(words) &&
+        /usually comes after every 2 to 4 chapters. Your next one is after Genesis 4/.test(words) &&
         /About 3 or 4 chapters a day/.test(words) &&
         /updated regularly/.test(words),
       words,
@@ -82,6 +82,12 @@ try {
     await page.view("home");
     await page.view("path");
     says("then it stays away", !(await page.welcomed()));
+    await page.click("#aboutStudy");
+    says(
+      "About opens it again",
+      (await page.welcomed()) && /love your neighbor/.test(await page.textContent("#studyWelcome")),
+    );
+    await page.click("#studyWelcome .dlg-x");
     says(
       "how much is completed shows at once",
       /1 of 1,189 chapters completed/.test(await page.textContent("#seePath")),
@@ -184,6 +190,15 @@ try {
     await page.waitForTimeout(200);
     await page.click("#devotionBox > summary");
     await page.waitForTimeout(200);
+    says(
+      "a question that names another passage can open it",
+      (
+        await page.evaluate(async () => {
+          const { linkRefs } = await import("/js/screens/scripture-links.js");
+          return linkRefs("Read 1 Kings 8:41–43 and Acts 17:24–25.");
+        })
+      ).match(/data-peek/g).length === 2,
+    );
     says("only once", !(await page.isVisible("#outsideNote")));
     says("no errors outside a study", !page.errors.length, page.errors.join());
     await page.context().close();

@@ -80,8 +80,9 @@ const REF_ABBR = {
   revelations: "REV",
 };
 
+// In "Read 1 Kings 8" the 1 belongs to Kings, so "Read 1" is passed over.
 const REF_RE =
-  /\b([123](?:st|nd|rd)?\s?)?([A-Z][a-z]+(?:\sof\s[A-Z][a-z]+)?)\.?\s(\d{1,3})(?:\s?:\s?(\d{1,3})(?:\s?[-–]\s?(\d{1,3}))?)?/g;
+  /\b([123](?:st|nd|rd)?\s?)?([A-Z][a-z]+(?:\sof\s[A-Z][a-z]+)?)\.?\s(?![123]\s(?:Samuel|Kings|Chronicles|Corinthians|Thessalonians|Timothy|Peter|John)\s\d)(\d{1,3})(?:\s?:\s?(\d{1,3})(?:\s?[-–]\s?(\d{1,3}))?)?/g;
 
 // Finds the book from how someone typed it, such as "1 cor" or "Jn".
 function refBook(num, word) {
