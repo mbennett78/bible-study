@@ -4504,7 +4504,7 @@ const MORE_SCENES = {
         "He picks up his mat and walks! But it is the Sabbath, the day of rest, and some leaders do not like it.",
         "bethesda_pools",
         [
-          ["sick_man_standing_joyful", 100, 112, { hops: true }],
+          ["healed_man_carries_mat", 100, 112, { hops: true }],
           ["leader_gray", 236, 114, LEFT],
           ["leader_stern", 304, 118, { ...LEFT, talks: true }],
         ],

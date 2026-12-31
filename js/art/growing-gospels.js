@@ -308,8 +308,8 @@ export const GROWING_GOSPELS = {
       [36, "A leader named Simon asks Jesus to come and eat at his house.", "home_room", [
         ...seated(["levi", 60], ["man_blue", 300]),
         ["elder_red", 124, 112, { y: 178, talks: true }],
+        ["jesus", 226, 118, { ...comesLeft, y: 178, shade: false }],
         feast("feast_table_2"),
-        ["jesus", 232, 122, { ...comesLeft, y: 178 }],
       ]],
       [39, "Simon is not pleased. He thinks that Jesus must not know about all the wrong things she has done.", "home_room", [
         ...seated(["elder_red", 134, { shakes: true }], ["levi", 216, LEFT], ["man_blue", 290, LEFT]),
@@ -378,7 +378,7 @@ export const GROWING_GOSPELS = {
   "JHN.5": {
     pages: [
       [11, "“The man who made me well told me, ‘Pick up your mat and walk,’” he says. But he does not know who it was. Jesus has slipped away.", "bethesda_pools", [
-        ["sick_man_standing_joyful", 108, 112, { talks: true }],
+        ["healed_man_carries_mat", 108, 112, { talks: true }],
         ["leader_gray", 226, 114],
         ["leader_stern", 298, 118],
       ]],
