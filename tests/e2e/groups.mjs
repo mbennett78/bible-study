@@ -1,7 +1,7 @@
 // The questions that come after a group of chapters on a study path: nothing but Quick check in between, the
 // group's study at its end, and everything someone had already read, answered or finished still in its place.
 // Run: node tests/e2e/groups.mjs
-import { chromium, serve, check, finish } from "./harness.mjs";
+import { WELCOMED, chromium, serve, check, finish } from "./harness.mjs";
 
 const site = await serve();
 const browser = await chromium.launch();
@@ -12,6 +12,7 @@ const SAVED = {
   nasbBibleId: "x",
   setup: { done: true },
   welcomedBack: true,
+  studyWelcomed: WELCOMED,
   buddyMet: true,
   wordTipSeen: true,
   style: "masculine",
@@ -84,16 +85,26 @@ try {
     says(
       "after its last chapter the card has the group's questions",
       !(await page.isVisible("#groupLine")) &&
-        /Genesis 1–4: 8 questions/.test(await page.textContent("#devotionHint")),
+        /Genesis 1–4: 6 questions/.test(await page.textContent("#devotionHint")),
     );
+    await page.click('[data-readmode="plain"]');
+    await page.waitForTimeout(500);
+    says(
+      "Bible only keeps the study's questions, and puts the other study helps away",
+      (await page.isVisible("#triviaBtn")) &&
+        (await page.isVisible("#devotionBox")) &&
+        !(await page.isVisible("#journalBox")),
+    );
+    await page.click('[data-readmode="study"]');
+    await page.waitForTimeout(500);
     await page.click("#devotionBox > summary");
     says(
       "the row of buttons on top doesn't cover the first line",
       await page.evaluate(() => {
         const edge = (sel, side) =>
           document.querySelector(`#devotionInner ${sel}`).getBoundingClientRect()[side];
-        window.scrollBy(0, edge(".dg-scene", "top") - innerHeight / 2);
-        return edge(".dv-top", "bottom") <= edge(".dg-scene p", "top") + 1;
+        window.scrollBy(0, edge(".dv-top + *", "top") - innerHeight / 2);
+        return edge(".dv-top", "bottom") <= edge(".dv-top + *", "top") + 1;
       }),
     );
     says(
@@ -109,18 +120,18 @@ try {
       entry.part === "part:new-creation" &&
         (await page.getAttribute("#devotionBox", "data-status")) === "started",
     );
-    await page.go("GEN", 9);
+    await page.go("ISA", 5);
     says(
       "a group without a study asks about its chapters",
-      /Genesis 5–9: \d questions/.test(await page.textContent("#devotionHint")) &&
+      /Isaiah 1–5: \d questions/.test(await page.textContent("#devotionHint")) &&
         !(await page.evaluate(() => document.querySelector("#devotionBox").open)),
     );
     await page.click("#devotionBox > summary");
-    await page.write(0, "an answer on chapter 6");
+    await page.write(0, "an answer on chapter 1");
     says(
       "that answer is filed under its own chapter",
       Object.values(await page.entries()).some(
-        (e) => e.text === "an answer on chapter 6" && e.ref === "GEN.6" && e.study === "themes",
+        (e) => e.text === "an answer on chapter 1" && e.ref === "ISA.1" && e.study === "themes",
       ),
     );
     await page.click("#devotionInner .dv-finish");
@@ -132,7 +143,7 @@ try {
     await page.click("#devotionInner .dv-done button");
     says("and Undo takes that back", (await page.getAttribute("#devotionBox", "data-status")) === "started");
     await page.click("#devotionInner .dv-finish");
-    await page.go("GEN", 6);
+    await page.go("ISA", 1);
     says("a chapter with an answer keeps its own card", await page.isVisible("#devotionBox"));
     says(
       "nothing slides sideways",
@@ -156,7 +167,7 @@ try {
         .filter((e) => e.text || e.done)
         .every((e) => e.walk),
     );
-    await page.go("GEN", 9);
+    await page.go("ISA", 5);
     says("and the group starts blank", !(await page.getAttribute("#devotionBox", "data-status")));
     says("no page errors", !page.errors.length, page.errors.join(" | "));
     await page.context().close();
@@ -253,10 +264,10 @@ try {
     await page.context().close();
   }
 
-  // A group without a study of its own ends with an outside voice. Job 7 has no devotional of its own, and it's
+  // A group without a study of its own ends with an outside voice. Judges 12 has no devotional of its own, and it's
   // the first thing opened here, so the group has to wait for the book's questions to load.
   {
-    const page = await open({ width: 390, height: 844 }, on("chronological", ["JOB", 7]));
+    const page = await open({ width: 390, height: 844 }, on("chronological", ["JDG", 12]));
     await page.view("read");
     await page.waitForSelector("#devotionInner .dv-voice", { state: "attached" });
     await page.click("#devotionBox > summary");
@@ -267,7 +278,7 @@ try {
     );
     check(
       "it starts with where we are in the story",
-      (await page.textContent("#devotionInner .dg-scene")).includes("Eliphaz"),
+      (await page.textContent("#devotionInner .dg-scene")).includes("Gideon"),
     );
     const total = Number(/(\d+) questions/.exec(await page.textContent("#devotionHint"))?.[1]);
     check("the card counts every question", total === (await page.locator("#devotionInner .dv-q").count()));
@@ -275,8 +286,8 @@ try {
     await q.locator("[data-dv-write]").click();
     await q.locator("textarea").fill("like a text left unanswered");
     await page.waitForTimeout(800);
-    await page.go("JOB", 14);
-    await page.go("JOB", 7);
+    await page.go("JDG", 16);
+    await page.go("JDG", 12);
     check(
       "an answer to an outside voice's question is still there",
       (await page.locator(".dg-asks textarea").first().inputValue()) === "like a text left unanswered",
@@ -285,7 +296,7 @@ try {
       "answering only a question on the article starts the group",
       (await page.getAttribute("#devotionBox", "data-status")) === "started",
     );
-    await page.go("JOB", 3);
+    await page.go("1KI", 22);
     await page.click("#devotionBox > summary");
     const story = page.locator("#devotionInner .dg-story");
     check("a story waits folded", (await story.count()) === 1 && !(await story.locator("aside").isVisible()));
@@ -340,6 +351,80 @@ try {
     );
     check("split screen: no page errors", !page.errors.length, page.errors.join(" | "));
     await page.context().close();
+  }
+  // Questions that were rewritten: an answer to the old words is still there, with those words above it, and
+  // whoever had finished stays finished. The passage to compare opens beside the chapter, and ✕ leads back.
+  {
+    const idOf = (ref, ask) => {
+      let h = 5381;
+      for (const c of ask) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0;
+      return `dv-${ref}-${h.toString(36)}`;
+    };
+    const { PARTS } = await import("../../js/content/part-devotionals.js");
+    const was = PARTS["new-creation"].focus.was,
+      marsh = "Which question did this chapter ask before it was rewritten?";
+    const saved = (ref, ask, more) => [
+      idOf(ref, ask),
+      {
+        kind: "devotion",
+        ref: "GEN.4",
+        title: ask,
+        text: `My words on: ${ask}`,
+        created: DAY,
+        updated: DAY,
+        ...more,
+      },
+    ];
+    const entries = Object.fromEntries([
+      ...was.map((ask) => saved("part:new-creation", ask, { part: "part:new-creation", study: "themes" })),
+      saved("GEN.4", marsh, { study: "chronological" }),
+    ]);
+    const shown = (page) =>
+      page.$$eval("#devotionInner .dv-q", (all) =>
+        all.map((q) => [q.querySelector(".dv-ask").textContent, q.querySelector("textarea")?.value]),
+      );
+    const page = await open({ width: 390, height: 844 }, on("themes", ["GEN", 4], { entries }));
+    await page.view("read");
+    check(
+      "rewritten: whoever finished the old questions is still finished",
+      (await page.getAttribute("#devotionBox", "data-status")) === "done",
+    );
+    await page.click("#devotionBox > summary");
+    const old = await shown(page);
+    check(
+      "rewritten: every old answer shows under its own question",
+      was.every((ask) => old.some(([q, a]) => q === ask && a === `My words on: ${ask}`)),
+    );
+    await page.click("#devotionInner [data-dv-beside]");
+    await page.waitForTimeout(900);
+    check(
+      "the passage to compare opens in the split screen, beside the same chapter",
+      /John 21/.test(await page.textContent(".split-pane")) &&
+        (await page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")).last.book)) === "GEN",
+    );
+    await page.click(".split-pane .ws-close");
+    await page.waitForTimeout(900);
+    const top = await page.evaluate(
+      () => document.querySelector("#devotionInner [data-dv-beside]").getBoundingClientRect().top,
+    );
+    check("closing it leads back to the question", top > 100 && top < 800, String(top));
+    await page.context().close();
+
+    const other = await open({ width: 390, height: 844 }, on("chronological", ["GEN", 4], { entries }));
+    await other.view("read");
+    await other.click("#devotionBox > summary");
+    check(
+      "a group without a part keeps its old answers too",
+      (await shown(other)).some(([q, a]) => q === marsh && a === `My words on: ${marsh}`),
+    );
+    while (await other.locator("#devotionInner .dv-focus > .dv-q [data-dv-skip]").count())
+      await other.locator("#devotionInner .dv-focus > .dv-q [data-dv-skip]").first().click();
+    check(
+      "answering or skipping every question finishes it",
+      (await other.getAttribute("#devotionBox", "data-status")) === "done",
+    );
+    check("rewritten: no page errors", ![...page.errors, ...other.errors].length);
+    await other.context().close();
   }
 } catch (e) {
   stopped = e;

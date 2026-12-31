@@ -1,7 +1,7 @@
 // Short Bible studies: opening one, answering, reading its passage and coming back, finishing a session, and
 // saving the study to start over. Also My Bible, which opens on everywhere they've read, with This study a tap away.
 // Run: node tests/e2e/shortstudies.mjs
-import { chromium, serve, check, finish } from "./harness.mjs";
+import { WELCOMED, chromium, serve, check, finish } from "./harness.mjs";
 
 const WHEN = "2026-11-20T00:00:00Z";
 const SAVED = {
@@ -12,6 +12,7 @@ const SAVED = {
   wordTipSeen: true,
   style: "chapel",
   lookPicked: true,
+  studyWelcomed: WELCOMED,
   activePath: "chronological",
   pathStarted: { chronological: WHEN },
   pathRead: { chronological: { "GEN.1": WHEN } },

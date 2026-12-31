@@ -690,4 +690,166 @@ export const GROUP_SCENES = {
       talk: "Who has come down out of the stands for you?",
     },
   },
+  "1CO.4": {
+    scene:
+      "Corinth was a busy port city in Greece. Paul had lived there a year and a half (Acts 18:11). Now he's across the sea in Ephesus, and people from Chloe's household bring him news: the church is quarreling. Some say that they follow Paul, some Apollos, some Peter. So before he answers any of their questions, he starts there.",
+  },
+  "1CO.7": {
+    scene:
+      "Paul has heard more. There is a case of sexual sin that the church has let pass, and believers are taking each other to court. Then he turns to a letter that they sent him. Its first questions are about home: marriage, being single, and what to do when a husband or wife doesn't believe.",
+  },
+  "1CO.10": {
+    scene:
+      "The next question in their letter is about dinner. Animals were offered in the temples of Corinth, and some of that meat ended up on tables. May a Christian eat it? Some said yes without a second thought. Others couldn't, after years of worshiping those gods. Paul spends three chapters on it, because it's really about each other.",
+  },
+  "1CO.14": {
+    scene:
+      "Now Paul turns to what happens when they meet. They gather in homes and share a meal, and it isn't going well. Some eat early and others go hungry. Some gifts are admired and others are overlooked. In the middle of it all comes chapter 13. We hear it at weddings now, but it was written to a church that was arguing.",
+    story: {
+      kind: "From a film",
+      title: "The dinner that nobody was going to enjoy",
+      read: "In Babette's Feast, a Danish film from 1987, two sisters look after the little church that their father started. The people have grown old together, and they've grown sour. Quarrels from decades ago keep coming up. Then the sisters' housemaid, Babette, wins ten thousand francs in the lottery, and asks to cook them all one real French dinner.",
+      more: "It worries them. It seems too rich, so they agree to eat without saying a word about the taste. But one guest hasn't heard about that, and he can't hide how good it is. Course by course, the room warms up. By the end, the old quarrels have been put down. Babette paid for all of it. It's only a story, but Paul was writing to a church that had made its supper into something that divided people. He tells them to “wait for one another” (11:33).",
+      from: [
+        {
+          who: "Matt White, SJ, The Jesuit Post, December 11, 2014",
+          url: "https://thejesuitpost.org/2014/12/advent-on-film-babettes-feast-the-gift-of-reconciliation/",
+        },
+      ],
+      talk: "When has a meal mended something between people you know?",
+    },
+  },
+  "1CO.16": {
+    scene:
+      "Some in Corinth were saying that the dead aren't raised. Paul saves this for near the end, and answers with what he was told himself, and with a list of people who saw Jesus alive. Most of them could still be asked. Then the letter comes down to earth: a collection for the poor, travel plans, and greetings from friends.",
+  },
+  "2CO.3": {
+    scene:
+      "Things have been hard since the last letter. Paul made a visit that hurt, then wrote “through many tears” (2:4). He'd been in such trouble in Asia that he thought he would die. He went looking for Titus, who was to bring news from Corinth, and couldn't rest until he found him. This is the most personal of his letters.",
+  },
+  "2CO.5": {
+    scene:
+      "Some people in Corinth were wondering about Paul. If God had sent him, why was his life so hard? He doesn't hide any of it. He says that he's a clay jar with a treasure inside. His body is wearing out like an old tent. He tells them why he keeps going, and what he believes is waiting.",
+  },
+  "2CO.7": {
+    scene:
+      "Paul asks the Corinthians to open their hearts to him, the way he has to them. Then he finishes the story that he began in chapter 2. He was in Macedonia, worn out and afraid, when Titus finally walked in. The news was good. The hard letter had hurt them, but it had also brought them back.",
+  },
+  "2CO.9": {
+    scene:
+      "Paul is gathering money for poor believers in Jerusalem, most of them Jewish. The people giving are mostly not. Corinth had promised to help the year before and hadn't finished. The churches of Macedonia, up north, had almost nothing themselves and begged to be part of it. Paul tells each church about the other.",
+  },
+  "2CO.13": {
+    scene:
+      "The mood changes here. Other teachers have come to Corinth. They're impressive speakers, and they say that Paul isn't: strong in his letters, weak in person. He feels silly defending himself, so he does it backward. He makes a list of the things that went wrong. He's planning a third visit, and hopes that it will be a gentle one.",
+  },
+  "EPH.3": {
+    scene:
+      "Paul writes as a prisoner. Ephesus, where he once spent about three years (Acts 20:31), was one of the great cities of the Roman world. Some of the oldest copies of this letter don't name the city, so it may have been passed from church to church. He starts with a prayer, and with two peoples who have become one family.",
+  },
+  "EPH.6": {
+    scene:
+      "The first half of the letter was about what God has done. Now Paul gets to Monday morning: how to talk, how to be angry, how to live with a husband, wife, children, parents, and, in that world, masters and slaves. He's in chains as he writes. He ends with a soldier's gear, piece by piece.",
+  },
+  "PHP.4": {
+    scene:
+      "Philippi was a Roman colony in Macedonia. Its church began with Lydia, who sold purple cloth, and a jailer (Acts 16). Now Paul is the one locked up, with guards around him, and not sure whether he'll live. His friends have sent him a gift, and Epaphroditus nearly died bringing it. This is Paul's thank-you note. It's full of joy.",
+  },
+  "COL.4": {
+    scene:
+      "Colossae was a small city in a river valley, with Laodicea and Hierapolis close by. Paul had never met most of these believers. Epaphras, one of their own, told them about Jesus, then came to see Paul in prison. He was worried: some teachers were saying that Christ wasn't enough. Paul writes back, and asks them to trade letters with Laodicea.",
+  },
+  "1TH.3": {
+    scene:
+      "Paul had been in Thessalonica only a short time when a mob formed, and his friends sent him away by night (Acts 17). He had left brand-new believers behind in a hostile city, and couldn't get back. At last he sent Timothy to find out. Timothy has just returned, and this letter is Paul's relief. It may be the oldest letter we have from him.",
+  },
+  "1TH.5": {
+    scene:
+      "With the good news, Timothy seems to have brought a worry. Some of the believers had died, and their friends were grieving. Would the dead miss the Lord's return? Paul answers so that they can comfort one another. Then he ends with a string of short lines, the kind of thing you could tape to a refrigerator.",
+    story: {
+      kind: "A true story",
+      title: "A table prayer from a terrible year",
+      read: "Martin Rinkart was a pastor in Eilenburg, a walled town in Germany, during the Thirty Years' War. Refugees crowded in, and food ran out. Then came the plague. The other pastors died or left, until he was the only one. Some days he buried as many as fifty people. One of the people who died was his wife.",
+      more: "He gave away nearly all the food and clothes he could get. When an army demanded a huge ransom from the town, he went out to plead with its captain, and the price came down. Then, when peace seemed near at last, he wrote a few lines for his children to sing at the dinner table. In English they begin, “Now thank we all our God.” Paul doesn't say to give thanks for every circumstance. He says to give thanks “in every circumstance” (5:18).",
+      from: [
+        {
+          who: "Dan Graves, Christian History Institute, read December 2026",
+          url: "https://christianhistoryinstitute.org/dailystory/permalink/despite-dire-circumstances-martin-rinkart-wrote-a-hymn-of-thanks",
+        },
+      ],
+      talk: "What is the difference between being thankful for something and being thankful in it?",
+    },
+  },
+  "2TH.3": {
+    scene:
+      "Not long after the first letter, there's new trouble in Thessalonica. The pressure hasn't let up. Someone has been saying that the Day of the Lord has already come, and there may even be a letter going around with Paul's name on it. Some people have stopped working. Paul writes to calm them, and signs it in his own handwriting.",
+  },
+  "1TI.3": {
+    scene:
+      "Timothy was a young man when he began to travel with Paul (Acts 16). Now Paul has gone on to Macedonia and left him in Ephesus, with a big job: teachers there are leading people off track. Paul hopes to come soon. In case he's late, he writes down how a church should pray, and what to look for in its leaders.",
+  },
+  "1TI.6": {
+    scene:
+      "This is still the older man writing to the younger one, and it gets practical. Don't let anyone look down on you for being young. How should you speak to an older man? Who looks after the widows? What about people who think that religion is a way to get rich? Paul even tells Timothy to take care of his stomach.",
+  },
+  "2TI.4": {
+    scene:
+      "Paul is in chains again, and this time he doesn't expect to get out. Winter is coming. Most people have left him, and only Luke is there. So he writes to Timothy, whom he calls his dear child, and asks him to come quickly. He'd like his cloak, his scrolls, and Mark. Many readers think of this as his last letter.",
+  },
+  "TIT.3": {
+    scene:
+      "Crete is a long island south of Greece. Paul had been there with Titus, and left him behind to finish the work: find good leaders for the church in every town. It wasn't an easy place. Paul even quotes a Cretan poet who called his own people liars. His letter is short, and it's about what good teaching looks like at home.",
+  },
+  "JAS.2": {
+    scene:
+      "The writer calls himself only James, a servant. Many think that he was the brother of Jesus who led the church in Jerusalem. He writes to Jewish believers scattered far from home. Some are poor, and some are being treated badly. His letter is a lot like Proverbs, short and plain, and it keeps asking whether what we believe shows.",
+  },
+  "JAS.5": {
+    scene:
+      "James has just said that faith shows in what people do. Now he picks some places to look: what we say, what we quarrel about, how we talk about tomorrow, and how the rich treat the people who work their fields. His readers know those fields from the wrong side. He ends with the sick, the wandering, and prayer.",
+  },
+  "1PE.2": {
+    scene:
+      "Peter writes to people scattered across what is now Turkey. He calls them foreigners and exiles. They're being talked about and shut out because they follow Jesus, and it may get worse. He once denied that he knew Jesus himself. Before he tells them how to live, he tells them who they are.",
+  },
+  "1PE.5": {
+    scene:
+      "Peter keeps coming back to one question: what do you do when people treat you badly and you haven't done anything wrong? His readers live with neighbors, and sometimes with a husband or wife, who don't share their faith. He sends the letter with Silvanus, from a place he calls “Babylon.” Many think that he means Rome. Mark is with him.",
+  },
+  "2PE.3": {
+    scene:
+      "This letter is written as a goodbye. Peter says that he'll soon lay his body aside like a tent, and he wants his friends to remember a few things after he's gone. Two problems worry him. False teachers are using people, and others are laughing: Jesus said that He was coming back, so where is He?",
+  },
+  "1JN.2": {
+    scene:
+      "This letter has no name on it and no greeting. Christians from early on have believed that John wrote it, as an old man. He calls his readers “little children.” Something painful has happened: a group has left the church, and those who stayed are shaken. He starts with what he heard, saw and touched himself.",
+  },
+  "1JN.5": {
+    scene:
+      "The people who left are still on everyone's mind. How can those who stayed know that they belong to God? John doesn't build an argument step by step. He circles, coming back to the same few things: believe in Jesus, do what is right, love one another. Near the end he says why he wrote, so that they may know.",
+  },
+  "REV.3": {
+    scene:
+      "John is on Patmos, a small island off the coast of what is now Turkey, “because of the word of God” (1:9). He's told to write down what he sees and send it to seven churches. They were real places, on a loop of roads that a messenger could travel. Each gets a letter from Jesus, who knows its street and its troubles.",
+  },
+  "REV.5": {
+    scene:
+      "The letters are finished, and a door is standing open in heaven. John's readers had a ruler in Rome with a throne and crowds who praised him. Here is another throne, and everything that lives is singing around it. There's a scroll that no one can open, and John cries. This is the picture to hold on to in all that comes next.",
+  },
+  "REV.9": {
+    scene:
+      "The Lamb begins to open the seals, one at a time, and hard things come: war, hunger, death. Then trumpets. Some of it sounds like the plagues of Egypt. Christians have read them as John's own time, as all of history, or as days still to come. In between, a crowd too large to count praises God, and His people's prayers rise up to Him.",
+  },
+  "REV.14": {
+    scene:
+      "Before the last trumpet, John is handed a little scroll to eat, sweet and then bitter. Then come some of the strangest pictures in the book: two witnesses, a woman, a dragon, two beasts. Behind them is an old story, of an enemy who fights God's people and loses. The first readers were being asked to hold on.",
+  },
+  "REV.18": {
+    scene:
+      "Seven bowls are poured out, and then a city falls. John calls it Babylon, the empire that had burned Jerusalem long before. Many think that his first readers heard “Rome.” Everyone who got rich from the city stands at a distance and cries. The list of what they sold is long: gold, silk, wheat, horses, and last of all, human lives.",
+  },
+  "REV.22": {
+    scene:
+      "After all the noise there's a wedding. Then come the last battles, a judgment, and a new heaven and a new earth. Christians have long read the thousand years of chapter 20 in different ways. Where it ends up is plainer. A garden opened the Bible, and here a tree of life grows again, in a city, and God lives with His people.",
+  },
 };

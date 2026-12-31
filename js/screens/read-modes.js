@@ -10,7 +10,7 @@ import { keepingVerse, setMargin } from "./drawers.js";
 import { updateFollow } from "./follow-along.js";
 import { keyRef } from "./my-reading.js";
 import { railMode } from "./navigation.js";
-import { passTabs, tabFor } from "./open-passages.js";
+import { addTab, passTabs, tabFor } from "./open-passages.js";
 import { goToVerse, openPicker } from "./passage-picker.js";
 import { goToPlace } from "./place.js";
 import {
@@ -180,6 +180,26 @@ export function showBeside(page) {
   goToVerse(1);
 }
 
+// Opens another passage in the split screen, next to the chapter being read. "back" is called once, when they
+// close it.
+let afterSplit = null;
+export function showPassageBeside(book, chapter, verse, back) {
+  addTab(book, chapter, verse);
+  pickReadMode("split");
+  splitChoose(`${book}.${chapter}`);
+  goToVerse(1);
+  afterSplit = { from: `${store.get("last").book}.${store.get("last").chapter}`, back };
+}
+
+// ✕ on the split screen. If a question sent them there and they're still on its chapter, they go back to it.
+function closeSplit() {
+  const { from, back } = afterSplit || {},
+    { book, chapter } = store.get("last");
+  afterSplit = null;
+  pickReadMode(beforeSplit);
+  if (from === `${book}.${chapter}`) setTimeout(back, 300);
+}
+
 // Someone new, who has read nothing yet, starts on Bible only, so the first page isn't too much at once.
 // Study Bible is one tap away.
 export function startSimply() {
@@ -231,7 +251,7 @@ export function initReadModes() {
       if (v) store.set("splitSpots", v);
       return store.get("splitSpots");
     },
-    onClose: () => pickReadMode(beforeSplit),
+    onClose: closeSplit,
     choose: splitChoose,
     chooseVersion: (v) => {
       store.set("splitVersion", v);

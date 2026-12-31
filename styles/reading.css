@@ -100,6 +100,16 @@ dialog::backdrop { background: rgb(0 0 0 / .3); }
 
 /* Reader extras */
 .path-banner {
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 12px;
   font-size: .8rem;
   color: var(--accent);
   background: var(--accent-soft);
@@ -107,6 +117,14 @@ dialog::backdrop { background: rgb(0 0 0 / .3); }
   padding: 8px 12px;
   margin-bottom: 12px;
 }
+.path-banner[hidden] { display: none; }
+.path-banner small { flex: 1 0 100%; font-size: .78rem; }
+.path-banner strong { font-size: .95rem; }
+.pb-go { margin-left: auto; font-size: .85rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.pb-marks { display: none; flex: 1; gap: 4px; max-width: 160px; }
+.pb-marks i { flex: 1; height: 6px; border: 1px solid currentColor; border-radius: 3px; }
+.pb-marks .on { background: currentColor; }
+@media (min-width: 560px) { .pb-marks { display: flex; } }
 .visit-line { font-size: .78rem; color: var(--muted); margin: 0 0 14px; min-height: 1em; }
 .fav-btn { background: none; border: 0; padding: 6px; color: var(--line); margin-right: auto; }
 .fav-btn svg { width: 26px; height: 26px; display: block; }
@@ -345,8 +363,11 @@ body.hide-visits #visitLine { display: none; }
   color: var(--text);
   box-shadow: 0 1px 4px rgb(0 0 0 / .15);
 }
+/* Bible only puts the study helps away. On a Bible study, its Quick check and questions stay at the end of the chapter. */
 body.plain-reading #passageArt, body.plain-reading #bookIntro,
-body.plain-reading #studyNotes:not(.ref-drawer:not([hidden]) > *), body.plain-reading .study-tools,
+body.plain-reading #studyNotes:not(.ref-drawer:not([hidden]) > *),
+body.plain-reading #pathBanner[hidden] ~ .study-tools,
+body.plain-reading .study-tools > :not(.is-check),
 body.plain-reading #flourish, body.plain-reading .visit-line, body.plain-reading .word-tip {
   display: none !important;
 }

@@ -51,6 +51,7 @@ try {
               nasbBibleId: "x",
               setup: { done: true },
               buddyMet: true,
+              studyWelcomed: { general: "2099", chronological: "2099", themes: "2099", audience: "2099" },
               activePath: "chronological",
               ...o,
             }),

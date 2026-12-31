@@ -37,6 +37,7 @@ try {
             apiBibleKey: "k",
             nasbBibleId: "x",
             setup: { done: true },
+            studyWelcomed: { general: "2099", chronological: "2099", themes: "2099", audience: "2099" },
             buddyMet: true,
           }),
         );

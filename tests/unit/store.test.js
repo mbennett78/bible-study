@@ -230,3 +230,37 @@ test("favorite songs follow someone to their other devices, and stay off once ta
   store.mergeFrom({ songs: { abide: "2026-01-01T00:00:00.000Z" } });
   assert.deepEqual(store.allSongs(), ["amazing"]);
 });
+
+test("an answer written by hand survives two devices, and a study saved on the other one", async () => {
+  const { store } = await import(`../../js/core/store.js?hand=${Date.now()}`);
+  const wait = () => new Promise((r) => setTimeout(r, 5));
+  const id = "dv-GEN.1-hand",
+    ink = (n) => ({ t: "ink", n, s: [{ c: "#000", z: 4, d: "1,1,5" }] });
+  store.saveEntry(id, { kind: "devotion", ref: "GEN.1", study: "themes", title: "Why?", text: "Typed" });
+  store.saveEntry("dv-GEN.1-other", { kind: "devotion", ref: "GEN.1", title: "Who?", text: "Mine" });
+  const older = store.snapshot(); // the other device, before the drawing
+  await wait();
+  store.saveEntry(id, { pics: [ink(1)] });
+  const drawn = store.snapshot();
+  store.mergeFrom(older);
+  assert.deepEqual(
+    [store.entry(id).text, store.entry(id).pics.length],
+    ["Typed", 1],
+    "the later one wins, whole",
+  );
+  assert.equal(store.entry("dv-GEN.1-other").text, "Mine");
+
+  // This device saves the study. The other one, not knowing, had added a second drawing a moment before.
+  await wait();
+  const updated = new Date().toISOString();
+  await wait();
+  store.archivePath("themes", [id]);
+  const late = structuredClone(drawn);
+  Object.assign(late.entries[id], {
+    pics: [ink(1), ink(2)],
+    updated,
+  });
+  store.mergeFrom(late);
+  const kept = store.allEntries().find((e) => e.walk);
+  assert.deepEqual([kept.text, kept.pics.length], ["Typed", 2]);
+});
