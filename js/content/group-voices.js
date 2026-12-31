@@ -294,8 +294,8 @@ export const GROUP_VOICES = {
           by: "Juliana Breines is a social and health psychologist who has studied self-compassion and stress.",
           from: [
             {
-              who: "Juliana Breines, Psychology Today, November 24, 2013",
-              url: "https://www.psychologytoday.com/us/blog/in-love-and-war/201311/why-do-we-blame-victims",
+              who: "Juliana Breines, Greater Good, April 8, 2014",
+              url: "https://greatergood.berkeley.edu/article/item/why_do_we_blame_victims",
             },
           ],
         },
@@ -2785,7 +2785,7 @@ export const GROUP_VOICES = {
             "Chapter 5 says the same thing about Enoch, Noah's great-grandfather (5:22).",
           ],
           ["Think it through", "Why do you think the people of Le Chambon didn't see themselves as heroes?"],
-          ["Compare", "What do the Samaritan, the village and Noah have in common?"],
+          ["Compare", "What do the villagers have in common with the people the King thanks?"],
           [
             "Pull it together",
             "Can a person love God without it showing in how they treat others, and why do you think so?",
@@ -2811,10 +2811,10 @@ export const GROUP_VOICES = {
         },
         connect: {
           before: 4,
-          at: "LUK.10",
-          verses: "25-37",
-          title: "The one who stopped",
-          read: "A man who knew the law well asked Jesus how to have eternal life. They agreed on the two great commandments, to love God and to love your neighbor. Then the man asked, “And who is my neighbor?”\nJesus answered with a story. A traveler was robbed and left half dead beside the road. A priest saw him and went by on the other side, and so did a Levite. Then a Samaritan came along. Most Jews and Samaritans had nothing to do with each other. This one stopped, bandaged the man's wounds, took him to an inn and paid for his care. Jesus asked which of the three had been a neighbor, and then He said, “Go and do likewise.”",
+          at: "MAT.25",
+          verses: "31-40",
+          title: "“When did we see You?”",
+          read: "Near the end of His life, Jesus tells His friends about a day when all the nations will stand before a King. The King thanks some of them for what they did for Him. He was hungry, and they fed Him. He was sick, and they looked after Him. “I was a stranger,” He says, “and you took Me in.”\nThey are surprised. They don't remember doing any of that for Him, and they ask, “Lord, when did we see You?” The King tells them, “whatever you did for one of the least of these brothers of Mine, you did for Me.” They had only been helping the person in front of them.",
         },
         live: {
           try: "Do one kind thing that you've been meaning to do, and do it before you talk about it.",
@@ -2823,7 +2823,7 @@ export const GROUP_VOICES = {
         side: {
           before: 5,
           title: "Love that does something",
-          read: "The priest and the Levite both saw the man on the road. What set the Samaritan apart is that he stopped. He gave up his time and his money, and he didn't ask if the man deserved it.\nNoah had a huge job to do, and it kept his family and the animals alive. The people of Le Chambon opened their doors, again and again. None of them made a speech about it.\nThis is where the two great commandments meet. Noah loved God, and we can see it because he did what God asked. The Samaritan loved his neighbor, and we can see it because he stopped. Love, in the Bible, is something that you can watch a person do.",
+          read: "The people in Jesus' story didn't know that they had done anything special. They saw somebody hungry or sick, and they helped. They weren't keeping count, and they weren't doing it to be thanked.\nNoah had a huge job to do, and it kept his family and the animals alive. The people of Le Chambon opened their doors, again and again. None of them made a speech about it.\nThis is where the two great commandments meet. Noah loved God, and we can see it because he did what God asked. The people whom the King thanks loved their neighbors, and He tells them that they were loving Him, too. Love, in the Bible, is something that you can watch a person do.",
         },
       },
     },
@@ -3129,7 +3129,7 @@ export const GROUP_VOICES = {
           before: 3,
           title: "Would they like carrots?",
           read: "Susan Fiske studies how we see one another. She and Lasana Harris showed people photographs while a scanner watched their brains. One part of the brain usually becomes active when we think about another person's mind. When people looked at someone who was homeless, that part stayed unusually quiet. It was as if they were not quite seeing a person.",
-          more: "Then the researchers added one small question. They asked if the person in the picture would like a certain vegetable. That was all. To answer it, you have to imagine what it's like to be that person, sitting down to a meal, with likes and dislikes of their own. And the quiet part of the brain became active again.\nA question about vegetables doesn't fix anybody's troubles, and Fiske is careful about that. It didn't make people think more highly of someone's abilities. But it did help them to see that somebody was there. The angel's questions to Hagar are bigger than that, of course. They are about her past and her future, and he waits for her to answer.",
+          more: "In some early research, they added one small question. They asked if the person in the picture would like a certain vegetable. That was all. To answer it, you have to imagine what it's like to be that person, sitting down to a meal, with likes and dislikes of their own. And the quiet part of the brain became active again.\nA question about vegetables doesn't fix anybody's troubles, and Fiske is careful about that. It didn't make people think more highly of someone's abilities. But it did help them to see that somebody was there. The angel's questions to Hagar are bigger than that, of course. They are about her past and her future, and he waits for her to answer.",
           by: "Susan Fiske is a psychologist at Princeton University who has studied prejudice for many years.",
           from: [
             {
