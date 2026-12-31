@@ -435,7 +435,7 @@ const nets = (chapter) =>
       {
         from: 10,
         words:
-          "Jesus says to Simon Peter, “Do not be afraid.” He tells him, “From now on you will catch men.” They leave everything and follow Him.",
+          "Jesus says to Simon Peter, “Do not be afraid.” He tells him, “From now on you will catch men.”",
         seconds: 11,
         parts: [backdrop("calling_fishermen")],
       },
@@ -1519,7 +1519,7 @@ const calling = (chapter) =>
       {
         from: 1,
         words:
-          "Jesus is in the wilderness without food for forty days. The devil tempts Him, but He answers with God’s word.",
+          "God’s Spirit leads Jesus into the wilderness. He has no food for forty days. Then the devil comes to tempt Him to do wrong.",
         seconds: 11,
         parts: [backdrop("jesus_temptation_wilderness")],
       },

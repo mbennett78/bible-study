@@ -1995,7 +1995,7 @@ const OLD_TESTAMENT = {
         "wilderness_desert_road",
         [
           ["joshua", 128, 118, { talks: true }],
-          ["old_man_joyful", 62, 112, { talks: true, start: 3 }],
+          ["man_green", 62, 112, { talks: true, start: 3 }],
           ["man_blue_sad", 236, 108, LEFT],
           ["boy_scared", 300, 84, LEFT],
         ],

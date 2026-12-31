@@ -60,7 +60,7 @@ export const CHAPTER_TITLES = {
   "JER.36": "The king burns the scroll",
   "JER.38": "Jeremiah is pulled from the well",
   "MRK.7": "A little girl, and a man who cannot hear",
-  "LUK.4": "Jesus says no to the devil",
+  "LUK.4": "Jesus begins His work",
   "JHN.7": "Come to Jesus and drink",
   "ACT.4": "Peter and John keep telling",
   "ACT.11": "They are called Christians",
