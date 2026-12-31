@@ -3519,7 +3519,8 @@ const MORE_SCENES = {
         [
           ["philip_apostle", 98, 114],
           ["young_man_standing_blue", 214, 110, { ...LEFT, comes: 1 }],
-          ["man_green", 280, 108, { ...LEFT, comes: 1, talks: true }],
+          ["friend_gold", 274, 108, { ...LEFT, comes: 1, talks: true }],
+          ["youth_rust", 330, 96, { ...LEFT, y: 182, comes: 1 }],
         ],
       ],
       [
@@ -4060,7 +4061,9 @@ const MORE_SCENES = {
         [
           ["jesus_adult_solemn", 150, 122],
           ["angel_standing", 262, 114, { ...LEFT, comes: 1 }],
-          ["fox", 56, 54, { y: 194, loop: "", comes: -1 }],
+          ["fox", 62, 54, { y: 196, loop: "", comes: -1 }],
+          ["lion_calm", 40, 72, { y: 166, loop: "breathe" }],
+          ["sparrow", 206, 26, { y: 186, loop: "" }],
         ],
         { light: 262 },
       ],
