@@ -772,11 +772,9 @@ const jordan = (chapter) =>
         words: "The river is in the way. The priests go first, carrying the ark of the covenant.",
         seconds: 8,
         parts: [
-          backdrop("nile_shore"),
-          someone("man_blue", 66, { y: 190, size: 100, comes: -1 }),
-          someone("elder_red", 206, { y: 190, size: 100, comes: -1 }),
-          put("ark_of_the_covenant", 136, 182, 84, { ...air, comes: -1 }),
-          someone("joshua_armored_neutral", 288, { y: 192, size: 106, flip: true }),
+          backdrop("river_bank"),
+          put("priests_carry_ark", 132, 194, 172, { ...air, comes: -1 }),
+          someone("joshua_armored_neutral", 300, { y: 194, size: 104, flip: true }),
         ],
       },
       {
@@ -789,17 +787,7 @@ const jordan = (chapter) =>
         from: 17,
         words: "The priests stand still in the middle, and all the people cross on dry ground.",
         seconds: 14,
-        parts: [
-          backdrop("wilderness_desert_road"),
-          put("parted_sea_right_wall", 330, 192, 150, { ...air, wide: true }),
-          someone("man_blue", 116, { y: 150, size: 76 }),
-          someone("elder_red", 226, { y: 150, size: 76 }),
-          put("ark_of_the_covenant", 172, 146, 64, air),
-          someone("joshua_armored_neutral", 60, { size: 96 }),
-          someone("youth_rust", 128, { size: 84, goes: 1 }),
-          someone("young_woman_standing_gold", 196, { size: 88, goes: 1 }),
-          put("lamb", 244, 197, 42, { loop: "breathe", goes: 1 }),
-        ],
+        parts: [backdrop("jordan_all_cross")],
       },
     ],
   );
@@ -1770,7 +1758,13 @@ const calf = (chapter) =>
         from: 19,
         words: "The stone tablets lie in pieces. The people have done a great wrong.",
         seconds: 8,
-        parts: [backdrop("moses_broken_tablets_on_ground", { hush: true })],
+        parts: [
+          // From his sad face down to the pieces on the ground.
+          paint(`<image href="img/kids/moses_broken_tablets_tall.webp" width="360" height="360"/>`, {
+            held: [0, -150],
+            at: { "0-14": [0, -8], "64-100": [0, -158] },
+          }),
+        ],
       },
       {
         from: 31,

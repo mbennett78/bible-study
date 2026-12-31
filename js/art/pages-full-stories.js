@@ -2563,7 +2563,7 @@ const OLD_TESTAMENT = {
       [
         1,
         "All the people have crossed the Jordan River. God tells Joshua to choose twelve men, one from each tribe.",
-        "nile_shore",
+        "river_bank",
         [
           ["joshua", 86, 118, { talks: true }],
           ["man_blue", 184, 106, LEFT],
@@ -2574,7 +2574,7 @@ const OLD_TESTAMENT = {
       [
         8,
         "Each man carries a big stone from the middle of the river.",
-        "nile_shore",
+        "river_bank",
         [
           ["man_blue", 90, 110],
           ["stones", 144, 66, { loop: "" }],
@@ -2586,17 +2586,15 @@ const OLD_TESTAMENT = {
       [
         18,
         "The priests carry the ark out of the river, and the water comes rushing back.",
-        "nile_bank",
+        "river_bank",
         [
-          ["ark_of_covenant_gold", 180, 110, { y: 186, loop: "" }],
-          ["elder_red", 82, 112],
-          ["man_green", 278, 110],
+          ["priests_carry_ark", 170, 176, { y: 194, loop: "", comes: -1 }],
         ],
       ],
       [
         20,
         "Joshua sets up the twelve stones. One day children will ask about them, and hear how God dried up the river.",
-        "nile_shore",
+        "river_bank",
         [
           ["stones", 156, 104, { loop: "" }],
           ["stones", 214, 86, { loop: "" }],

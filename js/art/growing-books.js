@@ -198,7 +198,7 @@ export const GROWING = {
       [
         1,
         "Joshua and all the people camp beside the Jordan River. The land God promised is on the other side.",
-        "nile_shore",
+        "river_bank",
         [
           ["joshua_armored_neutral", 84, 114, { talks: true }],
           ["man_green", 186, 106, LEFT],

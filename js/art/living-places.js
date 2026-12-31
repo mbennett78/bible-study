@@ -134,7 +134,6 @@ const LIVING_PLACES = {
   risen_jesus_tomb_sunrise: () => [holy(55, 72, 84)],
   empty_tomb_sunrise: () => [holy(78, 62, 80, "#fff1c0", 0.45)],
   garden_at_night: () => [holy(259, 17, 46, "#eaf0ff", 0.55)],
-  moses_burning_bush_spotted: () => [ember(242, 70, 56)],
   moses_kneels_by_bush: () => [ember(268, 100, 50)],
   furnace_fourth_figure: () => [ember(262, 160, 56), holy(310, 96, 54, "#fff3c4", 0.45)],
   peter_first_denial: () => [ember(180, 150, 46)],
