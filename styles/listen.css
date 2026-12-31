@@ -1,0 +1,167 @@
+/* Read aloud: the bar above the Bible text, and its settings. Off, the bar has Read aloud, the size of the
+   words and More. On (body.reads-aloud), it has Pause, Start over, Stop and More, and stays in view. */
+.listen-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.listen-play, .listen-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 14px 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: 600 .95rem/1.15 var(--sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.listen-play { border-color: transparent; background: var(--accent); color: var(--bg); }
+.listen-play[hidden], .listen-btn[hidden] { display: none; }
+.listen-bar button svg { flex: none; width: 20px; height: 20px; }
+#listenMore svg { order: 1; }
+#listenMore { padding: 6px 8px 6px 14px; }
+#listenMore[aria-expanded="true"] { background: var(--accent-soft); }
+#listenMore[aria-expanded="true"] svg { rotate: 180deg; }
+body.reads-aloud #listenMore { margin-left: auto; }
+
+/* On: the bar stays just under the top of the page, while the words scroll under it. */
+body.reads-aloud .listen-bar {
+  position: sticky;
+  top: var(--top-h, 60px);
+  z-index: 4;
+  padding-block: 4px;
+  box-shadow: 0 3px 10px rgb(0 0 0 / .14);
+  transition: top .28s ease; /* along with the header */
+}
+body.reads-aloud.bars-away .listen-bar { top: calc(var(--top-h, 60px) - var(--top-slide, 0px) + var(--top-clear)); }
+/* On a phone each button is a small picture with its name under it, so all four fit in one row. */
+@media (max-width: 519.98px) {
+  body.reads-aloud .listen-bar { gap: 2px; padding-inline: 4px; }
+  body.reads-aloud .listen-bar > button {
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 1px;
+    min-height: 48px;
+    margin: 0;
+    padding: 3px 4px;
+    border-color: transparent;
+    border-radius: 12px;
+    font-size: .74rem;
+  }
+  body.reads-aloud .listen-bar #listenMore svg { order: 0; }
+}
+
+/* ---------- The settings, one under the other ---------- */
+.listen-choices {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: -2px;
+  width: min(400px, 100% + 4px);
+  max-height: var(--room, 60dvh); /* down to the bottom menu (fitChoices in js/screens/read-aloud.js) */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 14px 10px;
+  border: 2px solid var(--box, var(--accent));
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 10px 30px rgb(0 0 0 / .28);
+}
+.listen-choices[hidden], .lc-row[hidden], .lc-note[hidden] { display: none; }
+#view-read .listen-bar:has(> .listen-choices:not([hidden])) { z-index: 12; } /* above Buddy and the tabs */
+.lc-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  background: inherit;
+  font: 700 1.05rem var(--sans);
+}
+.lc-close, .voice-pick button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: 600 .95rem var(--sans);
+}
+.lc-close { border-color: transparent; background: var(--accent-soft); color: var(--accent); font-weight: 700; white-space: nowrap; }
+.voice-pick button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--bg); }
+.lc-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  min-height: 56px;
+  padding: 5px 0;
+  border-top: 1px solid var(--line);
+  font-size: 1rem;
+}
+.lc-row > span:first-child { flex: 1 1 0; min-width: 72px; font-weight: 600; }
+.lc-row small { display: block; color: var(--muted); font-size: .85rem; font-weight: 400; line-height: 1.3; }
+.lc-row small[hidden] { display: none; }
+.lc-row select {
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: 600 1rem var(--sans);
+}
+.lc-row input[type="range"] { width: 150px; accent-color: var(--accent); }
+.lc-row input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: none;
+  width: 50px;
+  height: 30px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--line);
+  transition: background .2s;
+}
+.lc-row input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / .25);
+  transition: transform .2s;
+}
+.lc-row input[type="checkbox"]:checked { background: var(--accent); }
+.lc-row input[type="checkbox"]:checked::after { transform: translateX(20px); }
+.lc-note { margin: 0; padding: 10px 0 2px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+
+@media (max-width: 430px) {
+  .voice-pick { gap: 6px 5px; }
+  .voice-pick > span:first-child { min-width: 42px; }
+  .voice-pick button { padding: 8px 10px; }
+}
+@media (max-width: 359.98px) {
+  .voice-pick > span:first-child { flex-basis: 100%; }
+}
+
+/* Whose words are being read, and how to hear a verse again */
+.hearing { margin: -6px 0 12px; color: var(--muted); font-size: .92rem; }
+.hearing[hidden] { display: none; }
+/* After a natural voice finishes a chapter: one big button for the next one */
+.read-on { display: block; width: 100%; min-height: 64px; margin: 18px 0 6px; border: 0; border-radius: 18px; background: var(--accent); color: var(--bg); font: 700 1.25rem var(--sans); }
+.read-on[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { body.reads-aloud .listen-bar { transition: none; } }

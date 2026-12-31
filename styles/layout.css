@@ -314,9 +314,9 @@ dialog:modal:not(.quest, .side, .ink-sheet, .story-book) {
 
 /* Read page: three areas above the text (open passages, study buttons, read aloud), each in
    its own box, outlined in the look's color. Open passages has a thicker, stronger outline. */
-.listen-bar, .listen-bar.is-folded {
+.listen-bar {
   margin: 0 0 14px;
-  padding: 10px 12px 12px;
+  padding: 8px 12px;
   border: 2px solid var(--box, var(--accent));
   border-radius: 16px;
   background: var(--surface);
@@ -324,8 +324,7 @@ dialog:modal:not(.quest, .side, .ink-sheet, .story-book) {
 
 /* Dark mode only darkens Fishing Boat and For kids (gray outlines there); every other look keeps its own color. */
 :root:not([data-style="masculine"]):not([data-style="animated"]) { --box: var(--accent); }
-.listen-bar.is-folded { padding: 8px 12px; }
-.study-btns button, .pt, .listen-more {
+.study-btns button, .pt, .listen-btn {
   border-color: color-mix(in srgb, var(--box, var(--accent)) 45%, var(--surface));
 }
 .pt.is-on, .jump-btn { border-color: var(--box, var(--accent)); }
@@ -453,17 +452,8 @@ body.ref-drawer-out .pull-tabs { z-index: 15; right: min(440px, 100vw - 44px); }
 #textLess { font-size: .85rem; }
 #textMore { font-size: 1.1rem; }
 .text-btns button:disabled { opacity: .4; }
-.text-btns + .listen-more { margin-left: 0; }
 @media (max-width: 430px) {
-  .listen-bar.is-folded { gap: 6px; padding: 8px; }
-  .listen-bar.is-folded .listen-play {
-    padding-left: 10px;
-    padding-right: 12px;
-    gap: 6px;
-    font-size: .92rem;
-    white-space: nowrap;
-  }
-  .listen-bar.is-folded .listen-more { padding: 8px 9px; white-space: nowrap; }
+  .listen-bar { gap: 6px; padding: 8px; }
   .text-btns { gap: 4px; }
   .text-btns button { min-width: 36px; padding: 0 4px; }
 }
@@ -835,9 +825,8 @@ body:not([data-view="read"]) .pass-bar .pt-go { padding-right: 14px; }
 @media (max-width: 699.98px) and (max-height: 499.98px) { .pass-bar { margin-bottom: -6px; } }
 @media (max-width: 430px) { .pass-bar { padding-left: 8px; padding-right: 8px; } }
 @media (max-width: 388px) {
-  .listen-bar.is-folded { gap: 4px; padding: 8px 6px; }
+  .listen-bar { gap: 4px; padding: 8px 6px; }
   .text-btns button { min-width: 34px; }
-  .listen-bar.is-folded .listen-more { padding: 8px 6px; }
 }
 
 /* The four study buttons, in the look's own soft colors, between two lines. */

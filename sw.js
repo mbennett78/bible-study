@@ -11,7 +11,7 @@ const SHELL = [
   "icons/icon.svg", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
   "js/app.js", "js/config.js", "js/opening.js", "js/preload.js", "js/vendor/supabase.js",
   ...inFolder("styles", [
-    "base", "navigation", "study", "maps", "settings", "reading", "looks", "print", "buddy", "games", "season-art", "home",
+    "base", "navigation", "study", "maps", "settings", "reading", "listen", "looks", "print", "buddy", "games", "season-art", "home",
     "pictures", "moving-stories", "picture-book", "story-book", "journal", "journal-book", "kids-look", "teaching", "layout",
   ], "css"),
   ...inFolder("styles/fonts", ["schoolbook-regular", "schoolbook-italic", "schoolbook-bold", "schoolbook-bolditalic", "kalam-regular", "kalam-bold"], "woff2"),
