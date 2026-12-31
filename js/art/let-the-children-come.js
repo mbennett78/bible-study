@@ -1,5 +1,6 @@
 // Jesus welcomes the little children, a rich young man goes away sad, and blind Bartimaeus is healed
 // (Mark 10:13-52).
+import { seenFrom } from "./baby-moses.js";
 import { backdrop, changes, paint, put, someone, storybook } from "./picture-book.js";
 import { fromTo, onFoot, timeline, walking } from "./real-motion.js";
 import { shine } from "./scenery.js";
@@ -8,7 +9,6 @@ const LEFT = { flip: true };
 const air = { shade: false };
 const still = { loop: "" };
 const at = (place, ...parts) => [backdrop(place), ...parts];
-const home = (...parts) => at("flat_roof_home", ...parts);
 const road = (...parts) => at("river_road", ...parts);
 const gate = (...parts) => at("ancient_fortress_gate", ...parts);
 
@@ -18,22 +18,26 @@ const walkIn = (seconds, people, from, arrive) =>
     walking(seconds, [put(name, x + from, 192, size, { ...still, ...options })], [[0.3 + i * 0.12, x + from, 192], [arrive + i * 0.25, x, 192]], { step: 0.5 + i * 0.03, held: [-from, 0] }),
   );
 
+// Jesus sits on the hill under the olive trees. Families come up to Him in small groups, near and far.
+const hill = (...parts) => at("hill_country_olive_fig_trees", ...parts);
 const COME = 11;
-const familiesCome = () => home(
-  someone("jesus", 268, { size: 116, ...LEFT }),
-  ...walkIn(COME, [["young_woman_joyful_blue", 60, 106], ["boy_standing", 108, 78], ["girl_joyful", 156, 80], ["young_man_standing", 200, 104]].reverse(), -230, 5.4),
-);
-const RUN = 11;
-const childrenCome = () => home(
-  paint(shine(196, 120, 110, "#fff0c0", 0.7), { loop: "glow" }),
-  someone("young_woman_joyful_blue", 40, { size: 106 }),
-  someone("jesus", 200, { size: 120, ...LEFT }),
-  ...[["boy_standing", 150, 82, 88], ["girl_joyful", 116, 82, 74]].map(([name, x, size, start], i) =>
-    walking(RUN, [put(name, start - 20, 194, size, still)], [[0.8 + i * 0.7, start - 20, 194], [3.6 + i * 0.9, x, 194]], { step: 0.3, hop: 6, held: [x - start + 20, 0] }),
-  ),
-  walking(RUN, [put("samuel_boy", 340, 194, 82, { ...LEFT, ...still })], [[1.2, 340, 194], [4.6, 254, 194]], { step: 0.3, hop: 6, held: [-86, 0] }),
-  someone("young_woman_joyful_gold", 326, { size: 104, ...LEFT }),
-);
+const arrives = (people, from, start) =>
+  people.map(([name, x, y, size, options = {}], i) => walking(COME, [put(name, x + from, y, size, { ...still, ...options })], [[start + i * 0.2, x + from, y], [start + 5.4 + i * 0.3, x, y]], { step: 0.5 + i * 0.03, held: [-from, 0] }));
+const familiesCome = () => [seenFrom([210, 100, 1.2], [180, 100, 1], hill(
+  ...arrives([["young_man_standing", 158, 158, 76], ["young_woman_standing_gold", 116, 162, 78]], -190, 1.6),
+  put("jesus_sitting_talking", 284, 190, 106, { ...LEFT, loop: "breathe" }),
+  ...arrives([["girl_joyful", 186, 194, 80], ["boy_standing", 140, 198, 78], ["young_woman_joyful_blue", 92, 194, 108]], -230, 0.3),
+))];
+const stop = () => [seenFrom([180, 100, 1.02], [128, 112, 1.36], hill(
+  put("jesus_sitting_talking", 316, 176, 88, { ...LEFT, loop: "breathe" }),
+  someone("james_son_of_zebedee_worried", 246, { size: 102, y: 182, ...LEFT }), someone("peter_open_sad", 188, { size: 112, y: 194, ...LEFT }),
+  someone("young_woman_worried_blue", 46, { size: 106, y: 186 }), someone("boy_scared", 124, { size: 76, y: 190 }), someone("girl_scared", 88, { size: 82, y: 198 }),
+))];
+const letThem = () => [seenFrom([232, 100, 1.4], [170, 104, 1.04], hill(
+  someone("james_son_of_zebedee_worried", 322, { size: 94, y: 172, ...LEFT }), someone("peter_open_sad", 278, { size: 104, y: 182, ...LEFT }),
+  someone("jesus_adult_solemn", 196, { size: 124, y: 194, ...LEFT }),
+  ...changes("boy_scared", "boy_standing", 58, 45, { size: 80, y: 186 }), ...changes("girl_scared", "girl_joyful", 104, 50, { size: 82, y: 197 }),
+))];
 
 const KNEEL = 11;
 const runsUp = () => road(
@@ -107,11 +111,11 @@ const follows = () => at("ancient_city_street",
 export const childrenAndBartimaeus = (chapter) =>
   storybook(chapter, "children", "Families bring their children to Jesus, and the disciples try to stop them. Jesus welcomes the children and blesses them. A rich young man goes away sad. Then a blind man named Bartimaeus calls out to Jesus, and Jesus gives him his sight.", [
     { from: 13, words: "Families bring their little children to Jesus. They want Him to place His hands on them.", seconds: COME, parts: familiesCome() },
-    { from: 13, words: "But the disciples tell them to stop.", seconds: 9, parts: home(someone("jesus", 316, { size: 112, ...LEFT }), someone("james_son_of_zebedee_worried", 254, { size: 104, ...LEFT }), someone("peter_open_sad", 196, { size: 108, ...LEFT }), someone("young_woman_worried_blue", 40, { size: 106 }), someone("boy_scared", 88, { size: 78 }), someone("girl_scared", 130, { size: 80 })) },
-    { from: 14, words: "Jesus sees it, and He is not pleased with them. “Let the little children come to Me, and do not hinder them!” He says.", seconds: 11, parts: home(someone("jesus_adult_solemn", 180, { size: 122, ...LEFT }), someone("peter_open_sad", 264, { size: 106, ...LEFT }), someone("james_son_of_zebedee_worried", 322, { size: 102, ...LEFT }), ...changes("boy_scared", "boy_standing", 50, 45, { size: 80 }), ...changes("girl_scared", "girl_joyful", 98, 50, { size: 82 })) },
-    { from: 14, words: "Come, little ones! “For the kingdom of God belongs to such as these,” Jesus says.", seconds: RUN, parts: childrenCome() },
-    { from: 15, words: "“Truly I tell you, anyone who does not receive the kingdom of God like a little child will never enter it.”", seconds: 11, parts: at("jesus_teaches_children") },
-    { from: 16, words: "He takes the children in His arms. He places His hands on them, and He blesses them.", seconds: 12, parts: at("jesus_welcomes_blesses_children") },
+    { from: 13, words: "But the disciples tell them to stop.", seconds: 9, parts: stop() },
+    { from: 14, words: "Jesus sees it, and He is not pleased with them. “Let the little children come to Me, and do not hinder them!” He says.", seconds: 11, parts: letThem() },
+    { from: 14, words: "Come, little ones! “For the kingdom of God belongs to such as these,” Jesus says.", seconds: 11, parts: [seenFrom([230, 88, 1.8], [180, 100, 1.02], [backdrop("jesus_teaches_children")])] },
+    { from: 15, words: "“Truly I tell you, anyone who does not receive the kingdom of God like a little child will never enter it.”", seconds: 11, parts: [seenFrom([176, 84, 2], [150, 96, 1.5], [backdrop("jesus_welcomes_blesses_children")])] },
+    { from: 16, words: "He takes the children in His arms. He places His hands on them, and He blesses them.", seconds: 12, parts: [seenFrom([172, 96, 1.5], [180, 100, 1], [backdrop("jesus_welcomes_blesses_children")])] },
     { from: 17, words: "Then a man runs up and kneels down. “Good Teacher,” he asks, “what must I do to inherit eternal life?”", seconds: KNEEL, parts: runsUp() },
     { from: 19, words: "Jesus tells him God’s commandments. “Teacher,” he replies, “all these I have kept from my youth.”", seconds: 10, parts: road(someone("jesus", 108, { size: 120 }), someone("peter_open", 42, { size: 106 }), someone("rich_young_man", 226, { size: 108, ...LEFT }), someone("john_apostle", 316, { size: 104, ...LEFT })) },
     { from: 21, words: "Jesus looks at him and loves him. “Go, sell everything you own and give to the poor, and you will have treasure in heaven. Then come, follow Me.”", seconds: 13, parts: at("rich_young_ruler") },

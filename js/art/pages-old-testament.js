@@ -16,7 +16,6 @@ import {
   storybook,
   together,
 } from "./picture-book.js";
-import { FALL_SECONDS, THROW_SECONDS, giantIsDown, stoneHits } from "./goliath-falls.js";
 import {
   BACKWARD_SECONDS,
   BUILD_SECONDS,
@@ -114,20 +113,26 @@ import {
   wormComes,
 } from "./jonah-and-the-vine.js";
 import {
+  ANIMALS_SECONDS,
   DAY_SECONDS,
   DUST_SECONDS,
+  FILL_SECONDS,
+  FRUIT_SECONDS,
   GROW_SECONDS,
   LAND_SECONDS,
   LEAP_SECONDS,
   LIGHT_SECONDS,
   SWORD_SECONDS,
+  animalsCome,
   dayAndNight,
   dustToMan,
   fishAndBirds,
+  foodForAll,
   guardedGarden,
   landRises,
   lightComes,
   plantsGrow,
+  seaAndSkyFill,
   theyLeave,
 } from "./in-the-beginning.js";
 import { furnace } from "./friends-in-the-fire.js";
@@ -146,13 +151,13 @@ import { rebekahAtTheWell } from "./rebekah-at-the-well.js";
 import { ruthAndBoaz } from "./ruth-and-boaz.js";
 import { wiseKingSolomon } from "./wise-king-solomon.js";
 import { naamanInTheRiver } from "./naaman-in-the-river.js";
-import { babyMosesPages } from "./baby-moses.js";
+import { babyMosesPages, seenFrom } from "./baby-moses.js";
+import { davidPages } from "./david-and-goliath.js";
 import { samsonStory } from "./samson.js";
 import { BREAK_SECONDS, tabletsBreak } from "./tablets-break.js";
 import {
   altar,
   beam,
-  dreamCloud,
   flames,
   house,
   moon,
@@ -273,8 +278,8 @@ const creation = (chapter) =>
       {
         from: 20,
         words: "On the fifth day, God fills the sea with fish and the sky with birds.",
-        seconds: 10,
-        parts: [backdrop("creation_day5_fish_birds")],
+        seconds: FILL_SECONDS,
+        parts: seaAndSkyFill(),
       },
       {
         from: 22,
@@ -286,17 +291,8 @@ const creation = (chapter) =>
         from: 24,
         words:
           "On the sixth day, God makes the animals: big ones, little ones, and even the ones that crawl on the ground.",
-        seconds: 11,
-        parts: [
-          backdrop("creation_meadow"),
-          put("camel", 58, 166, 92, { loop: "breathe" }),
-          put("cow", 148, 172, 84, { loop: "breathe", wait: 2 }),
-          put("lion", 246, 172, 90, { loop: "breathe", wait: 1 }),
-          put("donkey", 322, 172, 88, { flip: true, loop: "breathe", wait: 3 }),
-          put("lamb", 104, 198, 48, HOPS),
-          put("fox", 196, 198, 50, { loop: "breathe", wait: 1 }),
-          put("goat", 292, 200, 54, { flip: true, loop: "breathe", wait: 2 }),
-        ],
+        seconds: ANIMALS_SECONDS,
+        parts: animalsCome(),
       },
       {
         from: 26,
@@ -309,16 +305,8 @@ const creation = (chapter) =>
         from: 29,
         words:
           "God gives them plants and fruit to eat. He looks at everything He has made, and it is very good!",
-        seconds: 11,
-        parts: [
-          backdrop("creation_meadow"),
-          paint(beam(180, 230)),
-          put("fig_tree", 268, 186, 112, { loop: "sway", wait: 2 }),
-          put("grapevine_growing", 84, 190, 84, { loop: "sway" }),
-          put("wheat_and_barley", 176, 184, 82, { loop: "sway", wait: 1 }),
-          put("wildflowers", 136, 200, 48, { loop: "sway" }),
-          put("lamb", 218, 200, 48, HOPS),
-        ],
+        seconds: FRUIT_SECONDS,
+        parts: foodForAll(),
       },
     ],
   );
@@ -327,7 +315,6 @@ const creation = (chapter) =>
 // the animals come. The LORD shuts the door, the water lifts the ark, and the storm tosses it. Then the
 // wind, the mountain, the raven and the dove, and they all come out. What moves: noah-and-the-ark.js.
 // Day, then evening, again and again.
-const mornings = { "0-14": [0, 0, 0], "24-38": [0, 0, 1], "48-62": [0, 0, 0], "76-100": [0, 0, 1] };
 const noah = (chapter) =>
   storybook(
     chapter,
@@ -828,7 +815,7 @@ const jonah = (chapter) =>
         from: { "JON.1": 1 },
         words: "God tells Jonah to go to the big city of Nineveh. The people there are doing wrong.",
         seconds: 9,
-        parts: [backdrop("hills_dusk"), paint(beam(180, 170)), someone("jonah", 180, { size: 118 })],
+        parts: [seenFrom([180, 100, 1], [180, 116, 1.34], [backdrop("hills_dusk"), paint(beam(180, 170)), someone("jonah", 180, { size: 118 })])],
       },
       {
         from: { "JON.1": 3 },
@@ -1558,155 +1545,12 @@ const abram = (chapter) =>
 // Goliath shouts, and Israel is afraid (1 Samuel 17:8-11, 24). David brings food and hears him
 // (17:20-23). He tells Saul that he will go (17:32), picks five smooth stones, and
 // comes in the name of the Lord with only a sling (17:40-49).
-const valley = () => backdrop("ancient_battle_armies_distance"); // the two armies on their hills
-// Ten round cheeses in a pile on a cloth, in front of (x, y).
-const cheeses = (x, y) =>
-  `<ellipse cx="${x}" cy="${y + 3}" rx="50" ry="9" fill="#f4ead6" stroke="#5b3a1e" stroke-width="1.4"/>` +
-  [4, 3, 2, 1]
-    .map((many, row) =>
-      Array.from(
-        { length: many },
-        (_, i) =>
-          `<g transform="translate(${x + (i - (many - 1) / 2) * 20} ${y - row * 11})"><path d="M-9.5 -7 V 0 C -9.5 5, 9.5 5, 9.5 0 V -7 Z" fill="#edc463" stroke="#5b3a1e" stroke-width="1.4"/><ellipse cy="-7" rx="9.5" ry="3.8" fill="#fbe6a4" stroke="#5b3a1e" stroke-width="1.4"/></g>`,
-      ).join(""),
-    )
-    .join("");
 const giant = (chapter) =>
   storybook(
     chapter,
     "giant",
     "A giant named Goliath shouts at God's people, and they are afraid. David is only a boy, but he trusts God to help him. He picks five smooth stones. Goliath comes closer, and David swings his sling. The stone hits, and God's people are safe.",
-    [
-      {
-        from: 1,
-        words:
-          "God’s people stand on one hill. Their enemies, the Philistines, stand on another hill. The valley is in between.",
-        seconds: 12,
-        parts: [together([valley()], { around: [180, 40], at: { 0: [0, 0, 1, 1], 100: [0, 0, 1, 1.12] } })],
-      },
-      {
-        from: 4,
-        words: "A giant named Goliath shouts at God’s people, and they are afraid.",
-        seconds: 10,
-        parts: [
-          valley(),
-          someone("goliath", 272, { size: 168, y: 192, flip: true }),
-          someone("man_green_sad", 46, { size: 86 }),
-          someone("youth_rust_sad", 94, { size: 78 }),
-          someone("man_blue_sad", 140, { size: 84 }),
-        ],
-      },
-      {
-        from: 16,
-        words: "Every morning and every evening, Goliath comes out again. He does this for forty days!",
-        seconds: 14,
-        parts: [
-          valley(),
-          paint(shadow(0.42), { at: mornings }),
-          paint(starlight(14, 40), { at: mornings }),
-          someone("goliath", 180, { size: 168, y: 192 }),
-        ],
-      },
-      {
-        from: 17,
-        words:
-          "Jesse, David’s father, gives him roasted grain and ten loaves of bread to take to his brothers. There are ten cheeses for their commander too.",
-        seconds: 12,
-        parts: [
-          backdrop("hill_country_olive_fig_trees"),
-          someone("old_man_joyful", 66, { size: 114 }),
-          someone("david", 136, { size: 100, flip: true }),
-          put("grain_basket", 196, 190, 54),
-          put("bread_basket", 246, 192, 48),
-          paint(cheeses(306, 186)),
-        ],
-      },
-      {
-        from: 20,
-        words: "David gets up early. He leaves the sheep with a keeper, and off he goes!",
-        seconds: 10,
-        parts: [
-          backdrop("desert_road_dawn"),
-          paint(shadow(0.4), { at: leaves(5, 70) }),
-          someone("man_green", 62, { size: 110 }),
-          put("lamb", 118, 194, 52, { loop: "breathe" }),
-          put("lamb", 166, 190, 46, { loop: "breathe", wait: 2, flip: true }),
-          someone("david", 246, { size: 102 }),
-          put("bread_basket", 306, 192, 48),
-        ],
-      },
-      {
-        from: 31,
-        words:
-          "King Saul hears about David and sends for him. “Your servant will go and fight him!” David says.",
-        seconds: 9,
-        parts: [
-          backdrop("wilderness_desert_road"),
-          paint(tent(312, 170, 0.9)),
-          someone("saul_talking", 98, { size: 122 }),
-          someone("david_determined_sling", 204, { size: 100, flip: true }),
-        ],
-      },
-      {
-        from: 33,
-        words: "“You are just a boy,” Saul tells David. Goliath has been a fighter since he was young.",
-        seconds: 11,
-        parts: [
-          backdrop("wilderness_desert_road"),
-          paint(dreamCloud("valley_empty_hill", 236, 58, [142, 84]), { at: shows(20, 40) }),
-          put("goliath", 236, 96, 82, { ...air, at: shows(20, 40) }),
-          someone("saul_sad", 104, { size: 124 }),
-          someone("david_determined_sling", 196, { size: 84, flip: true }),
-        ],
-      },
-      {
-        from: 40,
-        words: "David picks five smooth stones from the stream.",
-        seconds: 7,
-        parts: [
-          backdrop("stream_ford"),
-          someone("david_determined_sling", 120, { size: 116 }),
-          paint(
-            [150, 162, 174, 156, 168]
-              .map(
-                (x, i) =>
-                  `<ellipse cx="${x}" cy="${184 + (i > 2 ? 7 : 0)}" rx="5.4" ry="4" fill="#b9b3a8" stroke="#5b3a1e" stroke-width="1.4"/>`,
-              )
-              .join(""),
-          ),
-        ],
-      },
-      {
-        from: 41,
-        words: "Goliath comes closer with his spear and shield. David says he comes in the name of the LORD.",
-        seconds: 10,
-        parts: [backdrop("david_faces_goliath")],
-      },
-      {
-        from: 48,
-        words: "David runs to meet him and slings a stone. It hits Goliath on the forehead!",
-        seconds: THROW_SECONDS,
-        parts: stoneHits(),
-      },
-      {
-        from: 49,
-        words: "Down goes the giant! Goliath falls facedown on the ground.",
-        seconds: FALL_SECONDS,
-        parts: giantIsDown(),
-      },
-      {
-        from: 52,
-        words: "God’s people shout. God has saved them!",
-        seconds: 8,
-        parts: [
-          valley(),
-          someone("david", 180, { size: 114 }),
-          someone("man_green", 92, { size: 104 }),
-          someone("man_blue", 268, { size: 102, flip: true }),
-          someone("youth_rust", 326, { size: 90, flip: true }),
-        ],
-      },
-    ],
+    davidPages(),
     4,
   );
 
