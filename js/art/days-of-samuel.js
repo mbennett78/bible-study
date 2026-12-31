@@ -52,12 +52,7 @@ export const cowsBringTheArk = () => {
 };
 // "The sons of Israel took their father Jacob in the carts Pharaoh had sent to carry him, along with their children and
 // wives." (Genesis 46:5)
-export const wagonsToEgypt = () => {
-  const inWagon = (name, x, size, options) => put(name, x, 163, size, { ...still, shade: false, ...options });
-  const scene = downTheRoad(ROLLS, DESERT_ROAD, [["ox", 236, 92, 182], ["ox", 296, 96, 194]], { step: 0.6, hop: 0.7 });
-  const wagon = rollingCart(ROLLS, 98, { riders: [inWagon("young_woman_standing_gold", 60, 84), inWagon("jacob_older_staff", 104, 92), inWagon("boy_standing", 142, 66)] });
-  return [...scene.slice(0, -2), wagon, ...scene.slice(-2)];
-};
+export const wagonsToEgypt = () => downTheRoad(ROLLS, DESERT_ROAD, [["ox_wagon", 186, 330, 196]], { step: 0.6, hop: 0.7 });
 
 /* ---------- Samuel's robe tears (15:27) ---------- */
 // A torn piece of cloth; (x, y) is where the hand holds it.

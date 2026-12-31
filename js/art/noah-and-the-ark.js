@@ -284,6 +284,8 @@ const ramp = (x, y, size) => { const at = spot(x, y, size); return { foot: at([1
 const upTheRamp = (ark, size, at) => [[at + 1.4, ...ark.step, Math.min(0.5, 30 / size)], [at + 2, ...ark.inside, Math.min(0.2, 12 / size)]];
 const gray = (opacity) => paint(`<rect width="360" height="200" fill="#27324f" opacity="${opacity}"/>`);
 
+// The rain clouds come a little lower on each page, from the day God speaks (7:4) to the day the door shuts (7:16).
+const rainClouds = (y) => paint(`<image href="img/kids/storm_bank.webp" x="-40" y="${y}" width="440" height="122"/>`, { loop: "drift" });
 // "Two by two", up the ramp and into the ark (7:8-9). They come from the side where the ramp is, so they
 // walk straight up it, and Noah stands out of their way on the other side.
 const ARK_AT = [168, 178, 178];
@@ -299,7 +301,8 @@ const goIn = (name, size, starts, stands, y = 190) =>
 const noahWatches = () => someone("noah_relieved_joy", 42, { y: 194, size: 100 });
 export const twoByTwo = () => [
   backdrop("green_pasture"),
-  paint(`<rect width="360" height="200" fill="#27324f"/>`, { at: { "0": [0, 0, 0.05], "80-100": [0, 0, 0.3] } }),
+  paint(`<rect width="360" height="200" fill="#27324f"/>`, { at: { "0": [0, 0, 0.12], "80-100": [0, 0, 0.3] } }),
+  rainClouds(-78),
   put("noahs_ark", ...ARK_AT),
   noahWatches(),
   ...goIn("horse", 72, -3, 214), ...goIn("camel", 80, 0.3, 300, 184), ...goIn("goat", 56, 3.4), ...goIn("cow", 72, 6), ...goIn("sheep", 52, 8.4),
@@ -307,7 +310,7 @@ export const twoByTwo = () => [
 export const everyKind = () => {
   const at = spot(...ARK_AT);
   return [
-    backdrop("green_pasture"), gray(0.3), put("noahs_ark", ...ARK_AT),
+    backdrop("green_pasture"), gray(0.3), rainClouds(-68), put("noahs_ark", ...ARK_AT),
     noahWatches(),
     ...goIn("donkey", 66, -3, 214), ...goIn("lion", 78, 0.3, 296, 184), ...goIn("fox", 50, 3.8),
     // The birds fly in at the windows under the roof.
@@ -330,7 +333,7 @@ export const familyGoesIn = () => {
   const who = [["noah_walking", 104], ["noahs_wife_basket", 98], ["noah_son_green_calm", 104], ["noah_daughter_green_nervous", 98], ["noah_son_blue_calm", 104], ["noah_daughter_teal_calm", 98], ["noah_son_gold_basket", 104], ["noah_daughter_rose_nervous", 98]];
   const [SHUTS, SHUT] = [15.6, 17.8];
   return [
-    backdrop("green_pasture"), gray(0.36),
+    backdrop("green_pasture"), gray(0.36), rainClouds(-56),
     put("noahs_ark_doorway", ...place),
     ...doorSwings(at, FAMILY_SECONDS, [0, 1], [SHUTS, SHUT]),
     ...who.map(([name, size], i) => {
@@ -491,10 +494,10 @@ export const rainbowInTheClouds = () => {
 // The clouds gather while Noah looks up (7:4).
 export const cloudsGather = () => {
   const move = timeline(CALM_SECONDS);
-  // A bank of dark clouds comes down over the hills.
-  const clouds = paint(`<image href="img/kids/storm_bank.webp" x="-40" y="-40" width="440" height="122"/>`, { pace: "linear", held: [0, -90], at: move(fromTo(0, CALM_SECONDS, 24), (t) => [4 * Math.sin(t * 0.7), -90 * (1 - ease(Math.min(1, t / 8)))]) });
+  // The first dark clouds come over the hills.
+  const clouds = paint(`<image href="img/kids/storm_bank.webp" x="-40" y="-40" width="440" height="122"/>`, { pace: "linear", held: [0, -90], at: move(fromTo(0, CALM_SECONDS, 24), (t) => [4 * Math.sin(t * 0.7), -90 + 44 * ease(Math.min(1, t / 8))]) });
   return [
-    backdrop("hill_country_olive_fig_trees"), paint(`<rect width="360" height="200" fill="#27324f"/>`, { at: { "0-10": [0, 0, 0], "75-100": [0, 0, 0.34] } }),
+    backdrop("hill_country_olive_fig_trees"), paint(`<rect width="360" height="200" fill="#27324f"/>`, { at: { "0-10": [0, 0, 0], "75-100": [0, 0, 0.12] } }),
     clouds,
     put("noahs_ark", 250, 184, 158),
     someone("noah_worried_storm", 96, { size: 116 }),

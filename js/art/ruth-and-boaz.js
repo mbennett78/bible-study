@@ -76,14 +76,18 @@ const leaveSomeForRuth = () => at(FIELD, someone("youth_rust", 112, { size: 98 }
   })),
 );
 
+const bringsItHome = () => traveling(11, [["ruth_carries_barley", 126 - 200, 114]], 200, [0.300, 5]);
+
 /* ---------- Ruth 3 ---------- */
 const TOSS = 12;
 // A wooden fork with a long handle, held at (0, 0).
 const FORK = prop("fork", -18, -10, 98, 60);
 const THROWS = [0.800, 3.400, 6, 8.600];
 const winnows = () => at("hills_dusk",
-  paint(heap(232, 190, 0.900)), someone(BOAZ, 128, { size: 118 }),
-  paint(FORK, { around: [0, 0], held: [146, 146, 1, 1, 0], at: timeline(TOSS)([0, ...THROWS.flatMap((t) => [t - 0.300, t + 0.150, t + 1.100]), TOSS], (t) => [146, 146, 1, 1, THROWS.some((s) => Math.abs(t - s - 0.150) < 0.010) ? -42 : 0]) }),
+  paint(heap(214, 192, 0.900)), put("boaz_winnows", 128, 194, 118, still),
+  // The fork goes down into the heap and up again; both his hands are on the handle.
+  paint(FORK, { around: [0, 0], held: [147, 107, 1, 1, 44], at: timeline(TOSS)([0, ...THROWS.flatMap((t) => [t - 0.300, t + 0.250, t + 1.300]), TOSS], (t) => [147, 107, 1, 1, THROWS.some((s) => Math.abs(t - s - 0.250) < 0.010) ? -14 : 44]) }),
+  put("hands_gripping", 128, 194, 118, { ...still, shade: false }),
   ...THROWS.flatMap((start) => [
     // The good grain is heavy and falls back on the heap,
     paint(`<g fill="#f1c95c" stroke="#a97a1f" stroke-width=".600">${Array.from({ length: 22 }, (_, i) => `<ellipse cx="${Math.round(5.2 * Math.sqrt(i) * Math.cos(i * 2.4))}" cy="${Math.round(4 * Math.sqrt(i) * Math.sin(i * 2.4))}" rx="3.600" ry="2.200"/>`).join("")}</g>`, {
@@ -107,9 +111,8 @@ const sleepsByTheGrain = () => at(NIGHT,
   walking(QUIET, [put(RUTH, 390, 194, 102, { ...still, ...LEFT })], [[0.800, 390, 194], [7, 286, 194]], { step: 0.900, hop: 0.800, held: [-104, 0] }),
 );
 const POURS = 11;
-const poursBarley = () => at("desert_road_dawn",
-  someone(BOAZ, 112, { size: 116 }), someone(RUTH_GLAD, 258, { size: 108, ...LEFT }), put("grain_basket", 184, 196, 66, still),
-  paint(shine(184, 164, 40, "#ffe9a8", 0.500), { loop: "glow" }),
+const givesHerBarley = () => at(NIGHT,
+  someone(BOAZ, 112, { size: 116 }), paint(heap(56, 178, 0.800)), someone("ruth_carries_barley", 236, { size: 112 }),
 );
 
 /* ---------- Ruth 4 ---------- */
@@ -138,7 +141,7 @@ const PAGES = {
     { from: 8, words: "Boaz is kind to Ruth. Stay in my field, he tells her, where you will be safe. When you are thirsty, drink from our water jars.", seconds: 11, parts: at(FIELD, someone(BOAZ, 110, { size: 118 }), put("water_pitcher", 180, 196, 50, still), someone(RUTH_GLAD, 254, { size: 110, ...LEFT })) },
     { from: 14, words: "At mealtime he calls her over to eat with them. There is bread and roasted grain, and she has some left over for Naomi.", seconds: 11, parts: at(FIELD, sheaf(326, 176, 64), someone(RUTH_GLAD, 92, { size: 108 }), someone(BOAZ, 272, { size: 114, ...LEFT }), paint(cloth(182, 188)), put("flatbread_plate", 182, 194, 50, still)) },
     { from: 15, words: "Then Boaz tells his workers to drop some stalks on purpose, so that Ruth will find plenty!", seconds: DROPS, parts: leaveSomeForRuth() },
-    { from: 18, words: "Ruth brings home a big load of barley. Naomi is so glad! Boaz is a close relative, she says. He is one who can help them.", seconds: 11, parts: at(HOME, someone(RUTH_GLAD, 108, { size: 112 }), put("grain_basket", 180, 196, 68, still), someone(NAOMI, 256, { size: 112, ...LEFT })) },
+    { from: 18, words: "Ruth brings home a big load of barley. Naomi is so glad! Boaz is a close relative, she says. He is one who can help them.", seconds: 11, parts: at(HOME, someone(NAOMI, 262, { size: 112, ...LEFT }), ...bringsItHome()) },
   ],
   "RUT.3": [
     { from: 1, words: "Naomi wants Ruth to have a happy home of her own. She tells her to put on her best clothes and go to see Boaz.", seconds: 11, parts: at(HOME, someone(NAOMI, 128, { size: 112 }), someone(RUTH, 236, { size: 112, ...LEFT })) },
@@ -146,7 +149,7 @@ const PAGES = {
     { from: 7, words: "That night Boaz lies down to sleep beside his heap of grain. Ruth comes very quietly and waits at his feet.", seconds: QUIET, parts: sleepsByTheGrain() },
     { from: 8, words: "In the middle of the night Boaz wakes up. Someone is there! “Who are you?” he asks. “I am your servant Ruth,” she says.", seconds: 11, parts: at(NIGHT, paint(heap(52, 178, 0.800)), someone("man_green_sad", 146, { size: 116 }), someone(RUTH, 262, { size: 108, ...LEFT })) },
     { from: 9, words: "She asks him to take care of her, as a close relative can. “Do not be afraid, my daughter,” says Boaz. He will do all he can.", seconds: 11, parts: at(NIGHT, paint(beam(190, 180, "#dfe6ff"), { loop: "glow" }), paint(heap(52, 178, 0.800)), someone(BOAZ, 146, { size: 116 }), someone(RUTH_GLAD, 250, { size: 108, ...LEFT })) },
-    { from: 15, words: "Before it is light, he gives her barley to carry home, six measures of it! He does not want her to go home with empty hands.", seconds: POURS, parts: poursBarley() },
+    { from: 15, words: "Before it is light, he gives her barley to carry home, six measures of it! He does not want her to go home with empty hands.", seconds: POURS, parts: givesHerBarley() },
     { from: 16, words: "Ruth tells Naomi everything. Now wait, says Naomi. Boaz will not rest until he has settled it today.", seconds: 11, parts: at(HOME, someone(RUTH_GLAD, 108, { size: 112 }), put("grain_basket", 180, 196, 62, still), someone(NAOMI, 252, { size: 112, ...LEFT })) },
   ],
   "RUT.4": [

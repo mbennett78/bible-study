@@ -54,18 +54,18 @@ const theLaw = () => [
 ];
 
 const HOME = 10;
-const goesHome = () => [backdrop("upper_room_windows"), walking(HOME, [put("daniel_serious", 392, 190, 124, LEFT)], [[0.4, 392, 190], [6.4, 176, 190]], { step: 0.54, held: [-216, 0] })];
+const goesHome = () => [backdrop("daniel_upper_room"), walking(HOME, [put("daniel_serious", 392, 190, 124, LEFT)], [[0.4, 392, 190], [6.4, 176, 190]], { step: 0.54, held: [-216, 0] })];
 
 // Morning, noon and evening at the open window.
 const threeTimes = () => [
-  backdrop("upper_room_windows"),
+  backdrop("daniel_upper_room"),
   paint(`<rect width="360" height="200" fill="#ffd79a" opacity=".3"/>`, { at: leaves(22, 36) }),
   paint(`<rect width="360" height="200" fill="#c4552f" opacity=".34"/>`, { at: shows(60, 80) }),
   put("daniel_kneeling", 118, 192, 132, { loop: "breathe" }),
 ];
 
 const FIND = 11;
-const theyFindHim = () => [backdrop("upper_room_windows"), put("daniel_kneeling_prayer", 92, 192, 134, { loop: "breathe" }), ...menWalk(FIND, 392, -160, [0.6, 5])];
+const theyFindHim = () => [backdrop("daniel_upper_room"), put("daniel_kneeling_prayer", 92, 192, 134, { loop: "breathe" }), ...menWalk(FIND, 392, -160, [0.6, 5])];
 
 // The king walks up and down, and the daylight goes.
 const PACE = 12;

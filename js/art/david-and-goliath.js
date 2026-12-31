@@ -146,6 +146,7 @@ const keepsTheLambSafe = () => ({
   parts: [
     seenFrom([190, 100, 1.05], [176, 112, 1.28], [
       backdrop("green_pasture"),
+      put("dream_bear", 300, 148, 76, { loop: "breathe", wait: 2 }), // a bear comes too, behind the lion (17:34)
       put("lamb", 80, 164, 40, { loop: "breathe", wait: 1 }),
       put("lamb", 100, 184, 50, { loop: "breathe" }),
       put("lion_fierce", 270, 186, 116, { loop: "breathe" }),

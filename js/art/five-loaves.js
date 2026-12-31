@@ -10,7 +10,6 @@ const LEFT = { flip: true };
 const hill = (parts) => [backdrop("hill_country_olive_fig_trees"), ...parts];
 const grass = (parts) => [backdrop("green_pasture"), ...parts];
 const philip = (mood, x, options = {}) => someone(`philip_apostle${mood}`, x, { size: 112, ...LEFT, ...options });
-const lunch = (x, y, size) => put("five_loaves_two_fish", x, y, size, air);
 
 // More and more people come over the hill, in the distance.
 const people = (x, y, wide) => paint(`<image href="img/kids/israel_crowd_calm.webp" x="${x}" y="${y - wide / 4}" width="${wide}" height="${wide / 4}"/>`);
@@ -28,9 +27,9 @@ const looksUp = () => [
 const BRINGS = 10;
 const bringsTheBoy = () => hill([
   people(196, 146, 220),
-  someone("jesus", 76, { size: 120 }),
-  walking(BRINGS, [put("andrew", 292, 190, 112, LEFT)], [[0.4, 292, 190], [5.6, 178, 190]], { step: 0.5, held: [-114, 0] }),
-  walking(BRINGS, [put("boy_lunch", 366, 194, 86, LEFT), lunch(334, 198, 44)], [[0.4, 366, 194], [5.8, 274, 194]], { step: 0.4, held: [-92, 0] }),
+  someone("jesus", 70, { size: 120 }),
+  walking(BRINGS, [put("andrew", 392, 184, 112, LEFT)], [[0.4, 392, 184], [6, 190, 184]], { step: 0.5, held: [-202, 0] }),
+  put("boy_with_loaves", 288, 198, 104, { loop: "breathe" }),
 ]);
 
 const GATHER = 11;
