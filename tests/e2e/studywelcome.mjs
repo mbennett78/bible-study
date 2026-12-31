@@ -65,7 +65,9 @@ try {
         /Serving the Lord/.test(words) &&
         /A Quick Check comes after every chapter/.test(words) &&
         /usually comes after every 2 to 5 chapters. Your next one is after Genesis 4/.test(words) &&
-        /takes about 10 to 13 months if you read 3 or 4 chapters a day\. Going slower is fine/.test(words) &&
+        /takes about 10 to 14 months, reading 3 or 4 chapters most days\. Your pace is up to you/.test(
+          words,
+        ) &&
         /kept in this study's own journal/.test(words) &&
         /updated regularly/.test(words),
       words,
