@@ -1372,48 +1372,96 @@ export const GROUP_VOICES = {
       },
     },
     "EXO.34": {
-      outside: {
-        title: "A little silver calf",
-        read: "In the summer of 1990, archaeologists digging at Ashkelon, on the coast of Israel, found a small silver calf. It had been kept in a pottery shrine shaped like a tiny building, near the old city wall. It was buried there about 1550 BC, before Moses' time.",
-        more: "It belonged to Canaanites, and a calf or a bull was linked with their gods El and Baal. So the calf in Exodus 32 wasn't a strange new idea. It was a shape that people in that part of the world knew. And look at what Aaron says when it is ready: “Tomorrow shall be a feast to the LORD” (32:5). The people may have thought that they were still worshiping the God who had brought them out.",
-        by: "Lawrence Stager led the dig at Ashkelon.",
-        from: [
-          {
-            who: "Lawrence E. Stager, Biblical Archaeology Review, March/April 1991",
-            url: "https://cojs.org/when-canaanites-and-philistines-ruled-ashkelon/",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "EXO.32",
+        verses: "1-14",
+        title: "A god they could see",
+        quote: "Come, make us gods who will go before us.",
+        read: "In Exodus 32 to 34, Moses has been on the mountain for forty days, and the people are tired of waiting. They ask Aaron for a god who will go in front of them. He takes their gold earrings and makes a calf. “Tomorrow shall be a feast to the LORD,” he tells them.\nAbout forty days earlier they'd said that they would do everything that God told them. One of the first things He had told them was not to make an idol.\nWhat follows is hard to read. Moses breaks the stone tablets, and about three thousand people die. But he also begs God to forgive them, and God doesn't leave. He tells Moses His name again, “compassionate and gracious, slow to anger.” He writes the words on new stone.\nThis study compares a god that we can shape with the God who shapes us. As you read, notice what the people wanted, and why they wanted it right then.",
+        asks: [
+          ["Look closely", "Read Exodus 32:1–14. What reason do the people give for wanting a god, and what does Moses remind God of?"],
+          ["Then and now", "What do people hold on to today when God seems slow?"],
+          ["Think it through", "Aaron called it “a feast to the LORD.” How can something carry God's name and still not be worship of Him?"],
+          ["Compare", "What is Jeroboam afraid of in 1 Kings 12, and how do the calves help him?"],
+          ["Your own life", "When have you wanted God to be a little easier to manage?"],
+          ["Pull it together", "Which words in Exodus 34:6–7 tell you something that no golden calf could?"],
         ],
+        outside: {
+          before: 2,
+          title: "The silver calf",
+          read: "In the summer of 1990, archaeologists at Ashkelon, on the coast of Israel, found a small silver calf. It had its own little house, a pottery shrine. Somebody had put it in the storeroom of a sanctuary, on the slope of the old city wall, sometime around 1600 to 1550 BC.",
+          more: "The people of Ashkelon were Canaanites then, and this was before Moses. The leader of the dig, Lawrence Stager, connected the calf with the worship of El or Baal, two of the gods of Canaan. So a calf wasn't something that Israel had to dream up. People in that part of the world had been making them for a long time.\nThat may help us understand what happened at Sinai. When we're frightened, we reach for what is familiar. The people didn't say that they were finished with God. They may have wanted something that they could see and carry, the way that other people did.\nThe Bible doesn't tell us exactly what they were thinking. It does tell us what God thought of it. “How quickly they have turned aside,” He says.",
+          from: [
+            {
+              who: "Lawrence E. Stager, Biblical Archaeology Review, March/April 1991",
+              url: "https://cojs.org/when-canaanites-and-philistines-ruled-ashkelon/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "1KI.12",
+          verses: "25-33",
+          title: "Two more calves",
+          read: "Hundreds of years later, Israel has split into two kingdoms. Jeroboam is king in the north, and the temple is in the south, in Jerusalem. He's worried. If his people go there to worship, they may go back to the other king, and then they might kill him.\nSo he makes two golden calves, and puts one at each end of his kingdom. “Going up to Jerusalem is too much for you,” he says. Then he uses almost the same words that the people said at Sinai. “Here, O Israel, are your gods, who brought you up out of the land of Egypt.”\nHe picks his own priests, and even his own holiday, “a month of his own choosing.”",
+        },
+        side: {
+          before: 5,
+          title: "A god we shape, or the God who shapes us",
+          read: "The calf was easy. It came when they wanted it, it looked the way that they wanted it to look, and it never told them no. Jeroboam's calves were good for his kingdom. But a god that we make can't be any wiser than we are, and it can't forgive anybody.\nMoses goes the other way. He doesn't ask for a god who is easier. He says, “Please let me know Your ways,” and he waits to be told.\nHis is the way to follow. God told Moses things that no one would have made up. He forgives sin, and He doesn't pretend that it doesn't matter. When Moses came down from being with Him, his face was shining, and he didn't even know it. He hadn't shaped God. God had changed him.",
+        },
+        live: {
+          try: "When you catch yourself saying “I like to think that God is…,” stop and read Exodus 34:6–7, where He says who He is.",
+          pray: "Ask God what Moses asked, “Please let me know Your ways.” Then sit quietly for a minute before you ask for anything else.",
+        },
       },
-      asks: [
-        ["Weigh it", "Read 32:1–8. Were the people replacing God, or trying to make Him easier to see? What in the text makes you think so?"],
-        ["Connect passages", "Compare Exodus 32:4 with 1 Kings 12:28. What came back, hundreds of years later, and why do you think it did?"],
-      ],
-      live: "Notice one thing you reach for when God seems far away. Just notice it, and tell Him.",
     },
     "EXO.40": {
-      outside: {
-        title: "Purple that lasted 3,000 years",
-        read: "The curtains of the tabernacle were made with “blue, purple, and scarlet yarn” (Exodus 26:1). In 2021, researchers announced that they had found scraps of purple cloth from about 1000 BC in the desert at Timna. The color had come from sea snails, and it was still there.",
-        more: "The dye comes from a small gland inside the snail. To learn how it was made, Professor Zohar Amar went to Italy, cracked open thousands of them and ran hundreds of tests. He found that light changes the result: in the light the dye turns blue, and without it, purple. It often cost more than gold. The cloth is from the time of David, not Moses, but it shows how much care and cost a purple thread could hold.",
-        by: "The team came from Tel Aviv University, Bar-Ilan University and the Israel Antiquities Authority.",
-        from: [
-          {
-            who: "Tel Aviv University, February 1, 2021",
-            url: "https://english.tau.ac.il/node/2740",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "EXO.40",
+        verses: "17-38",
+        title: "What no one can carry away",
+        quote: "Then the cloud covered the Tent of Meeting, and the glory of the LORD filled the tabernacle.",
+        read: "In Exodus 38 to 40, the work is finished. The altar, the basin and the courtyard are made, and someone writes down how much gold, silver and bronze was used. The priests' clothes are sewn. Moses looks at all of it and sees that they've done it just as God had commanded, and he blesses them.\nThen, on the first day of a new year, he sets it up. He hangs the curtains, brings in the table, and lights the lamps. When everything is in its place, the cloud comes down. God's glory fills the tent, and even Moses can't go in.\nThe book began with slaves crying out to God. It ends with God living in the middle of their camp.\nThe gold in that tent was worth a fortune. This study compares holy things that can be carried off with the God who can't be. As you read, notice what the people do when the cloud moves.",
+        asks: [
+          ["Look closely", "Read Exodus 40:17–38. What happens when Moses finishes the work, and how do the people know when to travel?"],
+          ["Then and now", "What objects or buildings remind you of God, and what would it be like to lose them?"],
+          ["Think it through", "The tent was beautiful before the cloud came. What did the cloud change?"],
+          ["Compare", "What did the people in Jerusalem say about the exiles, and what did God say about them?"],
+          ["Your own life", "Think of a place or a season of life that you had to leave. How has God been with you since then?"],
+          ["Pull it together", "What did Israel have in the wilderness that no army could take from them?"],
         ],
+        outside: {
+          before: 2,
+          title: "The lampstand on the arch",
+          read: "In Rome there's a stone arch that honors the emperor Titus. It was put up after he died in AD 81. On the inside, soldiers are marching in a victory parade, and they're carrying a huge lampstand with seven branches. It's from the temple in Jerusalem, which the Romans destroyed in AD 70.",
+          more: "The lampstand in that temple was made long after Moses. Like the one that God described to him in Exodus 25, it had seven lamps.\nThe stone is bare today. In June 2012, a team led by Professor Steven Fine of Yeshiva University scanned the carving and tested it, without touching the marble, for any color that was left. They found traces of yellow ocher on the arms and the base. The lampstand had been painted to look like gold.\n“To see its original golden color again is thrilling,” he said.\nFor people in Rome, that carving said that they had won. For Jewish people it may have been very hard to look at, and it was only a picture. The real one had been in the holy place, where the priests kept the lamps burning.\nIt looked as if everything had been carried away.",
+          from: [
+            {
+              who: "Yeshiva University, June 22, 2012",
+              url: "https://yu.edu/node/25278",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "EZK.11",
+          verses: "13-21",
+          title: "A sanctuary far from home",
+          read: "This is a much older loss. Ezekiel is one of many people from Judah who were taken to Babylon. The temple is still standing, but it's far away. The people who are left in Jerusalem say of the exiles, “They are far away from the LORD.”\nEzekiel cries out to God. Will there be anyone left?\nGod's answer is one of the kindest in the book. He did send them far away, He says, and yet, “for a little while I have been a sanctuary for them in the countries to which they have gone.” They don't have the building. They have Him. And He promises to gather them, and to give them a new heart in place of a heart of stone.",
+        },
+        side: {
+          before: 5,
+          title: "The gold, or the glory",
+          read: "Soldiers can carry off a lampstand. It happened to Jerusalem more than once. If God had been kept inside the gold, He would have gone with it.\nBut look at the end of Exodus. Moses had every curtain and every lamp in place, and it still wasn't finished until God came. The cloud went where God wanted. When it lifted, the people packed the holy things and followed.\nThat's the way to follow. It's good to love a church building, a family Bible or a seat where you've always prayed. God told Israel to make beautiful things. But hold them loosely, and hold on to Him. The people in Jerusalem had the temple, and they thought that they were the ones who were close to God. The exiles had lost it, and He was already there with them.",
+        },
+        live: {
+          try: "Pray today in a place where you've never prayed before, such as a parking lot, a waiting room or the laundry room.",
+          pray: "Thank God for a place where you've met Him. Then thank Him that He isn't only there.",
+        },
       },
-      asks: [
-        [
-          "Look closely",
-          "These people had been slaves not long before. Look at what they give in Exodus 35:20–29. What might it have meant to them to bring it?",
-        ],
-        [
-          "Look back",
-          "Exodus starts with people forced to build for Pharaoh, and it ends with people building for God. What is different about the work?",
-        ],
-      ],
-      live: "Give something you value, or an hour of a skill you have, to someone who'll be glad of it.",
     },
     "LEV.15": {
       at: "LEV.14",
@@ -2194,6 +2242,151 @@ export const GROUP_VOICES = {
         live: {
           try: "Think of a rule that you expect other people to keep. Keep it yourself this week, and say so if you've slipped.",
           pray: "Pray for the people who lead your country, your town and your church, whoever they are. Ask God to give them, and you, a tender heart.",
+        },
+      },
+    },
+    "EXO.27": {
+      at: "EXO.25",
+      guide: {
+        heading: "Along the way",
+        at: "EXO.25",
+        verses: "1-22",
+        title: "A king in the middle of the camp",
+        quote: "And they are to make a sanctuary for Me, so that I may dwell among them.",
+        read: "In Exodus 25 to 27, Moses is on Mount Sinai, and God tells him how to build a tent. It's called the tabernacle. There will be a chest covered in gold, called the ark, with the mercy seat on top of it. There will be a table for bread, a lampstand with seven lamps, a veil, a bronze altar, and a courtyard around it all.\nThese chapters are full of measurements, and it's easy to get lost in them. It helps to know what they're for. God says it at the very start. The people live in tents, and He wants to live among them.\nEverything is made to travel. The ark, the table and the altar all have poles, so that they can be carried.\nIsrael had come out of Egypt, where a king's tent said how great the king was. This study compares a king who has himself carried in glory with the God who comes to live with His people. As you read, notice what God says He will do in this tent.",
+        asks: [
+          ["Look closely", "Read Exodus 25:1–22. What does God ask the people to bring, and what does He say He will do above the mercy seat?"],
+          ["Then and now", "What do the homes and offices of powerful people tell a visitor today?"],
+          ["Think it through", "What does it tell you about God that His dwelling had carrying poles?"],
+          ["Compare", "In 2 Samuel 7, what does God say He has done all these years, and what does He say about a house of cedar?"],
+          ["Your own life", "Where in your ordinary week do you find it hardest to believe that God is near?"],
+          ["Pull it together", "How would you explain to a child why God asked for a tent?"],
+        ],
+        outside: {
+          before: 2,
+          title: "The pharaoh's tent",
+          read: "Ramesses II, a king of Egypt, fought a famous battle against the Hittites at Kadesh, in Syria, around 1275 BC. He had it carved on temple walls at Abu Simbel and other places. The carvings show his army's camp, and in the middle of the camp stands the king's own tent.",
+          more: "Michael Homan, who studies the tents of the Bible, set that picture beside the book of Exodus. The camp is a rectangle, twice as long as it is wide, and so is the courtyard of the tabernacle. Both open toward the east. Inside each one is a tent with two rooms, and the inner room is the important one. In the pharaoh's inner room, winged figures stand on each side of the king's name. In Israel's, two winged cherubim face each other over the mercy seat.\nHoman thinks that Israel's tent may have been a kind of royal war camp for God. That's one scholar's view, and not everybody dates the exodus to the same time as Ramesses. But a tent like that would have been easy to understand. This is where the King lives.\nWhat is inside is different, though. The Egyptian carving points to the king. In the tabernacle there was no statue of God at all.",
+          from: [
+            {
+              who: "Michael M. Homan, Bible Review, December 2000: the pharaoh's camp at Abu Simbel",
+              url: "https://library.biblicalarchaeology.org/images/bsbr160602800ljpg/",
+            },
+            {
+              who: "Bible Review, December 2000: the two plans side by side",
+              url: "https://library.biblicalarchaeology.org/images/bsbr160603300ljpg/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "2SA.7",
+          verses: "1-13",
+          title: "A house of cedar",
+          read: "Hundreds of years later, King David has a palace. He looks around at the cedar walls and it bothers him. “The ark of God remains in a tent,” he says. He wants to build God something better.\nGod's answer comes through the prophet Nathan. He has “moved about with a tent” ever since He brought Israel out of Egypt, and He never once asked anyone for a house of cedar.\nThen God turns it around. David wanted to build a house for God. God says, “I have been with you wherever you have gone,” and He promises that He will establish a house for David, a kingdom that lasts. David's son will build the temple.",
+        },
+        side: {
+          before: 5,
+          title: "Lifted above, or living among",
+          read: "Ramesses put his own name at the center of the camp. He wanted everyone to know how high he was above them.\nGod could have done the same, and it would have been true. He's greater than any king. But He told a crowd of people who used to be slaves to make Him a tent, because they lived in tents. When they moved, He would move with them.\nThat's the kind of King to follow, and the kind of greatness to learn from. In John 1:14 we read that Jesus, the Word, “became flesh and made His dwelling among us.” He didn't wait for people to climb up to Him.\nIf we have any power at home or at work, we can ask which way we're using it. Are people looking up at us, or are we there with them?",
+        },
+        live: {
+          try: "Sit with someone this week where they are, at their table or in their break room, instead of asking them to come to you.",
+          pray: "Thank God that He wanted to live among His people. Tell Him about the part of your day where you need Him close.",
+        },
+      },
+    },
+    "EXO.31": {
+      guide: {
+        heading: "Along the way",
+        at: "EXO.31",
+        verses: "1-17",
+        title: "More than a name on a list",
+        quote: "See, I have called by name Bezalel son of Uri, the son of Hur, of the tribe of Judah.",
+        read: "In Exodus 28 to 31, God is still telling Moses about the tent, and now He talks about the people who will serve there. Aaron and his sons will be priests. Their clothes are described piece by piece, and so are the offerings that set them apart. Then come the incense, the washing basin and the holy oil.\nLook for names as you read. Aaron carries the names of Israel's twelve tribes on his shoulders, cut into stone. He carries them again over his heart. When the people are counted, each man gives the same half shekel, whether he's rich or poor.\nThen God calls two craftsmen by name, Bezalel and Oholiab. He fills Bezalel with His Spirit so that he can work in metal, stone and wood. And He tells all of them to stop and rest on the Sabbath.\nThese people had worked for Pharaoh. This study compares being counted for our work with being known by God. As you read, notice what God gives to His workers.",
+        asks: [
+          ["Look closely", "Read Exodus 31:1–17. What does God give Bezalel, and what does He tell all the workers to do every seventh day?"],
+          ["Then and now", "Where do people keep track of you by a number, a score or a time sheet, and how does it feel?"],
+          ["Think it through", "Why might God stop to talk about rest right after He gives out the work?"],
+          ["Compare", "What does God say to His people in Isaiah 43, and what does He say that they are worth to Him?"],
+          ["Your own life", "What skill has God given you that you hardly ever think of as a gift?"],
+          ["Pull it together", "How would your work change this week if you did it as someone whom God knows by name?"],
+        ],
+        outside: {
+          before: 2,
+          title: "Who was absent today?",
+          read: "The British Museum has a piece of limestone from about 1250 BC, covered with Egyptian writing on both sides. It's a list of forty workmen, and it tells which days each one missed, and why. It probably comes from Deir el-Medina, the village of the men who made the royal tombs.",
+          more: "The reasons are in red ink above the dates. Many of the men were ill, and two had trouble with their eyes. One man, Seba, was stung by a scorpion. Pennub was carrying stones for the scribe. A man named Paherypedjet missed the most days, and one of the reasons was that he was “making remedies.” He was a healer.\nSome of the days off were for a festival or a burial in the family. So it wasn't an unkind list, and we know these men's names because of it.\nStill, look at what the list was for. It tells us when a man wasn't at work, and why. That's all that the scribe needed to know about him.",
+          from: [
+            {
+              who: "Nadine Gräßler, University of Hamburg, Manuscript of the Month, June 2016",
+              url: "https://www.csmc.uni-hamburg.de/publications/aom/mom/54-en.html",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ISA.43",
+          verses: "1-7",
+          title: "You are Mine",
+          read: "Isaiah speaks to people who are afraid. They'll be carried far from home, and they may wonder whether God has lost track of them.\n“Do not fear, for I have redeemed you,” God tells them. “I have called you by your name; you are Mine!” He reminds them of deep water and fire, and He promises to be with them when they go through it.\nThen He tells them why. “You are precious and honored in My sight, and because I love you.” He doesn't mention anything that they have made or finished. He made them, and He's the one who will gather them home, sons and daughters, from the ends of the earth.",
+        },
+        side: {
+          before: 5,
+          title: "Counted, or known",
+          read: "The scribe in Egypt knew who had come to work. That's useful, and every job needs somebody to keep the list. But a list like that can't love you.\nGod knew Bezalel's name, his father, his grandfather and his tribe. He gave him the skill before He gave him the job. Then He told him to put his tools down once a week, so that he would know who it is that makes His people holy.\nThat's the better way to see ourselves, and to see others. Our work matters to God. He cared about the hem of a robe. But we aren't worth more on the days when we get a lot done, and we aren't worth less when we're ill or old and can't work at all. God had these people's names over the priest's heart, every one of the tribes, whenever he went in.",
+        },
+        live: {
+          try: "Learn the name of someone who does a job that you depend on, and use it when you thank them.",
+          pray: "Thank God for one thing that your hands or your mind can do. Then thank Him that He would know you without it.",
+        },
+      },
+    },
+    "EXO.37": {
+      at: "EXO.36",
+      guide: {
+        heading: "Along the way",
+        at: "EXO.35",
+        verses: "20-29",
+        title: "From a willing heart",
+        quote:
+          "So all who had willing hearts, both men and women, came and brought brooches and earrings, rings and necklaces, and all kinds of gold jewelry.",
+        read: "In Exodus 35 to 37, the building begins. Moses reminds the people to rest on the Sabbath, and then he tells them what is needed. Nobody is forced. The gifts are to come from “everyone whose heart is willing.”\nAnd they come. People bring gold and bronze, wood and skins, yarn, oil and spices. Women who know how to spin make blue and purple and scarlet thread. Every morning there's more, until the workers go to Moses and tell him that it's too much. Then Bezalel and the others make the curtains, the ark, the table and the lampstand, just as God described them.\nNot long ago, these people gave their gold earrings for a calf. In Egypt they had built cities for Pharaoh, and they had no choice. This study compares what is taken from us with what we give freely. As you read, notice how often the word “heart” is used.",
+        asks: [
+          ["Look closely", "Read Exodus 35:20–29. Who gives, what do they bring, and what moves them to do it?"],
+          ["Then and now", "What makes something costly today, and what do we save our best things for?"],
+          ["Think it through", "Why would God want gifts from willing people when He could simply have told everyone to pay?"],
+          ["Compare", "What does David say about where his gifts came from in the first place?"],
+          ["Your own life", "What have you been given that you could give with a glad heart?"],
+          ["Pull it together", "What's the difference between a building that people were made to build and one that they wanted to build?"],
+        ],
+        outside: {
+          before: 2,
+          title: "Purple thread from the time of David",
+          read: "What would purple yarn have cost? In 2021, researchers in Israel showed scraps of wool from an old copper works at Timna, in the southern desert. They're about 3,000 years old, from around the time of David and Solomon, and they're still purple.",
+          more: "The color came from sea snails that live in the Mediterranean, a long way from Timna. Each snail has a little gland with the dye in it. To find out how it was done, Professor Zohar Amar went to Italy and cracked open thousands of them. It took hundreds of tries to get the colors right. When the dye was kept out of the light it turned purple, and in the light it turned blue.\n“It often cost more than gold,” says Naama Sukenik, who studied the cloth.\nThe scraps are later than Moses, and nobody has found the curtains of the tabernacle. We also can't be sure how the yarn in Exodus was dyed. But the cloth helps us see what blue and purple thread could mean to the people who owned some. When the women of Israel spun it and gave it away, they were giving something precious.",
+          from: [
+            {
+              who: "Tel Aviv University, February 1, 2021",
+              url: "https://english.tau.ac.il/node/2740",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "1CH.29",
+          verses: "1-18",
+          title: "Everything comes from You",
+          read: "King David is old, and his son Solomon will build the temple. David gives his own gold and silver for it. Then he asks, “Who is willing to consecrate himself to the LORD today?”\nThe leaders bring what they have, and everybody is glad, because it was given “freely and wholeheartedly.”\nThen David prays, and he sounds almost surprised. “Who am I, and who are my people, that we should be able to give as generously as this?” he asks. “For everything comes from You, and from Your own hand we have given to You.” He has just given away a fortune, and he knows that none of it was his to begin with.",
+        },
+        side: {
+          before: 5,
+          title: "Taken, or given",
+          read: "Pharaoh got his cities. He got them with whips and quotas, and we aren't told that anybody there was glad.\nGod asked for a tent, and He left the door open for people to say no. They gave so much that Moses had to stop them. It must have been good to be asked. A slave can't really give anything, but a free person can.\nDavid shows us what goes on inside a gift like that. He isn't paying God, and he isn't trying to look generous. He has seen how much he was given, and he wants to give some of it back.\nThat's the way to follow. A gift that we give because we're pressured can make us bitter. A gift that comes from a thankful heart does something good in the one who gives it, even when it's small.",
+        },
+        live: {
+          try: "Give one thing away this week that nobody asked you for, and choose something that you like.",
+          pray: "Pray David's words from 1 Chronicles 29:14, and name three things that came to you from God's hand.",
         },
       },
     },
@@ -3557,66 +3750,150 @@ export const GROUP_VOICES = {
       },
     },
     "EXO.34": {
-      outside: {
-        title: "Forty days without news",
-        read: "Kate Sweeny studies what waiting does to people. In one study, her team followed 50 law students who were waiting to hear if they had passed the bar exam. The hardest times were the beginning and the very end.",
-        more: "What helps? Getting so caught up in something that you lose track of time, even a game. In another study, of more than 5,000 people in China in 2020, those in a long quarantine who had that did as well as people who weren't shut in at all. In Exodus 32, the people have been waiting for Moses, and they don't know what has happened to him. They get busy too, but with the wrong thing.",
-        by: "Kate Sweeny is a professor of psychology at the University of California, Riverside.",
-        from: [
-          {
-            who: "Helen Santoro, Monitor on Psychology, November 1, 2021",
-            url: "https://www.apa.org/monitor/2021/11/lab-science-uncertainty",
-          },
+      guide: {
+        heading: "The whole person",
+        at: "EXO.34",
+        verses: "1-9",
+        title: "Slow to anger",
+        quote: "The LORD, the LORD God, is compassionate and gracious, slow to anger, abounding in loving devotion and faithfulness,",
+        read: "Exodus 32 to 34 is full of anger, and there's a reason for it. While Moses is on the mountain with God, the people make a golden calf and bow down to it. They had promised to obey Him only weeks before.\nGod is angry. Moses is, too. He throws down the stone tablets and they shatter. That day about three thousand people die, and later there's a plague. The Bible doesn't hide any of it, and it treats their sin as something terrible.\nBut that isn't where it ends. Moses pleads for the people, and God listens. He promises to go with them. Then He passes in front of Moses and tells him who He is, and one of the first things He says is that He is “slow to anger.”\nThis study compares feeding our anger with being slow to it. As you read, notice what God says about mercy, and what He says about guilt.",
+        asks: [
+          ["Look closely", "Read Exodus 34:1–9. What does God say about Himself, and what does Moses do when he hears it?"],
+          ["Mind and body", "How does your body tell you that you're getting angry?"],
+          ["Think it through", "God is slow to anger, and He doesn't leave the guilty unpunished. Why do we need both of those to be true?"],
+          ["Compare", "Jonah knows that God is slow to anger. Why does that make him so unhappy?"],
+          ["Your own life", "What anger have you been keeping warm?"],
+          ["Pull it together", "What would it look like to be slow to anger with one person this week?"],
         ],
+        outside: {
+          before: 3,
+          title: "Letting off steam",
+          read: "Many of us have been told that it's good to let anger out. Hit a pillow, yell in the car, go for a hard run. Two researchers, Sophie Kjærvik and Brad Bushman, gathered up 154 studies of anger, with more than 10,000 people in them, to find out whether it works.",
+          more: "Mostly it doesn't. “I think it's really important to bust the myth that if you're angry you should blow off steam,” Bushman says. Things that got the body worked up didn't help with anger, on the whole, and jogging was the most likely to make it worse. Running is still good for us. It just isn't a good cure for being mad.\nWhat helped was whatever calmed the body down. That could be slow breathing, letting the muscles relax, or simply stepping away for a while. It worked for college students, and for people with a criminal record. It worked alone and in a group.\nAnger isn't always wrong. It can tell us that something is wrong, and that somebody has to act. If someone is hurting you, getting to safety matters more than staying calm. But anger that we keep stirring doesn't burn itself out. It gets hotter.",
+          from: [
+            {
+              who: "Ohio State University, March 18, 2024",
+              url: "https://news.osu.edu/breathe-dont-vent-turning-down-the-heat-is-key-to-managing-anger/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JON.4",
+          verses: "1-11",
+          title: "Angry enough to die",
+          read: "Nineveh was a cruel city, and God sent Jonah to warn it. The people turned from their evil, and God didn't destroy them. Jonah is furious.\nHe even quotes the words that God said to Moses. “I knew that You are a gracious and compassionate God, slow to anger.” He says it as a complaint.\nHe goes and sits outside the city to see what will happen. God gives him a plant for shade, and then the plant dies, and he's angry about that, too. God asks him, “Have you any right to be angry about the plant?”\nThen God tells him what He cares about. There are more than 120,000 people in that city, “and many cattle as well.” The book ends with His question.",
+        },
+        side: {
+          before: 5,
+          title: "Feeding it, or being slow",
+          read: "Jonah had a reason to be angry. Nineveh had done real evil. But he sat down with his anger and kept it company, until he was “angry enough to die” over a plant. It didn't hurt Nineveh at all. It was hurting him.\nGod had more reason to be angry than Jonah did. He had seen everything that Nineveh did, and everything that Israel did with that calf. He doesn't call it nothing. He says that the guilty won't go unpunished. And still He is slow. He asks questions. He gives people time to turn around.\nHis is the way to follow. Being slow to anger doesn't mean that you have to pretend that you weren't hurt, or go back to someone who isn't safe. It means that anger doesn't get to drive.",
+        },
+        live: {
+          try: "The next time you feel it rising, step away and breathe out slowly ten times before you answer.",
+          pray: "Tell God whom you're angry with, and why. Then thank Him that He has been slow to anger with you.",
+        },
       },
-      asks: [
-        ["Mind", "Look at what the people say in 32:1. What do they know, and what have they filled in for themselves? When do you do that?"],
-        ["Soul", "After the worst of it, God says who He is (34:6–7). How does that sound to you, coming right after the golden calf?"],
-      ],
-      live: "If you're waiting for something, choose one good thing to do with your hands while you wait.",
     },
     "EXO.40": {
-      outside: {
-        title: "The good of making things",
-        read: "Researchers in England looked at a survey of 7,182 people. More than a third of them had done some kind of craft in the past year. Those who had were happier, and felt more strongly that their life was worthwhile.",
-        more: "For that last feeling, making things counted as much as having a job did. That held even after the researchers allowed for people's health, age and work. A survey can't prove that crafts were the reason, though. In Exodus 35, God's Spirit fills a craftsman named Bezalel with “skill, ability, and knowledge in all kinds of craftsmanship” (35:31). The work of someone's hands is treated as a gift from God.",
-        by: "Helen Keyes, who spoke for the study, heads the School of Psychology and Sports Science at Anglia Ruskin University.",
-        from: [
-          {
-            who: "Anglia Ruskin University, August 16, 2024",
-            url: "https://aru.ac.uk/news/arts-and-crafts-boost-mental-wellbeing-new-study",
-          },
+      guide: {
+        heading: "The whole person",
+        at: "EXO.39",
+        verses: "32-43",
+        title: "Somebody noticed",
+        quote: "And Moses inspected all the work and saw that they had accomplished it just as the LORD had commanded. So Moses blessed them.",
+        read: "In Exodus 38 to 40, the long job is done. Bezalel, Oholiab and the others have made the last pieces, down to the tent pegs. They carry it all to Moses. He looks at everything they made, and he blesses them.\nIt's easy to read past that. But think of the work behind it, the spinning and the sewing and the hammering. How good it must have been to hand it over, and to have someone really look!\nThen God gives something far better. Moses sets up the tent, and God's glory fills it. The God who gave them the plans and the skill comes to live in what they made.\nThis study compares taking people's work for granted with seeing it and blessing them for it. As you read, notice how carefully each thing is named, and how the chapter ends.",
+        asks: [
+          ["Look closely", "Read Exodus 39:32–43. What do the people bring to Moses, and what does he do before he blesses them?"],
+          ["Heart", "When has someone's thanks stayed with you for a long time?"],
+          ["Think it through", "What keeps us from telling people that we've noticed what they do?"],
+          ["Compare", "What does Paul thank or praise people for in Romans 16?"],
+          ["Your own life", "Whose work do you count on without saying anything about it?"],
+          ["Pull it together", "God came to live in something that ordinary people had made. What does that tell you about how He sees their work?"],
         ],
+        outside: {
+          before: 3,
+          title: "The letter you haven't sent",
+          read: "Amit Kumar and Nicholas Epley asked people to write a letter to someone who had done something good for them. Before it was sent, the writers had to guess how the other person would feel. Then the researchers asked the people who got the letters.",
+          more: "The writers had guessed wrong. They thought that it might be a little awkward, and it was much less awkward than they expected. They didn't realize how surprised the other person would be, or how happy. In every one of the experiments it came out the same way.\nThe writers worried about finding the right words. The people who got the letters weren't thinking about that. They cared about how warm it was.\nKumar says that it only takes a couple of minutes to write a letter like that. So here's something that costs almost nothing and does more good than we expect. And we keep putting it off, because we think that it'll be awkward, or that they already know.\nMaybe they don't know. It would be good to tell them.",
+          from: [
+            {
+              who: "University of Texas at Austin, August 28, 2018",
+              url: "https://news.utexas.edu/2018/08/28/showing-gratitude-improves-well-being",
+            },
+            {
+              who: "University of Chicago, September 5, 2018",
+              url: "https://news.uchicago.edu/story/people-underestimate-value-sending-letters-appreciation",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ROM.16",
+          verses: "1-16",
+          title: "A page full of names",
+          read: "Paul has written a long letter to the Christians in Rome, about sin and grace and what God has done in Jesus. Near the end he does something that we might skip. He says hello to people, one after another, by name.\nPhoebe “has been a great help to many people, including me.” Prisca and Aquila risked their lives for him. Mary “has worked very hard for you.” So have Tryphena, Tryphosa and Persis. The mother of Rufus has been a mother to him, too.\nPaul isn't flattering them. He says what they did. Because he took the time to write it down, we still know about their hard work today.",
+        },
+        side: {
+          before: 5,
+          title: "Taken for granted, or seen and blessed",
+          read: "Pharaoh looked at the work of these same people, too. He only counted the bricks, and he always wanted more.\nMoses looked, and he saw that they'd done it well, and he blessed them. Paul did it with a pen.\nTheirs is the way to follow. It takes a minute to look at what somebody has done, and to tell them exactly what you see. “You did this, and it helped me.” That goes deeper than “Thanks for everything.”\nMaybe you're the one whom nobody thanks. You wash and cook and drive and care for people, and it all has to be done again tomorrow. Then look at how carefully the Bible names the tent pegs. God had them written down. He sees the work that nobody mentions, and Hebrews 6:10 says that He won't forget it.",
+        },
+        live: {
+          try: "Write to one person today, three sentences at the most. Say what they did and what it meant to you, and send it.",
+          pray: "Name three people whose work helped you this week, and ask God to bless each of them.",
+        },
       },
-      asks: [
-        ["Body", "When do you feel most like yourself: making, fixing, cooking, growing or something else? What is it like while you're doing it?"],
-        [
-          "Soul",
-          "God fills Bezalel with His Spirit so that he can make things (35:30–35). What does that do to the line between church work and everyday work?",
-        ],
-        [
-          "Mind",
-          "In 36:3–7 people bring so much that Moses has to stop them. What do you think made them so glad to give? When have you had more than enough to share?",
-        ],
-      ],
-      live: "Think of one thing you have more than enough of, and pass some on.",
     },
     "EXO.31": {
-      outside: {
-        title: "The day after",
-        read: "In New Zealand, 658 students kept a diary for thirteen days. Each day they wrote down how they felt, and whether they'd done anything creative. A pattern showed up. On the day after they had been more creative, they had more energy and enthusiasm than usual, and felt more that their lives were going well.",
-        more: "It didn't work the other way around. A good mood one day didn't lead to more creating the next. In an earlier survey, people had told the researchers what they liked to do: knitting, trying new recipes, drawing, writing songs. These were ordinary things, done by ordinary people. Bezalel's work was bigger, but it began with hands as well. And after six days of it, God told them to stop and rest (31:12–17).",
-        by: "The psychologist Tamlin Conner led the study.",
-        from: [{ who: "University of Otago, November 23, 2016", url: "https://www.eurekalert.org/news-releases/823595" }],
-      },
-      asks: [
-        ["Body and soul", "What happens in you when you make, mend, cook or grow something?"],
-        [
-          "Connect it",
-          "In Genesis 1 God's Spirit is there as He makes the world. Here the Spirit fills a man to make a tent. What does that say about work done with your hands?",
+      guide: {
+        heading: "The whole person",
+        at: "EXO.31",
+        verses: "1-11",
+        title: "Good with your hands",
+        quote: "And I have filled him with the Spirit of God, with skill, ability, and knowledge in all kinds of craftsmanship,",
+        read: "In Exodus 28 to 31, God tells Moses about the priests and everything that they'll need. Aaron's robe has gold bells on the hem. He wears the names of the tribes over his heart. There are offerings, sweet incense, a basin for washing, and oil that a perfumer has to blend.\nSomebody will have to make all of this. So God tells Moses about Bezalel. The LORD has filled him with His Spirit, and what does that look like? He can cut gemstones, carve wood and work with metal. God gives him a helper, Oholiab, and He gives skill to other craftsmen as well.\nThen He tells them all to stop every seventh day. Even holy work isn't meant to go on without rest.\nThis study compares calling our skill “nothing special” with seeing it as something that God gave us to use. As you read, notice what God fills people with, and what it's for.",
+        asks: [
+          ["Look closely", "Read Exodus 31:1–11. What is Bezalel able to do, and where does the skill come from?"],
+          ["Body and mind", "What do you like to make, fix, cook or grow, and how do you feel while you're doing it?"],
+          ["Think it through", "Why do we call some gifts spiritual and leave others out?"],
+          ["Compare", "What does the third servant say about his master, and what does he do because of it?"],
+          ["Your own life", "Is there a gift that you've put away, and what made you stop?"],
+          ["Pull it together", "Who could be helped by something that you know how to do?"],
         ],
-      ],
-      live: "Make or mend one small thing, and give it away.",
+        outside: {
+          before: 3,
+          title: "What crafts do for us",
+          read: "Researchers in England looked at a survey of 7,182 people. It asked how happy they were, how they felt about their lives, and what they did in their free time. More than a third had done some kind of art or craft in the last year. Those people tended to be happier and more satisfied.",
+          more: "They were also more likely to say that their life was worthwhile. Even after the researchers had allowed for people's health, age and work, the difference was still there. For that feeling, making things mattered as much as having a job.\n“Not only does crafting give us a sense of achievement, it is also a meaningful route to self-expression,” says Dr. Helen Keyes, who led the study.\nThe differences were small. A survey also can't prove which came first, because happier people may simply make more things. The researchers say so themselves. Crafts didn't seem to make anyone less lonely, either.\nBut it fits what many people have found out for themselves. When your hands are busy with something good, your mind may get quieter, and at the end there's a loaf, or a quilt, or a gate that closes.",
+          from: [
+            {
+              who: "Anglia Ruskin University, August 16, 2024",
+              url: "https://aru.ac.uk/news/arts-and-crafts-boost-mental-wellbeing-new-study",
+            },
+            {
+              who: "Frontiers, August 16, 2024",
+              url: "https://www.frontiersin.org/news/2024/08/16/arts-and-crafts-improves-mental-health-frontiers-public-health",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MAT.25",
+          verses: "14-30",
+          title: "The one who dug a hole",
+          read: "Jesus tells a story about a man who leaves three servants in charge of his money. A talent was a very large sum. One servant gets five, one gets two, and one gets one, “each according to his own ability.”\nThe first two put it to work, and it doubles. Their master says the same thing to both of them. “Well done, good and faithful servant!” It doesn't matter that one had more to begin with.\nThe third man digs a hole. “I was afraid,” he says. He gives the money back just as he got it. His master calls him wicked and lazy, and sends him away. It's a serious story. Jesus is telling us to be ready for the day when the master comes back.",
+        },
+        side: {
+          before: 5,
+          title: "Buried, or put to use",
+          read: "It can sound humble to say, “Oh, it's nothing.” Sometimes it is. But sometimes we're afraid, like the third servant. If I never try, nobody can tell me that it wasn't good enough.\nBezalel didn't bury what he'd been given. He made the ark with it. God never called his work less holy than Aaron's. He called them both.\nHis is the way to follow. A gift is something to use, and it's meant for other people. The servant with two talents heard the same “Well done” as the one with five, so we don't need to look around and compare.\nYou may not be able to do what you used to do. Hands get stiff, and eyes get tired. Oholiab and Bezalel could also teach others (Exodus 35:34). That's a gift, too, and it doesn't wear out as fast.",
+        },
+        live: {
+          try: "Make or fix one thing this week for somebody else, and don't apologize for it when you give it to them.",
+          pray: "Hold out your hands and thank God for what they can do. Ask Him who needs it.",
+        },
+      },
     },
     "LEV.7": {
       outside: {
@@ -4259,6 +4536,108 @@ export const GROUP_VOICES = {
         live: {
           try: "Do one kind thing this week for someone who can't pay you back, and don't tell them that they owe you.",
           pray: "Begin with “Father,” and stop there for a minute before you ask for anything.",
+        },
+      },
+    },
+    "EXO.27": {
+      at: "EXO.25",
+      guide: {
+        heading: "The whole person",
+        at: "EXO.25",
+        verses: "1-22",
+        title: "Making room",
+        quote: "And they are to make a sanctuary for Me, so that I may dwell among them.",
+        read: "In Exodus 25 to 27, God gives Moses the plans for a tent. There's an ark covered with gold, a table with bread that is always there, and a lampstand. There's a veil, an altar, and a courtyard with a wide gate. It takes three chapters just to describe it.\nWhy so much detail? God tells us near the beginning. He wants to live among His people, and He wants them to make a place for Him. It would stand in the middle of their life. They would see it when they came out of their own tents.\nGod didn't need a room. He made heaven and earth. But people who are busy and tired need a place and a time set apart, or the day fills up without Him.\nThis study compares fitting God in when there's space left over with making room for Him first. As you read, notice what God says He'll do in the place that they make.",
+        asks: [
+          ["Look closely", "Read Exodus 25:1–22. Who is asked to give, and what does God promise about the place above the ark?"],
+          ["Mind and body", "What do your eyes and your hands go to first when you wake up?"],
+          ["Think it through", "How does the way that a room is set up change what we do in it?"],
+          ["Compare", "What did the woman in Shunem notice, and what did she do about it?"],
+          ["Your own life", "What would have to move, on your table or in your day, to make a little room for God?"],
+          ["Pull it together", "God said that He would meet with them and speak with them. What would you most like to talk with Him about?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The thing on the table",
+          read: "Researchers at the University of Texas at Austin gave nearly 800 people some tests that needed all of their attention. Some had their phone on the desk, some had it in a pocket or bag, and some left it in another room. All of the phones were silent. The people whose phones were in another room did best.",
+          more: "Adrian Ward, who led the study in 2017, thinks that it takes effort not to think about something that's right there. That effort is used up before we even begin.\nOther researchers have tried it since then, and they don't all agree. One team repeated part of the study carefully and found no difference. In 2023, others put 22 studies together, and they found a small effect, mostly on memory.\nSo it isn't a big, sure thing. But many of us know the feeling. We sit down to pray or to listen to a friend, and part of us is waiting for the screen to light up.\nWhat we put within reach makes a difference. That can work against us, and it can also help us. A Bible on the table, or an empty chair by the window, can call to us, too.",
+          from: [
+            {
+              who: "University of Texas at Austin, June 26, 2017",
+              url: "https://news.utexas.edu/2017/06/26/the-mere-presence-of-your-smartphone-reduces-brain-power",
+            },
+            {
+              who: "A review of 22 studies, Behavioral Sciences, 2023",
+              url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10525686/",
+            },
+            {
+              who: "The study that found no difference, Acta Psychologica, 2022",
+              url: "https://pubmed.ncbi.nlm.nih.gov/36007374/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "2KI.4",
+          verses: "8-17",
+          title: "A bed, a table, a chair and a lamp",
+          read: "The prophet Elisha often walks through a town called Shunem. A woman there invites him to eat, and after that he stops whenever he comes by.\nShe sees that he is a holy man of God, and she has an idea. “Please let us make a small room upstairs,” she says to her husband, “and put in it a bed, a table, a chair, and a lamp for him.”\nWhen Elisha asks what he can do for her in return, she doesn't ask for anything. She has a home among her own people, she says. Then he tells her that she'll have a son. She can hardly believe it, but it happens just as he said.",
+        },
+        side: {
+          before: 5,
+          title: "What's left over, or a place made ready",
+          read: "Most of us don't decide to leave God out. The day fills up, and we mean to get to Him later. By the time that later comes, we're worn out.\nThe woman in Shunem didn't leave it to chance. She made a room, and she put a lamp in it. Israel put God's tent in the middle of the camp.\nThat's the way to follow. It doesn't have to be a big room or a long time. A chair, ten minutes and a phone in the kitchen will do.\nAnd if you have small children, or you're looking after someone day and night, please don't hear this as one more thing that you've failed at. God is the one who wanted to be near. He told Israel, “I will meet with you there.” Making room isn't how we earn it. It's how we say, “Come in.”",
+        },
+        live: {
+          try: "Choose one chair or corner. Put your Bible there tonight, and leave your phone in another room for ten minutes.",
+          pray: "Sit there and say, “Lord, there's room for You here.” Then tell Him what is on your mind.",
+        },
+      },
+    },
+    "EXO.37": {
+      at: "EXO.36",
+      guide: {
+        heading: "The whole person",
+        at: "EXO.36",
+        verses: "1-7",
+        title: "When is it enough?",
+        quote: "The people are bringing more than enough for doing the work the LORD has commanded us to do.",
+        read: "In Exodus 35 to 37, Israel starts to build the tent that God asked for. Moses tells them what is needed, and he invites anyone “whose heart is willing” to bring it. Men and women come with their jewelry, their yarn, their wood and their oil. Others bring what they can do with their hands.\nThen something happens that you don't hear about very often. The workers have to go and tell Moses that there's too much. He sends word through the camp for people to stop. And Bezalel makes the ark, the table and the lamp.\nThese people live in tents in the desert, and they can't know what they'll need next year. It would have been easy to hold on to what they had. They gave until there was “more than enough.”\nThis study compares “a little more, and then I'll be happy” with “I have enough to share.” As you read, notice what kind of heart keeps being mentioned.",
+        asks: [
+          ["Look closely", "Read Exodus 36:1–7. How often do the people bring gifts, and how does Moses have to answer?"],
+          ["Mind", "What do you tell yourself you'd need before you could relax or be generous?"],
+          ["Think it through", "How does someone learn to say “enough”?"],
+          ["Compare", "What does Paul say about how to give, and what does he say that God gives?"],
+          ["Your own life", "Where do you already have enough, even if it doesn't always feel that way?"],
+          ["Pull it together", "What is one thing that you could give because you want to, and not because you ought to?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Asking millionaires what they'd need",
+          read: "How much money would make a person perfectly happy? Grant Donnelly, Michael Norton and two other researchers asked 887 people who were already millionaires. How much more would it take to move them to a ten, the very top of the scale?",
+          more: "About one in eight said that they didn't need any more. But about three out of four said that they would need at least twice as much as they had, and about one in four said about ten times as much.\nYou might think that the richest would say something different. They didn't, much. Of the people with more than ten million dollars, most of them also said that it would take at least double.\nMoney does help. In the same research, the people with more than eight million dollars were a little happier than those with one or two. And for anyone who can't pay the rent, “enough” isn't a state of mind. They need help, and it's right to ask for it.\nBut when we already have what we need, “enough” tends to move. We get there, and it's a little farther on.",
+          from: [
+            {
+              who: "Donnelly, Zheng, Haisley and Norton, Personality and Social Psychology Bulletin, 2018",
+              url: "https://dash.harvard.edu/bitstream/1/37221623/1/donnellyzhenghaisleynorton_happiness-of-millionaires.pdf",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "2CO.9",
+          verses: "6-15",
+          title: "A cheerful giver",
+          read: "Paul is collecting money for Christians who are in need. The church in Corinth has promised to help.\nHe doesn't want to squeeze it out of them. “Each one should give what he has decided in his heart to give,” he says, “not out of regret or compulsion. For God loves a cheerful giver.”\nThen he tells them where it all comes from. God gives seed to the farmer, and He gives bread. He can give them what they need, so that they'll have enough to do good. He doesn't promise that they'll be rich. He says that people will thank God because of them. And he ends with the gift that is bigger than all the others, one that he can't even describe.",
+        },
+        side: {
+          before: 5,
+          title: "A little more, or enough to share",
+          read: "If “enough” is always a little farther on, we'll never get there. We can have a full house and still feel that we're running out.\nThe Israelites didn't wait until they felt safe. They knew who had brought them out of Egypt, and who sent the bread each morning. So they could open their hands.\nThat's the way to follow. Paul doesn't say that we should give until we feel bad, or that God will pay us back in cash. He says that God is able to give us what we need, and some to share.\nSome of us have very little right now. God doesn't ask for what we don't have. In Exodus some people brought gold, and others brought goat hair. All of it was needed, and all of it came from willing hearts.",
+        },
+        live: {
+          try: "Before you buy something extra this week, say what you already have out loud. Then give something small away.",
+          pray: "Tell God, “This is enough,” and name what you mean. Ask Him for a willing heart.",
         },
       },
     },
