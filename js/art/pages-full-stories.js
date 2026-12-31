@@ -16,7 +16,7 @@ import {
   throneOfFire,
   withTheClouds,
 } from "./the-prophets.js";
-import { backdrop, storybook } from "./picture-book.js";
+import { backdrop, put, storybook } from "./picture-book.js";
 import {
   CLIMBS,
   ESCAPES,
@@ -52,7 +52,7 @@ import { cloudCoversIt, godCallsFromIt, intoTheCloud, likeAFire,
   theyPromise,
   theyTremble,
 } from "./at-mount-sinai.js";
-import { GREEN_ROAD, downTheRoad } from "./on-the-road.js";
+import { DESERT_ROAD, GREEN_ROAD, downTheRoad } from "./on-the-road.js";
 import { COMES, ROUT, chariotsCome, theyRunAway } from "./deborah-and-barak.js";
 import { LIMPS, WRESTLES, limps, wrestles } from "./jacob-wrestles.js";
 import { FAR_OFF, farOff, smokeOnThePlain } from "./lot-is-led-out.js";
@@ -110,6 +110,20 @@ const VINEYARD = [["grapevine_growing", 40, 78, { y: 154, loop: "" }], ["grapevi
 
 // A cloth with bread and a jug set out on the ground, for a shared meal.
 const CLOTH = `<path d="M128 176 h108 l 14 20 h-136 Z" fill="#e9d6ad" stroke="#5b3a1e" stroke-width="1.8" stroke-linejoin="round"/><path d="M121 186 h122" stroke="#b9713f" stroke-width="2" opacity=".6"/>`;
+
+// Leah and Rachel ride the camels, each with a child, and Jacob walks ahead (Genesis 31:17)
+const onTheCamel = (woman, child, x, y) => [
+  put(woman, x - 4, y, 84, { shade: false, loop: "" }),
+  put(child, x + 18, y - 6, 58, { shade: false, loop: "" }),
+];
+const ridingHome = () => ({
+  seconds: 12,
+  parts: downTheRoad(12, DESERT_ROAD, [
+    ["camel_saddled", 176, 122, 184, [], onTheCamel("rachel_joyful", "samuel_boy", 170, 146)],
+    ["camel_saddled", 70, 128, 194, [], onTheCamel("leah_standing", "boy_standing", 64, 153)],
+    ["jacob", 290, 118, 194],
+  ]),
+});
 
 // The wings on the lion in Daniel's dream (Daniel 7:4)
 const WINGS = [1, -1].map((side) => `<image href="img/kids/eagle_wing.webp" x="-104" y="-92" width="106" height="110" transform="translate(${180 - side * 14} 142) scale(${side} 1)"/>`).join("");
@@ -737,14 +751,7 @@ const OLD_TESTAMENT = {
       [
         17,
         "Jacob puts his children and his wives on camels and sets out for home. He does not tell his father-in-law, Laban.",
-        "desert_road_dawn",
-        [
-          ["camel_saddled", 48, 104, { comes: -1 }],
-          ["jacob", 122, 118, { comes: -1 }],
-          ["leah_standing", 200, 110, { comes: -1 }],
-          ["rachel_joyful", 284, 110, { comes: -1 }],
-          ["lamb", 160, 46, { y: 198, comes: -1 }],
-        ],
+        ridingHome,
       ],
       [
         22,
@@ -831,7 +838,7 @@ const OLD_TESTAMENT = {
         [
           ["jacob", 100, 118, { talks: true }],
           ["reuben", 196, 110, { ...LEFT, bows: true, start: 4 }],
-          ["young_woman_standing_blue", 268, 108, LEFT],
+          ["leah_standing", 268, 108, LEFT],
         ],
       ],
       [
@@ -840,8 +847,9 @@ const OLD_TESTAMENT = {
         "hill_country_olive_fig_trees",
         [
           ["jacob", 116, 118, { bows: true }],
+          ["broken_idol", 164, 46, { y: 194, loop: "" }],
           ["reuben", 212, 110, { ...LEFT, bows: true, start: 2 }],
-          ["young_woman_standing_blue", 280, 106, LEFT],
+          ["leah_standing", 280, 106, LEFT],
         ],
       ],
       [
@@ -850,7 +858,7 @@ const OLD_TESTAMENT = {
         "hills_road",
         [
           ["lamb", 60, 50, { y: 192, comes: -1 }],
-          ["young_woman_standing_gold", 126, 106, { comes: -1 }],
+          ["rachel_joyful", 126, 106, { comes: -1 }],
           ["jacob", 196, 118, { comes: -1 }],
           ["reuben", 270, 110, { comes: -1 }],
         ],
@@ -869,7 +877,7 @@ const OLD_TESTAMENT = {
         [
           ["jacob_sad", 122, 116, { bows: true }],
           ["young_woman_crying_plum", 210, 108, criesLeft],
-          ["old_man_worried", 278, 108, LEFT],
+          ["reuben_worried", 278, 108, LEFT],
         ],
         { hush: true },
       ],
@@ -1130,7 +1138,7 @@ const OLD_TESTAMENT = {
         [
           ["joseph_egypt_sad", 122, 118, { ...cries, bows: true }],
           ["judah", 210, 110, LEFT],
-          ["man_green_sad", 284, 108, LEFT],
+          ["simeon_worried", 284, 108, LEFT],
         ],
         { hush: true },
       ],
@@ -1156,10 +1164,10 @@ const OLD_TESTAMENT = {
         "Joseph lives to be very old. He says that one day God will take His people back to the land He promised.",
         "hills_dusk",
         [
-          ["old_man_joyful", 116, 116, { talks: true }],
+          ["joseph_old", 116, 118, { talks: true }],
           ["girl_standing", 192, 86, LEFT],
           ["boy_standing", 246, 86, LEFT],
-          ["man_green", 306, 108, LEFT],
+          ["reuben", 306, 108, LEFT],
         ],
       ],
     ],
