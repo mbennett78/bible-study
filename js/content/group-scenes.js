@@ -86,7 +86,7 @@ export const GROUP_SCENES = {
     story: {
       kind: "From a film",
       title: "A king who dreaded the microphone",
-      read: "“The King's Speech” won the Oscar for best picture. It's about King George VI, who had stuttered since he was eight. Now people everywhere could hear him on the radio, and a war was coming. Colin Firth, who played him, said that he'd “rather have been facing machine gun fire” than the microphone.",
+      read: "“The King's Speech” won the Oscar for best picture. It's about King George VI, who had stuttered since he was eight. Now people everywhere could hear him on the radio, and a war was coming. Colin Firth, who played him, said that the king would “rather have been facing machine gun fire” than the microphone.",
       more: "The king really did have help, from a speech therapist named Lionel Logue. Logue marked up the speeches with lines to show where to pause, and traded the hardest words for easier ones. The lessons in the film are partly guesses, since Logue never wrote down how he taught. David Seidler, who wrote the film, had stuttered as a boy himself. Moses tells God that he is “slow of speech and tongue” (4:10). God doesn't take that away in this chapter. He promises to be with his mouth, and sends his brother to stand next to him. The film is rated R for language.",
       from: [{ who: "CBS News, 60 Minutes, February 20, 2011", url: "https://www.cbsnews.com/news/the-story-behind-the-kings-speech-12-06-2011" }],
       talk: "What have you been able to do only because someone stood next to you?",
@@ -213,7 +213,7 @@ export const GROUP_SCENES = {
   },
   "NUM.30": {
     scene:
-      "The people who came out of Egypt as adults have died in the wilderness, all but a few. Israel is counted again, and these are their children. Five sisters ask for their father's land. Moses climbs a mountain to see the country he won't enter, and lays his hands on Joshua, who will lead after him.",
+      "The people who came out of Egypt as adults have died in the wilderness, all but a few. Israel is counted again, and these are their children. Five sisters ask for their father's land. God tells Moses that he will see the country from a mountain, but not enter it. Moses lays his hands on Joshua, who will lead after him.",
   },
   "NUM.36": {
     scene:
