@@ -1699,7 +1699,7 @@ const abram = (chapter) =>
       },
       {
         from: 8,
-        words: "Abram builds an altar to the Lord.",
+        words: "Abram builds an altar to the LORD, and he prays to Him there.",
         seconds: 11,
         parts: [
           backdrop("hills_dusk"),
