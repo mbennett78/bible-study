@@ -7,7 +7,7 @@ import { boatOf } from "./walks-on-the-water.js";
 import { teachesFromTheBoat } from "./the-storm-is-still.js";
 
 const LEFT = { flip: true };
-const quietWaves = () => paint(waves("calm_waves", 170), { loop: "drift", wait: 8 });
+const quietWaves = () => paint(waves("lake_waves", 170), { loop: "drift", wait: 8 });
 
 // Two boats side by side, so full of fish that they sit low in the water (Luke 5:7).
 const FULL = 11;
@@ -16,15 +16,14 @@ const heap = (x) =>
 const twoFullBoats = () => ({
   seconds: FULL,
   parts: [
-    backdrop("calm_sea"),
+    backdrop("calm_lake"),
     boatOf(FULL, 92, 150, 0.78, [["peter_open", 50, 164, 76], ["jesus", 138, 166, 84, LEFT], ...heap(94)], () => 0.12),
     boatOf(FULL, 272, 152, 0.78, [["james_son_of_zebedee", 230, 166, 76], ["john_apostle", 318, 166, 74, LEFT], ...heap(274)], () => 0.14),
     quietWaves(),
   ],
 });
 
-// The top of the temple, high above the city: a stone roof with a golden edge (Matthew 4:5).
-const templeRoof = `<g stroke="#7a5530" stroke-width="1.6" stroke-linejoin="round"><path d="M-4 126 H 364 V 206 H -4 Z" fill="#ecd9b0"/><path d="M-4 66 H 66 V 206 H -4 Z" fill="#e3cd9f"/><path d="M-4 56 H 72 V 67 H -4 Z" fill="#e8b84a"/><path d="M-4 67 H 72 V 72 H -4 Z" fill="#c9973a"/><path d="M-4 98 H 66 M30 72 V 98" fill="none" stroke="#c6a878" stroke-width="1.3"/><path d="M-4 118 H 364 V 128 H -4 Z" fill="#e8b84a"/><path d="M-4 128 H 364 V 133 H -4 Z" fill="#c9973a"/>${Array.from({ length: 9 }, (_, i) => `<path d="M${i * 45 - 9} 118 L ${i * 45} 104 L ${i * 45 + 9} 118 Z" fill="#f2cc66"/>`).join("")}<path d="M-4 156 H 364 M-4 182 H 364 M52 133 L 44 156 M150 133 L 148 156 M246 133 L 250 156 M336 133 L 344 156 M8 156 L -2 182 M98 156 L 92 182 M264 156 L 270 182 M52 182 L 46 206 M176 182 V 206 M304 182 L 312 206" fill="none" stroke="#c6a878" stroke-width="1.3"/></g>`;
+
 
 export const GROWING = {
   "JOS.14": {
@@ -302,16 +301,14 @@ export const GROWING = {
       [
         5,
         "Next they are at the very top of the temple. The devil tells Jesus to jump off. He says God’s angels will catch Him.",
-        "mountain_top",
-        [["jesus_adult_solemn", 180, 118, { y: 176 }]],
-        { behind: templeRoof },
+        "temple_roof",
+        [["jesus_adult_solemn", 180, 118, { y: 184 }]],
       ],
       [
         7,
         "Jesus will not do it. “Do not put the Lord your God to the test,” He says.",
-        "mountain_top",
-        [["jesus_adult_solemn", 180, 118, { y: 176, talks: true }]],
-        { behind: templeRoof },
+        "temple_roof",
+        [["jesus_adult_solemn", 180, 118, { y: 184, talks: true }]],
       ],
       [
         8,

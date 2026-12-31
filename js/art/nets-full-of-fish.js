@@ -6,7 +6,7 @@ import { boatOf } from "./walks-on-the-water.js";
 
 const LEFT = { flip: true };
 const air = { shade: false };
-const quietWaves = (y = 168) => paint(waves("calm_waves", y), { loop: "drift", wait: 8 });
+const quietWaves = (y = 168) => paint(waves("lake_waves", y), { loop: "drift", wait: 8 });
 
 // A net that hangs over the side of the boat from (x, y): `wide`, `deep`, and round when it is full.
 const net = (x, y, wide, deep, full, torn = false) => {
@@ -26,7 +26,7 @@ const net = (x, y, wide, deep, full, torn = false) => {
 };
 
 export const PULLS = 8;
-const talking = (people) => () => [backdrop("calm_sea"), boatOf(PULLS, 178, 142, 1.12, people, () => 0.12), quietWaves()];
+const talking = (people) => () => [backdrop("calm_lake"), boatOf(PULLS, 178, 142, 1.12, people, () => 0.12), quietWaves()];
 export const intoDeepWater = talking([["jesus", 122, 166, 108], ["peter", 226, 164, 98, LEFT]]);
 
 // "But because You say so, I will let down the nets." (5:5)
@@ -35,7 +35,7 @@ export const letsDownTheNets = () => {
   const [throws, wet] = [2.4, 3.5];
   const deep = (t) => (t < throws ? -54 : t < wet ? -54 + 54 * ease((t - throws) / (wet - throws)) : 0);
   return [
-    backdrop("calm_sea"),
+    backdrop("calm_lake"),
     boatOf(LETS_DOWN, 178, 142, 1.12, [["peter_sad", 118, 164, 98], ["jesus", 236, 166, 108, LEFT]], () => 0.14),
     together([paint(net(122, 146, 74, 48, 0.1))], { pace: "linear", around: [122, 146], within: [[0, 0], [360, 0], [360, 190], [0, 190]], held: [0, 0, 1, 1], at: timeline(LETS_DOWN)([0, throws, ...fromTo(throws + 0.1, wet, 6), LETS_DOWN], (t) => [0, deep(t) * 0.4, t <= throws ? 0 : 1, t <= throws ? 0.3 : 0.3 + 0.7 * ease((t - throws) / (wet - throws))]) }),
     ...splash(LETS_DOWN, [122, 178], wet, { high: 26, wide: 44, drops: 12 }), foam(LETS_DOWN, [122, 180], wet, 40), quietWaves(172),
@@ -52,7 +52,7 @@ export const netsFill = () => {
   const heavy = (t) => ease((t - 1.2) / 7);
   const leans = (t) => [0, 7 * heavy(t) + 1.4 * Math.sin(t * 1.5), 1, 1, -4 * heavy(t) + 0.9 * Math.sin(t * 2.6) * heavy(t)];
   return [
-    backdrop("calm_sea"),
+    backdrop("calm_lake"),
     together([paint(sail(178, 142, 1.12, "furled")), put("peter_open", 122, 164, 98, { ...air, loop: "breathe" }), put("jesus", 238, 166, 108, { ...air, ...LEFT, loop: "breathe" }), paint(boat(178, 142, 1.12)),
       ...CATCH.map(([dx, dy, size], i) => put("fish", x + dx, y + dy - 4, size, { ...air, flip: i % 2 === 1, pace: "linear", held: [0, 0, 1, 1, 0], at: timeline(FILLS)([0, lands(i), ...fromTo(lands(i) + 0.3, FILLS, 28)], (t) => (t <= lands(i) ? [dx > 0 ? 26 : -26, 22, 0, 0.7, 0] : [0, 1.6 * Math.sin(t * 5 + i), 1, 1, 9 * Math.sin(t * 6 + i * 2)])) })),
       paint(net(x, y, 104, 62, 0.22), { held: [0, 0, 0], at: timeline(FILLS)([0, 8.4, 8.4 + MOMENT, FILLS], (t) => [0, 0, t <= 8.4 ? 1 : 0]) }),
@@ -68,7 +68,7 @@ export const fallsAtHisKnees = () => {
   const falls = (t) => ease((t - 1.6) / 0.9);
   const peter = ["peter_sad", 158, 164, 98, { ...LEFT, loop: "", pace: "linear", around: [158, 164], held: [-6, 18, 1, 1, -9], at: timeline(LETS_DOWN)([0, 1.6, ...fromTo(1.7, 2.5, 6), LETS_DOWN], (t) => [-6 * falls(t), 18 * falls(t), 1, 1, -9 * falls(t)]) }];
   return [
-    backdrop("calm_sea"),
+    backdrop("calm_lake"),
     boatOf(LETS_DOWN, 178, 148, 1.12, [["jesus", 92, 170, 110], ...HEAP.map(([x, y, size, flip], i) => ["fish", x, y, size, { flip: !!flip, loop: i % 2 ? "breathe" : "" }]), peter], () => 0.12),
     quietWaves(172),
   ];

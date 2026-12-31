@@ -102,7 +102,7 @@ const sinks = () => {
   );
 };
 
-const calmNight = () => [backdrop("calm_sea"), paint(shadow(0.56)), paint(starlight(24, 80), { loop: "glow" }), paint(moon(52, 34, 11))];
+const calmNight = () => [backdrop("calm_lake"), paint(shadow(0.56)), paint(starlight(24, 80), { loop: "glow" }), paint(moon(52, 34, 11))];
 // "And when they had climbed back into the boat, the wind died down." (14:32)
 export const CALMS = 11;
 export const windStops = () => {

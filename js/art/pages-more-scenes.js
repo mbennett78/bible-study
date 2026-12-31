@@ -12,7 +12,6 @@ import {
   RISES,
   SORTS,
   SOWS,
-  birdsEat,
   enemyComes,
   goodSoil,
   growTogether,
@@ -4037,9 +4036,10 @@ const MORE_SCENES = {
         "Jesus tells them to give her something to eat. Her mother and father are so amazed!",
         "home_room",
         [
-          ["man_green", 76, 110],
-          ["girl_joyful", 148, 86, { hops: true }],
-          ["bread_on_table", 206, 54, { y: 196, loop: "" }],
+          ["man_green", 52, 110],
+          ["young_woman_joyful_plum", 112, 104],
+          ["girl_joyful", 170, 84, { hops: true }],
+          ["bread_on_table", 226, 54, { y: 196, loop: "" }],
           ["jesus", 292, 118, LEFT],
         ],
       ],
@@ -4436,15 +4436,17 @@ const MORE_SCENES = {
           ["young_woman_standing_gold", 268, 106, { ...LEFT, comes: 1 }],
           ["boy_standing", 320, 82, { ...LEFT, comes: 1 }],
         ],
+        { many: "calm" },
       ],
       [
         5,
         "“So what do You say?” they ask Jesus. They want to trick Him into saying something wrong.",
         "temple_courtyard",
         [
-          ["man_blue_angry", 70, 110, { talks: true }],
-          ["elder_red", 136, 112, { comes: -1 }],
-          ["jesus_adult_solemn", 256, 120, LEFT],
+          ["leader_gray", 56, 116],
+          ["leader_stern", 124, 120, { talks: true }],
+          ["accused_woman", 194, 108],
+          ["jesus_adult_solemn", 286, 120, LEFT],
         ],
       ],
       [
@@ -4453,8 +4455,9 @@ const MORE_SCENES = {
         "temple_courtyard",
         [
           ["jesus_adult_solemn", 180, 122, { talks: true }],
-          ["young_woman_worried_rust", 84, 106],
-          ["man_blue_sad", 290, 110, { ...LEFT, shakes: true }],
+          ["accused_woman", 84, 108, LEFT],
+          ["leader_stern", 270, 118],
+          ["leader_gray", 330, 114],
         ],
       ],
       [
@@ -4466,7 +4469,7 @@ const MORE_SCENES = {
           ["girl_joyful", 88, 86, { hops: true }],
           ["young_woman_joyful_gold", 278, 106, LEFT],
         ],
-        { light: 180 },
+        { light: 180, many: "calm" },
       ],
     ],
   },
@@ -4476,7 +4479,7 @@ const MORE_SCENES = {
       [
         3,
         "Many people lie beside the pool. Some are sick. Some cannot see, and some cannot walk.",
-        "ancient_city_street",
+        "bethesda_pools",
         [
           ["sick_man_sitting_ill", 84, 100],
           ["old_woman_grieving", 170, 102],
@@ -4486,7 +4489,7 @@ const MORE_SCENES = {
       [
         6,
         "Jesus sees him lying there. He knows the man has been ill for a very long time. “Do you want to get well?” He asks.",
-        "ancient_city_street",
+        "bethesda_pools",
         [
           ["jesus", 96, 120, { talks: true }],
           ["sick_man_lying_ill", 236, 118, { y: 196 }],
@@ -4495,7 +4498,7 @@ const MORE_SCENES = {
       [
         7,
         "“I have no one to help me into the pool,” the man says. Somebody else always gets there first.",
-        "ancient_city_street",
+        "bethesda_pools",
         [
           ["jesus_adult_solemn", 96, 120],
           ["sick_man_lying_ill", 236, 118, { y: 196, shakes: true }],
@@ -4504,11 +4507,11 @@ const MORE_SCENES = {
       [
         9,
         "He picks up his mat and walks! But it is the Sabbath, the day of rest, and some leaders do not like it.",
-        "ancient_city_street",
+        "bethesda_pools",
         [
           ["sick_man_standing_joyful", 100, 112, { hops: true }],
-          ["elder_red", 226, 112, { ...LEFT, talks: true }],
-          ["man_blue_angry", 300, 110, { ...LEFT, shakes: true }],
+          ["leader_gray", 236, 114, LEFT],
+          ["leader_stern", 304, 118, { ...LEFT, talks: true }],
         ],
       ],
       [
@@ -4530,7 +4533,7 @@ const MORE_SCENES = {
         "A Roman officer has a servant he cares about very much. The servant is so sick that he is about to die.",
         "home_room",
         [
-          ["soldier_standing", 92, 114, { bows: true }],
+          ["officer_standing", 92, 114, { bows: true }],
           ["sick_man_ill", 234, 144, { y: 198, loop: "" }],
         ],
       ],
@@ -4570,7 +4573,7 @@ const MORE_SCENES = {
         "When the friends get back to the house, the servant is well!",
         "home_room",
         [
-          ["soldier_standing", 106, 114],
+          ["officer_standing", 106, 114],
           ["sick_man_standing_joyful", 230, 112, { ...LEFT, hops: true }],
         ],
       ],
@@ -4790,7 +4793,8 @@ const MORE_SCENES = {
       [
         3,
         "“Listen! A farmer went out to sow his seed,” Jesus says. Some falls on the path, and the birds eat it up.",
-        { seconds: SOWS, parts: birdsEat() },
+        "sower_four_soils",
+        [],
       ],
       [
         5,
@@ -5618,7 +5622,7 @@ const MORE_SCENES = {
         "ancient_fortress_gate",
         [
           ["jesus", 116, 120, { talks: true }],
-          ["bartimaeus_blind", 236, 112, { ...LEFT, comes: 1 }],
+          ["bartimaeus_blind_red", 236, 112, { ...LEFT, comes: 1 }],
         ],
       ],
       [
@@ -5627,7 +5631,7 @@ const MORE_SCENES = {
         "ancient_city_street",
         [
           ["jesus", 82, 120],
-          ["bartimaeus_sees", 160, 110, { hops: true }],
+          ["bartimaeus_sees_red", 160, 110, { hops: true }],
           ["young_woman_joyful_gold", 226, 108, LEFT],
           ["old_man_joyful", 284, 106, { ...LEFT, hops: true, start: 3 }],
           ["girl_joyful", 332, 82, { ...LEFT, hops: true, start: 2 }],
@@ -5650,7 +5654,7 @@ const MORE_SCENES = {
         "lake_dawn",
         [
           ["jesus", 120, 120],
-          ["bearded_man_kneeling", 238, 100, { ...LEFT, bows: true }],
+          ["thankful_man_kneeling", 236, 100],
         ],
         { light: 120 },
       ],
@@ -5662,7 +5666,7 @@ const MORE_SCENES = {
           ["peter_open", 52, 106],
           ["john_apostle", 110, 104],
           ["jesus_adult_solemn", 186, 118, { talks: true }],
-          ["bearded_man_kneeling", 286, 98, { ...LEFT, bows: true }],
+          ["thankful_man_kneeling", 286, 98],
         ],
       ],
     ],
@@ -5716,8 +5720,8 @@ const MORE_SCENES = {
         [
           ["girl_ill", 96, 141, { y: 198, loop: "" }],
           ["jesus_adult_solemn", 192, 118, { comes: 1 }],
-          ["old_woman_grieving", 262, 102, { ...LEFT, bows: true }],
-          ["man_blue_sad", 322, 106, LEFT],
+          ["old_woman_grieving", 256, 100, { ...LEFT, y: 180, bows: true }],
+          ["man_green_sad", 318, 106, LEFT],
         ],
       ],
       [
@@ -5726,8 +5730,9 @@ const MORE_SCENES = {
         "home_room",
         [
           ["jesus", 70, 118],
-          ["girl_joyful", 160, 90, { hops: true }],
-          ["bread_on_table", 226, 78, { y: 196, loop: "" }],
+          ["girl_joyful", 150, 88, { hops: true }],
+          ["bread_on_table", 206, 68, { y: 197, loop: "" }],
+          ["young_woman_joyful_plum", 262, 104, LEFT],
           ["man_green", 306, 110, { ...LEFT, bows: true }],
         ],
       ],
@@ -6492,8 +6497,8 @@ const MORE_SCENES = {
         "temple_courtyard",
         [
           ["sick_man_standing_joyful", 106, 112, { talks: true, start: 4 }],
-          ["zechariah_priest_neutral", 214, 112, { ...LEFT, talks: true }],
-          ["man_blue", 290, 108, LEFT],
+          ["leader_gray", 216, 114, { talks: true }],
+          ["leader_stern", 290, 118],
         ],
       ],
       [
@@ -6501,7 +6506,7 @@ const MORE_SCENES = {
         "The leaders do not believe him, so they send for his mother and father. “We know he is our son, and we know he was born blind,” they say.",
         "stone_hall",
         [
-          ["elder_red", 78, 112, { talks: true }],
+          ["leader_stern", 78, 118, { ...LEFT, talks: true }],
           ["old_man_worried", 218, 110, { ...LEFT, shakes: true }],
           ["old_woman_standing", 286, 104, { ...LEFT, bows: true }],
         ],
@@ -6531,8 +6536,8 @@ const MORE_SCENES = {
         "The leaders ask him about it again and again. He says, “I was blind, but now I see!”",
         "stone_hall",
         [
-          ["elder_red", 70, 114],
-          ["man_blue_angry", 140, 112, { shakes: true }],
+          ["leader_gray", 66, 116, LEFT],
+          ["leader_stern", 136, 120, LEFT],
           ["sick_man_standing_joyful", 260, 112, { ...LEFT, talks: true, start: 3 }],
         ],
       ],

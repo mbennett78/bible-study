@@ -1424,7 +1424,7 @@ const lepers = (chapter) =>
           "lake_dawn",
           [
             ["jesus", 126, 120, { talks: true }],
-            ["bearded_man_kneeling", 244, 98, { flip: true }],
+            ["thankful_man_kneeling", 244, 98],
           ],
         ]),
       },
@@ -1436,7 +1436,7 @@ const lepers = (chapter) =>
           "lake_dawn",
           [
             ["jesus", 116, 120, { talks: true }],
-            ["sick_man_standing_joyful", 240, 110, { flip: true, hops: true, start: 5 }],
+            ["thankful_man_standing", 240, 110, { flip: true, hops: true, start: 5 }],
           ],
         ]),
       },
@@ -1624,7 +1624,7 @@ const bethesda = (chapter) =>
         words: "Near a pool in Jerusalem lies a man who has been ill for thirty-eight years.",
         seconds: 9,
         parts: [
-          backdrop("ancient_fortress_gate"),
+          backdrop("bethesda_pools"),
           someone("jesus", 84, { size: 112, comes: -1 }),
           put("sick_man_lying_ill", 224, 192, 118),
         ],

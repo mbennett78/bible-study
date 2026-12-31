@@ -96,7 +96,7 @@ export const fiveLoaves = (chapter) =>
     { from: 13, words: "Twelve full baskets are left over, and it all came from five loaves of bread!", seconds: 11, parts: [seenFrom([180, 70, 1.6], [180, 100, 1], [backdrop("feeding_twelve_baskets_leftovers")])] },
     { from: 14, words: "The people see what Jesus has done. “Truly this is the Prophet who is to come into the world,” they say.", seconds: 11, parts: [seenFrom([272, 100, 1.7], [190, 100, 1.05], [backdrop("sermon_on_mount")])] },
     { from: 15, words: "Jesus knows they want to make Him king by force. So He goes up the mountain again, by Himself.", seconds: ALONE, parts: goesUp() },
-    { from: 16, words: "In the evening His disciples get into a boat to cross the sea. It is dark, and Jesus has not come to them yet.", seconds: 11, parts: [backdrop("calm_sea"), paint(shadow(0.5)), together(boatAt(180, CALM, 1, "up"), rocks(11, 180, 1.6)), front("calm_waves"), paint(shadow(0.28))] },
+    { from: 16, words: "In the evening His disciples get into a boat to cross the sea. It is dark, and Jesus has not come to them yet.", seconds: 11, parts: [backdrop("calm_lake"), paint(shadow(0.5)), together(boatAt(180, CALM, 1, "up"), rocks(11, 180, 1.6)), front("lake_waves"), paint(shadow(0.28))] },
     { from: 18, words: "A strong wind begins to blow, and the waves get rough.", seconds: STORM, parts: storm() },
     { from: 19, words: "Then they see Jesus coming near the boat. He is walking on the sea! They are terrified.", seconds: STORM, parts: onTheSea(true, CREW) },
     { from: 20, words: "But Jesus says to them, “It is I; do not be afraid.”", seconds: STORM, parts: onTheSea(false, CALM) },

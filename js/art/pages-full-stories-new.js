@@ -551,6 +551,7 @@ export const NEW_TESTAMENT = {
           ["young_man_troubled_blue", 158, 112, { shakes: true }],
           ["jesus", 262, 122, { ...LEFT, comes: 1 }],
         ],
+        { many: "calm" },
       ],
       [
         4,
@@ -561,6 +562,7 @@ export const NEW_TESTAMENT = {
           ["zechariah_priest_neutral", 232, 114, LEFT],
           ["levi", 302, 108, { ...LEFT, shakes: true }],
         ],
+        { many: "calm" },
       ],
       [
         5,
@@ -570,7 +572,7 @@ export const NEW_TESTAMENT = {
           ["jesus", 130, 122, { talks: true }],
           ["young_man_standing_blue", 222, 112, { ...LEFT, hops: true, start: 5 }],
         ],
-        { light: 220 },
+        { light: 220, many: "calm" },
       ],
       [7, "Big crowds come to the sea to find Jesus. He makes many people well.", "jesus_shore_crowds", []],
       [
@@ -608,7 +610,7 @@ export const NEW_TESTAMENT = {
           ["man_green", 252, 106, LEFT],
           ["old_woman_standing", 312, 104, LEFT],
         ],
-        { light: 180 },
+        { light: 180, many: "calm" },
       ],
     ],
   ],
@@ -947,14 +949,14 @@ export const NEW_TESTAMENT = {
         "He tells a story. A rich man grows so much food that he plans to build bigger barns and keep it all for himself.",
         "wheat_field_gold",
         [
-          ["young_man_standing_gold", 166, 116, { hops: true }],
+          ["rich_young_man", 166, 116, { talks: true }],
           ["vegetable_basket", 242, 58, { y: 194, loop: "" }],
         ],
       ],
       [
         20,
         "But that night the man dies, and he can take none of it with him. He was not rich toward God.",
-        "hills_night",
+        "home_night",
         [
           ["grain_basket", 118, 60, { y: 190, loop: "" }],
           ["vegetable_basket", 180, 60, { y: 194, loop: "" }],
@@ -1016,6 +1018,7 @@ export const NEW_TESTAMENT = {
           ["jesus", 124, 122],
           ["old_woman_grieving", 226, 104, { ...LEFT, comes: 1 }],
         ],
+        { many: "calm" },
       ],
       [
         12,
@@ -1025,7 +1028,7 @@ export const NEW_TESTAMENT = {
           ["jesus", 128, 122, { talks: true }],
           ["old_woman_standing", 222, 116, { ...LEFT, hops: true, start: 5 }],
         ],
-        { light: 222 },
+        { light: 222, many: "calm" },
       ],
       [
         14,
@@ -1046,8 +1049,8 @@ export const NEW_TESTAMENT = {
       [
         34,
         "Jesus is sad for Jerusalem. “How often I have longed to gather your children together as a hen gathers her chicks under her wings,” He says.",
-        "hills_dusk",
-        [["jesus_weeping", 180, 122]],
+        "ancient_fortress_gate",
+        [["jesus_weeping", 116, 122]],
       ],
     ],
   ],
@@ -1060,7 +1063,7 @@ export const NEW_TESTAMENT = {
         "home_room",
         [
           ["jesus", 124, 120],
-          ["sick_man_standing_joyful", 212, 110, { ...LEFT, hops: true }],
+          ["sick_man_standing_worried", 212, 110, LEFT],
           ["zechariah_priest_neutral", 304, 112, LEFT],
         ],
       ],
@@ -1114,8 +1117,9 @@ export const NEW_TESTAMENT = {
         "Jesus tells about a rich man who wears fine clothes and has a feast every day.",
         "palace_windows",
         [
-          ["rich_young_man", 150, 118, { hops: true }],
-          ["vegetable_basket", 244, 64, { y: 194, loop: "" }],
+          ["rich_young_man", 150, 116, { y: 178, shade: false }],
+          ["man_blue", 236, 110, { ...LEFT, y: 178, shade: false, talks: true }],
+          feast("feast_table_2"),
         ],
       ],
       [

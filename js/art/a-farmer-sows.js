@@ -10,35 +10,6 @@ export const SOWS = 11;
 const farmer = (x, options) => someone("young_man_standing", x, { size: 112, ...options });
 const sways = (y, kind, high, wait = 0) => paint(wheat(y, kind, high), { loop: "sway", wait });
 
-// "Some fell along the path, and the birds came and devoured it." (13:4)
-const SEEDS = [[186, 190], [204, 194], [222, 188], [238, 194], [256, 190], [274, 195], [292, 190]];
-export const birdsEat = () => {
-  const eaten = (i) => 4.4 + i * 0.7;
-  const drops = (i) => 0.6 + i * 0.22;
-  return [
-    backdrop("desert_road_dawn"), farmer(110, { bows: true }),
-    ...SEEDS.map(([x, y], i) => paint(`<ellipse cx="${x}" cy="${y}" rx="2.300" ry="1.500" fill="#e2b04a" stroke="#7d5520" stroke-width=".7"/>`, {
-      pace: "linear", held: [0, 0, 0], at: timeline(SOWS)([0, drops(i), ...fromTo(drops(i) + 0.05, drops(i) + 0.7, 6), eaten(i), eaten(i) + 0.05, SOWS], (t) => {
-        const s = Math.min(1, Math.max(0, (t - drops(i)) / 0.7));
-        return [(134 - x) * (1 - s), (150 - y) * (1 - s) ** 2 - 20 * Math.sin(Math.PI * s), t <= drops(i) || t > eaten(i) ? 0 : 1];
-      }),
-    })),
-    ...[[0, 200, 178], [1, 246, 186], [2, 288, 180]].flatMap(([i, x, y]) => bird(i, x, y + 8)),
-  ];
-};
-// A sparrow comes down out of the sky, hops along and pecks at the seeds.
-const bird = (i, x, y) => {
-  const down = 3 + i * 0.4;
-  const look = (t) => {
-    const s = ease((t - down + 1.6) / 1.6);
-    if (t < down) return [110 * (1 - s) + 30, -150 * (1 - s), 1, 1, 8 * (1 - s)];
-    const beat = (t - down) * 2.6 + i;
-    const along = Math.min(1, (t - down) / 5);
-    return [30 - 34 * along, -3 * Math.max(0, Math.sin(beat * 2)), 1, 1, -22 * Math.max(0, Math.sin(beat)) ** 2];
-  };
-  return [put("sparrow", x, y, 32, { ...still, flip: false, shade: false, pace: "linear", around: [x, y - 6], held: look(SOWS), at: timeline(SOWS)(fromTo(0, SOWS, 90), look) })];
-};
-
 // "It sprang up quickly, because the soil was shallow. But when the sun rose, the seedlings were
 // scorched, and they withered because they had no root." (13:5-6)
 export const DRIES = 13;
