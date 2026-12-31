@@ -2108,6 +2108,16 @@ const OLD_TESTAMENT = {
         ],
       ],
       [
+        6,
+        "Moses and Aaron go to the Tent of Meeting and bow down before the LORD. His bright glory shines!",
+        "desert_palm_road",
+        [
+          ["moses_kneeling_prayer", 112, 112, { bows: true }],
+          ["elder_red_sad", 58, 108, { bows: true }],
+        ],
+        { behind: tent(270, 170, 1.2), light: 270 },
+      ],
+      [
         7,
         "God tells Moses to take the staff and speak to the rock, and water will come out.",
         "desert_road_dawn",
@@ -2131,12 +2141,36 @@ const OLD_TESTAMENT = {
         { hush: true },
       ],
       [
+        27,
+        "Moses, Aaron and Aaron’s son Eleazar climb up Mount Hor, just as the LORD said. All the people watch them go.",
+        "desert_hills",
+        [
+          ["moses_staff_solemn", 236, 112, { comes: -1 }],
+          ["elder_red_sad", 166, 106, { comes: -1 }],
+          ["young_man_troubled_blue", 100, 104, { comes: -1 }],
+        ],
+        { hush: true },
+      ],
+      [
         28,
-        "On a mountain, Moses gives Aaron’s priest clothes to Aaron’s son Eleazar. Aaron dies there, and everyone is sad.",
+        "On the mountain, Moses gives Aaron’s priest clothes to Aaron’s son Eleazar. Aaron dies there.",
+        "mountain_top",
+        [
+          ["moses_staff_solemn", 134, 116],
+          ["young_man_troubled_blue", 236, 110, LEFT],
+        ],
+        { hush: true },
+      ],
+      [
+        29,
+        "When the people see that Aaron has died, they are very sad. They cry for him for thirty days.",
         "desert_dusk",
         [
-          ["moses_staff_solemn", 124, 116],
-          ["young_man_troubled_blue", 230, 110, LEFT],
+          ["moses_staff_solemn", 66, 116],
+          ["young_man_troubled_blue", 138, 110],
+          ["man_blue_sad", 216, 108, { flip: true, mood: "cry" }],
+          ["young_woman_worried_gold", 276, 104, LEFT],
+          ["boy_scared", 326, 80, LEFT],
         ],
         { hush: true },
       ],
