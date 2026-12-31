@@ -218,7 +218,7 @@ const CHOICES = {
   buttons: () => pressed("#lookButtons"),
   toolbar: toolbarNow,
   version: () => picked("#myVersion"),
-  aloud: () => `Voice: ${picked("#view-settings .voice-select")}`,
+  aloud: () => `${store.get("bibleVoice") === "female" ? "Female" : "Male"} voice`,
   helps: () => howMany("#wordTap", "#studyWords", "#followNotes"),
   progress: () => howMany("#modePace", "#knowledgeRecord"),
   you: () => store.get("name"),

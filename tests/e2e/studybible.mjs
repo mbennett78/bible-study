@@ -501,7 +501,36 @@ try {
     /^Videos on John 3: .+ and \d+ more$/.test(onJohn) && /^Videos on 2 Samuel/.test(onSamuel),
     `${onJohn} / ${onSamuel}`,
   );
+  // The box around it: labeled parts, and small buttons that each open their own page.
   await page.evaluate(() => document.querySelector(".tabbar [data-view=read]").click());
+  await cardOn("GEN", 1);
+  const parts = await page.$$eval(".tool-group:not([hidden]) > h3", (a) =>
+    a.map((x) => x.firstChild.textContent.trim()).join(),
+  );
+  check(
+    "study helps are sorted into labeled parts",
+    parts === "Check your understanding,Resources,Write and ask",
+    parts,
+  );
+  const picks = await page.$$eval("#resourcePicks [data-pick]", (a) =>
+    a.map((b) => [b.dataset.pick, b.getBoundingClientRect().height]),
+  );
+  check(
+    "its resources are finger size, with a way to all of them",
+    picks.length > 2 && picks.at(-1)[0] === "" && picks.every(([, height]) => height >= 48),
+    JSON.stringify(picks),
+  );
+  for (const [id] of picks) {
+    await page.click(`#resourcePicks [data-pick="${id}"]`);
+    await page.waitForTimeout(400);
+    check(
+      `${id || "all resources"} opens from the box`,
+      (await page.$eval("#studyNotes", (n) => n.dataset.at)) === id &&
+        (await page.isVisible("#refDrawer #studyNotes")),
+    );
+    await page.click("#refClose");
+    await page.waitForTimeout(300);
+  }
   await cardOn("JHN", 3);
   await page.click("#watchBtn");
   await page.waitForTimeout(400);

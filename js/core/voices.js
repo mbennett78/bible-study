@@ -7,7 +7,7 @@ const SITES = {
   "bible-voices-3": "1CH 2CH EZR NEH EST ECC SNG JER LAM EZK HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL",
 };
 
-// Which website has each book. A book that isn't here has no recording.
+// Which website has each book.
 const siteOf = new Map(
   Object.entries(SITES).flatMap(([site, books]) => books.split(" ").map((book) => [book, site])),
 );
@@ -17,8 +17,6 @@ const VOICES = { male: "am_michael", female: "af_heart" };
 
 // The version these voices read. It's in the public domain, so an app may record it.
 export const BEREAN = "BSB";
-
-export const isRecorded = (book) => siteOf.has(book);
 
 // The recording of a chapter, in the male or the female voice.
 export const recordingUrl = (voice, book, chapter) =>

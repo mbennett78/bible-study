@@ -149,6 +149,11 @@ test("every part of every study has a devotional, and none is left over", async 
             words(f.outside.read) <= 70 && f.outside.from.length,
             `${at}: focus: short, with its source`,
           );
+          if (f.outside.more)
+            assert.ok(
+              words(f.outside.more) <= 85 && f.outside.by && words(f.outside.by) <= 25,
+              `${at}: focus: more from the source, and who they are`,
+            );
           for (const x of f.outside.from)
             assert.ok(x.who && x.url.startsWith("https://"), `${at}: focus: a source`);
         }
