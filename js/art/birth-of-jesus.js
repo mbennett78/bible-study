@@ -86,7 +86,7 @@ export const beforeTheBirth = (chapter) =>
   storybook(chapter, "news", "An angel tells Zechariah that he will have a son, John. The angel comes to Mary too. She is troubled at first, and the angel tells her not to be afraid. She will have a son, Jesus. Mary visits Elizabeth, and they are full of joy. Then John is born.", [
     { from: 5, words: "Zechariah is a priest. He and his wife Elizabeth obey God. They are old, and they have no children.", seconds: 9, parts: [seenFrom([180, 100, 1], [180, 122, 1.3], [backdrop("home_room"), someone("zechariah_priest_neutral", 142, { size: 114 }), someone("elizabeth_prayerful_gratitude", 222, { size: 108, ...LEFT })])] },
     { from: 8, words: "One day, Zechariah is chosen to burn incense in the temple. An angel stands beside the altar! Zechariah is afraid.", seconds: 12, parts: [seenFrom([130, 100, 1.2], [184, 100, 1.04], [
-      ...temple(10), ...angel(262, 170, LEFT), someone("zechariah_priest_neutral", 100, { size: 114, at: leaves(24, 29) }), someone("zechariah_startled", 100, { size: 114, at: shows(23, 28) }),
+      ...temple(10), ...angel(262, 170), someone("zechariah_priest_neutral", 100, { size: 114, at: leaves(24, 29) }), someone("zechariah_startled", 100, { size: 114, at: shows(23, 28) }),
     ])] },
     { from: 13, words: "“Do not be afraid, Zechariah,” the angel says. God has heard his prayer. He and Elizabeth will have a son named John.", seconds: 12, parts: [seenFrom([184, 100, 1.04], [184, 104, 1.24], [
       ...temple(12), paint(beam(262, 170), { loop: "glow" }), put("angel_standing", 262, 170, 114, { ...air, loop: "float" }), someone("zechariah_startled", 100, { size: 114 }),
