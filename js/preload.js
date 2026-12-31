@@ -93,6 +93,7 @@ const FILES = [
   "js/art/the-prophets.js",
   "js/art/the-storm-is-still.js",
   "js/art/the-temple-goes-up.js",
+  "js/art/the-twelve.js",
   "js/art/the-wall-goes-up.js",
   "js/art/through-the-roof.js",
   "js/art/tower-of-babel.js",
