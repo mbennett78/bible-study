@@ -21,9 +21,6 @@ export function welcomeDue(id) {
   return !seen || seen < (store.get("pathStarted")[id] || "");
 }
 
-// "3 or 4", or "3" when both are the same.
-const between = (low, high) => (low === high ? `${low}` : `${low} or ${high}`);
-
 // How many chapters usually go together in a study, such as "2 to 4": all but its shortest and longest groups.
 export function usualGroup(id) {
   const groups = new Set(pathChapters(id).map((c) => groupAt(id, c.book, c.chapter)));
@@ -32,10 +29,13 @@ export function usualGroup(id) {
   return `${at(0.1)} to ${at(0.9)}`;
 }
 
-// How many chapters a day finish a study in a year.
-export function dailyChapters(id) {
-  const aDay = pathChapters(id).length / 365;
-  return between(Math.floor(aDay), Math.ceil(aDay));
+// How long a study takes, finished in about a year: "about 10 to 13 months if you read 3 or 4 chapters a day".
+export function howLong(id) {
+  const total = pathChapters(id).length,
+    fewer = Math.floor(total / 365),
+    more = Math.ceil(total / 365);
+  const months = (aDay) => Math.round(total / aDay / (365 / 12));
+  return `about ${months(more)} to ${months(fewer)} months if you read ${fewer} or ${more} chapters a day`;
 }
 
 // The welcome's words. "next" is the chapter they'll read when they tap the button, or null once they've finished.
@@ -56,7 +56,7 @@ function welcomeHtml(id, next) {
       `A Devotional usually comes after every ${usualGroup(id)} chapters.${next ? ` Your ${begun ? "next" : "first"} one is after ${bookName} ${group.last}.` : ""} It helps you think more deeply and connect what you've read to other stories and ideas in the Bible. ${p.devotionals} Tap ＋ Write my answer under any question, and your answer is kept in this study's own journal, on the Journal page.`,
     ],
   ];
-  const tips = `When a question names another passage, tap it to read it, or use Split screen to read two passages side by side. About ${dailyChapters(id)} chapters a day takes you through the whole Bible in a year, and any pace is fine.`;
+  const tips = `This study takes ${howLong(id)}. Going slower is fine. When a question names another passage, tap it to read it, or use Split screen to read two passages side by side.`;
   return `<div class="sw-top" data-study="${id}"><span class="pc-icon">${PATH_ICONS[id]}</span><small>Bible study · ${esc(p.kind)}</small>
       <h2 id="studyWelcomeTitle">${esc(p.title)}</h2><p>${esc(p.lens)}</p></div>
     <p>${esc(p.welcome)}</p>
