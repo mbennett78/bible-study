@@ -30,7 +30,7 @@ import { BRINGS, bringsTheDonkey } from "./bring-the-donkey.js";
 import { feast, pagesOf, seated } from "./pages-short-stories.js";
 import { jesusAndTheTwelve } from "./the-twelve.js";
 import { silver } from "./zacchaeus.js";
-import { altar, bareTable, boat, crowd, flames, sail, starlight, tent, tower, waves, pit, prop } from "./scenery.js";
+import { altar, bareTable, boat, crowd, flames, sail, starlight, tent, tower, waves, prop } from "./scenery.js";
 import {
   rainAndGrass,
   ravensFed,
@@ -4280,7 +4280,9 @@ const MORE_SCENES = {
         [
           ["youth_rust_sad", 150, 108, { bows: true }],
           ],
-        { behind: pit(222, 188, 76) + `<path d="M262 194 q 10 -22 26 -20 q 18 2 24 20 Z" fill="#9a6e42" stroke="#5a3d22" stroke-width="1.6"/>` },
+        {
+          behind: `<g style="filter:brightness(.72)">${prop("dug_hole", 206, 152, 104, 47.5)}${prop("purse", 236, 160, 22, 23.6)}</g>`,
+        },
       ],
       [
         21,
@@ -5367,7 +5369,7 @@ const MORE_SCENES = {
         "desert_road_dawn",
         [
           ["moses_staff_solemn", 88, 118, { talks: true }],
-          ["bread_basket", 172, 48, { y: 194, loop: "" }],
+          ["manna_basket", 172, 48, { y: 194, loop: "" }],
           ["man_blue_sad", 240, 108, LEFT],
           ["youth_rust_sad", 306, 94, LEFT],
         ],
@@ -5378,8 +5380,8 @@ const MORE_SCENES = {
         "wilderness_desert_road",
         [
           ["young_woman_joyful_blue", 92, 108, { comes: -1 }],
-          ["bread_basket", 152, 50, { y: 194, loop: "" }],
-          ["bread_basket", 200, 50, { y: 194, loop: "" }],
+          ["manna_basket", 152, 50, { y: 194, loop: "" }],
+          ["manna_basket", 200, 50, { y: 194, loop: "" }],
           ["man_green", 262, 110, { ...LEFT, comes: 1 }],
           ["girl_joyful", 322, 82, { ...LEFT, hops: true, start: 3 }],
         ],
@@ -5391,7 +5393,7 @@ const MORE_SCENES = {
         "wilderness_desert_road",
         [
           ["girl_joyful", 112, 88, { hops: true }],
-          ["bread_basket", 176, 50, { y: 196, loop: "" }],
+          ["manna_basket", 176, 50, { y: 196, loop: "" }],
           ["boy_standing", 238, 84, { ...LEFT, hops: true, start: 2 }],
           ["old_woman_standing", 302, 106, LEFT],
         ],
