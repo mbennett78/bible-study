@@ -1576,7 +1576,7 @@ export const PARTS = {
       at: "LUK.10",
       verses: "25-37",
       title: "On the same road",
-      quote: "But when a Samaritan on a journey came upon him, he looked at him and had compassion.",
+      quote: "But a Samaritan on a journey came upon him, and when he saw him, he had compassion.",
       read: "A man who knows the law well asks who his neighbor is. Jesus answers with a road, a robbery and three travelers. All three see the wounded man. Two cross to the other side. The third is a Samaritan, from a people the man asking would not have expected to be the hero. He stops, and it costs him oil, wine, time and money.",
       asks: [
         ["A way in", "When did a stranger last help you? What did it cost them?"],
@@ -1827,7 +1827,7 @@ export const PARTS = {
       outside: {
         before: 2,
         title: "Eleven seconds",
-        read: "Researchers listened to 112 recorded doctor visits. When patients were asked what brought them in, half of them were interrupted within about 11 seconds. Left alone, people who told their story rarely needed more than two minutes.",
+        read: "Researchers listened to 112 recorded doctor visits. When a doctor cut in while patients were explaining what brought them, it was typically after about 11 seconds. Left alone, people who told their story rarely needed more than two minutes.",
         more: "Only about a third of the doctors began with an open question, such as “What brings you here today?” The researcher doesn't blame them for not caring. Short visits, tiredness, computer records and little training in how to listen can all get in the way. Still, a person who is cut off may leave feeling unheard, and part of the story may never be told.",
         by: "Dr. Naykky Singh Ospina is a physician who teaches at the University of Florida.",
         from: [{ who: "Susan Noakes, CBC News, on research by Dr. Naykky Singh Ospina", url: "https://www.cbc.ca/1.4755498" }],

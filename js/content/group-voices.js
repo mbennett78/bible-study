@@ -14,7 +14,7 @@ export const GROUP_VOICES = {
     "GEN.4": {
       outside: {
         title: "Where the two rivers meet",
-        read: "Genesis 2 names the Tigris (Hiddekel) and the Euphrates among Eden's rivers. In southern Iraq, those two feed what was once the largest wetland in Eurasia. Late in the last century most of it was drained. An engineer named Azzam Alwash set out to help bring the water back.",
+        read: "Genesis 2 names the Tigris and the Euphrates among Eden's rivers. In southern Iraq, those two feed what was once the largest wetland in Eurasia. Late in the last century most of it was drained. An engineer named Azzam Alwash set out to help bring the water back.",
         more: "When this article was first printed, in 2004, about 40 percent of the marshes had been flooded again, and tens of thousands of people had returned. It was far from finished. Dams upstream held back much of the water, and what there was could be too salty to drink. Alwash didn't expect to get everything back. He called his project Eden Again. The Bible doesn't tell us where the garden was, only that these rivers were part of its story.",
         by: "Azzam Alwash worked as an engineer in Los Angeles. He and his wife, Suzie, started Eden Again in 2001.",
         from: [{ who: "Pat McDonnell Iwair, AramcoWorld, first printed May 2004", url: "https://aramcoworld.com/articles/2023/reviving-eden" }],
@@ -302,7 +302,7 @@ export const GROUP_VOICES = {
       outside: {
         title: "When grain was money in the bank",
         read: "Joseph stores up so much grain in Egypt's cities that he stops keeping track. Archaeologists from the University of Chicago uncovered at least seven round silos of mud brick in the middle of an old Egyptian town, Tell Edfu. Each was 18 to 21 feet across. They date from around 1630 to 1520 BC.",
-        more: "Egypt had no coins, so grain did the work of money. That made the silos a bank as well as a pantry, and whoever controlled them held real power. Nadine Moeller, who directed the dig, called grain “the sinews of power for the pharaoh.” Nobody is saying that these silos were Joseph's. They do help us picture what Pharaoh was handing to a man who had been in prison that very morning.",
+        more: "Egypt had no coins, so grain did the work of money. That made the silos a bank as well as a pantry, and whoever controlled them held real power. Nadine Moeller directed the dig. Gil Stein, who led her institute, called grain “the sinews of power for the pharaoh.” Nobody is saying that these silos were Joseph's. They do help us picture what Pharaoh was handing to a man who had been in prison that very morning.",
         by: "Nadine Moeller was an assistant professor at the University of Chicago's Oriental Institute at the time.",
         from: [
           {
@@ -348,8 +348,8 @@ export const GROUP_VOICES = {
     "GEN.18": {
       outside: {
         title: "A marriage contract from Abraham's world",
-        read: "A clay tablet about 4,000 years old, found at Kültepe in Turkey, records the marriage of Laqipum and Hatala. It plans for a sorrow that Sarah would have known. If they had no child within two years, Hatala was to buy a slave woman to have one for her husband.",
-        more: "The contract looked after the couple with care. Four people witnessed it. Laqipum couldn't simply marry someone else, and whichever of them asked for a divorce had to pay the other in silver. One researcher says that the slave woman would have been freed after the birth of a first son. Nobody knows if it ever came to that. It helps explain why Sarah's idea in Genesis 16 may not have shocked her neighbors.",
+        read: "A clay tablet about 4,000 years old, found at Kültepe in Turkey, records a marriage. It plans for a sorrow that Sarah would have known. If the couple had no child within two years, the wife was to hire a slave woman to have one for her husband.",
+        more: "The contract looked after the couple with care. Four people witnessed it. The husband couldn't simply marry someone else, and whichever of them asked for a divorce had to pay the other in silver. One researcher says that the slave woman would have been freed after the birth of a first son. Nobody knows if it ever came to that. It helps explain why Sarah's idea in Genesis 16 may not have shocked her neighbors.",
         by: "The tablet was studied by a team led by Harran University in Turkey.",
         from: [
           {

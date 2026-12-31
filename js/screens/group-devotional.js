@@ -4,7 +4,7 @@
 //
 // Every answer is kept with the chapter or the study its question came from, just as it always was. So answers
 // written before there were groups are still here, and starting a study over finds them all.
-import { devotionalFor, studyGuide, voiceFor } from "../content/devotionals.js";
+import { devotionalFor, sceneFor, studyGuide, voiceFor } from "../content/devotionals.js";
 import { groupAt } from "../content/reading-groups.js";
 import { esc } from "../core/dom.js";
 import { store } from "../core/store.js";
@@ -57,6 +57,16 @@ const setDone = (group, done) =>
     done,
   });
 
+// Where the answers to a group's outside voice are kept: with its last chapter, or the one the voice names.
+const voiceRef = (group, voice) => voice.at || `${group.book}.${group.last}`;
+
+// Whether they've answered or skipped a question about the outside voice. It starts a group, but is never needed
+// to finish it.
+const voiceStarted = (group) => {
+  const voice = voiceFor(group);
+  return !!voice?.asks.some(([, ask]) => isHandled(voiceRef(group, voice), ask));
+};
+
 // "done", "started" or "" for a group. A chapter finished on its own counts as handled here too.
 export function groupStatus(group) {
   if (group.study) return statusOf(group.study);
@@ -67,7 +77,7 @@ export function groupStatus(group) {
     return questions.map((q) => statusOf(ref) === "done" || isHandled(ref, q.ask));
   });
   if (done !== false && handled.every(Boolean)) return "done";
-  return handled.some(Boolean) ? "started" : "";
+  return handled.some(Boolean) || voiceStarted(group) ? "started" : "";
 }
 
 // How many questions wait at the end of a group.
@@ -97,8 +107,25 @@ function drawVoice(box, group, onChange) {
   box.innerHTML = `${outsideHtml(voice.outside)}<div class="dg-asks"></div>
     <p class="dg-try"><b>One thing to try:</b> ${esc(voice.live)}</p>`;
   const asks = voice.asks.map(([about, ask]) => ({ about, ask }));
-  drawQuestions(box.querySelector(".dg-asks"), voice.at || `${group.book}.${group.last}`, asks, onChange);
+  drawQuestions(box.querySelector(".dg-asks"), voiceRef(group, voice), asks, onChange);
 }
+
+// Where these chapters are in the story: who, when and why. It comes first, so nobody starts in the middle.
+const sceneHtml = (group) => {
+  const scene = sceneFor(group)?.scene;
+  return scene
+    ? `<section class="dg-scene"><p class="dv-about">Where we are</p><p>${esc(scene)}</p></section>`
+    : "";
+};
+
+// A true story, or a scene from a film, that fits these chapters. Folded, for whoever wants more to read.
+const storyHtml = (group) => {
+  const story = sceneFor(group)?.story;
+  return story
+    ? `<details class="dv-extra dg-story"><summary>A story to go with it: ${esc(story.title)}</summary>${outsideHtml(story)}
+      <p class="dg-try"><b>Talk about it:</b> ${esc(story.talk)}</p></details>`
+    : "";
+};
 
 // Puts a group's questions in the card, or in the split screen ("card" false), which has a list and an ✕ of its
 // own. "onChange" is told when something is answered, skipped or finished.
@@ -111,7 +138,8 @@ export function drawGroup(host, group, { card = true, onChange, onCheck, onClose
       <button type="button" class="ws-close" data-dg="close" aria-label="Close the devotional">✕</button></div>`
       : ""
   }
-    ${group.study ? `<div class="dg-study"></div><details class="dv-extra"><summary>One more from each chapter</summary><div class="dg-picked"></div></details>` : `<p class="muted dv-say">You've read ${esc(group.name)}. Think it over, talk about it, or write. Skip any you like.</p><div class="dg-picked"></div><div class="dg-voice"></div>`}
+    ${sceneHtml(group)}
+    ${group.study ? `<div class="dg-study"></div>${storyHtml(group)}<details class="dv-extra"><summary>One more from each chapter</summary><div class="dg-picked"></div></details>` : `<p class="muted dv-say">You've read ${esc(group.name)}. Think it over, talk about it, or write. Skip any you like.</p><div class="dg-picked"></div><div class="dg-voice"></div>${storyHtml(group)}`}
     ${group.study ? "" : `<div class="dg-end"></div>`}`;
   host.querySelector("[data-dg=check]")?.addEventListener("click", onCheck);
   host.querySelector("[data-dg=close]")?.addEventListener("click", onClose);

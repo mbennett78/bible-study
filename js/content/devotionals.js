@@ -148,21 +148,26 @@ export const loadParts = () =>
         () => {},
       );
 
-let voices = null; // js/content/group-voices.js, once it has loaded
+let voices = null, // js/content/group-voices.js, once it has loaded
+  scenes = null; // and js/content/group-scenes.js
 
-// Loads the outside voices that come at the end of a group of chapters.
+// Loads what comes at the end of a group of chapters: where we are in the story, and an outside voice.
 export const loadVoices = () =>
   voices
     ? Promise.resolve()
-    : import("./group-voices.js").then(
-        (m) => {
-          voices = m.GROUP_VOICES;
+    : Promise.all([import("./group-voices.js"), import("./group-scenes.js")]).then(
+        ([v, s]) => {
+          voices = v.GROUP_VOICES;
+          scenes = s.GROUP_SCENES;
         },
         () => {},
       );
 
 // The outside voice for a group of chapters on a study path, or null when it has none or they haven't loaded.
 export const voiceFor = ({ path, book, last }) => voices?.[path]?.[`${book}.${last}`] || null;
+
+// Where a group of chapters is in the story, and a story to go with it: the same in all four studies, or null.
+export const sceneFor = ({ book, last }) => scenes?.[`${book}.${last}`] || null;
 
 // Where a part's devotional and its answers are kept, such as "part:land". Null until they've loaded.
 export const partKey = (pathId, stage) => (parts ? `part:${parts.PART_ORDER[pathId][stage]}` : null);
