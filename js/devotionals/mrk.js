@@ -7,7 +7,7 @@ export default {
     ],
     title: "While it was still dark",
     verse: "35",
-    quote: "Jesus got up and slipped out to a solitary place to pray.",
+    quote: "Jesus got up and went out to a solitary place to pray.",
     read: "Mark is in a hurry. By the end of the first chapter Jesus has been baptized and tempted, has called four friends, and has healed many who were sick. The next morning He's missing. He has gone off by Himself, before it's light.",
     reflect: "What would you have to slip away from to be quiet for ten minutes?",
     extra: [
@@ -132,7 +132,7 @@ export default {
   },
   10: {
     think: [
-      { about: "Everyday life", ask: "How would you answer that question today?" },
+      { about: "“What do you want Me to do for you?”", ask: "How would you answer that question today?" },
       { about: "At work", ask: "“Whoever wants to become great among you must be your servant.” Who leads that way, that you know?" },
     ],
     title: "The question He asked twice",

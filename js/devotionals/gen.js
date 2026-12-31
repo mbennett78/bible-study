@@ -254,7 +254,7 @@ export default {
     read: "Hagar is a servant, she's pregnant, and she has run into the desert to get away from harsh treatment. Nobody in this story comes out looking good. The angel of the LORD finds her by a spring and calls her by name. He asks where she has come from and where she's going. She gives God a name of her own.",
     reflect: "When have you felt seen?",
     extra: [
-      { about: "A closer look", ask: "She is told to go back, and that's hard to read. What questions would you like to ask about this chapter?" },
+      { about: "Hagar", ask: "She is told to go back, and that's hard to read. What questions would you like to ask about this chapter?" },
     ],
   },
   17: {
@@ -345,7 +345,7 @@ export default {
     quote: "As for me, the LORD has led me on the journey",
     read: "A servant has been sent to find a wife for Isaac, and he hardly knows how to begin. He stops at a well and prays about the next few minutes. He's looking for kindness: someone who will offer water to a stranger, and to ten thirsty camels, too.",
     reflect: "Looking back, when were you led without knowing it?",
-    extra: [{ about: "At work", ask: "He won't eat until he has said why he came (verse 33). What helps you to stay with a job until it's done?" }],
+    extra: [{ about: "Abraham's servant", ask: "He won't eat until he has said why he came (verse 33). What helps you to stay with a job until it's done?" }],
   },
   25: {
     think: [
@@ -448,8 +448,8 @@ export default {
   },
   33: {
     think: [
-      { about: "Family", ask: "Is there a meeting that you've been dreading for a long time?" },
       { about: "Everyday life", ask: "When has something you feared turned out to be kind?" },
+      { about: "Family", ask: "Is there a meeting that you've been dreading for a long time?" },
     ],
     title: "The brother he was afraid of",
     verse: "4",
@@ -547,7 +547,7 @@ export default {
     quote: "You may hold me personally responsible.",
     read: "The grain is gone, and Jacob has to let his youngest go. Years ago Judah said, “let us sell him,” about another brother. Now he puts himself on the line for this one. In Egypt they expect the worst, and they're given water for their feet and a seat at the table.",
     reflect: "Is there something you need to hold loosely?",
-    extra: [{ about: "Food", ask: "They're afraid, and they're served dinner. When has a meal turned out better than you feared?" }],
+    extra: [{ about: "Joseph's brothers", ask: "They're afraid, and they're served dinner. When has a meal turned out better than you feared?" }],
   },
   44: {
     think: [
@@ -559,7 +559,7 @@ export default {
     quote: "Now please let your servant stay here as my lord’s slave in place of the boy.",
     read: "The silver cup is in Benjamin's sack, just where Joseph had it hidden. The brothers could go home and leave him behind. They once did that to Joseph. This time they all turn around. Judah steps forward and offers to be a slave so that his brother can go free.",
     reflect: "When has someone stood in for you?",
-    extra: [{ about: "A closer look", ask: "Jesus comes from the family of Judah. What do you notice about this offer when you know that?" }],
+    extra: [{ about: "Judah's offer", ask: "Jesus comes from the family of Judah. What do you notice about this offer when you know that?" }],
   },
   45: {
     think: [

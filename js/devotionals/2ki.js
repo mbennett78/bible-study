@@ -27,7 +27,7 @@ export default {
   4: {
     think: [
       { about: "Money", ask: "Have you or someone in your family ever been in debt? What did it feel like?" },
-      { about: "With others", ask: "She had to knock on every door and ask. What makes asking hard?" },
+      { about: "The widow's jars", ask: "She had to knock on every door and ask. What makes asking hard?" },
     ],
     title: "What do you have in the house?",
     verse: "2",

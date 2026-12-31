@@ -58,7 +58,7 @@ export default {
     ],
     title: "Too small a house",
     verse: "27",
-    quote: "Even heaven, the highest heaven, cannot contain You, much less this temple I have built.",
+    quote: "The heavens, even the highest heavens, cannot contain You, much less this temple I have built.",
     read: "It took Solomon seven years to build the temple, and on the day it opens he says out loud that God can't fit in it. Then he prays for everybody who will ever come: the guilty, the hungry, soldiers, even foreigners from far away.",
     reflect: "Where do you go to pray? What makes it a good place?",
     extra: [{ about: "In your words", ask: "“Know the hearts of all men” (verse 39). Is it a comfort to you, or not, that God knows yours?" }],

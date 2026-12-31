@@ -114,7 +114,7 @@ export default {
     quote: "If you knew the gift of God and who is asking you for a drink, you would have asked Him, and He would have given you living water.",
     read: "Jesus is tired, and He sits down by a well at noon. He starts by asking a favor of a woman whom others would have avoided. It becomes one of the longest talks with Him in the Gospels. She leaves her water jar behind and runs to tell the town.",
     reflect: "What are you thirsty for that water can't fix?",
-    extra: [{ about: "A closer look", ask: "She says that He told her everything she ever did, and she sounds glad. Why might that be good news?" }],
+    extra: [{ about: "The woman at the well", ask: "She says that He told her everything she ever did, and she sounds glad. Why might that be good news?" }],
     parts: [
       {
         verses: "1-15",
@@ -171,7 +171,7 @@ export default {
   },
   5: {
     think: [
-      { about: "Health", ask: "Why might someone find that question hard to answer?" },
+      { about: "“Do you want to get well?”", ask: "Why might someone find that question hard to answer?" },
       { about: "With others", ask: "“I have no one to help me.” Who near you might say that?" },
     ],
     title: "Do you want to get well?",
@@ -348,7 +348,7 @@ export default {
   17: {
     think: [
       { about: "Prayer", ask: "How does it feel to think that Jesus prayed for you?" },
-      { about: "With others", ask: "He asks that they may be one. What brings believers together, even when they don't agree about everything?" },
+      { about: "Jesus' prayer", ask: "He asks that they may be one. What brings believers together, even when they don't agree about everything?" },
     ],
     title: "He prayed for you",
     verse: "21",

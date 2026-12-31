@@ -197,7 +197,7 @@ export default {
     reflect: "Is there a “long way” in your life right now? What might it be sparing you?",
     extra: [
       {
-        about: "A closer look",
+        about: "Joseph's bones",
         ask: "Joseph asked for that promise long before (Genesis 50:25). What promise are you keeping for someone who has died?",
       },
     ],
