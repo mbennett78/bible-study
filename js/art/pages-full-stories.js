@@ -3,7 +3,7 @@
 //   "BOOK.chapter": [name for screen readers, [page, page ...]]
 //   page: [first verse, words, painted place, people and things, options], drawn like a one-scene story
 //   (js/art/pages-short-stories.js)
-import { greatTree, letterCarried, pulledUp, rainAndFruit, riverDeepens, riverTrees, sheepComeHome } from "./the-prophets.js";
+import { fourBeasts, greatTree, letterCarried, pulledUp, rainAndFruit, riverDeepens, riverTrees, sheepComeHome, throneOfFire, withTheClouds } from "./the-prophets.js";
 import { storybook } from "./picture-book.js";
 import { CLIMBS, ESCAPES, FALLS, ROLLS, SHOOTS, CUTS, STATUE_IN_BED, TEARS, arrowSign, cart, cloth, cowsBringTheArk, downFromTheWindow, guardsCall, idol, idolFalls, lookUpTheCliff, cutsTheRobe, robeTears, secretPlan, wrappedSword, upTheCliff } from "./days-of-samuel.js";
 import { SINAI_SHAKES, atItsFoot, heIsCalled, mosesGoesUp, theyCamp, theyGetReady, theyPromise, theyTremble } from "./at-mount-sinai.js";
@@ -58,14 +58,14 @@ const OLD_TESTAMENT = {
     [18, "Melchizedek, a king and priest of God, brings bread and wine. He blesses Abram and praises God.", "hill_country_olive_fig_trees", [["king_red", 122, 120, { talks: true }], ["bread_basket", 178, 48, { y: 194, loop: "" }], ["abraham", 236, 118, { ...LEFT, bows: true, start: 4 }]]],
   ]],
   "GEN.16": ["Hagar runs away into the desert, and an angel finds her by a spring", [
-    [1, "Sarai has no children. She gives her servant Hagar to Abram as a wife, so that Hagar can have a child for them.", "hills_dusk", [["sarah_older_neutral", 84, 112], ["abraham", 174, 116, { talks: true }], ["young_woman_standing_plum", 260, 110, LEFT]], { behind: tent(316, 168, 0.7) }],
-    [4, "Hagar is going to have a baby. She looks down on Sarai, and Sarai is harsh with her, so Hagar runs away.", "desert_dusk", [["young_woman_crying_plum", 180, 116, { ...cries, comes: -1 }], ["stones", 300, 70, { loop: "" }]]],
-    [7, "The angel of the LORD finds her beside a spring in the desert. He asks where she came from, and where she is going.", "rocky_spring_oasis", [["young_woman_worried_plum", 126, 114], ["angel_standing", 246, 128, { ...LEFT, talks: true }]]],
-    [8, "Hagar says that she is running away from Sarai. The angel tells her to go back home.", "rocky_spring_oasis", [["young_woman_worried_plum", 126, 114, { talks: true }], ["angel_standing", 246, 128, { ...LEFT, talks: true, start: 5 }]], { light: 246 }],
-    [10, "The angel makes her a promise. Her family will grow so big that nobody can count them all.", "rocky_spring_oasis", [["young_woman_standing_plum", 126, 114], ["angel_standing", 246, 128, { ...LEFT, talks: true }]], { light: 246 }],
-    [11, "She will have a son, and she must name him Ishmael. The LORD has heard her crying.", "rocky_spring_oasis", [["young_woman_joyful_plum", 126, 114, { hops: true, start: 6 }], ["angel_standing", 246, 128, { ...LEFT, talks: true }]], { light: 180 }],
-    [13, "Hagar gives the LORD a special name. She calls Him the God who sees her.", "rocky_spring_oasis", [["young_woman_joyful_plum", 180, 122, { talks: true }]], { light: 180 }],
-    [15, "Hagar goes home, and her baby boy is born. Abram names him Ishmael.", "hills_dusk", [["abraham", 110, 118, { talks: true }], ["young_woman_joyful_plum", 222, 112, LEFT], ["baby_in_basket", 168, 66, { y: 196, loop: "" }]]],
+    [1, "Sarai has no children. She gives her servant Hagar to Abram as a wife, so that Hagar can have a child for them.", "hills_dusk", [["sarah_older_neutral", 84, 112], ["abraham", 174, 116, { talks: true }], ["young_woman_standing_rust", 260, 110, LEFT]], { behind: tent(316, 168, 0.7) }],
+    [4, "Hagar is going to have a baby. She looks down on Sarai, and Sarai is harsh with her, so Hagar runs away.", "desert_dusk", [["young_woman_crying_rust", 180, 116, { ...cries, comes: -1 }], ["stones", 300, 70, { loop: "" }]]],
+    [7, "The angel of the LORD finds her beside a spring in the desert. He asks where she came from, and where she is going.", "rocky_spring_oasis", [["young_woman_worried_rust", 126, 114], ["angel_standing", 246, 128, { ...LEFT, talks: true }]]],
+    [8, "Hagar says that she is running away from Sarai. The angel tells her to go back home.", "rocky_spring_oasis", [["young_woman_worried_rust", 126, 114, { talks: true }], ["angel_standing", 246, 128, { ...LEFT, talks: true, start: 5 }]], { light: 246 }],
+    [10, "The angel makes her a promise. Her family will grow so big that nobody can count them all.", "rocky_spring_oasis", [["young_woman_standing_rust", 126, 114], ["angel_standing", 246, 128, { ...LEFT, talks: true }]], { light: 246 }],
+    [11, "She will have a son, and she must name him Ishmael. The LORD has heard her crying.", "rocky_spring_oasis", [["young_woman_joyful_rust", 126, 114, { hops: true, start: 6 }], ["angel_standing", 246, 128, { ...LEFT, talks: true }]], { light: 180 }],
+    [13, "Hagar gives the LORD a special name. She calls Him the God who sees her.", "rocky_spring_oasis", [["young_woman_joyful_rust", 180, 122, { talks: true }]], { light: 180 }],
+    [15, "Hagar goes home, and her baby boy is born. Abram names him Ishmael.", "hills_dusk", [["abraham", 110, 118, { talks: true }], ["young_woman_joyful_rust", 222, 112, LEFT], ["baby_in_basket", 168, 66, { y: 196, loop: "" }]]],
   ]],
   "GEN.17": ["God gives Abraham a new name", [
     [1, "Abram is ninety-nine years old. God speaks to him, and Abram bows down to the ground.", "hills_dusk", [["abraham_praying", 180, 124]], { light: 180 }],
@@ -96,7 +96,7 @@ const OLD_TESTAMENT = {
   "GEN.26": ["Isaac keeps digging wells, and he makes peace", [
     [1, "There is not enough food in the land. Isaac and his family go to Gerar, where Abimelech is king.", "desert_road_dawn", [["isaac", 128, 116, { comes: -1 }], ["young_woman_standing_blue", 206, 108, { comes: -1 }], ["lamb", 274, 52, { y: 194, comes: -1 }]]],
     [2, "The LORD tells Isaac to stay in this land. He promises to be with him and bless him.", "hills_dusk", [["isaac", 180, 120, { bows: true, start: 4 }]], { light: 180 }],
-    [7, "Isaac is afraid that someone will kill him, so he says that Rebekah is his sister. But she is his wife.", "village_road", [["young_woman_standing_blue", 90, 108], ["isaac_sad", 160, 116, { talks: true }], ["man_blue", 262, 110, LEFT]]],
+    [7, "Isaac is afraid that someone will kill him, so he says that Rebekah is his sister. But she is his wife.", "village_road", [["rebekah_standing", 90, 108], ["isaac_sad", 160, 116, { talks: true }], ["man_blue", 262, 110, LEFT]]],
     [9, "The king finds out that it isn’t true. He tells all his people not to hurt Isaac or his wife.", "green_pasture", [["king_red", 100, 120, { talks: true }], ["isaac_sad", 214, 114, LEFT], ["young_woman_standing_blue", 286, 108, LEFT]]],
     [12, "God blesses Isaac. He has big crops and many sheep and cows. His neighbors are jealous, and they fill his wells with dirt.", "hill_country_olive_fig_trees", [["isaac", 128, 116], ["wheat_and_barley", 56, 88, { y: 194, loop: "sway" }], ["lamb", 206, 54, { y: 194 }], ["man_green_sad", 292, 112, { ...LEFT, shakes: true }]]],
     [17, "Isaac moves away. He opens the wells that his father Abraham dug long ago, and gives them the same names again.", "desert_bend", [["cistern", 188, 96, { loop: "" }], ["isaac", 96, 116, { talks: true }], ["servant_male_jug", 278, 106, { ...LEFT, bows: true }]]],
@@ -108,8 +108,8 @@ const OLD_TESTAMENT = {
     [32, "That same day, Isaac’s servants come with good news. They have found water!", "desert_bend", [["cistern", 188, 96, { loop: "" }], ["isaac", 96, 118], ["servant_male_jug", 268, 106, { ...LEFT, comes: 1 }], ["youth_rust", 324, 94, { ...LEFT, comes: 1, start: 1 }]]],
   ]],
   "GEN.30": ["Jacob’s family and flocks grow", [
-    [1, "Rachel is very sad. Her sister Leah has children, and she does not.", "hills_dusk", [["young_woman_crying_plum", 180, 114, { ...cries, bows: true }]], { behind: tent(296, 170, 0.85) }],
-    [22, "God remembers Rachel. She has a baby boy, and she names him Joseph.", "home_room", [["jacob", 104, 118], ["young_woman_joyful_plum", 224, 112, LEFT], ["baby_in_basket", 166, 66, { y: 196, loop: "" }]], { light: 166 }],
+    [1, "Rachel is very sad. Her sister Leah has children, and she does not.", "hills_dusk", [["rachel_worried", 180, 114, { ...cries, bows: true }]], { behind: tent(296, 170, 0.85) }],
+    [22, "God remembers Rachel. She has a baby boy, and she names him Joseph.", "home_room", [["jacob", 104, 118], ["rachel_joyful", 224, 112, LEFT], ["baby_in_basket", 166, 66, { y: 196, loop: "" }]], { light: 166 }],
     [25, "Jacob wants to take his family home. Laban asks him to stay, for God has blessed him because of Jacob.", "flat_roof_home", [["jacob", 176, 116, { talks: true }], ["elder_red", 282, 114, { ...LEFT, talks: true, start: 5 }]]],
     [32, "For his pay, Jacob asks only for the spotted and speckled goats and the dark lambs.", "green_pasture", [["jacob", 110, 116], ["goat", 190, 74], ["lamb", 246, 60, { y: 196, hops: true }], ["goat", 306, 66, { y: 188, flip: true }]]],
     [43, "Soon Jacob has very large flocks, and camels and donkeys too.", "green_pasture", [["jacob", 160, 118], ["camel", 66, 100, { comes: -1 }], ["donkey", 246, 84, { y: 188 }], ["goat", 316, 64, { y: 194, flip: true, comes: 1 }]]],
@@ -277,10 +277,10 @@ const OLD_TESTAMENT = {
     [31, "A wind from God brings quail from the sea, and they fall all around the camp.", "quail_evening", []],
   ]],
   "NUM.12": ["Miriam becomes sick, and Moses prays for her", [
-    [1, "Miriam and Aaron speak against their brother Moses. They are jealous, because God speaks to him.", "desert_palm_road", [["martha_concerned", 76, 114, { talks: true }], ["man_green_sad", 148, 112, { talks: true, start: 4 }], ["moses_staff_solemn", 270, 118, LEFT]], { behind: tent(330, 160, 0.6) }],
+    [1, "Miriam and Aaron speak against their brother Moses. They are jealous, because God speaks to him.", "desert_palm_road", [["young_woman_worried_blue", 76, 114, { talks: true }], ["man_green_sad", 148, 112, { talks: true, start: 4 }], ["moses_staff_solemn", 270, 118, LEFT]], { behind: tent(330, 160, 0.6) }],
     [4, "God calls the three of them to His tent and comes down in a cloud. He says that Moses is His faithful servant.", "tabernacle_cloud", []],
-    [10, "Miriam’s skin turns white and she is sick. Aaron says he is sorry, and Moses cries out to God to heal her.", "desert_palm_road", [["martha_ill", 104, 118], ["moses_kneeling_prayer", 214, 120, { bows: true }], ["man_green_sad", 304, 108, LEFT]]],
-    [15, "Miriam stays outside the camp for seven days. Everyone waits for her, and then they travel on together.", "desert_road_dawn", [["moses_staff_solemn", 92, 116, { comes: -1 }], ["young_woman_joyful_gold", 172, 112, { comes: -1 }], ["man_green", 242, 110, { comes: -1 }], ["girl_joyful", 306, 84, { hops: true }]]],
+    [10, "Miriam’s skin turns white and she is sick. Aaron says he is sorry, and Moses cries out to God to heal her.", "desert_palm_road", [["miriam_ill", 104, 118], ["moses_kneeling_prayer", 214, 120, { bows: true }], ["man_green_sad", 304, 108, LEFT]]],
+    [15, "Miriam stays outside the camp for seven days. Everyone waits for her, and then they travel on together.", "desert_road_dawn", [["moses_staff_solemn", 92, 116, { comes: -1 }], ["young_woman_joyful_blue", 172, 112, { comes: -1 }], ["man_green", 242, 110, { comes: -1 }], ["girl_joyful", 306, 84, { hops: true }]]],
   ]],
   "NUM.14": ["The people are afraid, but Joshua and Caleb trust God", [
     [1, "The people hear about the strong enemies in the land. They cry all night, and want to go back to Egypt.", "hills_night", [["young_woman_crying_rust", 64, 110, cries], ["man_blue_sad", 134, 108], ["girl_scared", 192, 84, { shakes: true }], ["elder_red_sad", 252, 110, LEFT], ["youth_rust_sad", 318, 94, { ...LEFT, shakes: true }]]],
@@ -1077,7 +1077,7 @@ const OLD_TESTAMENT = {
     [17, "He will make Jeremiah strong, like a city with a wall. People will fight against him, but they will not win.", "ancient_fortress_gate", [["youth_rust", 180, 118, { hops: true }]]],
   ]],
   "JER.29": ["A letter to people far from home", [
-    [1, "Jeremiah writes a letter to the people who were taken away to Babylon.", "home_room", [["elder_red", 130, 118, { talks: true }], ["scroll_on_reading_stand", 192, 62, { y: 194, loop: "" }], ["youth_rust", 254, 98, LEFT]]],
+    [1, "Jeremiah writes a letter to the people who were taken away to Babylon.", "home_room", [["joshua", 130, 118, { talks: true }], ["scroll_on_reading_stand", 192, 62, { y: 194, loop: "" }], ["youth_rust", 254, 98, LEFT]]],
     [3, "Two men carry the letter all the way to Babylon.", letterCarried],
     [5, "He tells them to build houses, plant gardens and have families there.", "flat_roof_home", [["man_green", 130, 110], ["young_woman_joyful_gold", 206, 106, LEFT], ["vegetable_basket", 262, 58, { y: 194, loop: "" }], ["girl_joyful", 316, 82, { ...LEFT, hops: true }]]],
     [7, "They should pray for the city where they live, and do good there.", "home_night", [["young_man_kneeling_rust", 136, 100, { bows: true }], ["old_woman_standing", 230, 106, LEFT]], { light: 136 }],
@@ -1089,15 +1089,15 @@ const OLD_TESTAMENT = {
     [14, "God will gather them from all the places where they were sent, and bring them back home.", "hill_country_olive_fig_trees", [["man_green", 82, 108, { comes: -1 }], ["old_woman_standing", 144, 104], ["young_woman_joyful_blue", 206, 106, LEFT], ["girl_joyful", 260, 82, { ...LEFT, hops: true }], ["elder_red", 316, 110, { ...LEFT, comes: 1 }]]],
   ]],
   "JER.36": ["The king burns Jeremiah’s scroll, and he writes it again", [
-    [1, "God tells Jeremiah to write down all His words. Jeremiah says them out loud, and Baruch writes them on a scroll.", "home_room", [["elder_red", 118, 118, { talks: true }], ["youth_rust", 234, 106, LEFT], ["scroll_on_reading_stand", 180, 62, { y: 194, loop: "" }]]],
-    [8, "Baruch reads the scroll in God’s temple, so that everyone can hear and turn back to God.", "temple_courtyard", [["youth_rust", 112, 106, { talks: true }], ["man_blue", 214, 108, { ...LEFT, comes: 1 }], ["young_woman_standing_rust", 272, 104, { ...LEFT, comes: 1 }], ["man_green", 328, 106, { ...LEFT, comes: 1 }]]],
-    [21, "The king sits by his fire. He cuts up the scroll and burns it, piece by piece. He is not afraid at all.", "stone_hall", [["king_red_angry", 110, 122, { mood: "blush" }], ["campfire", 180, 62, { y: 194, loop: "flicker" }], ["scroll_open", 180, 30, { y: 178, loop: "", shade: false }], ["youth_rust_sad", 286, 106, { shakes: true }]]],
-    [27, "But nobody can destroy God’s words. Jeremiah and Baruch write them all again, and add even more.", "home_night", [["elder_red", 118, 118, { talks: true }], ["youth_rust", 234, 106, LEFT], ["scroll_on_reading_stand", 180, 62, { y: 194, loop: "" }], ["lamp_on_table", 306, 56, { y: 194, loop: "" }]], { light: 180 }],
+    [1, "God tells Jeremiah to write down all His words. Jeremiah says them out loud, and Baruch writes them on a scroll.", "home_room", [["joshua", 118, 118, { talks: true }], ["young_man_standing_gold", 234, 106, LEFT], ["scroll_on_reading_stand", 180, 62, { y: 194, loop: "" }]]],
+    [8, "Baruch reads the scroll in God’s temple, so that everyone can hear and turn back to God.", "temple_courtyard", [["young_man_standing_gold", 112, 106, { talks: true }], ["man_blue", 214, 108, { ...LEFT, comes: 1 }], ["young_woman_standing_rust", 272, 104, { ...LEFT, comes: 1 }], ["man_green", 328, 106, { ...LEFT, comes: 1 }]]],
+    [21, "The king sits by his fire. He cuts up the scroll and burns it, piece by piece. He is not afraid at all.", "stone_hall", [["king_red_angry", 110, 122, { mood: "blush" }], ["campfire", 180, 62, { y: 194, loop: "flicker" }], ["scroll_open", 180, 30, { y: 178, loop: "", shade: false }], ["young_man_troubled_blue", 286, 106, { shakes: true }]]],
+    [27, "But nobody can destroy God’s words. Jeremiah and Baruch write them all again, and add even more.", "home_night", [["joshua", 118, 118, { talks: true }], ["young_man_standing_gold", 234, 106, LEFT], ["scroll_on_reading_stand", 180, 62, { y: 194, loop: "" }], ["lamp_on_table", 306, 56, { y: 194, loop: "" }]], { light: 180 }],
   ]],
   "JER.38": ["Ebed-melech pulls Jeremiah out of the well", [
-    [1, "Some leaders do not like what Jeremiah says. They let him down into a deep well with no water in it, only mud.", "ancient_city_street", [["cistern", 176, 104, { loop: "" }], ["elder_red_sad", 176, 88, { y: 150, shade: false }], ["reuben", 82, 108, { talks: true }], ["levi", 278, 110, LEFT]]],
+    [1, "Some leaders do not like what Jeremiah says. They let him down into a deep well with no water in it, only mud.", "ancient_city_street", [["cistern", 176, 104, { loop: "" }], ["joshua_sad", 176, 88, { y: 150, shade: false }], ["reuben", 82, 108, { talks: true }], ["levi", 278, 110, LEFT]]],
     [7, "A man from Cush named Ebed-melech tells the king that this is wrong. So the king sends him with men to get Jeremiah out.", "ancient_fortress_gate", [["ethiopian_eunuch", 118, 116, { comes: -1, talks: true }], ["king_red", 232, 120, LEFT]]],
-    [11, "He lets down ropes, with soft old rags to put under Jeremiah’s arms so that the ropes will not hurt him.", "ancient_city_street", [["cistern", 176, 104, { loop: "" }], ["elder_red_sad", 176, 88, { y: 150, shade: false }], ["ethiopian_eunuch", 276, 114, { ...LEFT, comes: 1 }], ["man_green", 86, 106, { comes: -1 }]]],
+    [11, "He lets down ropes, with soft old rags to put under Jeremiah’s arms so that the ropes will not hurt him.", "ancient_city_street", [["cistern", 176, 104, { loop: "" }], ["joshua_sad", 176, 88, { y: 150, shade: false }], ["ethiopian_eunuch", 276, 114, { ...LEFT, comes: 1 }], ["man_green", 86, 106, { comes: -1 }]]],
     [13, "They pull Jeremiah up, out of the well. He stays in the courtyard of the guard.", pulledUp],
   ]],
   "EZK.34": ["God looks for His sheep", [
@@ -1151,17 +1151,17 @@ const OLD_TESTAMENT = {
     [4, "King Nebuchadnezzar dreams of a huge tree that is cut down. Daniel tells him that he is the tree, and that he should turn away from doing wrong.", greatTree],
     [28, "A year later the king walks on his roof. He says that he made this great city all by himself.", "ancient_fortress_gate", [["nebuchadnezzar_angry", 180, 118, { comes: -1, talks: true }]]],
     [31, "He loses his kingdom that very hour, just as God said.", "ancient_fortress_gate", [["nebuchadnezzar_startled", 180, 118, { shakes: true }]]],
-    [33, "For a long time he lives outside like an animal, and eats grass like an ox.", "green_pasture", [["ox", 126, 104], ["grass", 226, 72, { y: 196, loop: "sway" }]], { hush: true }],
+    [33, "For a long time he lives outside like an animal, and eats grass like an ox.", "green_pasture", [["ox", 82, 96, { y: 178 }], ["bearded_man_kneeling", 188, 104, { bows: true }], ["grass", 254, 64, { y: 197, loop: "sway" }], ["grass", 306, 56, { y: 192, loop: "sway" }]], { hush: true }],
     [34, "At last he looks up to heaven, and his mind comes back. He praises God, the King of heaven, and he gets his kingdom back.", "desert_road_dawn", [["nebuchadnezzar_awed", 180, 122, { bows: true }]], { light: 180 }],
   ]],
   "DAN.7": ["Daniel’s dream", [
     [1, "It is night in Babylon. Belshazzar is king now. Daniel lies down on his bed and goes to sleep.", "home_night", [["daniel_asleep", 168, 169, { y: 200, loop: "breathe" }]]],
     [2, "While he sleeps, Daniel has a dream. He sees a great sea at night. Wind blows from every side and stirs up the waves.", "home_night", [["daniel_asleep", 92, 158, { y: 200, loop: "breathe" }]], { behind: dreamCloud("storm_sea") }],
-    [3, "Four great beasts come up out of the sea. Each one is different from the others.", "storm_sea", [], { hush: true }],
+    [3, "Four great beasts come up out of the sea. Each one is different from the others.", fourBeasts],
     [4, "The first one looks like a lion, but it has wings like an eagle!", "storm_sea", [["lion_fierce", 180, 112, { y: 178, shade: false }]], { behind: WINGS, front: waves("storm_waves", 146), hush: true }],
     [5, "The next one looks like a bear. The third is like a leopard, with four wings and four heads. The last one is the scariest. It has iron teeth and ten horns.", "home_night", [["daniel_asleep", 92, 158, { y: 200, loop: "breathe" }]], { behind: dreamCloud("storm_sea"), dark: 0.25 }],
-    [9, "Then Daniel sees a throne like flames of fire. God is the judge over all of it. Thousands and thousands serve Him.", "desert_night", [["stars", 180, 60]], { hush: true, light: 180 }],
-    [13, "One like the Son of Man comes with the clouds of heaven.", "desert_road_dawn", [["white_cloud", 130, 60], ["white_cloud", 246, 60]], { hush: true, light: 180 }],
+    [9, "Then Daniel sees a throne like flames of fire. God is the judge over all of it. Thousands and thousands serve Him.", throneOfFire],
+    [13, "One like the Son of Man comes with the clouds of heaven.", withTheClouds],
     [14, "People from every nation will serve Him. His kingdom will never, ever end.", "desert_road_dawn", [["young_woman_joyful_blue", 72, 104, { hops: true }], ["man_green", 142, 108], ["girl_joyful", 204, 84, { hops: true }], ["old_man_joyful", 266, 106, { ...LEFT, hops: true, start: 2 }], ["man_blue", 322, 104, LEFT]], { light: 180 }],
     [15, "In the dream, Daniel is troubled by what he sees. He asks someone standing there what it all means.", "hills_night", [["daniel_troubled", 126, 118, { shakes: true }], ["angel_standing_serious", 240, 126, LEFT]], { light: 240 }],
     [17, "The four beasts are four kings on the earth. But God’s people will be given the kingdom, and they will have it forever.", "hills_night", [["daniel_serious", 126, 118], ["angel_standing_serious", 240, 126, { ...LEFT, talks: true }]], { light: 240 }],

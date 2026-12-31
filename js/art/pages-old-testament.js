@@ -404,7 +404,7 @@ const jobStorm = (chapter) =>
 const abram = (chapter) =>
   storybook(chapter, "abram", "God tells Abram to leave his home and go to a land He will show him. Abram sets out with Sarai, his nephew Lot and all they have. In the new land he builds an altar to the Lord.", [
     { from: 1, words: "God tells Abram to leave his home and go to a land He will show him.", seconds: 8, parts: [backdrop("flat_roof_home"), paint(beam(130, 170), { at: shows(12, 40) }), someone("abraham", 130, { size: 116, bows: true })] },
-    { from: 4, words: "Abram sets out with Sarai, his nephew Lot and all they have.", seconds: 13, parts: downTheRoad(13, DESERT_ROAD, [["camel", 52, 108, 190], ["sheep", 118, 46, 199], ["sarah_older_neutral", 166, 104], ["timothy", 226, 98], ["abraham", 292, 114]], { hop: 1.5 }) },
+    { from: 4, words: "Abram sets out with Sarai, his nephew Lot and all they have.", seconds: 13, parts: downTheRoad(13, DESERT_ROAD, [["camel", 52, 108, 190], ["sheep", 118, 46, 199], ["sarah_older_neutral", 166, 104], ["man_blue", 226, 98], ["abraham", 292, 114]], { hop: 1.5 }) },
     { from: 6, words: "They come to the land of Canaan. God promises to give this land to Abram’s family.", seconds: 11, parts: [backdrop("abraham_promised_land")] },
     { from: 8, words: "Abram builds an altar to the Lord.", seconds: 11, parts: [backdrop("hills_dusk"), put("olive_tree", 40, 164, 118, { loop: "sway" }), paint(tent(306, 172, 0.95)), paint(altar(196, 188, 1)), paint(beam(150, 150), { at: shows(15, 40) }), someone("abraham", 116, { size: 112, bows: true }), someone("sarah_older_neutral", 268, { size: 96 })] },
   ]);
@@ -596,7 +596,7 @@ const writing = (chapter) =>
   storybook(chapter, "writing", "King Belshazzar gives a great feast and drinks from the cups of God's temple. The fingers of a hand write on the wall, and the king is frightened. Daniel tells him what the writing means.", [
     { from: 1, words: "King Belshazzar gives a great feast. They drink from gold cups that were taken from God’s temple.", seconds: 9, parts: [backdrop("persian_palace_room"), someone("man_green", 84, { ...air, y: 182, size: 102, hops: true }), someone("elder_red", 180, { ...air, y: 180, size: 102 }), someone("man_blue", 276, { ...air, y: 182, size: 102, flip: true, talks: true }), paint(table(180, 198, 290))] },
     { from: 5, words: "The fingers of a hand write on the wall! The king is so frightened that his knees knock together. They send for Daniel.", seconds: 12, parts: [backdrop("writing_on_wall")] },
-    { from: 17, words: "Daniel tells the king the truth. He was proud and did not honor God, so his kingdom will go to others. That same night, it does!", seconds: 10, parts: [backdrop("persian_palace_room"), someone("daniel_serious", 180, { size: 122, talks: true })] },
+    { from: 17, words: "Daniel tells the king the truth. He was proud and did not honor God, so his kingdom will go to others. That same night, it does!", seconds: 10, parts: [backdrop("persian_palace_room"), someone("daniel_serious", 120, { size: 118, talks: true }), someone("king_red_sad", 248, { size: 124, flip: true, shakes: true })] },
   ]);
 
 // Jeremiah watches a potter shape clay (Jeremiah 18:1-4), and God speaks to him about His people (18:5-6).
