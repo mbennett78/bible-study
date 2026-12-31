@@ -2863,6 +2863,111 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "NUM.30": {
+      at: "NUM.27",
+      guide: {
+        heading: "Along the way",
+        at: "NUM.27",
+        verses: "1-11",
+        title: "Five sisters and a question",
+        quote: "The daughters of Zelophehad speak correctly.",
+        read: "Israel is camped across from Jericho, and it's time to count the people again. There are 601,730 men who can fight. Of the men who were counted at Sinai, only Caleb and Joshua are left. The land will be divided among the families on this new list.\nThat's when five sisters come forward. Mahlah, Noah, Hoglah, Milcah and Tirzah have lost their father, and he had no sons. As things stand, his family will have no land. They bring their question to Moses in front of everyone, and Moses brings it to God. God says that they're right, and He makes it a law for all Israel.\nThen God shows Moses that he'll see the land but not enter it, and Joshua is chosen to lead. Chapters 28 and 29 list the offerings for each day and each feast. Chapter 30 is about keeping promises made to God. A father or a husband could cancel a woman's vow on the day that he heard of it. A widow's vow stood.\nThis study compares saying “that's how it is” with bringing an honest question to God. As you read, notice what the sisters ask for, and who answers.",
+        asks: [
+          ["Look closely", "Read Numbers 27:1–11. What reasons do the sisters give, and what does God say about them?"],
+          ["Then and now", "What does owning land or a home give a family, in their day and in ours?"],
+          ["Think it through", "Why might God have let this law come through a question that somebody asked?"],
+          ["Compare", "In Joshua 17, what do the sisters do when the time comes to share out the land?"],
+          ["Your own life", "What question have you been carrying that you haven't yet brought to God?"],
+          ["Pull it together", "What does this story show you about how God listens?"],
+        ],
+        outside: {
+          before: 3,
+          title: "A law that took years",
+          read: "In New York in the 1830s, what a woman owned came under her husband's control when she married. In 1837 a bill was written to change that, and it failed. Ernestine Rose, a rabbi's daughter from Poland, took petitions from person to person. She spoke about it in public, too.",
+          more: "Hard times helped people to see the problem. Businesses failed in those years. If a husband went into debt, what his wife had brought from her parents could be taken to pay for it. In 1839 Mississippi passed a law to protect it.\nNew York's turn came in April 1848. The new law said that what a wife owned “shall not be subject to the disposal of her husband.” It didn't cover everything. The wages that she earned still weren't hers.\nNot everyone agreed. Some people honestly feared that it would divide husbands and wives.\nNumbers 27 is a long way from New York, and the two laws aren't the same. The sisters could inherit because they had no brothers. But both stories begin with a woman who saw something missing in the law and said so. One had to wait for lawmakers to change their minds. The sisters' question went to God, and He said that they were right.",
+          from: [
+            {
+              who: "The American Promise, sixth edition, on Ernestine Rose and the law of 1848, read December 2026",
+              url: "https://digfir-published.macmillanusa.com/tap6e/tap6e_ch14_18.html",
+            },
+            {
+              who: "National Women's History Museum, the text of the law of April 7, 1848",
+              url: "https://www.womenshistory.org/resources/primary-source/act-effectual-protection-property-married-women",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JOS.17",
+          verses: "3-6",
+          title: "They ask again",
+          read: "Years have gone by. Moses is dead, and Joshua is leading the people. Israel has crossed the river, and the land is being shared out by families.\nThe same five sisters come forward, and the Bible gives all their names again. This time they stand in front of Joshua and Eleazar the priest.\nThey don't have to argue. “The LORD commanded Moses to give us an inheritance among our brothers,” they say.\nAnd Joshua gives it to them, “in keeping with the command of the LORD.” What God had said beside the Jordan was still true when they came to collect it.",
+        },
+        side: {
+          before: 5,
+          title: "That's how it is, or let's ask",
+          read: "The sisters could have said that nothing could be done. They might also have grumbled, as so many people do in Numbers. They did neither. They came to the place where God was worshiped, they told the truth about their father, and they asked.\nMoses did something wise, too. He didn't have an answer, so he didn't make one up. He asked God.\nThat's the way to follow. God isn't bothered by an honest question. He may say yes, as He did here. He may say no, as He did to Moses about the land. Either way, we've brought it to the right place.\nAnd what He promises, He keeps. Peter writes that those who belong to Jesus have an inheritance that is “imperishable, undefiled, and unfading, reserved in heaven for you” (1 Peter 1:4).",
+        },
+        live: {
+          try: "Write down one honest question for God. Pray about it every day this week, and look for what the Bible says about it.",
+          pray: "Bring God the question that you've been carrying. Thank Him that He listens, and ask Him to help you trust His answer.",
+        },
+      },
+    },
+    "NUM.36": {
+      guide: {
+        heading: "Along the way",
+        at: "NUM.35",
+        verses: "9-15",
+        title: "A safe place to run",
+        quote:
+          "You are to have these cities as a refuge from the avenger, so that the manslayer will not die until he stands trial before the assembly.",
+        read: "Israel is about to cross the Jordan, and these chapters settle what has to be settled first.\nChapter 31 is hard to read. God tells Israel to go to war with Midian, because of what happened at Peor. The men are killed, and Balaam with them. Moses orders the boys killed too, and every woman who has been with a man. The girls are kept alive. The Bible doesn't soften it.\nTwo tribes ask to live on this side of the river, and they promise to help the others first. Moses writes down every camp since Egypt. God marks the borders. The five sisters marry inside their own tribe, so that its land stays with it.\nIn chapter 35 God sets apart six cities of refuge. When someone was killed, a relative, called the avenger, could go after the killer. If the death was an accident, that person could run to one of these cities and be safe until a trial. A murderer couldn't hide there.\nThis study compares settling things in anger with making room for the truth. As you read, notice who may use these cities.",
+        asks: [
+          ["Look closely", "Read Numbers 35:9–15. Who may run to these cities, and what has to happen before anyone is punished?"],
+          ["Then and now", "What do we have today that keeps angry people from settling things on the spot?"],
+          [
+            "Think it through",
+            "God cared about the person who was killed, and about the one who hadn't meant to do it. How do you see both in this chapter?",
+          ],
+          ["Compare", "In Hebrews 6, who has run for safety, and what are they holding on to?"],
+          ["Your own life", "When have you judged somebody before you'd heard the whole story?"],
+          ["Pull it together", "What does it tell you about God that He planned a safe place before anyone needed it?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The ring on the door",
+          read: "On the north door of Durham Cathedral, in England, there's a big bronze ring in the mouth of a lion. The one there now is a copy, and the first was made in the 1100s. For hundreds of years, a person who was running for his life could take hold of that ring and be safe.",
+          more: "A monk watched from a room above the door. When somebody grabbed the ring, he rang a bell. The person was given a black gown with a yellow cross on it, and a place to sleep under one of the towers.\nIt lasted for 37 days. After that he had to stand trial or leave the country. In 1624 England ended this kind of safety, called sanctuary. By then many people thought that it was helping criminals.\nThere's one big difference. At Durham, a murderer could take hold of the ring. In Numbers 35 he couldn't stay. God said that a killer who meant to do it had to answer for it, and that no amount of money could change that. It took more than one witness to prove it, too.\nBut the two are alike in this. For a while, anger had to stop at the door. That gave time for the truth to come out. God had put that into Israel's law long before anyone built a cathedral.",
+          from: [
+            {
+              who: "Durham Cathedral, on the Sanctuary Ring, read December 2026",
+              url: "https://durhamcathedral.co.uk/explore/treasures-collections/our-most-famous-items/the-sanctuary-ring",
+            },
+            {
+              who: "Eric Grundhauser, Atlas Obscura, July 24, 2015",
+              url: "https://www.atlasobscura.com/articles/what-it-was-like-to-seek-asylum-in-medieval-england",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "HEB.6",
+          verses: "13-20",
+          title: "We who have fled",
+          read: "The people who first read Hebrews had suffered for their faith, and some were getting tired. The writer wants them to know that they can count on God.\nHe reminds them of Abraham. God made him a promise, and then He swore by Himself that He'd keep it. “It is impossible for God to lie.”\nThen he uses a picture. “We who have fled to take hold of the hope set before us” can be strongly encouraged. He's speaking of people who ran for safety and got there.\nThat hope is “an anchor for the soul, firm and secure.” It goes all the way in to where God is, because Jesus has gone in ahead of us. He is our high priest forever.",
+        },
+        side: {
+          before: 5,
+          title: "Strike now, or stop and hear",
+          read: "When somebody has been hurt, it can feel right to strike back at once. God didn't tell the family that their loss was small. He said that blood matters so much that it stains the land. But He made everyone stop until the truth was known.\nThat's the way to follow. Before we decide what somebody deserves, we can find out what happened.\nThere's something here about Jesus, too. A person who had killed by accident stayed in the city until the high priest died, and then he could go home. Many Christians see a picture of Jesus in that. Numbers doesn't say so itself.\nHebrews does say that He's our high priest, and that we can run to Him. Those cities were only for people who hadn't meant to do it. Jesus takes in the guilty who come to Him, because He died for them.",
+        },
+        live: {
+          try: "The next time you hear something bad about a person, wait. Find out one more fact before you say anything about it.",
+          pray: "Tell Jesus what you're running from. Thank Him that you can come to Him, and ask Him to help you be fair to others.",
+        },
+      },
+    },
   },
   // Heart, Mind and Soul: the whole person, and finding joy in Christ.
   themes: {
@@ -5533,6 +5638,100 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "LEV.25": {
+      guide: {
+        heading: "The whole person",
+        at: "LEV.23",
+        verses: "33-44",
+        title: "Told to rejoice",
+        quote: "And you are to rejoice before the LORD your God for seven days.",
+        read: "These chapters begin with rules for the priests. Some are hard to hear. A priest with a physical defect couldn't serve at the altar, though he could still eat the holy food with the others. In chapter 24 a man curses God's name, and he's put to death by stoning. God says to give the same justice to everyone, whether born in Israel or not.\nBut in the middle, God hands Israel a calendar. Every seventh day, they rest. Through the year there are feasts. One day is for being sorry. Another feast lasts a week, when the harvest is in, and God tells them to build huts out of branches and be glad.\nIn chapter 25 even the land rests every seventh year. In the fiftieth year, the Jubilee, land goes back to its family, and Israelites who sold themselves go free. The law still let them keep slaves from other nations, which is hard for us to read.\nThis study compares hurrying past God's gifts with stopping to celebrate them. As you read, notice what the people do with their hands, and what they're to remember.",
+        asks: [
+          ["Look closely", "Read Leviticus 23:33–44. What do the people do for that week, and what is it meant to help them remember?"],
+          ["Body", "How do food, rest and being outdoors change the way that you feel about a day?"],
+          ["Think it through", "Why might people need to be told to rejoice?"],
+          ["Compare", "In Nehemiah 8, how does the day change from weeping to joy, and who gets a share of the food?"],
+          ["Your own life", "What good thing from God have you hurried past lately?"],
+          ["Pull it together", "How could you make room for joy in a week that has hard things in it, too?"],
+        ],
+        outside: {
+          before: 3,
+          title: "What makes a celebration",
+          read: "Is a party good for you? Some researchers in business schools spent several years on that question, with thousands of people. They found that a celebration did the most good when it had three things. People were together. They had something to eat or drink. And they stopped on purpose to mark something good that had happened.",
+          more: "When all three were there, people felt more sure that others would be there for them if they needed help. Researchers call that social support. Other studies have linked it with less worry and sadness, and with longer life.\nMany parties have the first two. Kelley Wight, one of the researchers, says that the third is the key. Somebody has to say out loud what we're glad about.\nThey noticed something else. People who had felt that support were more willing to give their time or money to others.\nNow look at Israel's feast. They were together. They had the harvest to eat. And they sat in huts made of branches, so that their children would ask why, and hear how God had brought them out of Egypt.\nGod didn't need a study to know what people are like. But the biggest part of the feast isn't in the study at all. They were to rejoice “before the LORD.” He was the reason for it, and He was there.",
+          from: [
+            {
+              who: "Indiana University, December 21, 2022",
+              url: "https://news.iu.edu/live/news/28107-more-than-fun-and-games-celebrations-can-benefit",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "NEH.8",
+          verses: "8-17",
+          title: "Go and eat what is rich",
+          read: "God's people have come home from Babylon, and the wall around Jerusalem is built again. Ezra reads God's Law out loud, and others help the people to understand it. They begin to cry.\nBut Nehemiah and the others tell them that today isn't a day for tears. “Go and eat what is rich, drink what is sweet, and send out portions to those who have nothing prepared.” Then comes a line that many people love. “The joy of the LORD is your strength.”\nThe next day they find the part about the huts. So they go out to the hills and bring back branches. They build them on their roofs and in their yards, “and there was great rejoicing.”",
+        },
+        side: {
+          before: 5,
+          title: "Hurry past, or stop and be glad",
+          read: "It's easy to treat joy as something for later, when the work is done and nothing is wrong. Israel's feast came every year, whether the year had been easy or not.\nGod wasn't telling them to pretend. The same calendar had a day for being sorry. In Nehemiah's time, people cried first, and nobody said that it was wrong to care about their sins. But there was a time to dry their eyes.\nStopping to be glad is the way to follow. We eat something good, share it with someone who has none, and say who gave it. It's a kind of trust, too. We can put our work down, because God doesn't put His down.\nAnd if you can't feel glad right now, you can still come and sit with those who can. Paul said to “rejoice in the Lord always” (Philippians 4:4). He wrote it as a prisoner.",
+        },
+        live: {
+          try: "Eat a meal with somebody this week, and mark one good thing that God has done. Say it out loud before you eat.",
+          pray: "Tell God one thing that you're glad about, and one that you're sad about. Thank Him that He's there for both.",
+        },
+      },
+    },
+    "LEV.27": {
+      at: "LEV.26",
+      guide: {
+        heading: "The whole person",
+        at: "LEV.26",
+        verses: "40-45",
+        title: "The road back",
+        quote:
+          "Yet in spite of this, when they are in the land of their enemies, I will not reject or despise them so as to destroy them and break My covenant with them; for I am the LORD their God.",
+        read: "Leviticus is nearly over, and God lays two roads in front of Israel. If they listen to Him, there will be rain and bread and peace. “I will walk among you and be your God,” He says.\nIf they won't listen, it gets worse and worse. There will be sickness and fear, and enemies will win. There will be hunger so terrible that people eat their own children. In the end they'll lose the land. These words were for Israel, in the covenant that God made with them. They aren't a way to work out why somebody we know is sick or poor.\nThen, when it seems that there's nothing left, the chapter turns. Even there, far from home, they can confess what they've done. God will remember His promise.\nChapter 27 is about gifts and people that were promised to God, and what each was worth in silver.\nThis study compares giving up after we've failed with turning around and going back to God. As you read, look for what the people do, and what God does.",
+        asks: [
+          ["Look closely", "Read Leviticus 26:40–45. What do the people need to do, and what does God say that He will and won't do?"],
+          ["Mind", "When you've done something wrong, what do you tell yourself about it?"],
+          ["Think it through", "Why might someone who has slipped once decide to keep going the wrong way?"],
+          ["Compare", "In Hosea 14, what words does God give the people to say, and what does He promise?"],
+          ["Your own life", "Where have you been thinking that it's too late to turn around?"],
+          ["Pull it together", "What is God like, if this is what He says to people who have broken everything?"],
+        ],
+        outside: {
+          before: 3,
+          title: "After the doughnut",
+          read: "Researchers who studied dieting noticed something. Somebody would eat one thing that they'd meant not to eat. Then they'd say, “Well, I've ruined it now,” and eat a lot more. The first slip did very little. It was what they told themselves afterward that did the harm.",
+          more: "So some researchers tried an experiment. They asked a group of women to eat a doughnut. Then they told some of them not to be too hard on themselves about it. They said nothing like that to the others. After that, everyone was given bowls of candy, and could have as much as they wanted.\nYou might think that the ones who'd been treated kindly would eat more. They ate less than half as much as the others.\nPaula Davis, who writes about it, says that it isn't only about food. After any slip, guilt and shame can make us feel hopeless, and then we do more of the very thing that we were sorry for.\nA doughnut isn't a sin, and being kind to ourselves can't forgive one. What Israel did was serious, and God said so. But He knows what hopelessness does to people. So before they ever failed, He told them that there was a way back. Hope is what gets a person to turn around.",
+          from: [
+            {
+              who: "Paula Davis, Psychology Today, January 31, 2017",
+              url: "https://www.psychologytoday.com/us/blog/pressure-proof/201701/how-the-what-the-hell-effect-impacts-your-willpower",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "HOS.14",
+          verses: "1-7",
+          title: "Words to bring with you",
+          read: "Hundreds of years later, Israel has done just what Leviticus warned about. They've gone after idols and trusted in other nations. Most of Hosea's book is about how much it has hurt God, and what's coming because of it.\nBut the last chapter opens with an invitation. “Return, O Israel, to the LORD your God, for you have stumbled by your iniquity.”\nGod even tells them what to say. “Take away all our iniquity and receive us graciously.” They don't have to find the right words by themselves.\nAnd He tells them what He'll say. “I will heal their apostasy; I will freely love them.” He'll be like the dew, and they'll bloom like a lily.",
+        },
+        side: {
+          before: 5,
+          title: "It's ruined, or I can turn around",
+          read: "“I've already ruined it” feels true when we've failed. It can even feel honest. But it keeps us going the wrong way.\nGod's way is different, and it's the one to follow. He doesn't say that it was nothing. He asks His people to say what they did, and to make it right. Then He says, “I will remember My covenant.” The hope was in His promise, not in how well they'd done.\nIn Jesus, God has made that promise even plainer. “If we confess our sins, He is faithful and just to forgive us our sins and to cleanse us from all unrighteousness” (1 John 1:9).\nSo the best time to turn around is as soon as you notice. If something has a hold on you, such as drinking or drugs, you don't have to fight it alone. Tell someone you trust, and let a doctor or counselor help.",
+        },
+        live: {
+          try: "If you slip this week, say so to God right away. Then do the next right thing, however small it is.",
+          pray: "Use Hosea's words. “Take away all our iniquity and receive us graciously.” Then thank God that He hasn't given up on you.",
+        },
+      },
+    },
   },
   general: {
     "GEN.4": {
@@ -7411,6 +7610,102 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "NUM.30": {
+      at: "NUM.27",
+      guide: {
+        heading: "Look closely",
+        at: "NUM.27",
+        verses: "12-23",
+        title: "Who will take care of them?",
+        quote: "so that the congregation of the LORD will not be like sheep without a shepherd.",
+        read: "Forty years have almost passed. Israel is counted again, and nearly everyone on the list is new. Of the men who were counted at Sinai, only Caleb and Joshua are alive. Five sisters ask for their father's share of the land, and God says that they're right.\nThen God tells Moses to climb a mountain and look at the land. He'll see it, and then he'll die, as his brother did. God reminds him why. He and Aaron went against God's command at the water.\nLook at what Moses says next. He asks God to give the people a leader. God names Joshua. Moses lays his hands on him in front of everybody, and gives him some of his own authority.\nAfter that come two chapters about offerings, for every day and every feast, and one about keeping promises made to God.\nThis study compares holding on to our place with caring about the people who will need someone after us. As you read, listen for what Moses asks for, and for whom.",
+        asks: [
+          ["Look closely", "Read Numbers 27:12–23. What does God tell Moses, and what does Moses ask Him for?"],
+          ["What it means", "Moses calls them “the congregation of the LORD.” What difference does it make whose people they are?"],
+          ["Think it through", "What can make it hard to help someone else do the thing that we used to do?"],
+          ["Compare", "What does Jesus see in the crowd in Mark 6, and what does He do about it?"],
+          ["Your own life", "Who will need what you know, and how could you begin to give it to them?"],
+          ["Pull it together", "How can stepping back be a way to love people?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The pastor who came back part time",
+          read: "Mark Biel had been the pastor of Rock of Grace, a church in northeastern Ohio, since 1992. On the last day of December 2017, he stood with his church while his son Jordan was given the work that had been his. It was “incredibly gratifying,” he said, to see him there.",
+          more: "It hadn't happened overnight. The church's leaders had begun teaching younger leaders about five years before. Then they took a whole year to make the change. They told the staff, and then the board, and then everyone.\nAfter that Mark, who was 68, did something thoughtful. He went away for six weeks, so that the church could get used to following Jordan.\nThen he came back to help. He worked part time. He taught on Wednesday nights, and he met with couples who were getting married. He kept in touch with families during the week.\nMoses did it in front of everyone, too. He laid his hands on Joshua, where all the people could see, so that they'd know whom to follow. Neither man was saying that the work didn't matter to him. Each was making sure that the people would still have a shepherd.",
+          from: [
+            {
+              who: "Kenneth C. Walker, AG News, May 8, 2018",
+              url: "https://news.ag.org/news/passing-the-torch-internally",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MRK.6",
+          verses: "30-44",
+          title: "Sheep without a shepherd",
+          read: "The disciples have been working so hard that they haven't had time to eat. Jesus takes them away in a boat to rest. But the people see where they're going, and run ahead on foot. When He steps out, there's a big crowd on the shore.\nMark tells us what He feels. “He had compassion on them, because they were like sheep without a shepherd.” They're the words that Moses had used.\nSo He teaches them. When it gets late, the disciples want to send them off to buy food. “You give them something to eat,” He says.\nHe has them sit down on the green grass, and He feeds over five thousand people with five loaves and two fish.",
+        },
+        side: {
+          before: 5,
+          title: "My place, or their good",
+          read: "God had just told Moses that he wouldn't go into the land. The Bible doesn't tell us here how he felt. It tells us what he prayed. He asked for somebody to lead them out and bring them in.\nIn Deuteronomy we learn that he did ask God to let him cross over, and God said no (Deuteronomy 3:23–27). So it mattered to him. He still helped Joshua.\nThat's the way to follow. When something is passing out of our hands, we can ask who will need care, and then help the one who's coming next.\nJoshua was a good leader, but he died, too. Moses' prayer was answered best in Jesus. “I am the good shepherd,” He said. “The good shepherd lays down His life for the sheep” (John 10:11). Nobody ever has to take His place.",
+        },
+        live: {
+          try: "Teach one person something that you know how to do. Let them do it their own way.",
+          pray: "Name the people you care for. Ask the good shepherd to look after them, and to show you whom you can help to lead.",
+        },
+      },
+    },
+    "NUM.36": {
+      guide: {
+        heading: "Look closely",
+        at: "NUM.32",
+        verses: "1-22",
+        title: "While you sit here",
+        quote: "Shall your brothers go to war while you sit here?",
+        read: "These are the last chapters of Numbers, and there's one river left to cross.\nChapter 31 is hard to read. God tells Israel to go to war with Midian, whose women had drawn them into sin at Peor. The men are killed. Moses orders the boys killed too, and every woman who has been with a man. The girls are kept alive. The Bible tells it plainly.\nThen two tribes, Reuben and Gad, look around. The grass is good here, and they have a lot of cattle. They'd like to stop. Moses speaks sharply to them. He reminds them of the spies who frightened everybody forty years ago. Are these tribes going to do the same?\nThey come back with a promise. Their families can live here, but the men will cross over and stay with the others until everyone has a home.\nThe rest is a list of old camps, the borders of the land, safe cities for people who have killed by accident, and a rule about marriage for the five sisters.\nThis study compares being content once we're settled with helping until others are, too. As you read, notice what changes between the first request and the second.",
+        asks: [
+          ["Look closely", "Read Numbers 32:1–22. What do Reuben and Gad ask for at first, and what do they promise in the end?"],
+          [
+            "What it means",
+            "Moses says that not helping would be a sin against the LORD. Why would it be against Him, and not only against the other tribes?",
+          ],
+          ["Think it through", "How does being comfortable change what we notice about other people?"],
+          ["Compare", "What does Philippians 2 ask us to do, and how did Jesus do it first?"],
+          ["Your own life", "Who is still struggling with something that you've already come through?"],
+          ["Pull it together", "What would it look like for you to stay with someone until they're home, too?"],
+        ],
+        outside: {
+          before: 3,
+          title: "He could have gone home",
+          read: "Tibor Rubin was a Jewish boy from Hungary who lived through a Nazi concentration camp. American soldiers freed him in May 1945. He promised himself that he'd go to America and join the Army, to thank them. He did, and he was sent to Korea, where he was captured.",
+          more: "He was a prisoner for more than two and a half years. Many men around him were dying of hunger and sickness.\nThe Chinese officials who held him offered to send him back to Hungary. He could have left. He said no, and he stayed with the other Americans.\nHe knew from the first camp how to keep people alive. He risked his life to steal food, and he shared it. He made soup out of grass. He picked the lice off men who were too weak to do it. The soldiers said later that he had saved more than forty of them. “He saved my life when I could have laid in a ditch and died,” said Leo Cormier, a sergeant.\nIn 2005 he was given the Medal of Honor. “The real heroes are those who never came home,” he said.\nReuben and Gad already had what they'd wanted, and Rubin had a way out. In both stories, the good thing was to stay until the others could go home.",
+          from: [
+            {
+              who: "Patty Nieberg, Task & Purpose, January 26, 2024",
+              url: "https://taskandpurpose.com/history/holocaust-survivor-medal-of-honor.md",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "PHP.2",
+          verses: "1-8",
+          title: "The interests of others",
+          read: "Paul is a prisoner, and he's writing to friends whom he loves. He asks them for one thing that would make him very happy. He wants them to love each other and be of one mind.\nThen he tells them how. “In humility consider others more important than yourselves.” Each of them should look “not only to your own interests, but also to the interests of others.”\nHe doesn't say that their own needs don't count. He says not only.\nAnd he shows them where to look. Jesus existed “in the form of God,” and He didn't hold on to that. He became a servant, and He was obedient “to death— even death on a cross.” He was already home, and He came to get us.",
+        },
+        side: {
+          before: 5,
+          title: "I'm settled, or we're home",
+          read: "There was nothing wrong with wanting good grass. Moses gave them the land in the end. What worried him was the thought that they would sit down while their brothers still had to fight.\nReuben and Gad changed their plan, and years later we hear how it went. “You have not deserted your brothers,” Joshua told them, and he blessed them and sent them home (Joshua 22:3–6).\nThat's the way to follow. God often gives us something good, and then lets us help somebody else to get there.\nWe can't fight every battle, and even strong people need rest. But we can keep the promises that we've made. Moses said it to these tribes in a sentence that people still use. “Be assured that your sin will find you out.” He was talking about a promise to help.",
+        },
+        live: {
+          try: "Think of a hard thing that's behind you now. Call someone who's in the middle of it, and offer one kind of help.",
+          pray: "Thank Jesus that He didn't stay where He was comfortable. Ask Him who still needs you to stand beside them.",
+        },
+      },
+    },
   },
   audience: {
     "GEN.9": {
@@ -9258,6 +9553,99 @@ export const GROUP_VOICES = {
         live: {
           try: "The next time someone gets in your way, ask one question before you say anything else. “What do you see?”",
           pray: "Tell God that you don't see everything. Ask Him to open your eyes, and to help you listen to whomever He sends.",
+        },
+      },
+    },
+    "NUM.30": {
+      at: "NUM.27",
+      guide: {
+        heading: "Inside the scene",
+        at: "NUM.27",
+        verses: "1-11",
+        title: "In front of everyone",
+        quote: "So Moses brought their case before the LORD,",
+        read: "Try standing in two places in this story.\nFirst, stand with five sisters named Mahlah, Noah, Hoglah, Milcah and Tirzah. The people have just been counted, 601,730 men, and the land will be shared out by that list. Their father is dead, and he had no sons. So they walk up to God's tent. Moses is there, and the priest, and the leaders, and all the people. They say what they've come to say.\nNow stand with Moses. Many people have come to him with complaints. This is a question, and no law answers it yet. He could tell them that it isn't the time. He takes their question to God.\nGod says that the sisters are right. In the same chapter, Moses learns that he'll only see the land from a mountain, and Joshua is chosen to lead. The next chapters are about offerings and vows. In chapter 30 a father or a husband has the right to cancel a woman's vow, if he does it the day he hears of it. That can sound strange to us now.\nThis study compares brushing a person's question aside with stopping to hear it. As you read, watch what Moses does before he answers.",
+        asks: [
+          ["Look closely", "Read Numbers 27:1–11. Who is standing there when the sisters speak, and what does Moses do with what they say?"],
+          ["Step inside", "You're one of the sisters, and Moses has gone to ask God. What is going through your mind while you wait?"],
+          ["Think it through", "What tells you that it's safe to ask somebody a hard question?"],
+          ["Compare", "How does the judge in Luke 18 treat the widow, and how is God different from him?"],
+          ["Your own life", "Who might be waiting for you to ask what they think?"],
+          ["Pull it together", "How could you make it easier for the people around you to tell you the truth?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The teams that told",
+          read: "When Amy Edmondson was a student at Harvard, she studied teams of people who worked together in hospitals. She wanted to know if the better teams made fewer mistakes. When she looked at the numbers, they were upside down. The better teams had reported more mistakes than the others.",
+          more: "She thought about it for a while. Maybe they weren't making more of them. Maybe they were just more willing to talk about them.\nThat's what her later work showed. On the best teams, everybody felt free to speak up, even the newest person with the smallest job. On other teams, people saw things and kept quiet.\nShe also tells about an engineer at NASA who knew that something was wrong before the space shuttle Challenger was lost. He couldn't get his worry through to the people at the top.\nSo she tells leaders to ask good questions, and to say that they might miss something themselves. When someone does speak, they should do something about it.\nIt's a good picture of Moses in Numbers 27. The sisters were brave to speak. But it also mattered that the man in charge would listen. He didn't act as if he knew the answer. He took it to God, and because of that, the law was changed for every family like theirs.",
+          from: [
+            {
+              who: "Gabrielle Redford, Association of American Medical Colleges, November 12, 2019",
+              url: "https://www.aamc.org/news/amy-edmondson-psychological-safety-critically-important-medicine",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.18",
+          verses: "1-8",
+          title: "She kept coming",
+          read: "Jesus tells His disciples a story, because He wants them to keep praying and not lose heart.\nThere's a judge who doesn't care about God or people. There's also a widow, and somebody has wronged her. She has no one to speak for her, so she goes to the judge herself. “Give me justice against my adversary.” He won't. She comes back, again and again.\nAt last he gives in. He hasn't become a kinder man. He only wants her to stop.\nJesus isn't saying that God is like that. He's saying that if even a judge like that will listen in the end, how much more will God, who loves His people, hear them when they “cry out to Him day and night”?",
+        },
+        side: {
+          before: 5,
+          title: "Not now, or tell me",
+          read: "The widow had to wear the judge down. The sisters asked one time, and Moses went straight to God for them. We can see which of those men we'd want to bring a question to.\nThat's the way to treat people. We don't have to agree with everyone who comes to us, and we don't have to know what to say. We can stop, and hear all of it, and then find out what's right.\nAnd look at who else heard them. God could have given this law without them. But the Bible keeps what they said, and it writes down all five of their names more than once.\nWhen we pray, we aren't coming to the judge in the story. We're coming to the God who said, “The daughters of Zelophehad speak correctly.”",
+        },
+        live: {
+          try: "Ask someone younger or quieter than you what they think about something. Don't interrupt until they've finished.",
+          pray: "Tell God what you've been afraid to say out loud. Then ask Him to make you a person others can talk to.",
+        },
+      },
+    },
+    "NUM.36": {
+      guide: {
+        heading: "Inside the scene",
+        at: "NUM.33",
+        verses: "1-9",
+        title: "Every place they slept",
+        quote: "At the LORD’s command, Moses recorded the stages of their journey.",
+        read: "From this camp you can see the land across the river. A lot happens here first.\nThere's a war with Midian, and it's terrible to read. God commands it, because of what was done at Peor. The men are killed, and then, by Moses' order, the boys and every woman who has been with a man. Only the girls are kept alive. Two tribes ask to settle on this side, and they promise to help the others first.\nThen Moses writes a list, because God has told him to. It has more than forty places on it, starting with the night they left Egypt. It's easy to skip. But picture a woman who was a small child back then, hearing it read. The sea is on it, and the twelve springs at Elim. So are the camp with no water, and the mountain where Aaron died.\nAfter that God tells them about borders, about safe cities, and about the land that five sisters will keep.\nThis study compares only wanting to get past a hard road with looking back to see who brought us down it. As you read, find the places that you remember.",
+        asks: [
+          ["Look closely", "Read Numbers 33:1–9. Who told Moses to write this down, and which of these places do you remember?"],
+          ["Step inside", "You've lived in a tent all your life. Which stop on the list would you want your children to ask about?"],
+          ["Think it through", "Why would God want the hard places written down along with the good ones?"],
+          ["Compare", "When does Samuel set up his stone, and what does he say about it?"],
+          ["Your own life", "If you wrote a list like this for your own life, which two or three places would be on it?"],
+          ["Pull it together", "How could remembering where God has helped you change the way you see what's ahead?"],
+        ],
+        outside: {
+          before: 3,
+          title: "What looking back can do",
+          read: "In the late 1600s, a doctor in Switzerland saw soldiers who were far from home. They couldn't sleep, and they felt sick and anxious. He decided that it was a disease of the brain, and he called it nostalgia. For hundreds of years, people thought that looking back was bad for you.",
+          more: "Then researchers began to test it, and they found something else. When people think about times that mattered to them, it can lift their mood and make them feel closer to others. Even writing about a sad or a hard memory often helped people to feel more hopeful, and to see meaning in it.\nClay Routledge, who studies this, says that when we're anxious about what's coming, the past can steady us. We can say, “I've had a good life.” He also says that it's like exercise, and too much can do harm. Nobody can live back there.\nIsrael had tried the harmful kind. They kept wishing for the fish and the melons of Egypt, and forgot that they'd been slaves.\nThe list in Numbers 33 is a truer way to look back. It tells where they really were, thirsty nights and all. And it's read by people who are facing forward, with a river to cross. If God had been with them at every one of those stops, they could trust Him for the next one.",
+          from: [
+            {
+              who: "Brittany Edelmann, Discover Magazine, December 3, 2022",
+              url: "https://www.discovermagazine.com/nostalgia-and-thinking-about-the-future-can-be-good-for-you-44353",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "1SA.7",
+          verses: "7-12",
+          title: "Thus far",
+          read: "Samuel has called all Israel together to turn back to God. While they're praying, the Philistine army comes up the road. The people are frightened. “Do not stop crying out to the LORD our God for us,” they beg Samuel.\nHe prays, and God answers with thunder. The Philistines run, and Israel is saved.\nThen Samuel finds a stone and stands it up where people will pass by. He gives it a name, Ebenezer, which means “stone of help.” “Thus far the LORD has helped us,” he says.\nHe doesn't say that there won't be any more trouble. He says who has brought them this far.",
+        },
+        side: {
+          before: 5,
+          title: "Glad it's over, or see who was there",
+          read: "When a hard time ends, most of us want to shut the door on it. That's easy to understand. Some memories hurt, and nobody has to open them all at once, or alone.\nBut God didn't let Israel's road disappear. He had it written down, one camp after another. Next to it we could write what Moses told them later. “Your clothing did not wear out and your feet did not swell during these forty years” (Deuteronomy 8:4).\nThat's the better way to look back. We don't pretend that it was easy. We look for the One who was there.\nThen, like Samuel, we can put up a stone and keep going. Jesus promised His friends, “I am with you always, even to the end of the age” (Matthew 28:20). That covers the next stop, too.",
+        },
+        live: {
+          try: "Draw a line for your life and mark five stops on it. Beside each one, write how God helped you there, if you can see it.",
+          pray: "Thank God for one place where He helped you. Then tell Him about the river that's in front of you now.",
         },
       },
     },
