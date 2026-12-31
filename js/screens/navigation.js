@@ -2,6 +2,7 @@
 import { briefName } from "../core/books.js";
 import { $ } from "../core/dom.js";
 import { store } from "../core/store.js";
+import { hideJustWritten } from "./answer-box.js";
 import { initBackButton } from "./back-button.js";
 import { loadPlanVersionsOnce } from "./bible-versions.js";
 import { buddy, showPassageMood } from "./buddy-visits.js";
@@ -27,6 +28,7 @@ import { keepLesson, renderTeaching } from "./teaching-page.js";
 //   3. Draw the page fresh.
 // `fresh` is for the Read button: it goes to the Bible text itself, not on from the page being left.
 export function showView(name, { fresh = false } = {}) {
+  hideJustWritten();
   rememberPage(name, fresh);
   drawView(name);
 }

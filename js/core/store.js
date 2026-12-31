@@ -788,9 +788,15 @@ export const store = {
       const kept = state.entries[e.movedTo];
       if (!kept?.walk || kept.deleted) continue;
       const late = [mine[id], theirs[id]].find(
-        (x) => x?.text && !x.deleted && !x.movedTo && x.updated > kept.updated,
+        (x) => (x?.text || x?.pics?.length) && !x.deleted && !x.movedTo && x.updated > kept.updated,
       );
-      if (late) state.entries[e.movedTo] = { ...kept, text: late.text, updated: late.updated };
+      if (late)
+        state.entries[e.movedTo] = {
+          ...kept,
+          text: late.text,
+          ...(late.pics || kept.pics ? { pics: late.pics || [] } : {}),
+          updated: late.updated,
+        };
     }
     const ids = new Set(state.archives.map((a) => a.id));
     state.archives = [...state.archives, ...(data.archives || []).filter((a) => !ids.has(a.id))];

@@ -26,7 +26,7 @@ const SHELL = [
     "my-reading", "navigation", "note-paper", "note-passages", "open-passages", "page-spot", "organizer", "passage-picker", "place", "places",
     "popups", "print-chooser", "printing", "quick-check", "quick-menu", "read-aloud", "read-modes", "reader", "resolution", "resources",
     "scripture-links", "seasonal-prayers", "settings", "settings-layout", "setup", "sign-in", "split", "split-writing", "strongs",
-    "sermon-player", "songs", "story-book", "story-list", "story-pages", "story-picture", "story-voice", "study-devotionals", "study-paths", "study-sheet", "sunday-sermons", "teaching-page", "teaching-view", "toolbar", "tour", "tour-offer", "updates", "verse-tools", "video-tours", "word-study",
+    "sermon-player", "songs", "story-book", "story-list", "story-pages", "story-picture", "story-voice", "study-devotionals", "study-journal", "study-paths", "study-sheet", "sunday-sermons", "teaching-page", "teaching-view", "toolbar", "tour", "tour-offer", "updates", "verse-tools", "video-tours", "word-study",
   ]),
   ...inFolder("js/art", [
     "art", "birth-of-jesus", "christmas", "faces", "living-places", "moving-kit", "moving-new-testament", "moving-old-testament",

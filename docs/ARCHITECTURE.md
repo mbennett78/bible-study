@@ -57,6 +57,8 @@
 | `js/content/devotionals.js`, `js/devotionals/`, `js/screens/devotional.js` | The devotional under a chapter: its questions, one file per book, loaded on demand, and the page that saves the answers |
 | `js/content/bible-studies.js`, `js/screens/bible-studies.js` | The short Bible studies: their words, and their pages on the Bible study page |
 | `js/content/part-devotionals.js`, `js/screens/study-devotionals.js` | One devotional for each part of the four studies, answered on the Bible study page, and "My answers in this study" |
+| `js/screens/answer-box.js` | The box for one answer under a question: typed or by hand, also while the journal is locked |
+| `js/screens/study-journal.js` | A journal for each Bible study, gathered from those answers, to read, change or print |
 | `js/screens/split-writing.js` | Writing notes and journal entries in the split screen |
 | `js/content/verse-notes.js`, `js/verses/` | Verse-by-verse notes and views, one file per book, loaded on demand |
 | `js/screens/maps.js`, `js/screens/places.js`, `js/content/map-places.js` | The maps: drawing them, choosing each chapter's views, and the names, settings and routes they use |
