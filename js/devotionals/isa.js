@@ -74,6 +74,30 @@ export default {
     reflect: "What are you afraid of? What would it be to say, “I will trust and not be afraid”?",
     extra: [{ about: "With others", ask: "Isaiah says to tell others what God has done. What would you tell?" }],
   },
+  17: {
+    think: [
+      { about: "Everyday life", ask: "What have you put a lot of care into that didn't turn out?" },
+      { about: "Hard times", ask: "Where do your eyes go first when something goes wrong: your phone, a person, the bank account?" },
+    ],
+    title: "A garden without the Rock",
+    verse: "7",
+    quote: "In that day men will look to their Maker and turn their eyes to the Holy One of Israel.",
+    read: "Isaiah turns to the nations around Judah, one after another: Babylon, Moab, Damascus. Then he comes to northern Israel, which has made friends with Damascus to feel safe. He describes a gardener who does everything right. The plants are lovely and come up in a morning, and there is still no harvest. The people have forgotten the Rock who kept them safe.",
+    reflect: "What is the difference between working hard and forgetting God while you do?",
+    extra: [{ about: "A closer look", ask: "Verses 7 and 8 say what people will look at, and what they won't. What did they make with their own hands?" }],
+  },
+  19: {
+    think: [
+      { about: "In the news", ask: "Which two groups can you hardly imagine sitting down together?" },
+      { about: "Faith", ask: "Has God's kindness to someone else ever surprised you, or bothered you?" },
+    ],
+    title: "Egypt My people",
+    verse: "25",
+    quote: "Blessed be Egypt My people, Assyria My handiwork, and Israel My inheritance.",
+    read: "Egypt had once made slaves of Israel. Assyria was the army everybody feared. Most of this chapter is trouble for Egypt. Then it turns. Isaiah sees a road running between the two old enemies, with people walking on it to worship together, and Israel is there with them. God has a name for each of the three.",
+    reflect: "What might the first people to hear this have felt when they came to verse 25?",
+    extra: [{ about: "A closer look", ask: "Which names in verse 25 had belonged only to Israel until then? Look at Exodus 3:7 and Isaiah 64:8." }],
+  },
   25: {
     think: [
       { about: "Hard times", ask: "Whose tears do you wish you could wipe away?" },

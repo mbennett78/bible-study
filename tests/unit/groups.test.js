@@ -8,6 +8,7 @@ import { PARTS, PART_ORDER } from "../../js/content/part-devotionals.js";
 import { GROUP_ENDS, GROUP_STUDIES, groupAt } from "../../js/content/reading-groups.js";
 import { BOOKS } from "../../js/core/books.js";
 import { PATH_ORDER, pathChapters } from "../../js/core/paths.js";
+import { checkGuide } from "./guide.js";
 
 test("the breaks in every book go up, and end with its last chapter", () => {
   for (const b of BOOKS) {
@@ -47,7 +48,7 @@ test("every written study comes after the group its passage is in, and nowhere e
 test("every outside voice ends a group without a study, is short, and names a linked, dated source", () => {
   const words = (text) => text.split(/\s+/).length;
   for (const [id, voices] of Object.entries(GROUP_VOICES))
-    for (const [key, { at = key, outside, asks, live }] of Object.entries(voices)) {
+    for (const [key, { at = key, outside, asks, live, guide }] of Object.entries(voices)) {
       const [book, last] = key.split("."),
         group = groupAt(id, book, Number(last)),
         name = `${id} ${key}`;
@@ -56,6 +57,12 @@ test("every outside voice ends a group without a study, is short, and names a li
       // Its answers open from "My answers in this study", so they need a chapter that has a devotional.
       const kept = Number(at.split(".")[1]);
       assert.ok(group.chapters.includes(kept) && DEVOTIONAL_CHAPTERS[book].includes(kept), `${name}: ${at}`);
+      if (guide) {
+        checkGuide(guide, name);
+        const [gb, gc] = guide.at.split(".");
+        assert.ok(gb === book && group.chapters.includes(Number(gc)), `${name}: its passage is in the group`);
+        continue;
+      }
       const own = group.chapters.filter((c) => DEVOTIONAL_CHAPTERS[book].includes(c)).length,
         count = Math.min(4, own * 2) > own ? Math.min(4, own * 2) : own;
       assert.ok(

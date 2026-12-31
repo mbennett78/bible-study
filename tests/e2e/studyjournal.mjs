@@ -190,7 +190,7 @@ async function run([label, viewport]) {
   const book = await page.textContent(".study-journal");
   says(
     "it reads like a workbook: the chapters, what they were about, the question, the answer",
-    /Genesis 1–4\s+The Bible opens.*An older question\?\s*older words.*first thought.*Genesis 5–9.*flood words.*Saved .*saved words/s.test(
+    /Genesis 1–4\s+Coming out of hiding\s*The first four chapters.*An older question\?\s*older words.*first thought.*Genesis 5–9.*flood words.*Saved .*saved words/s.test(
       book,
     ) && (await page.locator(".study-journal .ink-svg").count()) === 1,
     book.slice(0, 600),

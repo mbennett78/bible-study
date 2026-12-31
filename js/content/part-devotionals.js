@@ -1123,26 +1123,33 @@ export const PARTS = {
       verses: "7-13",
       title: "Coming out of hiding",
       quote: "I was afraid because I was naked; so I hid myself.",
-      read: "Something has gone wrong in the garden, and it shows everywhere: in their bodies, which they cover, in their fear, and in the distance between them and God. God comes and asks where they are. Many years later, on a beach, Jesus makes breakfast for a friend who has failed Him.",
+      read: "The first four chapters of Genesis cover the beginning of the world and its first family. God makes everything and calls it very good. He gives Adam and Eve a garden to care for, and there is one tree that they are told not to eat from.\nIn chapter 3 they eat from it. They know right away that something is wrong, and you can see it in the whole person. It shows in their minds, because they are afraid. It shows in their bodies, because they cover themselves and hide among the trees. It shows in their souls, because they are hiding from God. When He asks what happened, Adam points to Eve, and Eve points to the serpent.\nMost of us know what that is like. We do something wrong, and our first thought is to cover it up. In chapter 4 their son Cain does something far worse, and he tries to hide it, too. As you go through this study, notice what people do in the moments after they've done wrong.",
       asks: [
+        ["Look closely", "Read Genesis 3:7–13 again. What do Adam and Eve do after they eat the fruit?"],
         [
-          "A way in",
-          "What do Adam and Eve do, one step after another, once their eyes are opened? Which of those steps do you know from your own life?",
+          "Think it through",
+          "Do you hear guilt or shame in Adam's words, and why?",
+          "Now go back to the garden with those two words in mind. Adam tells God, “I was afraid because I was naked; so I hid myself” (3:10).",
         ],
-        ["Think it through", "Which of the two, guilt or shame, do you hear in Adam's answer, if either? Which words make you think so?"],
-        ["Connect it", "Read John 21:7–17. Peter jumps into the water to get to Jesus, and Adam hides. What might explain the difference?"],
-        ["Pull it together", "Put the two scenes side by side. What would you say a person needs, in body, mind and soul, to come out of hiding?"],
+        ["Compare", "Adam hid from God, and Peter jumped into the water to get to Jesus. What do you think made the difference?"],
+        ["Weigh it", "Is Peter's response closer to guilt or to shame, and why?"],
+        [
+          "Pull it together",
+          "Which of the two do you think helps a person heal and grow, and why?",
+          "You've now seen two people who did something wrong and knew it.",
+        ],
+        [
+          "Your own life",
+          "Think of a time when you did something wrong. What did you do next?",
+          "You can keep this one between you and God if you'd rather not write it down.",
+        ],
       ],
-      live: {
-        try: "Think of one small thing you've been avoiding telling someone. Say it this week, in one plain sentence.",
-        pray: "Imagine God asking you, “Where are you?” Answer Him as honestly as you can.",
-      },
       outside: {
         before: 2,
-        title: "Guilt, shame and what comes next",
-        read: "Psychologist June Tangney studies two feelings that are easy to mix up. Guilt is about something we did, and tends to make people want to confess and put it right. Shame is about who we are, and tends to make people deny it or blame someone else.",
-        more: "Guilt, Tangney says, also makes us more likely to feel for the person we hurt, while shame keeps our eyes on ourselves and what others think of us. A person can be good and still do a bad thing. Seeing that can come as a relief, because the question changes from “What's wrong with me?” to what can be done about it now.",
-        by: "June Tangney is a psychology professor at George Mason University who studies the feelings behind right and wrong.",
+        title: "Guilt and shame are not the same",
+        read: "June Tangney is a psychologist who has spent years studying what people feel after they've done something wrong. She says that there are two different feelings, and that we often mix them up. Guilt is about what we did. It says, “I did a bad thing.” Shame is about who we are. It says, “I'm a bad person.”",
+        more: "The two feelings tend to lead us in different directions. People who feel guilt are more likely to admit it, say that they're sorry, and try to make it right. They're also more likely to feel for the person they hurt. People who feel shame are more likely to hide, deny it, or blame someone else. Their thoughts stay on themselves and on what others think of them. Tangney also finds that people who often feel shame have more anxiety and depression.\nShe says that it's too simple to call guilt good and shame bad. But she has seen how much it can help to learn the difference. “You can be a good person, but do a bad thing,” she says. Then the question is no longer what is wrong with you. It's what you can do about it now.",
+        by: "June Tangney is a psychology professor at George Mason University.",
         from: [
           {
             who: "June Tangney on Speaking of Psychology, American Psychological Association, September 2023",
@@ -1150,6 +1157,23 @@ export const PARTS = {
           },
         ],
       },
+      connect: {
+        before: 3,
+        at: "JHN.21",
+        verses: "1-17",
+        title: "Peter on the beach",
+        read: "Peter was one of Jesus' closest friends. On the night that Jesus was arrested, Peter said three times that he didn't even know Him. Then he remembered that Jesus had told him this would happen, and “he went outside and wept bitterly” (Luke 22:62).\nJohn 21 takes place after Jesus has risen from the dead. Peter is out fishing with some of the others. When he hears that the man on the shore is Jesus, he doesn't wait for the boat. He jumps into the water. Jesus has breakfast ready for them. Then He asks Peter three times whether he loves Him, and each time He gives him work to do.",
+      },
+      live: {
+        try: "Think of one small thing you've been avoiding telling someone. Say it this week, in one plain sentence.",
+        pray: "Imagine God asking you, “Where are you?” Answer Him as honestly as you can.",
+      },
+      was: [
+        "What do Adam and Eve do, one step after another, once their eyes are opened? Which of those steps do you know from your own life?",
+        "Which of the two, guilt or shame, do you hear in Adam's answer, if either? Which words make you think so?",
+        "Read John 21:7–17. Peter jumps into the water to get to Jesus, and Adam hides. What might explain the difference?",
+        "Put the two scenes side by side. What would you say a person needs, in body, mind and soul, to come out of hiding?",
+      ],
     },
     at: "JHN.1",
     think: [
@@ -1689,27 +1713,27 @@ export const PARTS = {
       verses: "1-13",
       title: "Under the tree",
       quote: "Did God really say, ‘You must not eat from any tree in the garden?’",
-      read: "You're in the garden, close enough to hear. The serpent is talking, and Eve is looking at the tree. Adam is right there with her. She may have felt curious, or left out. He may have been unsure, or he may not have wanted to speak up. Stay until they have both answered God.",
+      read: "The first four chapters of Genesis tell about the first family. In this study we read each story through the eyes of the people in it, so that we can learn to see others the way God sees them.\nChapter 3 is a good place to begin, because everyone in it sees the same moment differently. A serpent talks with Eve about the one tree that God told them not to eat from. Eve looks at the fruit, and it looks good to her. Adam is there with her, and the Bible doesn't mention him saying anything. They both eat. When God asks what happened, Adam says that Eve gave it to him, and Eve says that the serpent deceived her.\nThe Bible tells us what they did and said. It doesn't tell us everything that they felt. Eve may have been curious, or she may have thought that she was missing something. Adam may have been confused, or he may have known better and kept quiet. As you read, notice which parts the story tells you, and which parts you are guessing.",
       asks: [
-        ["A way in", "If you could whisper one sentence before anyone takes a bite, who would hear it, and what would it be?"],
+        ["Look closely", "Imagine that you're standing near the tree. What do you notice about Adam in 3:6?"],
+        ["Change places", "How might Eve have felt when she heard Adam's answer in 3:12?"],
         [
           "Think it through",
-          "Compare what God said in Genesis 2:16–17 with how the serpent and then Eve repeat it. What changes each time? Why might it matter?",
+          "Why do you think God asks them, instead of telling them what they did?",
+          "When God comes into the garden, He asks four questions before He says anything about what will happen next (3:9–13).",
         ],
         [
-          "Change places",
-          "Tell verses 12 and 13 twice, once as Adam and once as Eve. What can you know from the text, what are you guessing, and what would you want to ask each of them?",
+          "Compare",
+          "What do these two moments tell you about how God sees people who have done wrong?",
+          "In Genesis 3:21, God makes clothes for Adam and Eve before they leave the garden. In Luke 15:22, the father calls for the best robe.",
         ],
-        [
-          "Pull it together",
-          "Read on to verse 21. What does God do that nobody asked Him to do? What does the scene show you about Him, and which verse is your evidence?",
-        ],
+        ["Your own life", "Whose side of a story have you been guessing at, and what could you ask them?"],
       ],
       outside: {
         before: 3,
-        title: "Ask, don't guess",
-        read: "Psychologist Nicholas Epley tells of a study of 104 couples. Those told to imagine their partner's point of view were a little worse at predicting the partner's answers. Those allowed to ask got much closer. The people who only imagined it didn't know they were off.",
-        more: "The couples who could interview each other first made about half as many mistakes. Epley learned this at home, too. He once planned a special day with dolphins as a gift for his wife, who had just had a baby and didn't want to go. His advice is simple: “If you want to know, ask rather than guess.”",
+        title: "It works better to ask",
+        read: "How well can we guess what someone else is thinking? Nicholas Epley tested this with 104 couples, most of them married. One partner had to predict how the other would answer twenty questions about everyday things, such as money. Some of them were told to put themselves in their partner's place first. It didn't help. They did slightly worse than the couples who just guessed.",
+        more: "Another group was allowed to ask. One partner asked the questions out loud, listened, and then made the predictions. Their mistakes were cut nearly in half. All of the groups were about equally sure of themselves, so the ones who had guessed wrong had no idea.\nEpley learned the same thing at home. He once gave his wife a day of working with the animals at an aquarium, because he knew that she loved dolphins. But she had a two-month-old baby and was worn out, and she gave the gift back. He had pictured what she loved and missed how she was. His advice is short: “If you want to know, ask rather than guess.”",
         by: "Nicholas Epley is a psychologist at the University of Chicago who studies how well we understand each other.",
         from: [
           {
@@ -1718,10 +1742,23 @@ export const PARTS = {
           },
         ],
       },
+      connect: {
+        before: 4,
+        at: "LUK.15",
+        verses: "11-24",
+        title: "A father who ran",
+        read: "Jesus told a story about a son who took his share of his father's money, left home, and wasted all of it. When he had nothing left, he started back with a speech ready. He was going to say that he was no longer worthy to be called a son, and ask to be one of the hired servants.\nHis father saw him while he was still a long way off. He ran to his son and hugged him. The son began his speech, but he never got to the part about being a servant. His father was already calling for the best robe.",
+      },
       live: {
         try: "Before you decide what someone meant this week, ask them. Listen to the whole answer.",
         pray: "Ask God to help you see one person the way they are, and not the way you've guessed.",
       },
+      was: [
+        "If you could whisper one sentence before anyone takes a bite, who would hear it, and what would it be?",
+        "Compare what God said in Genesis 2:16–17 with how the serpent and then Eve repeat it. What changes each time? Why might it matter?",
+        "Tell verses 12 and 13 twice, once as Adam and once as Eve. What can you know from the text, what are you guessing, and what would you want to ask each of them?",
+        "Read on to verse 21. What does God do that nobody asked Him to do? What does the scene show you about Him, and which verse is your evidence?",
+      ],
     },
     at: "LEV.19",
     think: [

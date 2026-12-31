@@ -10,6 +10,7 @@ import { PATHS, PATH_BY_ID, PATH_ORDER, pathChapters } from "../core/paths.js";
 import { store } from "../core/store.js";
 import { answerHtml, hasAnswer } from "./answer-box.js";
 import { answerId, drawQuestions, keepAnswers, renderDevotional } from "./devotional.js";
+import { guideFor } from "./group-devotional.js";
 import { journalLocked, openEntries, unlockForm } from "./journal-lock.js";
 import { fmtDate, keyRef } from "./my-reading.js";
 import { printPages } from "./printing.js";
@@ -41,7 +42,7 @@ function journalOf(e) {
   return [active, ...PATHS].find((path) => path && fits(path))?.id || OTHER;
 }
 
-// The page of a journal an answer goes on: { key, order, name, about }. In a study that's the group of chapters
+// The page of a journal an answer goes on: { key, order, name, title, about }. In a study that's the group of chapters
 // its question came after, such as Genesis 1–4, with where those chapters are in the story.
 function pageOf(id, e) {
   if (id === SHORT) {
@@ -56,12 +57,14 @@ function pageOf(id, e) {
   if (id === OTHER) return { key: e.ref, order: 0, name: at.name, about: devotionalAt(e.ref)?.title || "" };
   const end = Object.keys(GROUP_STUDIES[id]).find((x) => GROUP_STUDIES[id][x] === e.part);
   const { book, chapter } = end ? keyRef(end) : at;
-  const group = groupAt(id, book, chapter);
+  const group = groupAt(id, book, chapter),
+    guide = guideFor(group);
   return {
     key: `${group.book}.${group.last}`,
     order: pathChapters(id).findIndex((c) => c.book === group.book && c.chapter === group.last),
     name: group.name,
-    about: sceneFor(group)?.scene || "",
+    title: guide?.title || "",
+    about: guide?.read.split("\n")[0] || sceneFor(group)?.scene || "", // its first paragraph says what they cover
   };
 }
 
@@ -99,7 +102,7 @@ const whenHtml = (e, page) => {
   const about = e.part
     ? devotionalAt(e.part)?.focus?.title || devotionalAt(e.part)?.title
     : keyRef(e.ref).name;
-  return `<small>${[about !== page.name && about !== page.about && about, fmtDate(e.created)].filter(Boolean).map(esc).join(" · ")}</small>`;
+  return `<small>${[![page.name, page.title, page.about].includes(about) && about, fmtDate(e.created)].filter(Boolean).map(esc).join(" · ")}</small>`;
 };
 
 // Whether an answer can be changed right here: it's from this time through, and not from a saved round.
@@ -107,7 +110,7 @@ const canChange = (e) => !e.walk && e.id === answerId(e.part || e.ref, e.title);
 
 const pageHtml = (id, page, paper) => `<section class="sj-page">
     <p class="sj-study">${esc(titleOf(id))}</p><h3>${esc(page.name)}</h3>
-    ${page.about ? `<p class="sj-about">${esc(page.about)}</p>` : ""}
+    ${page.title ? `<p class="sj-title">${esc(page.title)}</p>` : ""}${page.about ? `<p class="sj-about">${esc(page.about)}</p>` : ""}
     <ol>${page.answers
       .map(
         (e) =>

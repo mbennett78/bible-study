@@ -1420,7 +1420,7 @@ body.bars-away .dv-top { top: calc(var(--top-clear) + var(--top-h, 62px) - var(-
 :is(.dv-acts, .dv-write, .dv-copies, .dv-kept, .dv-acts button)[hidden] { display: none; }
 .devotional :is(.dv-status, .dv-kept) { margin: 6px 0 0; color: var(--muted); font-size: .92rem; }
 .devotional .dv-kept { margin: 0 0 8px; }
-.dv-status .quiet-link { min-height: 44px; padding: 4px 0; color: var(--accent); font-size: inherit; font-weight: 700; text-decoration: underline; }
+:is(.dv-status, .dv-kept) .quiet-link { min-height: 44px; padding: 4px 0; color: var(--accent); font-size: inherit; font-weight: 700; text-decoration: underline; }
 .dv-tool { min-height: 44px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--accent); font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; }
 .dv-hand .ee-pic { box-sizing: border-box; margin: 8px 0 0; }
 .dv-acts button { padding: 4px 14px; font-size: .95rem; font-weight: 600; }
@@ -1451,6 +1451,11 @@ body.bars-away .dv-top { top: calc(var(--top-clear) + var(--top-h, 62px) - var(-
 .dv-voice { margin: 18px 0 0; padding: 2px 0 2px 14px; border-left: 3px solid var(--accent); }
 .dv-voice h4 { margin: 0 0 4px; font-family: var(--serif); font-size: 1.12em; line-height: 1.3; }
 .dv-voice p:last-child { margin-bottom: 0; }
+/* Another passage to compare, and the line that leads into a question. */
+.dv-connect { margin: 18px 0 0; padding: 14px 16px; border-radius: 14px; background: var(--accent-soft); }
+.dv-connect h4 { margin: 0 0 4px; font-family: var(--serif); font-size: 1.12em; line-height: 1.3; }
+.devotional .dv-lead { margin: 18px 0 0; }
+.dv-lead + .dv-q { margin-top: 8px; }
 .dv-focus > .dv-part { margin-top: 18px; }
 .dv-part { border-top: 1px solid var(--line); }
 .dv-part:last-child { border-bottom: 1px solid var(--line); }

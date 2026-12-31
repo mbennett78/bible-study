@@ -85,7 +85,7 @@ try {
     says(
       "after its last chapter the card has the group's questions",
       !(await page.isVisible("#groupLine")) &&
-        /Genesis 1–4: 8 questions/.test(await page.textContent("#devotionHint")),
+        /Genesis 1–4: 6 questions/.test(await page.textContent("#devotionHint")),
     );
     await page.click("#devotionBox > summary");
     says(
@@ -341,6 +341,80 @@ try {
     );
     check("split screen: no page errors", !page.errors.length, page.errors.join(" | "));
     await page.context().close();
+  }
+  // Questions that were rewritten: an answer to the old words is still there, with those words above it, and
+  // whoever had finished stays finished. The passage to compare opens beside the chapter, and ✕ leads back.
+  {
+    const idOf = (ref, ask) => {
+      let h = 5381;
+      for (const c of ask) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0;
+      return `dv-${ref}-${h.toString(36)}`;
+    };
+    const { PARTS } = await import("../../js/content/part-devotionals.js");
+    const was = PARTS["new-creation"].focus.was,
+      marsh = "Which question did this chapter ask before it was rewritten?";
+    const saved = (ref, ask, more) => [
+      idOf(ref, ask),
+      {
+        kind: "devotion",
+        ref: "GEN.4",
+        title: ask,
+        text: `My words on: ${ask}`,
+        created: DAY,
+        updated: DAY,
+        ...more,
+      },
+    ];
+    const entries = Object.fromEntries([
+      ...was.map((ask) => saved("part:new-creation", ask, { part: "part:new-creation", study: "themes" })),
+      saved("GEN.4", marsh, { study: "chronological" }),
+    ]);
+    const shown = (page) =>
+      page.$$eval("#devotionInner .dv-q", (all) =>
+        all.map((q) => [q.querySelector(".dv-ask").textContent, q.querySelector("textarea")?.value]),
+      );
+    const page = await open({ width: 390, height: 844 }, on("themes", ["GEN", 4], { entries }));
+    await page.view("read");
+    check(
+      "rewritten: whoever finished the old questions is still finished",
+      (await page.getAttribute("#devotionBox", "data-status")) === "done",
+    );
+    await page.click("#devotionBox > summary");
+    const old = await shown(page);
+    check(
+      "rewritten: every old answer shows under its own question",
+      was.every((ask) => old.some(([q, a]) => q === ask && a === `My words on: ${ask}`)),
+    );
+    await page.click("#devotionInner [data-dv-beside]");
+    await page.waitForTimeout(900);
+    check(
+      "the passage to compare opens in the split screen, beside the same chapter",
+      /John 21/.test(await page.textContent(".split-pane")) &&
+        (await page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")).last.book)) === "GEN",
+    );
+    await page.click(".split-pane .ws-close");
+    await page.waitForTimeout(900);
+    const top = await page.evaluate(
+      () => document.querySelector("#devotionInner [data-dv-beside]").getBoundingClientRect().top,
+    );
+    check("closing it leads back to the question", top > 100 && top < 800, String(top));
+    await page.context().close();
+
+    const other = await open({ width: 390, height: 844 }, on("chronological", ["GEN", 4], { entries }));
+    await other.view("read");
+    await other.click("#devotionBox > summary");
+    check(
+      "a group without a part keeps its old answers too",
+      (await shown(other)).some(([q, a]) => q === marsh && a === `My words on: ${marsh}`),
+    );
+    while (await other.locator("#devotionInner .dv-focus > .dv-q [data-dv-skip]").count())
+      await other.locator("#devotionInner .dv-focus > .dv-q [data-dv-skip]").first().click();
+    check(
+      "answering or skipping every question finishes it",
+      (await other.getAttribute("#devotionBox", "data-status")) === "done",
+    );
+    check("rewritten: no page errors", ![...page.errors, ...other.errors].length);
+    await other.context().close();
   }
 } catch (e) {
   stopped = e;

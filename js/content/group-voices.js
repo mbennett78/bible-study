@@ -12,24 +12,49 @@ export const GROUP_VOICES = {
   // Walking Through Time: history and the world back then, and what has changed.
   chronological: {
     "GEN.4": {
-      outside: {
-        title: "Where the two rivers meet",
-        read: "Genesis 2 names the Tigris and the Euphrates among Eden's rivers. In southern Iraq, those two feed what was once the largest wetland in Eurasia. Late in the last century most of it was drained. An engineer named Azzam Alwash set out to help bring the water back.",
-        more: "When this article was first printed, in 2004, about 40 percent of the marshes had been flooded again, and tens of thousands of people had returned. It was far from finished. Dams upstream held back much of the water, and what there was could be too salty to drink. Alwash didn't expect to get everything back. He called his project Eden Again. The Bible doesn't tell us where the garden was, only that these rivers were part of its story.",
-        by: "Azzam Alwash worked as an engineer in Los Angeles. He and his wife, Suzie, started Eden Again in 2001.",
-        from: [{ who: "Pat McDonnell Iwair, AramcoWorld, first printed May 2004", url: "https://aramcoworld.com/articles/2023/reviving-eden" }],
+      guide: {
+        heading: "Along the way",
+        at: "GEN.2",
+        verses: "8-15",
+        title: "A garden between rivers",
+        quote: "Now a river flowed out of Eden to water the garden",
+        read: "The first four chapters of Genesis cover the beginning of the world, the first people, and the first family. This study goes through the Bible in the order that things happened, so our walk through time starts here.\nGenesis doesn't give a date for any of this, and Christians have understood the timing in different ways. It does give us some place names. It says that a river flowed out of Eden and divided into four. Two of those four have names that you can still find on a map, the Tigris and the Euphrates, which run through Iraq today. Nobody knows where the garden was.\nAs you look back over these chapters, notice how much of the story is about the land. God plants a garden and puts the man there to take care of it. After Adam and Eve disobey Him, the ground becomes hard to work, and they have to leave. Their son Cain is a farmer. After he kills his brother, God tells him that the ground will no longer grow crops for him.",
+        asks: [
+          ["Look closely", "Read Genesis 2:15 and then 3:17–19. How does Adam's work change?"],
+          ["Then and now", "What place have you lost, or watched change, that you wish you could have back?"],
+          ["Compare", "What did the garden in Genesis 2 have that you find again in Revelation 22?"],
+          ["Look again", "What do you see in Revelation 22 that the garden didn't have?"],
+          [
+            "Pull it together",
+            "From what you've read so far, what has gone wrong that the rest of the story will need to put right?",
+            "The Bible has a long way to go between these two chapters, and this study will take you through all of it.",
+          ],
+        ],
+        outside: {
+          before: 2,
+          title: "Bringing back the water",
+          read: "The Tigris and the Euphrates come together in southern Iraq. For thousands of years they fed a huge wetland there, and the people who lived in it built their houses out of reeds, traveled in slim boats, fished, and kept water buffalo. In the 1990s Saddam Hussein's government drained the marshes on purpose, because rebels could hide in the reeds. An estimated 250,000 people were killed or scattered.",
+          more: "Azzam Alwash had loved the marshes since his father took him there as a boy. By then he was an engineer in Los Angeles. In 2001 he and his wife, Suzie, started a project to bring the water back, and they called it Eden Again. By 2004, when this article was first printed, about 40 percent of the marshes had been flooded again. Thousands of families had come home, and the reeds were growing.\nIt wasn't simple. Dams upstream held back much of the water, and a lot of what did arrive was salty. “We can never expect to restore all the original wetlands,” Alwash said. The article isn't about the garden in the Bible. It does show what it is like for people to lose a place like that, and how hard some will work to get part of it back.",
+          by: "Azzam Alwash is an engineer who grew up in Iraq and moved to the United States.",
+          from: [
+            {
+              who: "Pat McDonnell Iwair, AramcoWorld, first printed May 2004",
+              url: "https://aramcoworld.com/articles/2023/reviving-eden",
+            },
+          ],
+        },
+        connect: {
+          before: 3,
+          at: "REV.22",
+          verses: "1-5",
+          title: "The river at the end of the Bible",
+          read: "The Bible starts with a garden, a river and a tree of life, and it comes back to them on its last page. In Revelation 22, John sees a river as clear as crystal, flowing from the throne of God through the middle of a city. The tree of life grows on both sides of it, and its leaves are “for the healing of the nations.”\nJohn says that there will no longer be any curse. In Genesis 3, Adam and Eve hid from God. Here, His people will see His face.",
+        },
+        live: {
+          try: "Take care of one small piece of ground this week: a pot, a yard, a stretch of sidewalk.",
+          pray: "Tell God about a place or a time that you miss. Thank Him for one good thing that you had there.",
+        },
       },
-      asks: [
-        [
-          "Then and now",
-          "In Genesis 2:15 the man is put in the garden “to cultivate and keep it.” In 3:23 he is sent out to work the ground. What has changed between those two verses, and what is still the same?",
-        ],
-        [
-          "Connect it",
-          "Alwash worked on something he knew he couldn't fully restore. What makes that kind of work worth doing? Where do you see hope for something broken in Genesis 3 and 4?",
-        ],
-      ],
-      live: "Take care of one small piece of ground this week: a pot, a yard, a stretch of sidewalk.",
     },
     "GEN.9": {
       outside: {
@@ -822,7 +847,7 @@ export const GROUP_VOICES = {
       outside: {
         title: "Five letters on a jug",
         read: "Judges says that Gideon had a second name, Jerubbaal (7:1). In 2021, archaeologists showed three broken pieces of a small jug from Khirbet al-Ra'i, in the south of Israel. Five letters are written on it in ink, about 3,100 years old. They read them as “Jerubbaal.”",
-        more: "Was it Gideon's? The people who found it say, “We cannot tell whether he owned the vessel.” He lived a good way north of there. Christopher Rollston, who studies old writing, thinks that they've read the name correctly. Haggai Misgav isn't so sure, because the first letters are damaged. What it may show is that, in the time of the judges, there was somebody who had that name.",
+        more: "Was it Gideon's? The people who found it say, “We cannot tell whether he owned the vessel.” He lived a good way north of there. Christopher Rollston, who studies old writing, thinks that they've read the name correctly. Haggai Misgav isn't so sure. Part of the writing is missing, he says, and the first letter could be read another way. What it may show is that, in the time of the judges, there was somebody who had that name.",
         by: "Amanda Borschel-Dan reported this for The Times of Israel.",
         from: [
           {
@@ -859,6 +884,416 @@ export const GROUP_VOICES = {
         ["Compare", "Ephraim complains to Gideon in 8:1–3 and to Jephthah in 12:1–6. How does each of them answer? What comes of it?"],
       ],
       live: "Talk with somebody whose accent isn't like yours, and ask where home is.",
+    },
+    "RUT.4": {
+      outside: {
+        title: "A farmer's year on a stone",
+        read: "In 1908 a small slab of limestone was found at Gezer, west of Jerusalem. You could hold it in one hand. Someone had scratched the farmer's year on it, about three thousand years ago: two months of olives, two of planting, a month for barley, then a month of “harvest and festivity.” A name is in the corner: Abiyah.",
+        more: "What was it for? Marek Dospěl gives three guesses: a farmer's almanac, a writing exercise, or a blessing for the crops. Nobody knows. But it shows what people counted time by. Ruth and Naomi came home “at the beginning of the barley harvest,” and everything in the book happens in the few weeks after that.",
+        from: [
+          {
+            who: "Marek Dospěl, Bible History Daily, August 12, 2026",
+            url: "https://www.biblicalarchaeology.org/daily/biblical-artifacts/inscriptions/the-gezer-calendar/",
+          },
+        ],
+      },
+      asks: [
+        ["Then and now", "Their year was told by crops. By what do you tell yours: school, paydays, holidays, seasons?"],
+        ["Look closely", "Follow the harvest through the book (1:22, 2:23, 3:2). What changes for Naomi while the grain comes in?"],
+      ],
+      live: "Write your own year in seven short lines, the way Abiyah did.",
+    },
+    "1SA.3": {
+      outside: {
+        title: "What was left at Shiloh",
+        read: "Archaeologists have dug at Shiloh for years, looking for signs of the place where Hannah prayed. In the 1980s Israel Finkelstein found a great heap of animal bones there. They came from young animals, many with marks of burning or cutting, and most were from the right side. In Leviticus 7, the right thigh is the priest's share.",
+        more: "Scott Stripling, who digs there now, thinks that it fits the Bible well. Finkelstein didn't read it that way. He dated the bones to a time before Samuel, and thought that they came from Canaanite worship. In 2019 Stripling's team also found a stone horn from the corner of an altar. People have been bringing gifts to that hill for a very long time.",
+        from: [
+          {
+            who: "John Burger, Aleteia, November 2, 2019",
+            url: "https://aleteia.org/2019/11/02/excavation-at-site-of-ancient-shiloh-offers-evidence-for-biblical-accounts",
+          },
+        ],
+      },
+      asks: [
+        ["Weigh it", "Two archaeologists look at the same bones and tell two stories. What would you want to know before you chose between them?"],
+        ["Look closely", "How do Eli's sons treat the offerings in 2:12–17? How is that different from what Hannah brings?"],
+      ],
+      live: "Go somewhere people have prayed for a long time, even just to sit for five minutes.",
+    },
+    "1SA.7": {
+      outside: {
+        title: "Where did the Philistines come from?",
+        read: "In the Bible the Philistines are simply the enemy down on the coast. Scientists have now read the DNA of ten people buried at Ashkelon, one of their cities. Four of them were babies, laid to rest under the floors of houses more than three thousand years ago. Those babies carried traces of southern Europe.",
+        more: "That fits with an old idea, that the Philistines came over the sea when their own world was falling apart. In people buried there later, that European trace is almost gone, because families had married their neighbors. The scientists say that it's too early to name one home country, and ten people is a small group.",
+        from: [
+          {
+            who: "Bruce Bower, Science News, July 3, 2019",
+            url: "https://www.sciencenews.org/article/ancient-dna-origins-philistines-bible-europe-israel",
+          },
+        ],
+      },
+      asks: [
+        ["Think it through", "The enemy in this story buried their babies close to home. Does knowing that change how you read these chapters? How?"],
+        [
+          "Look closely",
+          "What do the Philistines understand about God in 6:1–9? How does it compare with what Israel had thought about the ark in 4:3?",
+        ],
+      ],
+      live: "Learn one new thing today about where a neighbor's family came from.",
+    },
+    "1SA.31": {
+      outside: {
+        title: "Looking for Ziklag",
+        read: "When David and his men came home to Ziklag, it had been burned down. In 2019 archaeologists said that they may have found it, at a place called Khirbet a-Ra'i, in the hills southwest of Jerusalem. A Philistine town had stood there first. A later village from about David's time ended in a great fire, with nearly a hundred jars left in it.",
+        more: "Is it really Ziklag? No sign with a name has turned up. The people who dug there say that the name, the history and the map all fit. Over the years, eleven other places have been suggested, and they think that none of those fit as well. Many towns burned in those days, so it's a good guess, and still a guess.",
+        from: [
+          {
+            who: "JNS and Israel Hayom, July 8, 2019",
+            url: "https://www.israelhayom.com/2019/07/08/archaeologists-announce-discovery-of-the-biblical-city-of-ziklag/",
+          },
+          {
+            who: "Strata, volume 37, 2019 (summary)",
+            url: "https://cris.huji.ac.il/en/publications/was-khirbet-al-rai-ancient-ziklag-4/",
+          },
+        ],
+      },
+      asks: [
+        ["Weigh it", "What would it take for you to say, “Yes, that's the place”? Does it matter to your faith whether they're right?"],
+        ["Look closely", "In 30:6 David is as heartbroken as his men, and they turn on him. What does he do first? What does he do next?"],
+      ],
+      live: "Find Ziklag on a Bible map, and see how far David was from Bethlehem.",
+    },
+    "1KI.22": {
+      outside: {
+        title: "A king two inches tall",
+        read: "In 2017 a volunteer at a dig in the far north of Israel found a little head, two inches high. It's a man with a careful beard, long hair and a striped band around it, made of a shiny, glasslike material. He was made in the 800s B.C., when Ahab was king.",
+        more: "Whom does it show? The diggers think that it was a real person, and probably an important one. Ahab is on their list, and so are Jehu, two kings of Damascus and a king from the coast. The town was near the border, so it could be any of them. Someone once went to a lot of trouble over this face, and today nobody can say whose it is.",
+        from: [
+          {
+            who: "Robin Ngo, Bible History Daily, June 15, 2018",
+            url: "https://www.biblicalarchaeology.org/daily/news/iron-age-royal-abel-beth-maacah/",
+          },
+          {
+            who: "Ilan Ben Zion, The Times of Israel, June 9, 2018",
+            url: "https://www.timesofisrael.com/rare-sculpted-head-of-mystery-biblical-king-found-in-northern-israel/",
+          },
+        ],
+      },
+      asks: [
+        ["Then and now", "Kings had their faces made to be remembered. What do people do for that today? How long do you think it lasts?"],
+        ["Look closely", "Ahab dresses up as somebody else in 22:30. What was he hoping for? What happens?"],
+      ],
+      live: "Write a name on the back of one old family photo, so that somebody will know.",
+    },
+    "2KI.5": {
+      outside: {
+        title: "The other king's side of the story",
+        read: "2 Kings 3 names a king of Moab: Mesha. In 1868 a black stone turned up in Dhiban, in what is now Jordan, and it was Mesha talking. Omri of Israel had oppressed Moab for a long time, he says. Then his god Chemosh helped him to win the towns back.",
+        more: "The stone nearly didn't make it. People quarreled over it, and it was broken to pieces, but a copy had already been made, and the pieces were put together again. It names Omri, and it names the LORD. Mesha leaves out the campaign in 2 Kings 3, and the Bible leaves out the towns that Mesha took. Each side tells its own part.",
+        by: "William Brown writes for World History Encyclopedia. The stone is in the Louvre, in Paris.",
+        from: [
+          {
+            who: "William Brown, World History Encyclopedia, February 11, 2019",
+            url: "https://www.worldhistory.org/Moabite_Stone_%5BMesha_Stele%5D/",
+          },
+        ],
+      },
+      asks: [
+        ["Weigh it", "Mesha tells what he won and skips the rest. Where do you see that today? How do you find out the other half?"],
+        ["Look closely", "How does the battle in 2 Kings 3 end, in verses 26 and 27? What questions does the writer leave open?"],
+      ],
+      live: "Think of an old quarrel. Tell yourself the story once from the other person's side.",
+    },
+    "2KI.12": {
+      outside: {
+        title: "Is this what Jehu looked like?",
+        read: "A tall black stone from Assyria, found in 1846, stands in London today. In one of its small carved pictures, a man crouches at the feet of King Shalmaneser. The words above him call him Iaua, of the house of Omri, and list his gifts: silver, gold, a golden bowl. Scholars believe that he is Jehu, king of Israel.",
+        more: "The picture tells of the year 841 B.C., close to the beginning of his reign. The Bible doesn't mention this moment at all. And there's something odd about the caption. Jehu wasn't from Omri's family. He's the one who wiped it out. To the Assyrians, it seems, any king of Israel belonged to “the House of Omri.”",
+        by: "Jonathan Taylor wrote this for a website about the ancient city of Nimrud, where the stone stood.",
+        from: [
+          {
+            who: "Jonathan Taylor, The Nimrud Project, 2019",
+            url: "https://oracc.museum.upenn.edu/nimrud/livesofobjects/blackobelisk/",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Think it through",
+          "In 2 Kings 9 and 10 everyone is afraid of Jehu. On the stone he's the one bowing. What do you learn from having both pictures?",
+        ],
+        ["Look closely", "Read 10:28–31. What did Jehu do well, and what did he leave alone? How does the writer sum up his heart?"],
+      ],
+      live: "Ask someone what you were like ten years ago. Listen to the whole answer.",
+    },
+    "2KI.17": {
+      outside: {
+        title: "Names on an Assyrian list",
+        read: "“The king of Assyria captured Samaria and carried away the Israelites,” says 2 Kings 17:6, and it names the places: Halah, Gozan and the cities of the Medes. What happened to them there? Karen Radner, a historian, has looked for them in Assyria's own letters and lists. She found some.",
+        more: "King Sargon claims that he took 27,280 people. Families were moved together, with what they owned, because he wanted them to settle and work. One list has thirteen chariot commanders from Samaria, and two of their names have God's name in them. Another man from Samaria shows up in Gozan in 700 B.C., selling a bathhouse. We call them the lost tribes. They were people with jobs and neighbors.",
+        by: "Karen Radner is a historian of the ancient Near East in Munich.",
+        from: [
+          {
+            who: "Karen Radner, in The Last Days of the Kingdom of Israel, 2018",
+            url: "https://epub.ub.uni-muenchen.de/58863/1/Radner_Lost_tribes_of_Israel_BZAW_511_2018.pdf",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Then and now",
+          "Some of those men worked for the king who took their home, and kept names that remembered God. What do people today hold on to when they have to start over somewhere?",
+        ],
+        ["Look closely", "The writer stops the story to explain it (17:7–17). Which reasons does he repeat?"],
+      ],
+      live: "Say hello to someone who has moved here from far away, and ask what they miss.",
+    },
+    "2KI.23": {
+      outside: {
+        title: "A small name from a burned building",
+        read: "In a burned building in the oldest part of Jerusalem, archaeologists found a bit of clay that had once sealed a document. It has two lines on it: “(Belonging) to Nathan-Melek, Servant of the King.” The building burned in the sixth century B.C. The letters are from the years around King Josiah.",
+        more: "Now read 2 Kings 23:11. When Josiah clears the horses of the sun god out of the temple, the writer mentions that they stood near the room of an official named Nathan-melech. It's the only time the Bible names him. Is it the same man? There's no way to be sure, says Megan Sauter, but it's possible.",
+        from: [
+          {
+            who: "Megan Sauter, Bible History Daily, April 16, 2019",
+            url: "https://www.biblicalarchaeology.org/daily/biblical-artifacts/artifacts-and-the-bible/nathan-melek-servant-of-the-king/",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Think it through",
+          "Fire destroyed the papers and baked the seal, so the smallest thing lasted. What small thing of yours might outlast the big ones?",
+        ],
+        ["Look closely", "How many places does Josiah clean out in 23:4–14? What does the list tell you about how things had been for years?"],
+      ],
+      live: "Find a place on your phone or in a drawer that needs clearing out, and do it.",
+    },
+    "2KI.25": {
+      outside: {
+        title: "Oil for the king of Judah",
+        read: "Over a hundred years ago, a German team digging in Babylon found a room full of clay tablets. They were lists of who got food and oil: a carpenter, and people from Tyre, Egypt and Greece. One name comes up more than once. It's Jehoiachin, king of Judah, with ten measures of oil for him and two and a half for his five sons.",
+        more: "So this king, who was eighteen when he was taken away, was alive in Babylon, and someone was feeding him and his children. The Bible's last lines about him come from much later, when a new king lets him out of prison and gives him a seat at the table. Matthew lists him, under the name Jeconiah, in the family of Jesus.",
+        from: [
+          {
+            who: "Jona Lendering, Livius.org, 2015, updated October 12, 2020",
+            url: "https://www.livius.org/articles/person/jehoiachin-in-babylonia/",
+          },
+          {
+            who: "Bryan Windle, Bible Archaeology Report, November 13, 2020",
+            url: "https://biblearchaeologyreport.com/2020/11/13/king-jehoiachin-an-archaeological-biography/",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Think it through",
+          "Somebody wrote those lists to keep track of oil. What do they tell you that the writer of Kings might have been glad to know?",
+        ],
+        ["Connect it", "Compare the last four verses of 2 Kings with God's promise in 2 Samuel 7:16. Why do you think the book ends here?"],
+      ],
+      live: "Set one more place at your table this week, and fill it.",
+    },
+    "1CO.10": {
+      outside: {
+        title: "The meat market had a name on it",
+        read: "When Paul wrote “Eat anything sold in the meat market,” he used the ordinary word for a real place. Pieces of two Latin inscriptions found at Corinth tell us that the city had one, with a part for fish. A well-off family paid for the building, probably around the time that Jesus was born.",
+        more: "David Gill, who studied the inscriptions, says that we can't be sure where in the city it stood. It has long been thought that Christians could buy meat there that had first been offered to an idol. So this wasn't a question for scholars. It came up when someone went shopping, and again when a neighbor asked them to supper.",
+        from: [
+          {
+            who: "David W. J. Gill, Tyndale Bulletin, 1992",
+            url: "https://tyndalebulletin.org/article/31655-the-meat-market-at-corinth-1-corinthians-10-25.pdf",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Then and now",
+          "Theirs was a question about meat. Where do people of good conscience land in different places today, and still have to eat together?",
+        ],
+        ["Look closely", "Paul says go ahead in 10:25 and 10:27, then don't in 10:28. What changed between the two?"],
+      ],
+      live: "This week, let someone else's conscience decide something small, such as what's served or what's on, without making a point of it.",
+    },
+    "1CO.14": {
+      outside: {
+        title: "What they saw in a mirror",
+        read: "Mirrors in Bible times weren't glass. They were small disks of metal, such as brass or silver, polished until they shone. You could make out a face, but not nearly as sharply as in a mirror today. Jonathan Lipnick thinks that this is what Paul had in his hand, so to speak, when he wrote chapter 13.",
+        more: "“Now we see but a dim reflection as in a mirror; then we shall see face to face.” It's a humble thing to say to a church full of people who were sure of what they knew. Paul counts himself in: “Now I know in part.” What he's certain of is that he is known already, all the way through.",
+        by: "Jonathan Lipnick teaches at the Israel Institute of Biblical Studies.",
+        from: [
+          {
+            who: "Jonathan Lipnick, Israel Institute of Biblical Studies, December 31, 2016",
+            url: "https://israelbiblicalstudies.com/blog/category/holy-land-studies/glass-the-bibles-transparent-gold/",
+          },
+        ],
+      },
+      asks: [
+        ["Think it through", "How would an argument go differently if both people began with “I know in part”?"],
+        ["Connect it", "Put 13:12 next to 8:1–3. What does Paul say in both places about knowing, and about being known?"],
+      ],
+      live: "Once this week, say “I could be wrong about that,” and mean it.",
+    },
+    "1CO.16": {
+      outside: {
+        title: "I pray that you are well in the Lord",
+        read: "The oldest known letter by a Christian in his own hand, outside the Bible, is in Basel, Switzerland. It was written in Egypt in the 230s, from Arrianus to his brother Paulus. He passes on family news, and asks for some of the best fish sauce. Then he signs off, wishing his brother well “in the Lord.”",
+        more: "That ending, shortened in a way only Christians used, gives him away. So does the name. Hardly anyone was called Paulus then, so Sabine Huebner thinks that their parents named him for the apostle. Paul's own letter ends in much the same way: travel plans, names, friends who “greet you warmly in the Lord,” and a last line in his own hand (16:19–21).",
+        by: "Sabine Huebner is a professor of ancient history at the University of Basel.",
+        from: [
+          {
+            who: "University of Basel, July 11, 2019",
+            url: "https://www.eurekalert.org/news-releases/841581",
+          },
+        ],
+      },
+      asks: [
+        ["Then and now", "If someone found your messages from this week in 1,800 years, what could they tell about your faith?"],
+        [
+          "Weigh it",
+          "Chapter 15 is about death and life forever, and chapter 16 is about travel plans and friends. What does it say to you that Paul put both in one letter?",
+        ],
+      ],
+      live: "Write a real letter to a friend. Put in some ordinary news, and one line of prayer for them.",
+    },
+    "GAL.4": {
+      outside: {
+        title: "A new father, and the old debts gone",
+        read: "“Adoption” meant something particular to people who lived under Roman law. Craig Keener explains that it was a way to pass on a family's name and property. The person adopted left the old family behind. Old debts were canceled. By law, he now stood where a child by birth would stand, and he was the heir.",
+        more: "There was one more difference. A child came by birth, but an heir by adoption was picked. The ceremony even acted out a sale and a buying back, a little like the freeing of a slave. Paul's readers knew that world. He tells them, “you are no longer a slave, but a son; and since you are a son, you are also an heir through God” (4:7).",
+        by: "Craig Keener is a New Testament scholar who writes about the Bible's background.",
+        from: [
+          {
+            who: "Craig Keener, craigkeener.com, January 4, 2021",
+            url: "https://craigkeener.com/a-closer-look-adoption/",
+          },
+        ],
+      },
+      asks: [
+        ["Look closely", "Follow 4:1–7 in order. What does each person in it do: the Father, the Son, the Spirit, and the child?"],
+        [
+          "Think it through",
+          "The Galatians were being told that they had more to do before they really belonged. How does this picture answer that?",
+        ],
+      ],
+      live: "Read 4:6–7 out loud with your own name in it.",
+    },
+    "EPH.3": {
+      outside: {
+        title: "The temple down the road",
+        read: "In Ephesus, “temple” meant one thing first. The temple of Artemis was one of the seven wonders of the world. A Roman writer of Paul's century, Pliny the Elder, said that it was all marble, about 450 feet long, with columns 60 feet high. The spaces between the front columns were wide enough to show the huge statue inside.",
+        more: "A British team found what was left in 1869. Today there's a foundation, a wall and an altar. In Paul's day it was whole, and he wrote about another building: one made of people, with Jesus as the cornerstone, where strangers have become family. That one, he says, “grows into a holy temple in the Lord” (2:21).",
+        from: [
+          {
+            who: "Jarrett A. Lobell, Archaeology Magazine, November/December 2025",
+            url: "https://archaeology.org/issues/november-december-2025/collection/temple-of-artemis-at-ephesus/secrets-of-the-seven-wonders/",
+          },
+        ],
+      },
+      asks: [
+        ["Imagine it", "You walk past that temple every day, and your church meets in a house. How might 2:19–22 sound to you?"],
+        ["Then and now", "What do people build now to show what matters most to them? What will be left of it?"],
+      ],
+      live: "Think of one person who is a stone near you in that building. Tell them what they hold up.",
+    },
+    "EPH.6": {
+      outside: {
+        title: "One shield is left",
+        read: "Of all the big shields that Roman legions carried, only one is known to have survived. It was found in Syria, at Dura-Europos, a town with a Roman garrison that was abandoned around the year 256. Sand and mud covered it, and that saved it. It was in pieces, and they've been put back together at Yale.",
+        more: "It's made of wood and rawhide, and it's painted: an eagle, a lion, and winged figures of Victory. It's about two hundred years younger than this letter, so it only gives us an idea of what Paul's readers might have pictured. He wrote about a shield while he was “an ambassador in chains” (6:20), so he had likely seen a soldier up close.",
+        from: [
+          {
+            who: "Oscar Sweeting, Yale News, February 21, 2025",
+            url: "https://news.yale.edu/2025/02/21/painted-shield-once-wielded-roman-soldiers",
+          },
+        ],
+      },
+      asks: [
+        ["Look closely", "Paul names the enemy in 6:12, and says who it isn't. How would that change the way you see someone you're at odds with?"],
+        ["Weigh it", "That shield was painted with pictures of victory. What does each piece in 6:14–18 stand for instead? Which one surprises you?"],
+      ],
+      live: "Paul's list ends with praying for each other. Ask one person what you can pray about for them, and do it.",
+    },
+    "COL.4": {
+      outside: {
+        title: "The city nobody had dug",
+        read: "Archaeologists have worked at Ephesus and Corinth for well over a hundred years. Colossae was mostly a grassy hill. Its first full excavation began only in 2025, led by a team from Pamukkale University in Turkey. Just outside the old city they found sixty tombs cut into the rock, shaped a little like bathtubs.",
+        more: "The tombs seem to be about 2,200 years old, older than the church that Paul wrote to. Inside were clay jars, glass bottles, oil lamps, coins, and even sandals. Some of these may have been the ancestors of the people in this letter. Until now, much of what we knew of Colossae came from a letter by a man who may never have seen it.",
+        from: [
+          {
+            who: "Bryan Windle, Associates for Biblical Research, October 13, 2025",
+            url: "https://biblearchaeology.org/ancient-necropolis-unearthed-at-colossae/",
+          },
+        ],
+      },
+      asks: [
+        ["Then and now", "Lamps and sandals were left with the dead. What do the things people leave at a grave now say about what they hope?"],
+        ["Look closely", "Paul hadn't met most of these people (2:1). What does he know about them anyway, and how? Look at 1:3–8 and 4:7–13."],
+      ],
+      live: "Write a few lines of encouragement to someone you know about but have never met.",
+    },
+    "1TH.3": {
+      outside: {
+        title: "A word on a stone",
+        read: "When Paul's friends were dragged before the rulers of Thessalonica, Acts calls those men “politarchs” in Greek (17:6, 8). It was an unusual title. Then a stone was found with that very word on it, followed by the men's names. It had been built into one of the city's gates, and was taken out in 1877.",
+        more: "It's in the British Museum now, though Leon Mauldin writes that it isn't always on display. It doesn't tell us about Paul. It does show that the writer of Acts knew what the officials of that city were called. The believers who faced men like these are the ones Paul couldn't stop worrying about, until Timothy came back.",
+        by: "Leon Mauldin writes about Bible lands and photographed the stone in London.",
+        from: [
+          {
+            who: "Leon Mauldin, leonmauldin.blog, February 21, 2018",
+            url: "https://leonmauldin.blog/2018/02/21/",
+          },
+        ],
+      },
+      asks: [
+        ["Weigh it", "What can a small detail like a job title tell you about a writer? What can't it tell you?"],
+        ["Connect it", "Read Acts 17:5–10, then 1 Thessalonians 2:17 to 3:5. What do you hear in the letter that you'd miss without the story?"],
+      ],
+      live: "Find out how someone is doing whom you had to leave in the middle of something hard.",
+    },
+    "1PE.5": {
+      outside: {
+        title: "A governor writes about the Christians",
+        read: "Peter's letter went to Bithynia, among other places (1:1). About fifty years later, a Roman governor there named Pliny wrote to the emperor. What should he do with Christians? He'd asked some what they did. They met before dawn on a set day, they told him, and sang “a hymn to Christ as to a god.”",
+        more: "They promised not to steal, cheat or be unfaithful, and later they ate together, just ordinary food. Pliny wasn't gentle. He had two women who served the church tortured, and found nothing worse than what he called superstition. Trajan answered: don't hunt for them, but punish those who won't give it up. Peter had told them to live so that people “may see your good deeds” (2:12).",
+        by: "Pliny the Younger governed Pontus and Bithynia from 111 to 113.",
+        from: [
+          {
+            who: "Pliny the Younger, Letters 10.96–97, about 112, Georgetown University, read December 2026",
+            url: "https://faculty.georgetown.edu/jod/texts/pliny.html",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Weigh it",
+          "Pliny was no friend of theirs. What do you learn about these Christians from him that you might not trust as much from a friend?",
+        ],
+        ["Connect it", "Read 1 Peter 4:12–16 next to his letter. Which lines would have mattered most to those two women?"],
+      ],
+      live: "Pray for people who are in danger today because they follow Jesus.",
+    },
+    "REV.3": {
+      outside: {
+        title: "Laodicea, before and after",
+        read: "Laodicea was a rich city. It stood where trade roads met, and it was known for its cloth and its banks. Now look at what Jesus tells its church to get from Him: gold, white clothes, and salve for their eyes (3:18). “I am rich,” they were saying. “I have grown wealthy and need nothing.”",
+        more: "The story didn't stop there. Archaeologists have found about twenty early churches and chapels in Laodicea. The largest took up a whole city block, had marble floors, and was built in the early 300s. An earthquake ended the city about three hundred years after that. We don't know how the first readers took this letter, but there were Christians there for a long time.",
+        from: [
+          {
+            who: "Megan Sauter, Bible History Daily, first published March 6, 2017",
+            url: "https://www.biblicalarchaeology.org/daily/biblical-sites-places/biblical-archaeology-sites/church-of-laodicea-in-the-bible-and-archaeology/",
+          },
+        ],
+      },
+      asks: [
+        ["Look closely", "Each letter begins with “I know.” Choose two of the seven. What does Jesus see in each that a visitor might miss?"],
+        [
+          "Weigh it",
+          "Laodicea thought that it was doing well, and Smyrna (2:8–11) thought that it was poor. How could both be so wrong about themselves?",
+        ],
+      ],
+      live: "Ask someone who loves you, “What do you see in me that I don't?” Then only listen.",
     },
   },
   // Heart, Mind and Soul: the whole person, and finding joy in Christ.
@@ -1472,21 +1907,20 @@ export const GROUP_VOICES = {
           "Soul",
           "God fills Bezalel with His Spirit so that he can make things (35:30–35). What does that do to the line between church work and everyday work?",
         ],
+        [
+          "Mind",
+          "In 36:3–7 people bring so much that Moses has to stop them. What do you think made them so glad to give? When have you had more than enough to share?",
+        ],
       ],
-      live: "Make something small this week, and give it away.",
+      live: "Think of one thing you have more than enough of, and pass some on.",
     },
     "EXO.31": {
       outside: {
-        title: "As good as having a job",
-        read: "God fills Bezalel with His Spirit so that he can work with his hands. Researchers at Anglia Ruskin University looked at answers from 7,182 people in the United Kingdom. Those who had done some kind of craft in the past year were a little happier, and felt more strongly that their life was worthwhile. For that last feeling, making things mattered as much as having a job.",
-        more: "Helen Keyes, who led the study, is careful about it. “We can't know for certain whether crafting is directly causing this increase in wellbeing,” she says. The effects were small, and people who made things weren't any less lonely. Bezalel wasn't working for a feeling, either. He and Oholiab were making a place where God would live among the people, and they had others to work with.",
-        by: "Helen Keyes teaches at Anglia Ruskin University in Cambridge, England.",
-        from: [
-          {
-            who: "Angharad Brewer Gillham, Frontiers, August 16, 2024",
-            url: "https://www.frontiersin.org/news/2024/08/16/arts-and-crafts-improves-mental-health-frontiers-public-health",
-          },
-        ],
+        title: "The day after",
+        read: "In New Zealand, 658 students kept a diary for thirteen days. Each day they wrote down how they felt, and whether they'd done anything creative. A pattern showed up. On the day after they had been more creative, they had more energy and enthusiasm than usual, and felt more that their lives were going well.",
+        more: "It didn't work the other way around. A good mood one day didn't lead to more creating the next. In an earlier survey, people had told the researchers what they liked to do: knitting, trying new recipes, drawing, writing songs. These were ordinary things, done by ordinary people. Bezalel's work was bigger, but it began with hands as well. And after six days of it, God told them to stop and rest (31:12–17).",
+        by: "The psychologist Tamlin Conner led the study.",
+        from: [{ who: "University of Otago, November 23, 2016", url: "https://www.eurekalert.org/news-releases/823595" }],
       },
       asks: [
         ["Body and soul", "What happens in you when you make, mend, cook or grow something?"],
@@ -1674,6 +2108,368 @@ export const GROUP_VOICES = {
         ["Look closely", "In 3:12–13, what is the danger if nobody encourages us? How would you tell encouraging someone from flattering them?"],
       ],
       live: "Write three lines of thanks to somebody, and send them before you can polish them.",
+    },
+    "1SA.20": {
+      outside: {
+        title: "What a friend does to your heartbeat",
+        read: "What does a good friend do for you? Zara Abrams gathered what researchers have found. In one study, people did something hard while their hearts were measured. The ones with a friend sitting beside them stayed calmer than those who did it alone. In another, blood pressure stayed lower with a friend who was really on their side than with one they had mixed feelings about.",
+        more: "It isn't only the closest friends who count. People are happier on days when they've talked with more neighbors and near strangers than usual. There's a hard number in the article too. In 2021, twelve percent of adults in the United States said that they had no close friends. In 1990 it was three.",
+        by: "Zara Abrams writes for the magazine of the American Psychological Association.",
+        from: [
+          {
+            who: "Zara Abrams, Monitor on Psychology, June 1, 2023",
+            url: "https://www.apa.org/monitor/2023/06/cover-story-science-friendship",
+          },
+        ],
+      },
+      asks: [
+        ["The whole person", "When did somebody just being there calm you down? Where did you feel it: your breath, your shoulders, your sleep?"],
+        ["Think it through", "Jonathan stands to lose a throne because of this friendship. What does he get? Look at 20:12–17 and 20:41–42."],
+      ],
+      live: "Send a message to a friend you haven't talked to in months. Two lines will do.",
+    },
+    "1SA.24": {
+      outside: {
+        title: "Does getting even feel good?",
+        read: "Kevin Carlsmith, a psychologist, set up a game where one player cheated the others out of money. Some groups got the chance to punish the cheater, and everyone who could do it did. They expected to feel better. They felt worse than the people who'd had no chance to get back at anybody.",
+        more: "Why? He thinks that revenge makes us go on thinking about it. People who can't do anything tell themselves that it wasn't so important, and they move on. Those who punish keep turning it over in their minds. Revenge, he says, “keeps the wound open and fresh.” The article adds that wanting justice is real, and that good laws help people to leave it in someone else's hands.",
+        from: [
+          {
+            who: "Michael Price, Monitor on Psychology, June 2009",
+            url: "https://www.apa.org/monitor/2009/06/revenge",
+          },
+        ],
+      },
+      asks: [
+        ["The whole person", "What happens in your body when you go over an old wrong again? What helps you to stop?"],
+        ["Think it through", "David doesn't say that Saul did nothing wrong. What does he say, and in whose hands does he leave it (24:11–15)?"],
+      ],
+      live: "When an old hurt comes up today, notice it, and hand it to God in one sentence.",
+    },
+    "2SA.12": {
+      outside: {
+        title: "What power does to us",
+        read: "Why do people who were kind on the way up sometimes change at the top? Jason Marsh writes that power itself seems to do something to us. Research suggests that people who have it become more impulsive, think more about what they want, and get worse at seeing things the way others see them.",
+        more: "The psychologist Dacher Keltner calls it a paradox. We tend to give power to people who understand others, and then having it wears that understanding away. Most of us have power over somebody: a child, a worker, someone waiting for our answer. It doesn't have to be a throne.",
+        by: "Jason Marsh is the editor of Greater Good Magazine, from the University of California, Berkeley.",
+        from: [
+          {
+            who: "Jason Marsh, Greater Good Magazine, November 28, 2007",
+            url: "https://greatergood.berkeley.edu/article/item/the_psychology_of_power",
+          },
+        ],
+      },
+      asks: [
+        ["The whole person", "Over whom do you have some power? How would you know if you'd stopped seeing things from their side?"],
+        ["Think it through", "How often is somebody “sent” in 2 Samuel 11? Who does the sending in 12:1? What does that show you?"],
+      ],
+      live: "Ask someone who depends on you, “What is it like on your end?” Then only listen.",
+    },
+    "2SA.15": {
+      outside: {
+        title: "When a family stops talking",
+        read: "Karl Pillemer asked more than 1,300 Americans about their families. More than one in four had cut off contact with a relative. Then he listened to people who'd found a way back to each other. What had made the difference?",
+        more: "Most of them had stopped waiting for the other person to agree about the past, or to say sorry. They thought about their own part in it. They decided on the least they could live with. They stopped trying to change the other person, and thought about now instead of then. Not every distance should be closed, though. Sometimes it's right to stay away, when somebody is abusive or dangerous.",
+        by: "Karl Pillemer studies families at Cornell University.",
+        from: [
+          {
+            who: "James Dean, Cornell Chronicle, September 10, 2020",
+            url: "https://news.cornell.edu/node/319960",
+          },
+        ],
+      },
+      asks: [
+        ["The whole person", "What does silence between two people do to the rest of the house?"],
+        [
+          "Think it through",
+          "David brings Absalom home, but for two years he won't see him (14:24, 28). What was still missing? Who else needed to be heard in this family?",
+        ],
+      ],
+      live: "If it's safe, think of one small, true thing you could say to someone you've stopped talking to.",
+    },
+    "2SA.19": {
+      outside: {
+        title: "Let me say his name",
+        read: "What helps when somebody has died? Researchers asked 372 people who had lost a child, a parent, a partner or a brother or sister. What they valued most was someone who was simply there and didn't try to fix it. One person wrote, “Just letting me mention his name without awkward silence or changing the subject.”",
+        more: "What hurt? Advice nobody had asked for, being hurried, and friends who stopped calling. Meals and help with the children were welcome, above all when people didn't wait to be asked. And the ones who got the best marks were the pets. Most of those who answered were women who had lost a child, so it may not be the same for everybody.",
+        from: [
+          {
+            who: "Joanne Cacciatore and others, PLOS ONE, May 27, 2021",
+            url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8158955",
+          },
+        ],
+      },
+      asks: [
+        ["The whole person", "What did somebody do for you in a time of grief that really helped? What didn't?"],
+        [
+          "Think it through",
+          "David says his son's name again and again (18:33). Joab gives him advice (19:5–7). What did David need, and what did his people need?",
+        ],
+      ],
+      live: "Say the name of someone who has died to a person who misses them.",
+    },
+    "1KI.4": {
+      outside: {
+        title: "What old people want you to know",
+        read: "Karl Pillemer, who studies aging, went looking for wisdom in the place he thought had the most of it. His project collected advice from more than 1,500 older Americans. They talked about marriage, work, children and regret. Worry less, many of them said. Travel more. Don't have favorites among your children.",
+        more: "Some of the lines are short enough for a refrigerator door. “Enjoy and love people.” “Choose to be happy.” And about grown children: “Don't interfere!” They weren't all saying the same thing, and not all of it is in the Bible. But they'd been asked, and they had an answer ready.",
+        from: [
+          {
+            who: "George Lowery, Cornell Chronicle, August 15, 2011",
+            url: "https://news.cornell.edu/node/270671",
+          },
+        ],
+      },
+      asks: [
+        ["The whole person", "What has an older person told you that turned out to be true?"],
+        [
+          "Think it through",
+          "David's last advice has two very different parts (2:2–4 and 2:5–9). Which would you want to pass on? What do you do with the rest?",
+        ],
+      ],
+      live: "Ask someone over seventy, “What do you wish more people knew?”",
+    },
+    "1KI.11": {
+      outside: {
+        title: "More, and then more",
+        read: "Does having more make us happier? Tori DeAngelis asked the researchers. People whose lives are built around money, things and looks tend to have lower moods and more trouble in their relationships. As whole countries have grown richer, happiness hasn't grown along with it.",
+        more: "It isn't simple, though. Being poor is hard, and money that pays for food and rent matters very much. Researchers also don't know which comes first. Wanting things may make us unhappy, or being unhappy and unsure may make us want things. Tim Kasser, who has studied it for years, says that people often turn to things when they haven't felt safe.",
+        from: [
+          {
+            who: "Tori DeAngelis, Monitor on Psychology, June 2004",
+            url: "https://www.apa.org/monitor/jun04/discontents",
+          },
+        ],
+      },
+      asks: [
+        ["The whole person", "What do you reach for, or shop for, when you feel unsure of yourself?"],
+        ["Think it through", "Chapter 10 lists what Solomon owned. Chapter 11 says what happened to his heart. Where do you see the turn begin?"],
+      ],
+      live: "Wait one day before you buy something you don't need. See whether you still want it.",
+    },
+    "1KI.19": {
+      outside: {
+        title: "Tired and alone",
+        read: "Researchers in Berkeley kept eighteen healthy young adults awake for a night. The next day they watched videos of people walking toward them, and pressed a button when someone got too close. After a night without sleep, they wanted others to stay much farther away, up to 60 percent farther. Tired people pull back from others.",
+        more: "It went the other way as well. Strangers who watched short videos of the tired people thought that they seemed lonely, and felt a bit lonelier themselves. There was good news at the end. After a single good night's sleep, says Matthew Walker, people feel more outgoing again.",
+        by: "Matthew Walker studies sleep at the University of California, Berkeley.",
+        from: [
+          {
+            who: "Yasmin Anwar, University of California, August 22, 2018",
+            url: "https://www.universityofcalifornia.edu/news/poor-sleep-can-literally-kill-your-social-life",
+          },
+        ],
+      },
+      asks: [
+        ["The whole person", "How can you tell when you're lonely, and when you're just very tired?"],
+        [
+          "Think it through",
+          "List what God gives Elijah in chapter 19, in order: sleep, food, a question, company. Why might it come in that order?",
+        ],
+      ],
+      live: "Go to bed half an hour earlier tonight, and let that be your prayer.",
+    },
+    "2CO.13": {
+      outside: {
+        title: "It looks different from the outside",
+        read: "Think of telling your boss about a big mistake. Anna Bruk and her colleagues asked people to imagine doing that. Others pictured someone else doing it. People thought that their own confession looked weak. When it was someone else, they were more likely to see courage. The researchers call it the “beautiful mess effect.”",
+        more: "People who were kinder to themselves saw less of a difference. Bruk doesn't say to tell everyone everything; it can be a real risk, and more so for some people. Paul took that risk with a church that already thought he was weak. He'd asked God three times to take the thorn away. Then he told them the answer: “My power is perfected in weakness” (12:9).",
+        by: "Anna Bruk is a social psychologist at the University of Mannheim, Germany.",
+        from: [
+          {
+            who: "Anna Bruk, Scientific American, about 2022",
+            url: "https://www.scientificamerican.com/article/other-people-dont-think-youre-a-mess/",
+          },
+        ],
+      },
+      asks: [
+        ["About you", "When has someone's honesty about a hard thing made you think more of them, not less?"],
+        [
+          "Think it through",
+          "The study is about how we look to other people. Paul is talking about whose power it is. How are those two ideas alike, and where do they part?",
+        ],
+      ],
+      live: "Tell one person you trust about something you usually cover up. Keep it small if you like.",
+    },
+    "GAL.6": {
+      outside: {
+        title: "They'd rather you asked",
+        read: "Why is it so hard to ask for help? Xuan Zhao has studied it. In her experiments, people who needed a hand kept guessing wrong. They thought that others would be less willing than they were. They thought that it would be more of a bother than it was. And they didn't expect the helper to feel good afterward.",
+        more: "This was about everyday things, where the other person could easily help and only needed to be asked. Zhao's advice is to be clear about what you need and why. Paul puts two lines close together: “Carry one another's burdens” (6:2), and “each one should carry his own load” (6:5). The first can't happen if nobody ever says that theirs is heavy.",
+        by: "Xuan Zhao is a social psychologist at Stanford University.",
+        from: [
+          {
+            who: "M. De Witte, Stanford News, September 8, 2022",
+            url: "https://news.stanford.edu/stories/2022/09/asking-help-hard-people-want-help-realize",
+          },
+        ],
+      },
+      asks: [
+        ["About you", "Which is easier for you, helping or being helped? What do you think is behind that?"],
+        ["Connect it", "How might the fruit in 5:22–23 grow in someone who lets another person help?"],
+      ],
+      live: "Ask for help with one thing this week that you'd normally do alone. Say exactly what would help.",
+    },
+    "EPH.6": {
+      outside: {
+        title: "Settled by bedtime",
+        read: "More than two thousand people were called every day for eight days, and asked how the day had gone. Had there been an argument, or one they'd walked away from? Those who felt that it had been settled were only about half as upset that day. By the next day, the bad feeling hadn't hung on.",
+        more: "It didn't matter how old they were. But people of 68 and up were more than 40 percent likelier than those 45 and under to say that things were settled. The researchers can only guess why. “Do not let the sun set upon your anger” (4:26) is far older than the study. Paul doesn't say never to be angry. He gives it an end.",
+        by: "Robert Stawski and Dakota Witzel led the study at Oregon State University.",
+        from: [
+          {
+            who: "Molly Rosbach, Oregon State University, March 2021",
+            url: "https://synergies.oregonstate.edu/?p=29399",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Think it through",
+          "Not everything can be fixed by bedtime. What could settling your own part look like, when the other person isn't ready or isn't safe to talk to?",
+        ],
+        [
+          "Look closely",
+          "Read 4:25–32 as a list of trades, one thing put down and another picked up. Which trade would change the most at your house?",
+        ],
+      ],
+      live: "If something is still open between you and someone tonight, say one kind sentence about it before you sleep.",
+    },
+    "COL.4": {
+      outside: {
+        title: "Three honest days",
+        read: "What would happen if you were completely honest with everyone for three days? Emma Levine and Taya Cohen asked people to try it. They expected it to be unpleasant, and to push people away. It turned out better than they'd thought. They enjoyed those talks more, and the people listening took it better than expected.",
+        more: "In another part, people told someone close to them something hard, and it went the same way. The researchers think that avoiding honesty may be a mistake. Paul would add how to do it. “Do not lie to one another” (3:9) comes with kindness, humility and patience (3:12), and then with words that are “gracious, seasoned with salt” (4:6).",
+        by: "Emma Levine teaches at Chicago Booth, and Taya Cohen at Carnegie Mellon.",
+        from: [
+          {
+            who: "Sandra M. Jones, University of Chicago News, September 21, 2018",
+            url: "https://news.uchicago.edu/story/people-can-afford-be-more-honest-they-think",
+          },
+        ],
+      },
+      asks: [
+        ["About you", "What small untruth do you tell most often, such as “I'm fine”? What does it protect?"],
+        ["Think it through", "Is there a kind of honesty that isn't loving, or a kindness that isn't honest? How would you use chapter 3 to tell?"],
+      ],
+      live: "Say one true and kind thing that you've been putting off.",
+    },
+    "TIT.3": {
+      outside: {
+        title: "Not only downhill",
+        read: "We talk about getting old as if it only goes one way. Becca Levy and Martin Slade followed more than 11,000 older Americans for up to twelve years. Nearly half of them, 45 percent, got better at something: their thinking, their walking speed, or both. “Improvement in later life is not rare; it's common,” Levy says.",
+        more: "People who had started out with a better opinion of growing old were more likely to be among them. That's a link, not a promise, and it doesn't mean that anyone who struggles did something wrong. Paul had plans for the oldest people in Crete. The women were to be “teachers of good” (2:3), and the younger ones needed them.",
+        by: "Becca Levy studies how people think about aging, at the Yale School of Public Health.",
+        from: [
+          {
+            who: "Colin Poitras, Yale School of Public Health, March 5, 2026",
+            url: "https://ysph.yale.edu/news-article/yale-study-challenges-notion-that-aging-means-decline-finds-many-older-adults-improve-over-time/",
+          },
+        ],
+      },
+      asks: [
+        ["About you", "What did you grow up believing about old age? Who changed your mind, or proved it right?"],
+        [
+          "Think it through",
+          "In 2:1–8 each age has something to give and something to learn. What would be lost if they only spent time with people their own age?",
+        ],
+      ],
+      live: "Spend half an hour with someone at least thirty years older or younger than you. Ask them to show you something.",
+    },
+    "JAS.2": {
+      outside: {
+        title: "What good listening does",
+        read: "Guy Itzchakov studies what happens to a person who is really listened to. In five studies, people talked about a time they'd been left out. With a very good listener, they felt less lonely afterward. In other work, people who disagreed came away less extreme, even though the listener hadn't tried to change their minds.",
+        more: "Most of us think that we're already good at it. In one study, more than nine out of ten people rated themselves above the middle. His advice: say back what you heard, ask if you got it right, hold the advice, and don't be too quick with “I know what you mean.” James said it in a line: “quick to listen, slow to speak” (1:19).",
+        by: "Guy Itzchakov is a professor at the University of Haifa who runs a lab on listening.",
+        from: [
+          {
+            who: "Kim I. Mills, Speaking of Psychology, American Psychological Association, June 2026",
+            url: "https://www.apa.org/news/podcasts/speaking-of-psychology/deep-listening",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Connect it",
+          "James goes on to warn about hearing the word and not doing it (1:22–25). What does real listening have in common with doing?",
+        ],
+        ["Think it through", "Who gets listened to in the scene in 2:1–4, and who doesn't? Where have you seen that happen?"],
+      ],
+      live: "In one conversation today, don't give any advice. Say back what you heard, and ask, “Did I get that right?”",
+    },
+    "1PE.5": {
+      outside: {
+        title: "What became of the worries",
+        read: "Twenty-nine people who live with a worry disorder did something brave. For ten days, whenever they were prompted, they wrote down what they were worried about. Later they went back and checked. About 91 percent of the things they'd feared hadn't happened. Most people whose fears didn't come true tended to worry less afterward.",
+        more: "It was a small study, and it doesn't mean that nothing bad ever comes. Peter's readers had real trouble, and more was on the way. He doesn't tell them that it won't happen. He tells them where to put it: “Cast all your anxiety on Him, because He cares for you” (5:7). When worry takes over your days, a doctor or counselor can help too.",
+        by: "Lucas LaFreniere and Michelle Newman did the study at Penn State.",
+        from: [
+          {
+            who: "Sarah Sloat, Inverse, August 4, 2019",
+            url: "https://www.inverse.com/article/58272-excessive-worrying-gad-why-most-negative-expectations-don-t-come-true",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Think it through",
+          "The study says that most worries don't come true. Peter says that someone cares for you either way. Which one helps you more on a bad night?",
+        ],
+        ["Look closely", "Read 5:6–11. What comes just before verse 7 and just after it? What does that add?"],
+      ],
+      live: "Write down three worries and today's date, and pray over the list. Look at it again in a month.",
+    },
+  },
+  general: {
+    "GEN.4": {
+      guide: {
+        heading: "Look closely",
+        at: "GEN.4",
+        verses: "1-16",
+        title: "My brother's keeper",
+        quote: "Am I my brother’s keeper?",
+        read: "The first four chapters of Genesis tell about the beginning of the world and its first family. This study is called The Great Commandments. When someone asked Jesus which commandment was the greatest, He named two: love God with all your heart, soul and mind, and love your neighbor as yourself. He said that all the Law and the Prophets depend on them (Matthew 22:36–40). We'll look for both as we read, beginning here.\nIn the garden, Adam and Eve have what they need, and one command to keep. They break it, and then they hide from God. In the next chapter the trouble spreads to the family. Cain and Abel each bring God an offering, and God accepts Abel's and not Cain's. Cain is angry. God talks with him and warns him, but Cain kills his brother. When God asks him where Abel is, Cain answers with a question of his own.\nAs you read, notice what happens between people and God, and then what happens between one person and another.",
+        asks: [
+          ["Look closely", "Read Genesis 4:3–9 again. What does God say to Cain before Cain hurts anyone?"],
+          [
+            "What it means",
+            "How would you answer Cain's question?",
+            "God had put Adam in the garden “to cultivate and keep it” (2:15). “Keep” there and “keeper” here come from the same Hebrew word, which is about watching over something.",
+          ],
+          ["Your own life", "Who do you know that might need somebody to check on them?"],
+          ["Compare", "John puts Cain and Jesus side by side. What is the biggest difference that you see between them?"],
+          [
+            "Pull it together",
+            "How do you see loving God and loving other people connected in these four chapters?",
+            "Adam and Eve turned away from God in chapter 3, and one of their sons turned on his brother in chapter 4.",
+          ],
+        ],
+        outside: {
+          before: 3,
+          title: "Who would have knocked on the door?",
+          read: "In July 1995 a week of terrible heat hit Chicago. By one count, 739 more people died than in a usual week. Eric Klinenberg, a sociologist, wanted to know why some people lived through it and others didn't. The heat was only part of the answer. Hundreds of those who died were alone.",
+          more: "He found that it mattered a great deal whether other people were close by. A neighborhood with a busy street life had a much lower death rate than one that stores, employers and many of the neighbors had left. The people in the most danger lived by themselves, didn't go out every day, or had nobody near them to call on. Older women did better than older men, and he thinks that one reason is that they had kept up their friendships.\nHe also says that fear made things worse, because many people in the city didn't trust their neighbors. His study is about a city in a heat wave, and Genesis 4 is about two brothers in a field. Both of them leave us with the same question about who is looking out for whom.",
+          by: "Eric Klinenberg is a sociologist who wrote the book Heat Wave.",
+          from: [
+            {
+              who: "An interview with Eric Klinenberg, University of Chicago Press, 2002",
+              url: "https://www.press.uchicago.edu/Misc/Chicago/443213in.html",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "1JN.3",
+          verses: "11-18",
+          title: "John remembers Cain",
+          read: "Near the end of the Bible, John writes to some Christians about loving one another, and he brings up Cain. He tells them not to be like him. Then he tells them what love looks like instead: “Jesus laid down His life for us, and we ought to lay down our lives for our brothers” (3:16).\nJohn doesn't leave it there. He gives an everyday example. If we have what we need, and we see someone who doesn't, love does something about it.",
+        },
+        live: {
+          try: "Check on one person this week who lives alone or has been quiet lately. A call or a knock is enough.",
+          pray: "Ask God to show you one person He would like you to look out for.",
+        },
+      },
     },
   },
 };

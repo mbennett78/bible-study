@@ -11,7 +11,7 @@ import { undoLine } from "./delete-line.js";
 import { answerId, filedUnder, keepAnswers, marksOn, saveSoon, setMarks } from "./devotional.js";
 import { picHtml } from "./entry-editor.js";
 import { openInk } from "./ink.js";
-import { journalLocked, notesLocked } from "./journal-lock.js";
+import { journalLocked, notesLocked, unlockForm } from "./journal-lock.js";
 import { renderJournal, renderJournalList } from "./journal.js";
 import { renderNotesList } from "./my-notes.js";
 import { linkRefs } from "./scripture-links.js";
@@ -50,7 +50,7 @@ export function questionHtml(ref, { about, ask, blip }) {
     ${about ? `<p class="dv-about">${esc(about)}</p>` : ""}
     ${blip ? `<p class="dv-blip">${esc(blip.text)} <a href="${esc(blip.url)}" target="_blank" rel="noopener">${esc(blip.from)} ↗</a> <small>${esc(blip.date)}</small></p>` : ""}
     <p class="dv-ask">${linkRefs(esc(ask))}</p>
-    <p class="dv-kept"${answered && locked ? "" : " hidden"}>🔒 Your answer is saved. You can add more to it.</p>
+    <p class="dv-kept"${answered && locked ? "" : " hidden"}>🔒 Your answer is saved. <button type="button" class="quiet-link" data-dv-unlock>Unlock to read it</button></p>
     <div class="dv-acts"${open ? " hidden" : ""}><button type="button" data-dv-write>＋ Write my answer</button><button type="button" data-dv-hand>✏️ By hand</button><button type="button" data-dv-skip aria-label="Skip this question"${answered ? " hidden" : ""}>✕ Skip</button></div>
     <div class="dv-write"${open ? "" : " hidden"}><textarea rows="3" aria-label="My answer: ${esc(ask)}" placeholder="Type here. A word or two is plenty…">${open ? esc(saved.text) : ""}</textarea>
     <div class="dv-hand"></div>
@@ -126,7 +126,7 @@ export function wireAnswer(ref, q, redraw, changed) {
     pics = [];
     drawPics();
     writing(false);
-    find(".dv-kept").hidden = !hasAnswer(before);
+    find(".dv-kept")?.toggleAttribute("hidden", !hasAnswer(before));
     find("[data-dv-skip]").hidden = hasAnswer(before);
   };
   // Saves the box and the drawings. Nothing is drawn again while they type, so the keyboard stays where it is.
@@ -177,6 +177,10 @@ export function wireAnswer(ref, q, redraw, changed) {
   find("[data-dv-write]").addEventListener("click", () => {
     writing(true);
     box.focus();
+  });
+  find("[data-dv-unlock]").addEventListener("click", () => {
+    keepAnswers();
+    find(".dv-kept").replaceWith(unlockForm("journal", redraw));
   });
   q.querySelectorAll("[data-dv-hand]").forEach((b) => b.addEventListener("click", () => draw()));
   box.addEventListener("input", () => {

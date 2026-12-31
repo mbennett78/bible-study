@@ -311,11 +311,177 @@ export const GROUP_SCENES = {
   },
   "JDG.16": {
     scene:
-      "The Philistines have ruled over Israel for forty years. An angel tells a couple who can't have children that they'll have a son, set apart for God from birth. Samson grows up strong enough to tear a lion apart. He is less good at walking away: from a fight, from a dare, or from the wrong person.",
+      "The Philistines rule over Israel, for forty years in all. An angel tells a couple who can't have children that they'll have a son, set apart for God from birth. Samson grows up strong enough to tear a lion apart. He is less good at walking away: from a fight, from a dare, or from the wrong person.",
   },
   "JDG.21": {
     scene:
       "No more heroes come. These last chapters show what life was like inside Israel. A man makes his own idols, a tribe steals them, and a woman is abused and killed. That leads to war between the tribes. It's meant to be hard to read. The book keeps saying why: everyone did what was right in his own eyes.",
+  },
+  "RUT.4": {
+    scene:
+      "This story happens in the days of the judges, when much was going wrong in Israel. There are no battles in it. A family from Bethlehem moves to Moab because there's no food at home. Three husbands die there, and three widows are left. A widow without sons had very little to live on. One of them goes home, and one won't leave her.",
+  },
+  "1SA.3": {
+    scene:
+      "Israel still has no king. People travel to Shiloh to worship, where the ark of God is kept in the house of the LORD. Eli the priest is old, and his sons are stealing from the offerings. A woman named Hannah comes there every year with the same sadness: she has no child. The book begins with her prayer.",
+  },
+  "1SA.7": {
+    scene:
+      "Samuel is a prophet now, but the leaders don't ask him before they carry the ark into battle, like a charm. The Philistines, who live down along the coast, capture it. Eli and his sons die on the same day. The ark travels through three Philistine cities and comes home on a cart, and it's twenty years before Israel turns back to God.",
+  },
+  "1SA.10": {
+    scene:
+      "Samuel has grown old, and his sons take bribes. So the leaders ask for a king, like every other nation has. It hurts Samuel. God tells him to warn them first, and then to do what they ask. Meanwhile a tall young man from Benjamin named Saul is out looking for his father's lost donkeys.",
+  },
+  "1SA.15": {
+    scene:
+      "Saul is king, and he begins well. He rescues a town, and lets his critics live. Samuel says goodbye as Israel's judge, and tells them that God is still their king. Then the army shrinks, Saul gets scared, and he begins to do things his own way. His son Jonathan is braver than he is.",
+  },
+  "1SA.17": {
+    scene:
+      "Saul is still on the throne, but God has already chosen the next king. Samuel goes to Bethlehem quietly, since Saul might kill him for it. He's looking for a son of Jesse, the grandson of Ruth and Boaz. Soon after that the Philistines line up across a valley, with a champion nobody will fight.",
+  },
+  "1SA.20": {
+    scene:
+      "David has killed the giant, and now everyone is singing about him. Saul hears the songs. David lives in the king's house, plays music for him, and marries his daughter Michal. The king's son Jonathan, who could have been the next king, becomes his closest friend. Saul begins to throw spears.",
+  },
+  "1SA.24": {
+    scene:
+      "David is on the run, with no weapon and nothing to eat. He tells a lie to a priest, and other people pay for it terribly. Debtors and unhappy people gather around him in a cave until he has four hundred men. Saul hunts him through the desert. In another cave, Saul walks in alone.",
+  },
+  "1SA.27": {
+    scene:
+      "Samuel has died, and David has lost the man who anointed him. He's still hiding in the desert, now with six hundred men to feed. A rich man insults him, and that man's wife hurries out to stop a bloodbath. David gets a second chance to kill Saul. Then, worn out, he goes to live among the Philistines.",
+    story: {
+      kind: "From a famous story",
+      title: "The knife that cut a rope",
+      read: "In Victor Hugo's Les Misérables, Inspector Javert has hunted Jean Valjean for years, over a loaf of bread and a broken parole. Then, in the middle of a street battle, Javert is caught, tied up and handed over to Valjean to be shot. Valjean takes him around a corner and pulls out a knife. “Take your revenge,” says Javert.",
+      more: "Valjean cuts the ropes. “You are free,” he says. He even gives Javert his address, though it could cost him everything. When Javert is gone, he fires into the air, so that the others will think it's done. It's a novel, and it was made into a musical and films. Hugo is asking what David's men asked him twice: why would you let him go?",
+      from: [
+        {
+          who: "Victor Hugo, Les Misérables, 1862, translated by Isabel F. Hapgood",
+          url: "https://standardebooks.org/ebooks/victor-hugo/les-miserables/isabel-f-hapgood/text/chapter-5-1-19",
+        },
+      ],
+      talk: "What does mercy cost the one who gives it, in the story and in 1 Samuel 26?",
+    },
+  },
+  "1SA.31": {
+    scene:
+      "The Philistines gather for a great battle. Saul has asked God what to do and hears nothing, so he goes in disguise to a medium, which he himself had outlawed. David is on the wrong side of the line, and gets sent home, only to find his town burned. On Mount Gilboa, Saul and three of his sons die.",
+  },
+  "2SA.5": {
+    scene:
+      "David hears that Saul is dead, and he weeps instead of celebrating. Judah makes him king, but the rest of Israel follows a son of Saul, so for years two houses are at war. There are murders David didn't order. At last all the tribes come to him. He's about thirty-seven when he takes Jerusalem.",
+  },
+  "2SA.7": {
+    scene:
+      "David has a new capital, and he wants the ark of God there. It's been in a house out in the country since before Saul was king. The first try goes badly wrong, and a man dies. On the second, David dances. Later, resting in his palace, he has an idea about building God a house.",
+  },
+  "2SA.10": {
+    scene:
+      "These are David's strongest years. He wins on every side, and he “administered justice and righteousness for all his people.” With time to think, he remembers a promise to his friend Jonathan, and asks whether anyone is left in that family. He tries to be kind to a neighboring king as well, and that turns into a war.",
+  },
+  "2SA.12": {
+    scene:
+      "It's spring, when kings go out to war. David sends the army and stays home. From his roof he sees Bathsheba, the wife of Uriah, one of his own soldiers. He sends for her, and then has Uriah killed to hide it. The writer adds one sentence: “the thing that David had done was evil in the sight of the LORD.”",
+  },
+  "2SA.15": {
+    scene:
+      "Trouble comes into David's own house, as Nathan said. One of his sons, Amnon, rapes his half sister Tamar. David is furious, and does nothing. Her brother Absalom tells her to keep quiet, says no word to Amnon, and two years later has him killed and flees. These painful chapters show what silence in a family can do.",
+  },
+  "2SA.19": {
+    scene:
+      "Absalom has taken Jerusalem, and David has left it on foot, barefoot and crying. Some people curse him on the road, and others bring him food and beds. Two advisers give Absalom opposite plans. The armies are going to meet in a forest, and David has asked his commanders for one thing: be gentle with my son.",
+  },
+  "2SA.24": {
+    scene:
+      "The last chapters of this book aren't all in order. They gather up what's left to tell about David: another revolt, a famine, a mother who won't leave her dead sons, his mighty men, two of his songs. The last story is about a census he shouldn't have taken, and a threshing floor that he insists on paying for.",
+  },
+  "1KI.4": {
+    scene:
+      "David is very old, and can't get warm. One of his sons has already begun to act like the king. Nathan and Bathsheba go in to remind David of his promise that Solomon would follow him. David gives his son his last advice and dies. Solomon is young, and when God asks what he wants, he asks for a heart that listens.",
+  },
+  "1KI.8": {
+    scene:
+      "There's peace, and Solomon can do what his father longed to do: build a house for God. He writes to Hiram, king of Tyre, who had loved David, for cedar and skilled workers. The work takes seven years and tens of thousands of laborers. When it's done, the ark is carried in, and Solomon prays before all the people.",
+  },
+  "1KI.11": {
+    scene:
+      "Solomon has been king for twenty years. The temple and the palace are finished, and God speaks to him a second time, with a promise and a warning. Ships bring gold. The queen of Sheba comes with hard questions. In Deuteronomy, Moses had told kings not to pile up horses, wives and gold. Watch for all three.",
+  },
+  "1KI.14": {
+    scene:
+      "Solomon is dead, and people were tired. They'd carried his buildings on their backs. Ten tribes break away and choose Jeroboam. From here on there are two kingdoms: Israel in the north, Judah in the south. Jeroboam worries that people will go back to Jerusalem to worship, so he sets up two golden calves closer to home.",
+  },
+  "1KI.16": {
+    scene:
+      "The story now goes back and forth between north and south, king after king. In Jerusalem, David's family keeps the throne. In the north, kings are murdered and replaced, and one of them lasts seven days. Then an army commander named Omri takes over and builds a new capital, Samaria. His son is Ahab.",
+  },
+  "1KI.19": {
+    scene:
+      "Ahab is king in the north. He has married Jezebel, a princess from Sidon, and built a temple for her god, Baal, who was thought to send the rain. Then a man from Gilead walks in with a message: there will be no rain. His name, Elijah, means “my God is the LORD.”",
+  },
+  "1KI.22": {
+    scene:
+      "Ahab is still king. A huge army comes down from Damascus, and God helps him anyway. But he lets the beaten king go, and sulks when he's told that it was wrong. Then he wants his neighbor's vineyard, and Jezebel gets it for him. After three quiet years, he decides to go to war again.",
+    story: {
+      kind: "From a film",
+      title: "One hand stays down",
+      read: "In the 1957 film Twelve Angry Men, a jury has to decide whether a teenager killed his father. It's hot, and they want to go home. Eleven of them vote guilty right away. One man, played by Henry Fonda, votes no. He isn't sure that the boy is innocent. He only thinks that they ought to talk about it first.",
+      more: "The others are annoyed. After a while he offers them a secret vote, and somebody else changes his mind: an old man, who thinks that he deserves to be heard. Then they begin to look at the evidence again, piece by piece. Micaiah's story goes differently. He tells the truth, nobody joins him, and he goes to prison for it.",
+      from: [
+        { who: "Thane Rosenbaum, The Criterion Collection, November 22, 2011", url: "https://www.criterion.com/current/posts/2076" },
+        { who: "Wikipedia, 12 Angry Men (1957 film), read December 2026", url: "https://en.wikipedia.org/wiki/12_Angry_Men_(1957_film)" },
+      ],
+      talk: "When you're the only one, how do you know whether to speak up? What helped Micaiah in 22:14?",
+    },
+  },
+  "2KI.2": {
+    scene:
+      "Ahab is dead, and his son is king in the north. The books of Kings were first one long book, so the story simply goes on. Elijah's work is almost done. He's walking from town to town for the last time, and everyone seems to know it. Elisha, who used to plow with oxen, won't leave his side.",
+  },
+  "2KI.5": {
+    scene:
+      "Elisha carries on in the north, wearing Elijah's cloak. The kings are at war with Moab, and Aram's soldiers raid the border. But much of what he does is in people's homes: a widow with debts, a couple who make up a room for him, a pot of bad stew. Then an enemy general comes to the door.",
+  },
+  "2KI.8": {
+    scene:
+      "The war with Aram gets worse. Soldiers come to arrest Elisha, and later a whole army surrounds Samaria until people are starving. Kings come and go here, and some of them aren't even named. The ones who bring the good news are four men with a skin disease, sitting outside the gate, who have nothing left to lose.",
+  },
+  "2KI.12": {
+    scene:
+      "A commander named Jehu is secretly anointed king, and he wipes out Ahab's whole family. It's a very violent chapter. In Jerusalem, Ahab's daughter Athaliah grabs the throne and tries to kill everyone in David's family. An aunt hides one baby. For six years the promise God made to David depends on a boy in a back room.",
+  },
+  "2KI.17": {
+    scene:
+      "Elisha is dying, and there's still a bit of help in him for a frightened king. Then the years speed up. In the north, kings are murdered one after another, while Assyria, far to the east, grows stronger. In the end its army comes to Samaria. After about two hundred years, the northern kingdom is gone.",
+  },
+  "2KI.20": {
+    scene:
+      "The north has fallen, and little Judah is alone with Assyria next door. Hezekiah is king in Jerusalem. He has cleaned out the temple and trusts God more than any king before or after him, the writer says. Then the Assyrian army takes his other cities, and an officer stands at the wall and shouts.",
+  },
+  "2KI.23": {
+    scene:
+      "Hezekiah's son Manasseh undoes everything his father did, for fifty-five years. Then his grandson Josiah becomes king at eight. When he's twenty-six, he has the temple repaired, and somebody finds a scroll in there. It's the book of the Law. The king hears it read, and tears his clothes.",
+    story: {
+      kind: "A true story",
+      title: "A stone in a dark cave",
+      read: "In 1947 a young Bedouin herder was out near the Dead Sea with his animals. He tossed a rock into a cave and heard something break. It was pottery. Inside the cave stood tall clay jars, and in a few of them lay old scrolls, some wrapped in linen and black with age.",
+      more: "He couldn't have known what they were. Seven scrolls were sold to dealers, and years later they came together again in Jerusalem. More caves were searched, and pieces of more than eight hundred manuscripts were found, some of them books of the Bible about two thousand years old. Hilkiah only went in to have the temple repaired. Both times, the words had been there all along.",
+      from: [
+        {
+          who: "Israel Antiquities Authority, Leon Levy Dead Sea Scrolls Digital Library, 2026",
+          url: "https://www.deadseascrolls.org.il/learn-about-the-scrolls/discovery-and-publication",
+        },
+        { who: "James Williford, National Endowment for the Humanities, read December 2026", url: "https://www.neh.gov/project/dead-sea-scrolls" },
+      ],
+      talk: "What would it be like to hear the Bible for the first time, as Josiah did?",
+    },
+  },
+  "2KI.25": {
+    scene:
+      "Assyria has fallen, and Babylon is the new power. Judah's last kings bow to Babylon, rebel, and pay for it. In 586 B.C. Nebuchadnezzar's army breaks through the wall, and burns the temple that Solomon built. Most of the people are marched away. The book could have stopped there. It has one more small scene.",
   },
   "JOB.3": {
     scene:
@@ -523,5 +689,167 @@ export const GROUP_SCENES = {
       ],
       talk: "Who has come down out of the stands for you?",
     },
+  },
+  "1CO.4": {
+    scene:
+      "Corinth was a busy port city in Greece. Paul had lived there a year and a half (Acts 18:11). Now he's across the sea in Ephesus, and people from Chloe's household bring him news: the church is quarreling. Some say that they follow Paul, some Apollos, some Peter. So before he answers any of their questions, he starts there.",
+  },
+  "1CO.7": {
+    scene:
+      "Paul has heard more. There is a case of sexual sin that the church has let pass, and believers are taking each other to court. Then he turns to a letter that they sent him. Its first questions are about home: marriage, being single, and what to do when a husband or wife doesn't believe.",
+  },
+  "1CO.10": {
+    scene:
+      "The next question in their letter is about dinner. Animals were offered in the temples of Corinth, and some of that meat ended up on tables. May a Christian eat it? Some said yes without a second thought. Others couldn't, after years of worshiping those gods. Paul spends three chapters on it, because it's really about each other.",
+  },
+  "1CO.14": {
+    scene:
+      "Now Paul turns to what happens when they meet. They gather in homes and share a meal, and it isn't going well. Some eat early and others go hungry. Some gifts are admired and others are overlooked. In the middle of it all comes chapter 13. We hear it at weddings now, but it was written to a church that was arguing.",
+    story: {
+      kind: "From a film",
+      title: "The dinner that nobody was going to enjoy",
+      read: "In Babette's Feast, a Danish film from 1987, two sisters look after the little church that their father started. The people have grown old together, and they've grown sour. Quarrels from decades ago keep coming up. Then the sisters' housemaid, Babette, wins ten thousand francs in the lottery, and asks to cook them all one real French dinner.",
+      more: "It worries them. It seems too rich, so they agree to eat without saying a word about the taste. But one guest hasn't heard about that, and he can't hide how good it is. Course by course, the room warms up. By the end, the old quarrels have been put down. Babette paid for all of it. It's only a story, but Paul was writing to a church that had made its supper into something that divided people. He tells them to “wait for one another” (11:33).",
+      from: [
+        {
+          who: "Matt White, SJ, The Jesuit Post, December 11, 2014",
+          url: "https://thejesuitpost.org/2014/12/advent-on-film-babettes-feast-the-gift-of-reconciliation/",
+        },
+      ],
+      talk: "When has a meal mended something between people you know?",
+    },
+  },
+  "1CO.16": {
+    scene:
+      "Some in Corinth were saying that the dead aren't raised. Paul saves this for near the end, and answers with what he was told himself, and with a list of people who saw Jesus alive. Most of them could still be asked. Then the letter comes down to earth: a collection for the poor, travel plans, and greetings from friends.",
+  },
+  "2CO.3": {
+    scene:
+      "Things have been hard since the last letter. Paul made a visit that hurt, then wrote “through many tears” (2:4). He'd been in such trouble in Asia that he thought he would die. He went looking for Titus, who was to bring news from Corinth, and couldn't rest until he found him. This is the most personal of his letters.",
+  },
+  "2CO.5": {
+    scene:
+      "Some people in Corinth were wondering about Paul. If God had sent him, why was his life so hard? He doesn't hide any of it. He says that he's a clay jar with a treasure inside. His body is wearing out like an old tent. He tells them why he keeps going, and what he believes is waiting.",
+  },
+  "2CO.7": {
+    scene:
+      "Paul asks the Corinthians to open their hearts to him, the way he has to them. Then he finishes the story that he began in chapter 2. He was in Macedonia, worn out and afraid, when Titus finally walked in. The news was good. The hard letter had hurt them, but it had also brought them back.",
+  },
+  "2CO.9": {
+    scene:
+      "Paul is gathering money for poor believers in Jerusalem, most of them Jewish. The people giving are mostly not. Corinth had promised to help the year before and hadn't finished. The churches of Macedonia, up north, had almost nothing themselves and begged to be part of it. Paul tells each church about the other.",
+  },
+  "2CO.13": {
+    scene:
+      "The mood changes here. Other teachers have come to Corinth. They're impressive speakers, and they say that Paul isn't: strong in his letters, weak in person. He feels silly defending himself, so he does it backward. He makes a list of the things that went wrong. He's planning a third visit, and hopes that it will be a gentle one.",
+  },
+  "EPH.3": {
+    scene:
+      "Paul writes as a prisoner. Ephesus, where he once spent about three years (Acts 20:31), was one of the great cities of the Roman world. Some of the oldest copies of this letter don't name the city, so it may have been passed from church to church. He starts with a prayer, and with two peoples who have become one family.",
+  },
+  "EPH.6": {
+    scene:
+      "The first half of the letter was about what God has done. Now Paul gets to Monday morning: how to talk, how to be angry, how to live with a husband, wife, children, parents, and, in that world, masters and slaves. He's in chains as he writes. He ends with a soldier's gear, piece by piece.",
+  },
+  "PHP.4": {
+    scene:
+      "Philippi was a Roman colony in Macedonia. Its church began with Lydia, who sold purple cloth, and a jailer (Acts 16). Now Paul is the one locked up, with guards around him, and not sure whether he'll live. His friends have sent him a gift, and Epaphroditus nearly died bringing it. This is Paul's thank-you note. It's full of joy.",
+  },
+  "COL.4": {
+    scene:
+      "Colossae was a small city in a river valley, with Laodicea and Hierapolis close by. Paul had never met most of these believers. Epaphras, one of their own, told them about Jesus, then came to see Paul in prison. He was worried: some teachers were saying that Christ wasn't enough. Paul writes back, and asks them to trade letters with Laodicea.",
+  },
+  "1TH.3": {
+    scene:
+      "Paul had been in Thessalonica only a short time when a mob formed, and his friends sent him away by night (Acts 17). He had left brand-new believers behind in a hostile city, and couldn't get back. At last he sent Timothy to find out. Timothy has just returned, and this letter is Paul's relief. It may be the oldest letter we have from him.",
+  },
+  "1TH.5": {
+    scene:
+      "With the good news, Timothy seems to have brought a worry. Some of the believers had died, and their friends were grieving. Would the dead miss the Lord's return? Paul answers so that they can comfort one another. Then he ends with a string of short lines, the kind of thing you could tape to a refrigerator.",
+    story: {
+      kind: "A true story",
+      title: "A table prayer from a terrible year",
+      read: "Martin Rinkart was a pastor in Eilenburg, a walled town in Germany, during the Thirty Years' War. Refugees crowded in, and food ran out. Then came the plague. The other pastors died or left, until he was the only one. Some days he held as many as fifty funerals. One of the people who died was his wife.",
+      more: "He gave away nearly all the food and clothes he could get. When an army demanded a huge ransom from the town, he went out to plead with its captain, and the price came down. Then, when peace seemed near at last, he wrote a few lines for his children to sing at the dinner table. In English they begin, “Now thank we all our God.” Paul doesn't say to give thanks for every circumstance. He says to give thanks “in every circumstance” (5:18).",
+      from: [
+        {
+          who: "Dan Graves, Christian History Institute, read December 2026",
+          url: "https://christianhistoryinstitute.org/dailystory/permalink/despite-dire-circumstances-martin-rinkart-wrote-a-hymn-of-thanks",
+        },
+      ],
+      talk: "What is the difference between being thankful for something and being thankful in it?",
+    },
+  },
+  "2TH.3": {
+    scene:
+      "Not long after the first letter, there's new trouble in Thessalonica. The pressure hasn't let up. Someone has been saying that the Day of the Lord has already come, and there may even be a letter going around with Paul's name on it. Some people have stopped working. Paul writes to calm them, and signs it in his own handwriting.",
+  },
+  "1TI.3": {
+    scene:
+      "Timothy was a young man when he began to travel with Paul (Acts 16). Now Paul has gone on to Macedonia and left him in Ephesus, with a big job: teachers there are leading people off track. Paul hopes to come soon. In case he's late, he writes down how a church should pray, and what to look for in its leaders.",
+  },
+  "1TI.6": {
+    scene:
+      "This is still the older man writing to the younger one, and it gets practical. Don't let anyone look down on you for being young. How should you speak to an older man? Who looks after the widows? What about people who think that religion is a way to get rich? Paul even tells Timothy to take care of his stomach.",
+  },
+  "2TI.4": {
+    scene:
+      "Paul is in chains again, and this time he doesn't expect to get out. Winter is coming. Most people have left him, and only Luke is there. So he writes to Timothy, whom he calls his dear child, and asks him to come quickly. He'd like his cloak, his scrolls, and Mark. Many readers think of this as his last letter.",
+  },
+  "TIT.3": {
+    scene:
+      "Crete is a long island south of Greece. Paul had been there with Titus, and left him behind to finish the work: find good leaders for the church in every town. It wasn't an easy place. Paul even quotes a Cretan poet who called his own people liars. His letter is short, and it's about what good teaching looks like at home.",
+  },
+  "JAS.2": {
+    scene:
+      "The writer calls himself only James, a servant. Many think that he was the brother of Jesus who led the church in Jerusalem. He writes to Jewish believers scattered far from home. Some are poor, and some are being treated badly. His letter is a lot like Proverbs, short and plain, and it keeps asking whether what we believe shows.",
+  },
+  "JAS.5": {
+    scene:
+      "James has just said that faith shows in what people do. Now he picks some places to look: what we say, what we quarrel about, how we talk about tomorrow, and how the rich treat the people who work their fields. His readers know those fields from the wrong side. He ends with the sick, the wandering, and prayer.",
+  },
+  "1PE.2": {
+    scene:
+      "Peter writes to people scattered across what is now Turkey. He calls them foreigners and exiles. They're being talked about and shut out because they follow Jesus, and it may get worse. He once denied that he knew Jesus himself. Before he tells them how to live, he tells them who they are.",
+  },
+  "1PE.5": {
+    scene:
+      "Peter keeps coming back to one question: what do you do when people treat you badly and you haven't done anything wrong? His readers live with neighbors, and sometimes with a husband or wife, who don't share their faith. He sends the letter with Silvanus, from a place he calls “Babylon.” Many think that he means Rome. Mark is with him.",
+  },
+  "2PE.3": {
+    scene:
+      "This letter is written as a goodbye. Peter says that he'll soon lay his body aside like a tent, and he wants his friends to remember a few things after he's gone. Two problems worry him. False teachers are using people, and others are laughing: Jesus said that He was coming back, so where is He?",
+  },
+  "1JN.2": {
+    scene:
+      "This letter has no name on it and no greeting. Christians from early on have believed that John wrote it, as an old man. He calls his readers “little children.” Something painful has happened: a group has left the church, and those who stayed are shaken. He starts with what he heard, saw and touched himself.",
+  },
+  "1JN.5": {
+    scene:
+      "The people who left are still on everyone's mind. How can those who stayed know that they belong to God? John doesn't build an argument step by step. He circles, coming back to the same few things: believe in Jesus, do what is right, love one another. Near the end he says why he wrote, so that they may know.",
+  },
+  "REV.3": {
+    scene:
+      "John is on Patmos, a small island off the coast of what is now Turkey, “because of the word of God” (1:9). He's told to write down what he sees and send it to seven churches. They were real places, on a loop of roads that a messenger could travel. Each gets a letter from Jesus, who knows its street and its troubles.",
+  },
+  "REV.5": {
+    scene:
+      "The letters are finished, and a door is standing open in heaven. John's readers had a ruler in Rome with a throne and crowds who praised him. Here is another throne, and everything that lives is singing around it. There's a scroll that no one can open, and John cries. This is the picture to hold on to in all that comes next.",
+  },
+  "REV.9": {
+    scene:
+      "The Lamb begins to open the seals, one at a time, and hard things come: war, hunger, death. Then trumpets. Some of it sounds like the plagues of Egypt. Christians have read these chapters in several ways, as John's own time, as all of history, or as days still to come. In between, twice, the story stops, and people are praying.",
+  },
+  "REV.14": {
+    scene:
+      "Before the last trumpet, John is handed a little scroll to eat, sweet and then bitter. Then come some of the strangest pictures in the book: two witnesses, a woman, a dragon, two beasts. Behind them is an old story, of an enemy who fights God's people and loses. The first readers were being asked to hold on.",
+  },
+  "REV.18": {
+    scene:
+      "Seven bowls are poured out, and then a city falls. John calls it Babylon, the empire that had burned Jerusalem long before. Many think that his first readers heard “Rome.” Everyone who got rich from the city stands at a distance and cries. The list of what they sold is long: gold, silk, wheat, horses, and last of all, human lives.",
+  },
+  "REV.22": {
+    scene:
+      "After all the noise there's a wedding. Then come the last battles, a judgment, and a new heaven and a new earth. Christians have long read the thousand years of chapter 20 in different ways. Where it ends up is plainer. A garden opened the Bible, and here a tree of life grows again, in a city, and God lives with His people.",
   },
 };
