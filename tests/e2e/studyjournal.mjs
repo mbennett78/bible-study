@@ -29,6 +29,8 @@ const SAVED = {
   last: { book: "GEN", chapter: 4 },
   journalLock: createHash("sha256").update("bible-study:1234").digest("hex"),
   entries: {
+    // They've moved on from Genesis 1–4, so it's locked (tests/e2e/studylock.mjs has the part they're on now)
+    "dv-now-themes": { kind: "devotion", text: "", at: "GEN.9", created: DAY, updated: DAY },
     [idOf("part:new-creation", "An older question?")]: answer({
       ref: "GEN.3",
       part: "part:new-creation",

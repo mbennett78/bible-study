@@ -1417,6 +1417,11 @@ body.bars-away .dv-top { top: calc(var(--top-clear) + var(--top-h, 62px) - var(-
 .dv-finish { display: block; width: 100%; margin: 18px 0 0; }
 .devotional .dv-done { display: flex; align-items: center; justify-content: space-between; margin: 18px 0 0; padding: 4px 6px 4px 16px; border-radius: 14px; background: color-mix(in srgb, #4c9a5f 24%, var(--surface)); }
 .dv-done button { min-height: 44px; padding: 4px 12px; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; }
+.lock-part { margin: 14px 0 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.lock-part[hidden] { display: none; }
+.lock-part p { margin: 0; }
+.lock-part .dv-acts { margin-top: 8px; }
+.lock-part .dv-acts button { min-height: 44px; }
 .dv-extra, .dv-keep { margin-top: 14px; }
 :is(.dv-extra, .dv-keep) > summary { display: list-item !important; min-height: 44px; padding: 10px 0; list-style: disclosure-closed inside !important; color: var(--accent); font-weight: 700; cursor: pointer; }
 :is(.dv-extra, .dv-keep)[open] > summary { list-style-type: disclosure-open !important; }

@@ -9,17 +9,17 @@ import { groupAt } from "../content/reading-groups.js";
 import { esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 import {
-  answersOn,
   drawDevotional,
   drawGuide,
   drawQuestions,
   isHandled,
   keepAnswers,
+  openAnswersOn,
   outsideHtml,
   statusOf,
 } from "./devotional.js";
 import { hasAnswer } from "./answer-box.js";
-import { journalLocked } from "./journal-lock.js";
+import { drawLockPart } from "./lock-part.js";
 
 // The group being read, or null when they aren't on a path, or the group is one chapter with no study of its own.
 export function groupHere(book, chapter) {
@@ -130,7 +130,7 @@ function drawVoice(box, group, onChange) {
 
 // What they answered on these chapters before the questions changed, with the words they were answering.
 function drawEarlier(box, group, onChange) {
-  if (!box || journalLocked()) return;
+  if (!box) return;
   const voice = voiceFor(group),
     now = new Set([
       ...pick(group).flatMap((p) => p.questions.map((q) => q.ask)),
@@ -138,7 +138,7 @@ function drawEarlier(box, group, onChange) {
     ]);
   for (const chapter of group.chapters) {
     const ref = `${group.book}.${chapter}`,
-      old = answersOn(ref).filter((e) => hasAnswer(e) && !now.has(e.title));
+      old = openAnswersOn(ref).filter((e) => hasAnswer(e) && !now.has(e.title));
     if (!old.length) continue;
     if (!box.children.length) box.innerHTML = "<h3>Your earlier answers</h3>";
     const part = document.createElement("div");
@@ -193,7 +193,7 @@ export function drawGroup(host, group, { card = true, onChange, onCheck, onClose
   }
     ${sceneHtml(group)}
     ${bodyHtml(group)}
-    ${group.study ? "" : `<div class="dg-end"></div>`}`;
+    ${group.study ? "" : `<div class="dg-end"></div><div data-dg="lock"></div>`}`;
   host.querySelector("[data-dg=check]")?.addEventListener("click", onCheck);
   host.querySelector("[data-dg=close]")?.addEventListener("click", onClose);
   const changed = () => {
@@ -213,6 +213,17 @@ export function drawGroup(host, group, { card = true, onChange, onCheck, onClose
       setDone(group, !done);
       changed();
     });
+    drawLockPart(
+      host.querySelector("[data-dg=lock]"),
+      [{ study: group.path, at: `${group.book}.${group.last}` }],
+      {
+        finished: done,
+        changed: () => {
+          drawGroup(host, group, { card, onChange, onCheck, onClose });
+          onChange();
+        },
+      },
+    );
   };
   if (group.study) drawDevotional(host.querySelector(".dg-study"), group.study, { onChange });
   else drawVoice(host.querySelector(".dg-voice"), group, changed);
