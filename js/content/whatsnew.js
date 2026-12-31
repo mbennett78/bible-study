@@ -5,6 +5,7 @@ export const NEWS = [
     id: "2026-12-26",
     title: "What's new this week",
     items: [
+      "🧒 Kids' Bible in one tap: while you're reading, tap Adult at the top, beside the book's name, and pick Kids' Bible. Pick Adult Bible there to go right back to your own look and place.",
       "🎓 Create lessons, an extra you can turn on in Settings, under Lessons and toolbar: plan a Bible class, devotional or sermon, add copies of your notes, videos and songs, then tap ▶ Present for big, easy-to-read words with the Bible beside them.",
       "🧰 Choose your toolbar: add or take off buttons in Settings, under Lessons and toolbar.",
       "🎉 Family game in Bible Spin: share a game code, and everyone plays the same questions on their own phone or tablet. Family duel now has Easy, Medium and Challenging too.",

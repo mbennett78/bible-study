@@ -265,8 +265,13 @@ export function wireLookTiles(host, after) {
 export function renderLookCard() {
   const grid = $("#lookGrid");
   if (!grid) return;
-  grid.innerHTML = lookPickerHtml("lookSelect");
-  wireLookPicker(grid, "lookSelect", renderLookCard);
+  // On the Kids' Bible for a while, their own look is waiting, and there's nothing to pick here.
+  if (store.kidsVisit())
+    grid.innerHTML = `<p class="muted">You're on the Kids' Bible. To choose your own look, go back first: while reading, tap Kids at the top and pick Adult Bible.</p>`;
+  else {
+    grid.innerHTML = lookPickerHtml("lookSelect");
+    wireLookPicker(grid, "lookSelect", renderLookCard);
+  }
   const g = pictureChoice();
   $("#lookGraphics").innerHTML = GRAPHICS.map(
     ([v, l]) => `<button data-set-gfx="${v}" aria-pressed="${g === v}">${l}</button>`,
