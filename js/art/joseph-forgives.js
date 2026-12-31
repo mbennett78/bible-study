@@ -2,16 +2,15 @@
 import { backdrop, changes, paint, put, someone, storybook } from "./picture-book.js";
 import { MOMENT, onFoot, timeline, traveling, walking } from "./real-motion.js";
 import { DESERT_ROAD, downTheRoad } from "./on-the-road.js";
-import { table } from "./scenery.js";
 
 const LEFT = { flip: true };
 const still = { loop: "" };
 const at = (place, ...parts) => [backdrop(place), ...parts];
 const INK = "#4a2c18";
 
-const SACK = `<path d="M-19 0 C -25 -14, -22 -30, -13 -36 L -16 -43 C -8 -40, 8 -40, 16 -43 L 13 -36 C 22 -30, 25 -14, 19 0 C 10 3, -10 3, -19 0 Z" fill="#cfa66c" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/><path d="M-13 -36 C -6 -33, 6 -33, 13 -36" stroke="${INK}" stroke-width="1.6" fill="none"/><path d="M-9 -28 C -12 -18, -12 -10, -9 -5 M10 -26 C 12 -18, 12 -12, 10 -6" stroke="#a37a44" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
-const GRAIN = `<path d="M-13 -38 C -8 -47, 8 -47, 13 -38 C 6 -35, -6 -35, -13 -38 Z" fill="#edc458" stroke="#8a5f1e" stroke-width="1.3"/><path d="M-6 -41 h2 M0 -43 h2 M5 -40 h2 M-1 -39 h2" stroke="#a8761f" stroke-width="1.3" stroke-linecap="round"/>`;
-const sack = (x, y, s = 1, full = true) => paint(`<g transform="translate(${x} ${y}) scale(${s})">${SACK}${full ? GRAIN : ""}</g>`);
+// A sack stands on (x, y): full of grain, or empty.
+const sackArt = (full = true) => `<image href="img/kids/grain_sack${full ? "" : "_empty"}.webp" x="-29" y="-43" width="58" height="44.6"/>`;
+const sack = (x, y, s = 1, full = true) => paint(`<g transform="translate(${x} ${y}) scale(${s})">${sackArt(full)}</g>`);
 const PURSE = `<path d="M-8 6 C -11 -1, -6 -6, -4 -8 L -6 -12 L 0 -10 L 6 -12 L 4 -8 C 6 -6, 11 -1, 8 6 C 4 8, -4 8, -8 6 Z" fill="#8d5f3c" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/><path d="M-4 -8 H 4" stroke="#e7c983" stroke-width="1.8"/><circle cx="9" cy="6" r="3" fill="#dfe5e8" stroke="#66717a" stroke-width="1"/><circle cx="-1" cy="8" r="3" fill="#dfe5e8" stroke="#66717a" stroke-width="1"/>`;
 // A servant leans over an open sack, puts in what he is holding, and stands up again with empty hands.
 const LEAN = 30;
@@ -45,7 +44,7 @@ const silverInSacks = () => at("home_room",
   someone("asher", 330, { size: 102, ...LEFT }), someone("reuben_worried", 272, { size: 104, ...LEFT }),
   // The bags of silver lie in the open sacks.
   ...[178, 222].map((x) => paint(`<g transform="translate(${x} 151)">${PURSE}</g>`)),
-  sack(178, 197, 1, false), sack(222, 197, 1, false),
+  sack(170, 198, 1), sack(226, 199, 1),
 );
 
 /* ---------- The silver cup ---------- */
@@ -72,10 +71,15 @@ const sendsAway = () => at("egypt_hall",
   someone("judah", 48, { size: 104 }), someone("benjamin", 98, { size: 88 }),
   ...[["servant_male_jug", 270, 104, 1.4], ["servant_female_basket", 320, 98, 0.8]].map(([name, x, size, start]) => walking(SENDS, [put(name, x, 194, size, still)], [[start, x, 194], [start + 5, x + 170, 194]], { step: 0.5, hop: 1.8, held: [0, 0] })),
 );
+// They fall to their knees, some nearer and some farther off.
+const brothers = (benjamin) => [
+  put("simeon_worried", 214, 172, 96, { ...LEFT, loop: "breathe" }), put("reuben_worried", 322, 174, 98, { ...LEFT, loop: "breathe" }),
+  put(benjamin, 176, 192, 88, LEFT), put("brother_gold_kneeling", 236, 197, 96, { ...LEFT, loop: "breathe" }), put("brother_green_kneeling", 292, 198, 96, { loop: "breathe" }),
+];
 const HOME = 12;
 const loadedDonkeys = () => at("nile_shore",
   walking(HOME, [
-    ...[[30 - FAR, 88], [112 - FAR, 90]].flatMap(([x, size]) => [paint(`<g transform="translate(${x - 8} ${194 - size * 0.34}) scale(.56)">${SACK}${GRAIN}</g>`), ...onFoot(HOME, "donkey", x, 194, size, [0.3, 10])]),
+    ...[[30 - FAR, 88], [112 - FAR, 90]].flatMap(([x, size]) => [paint(`<g transform="translate(${x - 8} ${194 - size * 0.34}) scale(.56)">${sackArt()}</g>`), ...onFoot(HOME, "donkey", x, 194, size, [0.3, 10])]),
     put("benjamin", 178 - FAR, 196, 88, still), put("judah", 232 - FAR, 196, 106, still), put("reuben", 290 - FAR, 196, 104, still),
   ], [[0.3, 0, 194], [10, FAR + 22, 194]], { step: 0.5, hop: 1.7, inside: true, held: [FAR, 0] }),
 );
@@ -96,19 +100,19 @@ const PAGES = {
     { from: 23, words: "“Do not be afraid,” Joseph’s servant tells them. He brings Simeon out to them, and he gives them water to wash their feet.", seconds: 11, parts: at("egypt_hall", someone("servant_male_jug", 64, { size: 108 }), someone("simeon", 130, { size: 104 }), someone("benjamin", 212, { size: 90, ...LEFT }), someone("reuben", 264, { size: 106, ...LEFT }), someone("asher", 322, { size: 104, ...LEFT })) },
     { from: 29, words: "Then Joseph sees Benjamin, his own little brother. “May God be gracious to you, my son,” he says.", seconds: 11, parts: at("joseph_meets_benjamin") },
     { from: 30, words: "Joseph loves him so much that he starts to cry. He hurries to another room, so that no one will see.", seconds: 10, parts: at("palace_windows", someone("joseph_egypt_sad", 180, { size: 126, mood: "cry" })) },
-    { from: 31, words: "He washes his face and comes back. “Serve the meal,” he says. Benjamin gets five times as much food as anyone else!", seconds: 11, parts: at("egypt_hall", someone("joseph_egypt", 54, { size: 114 }), someone("reuben", 144, { size: 104 }), someone("benjamin", 204, { size: 94 }), someone("judah", 262, { size: 104, ...LEFT }), someone("dan", 322, { size: 102, ...LEFT }), paint(table(200, 198, 210))) },
+    { from: 31, words: "He washes his face and comes back. “Serve the meal,” he says. Benjamin gets five times as much food as anyone else!", seconds: 11, parts: at("egypt_hall", someone("joseph_egypt", 38, { size: 112 }), ...[["reuben", 134, 108], ["benjamin", 194, 98], ["judah", 252, 108], ["dan", 308, 106]].map(([name, x, size], i) => put(name, x, 180, size, { shade: false, flip: i > 1 })), put("feast_table_2", 218, 208, 262, { ...still, shade: false })) },
   ],
   "GEN.44": [
     { from: 1, words: "Joseph has one more test. He tells his servant to hide his silver cup in Benjamin’s sack.", seconds: HIDES, parts: cupHidden() },
     { from: 4, words: "The brothers have not gone far when the servant catches up with them. He says that someone has taken the cup!", seconds: CHASE, parts: chased() },
     { from: 12, words: "He looks in every sack, from the oldest brother’s to the youngest’s. The cup is in Benjamin’s! They are so upset that they tear their clothes.", seconds: 12, parts: at("silver_cup_in_benjamins_sack") },
     { from: 14, words: "They all go back with Benjamin and bow down in front of Joseph. Joseph says that only Benjamin must stay, as his slave.", seconds: BOW, parts: before() },
-    { from: 33, words: "But Judah has changed. “Let your servant stay here as my lord’s slave in place of the boy,” he begs. He will not hurt his father again.", seconds: 11, parts: at("egypt_hall", someone("benjamin_worried", 72, { size: 92 }), someone("judah", 158, { size: 118 }), ...changes("joseph_egypt_serious", "joseph_egypt_sad", 278, 50, { size: 118, ...LEFT })) },
+    { from: 33, words: "But Judah has changed. “Let your servant stay here as my lord’s slave in place of the boy,” he begs. He will not hurt his father again.", seconds: 11, parts: at("egypt_hall", someone("benjamin_worried", 66, { size: 92 }), someone("brother_gold_kneeling", 160, { size: 112 }), ...changes("joseph_egypt_serious", "joseph_egypt_sad", 278, 50, { size: 118, ...LEFT })) },
   ],
   "GEN.45": [
     { from: 1, words: "Joseph cannot hide it any longer. “Send everyone away from me!” he cries out. When his servants are gone, he cries very loudly.", seconds: SENDS, parts: sendsAway() },
-    { from: 3, words: "“I am Joseph!” he tells his brothers. “Is my father still alive?” They are so scared that they cannot say a word.", seconds: 11, parts: at("egypt_hall", someone("joseph_egypt", 84, { size: 122 }), someone("simeon_worried", 178, { size: 106, ...LEFT }), someone("benjamin_worried", 232, { size: 90, ...LEFT }), someone("judah", 284, { size: 106, ...LEFT }), someone("reuben_worried", 336, { size: 104, ...LEFT })) },
-    { from: 5, words: "“Please come near me,” Joseph says. “Do not be distressed.” They did a wrong thing, but God sent him to Egypt ahead of them to save many lives.", seconds: 11, parts: at("egypt_hall", someone("joseph_egypt", 108, { size: 122 }), someone("benjamin", 190, { size: 92, ...LEFT }), someone("judah", 246, { size: 108, ...LEFT }), someone("simeon", 306, { size: 106, ...LEFT })) },
+    { from: 3, words: "“I am Joseph!” he tells his brothers. “Is my father still alive?” They are so scared that they cannot say a word.", seconds: 11, parts: at("egypt_hall", someone("joseph_egypt", 84, { size: 122, mood: "cry" }), ...brothers("benjamin_worried")) },
+    { from: 5, words: "“Please come near me,” Joseph says. “Do not be distressed.” They did a wrong thing, but God sent him to Egypt ahead of them to save many lives.", seconds: 11, parts: at("egypt_hall", someone("joseph_egypt", 96, { size: 126, talks: true }), ...brothers("benjamin")) },
     { from: 14, words: "Joseph throws his arms around Benjamin, and they both cry. Then he kisses all his brothers. He has forgiven them!", seconds: 12, parts: at("joseph_reveals_himself") },
     { from: 21, words: "Joseph sends them home with new clothes, and with donkeys carrying food. “Do not quarrel on the way!” he tells them.", seconds: HOME, parts: loadedDonkeys() },
     { from: 26, words: "“Joseph is still alive,” they tell their father. Jacob cannot believe it, until he sees the wagons. “I will go to see him,” he says.", seconds: 12, parts: at("jacob_learns_joseph_alive") },

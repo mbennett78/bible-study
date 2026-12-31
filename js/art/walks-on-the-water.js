@@ -2,7 +2,7 @@
 import { onTheWaves } from "./jonah-at-sea.js";
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { MOMENT, ease, fromTo, foam, timeline } from "./real-motion.js";
-import { boat, moon, sail, shadow, shine, starlight, waves } from "./scenery.js";
+import { boat, crowd, moon, sail, shadow, shine, starlight, waves } from "./scenery.js";
 
 const LEFT = { flip: true };
 const air = { shade: false };
@@ -102,7 +102,7 @@ const sinks = () => {
   );
 };
 
-const calmNight = () => [backdrop("calm_sea"), paint(shadow(0.56)), paint(starlight(24, 80), { loop: "glow" }), paint(moon(52, 34, 11))];
+const calmNight = () => [backdrop("calm_lake"), paint(shadow(0.56)), paint(starlight(24, 80), { loop: "glow" }), paint(moon(52, 34, 11))];
 // "And when they had climbed back into the boat, the wind died down." (14:32)
 export const CALMS = 11;
 export const windStops = () => {
@@ -123,8 +123,8 @@ export const walksOnTheWater = (chapter) =>
   storybook(chapter, "walk", "John the Baptist is in prison. Jesus feeds a big crowd. That night Jesus walks on the water toward His friends in the boat. Peter steps out to meet Him, becomes afraid and starts to sink. Jesus reaches out and saves him.", [
     { from: 1, words: "John the Baptist is in prison, because he told King Herod what was right.", seconds: 10, parts: [backdrop("john_baptist_in_prison")] },
     { from: 6, words: "At his birthday feast King Herod makes a foolish promise, and because of it John is put to death. John’s friends lay him in a tomb.", seconds: 10, parts: [backdrop("herod_banquet_covered_platter", { hush: true })], gentle: [backdrop("john_baptist_in_prison", { hush: true })] },
-    { from: 13, words: "When Jesus hears about John, He goes away in a boat to a quiet place. But the crowds follow Him on foot. He cares about them, and He heals the ones who are sick.", seconds: 12, parts: [backdrop("sea_of_galilee"), someone("jesus_adult_solemn", 98, { size: 120 }), someone("sick_man_sitting_ill", 184, { size: 98, ...LEFT }), someone("old_woman_grieving", 250, { size: 104, ...LEFT }), someone("man_green_sad", 312, { size: 106, ...LEFT })] },
-    { from: 15, words: "It is getting late, and nobody has eaten. The disciples want to send the people away to buy food. “You give them something to eat,” Jesus says.", seconds: 11, parts: [backdrop("hills_dusk"), someone("jesus", 98, { size: 120 }), someone("peter_open_sad", 194, { size: 112, ...LEFT }), someone("andrew", 258, { size: 108, ...LEFT }), someone("john_apostle", 316, { size: 106, ...LEFT })] },
+    { from: 13, words: "When Jesus hears about John, He goes away in a boat to a quiet place. But the crowds follow Him on foot. He cares about them, and He heals the ones who are sick.", seconds: 12, parts: [backdrop("sea_of_galilee"), paint(crowd(180, 150, 340, "worried")), someone("jesus_adult_solemn", 98, { size: 120 }), someone("sick_man_sitting_ill", 184, { size: 98, ...LEFT }), someone("old_woman_grieving", 250, { size: 104, ...LEFT }), someone("man_green_sad", 312, { size: 106, ...LEFT })] },
+    { from: 15, words: "It is getting late, and nobody has eaten. The disciples want to send the people away to buy food. “You give them something to eat,” Jesus says.", seconds: 11, parts: [backdrop("hills_dusk"), paint(crowd(180, 150, 340, "calm")), someone("jesus", 98, { size: 120 }), someone("peter_open_sad", 194, { size: 112, ...LEFT }), someone("andrew", 258, { size: 108, ...LEFT }), someone("john_apostle", 316, { size: 106, ...LEFT })] },
     { from: 19, words: "Jesus looks up to heaven and gives thanks. With five loaves and two fish, He feeds them all.", seconds: 11, parts: [backdrop("feeding_five_thousand")] },
     { from: 20, words: "Everyone eats until they are full. The disciples pick up twelve baskets of leftovers!", seconds: 9, parts: [backdrop("feeding_twelve_baskets_leftovers")] },
     { from: 22, words: "Jesus sends the disciples ahead in the boat. Then He goes up on the mountain by Himself to pray.", seconds: 10, parts: [backdrop("hills_night"), paint(shine(180, 130, 100, "#fff3c4", 0.5), { loop: "glow" }), someone("jesus_praying", 180, { size: 112 }), paint(starlight(26, 70), { loop: "glow" })] },

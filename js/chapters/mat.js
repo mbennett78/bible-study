@@ -172,7 +172,7 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "carson"] }, {
       ["10:29", "Not one of them will fall to the ground apart from the will of your Father", "Sparrows sold two for a penny were among the cheapest things in the market. Not one dies without God knowing."],
       ["10:30", "The very hairs of your head are all numbered", "God knows us down to the smallest detail. So do not be afraid; you are worth more than many sparrows (10:31)."],
       ["10:32", "Everyone who confesses Me before men", "Those who are not ashamed to own Jesus before others, He will own before His Father in heaven."],
-      ["10:42", "Whoever... if anyone gives even a cup of cold water to one of these little ones", "Even the smallest kindness to one of Jesus' followers, like a cup of cold water, does not go unnoticed or unrewarded."],
+      ["10:42", "If anyone gives even a cup of cold water to one of these little ones", "Even the smallest kindness to one of Jesus' followers, like a cup of cold water, does not go unnoticed or unrewarded."],
     ],
     bg: [
       ["The lists of the Twelve", "The New Testament lists the twelve apostles four times (Matthew 10, Mark 3, Luke 6, Acts 1). The order changes a little, but Peter is always first and Judas Iscariot always last. A few apostles go by two names, like Thaddaeus, who is probably the same as Judas the son of James.", "good", ["carson", "bauckham"]],

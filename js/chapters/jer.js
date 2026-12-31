@@ -111,7 +111,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["thompsonJ", "huey"] },
     refs: [["HOS.10", "Hosea 10:12", "Break up your unplowed ground"], ["ROM.2", "Romans 2:29", "Circumcision of the heart"], ["GEN.1", "Genesis 1:2", "Formless and void"]],
   },
   5: {
-    intro: "\"Go up and down the streets of Jerusalem... if you can find a single person, anyone who acts justly, anyone who seeks the truth, then I will forgive the city.\" Neither poor nor great can be found faithful. \"The prophets prophesy falsely, and the priests rule by their own authority. My people love it so.\"",
+    intro: "God tells Jeremiah to search the streets of Jerusalem. If he can find even one person who is honest, God will forgive the city. He tries the poor and then the leaders, and finds no one. An army will come from far away. The prophets tell lies and the priests go along with it, and the saddest part is that the people like it that way.",
     v: [
       ["5:1", "If you can find a single person", "God says to search Jerusalem's streets for one person who does justice and seeks truth, and He will pardon the city. It recalls Abraham pleading for Sodom (Genesis 18:22-32)."],
       ["5:22", "The One who set the sand as the boundary for the sea", "God set the sand as a boundary that the sea, for all its roaring, cannot cross. The sea obeys God, but His people do not."],
@@ -124,7 +124,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["thompsonJ", "huey"] },
     refs: [["GEN.18", "Genesis 18:23-32", "Abraham pleads for Sodom"], ["2TI.4", "2 Timothy 4:3", "Teachers to tickle their ears"]],
   },
   6: {
-    intro: "Danger from the north approaches Jerusalem. \"They dress the wound of My people with very little care, saying, 'Peace, peace,' when there is no peace at all.\" \"Stand at the crossroads and look. Ask for the ancient paths: 'Where is the good way?' Then walk in it, and you will find rest for your souls. But... We will not walk in it!\"",
+    intro: "An army is coming from the north, and Jerusalem is told to get ready. The leaders keep saying, \"Peace, peace,\" when there is no peace. God tells the people to stop at the crossroads and ask for the old, good way: \"Then walk in it, and you will find rest for your souls.\" They say that they won't.",
     v: [
       ["6:14", "Peace, peace, when there is no peace at all", "False prophets told the people all was well, \"Peace, peace,\" when there was no peace. Their comfort was like a bandage on a deep wound."],
       ["6:16", "Ask for the ancient paths... you will find rest for your souls", "Stand at the crossroads, look for the ancient paths where the good way is, and walk in it, \"and you will find rest for your souls.\" Jesus echoes these words in Matthew 11:29."],
@@ -659,7 +659,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["thompsonJ", "huey"] },
       ["Like wine on its dregs", "Wine was poured from jar to jar to separate it from its sediment. Wine left on its dregs grows thick and sour. Moab had never been \"poured from vessel to vessel\" or sent into exile, so it stayed complacent and unchanged. Zephaniah uses the same picture for careless Judah (Zephaniah 1:12).", "good", ["thompsonJ", "huey"]],
       ["Moab's towns on a map", "Moab was the high, flat land east of the Dead Sea. Many of the towns named here are also on the Moabite Stone, which King Mesha set up about 840 BC. Moab's main god was Chemosh (48:7). The nation disappeared after Babylon's time, though God promises at the end to restore its people (48:47).", "strong", ["cam_jer_48", "web_louvre_mesha", "web_mesha"]],
     ],
-    refs: [["ZEP.1", "Zephaniah 1:12", "Men stagnant on their dregs"], ["ISA.16", "Isaiah 16:6", "The pride of Moab"], ["RUT.1", "Ruth 1:22", "Ruth the Moabitess"]],
+    refs: [["ZEP.1", "Zephaniah 1:12", "Men settled in complacency"], ["ISA.16", "Isaiah 16:6", "The pride of Moab"], ["RUT.1", "Ruth 1:22", "Ruth the Moabitess"]],
   },
   49: {
     intro: "Oracles against Ammon, Edom, Damascus, Kedar and Hazor, and Elam. Edom trusted in its rocky heights, but \"though you elevate your nest like the eagle, even from there I will bring you down.\" Even so, God promises to restore the fortunes of Ammon and Elam.",

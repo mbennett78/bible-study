@@ -446,7 +446,7 @@ export default {
         ["meyer", "\"He refused to admit the specious argument that opportunity meant permission.\""],
       ],
     },
-    { v: [8, 22], head: "You are better than I am",
+    { v: [8, 22], head: "You are more righteous than I",
       text: "David calls out to Saul and lets God decide who is right. Saul cries and says that David is a better man.",
       old: [
         ["meyer", "\"It is thus that we may win men still.\""],

@@ -95,7 +95,7 @@ export default {
         ["johnson", "\"Preach the gospel and look after the churches.\""],
       ],
     },
-    { v: [6, 8], head: "I finished the race",
+    { v: [6, 8], head: "I have finished the race",
       text: "Paul knows that he is going to die soon. He isn't afraid. He kept the faith, and there is a crown waiting for him and for everyone who loves Jesus.",
       agree: "Paul was faithful to the end, and he looked forward to seeing Jesus.",
       old: [

@@ -1,43 +1,15 @@
 // Jesus' stories of the seeds: the path, the rocks, the good soil, the weeds, the yeast and the net
 // (Matthew 13, Mark 4, Luke 8).
+import { net } from "./nets-full-of-fish.js";
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { ease, fromTo, timeline } from "./real-motion.js";
-import { shine, sun, table, wheat } from "./scenery.js";
+import { shine, sun, bareTable, wheat } from "./scenery.js";
 
 const LEFT = { flip: true };
 const still = { loop: "" };
 export const SOWS = 11;
 const farmer = (x, options) => someone("young_man_standing", x, { size: 112, ...options });
 const sways = (y, kind, high, wait = 0) => paint(wheat(y, kind, high), { loop: "sway", wait });
-
-// "Some fell along the path, and the birds came and devoured it." (13:4)
-const SEEDS = [[186, 190], [204, 194], [222, 188], [238, 194], [256, 190], [274, 195], [292, 190]];
-export const birdsEat = () => {
-  const eaten = (i) => 4.4 + i * 0.7;
-  const drops = (i) => 0.6 + i * 0.22;
-  return [
-    backdrop("desert_road_dawn"), farmer(110, { bows: true }),
-    ...SEEDS.map(([x, y], i) => paint(`<ellipse cx="${x}" cy="${y}" rx="2.300" ry="1.500" fill="#e2b04a" stroke="#7d5520" stroke-width=".7"/>`, {
-      pace: "linear", held: [0, 0, 0], at: timeline(SOWS)([0, drops(i), ...fromTo(drops(i) + 0.05, drops(i) + 0.7, 6), eaten(i), eaten(i) + 0.05, SOWS], (t) => {
-        const s = Math.min(1, Math.max(0, (t - drops(i)) / 0.7));
-        return [(134 - x) * (1 - s), (150 - y) * (1 - s) ** 2 - 20 * Math.sin(Math.PI * s), t <= drops(i) || t > eaten(i) ? 0 : 1];
-      }),
-    })),
-    ...[[0, 200, 178], [1, 246, 186], [2, 288, 180]].flatMap(([i, x, y]) => bird(i, x, y + 8)),
-  ];
-};
-// A sparrow comes down out of the sky, hops along and pecks at the seeds.
-const bird = (i, x, y) => {
-  const down = 3 + i * 0.4;
-  const look = (t) => {
-    const s = ease((t - down + 1.6) / 1.6);
-    if (t < down) return [110 * (1 - s) + 30, -150 * (1 - s), 1, 1, 8 * (1 - s)];
-    const beat = (t - down) * 2.6 + i;
-    const along = Math.min(1, (t - down) / 5);
-    return [30 - 34 * along, -3 * Math.max(0, Math.sin(beat * 2)), 1, 1, -22 * Math.max(0, Math.sin(beat)) ** 2];
-  };
-  return [put("sparrow", x, y, 32, { ...still, flip: false, shade: false, pace: "linear", around: [x, y - 6], held: look(SOWS), at: timeline(SOWS)(fromTo(0, SOWS, 90), look) })];
-};
 
 // "It sprang up quickly, because the soil was shallow. But when the sun rose, the seedlings were
 // scorched, and they withered because they had no root." (13:5-6)
@@ -109,7 +81,7 @@ export const growTogether = () => [
 // The dough rises (13:33).
 export const RISES = 11;
 export const yeast = () => [
-  backdrop("home_room"), someone("young_woman_joyful_gold", 116, { size: 114 }), paint(table(228, 194, 118)),
+  backdrop("home_room"), someone("young_woman_joyful_gold", 116, { size: 114 }), paint(bareTable(228, 186, 130)),
   paint(`<ellipse cx="228" cy="150" rx="33" ry="17" fill="#ecd3a2" stroke="#a8814e" stroke-width="1.500"/><path d="M206 145 q 10 -8 24 -5 M232 143 q 12 1 18 8 M214 154 q 8 -5 16 -3" fill="none" stroke="#fbeccb" stroke-width="2" stroke-linecap="round"/>`, { pace: "linear", around: [228, 168], held: [0, 0, 1, 1.28], at: timeline(RISES)([0, ...fromTo(1.5, 8, 16), RISES], (t) => [0, 0, 1, 0.62 + 0.66 * ease((t - 1.5) / 6.5)]) }),
   paint(`<path d="M190 146 C 192 172, 208 169, 228 169 C 248 169, 264 172, 266 146 C 250 154, 206 154, 190 146 Z" fill="#b8693f" stroke="#5f3018" stroke-width="1.800" stroke-linejoin="round"/><path d="M194 153 C 212 160, 244 160, 262 153" fill="none" stroke="#e3a878" stroke-width="2.200"/>`),
 ];
@@ -124,9 +96,9 @@ export const sortsFish = () => {
   return [
     backdrop("sea_of_galilee"), someone("andrew", 78, { size: 112 }), someone("james_son_of_zebedee", 326, { size: 112, ...LEFT }),
     paint(`<path d="M112 196 Q 126 176 176 178 Q 232 176 240 197 Q 178 206 112 196 Z" fill="#8a6a40" opacity=".28"/>`),
-    ...[[134, 190, 32], [170, 184, 32], [218, 190, 32]].map(([x, y, size], i) => put("fish", x, y, size, { shade: false, flip: i === 1, pace: "linear", around: [x, y - 8], held: [0, 0], at: timeline(SORTS)(fromTo(0, SORTS, 60), (t) => [0, -1.6 * Math.abs(Math.sin(t * 4 + i)), 1, 1, 7 * Math.sin(t * 5 + i * 2)]) })),
+    ...[[128, 192, 34], [150, 184, 34], [172, 191, 36], [196, 182, 34], [220, 191, 34]].map(([x, y, size], i) => put("fish", x, y, size, { shade: false, flip: i === 1, pace: "linear", around: [x, y - 8], held: [0, 0], at: timeline(SORTS)(fromTo(0, SORTS, 60), (t) => [0, -1.6 * Math.abs(Math.sin(t * 4 + i)), 1, 1, 7 * Math.sin(t * 5 + i * 2)]) })),
     ...tosses.map(([x, y, start], i) => put("fish", x, y, 32, { shade: false, flip: i === 1, pace: "linear", around: [x, y - 8], held: [bx - x, by - 14 - y, 1, 0.8, 70], at: timeline(SORTS)([0, start, ...fromTo(start + 0.06, start + 0.9, 10), SORTS], (t) => { const s = Math.min(1, Math.max(0, (t - start) / 0.9)); return [(bx - x) * s, (by - 14 - y) * s - 30 * Math.sin(Math.PI * s), 1, 1 - 0.2 * s, 70 * s]; }) })),
-    paint(`<g fill="none"><path d="M108 197 Q 126 172 176 174 Q 234 172 244 198" stroke="#8d6d42" stroke-width="3"/><path d="M108 197 Q 126 172 176 174 Q 234 172 244 198 Q 178 208 108 197" stroke="#f5e8c8" stroke-width="1.700"/><path d="${Array.from({ length: 9 }, (_, i) => `M${116 + i * 14} 198 L ${132 + i * 12} ${177 + (i % 2)} M${236 - i * 14} 198 L ${220 - i * 12} ${177 + (i % 2)}`).join(" ")}" stroke="#f5e8c8" stroke-width="1" opacity=".85"/></g>`),
+    paint(net(176, 170, 142, 28, 0.12)),
     paint(basket(bx, by)),
   ];
 };

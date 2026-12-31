@@ -16,7 +16,6 @@ import {
   storybook,
   together,
 } from "./picture-book.js";
-import { FALL_SECONDS, THROW_SECONDS, giantIsDown, stoneHits } from "./goliath-falls.js";
 import {
   BACKWARD_SECONDS,
   BUILD_SECONDS,
@@ -60,16 +59,33 @@ import {
   twoByTwo,
 } from "./noah-and-the-ark.js";
 import {
-  CROSS_SECONDS,
-  OPENS_SECONDS,
-  RETURNS_SECONDS,
-  WOBBLE_SECONDS,
+  AFRAID_SECONDS,
+  armyBehindThem,
+  armyFollows,
+  BETWEEN_SECONDS,
   chariotsHurry,
+  cloudBetweenThem,
+  COVERS_SECONDS,
+  CROSS_SECONDS,
+  doNotBeAfraid,
   everyoneCrosses,
+  HURRY_SECONDS,
+  KING_SECONDS,
+  kingChangesHisMind,
+  miriamSings,
+  OPENS_SECONDS,
+  PURSUE_SECONDS,
+  RETURNS_SECONDS,
+  seaIsStill,
   seaOpens,
   seaReturns,
+  SONG_SECONDS,
+  STILL_SECONDS,
+  theyTrustHim,
+  TRUST_SECONDS,
   wheelsWobble,
-} from "./red-sea.js";
+  WOBBLE_SECONDS,
+} from "./crossing-the-sea.js";
 import {
   CARGO_SECONDS,
   OVERBOARD_SECONDS,
@@ -97,20 +113,26 @@ import {
   wormComes,
 } from "./jonah-and-the-vine.js";
 import {
+  ANIMALS_SECONDS,
   DAY_SECONDS,
   DUST_SECONDS,
+  FILL_SECONDS,
+  FRUIT_SECONDS,
   GROW_SECONDS,
   LAND_SECONDS,
   LEAP_SECONDS,
   LIGHT_SECONDS,
   SWORD_SECONDS,
+  animalsCome,
   dayAndNight,
   dustToMan,
   fishAndBirds,
+  foodForAll,
   guardedGarden,
   landRises,
   lightComes,
   plantsGrow,
+  seaAndSkyFill,
   theyLeave,
 } from "./in-the-beginning.js";
 import { furnace } from "./friends-in-the-fire.js";
@@ -129,33 +151,25 @@ import { rebekahAtTheWell } from "./rebekah-at-the-well.js";
 import { ruthAndBoaz } from "./ruth-and-boaz.js";
 import { wiseKingSolomon } from "./wise-king-solomon.js";
 import { naamanInTheRiver } from "./naaman-in-the-river.js";
-import {
-  RIVER_SECONDS,
-  amongTheReeds,
-  heIsCrying,
-  makingTheBasket,
-  princessSees,
-  sisterWatches,
-} from "./moses-basket.js";
+import { babyMosesPages } from "./baby-moses.js";
+import { seenFrom } from "./camera.js";
+import { davidPages } from "./david-and-goliath.js";
 import { samsonStory } from "./samson.js";
+import { feast, seated } from "./pages-short-stories.js";
 import { BREAK_SECONDS, tabletsBreak } from "./tablets-break.js";
 import {
-  FIRE_PILLAR,
   altar,
   beam,
-  dreamCloud,
   flames,
-  house,
   moon,
   rain,
   shaded,
   shadow,
+  shine,
   starlight,
   sun,
-  table,
   tent,
-  tower,
-} from "./scenery.js";
+  tower, army, crowd } from "./scenery.js";
 
 // Changes used often: appearing, fading away. People stand in their places and never slide.
 const shows = (start, end) => ({ [`0-${start}`]: [0, 0, 0], [`${end}-100`]: [0, 0, 1] });
@@ -264,8 +278,8 @@ const creation = (chapter) =>
       {
         from: 20,
         words: "On the fifth day, God fills the sea with fish and the sky with birds.",
-        seconds: 10,
-        parts: [backdrop("creation_day5_fish_birds")],
+        seconds: FILL_SECONDS,
+        parts: seaAndSkyFill(),
       },
       {
         from: 22,
@@ -277,17 +291,8 @@ const creation = (chapter) =>
         from: 24,
         words:
           "On the sixth day, God makes the animals: big ones, little ones, and even the ones that crawl on the ground.",
-        seconds: 11,
-        parts: [
-          backdrop("creation_meadow"),
-          put("camel", 58, 166, 92, { loop: "breathe" }),
-          put("cow", 148, 172, 84, { loop: "breathe", wait: 2 }),
-          put("lion", 246, 172, 90, { loop: "breathe", wait: 1 }),
-          put("donkey", 322, 172, 88, { flip: true, loop: "breathe", wait: 3 }),
-          put("lamb", 104, 198, 48, HOPS),
-          put("fox", 196, 198, 50, { loop: "breathe", wait: 1 }),
-          put("goat", 292, 200, 54, { flip: true, loop: "breathe", wait: 2 }),
-        ],
+        seconds: ANIMALS_SECONDS,
+        parts: animalsCome(),
       },
       {
         from: 26,
@@ -300,16 +305,8 @@ const creation = (chapter) =>
         from: 29,
         words:
           "God gives them plants and fruit to eat. He looks at everything He has made, and it is very good!",
-        seconds: 11,
-        parts: [
-          backdrop("creation_meadow"),
-          paint(beam(180, 230)),
-          put("fig_tree", 268, 186, 112, { loop: "sway", wait: 2 }),
-          put("grapevine_growing", 84, 190, 84, { loop: "sway" }),
-          put("wheat_and_barley", 176, 184, 82, { loop: "sway", wait: 1 }),
-          put("wildflowers", 136, 200, 48, { loop: "sway" }),
-          put("lamb", 218, 200, 48, HOPS),
-        ],
+        seconds: FRUIT_SECONDS,
+        parts: foodForAll(),
       },
     ],
   );
@@ -318,7 +315,6 @@ const creation = (chapter) =>
 // the animals come. The LORD shuts the door, the water lifts the ark, and the storm tosses it. Then the
 // wind, the mountain, the raven and the dove, and they all come out. What moves: noah-and-the-ark.js.
 // Day, then evening, again and again.
-const mornings = { "0-14": [0, 0, 0], "24-38": [0, 0, 1], "48-62": [0, 0, 0], "76-100": [0, 0, 1] };
 const noah = (chapter) =>
   storybook(
     chapter,
@@ -657,92 +653,8 @@ const babyMoses = (chapter) =>
   storybook(
     chapter,
     "basket",
-    "A mother sets her baby in a basket among the reeds, sad to let him go, while his sister watches. The king's daughter finds the baby. His own mother gets to care for him.",
-    [
-      {
-        from: 1,
-        words:
-          "A Hebrew mother has a beautiful baby boy. Pharaoh wants to hurt the baby boys, so she hides him for three months. Shh!",
-        seconds: 10,
-        parts: [
-          backdrop("home_night"),
-          someone("young_woman_worried_plum", 126, { size: 118 }),
-          put("baby_in_basket", 208, 197, 80, { loop: "breathe" }),
-          someone("girl_standing", 284, { size: 90, flip: true }),
-        ],
-      },
-      {
-        from: 3,
-        words:
-          "Soon he is too big to hide. So she takes a basket made of reeds and covers it with tar, to keep the water out.",
-        seconds: 10,
-        parts: makingTheBasket(),
-      },
-      {
-        from: 3,
-        words: "She lays her baby in the basket and sets it among the reeds by the river.",
-        seconds: RIVER_SECONDS,
-        parts: amongTheReeds(),
-      },
-      {
-        from: 4,
-        words: "His sister stands a little way off and watches. What will happen to him?",
-        seconds: RIVER_SECONDS,
-        parts: sisterWatches(),
-      },
-      {
-        from: 5,
-        words:
-          "Pharaoh’s daughter comes down to the river to bathe. She sees the basket in the reeds, and she sends her servant to get it.",
-        seconds: RIVER_SECONDS,
-        parts: princessSees(),
-      },
-      {
-        from: 6,
-        words:
-          "She opens it, and there is a baby, and he is crying! She feels sorry for him. “This is one of the Hebrew children,” she says.",
-        seconds: RIVER_SECONDS,
-        parts: heIsCrying(),
-      },
-      {
-        from: 7,
-        words:
-          "His sister has an idea! She asks if she should find a Hebrew woman to feed the baby. “Go ahead,” Pharaoh’s daughter tells her.",
-        seconds: 10,
-        parts: [
-          backdrop("nile_bank"),
-          put("palm_tree", 340, 156, 126, { loop: "sway" }),
-          someone("pharaohs_daughter_with_baby", 122, { size: 126 }),
-          someone("girl_joyful", 252, { size: 96, flip: true }),
-        ],
-      },
-      {
-        from: 8,
-        words:
-          "The girl runs and gets the baby’s own mother! Now she can take care of him, and Pharaoh’s daughter will even pay her.",
-        seconds: 11,
-        parts: [
-          backdrop("nile_bank"),
-          put("palm_tree", 340, 156, 126, { loop: "sway" }),
-          put("palm_tree", 296, 142, 92, { loop: "sway", wait: 3 }),
-          someone("pharaohs_daughter_with_baby", 100, { size: 124 }),
-          someone("girl_joyful", 316, { size: 96, flip: true }),
-          someone("young_woman_joyful_plum", 236, { flip: true, size: 110 }),
-        ],
-      },
-      {
-        from: 10,
-        words:
-          "When he is older, his mother brings him to Pharaoh’s daughter, and he becomes her son. She names him Moses. “I drew him out of the water,” she says.",
-        seconds: 11,
-        parts: [
-          backdrop("egypt_hall"),
-          someone("young_woman_standing_plum", 88, { size: 112 }),
-          someone("samuel_boy", 164, { size: 74, y: 192 }),
-          someone("pharaohs_daughter", 246, { size: 124, flip: true }),
-        ],
-      },
-    ],
+    "A mother hides her baby in a covered basket among the reeds, sad to let him go, while his sister watches. The king's daughter opens it and finds him crying. His own mother gets to care for him.",
+    babyMosesPages(),
   );
 
 // Trapped at the sea and afraid (14:9-12), Moses stretches out his hand and the water stands like a
@@ -757,61 +669,35 @@ const sea = (chapter) =>
         from: 5,
         words:
           "The king of Egypt changes his mind. “What have we done?” he says. He wants God’s people back.",
-        seconds: 9,
-        parts: [
-          backdrop("palace_throne"),
-          someone("pharaoh_angry", 128, { size: 132 }),
-          someone("man_blue_sad", 250, { size: 108, flip: true }),
-        ],
+        seconds: KING_SECONDS,
+        parts: kingChangesHisMind(),
       },
       {
         from: 7,
         words:
           "He takes his whole army with him, and 600 of his best chariots. They hurry after God’s people!",
-        seconds: 10,
+        seconds: HURRY_SECONDS,
         parts: chariotsHurry(),
       },
       {
         from: 10,
         words: "The sea is in front of God’s people, and Pharaoh’s army is behind. They are very afraid.",
-        seconds: 9,
-        parts: [
-          backdrop("lake_dawn"),
-          put("chariot", 42, 150, 50, { flip: false }),
-          put("horse", 84, 150, 40, { loop: "breathe" }),
-          someone("man_green_sad", 120, { size: 94 }),
-          someone("moses_staff_solemn", 228, { size: 106 }),
-          someone("young_woman_worried_rust", 60, { size: 94 }),
-          someone("old_woman_grieving", 172, { size: 92 }),
-        ],
+        seconds: AFRAID_SECONDS,
+        parts: armyBehindThem(),
       },
       {
         from: 13,
         words:
           "“Do not be afraid,” Moses tells them. “The LORD will fight for you; you need only to be still.”",
-        seconds: 10,
-        parts: [
-          backdrop("lake_dawn"),
-          someone("moses_staff_solemn", 104, { size: 120 }),
-          someone("young_woman_worried_rust", 200, { size: 100, flip: true }),
-          someone("boy_standing", 246, { size: 80, flip: true }),
-          someone("man_green_sad", 298, { size: 104, flip: true }),
-        ],
+        seconds: STILL_SECONDS,
+        parts: doNotBeAfraid(),
       },
       {
         from: 19,
         words:
           "The tall cloud moves behind God’s people. It stands between them and the army all night, and it gives light in the dark.",
-        seconds: 12,
-        parts: [
-          backdrop("desert_night"),
-          put("chariot", 44, 168, 50),
-          put("horse", 84, 168, 42, { loop: "breathe" }),
-          paint(FIRE_PILLAR, { loop: "flicker", at: { 0: [-46], 100: [-104] } }),
-          someone("man_green", 236, { size: 104 }),
-          someone("girl_standing", 282, { size: 78, flip: true }),
-          someone("young_woman_standing_blue", 326, { size: 100, flip: true }),
-        ],
+        seconds: BETWEEN_SECONDS,
+        parts: cloudBetweenThem(),
       },
       {
         from: 21,
@@ -829,8 +715,8 @@ const sea = (chapter) =>
       {
         from: 23,
         words: "Pharaoh’s army follows them into the sea with horses and chariots.",
-        seconds: 10,
-        parts: [backdrop("red_sea_chariots_pursue")],
+        seconds: PURSUE_SECONDS,
+        parts: armyFollows(),
       },
       {
         from: 25,
@@ -848,22 +734,14 @@ const sea = (chapter) =>
       {
         from: 28,
         words: "The water covers the whole army. God has saved His people.",
-        seconds: 11,
-        parts: [backdrop("red_sea_waters_return")],
+        seconds: COVERS_SECONDS,
+        parts: seaIsStill(),
       },
       {
         from: 31,
         words: "The people see how powerful the LORD is. They trust Him, and they trust Moses too.",
-        seconds: 9,
-        parts: [
-          backdrop("lake_dawn"),
-          paint(beam(180, 170)),
-          someone("moses_staff_solemn", 92, { size: 116 }),
-          someone("old_man_joyful", 168, { size: 104 }),
-          someone("girl_joyful", 218, { size: 80, flip: true }),
-          someone("young_woman_joyful_gold", 268, { size: 102, flip: true }),
-          someone("youth_rust", 320, { size: 94, flip: true }),
-        ],
+        seconds: TRUST_SECONDS,
+        parts: theyTrustHim(),
       },
     ],
   );
@@ -875,15 +753,8 @@ const miriam = () =>
     "Safe beside the sea, Miriam plays her tambourine. The women dance and sing to thank God.",
     [
       {
-        seconds: 16,
-        parts: [
-          backdrop("lake_dawn"),
-          put("palm_tree", 28, 168, 112, { loop: "sway" }),
-          someone("moses_staff_solemn", 316, { y: 180, size: 88, flip: true }),
-          someone("young_woman_joyful_plum", 78, { size: 108 }),
-          someone("young_woman_joyful_blue", 262, { flip: true, size: 108 }),
-          someone("miriam", 172, { size: 136 }),
-        ],
+        seconds: SONG_SECONDS,
+        parts: miriamSings(),
       },
     ],
   );
@@ -900,11 +771,9 @@ const jordan = (chapter) =>
         words: "The river is in the way. The priests go first, carrying the ark of the covenant.",
         seconds: 8,
         parts: [
-          backdrop("nile_shore"),
-          someone("man_blue", 66, { y: 190, size: 100, comes: -1 }),
-          someone("elder_red", 206, { y: 190, size: 100, comes: -1 }),
-          put("ark_of_the_covenant", 136, 182, 84, { ...air, comes: -1 }),
-          someone("joshua_armored_neutral", 288, { y: 192, size: 106, flip: true }),
+          backdrop("river_bank"),
+          put("priests_carry_ark", 132, 194, 172, { ...air, comes: -1 }),
+          someone("joshua_armored_neutral", 300, { y: 194, size: 104, flip: true }),
         ],
       },
       {
@@ -917,17 +786,7 @@ const jordan = (chapter) =>
         from: 17,
         words: "The priests stand still in the middle, and all the people cross on dry ground.",
         seconds: 14,
-        parts: [
-          backdrop("wilderness_desert_road"),
-          put("parted_sea_right_wall", 330, 192, 150, { ...air, wide: true }),
-          someone("man_blue", 116, { y: 150, size: 76 }),
-          someone("elder_red", 226, { y: 150, size: 76 }),
-          put("ark_of_the_covenant", 172, 146, 64, air),
-          someone("joshua_armored_neutral", 60, { size: 96 }),
-          someone("youth_rust", 128, { size: 84, goes: 1 }),
-          someone("young_woman_standing_gold", 196, { size: 88, goes: 1 }),
-          put("lamb", 244, 197, 42, { loop: "breathe", goes: 1 }),
-        ],
+        parts: [backdrop("jordan_all_cross")],
       },
     ],
   );
@@ -944,7 +803,7 @@ const jonah = (chapter) =>
         from: { "JON.1": 1 },
         words: "God tells Jonah to go to the big city of Nineveh. The people there are doing wrong.",
         seconds: 9,
-        parts: [backdrop("hills_dusk"), paint(beam(180, 170)), someone("jonah", 180, { size: 118 })],
+        parts: [seenFrom([180, 100, 1], [180, 116, 1.34], [backdrop("hills_dusk"), paint(beam(180, 170)), someone("jonah", 180, { size: 118 })])],
       },
       {
         from: { "JON.1": 3 },
@@ -1602,12 +1461,13 @@ const jobStorm = (chapter) =>
         words: "He tells of the sea, the stars and the wild animals He made.",
         seconds: 13,
         parts: [
-          backdrop("lake_night"),
-          put("whale", 292, 74, 48, { ...air, loop: "float" }),
-          someone("job_open_arms", 180, { size: 110 }),
-          put("lion_calm", 70, 196, 104, { loop: "breathe" }),
-          put("horse", 270, 196, 78, { loop: "breathe", wait: 2 }),
-          put("goat", 330, 198, 58, { flip: true, loop: "breathe", wait: 3 }),
+          backdrop("creation_night"),
+          paint(starlight(30, 44), { loop: "glow" }),
+          paint(moon(86, 26, 11)),
+          paint(shine(86, 44, 130, "#cdd8ff", 0.3)),
+          put("horse", 196, 104, 46, { loop: "breathe", wait: 2 }),
+          put("goat", 158, 122, 38, { loop: "breathe", wait: 3 }),
+          put("lion_calm", 238, 146, 70, { loop: "breathe", flip: true }),
         ],
       },
     ],
@@ -1674,155 +1534,12 @@ const abram = (chapter) =>
 // Goliath shouts, and Israel is afraid (1 Samuel 17:8-11, 24). David brings food and hears him
 // (17:20-23). He tells Saul that he will go (17:32), picks five smooth stones, and
 // comes in the name of the Lord with only a sling (17:40-49).
-const valley = () => backdrop("ancient_battle_armies_distance"); // the two armies on their hills
-// Ten round cheeses in a pile on a cloth, in front of (x, y).
-const cheeses = (x, y) =>
-  `<ellipse cx="${x}" cy="${y + 3}" rx="50" ry="9" fill="#f4ead6" stroke="#5b3a1e" stroke-width="1.4"/>` +
-  [4, 3, 2, 1]
-    .map((many, row) =>
-      Array.from(
-        { length: many },
-        (_, i) =>
-          `<g transform="translate(${x + (i - (many - 1) / 2) * 20} ${y - row * 11})"><path d="M-9.5 -7 V 0 C -9.5 5, 9.5 5, 9.5 0 V -7 Z" fill="#edc463" stroke="#5b3a1e" stroke-width="1.4"/><ellipse cy="-7" rx="9.5" ry="3.8" fill="#fbe6a4" stroke="#5b3a1e" stroke-width="1.4"/></g>`,
-      ).join(""),
-    )
-    .join("");
 const giant = (chapter) =>
   storybook(
     chapter,
     "giant",
     "A giant named Goliath shouts at God's people, and they are afraid. David is only a boy, but he trusts God to help him. He picks five smooth stones. Goliath comes closer, and David swings his sling. The stone hits, and God's people are safe.",
-    [
-      {
-        from: 1,
-        words:
-          "God’s people stand on one hill. Their enemies, the Philistines, stand on another hill. The valley is in between.",
-        seconds: 12,
-        parts: [together([valley()], { around: [180, 40], at: { 0: [0, 0, 1, 1], 100: [0, 0, 1, 1.12] } })],
-      },
-      {
-        from: 4,
-        words: "A giant named Goliath shouts at God’s people, and they are afraid.",
-        seconds: 10,
-        parts: [
-          valley(),
-          someone("goliath", 272, { size: 168, y: 192, flip: true }),
-          someone("man_green_sad", 46, { size: 86 }),
-          someone("youth_rust_sad", 94, { size: 78 }),
-          someone("man_blue_sad", 140, { size: 84 }),
-        ],
-      },
-      {
-        from: 16,
-        words: "Every morning and every evening, Goliath comes out again. He does this for forty days!",
-        seconds: 14,
-        parts: [
-          valley(),
-          paint(shadow(0.42), { at: mornings }),
-          paint(starlight(14, 40), { at: mornings }),
-          someone("goliath", 180, { size: 168, y: 192 }),
-        ],
-      },
-      {
-        from: 17,
-        words:
-          "Jesse, David’s father, gives him roasted grain and ten loaves of bread to take to his brothers. There are ten cheeses for their commander too.",
-        seconds: 12,
-        parts: [
-          backdrop("hill_country_olive_fig_trees"),
-          someone("old_man_joyful", 66, { size: 114 }),
-          someone("david", 136, { size: 100, flip: true }),
-          put("grain_basket", 196, 190, 54),
-          put("bread_basket", 246, 192, 48),
-          paint(cheeses(306, 186)),
-        ],
-      },
-      {
-        from: 20,
-        words: "David gets up early. He leaves the sheep with a keeper, and off he goes!",
-        seconds: 10,
-        parts: [
-          backdrop("desert_road_dawn"),
-          paint(shadow(0.4), { at: leaves(5, 70) }),
-          someone("man_green", 62, { size: 110 }),
-          put("lamb", 118, 194, 52, { loop: "breathe" }),
-          put("lamb", 166, 190, 46, { loop: "breathe", wait: 2, flip: true }),
-          someone("david", 246, { size: 102 }),
-          put("bread_basket", 306, 192, 48),
-        ],
-      },
-      {
-        from: 31,
-        words:
-          "King Saul hears about David and sends for him. “Your servant will go and fight him!” David says.",
-        seconds: 9,
-        parts: [
-          backdrop("wilderness_desert_road"),
-          paint(tent(312, 170, 0.9)),
-          someone("saul_talking", 98, { size: 122 }),
-          someone("david_determined_sling", 204, { size: 100, flip: true }),
-        ],
-      },
-      {
-        from: 33,
-        words: "“You are just a boy,” Saul tells David. Goliath has been a fighter since he was young.",
-        seconds: 11,
-        parts: [
-          backdrop("wilderness_desert_road"),
-          paint(dreamCloud("valley_empty_hill", 236, 58, [142, 84]), { at: shows(20, 40) }),
-          put("goliath", 236, 96, 82, { ...air, at: shows(20, 40) }),
-          someone("saul_sad", 104, { size: 124 }),
-          someone("david_determined_sling", 196, { size: 84, flip: true }),
-        ],
-      },
-      {
-        from: 40,
-        words: "David picks five smooth stones from the stream.",
-        seconds: 7,
-        parts: [
-          backdrop("stream_ford"),
-          someone("david_determined_sling", 120, { size: 116 }),
-          paint(
-            [150, 162, 174, 156, 168]
-              .map(
-                (x, i) =>
-                  `<ellipse cx="${x}" cy="${184 + (i > 2 ? 7 : 0)}" rx="5.4" ry="4" fill="#b9b3a8" stroke="#5b3a1e" stroke-width="1.4"/>`,
-              )
-              .join(""),
-          ),
-        ],
-      },
-      {
-        from: 41,
-        words: "Goliath comes closer with his spear and shield. David says he comes in the name of the LORD.",
-        seconds: 10,
-        parts: [backdrop("david_faces_goliath")],
-      },
-      {
-        from: 48,
-        words: "David runs to meet him and slings a stone. It hits Goliath on the forehead!",
-        seconds: THROW_SECONDS,
-        parts: stoneHits(),
-      },
-      {
-        from: 49,
-        words: "Down goes the giant! Goliath falls facedown on the ground.",
-        seconds: FALL_SECONDS,
-        parts: giantIsDown(),
-      },
-      {
-        from: 52,
-        words: "God’s people shout. God has saved them!",
-        seconds: 8,
-        parts: [
-          valley(),
-          someone("david", 180, { size: 114 }),
-          someone("man_green", 92, { size: 104 }),
-          someone("man_blue", 268, { size: 102, flip: true }),
-          someone("youth_rust", 326, { size: 90, flip: true }),
-        ],
-      },
-    ],
+    davidPages(),
     4,
   );
 
@@ -1994,7 +1711,7 @@ const nathan = (chapter) =>
           "David is very sorry. He says he has sinned against the LORD, and Nathan tells him God has taken away his sin.",
         seconds: 11,
         parts: [
-          backdrop("stone_hall"),
+          backdrop("palace_throne"),
           paint(beam(214, 130), { at: shows(20, 50) }),
           someone("david_king_kneeling_sorry", 214, { size: 116 }),
           someone("elder_red", 98, { size: 110, bows: true }),
@@ -2024,6 +1741,7 @@ const calf = (chapter) =>
         seconds: 10,
         parts: [
           backdrop("wilderness_desert_road"),
+          paint(crowd(236, 152, 250, "glad")),
           someone("moses_angry_tablets", 76, { size: 128 }),
           someone("young_woman_joyful_gold", 160, { size: 92 }),
           put("gold_calf", 226, 190, 92, { shade: true }),
@@ -2041,7 +1759,13 @@ const calf = (chapter) =>
         from: 19,
         words: "The stone tablets lie in pieces. The people have done a great wrong.",
         seconds: 8,
-        parts: [backdrop("moses_broken_tablets_on_ground", { hush: true })],
+        parts: [
+          // From his sad face down to the pieces on the ground.
+          paint(`<image href="img/kids/moses_broken_tablets_tall.webp" width="360" height="360"/>`, {
+            held: [0, -150],
+            at: { "0-14": [0, -8], "64-100": [0, -158] },
+          }),
+        ],
       },
       {
         from: 31,
@@ -2071,7 +1795,7 @@ const rooftop = (chapter) =>
         from: 14,
         words: "Then David does something even worse. He has Uriah sent to the worst of the fighting.",
         seconds: 10,
-        parts: [backdrop("ancient_battle_armies_distance"), someone("soldier_standing", 180, { size: 108 })],
+        parts: [backdrop("ancient_battle_armies_distance"), someone("soldier_standing_worried", 180, { size: 108 }), put("israel_soldier_worried", 96, 178, 92, { loop: "breathe" }), put("israel_soldier", 262, 176, 90, { loop: "breathe" })],
       },
       {
         from: 27,
@@ -2107,11 +1831,12 @@ const bones = (chapter) =>
         seconds: 11,
         parts: [
           backdrop("wilderness_desert_road"),
+          paint(army(180, 156, 350)),
           paint(beam(180, 300), { at: shows(5, 40) }),
           ...[
             "soldier_standing",
             "young_man_standing",
-            "young_woman_standing_rust",
+            "soldier_standing",
             "young_man_standing_blue",
             "soldier_standing",
             "young_man_standing_gold",
@@ -2131,7 +1856,7 @@ const bones = (chapter) =>
         seconds: 11,
         parts: [
           backdrop("hill_country_olive_fig_trees"),
-          someone("ezekiel_prophet", 60, { size: 116 }),
+          someone("ezekiel", 60, { size: 116 }),
           someone("young_woman_joyful_plum", 134, { size: 98 }),
           someone("young_man_joyful_rust", 200, { size: 98, y: 192 }),
           someone("old_man_joyful", 268, { size: 102 }),
@@ -2298,7 +2023,7 @@ const cain = (chapter) =>
           backdrop("hill_country_olive_fig_trees"),
           put("wheat_and_barley", 70, 186, 104, { loop: "sway" }),
           put("wheat_and_barley", 286, 186, 108, { loop: "sway", wait: 2 }),
-          someone("james_son_of_zebedee", 168, { size: 118 }),
+          someone("cain", 168, { size: 118 }),
           put("vegetable_basket", 226, 198, 54),
           put("wheat_and_barley", 334, 200, 86, { loop: "sway", wait: 1 }),
         ],
@@ -2316,7 +2041,7 @@ const cain = (chapter) =>
         seconds: 9,
         parts: [
           backdrop("hills_dusk"),
-          someone("james_son_of_zebedee_angry", 112, { size: 114, mood: "blush" }),
+          someone("cain_angry", 112, { size: 114, mood: "blush" }),
           someone("reuben", 262, { size: 112, flip: true }),
         ],
       },
@@ -2328,7 +2053,7 @@ const cain = (chapter) =>
         parts: [
           backdrop("hill_country_olive_fig_trees"),
           paint(beam(180, 150)),
-          someone("james_son_of_zebedee_angry", 180, { size: 116 }),
+          someone("cain_angry", 180, { size: 116 }),
         ],
       },
       {
@@ -2338,7 +2063,7 @@ const cain = (chapter) =>
         parts: [
           backdrop("wilderness_desert_road"),
           put("grass", 58, 198, 76, { loop: "sway" }),
-          someone("james_son_of_zebedee_angry", 136, { size: 116 }),
+          someone("cain_angry", 136, { size: 116 }),
           someone("reuben", 220, { size: 114 }),
           put("grass", 304, 200, 72, { loop: "sway", wait: 2 }),
         ],
@@ -2358,7 +2083,7 @@ const cain = (chapter) =>
         parts: [
           backdrop("desert_dusk"),
           paint(beam(180, 150)),
-          someone("james_son_of_zebedee_angry", 180, { size: 114 }),
+          someone("cain_angry", 180, { size: 114 }),
         ],
       },
       {
@@ -2368,7 +2093,7 @@ const cain = (chapter) =>
         seconds: 11,
         parts: [
           backdrop("desert_dusk"),
-          someone("james_son_of_zebedee_worried", 178, { size: 116 }),
+          someone("cain_ashamed", 178, { size: 118 }),
           put("stones_bare", 76, 200, 82),
           put("grass", 292, 202, 58),
         ],
@@ -2381,7 +2106,7 @@ const cain = (chapter) =>
         parts: [
           backdrop("desert_dusk"),
           paint(beam(180, 170)),
-          someone("james_son_of_zebedee_worried", 180, { size: 118 }),
+          someone("cain_worried", 180, { size: 118 }),
         ],
       },
       {
@@ -2390,7 +2115,7 @@ const cain = (chapter) =>
         seconds: 10,
         parts: [
           backdrop("wilderness_desert_road"),
-          someone("james_son_of_zebedee_worried", 236, { size: 104 }),
+          someone("cain_ashamed", 236, { size: 104 }),
         ],
       },
       {
@@ -2398,12 +2123,10 @@ const cain = (chapter) =>
         words: "Cain has a son named Enoch. Then he builds a city, and he names it after his son.",
         seconds: 10,
         parts: [
-          backdrop("desert_road_dawn"),
-          paint(house(254, 172, 0.85)),
-          paint(house(326, 180, 0.75)),
-          someone("james_son_of_zebedee", 88, { size: 112 }),
-          someone("samuel_boy", 146, { size: 70, y: 192 }),
-          put("stones_bare", 190, 200, 58),
+          backdrop("flat_roof_home"),
+          someone("cain", 176, { size: 112 }),
+          someone("samuel_boy", 228, { size: 70, y: 192 }),
+          put("wall_builder", 304, 190, 92),
         ],
       },
       {
@@ -2553,10 +2276,7 @@ const writing = (chapter) =>
         seconds: 9,
         parts: [
           backdrop("persian_palace_room"),
-          someone("man_green", 84, { ...air, y: 182, size: 102, hops: true }),
-          someone("elder_red", 180, { ...air, y: 180, size: 102 }),
-          someone("man_blue", 276, { ...air, y: 182, size: 102, flip: true, talks: true }),
-          paint(table(180, 198, 290)),
+          ...[...seated(["man_green", 58], ["old_man_joyful", 118], ["man_blue", 246], ["official_plum", 306]), ["king_red_arm_out", 182, 122, { y: 178 }], feast("feast_table_2")].map(([name, x, size, options]) => put(name, x, options.y ?? 187, size, options)),
         ],
       },
       {
@@ -2566,7 +2286,7 @@ const writing = (chapter) =>
         seconds: 10,
         parts: [
           backdrop("persian_palace_room"),
-          someone("daniel_serious", 120, { size: 118, talks: true }),
+          someone("daniel_older_pointing", 120, { size: 122, talks: true }),
           someone("king_red_sad", 248, { size: 124, flip: true, shakes: true }),
         ],
       },

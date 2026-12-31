@@ -2,7 +2,7 @@
 // water, and the night the jars break.
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { fromTo, MOMENT, onFoot, puff, shaking, timeline, walking } from "./real-motion.js";
-import { altar, dreamCloud, flames, shaded, shine, starlight, tent } from "./scenery.js";
+import { altar, army, dreamCloud, flames, shaded, shine, starlight, tent } from "./scenery.js";
 
 const LEFT = { flip: true };
 const still = { loop: "" };
@@ -48,15 +48,16 @@ const pullsDown = () => [together([
 ], shaking(FALLS, 4.9, 2.5))];
 
 /* ---------- The wool ---------- */
-const WOOL = shaded(["#fffaf0", "#e2d2b4"], (fill) => `<path d="M-32 0 q -11 -13 7 -16 q 3 -12 17 -8 q 11 -11 23 0 q 16 -6 19 8 q 17 1 9 15 q -5 9 -19 5 q -13 8 -27 1 q -20 6 -29 -5 Z" fill="${fill}" stroke="#5b3a1e" stroke-width="1.8" stroke-linejoin="round"/><path d="M-22 -5 q 4 -5 8 0 q -3 4 -6 1 M-6 -14 q 5 -4 8 1 q -4 4 -6 0 M10 -6 q 4 -5 8 0 q -3 4 -6 1 M-8 -1 q 4 -4 7 0 M26 -8 q 4 -4 7 0" stroke="#bfa67c" stroke-width="1.6" fill="none" stroke-linecap="round"/>`);
-const wool = (x, y) => paint(`<g transform="translate(${x} ${y})">${WOOL}</g>`);
+// The wool, its lowest point at (0, 0).
+const WOOL = `<image href="img/kids/wool_fleece.webp" x="-38" y="-41" width="76" height="41.6"/>`;
+const wool = (x, y) => paint(`<g transform="translate(${x} ${y}) scale(1.25)">${WOOL}</g>`);
 const drop = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -5 C 3 -1, 4 1, 4 3 A 4 4 0 1 1 -4 3 C -4 1, -3 -1, 0 -5 Z" fill="#a5dcf2" stroke="#4a90ad" stroke-width="1"/>`;
 const wet = (list) => paint(list.map(([x, y]) => drop(x, y, 0.8)).join(""), { loop: "twinkle" });
 const SQUEEZE = 11;
 const wetWool = () => at("desert_road_dawn",
   someone("gideon", 112, { size: 118 }),
   paint(`<path d="M140 180 H 196 C 194 196, 182 200, 168 200 C 154 200, 142 196, 140 180 Z" fill="#b9753f" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><ellipse cx="168" cy="180" rx="28" ry="6" fill="#8ccbe0" stroke="${INK}" stroke-width="1.8"/>`),
-  paint(`<g transform="translate(164 154) scale(.86)">${WOOL}</g>`, { around: [164, 146], pace: "linear", held: [0, 0], at: timeline(SQUEEZE)(fromTo(0, SQUEEZE, 33), (t) => [0, 0, 1, 1, 4 * Math.sin(t * 3)]) }),
+  paint(`<g transform="translate(168 164) scale(.84)">${WOOL}</g>`, { around: [164, 146], pace: "linear", held: [0, 0], at: timeline(SQUEEZE)(fromTo(0, SQUEEZE, 33), (t) => [0, 0, 1, 1, 4 * Math.sin(t * 3)]) }),
   ...[[154, 0.6], [168, 1.3], [178, 2], [160, 3.1], [172, 3.9], [156, 4.8], [176, 5.6], [165, 6.5]].map(([x, start]) => paint(drop(x, 160), { pace: "linear", held: [0, 0, 0], at: timeline(SQUEEZE)([0, start - MOMENT, start, start + 0.4, start + 0.4 + MOMENT, SQUEEZE], (t) => [0, t <= start ? 0 : 20, t < start || t > start + 0.41 ? 0 : 1]) })),
 );
 const dryWool = () => at("desert_road_dawn",
@@ -66,7 +67,10 @@ const dryWool = () => at("desert_road_dawn",
 
 /* ---------- Three hundred men ---------- */
 const HOME = 12;
+// Row behind row, they turn around and go.
+const goHome = (seconds) => walking(seconds, [paint(army(250, 154, 330))], [[1.4, 0, 154], [seconds - 0.8, 300, 146]], { step: 0.5, hop: 1.2, inside: true, held: [60, 0] });
 const manyGoHome = () => at("wilderness_desert_road",
+  goHome(HOME),
   walking(HOME, [["man_blue", 196, 100], ["young_man_troubled", 240, 96], ["servant_male_jug", 284, 94], ["young_man_standing_gold", 328, 92]].map(([name, x, size]) => put(name, x, 194, size, still)), [[2, 0, 194], [10.6, 230, 194]], { step: 0.5, hop: 1.8, inside: true, held: [0, 0] }),
   someone("gideon_worried", 62, { size: 118 }), someone("man_green", 130, { size: 106 }),
 );
@@ -129,10 +133,10 @@ const PAGES = {
     { from: 39, words: "“Please allow me one more test,” Gideon asks. The next morning the ground is all wet, and only the wool is dry!", seconds: 10, parts: dryWool() },
   ],
   "JDG.7": [
-    { from: 2, words: "“You have too many men,” God tells Gideon. God wants everyone to know that He is the One who saves them.", seconds: 10, parts: at("wilderness_desert_road", ...men([["gideon", 72, 118], ["man_green", 146, 104, LEFT], ["man_blue", 196, 102, LEFT], ["youth_rust", 242, 92, LEFT], ["young_man_troubled", 286, 98, LEFT], ["servant_male_jug", 330, 96, LEFT]])) },
+    { from: 2, words: "“You have too many men,” God tells Gideon. God wants everyone to know that He is the One who saves them.", seconds: 10, parts: at("wilderness_desert_road", paint(army(180, 154, 350)), ...men([["gideon", 72, 118], ["man_green", 146, 104, LEFT], ["man_blue", 196, 102, LEFT], ["youth_rust", 242, 92, LEFT], ["young_man_troubled", 286, 98, LEFT], ["servant_male_jug", 330, 96, LEFT]])) },
     { from: 3, words: "So Gideon says that everyone who is afraid may go home. Twenty-two thousand men go home! Ten thousand stay.", seconds: HOME, parts: manyGoHome() },
     { from: 5, words: "That is still too many! At the water, most of the men kneel down to drink. Only three hundred lift the water in their hands.", seconds: DRINK, parts: drinkers() },
-    { from: 7, words: "“With the three hundred men,” God says, “I will save you.” All the others go home.", seconds: 10, parts: at("hills_dusk", ...men([["gideon", 86, 120], ["man_green", 170, 106, LEFT], ["man_blue", 230, 104, LEFT], ["youth_rust", 286, 94, LEFT]])) },
+    { from: 7, words: "“With the three hundred men,” God says, “I will save you.” All the others go home.", seconds: 10, parts: at("hills_dusk", goHome(10), ...men([["gideon", 86, 120], ["man_green", 170, 106, LEFT], ["man_blue", 230, 104, LEFT], ["youth_rust", 286, 94, LEFT]])) },
     { from: 12, words: "At night Gideon creeps close to the big camp with his helper. There are so many tents, and too many camels to count!", seconds: 11, parts: at("hills_night", paint(starlight(), { loop: "twinkle" }), ...camp(), put("camel", 246, 176, 58, { loop: "breathe" }), put("camel", 304, 180, 62, { loop: "breathe" }), someone("youth_rust", 36, { size: 92 }), someone("gideon", 94, { size: 114 })) },
     { from: 13, words: "He hears a man tell his friend about a dream. A loaf of bread came tumbling into the camp and knocked over a tent! “God has delivered Midian,” says the friend.", seconds: ROLLS, parts: breadDream() },
     { from: 15, words: "Now Gideon is not afraid. He bows down and worships God. Then he goes back and wakes up his men.", seconds: 10, parts: at("hills_night", paint(starlight(), { loop: "twinkle" }), paint(shine(126, 120, 100, "#cfe0ff", 0.5), { loop: "glow" }), put("gideon", 126, 194, 118, { ...still, around: [126, 194], held: [0, 0, 1, 1, 14], at: timeline(10)([0, 1, 2.6, 7.6, 9, 10], (t) => [0, 0, 1, 1, t > 2 && t < 8 ? 15 : 0]) }), someone("youth_rust", 226, { size: 94, ...LEFT })) },

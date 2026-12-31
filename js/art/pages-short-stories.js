@@ -5,7 +5,7 @@
 //   becomes: the face they change to on the page
 import { pressOn, theRace } from "./the-letters.js";
 import { backdrop, changes, paint, someone, storybook } from "./picture-book.js";
-import { FIRE_PILLAR, beam, moon, rain, shaded, starlight, sun } from "./scenery.js";
+import { FIRE_PILLAR, army, beam, crowd, moon, rain, shaded, starlight, sun } from "./scenery.js";
 
 const LEFT = { flip: true };
 
@@ -695,7 +695,7 @@ const SCENES = [
     "Sun and moon, sea creatures, snow and wind, trees, animals, kings and children: praise the LORD!",
     "nile_shore",
     [
-      ["whale", 226, 46, { y: 74, shade: false, loop: "float" }],
+      ["whale", 226, 46, { y: 78, shade: false, loop: "float" }],
       ["cow", 60, 82],
       ["girl_joyful", 134, 90, { hops: true }],
       ["boy_standing", 198, 86, { hops: true, start: 2 }],
@@ -848,7 +848,7 @@ const SCENES = [
     "Ezekiel sees a vision",
     "By a river in Babylon, the heavens open, and Ezekiel sees a bright, shining vision of God’s glory.",
     "nile_bank",
-    [["ezekiel_prophet", 128, 116]],
+    [["ezekiel", 128, 116]],
     { light: 240 },
   ],
   [
@@ -1024,7 +1024,7 @@ const SCENES = [
     "Paul says that nothing in all the world can keep us away from the love of God in Christ Jesus.",
     "hills_dusk",
     [
-      ["paul", 126, 116, { talks: true }],
+      ["paul_speaking", 126, 116, { talks: true }],
       ["young_woman_joyful_gold", 206, 106, LEFT],
       ["boy_standing", 262, 84, { ...LEFT, hops: true }],
     ],
@@ -1090,9 +1090,7 @@ const SCENES = [
     "Paul says that we are saved by grace, through faith. It is a gift from God, not something we earn.",
     "home_room",
     [
-      ["paul", 126, 116, { talks: true }],
-      ["scroll_on_reading_stand", 188, 62, { y: 194, loop: "" }],
-      ["young_woman_joyful_blue", 252, 106, LEFT],
+      ["paul_writing", 176, 196, { y: 198, loop: "" }],
     ],
   ],
   [
@@ -1182,7 +1180,7 @@ const SCENES = [
     "2TI.4",
     "I have finished the race",
     "Paul is a prisoner, and he knows his life is almost over. He has kept the faith, and the Lord stays by his side.",
-    "stone_hall",
+    "roman_prison",
     [
       ["paul_sad", 160, 116, { bows: true }],
       ["scroll_on_reading_stand", 220, 62, { y: 194, loop: "" }],
@@ -1262,7 +1260,7 @@ const SCENES = [
     "Peter says to give all your worries to God, because He cares for you.",
     "hills_dusk",
     [
-      ["peter_open", 126, 114, { talks: true }],
+      ["peter_reaching", 126, 114, { talks: true }],
       ["boy_scared", 210, 86, LEFT],
       ["young_woman_standing_blue", 270, 104, LEFT],
     ],
@@ -1273,7 +1271,7 @@ const SCENES = [
     "Peter writes to people who believe in Jesus. God has given them everything they need to live His way, he says.",
     "home_room",
     [
-      ["peter_open", 108, 118, { talks: true }],
+      ["peter_reaching", 108, 118, { talks: true }],
       ["scroll_on_reading_stand", 196, 66, { y: 194, loop: "" }],
     ],
   ],
@@ -1326,7 +1324,7 @@ const SCENES = [
     "REV.7",
     "People from every nation",
     "John sees a crowd too big to count, from every nation. They praise God, and He will wipe away every tear.",
-    "hills_dusk",
+    "heaven",
     [
       ["ethiopian_eunuch", 54, 108, { hops: true, start: 3 }],
       ["young_woman_joyful_blue", 120, 106],
@@ -1334,7 +1332,7 @@ const SCENES = [
       ["girl_joyful", 238, 84, { hops: true }],
       ["young_man_joyful_rust", 300, 106, { ...LEFT, hops: true, start: 2 }],
     ],
-    { light: 180 },
+    { many: "glad", light: 180 },
   ],
 ];
 
@@ -1366,12 +1364,20 @@ const IN_SKY = {
     ),
 };
 
+// many: how the crowd behind the people feels ("calm", "glad", "worried"), or whose army it is ("israel", "enemy").
+// Every other page sees the crowd from its other side, so it does not look the same each time.
+const manyPeople = (many, cast) => {
+  const drawn = (/israel|enemy/.test(many) ? army : crowd)(180, 156, 350, many);
+  return cast.length % 2 ? drawn : `<g transform="matrix(-1 0 0 1 360 0)">${drawn}</g>`;
+};
+
 // Draws one of them: something behind, the people, something in front, and a light or a darkness over it.
-export const drawScene = ([place, cast, { behind, front, light, dark, fire, wet, hush } = {}]) => [
+export const drawScene = ([place, cast, { many, behind, front, light, dark, fire, wet, hush } = {}]) => [
   backdrop(place, { hush }),
-  ...(dark ? [paint(`<rect width="360" height="200" fill="#1c1a33" opacity="${dark}"/>`)] : []),
-  ...(light ? [paint(beam(light, 170))] : []),
+  ...(dark ? [paint(`<rect width="360" height="200" fill="#1c1a33" opacity="${dark}"/>`, { light: true })] : []),
+  ...(light ? [paint(beam(light, 170), { light: true })] : []),
   ...(fire ? [paint(FIRE_PILLAR, { loop: "flicker" })] : []),
+  ...(many ? [paint(manyPeople(many, cast))] : []),
   ...(behind ? [paint(behind)] : []),
   ...cast.flatMap(([name, x, size, { becomes, ...options } = {}]) => {
     if (IN_SKY[name]) return paint(IN_SKY[name](x, 34), { loop: options.loop });
@@ -1387,7 +1393,9 @@ export const pagesOf = (pages) =>
   pages.map(([from, words, ...scene]) => ({
     from,
     words,
-    ...(scene[0].parts
+    ...(typeof scene[0] === "function"
+      ? scene[0]()
+      : scene[0].parts
       ? scene[0]
       : { seconds: Math.max(8, Math.round(words.length / 13)), parts: drawScene(scene) }),
   }));

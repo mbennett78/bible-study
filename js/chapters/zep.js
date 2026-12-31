@@ -20,7 +20,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["robertson", "baker2"] 
     v: [
       ["1:1", "In the days of Josiah son of Amon", "Zephaniah, a descendant of King Hezekiah, prophesied in the days of King Josiah, probably before or during Josiah's great reform (2 Kings 22-23)."],
       ["1:5", "Those who bow down... swear by the LORD but also swear by Milcom", "Some bowed to the stars on their rooftops, and others swore by the LORD and also by Milcom, an Ammonite god. God will not share their loyalty."],
-      ["1:12", "Men who are stagnant in spirit, who say, \"The LORD will do nothing, either good or bad\"", "God will search Jerusalem with lamps and punish those who are settled and complacent, who say the LORD will do nothing, good or bad."],
+      ["1:12", "Men settled in complacency, who say, \"The LORD will do nothing, either good or bad\"", "God will search Jerusalem with lamps and punish those who are settled and complacent, who say the LORD will do nothing, good or bad."],
       ["1:14", "The great Day of the LORD is near", "The great day of the LORD is near and coming fast. This is the central theme of Zephaniah."],
       ["1:18", "Neither their silver nor their gold will be able to deliver them", "Neither their silver nor their gold will be able to save them on the day of the LORD's anger."],
     ],

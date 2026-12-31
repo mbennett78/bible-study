@@ -381,7 +381,7 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
     v: [
       ["23:1", "I have conducted myself before God in all good conscience to this day", "Before the council Paul says he has lived with a clear conscience before God. The high priest has him struck on the mouth."],
       ["23:6", "It is because of my hope in the resurrection of the dead that I am on trial", "The council was split between Pharisees, who believed in resurrection, and Sadducees, who did not. Paul says the real issue is the resurrection."],
-      ["23:11", "Take courage... also you must testify in Rome", "That night the Lord stood beside Paul and told him to take courage. He would testify about Jesus in Rome too."],
+      ["23:11", "You must testify in Rome", "That night the Lord stood beside Paul and told him to take courage. He would testify about Jesus in Rome too."],
       ["23:16", "When the son of Paul's sister heard about the plot", "More than forty men swore to kill Paul (23:12-13). His nephew overheard the plan and warned the commander."],
     ],
     bg: [
@@ -420,13 +420,13 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
     refs: [["ACT.23", "Acts 23:11", "You must witness at Rome"], ["ACT.9", "Acts 9:15", "Before kings"], ["MAT.10", "Matthew 10:18", "Before governors and kings"]],
   },
   26: {
-    intro: "Before King Agrippa, Paul tells his story one more time: his strict life as a Pharisee, his fury against believers, and the light brighter than the sun on the Damascus road. Jesus sent him \"to open their eyes, so that they may turn from darkness to light and from the power of Satan to God.\" \"I was not disobedient to the heavenly vision.\" Festus shouts, \"You are insane, Paul!\" Paul replies that these things were \"not done in a corner.\" Agrippa says, \"In such a short time to become a Christian?\" Paul wishes all who hear him would become as he is, \"except for these chains.\"",
+    intro: "Before King Agrippa, Paul tells his story one more time: his strict life as a Pharisee, his fury against believers, and the light brighter than the sun on the Damascus road. Jesus sent him \"to open their eyes, so that they may turn from darkness to light and from the power of Satan to God.\" \"I was not disobedient to the heavenly vision.\" Festus shouts, \"You are insane, Paul!\" Paul replies that these things were \"not done in a corner.\" Agrippa answers, \"Can you persuade me in such a short time to become a Christian?\" Paul wishes all who hear him would become as he is, \"except for these chains.\"",
     v: [
       ["26:18", "To open their eyes so that they may turn from darkness to light", "Jesus' charge to Paul: open eyes, bring people from darkness to light and from Satan's power to God, so they receive forgiveness."],
       ["26:19", "I was not disobedient to the heavenly vision", "Paul tells a king that since the Damascus road he has simply obeyed what Jesus told him to do."],
       ["26:22", "I am saying nothing beyond what the prophets and Moses said would happen", "Paul insists he teaches nothing new: Moses and the prophets foretold a Messiah who would suffer and rise (26:23)."],
       ["26:26", "It was not done in a corner", "Jesus' death and resurrection happened in public, in Jerusalem, and could be checked. The king knew about them."],
-      ["26:28", "In such a short time to become a Christian?", "Agrippa brushes Paul off, perhaps half-joking, perhaps half-moved. \"Christian\" was still a new name (Acts 11:26)."],
+      ["26:28", "Can you persuade me in such a short time to become a Christian?", "Agrippa brushes Paul off, perhaps half-joking, perhaps half-moved. \"Christian\" was still a new name (Acts 11:26)."],
       ["26:29", "Except for these chains", "Paul, standing in chains, wishes everyone listening could have what he has, everything except the chains."],
     ],
     bg: [

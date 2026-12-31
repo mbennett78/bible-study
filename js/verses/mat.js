@@ -551,7 +551,7 @@ export default {
         ["mhenry", "\"Those whom Christ intends for, and calls to, any work, he first prepares.\""],
       ],
     },
-    { v: [5, 15], head: "Freely you received, freely give",
+    { v: [5, 15], head: "Freely you have received; freely give",
       text: "This first trip was short and only to Israel. After He rose, Jesus sent them to all nations (28:19). They are to travel light, trust God for what they need, and give help away without charging for it.",
       old: [
         ["fourfold", "\"His second commission impelled them to go everywhere.\""],
@@ -1044,7 +1044,7 @@ export default {
         ["jfb", "Some, \"to do God's work better, deliberately choose this state.\""],
       ],
     },
-    { v: [13, 15], head: "Let the children come",
+    { v: [13, 15], head: "Let the little children come",
       text: "The disciples think Jesus is too busy for children. He isn't. He lays His hands on them and says the kingdom belongs to people like that.",
       agree: "Jesus loves children.",
       old: [
@@ -1361,7 +1361,7 @@ export default {
         ["moody", "\"See that you improve faithfully the talent God has given you.\""],
       ],
     },
-    { v: [31, 40], head: "You did it to Me",
+    { v: [31, 40], head: "You did for Me",
       text: "The King thanks people for feeding, welcoming, clothing and visiting Him, and they can't remember doing it. They were only being kind. He takes it as done to Himself.",
       sides: { ask: "Are we saved by helping people?",
         share: "Christians agree that we are saved by God's grace, that Jesus cares deeply about people in need, and that real faith shows itself in love.",

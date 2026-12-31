@@ -33,7 +33,7 @@ export default {
       ],
       today: [{ who: "Mark Copeland", say: "Being sorry has to be on the inside, and not only something that people can see.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/mp/mp_03.htm" }],
     },
-    { v: [18, 27], head: "I will give back the years",
+    { v: [18, 27], head: "I will repay you for the years",
       text: "God feels sorry for His people. He'll send rain and food, and He promises to give back the years that the locusts ate.",
       old: [
         ["gill", "He says that one line here can also be read \"he hath given you the teacher of righteousness\"."],

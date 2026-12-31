@@ -13,6 +13,7 @@ const SAVED = {
   nasbBibleId: "x",
   setup: { done: true },
   merryChristmas: true,
+  welcomedBack: true, // on a slow machine that window can open over the card
   wordTipSeen: true,
   buddyMet: true,
   last: { book: "RUT", chapter: 2 },

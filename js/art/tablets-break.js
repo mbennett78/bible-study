@@ -51,8 +51,7 @@ function chip(size, [x, y], [toX, toY], high, turns) {
 
 const dustAt = (...where) => puff(BREAK_SECONDS, ...where, HIT - 0.06);
 
-// "He throws the tablets down, and they break."
-export const tabletsBreak = () => [
+const shaken = () =>
   together(
     [
       backdrop("calf_camp"),
@@ -74,5 +73,17 @@ export const tabletsBreak = () => [
       ),
     ],
     shaking(BREAK_SECONDS, HIT, 2.4),
-  ),
+  );
+
+// "He throws the tablets down, and they break." The painting fills the page: first his face and his hands, then
+// down with the stones to the ground.
+const CLOSE = 1.93;
+const closeTo = (top) => [0, (100 - top) * CLOSE - 100, 1, CLOSE];
+const ease = (t) => t * t * (3 - 2 * t);
+export const tabletsBreak = () => [
+  together([shaken()], {
+    around: [180, 100],
+    held: closeTo(89),
+    at: breaking([0, GO, ...fromTo(GO, HIT + 0.25, 10), BREAK_SECONDS], (t) => closeTo(22 + 67 * ease(Math.min(1, Math.max(0, (t - GO) / (HIT + 0.25 - GO)))))),
+  }),
 ];

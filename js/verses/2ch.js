@@ -211,7 +211,7 @@ export default {
     },
   ],
   20: [
-    { v: [1, 19], head: "We don't know what to do",
+    { v: [1, 19], head: "We do not know what to do",
       text: "Three armies are coming. Jehoshaphat prays in front of all the families, and he says that they don't know what to do, but they are looking to God.",
       old: [
         ["gill", "God said that the battle was His, and \"therefore they had nothing to fear.\""],

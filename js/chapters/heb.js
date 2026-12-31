@@ -29,7 +29,7 @@ export default makeBook({ lang: "Greek", sources, use: ["lane", "bruceH"] }, {
   1: {
     intro: "\"God spoke to our fathers through the prophets. But in these last days He has spoken to us by His Son.\" The Son is heir of all things, through whom God made the world. \"The Son is the radiance of God's glory and the exact representation of His nature, upholding all things by His powerful word.\" After making purification for sins, He sat down at the right hand of the Majesty on high. Then a chain of Old Testament quotations shows the Son is far greater than the angels: angels worship Him, and God says to the Son, \"Your throne, O God, endures forever and ever.\"",
     v: [
-      ["1:1", "God... God spoke to our fathers through the prophets", "God spoke to His people for centuries through the prophets, a piece at a time and in many ways: visions, stories, laws and songs."],
+      ["1:1", "God spoke to our fathers through the prophets", "God spoke to His people for centuries through the prophets, a piece at a time and in many ways: visions, stories, laws and songs."],
       ["1:2", "In these last days He has spoken to us by His Son", "Now God has spoken through His Son, the heir of all things and the One through whom He made the world. Jesus is God's fullest word."],
       ["1:3", "The Son is the radiance of God's glory and the exact representation of His nature", "Jesus shines with God's own glory and is the exact likeness of who God is. He holds the universe together and made purification for sins."],
       ["1:6", "Let all God's angels worship Him", "Quoting Deuteronomy 32:43 in the Greek Old Testament. Angels do not receive worship; they worship the Son."],

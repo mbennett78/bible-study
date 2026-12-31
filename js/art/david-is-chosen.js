@@ -10,7 +10,7 @@ const still = { loop: "" };
 const at = (place, ...parts) => [backdrop(place), ...parts];
 const INK = "#4a2c18";
 const HILLS = "hill_country_olive_fig_trees";
-const SAMUEL = "elder_red";
+const SAMUEL = "samuel_old";
 const JESSE = "old_man_joyful";
 
 // The horn of oil, lying in an open hand at (0, 0) with its wide end to the right.

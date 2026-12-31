@@ -160,6 +160,7 @@ const HILLSIDE = [
     ["girl_joyful", 262, 86, LEFT],
     ["man_blue", 316, 106, LEFT],
   ],
+  { many: "calm" },
 ];
 const child = (x, options) => ["girl_joyful", x, 90, options];
 
@@ -571,7 +572,7 @@ export const WHOLE_PASSAGES = {
         "ancient_city_street",
         [
           ["man_blue", 104, 112, { talks: true }],
-          ["stones_bare", 190, 84, { y: 194, loop: "" }],
+          ["building_stones", 190, 96, { y: 197, loop: "" }],
           ["youth_rust", 276, 98, { ...LEFT, comes: 1 }],
         ],
       ],
@@ -917,7 +918,7 @@ export const WHOLE_PASSAGES = {
         "temple_courtyard",
         [
           ["jesus", 136, 122, { talks: true }],
-          ["zechariah_priest_neutral", 244, 114, LEFT],
+          ["leader_gray", 244, 114, LEFT],
         ],
       ],
     ],
@@ -1102,22 +1103,21 @@ export const WHOLE_PASSAGES = {
         1,
         "“If I speak in the tongues of men and of angels, but have not love, I am only a ringing gong or a clanging cymbal.”",
         "ancient_city_street",
-        [["paul", 180, 118, { talks: true }]],
+        [["paul_speaking", 180, 118, { talks: true }]],
       ],
       [
         2,
         "“If I have the gift of prophecy and can fathom all mysteries and all knowledge,”",
         "home_room",
         [
-          ["paul", 126, 114, { talks: true }],
-          ["scroll_on_reading_stand", 212, 66, { y: 194, loop: "" }],
+          ["paul_writing", 176, 196, { y: 198, loop: "" }],
         ],
       ],
       [
         2,
         "“and if I have absolute faith so as to move mountains, but have not love, I am nothing.”",
         "wilderness_desert_road",
-        [["paul", 180, 116, { talks: true }]],
+        [["paul_speaking", 180, 116, { talks: true }]],
       ],
       [
         3,
@@ -1172,7 +1172,7 @@ export const WHOLE_PASSAGES = {
         8,
         "“where there is knowledge, it will be dismissed. For we know in part and we prophesy in part, but when the perfect comes, the partial passes away.”",
         "desert_road_dawn",
-        [["paul", 180, 116, { talks: true }]],
+        [["paul_speaking", 180, 116, { talks: true }]],
         { light: 180 },
       ],
       [
@@ -1181,7 +1181,7 @@ export const WHOLE_PASSAGES = {
         "ancient_city_street",
         [
           ["boy_standing", 124, 88, { hops: true }],
-          ["paul", 236, 116, { ...LEFT, talks: true }],
+          ["paul_speaking", 236, 116, { ...LEFT, talks: true }],
         ],
       ],
       [
@@ -1197,7 +1197,7 @@ export const WHOLE_PASSAGES = {
         "hills_night",
         [
           ["stars", 180, 60],
-          ["paul", 180, 116, { talks: true }],
+          ["paul_speaking", 180, 116, { talks: true }],
         ],
         { light: 180 },
       ],
@@ -1288,27 +1288,27 @@ export const WHOLE_PASSAGES = {
         11,
         "“Put on the full armor of God, so that you can make your stand against the devil’s schemes.”",
         "hills_dusk",
-        [["joshua_armored_neutral", 180, 122, { comes: -1 }]],
+        [["armor_soldier", 180, 128, { comes: -1 }]],
         { light: 180 },
       ],
       [
         12,
         "“For our struggle is not against flesh and blood, but against the rulers, against the authorities,”",
         "ancient_fortress_gate",
-        [["joshua_armored_neutral", 180, 122]],
+        [["armor_soldier", 180, 128]],
       ],
       [
         12,
         "“against the powers of this world’s darkness, and against the spiritual forces of evil in the heavenly realms.”",
         "dark_valley",
-        [["joshua_armored_neutral", 180, 122]],
+        [["armor_soldier", 180, 128]],
         { light: 180 },
       ],
       [
         13,
         "“Therefore take up the full armor of God, so that when the day of evil comes, you will be able to stand your ground, and having done everything, to stand.”",
         "dark_valley",
-        [["joshua_armored_battle_ready", 180, 122]],
+        [["armor_soldier", 180, 128]],
         { light: 180 },
       ],
       [
@@ -1321,7 +1321,7 @@ export const WHOLE_PASSAGES = {
         15,
         "“and with your feet fitted with the readiness of the gospel of peace.”",
         "wilderness_desert_road",
-        [["joshua_armored_neutral", 180, 122, { comes: -1 }]],
+        [["armor_soldier", 180, 128, { comes: -1 }]],
       ],
       [
         16,
@@ -1339,7 +1339,11 @@ export const WHOLE_PASSAGES = {
         18,
         "“Pray in the Spirit at all times, with every kind of prayer and petition.”",
         "hills_dusk",
-        [["joshua_armored_prayer", 180, 118, { bows: true }]],
+        [
+          ["old_woman_standing", 86, 104],
+          ["bearded_man_kneeling", 180, 112, { bows: true }],
+          ["young_man_kneeling_rust", 268, 98, { ...LEFT, bows: true, start: 2 }],
+        ],
         { light: 180 },
       ],
       [
@@ -1348,7 +1352,7 @@ export const WHOLE_PASSAGES = {
         "hills_night",
         [
           ["stars", 180, 60],
-          ["joshua_armored_prayer", 180, 118, { bows: true }],
+          ["bearded_man_kneeling", 180, 118, { bows: true }],
         ],
         { light: 180 },
       ],

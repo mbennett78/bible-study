@@ -728,7 +728,7 @@ export default {
       ],
       today: [{ who: "Bob Utley", say: "The ones who came to take things have everything taken from them.", url: "https://archive.org/details/YouCanUnderstandTheBibleEzekiel" }],
     },
-    { v: [21, 29], head: "I will not hide My face",
+    { v: [21, 29], head: "I will no longer hide My face",
       text: "God explains why His people were sent away. Now He'll bring every one of them home and pour out His Spirit on them.",
       old: [
         ["mhenry", "\"God's present mercies are pledges and assurances of further mercies.\""],

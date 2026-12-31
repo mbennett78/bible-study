@@ -32,7 +32,7 @@ export const heaving = (seconds, wild = () => 1, y = 158) =>
 // Water breaking over the front of the ship each time it dips.
 const breaking = (seconds, times) => [64, 300].flatMap((x, side) => {
   const mine = times.filter((_, i) => i % 2 === side);
-  return mine.length ? splash(seconds, [x, 178], mine, { high: 44, wide: 34, drops: 10 }) : [];
+  return mine.length ? splash(seconds, [x, 184], mine, { high: 34, wide: 40, drops: 8 }) : [];
 });
 
 // "Such a violent storm arose that the ship was in danger of breaking apart."
@@ -50,15 +50,15 @@ export const sailing = (parts, from) =>
   together([drawn("jonah_ship", WHOLE), ...parts], { pace: "linear", around: SHIP, held: [0, 0], at: timeline(SAILS_SECONDS)(fromTo(0, SAILS_SECONDS, 80), (t) => [from * (1 - ease(t / 7)), 1.8 * Math.sin(t * 1.3), 1, 1, 1.3 * Math.sin(t * 1.3 + 1)]) });
 export const quietSea = (...parts) => [backdrop("calm_sea"), ...parts, paint(waves("calm_waves", 166), { loop: "drift", wait: 8 })];
 export const runsAway = () => quietSea(sailing([aboard(WHOLE, "sailor_rope", 440, 66), aboard(WHOLE, "jonah", 960, 68)], -210));
-export const sailorsThankful = () => quietSea(paint(beam(184, 170)), sailing([aboard(WHOLE, "sailor_rope", 440, 66), aboard(WHOLE, "young_man_kneeling_green", 800, 60), aboard(WHOLE, "sailor_worried", 1010, 66, LEFT)], 0));
+export const sailorsThankful = () => quietSea(paint(beam(184, 170)), sailing([aboard(WHOLE, "sailor_rope", 440, 66), aboard(WHOLE, "bearded_man_kneeling", 800, 58), aboard(WHOLE, "ship_captain", 1010, 66, LEFT)], 0));
 
 // "So they cast lots, and the lot fell on Jonah." Little stones fall on the deck; the last one stops at his feet.
 export const theLot = () => {
   const move = timeline(STORM_SECONDS);
   const stone = (start, from, to, color) => {
-    const [x, y] = CLOSE.spot(to, DECK + 14);
+    const [x, y] = CLOSE.spot(to, DECK + 3);
     const far = ((from - to) * CLOSE.wide) / 1400;
-    return paint(`<ellipse cx="${x}" cy="${y}" rx="4.6" ry="3.6" fill="${color}" stroke="#4a3a30" stroke-width="1.2"/>`, {
+    return paint(`<ellipse cx="${x}" cy="${y}" rx="5.6" ry="4.2" fill="${color}" stroke="#4a3a30" stroke-width="1.2"/>`, {
       pace: "linear",
       held: [0, 0],
       at: move([0, start - MOMENT, ...fromTo(start, start + 1.5, 24), STORM_SECONDS], (t) => {
