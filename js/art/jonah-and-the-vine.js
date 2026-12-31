@@ -1,7 +1,7 @@
 // Outside Nineveh (Jonah 4): Jonah's little shelter, the vine that grows up in a night, the worm, and the hot wind.
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { ease, fromTo, timeline } from "./real-motion.js";
-import { beam } from "./scenery.js";
+import { beam, prop } from "./scenery.js";
 
 const FOOT = [262, 196]; // where the vine comes out of the ground
 const painted = (name, x, y, wide, high) => `<image href="img/kids/${name}.webp" x="${x}" y="${y}" width="${wide}" height="${high}"/>`;
@@ -11,7 +11,7 @@ const DRY = painted("jonah_vine_dry", 112, 0, 188, 200);
 // The great city, far away, or nearer; x: its left side, foot: where it stands.
 const nineveh = (x, foot, wide) => paint(painted("nineveh_far", x, foot - wide * 0.45, wide, wide * 0.45));
 // A few poles with branches on top.
-const SHELTER = `<path d="M34 194 L 40 92 M132 194 L 126 92" stroke="#5b3a1e" stroke-width="7" stroke-linecap="round"/><path d="M34 194 L 40 92 M132 194 L 126 92" stroke="#a4764a" stroke-width="4" stroke-linecap="round"/><path d="M22 96 L 144 96" stroke="#5b3a1e" stroke-width="8" stroke-linecap="round"/><path d="M22 96 L 144 96" stroke="#a4764a" stroke-width="5" stroke-linecap="round"/>${Array.from({ length: 15 }, (_, i) => `<path d="M${18 + i * 9} ${95 - (i % 3) * 2} q ${4 + (i % 4)} -14 ${14 + (i % 3) * 2} -${15 + (i % 4) * 2}" fill="none" stroke="#6b5a2c" stroke-width="4.6" stroke-linecap="round"/><path d="M${18 + i * 9} ${95 - (i % 3) * 2} q ${4 + (i % 4)} -14 ${14 + (i % 3) * 2} -${15 + (i % 4) * 2}" fill="none" stroke="${i % 2 ? "#b9a45a" : "#9c8f4a"}" stroke-width="3" stroke-linecap="round"/>`).join("")}`;
+const SHELTER = prop("leafy_shelter", 14, 66, 152, 132);
 const outside = (...parts) => [backdrop("desert_hills"), nineveh(184, 116, 104), paint(SHELTER), ...parts];
 const jonah = (name, x = 176, options) => someone(name, x, { y: 194, size: 106, ...options });
 
@@ -32,7 +32,7 @@ export const vineGrows = () => {
 
 // "God appointed a worm that attacked the plant so that it withered." It comes along the ground, inch by inch.
 export const WORM_SECONDS = 13;
-const WORM = `<g stroke="#5d6f24" stroke-width="1.2">${[0, 6, 12, 18].map((x, i) => `<circle cx="${x}" cy="${-5 - (i === 1 || i === 2 ? 2 : 0)}" r="5" fill="${i % 2 ? "#c9d86a" : "#b3c653"}"/>`).join("")}<circle cx="25" cy="-8" r="6.4" fill="#d7e47c"/></g><circle cx="27" cy="-9.4" r="1.5" fill="#33261a"/><path d="M25.6 -5.4 q 2 1.6 4 .2" fill="none" stroke="#33261a" stroke-width=".9" stroke-linecap="round"/><path d="M23 -14 l-1.6 -4 M27 -14.2 l1 -4" stroke="#5d6f24" stroke-width="1.1" stroke-linecap="round"/>`;
+const WORM = prop("worm", -9, -22.2, 44.4, 26.2);
 export const wormComes = () => {
   const move = timeline(WORM_SECONDS);
   const EATS = 4.6;

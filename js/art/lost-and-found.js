@@ -2,7 +2,7 @@
 import { seenFrom } from "./camera.js";
 import { backdrop, changes, paint, put, someone, storybook } from "./picture-book.js";
 import { fromTo, timeline, walking } from "./real-motion.js";
-import { shaded, shine, starlight, prop } from "./scenery.js";
+import { crowd, shaded, shine, starlight, prop } from "./scenery.js";
 import { silver } from "./zacchaeus.js";
 
 const LEFT = { flip: true };
@@ -149,7 +149,7 @@ const robe = () => [
 export const prodigal = (chapter) =>
   storybook(chapter, "prodigal", "A son leaves home and wastes all his money. He is hungry, alone and sorry, and he starts home. His father sees him far away, runs to him and hugs him, and the family celebrates.", [
     { from: 1, words: "All kinds of people come to listen to Jesus. Some leaders grumble. “This man welcomes sinners and eats with them,” they say. So Jesus tells them three stories.", seconds: 10, parts: [seenFrom([130, 104, 1.2], [196, 100, 1.02], [
-      backdrop("ancient_city_street"), someone("zechariah_priest_neutral", 326, { size: 78, y: 158, ...LEFT }), someone("elder_red_sad", 284, { size: 80, y: 160, ...LEFT }),
+      backdrop("ancient_city_street"), paint(crowd(214, 150, 170, "calm")), someone("zechariah_priest_neutral", 326, { size: 78, y: 158, ...LEFT }), someone("elder_red_sad", 284, { size: 80, y: 160, ...LEFT }),
       someone("jesus", 100, { size: 118 }), someone("young_woman_standing_gold", 236, { size: 100, y: 184, ...LEFT }), someone("zacchaeus_joyful", 184, { size: 92, y: 197, ...LEFT }),
     ])] },
     { from: 4, words: "A shepherd has a hundred sheep. But one of them is lost! He leaves the ninety-nine in the pasture and goes to look for the one.", seconds: 11, parts: [backdrop("green_pasture"), ...flock(), someone("young_man_troubled", 84, { size: 116 })] },
