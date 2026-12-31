@@ -111,13 +111,61 @@ const reading = async () => {
   check("reading: he's on the bottom buttons", (await seen()) === "1", await seen());
   await page.evaluate(() => document.body.classList.add("bars-away"));
   await page.waitForTimeout(500);
-  check("reading: he goes away with the buttons, off the words", (await seen()) === "0", await seen());
+  check("reading: he stays when the buttons slide away", Number(await seen()) > 0.5, await seen());
+  let b = await drag(300, 815);
+  check("reading: and can still be moved there", b.b <= 844 && b.t >= 770 && Math.abs(b.x - 300) < 4);
   await page.evaluate(() => document.body.classList.remove("bars-away"));
   await page.waitForTimeout(500);
-  const b = await box();
-  check("reading: and comes back with them", (await seen()) === "1" && b.b <= 844 && b.t >= 770);
+  b = await box();
+  check("reading: in the same place when they're back", (await seen()) === "1" && Math.abs(b.x - 300) < 4);
   check("reading: no page errors", !errors.length, errors.join(" | "));
   await ctx.close();
+};
+
+// The side margins, on a phone, a folding phone opened and closed, and an iPad: he goes all the way
+// to the edge, small while someone reads, and stays there on other pages and next time.
+const margins = async () => {
+  for (const [tag, width, height] of [
+    ["phone", 390, 844],
+    ["foldable open", 626, 890],
+    ["foldable closed", 430, 626],
+    ["iPad", 774, 1080],
+  ]) {
+    const { ctx, page, errors, box, drag } = await open(width, height);
+    await page.click(".tabbar [data-view=read]");
+    await page.waitForTimeout(900);
+    const y = height * 0.5;
+    let b = await drag(width - 4, y);
+    check(`${tag}: he sits in the right margin while reading`, b.r >= width - 1, JSON.stringify(b));
+    check(`${tag}: small there, off the words`, b.r - b.l <= 52, `${b.r - b.l}`);
+    await page.click(".tabbar [data-view=home]");
+    await page.waitForTimeout(700);
+    b = await box();
+    check(`${tag}: still at the edge on Home`, b.r >= width - 1, JSON.stringify(b));
+    await page.reload();
+    await page.waitForTimeout(900);
+    await page.click(".tabbar [data-view=read]");
+    await page.waitForTimeout(700);
+    b = await box();
+    check(
+      `${tag}: still in the margin next time`,
+      b.r >= width - 1 && Math.abs(b.y - y) < 40,
+      JSON.stringify(b),
+    );
+    if (width < 700) {
+      b = await drag(4, y);
+      check(`${tag}: and in the left margin`, b.l <= 1, JSON.stringify(b));
+    }
+    // Moved in the middle of reading his little book, he lands right away.
+    await page.$eval(".buddy", (el) => el.classList.add("reading"));
+    b = await drag(width - 4, height * 0.3);
+    check(`${tag}: busy when he's moved, he still lands there`, Math.abs(b.y - height * 0.3) < 40, `${b.y}`);
+    await page.evaluate(() => document.body.classList.add("split-on"));
+    b = await box();
+    check(`${tag}: he stays in view in the split screen`, b.r - b.l > 40, JSON.stringify(b));
+    check(`${tag}: no page errors`, !errors.length, errors.join(" | "));
+    await ctx.close();
+  }
 };
 
 const tablet = async () => {
@@ -159,7 +207,7 @@ const computer = async () => {
   await ctx.close();
 };
 
-await Promise.all([phone(), reading(), tablet(), computer()]);
+await Promise.all([phone(), reading(), margins(), tablet(), computer()]);
 await browser.close();
 site.close();
 finish(null);
