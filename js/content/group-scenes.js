@@ -769,7 +769,7 @@ export const GROUP_SCENES = {
     story: {
       kind: "A true story",
       title: "A table prayer from a terrible year",
-      read: "Martin Rinkart was a pastor in Eilenburg, a walled town in Germany, during the Thirty Years' War. Refugees crowded in, and food ran out. Then came the plague. The other pastors died or left, until he was the only one. Some days he held as many as fifty funerals. One of the people who died was his wife.",
+      read: "Martin Rinkart was a pastor in Eilenburg, a walled town in Germany, during the Thirty Years' War. Refugees crowded in, and food ran out. Then came the plague. The other pastors died or left, until he was the only one. Some days he buried as many as fifty people. One of the people who died was his wife.",
       more: "He gave away nearly all the food and clothes he could get. When an army demanded a huge ransom from the town, he went out to plead with its captain, and the price came down. Then, when peace seemed near at last, he wrote a few lines for his children to sing at the dinner table. In English they begin, “Now thank we all our God.” Paul doesn't say to give thanks for every circumstance. He says to give thanks “in every circumstance” (5:18).",
       from: [
         {
@@ -838,7 +838,7 @@ export const GROUP_SCENES = {
   },
   "REV.9": {
     scene:
-      "The Lamb begins to open the seals, one at a time, and hard things come: war, hunger, death. Then trumpets. Some of it sounds like the plagues of Egypt. Christians have read these chapters in several ways, as John's own time, as all of history, or as days still to come. In between, twice, the story stops, and people are praying.",
+      "The Lamb begins to open the seals, one at a time, and hard things come: war, hunger, death. Then trumpets. Some of it sounds like the plagues of Egypt. Christians have read them as John's own time, as all of history, or as days still to come. In between, a crowd too large to count praises God, and His people's prayers rise up to Him.",
   },
   "REV.14": {
     scene:

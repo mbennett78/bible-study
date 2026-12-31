@@ -18,7 +18,7 @@ const SAVED = {
   nasbBibleId: "x",
   setup: { done: true },
   welcomedBack: true,
-  ...WELCOMED,
+  studyWelcomed: WELCOMED,
   buddyMet: true,
   wordTipSeen: true,
   style: "masculine",
