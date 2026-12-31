@@ -2,7 +2,7 @@
 import { backdrop, changes, paint, put, someone, storybook } from "./picture-book.js";
 import { seenFrom } from "./camera.js";
 import { timeline, traveling, walking } from "./real-motion.js";
-import { beam, shaded, shadow, shine, starlight, tent } from "./scenery.js";
+import { beam, shaded, shadow, shine, starlight, tent, prop } from "./scenery.js";
 
 const LEFT = { flip: true };
 const still = { loop: "" };
@@ -18,7 +18,7 @@ const camp = (x = 180) => paint(tent(x, 172, 1.7));
 const BOW = `<path d="M0 -30 C 17 -20, 17 20, 0 30" fill="none" stroke="#7a4a26" stroke-width="3.4" stroke-linecap="round"/><path d="M0 -30 V 30" stroke="#efe3c8" stroke-width="1"/>`;
 const bow = (x, y, turn = 14) => paint(`<g transform="translate(${x} ${y}) rotate(${turn}) scale(-1 1)">${BOW}</g>`);
 const STEAM = `<path d="M-9 0 C -15 -8, -4 -14, -10 -24 M1 -3 C -5 -12, 7 -17, 1 -29 M11 0 C 5 -8, 17 -14, 11 -23" fill="none" stroke="#fffaf0" stroke-width="2.6" stroke-linecap="round" opacity=".7"/>`;
-const bowl = (food = "#b5502a") => `<path d="M-15 -7 H 15 C 14 3, 8 8, 0 8 C -8 8, -14 3, -15 -7 Z" fill="#b9793f" ${edge}/><ellipse cx="0" cy="-7" rx="15" ry="4.6" fill="${food}" ${edge}/><path d="M-6 -8 h2 M1 -6.4 h2 M6 -8 h2" stroke="#f0b45c" stroke-width="1.8" stroke-linecap="round"/>`;
+const bowl = (stew = "stew_bowl") => prop(stew, -19, -15.6, 38, 27.6);
 const pot = (x, y) => [
   put("campfire", x, y + 4, 46, still), paint(shine(x, y - 8, 52, "#ffb545", 0.55), { loop: "glow" }),
   paint(`<g transform="translate(${x} ${y - 22})"><path d="M-22 -12 H 22 C 26 8, 14 18, 0 18 C -14 18, -26 8, -22 -12 Z" fill="#5d5049" ${edge}/><ellipse cx="0" cy="-12" rx="23" ry="6" fill="#b5502a" ${edge}/><path d="M-9 -13 h3 M1 -11 h3 M9 -13.5 h3" stroke="#f0b45c" stroke-width="2" stroke-linecap="round"/></g>`),
@@ -36,7 +36,7 @@ const comesHungry = () => at("hills_dusk",
 );
 const LEAVES = 12;
 const goesAway = () => at("hills_dusk",
-  paint(tent(62, 170, 0.8)), ...pot(166, 190), someone("jacob_young", 106, { size: 108 }), paint(`<g transform="translate(214 188)">${bowl("#7d4a30")}</g>`),
+  paint(tent(62, 170, 0.8)), ...pot(166, 190), someone("jacob_young", 106, { size: 108 }), paint(`<g transform="translate(214 188)">${bowl("stew_bowl_brown")}</g>`),
   walking(LEAVES, [put("esau_young", 254, 194, 112, still), bow(226, 152)], [[4.4, 254, 194], [11, 330, 194]], { step: 0.55, hop: 2, held: [40, 0] }),
 );
 
@@ -91,12 +91,13 @@ const promise = () => [
 const ROCK = `<image href="img/kids/bethel_stone.webp" x="-18.5" y="-66" width="37" height="66.6"/>`;
 const OIL = `<path d="M-8 -60 C -4 -66, 7 -65, 11 -57 C 12 -48, 8 -46, 7 -34 C 6 -28, 3 -28, 2 -36 C 1 -44, -2 -44, -3 -30 C -4 -22, -8 -24, -8 -34 Z" fill="#f2c14a" opacity=".85"/>`;
 const PILLAR = 13;
+const STONE = [216, 0.66];
 const setsUpStone = () => at("desert_road_dawn",
-  someone("jacob", 146, { size: 122 }),
-  paint(ROCK, { around: [0, 0], held: [226, 194, 1, 0.84, 0], at: timeline(PILLAR)([0, 1, 3.4, PILLAR], (t) => [226, t < 2 ? 184 : 194, 1, 0.84, t < 2 ? 88 : 0]) }),
-  paint(`<g transform="translate(226 194) scale(.84)">${OIL}</g>`, { held: [0, 0, 1], at: timeline(PILLAR)([0, 6.8, 8.6, PILLAR], (t) => [0, 0, t < 7 ? 0 : 1]) }),
-  paint('<path d="M211 122 C 219 123, 224 129, 225 142" fill="none" stroke="#f2c14a" stroke-width="3.4" stroke-linecap="round"/>', { held: [0, 0, 0], at: timeline(PILLAR)([0, 6, 6.3, 9.6, 10, PILLAR], (t) => [0, 0, t > 6.1 && t < 9.8 ? 1 : 0]) }),
-  paint('<image href="img/kids/small_jar.webp" x="-16" y="-18" width="32" height="32"/>', { around: [0, 0], held: [190, 130, 0, 0.8, 0], at: timeline(PILLAR)([0, 4.2, 4.6, 5.2, 6, 9.8, 10.6, 11.2, 11.6, PILLAR], (t) => [t > 5.5 && t < 10 ? 196 : 186, t > 5.5 && t < 10 ? 122 : 142, t < 4.4 || t > 11.4 ? 0 : 1, 0.8, t > 5.5 && t < 10 ? 78 : 0]) }),
+  someone("jacob", 146, { size: 122, held: [0, 0, 0], at: timeline(PILLAR)([0, 5, 5.05, PILLAR], (t) => [0, 0, t > 5 ? 0 : 1]) }),
+  someone("jacob_pours", 146, { size: 122, held: [0, 0, 1], at: timeline(PILLAR)([0, 5, 5.05, PILLAR], (t) => [0, 0, t > 5 ? 1 : 0]) }),
+  paint(ROCK, { around: [0, 0], held: [STONE[0], 194, 1, STONE[1], 0], at: timeline(PILLAR)([0, 1, 3.4, PILLAR], (t) => [STONE[0], t < 2 ? 184 : 194, 1, STONE[1], t < 2 ? 88 : 0]) }),
+  paint(`<g transform="translate(${STONE[0]} 194) scale(${STONE[1]})">${OIL}</g>`, { held: [0, 0, 1], at: timeline(PILLAR)([0, 6.8, 8.6, PILLAR], (t) => [0, 0, t < 7 ? 0 : 1]) }),
+  paint('<path d="M193 136 C 204 135, 214 141, 216 154" fill="none" stroke="#f2c14a" stroke-width="3" stroke-linecap="round"/>', { held: [0, 0, 0], at: timeline(PILLAR)([0, 6, 6.4, 10, 10.6, PILLAR], (t) => [0, 0, t > 6.1 && t < 10.2 ? 1 : 0]) }),
 );
 
 const PAGES = {

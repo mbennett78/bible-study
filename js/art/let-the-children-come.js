@@ -3,7 +3,7 @@
 import { seenFrom } from "./camera.js";
 import { backdrop, changes, paint, put, someone, storybook } from "./picture-book.js";
 import { fromTo, onFoot, timeline, walking } from "./real-motion.js";
-import { shine } from "./scenery.js";
+import { shine, prop } from "./scenery.js";
 
 const LEFT = { flip: true };
 const air = { shade: false };
@@ -72,7 +72,7 @@ const heComes = () => gate(
 );
 
 // His red cloak, as it flies off and as it lies on the ground.
-const cloak = `<path d="M-42 11 C -38 5, -30 6, -24 1 C -18 -6, -8 -3, -2 -9 C 6 -14, 14 -6, 20 -4 C 28 -2, 30 4, 42 7 C 46 12, 34 13, 26 13 C 16 18, 4 13, -6 16 C -18 19, -26 13, -42 11 Z" fill="#b4574a" stroke="#4d1f18" stroke-width="1.7" stroke-linejoin="round"/><path d="M-24 1 C -12 4, -2 2, 8 8 C 14 11, 20 10, 26 13 M-2 -9 C 2 -4, 12 -2, 18 4 C 24 7, 32 6, 42 7" fill="none" stroke="#7a3329" stroke-width="1.6" stroke-linecap="round"/><path d="M-34 8 C -22 9, -14 8, -4 12 M-12 -3 C 0 -2, 6 2, 16 7" fill="none" stroke="#d98a6c" stroke-width="1.5" stroke-linecap="round"/><path d="M-42 11 l -5 2 M-38 12 l -4 4 M-33 13 l -3 4 M42 7 l 5 1 M42 9 l 5 3 M39 12 l 4 3" stroke="#8f4338" stroke-width="1.6" stroke-linecap="round"/>`;
+const cloak = prop("cloak", -51, -14.6, 102, 35.6);
 const CLOAK_LIES = [290, 172];
 const lyingCloak = paint(`<g transform="translate(${CLOAK_LIES.join(" ")})">${cloak}</g>`);
 const UP = 11;

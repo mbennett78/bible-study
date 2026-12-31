@@ -360,11 +360,8 @@ export const gatheringFood = () => {
 };
 
 // "All the fountains of the great deep burst forth, and the floodgates of the heavens were opened."
-// Water shooting up out of the ground and falling back in arcs, drawn at (180, 196).
-const ARCS = [[-46, 70], [44, 64], [-34, 88], [33, 92], [-22, 104], [20, 108], [-9, 116], [8, 112]];
-const jet = `<ellipse cx="180" cy="195" rx="66" ry="10" fill="#5fa9c9" opacity=".85"/>` +
-  ARCS.map(([out, up], i) => `<path d="M${180 + out * 0.1} 196 C ${180 + out * 0.2} ${196 - up * 1.1}, ${180 + out * 0.75} ${196 - up * 1.2}, ${180 + out} 194" fill="none" stroke="${i % 2 ? "#9ed8ee" : "#d8f2fb"}" stroke-width="${i < 4 ? 5 : 8}" stroke-linecap="round" opacity="${i % 2 ? 0.75 : 0.85}"/>`).join("") +
-  `<path d="M171 196 C 176 150, 174 116, 180 92 C 186 116, 184 150, 189 196 Z" fill="#eefaff" opacity=".9"/>`;
+// Water shooting up out of the ground, drawn at (180, 196).
+const jet = `<image href="img/kids/water_bursts.webp" x="110" y="74" width="140" height="140"/>`;
 export const springsBurst = () => {
   const move = timeline(SPRINGS_SECONDS);
   const spring = (x, y, size, starts) => [

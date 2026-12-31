@@ -1,6 +1,6 @@
 // Caches the app itself so it opens offline. Scripture text is not cached here.
 // Each release raises this number, so open apps pick up the new files.
-const VERSION = "bible-study-shell-v702";
+const VERSION = "bible-study-shell-v703";
 
 // ("js/core", ["dom"]) becomes ["js/core/dom.js"].
 const inFolder = (folder, names, type = "js") => names.map((name) => `${folder}/${name}.${type}`);
@@ -11,7 +11,7 @@ const SHELL = [
   "icons/icon.svg", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
   "js/app.js", "js/config.js", "js/opening.js", "js/preload.js", "js/vendor/supabase.js",
   ...inFolder("styles", [
-    "base", "navigation", "study", "maps", "settings", "reading", "looks", "print", "buddy", "games", "season-art", "home",
+    "base", "navigation", "study", "maps", "settings", "reading", "listen", "looks", "print", "buddy", "games", "season-art", "home",
     "pictures", "moving-stories", "picture-book", "story-book", "journal", "journal-book", "kids-look", "teaching", "layout",
   ], "css"),
   ...inFolder("styles/fonts", ["schoolbook-regular", "schoolbook-italic", "schoolbook-bold", "schoolbook-bolditalic", "kalam-regular", "kalam-bold"], "woff2"),
@@ -22,7 +22,7 @@ const SHELL = [
   ...inFolder("js/screens", [
     "account", "account-changes", "add-to-lesson", "app-places", "appearance", "ask-first", "back-button", "bible-studies", "bible-keys", "bible-versions", "buddy-chat", "buddy-visits", "celebrations", "completed",
     "delete-line", "devotional", "group-devotional", "drawers", "entry-editor", "everything-written", "find-verse", "follow-along", "games", "heart", "help", "home",
-    "ink", "install", "invite", "journal", "journal-book", "journal-lock", "kids-look", "kids-visit", "lesson-parts", "lively", "looks", "maps", "microphone", "my-notes",
+    "ink", "install", "invite", "journal", "journal-book", "journal-lock", "kids-look", "kids-visit", "lesson-parts", "lively", "looks", "maps", "microphone", "movable-window", "my-notes",
     "my-reading", "navigation", "note-paper", "note-passages", "open-passages", "page-spot", "organizer", "passage-picker", "place", "places",
     "popups", "print-chooser", "printing", "quick-check", "quick-menu", "read-aloud", "read-modes", "reader", "resolution", "resources",
     "scripture-links", "seasonal-prayers", "settings", "settings-layout", "setup", "sign-in", "split", "split-writing", "strongs",
@@ -30,7 +30,7 @@ const SHELL = [
   ]),
   ...inFolder("js/art", [
     "art", "birth-of-jesus", "christmas", "faces", "living-places", "moving-kit", "moving-new-testament", "moving-old-testament",
-    "goliath-falls", "he-touches-them", "five-loaves", "daniel-and-the-lions", "david-and-goliath", "david-is-chosen", "nets-full-of-fish", "on-the-road", "a-farmer-sows", "abraham-and-isaac", "acting", "baby-moses", "crossing-the-sea", "elisha-and-the-oil", "job-the-faithful", "along-the-way", "blinking-eyes", "camera", "at-mount-sinai", "the-temple-goes-up", "lot-is-led-out", "deborah-and-barak", "jacob-wrestles", "balaams-donkey", "tower-of-babel", "days-of-samuel", "the-iron-floats", "the-wall-goes-up", "prison-doors", "bring-the-donkey", "the-storm-is-still", "walks-on-the-water", "naaman-in-the-river", "rebekah-at-the-well", "ruth-and-boaz", "queen-esther", "paul-meets-jesus", "pauls-shipwreck", "wise-king-solomon", "the-holy-spirit-comes", "walls-of-jericho", "joseph-the-dreamer", "jacob-and-esau", "joseph-forgives", "gideon", "hannah-and-samuel", "burning-bush", "let-my-people-go", "elijah-the-prophet", "let-the-children-come", "lost-and-found", "friends-in-the-fire", "through-the-roof", "zacchaeus", "good-samaritan", "the-lord-is-my-shepherd", "jesus-is-alive", "jesus-with-his-friends", "growing-books", "growing-gospels", "in-the-beginning", "jonah-and-the-vine", "jonah-at-sea", "lions-den", "moving-stories", "noah-and-the-ark", "pages-full-stories", "pages-full-stories-new", "pages-more-scenes", "pages-new-testament", "pages-old-testament", "pages-psalms-and-letters", "pages-short-stories", "pages-whole-passages", "painting-motion", "picture-book", "real-motion", "red-sea", "samson", "scenery", "sky-and-weather", "the-prophets", "the-chronicles", "the-letters", "stickers", "tablets-break",
+    "goliath-falls", "he-touches-them", "five-loaves", "daniel-and-the-lions", "david-and-goliath", "david-is-chosen", "nets-full-of-fish", "on-the-road", "a-farmer-sows", "abraham-and-isaac", "acting", "baby-moses", "crossing-the-sea", "elisha-and-the-oil", "job-the-faithful", "along-the-way", "blinking-eyes", "camera", "at-mount-sinai", "the-temple-goes-up", "lot-is-led-out", "deborah-and-barak", "jacob-wrestles", "balaams-donkey", "tower-of-babel", "days-of-samuel", "the-iron-floats", "the-wall-goes-up", "prison-doors", "bring-the-donkey", "the-storm-is-still", "the-twelve", "walks-on-the-water", "naaman-in-the-river", "rebekah-at-the-well", "ruth-and-boaz", "queen-esther", "paul-meets-jesus", "pauls-shipwreck", "wise-king-solomon", "the-holy-spirit-comes", "walls-of-jericho", "joseph-the-dreamer", "jacob-and-esau", "joseph-forgives", "gideon", "hannah-and-samuel", "burning-bush", "let-my-people-go", "elijah-the-prophet", "let-the-children-come", "lost-and-found", "friends-in-the-fire", "through-the-roof", "zacchaeus", "good-samaritan", "the-lord-is-my-shepherd", "jesus-is-alive", "jesus-with-his-friends", "growing-books", "growing-gospels", "in-the-beginning", "jonah-and-the-vine", "jonah-at-sea", "lions-den", "moving-stories", "noah-and-the-ark", "pages-full-stories", "pages-full-stories-new", "pages-more-scenes", "pages-new-testament", "pages-old-testament", "pages-psalms-and-letters", "pages-short-stories", "pages-whole-passages", "painting-motion", "picture-book", "real-motion", "rahabs-window", "red-sea", "samson", "scenery", "sky-and-weather", "the-prophets", "the-chronicles", "the-letters", "stickers", "tablets-break",
     "pages-big-stories", "story-books", "storybook", "versepic",
   ]),
   ...inFolder("js/buddy", [
@@ -38,7 +38,7 @@ const SHELL = [
   ]),
   ...inFolder("js/games", [
     "checks", "question-pool", "game", "quest", "crew-trims", "season-art", "season-questions", "seasons", "trivia", "trivia-bank", "trivia-bank2",
-    "trivia-bank3", "trivia-bank4", "trivia-bank5", "trivia-levels", "confetti", "family-game",
+    "trivia-bank3", "trivia-bank4", "trivia-bank5", "trivia-levels", "missed", "confetti", "family-game",
   ]),
   ...inFolder("js/games/seasons", ["christmas", "easter", "freedom", "love", "thanksgiving"]),
   ...inFolder("js/content", [

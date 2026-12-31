@@ -4,7 +4,7 @@ import { seenFrom } from "./camera.js";
 import { DEN_SECONDS, daniel } from "./lions-den.js";
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { fromTo, puff, timeline, walking } from "./real-motion.js";
-import { shadow, shine, starlight } from "./scenery.js";
+import { prop, shadow, shine, starlight } from "./scenery.js";
 
 const air = { shade: false };
 const LEFT = { flip: true };
@@ -86,12 +86,13 @@ const stone = (x, y, across) => [
 ];
 // The way down into the den, with the stone pulled aside.
 const opening = (x, y) => [
-  paint(`<ellipse cx="${x}" cy="${y}" rx="44" ry="15" fill="#a5663c" stroke="#6b3d22" stroke-width="1.6"/><ellipse cx="${x}" cy="${y + 2}" rx="38" ry="11.5" fill="#24140e"/>`),
+  paint(prop("den_mouth", x - 54, y - 21.4, 109.2, 46.5)),
   ...stone(x + 44, y - 20, 74),
 ];
 const SEAL = 11;
-const seal = (x, y, r, color, start) =>
-  paint(`<path d="M${x - r} ${y} c -1 ${-r}, ${r * 0.7} ${-r * 0.9}, ${r} ${-r * 0.7} c ${r * 0.5} ${-r * 0.2}, ${r * 1.1} ${r * 0.1}, ${r} ${r * 0.7} c 1 ${r * 0.8}, ${-r * 0.6} ${r * 0.8}, ${-r} ${r * 0.75} c ${-r * 0.7} ${r * 0.1}, ${-r} ${-r * 0.2}, ${-r} ${-r * 0.75} Z" fill="${color}" stroke="#5b1a20" stroke-width="1.3"/><circle cx="${x}" cy="${y}" r="${r * 0.52}" fill="none" stroke="#ffd9c4" stroke-opacity=".75" stroke-width="1.2"/><path d="M${x - r * 0.25} ${y + r * 0.2} L ${x} ${y - r * 0.3} L ${x + r * 0.25} ${y + r * 0.2}" fill="none" stroke="#ffd9c4" stroke-opacity=".75" stroke-width="1.1"/>`, {
+// A lump of clay with the ring's mark in it; it lies flat on the stone. r: half its width.
+const seal = (x, y, r, start) =>
+  paint(prop("clay_seal", x - r * 1.3, y - r * 0.95, r * 2.6, r * 1.9), {
     around: [x, y],
     at: timeline(SEAL)([0, start, start + 0.18, start + 0.4, SEAL], (t) => (t <= start ? [0, 0, 0, 1.7] : [0, 0, 1, t < start + 0.3 ? 0.92 : 1])),
   });
@@ -100,9 +101,9 @@ const sealed = () => [
   someone("darius_worried", 66, { size: 136 }),
   put("levi", 326, 160, 92, LEFT),
   ...stone(206, 162, 172),
-  seal(172, 162, 10, "#a92c35", 2),
-  seal(208, 154, 7.5, "#8e3a52", 4),
-  seal(240, 164, 7.5, "#a8522c", 5.4),
+  seal(172, 162, 13, 2),
+  seal(208, 150, 10, 4),
+  seal(242, 165, 10, 5.4),
 ];
 
 const lion = (name, [x, y, size, wait, flip], at) => put(name, x, y, size, { flip, loop: at ? "" : "breathe", wait, at });

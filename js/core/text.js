@@ -287,15 +287,20 @@ async function otherChapter(bibleId, book, ch) {
   };
 }
 
-// One chapter of the Berean Standard Bible. It's in the public domain, so the app has its own copy.
-async function bereanChapter(book, ch) {
-  let verses;
+// The words of one Berean Standard Bible chapter, verse by verse: { "1": "In the beginning..." }. It's
+// in the public domain, so the app has its own copy. Null when it can't load.
+export async function bereanWords(book, ch) {
   try {
     const res = await fetch(`data/bsb/${book}.json`);
-    verses = res.ok && (await res.json())[ch];
+    return (res.ok && (await res.json())[ch]) || null;
   } catch {
-    /* said below */
+    return null;
   }
+}
+
+// That chapter, laid out like the ones from the other Bibles.
+async function bereanChapter(book, ch) {
+  const verses = await bereanWords(book, ch);
   if (!verses) throw new TextError("Couldn't load this chapter. Check your connection.", "network");
   return {
     html: Object.entries(verses)
