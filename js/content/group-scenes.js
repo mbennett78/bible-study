@@ -311,7 +311,7 @@ export const GROUP_SCENES = {
   },
   "JDG.16": {
     scene:
-      "The Philistines have ruled over Israel for forty years. An angel tells a couple who can't have children that they'll have a son, set apart for God from birth. Samson grows up strong enough to tear a lion apart. He is less good at walking away: from a fight, from a dare, or from the wrong person.",
+      "The Philistines rule over Israel, for forty years in all. An angel tells a couple who can't have children that they'll have a son, set apart for God from birth. Samson grows up strong enough to tear a lion apart. He is less good at walking away: from a fight, from a dare, or from the wrong person.",
   },
   "JDG.21": {
     scene:
@@ -388,7 +388,7 @@ export const GROUP_SCENES = {
   },
   "2SA.15": {
     scene:
-      "Trouble has come into David's own house, as Nathan said it would. One of his sons, Amnon, rapes his half sister Tamar. David is furious, and does nothing. Her brother Absalom says nothing for two years, and then has Amnon killed and flees. These are painful chapters. They show what silence in a family can do.",
+      "Trouble comes into David's own house, as Nathan said. One of his sons, Amnon, rapes his half sister Tamar. David is furious, and does nothing. Her brother Absalom tells her to keep quiet, says no word to Amnon, and two years later has him killed and flees. These painful chapters show what silence in a family can do.",
   },
   "2SA.19": {
     scene:
@@ -430,7 +430,10 @@ export const GROUP_SCENES = {
       title: "One hand stays down",
       read: "In the 1957 film Twelve Angry Men, a jury has to decide whether a teenager killed his father. It's hot, and they want to go home. Eleven of them vote guilty right away. One man, played by Henry Fonda, votes no. He isn't sure that the boy is innocent. He only thinks that they ought to talk about it first.",
       more: "The others are annoyed. After a while he offers them a secret vote, and somebody else changes his mind: an old man, who thinks that he deserves to be heard. Then they begin to look at the evidence again, piece by piece. Micaiah's story goes differently. He tells the truth, nobody joins him, and he goes to prison for it.",
-      from: [{ who: "Wikipedia, 12 Angry Men (1957 film), read December 2026", url: "https://en.wikipedia.org/wiki/12_Angry_Men_(1957_film)" }],
+      from: [
+        { who: "Thane Rosenbaum, The Criterion Collection, November 22, 2011", url: "https://www.criterion.com/current/posts/2076" },
+        { who: "Wikipedia, 12 Angry Men (1957 film), read December 2026", url: "https://en.wikipedia.org/wiki/12_Angry_Men_(1957_film)" },
+      ],
       talk: "When you're the only one, how do you know whether to speak up? What helped Micaiah in 22:14?",
     },
   },

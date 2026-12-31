@@ -822,7 +822,7 @@ export const GROUP_VOICES = {
       outside: {
         title: "Five letters on a jug",
         read: "Judges says that Gideon had a second name, Jerubbaal (7:1). In 2021, archaeologists showed three broken pieces of a small jug from Khirbet al-Ra'i, in the south of Israel. Five letters are written on it in ink, about 3,100 years old. They read them as “Jerubbaal.”",
-        more: "Was it Gideon's? The people who found it say, “We cannot tell whether he owned the vessel.” He lived a good way north of there. Christopher Rollston, who studies old writing, thinks that they've read the name correctly. Haggai Misgav isn't so sure, because the first letters are damaged. What it may show is that, in the time of the judges, there was somebody who had that name.",
+        more: "Was it Gideon's? The people who found it say, “We cannot tell whether he owned the vessel.” He lived a good way north of there. Christopher Rollston, who studies old writing, thinks that they've read the name correctly. Haggai Misgav isn't so sure. Part of the writing is missing, he says, and the first letter could be read another way. What it may show is that, in the time of the judges, there was somebody who had that name.",
         by: "Amanda Borschel-Dan reported this for The Times of Israel.",
         from: [
           {
@@ -1006,7 +1006,7 @@ export const GROUP_VOICES = {
       outside: {
         title: "Names on an Assyrian list",
         read: "“The king of Assyria captured Samaria and carried away the Israelites,” says 2 Kings 17:6, and it names the places: Halah, Gozan and the cities of the Medes. What happened to them there? Karen Radner, a historian, has looked for them in Assyria's own letters and lists. She found some.",
-        more: "King Sargon claims that he took 27,280 people. Families were moved together, with what they owned, because he wanted them to settle and work. One list has thirteen chariot commanders from Samaria, and several of their names have God's name in them. Another man from Samaria shows up in Gozan in 700 B.C., selling a bathhouse. We call them the lost tribes. They were people with jobs and neighbors.",
+        more: "King Sargon claims that he took 27,280 people. Families were moved together, with what they owned, because he wanted them to settle and work. One list has thirteen chariot commanders from Samaria, and two of their names have God's name in them. Another man from Samaria shows up in Gozan in 700 B.C., selling a bathhouse. We call them the lost tribes. They were people with jobs and neighbors.",
         by: "Karen Radner is a historian of the ancient Near East in Munich.",
         from: [
           {
