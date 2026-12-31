@@ -22,7 +22,7 @@ const SHELL = [
   ...inFolder("js/screens", [
     "account", "account-changes", "add-to-lesson", "app-places", "appearance", "ask-first", "back-button", "bible-studies", "bible-keys", "bible-versions", "buddy-chat", "buddy-visits", "celebrations", "completed",
     "delete-line", "devotional", "group-devotional", "drawers", "entry-editor", "everything-written", "find-verse", "follow-along", "games", "heart", "help", "home",
-    "ink", "install", "invite", "journal", "journal-book", "journal-lock", "kids-look", "kids-visit", "lesson-parts", "lively", "looks", "maps", "microphone", "my-notes",
+    "ink", "install", "invite", "journal", "journal-book", "journal-lock", "kids-look", "kids-visit", "lesson-parts", "lively", "looks", "maps", "microphone", "movable-window", "my-notes",
     "my-reading", "navigation", "note-paper", "note-passages", "open-passages", "page-spot", "organizer", "passage-picker", "place", "places",
     "popups", "print-chooser", "printing", "quick-check", "quick-menu", "read-aloud", "read-modes", "reader", "resolution", "resources",
     "scripture-links", "seasonal-prayers", "settings", "settings-layout", "setup", "sign-in", "split", "split-writing", "strongs",
@@ -38,7 +38,7 @@ const SHELL = [
   ]),
   ...inFolder("js/games", [
     "checks", "question-pool", "game", "quest", "crew-trims", "season-art", "season-questions", "seasons", "trivia", "trivia-bank", "trivia-bank2",
-    "trivia-bank3", "trivia-bank4", "trivia-bank5", "trivia-levels", "confetti", "family-game",
+    "trivia-bank3", "trivia-bank4", "trivia-bank5", "trivia-levels", "missed", "confetti", "family-game",
   ]),
   ...inFolder("js/games/seasons", ["christmas", "easter", "freedom", "love", "thanksgiving"]),
   ...inFolder("js/content", [
