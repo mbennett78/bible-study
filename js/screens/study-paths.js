@@ -20,6 +20,7 @@ import { openChapter } from "./reader.js";
 import { showRefList } from "./resources.js";
 import { myAnswersHtml, partDevotionsHtml, startOver, wireStudyDevotionals } from "./study-devotionals.js";
 import { audienceNoteHtml } from "./study-sheet.js";
+import { welcomeToStudy } from "./study-welcome.js";
 
 /* ---------- Progress tracker ---------- */
 export function renderProgress() {
@@ -60,12 +61,22 @@ export function nextUnread(pathId) {
   return pathChapters(pathId).find((c) => !store.isPathRead(pathId, c.book, c.chapter)) || null;
 }
 
+// Where a chapter is in the section it's read with: "Genesis 1–4: chapter 2 of 4", and a mark for each chapter.
+function sectionHtml({ name, chapters }, chapter) {
+  const nth = chapters.indexOf(chapter);
+  const marks = chapters.map((_, i) => `<i${i <= nth ? ' class="on"' : ""}></i>`).join("");
+  return chapters.length > 1
+    ? `<strong>${esc(name)}: chapter ${nth + 1} of ${chapters.length}</strong><span class="pb-marks" aria-hidden="true">${marks}</span>`
+    : `<strong>${esc(name)}</strong>`;
+}
+
 // Updates the study's banner and its Next button on the Read page.
 export function updatePathBits() {
   const pathId = store.get("activePath");
   const { book, chapter } = store.get("last");
   const banner = $("#pathBanner"),
     btn = $("#nextInPath");
+  $("#seePathEnd").hidden = !pathId;
   if (!pathId) {
     banner.hidden = true;
     btn.hidden = true;
@@ -77,7 +88,7 @@ export function updatePathBits() {
   banner.hidden = false;
   banner.dataset.study = pathId; // the study's own color, here and on its Next button
   btn.dataset.study = pathId;
-  banner.textContent = `Bible study: ${p.title} · Part ${list[i].stage + 1}: ${p.stages[list[i].stage].title} · ${store.pathReadCount(pathId)} of ${list.length.toLocaleString("en-US")} chapters`;
+  banner.innerHTML = `<small>Bible study: ${esc(p.title)} · Part ${list[i].stage + 1}: ${esc(p.stages[list[i].stage].title)}</small>${sectionHtml(groupAt(pathId, book, chapter), chapter)}<span class="pb-go">My path ›</span>`;
   const next = list[i + 1];
   btn.hidden = !next;
   if (next) {
@@ -149,6 +160,61 @@ function openPart(view, i) {
   const parts = [...view.querySelectorAll("#stageList .stage")];
   parts.forEach((part, n) => (part.open = n === i));
   (parts[i] || view.querySelector("#partsTitle")).scrollIntoView({ block: "start" });
+}
+
+// What tapping a chapter in My study path does: "open" it, or "check" it off (or take the check away).
+let tapTo = "open";
+const tapToHtml = () =>
+  `<div class="tap-to" role="group" aria-label="Tap a chapter to"><span>Tap a chapter to:</span>${[
+    ["open", "Open it"],
+    ["check", "✓ Check it off"],
+  ]
+    .map(
+      ([does, words]) =>
+        `<button type="button" data-tap-to="${does}" aria-pressed="${tapTo === does}">${words}</button>`,
+    )
+    .join("")}</div>`;
+
+// The button for one chapter in My study path.
+const chapterButton = (view, { book, chapter }) =>
+  view.querySelector(`#stageList [data-b="${book}"][data-c="${chapter}"]`);
+
+// Checks a chapter off right in the path, or takes the check away. Everything stays unfolded, and the chapter
+// stays under their finger.
+function checkOff(view, button) {
+  const { b: book, c } = button.dataset,
+    chapter = Number(c),
+    wasOpen = [...view.querySelectorAll("details")].map((d) => d.open),
+    top = button.getBoundingClientRect().top;
+  setDone(book, chapter, !store.isPathRead(store.get("activePath"), book, chapter));
+  renderPath();
+  view.querySelectorAll("details").forEach((d, i) => (d.open = Boolean(wasOpen[i])));
+  const now = chapterButton(view, { book, chapter });
+  window.scrollBy(0, now.getBoundingClientRect().top - top);
+  now.focus({ preventScroll: true });
+}
+
+// Unfolds My study path down to one chapter, and brings it into view.
+function showInPath(place) {
+  const view = $("#pathView");
+  $("#myPath").open = true;
+  const button = chapterButton(view, place);
+  view.querySelectorAll("#stageList details").forEach((d) => (d.open = d.contains(button)));
+  button.scrollIntoView({ block: "center" });
+  button.focus({ preventScroll: true });
+}
+
+// From the chapter being read to its place in My study path. The way back returns to the same spot.
+function seePathFromChapter() {
+  const { book, chapter } = store.get("last");
+  showView("path", { fromChapter: true });
+  if (!$("#myPath")) renderPath(); // a short study was showing
+  showInPath({ book, chapter });
+}
+
+// Connects the two ways from a chapter to its study's path. Runs once, when the app starts.
+export function initStudyPath() {
+  ["#pathBanner", "#seePathEnd"].forEach((id) => $(id).addEventListener("click", seePathFromChapter));
 }
 
 // Is someone down in My study path, with You're on out of sight above? Then the header offers the way back.
@@ -240,12 +306,13 @@ export function renderPath(justDone = null) {
       ${next ? `<button class="continue-btn" id="continuePath" data-study="${active}">${done ? "Continue" : "Start reading"}: ${esc(BOOK_BY_ID[next.book].name)} ${next.chapter}<small>Part ${next.stage + 1} of ${p.stages.length}: ${esc(p.stages[next.stage].title)}</small></button>` : `<p class="sn-done">You've finished the whole Bible in this study. 🎉</p>`}
       ${justDone ? `<div class="done-line">${doneLineHtml(justDone.book, justDone.chapter)}</div>` : ""}
       ${next ? `<button class="mark-read" id="pathDone"><span class="mr-box" aria-hidden="true"></span><span class="mr-words">Mark ${esc(BOOK_BY_ID[next.book].name)} ${next.chapter} completed</span></button>` : ""}
+      <button type="button" class="see-path" id="seePath"><strong>${chapters(done)} of ${chapters(list.length)}</strong> chapters completed <span>See my path ›</span></button>
       ${next ? groupLineHtml(groupAt(active, next.book, next.chapter)) : ""}
       ${lastRead ? `<p class="sn-today"><span>You last finished ${esc(lastRead)}.</span></p>` : ""}
       ${plan ? `<p class="sn-today"><strong>${plan.left ? `Today's reading: ${esc(plan.label)}` : "Today's reading is done ✓"}</strong></p>` : ""}
     </section>
     <details class="my-path" id="myPath" data-study="${active}">
-    <summary><span aria-hidden="true">🗺️</span><span><strong>My study path</strong><small>Only what you've done in ${esc(p.title)}</small></span></summary>
+    <summary><span aria-hidden="true">🗺️</span><span><strong>My study path</strong><small>What you've completed in ${esc(p.title)}</small></span></summary>
     <p class="path-count"><strong>${chapters(done)} of ${chapters(list.length)}</strong> chapters checked off in this Bible study</p>
     <p class="margin-says"><em>My Bible, the tab on the right edge, shows everywhere you've read.</em></p>
     ${myAnswersHtml(active)}
@@ -262,7 +329,7 @@ export function renderPath(justDone = null) {
             const rc = expandReading(r),
               rn = rc.filter((c) => store.isPathRead(active, c.book, c.chapter)).length;
             const here = next && rc.some((c) => c.book === next.book && c.chapter === next.chapter);
-            return `<details class="reading"><summary><strong>${esc(readingLabel(r))}${here ? "<small>You're here</small>" : ""}</strong><span class="count">${rn === rc.length ? "✓ Read" : `${rn} of ${rc.length}`}</span></summary>${active === "audience" ? audienceNoteHtml(r.split(" ")[0]) : ""}<div class="chapter-grid">${rc
+            return `<details class="reading"><summary><strong>${esc(readingLabel(r))}${here ? "<small>You're here</small>" : ""}</strong><span class="count">${rn === rc.length ? "✓ Read" : `${rn} of ${rc.length}`}</span></summary>${active === "audience" ? audienceNoteHtml(r.split(" ")[0]) : ""}${tapToHtml()}<div class="chapter-grid">${rc
               .map((c) => {
                 const read = store.isPathRead(active, c.book, c.chapter);
                 const cls = [
@@ -325,6 +392,7 @@ export function renderPath(justDone = null) {
       renderPath();
       updatePathBits();
       celebrate();
+      welcomeToStudy();
     });
     $("#walkNo").addEventListener("click", () => {
       $("#walkConfirm").innerHTML = "";
@@ -349,15 +417,26 @@ export function renderPath(justDone = null) {
   });
   view.querySelectorAll("[data-b]").forEach((b) =>
     b.addEventListener("click", () => {
-      goPassage(b.dataset.b, Number(b.dataset.c));
+      if (tapTo === "check") checkOff(view, b);
+      else goPassage(b.dataset.b, Number(b.dataset.c));
     }),
   );
+  view.querySelectorAll("[data-tap-to]").forEach((b) =>
+    b.addEventListener("click", () => {
+      tapTo = b.dataset.tapTo;
+      view
+        .querySelectorAll("[data-tap-to]")
+        .forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.tapTo === tapTo)));
+    }),
+  );
+  $("#seePath").addEventListener("click", () => showInPath(next || list.at(-1)));
   view.querySelectorAll("[data-switch]").forEach((b) =>
     b.addEventListener("click", () => {
       store.startPath(b.dataset.switch);
       updatePathBits();
       renderMargin();
       renderPath();
+      welcomeToStudy();
     }),
   );
 }

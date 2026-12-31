@@ -13,11 +13,12 @@ import { goPassage, isOpenPassage } from "./open-passages.js";
 import { chooseSegment, sameAsLeft, settleAt, spotOn } from "./page-spot.js";
 import { goToPlace, savePlace } from "./place.js";
 import { samePlace } from "./read-modes.js";
-import { markReadMode } from "./reader.js";
+import { markReadMode, refName } from "./reader.js";
 import { setRefDrawer } from "./resources.js";
 import { renderSetupCard } from "./setup.js";
 import { goToYoureOn, inStudyPath, renderPath } from "./study-paths.js";
 import { closeSettingsGroups } from "./settings-layout.js";
+import { welcomeToStudy } from "./study-welcome.js";
 import { renderSermons } from "./sunday-sermons.js";
 import { keepLesson, renderTeaching } from "./teaching-page.js";
 
@@ -26,9 +27,12 @@ import { keepLesson, renderTeaching } from "./teaching-page.js";
 //   2. Hide every page but this one, and light up its button.
 //   3. Draw the page fresh.
 // `fresh` is for the Read button: it goes to the Bible text itself, not on from the page being left.
-export function showView(name, { fresh = false } = {}) {
+// `fromChapter` is for looking up a chapter in My study path: the way back then names that chapter.
+export function showView(name, { fresh = false, fromChapter = false } = {}) {
   rememberPage(name, fresh);
+  if (fromChapter && trail.at(-1)?.name === "read") trail.at(-1).lookedUp = true;
   drawView(name);
+  showWayBack(); // again, now that the page is drawn
 }
 
 // The pages opened one after another, and how each was left, so ✕ Close and the way back beside Jump
@@ -72,9 +76,13 @@ function rememberPage(name, fresh) {
   showWayBack();
 }
 
+// On the Bible study page to look up the chapter they were reading?
+const lookingUp = () => pageNow === "path" && Boolean(trail.at(-1)?.lookedUp);
+
 // The way back, first in the row under the header. It always says where it goes:
 //   While reading a chapter picked on another page: "‹ My history". From down in My study path it's
 //     "‹ My study path".
+//   In My study path to look up the chapter being read: "‹ Genesis 2".
 //   Down in My study path, or on My history: "‹ Bible study", to the study they're on.
 function showWayBack() {
   const button = $("#wayBack"),
@@ -82,6 +90,7 @@ function showWayBack() {
     studying = Boolean(store.get("activePath"));
   let to = "";
   if (pageNow === "read") to = from?.inPath ? "My study path" : NAMES[from?.name];
+  else if (lookingUp()) to = refName(from.passage);
   else if (studying && (pageNow === "books" || (pageNow === "path" && inStudyPath()))) to = NAMES.path;
   button.hidden = !to;
   if (!to) return;
@@ -91,7 +100,7 @@ function showWayBack() {
 
 // What the way back does: from a chapter, to the page before; from anywhere else, to the study they're on.
 function goWayBack() {
-  if (pageNow === "read") {
+  if (pageNow === "read" || lookingUp()) {
     closePage();
     return;
   }
@@ -210,7 +219,10 @@ function drawView(name, asLeft = false) {
   if (name === "read") showPassageMood();
   if (name === "home") renderHome();
   if (name === "books") renderMyStudy();
-  if (name === "path") renderPath();
+  if (name === "path") {
+    renderPath();
+    welcomeToStudy();
+  }
   if (name === "sermons") renderSermons();
   if (name === "settings") {
     renderSetupCard();

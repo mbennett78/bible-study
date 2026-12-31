@@ -6,6 +6,7 @@ import { BOOKS, BOOK_BY_ID, TOTAL_CHAPTERS } from "./books.js";
 //
 // Each has a `title` and a `lens`, one short line on how it looks at the Bible. `kind` is the plain word for it,
 // shown small beside the title, and `name` is what notes and saved studies call it.
+// `topics` finishes the sentence "The questions are about ..." in its welcome.
 export const PATHS = [
   {
     id: "chronological",
@@ -16,6 +17,7 @@ export const PATHS = [
     short: "Chronological",
     blurb:
       "Read the story in the order it happened, with prophets and psalms placed beside the events they speak to.",
+    topics: "what was happening in the world then, what has changed, and what it means today",
     note: "Dates for some books (Job, Joel, Obadiah, parts of Isaiah) are debated. Placement follows widely used chronological reading plans.",
     stages: [
       {
@@ -122,6 +124,7 @@ export const PATHS = [
     short: "Audience",
     blurb:
       "Read the books grouped by who they were first written to, so you hear them the way the first readers did.",
+    topics: "how a moment looked to the different people in it, and the people around you now",
     note: 'Some audiences are debated (Hebrews, James and 1 Peter) and one is unknown (Job). Tap "Who it was written to" beside those books to read why, with sources.',
     stages: [
       {
@@ -205,6 +208,8 @@ export const PATHS = [
     short: "Themes",
     blurb:
       "Follow the big themes of the Bible, pairing Old and New Testament books that speak to each other.",
+    topics:
+      "what people in the story may have been facing, and how it speaks to your own heart, mind and daily life",
     note: "Every book belongs to many themes. Each one is placed where its theme is strongest, so the whole Bible is still covered once.",
     stages: [
       {
@@ -288,6 +293,7 @@ export const PATHS = [
     short: "Traditional",
     blurb:
       "Your Bible, straight through in the order it's printed, Genesis to Revelation, one section at a time.",
+    topics: "what a passage says, what it means, and how to love God and serve others",
     note: "This is the order of the 66 books in Protestant Bibles. Catholic and Orthodox Bibles include a few more books, which aren't part of this plan.",
     stages: [
       {

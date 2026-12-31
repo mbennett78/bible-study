@@ -1,7 +1,7 @@
 // The questions that come after a group of chapters on a study path: nothing but Quick check in between, the
 // group's study at its end, and everything someone had already read, answered or finished still in its place.
 // Run: node tests/e2e/groups.mjs
-import { chromium, serve, check, finish } from "./harness.mjs";
+import { WELCOMED, chromium, serve, check, finish } from "./harness.mjs";
 
 const site = await serve();
 const browser = await chromium.launch();
@@ -12,6 +12,7 @@ const SAVED = {
   nasbBibleId: "x",
   setup: { done: true },
   welcomedBack: true,
+  studyWelcomed: WELCOMED,
   buddyMet: true,
   wordTipSeen: true,
   style: "masculine",
