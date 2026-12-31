@@ -104,7 +104,8 @@ try {
   await page.waitForTimeout(200);
   check(
     "by Bible study",
-    (await heads()).some((h) => /Chronological/.test(h)) && (await heads()).some((h) => /Notes/.test(h)),
+    (await heads()).some((h) => /Bible study: Walking Through Time/.test(h)) &&
+      (await heads()).some((h) => /Notes/.test(h)),
     JSON.stringify(await heads()),
   );
   await page.evaluate(() => {

@@ -39,6 +39,7 @@
   background: linear-gradient(90deg, var(--accent) 50%, var(--accent-soft) 50%);
   color: transparent;
 }
+.margin[data-study] .st.part { background: linear-gradient(90deg, var(--st) 50%, var(--accent-soft) 50%); }
 .mascot .bubble { flex: 0 1 auto; }
 
 /* Saved studies */
@@ -523,6 +524,7 @@ body:is([data-view="path"], [data-view="books"]) .read-mode { display: none; }
   cursor: pointer;
   list-style: none;
 }
+.my-path[data-study] > summary { border-left: 6px solid var(--st); }
 .my-path > summary::-webkit-details-marker { display: none; }
 .my-path > summary > :first-child { font-size: 1.5rem; }
 .my-path > summary > :nth-child(2) { flex: 1; min-width: 0; }
