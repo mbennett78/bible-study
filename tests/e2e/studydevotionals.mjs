@@ -91,7 +91,7 @@ async function run([label, viewport, uiScale]) {
   const part = one.locator(".sd-row").first();
   await part.locator("summary").first().click();
   await part.locator(".dv-q").first().waitFor();
-  says("a part's study has four questions", (await part.locator(".dv-focus > .dv-q").count()) === 4);
+  says("a part's study has five questions", (await part.locator(".dv-focus > .dv-q").count()) === 5);
   const steps = part.locator(".dv-focus");
   says(
     "the rest of the part is folded",

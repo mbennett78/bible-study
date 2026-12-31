@@ -74,28 +74,24 @@ export const PARTS = {
       verses: "1-9",
       title: "Called to go",
       quote: "Leave your country, your kindred, and your father’s household, and go to the land I will show you.",
-      read: "This is where the story narrows from the whole world to one family. In Abram's world, most of a person's safety came from family and land. He's asked to walk away from both with a promise in his hands. He goes at the pace of people and animals, and stops along the way to build altars.",
+      read: "Genesis 12 to 14 is where the story narrows. Until now it has been about the whole world. From here on it follows one family, and it starts with a man named Abram, who is seventy-five years old.\nIn Abram's world, your family and your land were your safety. They fed you, protected you, and buried you. There were no police to call, and there was no bank. God asks Abram to leave all of that, and He doesn't tell him where he is going. He says only that He will show him.\nAbram goes. He walks at the pace of his animals, from Haran down through Canaan, and he stops along the way to build altars. It doesn't all go well. A famine sends him to Egypt, where he is afraid and hides the truth about his wife. Later there is a quarrel over grazing land, and then a war. As you follow him, notice what he carries with him from place to place, and what he has had to leave behind.",
       asks: [
-        ["A way in", "Abram is told to leave three things in verse 1. Which would be the hardest for you, and why?"],
-        [
-          "Then and now",
-          "Salopek ends up mailing back a key, and Abram leaves his father's household. What do you think each of them gains by going slowly, and what does each give up?",
-        ],
-        [
-          "Connect it",
-          "Jacob leaves home, too, but in trouble (Genesis 28:10–15). Compare what God promises each of them. What is the same, and what do you make of that?",
-        ],
+        ["Look closely", "Read Genesis 12:1–9. What does God promise to do for Abram if he goes?"],
+        ["Then and now", "What makes a person feel safe today, the way that family and land did in Abram's time?"],
+        ["Compare", "Abram and Jacob both leave home. How are their reasons for leaving different?"],
+        ["Your own life", "When have you had to start on something before you knew how it would turn out?"],
         [
           "Pull it together",
-          "Think of Noah, Abram, Jacob and Joseph. How would you finish the sentence “To walk with God is…”, and which verse would you point to?",
+          "What would it look like to trust God with only the next step?",
+          "Abram never got a map. He got a promise, and he was told where to go next.",
         ],
       ],
       outside: {
         before: 2,
         title: "Three miles an hour",
-        read: "In January 2013 the writer Paul Salopek set out from Ethiopia to walk about 24,000 miles across the world. He writes that at three miles an hour, time itself starts to feel different. He carried the key to a house on another continent, and in the end he mailed it back.",
-        more: "Salopek has walked through India, Pakistan, Myanmar and part of China, among other places. What stays with him is mostly people: farmers in Yunnan who shared fruit at harvest time, and friends in Islamabad who insisted on dressing him for a wedding. The key had reminded him of home. After months and years on foot, it no longer had a use.",
-        by: "Paul Salopek is a journalist who was born in the United States, grew up in Mexico, and has won two Pulitzer Prizes.",
+        read: "In January 2013 a writer named Paul Salopek set out from Ethiopia on foot. He planned to walk about 24,000 miles, along the paths that people took when they first spread across the world. He says that at three miles an hour, even time begins to feel different.",
+        more: "He has walked through India, Pakistan, Myanmar and part of China, among other places. What stays with him is mostly the people. Farmers in China shared their fruit with him at harvest time. Friends in Pakistan insisted on dressing him for a wedding.\nFor a long time he carried the key to a house on another continent. It reminded him that he had a home. After years on the road, it didn't open anything that he needed any more, and he mailed it back. Abram's world was far from ours, but walking is still walking. It's slow, you depend on the people you meet, and you can carry only so much.",
+        by: "Paul Salopek is a journalist who has won two Pulitzer Prizes.",
         from: [
           {
             who: "Paul Salopek, “Walking Lessons,” National Geographic's Out of Eden Walk, January 2022",
@@ -103,10 +99,28 @@ export const PARTS = {
           },
         ],
       },
+      connect: {
+        before: 3,
+        at: "GEN.28",
+        verses: "10-22",
+        title: "His grandson on the same road",
+        read: "Many years later, Abram's grandson Jacob makes the trip the other way. He is going from Canaan back to Haran, where Abram had come from. He isn't going because God called him. He has cheated his brother, and he is running for his life.\nHe stops for the night and sleeps with a stone under his head. In a dream God speaks to him, and He gives Jacob the same promises that He gave to Abram: the land, a great many children, and a blessing for all the families of the earth. Then God adds something. “I am with you,” He says, “and I will watch over you wherever you go.”",
+      },
+      side: {
+        before: 4,
+        title: "One left in faith, and one left in trouble",
+        read: "Abram left because God told him to. Jacob left because of what he had done. Abram's is the better way to set out. He heard what God said, and he went.\nBut the promise is the same for both of them, and that tells us something about God. He keeps His word to Jacob even when Jacob hasn't earned it. The letter to the Hebrews says that Abram went “without knowing where he was going” (11:8). What he did know was who had called him. All through this study you'll see people with very little idea of what comes next. The ones who do well are the ones who hold on to the God who goes with them.",
+      },
       live: {
         try: "Walk somewhere this week that you'd usually drive. Notice what you see at that speed.",
         pray: "Tell God about a step you haven't taken yet, and what makes it hard to take.",
       },
+      was: [
+        "Abram is told to leave three things in verse 1. Which would be the hardest for you, and why?",
+        "Salopek ends up mailing back a key, and Abram leaves his father's household. What do you think each of them gains by going slowly, and what does each give up?",
+        "Jacob leaves home, too, but in trouble (Genesis 28:10–15). Compare what God promises each of them. What is the same, and what do you make of that?",
+        "Think of Noah, Abram, Jacob and Joseph. How would you finish the sentence “To walk with God is…”, and which verse would you point to?",
+      ],
     },
     at: "GEN.28",
     think: [
@@ -1131,16 +1145,16 @@ export const PARTS = {
           "Do you hear guilt or shame in Adam's words, and why?",
           "Now go back to the garden with those two words in mind. Adam tells God, “I was afraid because I was naked; so I hid myself” (3:10).",
         ],
-        ["Compare", "Adam hid from God, and Peter jumped into the water to get to Jesus. What do you think made the difference?"],
-        ["Weigh it", "Is Peter's response closer to guilt or to shame, and why?"],
+        ["Compare", "Adam hid from God, and Peter jumped into the water to get to Jesus. What did Peter do that Adam and Eve didn't?"],
+        ["Your own life", "When you know that you've done something wrong, are you more likely to hide or to go and make it right?"],
         [
           "Pull it together",
-          "Which of the two do you think helps a person heal and grow, and why?",
-          "You've now seen two people who did something wrong and knew it.",
+          "How could you turn a thought like “I'm a bad person” into one that helps you heal and grow?",
+          "Shame and guilt can sound alike when they're inside your own head.",
         ],
         [
-          "Your own life",
-          "Think of a time when you did something wrong. What did you do next?",
+          "Take a step",
+          "What is one thing you could stop hiding and begin to make right?",
           "You can keep this one between you and God if you'd rather not write it down.",
         ],
       ],
@@ -1167,6 +1181,11 @@ export const PARTS = {
       live: {
         try: "Think of one small thing you've been avoiding telling someone. Say it this week, in one plain sentence.",
         pray: "Imagine God asking you, “Where are you?” Answer Him as honestly as you can.",
+      },
+      side: {
+        before: 4,
+        title: "Hiding, or coming back",
+        read: "Tangney's two words show how different these moments are. In the garden, Adam and Eve's response looks like shame. Before this they were “not ashamed” (2:25), but now they cover themselves, hide from God and blame someone else. It's one moment, and not their whole story. In the next chapter, Eve gives the LORD credit for her son.\nPeter's response looks like guilt. He wept over what he had done. He may have been ashamed, too, but he saw Jesus and went straight to Him, and he was given work to do again.\nPeter's is the better response. Guilt says, “I did something wrong,” and it can move us to go back and make it right. Shame says, “I am what I did,” and it keeps us hiding from the One who can help. Even then, God came looking for Adam and Eve and called, “Where are you?”",
       },
       was: [
         "What do Adam and Eve do, one step after another, once their eyes are opened? Which of those steps do you know from your own life?",
@@ -1727,7 +1746,7 @@ export const PARTS = {
           "What do these two moments tell you about how God sees people who have done wrong?",
           "In Genesis 3:21, God makes clothes for Adam and Eve before they leave the garden. In Luke 15:22, the father calls for the best robe.",
         ],
-        ["Your own life", "Whose side of a story have you been guessing at, and what could you ask them?"],
+        ["Your own life", "Whose side of a story have you been guessing at, when you could ask?"],
       ],
       outside: {
         before: 3,
@@ -1752,6 +1771,11 @@ export const PARTS = {
       live: {
         try: "Before you decide what someone meant this week, ask them. Listen to the whole answer.",
         pray: "Ask God to help you see one person the way they are, and not the way you've guessed.",
+      },
+      side: {
+        before: 5,
+        title: "Seen, and still loved",
+        read: "Adam, Eve and the son in the story all have something to be sorry for, and the people around them see only part of it. Adam points at Eve. The older brother, later in the same chapter, won't go in to the party.\nGod sees all of it. He doesn't pretend that it didn't happen. Adam and Eve do have to leave the garden. But He clothes them first, and the father in the story runs to his son before the son can finish his speech.\nSo here is what this study will keep coming back to. We tend to guess, and then we judge by what we guessed. God asks, He knows the whole story, and He still moves toward the person.",
       },
       was: [
         "If you could whisper one sentence before anyone takes a bite, who would hear it, and what would it be?",

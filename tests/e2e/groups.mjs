@@ -110,18 +110,18 @@ try {
       entry.part === "part:new-creation" &&
         (await page.getAttribute("#devotionBox", "data-status")) === "started",
     );
-    await page.go("GEN", 9);
+    await page.go("ISA", 5);
     says(
       "a group without a study asks about its chapters",
-      /Genesis 5–9: \d questions/.test(await page.textContent("#devotionHint")) &&
+      /Isaiah 1–5: \d questions/.test(await page.textContent("#devotionHint")) &&
         !(await page.evaluate(() => document.querySelector("#devotionBox").open)),
     );
     await page.click("#devotionBox > summary");
-    await page.write(0, "an answer on chapter 6");
+    await page.write(0, "an answer on chapter 1");
     says(
       "that answer is filed under its own chapter",
       Object.values(await page.entries()).some(
-        (e) => e.text === "an answer on chapter 6" && e.ref === "GEN.6" && e.study === "themes",
+        (e) => e.text === "an answer on chapter 1" && e.ref === "ISA.1" && e.study === "themes",
       ),
     );
     await page.click("#devotionInner .dv-finish");
@@ -133,7 +133,7 @@ try {
     await page.click("#devotionInner .dv-done button");
     says("and Undo takes that back", (await page.getAttribute("#devotionBox", "data-status")) === "started");
     await page.click("#devotionInner .dv-finish");
-    await page.go("GEN", 6);
+    await page.go("ISA", 1);
     says("a chapter with an answer keeps its own card", await page.isVisible("#devotionBox"));
     says(
       "nothing slides sideways",
@@ -157,7 +157,7 @@ try {
         .filter((e) => e.text || e.done)
         .every((e) => e.walk),
     );
-    await page.go("GEN", 9);
+    await page.go("ISA", 5);
     says("and the group starts blank", !(await page.getAttribute("#devotionBox", "data-status")));
     says("no page errors", !page.errors.length, page.errors.join(" | "));
     await page.context().close();
@@ -254,10 +254,10 @@ try {
     await page.context().close();
   }
 
-  // A group without a study of its own ends with an outside voice. Job 7 has no devotional of its own, and it's
+  // A group without a study of its own ends with an outside voice. Judges 12 has no devotional of its own, and it's
   // the first thing opened here, so the group has to wait for the book's questions to load.
   {
-    const page = await open({ width: 390, height: 844 }, on("chronological", ["JOB", 7]));
+    const page = await open({ width: 390, height: 844 }, on("chronological", ["JDG", 12]));
     await page.view("read");
     await page.waitForSelector("#devotionInner .dv-voice", { state: "attached" });
     await page.click("#devotionBox > summary");
@@ -268,7 +268,7 @@ try {
     );
     check(
       "it starts with where we are in the story",
-      (await page.textContent("#devotionInner .dg-scene")).includes("Eliphaz"),
+      (await page.textContent("#devotionInner .dg-scene")).includes("Gideon"),
     );
     const total = Number(/(\d+) questions/.exec(await page.textContent("#devotionHint"))?.[1]);
     check("the card counts every question", total === (await page.locator("#devotionInner .dv-q").count()));
@@ -276,8 +276,8 @@ try {
     await q.locator("[data-dv-write]").click();
     await q.locator("textarea").fill("like a text left unanswered");
     await page.waitForTimeout(800);
-    await page.go("JOB", 14);
-    await page.go("JOB", 7);
+    await page.go("JDG", 16);
+    await page.go("JDG", 12);
     check(
       "an answer to an outside voice's question is still there",
       (await page.locator(".dg-asks textarea").first().inputValue()) === "like a text left unanswered",
@@ -286,7 +286,7 @@ try {
       "answering only a question on the article starts the group",
       (await page.getAttribute("#devotionBox", "data-status")) === "started",
     );
-    await page.go("JOB", 3);
+    await page.go("1KI", 22);
     await page.click("#devotionBox > summary");
     const story = page.locator("#devotionInner .dg-story");
     check("a story waits folded", (await story.count()) === 1 && !(await story.locator("aside").isVisible()));
