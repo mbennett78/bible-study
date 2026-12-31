@@ -5,6 +5,7 @@
 
 import { actTogether } from "./acting.js";
 import { FACES } from "./faces.js";
+import { lookCloser } from "./camera.js";
 import { signsOfLife } from "./living-places.js";
 import { tear } from "./scenery.js";
 
@@ -338,15 +339,19 @@ export function storybook(chapter, name, label, pages, rest) {
     return pictureBook(name, label, acted, rest) + told;
   }
   let css = "";
+  const seen = {};
   const sheets = here.map((page, p) => {
+    const painting = page.parts[0]?.place;
+    const parts = lookCloser(page.parts, seen[painting] || 0);
+    seen[painting] = (seen[painting] || 0) + 1;
     const id = `${name}-${p}`;
     const runs = `${page.seconds || 8}s ease-in-out both`;
     const draw = (parts, name) => drawParts(name, actTogether(parts, page.seconds || 8), (line) => (css += line), { runs, when: ".now " }).join("");
     const inside = !wanted(p)
       ? ""
       : page.gentle
-      ? `<div class="pb-told">${draw(page.parts, id)}</div><div class="pb-gentle">${draw(page.gentle, `${id}g`)}</div>`
-      : draw(page.parts, id);
+      ? `<div class="pb-told">${draw(parts, id)}</div><div class="pb-gentle">${draw(page.gentle, `${id}g`)}</div>`
+      : draw(parts, id);
     // A long verse can have more than one page.
     const last = p + 1 < here.length ? Math.max(startOf(page), startOf(here[p + 1]) - 1) : 999;
     return `<div class="pb-page ${id}${p ? "" : " now"}" data-from="${p ? startOf(page) : 1}" data-to="${last}" data-words="${page.words}">${inside}</div>`;

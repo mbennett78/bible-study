@@ -1,6 +1,6 @@
 // Jesus feeds more than five thousand people with a boy's five loaves and two fish, and walks on the sea to
 // His friends in the boat (John 6:1-21).
-import { seenFrom } from "./baby-moses.js";
+import { seenFrom } from "./camera.js";
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { fromTo, timeline, walking } from "./real-motion.js";
 import { boat, sail, shadow, shine, waves } from "./scenery.js";

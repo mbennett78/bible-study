@@ -1,7 +1,7 @@
 // Crossing the Red Sea (Exodus 13:3 to 15:21), from the finished paintings of the sea. The LORD goes ahead
 // in a pillar of cloud, and of fire by night (13:21). Pharaoh's army always comes from the left, and the sea
 // is always on the right.
-import { seenFrom } from "./baby-moses.js";
+import { seenFrom } from "./camera.js";
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { ease, foam, fromTo, puff, shaking, timeline, walking } from "./real-motion.js";
 import { shaded } from "./scenery.js";

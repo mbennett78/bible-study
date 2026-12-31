@@ -1,5 +1,5 @@
 // The lost sheep, the lost coin and the lost son (Luke 15).
-import { seenFrom } from "./baby-moses.js";
+import { seenFrom } from "./camera.js";
 import { backdrop, changes, paint, put, someone, storybook } from "./picture-book.js";
 import { fromTo, timeline, walking } from "./real-motion.js";
 import { shaded, shine, starlight } from "./scenery.js";

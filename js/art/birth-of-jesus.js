@@ -1,6 +1,6 @@
 // The birth of Jesus (Luke 1-2), from Zechariah in the temple to Jesus at twelve. Each page follows its
 // passage, in order. God the Father is never drawn as a person.
-import { seenFrom } from "./baby-moses.js";
+import { seenFrom } from "./camera.js";
 import { downTheRoad, GREEN_ROAD } from "./on-the-road.js";
 import { backdrop, changes, paint, put, someone, storybook, together } from "./picture-book.js";
 import { fromTo, timeline, walking } from "./real-motion.js";

@@ -1,6 +1,6 @@
 // The story of David and Goliath (1 Samuel 17), up to the throw. Israel's soldiers wear blue, like the
 // flags on their hill. The throw and the fall are in goliath-falls.js.
-import { seenFrom } from "./baby-moses.js";
+import { seenFrom } from "./camera.js";
 import { FALL_SECONDS, THROW_SECONDS, giantIsDown, stoneHits } from "./goliath-falls.js";
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { ease, fromTo, timeline, walking } from "./real-motion.js";

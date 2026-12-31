@@ -1,6 +1,6 @@
 // Jesus is alive! (Matthew 28): the earthquake, the angel and the stone, the women who hurry away and meet
 // Jesus, the guards, and the mountain in Galilee.
-import { seenFrom } from "./baby-moses.js";
+import { seenFrom } from "./camera.js";
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { fromTo, puff, timeline, walking } from "./real-motion.js";
 import { beam, shine } from "./scenery.js";

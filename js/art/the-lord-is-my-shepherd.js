@@ -1,6 +1,6 @@
 // Psalm 23, all of it, a line to a page. David, who kept his father's sheep, walks through the psalm with
 // his own small flock. The Lord Himself is never drawn: only light. The words are in pages-whole-passages.js.
-import { seenFrom } from "./baby-moses.js";
+import { seenFrom } from "./camera.js";
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { fromTo, onFoot, timeline, walking } from "./real-motion.js";
 import { beam, shadow, shaded, shine, starlight } from "./scenery.js";

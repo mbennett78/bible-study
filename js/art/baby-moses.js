@@ -1,5 +1,6 @@
 // The story of baby Moses (Exodus 1:1 to 2:10): the brickyard in Egypt, the brave midwives, and the
 // covered basket among the reeds, which stays shut until Pharaoh's daughter opens it (2:6).
+import { seenFrom } from "./camera.js";
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { ease, fromTo, timeline, walking } from "./real-motion.js";
 import { shaded } from "./scenery.js";
@@ -7,14 +8,6 @@ import { shaded } from "./scenery.js";
 const LEFT = { flip: true };
 const AIR = { shade: false };
 const STILL = { loop: "" };
-
-// The picture seen from closer by, or slowly coming closer. A view is [x, y, zoom]: the spot of the scene in
-// the middle, and how much larger. It never shows past the edge of the scene.
-const view = ([x, y, zoom]) => {
-  const [wide, high] = [180 * (zoom - 1), 100 * (zoom - 1)];
-  return [Math.max(-wide, Math.min(wide, (180 - x) * zoom)), Math.max(-high, Math.min(high, (100 - y) * zoom)), 1, zoom];
-};
-export const seenFrom = (from, to, parts) => together(parts, { around: [180, 100], held: view(to), at: { "0": view(from), "100": view(to) } });
 
 // A wash of light or shade over the whole scene, darker toward its edges, so what matters stands out.
 const mood = (color, middle, edge) => shaded([[color, middle], [color, edge]], (fill) => `<rect width="360" height="200" fill="${fill}"/>`);

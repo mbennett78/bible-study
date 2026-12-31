@@ -1,6 +1,6 @@
 // Jesus welcomes the little children, a rich young man goes away sad, and blind Bartimaeus is healed
 // (Mark 10:13-52).
-import { seenFrom } from "./baby-moses.js";
+import { seenFrom } from "./camera.js";
 import { backdrop, changes, paint, put, someone, storybook } from "./picture-book.js";
 import { fromTo, onFoot, timeline, walking } from "./real-motion.js";
 import { shine } from "./scenery.js";
