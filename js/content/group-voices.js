@@ -413,12 +413,12 @@ export const GROUP_VOICES = {
           at: "2TI.4",
           verses: "9-18",
           title: "Paul, near the end",
-          read: "Paul is in prison, and he thinks that he will die soon. He writes to Timothy and asks him to come quickly. One friend has deserted him, others have been sent away, and only Luke is there. He asks Timothy to bring his cloak and his scrolls.\nThen he looks back at the first time he had to defend himself. “No one stood with me,” he says, “but everyone deserted me.” He asks that it not be held against them. And he goes on: “But the Lord stood by me and strengthened me.” He is sure that the Lord will bring him safely home.",
+          read: "Paul is in prison, and he thinks that he will die soon. He writes to Timothy and asks him to come quickly. One friend has deserted him, others have gone to other places, and only Luke is there. He asks Timothy to bring his cloak and his scrolls.\nThen he looks back at the first time he had to defend himself. “No one stood with me,” he says, “but everyone deserted me.” He asks that it not be held against them. And he goes on: “But the Lord stood by me and strengthened me.” He is sure that the Lord will bring him safely home.",
         },
         side: {
           before: 5,
           title: "“But I know”",
-          read: "Job and Paul have both been left alone, and neither one pretends that it doesn't hurt. They name what happened. Then each of them says “but,” and turns to what he is still sure of. Job knows that his Redeemer lives. Paul knows that the Lord stood by him.\nThat is worth following. They don't wait until they feel better to say what they believe, and they don't use what they believe to cover up the pain. Both are there, one right after the other.\nThey're different, too. Job is still angry with his friends, and Paul has already asked for them to be forgiven. Paul had learned that from Jesus. It may take a person a long time to get there.",
+          read: "Job and Paul have both been left alone, and neither one pretends that it doesn't hurt. They name what happened. Then each of them says “but,” and turns to what he is still sure of. Job knows that his Redeemer lives. Paul knows that the Lord stood by him.\nThat is worth following. They don't wait until they feel better to say what they believe, and they don't use what they believe to cover up the pain. Both are there, one right after the other.\nThey're different, too. Job is still angry with his friends, and Paul has already asked for them to be forgiven. It sounds like Jesus on the cross. It may take a person a long time to get there.",
         },
         live: {
           try: "Listen to “I Know That My Redeemer Liveth” from Handel's Messiah. Follow the words in Job 19.",
@@ -427,29 +427,59 @@ export const GROUP_VOICES = {
       },
     },
     "JOB.28": {
-      outside: {
-        title: "Nine thousand shafts in the desert",
-        read: "Job 28 describes miners cutting shafts far from where anyone lives. At Timna, in the desert of southern Israel, there are about 9,000 of them, for copper. Seen from the air, they look like polka dots. It's so dry there that scraps of dyed cloth and the food people ate have lasted about 3,000 years.",
-        more: "Miners chipped out the greenish ore and hauled it up. Others melted it in furnaces of clay, with bellows to keep the fire hot. The skilled furnace workers ate better than the miners did, and there was even fish from the Mediterranean. Archaeologists still debate who ran the mines, and what they can tell us about Edom and the time of Solomon. We don't know which mines the writer of Job had seen, but it was work like this.",
-        by: "The dig is led by the archaeologist Erez Ben-Yosef.",
-        from: [
-          {
-            who: "Matti Friedman, Smithsonian Magazine, December 2021",
-            url: "https://www.smithsonianmag.com/history/archaeological-dig-reignites-debate-old-testament-historical-accuracy-180979011/",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "JOB.28",
+        verses: "1-28",
+        title: "Nine thousand shafts",
+        quote: "Behold, the fear of the Lord, that is wisdom, and to turn away from evil is understanding.",
+        read: "By Job 25, the friends have nearly run out of things to say. Bildad's last speech is only six verses long. Job answers that he will never agree that they're right about him, and he describes a God so great that all we've seen are “but the fringes of His ways.”\nThen, in chapter 28, everything gets quiet. There is a poem about mining. People hang from ropes in the dark, far from any town. They cut channels through the rock and bring gold and sapphires up into the light. Animals can't do it. Even a falcon has never seen those paths. The writer admires what people can do.\nAnd then comes the question. “But where can wisdom be found?” After twenty-five chapters of clever men arguing, it's a fair thing to ask. This study is about two things that we often mix up, being able to find things out, and being wise. As you read, notice where each of them comes from.",
+        asks: [
+          ["Look closely", "Read Job 28:1–12. What can people do, and what can't they do?"],
+          ["Then and now", "What can we find or do today that would have amazed the person who wrote this poem?"],
+          ["Think it through", "What is the difference between knowing a lot and being wise?"],
+          ["Compare", "What does Proverbs say that a person has to do to find wisdom, and what does it say that God does?"],
+          ["Your own life", "Where do you usually go first when you have a hard decision to make?"],
+          [
+            "Pull it together",
+            "What do you think it means to fear the Lord?",
+            "Many readers take it to mean deep respect and awe, the kind that changes how we live.",
+          ],
         ],
+        outside: {
+          before: 3,
+          title: "Down in the mines, and online",
+          read: "At Timna, in the desert of southern Israel, there are about 9,000 mine shafts. People dug copper there more than 3,000 years ago. First the Egyptians ran the mines, and later others did. In a lab, eleven samples from the site were dated to about 1000 BC, close to when David and Solomon lived.",
+          more: "It's so dry there that things last. The archaeologist Erez Ben-Yosef and his team have found bits of red and blue cloth, and even wool dyed with royal purple, which was made from sea snails. The skilled furnace workers ate almonds, grapes, and fish from the Mediterranean, about 100 miles away. Scholars still argue over who ran the mines in Solomon's day, and over how much they tell us about the Bible's history. Ben-Yosef says that the lesson he takes from them is humility. We don't know which mines the poet of Job 28 had seen.\nToday we dig for information instead. In October 2026, the Christian writer John Stonestreet wrote that we can now look up almost anything, and that we run a risk of confusing “all of the information we can access with wisdom.” He quotes the poet T. S. Eliot, who asked something very close to Job's question long before there was an internet: “Where is the wisdom we have lost in knowledge?”",
+          by: "Matti Friedman wrote about Timna for Smithsonian. John Stonestreet leads the Colson Center, a Christian ministry.",
+          from: [
+            {
+              who: "Matti Friedman, Smithsonian Magazine, December 2021",
+              url: "https://www.smithsonianmag.com/history/archaeological-dig-reignites-debate-old-testament-historical-accuracy-180979011/",
+            },
+            {
+              who: "John Stonestreet, BreakPoint, October 13, 2026",
+              url: "https://www.christianity.com/newsletters/breakpoint/pursuing-wisdom-amidst-the-counterfeits.html",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "PRO.2",
+          verses: "1-8",
+          title: "Look for it like silver",
+          read: "A father is talking to his son about wisdom, and he uses the same picture that Job does. Call out for it, he says. “Seek it like silver and search it out like hidden treasure.” He wants his son to want it as much as a miner wants what is in the rock.\nBut the ending is a surprise. If you dig hard enough for silver, you may get it by yourself. Wisdom doesn't come up that way. “For the LORD gives wisdom,” the father says. “From His mouth come knowledge and understanding.” The son is told to search with everything he has, and then to hold out his hands.",
+        },
+        side: {
+          before: 5,
+          title: "Dug up, or given",
+          read: "The miners in Job 28 are brave and skillful, and the poem respects them. What they want is in the ground, and hard work can reach it. Knowledge is often like that. We can study, and dig, and look things up, and we should.\nWisdom is different. Job says that it can't be found in the sea or bought with gold, because only God knows where it is. Proverbs agrees, and it adds the good news that He gives it.\nSo the wise person does both. They work hard to learn, and they bow down. Job's friends knew many true sayings, but they were so sure of themselves that they stopped listening. The better way is to begin with God, to ask Him, and then to turn away from what we know is wrong.",
+        },
+        live: {
+          try: "Before you look up the answer to your next hard question, stop and ask God about it first.",
+          pray: "Ask God for wisdom about one thing you have to decide. James 1:5 says that He gives it generously.",
+        },
       },
-      asks: [
-        [
-          "Then and now",
-          "People in Job 28 will go to any depth for silver and copper. What do people today go to great lengths to get? What do you?",
-        ],
-        [
-          "Look closely",
-          "The chapter asks twice where wisdom can be found (28:12, 20). Follow its answer down to verse 28. What does it say wisdom is, and what do you notice about where it isn't?",
-        ],
-      ],
-      live: "Think of a decision you're facing. Before you look anything up, ask God for wisdom.",
     },
     "JOB.42": {
       outside: {
@@ -661,74 +691,165 @@ export const GROUP_VOICES = {
     },
     "JOB.24": {
       at: "JOB.23",
-      outside: {
-        title: "A stone that marked the line",
-        read: "“Men move boundary stones,” Job says in 24:2. It was a quiet way to steal land. Archaeologists in northern Israel found a real one, much later than Job, from Roman times. The Greek words cut into it mark the border between the fields of two villages.",
-        more: "It was found at Abel Beth Maacah and announced in 2025. The stone goes back to the emperor Diocletian, who changed how land was taxed. It names two villages, Tirthas and Golgol, that no one knew about before, and even the official who measured the land. Behind a stone like this were families who farmed there and paid the tax. If someone moved it, they were the ones who would feel it.",
-        by: "Naama Yahalom-Mack, Nava Panitz-Cohen and Robert Mullins led the dig. Avner Ecker and Uzi Leibner read the inscription.",
-        from: [
-          {
-            who: "The Hebrew University of Jerusalem, January 20, 2025",
-            url: "https://www.eurekalert.org/news-releases/1070698",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "JOB.24",
+        verses: "1-12",
+        title: "The stone that moved",
+        quote: "Men move boundary stones; they pasture stolen flocks.",
+        read: "In Job 20 to 24, the argument gets louder. Zophar says that bad people never enjoy what they have for long. Job tells him to look around, because plenty of them die old and comfortable. Then Eliphaz makes up a list of crimes. He says that Job must have turned away widows and refused water to thirsty people. He has no proof.\nJob's answer is surprising. He doesn't only defend himself. He begins to talk about other people who suffer, and he knows a great deal about them. They're pushed off the road. They carry somebody else's grain, and they go hungry. They press olives and go thirsty.\nThe first thing on his list is that “men move boundary stones.” It was a quiet crime. A field was marked by stones, and if a powerful man shifted one in the night, a poor family's land got smaller. As you read, notice Job's question under all of it: Does God see this?",
+        asks: [
+          ["Look closely", "Read Job 24:2–12. Which of these people would be the easiest to overlook?"],
+          ["Then and now", "What does moving a boundary stone look like today?"],
+          [
+            "Think it through",
+            "What does it tell you that the Bible itself asks why God seems to wait?",
+            "Some people think that a question like this is an attack on faith. Job asks it out loud, and it was kept in Scripture.",
+          ],
+          ["Compare", "What does Elijah's visit show about whether God saw what happened to Naboth?"],
+          ["Your own life", "Who near you could use someone to speak up for them?"],
+          ["Pull it together", "How do you keep trusting that God sees when nothing has changed yet?"],
         ],
+        outside: {
+          before: 2,
+          title: "Stones that have been found",
+          read: "In January 2025, archaeologists announced that they had found a boundary stone at Abel Beth Maacah, in the far north of Israel. It's from Roman times, much later than Job. It's a slab of basalt with Greek words cut into it, and it marked the border between the fields of two villages.",
+          more: "The villages were called Tirthas and Golgol, and nobody had known about them before. The stone even names the official who measured the land. It belongs to the time of the emperor Diocletian, who began to reorganize the empire in the year 293 and changed how land was taxed. More than twenty stones like it have turned up in the same area. An old Jewish tradition from around that time remembers that Diocletian's rule was a burden on the people there. So a line on the ground wasn't a small thing. It decided who paid, and who ate.\nFarther south, at Jezreel, the archaeologist Norma Franklin has studied a very old winery cut into the rock. It has a floor for treading grapes and deep vats for the juice. The Bible says that a man named Naboth had a vineyard at Jezreel. Nobody can prove that this one was his. Franklin says that vineyards don't leave remains, and the date of the winery isn't certain. But it shows that wine was made there long ago, just where the story puts it.",
+          by: "Naama Yahalom-Mack, Nava Panitz-Cohen and Robert Mullins led the dig. Norma Franklin directs the Jezreel Expedition with Jennie Ebeling.",
+          from: [
+            {
+              who: "The Hebrew University of Jerusalem, January 20, 2025",
+              url: "https://www.eurekalert.org/news-releases/1070698",
+            },
+            {
+              who: "Norma Franklin, TheTorah.com, May 23, 2017",
+              url: "https://thetorah.com/the-story-of-naboths-vineyard-and-the-ancient-winery-in-jezreel/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "1KI.21",
+          verses: "1-20",
+          title: "Naboth's vineyard",
+          read: "King Ahab wants a vegetable garden, and Naboth's vineyard is right next to the palace. He offers to buy it. Naboth says no, because it has come down to him from his fathers. The king goes to bed and won't eat.\nQueen Jezebel says that she'll get it for him. She writes letters in the king's name, and two men tell a lie about Naboth in front of everyone. He is taken outside the city and killed. The town leaders do what the letters say.\nAhab walks down to take his new garden, and Elijah is there. God has sent him with a question. “Have you not murdered a man and seized his land?”",
+        },
+        side: {
+          before: 5,
+          title: "Nobody saw, or God did",
+          read: "Job says that the wounded cry out, “yet God charges no one with wrongdoing.” That is how it looked to him, and Scripture lets him say so. On the day that Naboth died, it would have looked the same way.\nThen Elijah comes to the vineyard. God had seen the letters, the lie, and the stones. He knew Naboth by name. He didn't stop it from happening, and the chapter doesn't tell us why. But He called it murder, and He sent somebody to say so to the king.\nThe town leaders went along with it, and Elijah spoke up. His is the response to follow. We may not be able to answer Job's question, but we can be people who notice when a stone has moved.",
+        },
+        live: {
+          try: "Find one story in the news this week about someone who was treated unfairly. Learn the person's name.",
+          pray: "Ask God the question that Job asked. Then ask Him to show you someone you could help.",
+        },
       },
-      asks: [
-        ["Look closely", "Make a list of the people who are wronged in Job 24:2–12. What do they have in common?"],
-        [
-          "Weigh it",
-          "Job's friends say that wicked people always pay for it. What does Job see in chapter 24 that doesn't fit? How would you answer him?",
-        ],
-        ["Then and now", "What would moving a boundary stone look like today?"],
-      ],
-      live: "Return something you borrowed, or settle something small that you owe.",
     },
     "JOB.31": {
-      outside: {
-        title: "“I have not”: a list from Egypt",
-        read: "In ancient Egypt, some people were buried with a list of 42 wrongs that they could say they had never done. “I have not stolen,” one of them says. “I have not uttered lies.” The soul was to say these words to 42 judges after death.",
-        more: "Then the heart was put on a scale, with the white feather of truth on the other side. In Job 31, Job goes through a list too, and in verse 6 he asks, “let God weigh me with honest scales.” But he isn't getting ready for the next world. He wants an answer now, while he is alive, from the God he knows. And a lot of his list is about how he treated people who had less than he did.",
-        by: "Joshua J. Mark wrote this for World History Encyclopedia.",
-        from: [
-          {
-            who: "Joshua J. Mark, World History Encyclopedia, April 27, 2017",
-            url: "https://worldhistory.org/The_Negative_Confession",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "JOB.31",
+        verses: "13-23",
+        title: "Made by the same hands",
+        quote: "Did not He who made me in the womb also make them?",
+        read: "Job 29 to 31 is Job's last long speech. First he remembers how good life used to be. Then he describes what it's like now, when young men make fun of him in the street. And then he does something that people did in courts in those days. He swears that he is innocent, one charge at a time. If I have done this, he says, let me be punished for it.\nThe list covers a lot of ground. He talks about lust, lies, greed, and being glad when an enemy falls. In the middle of it he comes to his servants. If one of them had a complaint against him, did he listen?\nIn the ancient world, a rich man didn't owe a servant a hearing. Job says that he does, and he gives a reason. God made both of them, in the same way. It's a short verse, and it is a very big idea. As you read, notice whose needs Job keeps coming back to.",
+        asks: [
+          ["Look closely", "Read Job 31:13–23. Who are the people that Job says he looked after?"],
+          ["Then and now", "How could such a small piece of pottery change what people talked about?"],
+          [
+            "Think it through",
+            "If God made every person, what follows from that?",
+            "People have argued about human rights for centuries. Job rests the whole matter on who made us.",
+          ],
+          ["Compare", "What does Paul ask Philemon to see when he looks at Onesimus?"],
+          ["Your own life", "Who is easy for you to see as less important than you are?"],
+          ["Pull it together", "How does Job's question change the way you'll treat somebody this week?"],
         ],
+        outside: {
+          before: 2,
+          title: "“Am I not a man and a brother?”",
+          read: "In 1787, British ships were carrying enslaved Africans across the ocean, and most people in Britain didn't think about it much. That year Josiah Wedgwood, who owned a famous pottery, made a small medallion. It showed an African man in chains, down on one knee. Around him were the words, “Am I not a man and a brother?”",
+          more: "He didn't sell the medallions. He gave them away at meetings, probably thousands of them. People wore them as bracelets and hairpins, or had them set into the lids of boxes. The Victoria and Albert Museum in London calls them an ancestor of the protest badge. In 1788 Wedgwood sent some to Benjamin Franklin in America.\nThe question worked on people's minds. Olaudah Equiano, who had been enslaved himself, wrote to Wedgwood, and so did William Wilberforce, a Christian in Parliament who fought the trade for years. Britain ended its slave trade in 1807, and slavery in its colonies began to end in 1834.\nThe museum also points out what is uncomfortable about it. The man is kneeling and asking, as though his being a brother were up to somebody else. And Wedgwood himself sold pottery in the West Indies, where slavery was making people rich. He saw something true, and he didn't see all of it.",
+          by: "The Victoria and Albert Museum in London cares for a large collection of Wedgwood's work.",
+          from: [
+            {
+              who: "Victoria and Albert Museum, updated May 1, 2026",
+              url: "https://www.vam.ac.uk/articles/the-wedgwood-anti-slavery-medallion",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "PHM.1",
+          verses: "8-21",
+          title: "“No longer as a slave”",
+          read: "Paul is in prison, and he writes a short letter to a friend named Philemon. A slave from Philemon's house, Onesimus, has become a Christian while he was with Paul. Now Paul is sending him home.\nHe could give Philemon an order, he says, but he would rather ask, for love's sake. He asks him to take Onesimus back “no longer as a slave, but better than a slave, as a beloved brother.” He goes even further. “Receive him as you would receive me.” If Onesimus owes anything, Paul will pay it. He is sure that Philemon will do even more than he asks.",
+        },
+        side: {
+          before: 5,
+          title: "What he owns, or who he is",
+          read: "By law, a servant in Job's world or a slave in Philemon's belonged to somebody. That was how most people saw it. Job looks at his servant and sees somebody whom God formed in the womb, just as He formed Job. Paul looks at Onesimus and sees a brother.\nPaul doesn't say in this letter that slavery should end, and people have wished that he had. Christians who fought against slavery, though, took hold of verses like these, because once a man is your brother, it's hard to go on owning him.\nThe better way is to begin where Job begins. Before we ask what a person can do for us, we remember who made them. The medallion asks a question. The Bible had already answered it.",
+        },
+        live: {
+          try: "Learn the name of someone who serves you often, and use it the next time you see them.",
+          pray: "Ask God to show you someone you've looked past. Thank Him for making them.",
+        },
       },
-      asks: [
-        [
-          "Compare",
-          "Put Job's list in 31:13–32 beside the Ten Commandments in Exodus 20. What does Job hold himself to that goes further than a rule?",
-        ],
-        ["Weigh it", "Job ends with “Here is my signature.” Do you hear confidence, pain, pride, or something else? Which verses make you think so?"],
-      ],
-      live: "Pick one line from Job's list, such as the open door in verse 32, and do it once this week.",
     },
     "JOB.37": {
-      outside: {
-        title: "The man who studies snowflakes",
-        read: "“For He says to the snow, ‘Fall on the earth,’” Elihu says in Job 37:6. Kenneth Libbrecht, a physics professor at Caltech, has spent years asking how a snowflake gets its shape. Each one starts as a tiny six-sided crystal of ice and grows as it gathers water from the air.",
-        more: "Why do some turn into thin, flat plates and others into slender columns? Libbrecht's idea is that a sharp edge grows faster, which makes it sharper still. Temperature decides which edges win. He called it “a real advance in snowflake science.” He also said that he couldn't yet explain just what the molecules are doing. An expert on something as small as a snowflake still had questions left.",
-        by: "Kenneth Libbrecht is a professor of physics at Caltech, known as “the snowflake guru.”",
-        from: [
-          {
-            who: "Kimm Fesenmaier, Caltech, December 6, 2011",
-            url: "https://caltech.edu/news/snowflake-science-2023",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "JOB.37",
+        verses: "1-14",
+        title: "Stand still and look up",
+        quote: "stand still and consider the wonders of God.",
+        read: "In Job 35 to 37, Elihu finishes what he has to say. He has been hard on Job, but toward the end something shifts. A storm seems to be coming in, and he starts to talk about the weather. He describes how God draws up drops of water and lets them fall as rain. He hears thunder, and he says that his heart pounds and leaps.\nThen he talks about snow, ice, and the animals going into their dens. He asks Job if he knows how the clouds float. “Listen to this, O Job,” he says. “Stand still and consider the wonders of God.”\nIt's good advice, even from someone who hasn't been very kind. It also gets us ready for what comes next. In chapter 38, God Himself will speak to Job out of the storm. People have always looked at the sky and asked who is behind it. As you read, notice what Elihu knows, and what he admits he doesn't.",
+        asks: [
+          ["Look closely", "Read Job 37:1–14. Which part of the weather does Elihu describe best?"],
+          ["Then and now", "How can learning how something works make it more wonderful?"],
+          [
+            "Think it through",
+            "What can the sky tell us about God, and what can't it tell us?",
+            "Romans 1:20 says that God's power can be understood from what He has made. Job wants to know something else as well, which is whether God cares about him.",
+          ],
+          ["Compare", "What do the disciples learn in the boat that Elihu couldn't have learned from the storm?"],
+          ["Your own life", "What would you like to ask God in the middle of the storm that you're in now?"],
+          ["Pull it together", "How do wonder and trust go together?"],
         ],
+        outside: {
+          before: 2,
+          title: "The farmer who looked at snow",
+          read: "Wilson Bentley grew up on a farm in Jericho, Vermont. For his fifteenth birthday he got a microscope, and he put a snowflake under it. He couldn't stop looking. He wanted other people to see it, too, but it always melted. So he worked out how to join a camera to the microscope.",
+          more: "In 1885 he took the first good photograph ever made of a single snowflake. He worked outside in the cold, moving each flake with a feather. He did that every winter for the rest of his life, and he photographed more than 5,000 of them. He gave 500 of the pictures to the Smithsonian so that they wouldn't be lost. In 1931 a book came out with about 2,300 of them. He died that same year, after he had walked home through a blizzard.\nScientists are still working on it. Kenneth Libbrecht, a physicist at Caltech, grows snowflakes in his lab. Each one begins as a tiny crystal with six sides, and a few degrees of cold can change it from a flat plate to a thin needle. He can describe how it happens, but not yet everything about why.\nKnowing more hasn't made it any less beautiful. “For He says to the snow, ‘Fall on the earth,’” Elihu says.",
+          by: "Wilson Bentley was a farmer and a photographer. People called him “Snowflake” Bentley.",
+          from: [
+            {
+              who: "Smithsonian Institution Archives, September 14, 2012",
+              url: "https://siarchives.si.edu/node/34179",
+            },
+            {
+              who: "Kimm Fesenmaier, Caltech, December 6, 2011",
+              url: "https://caltech.edu/news/snowflake-science-2023",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MRK.4",
+          verses: "35-41",
+          title: "“Don't You care?”",
+          read: "Jesus and His disciples are crossing the lake in the evening when a violent wind comes up. The waves are breaking over the boat, and it's filling with water. Jesus is asleep on a cushion.\nThey wake Him up. “Teacher, don't You care that we are perishing?” they ask. He gets up and speaks to the wind and the sea. “Silence!” He says. “Be still!” And it is perfectly calm.\nThen He asks them why they're so afraid. They are still frightened, but in a new way. “Who is this,” they ask one another, “that even the wind and the sea obey Him?”",
+        },
+        side: {
+          before: 5,
+          title: "The power, and the One who cares",
+          read: "Elihu looks at the storm and sees power. He is right. He says that the Almighty is beyond our reach, and that all we can do is to stand in awe. That is a good place to begin.\nThe disciples ask Job's question. They don't doubt that Jesus could do something. They want to know if He cares. He doesn't explain the storm to them. He gets up, He stops it, and He is right there in the boat.\nAwe is a good response to the sky, and trust is a better one to bring to God. In Jesus we see that the One who sends the snow isn't out of reach. That's why we can stand still. We aren't only looking at something great. We are with Someone who has come near.",
+        },
+        live: {
+          try: "Go outside for ten minutes and look at the sky. Leave your phone inside.",
+          pray: "Tell God one thing that amazes you, and one thing that you're afraid of.",
+        },
       },
-      asks: [
-        [
-          "Compare",
-          "Elihu asks, “Do you know how God dispatches the clouds?” (37:15). We know much more about the weather now. Does that make his question weaker, stronger or just different?",
-        ],
-        [
-          "Look back",
-          "Elihu is the youngest, and he waited to speak (32:4–7). Which of his points help Job, and which ones miss what Job has been saying?",
-        ],
-      ],
-      live: "Watch the sky for five minutes without your phone, and write down three things you see.",
     },
     "EXO.4": {
       outside: {
@@ -1487,6 +1608,58 @@ export const GROUP_VOICES = {
       ],
       live: "Ask someone who loves you, “What do you see in me that I don't?” Then only listen.",
     },
+    "JOB.34": {
+      at: "JOB.33",
+      guide: {
+        heading: "Along the way",
+        at: "JOB.32",
+        verses: "1-10",
+        title: "The youngest one in the circle",
+        quote: "It is not only the old who are wise, or the elderly who understand justice.",
+        read: "In Job 32 to 34, somebody new begins to talk. His name is Elihu, and nobody has mentioned him before. He has been sitting there the whole time, listening. He is younger than the others, so he waited for them to finish. In that world, older people spoke first.\nNow he can't hold it in any longer. He says that he is like a wineskin that is about to burst. And he has a point. Being old doesn't make you right, he says. It's the breath of the Almighty that gives a person understanding.\nBut listen to how he speaks. Four times in four verses we're told about his anger. He is angry at Job, and he is angry at the three friends. Readers have never agreed about Elihu. Some hear wisdom in him, and some hear a young man who is very sure of himself. This study is about finding your voice, and about what you do with it once you have it. Notice both.",
+        asks: [
+          ["Look closely", "Read Job 32:1–10. Why did Elihu wait, and why does he speak now?"],
+          ["Then and now", "When have you seen a young person say what older people wouldn't?"],
+          ["Think it through", "How can anger help someone to speak up, and how can it get in the way?"],
+          ["Compare", "What does Paul tell Timothy to do so that people will take him seriously?"],
+          ["Your own life", "Whose voice do you tend not to listen to because of their age?"],
+          ["Pull it together", "What is one thing you need to say, and how could you say it well?"],
+        ],
+        outside: {
+          before: 2,
+          title: "Fifteen years old, and stuck to her seat",
+          read: "On March 2, 1955, a girl named Claudette Colvin was riding a city bus in Montgomery, Alabama. She was 15. The law said that Black passengers had to give up their seats to white passengers. The driver told her to get up, and she didn't. It was nine months before Rosa Parks did the same thing.",
+          more: "At school she had been learning about Black history, and her heroes were Harriet Tubman and Sojourner Truth. “History kept me stuck to my seat,” she said later. She said that it was her constitutional right to sit there. They dragged her off and arrested her.\nMany parents told their children to stay away from her. Leaders in the movement decided that she was too young to build a case around, and that people would hold other things against her. So for years, hardly anybody knew her name. But the next year she was one of four women who took the city to court. Their case, Browder v. Gayle, went all the way to the Supreme Court, and they won.\nIn 2021, when she was 82, a judge finally cleared her record. She died in January 2026. Her lawyer, Fred Gray, had said, “Claudette gave all of us the moral courage to do what we did.”",
+          by: "Claudette Colvin was one of the four women whose case ended segregation on Montgomery's buses.",
+          from: [
+            {
+              who: "Equal Justice Initiative, January 14, 2026",
+              url: "https://eji.org/?p=31595",
+            },
+            {
+              who: "Elissa Blattman, National Women's History Museum, February 17, 2017",
+              url: "https://www.womenshistory.org/stories/articles/the-girl-who-acted-before-rosa-parks",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "1TI.4",
+          verses: "6-16",
+          title: "Advice for a young man",
+          read: "Paul is writing to Timothy, who is young and has been put in charge of a church with people older than he is. Paul knows that some of them may look down on him. “Let no one despise your youth,” he says.\nHe doesn't tell Timothy to argue with them, or to remind them who is in charge. He tells him to “set an example for the believers in speech, in conduct, in love, in faith, in purity.” He is to read the Scriptures aloud, to teach, and to use the gift that he was given. He is to keep growing, so that everyone can see it. And he is to watch his own life as closely as he watches his teaching.",
+        },
+        side: {
+          before: 5,
+          title: "Loud, or worth listening to",
+          read: "Elihu is right that God can give wisdom to a young person. He is also right to be bothered that the friends condemned Job without an answer. But his anger runs ahead of him. By the end of chapter 34 he is saying that Job talks like a wicked man, and that he should be tested even further. He began by defending the truth, and he ended up hurting a man who was already hurting.\nPaul gives Timothy a better way. Speak, and don't let your age stop you. But let people see how you love, so that they can hear what you say.\nJames puts it in one line. Be “quick to listen, slow to speak, and slow to anger” (James 1:19). That's good advice at any age.",
+        },
+        live: {
+          try: "Ask someone much younger or much older than you what they think about something, and only listen.",
+          pray: "Ask God for courage to say what is true, and for love while you're saying it.",
+        },
+      },
+    },
   },
   // Heart, Mind and Soul: the whole person, and finding joy in Christ.
   themes: {
@@ -1757,7 +1930,7 @@ export const GROUP_VOICES = {
         side: {
           before: 4,
           title: "Laughing at, or laughing with",
-          read: "The people in Jairus' house laughed at Jesus because they were sure of what couldn't happen. Sarah's first laugh was a little like that, though hers was quieter and sadder. Ishmael's laughter was at a small child. That kind of laughter shuts somebody out.\nSarah's second laugh is the better one. It comes from thankfulness, and there's room in it for everybody. “Everyone who hears of this will laugh with me,” she says.\nNotice that God didn't take the baby back because of how she laughed the first time. He was patient with her. He turned the laugh that she was ashamed of into one that she could share, and every time she called her son's name, she could remember it.",
+          read: "The people in Jairus' house laughed at Jesus because they were sure of what couldn't happen. Sarah's first laugh was a little like that, though hers was quieter and sadder. Ishmael's laughter was at a small child. That kind of laughter shuts somebody out.\nSarah's second laugh is the better one. It comes from thankfulness, and there's room in it for everybody. “Everyone who hears of this will laugh with me,” she says.\nNotice that God didn't take His promise back because of how she laughed the first time. He was patient with her. He turned the laugh that she was ashamed of into one that she could share, and every time she called her son's name, she could remember it.",
         },
         live: {
           try: "Laugh with someone this week, in person if you can. Skip the joke that has a target.",
@@ -1766,93 +1939,217 @@ export const GROUP_VOICES = {
       },
     },
     "GEN.25": {
-      outside: {
-        title: "Don't decide on an empty stomach",
-        read: "Esau comes in hungry and trades away his birthright for a bowl of stew. Researchers at the University of Dundee tested 50 people twice, once after eating and once without having eaten that day. When they were hungry, they were far more likely to take something small now over something bigger later.",
-        more: "Usually, people were willing to wait 35 days if it meant that a reward would double. Hungry, they would wait only 3. And it wasn't just about food. Money and other rewards went the same way. The lead researcher, Benjamin Vincent, said that preferences “shifted dramatically from the long to short term.” He wondered what that could mean for other big choices people make when they haven't eaten.",
-        by: "Benjamin Vincent studied how people make decisions, at the University of Dundee in Scotland.",
-        from: [
-          {
-            who: "University of Dundee, September 16, 2019",
-            url: "https://www.dundee.ac.uk/stories/dont-make-major-decisions-empty-stomach-research-suggests",
-          },
+      guide: {
+        heading: "The whole person",
+        at: "GEN.25",
+        verses: "27-34",
+        title: "Two hungry men",
+        quote: "I am about to die, so what good is a birthright to me?",
+        read: "Genesis 23 to 25 takes one family from a funeral to a wedding to a kitchen. Abraham buries Sarah. His servant finds a wife for Isaac at a well. Then Isaac and Rebekah have twins, Esau and Jacob, who are different in almost every way.\nThe last scene is a small one. Esau comes in from the field, and he is famished. Jacob is cooking stew. He could simply have fed his brother, but he names a price. He wants the birthright, which was the firstborn son's place in the family and his larger share of what their father would leave.\nEsau says that he is about to die. He may have felt that way, but he eats, and then he gets up and walks out. This study puts two hungry men next to each other. One gives away something that matters because his body is shouting at him. The other is much hungrier, and he waits. Notice how each of them talks about the food that he wants.",
+        asks: [
+          ["Look closely", "Read Genesis 25:29–34. What does Esau say about his hunger, and what does he do after he eats?"],
+          ["Body", "What are you like when you haven't eaten?"],
+          ["Compare", "What does Jesus say to the offer of bread that Esau doesn't say to the offer of stew?"],
+          ["Mind and heart", "Besides hunger, what makes it hard for you to think about later?"],
+          ["Your own life", "What is a “birthright” in your life, something too good to trade away on a bad day?"],
+          ["Pull it together", "How can taking care of your body help you to be faithful to God?"],
         ],
+        outside: {
+          before: 2,
+          title: "What hunger does to a decision",
+          read: "Researchers at the University of Dundee in Scotland tested 50 people twice, once after they had eaten and once when they had eaten nothing that day. They offered them a choice between a small reward now and a bigger one later. When people were hungry, they were far more likely to take the small one now.",
+          more: "Usually, people were willing to wait 35 days if it meant that a reward would double. When they were hungry, they would wait only 3. And it wasn't only about food. The same thing happened with rewards that had nothing to do with eating.\nHunger changes our mood, too. In 2022, a team led by Viren Swami asked 64 adults to report on their hunger and their feelings, five times a day for three weeks. When people were hungrier, they were angrier, more irritable, and less able to enjoy things. Swami says that it can help just to put a name on it. If you know that you're cross because you're hungry, you're less likely to act on it.\nNone of this means that Esau couldn't help it. It does mean that a tired, hungry body is a poor place to make a lasting decision. Sometimes the wise thing to do is very ordinary. Eat something, sleep on it, and answer tomorrow.",
+          by: "Benjamin Vincent led the Dundee study. Viren Swami teaches social psychology at Anglia Ruskin University in England.",
+          from: [
+            {
+              who: "University of Dundee, September 16, 2019",
+              url: "https://www.dundee.ac.uk/stories/dont-make-major-decisions-empty-stomach-research-suggests",
+            },
+            {
+              who: "Anglia Ruskin University, July 6, 2022",
+              url: "https://aru.ac.uk/news/hunger-really-can-make-us-feel-hangry-study",
+            },
+          ],
+        },
+        connect: {
+          before: 3,
+          at: "MAT.4",
+          verses: "1-11",
+          title: "Hungry in the wilderness",
+          read: "Jesus has gone without food for forty days and forty nights. Matthew says it simply: “He was hungry.” That is when the tempter comes to Him, and he starts with food. “If You are the Son of God, tell these stones to become bread.”\nBread isn't a bad thing, and Jesus really does need to eat. But He won't take it this way. He answers with a line of Scripture that He already knows by heart. “Man shall not live on bread alone, but on every word that comes from the mouth of God.” Two more offers follow, and He turns those down as well. When it's over, angels come and take care of Him.",
+        },
+        side: {
+          before: 4,
+          title: "Now, or later",
+          read: "Esau looks at the stew, and everything else gets small. His birthright is far off, and the bowl is right there. Genesis says that he “despised his birthright,” and Hebrews 12:16 remembers him as the man who sold it “for a single meal.”\nJesus is hungry, too, and He doesn't pretend that He isn't. But His hunger doesn't get to decide. He remembers who His Father is and what His Father has said, and He waits.\nJesus' answer is the one to follow. The body's needs are real, and God made us with them. They just aren't good at giving orders. And Esau isn't the only one to learn from here. Jacob saw that his own brother was hungry, and he used it. A person who loves his brother feeds him first.",
+        },
+        live: {
+          try: "Before your next big decision, ask yourself if you've eaten, slept, and prayed. If you haven't, wait.",
+          pray: "Tell God what you want right now. Then ask Him to help you want what lasts.",
+        },
       },
-      asks: [
-        ["Body", "Esau says, “I am about to die” (25:32). When does something feel so urgent that you can't see past it? What helps you to wait?"],
-        [
-          "Connect it",
-          "Esau trades something lasting for something he wants right now. Read Matthew 4:1–4, where Jesus is hungry too. What does Jesus hold on to, and how?",
-        ],
-      ],
-      live: "Before a big decision this week, eat something, sleep on it, and pray about it. Then choose.",
     },
     "GEN.28": {
-      outside: {
-        title: "What dreams do overnight",
-        read: "Jacob falls asleep afraid and alone, and he dreams. Scientists at the University of California, Irvine showed 125 women some pictures, a few of them upsetting, and then let them sleep. Those who remembered dreaming recalled the pictures better in the morning, and the upsetting ones bothered them less.",
-        more: "Those who didn't remember a dream showed no such change. And the happier the dream had been, the less the hard pictures upset them the next day. So dreaming may help us keep what matters while it takes away some of the sting. It was one study, and it doesn't explain what God said to Jacob that night. It does suggest that the way we're made, a night's rest does more for us than we notice.",
-        by: "Sara Mednick is a professor of cognitive sciences who leads the sleep lab. Jing Zhang was the study's lead author.",
-        from: [
-          {
-            who: "Heather Ashbach, UC Irvine News, May 13, 2024",
-            url: "https://news.uci.edu/2024/05/13/dreaming-is-linked-to-improved-memory-consolidation-and-emotion-regulation",
-          },
+      guide: {
+        heading: "The whole person",
+        at: "GEN.27",
+        verses: "30-45",
+        title: "The weight of a grudge",
+        quote: "Do you have only one blessing, my father? Bless me too, O my father!",
+        read: "Genesis 26 to 28 is about a family that comes apart. Isaac is old and nearly blind, and he wants to bless Esau, his older son. Rebekah overhears him. She dresses Jacob in his brother's clothes and sends him in first, and Isaac gives the blessing to the wrong son.\nWhen Esau finds out, he cries out loud, and it's hard to read. He has been lied to by his own brother, and his mother planned it. His anger makes sense. What he does with it is another matter. He holds on to it. He starts to make plans, and Rebekah hears that he is comforting himself with the thought of killing Jacob. By the end, Jacob is running for his life.\nThis study is about two things that can happen after someone wrongs us. We can hold a grudge, or we can forgive. As you read, notice what the anger is doing to Esau, even before it touches Jacob.",
+        asks: [
+          ["Look closely", "Read Genesis 27:34–41. How does Esau's grief turn into something else?"],
+          ["Body and mind", "What happens in you when you go over an old hurt again and again?"],
+          ["Think it through", "How is forgiving someone different from saying that what they did was all right?"],
+          ["Compare", "What does Paul tell people to do with their anger that Esau doesn't do?"],
+          ["Your own life", "Is there a grudge that you've been carrying for a long time?"],
+          [
+            "Pull it together",
+            "What would be one small first step toward putting it down?",
+            "It may take a long time. If someone is still hurting you, being safe comes first, and you can forgive from a distance.",
+          ],
         ],
+        outside: {
+          before: 3,
+          title: "Can people learn to forgive?",
+          read: "Everett Worthington is a psychologist who has studied forgiveness for more than 35 years. In the 1990s he put together five steps that people can practice. In a large study, 4,598 people in five places, including Ukraine, Colombia and South Africa, worked through them in a short workbook on their own. It took them a little over three hours.",
+          more: "The people who used the workbook were more forgiving, and they had less anxiety and depression, and more hope, than the people who were still waiting for theirs.\nThe steps spell the word REACH. Recall the hurt without dwelling on it. Empathize, which means trying to see the person who hurt you as a person. Altruistic gift: give forgiveness as an unselfish gift, remembering when you've been forgiven yourself. Commit to it. Then hold on to it on the days when you doubt it.\nTyler VanderWeele, who worked on the study at Harvard, is careful to say what forgiveness isn't. It isn't excusing the wrong, or acting as if it didn't happen. You can forgive and still want justice, and you can forgive someone without being close to them again. He describes it as replacing ill will with goodwill. And he names two things that don't help us: burying the hurt, or letting it fester by going over it again and again.",
+          by: "Everett Worthington taught psychology at Virginia Commonwealth University for almost forty years.",
+          from: [
+            {
+              who: "Joan Tupponce, VCU News, May 22, 2024",
+              url: "https://news.vcu.edu/article/2024/05/global-study-on-forgiveness-was-rooted-in-the-work-of-vcu-professor-everett-worthington",
+            },
+            {
+              who: "Tyler VanderWeele, Harvard's Human Flourishing Program, April 19, 2024",
+              url: "https://hfh.fas.harvard.edu/post/the-power-of-forgiveness",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "EPH.4",
+          verses: "26-32",
+          title: "Before the sun goes down",
+          read: "Paul is writing to people in a church about how to live with one another. He doesn't tell them never to be angry. “Be angry, yet do not sin,” he says. “Do not let the sun set upon your anger.” Then he gives a warning. Anger that stays the night gives the devil a foothold, a place to stand.\nSo he tells them what to get rid of: bitterness, rage, and wanting to do harm. And he tells them what to put in its place. “Be kind and tenderhearted to one another, forgiving each other just as in Christ God forgave you.” They aren't asked to give something that they haven't already been given.",
+        },
+        side: {
+          before: 5,
+          title: "Holding on, or letting go",
+          read: "Esau was right that he had been wronged. The Bible never says that Jacob's lie was all right. But Esau feeds his anger until it becomes a plan. It's the thing that comforts him, and it could have cost him his brother and his own life as well.\nPaul knows about anger, too, but he puts a time limit on it. He says to feel it, not to sin because of it, and to let it go before it moves in.\nForgiving is the better way. It doesn't change what happened. It keeps what happened from deciding who you'll become. And this moment isn't the end for Esau. Twenty years later, in chapter 33, he sees Jacob coming, and he runs to meet him.",
+        },
+        live: {
+          try: "Write down one hurt that you keep going over. Under it, write one thing that God has forgiven you for.",
+          pray: "Tell God honestly who hurt you. Ask Him to help you want something good for them, even if it's small.",
+        },
       },
-      asks: [
-        ["Body", "How does a problem look to you at midnight, and how does it look in the morning? What do you think makes the difference?"],
-        [
-          "Soul",
-          "Read what God says to Jacob in 28:13–15, and then Jacob's vow in 28:20–22. What is God offering him? What does Jacob still seem unsure about?",
-        ],
-      ],
-      live: "Tonight, put your phone away early. Tell God the day's biggest worry, and leave it with Him while you sleep.",
     },
     "GEN.31": {
-      outside: {
-        title: "A bigger pie",
-        read: "Rachel has Jacob's love and envies Leah's children. Leah has children and longs for Jacob's love. Jennifer Lerner, a psychologist at Harvard, says that comparing ourselves with others is something nearly everybody does. The trouble starts when we think of life as one pie, so that a bigger slice for you means a smaller one for me.",
-        more: "She has some suggestions. One is to see how good things for others can be good for everybody. When a friend wins a prize for a book, for example, we all get to read the book. Another is to stop measuring yourself against other people, and to look back at who you used to be. Seeing how far you've come, she says, tends to make you grateful instead of bitter.",
-        by: "Jennifer Lerner is a psychologist at the Harvard Kennedy School who has studied emotions and decisions.",
-        from: [
-          {
-            who: "Lian Parsons, Harvard Gazette, March 29, 2022",
-            url: "https://news.harvard.edu/gazette/story/2022/03/whats-a-little-envy-amongst-friends/",
-          },
+      guide: {
+        heading: "The whole person",
+        at: "GEN.31",
+        verses: "36-42",
+        title: "When sleep fled",
+        quote: "As it was, the heat consumed me by day and the frost by night, and sleep fled from my eyes.",
+        read: "Genesis 29 to 31 covers twenty years of Jacob's life, and he spends nearly all of it working. He falls in love with Rachel and offers seven years of work for her. Genesis says that it “seemed but a few days because of his love for her.” Then her father, Laban, tricks him into marrying her sister, and Jacob works seven more. After that he stays another six years for a flock of his own.\nBy the end, something has changed. When he finally tells Laban what those years were like, the words pour out. He was burning in the daytime and freezing at night, and he couldn't sleep. Laban kept changing his pay.\nGood work is a gift, and Jacob was good at it. But a body can only carry so much. This study sets two kinds of leaders next to each other, one who always wants more from his workers and one who tells his friends to rest. As you read, notice what those years did to the whole person.",
+        asks: [
+          ["Look closely", "Read Genesis 31:38–42. What did the work cost Jacob?"],
+          ["Body", "How does your body tell you that you've been doing too much?"],
+          ["Think it through", "What makes it hard to stop, even when we know that we're worn out?"],
+          ["Compare", "What does Jesus notice about His friends that Laban doesn't notice about Jacob?"],
+          ["Your own life", "Where could you make room for real rest this week?"],
+          [
+            "Pull it together",
+            "How can resting be a way of trusting God?",
+            "Jacob says that God had seen “the toil of my hands.” It was God who had looked after him, more than the extra hours.",
+          ],
         ],
+        outside: {
+          before: 2,
+          title: "What long hours do to a body",
+          read: "In 2021 the World Health Organization and the International Labour Organization looked at how long working hours affect people's health. They used studies and surveys from 154 countries. People who worked 55 hours a week or more were about 35 percent more likely to have a stroke than people who worked 35 to 40 hours.",
+          more: "They were also about 17 percent more likely to die of heart disease. The two groups estimated that, in one year, 745,000 people died from strokes and heart disease linked to long hours. Many of those deaths came years after the work was done. The people were usually over 60 by then, and the long weeks had been in their forties, fifties and sixties.\n“No job is worth the risk of stroke or heart disease,” said the head of the World Health Organization. The report asks governments, employers and workers to agree on limits together, because one worker often can't set them alone. That was true for Jacob, too. He lived in another man's house, and he had a family to feed.\nIf you're in a season like that now, this isn't meant to add guilt. It's a reminder that you were made with limits, and that God isn't surprised by them.",
+          by: "The World Health Organization and the International Labour Organization are both part of the United Nations.",
+          from: [
+            {
+              who: "World Health Organization, May 17, 2021",
+              url: "https://www.who.int/news/item/17-05-2021-long-working-hours-increasing-deaths-from-heart-disease-and-stroke-who-ilo",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MRK.6",
+          verses: "30-44",
+          title: "“Let us rest for a while”",
+          read: "Jesus has sent His twelve apostles out to teach and to heal. They come back full of stories. But so many people are coming and going that “they did not even have time to eat.” Jesus sees it. “Come with Me privately to a solitary place,” He says, “and let us rest for a while.”\nThey get in a boat, and it doesn't work out as they planned. The crowd runs around the lake and gets there first. Jesus feels compassion for them and teaches them. When it's late, He sees to it that everyone has supper, more than five thousand people, and there is plenty left over.",
+        },
+        side: {
+          before: 5,
+          title: "“More,” or “Come and rest”",
+          read: "Laban sees what Jacob can do for him. He is glad to have him there, because his flocks are growing. When Jacob does well, Laban changes the terms.\nJesus sees the people themselves. His friends have done good work, and He is the one who notices that they haven't eaten. He doesn't tell them that the work doesn't matter. He tells them to stop for a while, and to do it with Him.\nHis is the voice to listen to. Rest isn't a prize for finishing everything, because the crowds never did stop coming. It's something that God offers to people He loves. And if other people work for you, or live with you, you can be the one who notices.",
+        },
+        live: {
+          try: "Choose one hour this week for real rest. Put it on the calendar, and tell somebody so that you'll keep it.",
+          pray: "Tell God what is tiring you out. Ask Him to show you one thing that you can put down.",
+        },
       },
-      asks: [
-        ["Mind", "Whom do you tend to compare yourself with? What does it do to your joy?"],
-        [
-          "Look closely",
-          "Read the names Leah gives her first four sons, and her reasons (29:32–35). What do you hear changing from the first to the fourth?",
-        ],
-      ],
-      live: "Congratulate somebody on the very thing you wish you had, and mean as much of it as you can.",
     },
     "GEN.36": {
       at: "GEN.35",
-      outside: {
-        title: "Brothers and sisters can start again",
-        read: "Jacob and Esau meet after twenty years, and they weep. The therapist Karen Gail Lewis works with grown brothers and sisters. She calls siblings the “peers, with whom we practice skills of loving and fighting.” In one German study, 28 percent said there had been at least one stretch when they were cut off from each other.",
-        more: "The article tells about two pairs who found their way back. It helped to talk about growing up, and to find out that they hadn't had the same childhood in the same house. It helped to see the parts they'd been handed, like the good one or the troublemaker, and to ask if those still fit. It helped to talk to each other, and not through a parent. One of them says, “I feel like I have my sister back.”",
-        by: "Karen Gail Lewis has worked with siblings for decades and wrote a book called “Sibling Therapy.”",
-        from: [
-          {
-            who: "NPR, The Science of Siblings, April 29, 2024",
-            url: "https://www.npr.org/sections/health-shots/2024/04/29/1247490899/siblings-brother-sister-adult-therapy-counseling-family",
-          },
+      guide: {
+        heading: "The whole person",
+        at: "GEN.33",
+        verses: "1-11",
+        title: "The brother he was afraid of",
+        quote: "Esau, however, ran to him and embraced him, threw his arms around his neck, and kissed him.",
+        read: "Genesis 32 to 36 brings two brothers back together. Twenty years earlier, Jacob cheated Esau, and Esau planned to kill him. Now Jacob is on his way home, and he hears that Esau is coming to meet him with four hundred men.\nJacob is terrified. He divides his family into two camps, so that at least half of them may get away. He prays, and he sends gifts ahead. Then he is left alone in the dark, and a man wrestles with him until daybreak. He comes away with a limp, a blessing, and a new name.\nIn the morning, he goes out in front of everybody else and bows to the ground seven times. All those years, he has been carrying a picture of Esau in his mind. This study is about the difference between the person we're afraid of and the person who is really there. Notice what Jacob expects, and what he gets.",
+        asks: [
+          ["Look closely", "Read Genesis 32:6–12 and 33:1–4. What did Jacob think would happen, and what did?"],
+          ["Body and mind", "What does it do to you to be at odds with somebody in your family?"],
+          ["Think it through", "Why might it help to stop waiting for the other person to agree about the past?"],
+          ["Compare", "What makes Ananias able to call Saul his brother?"],
+          ["Your own life", "Is there someone you've been picturing at their worst?"],
+          [
+            "Pull it together",
+            "What would going first look like for you?",
+            "Some relationships aren't safe to go back to. Jacob and Esau made peace, and they still went to live in different places.",
+          ],
         ],
+        outside: {
+          before: 3,
+          title: "How families find their way back",
+          read: "Karl Pillemer, a sociologist at Cornell University, wanted to know how many families have a break in them. In 2020 he shared what he had learned from more than 1,300 people. About one in four American adults had cut off contact with someone in their family. For 8 percent, it was a brother or sister.",
+          more: "Then he looked for people who had made up, and he talked with 100 of them. He wanted to know what had worked. Nearly all of them had done one thing. They had stopped needing the other person to see the past the way they saw it, or to say that they were sorry. They paid attention to what the relationship could be from now on.\nThey also looked honestly at their own part. That didn't always mean taking the blame. Some of them wrote down the story from the other person's side. And many decided on the least they could live with, such as short visits, or certain topics that they wouldn't discuss.\nIt wasn't perfect afterward. But most of them felt much better. They told him that they weren't carrying the weight of it any more. Even some who tried and failed were more at peace because they had tried.",
+          by: "Karl Pillemer teaches at Cornell University and wrote Fault Lines: Fractured Families and How to Mend Them.",
+          from: [
+            {
+              who: "James Dean, Cornell Chronicle, September 10, 2020",
+              url: "https://news.cornell.edu/node/319960",
+            },
+            {
+              who: "Cornell University, on Newswise, September 10, 2020",
+              url: "https://www.newswise.com/articles/pillemer-family-estrangement-a-problem-hiding-in-plain-sight",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ACT.9",
+          verses: "10-19",
+          title: "“Brother Saul”",
+          read: "Saul has been arresting followers of Jesus, and people are afraid of him. On the road to Damascus he meets the risen Jesus, and it leaves him blind. God tells a disciple named Ananias to go and help him.\nAnanias knows that name. “Lord, many people have told me about this man and all the harm he has done,” he says. God tells him to go anyway, because He has plans for Saul that Ananias can't see yet.\nSo Ananias goes to the house. He puts his hands on the man he was afraid of, and the first thing he says is “Brother Saul.” Saul can see again. He gets up and is baptized, and then he eats.",
+        },
+        side: {
+          before: 5,
+          title: "The one we fear, or the one who is there",
+          read: "Jacob was ready for the Esau he had left behind, and he had good reason to be afraid. But twenty years had gone by, and that wasn't the man who ran to meet him. Ananias was ready for the Saul he had heard about. God told him that He was already at work in that man.\nBoth of them were frightened, and both of them went. Jacob went limping, with gifts and a bow. Ananias went with a word, “brother.” That is the response to follow, when it's safe to do it. They didn't wait until they stopped being afraid.\nJacob says something beautiful when he sees that he is forgiven. “I have seen your face, and it is like seeing the face of God.”",
+        },
+        live: {
+          try: "Send one kind, short message to someone in your family you've drifted from. Don't bring up the past in it.",
+          pray: "Pray for that person by name. Ask God to show you who they are now.",
+        },
       },
-      asks: [
-        ["Heart", "What part were you given in your family when you were young? Does it still fit you?"],
-        [
-          "Think it through",
-          "Jacob wrestles in the night, limps in the morning, and only then meets Esau (32:24–33:4). What might that night have had to do with how he meets his brother? And afterward, the two live apart (33:12–17). What do you make of that?",
-        ],
-      ],
-      live: "Pray for one person in your family by name. If it's safe and right to, send them a kind word.",
     },
     "GEN.41": {
       outside: {
@@ -3062,6 +3359,215 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "GEN.25": {
+      guide: {
+        heading: "Look closely",
+        at: "GEN.24",
+        verses: "15-31",
+        title: "Water for ten camels",
+        quote: "I will also draw water for your camels, until they have had enough to drink.",
+        read: "Genesis 23 to 25 has two burials at the same cave. Between them is the longest chapter in Genesis, and most of it happens beside a well.\nAbraham has sent his servant on a long journey to find a wife for Isaac. The servant stops outside a town with ten camels, and he prays. He asks God for a sign that has to do with kindness. The right young woman will give him a drink, and then she'll offer to water the camels, too.\nRebekah comes out before he has finished praying. She doesn't know who he is or that anyone is watching for a sign. He asks for a little water. She gives it to him, and then she runs back and forth to the well until all ten camels have had enough. Nobody has offered her anything. As you read, notice how fast people move in this chapter, and what it is that gets each of them moving.",
+        asks: [
+          ["Look closely", "Read Genesis 24:17–20 and then verses 29–31. What does Rebekah see before she helps, and what does Laban see?"],
+          ["What it means", "Why do you think the servant asked for a sign that had to do with kindness?"],
+          ["Think it through", "What makes a person keep serving after the first good feeling wears off?"],
+          ["Compare", "How would James have welcomed the servant if he had come in worn-out clothes?"],
+          ["Your own life", "Who has asked you for a little lately, when they may have needed more?"],
+          ["Pull it together", "How does serving a stranger show that we love God?"],
+        ],
+        outside: {
+          before: 3,
+          title: "A boy and a well",
+          read: "In 1998 Ryan Hreljac was six years old and in first grade in Ontario, Canada. His teacher told the class that some people were getting sick and dying because they didn't have clean water. Ryan went home and asked for $70, because he thought that was what a well cost. His parents told him that he would have to earn it.",
+          more: "He did extra chores for four months. Then he found out that $70 would only buy a hand pump. A whole well in Uganda would cost about $2,000. He said that he would raise the rest, and he went and talked to school classes and clubs until he had it. The well was built beside Angolo Primary School.\nHe didn't stop there. By 2014, when he was 22, more than 800,000 people were drinking clean water because of the work that began with his chores. He also got to know Jimmy Akana, a boy who lived near that first well. After Jimmy escaped from the fighting in Uganda, he came to Canada to speak with Ryan, asked to stay as a refugee, and became part of the family. “We're not friends,” Ryan said when he was 15. “We're brothers.”\nRyan had been told that he needed $70, and then that he needed $2,000. Each time, he did the next thing.",
+          by: "Ryan Hreljac's work became Ryan's Well Foundation, which still helps communities get clean water.",
+          from: [
+            {
+              who: "Ryan's Well Foundation, “Our Story,” read in December 2026",
+              url: "https://ryanswell.ca/about-us/our-story",
+            },
+            {
+              who: "Joanne Schnurr, CTV News Ottawa, May 8, 2014",
+              url: "https://www.ctvnews.ca/ottawa/article/return-to-ryans-well-15-years-later/",
+            },
+            {
+              who: "Sara Loftson, The Catholic Register, October 3, 2006",
+              url: "https://catholicregister.org/item/8521-ryan-and-jimmy-tell-their-story-together",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JAS.2",
+          verses: "1-9",
+          title: "The man with the gold ring",
+          read: "James asks his readers to picture two men who come to their meeting. One has a gold ring and fine clothes. The other is poor, and his clothes are shabby. The first man gets the best seat. The second one is told, “You must stand,” or “Sit at my feet.”\nJames says that this is wrong, and he says why. God has chosen people who are poor in this world to be rich in faith. When we treat people according to what they have, we've made ourselves judges. Then he reminds them of what he calls the royal law, “Love your neighbor as yourself.” If they really keep it, he says, they are doing well.",
+        },
+        side: {
+          before: 5,
+          title: "Before the gold, or after it",
+          read: "Rebekah serves first. When she lowers her jar, the servant is only a thirsty traveler. The gold comes out after the camels have finished drinking.\nLaban is welcoming, too, and his welcome is a real help to the servant. But look at when he hurries. It's “as soon as he saw the ring, and the bracelets on his sister's wrists.” The chapter doesn't tell us what was in his heart. It only tells us what he saw.\nRebekah's is the kindness to follow. It didn't depend on who the man was or on what he could give her. That is what James means by loving your neighbor. It's also how God has loved us, before we had anything to offer Him.",
+        },
+        live: {
+          try: "When somebody asks you for a small thing this week, look for the “camels.” Do the part they didn't ask for.",
+          pray: "Ask God to help you see who is thirsty near you, and to give you quick feet.",
+        },
+      },
+    },
+    "GEN.28": {
+      guide: {
+        heading: "Look closely",
+        at: "GEN.26",
+        verses: "12-33",
+        title: "Another well",
+        quote: "At last the LORD has made room for us, and we will be fruitful in the land.",
+        read: "Genesis 26 to 28 is mostly remembered for Jacob, who tricks his father and then dreams of a ladder. But it begins with a quieter chapter, the only one that is mainly about Isaac.\nIsaac does well in Gerar, and his neighbors envy him. They fill his father's wells with dirt, and the king asks him to leave. In a dry land, a well is what keeps your family and your animals alive. Isaac moves to the valley and digs again. His men find water, and the local herdsmen say that it's theirs. He digs another well, and they quarrel over that one, too.\nHe names the first one Esek, which means “contention,” and the second one Sitnah, which means “hostility.” Then he moves on and digs a third, and nobody fights him for it. Notice what Isaac does each time, and what he doesn't do. The king himself has said that Isaac is powerful, so he may have had a choice.",
+        asks: [
+          ["Look closely", "Read Genesis 26:17–22. What does Isaac do after each quarrel?"],
+          ["What it means", "What do the names of the three wells tell you about how it felt?"],
+          ["Think it through", "How can you tell when to let something go and when to speak up?"],
+          ["Compare", "What do James and John want to do about being turned away, and what does Jesus do?"],
+          ["Your own life", "Where could you dig another well instead of fighting over this one?"],
+          [
+            "Pull it together",
+            "How can giving up something that is yours be a way of loving your neighbor?",
+            "At the end of the chapter, the people who sent Isaac away come to him for peace, and he makes them a feast.",
+          ],
+        ],
+        outside: {
+          before: 3,
+          title: "Let it go, or talk about it?",
+          read: "Jordan Raynor is a Christian author who writes about faith and work. He says that the Bible gives us two good choices when somebody wrongs us. Sometimes it's wise to overlook it, as Proverbs 19:11 says. At other times, the loving thing is to go and talk about it. The hard part is to know which one this is.",
+          more: "He suggests three steps. The first is to write down what happened in one sentence, beginning with “I feel a lack of peace with” and the person's name. The second is to pray for wisdom, because God promises to give it (James 1:5). The third is to ask some honest questions. Has it damaged the relationship? Is somebody getting hurt? Does it keep happening? Will I go on thinking about it if I say nothing?\nIf the answer to all of them is no, he says, let it go. And letting go has to be real. He quotes Ken Sande, who has spent years helping Christians make peace, and who calls it “a deliberate decision not to talk about it, dwell on it, or let it grow into pent-up bitterness or anger.”\nThat's different from staying quiet and keeping score. Isaac shows that, too. When the king finally comes to see him, Isaac tells him plainly, “You hated me and sent me away.” Then he feeds him.",
+          by: "Jordan Raynor writes books and devotionals for Christians about their daily work.",
+          from: [
+            {
+              who: "Jordan Raynor, November 3, 2024",
+              url: "https://www.jordanraynor.com/blog/3-steps-to-decide-if-you-should-overlook-or-address-an-offense",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.9",
+          verses: "51-56",
+          title: "On to another village",
+          read: "Jesus is on His way to Jerusalem, and He knows what is waiting for Him there. He sends messengers ahead to a Samaritan village to find a place to stay. The people won't have Him, because He is going to Jerusalem. Jews and Samaritans had been at odds for a very long time.\nJames and John are furious. “Lord, do You want us to call down fire from heaven to consume them?” they ask. Jesus turns around and rebukes them. He doesn't rebuke the village. Luke ends the story in one short line: “And He and His disciples went on to another village.”",
+        },
+        side: {
+          before: 5,
+          title: "Fire, or another village",
+          read: "James and John have been insulted, and they want to make somebody pay. They even want God to do it for them. The herdsmen of Gerar have a well that they want, and they fight for it.\nIsaac and Jesus both have the power to do something, and they both walk on. It isn't weakness. Isaac trusts that God has room for him somewhere, and Jesus has more important work to do than to win an argument with a village.\nTheirs is the better response. It leaves the door open. Isaac's enemies end up at his table. And in Acts 8, people in Samaria hear about Jesus and believe, and John is one of the two apostles who are sent to them.",
+        },
+        live: {
+          try: "Pick one argument that you don't need to win this week, and let the other person have the last word.",
+          pray: "Ask God for enough trust to believe that He has room for you.",
+        },
+      },
+    },
+    "GEN.31": {
+      guide: {
+        heading: "Look closely",
+        at: "GEN.31",
+        verses: "1-13",
+        title: "Wages changed ten times",
+        quote: "And although he has cheated me and changed my wages ten times, God has not allowed him to harm me.",
+        read: "Genesis 29 to 31 is a love story, and it's also a story about work and pay. Jacob comes to his uncle Laban with nothing. At first Laban sounds fair. “Just because you are my relative, should you work for nothing?” he asks. “Tell me what your wages should be.”\nThey agree on seven years for Rachel, and at the wedding Laban puts Leah in her place. Jacob, who once fooled his own father, has now been fooled himself. He works seven more years, and then six more for a flock. In that time Laban keeps changing the deal.\nWe often keep our faith in one place and our work in another. This chapter doesn't. It tells us that God was watching the pay. “I have seen all that Laban has done to you,” He says. As you read, notice how Laban treats somebody who can't easily leave, and think about what loving your neighbor looks like on payday.",
+        asks: [
+          ["Look closely", "Read Genesis 31:4–13. What did Laban do, and what did God see?"],
+          ["What it means", "Why do you think God cares about something as ordinary as wages?"],
+          ["Think it through", "What do people learn about God from the way a Christian does business?"],
+          ["Compare", "What does Boaz do for his workers and for Ruth that Laban doesn't do for Jacob?"],
+          ["Your own life", "Who does work for you that you hardly notice?"],
+          ["Pull it together", "How can you love your neighbor through your work this week?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The people who built it",
+          read: "Bob Moore and his wife, Charlee, started a flour mill in Oregon in 1978. It hadn't been a straight road. An earlier business of his had failed, and in 1988 someone set fire to the mill, and he lost it all. He built it up again, and Bob's Red Mill came to sell more than 400 foods.",
+          more: "Other companies would have liked to buy it. In February 2010, the week that he turned 81, Moore called his workers together and told them that he was giving the company to them. There were 209 of them. “I don't think there's anybody worthy to run this company but the people who built it,” he said.\nMoore was a Christian, and he didn't keep that apart from his business. He believed in sharing the profits with the workers every month, and he said that the idea came from Scripture. He called his book People Before Profits.\nNot many of us will ever have a company to give away. But most of us have a chance to be fair when nobody would know, to pay on time, to say who really did the work, or to leave a good tip.",
+          by: "Bob Moore died in 2024, when he was 94. By then the company belonged entirely to the people who worked there.",
+          from: [
+            {
+              who: "Christine Brozyna, ABC News, February 18, 2010",
+              url: "https://abcnews.com/amp/WN/owner-multi-million-dollar-company-hands-business-employees/story?id=9875038",
+            },
+            {
+              who: "Richard Hunt, K-LOVE, February 25, 2020",
+              url: "https://www.klove.com/news/Faith/founder-of-bob-s-red-mill-committed-christian-generous-boss-9757",
+            },
+            {
+              who: "Fortune, February 14, 2024",
+              url: "https://fortune.com/2024/02/14/who-founded-bobs-red-mill-obituary-bob-moore/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "RUT.2",
+          verses: "1-16",
+          title: "A good man to work for",
+          read: "Boaz owns a field near Bethlehem. When he comes out to see the harvest, he greets his workers first. “The LORD be with you,” he says, and they answer, “The LORD bless you.” Then he notices someone new. She is Ruth, a foreigner and a widow, and she is picking up what the workers leave behind.\nBoaz makes sure that she is safe. He tells the young men not to touch her or to insult her. He tells her to drink from their water, and at mealtime he hands her roasted grain. Then he quietly tells his men to pull some stalks out of the bundles and leave them for her.",
+        },
+        side: {
+          before: 5,
+          title: "What can I get, or what can I give?",
+          read: "Laban and Boaz are both owners, and both of them have somebody in their field who has come from far away with nothing. Laban asks how much he can get out of Jacob. He even says at the end, “Everything you see is mine!”\nBoaz asks what Ruth needs. The law already said that poor people could gather what was left behind. He does more than the law, and he does it in a way that doesn't embarrass her.\nBoaz is the one to follow. His faith shows up in his field, in how he talks and in what he leaves on the ground. When Jesus says to love your neighbor as yourself, that includes the neighbor who works for you, and the one you work beside.",
+        },
+        live: {
+          try: "Thank someone by name for work that usually goes unnoticed. Tell their boss, too, if you can.",
+          pray: "Ask God to help you to be fair in one place where you could get away with less.",
+        },
+      },
+    },
+    "GEN.36": {
+      at: "GEN.35",
+      guide: {
+        heading: "Look closely",
+        at: "GEN.35",
+        verses: "1-7",
+        title: "Under the oak",
+        quote: "Get rid of the foreign gods that are among you.",
+        read: "Genesis 32 to 36 brings Jacob home. He wrestles in the dark and receives a new name. He makes peace with Esau. Then he settles near Shechem, and something terrible happens there to his daughter Dinah, and his sons take a bloody revenge. The family is in danger, and it's a mess.\nThen God speaks. He tells Jacob to go up to Bethel, the place where he once slept on a stone and saw heaven open. Before they leave, Jacob tells everyone to get rid of their foreign gods.\nIt's a surprise to hear that there were any. This is the family that God had been leading all along. We know that Rachel had taken her father's idols and hidden them under her saddle, and it seems that there were others. People gather them up, along with their earrings, and Jacob buries them under an oak tree. As you read, notice when it happens, and what they're getting ready to do.",
+        asks: [
+          ["Look closely", "Read Genesis 35:1–7. What reasons does Jacob give for going to Bethel?"],
+          ["What it means", "Why do you think they had held on to those idols for so long?"],
+          ["Think it through", "How can something good become too important to us?"],
+          ["Compare", "What do Jacob's family do that the man in Mark 10 can't bring himself to do?"],
+          ["Your own life", "What would be the hardest thing for you to put under the oak?"],
+          ["Pull it together", "How does letting go of something help us to love God with all our heart?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Good things in the wrong place",
+          read: "Most of us don't have a statue in the house. The pastor Tim Keller wrote a book about idols, called Counterfeit Gods, for people like us. He said that an idol is “anything more important to you than God.” It doesn't have to be a bad thing. In fact, the better something is, the more likely we are to ask too much of it.",
+          more: "Keller wrote about love, money, success and power. Each of them can be good. The trouble begins when we feel that we couldn't go on without it, or that we would do anything to keep it. He also said that some idols are hard to see because everyone around us has the same ones, and they seem normal.\nSo what do we do about them? He didn't think that we could just try harder. He said that an idol can't only be taken out. It has to be replaced, or something else will move in. What we need is a living encounter with God. The answer isn't to love our family or our work less. It's to love God more, so that the good things can go back to being gifts.\nThat is close to what happens in Genesis 35. The family doesn't only bury the idols. They get up and go to meet God.",
+          by: "Tim Keller was a pastor and author in New York City who died in 2023. Tim Challies reviewed the book.",
+          from: [
+            {
+              who: "Tim Challies, review of Counterfeit Gods, October 20, 2009",
+              url: "https://www.challies.com/book-reviews/book-review-counterfeit-gods-by-tim-keller",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MRK.10",
+          verses: "17-27",
+          title: "The man who went away sad",
+          read: "A man runs up to Jesus and kneels down. He wants to know what he must do to inherit eternal life. He has tried to keep the commandments since he was young. Mark says that Jesus “looked at him, loved him,” and told him the truth. “There is one thing you lack.” He tells him to sell what he owns, give to the poor, and come and follow Him.\nThe man's face falls. He goes away in sorrow, because he is very rich. The disciples ask who can be saved, then. “With man this is impossible,” Jesus says, “but not with God.”",
+        },
+        side: {
+          before: 5,
+          title: "Holding on, or handing it over",
+          read: "Both of these stories have people in them who want to be close to God, and who are holding something. The man in Mark is sincere. But when Jesus puts His finger on the one thing, he holds on to it, and he goes home sad.\nJacob's household hands theirs over. They don't seem to argue. They give up everything they had been hiding, and they leave it in the ground and walk away from it.\nTheirs is the response to follow, and it's worth seeing why they could do it. Jacob had just reminded them who God was. “He has been with me wherever I have gone.” It's easier to open your hand when you remember who is holding you. And Jesus loved the man in Mark before he answered, and He says that nothing is impossible with God.",
+        },
+        live: {
+          try: "Go one day this week without the thing that you reach for first. Notice when you miss it.",
+          pray: "Name one good thing that has become too big. Thank God for it, and give it back to Him.",
+        },
+      },
+    },
   },
   audience: {
     "GEN.9": {
@@ -3289,7 +3795,7 @@ export const GROUP_VOICES = {
         verses: "1-14",
         title: "The two walked on together",
         quote: "And the two walked on together.",
-        read: "Genesis 19 to 22 ends on a mountain. People have thought about this chapter for thousands of years, and it is still hard to read. God tests Abraham, and He asks him to offer Isaac, the son he waited for all those years. We know from the first line that it's a test. Abraham doesn't.\nMost of the time we follow Abraham. This time, walk beside Isaac. He is carrying the wood, so he is old enough to climb with a load on his back. The Bible doesn't tell us his age. He can see the fire and the knife, and he has noticed that something is missing. “My father!” he says. “Where is the lamb?”\nAbraham answers him gently, and the two of them walk on together. The chapter says that twice. It doesn't tell us what either of them was feeling. God stops Abraham before any harm is done, and there is a ram caught in the bushes. As you read, notice how much is carried by those few words, “together.”",
+        read: "Genesis 19 to 22 ends on a mountain. People have thought about this chapter for thousands of years, and it is still hard to read. God tests Abraham, and He asks him to offer Isaac, the son he waited for all those years. We know from the first line that it's a test. Abraham doesn't.\nMost of the time we follow Abraham. This time, walk beside Isaac. He is carrying the wood, so he is old enough to climb with a load on his back. The Bible doesn't tell us his age. He can see the fire and the knife, and he has noticed that something is missing. “My father!” he says. “Where is the lamb?”\nAbraham answers him gently, and the two of them walk on together. The chapter says that twice. It doesn't tell us what either of them was feeling. God stops Abraham before any harm is done, and there is a ram caught in the bushes. As you read, notice how much is carried by that one word, “together.”",
         asks: [
           ["Look closely", "Read Genesis 22:6–8. What do Abraham and Isaac say to each other on the way up?"],
           ["Change places", "What do you think Isaac may have noticed about his father that morning?"],
@@ -3329,11 +3835,205 @@ export const GROUP_VOICES = {
         side: {
           before: 5,
           title: "Near, or near and awake",
-          read: "Jesus' friends were only a few steps away, but they weren't really with Him. They were tired, and Jesus knew that. “The spirit is willing,” He said, “but the body is weak.” Still, He had asked them for one thing, and it was to stay awake with Him.\nAbraham and Isaac walk side by side. When Isaac speaks, his father answers, “Here I am, my son.” That is the better way to be near someone. You don't have to explain what is happening, and you may not be able to. You can listen, and you can keep walking.\nAnd when even good friends fall asleep, God doesn't. He was on the mountain before Abraham and Isaac got there.",
+          read: "Jesus' friends were only a few steps away, but they weren't really with Him. They were tired, and Jesus knew that. “The spirit is willing,” He said, “but the body is weak.” Still, He had asked them for one thing, and it was to stay awake with Him.\nAbraham and Isaac walk side by side. This is a hard chapter, and Abraham doesn't tell Isaac everything. But when his son speaks, he doesn't turn away. He answers, “Here I am, my son.” That much we can learn from. When someone we love is troubled, we can stay awake to them, and we can listen.\nAnd when even good friends fall asleep, God doesn't. On the mountain, He had a ram ready.",
         },
         live: {
           try: "Sit with someone who is having a hard time. Put your phone away, and don't try to fix it.",
           pray: "Tell God about a walk that you're on now. Ask Him to help you notice that He is with you.",
+        },
+      },
+    },
+    "GEN.25": {
+      guide: {
+        heading: "Inside the scene",
+        at: "GEN.24",
+        verses: "62-67",
+        title: "His mother's tent",
+        quote: "And Isaac loved her and was comforted after his mother’s death.",
+        read: "Genesis 23 to 25 tells us about Sarah's death from her husband's side. Abraham weeps for her. He bargains for a field, and he buries her in the cave there. Then he sends his servant to find a wife for Isaac, and the story follows the servant for a whole chapter.\nBut Sarah had a son, too. Isaac isn't mentioned at the burial, and the Bible doesn't tell us where he was or how he took it. If you add up the ages in Genesis, he was about 37 when she died, and he was 40 when he married. So about three years go by.\nThen we see him walking in a field by himself, early in the evening. He brings Rebekah into “the tent of his mother Sarah,” and only then does the chapter let us know that he had still needed comfort. All that time, he had been carrying it. As you read, ask who in this family may have noticed.",
+        asks: [
+          ["Look closely", "Read Genesis 24:62–67. What clues are there about how Isaac has been?"],
+          ["Change places", "What do you think Isaac may have missed most about his mother?"],
+          ["Think it through", "Why do people often stop asking about a loss after a few months?"],
+          ["Compare", "What does Jesus do with Mary's sadness before He does anything about her brother?"],
+          ["Your own life", "Who do you know who lost someone a year ago or more?"],
+          ["Pull it together", "What would you want people to understand about you when you are grieving?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Grief, and grieving",
+          read: "Mary-Frances O'Connor studies what grief does in the brain. She says that it helps to separate two words. Grief is the feeling that comes over you in a moment, like a wave. Grieving is the way that grief changes over time, and it never completely goes away. A wave can come years later, and it doesn't mean that anything has gone wrong.",
+          more: "She thinks of grieving as a kind of learning. When we love somebody, our brain comes to count on them being there. After they die, it has to learn a new world, one day at a time. That's why people still reach for the phone to call someone who is gone. It takes a long time, and it doesn't move in a straight line. Birthdays and holidays can bring it all back.\nFriends often want to cheer a grieving person up. O'Connor says that it's better simply to be with them. We don't have to make the sadness stop. When somebody who understands shares the moment with us, we feel less alone in it.\nFor a small number of people, grief stays so strong for so long that they can't get back to living. There is good help for that, and it doesn't ask them to stop loving the person they lost.",
+          by: "Mary-Frances O'Connor teaches psychology at the University of Arizona. She wrote The Grieving Brain.",
+          from: [
+            {
+              who: "Speaking of Psychology, American Psychological Association, March 2022",
+              url: "https://www.apa.org/news/podcasts/speaking-of-psychology/grieving-changes-brain",
+            },
+            {
+              who: "Niranjana Rajalakshmi, University of Arizona News, October 2, 2023",
+              url: "https://news.arizona.edu/news/how-brain-handles-grief-qa-mary-frances-oconnor",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JHN.11",
+          verses: "17-37",
+          title: "Jesus wept",
+          read: "Lazarus has been dead for four days when Jesus gets to Bethany. The house is full of people who have come to be with his sisters. Martha goes out to meet Jesus, and she wants to talk. He talks with her. “I am the resurrection and the life,” He tells her.\nThen Mary comes. She says the very same words that Martha said, “Lord, if You had been here, my brother would not have died,” but she falls at His feet, and she is crying. This time Jesus doesn't explain anything. He is “deeply moved in spirit and troubled.” He asks where they have laid Lazarus. And then He weeps.",
+        },
+        side: {
+          before: 5,
+          title: "Fixing it, or being there",
+          read: "Jesus already knew what He was going to do. In a few minutes Lazarus would walk out of the tomb. He could have told Mary to stop crying because everything was about to be all right. He cried with her first.\nWe often do it the other way around. We hurry to say something that will make it better, or we wait for the person to get over it. In Genesis, nobody says anything about Isaac's sadness until it's being comforted.\nWhat Jesus does is the better way to love someone who is grieving. He sees that the two sisters need different things, and He gives each of them what she needs. God sees a sadness that nobody else has mentioned, and He doesn't put a deadline on it.",
+        },
+        live: {
+          try: "Write to someone who lost a person they love more than a year ago. Say the person's name.",
+          pray: "Tell God about someone you miss. You don't have to be finished being sad.",
+        },
+      },
+    },
+    "GEN.28": {
+      guide: {
+        heading: "Inside the scene",
+        at: "GEN.27",
+        verses: "30-40",
+        title: "Is there one left for me?",
+        quote: "Haven’t you saved a blessing for me?",
+        read: "Genesis 26 to 28 is usually told as Jacob's story. He gets the blessing, he runs away, and he sees heaven open in a dream. This time, stay behind in the tent with the others.\nThere are four people in this family, and they've been divided for a long time. Back in chapter 25 we read that Isaac loved Esau, and that Rebekah loved Jacob. Everybody in the house may have known it. Now Isaac is old, and he can't see. He is about to give his blessing, and he has told only one son.\nEsau does what his father asked. He hunts, he cooks, and he carries the food in. “Who are you?” his father asks. Isaac begins to shake. Then Esau, a grown man and a hunter, begs like a child. Jacob has done something wrong here, and so has Rebekah. But try to stand where each of them is standing, and notice what each one is afraid of losing.",
+        asks: [
+          ["Look closely", "Read Genesis 27:30–38. What does Esau ask for, and how many times does he ask?"],
+          ["Change places", "What do you think Isaac may have felt when he understood what had happened?"],
+          ["Another side", "What do you think it was like for Jacob to know that his father loved his brother more?"],
+          ["Compare", "What does the father in Jesus' story say that Isaac can't say to Esau?"],
+          ["Your own life", "Who near you may feel that there is nothing left for them?"],
+          ["Pull it together", "How would it change a family if everyone believed that God had enough love for all of them?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Do parents have a favorite?",
+          read: "In 2025, researchers led by Alexander Jensen put together 30 studies, with more than 19,000 people, to see whether parents treat their children differently. They often do. On average, parents were more likely to favor daughters, and children who were responsible and organized. Older children were usually given more freedom.",
+          more: "The studies couldn't say why, and Jensen is careful about that. They also can't tell you about any one family. But he does say what is known about the child who gets less. That child tends to have a harder time with mental health and with getting along in the family.\nHe hopes that parents will notice their own habits. Often one child is simply easier to get along with, or likes the same things we do. That may be what happened with Isaac. “Isaac had a taste for wild game,” Genesis says, and so he loved Esau, the hunter. It may have seemed harmless.\n“It is crucial to ensure all children feel loved and supported,” Jensen says. Treating children exactly the same isn't always possible, since they need different things. But a child shouldn't have to wonder if there is anything left.",
+          by: "Alexander Jensen studies families at Brigham Young University in Utah.",
+          from: [
+            {
+              who: "American Psychological Association, January 16, 2025",
+              url: "https://www.apa.org/news/press/releases/2025/01/parental-favoritism",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.15",
+          verses: "25-32",
+          title: "The son in the field",
+          read: "You met this family in the first study. The younger son has wasted everything and come home, and his father is giving him a party. The older son has been out working. When he hears the music and finds out what it's for, he is so angry that he won't go in.\nHis father comes out to him and pleads with him. The son says what has been on his mind for years. “You never gave me even a young goat so I could celebrate with my friends.” His father answers, “Son, you are always with me,” and he tells him that everything he has belongs to him, too. Jesus stops there. We never find out if the older brother went in.",
+        },
+        side: {
+          before: 5,
+          title: "One blessing, or enough for both",
+          read: "Both of these sons have been working while their brother got what they wanted. Both of them feel that nothing is left for them. But their fathers answer differently.\nIsaac says, “What is left that I can do for you, my son?” In that family there was one blessing for the firstborn, and it was gone. The father in Jesus' story goes outside to find his angry son, and he tells him that there has always been enough.\nJesus is showing us what God is like. He doesn't have to take from one child to love another. When we believe that, we can stop competing, and we can go out and look for the person who is standing in the field. Everyone in that tent needed to be seen, Jacob and Rebekah, too.",
+        },
+        live: {
+          try: "Tell someone in your family one thing that you love about them. Choose the one who hears it least.",
+          pray: "Tell God where you've felt passed over. Then thank Him for something that He has given you.",
+        },
+      },
+    },
+    "GEN.31": {
+      guide: {
+        heading: "Inside the scene",
+        at: "GEN.29",
+        verses: "16-35",
+        title: "The one who wasn't chosen",
+        quote: "This time I will praise the LORD.",
+        read: "Genesis 29 to 31 is usually told as the love story of Jacob and Rachel. He sees her at the well, and he works for years to marry her. But there are two sisters in this house. Try reading it as Leah.\nHer father puts her in her sister's place at the wedding. We aren't told if anyone asked her. In the morning, the first thing she hears from her husband is an argument about how she isn't the one he wanted. Then he marries Rachel, too.\nWhen Leah's sons are born, she gives each one a name, and the names are like pages from a diary. “Surely my husband will love me now,” she says. And later, “Now at last my husband will become attached to me.” Rachel is watching, and she has the love that Leah wants, but she has no children. Each of them looks at the other and sees what is missing. As you read, notice who does see Leah.",
+        asks: [
+          ["Look closely", "Read Genesis 29:31–35. How do Leah's words change from one son to the next?"],
+          ["Change places", "What do you think Rachel may have felt each time that Leah had a baby?"],
+          ["Think it through", "Why is it so easy to see what someone else has, and so hard to see what they're missing?"],
+          ["Compare", "What do the first workers in Jesus' story miss because they're watching the others?"],
+          ["Your own life", "Who do you compare yourself with the most?"],
+          ["Pull it together", "What would change if you believed that God sees you the way He saw Leah?"],
+        ],
+        outside: {
+          before: 3,
+          title: "One pie, or a different way to look",
+          read: "Jennifer Lerner studies feelings and decisions at Harvard. She describes envy as a mix of feeling smaller than somebody, being angry about it, and resenting them for it. It doesn't pass quickly. It can hang on and take over. And it's often worst with the people closest to us.",
+          more: "She says that it feeds on one idea, which is that life is like a pie. If you get a bigger piece, there must be less for me. Sometimes that's true, but usually it isn't. A friend's good news doesn't use up all the good news.\nLerner doesn't say to stop comparing. Nearly everyone does it, and seeing so much of other people's lives online makes it worse. She suggests that we compare ourselves with someone else, with the person we used to be. She has lupus, and there was a time when she was much sicker than she is now. When she looks back at that, she isn't envious of anybody. She is thankful.\nLeah and Rachel didn't have an easy way out. They lived in one household, with one husband between them. But by the time Judah is born, Leah has stopped measuring. For that moment, at least, she isn't looking at Rachel or at Jacob.",
+          by: "Jennifer Lerner is a psychologist at the Harvard Kennedy School.",
+          from: [
+            {
+              who: "Harvard Gazette, March 29, 2022",
+              url: "https://news.harvard.edu/gazette/story/2022/03/whats-a-little-envy-amongst-friends/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MAT.20",
+          verses: "1-16",
+          title: "The workers who were counting",
+          read: "Jesus tells a story about a man who hires workers for his vineyard. Some start early in the morning, and they agree on a day's pay. He goes back and hires more, again and again, until there is only an hour left in the day.\nThat evening he pays them all, beginning with the last ones. They get a full day's pay. The first workers see it, and they expect to get more. When they get what they were promised, they grumble. “You have made them equal to us,” they say.\nThe owner answers one of them kindly. “Friend, I am not being unfair to you.” Then he asks, “Are you envious because I am generous?”",
+        },
+        side: {
+          before: 5,
+          title: "Watching each other, or looking up",
+          read: "The first workers were happy with their pay until they saw what somebody else got. Rachel and Leah live like that for years. Each of them has something good, and neither one can enjoy it, because the other one has something different.\nThen Leah has a fourth son. This time she doesn't say anything about her husband. “This time I will praise the LORD,” she says. Nothing in her house has changed, but she is looking in another direction.\nThat is the better way, even if she couldn't stay there all the time, and we can't either. God had seen her long before Jacob did. And it's from Judah, the son she named that day, that King David came, and Jesus after him.",
+        },
+        live: {
+          try: "When you catch yourself comparing this week, say one good thing about the other person out loud.",
+          pray: "Tell God where you feel overlooked. Then thank Him for one thing without comparing it to anyone's.",
+        },
+      },
+    },
+    "GEN.36": {
+      at: "GEN.35",
+      guide: {
+        heading: "Inside the scene",
+        story: false,
+        at: "GEN.34",
+        verses: "1-7",
+        title: "Nobody asked Dinah",
+        quote: "a thing that should not be done.",
+        read: "Genesis 32 to 36 has some happy scenes. Jacob and Esau meet and weep. The family goes back to Bethel. But chapter 34 is one of the saddest in the book, and people often hurry past it. If it's too close to something in your own life, you can skip this one.\nDinah is Jacob's daughter. She goes out to visit the young women who live nearby, and the prince of that place, Shechem, takes her by force. The Bible is plain about it. It calls it an outrage, “a thing that should not be done.”\nThen everybody starts talking. Shechem wants to marry her. His father talks about land and trade. Jacob keeps silent until his sons get home. Her brothers are full of grief and fury, and they make a cruel plan. In thirty-one verses, nobody speaks to Dinah about what she needs, and we never hear a word from her. As you read, listen for the one who is missing from the conversation.",
+        asks: [
+          ["Look closely", "Read Genesis 34:1–7 and 30–31. Who speaks, and what is each of them worried about?"],
+          ["Change places", "What do you wish that someone had said to Dinah?"],
+          ["Think it through", "Why do people sometimes stay silent when someone has been hurt this way?"],
+          ["Compare", "What does Jesus do for the woman in the synagogue that nobody does for Dinah?"],
+          ["Your own life", "How could you become a person who is safe to tell?"],
+          ["Pull it together", "What does it say about God that He kept Dinah's story in the Bible?"],
+        ],
+        outside: {
+          before: 3,
+          title: "What helps someone who has been hurt",
+          read: "RAINN is a group in the United States that helps people who have been sexually assaulted. Its staff are often asked what to say to a friend. They say that you don't need perfect words. What helps is to listen, and to let the person know that you believe them.",
+          more: "They suggest a few plain sentences. “I believe you.” “It's not your fault.” “You are not alone.” “I'm sorry this happened.” Many people who have been hurt are afraid that nobody will believe them, or that they'll be blamed, so those words matter a great deal.\nThen keep on being there. Check in again after a few weeks, and after a few months. Don't tell the person that they should be over it by now. Learn what help there is, so that you can tell them about it. Dinah's brothers were angry for her sake, but what they did wasn't about helping her. Many people died, and she still wasn't asked.\nIf this has happened to you, it wasn't your fault. In the United States you can call RAINN at 1-800-656-4673, and somebody will listen.",
+          by: "RAINN stands for the Rape, Abuse & Incest National Network. It runs the National Sexual Assault Hotline.",
+          from: [
+            {
+              who: "RAINN, “Tips for Talking with Survivors,” read in December 2026",
+              url: "https://rainn.org/node/2157",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.13",
+          verses: "10-17",
+          title: "“Daughter of Abraham”",
+          read: "Jesus is teaching in a synagogue on the Sabbath. A woman is there who has been bent over for eighteen years. She can't stand up straight. She doesn't ask for anything. Jesus sees her, and He stops what He is doing. He calls her over, He speaks to her, and He puts His hands on her. She stands up and praises God.\nThe leader of the synagogue is annoyed. He talks to the crowd about rules, as if she weren't there. Jesus won't have it. He calls her a “daughter of Abraham,” and He says that she should be free. She belongs, and He says so in front of everyone.",
+        },
+        side: {
+          before: 5,
+          title: "Talking about her, or talking to her",
+          read: "In Genesis 34, everyone talks about Dinah. To Shechem she is somebody to get. To his father she is part of a trade. Her own father thinks about the danger to the family, and her brothers think about the insult. Some of them do care about her. But no one turns around and speaks to her.\nIn Luke 13 there is also a crowd, and a woman, and men who are arguing. The difference is Jesus. He sees her first, and He speaks to her before He speaks to them.\nHe is the one to follow. When someone has been hurt, the first question isn't what it means for the rest of us. It's what they need. Dinah was a daughter of Abraham, too, and she mattered to God, even when nobody thought to ask her.",
+        },
+        live: {
+          try: "Save a helpline number in your phone, so that you'll have it if a friend ever needs it.",
+          pray: "Pray for someone whose story has never been heard. If it's yours, God is listening.",
         },
       },
     },
