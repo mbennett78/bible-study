@@ -4,7 +4,7 @@ import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { WALK, dogsCome, sheepFollow, wolfComes } from "./along-the-way.js";
 import { abrahamGoes } from "./the-letters.js";
 import { feast, seated } from "./pages-short-stories.js";
-import { boat, sail, waves, pit, prop } from "./scenery.js";
+import { boat, sail, waves, prop } from "./scenery.js";
 import { jesusAndTheTwelve } from "./the-twelve.js";
 
 const LEFT = { flip: true };
@@ -213,8 +213,8 @@ export const NEW_TESTAMENT = {
           seconds: 11,
           parts: [
             backdrop("green_pasture"),
-            paint(pit(246, 182, 92)),
-            together([put("lamb", 246, 200, 60, { loop: "breathe", shade: false })], { within: [[200, 100], [292, 100], [292, 184], [276, 189], [246, 192], [216, 189], [200, 184]] }),
+            paint(prop("dug_hole", 180, 152, 150, 60)),
+            together([put("lamb", 240, 198, 56, { loop: "breathe", shade: false })], { within: [[200, 100], [292, 100], [284, 178], [268, 186], [246, 189], [222, 187], [204, 178]] }),
             someone("jesus_adult_solemn", 126, { size: 122, talks: true }),
           ],
         },
@@ -512,7 +512,7 @@ export const NEW_TESTAMENT = {
           ["old_man_joyful", 92, 114],
           ["youth_rust", 166, 96, { ...LEFT, hops: true }],
           ["man_blue_angry", 250, 110, { ...angryLeft, shakes: true }],
-          ["levi", 318, 108, LEFT],
+          ["reuben_angry", 318, 108, LEFT],
         ],
       ],
       [

@@ -181,15 +181,5 @@ export const army = (x, y, wide, side = "israel") => farOff(`army_${side}`, x, y
 // A stroke of lightning; x: its middle, y: where it leaves the cloud.
 export const lightning = (x, y, wide, high) => `<image href="img/kids/lightning_stroke.webp" x="${x - wide / 2}" y="${y}" width="${wide}" height="${high}"/>`;
 
-// A hole in the ground, with loose earth and small stones around its edge.
-export const pit = (x, y, wide) => {
-  const tall = wide * 0.24;
-  const rim = Array.from({ length: 15 }, (_, i) => {
-    const a = (i / 15) * 2 * Math.PI;
-    return `<ellipse cx="${(x + wide * 0.52 * Math.cos(a)).toFixed(1)}" cy="${(y + tall * 0.6 * Math.sin(a)).toFixed(1)}" rx="${4.5 + (i % 3)}" ry="${3 + (i % 2)}" fill="${["#9a6e42", "#b18250", "#86603a"][i % 3]}" stroke="#5a3d22" stroke-width="1"/>`;
-  });
-  return `<ellipse cx="${x}" cy="${y}" rx="${wide / 2}" ry="${tall / 2 + 3}" fill="#6b4726"/><ellipse cx="${x}" cy="${y + 3}" rx="${wide * 0.45}" ry="${tall / 2 - 1}" fill="#2e1c0e"/>${rim.join("")}`;
-};
-
 // A small painted thing (img/kids/prop_<name>.webp) in the box it is meant to fill.
 export const prop = (name, x, y, width, height) => `<image href="img/kids/prop_${name}.webp" x="${x}" y="${y}" width="${width}" height="${height}"/>`;

@@ -132,20 +132,26 @@ export const GROWING_GOSPELS = {
     pages: [
       [4, "The workers work hard, all through the long, hot day.", "hill_country_olive_fig_trees", [
         ["grapevine_growing", 322, 88, { y: 150, loop: "" }],
-        ["man_blue", 96, 110, { bows: true }],
-        ["young_man_standing", 214, 108, { ...LEFT, bows: true, start: 3 }],
-        ["levi", 288, 108, { ...LEFT, bows: true, start: 5 }],
+        ["grapevine_growing", 150, 84, { y: 166, loop: "" }],
+        ["grapevine_growing", 232, 84, { y: 166, loop: "" }],
+        ["man_blue", 84, 110, { bows: true }],
+        ["young_man_standing", 192, 104, { ...LEFT, y: 190, bows: true, start: 3 }],
+        ["reuben", 298, 108, { ...LEFT, bows: true, start: 5 }],
+        ["grape_basket", 138, 50, { y: 197, loop: "" }],
+        ["grape_basket", 246, 50, { y: 197, loop: "" }],
       ]],
       [8, "When evening comes, the workers line up for their pay. The last ones go first, and they get a whole day’s pay!", "hills_dusk", [
-        ["old_man_joyful", 84, 116, { talks: true }],
+        ["old_man_joyful", 84, 116],
+        ["silver_coin", 116, 11, { y: 135, shade: false, loop: "" }],
         ["youth_rust", 162, 98, hopsLeft(2)],
         ["man_green", 226, 108, LEFT],
         ["man_blue", 296, 110, comesLeft],
       ]],
       [10, "The first workers think that they will get more. But they get a day’s pay too, just as they agreed.", "hills_dusk", [
-        ["old_man_joyful", 96, 116, { talks: true }],
+        ["old_man_joyful", 96, 116],
+        ["silver_coin", 128, 11, { y: 135, shade: false, loop: "" }],
         ["man_blue", 210, 110, comesLeft],
-        ["levi", 284, 108, comesLeft],
+        ["reuben_angry", 284, 108, comesLeft],
       ]],
       [6, "It is almost evening, and some people are still standing there. “No one has hired us,” they say. The farmer sends them to his vineyard too.", "ancient_city_street", [
         ["old_man_joyful", 108, 116, { comes: -1, talks: true }],

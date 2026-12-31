@@ -41,6 +41,8 @@ import {
   wrappedSword,
   upTheCliff,
   wagonsToEgypt,
+  TAKEN,
+  arkIsTaken,
 } from "./days-of-samuel.js";
 import { cloudCoversIt, godCallsFromIt, intoTheCloud, likeAFire,
   SINAI_SHAKES,
@@ -90,7 +92,8 @@ import {
   waves,
   buddingStaff, prop } from "./scenery.js";
 import { pouredOut } from "./the-chronicles.js";
-import { birdsAndGoats } from "./sky-and-weather.js";
+import { birdsAndGoats, hailOnTheArmy } from "./sky-and-weather.js";
+import { gibeonSetsOff, WALK } from "./along-the-way.js";
 
 const LEFT = { flip: true };
 const cries = { mood: "cry" };
@@ -135,7 +138,7 @@ const farTabernacle = '<image href="img/kids/tabernacle_sanctuary.webp" x="196" 
 const HONEY = prop("honey", 178, 154, 54, 38.4);
 
 // What Achan took from Jericho: a robe, silver coins and a bar of gold (Joshua 7:21).
-const hidden = (x, y) => `<g transform="translate(${x} ${y})" stroke-linejoin="round"><path d="M12 0 q-3 -11 6 -12 l14 -1 q9 1 7 13 Z" fill="#8d4a78" stroke="#432038" stroke-width="1.6"/><path d="M15 -7 h22 M14 -3 h24" stroke="#e2b765" stroke-width="1.6"/><image href="img/kids/silver_coins.webp" x="-38" y="-27" width="32" height="32"/><path d="M-10 0 l4 -8 h16 l4 8 Z" fill="#e9b53c" stroke="#7a4f12" stroke-width="1.8"/><path d="M-5 -7 h14" stroke="#fbe08a" stroke-width="2"/></g>`;
+const hidden = (x, y) => `<g transform="translate(${x} ${y})">${prop("babylon_robe", -6, -19, 54, 18.8)}<image href="img/kids/silver_coins.webp" x="-42" y="-30" width="36" height="36"/>${prop("gold_bar", -12, -12, 24, 14.7)}</g>`;
 
 // "Gather around so that I can tell you what will happen to you" (Genesis 49:1): all twelve, the ones in the back first.
 const TWELVE_SONS = [
@@ -2709,12 +2712,12 @@ const OLD_TESTAMENT = {
         "Joshua sends men running to the tent. There it all is, hidden in the ground.",
         "desert_dusk",
         [
-          ["youth_rust", 98, 98, { comes: -1 }],
-          ["man_green", 268, 110, { ...LEFT, comes: 1 }],
+          ["youth_rust_sad", 74, 98, { comes: -1 }],
+          ["man_green", 300, 110, { ...LEFT, comes: 1 }],
         ],
         {
           behind: tent(180, 164, 1.1),
-          front: '<ellipse cx="184" cy="181" rx="50" ry="11" fill="#5b3a22"/><ellipse cx="184" cy="182" rx="43" ry="8" fill="#3c2414"/>' + hidden(184, 183),
+          front: prop("dug_hole", 98, 142, 184, 60) + hidden(172, 184),
           hush: true,
         },
       ],
@@ -2736,27 +2739,18 @@ const OLD_TESTAMENT = {
         "flat_roof_home",
         [
           ["man_green_patched", 166, 110],
-          ["bread_basket", 222, 48, { y: 194, loop: "" }],
+          ["moldy_bread_basket", 222, 48, { y: 194, loop: "" }],
           ["donkey", 300, 86, { y: 190 }],
         ],
       ],
-      [
-        4,
-        "They load worn-out sacks and cracked old wineskins on their donkeys, and off they go.",
-        "desert_road_dawn",
-        [
-          ["man_green_patched", 80, 110, { comes: -1 }],
-          ["donkey_saddled", 164, 88, { y: 194, comes: -1 }],
-          ["youth_rust_patched", 244, 96, { comes: -1 }],
-        ],
-      ],
+      [4, "They load worn-out sacks and cracked old wineskins on their donkeys, and off they go.", { seconds: WALK, parts: gibeonSetsOff() }],
       [
         6,
         "They tell Joshua that they came from far away, and they ask for peace.",
         "hills_road",
         [
           ["joshua", 92, 118],
-          ["bread_basket", 164, 48, { y: 194, loop: "" }],
+          ["moldy_bread_basket", 164, 48, { y: 194, loop: "" }],
           ["man_green_patched", 226, 108, { ...LEFT, bows: true }],
           ["donkey_saddled", 304, 88, { comes: 1 }],
         ],
@@ -2788,7 +2782,7 @@ const OLD_TESTAMENT = {
         "hills_road",
         [
           ["joshua", 104, 118],
-          ["bread_basket", 172, 48, { y: 194, loop: "" }],
+          ["moldy_bread_basket", 172, 48, { y: 194, loop: "" }],
           ["youth_rust_patched", 230, 96, LEFT],
           ["man_green_patched", 296, 108, { ...LEFT, talks: true }],
         ],
@@ -2899,13 +2893,7 @@ const OLD_TESTAMENT = {
         ],
         { many: "israel" },
       ],
-      [
-        11,
-        "God sends great hailstones down on their enemies.",
-        "ancient_battle_armies_distance",
-        [],
-        { dark: 0.25 },
-      ],
+      [11, "God sends great hailstones down on their enemies.", hailOnTheArmy],
       [
         12,
         "Joshua prays in front of all the people, and the sun stands still in the sky.",
@@ -3368,16 +3356,7 @@ const OLD_TESTAMENT = {
           ["old_man_joyful", 292, 108, { ...LEFT, hops: true, start: 1.5 }],
         ], { many: "israel" },
       ],
-      [
-        10,
-        "But Israel loses again, and the Philistines take the ark away.",
-        "ancient_battle_empty_aftermath",
-        [
-          ["man_green_sad", 128, 110, { comes: 1 }],
-          ["youth_rust_sad", 226, 96, { ...LEFT, comes: 1 }],
-        ],
-        { hush: true },
-      ],
+      [10, "But Israel loses again, and the Philistines take the ark away.", { seconds: TAKEN, parts: arkIsTaken() }],
       [
         13,
         "Old Eli waits by the road, worried about the ark. A man runs up and tells him the terrible news.",

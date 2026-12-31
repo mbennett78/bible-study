@@ -65,3 +65,9 @@ export const wolfComes = () => {
     together([someone("youth_rust_sad", 278, { size: 100 })], { pace: "linear", around: [278, 194], held: runs(5.4), at: timeline(WALK)(times, runs) }),
   ];
 };
+
+// "They loaded their donkeys with worn-out sacks and old wineskins, cracked and mended." (Joshua 9:4)
+const oldSacks = (x, y) => paint([[-24, 0], [2, 2]].map(([dx, dy]) => `<image href="img/kids/grain_sack.webp" x="${x + dx}" y="${y + dy}" width="30" height="23" style="filter:saturate(.55) brightness(.86)"/>`).join(""));
+export const gibeonSetsOff = () => downTheRoad(WALK, DESERT_ROAD, [
+  ["man_green_patched", 66, 110], ["donkey", 160, 90, 192, [oldSacks(150, 128)]], ["youth_rust_patched", 238, 96], ["donkey", 312, 82, 188, [oldSacks(303, 130)]],
+], { hop: 1.2 });

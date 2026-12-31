@@ -1,6 +1,7 @@
 // Wind, rain, snow, sunrise and the sea, for the psalms that tell of them (js/art/pages-psalms-and-letters.js,
 // js/art/pages-more-scenes.js). Each scene is { seconds, parts }, to stand in a story's list of pages.
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
+import { seenFrom } from "./camera.js";
 import { DESERT_ROAD, GREEN_ROAD, downTheRoad } from "./on-the-road.js";
 import { flying, fromTo, splash, strides, timeline, walking } from "./real-motion.js";
 import { beam, rain, shadow, shine, sun, waves } from "./scenery.js";
@@ -146,3 +147,26 @@ export const ravensFed = { seconds: SECONDS, parts: [
 export const upToTheHills = { seconds: 12, parts: downTheRoad(12, DESERT_ROAD, [["man_green", 150, 116]]) };
 export const pathOfTheRighteous = { seconds: 12, parts: downTheRoad(12, GREEN_ROAD, [["man_green", 128, 114], ["boy_standing", 200, 86]]) };
 export const everlastingWay = { seconds: 12, parts: downTheRoad(12, GREEN_ROAD, [["david", 180, 114], ["sheep", 108, 58]]) };
+
+// "The LORD cast down on them large hailstones from the sky." (Joshua 10:11) Two sheets of hail, each twice as
+// tall as the scene, so that it can fall without an end (do-rain in picture-book.css); the near one is bigger.
+const hailstones = (many, big, across) =>
+  `<g fill="#f4f9ff" stroke="#8ea6bd" stroke-width=".8">${[0, 1].flatMap((half) => Array.from({ length: many }, (_, i) => {
+    const [x, y, r] = [(i * across) % 372, ((i * 47) % 200) - half * 200, big + (i % 3) * 0.8];
+    return `<path d="M${x} ${y - r} v${-r * 5}" stroke="#e4eefb" stroke-width="${r * 0.7}" stroke-linecap="round" opacity=".45"/><circle cx="${x}" cy="${y}" r="${r}"/>`;
+  })).join("")}</g>`;
+export const hailOnTheArmy = { seconds: SECONDS, parts: [
+  backdrop("ancient_battle_armies_distance"),
+  paint(shadow(0.4)),
+  paint(`<image href="img/kids/storm_bank.webp" x="-40" y="-44" width="440" height="142" preserveAspectRatio="none"/>`, { loop: "drift" }),
+  together([paint(hailstones(22, 1.4, 59), { loop: "rain" }), paint(hailstones(16, 2.6, 83), { loop: "rain", wait: 0.6 })], { within: [[0, 24], [360, 24], [360, 200], [0, 200]] }),
+] };
+
+// Jesus and Nicodemus talk at night (John 3:4-5): close to Nicodemus as he asks, then over to Jesus.
+const atNight = (from, to) => ({ seconds: SECONDS, parts: [seenFrom(from, to, [backdrop("nicodemus_listens_to_jesus")])] });
+export const nicodemusAsks = atNight([100, 76, 1.75], [120, 88, 1.4]);
+export const jesusAnswers = atNight([180, 100, 1], [226, 82, 1.45]);
+// "The wind blows where it wishes." (John 3:8) A night breeze goes by while Jesus talks with Nicodemus.
+export const windInTheNight = { seconds: SECONDS, parts: [
+  backdrop("nicodemus_listens_to_jesus"), ...[[34, 0.8, 110], [58, 3.6, 120], [24, 6.4, 100]].map((g) => gust(...g)),
+] };
