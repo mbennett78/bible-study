@@ -63,6 +63,8 @@ export const NEHEMIAH = {
   "NEH.3": ["Everyone builds the wall", [
     [1, "The priests build one gate. Next to them another family builds, and another, all the way around the city.", "wall_ruined",
       [["elder_red", 66, 110, { bows: true }], ["wall_builder", 156, 96, { y: 190 }], ["nehemiah_lifts_stone", 286, 118, { ...LEFT, comes: 1 }]]],
+    [8, "A man who works with gold builds a part. So does a man who makes perfume. Everyone helps.", "wall_ruined",
+      [["man_green", 70, 108, { talks: true }], ["wall_builder", 172, 96, { y: 190 }], ["man_blue", 292, 108, { ...LEFT, comes: 1 }]]],
     [12, "One man, Shallum, builds with his daughters. They work hard too!", "wall_rising",
       [["woman_carries_stones", 84, 106, { comes: -1 }], ["young_woman_joyful_plum", 176, 104, { talks: true, start: 5 }], ["wall_builder", 278, 98, { y: 190 }]]],
   ]],
