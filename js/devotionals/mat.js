@@ -281,7 +281,7 @@ export default {
     ],
     title: "Seeds",
     verse: "31",
-    quote: "The kingdom of heaven is like a mustard seed that a man planted in his field.",
+    quote: "The kingdom of heaven is like a mustard seed that a man took and planted in his field.",
     read: "Jesus tells one short story after another: seeds, weeds, yeast, treasure, a pearl, a net. He uses what people had in their fields and kitchens. Some who hear walk away puzzled, and His friends stay and ask.",
     reflect: "What small thing might be the start of something bigger?",
     extra: [{ about: "In your words", ask: "If Jesus told a parable today using something in your house, what might it be?" }],

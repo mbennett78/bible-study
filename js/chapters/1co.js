@@ -63,7 +63,7 @@ export default makeBook({ lang: "Greek", sources, use: ["feeC", "garland"] }, {
       ["2:16", "We have the mind of Christ", "Through the Spirit and Scripture, believers learn to see things the way Jesus sees them."],
     ],
     bg: [
-      ["Corinth loved a good speaker", "Greek cities prized skilled speakers, and traveling orators drew crowds and fees by their polished style. Paul says he came without \"with eloquence or wisdom\" (2:1), so their faith would rest on God's power, not on clever words.", "strong", ["thiselton", "garland"]],
+      ["Corinth loved a good speaker", "Greek cities prized skilled speakers, and traveling orators drew crowds and fees by their polished style. Paul says he did not come \"with eloquence or wisdom\" (2:1), so their faith would rest on God's power, not on clever words.", "strong", ["thiselton", "garland"]],
       ["A city of learning and show", "Paul had just come from Athens, where he spoke with philosophers and some of them laughed at him (Acts 17:32). In Corinth he worked at making tents and stayed eighteen months (Acts 18:3, 11). He says that he came \"in weakness and fear\" (2:3), and the church grew anyway.", "scripture", ["cam_1co_2"]],
     ],
     w: [["σοφία", "sophia", "G4678", "wisdom", "The Corinthians admired the world's wisdom. Paul speaks of God's hidden wisdom, shown in Christ crucified, which the rulers of this age did not understand (2:7-8).", ["bdag", "feeC"]]],
@@ -148,7 +148,7 @@ export default makeBook({ lang: "Greek", sources, use: ["feeC", "garland"] }, {
       ["7:31", "This world in its present form is passing away", "This world as we know it is temporary. Use its things, but do not be absorbed by them."],
     ],
     bg: [
-      ["The present distress", "Paul mentions \"of the present crisis\" (7:26). Many historians think this refers to famines and hardships in the region in the AD 50s, which made marriage decisions harder. Paul gives practical advice for a hard time, while affirming marriage as good.", "debated", ["garland", "thiselton"]],
+      ["The present distress", "Paul mentions \"the present crisis\" (7:26). Many historians think this refers to famines and hardships in the region in the AD 50s, which made marriage decisions harder. Paul gives practical advice for a hard time, while affirming marriage as good.", "debated", ["garland", "thiselton"]],
       ["Answering their letter", "Corinth had written to Paul with questions, and here he begins to answer them: \"Now for the matters you wrote about\" (7:1). We have only his side of the conversation. The same words, \"Now about,\" come up again as he turns to food, spiritual gifts and the offering (8:1; 12:1; 16:1).", "strong", ["cam_1co_7"]],
     ],
     refs: [["GEN.2", "Genesis 2:24", "The two become one flesh"], ["MAT.19", "Matthew 19:3-12", "Jesus on marriage and singleness"], ["EPH.5", "Ephesians 5:22-33", "Christ and the church"]],

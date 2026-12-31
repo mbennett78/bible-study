@@ -393,7 +393,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["bergen", "baldwin"] },
       ["27:12", "He has made himself an utter stench", "David raided Israel's enemies but told Achish he had attacked Judah. Achish believed David had made himself hated by his own people."],
     ],
     bg: [
-      ["Living among the Philistines", "Weary of running, David went to Achish king of Gath, who gave him the town of Ziklag (27:6). From there David raided Israel's enemies in the south while letting Achish believe he was raiding Judah. Ziklag \"to this day it still belongs to the kings of Judah.\"", "good", ["tsumura", "klein"]],
+      ["Living among the Philistines", "Weary of running, David went to Achish king of Gath, who gave him the town of Ziklag (27:6). From there David raided Israel's enemies in the south while letting Achish believe he was raiding Judah. Of Ziklag the writer says, \"to this day it still belongs to the kings of Judah.\"", "good", ["tsumura", "klein"]],
       ["A small town to call home", "Achish gave David the town of Ziklag, on the southern edge of Philistine land. He lived there sixteen months with his men and their families (27:7). Achish expected David to fight for him in return. David was away from home and in an awkward spot, still waiting for God's promise.", "good", ["cam_1sa_27"]],
     ],
     refs: [["PSA.42", "Psalm 42:5", "Why are you downcast, O my soul?"]],

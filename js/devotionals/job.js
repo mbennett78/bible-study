@@ -70,11 +70,11 @@ export default {
     quote: "When a man dies, will he live again?",
     read: "Job thinks about how short life is. A person is like a flower or a passing shadow. A tree can be cut down and still sprout when it smells water, but what about a man? He longs for God to hide him for a while and then remember him. The hope flickers, and then the sadness comes back.",
     reflect: "What would it mean to you for God to call and for you to answer?",
-    extra: [{ about: "A closer look", ask: "John 11:25-26 gives Jesus' words about this question. How do the two passages speak to each other?" }],
+    extra: [{ about: "“Will he live again?”", ask: "John 11:25-26 gives Jesus' words about this question. How do the two passages speak to each other?" }],
   },
   19: {
     think: [
-      { about: "Music", ask: "These words are sung in Handel's “Messiah” and in a well-known hymn. What song says what you believe?" },
+      { about: "“My Redeemer lives”", ask: "These words are sung in Handel's “Messiah” and in a well-known hymn. What song says what you believe?" },
       { about: "Hard times", ask: "What is it like to feel forgotten by people who used to come around?" },
     ],
     title: "But I know",

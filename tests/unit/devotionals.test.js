@@ -1,7 +1,7 @@
 // Every devotional has all its parts, stays short, and cites its sources.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { BOOK_BY_ID } from "../../js/core/books.js";
 import { PATHS, pathChapters } from "../../js/core/paths.js";
 import { PARTS, PART_ORDER } from "../../js/content/part-devotionals.js";
@@ -172,4 +172,30 @@ test("every part of every study has a devotional, and none is left over", async 
     });
   }
   assert.deepEqual([...used].sort(), Object.keys(PARTS).sort());
+});
+
+// Words without the marks around them, so a quote may end early or start with a small letter.
+const plain = (t) =>
+  t
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+
+test("every quote is word for word what the app's own Berean Bible says", async () => {
+  for (const book of DEVOTIONAL_BOOKS) {
+    const bible = JSON.parse(readFileSync(`data/bsb/${book}.json`, "utf8"));
+    await loadDevotionals(book);
+    for (const ch of DEVOTIONAL_CHAPTERS[book]) {
+      const d = devotionalFor(book, ch);
+      for (const [verses, quote] of [
+        [d.verse, d.quote],
+        ...(d.parts || []).map((p) => [p.verses, p.quote]),
+      ]) {
+        const [from, to = from] = verses.split("-").map(Number);
+        const said = Object.entries(bible[ch]).filter(([v]) => Number(v) >= from && Number(v) <= to);
+        const text = plain(said.map(([, words]) => words).join(" "));
+        assert.ok(` ${text} `.includes(` ${plain(quote)} `), `${book} ${ch}:${verses}: “${quote}”`);
+      }
+    }
+  }
 });

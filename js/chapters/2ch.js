@@ -161,7 +161,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
       ["13:14", "They cried out to the LORD", "Surrounded front and back, Judah cried out to the LORD and the priests blew the trumpets. In crisis, they prayed."],
       ["13:18", "Because they relied on the LORD", "Judah won \"because they relied on the LORD, the God of their fathers.\" That was the secret of their victory."],
     ],
-    bg: [["Two views of one king", "1 Kings 15:3 says Abijam (Abijah) \"Abijam walked in all the sins that his father.\" Chronicles does not deny it, but shows the one day he trusted God and God answered. Both are true: a flawed king can still call on the LORD and be heard.", "good", ["selman", "thompson"]]],
+    bg: [["Two views of one king", "1 Kings 15:3 says Abijam (Abijah) \"walked in all the sins that his father before him had committed.\" Chronicles does not deny it, but shows the one day he trusted God and God answered. Both are true: a flawed king can still call on the LORD and be heard.", "good", ["selman", "thompson"]]],
     refs: [["NUM.18", "Numbers 18:19", "An everlasting covenant of salt"], ["1KI.15", "1 Kings 15:1-8", "Abijam's reign"]],
   },
   14: {
@@ -249,7 +249,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
     v: [
       ["21:6", "He married a daughter of Ahab", "A bad marriage alliance bears bitter fruit."],
       ["21:7", "Because of the covenant He had made with David", "God still keeps a lamp for David's line."],
-      ["21:20", "To no one's regret", "King Jehoram \"to no one's regret\" and was not buried in the tombs of the kings. It is one of the saddest epitaphs in the Bible."],
+      ["21:20", "To no one's regret", "King Jehoram died \"to no one's regret\" and was not buried in the tombs of the kings. It is one of the saddest epitaphs in the Bible."],
     ],
     bg: [["A letter from Elijah", "A letter from the prophet Elijah came to King Jehoram, warning of judgment because he had led Judah into the ways of Ahab's house (21:12-15). It is the only mention of Elijah in Chronicles.", "good", ["selman", "japhet"]]],
     refs: [["2KI.8", "2 Kings 8:16-24", "Jehoram's reign"]],

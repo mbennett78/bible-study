@@ -2,6 +2,7 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_hammurabi_tyndale: { text: "The 'Law Code' of Hammurabi, Tyndale House, Cambridge", url: "https://tyndale.cam.ac.uk/explore/articles/hammurabi/" },
   web_haggadah: { text: "I Was Redeemed From Egypt, My Jewish Learning", url: "https://www.myjewishlearning.com/article/i-was-redeemed-from-egypt/" },
   com_exodus_12_39: { text: "Commentaries on Exodus 12:39, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/exodus/12-39.htm" },
   dict_passover: { text: "Bible dictionaries on \"Passover\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/p/passover.htm" },
@@ -381,7 +382,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["stuart", "cole"] }, {
       ["21:23-25", "Eye for eye", "A rule for judges, limiting punishment to fit the harm, not a license for personal revenge (Matthew 5:38-39)."],
     ],
     bg: [
-      ["Other ancient law codes", "Babylon's Code of Hammurabi (about 1750 BC) has similar case laws, but it punished by class: harming a nobleman cost more than harming a commoner. Israel's laws protect slaves and treat human life as beyond price.", "strong", ["anet", "stuart"]],
+      ["Other ancient law codes", "Babylon's Code of Hammurabi (about 1750 BC) has similar case laws, but it set the penalty by a person's rank. Exodus doesn't rank free people that way, and it gives servants some protection (21:20, 26-27), though it still treats them differently (21:21, 32). If a man's ox was known to gore and killed someone, Hammurabi set a fine in silver. Exodus held the owner's life responsible (21:29).", "strong", ["anet", "stuart", "web_hammurabi_tyndale"]],
       ["Servants for debt", "In that world, a person who couldn't pay what was owed might sell himself or a child to work it off. Israel's law set a limit: a Hebrew servant went free after six years (21:2). \"Eye for eye\" (21:24) was also a limit. It meant that punishment should fit the harm and never go past it.", "strong", ["cam_exo_21"]],
     ],
     refs: [["MAT.5", "Matthew 5:38-42", "You have heard, an eye for an eye"], ["DEU.15", "Deuteronomy 15:12-18", "Releasing a Hebrew servant"]],

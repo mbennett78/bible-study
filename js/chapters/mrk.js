@@ -293,7 +293,7 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "lane"] }, {
     bg: [
       ["Crucifixion in history", "Rome used crucifixion for slaves and rebels as a slow, public death meant to warn others. In 1968 an ossuary (bone box) found in Jerusalem held the heel bone of a man named Yehohanan, still pierced by an iron nail, from about the time of Jesus.", "strong", ["france", "lane"]],
       ["Alexander, son of Simon", "In 1941 a tomb was found near Jerusalem that held the bones of a Jewish family from Cyrene, the same city in North Africa. One bone box reads \"Alexander, son of Simon.\" Mark says that the Simon who carried the cross had a son named Alexander (15:21). Both names were common, so no one can be sure, but it may be the same family.", "debated", ["avigad"]],
-      ["Crucifixion", "Rome used crucifixion for slaves and rebels, in public, as a warning. Near Jerusalem in 1968 builders found the bones of a man named Jehohanan, crucified in the same century as Jesus, with the iron nail still in his heel bone. He had been given a proper burial, as Jesus was.", "strong", ["web_jehohanan", "cam_mrk_15"]],
+      
     ],
     w: [["πραιτώριον", "praitōrion", "G4232", "praetorium, governor's headquarters", "A Latin word for a governor's official residence. In Jerusalem it was probably Herod's former palace, where Pilate stayed during the feasts.", ["bdag", "stein"]]],
     refs: [["PSA.22", "Psalm 22", "My God, why have You forsaken Me?"], ["ISA.53", "Isaiah 53:12", "Numbered with transgressors"], ["HEB.10", "Hebrews 10:19-20", "A new and living way through the veil"], ["ROM.16", "Romans 16:13", "Rufus greeted"]],

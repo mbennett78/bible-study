@@ -168,7 +168,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["house", "provan"] }, {
     refs: [["1KI.21", "1 Kings 21:21-24", "Elijah's word against Ahab's house"], ["HOS.1", "Hosea 1:4", "The bloodshed of Jezreel"]],
   },
   10: {
-    intro: "Jehu has Ahab's seventy sons killed, then tricks the worshipers of Baal into gathering in their temple and destroys them all, tearing down the temple. Yet Jehu keeps Jeroboam's golden calves and \"yet Jehu was not careful to follow the instruction of the LORD, the God of Israel, with all his heart.\"",
+    intro: "Jehu has Ahab's seventy sons killed, then tricks the worshipers of Baal into gathering in their temple and destroys them all, tearing down the temple. Yet Jehu keeps Jeroboam's golden calves and \"was not careful to follow the instruction of the LORD, the God of Israel, with all his heart.\"",
     v: [
       ["10:16", "Come with me and see my zeal for the LORD", "Jehu invited Jehonadab: come with me and see my zeal for the LORD. His zeal was real, but mixed with ambition and violence."],
       ["10:28", "Thus Jehu eradicated Baal from Israel", "Jehu wiped out Baal worship from Israel, a real reform."],

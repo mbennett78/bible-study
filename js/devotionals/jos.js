@@ -92,7 +92,7 @@ export default {
     ],
     title: "They didn't ask",
     verse: "14",
-    quote: "sampled their provisions, but did not seek the counsel of the LORD.",
+    quote: "sampled their provisions but did not seek the counsel of the LORD.",
     read: "The people of Gibeon are afraid, so they dress up. They put on worn-out sandals, pack moldy bread, and say that they've come from very far away. Israel's men look the bread over, and they don't ask God. Three days after the treaty, they find out that these people live next door. They keep their word anyway.",
     reflect: "Which decision would you like to ask God about before you make it?",
     extra: [{ about: "The news", ask: "What helps you spot a trick today, in a phone call, an email or a story online?" }],

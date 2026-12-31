@@ -99,7 +99,7 @@ const chapters = {
       ["3:2-8", "A time to be born and a time to die", "Fourteen pairs of opposites, from birth to death and from war to peace. Hebrew poetry often uses pairs like this to mean \"everything in between.\" All of life falls within God's timing.", "good", ["eaton", "garrett"]],
       ["3:9", "What does the worker gain from his toil?", "The Preacher's repeated question. If every season passes, what lasts? The chapter's answer is that what God does lasts forever (3:14), and our work finds meaning as a gift from Him (3:13).", "scripture", ["eaton"]],
       ["3:12-13", "Find satisfaction in all his labor", "Not careless pleasure-seeking but grateful enjoyment of everyday life received from God's hand.", "good", ["garrett", "longmanE"]],
-      ["3:14", "Everything God does endures forever", "God's work is complete and cannot be added to or taken from; He \"God does it so that they should fear Him.\" Seeing our limits leads to reverence.", "scripture", ["eaton"]],
+      ["3:14", "Everything God does endures forever", "God's work is complete and cannot be added to or taken from; \"God does it so that they should fear Him.\" Seeing our limits leads to reverence.", "scripture", ["eaton"]],
       ["3:16-17", "God will judge the righteous and the wicked", "The Preacher sees injustice in the courts but trusts that God has set a time for judgment too.", "scripture", ["garrett"]],
     ],
     bg: [["A famous poem", "Ecclesiastes 3:1-8 is one of the best-known poems in the world. It was set to music in the 1960s (\"Turn! Turn! Turn!\"), and is read at many funerals and weddings.", "strong", ["longmanE"]]],

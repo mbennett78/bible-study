@@ -2,7 +2,7 @@
 export default {
   1: {
     think: [
-      { about: "Everyday life", ask: "If you had that offer tonight, what would come to mind first?" },
+      { about: "Ask for anything", ask: "If you had that offer tonight, what would come to mind first?" },
       { about: "Work", ask: "What do you need more of to do your job, or to raise your family, well?" },
     ],
     title: "Ask, and I will give it",
@@ -72,7 +72,7 @@ export default {
     ],
     title: "Strong, and then proud",
     verse: "16",
-    quote: "But when Uzziah grew powerful, his arrogance led to his own destruction.",
+    quote: "But when Uzziah became powerful, his arrogance led to his own destruction.",
     read: "Uzziah becomes king at sixteen. He seeks God, and he does well at almost everything: building, farming, defending the land. The chapter says that he was helped. Then he decides that he can do the priests' job, too. When they stop him, he's furious. He spends the rest of his life sick and apart from others.",
     reflect: "Who helped you get where you are? What would you like to say to God about it?",
     extra: [{ about: "Everyday life", ask: "The chapter calls Uzziah “a lover of the soil”. What do you love that keeps you grounded?" }],

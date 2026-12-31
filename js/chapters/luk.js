@@ -284,7 +284,7 @@ export default makeBook({ lang: "Greek", sources, use: ["bock", "green"] }, {
     refs: [["EXO.22", "Exodus 22:1", "Fourfold repayment"], ["EZK.34", "Ezekiel 34:16", "I will seek the lost"], ["ZEC.9", "Zechariah 9:9", "Your King comes"], ["MAT.21", "Matthew 21:1-17", "The triumphal entry"]],
   },
   20: {
-    intro: "In the temple, leaders question Jesus' authority. He tells of tenants who kill the owner's beloved son; the rejected stone becomes the cornerstone. Spies ask about taxes: \"Give to Caesar what is Caesar's, and to God what is God's.\" Sadducees ask about the resurrection; Jesus says God \"he is not the God of the dead, but of the living, for to Him all are alive.\" He asks how the Christ can be David's son and Lord, and warns about scribes who love honor and devour widows' houses.",
+    intro: "In the temple, leaders question Jesus' authority. He tells of tenants who kill the owner's beloved son; the rejected stone becomes the cornerstone. Spies ask about taxes: \"Give to Caesar what is Caesar's, and to God what is God's.\" Sadducees ask about the resurrection; Jesus says God \"is not the God of the dead, but of the living, for to Him all are alive.\" He asks how the Christ can be David's son and Lord, and warns about scribes who love honor and devour widows' houses.",
     v: [
       ["20:17", "The stone the builders rejected", "Quoting Psalm 118:22. The leaders reject Jesus, but God makes Him the cornerstone that holds everything together."],
       ["20:25", "Give to Caesar what is Caesar's, and to God what is God's", "The coin bears Caesar's image, so give him what is his. We bear God's image, so we owe ourselves to God."],

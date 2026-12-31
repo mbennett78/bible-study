@@ -45,7 +45,7 @@ export default {
   4: {
     think: [
       { about: "Everyday life", ask: "What do people hold on to for luck? How is trusting God different?" },
-      { about: "Grief", ask: "This family got terrible news in one day. Who has been there for you on a day like that?" },
+      { about: "Eli's family", ask: "This family got terrible news in one day. Who has been there for you on a day like that?" },
     ],
     title: "The glory is gone?",
     verse: "3",
@@ -112,7 +112,7 @@ export default {
   9: {
     think: [
       { about: "Everyday life", ask: "When did an ordinary errand lead to something important?" },
-      { about: "With others", ask: "It was the servant who had the good idea. Whose advice do people overlook?" },
+      { about: "Saul's servant", ask: "It was the servant who had the good idea. Whose advice do people overlook?" },
     ],
     title: "Looking for lost donkeys",
     verse: "20",
@@ -194,7 +194,7 @@ export default {
     title: "The one they forgot to mention",
     verse: "7",
     quote: "For man sees the outward appearance, but the LORD sees the heart.",
-    read: "Jesse brings out seven sons, one after another, and each looks like a king. Samuel has to ask if there are any more. “There is still the youngest,” Jesse says, “but he is tending the sheep.”",
+    read: "Jesse brings out seven sons, one after another, and Samuel is sure at first that the oldest is the one. God says no, and no again to each of the others. Samuel has to ask if there are any more. “There is still the youngest,” Jesse says, “but he is tending the sheep.”",
     reflect: "What do you wish that people could see in you?",
     extra: [{ about: "Music", ask: "Later in the chapter, David's playing helps Saul feel better. What music does that for you?" }],
     more: [{ who: "Orange View Church of Christ", what: "David", url: "https://followthebible.com/devotional/david-a-heart-after-god" }],
@@ -312,8 +312,8 @@ export default {
   },
   26: {
     think: [
-      { about: "With others", ask: "When could you have gotten even, and didn't? How do you feel about it now?" },
       { about: "Everyday life", ask: "David forgave, and he still kept his distance. Why can both be wise?" },
+      { about: "With others", ask: "When could you have gotten even, and didn't? How do you feel about it now?" },
     ],
     title: "The spear by his head",
     verse: "24",
@@ -378,7 +378,7 @@ export default {
     reflect: "What could you ask God before you decide what to do next?",
     extra: [
       {
-        about: "With others",
+        about: "David's men",
         ask: "They stopped to feed a sick man who had been left behind, and he led them there. When did a kindness come back to you?",
       },
     ],

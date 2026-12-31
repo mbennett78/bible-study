@@ -41,7 +41,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["boda", "baldwin"] }, {
     refs: [["MAL.3", "Malachi 3:7", "Return to Me"], ["HAG.1", "Haggai 1", "The call to rebuild"], ["EZR.5", "Ezra 5:1", "Haggai and Zechariah"], ["REV.6", "Revelation 6:1-8", "Colored horses"]],
   },
   2: {
-    intro: "In the third vision, a young man goes to measure Jerusalem, but is told the city will have no walls: it will overflow with people and animals, and \"I... I will be a wall of fire around it... and I will be the glory within it.\" Exiles still in Babylon are urged to come home, for \"whoever touches you touches the apple of His eye.\" \"Sing for joy... for I am coming to dwell among you.\" Many nations will join themselves to the LORD.",
+    intro: "In the third vision, a young man goes to measure Jerusalem, but is told the city will have no walls: it will overflow with people and animals, and God says, \"I will be a wall of fire around it... and I will be the glory within it.\" Exiles still in Babylon are urged to come home, for \"whoever touches you touches the apple of His eye.\" \"Sing for joy... for I am coming to dwell among you.\" Many nations will join themselves to the LORD.",
     v: [
       ["2:4", "Jerusalem will be a city without walls", "A young man with a measuring line is told Jerusalem will be a city without walls, because it will be too full of people and animals to fit."],
       ["2:5", "A wall of fire around it", "Jerusalem will not need stone walls. The LORD Himself will be a wall of fire around her and the glory in her midst."],

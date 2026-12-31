@@ -57,7 +57,7 @@ export default {
     ],
     title: "Too many",
     verse: "2",
-    quote: "You have too many people for Me to deliver Midian into their hands",
+    quote: "You have too many men for Me to deliver Midian into their hands",
     read: "Gideon starts with 32,000 men and ends up with 300, carrying trumpets, torches and empty jars. The night before, he is still frightened. God lets him go down to the enemy camp and hear something that steadies him.",
     reflect: "Where might having less be making room for something else?",
     extra: [{ about: "With others", ask: "Three hundred people had to act together. When have you seen a few people do something big?" }],
@@ -97,7 +97,7 @@ export default {
     quote: "Did you not hate me and expel me from my father’s house?",
     read: "Jephthah's brothers threw him out because of who his mother was. When there's war, they want him back. He wins, but he has made a terrible promise, and his only daughter pays for it. God never asked for this. People read the ending in different ways, and the women of Israel remembered her every year.",
     reflect: "Is there anything you feel you have to offer so that God will help you?",
-    extra: [{ about: "With others", ask: "Her friends went with her to cry. Whom could you go with when there's nothing to fix?" }],
+    extra: [{ about: "Jephthah's daughter", ask: "Her friends went with her to cry. Whom could you go with when there's nothing to fix?" }],
   },
   13: {
     think: [
@@ -123,7 +123,7 @@ export default {
     reflect: "Where has something sweet come out of something hard?",
     extra: [
       {
-        about: "With others",
+        about: "Samson's wife",
         ask: "His wife was threatened, and as far as we know she didn't tell him. What makes it hard to say, I'm being threatened? Who would believe you?",
       },
     ],
