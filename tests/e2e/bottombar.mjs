@@ -242,7 +242,7 @@ try {
     await ctx.close();
   }
   // The book and chapter button: easy to see and tap on every phone, even beside a version list
-  // with long names (the iPhone makes that list as wide as its longest name) and larger text.
+  // with long names and larger text.
   for (const [width, uiScale, book, chapter] of [
     [320, 100, "1TH", 5],
     [320, 125, "SNG", 8],
@@ -265,6 +265,8 @@ try {
           JSON.stringify({
             apiBibleKey: "k",
             nasbBibleId: "x",
+            extraBibles: [{ id: "long", label: "New American Standard Bible 1995" }],
+            version: "B:long",
             setup: { done: true },
             name: "Mary",
             uiScale,
@@ -278,9 +280,6 @@ try {
     await page.waitForTimeout(700);
     await page.evaluate(() => {
       document.querySelector("#acctBtn").hidden = false;
-      const v = document.querySelector(".version-switch");
-      v.hidden = false;
-      v.innerHTML = "<select><option>NASB</option><option>New American Standard Bible 1995</option></select>";
     });
     for (const view of ["home", "read"]) {
       await page.evaluate((v) => document.querySelector(`.tabbar [data-view=${v}]`).click(), view);
@@ -303,13 +302,18 @@ try {
       });
       if (width < 700)
         check(
-          `${width}px, text ${uiScale}%, ${view}: the book button is big, and its whole name shows`,
-          m.h >= 44 && m.w >= width * 0.55 && m.cut <= 0 && m.hit && m.menu <= width && m.wide <= 0,
+          `${width}px, text ${uiScale}%, ${view}: the book button is big, and its name (or its short name) isn't cut off`,
+          m.h >= 44 &&
+            m.w >= width * (view === "read" ? 0.36 : 0.55) &&
+            m.cut <= 0 &&
+            m.hit &&
+            m.menu <= width &&
+            m.wide <= 0,
           JSON.stringify(m),
         );
       else
         check(
-          `iPad, ${view}: the top bar stays on one line${view === "read" ? ", with Open passages and the three ways to read under it" : ""}, and the book name shows whole`,
+          `iPad, ${view}: the top bar stays on one line${view === "read" ? ", with Open passages and the three ways to read under it" : ""}, and the book name isn't cut off`,
           m.bar < ((view === "read" ? 170 : 70) * uiScale) / 100 && m.hit && m.cut <= 0 && m.menu <= width,
           JSON.stringify(m),
         );

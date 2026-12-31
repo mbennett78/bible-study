@@ -1,4 +1,5 @@
 // Moving between the main pages, and keeping the menu bar where it belongs while scrolling.
+import { briefName } from "../core/books.js";
 import { $ } from "../core/dom.js";
 import { store } from "../core/store.js";
 import { initBackButton } from "./back-button.js";
@@ -100,6 +101,13 @@ function goWayBack() {
 
 // Where someone is now, for something that leads them around the app and then brings them back.
 export const whereNow = () => ({ trail: [...trail], here: spotOn(pageNow) });
+
+// Changing Bibles: the pages behind this one belong to the other Bible, so the way back begins again,
+// or picks up where it was before.
+export function setTrail(before = []) {
+  trail = [...before];
+  showWayBack();
+}
 
 // Brings them back to a place kept by whereNow.
 export function goBackTo({ trail: before, here }) {
@@ -311,7 +319,24 @@ export const setLastY = (value) => {
 // ✕ Close is always at the far right: after the round buttons where the top bar is one line, and beside
 // the book's name on phones, where that name has a line of its own.
 const oneLineBar = matchMedia("(min-width: 700px), (min-width: 500px) and (max-height: 499.98px)");
-const placeClose = () => $(oneLineBar.matches ? ".top-actions" : ".top-ref").append($("#pageClose"));
+// There too, the arrows for the chapter before and after go up a line, so the book, Adult or Kids and the
+// version share theirs.
+const placeButtons = () => {
+  const oneLine = oneLineBar.matches;
+  $(oneLine ? ".top-actions" : ".top-ref").append($("#pageClose"));
+  if (oneLine) {
+    $("#refButton").before($("#topPrev"));
+    $("#refButton").after($("#topNext"));
+  } else $("#topTitle").after($("#topPrev"), $("#topNext"));
+};
+
+// The book's name at the top, or a shorter one ("1 Thess 5") when the whole of it has no room.
+export function fitBookName() {
+  const label = $("#refLabel");
+  label.dataset.brief = briefName(label.textContent);
+  label.classList.remove("is-brief");
+  label.classList.toggle("is-brief", label.scrollWidth > label.clientWidth + 1);
+}
 
 // A little of the look's picture shows in the top bar once the page's own has scrolled out of sight
 // (.past-picture in styles/looks.css). Read's picture is behind its first lines, not in a header.
@@ -355,8 +380,13 @@ export function initNavigation() {
   showPlainBar();
   $("#wayBack").addEventListener("click", goWayBack);
   $("#pathView").addEventListener("toggle", showWayBack, true); // folding My study path up or down
-  placeClose();
-  oneLineBar.addEventListener("change", placeClose);
+  placeButtons();
+  oneLineBar.addEventListener("change", placeButtons);
+  if ("ResizeObserver" in window) {
+    const watch = new ResizeObserver(fitBookName);
+    watch.observe($(".topbar"));
+    document.querySelectorAll(".top-ref .version-switch, .type-switch").forEach((el) => watch.observe(el));
+  }
   // Scrolling down hides the bars; scrolling back up brings them out.
   window.addEventListener(
     "scroll",

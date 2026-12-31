@@ -183,6 +183,7 @@ const FILES = [
   "js/screens/journal-lock.js",
   "js/screens/journal.js",
   "js/screens/kids-look.js",
+  "js/screens/kids-visit.js",
   "js/screens/lesson-parts.js",
   "js/screens/lively.js",
   "js/screens/looks.js",
