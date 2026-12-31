@@ -109,8 +109,7 @@ const commandments = {
   steal: [
     "ancient_city_street",
     [
-      ["young_woman_standing_gold", 92, 108],
-      ["bread_basket", 156, 52, { y: 194, loop: "" }],
+      ["young_woman_gold_serves", 100, 108],
       ["boy_standing", 236, 88, { ...LEFT, comes: 1 }],
     ],
   ],
@@ -698,8 +697,7 @@ export const WHOLE_PASSAGES = {
         "ancient_city_street",
         [
           ["sick_man_sitting_begging", 128, 86],
-          ["bread_basket", 184, 44, { y: 195, loop: "" }],
-          ["young_woman_joyful_gold", 246, 108, { ...LEFT, comes: 1 }],
+          ["young_woman_gold_serves", 216, 108, LEFT],
         ],
       ],
       [
@@ -1113,8 +1111,7 @@ export const WHOLE_PASSAGES = {
         "ancient_city_street",
         [
           ["sick_man_sitting_begging", 120, 86],
-          ["bread_basket", 180, 48, { y: 195, loop: "" }],
-          ["young_man_standing_gold", 246, 114, { ...LEFT, comes: 1 }],
+          ["young_woman_gold_serves", 214, 108, { ...LEFT, comes: 1 }],
         ],
       ],
       [
@@ -1233,8 +1230,7 @@ export const WHOLE_PASSAGES = {
         "ancient_city_street",
         [
           ["sick_man_sitting_begging", 122, 86],
-          ["water_pitcher", 178, 48, { y: 195, loop: "" }],
-          ["young_woman_joyful_gold", 240, 108, { ...LEFT, comes: 1 }],
+          ["young_woman_gold_serves", 216, 108, { ...LEFT, comes: 1 }],
         ],
       ],
       [

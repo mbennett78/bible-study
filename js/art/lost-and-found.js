@@ -112,10 +112,10 @@ const wastesIt = () => [
 ];
 const pigs = () => [
   backdrop("desert_dusk"),
-  put("pig_adult", 62, 176, 80),
+  put("pig_adult", 70, 176, 80),
   put("pig_adult", 304, 180, 86, { ...LEFT, wait: 2 }),
   put("young_man_ragged", 182, 184, 112, { loop: "breathe" }),
-  paint(`<path d="M112 184 H 250 L 242 199 H 120 Z" fill="#9a6232" stroke="#3f2411" stroke-width="2" stroke-linejoin="round"/><path d="M118 186 q 8 -8 16 0 q 8 -9 17 0 q 8 -8 16 0 q 9 -9 17 0 q 8 -8 16 0 q 9 -9 17 0 q 8 -7 15 0" fill="#7d5a2a" stroke="#4b3214" stroke-width="1.4"/>`),
+  paint(prop("pig_trough", 104, 158, 148, 50)),
   put("piglet", 96, 199, 52, { wait: 1 }),
   put("piglet", 268, 199, 50, { ...LEFT, wait: 3 }),
 ];
@@ -135,7 +135,7 @@ const runsToHim = () => [
   walking(HOME, [put(FATHER, 52, 192, 114, { loop: "" })], [[2.6, 52, 192], [7.4, 146, 192]], { step: 0.26, hop: 6, held: [40, 0] }),
 ];
 const ROBE = 11;
-const folded = prop("folded_robe", 276, 138.5, 48, 28);
+const folded = prop("folded_robe", 273, 139, 60, 21);
 const robe = () => [
   seenFrom([180, 100, 1.02], [176, 116, 1.3], [
     backdrop("flat_roof_home"),

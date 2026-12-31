@@ -44,9 +44,11 @@ const stops = () => [
 ];
 
 const TRIP = 12;
+// The rope from the donkey's halter to his hand.
+const leadRope = paint(`<path d="M79 127 Q 90 158 109 164" fill="none" stroke="#5a3413" stroke-width="3" stroke-linecap="round"/><path d="M79 127 Q 90 158 109 164" fill="none" stroke="#b27a3f" stroke-width="1.6" stroke-linecap="round"/>`);
 const toTheInn = () => [
   backdrop("desert_palm_road"),
-  walking(TRIP, [put("samaritan_donkey_with_pack", 42, 192, 116), put("samaritan_injured_traveler_reclining", 30, 143, 66, air)], [[0.3, 42, 192], [11, 196, 190]], { step: 0.62, hop: 2.4, held: [90, 0] }),
+  walking(TRIP, [put("samaritan_donkey_with_pack", 42, 192, 116), put("samaritan_injured_traveler_reclining", 30, 143, 66, air), leadRope], [[0.3, 42, 192], [11, 196, 190]], { step: 0.62, hop: 2.4, held: [90, 0] }),
   walking(TRIP, [put("samaritan_standing", 122, 194, 106)], [[0.3, 122, 194], [11, 276, 192]], { step: 0.55, held: [90, 0] }),
 ];
 

@@ -655,8 +655,7 @@ const MORE_SCENES = {
         "God gives us all that we need, so that we can do many good things.",
         "home_room",
         [
-          ["young_woman_joyful_gold", 100, 106],
-          ["bread_basket", 164, 52, { y: 194, loop: "" }],
+          ["young_woman_gold_serves", 108, 106],
           ["vegetable_basket", 222, 52, { y: 194, loop: "" }],
           ["girl_joyful", 278, 86, { ...LEFT, hops: true }],
         ],
@@ -824,7 +823,7 @@ const MORE_SCENES = {
         "Two friends, Tychicus and Onesimus, carry the letter to Colossae and tell everyone the news about Paul.",
         "wilderness_desert_road",
         [
-          ["philip_evangelist", 138, 110, { comes: -1 }],
+          ["matthew", 138, 110, { comes: -1 }],
           ["young_man_standing", 216, 108, { comes: -1 }],
         ],
       ],
@@ -833,7 +832,7 @@ const MORE_SCENES = {
         "The letter is read out loud to the whole church. Then they send it on, so that another church can hear it too.",
         "home_room_2",
         [
-          ["philip_evangelist", 84, 110, { talks: true }],
+          ["matthew", 84, 110, { talks: true }],
           ["old_man_joyful", 176, 106, LEFT],
           ["young_woman_joyful_gold", 236, 106, LEFT],
           ["boy_standing", 292, 84, LEFT],
@@ -870,7 +869,7 @@ const MORE_SCENES = {
         "home_night",
         [
           ["young_man_joyful_rust", 86, 108, { hops: true, start: 2 }],
-          ["harp", 152, 66, { y: 194, loop: "" }],
+          ["levite_harp", 152, 100],
           ["young_woman_joyful_blue", 220, 106, LEFT],
           ["girl_joyful", 280, 86, { ...LEFT, hops: true }],
         ],
@@ -965,7 +964,7 @@ const MORE_SCENES = {
         "palace_windows",
         [
           ["david_king_joyful", 132, 120],
-          ["harp", 200, 66, { y: 192, loop: "" }],
+          ["levite_harp", 200, 100],
           ["girl_joyful", 256, 86, { ...LEFT, hops: true }],
           ["man_blue", 312, 106, LEFT],
         ],
@@ -1630,8 +1629,7 @@ const MORE_SCENES = {
         "If someone needs help and we have something to share, love means that we share it.",
         "village_road",
         [
-          ["young_woman_standing_gold", 108, 110, { comes: -1 }],
-          ["bread_basket", 174, 52, { y: 194, loop: "" }],
+          ["young_woman_gold_serves", 116, 110, { comes: -1 }],
           ["sick_man_standing_joyful", 244, 106, { ...LEFT, hops: true }],
         ],
       ],
@@ -1708,7 +1706,7 @@ const MORE_SCENES = {
         "home_room",
         [
           ["young_man_joyful_rust", 84, 110, { hops: true, start: 2 }],
-          ["harp", 158, 72, { y: 194, loop: "" }],
+          ["levite_harp", 156, 102],
           ["girl_joyful", 226, 86, { ...LEFT, hops: true }],
           ["young_woman_joyful_gold", 288, 108, LEFT],
         ],
@@ -1788,8 +1786,7 @@ const MORE_SCENES = {
         "God made us, and He has good things for us to do.",
         "flat_roof_home",
         [
-          ["young_woman_joyful_gold", 112, 108],
-          ["bread_basket", 174, 50, { y: 194, loop: "" }],
+          ["young_woman_gold_serves", 120, 108],
           ["old_woman_standing", 236, 106, LEFT],
           ["girl_joyful", 294, 84, { ...LEFT, hops: true }],
         ],
@@ -1925,8 +1922,7 @@ const MORE_SCENES = {
         "If someone is your enemy, be kind anyway. Give them food when they are hungry, and a drink when they are thirsty.",
         "wilderness_desert_road",
         [
-          ["young_woman_standing_gold", 104, 110, { comes: -1 }],
-          ["bread_basket", 166, 50, { y: 196, loop: "" }],
+          ["young_woman_gold_serves", 112, 110, { comes: -1 }],
           ["water_pitcher", 210, 46, { y: 196, loop: "" }],
           ["man_blue", 276, 112, LEFT],
         ],
@@ -2134,8 +2130,7 @@ const MORE_SCENES = {
         "If you can help your neighbor today, do not say, Come back tomorrow.",
         "flat_roof_home",
         [
-          ["young_woman_standing_gold", 140, 110, { comes: -1 }],
-          ["bread_basket", 204, 52, { y: 194, loop: "" }],
+          ["young_woman_gold_serves", 148, 110, { comes: -1 }],
           ["old_woman_standing", 268, 106, LEFT],
         ],
       ],
@@ -2318,8 +2313,7 @@ const MORE_SCENES = {
         "God wants us to take care of children who have no parents, and of women whose husbands have died.",
         "flat_roof_home",
         [
-          ["young_woman_joyful_gold", 74, 108, { comes: -1 }],
-          ["bread_basket", 134, 50, { y: 194, loop: "" }],
+          ["young_woman_gold_serves", 82, 108, { comes: -1 }],
           ["old_woman_standing", 206, 106, LEFT],
           ["girl_standing", 262, 84, LEFT],
           ["boy_standing", 310, 82, LEFT],
@@ -2346,9 +2340,8 @@ const MORE_SCENES = {
         "In the first month there is the Passover. Then for seven days the people eat flat bread, made without yeast.",
         "home_room",
         [
-          ["man_blue", 82, 110, { talks: true }],
-          ["bread_on_table", 180, 72, { y: 194, loop: "" }],
-          ["young_woman_joyful_plum", 272, 108, LEFT],
+          ...seated(["man_blue", 96, { talks: true }], ["boy_standing", 180, { y: 164 }], ["young_woman_joyful_plum", 266, LEFT]),
+          feast(),
         ],
       ],
       [
@@ -2366,8 +2359,7 @@ const MORE_SCENES = {
         "Fifty days later there is another special day. They bring two loaves of bread, made from the new grain.",
         "hill_country_olive_fig_trees",
         [
-          ["young_woman_standing_gold", 104, 108, { bows: true }],
-          ["bread_basket", 176, 52, { y: 194, loop: "" }],
+          ["young_woman_gold_serves", 112, 108, { bows: true }],
           ["aaron_priest", 256, 116, LEFT],
         ],
       ],
@@ -2384,8 +2376,8 @@ const MORE_SCENES = {
         "In the seventh month, the sound of trumpets tells everyone that it is a day of rest.",
         "wilderness_desert_road",
         [
-          ["priest_marching", 84, 110],
-          ["boy_standing", 146, 84, { hops: true }],
+          ["priest_trumpet", 84, 110],
+          ["boy_standing", 158, 84, { hops: true }],
           ["young_woman_joyful_gold", 208, 108, LEFT],
         ],
         { many: "calm", behind: tent(296, 168, 0.8) },
@@ -2871,8 +2863,8 @@ const MORE_SCENES = {
         "She gets up while it is still night to make food for everyone in her house.",
         "home_night",
         [
-          ["young_woman_standing_gold", 116, 112, { comes: -1 }],
-          ["bread_on_table", 206, 66, { y: 196, loop: "" }],
+          ["young_woman_gold_serves", 122, 112, { comes: -1 }],
+          ["bread_on_table", 212, 66, { y: 196, loop: "" }],
           ["lamp_on_table", 292, 66, { y: 196, loop: "" }],
         ],
         { light: 292 },
@@ -2892,8 +2884,7 @@ const MORE_SCENES = {
         "She opens her arms to people who are poor, and she helps them.",
         "ancient_city_street",
         [
-          ["young_woman_standing_gold", 104, 112, { comes: -1 }],
-          ["bread_basket", 172, 50, { y: 196, loop: "" }],
+          ["young_woman_gold_serves", 112, 112, { comes: -1 }],
           ["sick_man_sitting_begging", 262, 100, { ...LEFT, bows: true, start: 5 }],
         ],
       ],
@@ -4308,8 +4299,7 @@ const MORE_SCENES = {
         "Then Jesus tells what the King will say one day. “For I was hungry and you gave Me something to eat, I was thirsty and you gave Me something to drink.”",
         "home_room",
         [
-          ["young_woman_joyful_gold", 92, 108, { comes: -1 }],
-          ["bread_basket", 164, 50, { y: 196, loop: "" }],
+          ["young_woman_gold_serves", 100, 108, { comes: -1 }],
           ["sick_man_standing_worried", 250, 110, { ...LEFT, bows: true }],
         ],
       ],
