@@ -688,6 +688,72 @@ export const GROUP_VOICES = {
       ],
       live: "Give something you value, or an hour of a skill you have, to someone who'll be glad of it.",
     },
+    "LEV.15": {
+      at: "LEV.14",
+      outside: {
+        title: "Forty days on a ship",
+        read: "When a disease could spread, Israel kept the sick person outside the camp. Peter Tyson, who wrote a short history of quarantine for NOVA, says that rules like these go back to the time when the Old Testament was written. During the Black Death, other places came to them the hard way. Venice made ships lie at anchor for forty days, and the word for forty gave us “quarantine.”",
+        more: "The port of Ragusa, now Dubrovnik in Croatia, kept travelers from plague towns apart for a month, to be cleaned “by sun and wind.” The rules in Leviticus are about more than health, though. They cover mold in a house and cloth, and they're about who may come near to God's tent. And they don't end with sending someone out. Chapter 14 has a priest walk out to the person, and a whole week of steps to bring them home.",
+        from: [
+          {
+            who: "Peter Tyson, NOVA, PBS, October 12, 2004",
+            url: "https://www.pbs.org/wgbh/nova/body/short-history-of-quarantine.html",
+          },
+        ],
+      },
+      asks: [
+        ["Then and now", "Think of a time when people had to keep apart. What did it protect? What did it cost?"],
+        [
+          "Look closely",
+          "In 14:1–9, who does what to bring the person back? What would each step have meant to someone who had lived alone outside the camp?",
+        ],
+      ],
+      live: "Get in touch with someone who has been away for a while, and tell them that they've been missed.",
+    },
+    "LEV.25": {
+      outside: {
+        title: "A list of names, burned",
+        read: "Trinity Moravian Church in Winston-Salem, North Carolina, has about 200 members, and they don't agree about politics. Together they raised more than $17,000 in 2026 and wiped out more than $2.2 million of their neighbors' medical debt. Old bills can be bought for pennies on the dollar. The church calls it the Debt Jubilee Project.",
+        more: "At a service their pastor, John Jackman, burned a list of 1,631 names of people in the county who no longer owed the money. In Leviticus 25, a horn sounds in the fiftieth year, land goes back to the families who had to sell it, and people who sold themselves go free. We don't know how often Israel really kept it, since the Bible never describes a Jubilee year taking place. The hope in it has lasted all the same.",
+        by: "Noam Levey reports on health care costs for KFF Health News.",
+        from: [
+          {
+            who: "Noam Levey, Michigan Public and KFF Health News, June 28, 2026",
+            url: "https://www.michiganpublic.org/2026-06-28/these-church-members-disagree-on-politics-together-theyre-wiping-out-medical-debt",
+          },
+        ],
+      },
+      asks: [
+        ["Then and now", "Who would be the first to cheer if a Jubilee were announced today? Who might not be glad? Why?"],
+        [
+          "Look closely",
+          "Find the reasons God gives in 25:23, 25:38 and 25:42. Whose are the land and the people? How does that change what an owner may do?",
+        ],
+      ],
+      live: "Let one small debt go this week, of money or of a favor, and don't mention it.",
+    },
+    "NUM.25": {
+      at: "NUM.24",
+      outside: {
+        title: "Balaam's name on a wall",
+        read: "On March 17, 1967, workers were digging at Deir Alla in Jordan. One of them, Ali Abdul-Rasul, saw traces of letters on pieces of plaster. Put together, they told of a night vision given to “Balaam son of Beor, a seer of the gods.” That is the name of the prophet in Numbers 22.",
+        more: "The writing is from around 800 BC, long after the time that Numbers describes. In it many gods meet, and Balaam learns that a disaster is coming. It's a different story from the one in the Bible. Nathan Steinmeyer says that it doesn't prove that Balaam lived. It does show that people east of the Jordan still told stories about him, on the same side of the river where Israel camps in these chapters.",
+        from: [
+          {
+            who: "Nathan Steinmeyer, Bible History Daily, November 4, 2022",
+            url: "https://www.biblicalarchaeology.org/daily/ancient-cultures/ancient-israel/balaam-son-of-beor-part-three/",
+          },
+        ],
+      },
+      asks: [
+        ["Weigh it", "What does a find like this tell us, and what doesn't it tell us? How much does it matter to you either way?"],
+        [
+          "Connect it",
+          "Balaam can only bless Israel, yet in chapter 25 they get into trouble on their own. Read 31:16 too. What did a curse fail to do that something else managed?",
+        ],
+      ],
+      live: "Look up at the sky tonight and read Balaam's words in Numbers 24:17.",
+    },
   },
   // Heart, Mind and Soul: the whole person, and finding joy in Christ.
   themes: {
@@ -1302,6 +1368,87 @@ export const GROUP_VOICES = {
         ],
       ],
       live: "Make something small this week, and give it away.",
+    },
+    "EXO.31": {
+      outside: {
+        title: "As good as having a job",
+        read: "God fills Bezalel with His Spirit so that he can work with his hands. Researchers at Anglia Ruskin University looked at answers from 7,182 people in the United Kingdom. Those who had done some kind of craft in the past year were a little happier, and felt more strongly that their life was worthwhile. For that last feeling, making things mattered as much as having a job.",
+        more: "Helen Keyes, who led the study, is careful about it. “We can't know for certain whether crafting is directly causing this increase in wellbeing,” she says. The effects were small, and people who made things weren't any less lonely. Bezalel wasn't working for a feeling, either. He and Oholiab were making a place where God would live among the people, and they had others to work with.",
+        by: "Helen Keyes teaches at Anglia Ruskin University in Cambridge, England.",
+        from: [
+          {
+            who: "Angharad Brewer Gillham, Frontiers, August 16, 2024",
+            url: "https://www.frontiersin.org/news/2024/08/16/arts-and-crafts-improves-mental-health-frontiers-public-health",
+          },
+        ],
+      },
+      asks: [
+        ["Body and soul", "What happens in you when you make, mend, cook or grow something?"],
+        [
+          "Connect it",
+          "In Genesis 1 God's Spirit is there as He makes the world. Here the Spirit fills a man to make a tent. What does that say about work done with your hands?",
+        ],
+      ],
+      live: "Make or mend one small thing, and give it away.",
+    },
+    "LEV.7": {
+      outside: {
+        title: "Letting yourself off, or making it right",
+        read: "What do you do with guilt? The psychologist Juliana Breines read the research on forgiving yourself and found a surprise. It can bring relief, but if it comes too soon, people may care less about whoever they hurt and do less to fix it. It works best when a person first says, “I did this.”",
+        more: "She says guilt and shame aren't alike. Guilt about something we did can move us to change. Shame about who we are tends to make us defend ourselves. And forgiveness lasts better when we've tried to repair the harm. Leviticus had an order for that long ago. In chapter 5, a person says what they did. In chapter 6, someone who has cheated a neighbor gives it all back, and a fifth more, and then goes to the altar.",
+        by: "Juliana Breines wrote this while she was doing research at Brandeis University.",
+        from: [
+          {
+            who: "Juliana Breines, Greater Good Magazine, August 23, 2012",
+            url: "https://greatergood.berkeley.edu/article/item/the_healthy_way_to_forgive_yourself",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Think it through",
+          "Read 6:1–7. Something goes back to the neighbor, and something is brought to God. What would be missing if only one of the two were done?",
+        ],
+        ["Heart", "How can you tell when it's time to stop punishing yourself for something you've tried to make right?"],
+      ],
+      live: "Give back one thing you owe: an apology, a borrowed book, a call.",
+    },
+    "NUM.12": {
+      outside: {
+        title: "The hill looks smaller with a friend",
+        read: "Moses tells God that he can't carry all these people by himself. At the University of Virginia, students with heavy backpacks stood at the bottom of a hill and guessed how steep it was. Those who stood there with a friend thought it was less steep than those who were alone. The closer the friendship, the easier the hill looked.",
+        more: "One of the researchers, Dennis Proffitt, put it this way: “Social support changes how we perceive the world and how our bodies work.” It was a small test, about a hill and not about a life like Moses' life. But look at how God answers him in chapter 11. He doesn't tell Moses to be stronger, and He doesn't take the people away. He finds him seventy others to help carry the load.",
+        from: [
+          {
+            who: "Virginia Magazine, University of Virginia, Fall 2009",
+            url: "https://uvamagazine.org/articles/jack_needs_jill_to_get_up_the_hill",
+          },
+        ],
+      },
+      asks: [
+        ["Body and soul", "How does your body tell you that you're carrying too much? Who else can tell?"],
+        ["Look closely", "Compare what Moses says in 11:11–15 with what he says in 11:29. What has changed? What do you think made the difference?"],
+      ],
+      live: "Ask one person to help you with one thing. Or offer it before they ask.",
+    },
+    "NUM.14": {
+      outside: {
+        title: "It only took one other",
+        read: "Ten men say that it can't be done, and two say that it can. In a well-known experiment, Solomon Asch showed students some lines and asked which two matched. It was easy. But everyone else in the room was in on it, and gave a wrong answer on purpose. About three out of four students went along with them at least once.",
+        more: "Many said later that they'd known better and hadn't wanted to look foolish. Then Asch had one other person in the room tell the truth. Going along fell from about a third of the time to about one in twenty. Caleb speaks up alone at first (13:30). In 14:6, Joshua is standing next to him. The crowd still doesn't listen. But neither of the two has to say it by himself.",
+        by: "Saul McLeod is a psychologist who writes for students.",
+        from: [
+          {
+            who: "Saul McLeod, Simply Psychology, updated September 21, 2026",
+            url: "https://www.simplypsychology.org/asch-conformity.html",
+          },
+        ],
+      },
+      asks: [
+        ["Mind", "When have you gone along with something you didn't believe? What would have helped you to say so?"],
+        ["Look closely", "All twelve saw the same land. Compare 13:27–33 with 14:6–9. What do the two of them count on that the ten never mention?"],
+      ],
+      live: "When someone says a true thing that isn't popular this week, let them know that you agree.",
     },
   },
 };
