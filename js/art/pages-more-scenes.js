@@ -4860,10 +4860,11 @@ const MORE_SCENES = {
         "She and her husband make a little room for him upstairs. It has a bed, a table, a chair and a lamp.",
         "home_room_2",
         [
-          ["young_woman_joyful_plum", 84, 110],
-          ["old_man_joyful", 152, 110],
-          ["lamp_on_table", 256, 72, { y: 196, loop: "" }],
+          ["young_woman_joyful_plum", 54, 108],
+          ["old_man_joyful", 116, 108],
+          ["lamp_on_table", 212, 58, { y: 199, loop: "" }],
         ],
+        { behind: prop("bed_wood", 212, 122, 140, 51.5) + prop("wood_chair", 150, 134, 42, 54.6) },
       ],
       [
         16,

@@ -7693,7 +7693,7 @@ const OLD_TESTAMENT = {
         "persian_palace_room",
         [
           ["esther_worried", 128, 118],
-          ["servant_male_jug", 242, 108, LEFT],
+          ["servant_empty_hands", 242, 108, LEFT],
         ],
       ],
       [
@@ -7701,7 +7701,7 @@ const OLD_TESTAMENT = {
         "Mordecai asks Esther to go to the king. But nobody may go to him without being called. She could die!",
         "persian_palace_room",
         [
-          ["servant_male_jug", 110, 108],
+          ["servant_empty_hands", 110, 108],
           ["esther_frightened", 228, 118, LEFT],
         ],
       ],
@@ -7711,7 +7711,7 @@ const OLD_TESTAMENT = {
         "ancient_fortress_gate",
         [
           ["mordecai_sackcloth_sad", 138, 120],
-          ["servant_male_jug", 240, 108, LEFT],
+          ["servant_empty_hands", 240, 108, LEFT],
         ],
       ],
       [
@@ -7850,7 +7850,7 @@ const OLD_TESTAMENT = {
         "persian_palace_room",
         [
           ["king_red", 114, 122],
-          ["esther_crying", 228, 118, LEFT],
+          ["esther_kneels", 232, 108, LEFT],
         ],
       ],
       [
@@ -7874,7 +7874,7 @@ const OLD_TESTAMENT = {
           ["young_man_standing", 280, 108, LEFT],
         ], { many: "glad" },
       ],
-      [17, "The next day they rest. It is a day of feasting and joy!", feastOfJoy(CLOTH)],
+      [17, "The next day they rest. It is a day of feasting and joy!", feastOfJoy],
       [
         20,
         "Mordecai writes letters to God’s people near and far. They will keep these days every year, share food and give gifts to the poor.",
