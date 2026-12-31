@@ -24,6 +24,7 @@ export const LIVING_PLACES = {
   revelation_lamb_scroll: () => [holy(276, 48, 85)],
   new_heaven_new_earth: () => [holy(258, 78, 100, "#fff8d0", 0.6)],
   creation_day1_light: () => [holy(30, 56, 170, "#fffbe0", 0.6)],
+  hand_on_wall: () => [holy(150, 50, 80, "#ffe58a", 0.5)],
   writing_on_wall: () => [holy(238, 26, 66, "#ffe58a", 0.5)],
   elisha_servant_chariots_fire: () => [holy(284, 50, 74, "#ffd76a", 0.5), holy(168, 62, 44, "#ffd76a", 0.45), ember(118, 40, 30)],
   jonah_prays_in_fish: () => [holy(232, 6, 120, "#d6fff2", 0.4)],
