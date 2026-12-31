@@ -387,6 +387,18 @@ function showWatchCard(book, chapter) {
   $("#watchHint").textContent = someNames(on.names);
 }
 
+// The box under the chapter: a few of the resources as small buttons, only those this chapter has,
+// and a way to the rest. Each opens in the Reference & Resources panel.
+const PICKS = ["history", "where", "views", "verses"];
+function showPicks(has) {
+  const pick = (id, icon, name) =>
+    `<button type="button" class="pick" data-pick="${id}"><span aria-hidden="true">${icon}</span>${esc(name)}</button>`;
+  $("#resourcePicks").innerHTML =
+    PICKS.filter(has)
+      .map((id) => pick(id, REF_TILES[id][0], id === "where" ? "Maps" : tileName(id)))
+      .join("") + pick("", "🧰", "All resources");
+}
+
 // Gets the list of videos once the app is quiet, so the Bible text never waits for it. Then the card
 // and the list of resources can name the teachers.
 function loadVideosWhenQuiet() {
@@ -579,6 +591,7 @@ export function renderNotes(book, chapter) {
     (SHEETS[id] ||
       ["strongs", "search", "mine", "watch", "songs"].includes(id) ||
       Boolean(id === "sources" ? n : secFor(id)));
+  showPicks(has);
   // Notes still on their way keep the open page; it fills in when they arrive.
   const waiting = notesTab && !n && !has(notesTab);
   if (notesTab && !waiting && !has(notesTab)) notesTab = "";
@@ -766,6 +779,13 @@ export function initResources() {
     renderNotes(book, chapter);
     showRef();
     (refDrawer.contains($("#studyNotes")) ? refDrawer : $("#studyNotes")).scrollTop = 0;
+  });
+  $("#resourcePicks").addEventListener("click", (e) => {
+    const id = e.target.closest("[data-pick]")?.dataset.pick;
+    if (id === undefined) return;
+    if (id) showRefPage(id);
+    else showRefList();
+    if (refDrawer.contains($("#studyNotes"))) refDrawer.scrollTop = 0;
   });
   loadVideosWhenQuiet();
   document.addEventListener("look-changed", () => {

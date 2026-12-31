@@ -218,7 +218,10 @@
       </div>
       <button class="next-in-path" id="nextInPath" hidden></button>
 
-      <div class="study-tools">
+      <section class="study-tools" aria-labelledby="toolsTitle">
+        <h2 class="tools-title" id="toolsTitle">Study helps</h2>
+        <div class="tool-group is-check" data-tone="4" role="group" aria-labelledby="checkTitle">
+        <h3 class="ref-group" id="checkTitle">Check your understanding <small>Questions to answer and think about</small></h3>
         <button class="tool-card" id="triviaBtn">
           <span class="tool-icon" aria-hidden="true">?</span>
           <span><strong>Quick check</strong><small id="triviaHint">A few questions on what you just read</small></span>
@@ -228,10 +231,17 @@
           <summary><span class="tool-icon" aria-hidden="true">💭</span><span><strong>Devotional</strong><small id="devotionHint">A few questions to think about, alone or together</small></span></summary>
           <div id="devotionInner"></div>
         </details>
+        </div>
+        <div class="tool-group" data-tone="3" role="group" aria-labelledby="resourcesTitle">
+        <h3 class="ref-group" id="resourcesTitle">Resources <small>Watch, read and look things up</small></h3>
         <button class="tool-card" id="watchBtn" hidden>
           <span class="tool-icon" aria-hidden="true">🎬</span>
           <span><strong id="watchTitle">Videos</strong><small id="watchHint"></small></span>
         </button>
+        <div class="picks" id="resourcePicks"></div>
+        </div>
+        <div class="tool-group" data-tone="2" role="group" aria-labelledby="writeTitle">
+        <h3 class="ref-group" id="writeTitle">Write and ask <small>Your notes, and your questions</small></h3>
         <details class="tool-card journal" id="journalBox">
           <summary><span class="tool-icon" aria-hidden="true">📝</span><span><strong>My notes on this chapter</strong><small id="journalHint">Study comments, research and verse cards</small></span></summary>
           <div id="journalInner"></div>
@@ -249,7 +259,8 @@
             </div>
           </div>
         </details>
-      </div>
+        </div>
+      </section>
       <nav class="chapter-nav" aria-label="Chapter navigation">
         <button id="prevCh">‹ <span></span><span class="sr-only"> previous chapter</span></button>
         <button id="nextCh"><span></span><span class="sr-only"> next chapter</span> ›</button>
