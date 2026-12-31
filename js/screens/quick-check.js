@@ -75,6 +75,11 @@ export async function startTrivia(mode = "new", { book, chapter } = store.get("l
     geography: "Places then and now",
     history: "History",
   };
+  // A question about another chapter says so, right in front of the question.
+  const lookingBack = (q) =>
+    q.refs.includes(`${book}.${chapter}`)
+      ? ""
+      : `<span class="trivia-from">Looking back at ${q.refs.map((r) => esc(keyRef(r).name)).join(" and ")}:</span> `;
   // Shows one question, or the score when there are no more.
   function showQ() {
     if (!qs.length) {
@@ -88,7 +93,7 @@ export async function startTrivia(mode = "new", { book, chapter } = store.get("l
     const q = qs[i];
     body.innerHTML = `<div class="trivia-progress">${qs.map((_, k) => `<span class="${results[k] ? (results[k].right ? "right" : "wrong") : ""}"></span>`).join("")}</div>
       <p class="trivia-kind">${q.review ? "🔁 Review · " : ""}${kindLabel[q.kind] || ""} · ${q.refs.map((r) => esc(keyRef(r).name)).join(" + ")}</p>
-      <p class="trivia-q" tabindex="-1">${esc(q.q)}</p>
+      <p class="trivia-q" tabindex="-1">${lookingBack(q)}${esc(q.q)}</p>
       <div class="trivia-choices">${q.choices.map((c, k) => `<button data-k="${k}">${esc(c)}</button>`).join("")}</div>
       <div class="trivia-why" role="status"></div>`;
     getWords(q); // ready before it's needed

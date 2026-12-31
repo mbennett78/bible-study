@@ -72,6 +72,7 @@
 :root[data-theme="dark"] .trivia-choices button.right::after { color: #7fd08f; }
 :root[data-theme="dark"] .trivia-choices button.wrong::after { color: #f08a7a; }
 .trivia-q:focus { outline: none; }
+.trivia-from { color: var(--accent); font-weight: 600; }
 .trivia-ref { color: var(--muted); }
 .trivia-missed { text-align: left; margin: 14px 0 6px; }
 .trivia-missed h3 { font-size: 1rem; margin: 0 0 6px; }
