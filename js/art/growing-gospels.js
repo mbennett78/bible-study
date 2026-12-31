@@ -13,8 +13,7 @@ const comesLeft = { flip: true, comes: 1 };
 const criesLeft = { flip: true, mood: "cry" };
 
 // The plain wooden stretcher that two men carry, with a striped cloth over it (Luke 7:12-14).
-const bier = (x, y) =>
-  `<g transform="translate(${x} ${y})" stroke="#5b3a1e" stroke-width="1.8" stroke-linejoin="round"><path d="M-68 6 H 68 V 12 H -68 Z" fill="#a06f43"/><path d="M-44 6 C -44 -12, -30 -16, -20 -12 C -4 -8, 24 -10, 42 -4 C 47 -2, 48 2, 48 6 V 17 C 30 21, 16 15, 2 19 C -14 22, -30 15, -44 19 Z" fill="#f1e2c4"/><path d="M-30 -14 V 17 M-20 -12 V 17 M20 -9 V 17 M30 -7 V 17" fill="none" stroke="#b4583f" stroke-width="3.4"/></g>`;
+const bier = (x, y) => prop("bier", x - 72, y - 18, 144, 41.8);
 
 // A bowl of water with a towel beside it (John 13:4-5).
 const basin = (x, y) => prop("water_basin", x - 29, y - 21.4, 60, 32.4);
