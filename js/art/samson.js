@@ -2,7 +2,7 @@
 // the city gates, Delilah, and the falling pillars. The fighting and his blindness are told gently.
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { ease, fromTo, puff, shaking, splash, timeline, walking } from "./real-motion.js";
-import { army, beam, crowd, flames, shadow, shine } from "./scenery.js";
+import { army, beam, crowd, flames, prop, shadow, shine } from "./scenery.js";
 
 const air = { shade: false };
 const INK = "#5b2e16";
@@ -17,7 +17,7 @@ const RISES = 4;
 const offering = () => {
   const [x, y] = [262, 148];
   const move = timeline(OFFERING);
-  const rock = `<path d="M${x - 44} 184 C ${x - 50} 166, ${x - 38} 150, ${x - 20} 150 C ${x - 6} 144, ${x + 18} 145, ${x + 28} 151 C ${x + 44} 154, ${x + 50} 172, ${x + 44} 184 Z" fill="#a99c8b" stroke="${INK}" stroke-width="2"/><path d="M${x - 30} 160 l 14 6 M${x + 12} 158 l 12 8 M${x - 10} 174 l 16 -3" stroke="#7d7062" stroke-width="2" fill="none"/>`;
+  const rock = prop("rock_gideon", x - 50, 144, 100, 46);
   return [
     backdrop("hill_country_olive_fig_trees"),
     paint(shine(x, 90, 120, "#fff0b8", 0.7), { at: move([0, RISES, RISES + 2.5, OFFERING], (t) => [0, 0, t <= RISES ? 0.15 : 1]) }),
@@ -75,11 +75,11 @@ const comb = (x, y, s = 1) => {
 const honey = () => [
   backdrop("hill_country_olive_fig_trees"),
   put("lion_fierce", 254, 188, 92, { flip: true, asleep: true, still: true }),
-  paint(comb(262, 152, 1.15)),
+  paint(comb(222, 164, 0.82)),
   put("grass", 312, 194, 44),
   put("grass", 208, 197, 34),
   calm(112),
-  ...bees(HONEY, [266, 136]),
+  ...bees(HONEY, [236, 142]),
 ];
 
 // --- Foxes in the grain (15:4-5).
@@ -184,11 +184,10 @@ const grinding = () => {
   const [x, y] = [214, 178];
   const push = (t) => 13 * Math.sin((t * 2 * Math.PI) / 5);
   const swings = (parts, share) => together(parts, { pace: "linear", around: [x, y], held: [0, 0], at: timeline(GRIND)(fromTo(0, GRIND, 60), (t) => [push(t) * share, 0]) });
-  const stone = (cy, rx, h, light, dark) => `<path d="M${x - rx} ${cy} v${h} a ${rx} ${rx * 0.24} 0 0 0 ${rx * 2} 0 v${-h} Z" fill="${dark}" stroke="${INK}" stroke-width="2"/><ellipse cx="${x}" cy="${cy}" rx="${rx}" ry="${rx * 0.24}" fill="${light}" stroke="${INK}" stroke-width="2"/>`;
   return [
     backdrop("lions_den"),
     paint(shadow(0.36)),
-    paint(stone(y - 6, 48, 16, "#b7aa98", "#8f8272") + stone(y - 22, 36, 14, "#cbbfad", "#9d907f") + `<ellipse cx="${x}" cy="${y - 22}" rx="8" ry="2.4" fill="#5d5146"/>`),
+    paint(prop("millstones", x - 49, y - 32, 98, 48.5)),
     swings([paint([-22, 6, 24].map((a) => `<path d="M${x + a} ${y - 24} q 3 -3 7 0" stroke="#7d7062" stroke-width="1.6" fill="none"/>`).join(""))], 0.9),
     put("grain_basket", 306, 194, 58),
     swings([paint(`<path d="M128 142 L ${x - 14} ${y - 28}" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M128 142 L ${x - 14} ${y - 28}" stroke="#a8703f" stroke-width="5" stroke-linecap="round"/>`), someone("samson_blind", 112, { size: 116, loop: "" })], 1),
