@@ -58,7 +58,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["robertson", "baker2"] 
       ["3:19", "Who has not experienced your constant cruelty?", "The book ends with the nations clapping at Nineveh's fall, for who had not suffered from its endless cruelty?"],
     ],
     bg: [
-      ["Are you better than Thebes?", "\"Are you better than Thebes.\" (3:8). No-amon was Thebes, the great city of Egypt, protected by the Nile. Assyria itself had captured and plundered it in 663 BC. If Thebes fell, so could Nineveh.", "strong", ["robertson", "kitchen"]],
+      ["Are you better than Thebes?", "\"Are you better than Thebes\" (3:8)? No-amon was Thebes, the great city of Egypt, protected by the Nile. Assyria itself had captured and plundered it in 663 BC. If Thebes fell, so could Nineveh.", "strong", ["robertson", "kitchen"]],
       ["A city that fell in three months", "Nineveh had walls wide enough for chariots, a moat and a huge store of food. Even so, it fell in the summer of 612 BC after about three months. The Babylonian record says that a great heap of plunder was carried away. Nahum had said its forts would drop like ripe figs when a tree is shaken (3:12).", "strong", ["cam_nam_3", "web_nineveh"]],
       ["A recent find: the last battle at a gate", "Archaeologists have been digging at the Shamash Gate, one of Nineveh's great gates. In 2026 they reported arrowheads, ash, a smashed royal monument and the remains of several people, one of them a young child. They believe all this is from the battle of 612 BC. Nahum had seen such a day coming (3:1-3).", "good", ["web_shamash"]],
     ],

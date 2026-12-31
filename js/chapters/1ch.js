@@ -327,7 +327,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["selman", "thompson"] }
     v: [
       ["28:9", "If you seek Him, He will be found by you", "\"But if you forsake Him, He will reject you forever.\""],
       ["28:12", "The plans contained everything David had in mind", "The temple plan came from God, like the tabernacle's."],
-      ["28:20", "He will neither fail you nor forsake", "David assures Solomon that God \"he will neither fail you nor forsake\" until all the work for the temple is finished (compare Hebrews 13:5)."],
+      ["28:20", "He will neither fail you nor forsake", "David assures Solomon that God \"will neither fail you nor forsake you\" until all the work for the temple is finished (compare Hebrews 13:5)."],
     ],
     bg: [["The plan given by the Spirit", "David gave Solomon the plan for the temple and its courts, rooms and furnishings, \"everything David had in mind\" (28:12, 19), as Moses received the pattern for the tabernacle (Exodus 25:9).", "good", ["selman", "williamson"]]],
     refs: [["JER.29", "Jeremiah 29:13", "You will seek Me and find Me"], ["EXO.25", "Exodus 25:9", "The pattern shown to Moses"], ["HEB.13", "Hebrews 13:5", "I will never desert you"]],

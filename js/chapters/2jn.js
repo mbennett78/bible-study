@@ -20,7 +20,7 @@ export default makeBook({ lang: "Greek", sources, use: ["yarbrough", "kruseJ"] }
       ["1:12", "I hope to come and speak with you face to face", "John prefers a visit to paper and ink, so that their joy may be complete. Some things are best said in person."],
     ],
     bg: [
-      ["The chosen lady", "Many scholars think \"the chosen lady and her children\" is a warm way of naming a local church and its members, since the letter closes with greetings from \"the children of your elect sister send you greetings,\" another church. Others think it is a real woman and her family. Either way, John writes with a father's love.", "debated", ["yarbrough", "stottJ"]],
+      ["The chosen lady", "Many scholars think \"the chosen lady and her children\" is a warm way of naming a local church and its members, since the letter closes with greetings from \"the children of your elect sister,\" another church. Others think it is a real woman and her family. Either way, John writes with a father's love.", "debated", ["yarbrough", "stottJ"]],
       ["Letters on one sheet", "Second and Third John are the two shortest books in the Bible, and each would fit on a single sheet of papyrus. John says he has more to tell but would rather talk face to face than write with paper and ink (2 John 12). He calls himself simply \"the elder,\" and his readers knew who that was.", "strong", ["cam_2jn_1"]],
     ],
     refs: [["1JN.4", "1 John 4:1-3", "Test the spirits"], ["JHN.13", "John 13:34-35", "Love one another"], ["3JN.1", "3 John 4", "No greater joy"]],

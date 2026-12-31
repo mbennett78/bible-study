@@ -82,7 +82,7 @@ export default makeBook({ lang: "Greek", sources, use: ["mooR", "schreinerR"] },
     refs: [["PSA.14", "Psalm 14:1-3", "None does good"], ["LEV.16", "Leviticus 16", "The Day of Atonement"], ["EPH.2", "Ephesians 2:8-9", "Saved by grace through faith"]],
   },
   4: {
-    intro: "Paul points to Abraham: \"Abraham believed God, and it was credited to him as righteousness.\" That happened before Abraham was circumcised, so he is the father of all who believe, Jewish or not. David also speaks of the blessing of the person whose sins God does not count against him. Abraham hoped against hope, did not waver in unbelief, and was fully assured that God was able to do what He promised. His story was written for us too: Jesus \"he was delivered over to death for our trespasses and was raised to life for our justification.\"",
+    intro: "Paul points to Abraham: \"Abraham believed God, and it was credited to him as righteousness.\" That happened before Abraham was circumcised, so he is the father of all who believe, Jewish or not. David also speaks of the blessing of the person whose sins God does not count against him. Abraham hoped against hope, did not waver in unbelief, and was fully assured that God was able to do what He promised. His story was written for us too: Jesus \"was delivered over to death for our trespasses and was raised to life for our justification.\"",
     v: [
       ["4:3", "Abraham believed God, and it was credited to him as righteousness", "Quoting Genesis 15:6. Abraham was counted right with God because he believed, not because he earned it."],
       ["4:7", "Blessed are they whose lawless acts are forgiven", "Quoting Psalm 32:1-2. David, too, knew the joy of being forgiven, of sin not counted against him."],

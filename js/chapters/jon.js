@@ -56,7 +56,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["baker", "stuartM"] }, 
     refs: [["MAT.12", "Matthew 12:40", "Three days and three nights"], ["PSA.18", "Psalm 18:4-6", "Cords of death"], ["PSA.3", "Psalm 3:8", "Salvation belongs to the LORD"]],
   },
   3: {
-    intro: "God speaks to Jonah a second time, and this time he goes. Nineveh is a very great city, a three days' walk. Jonah preaches, \"Forty more days and Nineveh will be overturned!\" The people believe God, proclaim a fast and put on sackcloth, from the greatest to the least. Even the king sits in ashes and orders everyone, even animals, to fast and \"turn from his wicked way.\" God sees and relents.",
+    intro: "God speaks to Jonah a second time, and this time he goes. Nineveh is a very great city, a three days' walk. Jonah preaches, \"Forty more days and Nineveh will be overturned!\" The people believe God, proclaim a fast and put on sackcloth, from the greatest to the least. Even the king sits in ashes and orders everyone, even animals, to fast, and everyone to turn from their evil ways. God sees and relents.",
     v: [
       ["3:1", "The word of the LORD came to Jonah a second time", "The word of the LORD came to Jonah a second time. God gives His runaway prophet another chance."],
       ["3:4", "Forty more days and Nineveh will be overturned!", "An eight-word sermon in English, five in Hebrew."],

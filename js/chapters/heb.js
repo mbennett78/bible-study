@@ -71,7 +71,7 @@ export default makeBook({ lang: "Greek", sources, use: ["lane", "bruceH"] }, {
       ["3:19", "It was because of their unbelief that they were unable to enter", "The generation that left Egypt did not enter the promised land, not for lack of strength, but because they did not trust God."],
     ],
     bg: [
-      ["Moses the faithful servant", "In Numbers 12:7 God calls Moses \"he is faithful in all My house.\" Hebrews honors Moses as a faithful servant in God's house, and Jesus as the Son over the house (3:5-6).", "good", ["lane", "bruceH"]],
+      ["Moses the faithful servant", "In Numbers 12:7 God says of Moses, \"he is faithful in all My house.\" Hebrews honors Moses as a faithful servant in God's house, and Jesus as the Son over the house (3:5-6).", "good", ["lane", "bruceH"]],
       ["The generation in the wilderness", "The warning in this chapter comes from Psalm 95, which looks back to Israel after the exodus. At Meribah and Massah the people quarreled with God over water (Exodus 17:7). Later they refused to enter the land, and that whole generation died in the desert (Numbers 14). The writer asks his readers not to stop trusting so close to home.", "scripture", ["cam_heb_3", "ell_heb_3"]],
     ],
     w: [["σήμερον", "sēmeron", "G4594", "today", "Hebrews quotes Psalm 95: \"Today if you hear His voice, do not harden your hearts.\" As long as it is still called \"Today,\" there is time to listen (3:13).", ["bdag", "guthrieH"]]],

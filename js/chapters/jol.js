@@ -38,7 +38,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["garrettH", "hubbardD"]
     ],
     bg: [
       ["The Spirit poured out", "After a locust plague like an invading army (2:1-11), God promises, \"I will pour out My Spirit on all people\" (2:28). At Pentecost Peter said, \"This is what was spoken by the prophet Joel\" (Acts 2:16-21).", "strong", ["stuartM", "garrettH"]],
-      ["A sound like chariots", "People who have lived through locust swarms say that the sky goes dark and the wings and jaws sound like fire or rushing wind. A trumpet, made from a ram's horn, called everyone to the temple (2:1, 15). The \"both autumn and spring rains\" (2:23) come in the fall and spring, and both are needed for a crop.", "strong", ["cam_jol_2"]],
+      ["A sound like chariots", "People who have lived through locust swarms say that the sky goes dark and the wings and jaws sound like fire or rushing wind. A trumpet, made from a ram's horn, called everyone to the temple (2:1, 15). The \"autumn and spring rains\" (2:23) come in the fall and spring, and both are needed for a crop.", "strong", ["cam_jol_2"]],
     ],
     w: [["אַרְבֶּה", "arbeh", "H697", "locust", "Desert locusts can swarm by the millions and strip every green thing. The word is also used in the eighth plague on Egypt (Exodus 10:4).", ["halot", "hubbardD"]]],
     refs: [["ACT.2", "Acts 2:16-21", "Peter quotes Joel at Pentecost"], ["ROM.10", "Romans 10:13", "Everyone who calls on the name of the Lord will be saved"], ["EXO.34", "Exodus 34:6", "Gracious and compassionate"]],

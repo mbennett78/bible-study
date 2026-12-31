@@ -124,7 +124,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["8:6", "You have placed everything under his feet", "God gave people rule over His creation (Genesis 1:28). Hebrews 2:6-9 sees this finally fulfilled in Jesus."],
     ],
     bg: [["Psalm 8 in the New Testament", "Jesus quoted 8:2 when children praised Him in the temple (Matthew 21:16). Hebrews 2:6-9 reads \"What is man... You have placed everything under his feet\" as fulfilled in Jesus, the true man crowned with glory.", "strong", ["craigie", "kidner"]]],
-    w: [["אֱנוֹשׁ", "enosh", "H582", "man, mortal", "A word for humanity that stresses weakness. \"What is man that You are mindful of him.\" (8:4). The wonder is that the Maker of the stars cares for frail people.", ["halot", "vangemeren"]]],
+    w: [["אֱנוֹשׁ", "enosh", "H582", "man, mortal", "A word for humanity that stresses weakness. \"What is man that You are mindful of him\" (8:4)? The wonder is that the Maker of the stars cares for frail people.", ["halot", "vangemeren"]]],
     refs: [["GEN.1", "Genesis 1:26-28", "Let them rule"], ["HEB.2", "Hebrews 2:6-9", "We see Jesus crowned with glory"], ["MAT.21", "Matthew 21:16", "Out of the mouth of infants"]],
   },
   9: {
@@ -802,7 +802,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["68:18", "You have ascended on high", "Paul applies this to Christ in Ephesians 4:8."],
       ["68:19", "Who daily bears our burden", "Blessed be the Lord, who carries our load day by day. He is the God who saves."],
     ],
-    bg: [["The Rider of the clouds", "Psalm 68:4 calls God \"Him who rides on the clouds,\" which many translate \"rides on the clouds.\" Canaanite texts from Ugarit gave Baal the title \"him who rides on the clouds\"; the psalm gives that honor to the LORD. Paul quotes 68:18 in Ephesians 4:8.", "strong", ["tate", "vangemeren"]]],
+    bg: [["The Rider of the clouds", "Psalm 68:4 calls God \"Him who rides on the clouds,\" while some Bibles have \"rides through the deserts.\" Canaanite texts from Ugarit gave Baal the title \"him who rides on the clouds\"; the psalm gives that honor to the LORD. Paul quotes 68:18 in Ephesians 4:8.", "strong", ["tate", "vangemeren"]]],
     refs: [["NUM.10", "Numbers 10:35", "Rise up, O LORD"], ["EPH.4", "Ephesians 4:8-10", "He led captive a host of captives"]],
   },
   69: {
@@ -849,7 +849,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["72:19", "May all the earth be filled with His glory", "This doxology closes Book Two of the Psalms (Psalms 42-72). A final note says the prayers of David son of Jesse are ended (72:20)."],
     ],
     bg: [["The end of David's prayers", "Psalm 72 is a prayer for the king, headed \"of Solomon.\" It ends Book 2 of the Psalms with a doxology and a note: \"Thus conclude the prayers of David son of Jesse\" (72:20). The psalms were gathered into five books over time.", "strong", ["tate", "wilson"]]],
-    w: [["מִשְׁפָּט", "mishpat", "H4941", "justice", "Fair judgment that protects the weak. The prayer is that the king will \"may he vindicate the afflicted among the people; may he save the children of the needy\" (72:4).", ["halot", "vangemeren"]]],
+    w: [["מִשְׁפָּט", "mishpat", "H4941", "justice", "Fair judgment that protects the weak. The prayer for the king is this: \"May he vindicate the afflicted among the people; may he save the children of the needy\" (72:4).", ["halot", "vangemeren"]]],
     refs: [["ISA.11", "Isaiah 11:1-5", "The righteous King"], ["MAT.2", "Matthew 2:11", "The wise men bring gifts"], ["HAB.2", "Habakkuk 2:14", "The earth will be filled with the knowledge of the glory"]],
   },
   73: {
@@ -908,7 +908,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     refs: [["EXO.14", "Exodus 14", "The way through the sea"], ["LAM.3", "Lamentations 3:21-23", "This I recall, therefore I have hope"]],
   },
   78: {
-    intro: "Asaph opens his mouth in a parable to tell the next generation the praises of the LORD, so they will set their hope in God and not forget His works. He retells Israel's history: the exodus, manna, water from the rock, and Israel's repeated rebellion in the wilderness and in the land. Yet God was compassionate. He chose David to shepherd His people \"David shepherded them with integrity of heart.\"",
+    intro: "Asaph opens his mouth in a parable to tell the next generation the praises of the LORD, so they will set their hope in God and not forget His works. He retells Israel's history: the exodus, manna, water from the rock, and Israel's repeated rebellion in the wilderness and in the land. Yet God was compassionate. He chose David to shepherd His people, and \"David shepherded them with integrity of heart.\"",
     v: [
       ["78:2", "I will open my mouth in parables", "Matthew 13:35 applies this to Jesus' teaching."],
       ["78:4", "Declare to the next generation the praises of the LORD", "Asaph will not hide God's deeds from the children. Each generation is to tell the next, so they will trust God (78:6-7)."],
@@ -1052,7 +1052,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["89:46", "How long, O LORD?", "The king has been defeated, and the promise seems broken (89:38-45). The psalmist asks how long, then still ends in praise (89:52)."],
     ],
     bg: [
-      ["Ethan and the promise to David", "Psalm 89 is headed \"wiser than Ethan the Ezrahite,\" a wise man mentioned in 1 Kings 4:31. It celebrates God's covenant with David (2 Samuel 7) and then asks why the crown lies in the dust (89:38-45). It closes Book 3 of the Psalms.", "strong", ["tate", "wilson"]],
+      ["Ethan and the promise to David", "Psalm 89 carries the name of Ethan the Ezrahite, a wise man mentioned in 1 Kings 4:31. It celebrates God's covenant with David (2 Samuel 7) and then asks why the crown lies in the dust (89:38-45). It closes Book 3 of the Psalms.", "strong", ["tate", "wilson"]],
       ["A crown on the ground", "The first part sings of God's promise to David, that his line would go on. The end is full of questions, because the king's crown is in the dust and the walls are broken (89:39-40). Many think of the time when Babylon took away the last kings of David's family. The early Christians saw the promise kept in Jesus.", "good", ["cam_psa_89"]],
     ],
     w: [["אֱמוּנָה", "emunah", "H530", "faithfulness", "Firmness, reliability. The word appears seven times in this psalm: God's faithfulness is the ground of every promise.", ["halot", "tate"]]],
@@ -1487,7 +1487,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["128:3", "Your sons like olive shoots sitting around your table", "A wife like a fruitful vine in the home, and children like young olive shoots around the table. A picture of a blessed family."],
       ["128:6", "You may see your children's children", "The psalm ends with a wish many grandparents know: may you live to see your children's children."],
     ],
-    bg: [["Olive shoots around the table", "Psalm 128 blesses the home of one who fears the LORD: his wife like a fruitful vine, his children \"your sons like olive shoots sitting around your table\" (128:3). New shoots grow up around the base of an old olive tree.", "good", ["allen", "kidner"]]],
+    bg: [["Olive shoots around the table", "Psalm 128 blesses the home of one who fears the LORD: his wife like a fruitful vine, his children \"like olive shoots sitting around your table\" (128:3). New shoots grow up around the base of an old olive tree.", "good", ["allen", "kidner"]]],
     refs: [["PRO.17", "Proverbs 17:6", "Grandchildren are the crown of old men"]],
   },
   129: {
@@ -1506,7 +1506,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     refs: [["RUT.2", "Ruth 2:4", "The LORD be with you"], ["2CO.4", "2 Corinthians 4:8-9", "Persecuted, but not forsaken"]],
   },
   130: {
-    intro: "\"Out of the depths I cry to You, O LORD!\" \"O Lord, could stand? But with You there is forgiveness, so that You may be feared.\" \"My soul waits for the Lord more than watchmen wait for the morning.\" With the LORD there is abundant redemption.",
+    intro: "\"Out of the depths I cry to You, O LORD!\" \"If You, O LORD, kept track of iniquities, then who, O Lord, could stand? But with You there is forgiveness, so that You may be feared.\" \"My soul waits for the Lord more than watchmen wait for the morning.\" With the LORD there is abundant redemption.",
     v: [
       ["130:1", "Out of the depths", "From the depths of trouble or guilt, the psalmist cries to the LORD and asks Him to listen."],
       ["130:3-4", "There is forgiveness", "If God kept a record of sins, no one could stand. But He forgives, and that leads us to revere Him, not to take Him lightly."],
@@ -1675,7 +1675,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
       ["144:9", "I will sing to You a new song", "For the God who gives victory to kings, David will sing a new song on a ten-stringed harp."],
       ["144:15", "Blessed are the people whose God is the LORD", "After describing full barns and peaceful streets, David says the truly blessed people are those whose God is the LORD."],
     ],
-    bg: [["Echoes of Psalms 8 and 18", "Psalm 144 borrows from earlier psalms: the warrior's praise of Psalm 18 (144:1-2) and the question of Psalm 8, \"O LORD, what is man, that You regard him.\" (144:3). It ends with a picture of a peaceful, blessed land.", "good", ["allen", "wilson"]]],
+    bg: [["Echoes of Psalms 8 and 18", "Psalm 144 borrows from earlier psalms: the warrior's praise of Psalm 18 (144:1-2) and the question of Psalm 8, \"O LORD, what is man, that You regard him\" (144:3)? It ends with a picture of a peaceful, blessed land.", "good", ["allen", "wilson"]]],
     refs: [["PSA.18", "Psalm 18", "Similar words"], ["PSA.8", "Psalm 8:4", "What is man?"]],
   },
   145: {
@@ -1709,7 +1709,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "vangemeren"]
     ],
     bg: [
       ["Rebuilding Jerusalem", "\"The LORD builds up Jerusalem; He gathers the exiles of Israel\" (147:2). Many connect this with the return from exile and the rebuilding of the walls under Nehemiah. The God who counts and names the stars heals the brokenhearted (147:3-4).", "good", ["allen", "kidner"]],
-      ["Walls up again", "God \"he strengthens the bars of your gates\" (147:13). Nehemiah rebuilt the walls of Jerusalem in about 445 BC, and the people sang on top of them at the dedication (Nehemiah 12:27-43). Many think that this psalm fits that time. It does snow in Jerusalem now and then, and the psalm says that God sends it \"like wool\" (147:16).", "good", ["cam_psa_147"]],
+      ["Walls up again", "God \"strengthens the bars of your gates\" (147:13). Nehemiah rebuilt the walls of Jerusalem in about 445 BC, and the people sang on top of them at the dedication (Nehemiah 12:27-43). Many think that this psalm fits that time. It does snow in Jerusalem now and then, and the psalm says that God sends it \"like wool\" (147:16).", "good", ["cam_psa_147"]],
     ],
     refs: [["ISA.61", "Isaiah 61:1", "To bind up the brokenhearted"], ["ISA.40", "Isaiah 40:26", "He calls each one by name"]],
   },

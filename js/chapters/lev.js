@@ -386,7 +386,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
       ["When kings canceled debts", "Kings in Babylon sometimes announced that debts were canceled and people could go back to land they had sold. They did it when they wished, often when a new king began to rule. In Israel it was not up to a king. God put the year of release on the calendar for everyone.", "strong", ["web_jubilee"]],
       ["Was the Jubilee ever kept?", "The Bible gives the law of the Jubilee but never tells a story about Israel keeping it. It does say the land missed many of its rest years (2 Chronicles 36:21).", "silent", ["dict_jubilee"]],
     ],
-    w: [["יוֹבֵל", "yovel", "H3104", "ram's horn; jubilee", "The fiftieth year was announced by a ram's horn on the Day of Atonement (25:9), and the word for the horn gave us \"jubilee.\" Land went back to its family and slaves went free. Jesus began His ministry announcing \"to proclaim the year of the Lord's favor\" (Luke 4:19).", ["halot", "hartley"]]],
+    w: [["יוֹבֵל", "yovel", "H3104", "ram's horn; jubilee", "The fiftieth year was announced by a ram's horn on the Day of Atonement (25:9), and the word for the horn gave us \"jubilee.\" Land went back to its family and slaves went free. Jesus began His ministry announcing that He was sent \"to proclaim the year of the Lord's favor\" (Luke 4:19).", ["halot", "hartley"]]],
     refs: [["LUK.4", "Luke 4:18-19", "The favorable year of the Lord"], ["ISA.61", "Isaiah 61:1-2", "To proclaim liberty to the captives"]],
   },
   26: {
