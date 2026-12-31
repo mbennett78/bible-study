@@ -24,7 +24,7 @@ import { bricks } from "./tower-of-babel.js";
 import { SPEAKS, SQUEEZES, TURNS, pressesTheWall, sheSpeaks, turnsAside } from "./balaams-donkey.js";
 import { BRINGS, bringsTheDonkey } from "./bring-the-donkey.js";
 import { feast, pagesOf, seated } from "./pages-short-stories.js";
-import { altar, boat, crowd, flames, sail, starlight, tent, tower, waves } from "./scenery.js";
+import { altar, boat, crowd, flames, sail, starlight, tent, tower, waves, pit } from "./scenery.js";
 import {
   rainAndGrass,
   ravensFed,
@@ -4285,8 +4285,8 @@ const MORE_SCENES = {
         "hills_night",
         [
           ["youth_rust_sad", 150, 108, { bows: true }],
-          ["stones", 224, 66, { y: 196, loop: "" }],
-        ],
+          ],
+        { behind: pit(222, 188, 76) + `<path d="M262 194 q 10 -22 26 -20 q 18 2 24 20 Z" fill="#9a6e42" stroke="#5a3d22" stroke-width="1.6"/>` },
       ],
       [
         21,

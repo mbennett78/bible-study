@@ -72,9 +72,8 @@ export const theyPromise = () => [
 export const theyGetReady = () => [
   backdrop("desert_road_dawn"), mountain,
   // Washed clothes on a line, moving in the wind, and stones that mark how far they may go.
-  paint(`<path d="M10 96 V 168 M 116 92 V 164" stroke="#6b4526" stroke-width="4" stroke-linecap="round"/><path d="M10 100 Q 62 112 116 96" fill="none" stroke="#7a5c3a" stroke-width="1.6"/>`),
-  ...[[24, 104, "#c8584a", "#8e342c"], [54, 107, "#efe4cc", "#b39c74"], [84, 104, "#5d7fa8", "#38557a"]].map(([x, y, fill, edge], i) =>
-    paint(`<path d="M${x + 4} ${y} h 16 l 12 14 l -7 6 l -4 -4 l 5 38 q -14 5 -28 0 l 5 -38 l -4 4 l -7 -6 Z" fill="${fill}" stroke="${edge}" stroke-width="1.6" stroke-linejoin="round"/><path d="M${x + 1} ${y + 50} q 12 4 23 0" fill="none" stroke="#f0d79a" stroke-width="2.4"/>`, { pace: "linear", around: [x + 12, y], held: [0, 0], at: timeline(11)(fromTo(0, 11, 44), (t) => [0, 0, 1, 1, 4 * Math.sin(t * 1.9 + i * 0.9)]) })),
+  paint(`<path d="M-2 92 V 172 M 138 92 V 168" stroke="#6b4526" stroke-width="4" stroke-linecap="round"/>`),
+  together([paint(`<image href="img/kids/made_clothes.webp" x="-16" y="78" width="330" height="110"/>`, { loop: "sway" })], { within: [[0, 70], [137, 70], [137, 190], [0, 190]] }),
   ...[190, 222, 254, 288, 322].map((x, i) => put("stones_bare", x, 176 + (i % 2) * 3, 26, air)),
   someone("young_woman_standing_gold", 138, { size: 104 }), someone("moses_staff_solemn", 236, { ...LEFT, size: 112, y: 196, talks: true }),
 ];

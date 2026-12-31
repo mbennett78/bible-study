@@ -1,8 +1,9 @@
 // The New Testament part of the kids' storybooks told page by page. How an entry is written: pages-full-stories.js.
+import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { WALK, sheepFollow, wolfComes } from "./along-the-way.js";
 import { abrahamGoes } from "./the-letters.js";
 import { feast, seated } from "./pages-short-stories.js";
-import { boat, sail, shaded, waves } from "./scenery.js";
+import { boat, sail, shaded, waves, pit } from "./scenery.js";
 
 const LEFT = { flip: true };
 const criesLeft = { flip: true, mood: "cry" };
@@ -207,11 +208,15 @@ export const NEW_TESTAMENT = {
       [
         11,
         "Jesus says that anyone would lift a sheep out of a pit on the Sabbath. “How much more valuable is a man than a sheep! Therefore it is lawful to do good on the Sabbath.”",
-        "green_pasture",
-        [
-          ["jesus_adult_solemn", 144, 122, { talks: true }],
-          ["lamb", 232, 62, { y: 192 }],
-        ],
+        {
+          seconds: 11,
+          parts: [
+            backdrop("green_pasture"),
+            paint(pit(246, 182, 92)),
+            together([put("lamb", 246, 200, 60, { loop: "breathe", shade: false })], { within: [[200, 100], [292, 100], [292, 184], [276, 189], [246, 192], [216, 189], [200, 184]] }),
+            someone("jesus_adult_solemn", 126, { size: 122, talks: true }),
+          ],
+        },
       ],
       [
         13,
