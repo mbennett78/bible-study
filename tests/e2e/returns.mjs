@@ -2,7 +2,7 @@
 // place in the list they opened it from. Every window, video and resource, in a full look and in the
 // For kids look, on a phone, an iPad and a computer.
 // Run: node tests/e2e/returns.mjs            ONLY=name runs the ones with that in their name.
-import { chromium, serve, check, finish } from "./harness.mjs";
+import { WELCOMED, chromium, serve, check, finish } from "./harness.mjs";
 
 const ONLY = process.env.ONLY;
 const site = await serve();
@@ -29,6 +29,7 @@ const base = {
   apiBibleKey: "k",
   nasbBibleId: "x",
   setup: { done: true },
+  studyWelcomed: WELCOMED,
   buddyMet: true,
   tourSeen: true,
   wordTipSeen: true,

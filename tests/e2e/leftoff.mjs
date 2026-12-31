@@ -40,6 +40,7 @@ try {
             newsOff: true,
             name: "Mary",
             wordTipSeen: true,
+            studyWelcomed: { general: "2099", chronological: "2099", themes: "2099", audience: "2099" },
             activePath: "general",
             last: { book: "LEV", chapter: 7 },
           }),

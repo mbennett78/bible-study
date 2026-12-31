@@ -82,6 +82,8 @@ const defaults = {
   voiceVolume: 1,
   activePath: "", // "chronological" | "audience" | "themes"
   pathStarted: {}, // { chronological: iso }
+  studyWelcomed: {}, // when each study's welcome was last shown: { chronological: iso }
+  outsideNote: false, // has seen the one-time note that a chapter's own devotional isn't part of a Bible study
   pathRead: {}, // { chronological: { "GEN.1": iso } }: kept per study, so each has its own progress
   name: "", // shown in greetings
   myChurches: null, // the ids of the churches they starred on Sermons, up to four; null before the first tap
@@ -316,6 +318,8 @@ const keptOnRestore = () => ({
 const SYNCED_APART = [
   "storyVolume",
   "welcomedBack",
+  "studyWelcomed",
+  "outsideNote",
   "dataVersion",
   "savedAt",
   "last",
@@ -810,6 +814,11 @@ export const store = {
       state.trivia = data.trivia;
     if (data.merryChristmas) state.merryChristmas = true;
     if (data.welcomedBack) state.welcomedBack = true;
+    if (data.outsideNote) state.outsideNote = true;
+    const welcomed = { ...state.studyWelcomed };
+    for (const [id, at] of Object.entries(data.studyWelcomed || {}))
+      if (at > (welcomed[id] || "")) welcomed[id] = at;
+    state.studyWelcomed = welcomed;
     // Chose a look on another device since choosing one here? Use it here too.
     const newLook = lookIsNewer(data, state);
     if (newLook) takeLook(data);

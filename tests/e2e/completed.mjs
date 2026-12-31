@@ -1,7 +1,7 @@
 // Checking a chapter off: the button under the last verse, the sign at the top, Undo in each place, and
 // the Bible study page. Then confetti for a perfect Quick check, and where the split screen starts out.
 // Run: node tests/e2e/completed.mjs            SHOTS=folder saves pictures. LOOK=name picks the look.
-import { chromium, serve, check, finish } from "./harness.mjs";
+import { WELCOMED, chromium, serve, check, finish } from "./harness.mjs";
 
 const { SHOTS, LOOK } = process.env;
 const site = await serve();
@@ -69,6 +69,7 @@ try {
     ["iPad", { width: 820, height: 1180 }],
   ].map(async ([label, viewport]) => {
     const page = await open(viewport, {
+      studyWelcomed: WELCOMED,
       activePath: "general",
       pathStarted: { general: old },
     });
@@ -161,6 +162,7 @@ try {
   const again = await open(
     { width: 390, height: 844 },
     {
+      studyWelcomed: WELCOMED,
       activePath: "general",
       pathStarted: { general: old },
       read: { "GEN.1": old },
@@ -168,8 +170,9 @@ try {
   );
   check(
     "read before the study: the top says so, and it can still be checked off",
-    /isn't checked off in this Bible study, The Great Commandments, yet/.test(await again.textContent("#doneTop")) &&
-      (await again.isVisible("#markRead")),
+    /isn't checked off in this Bible study, The Great Commandments, yet/.test(
+      await again.textContent("#doneTop"),
+    ) && (await again.isVisible("#markRead")),
   );
   await again.evaluate(() => scrollTo(0, 0));
   await shot(again, "read-before");

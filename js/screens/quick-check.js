@@ -2,15 +2,24 @@
 import { BOOK_BY_ID } from "../core/books.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
+import { bereanWords } from "../core/text.js";
 import { CHECK_BOOKS, loadChecks } from "../games/checks.js";
 import { confetti } from "../games/confetti.js";
+import { chapterDescribedBy, clearUpLine, isMainIdea, passageOf, wordsToShow } from "../games/missed.js";
 import { knowledgeRating, planRound } from "../games/trivia.js";
 import { quietCheck } from "./celebrations.js";
 import { lively, lookColors } from "./games.js";
+import { makeMovable } from "./movable-window.js";
 import { fmtDate, keyRef } from "./my-reading.js";
 import { findRefs, jumpTo } from "./passage-picker.js";
+import { refButton } from "./scripture-links.js";
 
 const triviaDlg = $("#trivia");
+let holdPage = () => {}; // keeps the page behind still while the window is open
+const DONE_MARK = `<span class="trivia-mark" aria-hidden="true">✓</span>`;
+
+// Is this someone who chose Still pictures, or whose device asks for less motion?
+const wantsStill = () => !lively() || matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Every question they've been asked, newest first.
 const askedBefore = () => {
@@ -43,6 +52,7 @@ export async function startTrivia(mode = "new", { book, chapter } = store.get("l
   if (!triviaDlg.open) {
     $("#triviaBody").innerHTML = `<p class="trivia-empty">Getting your questions...</p>`;
     triviaDlg.showModal();
+    holdPage();
   }
   await loadChecks(book);
   if (mode === "others")
@@ -65,11 +75,16 @@ export async function startTrivia(mode = "new", { book, chapter } = store.get("l
     geography: "Places then and now",
     history: "History",
   };
+  // A question about another chapter says so, right in front of the question.
+  const lookingBack = (q) =>
+    q.refs.includes(`${book}.${chapter}`)
+      ? ""
+      : `<span class="trivia-from">Looking back at ${q.refs.map((r) => esc(keyRef(r).name)).join(" and ")}:</span> `;
   // Shows one question, or the score when there are no more.
   function showQ() {
     if (!qs.length) {
       body.innerHTML = total
-        ? `<div class="trivia-score"><h3>You've answered them all</h3><p>There are no more new questions on ${esc(where)} right now. Nice work!</p>${nextButtons()}</div>`
+        ? `<div class="trivia-score"><h3 class="trivia-done" tabindex="-1">${DONE_MARK}You've answered them all</h3><p>There are no more new questions on ${esc(where)} right now. Nice work!</p>${nextButtons()}</div>`
         : `<div class="trivia-score"><p class="trivia-empty">Questions for ${esc(where)} aren't written yet. More are being added, book by book.</p>${nextButtons()}</div>`;
       wireNext();
       return;
@@ -78,26 +93,36 @@ export async function startTrivia(mode = "new", { book, chapter } = store.get("l
     const q = qs[i];
     body.innerHTML = `<div class="trivia-progress">${qs.map((_, k) => `<span class="${results[k] ? (results[k].right ? "right" : "wrong") : ""}"></span>`).join("")}</div>
       <p class="trivia-kind">${q.review ? "🔁 Review · " : ""}${kindLabel[q.kind] || ""} · ${q.refs.map((r) => esc(keyRef(r).name)).join(" + ")}</p>
-      <p class="trivia-q" tabindex="-1">${esc(q.q)}</p>
+      <p class="trivia-q" tabindex="-1">${lookingBack(q)}${esc(q.q)}</p>
       <div class="trivia-choices">${q.choices.map((c, k) => `<button data-k="${k}">${esc(c)}</button>`).join("")}</div>
-      <p class="trivia-why" hidden></p>`;
+      <div class="trivia-why" role="status"></div>`;
+    getWords(q); // ready before it's needed
     body
       .querySelectorAll("[data-k]")
       .forEach((btn) => btn.addEventListener("click", () => answer(Number(btn.dataset.k))));
   }
-  // What they can do next: new questions while there are any, never the same ones unasked.
+  // The choice at the end: more questions, or close. New questions are offered while there are any,
+  // never the same ones unasked.
   function nextButtons() {
     const more = plan("new").qs.length > 0;
-    const primary = more
-      ? ["new", "New questions"]
-      : plan("others").qs.length
+    const others = !more && plan("others").qs.length > 0;
+    const round = more
+      ? ["new", "More questions"]
+      : others
         ? ["others", "Questions from other chapters"]
-        : null;
-    return `${primary ? `<button type="button" class="trivia-next" data-round="${primary[0]}">${primary[1]}</button>` : ""}
-      ${!more && total ? `<button type="button" class="${primary ? "small trivia-again" : "trivia-next"}" data-round="again">Go over ${esc(where)} again</button>` : ""}`;
+        : total
+          ? ["again", `Go over ${esc(where)} again`]
+          : null;
+    return `${round ? `<p class="trivia-ask">Would you like more, or are you ready to close?</p>` : ""}
+      <div class="trivia-choice">
+        ${round ? `<button type="button" class="trivia-next" data-round="${round[0]}">${round[1]}</button>` : ""}
+        <button type="button" class="trivia-close">Close</button>
+      </div>
+      ${others && total ? `<button type="button" class="small quiet-link trivia-again" data-round="again">Go over ${esc(where)} again</button>` : ""}`;
   }
-  // Connects the buttons that start another round.
+  // Connects the buttons that start another round or close the window.
   function wireNext() {
+    body.querySelector(".trivia-close").addEventListener("click", () => triviaDlg.close());
     body
       .querySelectorAll("[data-round]")
       .forEach((b) => b.addEventListener("click", () => startTrivia(b.dataset.round, current)));
@@ -114,33 +139,40 @@ export async function startTrivia(mode = "new", { book, chapter } = store.get("l
       else if (Number(btn.dataset.k) === k) btn.classList.add("wrong");
     });
     const why = body.querySelector(".trivia-why");
-    why.hidden = false;
-    // Many explanations are just the verse reference: then say the answer in words too.
-    const refOnly = whyIsRef(q.why);
-    why.innerHTML = `<strong>${right ? "Yes!" : "Not quite."}</strong> ${right ? "" : `The answer is <strong>${esc(q.choices[q.a])}</strong>. `}${refOnly ? `<span class="trivia-ref">${esc(q.why.replace(/\.$/, ""))}</span>` : esc(q.why)}`;
+    if (right) {
+      const place = esc(q.why.replace(/\.$/, ""));
+      why.innerHTML = `<p><strong>Yes!</strong> ${whyIsRef(q.why) ? `<span class="trivia-ref">${place}</span>` : esc(q.why)}</p>`;
+    } else {
+      why.innerHTML = oopsHtml(q, q.choices[k]);
+    }
     results[results.length - 1].q = q;
     body.querySelectorAll(".trivia-progress span")[i].className = right ? "right" : "wrong";
     const next = Object.assign(document.createElement("button"), {
       className: "trivia-next",
-      textContent: i + 1 < qs.length ? "Next question" : "See my score",
+      textContent: i + 1 < qs.length ? "Next question" : "Finish and see my score",
     });
     next.addEventListener("click", () => {
       i += 1;
       showQ();
-      body.querySelector(".trivia-q")?.focus();
+      focusWords();
     });
     body.append(next);
-    // On a small phone the Next button can land below the edge; bring it into view.
-    next.scrollIntoView({
-      block: "nearest",
-      behavior:
-        matchMedia("(prefers-reduced-motion: reduce)").matches ||
-        ["simple", "none"].includes(document.documentElement.dataset.graphics)
-          ? "auto"
-          : "smooth",
+    bringIntoView(why.querySelector(".oops"), next);
+    if (!right)
+      showWords(why.querySelector(".oops-words"), q, () => bringIntoView(why.querySelector(".oops"), next));
+  }
+  // On a small phone the Next button can land below the edge; bring it into view. When the box about a
+  // missed question is too tall for both, start at the top of the box, so it's read first.
+  function bringIntoView(oops, next) {
+    const room = triviaDlg.clientHeight - triviaDlg.querySelector(".picker-head").offsetHeight;
+    const tall = oops && next.getBoundingClientRect().bottom - oops.getBoundingClientRect().top > room;
+    (tall ? oops : next).scrollIntoView({
+      block: tall ? "start" : "nearest",
+      behavior: wantsStill() ? "auto" : "smooth",
     });
   }
-  // The score, what to read again, and what to do next.
+  // The finish: it says the Quick check is completed, then the score, what to do next, and what to
+  // read again. The choice comes before the list, so nobody has to scroll to find it.
   function showScore() {
     // Start the score at the top, so the header picture isn't half scrolled away.
     requestAnimationFrame(() => {
@@ -156,12 +188,13 @@ export async function startTrivia(mode = "new", { book, chapter } = store.get("l
     const great = score / results.length >= 0.8;
     const done = total && !plan("new").qs.length;
     body.innerHTML = `<div class="trivia-score">
+      <h3 class="trivia-done" tabindex="-1">${DONE_MARK}Quick check completed!</h3>
       <p class="big">${score}/${results.length}</p>
-      <p>${score === results.length ? "Perfect! You got every one." : great ? "Wonderful! You know this well." : score ? "Good work. Every round helps it stick." : "That's how we learn. Try another round."}</p>
-      ${done ? `<p>You've now answered every question on ${esc(where)}.</p>` : ""}
-      ${keepRec ? `<p class="muted small-print">Your Bible knowledge: <strong>${esc(r.level)}</strong> · ${r.pct}% correct over ${r.answered} questions. See how you're growing in Bible study, under My study path, My history.</p>` : `<p class="muted small-print">No record is kept, as you chose. You can turn it on in Settings.</p>`}
+      <p>${score === results.length ? "Perfect! You got every one." : great ? "Wonderful! You know this well." : score ? "Good work. Every round helps it stick." : "Good for you for finishing. That's how we learn."}</p>
+      ${done ? `<p>You've now answered every question on ${esc(where)}, so there are no new ones here for now.</p>` : ""}
+      ${nextButtons()}
       ${missedHtml(results)}
-      ${nextButtons()}</div>`;
+      ${keepRec ? `<p class="muted small-print">Your Bible knowledge: <strong>${esc(r.level)}</strong> · ${r.pct}% correct over ${r.answered} questions. See how you're growing in Bible study, under My study path, My history.</p>` : `<p class="muted small-print">No record is kept, as you chose. You can turn it on in Settings.</p>`}</div>`;
     wireNext();
     body.querySelectorAll("[data-read]").forEach((b) =>
       b.addEventListener("click", () => {
@@ -171,15 +204,58 @@ export async function startTrivia(mode = "new", { book, chapter } = store.get("l
     );
     if (score === results.length) celebratePerfect();
   }
+  // Start on the question or the finish, not the Close button.
+  const focusWords = () => body.querySelector(".trivia-q, .trivia-done")?.focus();
   showQ();
-  body.querySelector(".trivia-q")?.focus(); // start on the question, not the Close button
+  focusWords();
 }
 
 // Every answer right: confetti over the score, in the season's colors during a season. People who chose Still
 // pictures, or whose device asks for less motion, get a quiet gold check instead.
 function celebratePerfect() {
-  if (!lively() || matchMedia("(prefers-reduced-motion: reduce)").matches) quietCheck(triviaDlg);
+  if (wantsStill()) quietCheck(triviaDlg);
   else confetti(triviaDlg, lookColors());
+}
+
+// The Berean words of a question's chapter, asked for once.
+const wordsOf = new Map();
+async function getWords(q) {
+  const place = passageOf(q);
+  if (!place || isMainIdea(q)) return null;
+  const key = `${place.book}.${place.chapter}`;
+  if (!wordsOf.has(key)) wordsOf.set(key, bereanWords(place.book, place.chapter));
+  const chapter = await wordsOf.get(key);
+  if (!chapter) wordsOf.delete(key); // it couldn't load: try again next time
+  return wordsToShow(place, chapter, q.choices[q.a]);
+}
+
+// Puts the verse in the box. Without a connection the box does without it.
+async function showWords(box, q, then) {
+  const verse = await getWords(q);
+  if (!verse) return;
+  box.innerHTML = `“${esc(verse.words)}” <cite>${esc(verse.name)}, Berean Standard Bible</cite>`;
+  box.hidden = false;
+  then();
+}
+
+// The box after a missed question: the right answer, a line that clears up the mix-up when there is
+// one, the verse it comes from, and a button to read the passage without losing their place.
+function oopsHtml(q, picked) {
+  const place = passageOf(q);
+  let clearUp = esc(clearUpLine(q));
+  if (isMainIdea(q)) {
+    const real = chapterDescribedBy(picked, q.refs[0]);
+    clearUp = `The line you picked is about ${real ? esc(real) : "a different chapter"}.`;
+  }
+  const last = place?.verses.at(-1);
+  const spot = place && { ...place, verse: place.verses[0], end: last > place.verses[0] ? last : 0 };
+  return `<div class="oops">
+      <p><strong>Oops, you missed that one.</strong> That's how we learn.</p>
+      <p>The answer is <strong>${esc(q.choices[q.a])}</strong>.</p>
+      ${clearUp ? `<p>${clearUp}</p>` : ""}
+      <blockquote class="oops-words" hidden></blockquote>
+      ${spot ? refButton(spot, `📖 Read ${place.name}`, "Back to my question") : ""}
+    </div>`;
 }
 
 // "Genesis 1:3–5" or "John 1:29; Isaiah 53:7" with nothing else: a reference, not an explanation.
@@ -262,4 +338,9 @@ export function renderKnowledge() {
 export function initQuickCheck() {
   $("#triviaBtn").addEventListener("click", () => startTrivia());
   $("#triviaClose").addEventListener("click", () => triviaDlg.close());
+  holdPage = makeMovable(triviaDlg, {
+    handle: $("#triviaLift"),
+    grips: [triviaDlg.querySelector(".picker-head"), triviaDlg.querySelector(".trivia-art")],
+    still: wantsStill,
+  });
 }

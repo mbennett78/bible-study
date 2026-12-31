@@ -80,8 +80,9 @@ const REF_ABBR = {
   revelations: "REV",
 };
 
+// In "Read 1 Kings 8" the 1 belongs to Kings, so "Read 1" is passed over.
 const REF_RE =
-  /\b([123](?:st|nd|rd)?\s?)?([A-Z][a-z]+(?:\sof\s[A-Z][a-z]+)?)\.?\s(\d{1,3})(?:\s?:\s?(\d{1,3})(?:\s?[-–]\s?(\d{1,3}))?)?/g;
+  /\b([123](?:st|nd|rd)?\s?)?([A-Z][a-z]+(?:\sof\s[A-Z][a-z]+)?)\.?\s(?![123]\s(?:Samuel|Kings|Chronicles|Corinthians|Thessalonians|Timothy|Peter|John)\s\d)(\d{1,3})(?:\s?:\s?(\d{1,3})(?:\s?[-–]\s?(\d{1,3}))?)?/g;
 
 // Finds the book from how someone typed it, such as "1 cor" or "Jn".
 function refBook(num, word) {
@@ -139,8 +140,9 @@ export function scriptureFromPaste(text) {
 }
 
 // A reference as a button that opens the passage.
-export const refButton = (r, text = `📖 ${r.name}`) =>
-  `<button type="button" class="ref-link" data-peek="${r.book}.${r.chapter}.${r.verse}.${r.end}">${esc(text)}</button>`;
+// With `back`, such as "Back to my question", the window only closes, and that is what its button says.
+export const refButton = (r, text = `📖 ${r.name}`, back = "") =>
+  `<button type="button" class="ref-link" data-peek="${r.book}.${r.chapter}.${r.verse}.${r.end}"${back ? ` data-back="${esc(back)}"` : ""}>${esc(text)}</button>`;
 
 // Turns references in already-escaped text into buttons.
 export function linkRefs(html) {
@@ -165,7 +167,7 @@ export const linkedParagraphs = (text) =>
 const peekSheet = document.createElement("dialog");
 
 // Shows a passage in a small window, without leaving the page.
-async function refPeek(key) {
+async function refPeek(key, back) {
   const [book, c, v, end] = key.split(".");
   const chapter = Number(c),
     verse = Number(v),
@@ -174,11 +176,11 @@ async function refPeek(key) {
   const ver = (versionList().find(([x]) => x === store.get("version")) || ["", "NASB"])[1];
   peekSheet.innerHTML = `<div class="ws-head"><h2>${esc(name)}</h2><button type="button" class="ws-close" aria-label="Close">✕</button></div>
     <div class="peek-text"><p class="muted small-print">Loading…</p></div>
-    <div class="ee-acts"><button type="button" class="small" data-peek-go>Open in the Bible</button><button type="button" class="small" data-peek-close>Close</button></div>`;
+    <div class="ee-acts">${back ? "" : `<button type="button" class="small" data-peek-go>Open in the Bible</button>`}<button type="button" class="small" data-peek-close>${esc(back || "Close")}</button></div>`;
   peekSheet
     .querySelectorAll(".ws-close, [data-peek-close]")
     .forEach((b) => b.addEventListener("click", () => peekSheet.close()));
-  peekSheet.querySelector("[data-peek-go]").addEventListener("click", () => {
+  peekSheet.querySelector("[data-peek-go]")?.addEventListener("click", () => {
     peekSheet.close();
     openPassageTab(book, chapter, verse);
   });
@@ -198,7 +200,7 @@ async function refPeek(key) {
       ? `<p class="peek-words">${parts.join(" ")}${!verse || last > to ? " …" : ""}</p><p class="muted small-print">${esc(ver)}</p>`
       : `<p class="muted small-print">That verse wasn't found in ${esc(name.split(":")[0])}.</p>`;
   } catch {
-    box.innerHTML = `<p class="muted small-print">The passage couldn't load just now. Check your connection, or tap Open in the Bible.</p>`;
+    box.innerHTML = `<p class="muted small-print">The passage couldn't load just now. Check your connection, ${back ? "then try again" : "or tap Open in the Bible"}.</p>`;
   }
 }
 
@@ -216,7 +218,7 @@ export function initScriptureLinks() {
       if (!b || b.closest(".teach-sheet")) return; // while teaching, passages open right there (teaching-view.js)
       e.preventDefault();
       e.stopPropagation();
-      refPeek(b.dataset.peek);
+      refPeek(b.dataset.peek, b.dataset.back);
     },
     true,
   );

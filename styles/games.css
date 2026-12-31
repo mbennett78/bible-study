@@ -72,6 +72,7 @@
 :root[data-theme="dark"] .trivia-choices button.right::after { color: #7fd08f; }
 :root[data-theme="dark"] .trivia-choices button.wrong::after { color: #f08a7a; }
 .trivia-q:focus { outline: none; }
+.trivia-from { color: var(--accent); font-weight: 600; }
 .trivia-ref { color: var(--muted); }
 .trivia-missed { text-align: left; margin: 14px 0 6px; }
 .trivia-missed h3 { font-size: 1rem; margin: 0 0 6px; }
@@ -86,8 +87,16 @@
   font-size: .95rem;
 }
 .trivia-missed li strong { color: var(--text); }
-.trivia-missed li button { justify-self: start; padding-left: 0; }
-.trivia-why { font-size: .85rem; color: var(--muted); margin: 14px 0 0; }
+.trivia-missed li button { justify-self: start; }
+.trivia-why { font-size: .85rem; color: var(--muted); }
+.trivia-why > p { margin: 14px 0 0; }
+/* After a missed question: the answer, its verse, and a way to read it */
+.oops { margin-top: 14px; padding: 14px 16px; border: 1px solid var(--line); border-left: 4px solid var(--warm); border-radius: 12px; background: var(--surface); color: var(--text); font-size: 1rem; line-height: 1.5; }
+#trivia .oops { scroll-margin-top: 84px; }
+.oops p { margin: 0 0 6px; }
+.oops-words { margin: 10px 0; padding: 0; font-family: var(--serif); font-size: 1.1rem; line-height: 1.5; }
+.oops-words cite { display: block; margin-top: 4px; color: var(--muted); font: .8rem/1.4 var(--sans); }
+.oops .ref-link { min-height: 44px; }
 .trivia-next {
   margin-top: 16px;
   width: 100%;
@@ -104,6 +113,36 @@
 #triviaBtn.no-check { display: none; }
 .trivia-empty { color: var(--muted); }
 .trivia-again { margin-top: 12px; width: 100%; }
+
+/* The finish: a check mark, then more questions or close, side by side where there's room */
+.trivia-done { margin: 0; font-family: var(--serif); font-size: 1.6rem; font-weight: 500; line-height: 1.25; }
+.trivia-done:focus { outline: none; }
+.trivia-mark { display: grid; place-items: center; width: 52px; height: 52px; margin: 0 auto 10px; border-radius: 50%; background: var(--accent); color: var(--bg); font: 700 1.6rem/1 var(--sans, sans-serif); }
+.trivia-score .trivia-ask { margin-top: 16px; font-weight: 600; }
+.trivia-choice { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.trivia-choice button { flex: 1 1 200px; width: auto; min-height: 48px; margin: 0; }
+.trivia-close { padding: 12px; border: 1.5px solid var(--accent); border-radius: 12px; background: var(--surface); color: var(--accent); font-size: 1rem; font-weight: 600; }
+
+/* Moving the Quick check window up the screen (js/screens/movable-window.js sets --put) */
+#trivia { overscroll-behavior: contain; }
+#trivia.is-moved {
+  --at: max(var(--top-clear) + 8px, var(--put));
+  top: var(--at);
+  bottom: 0;
+  height: auto;
+  max-height: none;
+  margin-block: 0;
+}
+@media (min-width: 700px) {
+  #trivia.is-moved { bottom: auto; height: fit-content; max-height: calc(100dvh - var(--at) - 12px - env(safe-area-inset-bottom)); }
+}
+/* A phone on its side: the words need the room more than the picture does */
+@media (max-height: 499.98px) { #trivia .trivia-art, .trivia-mark { display: none; } }
+#trivia.is-gliding { transition: top .26s ease-out, max-height .26s ease-out; }
+#trivia :is(.trivia-q, .trivia-done) { scroll-margin-top: 120px; } /* clear of the title that stays on top */
+.picker-head > .lift-handle { position: absolute; top: 0; left: 50%; translate: -50% 0; display: block; width: 120px; height: 24px; padding: 0; border: 0; background: none; }
+.lift-handle::before { content: ""; display: block; width: 44px; height: 5px; margin: 7px auto 0; border-radius: 99px; background: var(--muted); opacity: .55; }
+@media (hover: hover) { #trivia :is(.picker-head, .trivia-art) { cursor: grab; } }
 
 /* Confetti */
 #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }

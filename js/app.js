@@ -87,6 +87,8 @@ import { initTeachingView, resumeTeaching } from "./screens/teaching-view.js";
 import { initToolbar } from "./screens/toolbar.js";
 import { initTour } from "./screens/tour.js";
 import { initVideoTours } from "./screens/video-tours.js";
+import { initStudyPath } from "./screens/study-paths.js";
+import { initStudyWelcome } from "./screens/study-welcome.js";
 import { initTourOffer, offerTourAgain, welcomeBack } from "./screens/tour-offer.js";
 import { initSermonPlayer } from "./screens/sermon-player.js";
 import { initUpdates } from "./screens/updates.js";
@@ -170,6 +172,7 @@ wireShareKey();
 setupAccountButton();
 inviteWelcome();
 initTour();
+initStudyPath();
 initVideoTours();
 initTourOffer();
 initHelp();
@@ -184,6 +187,7 @@ afterSignIn();
 resumeTeaching();
 offerTourAgain();
 welcomeBack(firstSync);
+initStudyWelcome(firstSync);
 
 // Signs the person in, then brings in the family's Bible versions and their own saved progress.
 async function startAccount() {

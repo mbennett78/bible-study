@@ -1,5 +1,5 @@
-// Quick checks: each round brings questions on the chapter that haven't been asked, plus one to
-// look back on. When a chapter has no more, the round is empty and the app says so.
+// Quick checks: each round brings questions on the chapter that haven't been asked, plus one or
+// two to look back on. When a chapter has no more, the round is empty and the app says so.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
@@ -31,10 +31,12 @@ test("asking for new questions never brings back the same ones", () => {
   assert.equal(asked.length, CHECKS["JOB.2"].length);
 });
 
-test("a round is mostly the chapter just read, with one to look back on", () => {
+test("a round is mostly the chapter just read, with one or two to look back on", () => {
   const { qs } = planRound({ current, isRead });
   assert.ok(qs.length >= 2 && qs.length <= 5);
-  assert.equal(qs.filter((q) => !q.refs.includes("JOB.2")).length, 1);
+  const back = qs.filter((q) => !q.refs.includes("JOB.2"));
+  assert.ok(back.length === 1 || back.length === 2);
+  assert.ok(back.every((q) => q.refs.every(isRead)));
 });
 
 test("other chapters come from what's been read, or from earlier in the book", () => {
@@ -80,7 +82,7 @@ test("every finished book has at least six different questions on every chapter"
       assert.ok(rows.length >= 6, `${at}: only ${rows.length}`);
       for (const r of rows)
         if (typeof r !== "string") {
-          assert.equal(r.length, 6, `${at}: ${r[0]}`);
+          assert.ok(r.length === 6 || (r.length === 7 && /[.?!"]$/.test(r[6])), `${at}: ${r[0]}`);
           assert.match(r[5], /^\d+(-\d+)?(, \d+(-\d+)?)*(; see \d+:\d+)?$/, `${at}: ${r[0]}`);
         }
       for (const q of CHECKS[`${id}.${ch}`]) {

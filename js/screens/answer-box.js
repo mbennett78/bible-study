@@ -14,6 +14,7 @@ import { openInk } from "./ink.js";
 import { journalLocked, notesLocked } from "./journal-lock.js";
 import { renderJournal, renderJournalList } from "./journal.js";
 import { renderNotesList } from "./my-notes.js";
+import { linkRefs } from "./scripture-links.js";
 
 const NOTHING = { text: "", pics: [] };
 
@@ -48,7 +49,7 @@ export function questionHtml(ref, { about, ask, blip }) {
   return `<section class="dv-q" data-answer="${id}">
     ${about ? `<p class="dv-about">${esc(about)}</p>` : ""}
     ${blip ? `<p class="dv-blip">${esc(blip.text)} <a href="${esc(blip.url)}" target="_blank" rel="noopener">${esc(blip.from)} ↗</a> <small>${esc(blip.date)}</small></p>` : ""}
-    <p class="dv-ask">${esc(ask)}</p>
+    <p class="dv-ask">${linkRefs(esc(ask))}</p>
     <p class="dv-kept"${answered && locked ? "" : " hidden"}>🔒 Your answer is saved. You can add more to it.</p>
     <div class="dv-acts"${open ? " hidden" : ""}><button type="button" data-dv-write>＋ Write my answer</button><button type="button" data-dv-hand>✏️ By hand</button><button type="button" data-dv-skip aria-label="Skip this question"${answered ? " hidden" : ""}>✕ Skip</button></div>
     <div class="dv-write"${open ? "" : " hidden"}><textarea rows="3" aria-label="My answer: ${esc(ask)}" placeholder="Type here. A word or two is plenty…">${open ? esc(saved.text) : ""}</textarea>

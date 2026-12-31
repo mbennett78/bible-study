@@ -142,7 +142,8 @@ async function run([label, viewport]) {
   await view("journal");
   says(
     "locked: the Journal page asks for the passcode and shows no study journals",
-    !(await page.$("[data-study-journal]:visible")) && !/older words|first thought/.test(await page.innerHTML("#view-books")),
+    !(await page.$("[data-study-journal]:visible")) &&
+      !/older words|first thought/.test(await page.innerHTML("#view-books")),
   );
 
   // 2. Unlocked: the four journals, and the older answers each in the right one

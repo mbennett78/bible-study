@@ -1493,3 +1493,5 @@ body.bars-away .dv-top { top: calc(var(--top-clear) + var(--top-h, 62px) - var(-
 .song-radio > summary::-webkit-details-marker { display: none; }
 .song-radio > summary::after { content: " ▾"; }
 .song-radio[open] > summary::after { content: " ▴"; }
+.dv-outside { margin: 0 0 12px; padding: 10px 14px; border-radius: 12px; background: var(--accent-soft); color: var(--text); font-size: .95rem; line-height: 1.45; }
+.dv-outside[hidden] { display: none; }

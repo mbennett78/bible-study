@@ -35,6 +35,7 @@ try {
           buddyName: "Buddy",
           last: { book: "GEN", chapter: 12 },
           visits: { "GEN.12": { count: 1, last: "2026-11-20T15:00:00", dates: [] } },
+          studyWelcomed: { general: "2099", chronological: "2099", themes: "2099", audience: "2099" },
           activePath: "chronological",
           lastOpenAt: new Date("2026-11-21T15:00:00").getTime(),
         }),

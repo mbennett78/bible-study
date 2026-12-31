@@ -250,13 +250,15 @@ test("an answer written by hand survives two devices, and a study saved on the o
   );
   assert.equal(store.entry("dv-GEN.1-other").text, "Mine");
 
-  // This device saves the study. The other one, not knowing, had added a second drawing a moment later.
+  // This device saves the study. The other one, not knowing, had added a second drawing a moment before.
+  await wait();
+  const updated = new Date().toISOString();
   await wait();
   store.archivePath("themes", [id]);
   const late = structuredClone(drawn);
   Object.assign(late.entries[id], {
     pics: [ink(1), ink(2)],
-    updated: new Date(Date.now() + 1000).toISOString(),
+    updated,
   });
   store.mergeFrom(late);
   const kept = store.allEntries().find((e) => e.walk);

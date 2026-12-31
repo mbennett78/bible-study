@@ -417,7 +417,11 @@ export const groupEndingAt = (book, chapter) => {
 export async function drawBeside(el, book, chapter) {
   await loadDevotionals(book);
   const group = groupEndingAt(book, chapter);
-  if (!group) return drawDevotional(el, `${book}.${chapter}`);
+  if (!group) {
+    drawDevotional(el, `${book}.${chapter}`);
+    if (outsideNoteDue()) el.prepend(Object.assign(document.createElement("p"), OUTSIDE_NOTE));
+    return;
+  }
   await Promise.all([loadVoices(), group.study && loadParts()]);
   drawGroup(el, group, { card: false, onChange: () => renderDevotional({ except: el }) });
 }
@@ -475,8 +479,27 @@ export function renderDevotional({ except } = {}) {
     });
 }
 
+// The first time someone opens a devotional without being on a Bible study, it says so. Only once, and it stays
+// until they close that devotional.
+const OUTSIDE_NOTE = {
+  className: "dv-outside",
+  textContent:
+    "These questions go with this one chapter. They aren't part of a Bible study. To follow a study, tap Bible study in the menu.",
+};
+function outsideNoteDue() {
+  if (store.get("activePath") || store.get("outsideNote")) return false;
+  store.set("outsideNote", true);
+  return true;
+}
+
 // Nothing typed is lost when the app is put away. Runs once, when the app starts.
 export function initDevotional() {
+  const box = $("#devotionBox"),
+    note = $("#outsideNote");
+  note.textContent = OUTSIDE_NOTE.textContent;
+  box.addEventListener("toggle", () => {
+    note.hidden = !(box.open && outsideNoteDue());
+  });
   window.addEventListener("pagehide", keepAnswers);
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState !== "hidden") return;

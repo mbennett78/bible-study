@@ -5,6 +5,7 @@ export const NEWS = [
     id: "2026-12-26",
     title: "What's new this week",
     items: [
+      "🗺️ Your study path is easier to find: while you read in a Bible study, tap the colored line at the top, or See what I've completed at the end. It opens your path at that chapter. Choose Check it off there to check chapters off, or take a check away. Each study also has a short welcome.",
       "🧒 Kids' Bible in one tap: while you're reading, tap Adult at the top, beside the book's name, and pick Kids' Bible. Pick Adult Bible there to go right back to your own look and place.",
       "🧭 New names for the four Bible studies: The Great Commandments, Walking Through Time, Heart, Mind and Soul, and Through Their Eyes. Your place and your answers are just as you left them. The thinking questions now come after a few chapters that go together, with only a Quick check in between.",
       "🧰 Study helps under each chapter are sorted into one box: Check your understanding, Resources, and Write and ask. Every video in the video library is about the passage it's under.",
@@ -27,6 +28,7 @@ export const NEWS = [
       "📖 My Bible, the tab on the right edge, now opens on every book you've read in, whichever study it was for. Tap This study for just the study you're on.",
       "🗂️ Save a study and start over: your checked-off chapters and your devotional answers stay together under My saved studies, and the new round begins with blank questions. It's at the bottom of My study path.",
       "🎉 Get every Quick check question right and confetti falls.",
+      "✅ Quick check: slide the window up to where it's easy to read, and it stays there. Miss one, and a small box gives the answer and its verse. When you finish, it says so and asks if you'd like more questions.",
       "📖 Read two versions side by side: in Split screen, open the list and pick Two versions. Both sides stay on the same verse.",
       "◫ Split screen opens below the text on phones and to the right on wider screens. One button moves it.",
       "📝 Quick notes: tap the ＋ Note tab beside the Bible text and start typing. A small 📝 shows on chapters you have notes on.",

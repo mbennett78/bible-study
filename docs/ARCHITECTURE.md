@@ -38,6 +38,7 @@
 | `js/screens/` | One file per page or feature. Each file's first line says what it does, and its `init…()` function connects its buttons |
 | `js/core/dom.js`, `js/core/icons.js`, `js/core/richtext.js`, `js/core/swipe.js` | Small shared helpers: finding elements, icons, formatted notes, swiping a row |
 | `js/screens/back-button.js` | The browser's Back button: one step back inside the app, and out of it only from Home |
+| `js/screens/study-welcome.js` | The one-time welcome to each of the four Bible studies |
 | `js/screens/ask-first.js` | The app's own "are you sure?" window |
 | `js/core/away.js` | When the app has been left alone long enough to go back to Home |
 | `js/core/store.js` | Saved data: defaults, versioned migrations, safety copy, per-person split |

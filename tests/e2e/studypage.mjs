@@ -18,6 +18,7 @@ try {
     extraBibles: [{ id: "kjv", label: "KJV" }],
     setup: { done: true },
     welcomedBack: true,
+    studyWelcomed: { general: "2099", chronological: "2099", themes: "2099", audience: "2099" },
     buddyMet: true,
     style: "chapel",
     lookPicked: true,
