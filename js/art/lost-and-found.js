@@ -19,8 +19,8 @@ const looking = () => [
   backdrop("hill_country_olive_fig_trees"),
   walking(LOOK, [put("young_man_troubled", -30, 186, 108)], [[0.3, -30, 186, 1], [3.4, 112, 190, 1], [4.8, 112, 190, 1], [8.4, 216, 176, 0.86]], { step: 0.5, held: [246, -10, 1, 0.86] }),
   // The lost one, behind a rock at the far side
-  put("lamb", 318, 152, 40, { ...LEFT, loop: "breathe" }),
-  paint(shaded(["#e8d3b4", "#c3a47c", "#8e7050"], (rock) => `<path d="M288 172 C 286 152, 302 146, 316 148 C 330 140, 352 150, 354 172 Z" fill="${rock}" stroke="#5f4630" stroke-width="1.8" stroke-linejoin="round"/><path d="M304 158 l 10 4 M330 154 l 8 6" stroke="#8e7050" stroke-width="1.4" stroke-linecap="round"/>`)),
+  put("lamb", 326, 162, 42, { ...LEFT, loop: "breathe" }),
+  put("stones", 322, 184, 74, { ...air, loop: "" }),
 ];
 
 /* ---------- The coin ---------- */
@@ -33,7 +33,7 @@ const rollsAway = () => [
   // Her smile goes when the coin does.
   someone("young_woman_joyful_plum", 60, { size: 116, held: [0, 0, 0], at: { "0-54": [0, 0, 1], "54.1-100": [0, 0, 0] } }),
   someone("young_woman_worried_plum", 60, { size: 116, held: [0, 0, 1], at: { "0-54": [0, 0, 0], "54.1-100": [0, 0, 1] } }),
-  paint(`<path d="M104 146 H 266 V 160 H 104 Z" fill="#a86d3c" stroke="#4f3216" stroke-width="2"/><path d="M116 160 V 192 M254 160 V 192" stroke="#7a4c28" stroke-width="8"/><path d="M104 118 H 266 V 148 H 104 Z" fill="#c98d55" stroke="#4f3216" stroke-width="2"/>`),
+  put("wood_table", 185, 194, 166, { ...air, loop: "" }),
   ...TEN.slice(0, 9).map(([x, y], i) => paint(coin(x, y, 0.95, 0.6), { around: [x, y], at: timeline(ROLL)([0, 0.4 + i * 0.3, 0.7 + i * 0.3, ROLL], (t) => [0, 0, t > 0.6 + i * 0.3 ? 1 : 0, 1]) })),
   paint(coin(LX, LY, 0.95), {
     pace: "linear",
@@ -48,15 +48,14 @@ const rollsAway = () => [
       return [52 + 78 * (1 - (1 - s) ** 2), 43 + 5 * s, s === 1 ? 0 : 1, 1, 280 + 420 * (1 - (1 - s) ** 2)];
     }),
   }),
-  paint(shaded(["#d98f5c", "#b4663a", "#7c4122"], (clay) => `<path d="M318 196 C 306 182, 306 160, 322 152 L 322 144 H 346 L 346 152 C 362 160, 362 182, 350 196 Z" fill="${clay}" stroke="#4f2a14" stroke-width="2" stroke-linejoin="round"/>`)),
+  put("water_pitcher", 332, 196, 56, { ...air, loop: "" }),
 ];
 const SWEEP = 12;
 const broom = shaded(["#f0d28e", "#cf9f52", "#94682c"], (straw) => `<path d="M0 -92 L 0 -26" stroke="#4f3216" stroke-width="5.4" stroke-linecap="round"/><path d="M0 -92 L 0 -26" stroke="#a8743f" stroke-width="3.2" stroke-linecap="round"/><path d="M-6 -28 H 6 L 15 0 C 6 4, -6 4, -15 0 Z" fill="${straw}" stroke="#5b3a1e" stroke-width="1.6" stroke-linejoin="round"/><path d="M-3 -24 L -7 -1 M1 -24 L 1 1 M4 -24 L 9 -1 M-7 -20 H 7" stroke="#94682c" stroke-width="1.2"/>`);
 const sweeps = () => [
   backdrop("home_night"),
   paint(shine(92, 122, 110, "#ffdf9a", 0.75), { loop: "flicker" }),
-  put("oil_lamp", 84, 150, 40, { ...air, loop: "" }),
-  paint(`<path d="M52 150 H 122 V 158 H 52 Z" fill="#b87b45" stroke="#4f3216" stroke-width="2"/><path d="M62 158 V 190 M112 158 V 190" stroke="#7a4c28" stroke-width="7"/>`),
+  put("lamp_on_table", 86, 192, 82, { ...air, loop: "" }),
   walking(SWEEP, [put("young_woman_worried_plum", 164, 190, 114)], [[1, 164, 190], [4.4, 200, 190], [5.4, 200, 190], [9, 236, 190]], { step: 0.7, hop: 1.4, held: [72, 0] }),
   paint(`<g transform="translate(200 192)">${broom}</g>`, {
     around: [200, 104],

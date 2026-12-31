@@ -18,10 +18,16 @@ export const jumpsForJoy = (part, seconds, start, beat) => act({ ...part, hops: 
 
 export function actTogether(parts, seconds) {
   const far = (what, side) => Math.max(0, ...parts.filter((part) => part[what] === side).map((part) => Math.abs(outside(part, side) - part.x)));
+  // When everybody would be gone, they stop near the edge instead, so the page is never left empty.
+  const someoneStays = parts.some((part) => part.name && !part.goes && part.loop !== "");
+  const edge = (side) => {
+    const xs = parts.filter((part) => part.goes === side).map(({ x }) => x);
+    return Math.max(24, side < 0 ? Math.min(...xs) - 46 : 314 - Math.max(...xs));
+  };
   // Nobody jumps at the same moment as someone else.
   let jumping = 0;
   parts = parts.map((part) => { if (!part.hops) return part; const nth = jumping++; return { ...part, start: (part.start ?? 0.8) + (nth % 3) * 0.23, beat: 0.6 + (nth % 3) * 0.07 }; });
-  return parts.map((part) => (acts(part) ? act(part, seconds, part.comes ? far("comes", part.comes) : part.goes ? far("goes", part.goes) : 0) : part));
+  return parts.map((part) => (acts(part) ? act(part, seconds, part.comes ? far("comes", part.comes) : part.goes ? (someoneStays ? far("goes", part.goes) : edge(part.goes)) : 0) : part));
 }
 
 function act(part, seconds, far) {
