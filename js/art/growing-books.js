@@ -2,6 +2,7 @@
 // point, and how it ends. Written like the pages in pages-more-scenes.js, which adds them to theirs.
 import { backdrop, paint } from "./picture-book.js";
 import { starlight, tent, waves } from "./scenery.js";
+import { GROWING_GOSPELS } from "./growing-gospels.js";
 import { boatOf } from "./walks-on-the-water.js";
 import { teachesFromTheBoat } from "./the-storm-is-still.js";
 
@@ -23,6 +24,7 @@ const twoFullBoats = () => ({
 });
 
 export const GROWING = {
+  ...GROWING_GOSPELS,
   "GEN.12": {
     pages: [
       [

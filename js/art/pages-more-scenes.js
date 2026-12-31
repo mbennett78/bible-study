@@ -4817,8 +4817,9 @@ const MORE_SCENES = {
         "mountain_top",
         [
           ["jesus", 114, 122],
-          ["peter_open", 218, 112, { ...LEFT, bows: true }],
-          ["james_son_of_zebedee", 284, 108, LEFT],
+          ["peter_open", 206, 110, { ...LEFT, bows: true }],
+          ["james_son_of_zebedee", 266, 106, LEFT],
+          ["john_apostle", 322, 104, LEFT],
         ],
       ],
     ],

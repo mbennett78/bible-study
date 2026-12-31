@@ -319,7 +319,7 @@ export const NEW_TESTAMENT = {
         "“O woman,” Jesus answers, “your faith is great! Let it be done for you as you desire.” Her daughter is healed from that very hour.",
         "home_room_2",
         [
-          ["young_woman_joyful_plum", 142, 112],
+          ["young_woman_joyful_rust", 142, 112],
           ["girl_joyful", 220, 88, { ...LEFT, hops: true }],
         ],
         { light: 180 },
@@ -486,7 +486,7 @@ export const NEW_TESTAMENT = {
       ],
       [
         3,
-        "All through the day he goes back and hires more. Even late in the afternoon he finds people with no work, and he sends them too.",
+        "He goes back again and again all through the day, and each time he hires more workers.",
         "ancient_city_street",
         [
           ["old_man_joyful", 112, 116, { comes: -1, talks: true }],
@@ -528,12 +528,13 @@ export const NEW_TESTAMENT = {
       ],
       [
         30,
-        "Two blind men by the road call out to Jesus. He feels sorry for them and touches their eyes, and they can see!",
+        "Two blind men are sitting by the road. They call out to Jesus. People tell them to be quiet, but they call even louder!",
         "desert_palm_road",
         [
-          ["jesus", 116, 122],
-          ["sick_man_standing_joyful", 206, 112, { ...LEFT, hops: true }],
-          ["young_man_joyful_rust", 278, 110, { ...LEFT, hops: true, start: 2 }],
+          ["sick_man_sitting_begging", 72, 104, { talks: true }],
+          ["young_man_troubled_blue", 144, 108, { talks: true, start: 4 }],
+          ["man_green", 222, 108, { ...LEFT, talks: true, start: 2 }],
+          ["jesus", 308, 120, { ...LEFT, comes: 1 }],
         ],
       ],
     ],
@@ -648,17 +649,17 @@ export const NEW_TESTAMENT = {
       ],
       [
         29,
-        "She trusts Him. “Because of this answer, you may go,” Jesus tells her. At home she finds that her little girl is well!",
+        "“Because of this answer, you may go,” Jesus tells her. At home she finds that her little girl is well!",
         "home_room_2",
         [
-          ["young_woman_joyful_plum", 142, 112],
+          ["young_woman_joyful_rust", 142, 112],
           ["girl_joyful", 228, 84, { ...LEFT, hops: true }],
         ],
         { light: 228 },
       ],
       [
         32,
-        "People bring a man who cannot hear and can hardly talk. Jesus touches his ears and his tongue. He looks up to heaven and says, “Be opened!”",
+        "People bring a man who cannot hear and can hardly talk. They beg Jesus to put His hand on him.",
         "sea_of_galilee",
         [
           ["jesus", 138, 122],
@@ -671,7 +672,7 @@ export const NEW_TESTAMENT = {
         "sea_of_galilee",
         [
           ["jesus", 92, 120],
-          ["young_man_joyful_rust", 176, 110, { talks: true }],
+          ["young_man_standing_blue", 176, 110, { talks: true }],
           ["man_green", 252, 108, LEFT],
           ["young_woman_joyful_gold", 316, 106, { ...LEFT, hops: true }],
         ],
@@ -2265,7 +2266,7 @@ export const NEW_TESTAMENT = {
       ],
       [
         21,
-        "They go back to cheer up the new believers. Then they sail home and tell all that God has done.",
+        "Then they sail home and tell the church all that God has done.",
         "sea_of_galilee",
         [
           ["paul", 126, 116, { talks: true }],

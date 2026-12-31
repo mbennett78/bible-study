@@ -7,7 +7,7 @@ import { boat, moon, sail, shadow, shine, starlight, waves } from "./scenery.js"
 const LEFT = { flip: true };
 const air = { shade: false };
 const still = { loop: "" };
-const SECONDS = 12;
+export const SECONDS = 12;
 
 /* ---------- The boat, the wind and the waves ---------- */
 const rider = ([name, x, y, size, options]) => put(name, x, y, size, { ...air, loop: "breathe", ...options });
@@ -40,11 +40,11 @@ const onWater = (seconds, name, places, size, { stepping = 0.6, ...options } = {
   return together([rings(sx, sy), put(name, sx, sy, size, { ...air, ...still, ...options })], { pace: "linear", around: [sx, sy], held: where(seconds), at: timeline(seconds)(fromTo(0, seconds, seconds * 8), where) });
 };
 
-const strongWind = () => night(...wind(SECONDS, GUSTS),
+export const strongWind = () => night(...wind(SECONDS, GUSTS),
   boatOf(SECONDS, 184, 142, 1.05, [["john_apostle_sorrow", 126, 168, 92], ["peter_open_sad", 176, 168, 98], ["andrew", 236, 168, 94, LEFT]], () => 0.95),
   near(SECONDS, () => 1));
 
-const comesToThem = () => night(paint(shine(110, 120, 80, "#fff3c4", 0.5), { loop: "glow" }), ...wind(SECONDS, GUSTS),
+export const comesInTheNight = () => night(paint(shine(110, 120, 80, "#fff3c4", 0.5), { loop: "glow" }), ...wind(SECONDS, GUSTS),
   boatOf(SECONDS, 280, 146, 0.86, [["john_apostle_sorrow", 236, 168, 78], ["peter_open_sad", 280, 168, 84], ["man_blue_sad", 322, 168, 78, LEFT]], () => 0.7),
   near(SECONDS, () => 0.7, 172),
   onWater(SECONDS, "jesus", [[0, 34, 158, 0.62], [9.4, 128, 184, 1], [SECONDS, 128, 184, 1]], 112));
@@ -103,8 +103,8 @@ const sinks = () => {
 
 const calmNight = () => [backdrop("calm_sea"), paint(shadow(0.56)), paint(starlight(24, 80), { loop: "glow" }), paint(moon(52, 34, 11))];
 // "And when they had climbed back into the boat, the wind died down." (14:32)
-const CALMS = 11;
-const windStops = () => {
+export const CALMS = 11;
+export const windStops = () => {
   const [from, to] = [1.5, 6];
   const wild = (t) => 0.95 - 0.8 * ease((t - from) / (to - from));
   return [...calmNight(),
@@ -128,7 +128,7 @@ export const walksOnTheWater = (chapter) =>
     { from: 20, words: "Everyone eats until they are full. The disciples pick up twelve baskets of leftovers!", seconds: 9, parts: [backdrop("feeding_twelve_baskets_leftovers")] },
     { from: 22, words: "Jesus sends the disciples ahead in the boat. Then He goes up on the mountain by Himself to pray.", seconds: 10, parts: [backdrop("hills_night"), paint(shine(180, 130, 100, "#fff3c4", 0.5), { loop: "glow" }), someone("jesus_praying", 180, { size: 112 }), paint(starlight(26, 70), { loop: "glow" })] },
     { from: 24, words: "Out on the lake, the wind is strong. The waves push against the little boat, and it is far from land.", seconds: SECONDS, parts: strongWind() },
-    { from: 25, words: "That night Jesus walks on the water toward His friends in the boat, and they are frightened. He says, “Take courage! It is I. Do not be afraid.”", seconds: SECONDS, parts: comesToThem() },
+    { from: 25, words: "That night Jesus walks on the water toward His friends in the boat, and they are frightened. He says, “Take courage! It is I. Do not be afraid.”", seconds: SECONDS, parts: comesInTheNight() },
     { from: 28, words: "“Lord, if it is You,” Peter says, “command me to come to You on the water.”", seconds: SECONDS, parts: peterAsks() },
     { from: 29, words: "“Come,” says Jesus. Peter climbs down out of the boat, and he walks on the water toward Jesus!", seconds: STEPS, parts: stepsOut() },
     { from: 30, words: "But then Peter looks at the strong wind. He is afraid, and he begins to sink. “Lord, save me!” he cries.", seconds: SINKS, parts: sinks() },

@@ -8665,8 +8665,41 @@ const OLD_TESTAMENT = {
     [
       [
         4,
-        "King Nebuchadnezzar dreams of a huge tree that is cut down. Daniel tells him that he is the tree, and that he should turn away from doing wrong.",
+        "King Nebuchadnezzar is resting in his palace. One night he has a dream, and it frightens him.",
+        "palace_night",
+        [["nebuchadnezzar_startled", 180, 118, { shakes: true }]],
+      ],
+      [
+        8,
+        "None of his wise men can tell him what it means. At last Daniel comes, and the king tells him the dream.",
+        "palace_throne",
+        [
+          ["nebuchadnezzar_startled", 108, 118, { talks: true }],
+          ["daniel", 240, 112, { flip: true, comes: 1 }],
+        ],
+      ],
+      [
+        10,
+        "In the dream there is a huge tree. Its top reaches the sky, and birds and animals make their homes there. Then a voice says to cut it down.",
         greatTree,
+      ],
+      [
+        22,
+        "Daniel says that the king is that tree. He has grown great and strong, but he must learn that God rules over everything.",
+        "palace_throne",
+        [
+          ["nebuchadnezzar_startled", 108, 118],
+          ["daniel", 232, 112, { flip: true, talks: true }],
+        ],
+      ],
+      [
+        27,
+        "Daniel asks him to stop doing wrong and to be kind to people in need.",
+        "palace_throne",
+        [
+          ["nebuchadnezzar_angry", 108, 118],
+          ["daniel", 232, 112, { flip: true, talks: true }],
+        ],
       ],
       [
         28,
@@ -8694,10 +8727,20 @@ const OLD_TESTAMENT = {
       ],
       [
         34,
-        "At last he looks up to heaven, and his mind comes back. He praises God, the King of heaven, and he gets his kingdom back.",
+        "At last he looks up to heaven, and his mind comes back.",
         "desert_road_dawn",
         [["nebuchadnezzar_awed", 180, 122, { bows: true }]],
         { light: 180 },
+      ],
+      [
+        36,
+        "He is king again! Now he praises the King of heaven. He says that everything God does is right.",
+        "palace_throne",
+        [
+          ["nebuchadnezzar_awed", 150, 122, { talks: true }],
+          ["daniel", 256, 110, { flip: true }],
+        ],
+        { light: 150 },
       ],
     ],
   ],
