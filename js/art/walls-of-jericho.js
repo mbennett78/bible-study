@@ -22,6 +22,16 @@ const sound = (seconds, x, y, start, times = 5) =>
     });
   });
 
+// "Praise Him with the sound of the horn; praise Him with the harp and lyre." (Psalm 150:3)
+export const PRAISE = 11;
+export const hornAndHarp = () => [
+  backdrop("green_pasture"),
+  ...priest(92, 194, 112, { loop: "" }),
+  ...sound(PRAISE, 134, 112, 1),
+  put("harp", 196, 194, 62, { loop: "" }),
+  someone("david", 268, { size: 112, ...LEFT }),
+];
+
 // The people in a line: soldiers first, then the priests with their horns, the ark, and the rest behind.
 const LINE = [
   ["joshua_armored_neutral", 0, 1],
