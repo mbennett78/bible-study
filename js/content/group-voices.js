@@ -170,54 +170,100 @@ export const GROUP_VOICES = {
       },
     },
     "JOB.3": {
-      outside: {
-        title: "Another man who asked why",
-        read: "Job wasn't the only one in the ancient world to ask why good people suffer. A poem from Mesopotamia tells of a wealthy official who falls ill. He prays, and his gods don't answer. His heirs carry off his belongings while he is still alive.",
-        more: "In the end he is healed, and he praises the god Marduk. Joshua J. Mark points out what the two works share: a man who hasn't earned his trouble, and who won't curse his god. He also quotes the scholar Samuel Noah Kramer, who thought the older poem “in no way compares” with Job in breadth, but valued it as an early attempt to put human suffering into words.",
-        by: "Joshua J. Mark writes for World History Encyclopedia, a free history site.",
-        from: [
-          {
-            who: "Joshua J. Mark, World History Encyclopedia, January 20, 2023",
-            url: "https://www.worldhistory.org/article/226/the-ludlul-bel-nimeqi---not-merely-a-babylonian-jo/",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "JOB.1",
+        verses: "13-22",
+        title: "A man who asked why",
+        quote: "The LORD gave, and the LORD has taken away. Blessed be the name of the LORD.",
+        read: "After Genesis 11, this study turns to the book of Job. The book doesn't say when Job lived. Many readers place him around the time of Abraham, because his wealth is counted in animals and servants, he lives a very long time, and he offers sacrifices for his own family, without a priest. Scholars have suggested many different dates for when the book was written.\nChapters 1 to 3 tell what happens to him. Job is a good man, and the Bible says so three times. In one day he loses his animals, his servants, and all ten of his children. Then he loses his health. The reader hears a conversation in heaven about it. Job never does.\nAt first he grieves and worships. Three friends come, and they sit on the ground with him for seven days without a word. Then Job speaks, and it all pours out. He wishes that he had never been born. As you read, notice that the Bible doesn't hurry him, and that it keeps every word he says.",
+        asks: [
+          ["Look closely", "Read Job 1:20–22 and 2:11–13. What do Job and his friends do before anyone tries to explain anything?"],
+          ["Then and now", "People have asked why good people suffer for as long as there has been writing. Where do you hear that question today?"],
+          ["Think it through", "How does knowing what was said in heaven change the way you read Job's words in chapter 3?"],
+          ["Compare", "James remembers Job for his perseverance. After reading chapter 3, what do you think perseverance can look like?"],
+          [
+            "Your own life",
+            "What question would you ask God, if you knew that He wouldn't be angry with you for asking?",
+            "If you feel the way Job does in chapter 3, please don't carry it alone. Call or text someone you trust today. In the United States you can call or text 988 at any hour.",
+          ],
         ],
+        outside: {
+          before: 2,
+          title: "Another man who asked why",
+          read: "Job wasn't the only one in the ancient world to ask this question. A poem from Mesopotamia tells of an important official who falls ill, though he has been faithful to his gods. He prays, and they don't answer. The experts can't help him. His heirs carry off his belongings while he is still alive.",
+          more: "The poem was told and retold for a very long time. There is a short version in Sumerian and a much longer one in Babylonian, with about 480 lines. In the end the god Marduk sends someone to heal the man, and he gives praise.\nJoshua J. Mark, who writes about ancient history, points out what the poem shares with Job. Neither man has earned his trouble, and neither one will curse his god. The scholar Samuel Noah Kramer called the older version “man's first recorded attempt” to deal with human suffering. There are differences, too. Job isn't told at the end why it happened. And in Job there is one God, who made everything, and Job speaks straight to Him.",
+          by: "Joshua J. Mark writes for World History Encyclopedia, a free history site.",
+          from: [
+            {
+              who: "Joshua J. Mark, World History Encyclopedia, January 20, 2023",
+              url: "https://www.worldhistory.org/article/226/the-ludlul-bel-nimeqi---not-merely-a-babylonian-jo/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JAS.5",
+          verses: "7-11",
+          title: "How Job was remembered",
+          read: "Many centuries later, James writes to Christians who are having a hard time. He tells them to be patient, and he gives them the picture of a farmer, who has to wait for the rain and can't hurry the crop.\nThen he reminds them of someone they already know. “You have heard of Job's perseverance,” he says, “and have seen the outcome from the Lord. The Lord is full of compassion and mercy.” James had read the whole book, with the terrible day, the long silence, and the bitter words. The word he chose for Job was perseverance.",
+        },
+        side: {
+          before: 5,
+          title: "What it means to hold on",
+          read: "We might think that a person of strong faith would never talk the way that Job does in chapter 3. But James looks back at that same man and holds him up as an example.\nSo holding on to God doesn't mean staying calm, and it doesn't mean pretending. Job weeps, he complains, and he asks why again and again. What he doesn't do is walk away. He keeps on bringing it to God. That is the response to learn from him.\nHis friends show us something, too. For seven days they do the best thing that they will do in the whole book. They come, they sit down, and they don't try to explain it.",
+        },
+        live: {
+          try: "Go and sit with someone who is having a hard time, or call them. You don't need to have anything wise to say.",
+          pray: "Tell God one thing that you don't understand. You don't have to tidy it up first.",
+        },
       },
-      asks: [
-        [
-          "Think it through",
-          "We hear what is said in heaven in chapters 1 and 2, and Job never does. How does knowing that change the way you read chapter 3?",
-        ],
-        [
-          "Then and now",
-          "People have asked why the innocent suffer for thousands of years. Where do you hear that question today, and what kind of answer are people hoping for?",
-        ],
-      ],
-      live: "Write down one honest question for God. You don't have to answer it yet.",
     },
     "JOB.7": {
       at: "JOB.4",
-      outside: {
-        title: "A loom that waited 3,500 years",
-        read: "Job says that his days are “swifter than a weaver’s shuttle” (7:6). Archaeologists in Spain have now studied a loom from about 3,500 years ago. A fire brought the building down on top of it, and that is what saved it: pine frame, clay weights and all.",
-        more: "The weights are lighter than usual for that time and place, about 200 grams each. Researchers think that it may have been used for finer cloth, perhaps of wool. Looms are mostly wood and thread, so they hardly ever last. The textile scholar Karina Grömer called it “really remarkable” to find one just as it was standing. Job's words come from a world where everybody knew how fast that shuttle flew.",
-        from: [
-          {
-            who: "Ryley Graham, Smithsonian Magazine, March 24, 2026",
-            url: "https://www.smithsonianmag.com/smart-news/a-bronze-age-loom-sheds-new-light-on-mediterranean-textile-practices-180988426/",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "JOB.6",
+        verses: "14-30",
+        title: "The friend who explained",
+        quote: "A despairing man should have the kindness of his friend",
+        read: "In Job 4 to 7, the silence ends. Eliphaz is the first of the three friends to speak. In those days, wisdom was something that older people gathered by watching life and handed on in sayings, and that is what he does here.\nHe starts out kindly. He reminds Job of the many people that Job has helped. Then he explains. He says that, as far as he has seen, innocent people don't come to ruin, and those who plant trouble harvest it. He tells Job to turn to God, and then everything will be all right. Some of it sounds wise, and other parts of the Bible say similar things. But he is saying it to a man who has just buried ten children and hasn't done anything to deserve it.\nJob's answer is full of things from everyday life in his world, such as a weaver's loom, a caravan looking for water, and a hired man waiting for his pay. As you read, notice what he is asking his friend for.",
+        asks: [
+          ["Look closely", "Read Job 6:14–21. What does Job compare his friends to, and why?"],
+          ["Then and now", "What would you point to today to say how quickly life goes by?"],
+          ["Compare", "How is what Jesus does with Mary different from what Eliphaz does with Job?"],
+          ["Your own life", "When you were hurting, what did someone say or do that helped?"],
+          ["Take a step", "Who do you know that needs company more than answers?", "You may not be able to fix it, and that's all right."],
         ],
+        outside: {
+          before: 2,
+          title: "A loom that waited 3,500 years",
+          read: "Job says that his days are “swifter than a weaver’s shuttle” (7:6). The shuttle is the piece that carries the thread back and forth across a loom. Archaeologists in Spain have studied a loom that is about 3,500 years old. A fire brought the roof down on it, and that is what saved it.",
+          more: "Looms are mostly wood and thread, so they hardly ever last. This one still had pieces of its pine frame, its ropes, and the clay weights that pulled the threads tight. The textile scholar Karina Grömer called it “really remarkable” to find one like that.\nIt stood in a space that several homes shared, and the researchers think that families may have worked at it together. That helps us hear Job's words the way that his friends would have. Everybody knew the sound of a loom, and how fast the shuttle flew. They also knew what happened when the thread ran out. In that same verse Job says that his days “come to an end without hope.”",
+          from: [
+            {
+              who: "Ryley Graham, Smithsonian Magazine, March 24, 2026",
+              url: "https://www.smithsonianmag.com/smart-news/a-bronze-age-loom-sheds-new-light-on-mediterranean-textile-practices-180988426/",
+            },
+          ],
+        },
+        connect: {
+          before: 3,
+          at: "JHN.11",
+          verses: "17-37",
+          title: "“Jesus wept”",
+          read: "Lazarus has died, and Jesus comes to see his two sisters. Both of them say the same thing to Him: “Lord, if You had been here, my brother would not have died.”\nHe doesn't scold either one. Martha wants to talk, and He talks with her about the resurrection. When Mary comes, she falls down at His feet, crying. He doesn't explain anything to her. He is “deeply moved in spirit and troubled,” and He asks where they have laid Lazarus. Then John writes the shortest verse in many of our Bibles: “Jesus wept.” In a few minutes He is going to raise Lazarus from the dead. He already knows that, and He cries with them anyway.",
+        },
+        side: {
+          before: 4,
+          title: "Explaining, or staying close",
+          read: "Eliphaz had an answer, and he gave it to a man who needed a friend. He was so sure of how the world works that he couldn't hear that Job was different. At the end of the book, God tells him that he hasn't spoken rightly (42:7).\nJesus really did have the answer, and He still wept first. His is the better way to comfort someone. He paid attention to each sister and gave each of them what she needed.\nThis doesn't make Eliphaz a bad friend in every way. He came a long way, and he sat on the ground for a week. But when we're with someone who is hurting, it helps to remember which part of his visit did Job some good.",
+        },
+        live: {
+          try: "Ask a friend who is having a hard time, “Do you want advice, or just company?” Then go by the answer.",
+          pray: "Pray for someone who is grieving, by name. Ask God to help you listen well.",
+        },
       },
-      asks: [
-        [
-          "Then and now",
-          "Job reaches for things he sees every day: a shuttle, a breath, streams that dry up (6:15). What would you point to today to say how fast life goes, or how it feels when a friend lets you down?",
-        ],
-        [
-          "Think it through",
-          "Eliphaz speaks in chapters 4 and 5, and Job answers in 6 and 7. What does Job seem to need from his friend? What does he get?",
-        ],
-      ],
-      live: "Ask a friend who is having a hard time, “Do you want advice, or just company?” Then go by the answer.",
     },
     "JOB.11": {
       at: "JOB.9",
@@ -1468,26 +1514,59 @@ export const GROUP_VOICES = {
       },
     },
     "GEN.14": {
-      outside: {
-        title: "Learning helps, but not right away",
-        read: "Abram is seventy-five when he sets out for a place he hasn't seen. Two studies published in 2025 followed older adults through the first years of the pandemic. Those who kept on learning new skills were less likely to say that they felt lonely or depressed.",
-        more: "It didn't feel good at once. While they were learning, they weren't always happier than anyone else. A year later, though, they were handling stress better than people who hadn't tried anything new. In one of the studies, people over 58 had taken up drawing, photography or a language before the hard years came. The effort they had already made seemed to help carry them through.",
-        by: "The studies come from the University of California, Riverside. Lilian Azer was the lead author, with the psychologist Rachel Wu.",
-        from: [
-          {
-            who: "Jules Bernstein, UC Riverside News, August 6, 2025",
-            url: "https://news.ucr.edu/articles/2025/08/06/seniors-mental-health-payoff-staying-curious",
-          },
+      guide: {
+        heading: "The whole person",
+        at: "GEN.13",
+        verses: "1-18",
+        title: "A closed fist and an open hand",
+        quote: "If you go to the left, I will go to the right; if you go to the right, I will go to the left.",
+        read: "In Genesis 12 to 14, God calls Abram to leave home, and Abram goes. These chapters show him at some of his worst moments, and also at some of his best.\nFirst there is a famine, and he goes to Egypt to stay alive. He is afraid that someone will kill him to take his wife, so he asks Sarai to say that she is his sister. It keeps him safe, and it puts her in danger. She is taken into Pharaoh's house, and it is God who gets her out.\nIn the next chapter he has another problem. He and his nephew Lot have so many animals that the land can't feed them all. Abram is older, and God has promised the land to him. He could have chosen first. Instead he lets Lot choose, and Lot takes the green valley. It's the same man, and he is facing the same kind of worry about having enough. As you go through this study, notice what fear does to him, and what trust does.",
+        asks: [
+          ["Look closely", "Read Genesis 12:11–13 and then 13:8–9. What is Abram trying to protect each time?"],
+          ["Mind", "Where do you see fear narrowing what Abram can think about in Egypt?"],
+          ["Compare", "What does the widow have in common with Abram in the famine, and what does she do differently?"],
+          ["Body and mind", "How can you tell, in your body or in your thoughts, when the fear of not having enough has taken hold of you?"],
+          [
+            "Your own life",
+            "What could you hold a little more loosely this week?",
+            "It doesn't have to be money. It can be time, or credit, or getting to choose first.",
+          ],
+          [
+            "Pull it together",
+            "What do you think helped Abram open his hand in chapter 13?",
+            "Before he spoke to Lot, he had gone back to the place where he built his altar, and he “called on the name of the LORD” (13:4).",
+          ],
         ],
+        outside: {
+          before: 2,
+          title: "What “not enough” does to the mind",
+          read: "Eldar Shafir is a psychologist who studies what happens when people don't have enough of something, whether it is money, time, or company. He and the economist Sendhil Mullainathan found that it takes up room in the mind. He calls it tunneling. The thing we are short of is all that we can see, and there is less left over for everything else.",
+          more: "In one study, they tested sugarcane farmers in India twice. Before the harvest, money was short, and after the harvest there was plenty. They were the same people, but they scored much lower before the harvest, by about as much as ten points on an IQ test.\nThis doesn't mean that people who are short of money aren't smart or don't care. It means that worry is heavy, and it leaves anyone with less to think with. It can push us into choices that help today and hurt tomorrow. Shafir's advice is to build in a little room, such as some savings, or a few quiet minutes in the day that he calls “having a meeting with yourself.”",
+          by: "Eldar Shafir teaches psychology at Princeton University and helped write the book Scarcity.",
+          from: [
+            {
+              who: "Amy Novotney, Monitor on Psychology, American Psychological Association, February 2014",
+              url: "https://www.apa.org/monitor/2014/02/scarcity",
+            },
+          ],
+        },
+        connect: {
+          before: 3,
+          at: "1KI.17",
+          verses: "7-16",
+          title: "The last of the flour",
+          read: "This is another famine, hundreds of years later. There has been no rain, and God sends the prophet Elijah to a widow in a town called Zarephath. When he finds her, she is picking up sticks to cook one last meal for herself and her son. All she has is a handful of flour and a little oil.\nElijah asks her to make him a small loaf first. He tells her not to be afraid, because God has said that the flour and the oil won't run out. She goes and does it. “So she went and did according to the word of Elijah,” the Bible says, “and there was food every day” for all of them.",
+        },
+        side: {
+          before: 4,
+          title: "What fear does, and what trust does",
+          read: "In Egypt, Abram was afraid, and fear closed his hand. He could think only about staying alive, and somebody else paid for it. The widow had more reason to be afraid than he did. But she trusted what God had said, and she opened her hand.\nHers is the better response, and by chapter 13 Abram shows it, too. He lets Lot have the best land, because he believes that God will take care of him.\nTrust doesn't mean pretending that there is plenty. The widow counted her flour, and she knew how little there was. It means that fear doesn't get to make the decision. And the time in Egypt was one bad moment, not the whole man. God stayed with Abram, and He kept teaching him.",
+        },
+        live: {
+          try: "Let someone else choose first this week, and don't mention that you did.",
+          pray: "Tell God what you're afraid of running out of. Ask Him for enough for today.",
+        },
       },
-      asks: [
-        ["Mind", "What is something new you did that was hard at first and good for you later? What kept you at it?"],
-        [
-          "Connect it",
-          "In chapter 12 Abram is afraid, and has Sarai say that she is his sister. In chapter 13 he lets Lot choose the land first. What do you think might have changed in him in between?",
-        ],
-      ],
-      live: "Spend ten minutes on something you're not good at yet.",
     },
     "GEN.18": {
       outside: {
@@ -2718,6 +2797,60 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "GEN.14": {
+      guide: {
+        heading: "Look closely",
+        at: "GEN.14",
+        verses: "11-24",
+        title: "Not even a sandal strap",
+        quote: "I will not accept even a thread, or a strap of a sandal, or anything that belongs to you",
+        read: "Genesis 12 to 14 begins with a promise. God tells Abram that he will be blessed, and that he will be a blessing to others. So this is a good place to ask whether he is.\nIn chapter 14, four kings go to war against five. The city of Sodom loses, and the winners carry off everything in it, along with Lot, Abram's nephew. This is the same Lot who took the best land for himself. Abram could have said that Lot had made his own choice. He takes 318 men and goes after him, and he brings everyone home.\nTwo kings come out to meet him. Melchizedek, a priest of God Most High, blesses him and says that it was God who gave him the victory. Abram gives him a tenth of everything. The king of Sodom offers to let him keep the goods. Abram won't take so much as a thread. As you read, look for the two great commandments, to love God and to love your neighbor, in what Abram does and in what he turns down.",
+        asks: [
+          ["Look closely", "Read Genesis 14:14–16. Who does Abram bring back besides Lot?"],
+          ["What it means", "What reason does Abram give the king of Sodom for refusing the goods?", "Read what he says in 14:22–24."],
+          ["Think it through", "What do you think is gained when a person does something good and doesn't cash in on it?"],
+          ["Compare", "Elisha and Gehazi are looking at the same silver. What does each one see?"],
+          [
+            "Your own life",
+            "When do you find it hardest to do good without getting something for it?",
+            "It might be money. More often it's thanks, or credit, or a favor that we expect back.",
+          ],
+          ["Pull it together", "How does Abram's love for God show in the way he treats Lot and the people of Sodom?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Sold for a dollar",
+          read: "A hundred years ago, a child with type 1 diabetes didn't have long to live. In January 1922, a boy in Toronto named Leonard Thompson was given a new medicine called insulin. He was 14, and he had been sick for three years. “The boy became brighter, more active, looked better and said he felt stronger,” says one account. In time he went home.",
+          more: "Insulin had been found by Frederick Banting and Charles Best, with James Collip and John Macleod. It could have made them very rich. Instead, Banting, Best and Collip sold their patent to the University of Toronto, and each of them was paid one dollar. The paper that they signed still exists.\nThe next year Banting and Macleod won the Nobel Prize. They thought that the other two should have been included, so they shared the prize money with them. The story didn't end perfectly. Companies went on to earn a great deal from insulin, and it can still be hard for some people to afford. But on that day, the men who had found it chose not to be the ones who got rich.",
+          from: [
+            {
+              who: "The Nobel Prize, November 13, 2024",
+              url: "https://nobelprize.org/the-miracle-discovery-that-reversed-the-diabetes-death-sentence",
+            },
+            {
+              who: "Caroline Wazer, Snopes, June 17, 2024",
+              url: "https://ca.news.yahoo.com/fact-check-claim-scientist-sold-130000852.html",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "2KI.5",
+          verses: "14-27",
+          title: "The servant who ran after the silver",
+          read: "Naaman was a commander from Syria who had a skin disease. The prophet Elisha told him to wash in the Jordan River, and he was healed. He came back full of thanks, and he wanted to give Elisha a gift. Elisha wouldn't take it. God had healed Naaman, and it hadn't cost anything.\nElisha's servant, Gehazi, thought that was a waste. He ran after Naaman and made up a story about two visitors who needed help. Naaman was happy to give him silver and clothing. Gehazi hid it in the house. When Elisha asked where he had been, he said that he hadn't gone anywhere. But Elisha knew.",
+        },
+        side: {
+          before: 5,
+          title: "A gift, or a price",
+          read: "Abram and Elisha both had a chance to be paid for something that God had done. They both said no. They wanted it to be clear who deserved the thanks. Gehazi saw the same chance, and all he could see was what he might get out of it. He used Naaman's gratitude, and then he lied about it.\nAbram's and Elisha's is the better way. It isn't wrong to be paid for your work, and Abram makes sure that his friends get their share. But some good things lose their meaning when we put a price on them. Abram loved God, so he gave Him the credit. He loved Lot, so he went after him, and he never sent a bill.",
+        },
+        live: {
+          try: "Help someone this week, and when they offer you something for it, say, “I was glad to.”",
+          pray: "Thank God for something good that you had no part in earning.",
+        },
+      },
+    },
   },
   audience: {
     "GEN.9": {
@@ -2826,6 +2959,60 @@ export const GROUP_VOICES = {
           before: 5,
           title: "Scattered, and gathered",
           read: "At Babel, people who had been close suddenly became strangers. In Jerusalem, strangers suddenly understood the same good news. Many readers have seen the second story as an answer to the first.\nLook at how God does it. He doesn't make the visitors learn the disciples' language. He has the disciples speak in theirs. God goes to where the people are.\nThat is something we can do, too. The travelers in China didn't wait for others to learn English. They opened the book, and they were willing to get it wrong. When we want to understand someone, the better question isn't why they don't talk like us. It's what we could do to come closer.",
+        },
+      },
+    },
+    "GEN.14": {
+      guide: {
+        heading: "Inside the scene",
+        at: "GEN.12",
+        verses: "10-20",
+        title: "The one nobody asked",
+        quote: "Please say you are my sister",
+        read: "Genesis 12 to 14 is usually told as Abram's story. God calls him, and he goes. But he isn't alone. His wife, Sarai, leaves home, too. She sleeps in the same tents, walks the same roads, and goes hungry in the same famine.\nWhen they get near Egypt, Abram is afraid that someone will kill him to have her. He asks her to say that she is his sister. Soon Pharaoh's men notice how beautiful she is, and she is taken into the palace. Abram is given sheep, cattle, donkeys, servants and camels.\nRead it again and listen for Sarai. She doesn't say one word in this chapter. The Bible doesn't tell us if she agreed to the plan, or what those days were like for her. She may have been frightened, or angry, or she may have thought that she was saving her husband's life. As you read, stand next to her in that palace, and notice who is thinking of her.",
+        asks: [
+          ["Look closely", "Read Genesis 12:10–20. Who makes the decisions about Sarai in this story?"],
+          ["Change places", "If you could have a few minutes with Sarai in the palace, what would you ask her?"],
+          ["Think it through", "Why do you think it helps a person just to be asked?"],
+          ["Compare", "Sarai and Esther are both taken into a king's palace. What does Esther have that Sarai doesn't?"],
+          [
+            "Your own life",
+            "Who in your life is always there, and hardly ever gets asked?",
+            "In Genesis 12:17 God acts, and the Bible says that it was “because of Abram's wife Sarai.”",
+          ],
+        ],
+        outside: {
+          before: 3,
+          title: "“The gift of listening”",
+          read: "In 2003 Dave Isay started StoryCorps. Two people who know each other sit down in a small booth, and one of them asks the other about their life. The conversation is recorded, and a copy can be kept at the Library of Congress. Isay says that people cry in almost every one, because we are so seldom listened to that closely.",
+          more: "The question that opens people up the most, he says, is some form of this one: Is there anything you've wanted to tell me that you haven't told me before? One grandmother used it to tell something painful from her childhood that she had never told anybody. Later she had the recording played at her ninetieth birthday party.\nA man named George Caywood was interviewed by his daughter. In that booth he talked about his father's death by suicide. According to Isay, nobody had ever asked him about it before. The people who loved him may have thought that it was kinder not to. “The greatest gift you can give,” Isay says, “is this gift of listening.”",
+          by: "Dave Isay is a radio producer and the founder of StoryCorps.",
+          from: [
+            {
+              who: "Andrea Sachs, TIME, December 11, 2007",
+              url: "https://time.com/archive/6908630/dave-isay-tell-me-a-story/",
+            },
+            {
+              who: "Democracy Now!, December 3, 2007",
+              url: "https://www.democracynow.org/2007/12/3/listening_is_an_act_of_love",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "EST.4",
+          verses: "8-17",
+          title: "Another woman in a palace",
+          read: "Esther lives more than a thousand years later. She is a young Jewish woman who has been taken into the house of the king of Persia, and now she is the queen. A law has been made to destroy her people.\nHer cousin Mordecai sends her a message. He tells her everything, and he urges her to speak to the king. She answers that she could be put to death for going in without being called. They send messages back and forth. At last it is Esther who decides what will be done. She asks all the Jews in the city to fast for her, and she says, “If I perish, I perish!”",
+        },
+        side: {
+          before: 5,
+          title: "Talked about, or talked with",
+          read: "Both women are in danger in a king's house. Around Sarai, the men talk about her. Abram decides, the officials praise her, Pharaoh takes her in, and nobody asks. Mordecai talks with Esther. He tells her the truth, he listens to what she is afraid of, and he leaves the choice with her.\nMordecai's is the better way to treat a person. Abram was afraid, and in that moment he saw what Sarai could do for him and not what it might do to her.\nNobody in Egypt was looking out for Sarai, but God was. He saw her, and He acted for her sake. When we learn to notice the person who hasn't been asked, we're learning to see people the way He does.",
+        },
+        live: {
+          try: "Ask someone you know well, “Is there anything you've wanted to tell me that you haven't?” Then just listen.",
+          pray: "Ask God to bring to mind someone who has been overlooked, and to show you how to notice them.",
         },
       },
     },

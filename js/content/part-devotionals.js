@@ -74,28 +74,24 @@ export const PARTS = {
       verses: "1-9",
       title: "Called to go",
       quote: "Leave your country, your kindred, and your father’s household, and go to the land I will show you.",
-      read: "This is where the story narrows from the whole world to one family. In Abram's world, most of a person's safety came from family and land. He's asked to walk away from both with a promise in his hands. He goes at the pace of people and animals, and stops along the way to build altars.",
+      read: "Genesis 12 to 14 is where the story narrows. Until now it has been about the whole world. From here on it follows one family, and it starts with a man named Abram, who is seventy-five years old.\nIn Abram's world, your family and your land were your safety. They fed you, protected you, and buried you. There were no police to call, and there was no bank. God asks Abram to leave all of that, and He doesn't tell him where he is going. He says only that He will show him.\nAbram goes. He walks at the pace of his animals, from Haran down through Canaan, and he stops along the way to build altars. It doesn't all go well. A famine sends him to Egypt, where he is afraid and hides the truth about his wife. Later there is a quarrel over grazing land, and then a war. As you follow him, notice what he carries with him from place to place, and what he has had to leave behind.",
       asks: [
-        ["A way in", "Abram is told to leave three things in verse 1. Which would be the hardest for you, and why?"],
-        [
-          "Then and now",
-          "Salopek ends up mailing back a key, and Abram leaves his father's household. What do you think each of them gains by going slowly, and what does each give up?",
-        ],
-        [
-          "Connect it",
-          "Jacob leaves home, too, but in trouble (Genesis 28:10–15). Compare what God promises each of them. What is the same, and what do you make of that?",
-        ],
+        ["Look closely", "Read Genesis 12:1–9. What does God ask Abram to do, and what does He promise to do Himself?"],
+        ["Then and now", "What makes a person feel safe today, the way that family and land did in Abram's time?"],
+        ["Compare", "Abram and Jacob both leave home. How are their reasons for leaving different?"],
+        ["Your own life", "When have you had to start on something before you knew how it would turn out?"],
         [
           "Pull it together",
-          "Think of Noah, Abram, Jacob and Joseph. How would you finish the sentence “To walk with God is…”, and which verse would you point to?",
+          "What would it look like to trust God with only the next step?",
+          "Abram never got a map. He got a promise, and he was told where to go next.",
         ],
       ],
       outside: {
         before: 2,
         title: "Three miles an hour",
-        read: "In January 2013 the writer Paul Salopek set out from Ethiopia to walk about 24,000 miles across the world. He writes that at three miles an hour, time itself starts to feel different. He carried the key to a house on another continent, and in the end he mailed it back.",
-        more: "Salopek has walked through India, Pakistan, Myanmar and part of China, among other places. What stays with him is mostly people: farmers in Yunnan who shared fruit at harvest time, and friends in Islamabad who insisted on dressing him for a wedding. The key had reminded him of home. After months and years on foot, it no longer had a use.",
-        by: "Paul Salopek is a journalist who was born in the United States, grew up in Mexico, and has won two Pulitzer Prizes.",
+        read: "In January 2013 a writer named Paul Salopek set out from Ethiopia on foot. He planned to walk about 24,000 miles, along the paths that people took when they first spread across the world. He says that at three miles an hour, even time begins to feel different.",
+        more: "He has walked through India, Pakistan, Myanmar and part of China, among other places. What stays with him is mostly the people. Farmers in China shared their fruit with him at harvest time. Friends in Pakistan insisted on dressing him for a wedding.\nFor a long time he carried the key to a house on another continent. It reminded him that he had a home. After years on the road, it didn't open anything that he needed any more, and he mailed it back. Abram's world was far from ours, but walking is still walking. It's slow, you depend on the people you meet, and you can carry only so much.",
+        by: "Paul Salopek is a journalist who has won two Pulitzer Prizes.",
         from: [
           {
             who: "Paul Salopek, “Walking Lessons,” National Geographic's Out of Eden Walk, January 2022",
@@ -103,10 +99,28 @@ export const PARTS = {
           },
         ],
       },
+      connect: {
+        before: 3,
+        at: "GEN.28",
+        verses: "10-22",
+        title: "His grandson on the same road",
+        read: "Many years later, Abram's grandson Jacob makes the trip the other way. He is going from Canaan back to Haran, where Abram had come from. He isn't going because God called him. He has cheated his brother, and he is running for his life.\nHe stops for the night and sleeps with a stone under his head. In a dream God speaks to him, and He gives Jacob the same promises that He gave to Abram: the land, a great many children, and a blessing for all the families of the earth. Then God adds something. “I am with you,” He says, “and I will watch over you wherever you go.”",
+      },
+      side: {
+        before: 4,
+        title: "One left in faith, and one left in trouble",
+        read: "Abram left because God told him to. Jacob left because of what he had done. Abram's is the better way to set out. He heard what God said, and he went.\nBut the promise is the same for both of them, and that tells us something about God. He keeps His word to Jacob even when Jacob hasn't earned it. The letter to the Hebrews says that Abram went “without knowing where he was going” (11:8). What he did know was who had called him. All through this study you'll see people with very little idea of what comes next. The ones who do well are the ones who hold on to the God who goes with them.",
+      },
       live: {
         try: "Walk somewhere this week that you'd usually drive. Notice what you see at that speed.",
         pray: "Tell God about a step you haven't taken yet, and what makes it hard to take.",
       },
+      was: [
+        "Abram is told to leave three things in verse 1. Which would be the hardest for you, and why?",
+        "Salopek ends up mailing back a key, and Abram leaves his father's household. What do you think each of them gains by going slowly, and what does each give up?",
+        "Jacob leaves home, too, but in trouble (Genesis 28:10–15). Compare what God promises each of them. What is the same, and what do you make of that?",
+        "Think of Noah, Abram, Jacob and Joseph. How would you finish the sentence “To walk with God is…”, and which verse would you point to?",
+      ],
     },
     at: "GEN.28",
     think: [
