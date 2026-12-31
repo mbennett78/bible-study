@@ -46,7 +46,7 @@ export default {
     quote: "for the people had a mind to work.",
     read: "People stand around and make jokes about the wall: even a fox could knock it down. Nehemiah prays, posts a guard and keeps building. Halfway is a hard place to be. They're tired, and there's still so much rubble.",
     reflect: "What is the rubble in your way?",
-    extra: [{ about: "With others", ask: "They worked beside their own families, near their own homes. What needs building near yours?" }],
+    extra: [{ about: "Building the wall", ask: "They worked beside their own families, near their own homes. What needs building near yours?" }],
     more: [
       {
         who: "Orange View Church of Christ",

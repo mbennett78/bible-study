@@ -2,6 +2,11 @@
 import { makeBook } from "./make.js";
 
 const sources = {
+  web_siloam_dam: { text: "Siloam Dam study, Weizmann Institute of Science and Israel Antiquities Authority, EurekAlert (August 2025)", url: "https://www.eurekalert.org/news-releases/1096223" },
+  web_capernaum_syn: { text: "The Synagogue at Capernaum, Jewish Virtual Library", url: "https://jewishvirtuallibrary.org/history-wing/ancient-jewish-history/miscellaneous/the-synagogue-at-capernaum" },
+  web_bethesda: { text: "The Bethesda Pool, Site of One of Jesus' Miracles, Biblical Archaeology Society", url: "https://www.biblicalarchaeology.org/daily/biblical-sites-places/jerusalem/the-bethesda-pool-site-of-one-of-jesus-miracles/" },
+  web_samaritans: { text: "Samaritans, World History Encyclopedia", url: "https://www.worldhistory.org/Samaritans/" },
+  web_reina: { text: "Stone Vessel Workshop Discovered in Galilee, Archaeology Magazine (2017)", url: "https://archaeology.org/news/2017/08/10/170810-galilee-stone-vessels/" },
   web_karma: { text: "Karma, Encyclopedia.com", url: "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/karma" },
   com_john_19_39: { text: "Commentaries on John 19:39, Bible Hub (Barnes, Ellicott, Pulpit and others)", url: "https://biblehub.com/commentaries/john/19-39.htm" },
   dict_burial: { text: "Bible dictionaries on \"Burial\", Bible Hub (Easton, Smith, ISBE and others)", url: "https://biblehub.com/topical/b/burial.htm" },
@@ -54,7 +59,7 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
     ],
     w: [["σημεῖον", "sēmeion", "G4592", "sign", "John calls Jesus' miracles \"signs\" because each points beyond itself to who He is. He records seven before the cross.", ["bdag", "carsonJ"]]],
     bg: [
-      ["Stone water jars", "Archaeologists have found stone vessels like these around Jerusalem and Galilee. Jews used stone for purification water because, unlike clay, stone was thought not to become ritually unclean.", "strong", ["keenerJ"]],
+      ["Stone water jars", "Archaeologists have found stone vessels like these around Jerusalem and Galilee, and even a workshop where they were carved, at Reina in lower Galilee. Clay could become ritually unclean and had to be broken, but Jewish teachers held that stone could not, so it was a good choice for water used in washing.", "strong", ["keenerJ", "web_reina"]],
       ["Forty-six years of building", "Herod the Great began rebuilding the temple about 20 BC, making it one of the grandest buildings anywhere. When Jesus spoke, people had been working on it for forty-six years (2:20). It was not fully finished until shortly before the Romans destroyed it in AD 70. But He was speaking of His body.", "strong", ["cam_jhn_2", "ell_jhn_2"]],
     ],
     refs: [["MAT.21", "Matthew 21:12-13", "The temple cleansed"], ["PSA.69", "Psalm 69:9", "Zeal for Your house"], ["ISA.25", "Isaiah 25:6", "A feast of aged wine"]],
@@ -71,7 +76,7 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
     ],
     bg: [
       ["Jacob's well", "A deep well near Nablus (ancient Sychar, by Shechem) has been honored as Jacob's well since early Christian times. It is over 100 feet deep, matching the woman's words, \"the well is deep.\"", "good", ["keenerJ", "carsonJ"]],
-      ["A wall between neighbors", "After Assyria took the northern kingdom in 722 BC, it settled foreigners there, who mixed with the Israelites left behind (2 Kings 17:24). Their descendants, the Samaritans, built their own temple on Mount Gerizim, the \"mountain\" the woman points to (4:20). A Jewish king destroyed it more than a century before Jesus. The hurt was still fresh.", "strong", ["cam_jhn_4", "cam_mat_10", "jos_13_9_1"]],
+      ["A wall between neighbors", "2 Kings 17:24 says that Assyria settled foreigners in the north after 722 BC, and many Jews saw the Samaritans as their descendants. The Samaritans say they come from Joseph's sons, Ephraim and Manasseh. They had a temple on Mount Gerizim, the \"mountain\" the woman points to (4:20), until a Jewish ruler destroyed it over a century before Jesus. A small Samaritan community still lives there.", "strong", ["cam_jhn_4", "cam_mat_10", "jos_13_9_1", "web_samaritans"]],
     ],
     refs: [["GEN.33", "Genesis 33:18-20", "Jacob at Shechem"], ["JER.2", "Jeremiah 2:13", "The fountain of living water"], ["ISA.55", "Isaiah 55:1", "Come to the waters"], ["LUK.10", "Luke 10:25-37", "The good Samaritan"]],
   },
@@ -85,7 +90,7 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
       ["5:39", "These are the very words that testify about Me", "The leaders studied the Scriptures carefully but missed the One they point to. The Bible's purpose is to lead us to Jesus."],
     ],
     bg: [
-      ["The pool of Bethesda found", "Archaeologists uncovered a large pool with five porches near St. Anne's Church in Jerusalem, matching John's description. Some once doubted it existed.", "strong", ["keenerJ", "kostenberger"]],
+      ["The pool of Bethesda found", "Many scholars once thought John's pool with five porches was made up. Then digging near St. Anne's Church in Jerusalem uncovered two large basins with a wall between them: a porch on each of the four sides and one across the middle makes five. Broad steps led down into the water. Visitors can still see the ruins.", "strong", ["keenerJ", "kostenberger", "web_bethesda"]],
       ["A feast in Jerusalem", "Jesus had come up for one of the feasts, when the city was full. The pool lay near the Sheep Gate, north of the temple. Carrying a load on the Sabbath was against the teachers' rules (compare Jeremiah 17:21), so a man walking home with his mat drew notice at once, more than the healing did.", "strong", ["cam_jhn_5"]],
     ],
     why: "Some older Bibles include 5:4, about an angel stirring the water.",
@@ -107,7 +112,7 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
       ["6:68", "Lord, to whom would we go? You have the words of eternal life", "Many followers turned back after Jesus' hard teaching. Peter answers for the Twelve: there is no one else who has the words of life."],
     ],
     bg: [
-      ["The synagogue at Capernaum", "Jesus gives the Bread of Life teaching in the synagogue at Capernaum (6:59). It was near Passover (6:4), when Israel remembered the exodus and the manna in the wilderness, so His words about bread from heaven fit the season.", "good", ["carsonJ", "keenerJ"]],
+      ["The synagogue at Capernaum", "Jesus gives the Bread of Life teaching in the synagogue at Capernaum (6:59). Visitors today see a white limestone synagogue there, built some centuries later; its date is debated. It stands on dark basalt foundations, and many think these belong to an older synagogue from the time of Jesus.", "good", ["carsonJ", "keenerJ", "web_capernaum_syn"]],
       ["Why they wanted a king", "It was almost Passover, when Israel remembered being set free from Egypt. Moses had fed the people with manna, and some hoped the Messiah would do it again. A teacher who could feed thousands seemed like just the king they needed to face Rome. Jesus slipped away instead (6:15).", "good", ["cam_jhn_6"]],
     ],
     w: [["ἄρτος", "artos", "G740", "bread", "The basic food of every meal. \"I am the bread of life\" (6:35) is the first of seven \"I am\" sayings in John, each a picture of what Jesus gives.", ["bdag", "carsonJ"]]],
@@ -158,7 +163,7 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
       ["9:38", "Lord, I believe... And he worshiped Jesus", "Thrown out by the leaders, the man is found by Jesus. He moves from new sight to faith, and worships Him."],
     ],
     bg: [
-      ["The Pool of Siloam", "In 2004 workers repairing a sewer pipe in Jerusalem uncovered steps of the large Pool of Siloam from Jesus' time.", "strong", ["keenerJ"]],
+      ["The Pool of Siloam", "In 2004 workers repairing a sewer pipe in Jerusalem uncovered steps of the Pool of Siloam from Jesus' time. The pool was already very old. In 2025 scientists reported that a great dam beside it, which held back its water, was built about 800 BC, in the days of Judah's kings.", "strong", ["keenerJ", "web_siloam_dam"]],
       ["Is suffering a punishment?", "The disciples ask whose sin made the man blind (9:2). Many people then believed that every illness was the result of some sin, by the person or the parents, and Job's friends had said much the same. Jesus says plainly that it was neither this man nor his parents.", "strong", ["cam_jhn_9"]],
     ],
     refs: [["ISA.35", "Isaiah 35:5", "The eyes of the blind opened"], ["JOB.2", "Job 2", "Suffering not caused by sin"], ["2CO.4", "2 Corinthians 4:6", "Light shining in our hearts"]],
@@ -176,7 +181,7 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
       ["10:28", "No one can snatch them out of My hand", "Jesus gives His sheep eternal life, and no one can snatch them from His hand, or from His Father's hand (10:29)."],
       ["10:30", "I and the Father are one", "The word one is neuter in Greek: one in nature, not one person. The listeners understood He was claiming to be God (10:33)."],
     ],
-    bg: [["Shepherd as the door", "Shepherds often penned sheep at night in a stone enclosure with one opening and slept across the gap, becoming the door themselves.", "good", ["keenerJ", "morrisJ"]], ["The Feast of Dedication", "This winter feast (10:22) is Hanukkah. It remembers how the Jewish people won back their temple from a cruel foreign king in 164 BC, cleaned it and gave it to God again. Jesus was there, walking in the temple, when He said that no one could snatch His sheep out of His hand.", "strong", ["carsonJ", "keenerJ"]]],
+    bg: [["Shepherd as the door", "Flocks were often kept at night inside a low stone wall with one opening. Many teachers say that the shepherd lay down across the gap, so that he was the door himself. That would explain how Jesus can be both the shepherd and the door, though John doesn't describe the custom. Jesus' own point is that whoever enters through Him will be safe (10:9).", "good", ["keenerJ", "morrisJ"]], ["The Feast of Dedication", "This winter feast (10:22) is Hanukkah. It remembers how the Jewish people won back their temple from a cruel foreign king in 164 BC, cleaned it and gave it to God again. Jesus was there, walking in the temple, when He said that no one could snatch His sheep out of His hand.", "strong", ["carsonJ", "keenerJ"]]],
     refs: [["PSA.23", "Psalm 23", "The LORD is my shepherd"], ["EZK.34", "Ezekiel 34", "God the shepherd"], ["LUK.15", "Luke 15:3-7", "The lost sheep"], ["HEB.13", "Hebrews 13:20", "The great Shepherd"]],
   },
   12: {
@@ -269,7 +274,7 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
       ["18:38", "What is truth?", "Pilate asks what truth is, then walks away without waiting for an answer. The Truth (14:6) was standing in front of him."],
     ],
     bg: [
-      ["A scrap of John 18", "One of the oldest pieces of the New Testament ever found, and maybe the very oldest, is a scrap of John 18. It is about the size of a credit card, with parts of verses 31-33 on one side and 37-38 on the other: Jesus and Pilate talking about truth. It was copied in Egypt, most likely between AD 100 and 200, and it is kept in a library in Manchester, England.", "strong", ["roberts", "metzger"]], ["Annas and Caiaphas", "Annas was high priest from AD 6 to 15, and five of his sons and his son-in-law Caiaphas held the office after him, so he remained a powerful figure. In 1990 a family tomb in Jerusalem held a carved bone box inscribed \"Joseph son of Caiaphas,\" very likely the high priest's.", "strong", ["keenerJ", "kostenberger"]],
+      ["A scrap of John 18", "One of the oldest pieces of the New Testament ever found, and maybe the very oldest, is a scrap of John 18. It is about the size of a credit card, with parts of verses 31-33 on one side and 37-38 on the other: Jesus and Pilate talking about truth. It was copied in Egypt, most likely between AD 100 and 200, and it is kept in a library in Manchester, England.", "strong", ["roberts", "metzger"]], 
       ["The high priest's family", "Annas had been high priest until Rome removed him in AD 15, and he still held great power. Five of his sons, and his son-in-law Caiaphas, held the office after him. That's why Jesus was taken to Annas first. In 1990 builders in Jerusalem found an ornate bone box marked with a name like Caiaphas. Whether it is his is still discussed.", "good", ["cam_jhn_18", "jos_20_9_1", "web_caiaphas"]],
     ],
     refs: [["MAT.26", "Matthew 26:47-75", "Arrest and denial"], ["JHN.21", "John 21:9-17", "Another charcoal fire, and restoration"], ["LUK.23", "Luke 23:1-25", "Before Pilate"]],

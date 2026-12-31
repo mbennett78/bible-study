@@ -107,7 +107,7 @@ export default {
       {
         verses: "10-23",
         title: "Enough",
-        quote: "I am accustomed to any and every situation—to being filled and being hungry, to having plenty and having need.",
+        quote: "In any and every situation I have learned the secret of being filled and being hungry, of having plenty and having need.",
         read: "This is a thank-you note. The church at Philippi had sent help again and again. Paul is grateful, and he says he would have been all right. “I can do all things” sits here, in the middle of being full and being hungry.",
         asks: [
           "How does verse 13 sound to you when you read it together with verse 12?",

@@ -31,9 +31,9 @@ import { BOOK_BY_ID } from "../core/books.js";
 // The chapters that have a devotional, so a page can list them without loading every book.
 export const DEVOTIONAL_CHAPTERS = {
   GEN: [1, 2, 3, 4, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 35, 37, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50],
-  EXO: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14, 15, 16, 17, 18, 19, 20, 24, 32, 33, 34, 35, 36, 40],
-  LEV: [16, 19, 25],
-  NUM: [6, 9, 10, 11, 12, 13, 14, 17, 20, 21, 22, 23, 24, 27],
+  EXO: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14, 15, 16, 17, 18, 19, 20, 24, 25, 28, 31, 32, 33, 34, 35, 36, 40],
+  LEV: [5, 7, 10, 14, 16, 19, 20, 25, 26],
+  NUM: [1, 4, 6, 9, 10, 11, 12, 13, 14, 17, 20, 21, 22, 23, 24, 27, 32, 35, 36],
   DEU: [4, 5, 6, 7, 8, 9, 10, 11, 15, 24, 26, 29, 30, 31, 32, 33, 34],
   JOS: [1, 2, 3, 4, 5, 6, 9, 14, 20, 21, 22, 23, 24],
   JDG: [2, 4, 5, 6, 7, 8, 9, 11, 13, 14, 15, 16],
@@ -148,21 +148,26 @@ export const loadParts = () =>
         () => {},
       );
 
-let voices = null; // js/content/group-voices.js, once it has loaded
+let voices = null, // js/content/group-voices.js, once it has loaded
+  scenes = null; // and js/content/group-scenes.js
 
-// Loads the outside voices that come at the end of a group of chapters.
+// Loads what comes at the end of a group of chapters: where we are in the story, and an outside voice.
 export const loadVoices = () =>
   voices
     ? Promise.resolve()
-    : import("./group-voices.js").then(
-        (m) => {
-          voices = m.GROUP_VOICES;
+    : Promise.all([import("./group-voices.js"), import("./group-scenes.js")]).then(
+        ([v, s]) => {
+          voices = v.GROUP_VOICES;
+          scenes = s.GROUP_SCENES;
         },
         () => {},
       );
 
 // The outside voice for a group of chapters on a study path, or null when it has none or they haven't loaded.
 export const voiceFor = ({ path, book, last }) => voices?.[path]?.[`${book}.${last}`] || null;
+
+// Where a group of chapters is in the story, and a story to go with it: the same in all four studies, or null.
+export const sceneFor = ({ book, last }) => scenes?.[`${book}.${last}`] || null;
 
 // Where a part's devotional and its answers are kept, such as "part:land". Null until they've loaded.
 export const partKey = (pathId, stage) => (parts ? `part:${parts.PART_ORDER[pathId][stage]}` : null);

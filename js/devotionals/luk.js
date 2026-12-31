@@ -184,7 +184,7 @@ export default {
       {
         verses: "25-37",
         title: "On the road to Jericho",
-        quote: "But when a Samaritan on a journey came upon him, he looked at him and had compassion.",
+        quote: "But a Samaritan on a journey came upon him, and when he saw him, he had compassion.",
         read: "All three men see him. Two cross to the other side. The third comes close, and it costs him: his oil and wine, his animal, his time, two denarii, and a promise to come back. Jews and Samaritans avoided each other, which makes him the last person the listeners expected.",
         asks: [
           "Count the things the Samaritan does. Which of them could you do for someone this week?",
@@ -465,7 +465,7 @@ export default {
     think: [
       { about: "Everyday life", ask: "What sentence of yours starts with “we were hoping”?" },
       {
-        about: "Thinking it through",
+        about: "On the road to Emmaus",
         ask: "They had heard the women's report and didn't know what to make of it. What helps you when you aren't sure?",
       },
     ],

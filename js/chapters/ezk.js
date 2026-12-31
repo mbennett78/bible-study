@@ -167,7 +167,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
     refs: [["1SA.4", "1 Samuel 4:21-22", "Ichabod: the glory has departed"], ["EZK.43", "Ezekiel 43:1-5", "The glory returns"]],
   },
   11: {
-    intro: "Leaders in Jerusalem claim they are safe, like meat in a pot: \"The city is the cooking pot, and we are the meat.\" God says they will be judged. Ezekiel asks again whether all will be destroyed. God answers that He Himself has been \"for a little while I have been a sanctuary for them\" among the exiles. \"I will give them singleness of heart and put a new spirit within them; I will remove their heart of stone and give them a heart of flesh.\" The glory leaves the city and stands over the Mount of Olives.",
+    intro: "Leaders in Jerusalem claim they are safe, like meat in a pot: \"The city is the cooking pot, and we are the meat.\" God says they will be judged. Ezekiel asks again whether all will be destroyed. God answers that He Himself has been \"a sanctuary for them\" among the exiles. \"I will give them singleness of heart and put a new spirit within them; I will remove their heart of stone and give them a heart of flesh.\" The glory leaves the city and stands over the Mount of Olives.",
     v: [
       ["11:16", "A sanctuary for a little while", "Those left in Jerusalem said the exiles were far from God. But God says He had been a sanctuary for them in the lands where they went. God was with the exiles."],
       ["11:19", "A heart of flesh", "God will take away the heart of stone and give a heart of flesh, soft and alive to Him. He gives a new heart (36:26)."],
@@ -175,7 +175,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "taylor"] }, {
     ],
     bg: [
       ["A heart of flesh", "\"I will give them singleness of heart and put a new spirit within them; I will remove their heart of stone and give them a heart of flesh\" (11:19). The promise is repeated and expanded in 36:26-27. God was already planning renewal while announcing judgment.", "good", ["block", "taylor"]],
-      ["Who were the lucky ones?", "The people still in Jerusalem thought that they were God's favorites, and that the ones taken to Babylon had been thrown away (11:15). God says that He has been \"for a little while I have been a sanctuary for them\" in those far countries (11:16). Later, Jews met to pray wherever they lived, and the synagogue may have begun that way.", "good", ["cam_ezk_11"]],
+      ["Who were the lucky ones?", "The people still in Jerusalem thought that they were God's favorites, and that the ones taken to Babylon had been thrown away (11:15). God says that He has been \"a sanctuary for them\" in those far countries (11:16). Later, Jews met to pray wherever they lived, and the synagogue may have begun that way.", "good", ["cam_ezk_11"]],
     ],
     refs: [["EZK.36", "Ezekiel 36:26", "A new heart"], ["JER.31", "Jeremiah 31:33", "Written on their heart"], ["ACT.1", "Acts 1:9-12", "Jesus ascends from the Mount of Olives"]],
   },

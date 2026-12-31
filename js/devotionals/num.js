@@ -1,5 +1,29 @@
 // Numbers: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  1: {
+    think: [
+      { about: "Family", ask: "Who in your family remembers everyone's name?" },
+      { about: "Everyday life", ask: "Where do you feel like a number? Where do you feel known?" },
+    ],
+    title: "Name by name",
+    verse: "2",
+    quote: "Take a census of the whole congregation of Israel by their clans and families, listing every man by name, one by one.",
+    read: "A year has gone by since Egypt, and the people are still at Mount Sinai. Before they move on, God has Moses count the men who can fight. There are more than six hundred thousand of them. The number is huge, but it's made one name at a time.",
+    reflect: "What does it mean to you that God asks for names?",
+    extra: [{ about: "A closer look", ask: "The Levites aren't counted with the others (1:47–53). What are they given to do instead?" }],
+  },
+  4: {
+    think: [
+      { about: "Work", ask: "What job do you do that hardly anyone notices?" },
+      { about: "With others", ask: "Who does the heavy lifting where you live, work or worship?" },
+    ],
+    title: "What each one carries",
+    verse: "19",
+    quote: "Aaron and his sons are to go in and assign each man his task and what he is to carry.",
+    read: "God's tent has to be taken down, carried through the desert and put up again. Three families of Levites share the work. One has the holy things, one has the curtains, and one has the frames and posts. Nobody carries all of it, and each man is told which part is his.",
+    reflect: "What is yours to carry right now? What isn't?",
+    extra: [{ about: "A closer look", ask: "The Kohathites carry the most holy things, but may never look at them. What might that have been like?" }],
+  },
   6: {
     think: [
       {
@@ -178,5 +202,41 @@ export default {
     read: "Mahlah, Noah, Hoglah, Milcah and Tirzah have lost their father, and he had no sons to inherit his land. They stand in front of Moses and all the leaders and ask for a share. Moses takes the question to God, and God says that they're right. The rule changes for everyone after them. Later, Joshua is chosen to follow Moses.",
     reflect: "What have you been afraid to ask God for?",
     extra: [{ about: "Growing older", ask: "Moses asked God for someone to lead after him. Whom are you helping to get ready?" }],
+  },
+  32: {
+    think: [
+      { about: "Money", ask: "When have you wanted to stop because what you had was already good enough?" },
+      { about: "With others", ask: "Who has helped you with something that they'd get nothing out of?" },
+    ],
+    title: "Not until everyone is home",
+    verse: "18",
+    quote: "We will not return to our homes until every Israelite has taken possession of his inheritance.",
+    read: "Two tribes with a lot of cattle see good grassland on this side of the river, and they ask to stay. Moses is upset. Will they sit here while the others go to war? They talk it over. They may have the land, but first they'll cross over and help everyone else get theirs.",
+    reflect: "Who still needs help getting to what you already have?",
+    extra: [{ about: "A closer look", ask: "What does Moses remember that makes him answer so sharply (32:8–15)? Was he fair to them?" }],
+  },
+  35: {
+    think: [
+      { about: "Fairness", ask: "Have you ever been blamed for something you didn't mean to do?" },
+      { about: "In the news", ask: "Where do people today have to run to be safe?" },
+    ],
+    title: "Somewhere to run",
+    verse: "12",
+    quote: "You are to have these cities as a refuge from the avenger, so that the manslayer will not die until he stands trial before the assembly.",
+    read: "What if someone kills another person by accident? The dead man's family may come after him. So God has Israel set aside six cities where he can run and be safe until there's a trial. They're for foreigners, too. Murder is another matter, and the chapter tells the two apart with care.",
+    reflect: "Whom could you be a safe place for?",
+    extra: [{ about: "A closer look", ask: "Look at how the chapter tells an accident from a murder (35:16–24). What does it want people to find out before they act?" }],
+  },
+  36: {
+    think: [
+      { about: "Family", ask: "What has been passed down in your family that you would never sell?" },
+      { about: "Fairness", ask: "When has solving one problem made another one?" },
+    ],
+    title: "Five sisters, one more time",
+    verse: "5",
+    quote: "The tribe of the sons of Joseph speaks correctly.",
+    read: "Earlier, five sisters asked for their father's land, and God said that they were right (27:7). Now their relatives have a worry. If the sisters marry into another tribe, the land will go with them. They are right, too. So the sisters may marry whom they please, within their father's tribe. That is how Numbers ends: with two fair questions, and both of them heard.",
+    reflect: "How do you decide when both sides have a point?",
+    extra: [{ about: "A closer look", ask: "The five are named again: Mahlah, Tirzah, Hoglah, Milcah and Noah. Why might the book take the time to name them?" }],
   },
 };

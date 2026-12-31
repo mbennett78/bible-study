@@ -71,7 +71,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["smithB", "hubbardD"] }
       ["4:13", "He who forms the mountains, who creates the wind", "The One they will meet forms the mountains, creates the wind and walks on the heights of the earth. The LORD God of hosts is His name."],
     ],
     bg: [
-      ["Cows of Bashan", "Bashan, east of the Sea of Galilee, was famous for its rich pastures and fat cattle. Amos calls the wealthy women of Samaria \"cows of Bashan\" who oppress the poor and say to their husbands, \"Bring us more to drink.\" (4:1).", "good", ["stuartM", "hubbardD"]],
+      ["Cows of Bashan", "Bashan, east of the Sea of Galilee, was famous for its rich pastures and fat cattle. Amos calls the wealthy women of Samaria \"cows of Bashan\" who oppress the poor and say to their husbands, \"Bring us more to drink\" (4:1).", "good", ["stuartM", "hubbardD"]],
       ["Rain on one town and not the next", "Rain in Israel falls in patches, and one valley may be soaked while the next stays dry. Amos lists hunger, drought, mildew, locusts, sickness and war (4:6-11). After each one God says the same sad words: \"Yet you did not return to Me.\" The troubles were meant to bring them home.", "strong", ["cam_amo_4"]],
     ],
     refs: [["LEV.26", "Leviticus 26:14-39", "Warnings if they do not listen"], ["HAG.2", "Haggai 2:17", "Yet you did not come back to Me"]],
@@ -99,7 +99,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["smithB", "hubbardD"] }
       ["6:4", "You lie on beds inlaid with ivory", "They lounge on beds inlaid with ivory and feast on the best lambs and calves. Archaeologists have found carved ivory from Samaria from this period."],
       ["6:6", "You fail to grieve over the ruin of Joseph", "They drink wine by the bowlful and use the finest lotions, but they do not grieve over the coming ruin of their nation."],
     ],
-    bg: [["Beds of ivory", "Amos condemned those who \"you lie on beds inlaid with ivory\" while ignoring their nation's ruin (6:4). Excavations at Samaria uncovered hundreds of carved ivory pieces that once decorated furniture and walls in the royal palace (compare 1 Kings 22:39).", "strong", ["stuartM", "kitchen"]]],
+    bg: [["Beds of ivory", "Amos condemned those who \"lie on beds inlaid with ivory\" while ignoring their nation's ruin (6:4). Excavations at Samaria uncovered hundreds of carved ivory pieces that once decorated furniture and walls in the royal palace (compare 1 Kings 22:39).", "strong", ["stuartM", "kitchen"]]],
     w: [["שֵׁן", "shen", "H8127", "tooth, ivory", "The word for tooth, used for ivory from elephant tusks, a costly import.", ["halot", "hubbardD"]]],
     refs: [["LUK.16", "Luke 16:19-25", "The rich man and Lazarus"], ["JAS.5", "James 5:5", "Lived luxuriously"]],
   },

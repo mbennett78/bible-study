@@ -1,5 +1,6 @@
 // More pages for the stories of Jesus and His apostles, so that each one has a beginning, a high point
 // and an ending of its own. Written like the pages in growing-books.js, which passes them on.
+import { feast, seated } from "./pages-short-stories.js";
 import { STORM, theyWakeHim, whoIsThis } from "./the-storm-is-still.js";
 import { CALMS, comesInTheNight, SECONDS, strongWind, windStops } from "./walks-on-the-water.js";
 
@@ -11,6 +12,10 @@ const criesLeft = { flip: true, mood: "cry" };
 // The plain wooden stretcher that two men carry, with a striped cloth over it (Luke 7:12-14).
 const bier = (x, y) =>
   `<g transform="translate(${x} ${y})" stroke="#5b3a1e" stroke-width="1.8" stroke-linejoin="round"><path d="M-68 6 H 68 V 12 H -68 Z" fill="#a06f43"/><path d="M-44 6 C -44 -12, -30 -16, -20 -12 C -4 -8, 24 -10, 42 -4 C 47 -2, 48 2, 48 6 V 20 L 40 16 L 32 21 L 24 16 L 16 21 L 8 16 L 0 21 L -8 16 L -16 21 L -24 16 L -32 21 L -40 16 L -44 19 Z" fill="#f1e2c4"/><path d="M-30 -14 V 17 M-20 -12 V 17 M20 -9 V 17 M30 -7 V 17" fill="none" stroke="#b4583f" stroke-width="3.4"/></g>`;
+
+// A bowl of water with a towel beside it (John 13:4-5).
+const basin = (x, y) =>
+  `<g transform="translate(${x} ${y})" stroke="#5b3a1e" stroke-width="1.6" stroke-linejoin="round"><ellipse cx="0" cy="3" rx="25" ry="4" fill="#3a2410" opacity=".28" stroke="none"/><path d="M-22 -12 C -21 0, -12 4, 0 4 C 12 4, 21 0, 22 -12 Z" fill="#c98a52"/><ellipse cx="0" cy="-12" rx="22" ry="5.4" fill="#a86c3c"/><ellipse cx="0" cy="-11.4" rx="18.5" ry="3.8" fill="#8fd0e6" stroke="#5a9fb8" stroke-width="1"/><path d="M-9 -12 q 4 -1.6 9 0" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/><path d="M12 -15 C 18 -18, 25 -16, 27 -12 V 3 L 17 5 V -10 Z" fill="#f6efdf"/><path d="M18 1.4 L 27 -0.4 M18 -2 L 27 -3.8" fill="none" stroke="#7fa3c4" stroke-width="1.4"/></g>`;
 
 export const GROWING_GOSPELS = {
   "MAT.8": {
@@ -380,9 +385,61 @@ export const GROWING_GOSPELS = {
       ]],
     ],
   },
+  "JHN.5": {
+    pages: [
+      [11, "“The man who made me well told me, ‘Pick up your mat and walk,’” he says. But he does not know who it was. Jesus has slipped away.", "ancient_city_street", [
+        ["sick_man_standing_joyful", 108, 112, { talks: true }],
+        ["elder_red", 222, 112, LEFT],
+        ["man_blue_angry", 298, 110, LEFT],
+      ]],
+      [15, "Now the man knows! He goes and tells the leaders that it was Jesus who made him well.", "temple_courtyard", [
+        ["sick_man_standing_joyful", 116, 112, { comes: -1, talks: true, start: 1 }],
+        ["elder_red", 232, 112, LEFT],
+        ["man_blue", 304, 108, LEFT],
+      ], { light: 116 }],
+    ],
+  },
+  "JHN.13": {
+    starts: { 1: 10 },
+    pages: [
+      [1, "It is almost time for the Passover. Jesus knows that He will soon go back to His Father. He loves His friends to the very end.", "home_night", [
+        ...seated(["andrew", 60], ["peter_open", 120], ["jesus", 184], ["john_apostle", 246], ["james_son_of_zebedee", 304]),
+        feast(),
+      ], { light: 184 }],
+      [4, "Jesus gets up from supper. He takes a towel and pours water into a bowl. Then He begins to wash His friends’ feet, like a servant would.", "home_night", [
+        ["jesus", 124, 122],
+        ["andrew", 262, 106, LEFT],
+        ["john_apostle", 318, 102, LEFT],
+      ], { front: basin(196, 190), light: 150 }],
+      [6, "“Lord, are You going to wash my feet?” Peter asks. “Never shall You wash my feet!”", "home_night", [
+        ["jesus", 112, 122],
+        ["peter_open_sad", 254, 114, { ...LEFT, talks: true, shakes: true }],
+        ["john_apostle", 322, 102, LEFT],
+      ], { front: basin(180, 190) }],
+      [9, "“Unless I wash you, you have no part with Me,” Jesus says. “Then, Lord,” Peter answers, “not only my feet, but my hands and my head as well!”", "home_night", [
+        ["jesus", 112, 122, { talks: true }],
+        ["peter_open", 254, 114, { ...LEFT, talks: true, start: 5 }],
+        ["john_apostle", 322, 102, LEFT],
+      ], { front: basin(180, 190), light: 112 }],
+      [15, "“I have set you an example so that you should do as I have done for you,” Jesus tells them. His friends must help and serve each other too.", "home_night", [
+        ["peter_open", 58, 108],
+        ["andrew", 118, 106],
+        ["jesus", 194, 122, { talks: true }],
+        ["john_apostle", 266, 104, LEFT],
+        ["james_son_of_zebedee", 322, 104, LEFT],
+      ], { light: 194 }],
+    ],
+  },
   "JHN.8": {
     starts: { 9: 11 },
     pages: [
+      [8, "He bends down and writes on the ground again. One by one, they all go away, the older ones first.", "temple_courtyard", [
+        ["jesus_adult_solemn", 84, 118, { bows: true }],
+        ["young_woman_worried_rust", 158, 106, LEFT],
+        ["old_man_worried", 310, 108, { goes: 1, start: 1 }],
+        ["elder_red_sad", 262, 108, { goes: 1, start: 2.6 }],
+        ["man_blue_sad", 214, 106, { goes: 1, start: 4.4 }],
+      ]],
       [9, "Everyone who was angry has gone away. Jesus stands up. “Woman, where are your accusers?” He asks. “Has no one condemned you?”", "temple_courtyard", [
         ["jesus", 130, 122, { talks: true }],
         ["young_woman_worried_rust", 232, 108, LEFT],
@@ -425,8 +482,36 @@ export const GROWING_GOSPELS = {
       ], { light: 236 }],
     ],
   },
+  "ACT.11": {
+    pages: [
+      [27, "Some prophets come to Antioch from Jerusalem. One of them, Agabus, stands up. The Holy Spirit has shown him that a time is coming when there will not be enough food.", "home_room", [
+        ["silas", 96, 114, { talks: true }],
+        ["man_blue", 192, 110, LEFT],
+        ["paul", 256, 114, LEFT],
+        ["young_woman_worried_rust", 320, 106, LEFT],
+      ]],
+    ],
+  },
   "ACT.15": {
     pages: [
+      [4, "In Jerusalem, the church welcomes them. Paul and Barnabas tell everyone what God has done.", "ancient_city_street", [
+        ["man_blue", 72, 112, { comes: -1 }],
+        ["paul", 140, 116, { comes: -1, talks: true }],
+        ["elder_red", 232, 112, LEFT],
+        ["old_man_joyful", 302, 108, hopsLeft(3)],
+      ]],
+      [13, "Then James speaks. “Brothers, listen to me!” he says. We should not make it hard for people of other nations who are turning to God.", "home_room", [
+        ["reuben", 106, 118, { talks: true }],
+        ["peter_open", 206, 112, LEFT],
+        ["elder_red", 272, 110, LEFT],
+        ["man_blue", 328, 106, LEFT],
+      ], { light: 106 }],
+      [32, "Judas and Silas stay with them for a while. They say many things to cheer them on and make them strong.", "home_room_2", [
+        ["silas", 84, 114, { talks: true }],
+        ["man_green", 150, 110],
+        ["young_woman_joyful_gold", 226, 108, LEFT],
+        ["old_man_joyful", 290, 108, LEFT],
+      ]],
       [3, "So they set out for Jerusalem to ask the apostles. On the way they tell how people of other nations are following God, and it makes the believers very happy.", "hills_road", [
         ["man_blue", 78, 112, { comes: -1 }],
         ["paul", 144, 116, { comes: -1, talks: true }],

@@ -198,7 +198,8 @@ export const outsideHtml = ({
   more,
   by,
   from,
-}) => `<aside class="dv-voice"><p class="dv-about">Another voice</p><h4>${esc(title)}</h4>
+  kind = "Another voice",
+}) => `<aside class="dv-voice"><p class="dv-about">${esc(kind)}</p><h4>${esc(title)}</h4>
     <p>${esc(read)}</p>${more ? `<p>${esc(more)}</p>` : ""}${by ? `<p class="dv-by">${esc(by)}</p>` : ""}<p class="dv-from">From: ${from.map(({ who, url }) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(who)} ↗</a>`).join(" · ")}</p></aside>`;
 
 // A part of a study path with that path's own focus ("Inside the scene"): one passage and three or four
@@ -530,7 +531,7 @@ export async function drawBeside(el, book, chapter) {
   await loadDevotionals(book);
   const group = groupEndingAt(book, chapter);
   if (!group) return drawDevotional(el, `${book}.${chapter}`);
-  await (group.study ? loadParts() : loadVoices());
+  await Promise.all([loadVoices(), group.study && loadParts()]);
   drawGroup(el, group, { card: false, onChange: () => renderDevotional({ except: el }) });
 }
 
@@ -540,7 +541,7 @@ async function showGroup(inner, group) {
     { showing } = inner.dataset;
   box.hidden = false;
   box.dataset.study = group.path; // the study's own color; a chapter's own devotional stays plain
-  await (group.study ? loadParts() : loadVoices());
+  await Promise.all([loadVoices(), group.study && loadParts()]);
   if (inner.dataset.showing !== showing) return; // they moved on while it loaded
   const hint = () => {
     const status = groupStatus(group);

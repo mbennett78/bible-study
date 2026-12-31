@@ -1452,6 +1452,8 @@ body.split-side[data-view="read"] main { max-width: none; margin-right: var(--sp
 .dv-part > blockquote { margin: 4px 0 12px; font-family: var(--serif); font-size: 1.08em; }
 .dv-part > .dv-q:last-child { margin-bottom: 18px; }
 .devotional .dg-try { margin: 18px 0; }
+.dg-scene { margin: 14px 0; }
+.dg-scene p:last-child { margin: 0; }
 .dv-by { color: var(--muted); font-size: .9rem; }
 .dv-from { font-size: .9rem; }
 .dv-from a { color: var(--accent); font-weight: 700; }

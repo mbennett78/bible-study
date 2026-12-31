@@ -135,7 +135,7 @@ export default {
     quote: "Perhaps the LORD will see my affliction and repay me with good for the cursing I receive today.",
     read: "David is running from his own son. A man called Shimei walks along the hill beside him, throwing stones and calling him names. One of David's men offers to kill him. David says no, let him be. Perhaps God will bring good out of it. Earlier, though, he had believed a servant's story about Mephibosheth too quickly.",
     reflect: "Is there any truth in a harsh thing someone has said to you? What would you leave to God?",
-    extra: [{ about: "Hard times", ask: "He arrived exhausted, and there he rested. Where do you go to be refreshed?" }],
+    extra: [{ about: "David on the run", ask: "He arrived exhausted, and there he rested. Where do you go to be refreshed?" }],
   },
   17: {
     think: [
@@ -145,7 +145,7 @@ export default {
     title: "Beans, blankets and honey",
     verse: "29",
     quote: "The people have become hungry, exhausted, and thirsty in the wilderness.",
-    read: "Absalom gets two pieces of advice, and he takes the one that sounds grander. A servant girl, two young men and a woman with a well help David get away. Ahithophel, whose advice is turned down, takes his own life. At the end, three men bring David beds, bowls, bread, honey and cheese, because they've seen that everyone is worn out.",
+    read: "Absalom gets two pieces of advice, and he takes the one that sounds grander. A servant girl, two young men and a woman with a well help David get away. Ahithophel, whose advice is turned down, takes his own life. At the end, three men bring David beds, bowls, beans, honey and cheese, because they've seen that everyone is worn out.",
     reflect: "Who has been there with the beds and beans in your life?",
     extra: [{ about: "Everyday life", ask: "Which advice do you like: the kind that flatters you or the kind that works?" }],
   },
@@ -185,7 +185,7 @@ export default {
     reflect: "What would you say to Rizpah, or just do beside her?",
     extra: [
       {
-        about: "With others",
+        about: "Rizpah",
         ask: "She said nothing, as far as we know, and it moved a king. When has someone's quiet faithfulness changed your mind?",
       },
     ],

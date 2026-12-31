@@ -39,7 +39,7 @@ export default makeBook({ lang: "Greek", sources, use: ["jobes", "schreinerP"] }
     refs: [["LEV.11", "Leviticus 11:44", "Be holy, because I am holy"], ["ISA.40", "Isaiah 40:6-8", "The word stands forever"], ["JHN.20", "John 20:29", "Blessed are those who have not seen"], ["EXO.12", "Exodus 12:5", "A lamb without blemish"]],
   },
   2: {
-    intro: "\"Like newborn babies, crave pure spiritual milk, so that by it you may grow.\" Come to Jesus, the living stone rejected by people but chosen by God, and \"you also, like living stones, are being built into a spiritual house.\" \"But you are a chosen people, a royal priesthood, a holy nation, a people for God's own possession, to proclaim the virtues of Him who called you out of darkness into His marvelous light.\" Live honorably among outsiders. Submit to authorities; \"love the brotherhood of believers, fear God, honor the king.\" Servants should endure unjust suffering as Christ did, who \"He Himself bore our sins in His body on the tree... by His stripes you are healed.\"",
+    intro: "\"Like newborn babies, crave pure spiritual milk, so that by it you may grow.\" Come to Jesus, the living stone rejected by people but chosen by God, and \"you also, like living stones, are being built into a spiritual house.\" \"But you are a chosen people, a royal priesthood, a holy nation, a people for God's own possession, to proclaim the virtues of Him who called you out of darkness into His marvelous light.\" Live honorably among outsiders. Submit to authorities; \"love the brotherhood of believers, fear God, honor the king.\" Servants should endure unjust suffering as Christ did, who \"Himself bore our sins in His body on the tree... by His stripes you are healed.\"",
     v: [
       ["2:2", "Like newborn babies, crave pure spiritual milk", "Babies don't need to be told to be hungry. Peter wants believers to crave God's word that same way, and grow by it."],
       ["2:5", "You also, like living stones, are being built into a spiritual house", "Jesus is the living cornerstone (2:4, 6), and His people are stones built onto Him, together making a house where God is worshiped."],
@@ -53,7 +53,7 @@ export default makeBook({ lang: "Greek", sources, use: ["jobes", "schreinerP"] }
       ["Living stones", "Peter quotes Isaiah 28:16 and Psalm 118:22 about a cornerstone. Believers are living stones being built into a spiritual house, God's new temple (2:4-5).", "good", ["jobes", "schreinerP"]],
       ["What neighbors said about Christians", "Christians didn't join in the worship of the city's gods, so people were suspicious of them. Some blamed them for breaking up families or being disloyal to the emperor. Peter's answer is to live so well that the rumors look foolish (2:12, 15). When he writes \"honor the king\" (2:17), the king was very likely Nero.", "good", ["cam_1pe_2"]],
     ],
-    w: [["πάροικος", "paroikos", "G3941", "foreigner, resident alien", "Someone living in a place without full rights as a citizen. Peter calls believers \"as foreigners and exiles\" (2:11): their true home is with God.", ["bdag", "davidsP"]]],
+    w: [["πάροικος", "paroikos", "G3941", "foreigner, resident alien", "Someone living in a place without full rights as a citizen. Peter calls believers \"foreigners and exiles\" (2:11): their true home is with God.", ["bdag", "davidsP"]]],
     refs: [["PSA.118", "Psalm 118:22", "The rejected stone"], ["EXO.19", "Exodus 19:5-6", "A kingdom of priests"], ["ISA.53", "Isaiah 53:4-9", "By His wounds"], ["ROM.13", "Romans 13:1-7", "Governing authorities"]],
   },
   3: {
@@ -71,7 +71,7 @@ export default makeBook({ lang: "Greek", sources, use: ["jobes", "schreinerP"] }
       ["Braided hair and gold", "Roman statues and coins show that wealthy women wore elaborate braided hairstyles with gold ornaments, a sign of status. Peter says a woman's true beauty is the inner person, a gentle and quiet spirit, precious to God (3:3-4).", "good", ["jobes", "davidsP"]],
       ["A wife with a new faith", "In the Roman world a wife was expected to worship her husband's gods. A woman who became a Christian by herself was already doing something bold, and it could bring trouble at home. Peter helps her keep her faith while she wins her husband by her life more than by words (3:1).", "good", ["cam_1pe_3"]],
     ],
-    w: [["πραΰς", "praus", "G4239", "gentle, meek", "Strength under control, not weakness. Jesus called Himself gentle (Matthew 11:29), and Peter asks believers to give their reasons for hope \"respond with gentleness and respect\" (3:15).", ["bdag", "grudem"]]],
+    w: [["πραΰς", "praus", "G4239", "gentle, meek", "Strength under control, not weakness. Jesus called Himself gentle (Matthew 11:29), and Peter asks believers to give their reasons for hope \"with gentleness and respect\" (3:15).", ["bdag", "grudem"]]],
     refs: [["GEN.6", "Genesis 6-8", "Noah's ark"], ["EPH.5", "Ephesians 5:25-33", "Husbands and wives"], ["ROM.12", "Romans 12:17-21", "Do not repay evil"], ["ACT.2", "Acts 2:38", "Repent and be baptized"]],
   },
   4: {
