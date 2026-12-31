@@ -140,13 +140,16 @@ export const walking = (seconds, parts, places, { step = 0.52, hop = 3.4, inside
   return together(parts, { pace: "linear", around: [sx, sy], held: held || where(seconds * 0.45), at: timeline(seconds)(fromTo(0, seconds, Math.round(seconds * 9)), where) });
 };
 
-// An animal with two walking drawings (img/kids/<name>_walk_a and _b) at (x, y), changing legs at every step
-// between two times. They are drawn facing right.
-export const legs = (seconds, name, x, y, size, [start, end], { step = 0.34, flip = false, ...options } = {}) => {
+// An animal or person with two walking drawings (img/kids/<name>_walk_a and _b) at (x, y), changing legs
+// at every step between two times. They are drawn facing right. stands: the drawing they have before the
+// first step and after the last, such as put("jesus", ...); without it they rest in the first walking one.
+export const legs = (seconds, name, x, y, size, [start, end], { step = 0.34, flip = false, stands, ...options } = {}) => {
   const from = Math.max(0, start);
   const steps = Math.ceil((end - from) / step);
-  const turns = [[0, 0], ...Array.from({ length: steps + 1 }, (_, i) => [from + i * step, i < steps ? i % 2 : 0])].filter(([t]) => t <= seconds);
-  return [inTurn(seconds, ["a", "b"].map((which) => put(`${name}_walk_${which}`, x, y, size, { flip, loop: "", ...options })), { turns })];
+  const rest = stands ? 2 : 0;
+  const turns = [[0, rest], ...Array.from({ length: steps + 1 }, (_, i) => [from + i * step, i < steps ? i % 2 : rest])].filter(([t]) => t <= seconds);
+  const looks = ["a", "b"].map((which) => put(`${name}_walk_${which}`, x, y, size, { flip, loop: "", ...options }));
+  return [inTurn(seconds, stands ? [...looks, stands] : looks, { turns, held: rest })];
 };
 // That animal goes from place to place, as in walking().
 export const strides = (seconds, name, places, size, { step = 0.34, flip = false, hop = 0.7, held, inside } = {}) => {
@@ -154,10 +157,16 @@ export const strides = (seconds, name, places, size, { step = 0.34, flip = false
   return walking(seconds, legs(seconds, name, x, y, size, [start, end], { step, flip }), places, { step: step * 2, hop, held, inside });
 };
 // Seconds a step takes, for the animals and people that have walking drawings.
-export const STEP = { horse: 0.4, camel: 0.46, camel_saddled: 0.46, goat: 0.3, cow: 0.4, sheep: 0.28, donkey: 0.36, lion: 0.4, fox: 0.26, wolf: 0.32, pig_adult: 0.3, ox: 0.42, mary: 0.36, rebekah: 0.3, abrahams_servant: 0.44 };
-// Whoever walks between two times, for walking(): those with walking drawings move their legs.
-export const onFoot = (seconds, name, x, y, size, times, options) =>
-  STEP[name] ? legs(seconds, name, x, y, size, times, { step: STEP[name], ...options }) : [put(name, x, y, size, { loop: "", ...options })];
+export const STEP = { horse: 0.4, camel: 0.46, camel_saddled: 0.46, goat: 0.3, cow: 0.4, sheep: 0.28, donkey: 0.36, lion: 0.4, fox: 0.26, wolf: 0.32, pig_adult: 0.3, ox: 0.42, jesus: 0.42, joseph: 0.42, moses_staff: 0.44, paul: 0.42, ruth: 0.36, mary: 0.36, rebekah: 0.3, abrahams_servant: 0.44 };
+// People who stand in one drawing and walk in others: the name of the walking ones.
+const WALKS_AS = { jesus: "jesus", joseph: "joseph", mary: "mary", paul: "paul", ruth: "ruth", moses_staff_solemn: "moses_staff", moses_staff_raised: "moses_staff" };
+export const paceOf = (name) => STEP[WALKS_AS[name] || name];
+// Whoever walks between two times, for walking(): those with walking drawings move their legs, and people
+// stand again when they get there. stands: how they stand, if not just as they walk.
+export const onFoot = (seconds, name, x, y, size, times, { stands, ...options } = {}) => {
+  const rest = WALKS_AS[name] && (stands || put(name, x, y, size, { loop: "", ...options }));
+  return paceOf(name) ? legs(seconds, WALKS_AS[name] || name, x, y, size, times, { step: paceOf(name), stands: rest, ...options }) : [put(name, x, y, size, { loop: "", ...options })];
+};
 
 // People and animals on a journey together, each on their own feet: [name, x, size, y]. They all go `far`
 // to the right between two times; x is where each one starts.
