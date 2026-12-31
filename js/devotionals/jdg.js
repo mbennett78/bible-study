@@ -154,4 +154,40 @@ export default {
       { about: "Second chances", ask: "“The hair of his head began to grow back” (verse 22). Where do you see something starting to grow back?" },
     ],
   },
+  17: {
+    think: [
+      { about: "Family", ask: "When has a family you know smoothed something over when they should have talked about it?" },
+      { about: "In your words", ask: "How do people today make God into what they'd like Him to be?" },
+    ],
+    title: "A shrine of his own",
+    verse: "6",
+    quote: "In those days there was no king in Israel; everyone did what was right in his own eyes.",
+    read: "Micah steals silver from his mother, and gives it back. She is so glad that she gives some of it to God, and has an idol made out of it. Micah sets it up at home and makes his own son the priest. They use the LORD's name the whole time, and nobody seems to notice that anything is wrong.",
+    reflect: "How do you check whether what feels right to you is right?",
+    extra: [{ about: "A closer look", ask: "At the end, Micah is sure that God will bless him (17:13). Why is he so sure?" }],
+  },
+  19: {
+    think: [
+      { about: "Hard questions", ask: "Why might the Bible keep a story as terrible as this one?" },
+      { about: "With others", ask: "Who gets hurt today while the people who could help stay behind a door?" },
+    ],
+    title: "Speak up",
+    verse: "30",
+    quote: "Think it over, take counsel, and speak up!",
+    read: "This is one of the hardest chapters in the Bible, and you may skip it. A woman is handed over to violent men, by people who should have protected her, and she dies. She has no name in the story, and nobody asks what she wants. The Bible doesn't call any of it good. It ends by telling everyone who hears it not to keep quiet.",
+    reflect: "What helps a person to be heard and believed when someone has hurt them?",
+    extra: [{ about: "If this is close to home", ask: "If anyone has hurt you like this, it wasn't your fault. Who is one safe person you could tell?" }],
+  },
+  21: {
+    think: [
+      { about: "Everyday life", ask: "What have you promised in anger, and wished you hadn't?" },
+      { about: "Thinking it through", ask: "Can you think of a time when fixing one wrong caused another?" },
+    ],
+    title: "No king in Israel",
+    verse: "25",
+    quote: "In those days there was no king in Israel; everyone did what was right in his own eyes.",
+    read: "The tribes have nearly wiped out one of their own, and now they weep about it. But they've sworn an oath, and instead of admitting that it was a mistake, they look for ways around it. More people are killed, and young women are carried off. The book stops there, with nothing solved.",
+    reflect: "What do you think this book wants its readers to long for?",
+    extra: [{ about: "A closer look", ask: "The people ask God why this has happened (21:3). How would you answer them from what you've read?" }],
+  },
 };
