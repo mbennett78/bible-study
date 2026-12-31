@@ -1,5 +1,6 @@
 // Psalm 23, all of it, a line to a page. David, who kept his father's sheep, walks through the psalm with
 // his own small flock. The Lord Himself is never drawn: only light. The words are in pages-whole-passages.js.
+import { seenFrom } from "./baby-moses.js";
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { fromTo, onFoot, timeline, walking } from "./real-motion.js";
 import { beam, shadow, shaded, shine, starlight } from "./scenery.js";
@@ -18,31 +19,12 @@ const flock = (seconds, from, to, { size = 114, y = 190, sheep = FLOCK, end = 1,
     ...sheep.map(([behind, low, big], i) =>
       walking(seconds, onFoot(seconds, "sheep", from + behind, low, big * 1.04, [start + 0.3 * (i + 1), stop + 0.3 * (i + 1)]), [[start + 0.3 * (i + 1), from + behind, low], [stop + 0.3 * (i + 1), to + behind * end, low + up]].map((p, k) => [...p, k ? end : 1]), { step: 0.56 + i * 0.03, hop: 0.9, held: [to + behind * end - from - behind, stay[1], 1, end] }),
     ),
-    walking(seconds, [put("david", from, y, size)], [[start, from, y, 1], [stop, to, y + up, end]], { step: 0.52, held: stay }),
-  ];
-};
-
-// A lamb folds its legs and settles into the grass.
-const settles = (seconds, x, y, size, start, options) => {
-  const down = size * 0.15;
-  const blades = Array.from({ length: 13 }, (_, i) => {
-    const at = x - size * 0.46 + i * size * 0.077;
-    return `M${at} ${y + 5} q ${(i % 3) - 1} -7, ${(i % 3) * 2 - 2} -${11 + (i % 4) * 2.4}`;
-  }).join(" ");
-  return [
-    put("lamb", x, y, size, { ...options, held: [0, down], at: timeline(seconds)([0, start, ...fromTo(start + 0.2, start + 1.3, 6), seconds], (t) => {
-      const s = Math.min(1, Math.max(0, (t - start) / 1.3));
-      return [0, down * s * s * (3 - 2 * s)];
-    }) }),
-    paint(`<ellipse cx="${x}" cy="${y + 7}" rx="${size * 0.52}" ry="7" fill="#96a83c"/><path d="${blades}" fill="none" stroke="#7d9433" stroke-width="2.6" stroke-linecap="round"/><path d="${blades}" fill="none" stroke="#a9ba4b" stroke-width="1.1" stroke-linecap="round"/>`),
+    walking(seconds, [put("david_shepherd", from, y, size)], [[start, from, y, 1], [stop, to, y + up, end]], { step: 0.52, held: stay }),
   ];
 };
 
 // Small glints that come and go on the water.
 const glints = [[232, 112], [262, 118], [296, 113], [330, 119], [206, 116], [281, 108]].map(([x, y], i) => paint(`<path d="M${x - 8} ${y} q 8 -3 16 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`, { loop: "twinkle", wait: i }));
-
-// A shepherd's staff and his rod, leaning on a rock.
-const STAFF = `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M250 194 L 278 92 C 283 70, 312 74, 306 94 C 304 102, 297 102, 294 98" stroke="#4d2f19" stroke-width="8"/><path d="M250 194 L 278 92 C 283 70, 312 74, 306 94 C 304 102, 297 102, 294 98" stroke="#a8703f" stroke-width="5"/><path d="M276 195 L 300 128" stroke="#4d2f19" stroke-width="9"/><path d="M276 195 L 300 128" stroke="#8a5a30" stroke-width="6"/><path d="M299 131 L 303 119" stroke="#4d2f19" stroke-width="15"/><path d="M299 131 L 303 119" stroke="#8a5a30" stroke-width="11.5"/></g>`;
 
 // Oil, in a small jar beside him; drops of gold on his head.
 const OIL = shaded(["#d79a62", "#b87443", "#8a5230"], (clay) => `<path d="M196 170 h64 v8 h-64 Z M204 178 h8 v18 h-8 Z M244 178 h8 v18 h-8 Z" fill="#9a6234" stroke="#5b3a1e" stroke-width="1.8" stroke-linejoin="round"/><path d="M222 142 h12 v6 c 12 4, 14 22, 0 22 h-12 c -14 0, -12 -18, 0 -22 Z" fill="${clay}" stroke="#5b3a1e" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="228" cy="142" rx="7.4" ry="2.6" fill="#e9b93f" stroke="#5b3a1e" stroke-width="1.6"/>`);
@@ -84,16 +66,26 @@ const enemies = [[312, 146], [340, 149]].map(([x, y], i) => put("soldier_standin
 const scene = (seconds, ...parts) => ({ seconds, parts });
 export const SHEPHERD = {
   shepherd: scene(11, backdrop("green_pasture"), ...flock(11, 40, 236, { size: 116 })),
-  pastures: scene(11, backdrop("green_pasture"), someone("david", 288, { size: 110, ...LEFT }), ...settles(11, 208, 178, 56, 1, LEFT), ...settles(11, 142, 186, 66, 2.2), ...settles(11, 62, 182, 58, 3.4)),
+  pastures: scene(11, seenFrom([180, 100, 1], [170, 120, 1.36], [
+    backdrop("green_pasture"), put("sheep_resting", 236, 170, 50, { ...LEFT, loop: "breathe", wait: 2 }), someone("david", 288, { size: 110, ...LEFT }), put("sheep_resting", 80, 182, 60, { loop: "breathe", wait: 1 }), put("sheep_resting", 172, 194, 78, { loop: "breathe" }),
+  ])),
   waters: scene(11, backdrop("rocky_spring_oasis"), ...glints, ...flock(11, 20, 196, { size: 110, sheep: FLOCK.slice(0, 2) })),
-  soul: scene(10, backdrop("hills_dusk"), paint(beam(180, 180)), someone("david", 206, { size: 124 }), walking(10, onFoot(10, "sheep", 40, 196, 66, [0.4, 4.4]), [[0.4, 40, 196], [4.4, 138, 196]], { step: 0.3, hop: 2.6, held: [98, 0] })),
+  soul: scene(10, seenFrom([180, 100, 1], [186, 124, 1.4], [
+    backdrop("hills_dusk"), paint(beam(180, 180)), someone("david", 206, { size: 124 }), put("sheep_resting", 128, 198, 72, { loop: "breathe" }),
+  ])),
   paths: scene(12, backdrop("wilderness_desert_road"), ...flock(12, 110, 262, { size: 112, end: 0.5, up: -66 })),
   valley: scene(12, backdrop("dark_valley"), paint(shadow(0.2)), ...flock(12, 30, 206, { size: 110, sheep: FLOCK.slice(0, 2) })),
-  withMe: scene(11, backdrop("dark_valley"), paint(beam(186, 210), { at: shows(5, 45) }), paint(shine(186, 130, 110, "#ffeeb8", 0.7), { at: shows(5, 45) }), someone("david", 186, { size: 118 }), put("lamb", 116, 196, 60, { loop: "breathe" }), put("lamb", 254, 197, 54, { ...LEFT, loop: "breathe", wait: 2 })),
-  staff: scene(10, backdrop("dark_valley"), paint(starlight(26, 70), { loop: "glow" }), paint(beam(200, 200)), someone("david", 112, { size: 118 }), put("lamb", 184, 196, 62, { ...LEFT, loop: "breathe" }), put("stones", 306, 196, 148, air), paint(STAFF)),
+  withMe: scene(11, seenFrom([180, 100, 1], [186, 116, 1.26], [
+    backdrop("dark_valley"), paint(beam(186, 210), { at: shows(5, 45) }), paint(shine(186, 130, 110, "#ffeeb8", 0.7), { at: shows(5, 45) }), put("lamb", 252, 186, 52, { ...LEFT, loop: "breathe", wait: 2 }), someone("david", 186, { size: 118 }), put("lamb", 128, 197, 60, { loop: "breathe" }),
+  ])),
+  staff: scene(10, seenFrom([180, 100, 1], [172, 112, 1.34], [
+    backdrop("dark_valley"), paint(starlight(26, 70), { loop: "glow" }), paint(beam(180, 220)), put("lamb", 262, 180, 50, { ...LEFT, loop: "breathe", wait: 2 }), put("david_shepherd", 162, 194, 124, { loop: "breathe" }), put("lamb", 226, 197, 62, { ...LEFT, loop: "breathe" }),
+  ])),
   table: scene(10, backdrop("hills_dusk"), paint(beam(160, 170)), ...enemies, someone("david", 72, { size: 116 }), put("feast_table", 196, 198, 178, { ...air, loop: "" })),
-  oil: scene(POUR, backdrop("home_room"), paint(beam(114, 120)), paint(shine(114, 98, 56, "#ffe08a", 0.8), { loop: "glow" }), paint(OIL), someone("david", 114, { size: 124 }), ...drops),
-  cup: scene(OVER, ...cup),
+  oil: scene(POUR, seenFrom([180, 100, 1], [122, 104, 1.7], [
+    backdrop("home_room"), paint(beam(114, 120)), paint(shine(114, 92, 62, "#ffe08a", 0.85), { loop: "glow" }), paint(OIL), someone("david", 114, { size: 124 }), ...drops,
+  ])),
+  cup: scene(OVER, seenFrom([180, 116, 1.25], [180, 112, 1.75], cup)),
   goodness: scene(12, backdrop("desert_road_dawn"), paint(shine(300, 60, 120, "#fff0b8", 0.7), { loop: "glow" }), ...flock(12, 40, 246, { size: 116 })),
   house: scene(12, backdrop("hills_dusk"), paint(beam(236, 190)), together([put("tabernacle_sanctuary", 252, 178, 176, { ...air, loop: "" })]), ...flock(12, 10, 112, { size: 112, sheep: [[-54, 197, 50]] })),
 };
