@@ -1070,6 +1070,206 @@ export const GROUP_VOICES = {
       ],
       live: "Set one more place at your table this week, and fill it.",
     },
+    "1CO.10": {
+      outside: {
+        title: "The meat market had a name on it",
+        read: "When Paul wrote “Eat anything sold in the meat market,” he used the ordinary word for a real place. Pieces of two Latin inscriptions found at Corinth tell us that the city had one, with a part for fish. A well-off family paid for the building, probably around the time that Jesus was born.",
+        more: "David Gill, who studied the inscriptions, says that we can't be sure where in the city it stood. It has long been thought that Christians could buy meat there that had first been offered to an idol. So this wasn't a question for scholars. It came up when someone went shopping, and again when a neighbor asked them to supper.",
+        from: [
+          {
+            who: "David W. J. Gill, Tyndale Bulletin, 1992",
+            url: "https://tyndalebulletin.org/article/31655-the-meat-market-at-corinth-1-corinthians-10-25.pdf",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Then and now",
+          "Theirs was a question about meat. Where do people of good conscience land in different places today, and still have to eat together?",
+        ],
+        ["Look closely", "Paul says go ahead in 10:25 and 10:27, then don't in 10:28. What changed between the two?"],
+      ],
+      live: "This week, let someone else's conscience decide something small, such as what's served or what's on, without making a point of it.",
+    },
+    "1CO.14": {
+      outside: {
+        title: "What they saw in a mirror",
+        read: "Mirrors in Bible times weren't glass. They were small disks of metal, such as brass or silver, polished until they shone. You could make out a face, but not nearly as sharply as in a mirror today. Jonathan Lipnick thinks that this is what Paul had in his hand, so to speak, when he wrote chapter 13.",
+        more: "“Now we see but a dim reflection as in a mirror; then we shall see face to face.” It's a humble thing to say to a church full of people who were sure of what they knew. Paul counts himself in: “Now I know in part.” What he's certain of is that he is known already, all the way through.",
+        by: "Jonathan Lipnick teaches at the Israel Institute of Biblical Studies.",
+        from: [
+          {
+            who: "Jonathan Lipnick, Israel Institute of Biblical Studies, December 31, 2016",
+            url: "https://israelbiblicalstudies.com/blog/category/holy-land-studies/glass-the-bibles-transparent-gold/",
+          },
+        ],
+      },
+      asks: [
+        ["Think it through", "How would an argument go differently if both people began with “I know in part”?"],
+        ["Connect it", "Put 13:12 next to 8:1–3. What does Paul say in both places about knowing, and about being known?"],
+      ],
+      live: "Once this week, say “I could be wrong about that,” and mean it.",
+    },
+    "1CO.16": {
+      outside: {
+        title: "I pray that you are well in the Lord",
+        read: "The oldest known letter by a Christian in his own hand, outside the Bible, is in Basel, Switzerland. It was written in Egypt in the 230s, from Arrianus to his brother Paulus. He passes on family news, and asks for some of the best fish sauce. Then he signs off, wishing his brother well “in the Lord.”",
+        more: "That ending, shortened in a way only Christians used, gives him away. So does the name. Hardly anyone was called Paulus then, so Sabine Huebner thinks that their parents named him for the apostle. Paul's own letter ends in much the same way: travel plans, names, friends who “greet you warmly in the Lord,” and a last line in his own hand (16:19–21).",
+        by: "Sabine Huebner is a professor of ancient history at the University of Basel.",
+        from: [
+          {
+            who: "University of Basel, July 11, 2019",
+            url: "https://www.eurekalert.org/news-releases/841581",
+          },
+        ],
+      },
+      asks: [
+        ["Then and now", "If someone found your messages from this week in 1,800 years, what could they tell about your faith?"],
+        [
+          "Weigh it",
+          "Chapter 15 is about death and life forever, and chapter 16 is about travel plans and friends. What does it say to you that Paul put both in one letter?",
+        ],
+      ],
+      live: "Write a real letter to a friend. Put in some ordinary news, and one line of prayer for them.",
+    },
+    "GAL.4": {
+      outside: {
+        title: "A new father, and the old debts gone",
+        read: "“Adoption” meant something particular to people who lived under Roman law. Craig Keener explains that it was a way to pass on a family's name and property. The person adopted left the old family behind. Old debts were canceled. By law, he now stood where a child by birth would stand, and he was the heir.",
+        more: "There was one more difference. A child came by birth, but an heir by adoption was picked. The ceremony even acted out a sale and a buying back, a little like the freeing of a slave. Paul's readers knew that world. He tells them, “you are no longer a slave, but a son; and since you are a son, you are also an heir through God” (4:7).",
+        by: "Craig Keener is a New Testament scholar who writes about the Bible's background.",
+        from: [
+          {
+            who: "Craig Keener, craigkeener.com, January 4, 2021",
+            url: "https://craigkeener.com/a-closer-look-adoption/",
+          },
+        ],
+      },
+      asks: [
+        ["Look closely", "Follow 4:1–7 in order. What does each person in it do: the Father, the Son, the Spirit, and the child?"],
+        [
+          "Think it through",
+          "The Galatians were being told that they had more to do before they really belonged. How does this picture answer that?",
+        ],
+      ],
+      live: "Read 4:6–7 out loud with your own name in it.",
+    },
+    "EPH.3": {
+      outside: {
+        title: "The temple down the road",
+        read: "In Ephesus, “temple” meant one thing first. The temple of Artemis was one of the seven wonders of the world. A Roman writer of Paul's century, Pliny the Elder, said that it was all marble, about 450 feet long, with columns 60 feet high. The spaces between the front columns were wide enough to show the huge statue inside.",
+        more: "A British team found what was left in 1869. Today there's a foundation, a wall and an altar. In Paul's day it was whole, and he wrote about another building: one made of people, with Jesus as the cornerstone, where strangers have become family. That one, he says, “grows into a holy temple in the Lord” (2:21).",
+        from: [
+          {
+            who: "Jarrett A. Lobell, Archaeology Magazine, November/December 2025",
+            url: "https://archaeology.org/issues/november-december-2025/collection/temple-of-artemis-at-ephesus/secrets-of-the-seven-wonders/",
+          },
+        ],
+      },
+      asks: [
+        ["Imagine it", "You walk past that temple every day, and your church meets in a house. How might 2:19–22 sound to you?"],
+        ["Then and now", "What do people build now to show what matters most to them? What will be left of it?"],
+      ],
+      live: "Think of one person who is a stone near you in that building. Tell them what they hold up.",
+    },
+    "EPH.6": {
+      outside: {
+        title: "One shield is left",
+        read: "Of all the big shields that Roman legions carried, only one is known to have survived. It was found in Syria, at Dura-Europos, a town with a Roman garrison that was abandoned around the year 256. Sand and mud covered it, and that saved it. It was in pieces, and they've been put back together at Yale.",
+        more: "It's made of wood and rawhide, and it's painted: an eagle, a lion, and winged figures of Victory. It's about two hundred years younger than this letter, so it only gives us an idea of what Paul's readers might have pictured. He wrote about a shield while he was “an ambassador in chains” (6:20), so he had likely seen a soldier up close.",
+        from: [
+          {
+            who: "Oscar Sweeting, Yale News, February 21, 2025",
+            url: "https://news.yale.edu/2025/02/21/painted-shield-once-wielded-roman-soldiers",
+          },
+        ],
+      },
+      asks: [
+        ["Look closely", "Paul names the enemy in 6:12, and says who it isn't. How would that change the way you see someone you're at odds with?"],
+        ["Weigh it", "That shield was painted with pictures of victory. What does each piece in 6:14–18 stand for instead? Which one surprises you?"],
+      ],
+      live: "Paul's list ends with praying for each other. Ask one person what you can pray about for them, and do it.",
+    },
+    "COL.4": {
+      outside: {
+        title: "The city nobody had dug",
+        read: "Archaeologists have worked at Ephesus and Corinth for well over a hundred years. Colossae was mostly a grassy hill. Its first full excavation began only in 2025, led by a team from Pamukkale University in Turkey. Just outside the old city they found sixty tombs cut into the rock, shaped a little like bathtubs.",
+        more: "The tombs seem to be about 2,200 years old, older than the church that Paul wrote to. Inside were clay jars, glass bottles, oil lamps, coins, and even sandals. Some of these may have been the ancestors of the people in this letter. Until now, much of what we knew of Colossae came from a letter by a man who may never have seen it.",
+        from: [
+          {
+            who: "Bryan Windle, Associates for Biblical Research, October 13, 2025",
+            url: "https://biblearchaeology.org/ancient-necropolis-unearthed-at-colossae/",
+          },
+        ],
+      },
+      asks: [
+        ["Then and now", "Lamps and sandals were left with the dead. What do the things people leave at a grave now say about what they hope?"],
+        ["Look closely", "Paul hadn't met most of these people (2:1). What does he know about them anyway, and how? Look at 1:3–8 and 4:7–13."],
+      ],
+      live: "Write a few lines of encouragement to someone you know about but have never met.",
+    },
+    "1TH.3": {
+      outside: {
+        title: "A word on a stone",
+        read: "When Paul's friends were dragged before the rulers of Thessalonica, Acts calls those men “politarchs” in Greek (17:6, 8). It was an unusual title. Then a stone was found with that very word on it, followed by the men's names. It had been built into one of the city's gates, and was taken out in 1877.",
+        more: "It's in the British Museum now, though Leon Mauldin writes that it isn't always on display. It doesn't tell us about Paul. It does show that the writer of Acts knew what the officials of that city were called. The believers who faced men like these are the ones Paul couldn't stop worrying about, until Timothy came back.",
+        by: "Leon Mauldin writes about Bible lands and photographed the stone in London.",
+        from: [
+          {
+            who: "Leon Mauldin, leonmauldin.blog, February 21, 2018",
+            url: "https://leonmauldin.blog/2018/02/21/",
+          },
+        ],
+      },
+      asks: [
+        ["Weigh it", "What can a small detail like a job title tell you about a writer? What can't it tell you?"],
+        ["Connect it", "Read Acts 17:5–10, then 1 Thessalonians 2:17 to 3:5. What do you hear in the letter that you'd miss without the story?"],
+      ],
+      live: "Find out how someone is doing whom you had to leave in the middle of something hard.",
+    },
+    "1PE.5": {
+      outside: {
+        title: "A governor writes about the Christians",
+        read: "Peter's letter went to Bithynia, among other places (1:1). About fifty years later, a Roman governor there named Pliny wrote to the emperor. What should he do with Christians? He'd asked some what they did. They met before dawn on a set day, they told him, and sang “a hymn to Christ as to a god.”",
+        more: "They promised not to steal, cheat or be unfaithful, and later they ate together, just ordinary food. Pliny wasn't gentle. He had two women who served the church tortured, and found nothing worse than what he called superstition. Trajan answered: don't hunt for them, but punish those who won't give it up. Peter had told them to live so that people “may see your good deeds” (2:12).",
+        by: "Pliny the Younger governed Pontus and Bithynia from 111 to 113.",
+        from: [
+          {
+            who: "Pliny the Younger, Letters 10.96–97, about 112, Georgetown University, read December 2026",
+            url: "https://faculty.georgetown.edu/jod/texts/pliny.html",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Weigh it",
+          "Pliny was no friend of theirs. What do you learn about these Christians from him that you might not trust as much from a friend?",
+        ],
+        ["Connect it", "Read 1 Peter 4:12–16 next to his letter. Which lines would have mattered most to those two women?"],
+      ],
+      live: "Pray for people who are in danger today because they follow Jesus.",
+    },
+    "REV.3": {
+      outside: {
+        title: "Laodicea, before and after",
+        read: "Laodicea was a rich city. It stood where trade roads met, and it was known for its cloth and its banks. Now look at what Jesus tells its church to get from Him: gold, white clothes, and salve for their eyes (3:18). “I am rich,” they were saying. “I have grown wealthy and need nothing.”",
+        more: "The story didn't stop there. Archaeologists have found about twenty early churches and chapels in Laodicea. The largest took up a whole city block, had marble floors, and was built in the early 300s. An earthquake ended the city about three hundred years after that. We don't know how the first readers took this letter, but there were Christians there for a long time.",
+        from: [
+          {
+            who: "Megan Sauter, Bible History Daily, first published March 6, 2017",
+            url: "https://www.biblicalarchaeology.org/daily/biblical-sites-places/biblical-archaeology-sites/church-of-laodicea-in-the-bible-and-archaeology/",
+          },
+        ],
+      },
+      asks: [
+        ["Look closely", "Each letter begins with “I know.” Choose two of the seven. What does Jesus see in each that a visitor might miss?"],
+        [
+          "Weigh it",
+          "Laodicea thought that it was doing well, and Smyrna (2:8–11) thought that it was poor. How could both be so wrong about themselves?",
+        ],
+      ],
+      live: "Ask someone who loves you, “What do you see in me that I don't?” Then only listen.",
+    },
   },
   // Heart, Mind and Soul: the whole person, and finding joy in Christ.
   themes: {
@@ -2043,6 +2243,157 @@ export const GROUP_VOICES = {
         ],
       ],
       live: "Go to bed half an hour earlier tonight, and let that be your prayer.",
+    },
+    "2CO.13": {
+      outside: {
+        title: "It looks different from the outside",
+        read: "Think of telling your boss about a big mistake. Anna Bruk and her colleagues asked people to imagine doing that. Others pictured someone else doing it. People thought that their own confession looked weak. When it was someone else, they were more likely to see courage. The researchers call it the “beautiful mess effect.”",
+        more: "People who were kinder to themselves saw less of a difference. Bruk doesn't say to tell everyone everything; it can be a real risk, and more so for some people. Paul took that risk with a church that already thought he was weak. He'd asked God three times to take the thorn away. Then he told them the answer: “My power is perfected in weakness” (12:9).",
+        by: "Anna Bruk is a social psychologist at the University of Mannheim, Germany.",
+        from: [
+          {
+            who: "Anna Bruk, Scientific American, about 2022",
+            url: "https://www.scientificamerican.com/article/other-people-dont-think-youre-a-mess/",
+          },
+        ],
+      },
+      asks: [
+        ["About you", "When has someone's honesty about a hard thing made you think more of them, not less?"],
+        [
+          "Think it through",
+          "The study is about how we look to other people. Paul is talking about whose power it is. How are those two ideas alike, and where do they part?",
+        ],
+      ],
+      live: "Tell one person you trust about something you usually cover up. Keep it small if you like.",
+    },
+    "GAL.6": {
+      outside: {
+        title: "They'd rather you asked",
+        read: "Why is it so hard to ask for help? Xuan Zhao has studied it. In her experiments, people who needed a hand kept guessing wrong. They thought that others would be less willing than they were. They thought that it would be more of a bother than it was. And they didn't expect the helper to feel good afterward.",
+        more: "This was about everyday things, where the other person could easily help and only needed to be asked. Zhao's advice is to be clear about what you need and why. Paul puts two lines close together: “Carry one another's burdens” (6:2), and “each one should carry his own load” (6:5). The first can't happen if nobody ever says that theirs is heavy.",
+        by: "Xuan Zhao is a social psychologist at Stanford University.",
+        from: [
+          {
+            who: "M. De Witte, Stanford News, September 8, 2022",
+            url: "https://news.stanford.edu/stories/2022/09/asking-help-hard-people-want-help-realize",
+          },
+        ],
+      },
+      asks: [
+        ["About you", "Which is easier for you, helping or being helped? What do you think is behind that?"],
+        ["Connect it", "How might the fruit in 5:22–23 grow in someone who lets another person help?"],
+      ],
+      live: "Ask for help with one thing this week that you'd normally do alone. Say exactly what would help.",
+    },
+    "EPH.6": {
+      outside: {
+        title: "Settled by bedtime",
+        read: "More than two thousand people were called every day for eight days, and asked how the day had gone. Had there been an argument, or one they'd walked away from? Those who felt that it had been settled were only about half as upset that day. By the next day, the bad feeling hadn't hung on.",
+        more: "It didn't matter how old they were. But people of 68 and up were more than 40 percent likelier than those 45 and under to say that things were settled. The researchers can only guess why. “Do not let the sun set upon your anger” (4:26) is far older than the study. Paul doesn't say never to be angry. He gives it an end.",
+        by: "Robert Stawski and Dakota Witzel led the study at Oregon State University.",
+        from: [
+          {
+            who: "Molly Rosbach, Oregon State University, March 2021",
+            url: "https://synergies.oregonstate.edu/?p=29399",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Think it through",
+          "Not everything can be fixed by bedtime. What could settling your own part look like, when the other person isn't ready or isn't safe to talk to?",
+        ],
+        [
+          "Look closely",
+          "Read 4:25–32 as a list of trades, one thing put down and another picked up. Which trade would change the most at your house?",
+        ],
+      ],
+      live: "If something is still open between you and someone tonight, say one kind sentence about it before you sleep.",
+    },
+    "COL.4": {
+      outside: {
+        title: "Three honest days",
+        read: "What would happen if you were completely honest with everyone for three days? Emma Levine and Taya Cohen asked people to try it. They expected it to be unpleasant, and to push people away. It turned out better than they'd thought. They enjoyed those talks more, and the people listening took it better than expected.",
+        more: "In another part, people told someone close to them something hard, and it went the same way. The researchers think that avoiding honesty may be a mistake. Paul would add how to do it. “Do not lie to one another” (3:9) comes with kindness, humility and patience (3:12), and then with words that are “gracious, seasoned with salt” (4:6).",
+        by: "Emma Levine teaches at Chicago Booth, and Taya Cohen at Carnegie Mellon.",
+        from: [
+          {
+            who: "Sandra M. Jones, University of Chicago News, September 21, 2018",
+            url: "https://news.uchicago.edu/story/people-can-afford-be-more-honest-they-think",
+          },
+        ],
+      },
+      asks: [
+        ["About you", "What small untruth do you tell most often, such as “I'm fine”? What does it protect?"],
+        ["Think it through", "Is there a kind of honesty that isn't loving, or a kindness that isn't honest? How would you use chapter 3 to tell?"],
+      ],
+      live: "Say one true and kind thing that you've been putting off.",
+    },
+    "TIT.3": {
+      outside: {
+        title: "Not only downhill",
+        read: "We talk about getting old as if it only goes one way. Becca Levy and Martin Slade followed more than 11,000 older Americans for up to twelve years. Nearly half of them, 45 percent, got better at something: their thinking, their walking speed, or both. “Improvement in later life is not rare; it's common,” Levy says.",
+        more: "People who had started out with a better opinion of growing old were more likely to be among them. That's a link, not a promise, and it doesn't mean that anyone who struggles did something wrong. Paul had plans for the oldest people in Crete. The women were to be “teachers of good” (2:3), and the younger ones needed them.",
+        by: "Becca Levy studies how people think about aging, at the Yale School of Public Health.",
+        from: [
+          {
+            who: "Colin Poitras, Yale School of Public Health, March 5, 2026",
+            url: "https://ysph.yale.edu/news-article/yale-study-challenges-notion-that-aging-means-decline-finds-many-older-adults-improve-over-time/",
+          },
+        ],
+      },
+      asks: [
+        ["About you", "What did you grow up believing about old age? Who changed your mind, or proved it right?"],
+        [
+          "Think it through",
+          "In 2:1–8 each age has something to give and something to learn. What would be lost if they only spent time with people their own age?",
+        ],
+      ],
+      live: "Spend half an hour with someone at least thirty years older or younger than you. Ask them to show you something.",
+    },
+    "JAS.2": {
+      outside: {
+        title: "What good listening does",
+        read: "Guy Itzchakov studies what happens to a person who is really listened to. In five studies, people talked about a time they'd been left out. With a very good listener, they felt less lonely afterward. In other work, people who disagreed came away less extreme, even though the listener hadn't tried to change their minds.",
+        more: "Most of us think that we're already good at it. In one study, more than nine out of ten people rated themselves above the middle. His advice: say back what you heard, ask if you got it right, hold the advice, and don't be too quick with “I know what you mean.” James said it in a line: “quick to listen, slow to speak” (1:19).",
+        by: "Guy Itzchakov is a professor at the University of Haifa who runs a lab on listening.",
+        from: [
+          {
+            who: "Kim I. Mills, Speaking of Psychology, American Psychological Association, June 2026",
+            url: "https://www.apa.org/news/podcasts/speaking-of-psychology/deep-listening",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Connect it",
+          "James goes on to warn about hearing the word and not doing it (1:22–25). What does real listening have in common with doing?",
+        ],
+        ["Think it through", "Who gets listened to in the scene in 2:1–4, and who doesn't? Where have you seen that happen?"],
+      ],
+      live: "In one conversation today, don't give any advice. Say back what you heard, and ask, “Did I get that right?”",
+    },
+    "1PE.5": {
+      outside: {
+        title: "What became of the worries",
+        read: "Twenty-nine people who live with a worry disorder did something brave. For ten days, whenever they were prompted, they wrote down what they were worried about. Later they went back and checked. About 91 percent of the things they'd feared hadn't happened. Most people whose fears didn't come true tended to worry less afterward.",
+        more: "It was a small study, and it doesn't mean that nothing bad ever comes. Peter's readers had real trouble, and more was on the way. He doesn't tell them that it won't happen. He tells them where to put it: “Cast all your anxiety on Him, because He cares for you” (5:7). When worry takes over your days, a doctor or counselor can help too.",
+        by: "Lucas LaFreniere and Michelle Newman did the study at Penn State.",
+        from: [
+          {
+            who: "Sarah Sloat, Inverse, August 4, 2019",
+            url: "https://www.inverse.com/article/58272-excessive-worrying-gad-why-most-negative-expectations-don-t-come-true",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Think it through",
+          "The study says that most worries don't come true. Peter says that someone cares for you either way. Which one helps you more on a bad night?",
+        ],
+        ["Look closely", "Read 5:6–11. What comes just before verse 7 and just after it? What does that add?"],
+      ],
+      live: "Write down three worries and today's date, and pray over the list. Look at it again in a month.",
     },
   },
 };
