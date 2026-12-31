@@ -169,8 +169,7 @@ import {
   sun,
   table,
   tent,
-  tower,
-} from "./scenery.js";
+  tower, crowd } from "./scenery.js";
 
 // Changes used often: appearing, fading away. People stand in their places and never slide.
 const shows = (start, end) => ({ [`0-${start}`]: [0, 0, 0], [`${end}-100`]: [0, 0, 1] });
@@ -1741,6 +1740,7 @@ const calf = (chapter) =>
         seconds: 10,
         parts: [
           backdrop("wilderness_desert_road"),
+          paint(crowd(236, 152, 250, "glad")),
           someone("moses_angry_tablets", 76, { size: 128 }),
           someone("young_woman_joyful_gold", 160, { size: 92 }),
           put("gold_calf", 226, 190, 92, { shade: true }),

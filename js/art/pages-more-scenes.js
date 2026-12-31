@@ -5259,6 +5259,7 @@ const MORE_SCENES = {
           ["man_green", 268, 106, LEFT],
           ["young_woman_standing_gold", 324, 104, LEFT],
         ],
+        { behind: crowd(190, 156, 330) },
       ],
       [
         6,
@@ -5266,11 +5267,12 @@ const MORE_SCENES = {
         "wilderness_desert_road",
         [
           ["young_man_joyful_rust", 56, 104],
-          ["young_woman_joyful_gold", 114, 102],
+          ["young_woman_joyful_gold", 106, 92, { y: 176 }],
           ["gold_calf", 188, 100, { y: 194, loop: "" }],
-          ["young_man_joyful_rust", 262, 104, LEFT],
-          ["young_woman_joyful_blue", 318, 102, LEFT],
+          ["young_woman_joyful_blue", 270, 92, { ...LEFT, y: 176 }],
+          ["man_green", 318, 106, LEFT],
         ],
+        { behind: crowd(180, 154, 340, "glad") },
       ],
       [
         7,

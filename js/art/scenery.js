@@ -177,4 +177,4 @@ export const dreamEdge = [[1.35, 0.4], [1, 0.95]].map(([size, opacity]) => `<g f
 export const FIRE_PILLAR = shaded([["#ffe9a0", 0.2], "#ffb545", "#f0762e"], (fire) => `<ellipse cx="266" cy="146" rx="62" ry="16" fill="#ffb545" opacity=".16"/><path d="M244 146 C 226 110, 256 92, 242 60 C 236 40, 252 22, 262 0 H 282 C 296 24, 282 42, 290 66 C 298 92, 280 110, 292 146 Z" fill="${fire}"/><path d="M256 144 C 248 112, 268 96, 260 66 C 262 50, 270 40, 272 24 C 284 48, 272 62, 278 84 C 284 108, 270 118, 280 144 Z" fill="#fff0b0" opacity=".75"/>`);
 
 // Many people far off, whose feet are at (x, y).
-export const crowd = (x, y, wide) => `<image href="img/kids/israel_crowd_calm.webp" x="${x - wide / 2}" y="${y - wide / 4}" width="${wide}" height="${wide / 4}"/>`;
+export const crowd = (x, y, wide, mood = "calm") => `<image href="img/kids/israel_crowd_${mood}.webp" x="${x - wide / 2}" y="${y - wide / 4}" width="${wide}" height="${wide / 4}"/>`;
