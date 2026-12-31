@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { DEVOTIONAL_CHAPTERS } from "../../js/content/devotionals.js";
+import { GROUP_SCENES } from "../../js/content/group-scenes.js";
 import { GROUP_VOICES } from "../../js/content/group-voices.js";
 import { PARTS, PART_ORDER } from "../../js/content/part-devotionals.js";
 import { GROUP_ENDS, GROUP_STUDIES, groupAt } from "../../js/content/reading-groups.js";
@@ -69,4 +70,23 @@ test("every outside voice ends a group without a study, is short, and names a li
         assert.ok(/\d{4}/.test(who) && url.startsWith("https://"), `${name}: source`);
       for (const [, ask] of asks) assert.ok(words(ask) <= 45, `${name}: ${ask}`);
     }
+});
+
+test("every scene and story belongs to a group, is short, and a story names a linked, dated source", () => {
+  const words = (text) => text.split(/\s+/).length;
+  for (const [key, { scene, story }] of Object.entries(GROUP_SCENES)) {
+    const [book, last] = key.split(".");
+    assert.equal(
+      groupAt("general", book, Number(last)).last,
+      Number(last),
+      `${key} isn't the end of a group`,
+    );
+    assert.ok(words(scene) <= 65, `${key}: scene is ${words(scene)} words`);
+    if (!story) continue;
+    assert.ok(story.kind && story.title && story.talk, key);
+    assert.ok(words(story.read) <= 75, `${key}: read is ${words(story.read)} words`);
+    assert.ok(words(story.more) <= 105, `${key}: more is ${words(story.more)} words`);
+    for (const { who, url } of story.from)
+      assert.ok(/\d{4}/.test(who) && url.startsWith("https://"), `${key}: source`);
+  }
 });

@@ -256,6 +256,10 @@ try {
       (await page.getAttribute("#devotionInner .dv-voice a", "href")).startsWith("https://") &&
         (await page.isVisible("#devotionInner .dg-try")),
     );
+    check(
+      "it starts with where we are in the story",
+      (await page.textContent("#devotionInner .dg-scene")).includes("Eliphaz"),
+    );
     const total = Number(/(\d+) questions/.exec(await page.textContent("#devotionHint"))?.[1]);
     check("the card counts every question", total === (await page.locator("#devotionInner .dv-q").count()));
     const q = page.locator(".dg-asks .dv-q").first();
@@ -267,6 +271,15 @@ try {
     check(
       "an answer to an outside voice's question is still there",
       (await page.locator(".dg-asks textarea").first().inputValue()) === "like a text left unanswered",
+    );
+    await page.go("JOB", 3);
+    await page.click("#devotionBox > summary");
+    const story = page.locator("#devotionInner .dg-story");
+    check("a story waits folded", (await story.count()) === 1 && !(await story.locator("aside").isVisible()));
+    await story.locator("summary").click();
+    check(
+      "it opens, with its source and something to talk about",
+      (await story.locator("a").first().isVisible()) && (await story.locator(".dg-try").isVisible()),
     );
     await page.view("path");
     await page.waitForSelector("#myAnswers:not([hidden])", { state: "attached" });
