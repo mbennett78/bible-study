@@ -5,7 +5,7 @@
 
 import { actTogether } from "./acting.js";
 import { FACES } from "./faces.js";
-import { LIVING_PLACES } from "./living-places.js";
+import { signsOfLife } from "./living-places.js";
 import { tear } from "./scenery.js";
 
 // Characters whose file holds three poses side by side: looking, talking, eyes closed. The poses are
@@ -24,8 +24,12 @@ const HALF = new Set(["deborah", "hannah", "leah", "mary_magdalene", "miriam", "
 // Small movements that these always have, so no page is quite still: animals shift their feet and nod,
 // plants stir in the wind, hanging grapes swing. Any other movement a page asks for comes first.
 const ANIMALS = new Set(["camel", "camel_saddled", "cow", "donkey", "donkey_saddled", "donkey_foal", "fox", "goat", "horse", "lamb", "ox", "pig_adult", "piglet"]);
+// These also come in two parts, <name>_body and <name>_head, so they look around, sniff and look up. Where the
+// head turns on the neck, in percent from the left and the top; -1: the animal looks to the left.
+const NECKS = { lamb: [48, 52], cow: [62, 50], ox: [62, 48], donkey: [51, 55], donkey_saddled: [52, 66], goat: [59, 47], camel: [31, 39, -1], camel_saddled: [31, 44, -1], horse: [59, 52], donkey_foal: [59, 55] };
 const PLANTS = new Set(["fig_tree", "fig_tree_leaves", "fruit_tree", "grapevine_growing", "grass", "olive_tree", "palm_tree", "papyrus_reeds", "wheat_and_barley", "wildflowers"]);
 const movement = (name, loop) => {
+  if (NECKS[name] && loop === "breathe") return "";
   if (ANIMALS.has(name) && loop === "breathe") return "nod";
   if (loop) return loop;
   if (PLANTS.has(name)) return "stir";
@@ -91,7 +95,11 @@ function picture({ name, x, y, size, small, flip, still, asleep, shade = true, w
   const moves = movement(name, loop);
   const two = TWO_POSES.has(name) || name.endsWith("_sad");
   const poses = two || POSES.has(name) ? ` poses${two ? " two" : ""}${asleep ? " asleep" : still ? " held" : ""}` : "";
-  const art = `<span class="pb-look${flip ? " flip" : ""}${poses}"><img src="img/kids/${name}.webp" alt="" loading="lazy" decoding="async" style="--wait:${-wait}s">${cheeks(name, mood)}</span>`;
+  const drawn = (file) => `<img src="img/kids/${file}.webp" alt="" loading="lazy" decoding="async" style="--wait:${-wait}s">`;
+  const [across, down, way = 1] = (loop === "breathe" && NECKS[name]) || [];
+  const art = across
+    ? `<span class="pb-look whole${flip ? " flip" : ""}">${drawn(`${name}_body`)}<span class="pb-head poses two${asleep ? " asleep" : still ? " held" : ""}" style="transform-origin:${across}% ${down}%;--way:${way};animation-delay:${-wait * 2}s">${drawn(`${name}_head`)}</span></span>`
+    : `<span class="pb-look${flip ? " flip" : ""}${poses}">${drawn(name)}${cheeks(name, mood)}</span>`;
   return { box, art: `<span class="pb-move${moves ? ` do-${moves}` : ""}" style="animation-delay:${-wait}s${small ? `;transform:scale(${num(small)});transform-origin:50% 100%` : ""}">${art}</span>`, shade };
 }
 
@@ -185,6 +193,20 @@ function drawing({ svg, loop, at, within }) {
 }
 const areaBox = ([x, y, w, h]) => `left:${num(x / 3.6)}%;top:${num(y / 2)}%;width:${num(w / 3.6)}%;height:${num(h / 2)}%;`;
 
+// A sign of life in a painted place (living-places.js): light over the whole scene, or something small
+// with its own area. piece: that part of the painting itself, which stirs about the point it hangs from.
+// full: enough is moving on the page already.
+const howMany = (parts) => parts.reduce((n, { group }) => n + (group ? howMany(group) : 1), 0);
+function alive([svg, loop, area, pivot], { place, hush }, k, full) {
+  if (!area) return scene(svg, loop);
+  if ((hush && loop !== "lids") || (full && loop)) return "";
+  const [x, y, w, h] = area;
+  if (svg) return `<div class="pb-part" style="${areaBox(area)}${loop === "lids" ? `--wait:${-num((k * 3.7) % 5.6)}s` : ""}">${scene(svg, loop, area)}</div>`;
+  const at = `url(img/kids/place_${place}.webp) ${num((x * 100) / (360 - w))}% ${num((y * 100) / (200 - h))}% / ${num(36000 / w)}% ${num(20000 / h)}%`;
+  const [ax, ay] = pivot || [x + w / 2, y];
+  return `<div class="pb-part" style="${areaBox(area)}"><i class="pb-move pb-piece${loop === "hang" ? " cloth" : ""} do-${loop}" style="background:${at};transform-origin:${num(((ax - x) * 100) / w)}% ${num(((ay - y) * 100) / h)}%"></i></div>`;
+}
+
 // Drawings in turn (inTurn): a strip that is moved along behind a window.
 function strip({ looks, turns, every, seconds, heldLook }, css, { start, share, runs }) {
   const wide = 100 / looks.length;
@@ -204,7 +226,10 @@ function drawParts(id, parts, addCss, { start = 0, share = 100, runs, when = "" 
   return parts.map((item, i) => {
     const group = item.group && drawParts(`${id}-${i}`, item.group, addCss, { start, share, runs, when }).join("");
     const place = item.place && `<img class="pb-place${item.hush ? " hush" : ""}" src="img/kids/place_${item.place}.webp" alt="" loading="lazy" decoding="async">`;
-    if (place && !item.at) return place + (LIVING_PLACES[item.place]?.() || []).map(([svg, loop]) => scene(svg, loop)).join("");
+    if (place && !item.at) {
+      const signs = signsOfLife(item.place).map((sign, k) => alive(sign, item, k, howMany(parts) > 11)).join("");
+      return signs ? `<div class="pb-part pb-scene${item.hush ? " hush" : ""}">${place}${signs}</div>` : place;
+    }
       const { box = "", art, shade, area } = group ? { art: group } : place ? { art: place } : item.svg ? drawing(item) : item.looks ? strip(item, { id: `${id}-${i}`, when, add: addCss }, { start, share, runs }) : picture(item);
       const looks = Object.entries(item.at || {}).sort(([a], [b]) => parseFloat(a) - parseFloat(b));
       const times = looks.some(([, look]) => pose(look) !== pose(looks[0][1])) ? looks : []; // some only stand in another place
