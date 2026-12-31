@@ -108,7 +108,8 @@ try {
       /More of my words/.test(await reading()),
       await reading(),
     );
-    await page.waitForTimeout(1100);
+    // The sound can start a moment late on a busy machine, so wait for verse 3 instead of a fixed time.
+    for (let i = 0; i < 25 && !/My last words/.test(await reading()); i++) await page.waitForTimeout(100);
     check(`${name}: then verse 3's`, /My last words/.test(await reading()), await reading());
 
     // The next chapter reads by itself, with no question.

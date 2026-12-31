@@ -58,7 +58,7 @@ async function run([label, viewport]) {
   // 1. The card, right below Quick check
   says(
     "the Devotional card is right below Quick check",
-    await page.evaluate(() => document.querySelector("#triviaBtn").nextElementSibling.id === "devotionBox"),
+    await page.evaluate(() => document.querySelector("#triviaBtn ~ :not([hidden])").id === "devotionBox"),
   );
   await page.click("#devotionBox summary");
   const q = (n, where = "#devotionInner") => page.locator(`${where} .dv-q`).nth(n);

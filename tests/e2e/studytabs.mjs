@@ -8,10 +8,10 @@ const browser = await chromium.launch();
 let stopped = null;
 try {
   for (const [id, name] of [
-    ["general", "Traditional Study"],
-    ["chronological", "Chronological Study"],
-    ["themes", "Study by Theme"],
-    ["audience", "Study by Audience/Type"],
+    ["general", "The Great Commandments"],
+    ["chronological", "Walking Through Time"],
+    ["themes", "Heart, Mind and Soul"],
+    ["audience", "Through Their Eyes"],
   ]) {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     await ctx.route(/js\/config\.js/, (r) =>
