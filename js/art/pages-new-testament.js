@@ -27,10 +27,10 @@ import { fiveLoaves } from "./five-loaves.js";
 import { goodSamaritan } from "./good-samaritan.js";
 import { jesusIsAlive } from "./jesus-is-alive.js";
 import { breakfastOnTheShore, marySeesJesus } from "./jesus-with-his-friends.js";
-import { backdrop, onePicture, paint, pictureBook, put, someone, storybook } from "./picture-book.js";
+import { backdrop, onePicture, paint, pictureBook, put, someone, storybook, together } from "./picture-book.js";
 import { drawScene } from "./pages-short-stories.js";
 import { LOVE_GOD, LOVE_NEIGHBOR } from "./pages-whole-passages.js";
-import { beam, crowd, moon, shadow, starlight, sun } from "./scenery.js";
+import { beam, crowd, moon, shadow, starlight, sun, shine } from "./scenery.js";
 
 // Changes used often: appearing, fading away. People stand in their places and never slide.
 const shows = (start, end) => ({ [`0-${start}`]: [0, 0, 0], [`${end}-100`]: [0, 0, 1] });
@@ -536,9 +536,6 @@ const cana = (chapter) =>
         seconds: 9,
         parts: [
           backdrop("home_room"),
-          paint(
-            `<path d="M0 16 q 45 30 90 0 q 45 30 90 0 q 45 30 90 0 q 45 30 90 0" fill="none" stroke="#7a9a55" stroke-width="7"/>`,
-          ),
           someone("mary_sad", 118, { size: 108 }),
           someone("jesus", 206, { size: 112 }),
           someone("man_blue", 304, { flip: true, size: 104 }),
@@ -550,9 +547,6 @@ const cana = (chapter) =>
         seconds: 8,
         parts: [
           backdrop("home_room_2"),
-          paint(
-            `<path d="M0 16 q 45 30 90 0 q 45 30 90 0 q 45 30 90 0 q 45 30 90 0" fill="none" stroke="#7a9a55" stroke-width="7"/>`,
-          ),
           someone("jesus", 58, { size: 110 }),
           put("mary_cana_directing", 158, 188, 114, { loop: "breathe", talks: true }),
           someone("youth_rust", 262, { size: 92, flip: true, bows: true }),
@@ -1572,8 +1566,8 @@ const patmos = (chapter) =>
         seconds: 11,
         parts: [
           backdrop("lake_dawn"),
-          paint(beam(236, 260), { loop: "twinkle", at: shows(5, 40) }),
-          someone("john_revelator_awe", 84, { size: 116 }),
+          together([paint(shine(244, 104, 130, "#fff6d0", 0.95), { loop: "glow" }), put("jesus_shining", 244, 186, 142, { shade: false })], { at: shows(2, 16) }),
+          someone("john_revelator_awe", 76, { size: 108 }),
         ],
       },
       {
