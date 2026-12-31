@@ -2100,6 +2100,103 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "LEV.3": {
+      at: "LEV.1",
+      guide: {
+        heading: "Along the way",
+        at: "LEV.2",
+        verses: "1-13",
+        title: "Is God hungry?",
+        quote: "And you shall season each of your grain offerings with salt.",
+        read: "Leviticus 1 to 3 describes gifts that Israel could bring to God. There's a burnt offering of a bull, a sheep or a bird. There's grain, with oil, frankincense and salt. There's a peace offering, and only part of that one goes on the altar.\nIsrael's neighbors brought food to their gods, too. If you had walked from Egypt to Babylon, you'd have seen temples and altars and priests all along the way. Some of it would have looked very much alike.\nSo what was different? These chapters call the gifts “a food offering, a pleasing aroma to the LORD.” Does that mean that God gets hungry?\nThe Bible answers that question itself, in a psalm. This study compares feeding a god who needs you with thanking the God who feeds you. As you read, notice who eats most of the grain offering.",
+        asks: [
+          ["Look closely", "Read Leviticus 2:1–13. What goes into the grain offering, how much of it is burned, and what happens to the rest?"],
+          ["Then and now", "How might your life be different if you believed that God needed you to feed Him?"],
+          ["Think it through", "Two people can do almost the same thing for very different reasons. Why do the reasons matter?"],
+          ["Compare", "What does God say in Psalm 50 about bulls and goats, and what does He ask for instead?"],
+          ["Your own life", "When do you catch yourself thinking that God owes you something for what you've done?"],
+          ["Pull it together", "If God doesn't need our gifts, why do you think He asks for them?"],
+        ],
+        outside: {
+          before: 2,
+          title: "Breakfast for a statue",
+          read: "In the temples of Mesopotamia, the land between the Tigris and Euphrates rivers, a god had meals like anyone else. His statue was served breakfast in the morning, and a big dinner in the evening.",
+          more: "The table was set with gold dishes, with beer, wine and food in them. There was milk in a stone jar. There was bread made of wheat and barley, and there were dates and cakes. There was meat from sheep and calves, and there were ducks and even ostrich eggs.\nOf course, the statue didn't eat any of it. Texts from later times tell us that what was left over went to the king.\nThe people weren't being silly. They believed that human beings had been made to work beside the gods and help keep chaos away. It was the priests' job to give the gods whatever they needed in order to run the world.\nSo the meals had to keep coming, every single day.",
+          from: [
+            {
+              who: "World Eras, “Religious Practice,” Encyclopedia.com, read December 2026",
+              url: "https://encyclopedia.com/history/news-wires-white-papers-and-books/religious-practice",
+            },
+            {
+              who: "Joshua J. Mark, World History Encyclopedia, January 29, 2026",
+              url: "https://www.worldhistory.org/Mesopotamian_Religion/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "PSA.50",
+          verses: "7-15",
+          title: "“If I were hungry”",
+          read: "In Psalm 50, God speaks to His own people about their offerings. He doesn't scold them for bringing too few. They bring plenty.\nBut He wants them to understand something. “Every beast of the forest is Mine,” He says, “the cattle on a thousand hills.” And then, “If I were hungry, I would not tell you, for the world is Mine.”\nHe asks whether they really think that He eats the meat of bulls.\nThen He tells them what He'd like. “Sacrifice a thank offering to God,” and “call upon Me in the day of trouble; I will deliver you, and you will honor Me.”",
+        },
+        side: {
+          before: 5,
+          title: "Feeding Him, or thanking Him",
+          read: "In Babylon, people brought food because they thought that the gods needed it. Everybody had to keep it going.\nPsalm 50 turns it around. God owns the cattle already. He made the wheat. Israel wasn't feeding Him. In the desert, He was the one who fed them.\nThanking Him is the way to follow. It takes a load off our shoulders. God isn't standing there with an empty plate, waiting to see whether we did enough. We can bring Him our time and our money and our work the way that a child brings a drawing to the kitchen, made with crayons that Dad bought. He's glad to have it. And when there's trouble, we're the ones who get to call on Him.",
+        },
+        live: {
+          try: "At one meal this week, thank God for three things on the table by name, and for whoever grew them.",
+          pray: "Tell God, “You don't need anything from me.” Then thank Him that He wants you anyway.",
+        },
+      },
+    },
+    "LEV.7": {
+      guide: {
+        heading: "Along the way",
+        at: "LEV.4",
+        verses: "13-26",
+        title: "Nobody above the law",
+        quote: "When a leader sins unintentionally and does what is prohibited by any of the commandments of the LORD his God, he incurs guilt.",
+        read: "Leviticus 4 to 7 tells Israel what to do about sin and guilt. It goes through the people one by one. It starts with the high priest. Then it's the whole nation, and then a leader, and then “one of the common people.”\nLook at who is on that list. The most important man in the camp has to bring an offering when he does wrong, just like the man who lives next door to him. His is a bull, the same as for the whole nation.\nIn chapter 6, anybody who has cheated a neighbor has to pay it all back, with a fifth added to it. It doesn't say “unless you're powerful.” Chapter 7 says which part of each offering belongs to the priests.\nWe're used to the idea that leaders have to obey the law. For much of history, people weren't.\nThis study compares a leader who thinks that the law is for other people with one who bows to it himself. As you read, notice what happens when a leader finds out that he was wrong.",
+        asks: [
+          ["Look closely", "Read Leviticus 4:13–26. What do the whole nation and a leader each have to do when they find out about their sin?"],
+          ["Then and now", "Why does it matter to ordinary people that their leaders have to follow the same rules?"],
+          ["Think it through", "What does having power make it harder to see?"],
+          ["Compare", "What does King Josiah do when he hears the Book of the Law, and what does God say about his heart?"],
+          ["Your own life", "Where do you have some power, at home, at work or at church, and who can tell you when you're wrong?"],
+          ["Pull it together", "What do you learn about God from the fact that He holds the leader and the neighbor to the same law?"],
+        ],
+        outside: {
+          before: 2,
+          title: "A king in a field",
+          read: "On June 15, 1215, King John of England made an agreement with a group of angry barons at a place called Runnymede. They'd rebelled against him. They said that he ruled however he liked, and that his penalties were huge and unfair.",
+          more: "The agreement is called Magna Carta. In it, the king promised that no free man would be arrested, put in prison, or sent away “without the lawful judgement of his peers or by the law of the land.” Under it was a big idea. The ruler is subject to the law.\nKing John didn't keep it for long. He soon turned against it, and there was a war. He died the next year. But the people around his young son, Henry, brought it back, and in 1297 it was put into England's book of laws.\nIt wasn't perfect. It spoke about “free” men, and many people in England weren't free.\nThe barons had to force their king to agree. Long before that, Israel had been told that priests, leaders and neighbors all answer to the same God.",
+          from: [
+            {
+              who: "The National Archives (UK), Magna Carta, 1215 to 1297",
+              url: "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/medieval/magna-carta/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "2KI.22",
+          verses: "8-20",
+          title: "The king who tore his clothes",
+          read: "Josiah is king of Judah. Workers are repairing the temple when the high priest finds a book there. It's the Book of the Law. A scribe takes it to the king and reads it to him.\nJosiah hears what God had told His people to do, and he knows that they haven't done it. He tears his clothes, which is what people did in great sorrow. Then he sends to ask the LORD what will happen to them.\nThe answer comes through a prophetess named Huldah. Trouble is coming to the nation. But God has seen the king. “Because your heart was tender and you humbled yourself before the LORD,” He says, “I have heard you.”",
+        },
+        side: {
+          before: 5,
+          title: "Above it, or under it",
+          read: "King John had to be pushed to the table, and he got up from it as soon as he could. Nobody pushed Josiah. All he heard was a book, read out loud. He could have said that it was old, or that it was meant for other people. He was the king. Who would have argued?\nHe put himself under it instead. His is the way to follow.\nMost of us will never rule a country. But a parent has power, and so does a boss, an older brother, or the person who holds the keys. It's easy to have one set of rules for them and another one for me. The strongest thing that a leader can say may be, “I was wrong, too.” God doesn't think less of him for it. He says, “I have heard you.”",
+        },
+        live: {
+          try: "Think of a rule that you expect other people to keep. Keep it yourself this week, and say so if you've slipped.",
+          pray: "Pray for the people who lead your country, your town and your church, whoever they are. Ask God to give them, and you, a tender heart.",
+        },
+      },
+    },
   },
   // Heart, Mind and Soul: the whole person, and finding joy in Christ.
   themes: {
@@ -3882,23 +3979,50 @@ export const GROUP_VOICES = {
       live: "Tell one person you trust about something you usually cover up. Keep it small if you like.",
     },
     "GAL.6": {
-      outside: {
-        title: "They'd rather you asked",
-        read: "Why is it so hard to ask for help? Xuan Zhao has studied it. In her experiments, people who needed a hand kept guessing wrong. They thought that others would be less willing than they were. They thought that it would be more of a bother than it was. And they didn't expect the helper to feel good afterward.",
-        more: "This was about everyday things, where the other person could easily help and only needed to be asked. Zhao's advice is to be clear about what you need and why. Paul puts two lines close together: “Carry one another's burdens” (6:2), and “each one should carry his own load” (6:5). The first can't happen if nobody ever says that theirs is heavy.",
-        by: "Xuan Zhao is a social psychologist at Stanford University.",
-        from: [
-          {
-            who: "M. De Witte, Stanford News, September 8, 2022",
-            url: "https://news.stanford.edu/stories/2022/09/asking-help-hard-people-want-help-realize",
-          },
+      guide: {
+        heading: "The whole person",
+        at: "GAL.5",
+        verses: "16-25",
+        title: "Fruit takes time",
+        quote: "Since we live by the Spirit, let us walk in step with the Spirit.",
+        read: "“It is for freedom that Christ has set us free.” That's how Galatians 5 begins. Paul has spent four chapters saying that we can't earn our way to God. Now he answers the next question. What do we do with our freedom?\nWe use it to love, he says. He gives two lists. One is what comes out of us when we follow every desire, such as hatred, jealousy and rage. The other is what the Spirit grows in us, and he calls it fruit. It has nine parts, from love to self-control.\nFruit is a good word for it. Nobody can glue an apple to a branch. In chapter 6 he talks about planting and harvest, and he tells tired people not to give up. He also tells them to carry one another's burdens.\nThis study compares trying to change overnight with growing in step with the Spirit. As you read, notice how many of the words are about walking, planting and waiting.",
+        asks: [
+          ["Look closely", "Read Galatians 5:16–25. What does Paul say about where the good things in the second list come from?"],
+          ["Mind and body", "Which part of the fruit is hardest for you when you're tired or hungry?"],
+          ["Think it through", "What makes people give up on something good before it has had time to grow?"],
+          ["Compare", "What does the tree in Psalm 1 have that the chaff doesn't?"],
+          ["Your own life", "Where have you grown a little in the last year or two, even if nobody else has noticed?"],
+          ["Pull it together", "What is one small thing that you could keep doing, so that the Spirit has room to grow something in you?"],
         ],
+        outside: {
+          before: 3,
+          title: "Sixty-six days",
+          read: "How long does it take for something new to become a habit? Phillippa Lally and her team at University College London asked people to pick one new thing to do, and to report when it began to happen without thinking.",
+          more: "The average was 66 days. That's longer than most of us are willing to wait. Some habits were quicker, and some were slower.\nThere was good news in it, too. Missing one chance didn't spoil it. It made very little difference, as long as people went on. What didn't work was being on and off all the time.\n“It can take much longer than many people think to form a habit,” the team said, “and it is important to persevere.”\nA habit isn't the same as the fruit of the Spirit. We can teach ourselves to floss, but Paul says that love and joy come from God. Still, he tells us to walk, and walking is one step and then another. If yesterday went badly, today is still a day to walk.",
+          from: [
+            {
+              who: "UCL News, August 4, 2009",
+              url: "https://www.ucl.ac.uk/news/2009/aug/how-long-does-it-take-form-habit",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "PSA.1",
+          verses: "1-6",
+          title: "A tree by the water",
+          read: "The very first psalm is about a tree. It's a picture of someone who loves God's word and thinks about it “day and night.”\n“He is like a tree planted by streams of water, yielding its fruit in season, whose leaf does not wither.”\nThe tree isn't in a hurry. It gives its fruit “in season,” which means that there are months when you don't see any. But its roots are in the water the whole time.\nThen there's chaff, the dry husks that are left when grain is cleaned. It has no roots, and the wind blows it away.",
+        },
+        side: {
+          before: 5,
+          title: "Overnight, or in season",
+          read: "We'd like to be patient by Friday. When it doesn't happen, we either pretend, or we quit.\nThe tree does neither one. It stays by the water. It can't make a pear by trying harder, but it can keep its roots where the water is.\nThat's the way to follow. Paul doesn't say “produce the fruit of the Spirit.” He says to walk by the Spirit, and to keep sowing. God does the growing. Our part is to stay close to Him, today and again tomorrow, and to help somebody else carry what is heavy for them. “In due time we will reap a harvest,” he says, “if we do not give up.” If you can't see much yet, it may only be winter.",
+        },
+        live: {
+          try: "Pick one small thing to do with God each day this month, at the same time of day. If you miss a day, just begin again the next one.",
+          pray: "Read the nine words in Galatians 5:22–23 slowly. Ask the Spirit to grow one of them in you.",
+        },
       },
-      asks: [
-        ["About you", "Which is easier for you, helping or being helped? What do you think is behind that?"],
-        ["Connect it", "How might the fruit in 5:22–23 grow in someone who lets another person help?"],
-      ],
-      live: "Ask for help with one thing this week that you'd normally do alone. Say exactly what would help.",
     },
     "EPH.6": {
       outside: {
@@ -4058,6 +4182,101 @@ export const GROUP_VOICES = {
         live: {
           try: "Give back one thing, pay one thing, or fix one thing that you owe somebody.",
           pray: "Ask God to show you one person you've hurt. Ask Him what would help them, and not only what would make you feel better.",
+        },
+      },
+    },
+    "GAL.2": {
+      guide: {
+        heading: "The whole person",
+        at: "GAL.2",
+        verses: "11-21",
+        title: "Whose approval?",
+        quote: "I do not set aside the grace of God. For if righteousness comes through the law, then Christ died for nothing.",
+        read: "Paul is writing to churches that he loves, and he's alarmed. Some people have told these new Christians that trusting Jesus isn't enough. They have to be circumcised, too. In Galatians 1 and 2, Paul says that this is no gospel at all. He tells how he used to attack the church, how Jesus was revealed to him, and how the leaders in Jerusalem gave him their hand.\nThen he tells a story about Peter, whom he calls Cephas. Peter had been eating with Christians who weren't Jews. When some other men arrived, he began to pull away from the table. Paul says why. It was fear.\nPeter knew better. He just didn't want those men to think badly of him. Others followed him, even Barnabas. So Paul spoke up in front of them all.\nThis study compares living for people's approval with resting in what Christ has already done. As you read, notice what fear did to one meal.",
+        asks: [
+          ["Look closely", "Read Galatians 2:11–21. What does Peter do when the other men arrive, and who else is changed by it?"],
+          ["Mind and body", "What happens in you when you think that someone disapproves of you?"],
+          ["Think it through", "How can wanting to be liked lead a good person to hurt a friend?"],
+          ["Compare", "What does Peter say in Acts 15 about how people are saved, and what does he say about the Gentiles?"],
+          ["Your own life", "Whose approval is hardest for you to live without, and why?"],
+          [
+            "Pull it together",
+            "“The Son of God, who loved me and gave Himself up for me.” How could those words help you the next time you feel afraid of what people think?",
+          ],
+        ],
+        outside: {
+          before: 3,
+          title: "What we stand on",
+          read: "Jennifer Crocker, a psychologist who was then at the University of Michigan, asked more than 600 new college students what their sense of worth depended on. For many it was their grades, their looks, or doing better than other people. She checked on them again at the end of each semester.",
+          more: "Students who rested their worth on things outside themselves, such as how they looked or what others thought, reported more stress, more anger and more trouble with other people. They were also more likely to drink, to use drugs, and to have signs of an eating disorder.\nEven the ones who built it on their grades didn't get better grades for it. They studied more, and they worried more.\nStudents who cared most about something inside, such as doing what is right, did better.\nA survey can't prove what caused what. But Crocker noticed that it helps to have “a goal that is bigger than the self.”\nPaul goes further. He doesn't tell us to find our worth by being good, either. He says that Somebody loved us and gave Himself up for us.",
+          from: [
+            {
+              who: "M. Dittmann, Monitor on Psychology, December 2002",
+              url: "https://www.apa.org/monitor/dec02/selfesteem",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ACT.15",
+          verses: "5-12",
+          title: "Peter stands up",
+          read: "The same question comes to a meeting in Jerusalem. Do Gentiles have to be circumcised and keep the law of Moses? People argue about it for a long time.\nThen Peter gets up. He reminds everyone that God gave the Holy Spirit to Gentiles, “just as He did to us.” Why put a yoke on them, he asks, that we couldn't carry ourselves? “We believe it is through the grace of the Lord Jesus that we are saved, just as they are.”\nThe room goes quiet. This is the same man who had trouble with it in Antioch. Bible teachers don't all agree about which of the two happened first.",
+        },
+        side: {
+          before: 5,
+          title: "Pulling back, or standing up",
+          read: "At the table in Antioch, Peter was thinking about the men at the door. In Jerusalem, he was thinking about what God had done. It was the same Peter, and the same question. What was different was where he was looking.\nStanding up is the way to follow. That doesn't mean that we stop caring about people. Peter's words in Jerusalem were good for everybody in the room. It means that their opinion isn't what holds us up.\nPaul wasn't trying to shame his friend. He wanted him back at the table. And if you've pulled away from someone because you were afraid, you can go back, too. Christ didn't love you because you were brave. He loved you first.",
+        },
+        live: {
+          try: "Sit with someone this week whom you'd usually leave to sit alone, whoever may be watching.",
+          pray: "Tell Jesus whose opinion you worry about most. Thank Him that He loved you and gave Himself up for you.",
+        },
+      },
+    },
+    "GAL.4": {
+      guide: {
+        heading: "The whole person",
+        at: "GAL.4",
+        verses: "1-9",
+        title: "A place at the table",
+        quote: "So you are no longer a slave, but a son; and since you are a son, you are also an heir through God.",
+        read: "In Galatians 3 and 4, Paul keeps asking one question in different ways. Did God give you His Spirit because you kept the rules, or because you heard and believed?\nHe goes back to Abraham, who “believed God, and it was credited to him as righteousness.” He says that the law was like a guardian who looked after us until Christ came. And he tells them who they are now. All of them who were baptized into Christ have clothed themselves with Christ, and they are sons of God through faith.\nIn chapter 4 he uses the picture of a family. A servant works for his place in the house. A child has a place already. Paul even uses the story of Hagar and Sarah as a picture of the two.\nThis study compares earning your place with being given one. As you read, notice the word that God's children get to call Him.",
+        asks: [
+          ["Look closely", "Read Galatians 4:1–9. What did God do to make us His children, and in what order did it happen?"],
+          ["Mind and body", "How does your body feel when you think that you have to prove yourself?"],
+          ["Think it through", "What might a child do out of fear, and what might the same child do out of love?"],
+          ["Compare", "What does Mephibosheth say about himself in 2 Samuel 9, and what does David give him?"],
+          ["Your own life", "Where are you still trying to earn something that God has already given you?"],
+          ["Pull it together", "What does it change in a hard week to call God “Abba, Father”?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Love with a condition",
+          read: "Avi Assor, Guy Roth and Edward Deci study what happens when children feel that they're loved more when they do well, and less when they don't. In a study that came out in 2004, they asked college students about it, and mothers and their grown daughters, too.",
+          more: "In one way, it worked. Children who felt that kind of pressure often did what their parents wanted.\nBut it cost them something. They did it because they felt that they had to. When they did well, the good feeling didn't last. When they failed, they felt guilt and shame. Many of them were angry at their parents, too.\nThese were people looking back and telling how it felt to them, so the study can't tell us everything about their homes. And no parent gets this right all the time.\nMany of us carry that feeling to God. We think that He's pleased on our good days, and that He pulls back on the bad ones. Paul says that God sent His Son first, while we still needed to be bought free.",
+          from: [
+            {
+              who: "A. Assor, G. Roth and E. Deci, Journal of Personality, February 2004",
+              url: "https://www.selfdeterminationtheory.org/SDT/documents/2004_AssorRothDeci.pdf",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "2SA.9",
+          verses: "1-13",
+          title: "Mephibosheth",
+          read: "King Saul had tried to kill David. Now Saul is dead, and David is king. He asks whether anyone is left from Saul's family. It isn't for revenge. He wants to show kindness, because Saul's son Jonathan had been his friend.\nThey find Jonathan's son, Mephibosheth, who is lame in both feet. He falls facedown in front of the king. “What is your servant, that you should show regard for a dead dog like me?”\n“Do not be afraid,” David says. He gives him back his grandfather's land. And from then on, Mephibosheth eats at David's table “like one of the king's own sons.”",
+        },
+        side: {
+          before: 5,
+          title: "Earning a place, or being given one",
+          read: "Mephibosheth comes in as a servant, with his face to the floor. He hasn't done anything for David. He's there because of a promise between David and Jonathan, one that he didn't make.\nHe could have spent the rest of his life trying to pay for his dinner. Instead he sits down and eats. The last thing that the chapter says is that he always ate at the king's table, and that he was still lame in both feet.\nTaking the place that we're given is the way to follow. We still work, and we still obey. Children do, in a good home. But we do it because we belong, and not so that we will. God didn't wait for you to be able to walk in on your own. He sent His Son to bring you.",
+        },
+        live: {
+          try: "Do one kind thing this week for someone who can't pay you back, and don't tell them that they owe you.",
+          pray: "Begin with “Father,” and stop there for a minute before you ask for anything.",
         },
       },
     },
@@ -5297,6 +5516,111 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "LEV.3": {
+      at: "LEV.1",
+      guide: {
+        heading: "Look closely",
+        at: "LEV.1",
+        verses: "1-17",
+        title: "Something that costs",
+        quote: "When any of you brings an offering to the LORD, you may bring as your offering an animal from the herd or the flock.",
+        read: "Leviticus begins with God calling to Moses from the tent. His people live around Him now, and He tells them how to come near.\nThe first three chapters are about gifts. In chapter 1 there's the burnt offering, when the whole animal is given to God. In chapter 2 there's grain, made into bread or cakes with oil and salt. In chapter 3 there's the peace offering, and only part of that one is burned.\nIt can be hard to read. Animals die, and there's a lot of blood. God takes sin seriously, and coming near to a holy God wasn't a small thing.\nNotice what kind of animal they bring. It has to be “without blemish.” For a family that lived on its animals, that was a real gift. Nobody could clear out the ones that they didn't want and call it worship.\nThis study compares giving God what we have left over with giving Him something that costs us. As you read, look for the words that tell you how good each gift had to be.",
+        asks: [
+          ["Look closely", "Read Leviticus 1:1–17. What does the person who brings the animal do, and what do the priests do?"],
+          ["What it means", "What do you think God wanted His people to learn from bringing an animal with nothing wrong with it?"],
+          ["Think it through", "What's the difference between a gift that costs you something and one that doesn't?"],
+          ["Compare", "In 2 Samuel 24, what does Araunah offer to David, and why does David say no?"],
+          ["Your own life", "What does God most often get from you, the first of your day or what's left at the end?"],
+          ["Pull it together", "How does what we give show what we love?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The man who kept ten percent",
+          read: "R. G. LeTourneau built giant machines for moving earth. By his account, his company made more than half of the earthmoving equipment that was used in combat in World War II. His motto was “God is my partner.”",
+          more: "When he was a young man, he told his pastor that he wanted to do more for God. The pastor told him, “God needs businessmen too.”\nIt didn't start out well. At about the time he got married, he was 100,000 dollars in debt from a job that had gone wrong.\nLater on, the business grew, and he and his wife, Evelyn, turned the usual numbers around. Many Christians give ten percent and live on ninety. The LeTourneaus became known for giving away ninety percent and living on ten. The money went to Bible schools, camps and missions, and they started the school that is now LeTourneau University in Texas.\nMost of us could never do that, and God doesn't ask everyone to. But it does make you look at your own numbers.",
+          from: [
+            {
+              who: "Tim Challies, October 20, 2013",
+              url: "https://www.challies.com/articles/the-philanthropists-r-g-letourneau",
+            },
+            {
+              who: "LeTourneau University library exhibit, read December 2026",
+              url: "https://letu.edu/library/exhibit/panel-faith.html",
+            },
+            {
+              who: "Emma Perley, WORLD Radio, September 2, 2024",
+              url: "https://wng.org/podcasts/history-book-a-talent-for-building-machinery-1725068652",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "2SA.24",
+          verses: "17-25",
+          title: "David pays for it",
+          read: "King David has sinned by counting his fighting men, and a plague has come on the people. A prophet tells him to build an altar on a piece of ground that belongs to a man named Araunah.\nDavid goes to buy it. Araunah bows, and he wants to give him everything. Here's the ground, he says. Here are the oxen, and here's wood for the fire. It won't cost the king a thing.\n“No,” David says. “I insist on paying a price, for I will not offer to the LORD my God burnt offerings that cost me nothing.” He pays fifty shekels of silver, and he builds the altar. God answers, and the plague stops.",
+        },
+        side: {
+          before: 5,
+          title: "What's left over, or what it costs",
+          read: "David had a good excuse. The gift was free, it was offered kindly, and nobody would have blamed him for taking it.\nBut he knew that it would have been Araunah's gift, and not his own. He wanted to bring something that came from him.\nHis is the way to follow. We aren't buying anything from God. We couldn't. He loved us first, and the gift that takes away our sin is one that He gave Himself. But love doesn't look for the cheapest thing in the store. It might cost you an hour of sleep, or a Saturday, or some money that you'd planned to use another way. God sees what it cost, even when it looks small to everyone else.",
+        },
+        live: {
+          try: "Give God something this week before you give it to anything else, such as the first ten minutes of your day.",
+          pray: "Thank Jesus for what He gave for you. Then ask Him what He'd like you to bring.",
+        },
+      },
+    },
+    "LEV.7": {
+      guide: {
+        heading: "Look closely",
+        at: "LEV.5",
+        verses: "1-13",
+        title: "A handful of flour",
+        quote: "In this way the priest will make atonement for him for any of these sins he has committed, and he will be forgiven.",
+        read: "Leviticus 4 to 7 is about what to do when you've sinned. There's an offering for a priest, one for the whole nation, one for a leader, and one for “the common people.” Nobody is too important to need it.\nAgain and again you'll read the same words. “And he will be forgiven.”\nIn chapter 6, someone who has cheated his neighbor has to give it all back, and add a fifth. Loving God and treating your neighbor right go together. Chapter 7 has rules for the priests, and for a meal of thanks.\nBut look at chapter 5. If you can't afford a lamb, you may bring two birds. If you can't afford two birds, you may bring some flour. It isn't much, and God takes it. The poorest person in the camp goes home just as forgiven as the richest.\nThis study compares help that is only for people who can pay with mercy that makes room for everyone. As you read, notice every time that you see the words “cannot afford.”",
+        asks: [
+          ["Look closely", "Read Leviticus 5:1–13. What different offerings may people bring, and what is the same for all of them at the end?"],
+          ["What it means", "What does it show you about God that He thought ahead about the people who had very little?"],
+          ["Think it through", "What does it do to a person to be told that something good isn't for people like them?"],
+          ["Compare", "What do Mary and Joseph bring to the temple in Luke 2, and what does that tell you about their family?"],
+          ["Your own life", "Who might feel that they can't afford to come to your church, your table or your home?"],
+          ["Pull it together", "How do these chapters bring loving God and loving our neighbor together?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The five-dollar doctor",
+          read: "In 1955, Dr. Russell Dohner opened his office in the little town of Rushville, Illinois. A visit cost two dollars. Years later he raised it to five, so that he could pay his nurses. Then he left it there for the rest of his working life.",
+          more: "He saw patients every day of the week. Nobody needed an appointment. You came in, sat down and waited your turn, and it was five dollars whether or not you had insurance. Sometimes he paid for a patient's care out of his own pocket.\nHis nephew remembers that a woman once drove in from another town at half past midnight. The doctor saw her.\nHe could do it because most of his income came from a family farm. When a reporter asked him about it, he said that if there were things he could do for people, “that's what I'm here for.”\n“Money isn't the object,” he once said. “Taking care of people is my job – and I love it.”\nHe worked there for 59 years. There's a statue of him in the park now, with a little girl.",
+          from: [
+            {
+              who: "Rich Egger, Tri States Public Radio, October 1, 2024",
+              url: "https://www.nprillinois.org/2024-10-01/leave-a-legacy-of-good-exhibit-remembers-rushvilles-5-doctor",
+            },
+            {
+              who: "Dean Reynolds, CBS News, November 19, 2012",
+              url: "https://www.cbsnews.com/news/doctors-visit-costs-just-5-in-illinois-town",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.2",
+          verses: "21-24",
+          title: "Two birds",
+          read: "Jesus is a few weeks old. Mary and Joseph carry Him to the temple in Jerusalem to present Him to the Lord. The law says that a new mother should bring a lamb and a bird. But if she can't afford a lamb, she may bring two birds instead (Leviticus 12:8).\nLuke tells us what this family brought. It was the sacrifice of “a pair of turtledoves or two young pigeons.”\nSo God's own Son was carried into God's house by people who brought the offering of the poor. The law that made room for them had been waiting there for hundreds of years.",
+        },
+        side: {
+          before: 5,
+          title: "If you can pay, or whoever you are",
+          read: "Most doors have a price on them, even when nobody says it out loud. You need the right clothes, or enough money, or a family that people know.\nGod made a way in for the person with a handful of flour. And when His Son came, He came in by that same door.\nThat's the way to follow. We can look at what we're part of, and ask who can't afford it. It may not be about money. It may be the way that we talk, or how quickly we look past somebody new. We can't open every door. But we can open ours, because Somebody opened His to us. None of us could have paid for it.",
+        },
+        live: {
+          try: "Make something easier for someone this week without being asked. Give a ride, cover a cost, or save them a seat.",
+          pray: "Thank God that His forgiveness was never only for people who had enough. Ask Him to show you who is standing outside.",
+        },
+      },
+    },
   },
   audience: {
     "GEN.9": {
@@ -6510,6 +6834,99 @@ export const GROUP_VOICES = {
         live: {
           try: "Pick one small, good thing, and do it at the same time every day this week. If you miss a day, start again the next.",
           pray: "Tell God about something that's going slowly. Ask Him to help you with the next piece, and to do what only He can.",
+        },
+      },
+    },
+    "LEV.3": {
+      at: "LEV.1",
+      guide: {
+        heading: "Inside the scene",
+        at: "LEV.1",
+        verses: "1-9",
+        title: "Going through the motions",
+        quote: "He is to lay his hand on the head of the burnt offering, so it can be accepted on his behalf to make atonement for him.",
+        read: "In Leviticus 1 to 3, God tells Israel how to bring Him an offering. It might be a bull, a sheep or a bird. It might be grain with oil and salt. In chapter 3 it's a peace offering, and only part of it is burned.\nFrom where we sit, it can look like a list of steps. Cut this. Wash that. Put it on the wood.\nNow try it from inside the camp. You've picked out the animal yourself. You've walked it to the entrance of the tent. You put your hand on its warm head, and you know that it's going to die, and why. You wouldn't be thinking about steps.\nBut what if you'd done it many times? Would you still feel it?\nThis study compares going through the motions with meaning what we do. It looks at one act of worship from the outside, and then from the inside. As you read, notice what the person has to do with his own hands.",
+        asks: [
+          ["Look closely", "Read Leviticus 1:1–9. What does the person who brings the offering have to do himself?"],
+          ["Step inside", "You're standing at the entrance with your hand on the animal's head. What goes through your mind?"],
+          ["Think it through", "How does something that once meant a lot to us turn into something that we just do?"],
+          ["Compare", "What questions does the person in Micah 6 ask, and what answer does he get?"],
+          ["Your own life", "Which part of your worship have you been doing without thinking about it?"],
+          ["Pull it together", "What would help you to mean it again?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The same thing, done two ways",
+          read: "Michael Norton teaches at Harvard Business School, and he wrote a book called The Ritual Effect. He says that two people can do exactly the same thing, and for one of them it's only a habit. For the other it's a ritual. What is different is what it means to them.",
+          more: "A habit gets something done. You could do it “like a robot.” A ritual has feeling in it. It can be as small as the way that a runner ties his shoes before a race, or a family that says what they're thankful for before they eat.\nNorton found that couples and families who have rituals like these say that they're happier together. He's careful about it. It may be that happy families are the ones who start them. And he says that rituals don't always help.\nHe suggests looking at the things that you already do, and naming them. Sometimes when we notice them, they begin to mean something again.\nHe's writing about people in general, and not about worship. But the question is a good one to carry into church. You can sing the same song in both ways.",
+          from: [
+            {
+              who: "Emiliana R. Simon-Thomas, Greater Good Magazine, May 6, 2024",
+              url: "https://greatergood.berkeley.edu/article/item/how_everyday_rituals_can_add_meaning_to_your_life",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MIC.6",
+          verses: "3-8",
+          title: "What does God want?",
+          read: "Hundreds of years later, God's people are still bringing offerings, but something has gone wrong. He asks them, “My people, what have I done to you?” He reminds them how He brought them out of Egypt.\nThen someone asks what he should bring. Calves? Thousands of rams? “Ten thousand rivers of oil?” The numbers get bigger and bigger. He even asks about giving his own child, which God had told them never to do.\nThe answer is quiet. “He has shown you, O man, what is good.” Then come three things that you can't put on an altar. “To act justly, to love mercy, and to walk humbly with your God.”",
+        },
+        side: {
+          before: 5,
+          title: "More of it, or all of you",
+          read: "When worship feels empty, it's natural to think that we need more of it. The person in Micah thinks so, too. He keeps raising the price.\nGod is looking at something else. He had asked for the offerings Himself, and He never said that they didn't matter. But He wanted the person who was holding the animal, and the life that this person went home to.\nWalking with Him is the way to follow. You can do what you've always done on Sunday, in the same seat, with the same words. Only this time, know whom you're talking to. Then be fair to people on Monday, and be kind. From the outside it may look like the same old thing. From God's side, it doesn't.",
+        },
+        live: {
+          try: "Choose one thing that you do every week in worship. This time, stop for a moment first and say to yourself why you're doing it.",
+          pray: "Pray a prayer that you know by heart, very slowly, and mean each line.",
+        },
+      },
+    },
+    "LEV.7": {
+      guide: {
+        heading: "Inside the scene",
+        at: "LEV.4",
+        verses: "13-35",
+        title: "What I didn't see",
+        quote: "When he becomes aware of the sin he has committed, he must bring an unblemished male goat as his offering.",
+        read: "Leviticus 4 to 7 has an offering for something that we don't often talk about. It's for the wrong that you did without knowing it.\nIt could be a priest, or a leader, or an ordinary person. It could even be the whole nation, because a whole crowd can miss something together. Then comes a moment that the chapter keeps coming back to. “When he becomes aware.”\nImagine that moment. You thought that everything was fine. Then somebody tells you, or you suddenly see it for yourself. Your face goes hot. What do you do next?\nIn these chapters there's something to do, and it ends the same way, with “he will be forgiven.” In chapter 6, if you've cheated somebody, you also pay it back, and more. Chapter 7 ends with rules for the priests and a shared meal of thanks.\nThis study is about our own eyes. It compares defending ourselves with being willing to be shown. As you read, notice who can be wrong without knowing it.",
+        asks: [
+          ["Look closely", "Read Leviticus 4:13–35. Who are the different people who sin without knowing it, and what happens once they find out?"],
+          ["Step inside", "You've just found out that something you did hurt a neighbor. What do you want to do first?"],
+          ["Think it through", "Why is it easier to see what other people do wrong than what we do?"],
+          ["Compare", "What is David about to do in 1 Samuel 25, and what does he say to Abigail after she stops him?"],
+          ["Your own life", "Who loves you enough to tell you the truth about yourself?"],
+          ["Pull it together", "How does knowing that you can be forgiven make it easier to look?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Ninety-five out of a hundred",
+          read: "Tasha Eurich is a psychologist who studies how well we know ourselves. If you ask people whether they're self-aware, she says, about 95 out of 100 will tell you yes. Her team's research found that only about 10 to 15 of them really are.",
+          more: "She says that there are two kinds of knowing. One is knowing yourself on the inside, such as what you care about and what you feel. The other is knowing how you come across to everybody else. Her surprise was that the two hardly go together at all. You can be good at one and have no idea about the other.\nSo how did the most self-aware people get that way? They didn't ask everyone. They had a few people, usually three to five, whom she calls “loving critics.” They picked them by asking two things. Is this person on my side? And will this person tell me the truth?\nThen they asked for a few minutes of honesty, about once a month.\nIt takes both. Someone who only criticizes you isn't safe to listen to. Someone who only praises you can't help you see.",
+          from: [
+            {
+              who: "Tasha Eurich with Brett McKay, The Art of Manliness podcast, June 22, 2022",
+              url: "https://www.artofmanliness.com/character/self-improvement/podcast-644-how-to-develop-greater-self-awareness/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "1SA.25",
+          verses: "18-35",
+          title: "Abigail on the road",
+          read: "David is angry. A rich man named Nabal has insulted him, after David's men had protected his sheep. David has strapped on his sword, and he's on his way to kill every man in the house.\nNabal's wife, Abigail, hears about it. She loads up food and rides out to meet him. She speaks to him with respect, and she's honest. If he does this, she tells him, he'll have to carry it. One day he'll be king, and he won't want “needless bloodshed” on his conscience.\nDavid stops. “Blessed is your discernment,” he says, “and blessed are you, because today you kept me from bloodshed.”",
+        },
+        side: {
+          before: 5,
+          title: "Defending myself, or being shown",
+          read: "David had a speech all ready about why he was right. He'd been treated badly, and that was true. What he couldn't see was himself.\nAbigail could. And when she showed him, he didn't tell her to mind her own business. He thanked God for sending her, and he turned around.\nThat's the way to follow. We can't see our own backs. We all do harm at times that we know nothing about, and it isn't the end of the story when we find out. In Leviticus, finding out is where the healing starts. Listen to the people who love you and tell you the truth. Not every critic is an Abigail, and you don't have to agree with everything that's said. But before you answer, look. God already sees it, and He has a way for you to be forgiven.",
+        },
+        live: {
+          try: "Ask one person who loves you, “Is there something that I do that's hard on you?” Then say thank you, and don't explain.",
+          pray: "Pray Psalm 19:12, “Cleanse me from my hidden faults.” Then be quiet for a minute.",
         },
       },
     },
