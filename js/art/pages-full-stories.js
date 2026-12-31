@@ -2563,11 +2563,10 @@ const OLD_TESTAMENT = {
         "Each man carries a big stone from the middle of the river.",
         "river_bank",
         [
-          ["man_blue", 90, 110],
-          ["stones", 144, 66, { loop: "" }],
-          ["young_man_standing", 206, 110],
-          ["stones", 262, 60, { loop: "" }],
-          ["youth_rust", 312, 96],
+          ["carries_stone_blue", 206, 74, { y: 158, comes: -1, start: 2.6 }],
+          ["carries_stone_rust", 286, 118, { comes: -1 }],
+          ["nehemiah_lifts_stone", 178, 116, { comes: -1, start: 1.2 }],
+          ["carries_stone_blue", 76, 118, { comes: -1, start: 2.2 }],
         ],
       ],
       [

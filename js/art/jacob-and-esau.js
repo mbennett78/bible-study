@@ -1,5 +1,6 @@
 // Jacob and Esau (Genesis 25, 27 and 28): the twins, the stew, the blessing, and the stairway in Jacob's dream.
 import { backdrop, changes, paint, put, someone, storybook } from "./picture-book.js";
+import { seenFrom } from "./camera.js";
 import { timeline, traveling, walking } from "./real-motion.js";
 import { beam, shaded, shadow, shine, starlight, tent } from "./scenery.js";
 
@@ -12,14 +13,6 @@ const at = (place, ...parts) => [backdrop(place), ...parts];
 const CAMP = "wilderness_desert_road";
 const HILLS = "hill_country_olive_fig_trees";
 const camp = (x = 180) => paint(tent(x, 172, 1.7));
-
-// Inside a tent: cloth walls with an opening that looks out on the land, a pole on each side and a rug.
-const CLOTH = shaded(["#c79a68", "#a87849", "#7d5433"], (cloth) => `<path fill-rule="evenodd" d="M-4 -4 H 364 V 172 H -4 Z M112 172 C 116 104, 146 58, 180 40 C 214 58, 244 104, 248 172 Z" fill="${cloth}"/>`)
-  + `<path d="M180 40 C 168 26, 172 10, 180 -4 M150 62 C 118 40, 96 18, 84 -4 M210 62 C 242 40, 264 18, 276 -4 M128 100 C 84 78, 40 52, -4 40 M232 100 C 276 78, 320 52, 364 40 M116 140 C 76 130, 36 118, -4 112 M244 140 C 284 130, 324 118, 364 112" fill="none" stroke="#6f4a2c" stroke-width="1.6" opacity=".5"/>
-  <path d="M-4 22 C 60 44, 116 40, 180 14 C 244 40, 300 44, 364 22 V 34 C 300 56, 244 52, 180 26 C 116 52, 60 56, -4 34 Z" fill="#9c3f2e" opacity=".75"/><path d="M-4 30 C 60 52, 116 48, 180 22 C 244 48, 300 52, 364 30" fill="none" stroke="#e8c98d" stroke-width="2" stroke-dasharray="5 5"/>
-  <path d="M112 172 C 116 104, 146 58, 180 40 C 214 58, 244 104, 248 172" fill="none" ${edge}/><path d="M44 172 V 4 M316 172 V 4" stroke="#6f4424" stroke-width="6" stroke-linecap="round"/>
-  <path d="M-4 166 H 364 V 204 H -4 Z" fill="#b08a5c"/><path d="M34 172 H 326 L 350 200 H 10 Z" fill="#9c3f2e" ${edge}/><path d="M46 177 H 314 L 330 195 H 30 Z" fill="none" stroke="#e8c98d" stroke-width="1.6"/><path d="${Array.from({ length: 9 }, (_, i) => `M${58 + i * 30} 186 l7 -5 l7 5 l-7 5 Z`).join(" ")}" fill="#e3b566"/>`;
-const inTent = (...parts) => at(CAMP, paint(CLOTH), ...parts);
 
 /* ---------- The twins and the stew (Genesis 25) ---------- */
 const BOW = `<path d="M0 -30 C 17 -20, 17 20, 0 30" fill="none" stroke="#7a4a26" stroke-width="3.4" stroke-linecap="round"/><path d="M0 -30 V 30" stroke="#efe3c8" stroke-width="1"/>`;
@@ -60,14 +53,9 @@ const goatSkins = () => at(CAMP,
   ...changes("jacob_young_worried", "jacob_in_skins", 224, [38, 48], { size: 114 }),
 );
 const BLESSES = 13;
-const blesses = () => inTent(
-  paint(beam(176, 190, "#ffe9b0"), { loop: "glow" }), someone("isaac_old", 126, { size: 122 }), someone("jacob_in_skins", 236, { size: 112, ...LEFT }),
-);
+const blesses = () => [seenFrom([200, 100, 1.2], [262, 72, 2], [backdrop("jacob_receives_isaac_blessing")])];
 const HUNTER = 12;
-const hunterReturns = () => inTent(
-  someone("isaac_old_worried", 270, { size: 120, ...LEFT }),
-  walking(HUNTER, [put("esau_young", 70 - FAR, 196, 114, still), paint(`<g transform="translate(${106 - FAR} 158)">${bowl()}</g>`), paint(`<g transform="translate(${106 - FAR} 148) scale(.7)">${STEAM}</g>`)], [[0.6, 70 - FAR, 196], [6.6, 128, 196]], { step: 0.5, hop: 2.2, held: [FAR + 58, 0] }),
-);
+const hunterReturns = () => [seenFrom([90, 80, 1.9], [180, 100, 1], [backdrop("esau_discovers_blessing", { hush: true })])];
 
 /* ---------- The stairway (Genesis 28) ---------- */
 const JOURNEY = 12;
@@ -122,19 +110,19 @@ const PAGES = {
     { from: 34, words: "Esau eats the bread and stew, and then he gets up and goes away. He acts as if his birthright does not matter at all.", seconds: LEAVES, parts: goesAway() },
   ],
   "GEN.27": [
-    { from: 1, words: "Now Isaac is old, and his eyes are too weak to see. He asks Esau to hunt and cook his favorite food. Then he will bless Esau.", seconds: 11, parts: inTent(someone("isaac_old", 116, { size: 122 }), someone("esau_young", 248, { size: 116, ...LEFT }), bow(276, 152, 166)) },
+    { from: 1, words: "Now Isaac is old, and his eyes are too weak to see. He asks Esau to hunt and cook his favorite food. Then he will bless Esau.", seconds: 11, parts: at(CAMP, camp(150), someone("isaac_old", 116, { size: 122 }), someone("esau_young", 248, { size: 116, ...LEFT }), bow(276, 152, 166)) },
     { from: 5, words: "Rebekah hears every word. She wants Jacob to get the blessing, so she makes a plan. “Listen to my voice,” she tells Jacob.", seconds: 10, parts: at(CAMP, camp(180), someone("rebekah_standing", 124, { size: 112 }), someone("jacob_young_worried", 238, { size: 114, ...LEFT })) },
     { from: 11, words: "Jacob is worried. Esau’s arms are hairy, and his are smooth! What if his father touches him? But he goes and gets two young goats.", seconds: GOATS, parts: bringsGoats() },
     { from: 15, words: "Rebekah cooks the food. She dresses Jacob in Esau’s best clothes, and puts goat skins on his hands and neck so he will feel hairy.", seconds: DRESSES, parts: goatSkins() },
     { from: 18, words: "“I am Esau,” Jacob tells his father. That is a lie. Isaac touches him. “The voice is the voice of Jacob, but the hands are the hands of Esau.”", seconds: 13, parts: [backdrop("jacob_receives_isaac_blessing")] },
     { from: 26, words: "Isaac eats the food and smells Esau’s clothes. So he gives Jacob the blessing: “May God give to you the dew of heaven and the richness of the earth.”", seconds: BLESSES, parts: blesses() },
     { from: 30, words: "Jacob has just left when Esau comes home with his tasty food. “Who are you?” asks Isaac. Isaac shakes all over. He knows he was tricked.", seconds: HUNTER, parts: hunterReturns() },
-    { from: 34, words: "Esau cries out loud. “Bless me too, O my father!” But the blessing has already been given to Jacob.", seconds: 11, parts: [backdrop("esau_discovers_blessing", { hush: true })] },
+    { from: 34, words: "Esau cries out loud. “Bless me too, O my father!” But the blessing has already been given to Jacob.", seconds: 11, parts: [seenFrom([200, 100, 1.2], [262, 84, 2], [backdrop("esau_discovers_blessing", { hush: true })])] },
     { from: 41, words: "Esau is very angry. He plans to kill his brother Jacob one day.", seconds: 12, parts: at("hills_dusk", paint(tent(206, 150, 0.8)), walking(12, [put("jacob_young_worried", 256, 160, 62, still)], [[1.5, 256, 160], [10.5, 338, 154, 0.86]], { step: 0.55, hop: 1.2, held: [50, -4] }), someone("esau_young_angry", 92, { size: 132, mood: "blush" })) },
     { from: 42, words: "Rebekah finds out. “Flee at once to my brother Laban,” she tells Jacob. He must stay there until Esau is not angry anymore.", seconds: 10, parts: at(CAMP, camp(180), someone("rebekah_worried", 124, { size: 112 }), someone("jacob_young_worried", 238, { size: 114, ...LEFT })) },
   ],
   "GEN.28": [
-    { from: 1, words: "Isaac blesses Jacob and sends him far away, to find a wife in his mother’s family.", seconds: 10, parts: inTent(someone("isaac_old", 116, { size: 122 }), someone("jacob_sad", 246, { size: 118, ...LEFT })) },
+    { from: 1, words: "Isaac blesses Jacob and sends him far away, to find a wife in his mother’s family.", seconds: 10, parts: at(CAMP, camp(150), someone("isaac_old", 116, { size: 122 }), someone("jacob_sad", 246, { size: 118, ...LEFT })) },
     { from: 10, words: "Jacob walks and walks, a long way from home. He is all alone.", seconds: JOURNEY, parts: longWalk() },
     { from: 11, words: "The sun goes down. Jacob puts a stone under his head for a pillow, and he lies down to sleep.", seconds: SUNSET, parts: liesDown() },
     { from: 12, words: "Jacob has a dream! He sees a stairway from the earth all the way up to heaven, and God’s angels are going up and down on it.", seconds: DREAM, parts: dream() },
