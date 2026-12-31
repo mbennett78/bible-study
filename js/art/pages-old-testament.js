@@ -1723,7 +1723,7 @@ const nathan = (chapter) =>
           "David is very sorry. He says he has sinned against the LORD, and Nathan tells him God has taken away his sin.",
         seconds: 11,
         parts: [
-          backdrop("stone_hall"),
+          backdrop("palace_throne"),
           paint(beam(214, 130), { at: shows(20, 50) }),
           someone("david_king_kneeling_sorry", 214, { size: 116 }),
           someone("elder_red", 98, { size: 110, bows: true }),
@@ -1800,7 +1800,7 @@ const rooftop = (chapter) =>
         from: 14,
         words: "Then David does something even worse. He has Uriah sent to the worst of the fighting.",
         seconds: 10,
-        parts: [backdrop("ancient_battle_armies_distance"), someone("soldier_standing", 180, { size: 108 })],
+        parts: [backdrop("ancient_battle_armies_distance"), someone("soldier_standing_worried", 180, { size: 108 }), put("israel_soldier_worried", 96, 178, 92, { loop: "breathe" }), put("israel_soldier", 262, 176, 90, { loop: "breathe" })],
       },
       {
         from: 27,

@@ -1369,8 +1369,8 @@ const IN_SKY = {
 // Draws one of them: something behind, the people, something in front, and a light or a darkness over it.
 export const drawScene = ([place, cast, { behind, front, light, dark, fire, wet, hush } = {}]) => [
   backdrop(place, { hush }),
-  ...(dark ? [paint(`<rect width="360" height="200" fill="#1c1a33" opacity="${dark}"/>`)] : []),
-  ...(light ? [paint(beam(light, 170))] : []),
+  ...(dark ? [paint(`<rect width="360" height="200" fill="#1c1a33" opacity="${dark}"/>`, { light: true })] : []),
+  ...(light ? [paint(beam(light, 170), { light: true })] : []),
   ...(fire ? [paint(FIRE_PILLAR, { loop: "flicker" })] : []),
   ...(behind ? [paint(behind)] : []),
   ...cast.flatMap(([name, x, size, { becomes, ...options } = {}]) => {

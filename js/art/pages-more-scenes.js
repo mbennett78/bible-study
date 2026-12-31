@@ -5277,7 +5277,7 @@ const MORE_SCENES = {
         "God sees what they are doing, and He is angry. He tells Moses to go down at once.",
         "desert_dusk",
         [
-          ["mount_sinai", 262, 180, { y: 172, loop: "" }],
+          ["mount_sinai", 262, 180, { shade: false, y: 172, loop: "" }],
           ["moses_staff_worried", 110, 118],
         ],
         { light: 110 },

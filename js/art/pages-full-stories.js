@@ -1362,7 +1362,7 @@ const OLD_TESTAMENT = {
         "Moses, Aaron and seventy elders go partway up the mountain to worship God.",
         "desert_road_dawn",
         [
-          ["mount_sinai", 262, 180, { y: 172, loop: "" }],
+          ["mount_sinai", 262, 180, { shade: false, y: 172, loop: "" }],
           ["moses_staff_solemn", 172, 116, { comes: -1 }],
           ["elder_red", 106, 110, { comes: -1 }],
           ["man_green", 46, 106, { comes: -1 }],
@@ -1414,7 +1414,7 @@ const OLD_TESTAMENT = {
         "Moses goes up higher, and a cloud covers the mountain.",
         "desert_road_dawn",
         [
-          ["mount_sinai", 226, 186, { y: 172, loop: "" }],
+          ["mount_sinai", 226, 186, { shade: false, y: 172, loop: "" }],
           ["white_cloud", 226, 82, { y: 62, loop: "", shade: false }],
           ["moses_staff_solemn", 82, 116, { comes: -1 }],
         ],
@@ -1425,7 +1425,7 @@ const OLD_TESTAMENT = {
         "The cloud stays on the mountain for six days. On the seventh day, God calls Moses from inside the cloud.",
         "wilderness_desert_road",
         [
-          ["mount_sinai", 226, 186, { y: 172, loop: "" }],
+          ["mount_sinai", 226, 186, { shade: false, y: 172, loop: "" }],
           ["white_cloud", 226, 90, { y: 74, loop: "", shade: false }],
           ["moses_kneeling_prayer", 82, 110],
         ],
@@ -1436,7 +1436,7 @@ const OLD_TESTAMENT = {
         "To the people down below, God’s glory looks like a fire on top of the mountain.",
         "desert_night",
         [
-          ["mount_sinai", 236, 180, { y: 172, loop: "" }],
+          ["mount_sinai", 236, 180, { shade: false, y: 172, loop: "" }],
           ["man_blue", 64, 106],
           ["young_woman_standing_gold", 116, 104],
         ],
@@ -1446,7 +1446,7 @@ const OLD_TESTAMENT = {
         18,
         "Moses goes into the cloud, and he stays there for forty days and forty nights.",
         "desert_night",
-        [["mount_sinai", 180, 190, { y: 176, loop: "" }]],
+        [["mount_sinai", 180, 190, { shade: false, y: 176, loop: "" }]],
         { light: 180 },
       ],
     ],
@@ -1557,7 +1557,7 @@ const OLD_TESTAMENT = {
         "Early in the morning Moses climbs Mount Sinai all alone, with the two tablets in his hands.",
         "desert_road_dawn",
         [
-          ["mount_sinai", 252, 186, { y: 172, loop: "" }],
+          ["mount_sinai", 252, 186, { shade: false, y: 172, loop: "" }],
           ["moses", 104, 116],
         ],
       ],
@@ -4801,7 +4801,7 @@ const OLD_TESTAMENT = {
         "stone_hall",
         [
           ["elder_red", 118, 116, { talks: true }],
-          ["david_king_joyful", 232, 122, LEFT],
+          ["david_king_standing", 232, 122, { ...LEFT, bows: true, start: 5 }],
         ],
         { light: 232 },
       ],
@@ -4899,7 +4899,7 @@ const OLD_TESTAMENT = {
         "Bathsheba goes to David. He had promised that their son Solomon would be the next king.",
         "stone_hall",
         [
-          ["david_king_standing", 122, 120, { talks: true, start: 5 }],
+          ["david_king_old", 122, 120, { talks: true, start: 5 }],
           ["young_woman_standing_plum", 232, 112, { ...LEFT, comes: 1 }],
         ],
       ],
@@ -4944,7 +4944,7 @@ const OLD_TESTAMENT = {
         "David is about to die. He tells his son Solomon to be strong, and to walk in God’s ways.",
         "stone_hall",
         [
-          ["david_king_standing", 120, 118, { talks: true }],
+          ["david_king_old", 120, 118, { talks: true }],
           ["solomon", 236, 120, { ...LEFT, bows: true, start: 5 }],
         ],
       ],
@@ -6202,7 +6202,7 @@ const OLD_TESTAMENT = {
         "stone_hall",
         [
           ["elder_red", 124, 114, { talks: true }],
-          ["david_king_joyful", 236, 118, { ...LEFT, hops: true, start: 5 }],
+          ["david_king_standing", 236, 118, { ...LEFT, bows: true, start: 5 }],
         ],
         { light: 236 },
       ],
@@ -6240,7 +6240,7 @@ const OLD_TESTAMENT = {
         1,
         "David chooses the place where God’s temple will stand.",
         "hills_dusk",
-        [["david_king_standing", 120, 120, { comes: -1 }]],
+        [["david_king_old", 120, 120, { comes: -1 }]],
         { behind: altar(228, 184, 1), light: 228 },
       ],
       [
@@ -6248,7 +6248,7 @@ const OLD_TESTAMENT = {
         "He gathers cut stone, cedar wood, iron and bronze, more than anyone can weigh.",
         "ancient_city_street",
         [
-          ["david_king_standing", 92, 116, { talks: true }],
+          ["david_king_old", 92, 116, { talks: true }],
           ["stones_bare", 168, 78, { y: 192, loop: "" }],
           ["cedar_logs", 236, 78, { y: 194, loop: "" }],
           ["man_blue", 312, 108, { ...LEFT, comes: 1 }],
@@ -6262,21 +6262,21 @@ const OLD_TESTAMENT = {
           ["man_blue", 70, 112, { talks: true }],
           ["cedar_logs", 158, 88, { y: 192, loop: "" }],
           ["man_green", 226, 108, { ...LEFT, bows: true, start: 2 }],
-          ["david_king_standing", 300, 118, { ...LEFT, comes: 1 }],
+          ["david_king_old", 300, 118, { ...LEFT, comes: 1 }],
         ],
       ],
       [
         5,
         "Solomon is still young, and God’s house must be wonderful. So David gets everything ready for him.",
         "stone_hall",
-        [["david_king_standing", 180, 120, { talks: true }]],
+        [["david_king_old", 180, 120, { talks: true }]],
       ],
       [
         6,
         "He calls his son Solomon, and tells him to build a house for the LORD.",
         "stone_hall",
         [
-          ["david_king_standing", 122, 118, { talks: true }],
+          ["david_king_old", 122, 118, { talks: true }],
           ["young_man_standing_gold", 236, 104, { ...LEFT, comes: 1 }],
         ],
       ],
@@ -6285,7 +6285,7 @@ const OLD_TESTAMENT = {
         "David wanted to build it himself, but he has fought many wars. God says that Solomon will be a man of peace.",
         "stone_hall",
         [
-          ["david_king_standing", 110, 118, { talks: true }],
+          ["david_king_old", 110, 118, { talks: true }],
           ["young_man_standing_gold", 236, 104, LEFT],
         ],
         { light: 236 },
@@ -6295,7 +6295,7 @@ const OLD_TESTAMENT = {
         "David asks the LORD to make Solomon wise, so that he will obey God’s laws.",
         "home_night",
         [
-          ["david_king_standing", 124, 118, { bows: true }],
+          ["david_king_old", 124, 118, { bows: true }],
           ["young_man_standing_gold", 234, 104, { ...LEFT, bows: true, start: 3 }],
         ],
         { light: 180 },
@@ -6305,7 +6305,7 @@ const OLD_TESTAMENT = {
         "David tells him not to be afraid. The LORD will be with him, and all the leaders will help.",
         "ancient_city_street",
         [
-          ["david_king_standing", 76, 116, { talks: true }],
+          ["david_king_old", 76, 116, { talks: true }],
           ["young_man_standing_gold", 160, 104],
           ["elder_red", 246, 110, { ...LEFT, bows: true, start: 5 }],
           ["man_green", 310, 108, { ...LEFT, bows: true, start: 6 }],
@@ -6327,7 +6327,7 @@ const OLD_TESTAMENT = {
         "David tells the leaders to look for the LORD with all their heart, and to start building.",
         "ancient_city_street",
         [
-          ["david_king_joyful", 90, 118, { talks: true }],
+          ["david_king_old_joyful", 90, 118, { talks: true }],
           ["elder_red", 200, 112, { ...LEFT, bows: true }],
           ["man_blue", 264, 108, { ...LEFT, bows: true, start: 2 }],
           ["man_green", 322, 108, { ...LEFT, bows: true, start: 3 }],
@@ -6343,7 +6343,7 @@ const OLD_TESTAMENT = {
         "David tells everyone that the temple is a big job, for it is for the LORD God. He gives his own gold and silver.",
         "ancient_city_street",
         [
-          ["david_king_standing", 90, 118, { talks: true }],
+          ["david_king_old", 90, 118, { talks: true }],
           ["gold_bowls", 156, 62, { y: 194, loop: "" }],
           ["man_blue", 222, 108, LEFT],
           ["elder_red", 288, 110, { ...LEFT, bows: true, start: 5 }],
@@ -6354,7 +6354,7 @@ const OLD_TESTAMENT = {
         "Then David asks who else would like to give something to the LORD today.",
         "ancient_city_street",
         [
-          ["david_king_standing", 180, 120, { talks: true }],
+          ["david_king_old", 180, 120, { talks: true }],
           ["man_green", 84, 108],
           ["young_woman_standing_gold", 276, 106, LEFT],
         ],
@@ -6364,7 +6364,7 @@ const OLD_TESTAMENT = {
         "Then the leaders give too, and everyone is glad, because they give with all their heart.",
         "ancient_city_street",
         [
-          ["david_king_joyful", 104, 118],
+          ["david_king_old_joyful", 104, 118],
           ["old_man_joyful", 200, 110, { ...LEFT, comes: 1 }],
           ["young_woman_joyful_gold", 266, 108, { ...LEFT, comes: 1 }],
           ["young_man_joyful_rust", 326, 106, { ...LEFT, comes: 1 }],
@@ -6383,8 +6383,14 @@ const OLD_TESTAMENT = {
       [
         10,
         "David praises God in front of them all. Everything comes from God, so they are only giving back what is His.",
-        "hills_dusk",
-        [["david_king_joyful", 180, 122, { talks: true }]],
+        "ancient_city_street",
+        [
+          ["david_king_old_joyful", 180, 122, { talks: true }],
+          ["elder_red", 62, 102],
+          ["young_woman_standing_gold", 108, 96],
+          ["man_blue", 256, 102, LEFT],
+          ["young_man_standing_gold", 306, 100, LEFT],
+        ],
         { light: 180 },
       ],
       [
@@ -6392,7 +6398,7 @@ const OLD_TESTAMENT = {
         "David asks God to help the people always love Him, and to give Solomon a heart that obeys.",
         "hills_dusk",
         [
-          ["david_king_standing", 124, 118, { talks: true }],
+          ["david_king_old", 124, 118, { talks: true }],
           ["young_man_standing_gold", 236, 104, LEFT],
         ],
         { light: 180 },

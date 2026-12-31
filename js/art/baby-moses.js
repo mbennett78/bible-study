@@ -55,7 +55,7 @@ const effort = (start, beat) => timeline(WORKS)(fromTo(0, WORKS, WORKS * 6), (t)
 });
 const carries = (name, [from, to], y, size, [start, end], options = {}) =>
   walking(WORKS, [put(name, from, y, size, { ...STILL, ...options })], [[start, from, y], [end, to, y]], { step: 0.72, hop: 1.1, held: [(to - from) / 2, 0] });
-const makingBricks = () => ({
+export const makingBricks = () => ({
   seconds: WORKS,
   parts: [
     backdrop("egypt_brickyard"),

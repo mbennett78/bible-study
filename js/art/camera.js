@@ -64,10 +64,12 @@ export function inGroups(parts) {
   return [...parts.slice(0, parts.length - people.length), ...placed.sort((a, b) => a.y - b.y)];
 }
 
-// Where to look from to see the people from close by, [x, y, zoom]. Nothing when they fill the scene already.
+// Where to look from to see the people from close by, [x, y, zoom]. Nothing when they fill the scene already, or when
+// more than light is drawn behind them.
 function closeTo(parts) {
   const people = cast(parts);
-  if (!people.length || people.some(({ comes, goes }) => comes || goes)) return undefined;
+  const scenery = parts.slice(1, parts.length - people.length).some(({ light }) => !light);
+  if (!people.length || scenery || people.some(({ comes, goes }) => comes || goes)) return undefined;
   const edges = people.flatMap(({ x, size }) => [x - size * 0.42, x + size * 0.42]);
   const [left, right] = [Math.max(0, Math.min(...edges)), Math.min(360, Math.max(...edges))];
   const zoom = Math.min(1.5, 360 / (right - left + 16), 200 / (214 - Math.min(...people.map(({ y, size }) => y - size))));
