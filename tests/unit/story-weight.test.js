@@ -10,7 +10,7 @@ const { space } = await import("../../js/art/picture-book.js");
 const MOST = 20; // whole scenes on one page
 const MOVING = 25; // parts of one page that move by themselves
 const LOOPS =
-  / do-(?!roll)[a-z-]+| poses(?! two asleep| asleep| held| two held)|pb-(?:drip|tongue|drop|blush|mending)\b/g; // small movements of their own
+  / do-(?!roll)[a-z-]+| poses(?! two asleep| asleep| held| two held)|pb-(?:drip|tongue|drop|blush|mending|head)\b/g; // small movements of their own
 
 const pagesOf = (svg) => svg.split(/(?=<div class="pb-page)/).slice(1);
 const chapters = () => new Set(storyBooks().flatMap(({ pages }) => pages.map((page) => page.key)));

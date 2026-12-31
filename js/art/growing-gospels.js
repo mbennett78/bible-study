@@ -1,0 +1,363 @@
+// More pages for the stories of Jesus and His apostles, so that each one has a beginning, a high point
+// and an ending of its own. Written like the pages in growing-books.js, which passes them on.
+import { STORM, theyWakeHim, whoIsThis } from "./the-storm-is-still.js";
+import { CALMS, comesInTheNight, SECONDS, strongWind, windStops } from "./walks-on-the-water.js";
+
+const LEFT = { flip: true };
+const hopsLeft = (start = 0) => ({ flip: true, hops: true, start });
+const comesLeft = { flip: true, comes: 1 };
+const criesLeft = { flip: true, mood: "cry" };
+
+// The plain wooden stretcher that two men carry, with a striped cloth over it (Luke 7:12-14).
+const bier = (x, y) =>
+  `<g transform="translate(${x} ${y})" stroke="#5b3a1e" stroke-width="1.8" stroke-linejoin="round"><path d="M-68 6 H 68 V 12 H -68 Z" fill="#a06f43"/><path d="M-44 6 C -44 -12, -30 -16, -20 -12 C -4 -8, 24 -10, 42 -4 C 47 -2, 48 2, 48 6 V 20 L 40 16 L 32 21 L 24 16 L 16 21 L 8 16 L 0 21 L -8 16 L -16 21 L -24 16 L -32 21 L -40 16 L -44 19 Z" fill="#f1e2c4"/><path d="M-30 -14 V 17 M-20 -12 V 17 M20 -9 V 17 M30 -7 V 17" fill="none" stroke="#b4583f" stroke-width="3.4"/></g>`;
+
+export const GROWING_GOSPELS = {
+  "MAT.8": {
+    starts: { 27: 26 },
+    pages: [
+      [14, "At Peter’s house, the mother of Peter’s wife is sick in bed with a fever.", "home_room", [
+        ["old_woman_ill", 226, 150, { y: 200, loop: "" }],
+        ["jesus", 78, 120, { comes: -1 }],
+        ["peter_open_sad", 326, 106, LEFT],
+      ]],
+      [15, "Jesus touches her hand, and the fever is gone. She gets up and begins to serve Him.", "home_room", [
+        ["jesus", 92, 122],
+        ["bread_basket", 160, 50, { y: 194, loop: "" }],
+        ["old_woman_standing", 224, 112, { ...LEFT, comes: 1 }],
+        ["peter_open", 306, 108, LEFT],
+      ], { light: 92 }],
+      [16, "That evening, many more people are brought to Jesus. He heals everyone who is sick.", "flat_roof_home", [
+        ["jesus", 98, 122],
+        ["sick_man_standing_joyful", 186, 110, hopsLeft()],
+        ["old_woman_standing", 250, 106, comesLeft],
+        ["boy_standing", 314, 84, hopsLeft(2)],
+      ]],
+      [25, "They wake Him up. “Lord, save us!” they cry. “We are perishing!”", { seconds: STORM, parts: theyWakeHim() }],
+      [27, "“What kind of man is this?” they ask. “Even the winds and the sea obey Him!”", { seconds: STORM, parts: whoIsThis() }],
+    ],
+  },
+  "MAT.9": {
+    pages: [
+      [10, "Jesus eats at Matthew’s house, and many tax collectors come too. Some leaders do not like it. “It is not the healthy who need a doctor, but the sick,” Jesus says.", "home_room", [
+        ["matthew", 72, 106],
+        ["jesus", 146, 118, { talks: true }],
+        ["bread_on_table", 216, 70, { y: 198, loop: "" }],
+        ["levi", 270, 106, LEFT],
+        ["elder_red", 330, 108, { ...LEFT, shakes: true }],
+      ]],
+      [18, "A leader bows down in front of Jesus. His daughter has just died. He believes that she will live if Jesus puts His hand on her. Jesus gets up and goes with him.", "village_road", [
+        ["man_green_sad", 138, 108, { bows: true }],
+        ["jesus", 230, 122, LEFT],
+        ["peter_open_sad", 306, 106, LEFT],
+      ]],
+      [27, "Two blind men follow Jesus and call out for mercy. “Do you believe that I am able to do this?” He asks. “Yes, Lord,” they answer.", "village_road", [
+        ["jesus", 112, 122, { talks: true }],
+        ["young_man_troubled_blue", 214, 110, comesLeft],
+        ["old_man_worried", 288, 106, comesLeft],
+      ]],
+      [29, "Jesus touches their eyes, and they can see! They tell everyone about Him.", "village_road", [
+        ["jesus", 112, 122],
+        ["young_man_standing_blue", 208, 110, hopsLeft()],
+        ["old_man_joyful", 284, 106, hopsLeft(2)],
+      ], { light: 208 }],
+      [35, "Jesus goes to all the towns and villages. He teaches, and He heals the sick. He cares about the people, because they are like sheep without a shepherd.", "hills_dusk", [
+        ["jesus", 180, 124],
+        ["young_woman_standing_rust", 74, 102],
+        ["girl_standing", 122, 80],
+        ["man_green", 252, 104, LEFT],
+        ["old_woman_standing", 318, 100, LEFT],
+      ], { light: 180 }],
+    ],
+  },
+  "MAT.15": {
+    pages: [
+      [23, "At first Jesus does not answer. His friends want Him to send her away, because she keeps on crying out.", "orchard_road", [
+        ["young_woman_crying_rust", 74, 108, { mood: "cry" }],
+        ["jesus_adult_solemn", 178, 122, LEFT],
+        ["peter_open_sad", 250, 108, { ...LEFT, talks: true }],
+        ["andrew", 316, 106, { ...LEFT, shakes: true }],
+      ]],
+      [27, "Jesus says that the children’s bread is not for the dogs. “Yes, Lord,” she says, “even the dogs eat the crumbs that fall from their master’s table.”", "orchard_road", [
+        ["young_woman_worried_rust", 132, 108, { talks: true, start: 5 }],
+        ["jesus", 230, 122, LEFT],
+      ]],
+      [33, "The disciples do not know what to do. Where could they find enough bread for so many people, so far from any town?", "hill_country_olive_fig_trees", [
+        ["philip_apostle_worried", 96, 110, { talks: true }],
+        ["andrew", 166, 108, { shakes: true }],
+        ["jesus", 262, 122, LEFT],
+      ]],
+      [39, "Now nobody has to walk home hungry. Jesus sends the people on their way, and He sails across the lake.", "sea_of_galilee", [
+        ["jesus", 96, 122],
+        ["young_woman_joyful_gold", 200, 106, LEFT],
+        ["girl_joyful", 254, 82, hopsLeft()],
+        ["man_blue", 312, 106, LEFT],
+      ]],
+    ],
+  },
+  "MAT.17": {
+    pages: [
+      [9, "On the way down, Jesus tells them not to say what they saw until He has been raised from the dead.", "hills_road", [
+        ["peter_open", 76, 106],
+        ["james_son_of_zebedee", 138, 106],
+        ["jesus", 226, 122, { ...LEFT, talks: true }],
+        ["john_apostle", 304, 104, LEFT],
+      ]],
+      [16, "The father has already brought him to Jesus’ disciples, but they could not make him well. “Bring the boy here to Me,” Jesus says.", "hill_country_olive_fig_trees", [
+        ["jesus", 98, 122, { talks: true }],
+        ["man_green_sad", 190, 108, LEFT],
+        ["boy_scared", 246, 80, LEFT],
+        ["andrew", 316, 106, { ...LEFT, shakes: true }],
+      ]],
+      [19, "Later, when they are alone with Jesus, the disciples ask why they could not help the boy.", "home_room", [
+        ["andrew", 82, 110],
+        ["philip_apostle_worried", 150, 110, { talks: true }],
+        ["jesus", 262, 122, LEFT],
+      ]],
+      [20, "Jesus says they had so little faith. A mustard seed is tiny. But with faith that small, He says, “Nothing will be impossible for you.”", "mustard_seed_and_tree", []],
+    ],
+  },
+  "MAT.20": {
+    pages: [
+      [6, "It is almost evening, and some people are still standing there. “No one has hired us,” they say. The farmer sends them to his vineyard too.", "ancient_city_street", [
+        ["old_man_joyful", 108, 116, { comes: -1, talks: true }],
+        ["youth_rust_sad", 212, 98, LEFT],
+        ["man_green_sad", 284, 108, LEFT],
+      ]],
+      [16, "“So the last will be first, and the first will be last,” Jesus says.", "hill_country_olive_fig_trees", [
+        ["jesus", 180, 124, { talks: true }],
+        ["peter_open", 84, 106],
+        ["andrew", 268, 106, LEFT],
+        ["john_apostle", 324, 102, LEFT],
+      ]],
+      [17, "On the road to Jerusalem, Jesus tells His friends what is coming. He will be hurt and put on a cross. On the third day He will be raised to life.", "desert_road_dawn", [
+        ["jesus_adult_solemn", 180, 122, { talks: true }],
+        ["peter_open_sad", 82, 106],
+        ["andrew", 270, 106, LEFT],
+        ["john_apostle_sorrow", 326, 102, LEFT],
+      ]],
+      [20, "The mother of James and John comes to Jesus with a request. She wants her sons to have the two best seats in His kingdom.", "desert_road_dawn", [
+        ["jesus", 88, 122],
+        ["old_woman_standing", 172, 104, { ...LEFT, bows: true, talks: true }],
+        ["james_son_of_zebedee", 246, 108, LEFT],
+        ["john_apostle", 314, 106, LEFT],
+      ]],
+      [24, "The other ten friends hear about it, and they are upset with the two brothers. So Jesus calls them all together.", "desert_road_dawn", [
+        ["peter_open_sad", 62, 108, { talks: true }],
+        ["andrew", 126, 108, { shakes: true }],
+        ["jesus", 206, 122],
+        ["james_son_of_zebedee_worried", 276, 106, LEFT],
+        ["john_apostle_sorrow", 332, 102, LEFT],
+      ]],
+      [34, "Jesus feels sorry for them and touches their eyes. At once they can see! They get up and follow Him.", "desert_palm_road", [
+        ["jesus", 116, 122],
+        ["sick_man_standing_joyful", 206, 112, hopsLeft()],
+        ["young_man_joyful_rust", 278, 110, hopsLeft(2)],
+      ], { light: 206 }],
+    ],
+  },
+  "MRK.6": {
+    starts: { 30: 38 },
+    pages: [
+      [7, "Jesus sends His twelve friends out two by two. They take a walking stick and no food, and they tell people to turn back to God.", "hills_road", [
+        ["jesus", 72, 122, { talks: true }],
+        ["peter_open", 158, 108, { goes: 1 }],
+        ["andrew", 212, 106, { goes: 1 }],
+        ["james_son_of_zebedee", 280, 106, { goes: 1, start: 2 }],
+        ["john_apostle", 328, 102, { goes: 1, start: 2 }],
+      ]],
+      [20, "The king knows that John is a good and holy man. John’s words puzzle him, but he likes to listen to him.", "palace_throne", [
+        ["john_the_baptist", 104, 116, { talks: true }],
+        ["king_red", 250, 118, LEFT],
+      ]],
+      [31, "Jesus’ friends come back and tell Him everything. They are so busy that they cannot even eat! “Come with Me,” He says, and they go to find a quiet place to rest.", "sea_of_galilee", [
+        ["peter_open", 78, 108, { talks: true }],
+        ["andrew", 142, 106],
+        ["jesus", 232, 122, { ...LEFT, talks: true, start: 5 }],
+        ["james_son_of_zebedee", 310, 106, LEFT],
+      ]],
+      [34, "But the people run ahead and get there first! Jesus cares about them, because they are like sheep without a shepherd. He teaches them many things.", "green_pasture", [
+        ["jesus_sitting_talking", 86, 112, { y: 194, talks: true }],
+        ["man_blue", 182, 106, comesLeft],
+        ["young_woman_standing_gold", 242, 104, comesLeft],
+        ["boy_standing", 290, 82, comesLeft],
+        ["old_man_joyful", 334, 102, comesLeft],
+      ]],
+      [46, "Jesus sends His friends ahead in the boat. Then He goes up on a mountain to pray.", "hills_night", [["jesus_praying", 180, 118]], { light: 180 }],
+      [48, "Out on the lake, the wind is against them. They row and row, and it is very hard.", { seconds: SECONDS, parts: strongWind() }],
+      [49, "Then Jesus comes to them, walking on the water! They are terrified. “Take courage! It is I. Do not be afraid,” He says.", { seconds: SECONDS, parts: comesInTheNight() }],
+      [51, "He climbs into the boat with them, and the wind stops. His friends are amazed.", { seconds: CALMS, parts: windStops() }],
+    ],
+  },
+  "MRK.7": {
+    pages: [
+      [28, "Jesus says that the children must eat first. It is not right to give their bread to the dogs. “Yes, Lord,” she says, “even the dogs under the table eat the children’s crumbs.”", "home_room", [
+        ["jesus", 124, 122],
+        ["young_woman_worried_rust", 226, 110, { ...LEFT, talks: true, start: 5 }],
+      ]],
+      [31, "Jesus walks a long way, back to the Sea of Galilee.", "sea_of_galilee", [
+        ["jesus", 118, 122, { comes: -1 }],
+        ["peter_open", 206, 108, { comes: -1 }],
+        ["andrew", 270, 106, { comes: -1 }],
+      ]],
+      [33, "Jesus takes him away from the crowd. He puts His fingers in the man’s ears, and He touches his tongue.", "orchard_road", [
+        ["jesus", 146, 122],
+        ["young_man_troubled_blue", 214, 112, LEFT],
+      ]],
+      [34, "Jesus looks up to heaven. “Ephphatha!” He says. That means, “Be opened!”", "orchard_road", [
+        ["jesus", 134, 122, { talks: true }],
+        ["young_man_troubled_blue", 226, 112, LEFT],
+      ], { light: 180 }],
+      [37, "“He has done all things well!” the people say. “He makes even the deaf hear and the mute speak!”", "sea_of_galilee", [
+        ["old_man_joyful", 74, 106, { talks: true }],
+        ["young_woman_joyful_gold", 136, 106, { hops: true }],
+        ["young_man_standing_blue", 206, 110, LEFT],
+        ["girl_joyful", 262, 82, hopsLeft(2)],
+        ["man_green", 322, 104, LEFT],
+      ]],
+    ],
+  },
+  "LUK.7": {
+    starts: { 11: 14, 36: 38 },
+    pages: [
+      [11, "Jesus and His friends come to a town called Nain. A big crowd is walking with them.", "ancient_fortress_gate", [
+        ["jesus", 96, 122, { comes: -1 }],
+        ["peter_open", 178, 108, { comes: -1 }],
+        ["john_apostle", 236, 104, { comes: -1 }],
+        ["young_woman_standing_gold", 292, 104, { comes: -1 }],
+      ]],
+      [12, "At the gate they meet people who are very sad. A young man has died, and they are carrying him out of the town. He was his mother’s only son.", "ancient_fortress_gate", [
+        ["old_woman_grieving", 70, 102, { mood: "cry" }],
+          ["young_woman_crying_rust", 134, 108, { mood: "cry" }],
+        ["man_blue_sad", 206, 112, LEFT],
+          ["man_green_sad", 326, 112, LEFT],
+        ],
+        { hush: true, front: bier(266, 150) }],
+      [13, "Jesus sees his mother, and He cares about her very much. “Do not weep,” He says.", "ancient_fortress_gate", [
+        ["jesus", 136, 122],
+        ["young_woman_crying_rust", 230, 108, criesLeft],
+      ]],
+      [21, "Jesus is healing many people. “Go back and report to John what you have seen and heard,” He says. People who could not see can see, and people who could not walk can walk!", "village_road", [
+        ["jesus", 112, 122, { talks: true }],
+        ["levi", 200, 108, LEFT],
+        ["man_blue", 256, 106, LEFT],
+        ["sick_man_standing_joyful", 322, 106, hopsLeft()],
+      ]],
+      [36, "A leader named Simon asks Jesus to come and eat at his house.", "home_room", [
+        ["elder_red", 104, 114, { talks: true }],
+        ["bread_on_table", 176, 70, { y: 198, loop: "" }],
+        ["jesus", 256, 122, comesLeft],
+      ]],
+      [39, "Simon is not pleased. He thinks that Jesus must not know about all the wrong things she has done.", "home_room", [
+        ["elder_red", 146, 116, { shakes: true }],
+        ["bread_on_table", 226, 70, { y: 198, loop: "" }],
+        ["levi", 290, 108, LEFT],
+      ]],
+      [41, "So Jesus tells him a story. Two men owe money, one of them much more than the other. They cannot pay it back, and the man they owe forgives them both!", "ancient_city_street", [
+        ["old_man_joyful", 104, 114, { talks: true }],
+        ["man_blue", 206, 110, hopsLeft(4)],
+        ["youth_rust", 274, 96, hopsLeft(5)],
+      ]],
+      [43, "Which one will love him more? Simon says it is the one who was forgiven more. “You have judged correctly,” Jesus says.", "home_room", [
+        ["jesus", 116, 122, { talks: true, start: 5 }],
+        ["bread_on_table", 186, 70, { y: 198, loop: "" }],
+        ["elder_red", 258, 112, { ...LEFT, talks: true }],
+      ]],
+      [47, "She has done many wrong things, Jesus says, and they are forgiven. That is why she shows so much love. “Your faith has saved you; go in peace,” He tells her.", "home_room", [
+        ["jesus", 132, 122, { talks: true }],
+        ["young_woman_joyful_plum", 230, 110, LEFT],
+      ], { light: 230 }],
+    ],
+  },
+  "LUK.13": {
+    pages: [
+      [17, "The people who were against Him are ashamed. But the whole crowd is glad about all the wonderful things He does.", "stone_hall", [
+        ["jesus", 86, 120],
+        ["old_woman_standing", 160, 108, { hops: true }],
+        ["young_woman_joyful_gold", 224, 106, hopsLeft(1)],
+        ["boy_standing", 276, 84, hopsLeft(2)],
+        ["man_green", 328, 104, LEFT],
+      ]],
+    ],
+  },
+  "JHN.1": {
+    pages: [
+      [12, "Some people do not know Him. But everyone who welcomes Him and believes in Him may become a child of God.", "hills_dusk", [
+        ["jesus", 180, 124],
+        ["girl_joyful", 112, 84, { hops: true }],
+        ["old_woman_standing", 58, 102],
+        ["boy_standing", 246, 84, LEFT],
+        ["man_green", 308, 104, LEFT],
+      ], { light: 180 }],
+      [19, "Leaders ask John the Baptist who he is. He is not the Christ, he says. He has come to get people ready for the Lord.", "nile_bank", [
+        ["zechariah_priest_neutral", 70, 112, { talks: true }],
+        ["levi", 136, 108],
+        ["john_the_baptist", 250, 118, { ...LEFT, talks: true, start: 5 }],
+      ]],
+      [37, "Two of John’s friends follow Jesus. “What do you want?” He asks. They ask where He is staying. “Come and see,” He says.", "nile_bank", [
+        ["andrew", 78, 108, { comes: -1 }],
+        ["levi", 142, 106, { comes: -1 }],
+        ["jesus", 248, 122, { ...LEFT, talks: true }],
+      ]],
+      [43, "The next day Jesus finds Philip. “Follow Me,” He tells him.", "village_road", [
+        ["jesus", 130, 122, { talks: true }],
+        ["philip_apostle", 230, 110, hopsLeft(5)],
+      ]],
+    ],
+  },
+  "JHN.8": {
+    starts: { 9: 11 },
+    pages: [
+      [9, "Everyone who was angry has gone away. Jesus stands up. “Woman, where are your accusers?” He asks. “Has no one condemned you?”", "temple_courtyard", [
+        ["jesus", 130, 122, { talks: true }],
+        ["young_woman_worried_rust", 232, 108, LEFT],
+      ]],
+    ],
+  },
+  "ACT.13": {
+    pages: [
+      [3, "Their friends pray and put their hands on them. Then they send them off.", "home_room_2", [
+        ["old_man_joyful", 72, 108],
+        ["paul_praying", 144, 106, { bows: true }],
+        ["man_blue", 214, 110, { bows: true }],
+        ["man_green", 288, 108, LEFT],
+      ], { light: 180 }],
+      [44, "The next Sabbath, almost the whole city comes to hear the word of the Lord.", "ancient_city_street", [
+        ["paul", 66, 118, { talks: true }],
+        ["man_blue", 124, 110],
+        ["young_woman_standing_blue", 200, 104, comesLeft],
+        ["boy_standing", 244, 82, comesLeft],
+        ["man_green", 290, 106, comesLeft],
+        ["old_woman_standing", 338, 102, comesLeft],
+      ]],
+    ],
+  },
+  "ACT.14": {
+    starts: { 21: 24 },
+    pages: [
+      [20, "The next day Paul and Barnabas walk on to another town. They tell the good news there, and many people follow Jesus.", "village_road", [
+        ["paul", 86, 118, { talks: true }],
+        ["man_blue", 146, 110],
+        ["young_woman_joyful_blue", 222, 106, LEFT],
+        ["boy_standing", 270, 84, hopsLeft()],
+        ["old_man_joyful", 322, 106, LEFT],
+      ]],
+      [23, "Then they go back to cheer up the new believers. In every church they choose leaders, and they pray for them.", "home_room", [
+        ["paul_praying", 98, 108, { bows: true }],
+        ["man_blue", 164, 110, { bows: true }],
+        ["elder_red", 236, 108, LEFT],
+        ["levi", 304, 108, LEFT],
+      ], { light: 236 }],
+    ],
+  },
+  "ACT.15": {
+    pages: [
+      [3, "So they set out for Jerusalem to ask the apostles. On the way they tell how people of other nations are following God, and it makes the believers very happy.", "hills_road", [
+        ["man_blue", 78, 112, { comes: -1 }],
+        ["paul", 144, 116, { comes: -1, talks: true }],
+        ["young_woman_joyful_blue", 236, 106, hopsLeft(2)],
+        ["old_man_joyful", 306, 106, LEFT],
+      ]],
+    ],
+  },
+};

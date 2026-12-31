@@ -1,6 +1,6 @@
 // Caches the app itself so it opens offline. Scripture text is not cached here.
 // Each release raises this number, so open apps pick up the new files.
-const VERSION = "bible-study-shell-v698";
+const VERSION = "bible-study-shell-v699";
 
 // ("js/core", ["dom"]) becomes ["js/core/dom.js"].
 const inFolder = (folder, names, type = "js") => names.map((name) => `${folder}/${name}.${type}`);
@@ -21,7 +21,7 @@ const SHELL = [
   ]),
   ...inFolder("js/screens", [
     "account", "account-changes", "add-to-lesson", "app-places", "appearance", "ask-first", "back-button", "bible-studies", "bible-keys", "bible-versions", "buddy-chat", "buddy-visits", "celebrations", "completed",
-    "delete-line", "devotional", "drawers", "entry-editor", "everything-written", "find-verse", "follow-along", "games", "heart", "help", "home",
+    "delete-line", "devotional", "group-devotional", "drawers", "entry-editor", "everything-written", "find-verse", "follow-along", "games", "heart", "help", "home",
     "ink", "install", "invite", "journal", "journal-book", "journal-lock", "kids-look", "kids-visit", "lesson-parts", "lively", "looks", "maps", "microphone", "my-notes",
     "my-reading", "navigation", "note-paper", "note-passages", "open-passages", "page-spot", "organizer", "passage-picker", "place", "places",
     "popups", "print-chooser", "printing", "quick-check", "quick-menu", "read-aloud", "read-modes", "reader", "resolution", "resources",
@@ -30,8 +30,8 @@ const SHELL = [
   ]),
   ...inFolder("js/art", [
     "art", "birth-of-jesus", "christmas", "faces", "living-places", "moving-kit", "moving-new-testament", "moving-old-testament",
-    "goliath-falls", "five-loaves", "daniel-and-the-lions", "david-is-chosen", "nets-full-of-fish", "on-the-road", "a-farmer-sows", "acting", "along-the-way", "at-mount-sinai", "the-temple-goes-up", "lot-is-led-out", "deborah-and-barak", "jacob-wrestles", "balaams-donkey", "tower-of-babel", "days-of-samuel", "the-iron-floats", "the-wall-goes-up", "prison-doors", "bring-the-donkey", "the-storm-is-still", "walks-on-the-water", "naaman-in-the-river", "rebekah-at-the-well", "ruth-and-boaz", "queen-esther", "paul-meets-jesus", "pauls-shipwreck", "wise-king-solomon", "the-holy-spirit-comes", "walls-of-jericho", "joseph-the-dreamer", "jacob-and-esau", "joseph-forgives", "gideon", "hannah-and-samuel", "burning-bush", "let-my-people-go", "elijah-the-prophet", "let-the-children-come", "lost-and-found", "friends-in-the-fire", "through-the-roof", "zacchaeus", "good-samaritan", "the-lord-is-my-shepherd", "jesus-is-alive", "jesus-with-his-friends", "growing-books", "in-the-beginning", "jonah-and-the-vine", "jonah-at-sea", "lions-den", "moses-basket", "moving-stories", "noah-and-the-ark", "pages-full-stories", "pages-full-stories-new", "pages-more-scenes", "pages-new-testament", "pages-old-testament", "pages-psalms-and-letters", "pages-short-stories", "pages-whole-passages", "painting-motion", "picture-book", "real-motion", "red-sea", "samson", "scenery", "sky-and-weather", "the-prophets", "the-chronicles", "the-letters", "stickers", "tablets-break",
-    "story-books", "storybook", "versepic",
+    "goliath-falls", "five-loaves", "daniel-and-the-lions", "david-is-chosen", "nets-full-of-fish", "on-the-road", "a-farmer-sows", "abraham-and-isaac", "acting", "elisha-and-the-oil", "job-the-faithful", "along-the-way", "blinking-eyes", "at-mount-sinai", "the-temple-goes-up", "lot-is-led-out", "deborah-and-barak", "jacob-wrestles", "balaams-donkey", "tower-of-babel", "days-of-samuel", "the-iron-floats", "the-wall-goes-up", "prison-doors", "bring-the-donkey", "the-storm-is-still", "walks-on-the-water", "naaman-in-the-river", "rebekah-at-the-well", "ruth-and-boaz", "queen-esther", "paul-meets-jesus", "pauls-shipwreck", "wise-king-solomon", "the-holy-spirit-comes", "walls-of-jericho", "joseph-the-dreamer", "jacob-and-esau", "joseph-forgives", "gideon", "hannah-and-samuel", "burning-bush", "let-my-people-go", "elijah-the-prophet", "let-the-children-come", "lost-and-found", "friends-in-the-fire", "through-the-roof", "zacchaeus", "good-samaritan", "the-lord-is-my-shepherd", "jesus-is-alive", "jesus-with-his-friends", "growing-books", "growing-gospels", "in-the-beginning", "jonah-and-the-vine", "jonah-at-sea", "lions-den", "moses-basket", "moving-stories", "noah-and-the-ark", "pages-full-stories", "pages-full-stories-new", "pages-more-scenes", "pages-new-testament", "pages-old-testament", "pages-psalms-and-letters", "pages-short-stories", "pages-whole-passages", "painting-motion", "picture-book", "real-motion", "red-sea", "samson", "scenery", "sky-and-weather", "the-prophets", "the-chronicles", "the-letters", "stickers", "tablets-break",
+    "pages-big-stories", "story-books", "storybook", "versepic",
   ]),
   ...inFolder("js/buddy", [
     "buddy", "buddybank", "buddydays", "buddygrow", "buddyguide", "common-questions",
@@ -42,8 +42,8 @@ const SHELL = [
   ]),
   ...inFolder("js/games/seasons", ["christmas", "easter", "freedom", "love", "thanksgiving"]),
   ...inFolder("js/content", [
-    "app-places", "bible-studies", "bookstats", "daily", "devotionals", "glossary", "guide", "history", "intros", "kids-videos", "map-places", "notes", "notes-more", "outlines", "part-devotionals",
-    "prompts", "song-words", "songs", "story-books", "story-titles", "teacher-videos", "teachers", "topics", "verse-notes", "whatsnew",
+    "app-places", "bible-studies", "bookstats", "daily", "devotionals", "glossary", "guide", "history", "intros", "kids-videos", "map-places", "notes", "notes-more", "outlines", "part-devotionals", "reading-groups",
+    "big-stories", "prompts", "song-words", "songs", "story-books", "story-titles", "teacher-videos", "teachers", "topics", "verse-notes", "whatsnew",
   ]),
   // Study notes, one file per book
   ...inFolder("js/chapters", [

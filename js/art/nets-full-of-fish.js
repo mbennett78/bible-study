@@ -53,7 +53,7 @@ export const netsFill = () => {
   const leans = (t) => [0, 7 * heavy(t) + 1.4 * Math.sin(t * 1.5), 1, 1, -4 * heavy(t) + 0.9 * Math.sin(t * 2.6) * heavy(t)];
   return [
     backdrop("calm_sea"),
-    together([paint(sail(178, 142, 1.12)), put("peter_open", 122, 164, 98, { ...air, loop: "breathe" }), put("jesus", 238, 166, 108, { ...air, ...LEFT, loop: "breathe" }), paint(boat(178, 142, 1.12)),
+    together([paint(sail(178, 142, 1.12, "furled")), put("peter_open", 122, 164, 98, { ...air, loop: "breathe" }), put("jesus", 238, 166, 108, { ...air, ...LEFT, loop: "breathe" }), paint(boat(178, 142, 1.12)),
       ...CATCH.map(([dx, dy, size], i) => put("fish", x + dx, y + dy - 4, size, { ...air, flip: i % 2 === 1, pace: "linear", held: [0, 0, 1, 1, 0], at: timeline(FILLS)([0, lands(i), ...fromTo(lands(i) + 0.3, FILLS, 28)], (t) => (t <= lands(i) ? [dx > 0 ? 26 : -26, 22, 0, 0.7, 0] : [0, 1.6 * Math.sin(t * 5 + i), 1, 1, 9 * Math.sin(t * 6 + i * 2)])) })),
       paint(net(x, y, 104, 62, 0.22), { held: [0, 0, 0], at: timeline(FILLS)([0, 8.4, 8.4 + MOMENT, FILLS], (t) => [0, 0, t <= 8.4 ? 1 : 0]) }),
       paint(net(x, y, 104, 62, 0.22, true), { held: [0, 0, 1], at: timeline(FILLS)([0, 8.4, 8.4 + MOMENT, FILLS], (t) => [0, 0, t <= 8.4 ? 0 : 1]) }),

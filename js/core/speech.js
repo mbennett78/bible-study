@@ -1,35 +1,28 @@
-// Read-aloud with the device's built-in voice, plus optional spoken commands.
-// Both run only while the app is open on screen: browsers stop them when the phone locks.
+// Sound and speech: plays the recordings of the Bible's chapters, talks in the device's own voice (for
+// Buddy, never for a chapter of the Bible), types what someone says, and listens for spoken commands.
 
 export const canSpeak = "speechSynthesis" in window;
 const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 export const canListen = Boolean(Recognition);
 
-// Turn the reader's HTML into speakable chunks (one per verse or heading).
+// The pieces of a chapter on the page (its paragraphs, lines of poetry and headings), in order, with
+// their words. "blocks" holds the pieces themselves, to highlight while they're read.
 export function chunksFrom(readerEl) {
   const pick = (root) =>
     [...root.querySelectorAll("p, h2, h3, .s, .s1, .q1, .q2, .line")].filter((el) => !el.querySelector("p"));
   const notScripture = ".offline-note, .word-tip, .footnotes";
   const clone = readerEl.cloneNode(true);
   clone.querySelectorAll(`${notScripture}, .v, sup, .verse-num, .chapter-num`).forEach((n) => n.remove());
-  const blocks = pick(clone),
-    live = pick(readerEl).filter((el) => !el.closest(notScripture));
-  const parts = (blocks.length ? blocks.map((b, i) => [b.textContent, i]) : [[clone.textContent, -1]])
-    .map(([t, i]) => [t.replace(/\s+/g, " ").trim(), i])
-    .filter(([t]) => t);
-  // Split long paragraphs at sentence ends so iOS doesn't cut a long utterance short.
-  const chunks = [],
-    where = [];
-  for (const [t, i] of parts)
-    for (const piece of t.length < 280 ? [t] : t.match(/[^.!?;:]+[.!?;:"”’)]*\s*/g) || [t]) {
-      chunks.push(piece);
-      where.push(live[i] || null);
-    }
-  chunks.blocks = where; // the paragraph on screen for each chunk, to highlight while it's read
+  const live = pick(readerEl).filter((el) => !el.closest(notScripture));
+  const pieces = pick(clone)
+    .map((el, i) => [el.textContent.replace(/\s+/g, " ").trim(), live[i]])
+    .filter(([words]) => words);
+  const chunks = pieces.map(([words]) => words);
+  chunks.blocks = pieces.map(([, el]) => el);
   return chunks;
 }
 
-// English voices on this device, for the "Reader voice" choice.
+// English voices on this device, for the choice of Buddy's voice.
 export function listVoices() {
   if (!canSpeak) return [];
   return speechSynthesis
@@ -171,29 +164,25 @@ export function stopSaying() {
   closeSpeaker();
 }
 
-// Reads a chapter aloud, one piece at a time. It plays a recorded narrator when there is one, and
-// otherwise uses the device's own voice. The screen listens through onState, onChunk and onEnd.
+// Reads a chapter aloud by playing its recording, and says which part of the page is being read. The
+// screen listens through onState, onChunk, onEnd and onFail.
 export class Reader {
-  constructor({ onState, onEnd, onChunk, onSource, onSilent }) {
-    this.onState = onState;
+  constructor({ onState, onEnd, onChunk, onFail }) {
+    this.onState = onState; // "loading", "playing", "paused" or "ended"
     this.onChunk = onChunk;
     this.onEnd = onEnd;
+    this.onFail = onFail; // the recording couldn't be had, or wouldn't start
     this.chunks = [];
     this.index = 0;
     this.playing = false;
     this.rate = 1;
     this.volume = 1;
-    this.voiceName = "";
-    // A recorded narrator: audioFor() resolves to an audio URL for the loaded chapter, or null.
-    // When it can't be had, the device voice reads instead.
-    this.audioFor = null;
+    this.audioFor = null; // gives the web address of the loaded chapter's recording
     this.startsFor = null; // resolves to when each verse of the recording starts, if that's known
     this.starts = null;
     this.audio = null;
     this.audioUrl = null;
     this.usingAudio = false;
-    this.onSource = onSource; // called with "recorded" or "device"
-    this.onSilent = onSilent; // called when the device's voice wouldn't start
   }
   // Gets a new chapter ready to read, and lets go of the last one.
   load(chunks, intro) {
@@ -204,61 +193,59 @@ export class Reader {
     }
     if (this.audioUrl?.startsWith("blob:")) URL.revokeObjectURL(this.audioUrl);
     this.audioUrl = null;
-    this.audioTried = false;
     this.usingAudio = false;
     this.starts = this.startsFor = null;
-    this.blocks = intro ? [null, ...(chunks.blocks || [])] : chunks.blocks || [];
-    this.chunks = intro ? [intro, ...chunks] : chunks;
+    this.blocks = [null, ...chunks.blocks];
+    this.chunks = [intro, ...chunks];
     this.index = 0;
-    this.cum = null;
+    this.from = 0;
+    this.cum = this.firsts = null;
   }
-  // Starts reading: try the recording first, then fall back to the device's voice.
+  // Starts reading, or goes on from where it was paused.
   play() {
-    if (!this.chunks.length) return;
+    if (!this.chunks.length || !this.audioFor) return;
     stopSaying(); // one voice at a time
     openSpeaker();
-    if (this.audioFor && !this.audioTried) {
-      this.#startAudio();
-      return;
-    }
-    if (this.usingAudio) {
-      this.#resumeAudio();
-      return;
-    }
-    if (!canSpeak) return;
-    this.playing = true;
-    this.onState?.("playing");
-    this.onSource?.("device");
-    this.#speakNext();
+    if (this.usingAudio) this.#resumeAudio();
+    else this.#startAudio();
   }
-  // Fetches the recording. If it can't be had, the device's voice reads instead.
+  // Starts this many seconds into the recording, for when the same chapter was put on the page again.
+  playFrom(seconds) {
+    this.from = seconds;
+    this.play();
+  }
+  // Finds the recording and plays it.
   async #startAudio() {
-    this.audioTried = true;
     this.playing = true;
     this.onState?.("loading");
+    const wanted = this.audioFor;
     let url = null;
     try {
-      url = await this.audioFor();
+      url = await wanted();
     } catch {
-      url = null;
+      /* no signal */
     }
+    if (this.audioFor !== wanted) return; // another chapter or voice was picked meanwhile
     if (!url) {
-      this.usingAudio = false;
-      if (this.playing) {
-        this.playing = false;
-        this.play();
-      }
+      this.#fail();
       return;
     }
     this.audioUrl = url;
     this.usingAudio = true;
-    const wanted = this.startsFor;
-    this.startsReady = wanted?.().then((starts) => {
-      if (this.startsFor === wanted) this.starts = starts;
+    const { startsFor } = this;
+    this.startsReady = startsFor?.().then((starts) => {
+      if (this.startsFor === startsFor) this.starts = starts;
     });
     this.#makePlayer();
     this.audio.src = url;
     if (this.playing) this.#resumeAudio(); // else paused while it loaded; play() picks it up
+  }
+  // Stops and says so. The place is kept, and the next play() asks for the recording again.
+  #fail() {
+    this.usingAudio = false;
+    if (!this.playing) return;
+    this.pause();
+    this.onFail?.();
   }
   // The one sound player, used for every chapter.
   #makePlayer() {
@@ -279,12 +266,7 @@ export class Reader {
         this.onEnd?.();
       });
       this.audio.addEventListener("error", () => {
-        if (!this.usingAudio) return;
-        this.usingAudio = false;
-        if (this.playing) {
-          this.playing = false;
-          this.play();
-        }
+        if (this.usingAudio) this.#fail();
       });
     }
   }
@@ -300,7 +282,7 @@ export class Reader {
   changeRecording(audioFor, startsFor) {
     const was = this.playing;
     if (was) this.pause();
-    Object.assign(this, { audioFor, startsFor, starts: null, audioTried: false, usingAudio: false });
+    Object.assign(this, { audioFor, startsFor, starts: null, usingAudio: false });
     if (was) this.play();
   }
   // Plays the recording, starting from the part that's highlighted.
@@ -309,27 +291,22 @@ export class Reader {
     this.onChunk?.(this.index);
     this.audio.playbackRate = this.rate;
     this.audio.volume = this.volume;
-    // Start where the highlighted part is, roughly, after "back" or a chapter reload.
-    if (this.index > 0 && this.audio.currentTime === 0) {
-      const { index } = this;
+    // A recording that was just opened starts at the part they had reached, if there is one.
+    const { index, from } = this;
+    this.from = 0;
+    if ((index > 0 || from) && this.audio.currentTime === 0) {
       const goThere = async () => {
         await this.startsReady;
-        this.audio.currentTime = this.#timeAt(index);
+        this.audio.currentTime = from || this.#timeAt(index);
       };
       if (this.audio.duration) goThere();
       else this.audio.addEventListener("loadedmetadata", goThere, { once: true });
     }
     this.audio
       .play()
-      .then(() => {
-        this.onState?.("playing");
-        this.onSource?.("recorded");
-      })
+      .then(() => this.onState?.("playing"))
       .catch((e) => {
-        if (!this.playing || e?.name === "AbortError") return; // paused, or another chapter was opened
-        this.usingAudio = false;
-        this.playing = false;
-        this.play();
+        if (this.playing && e?.name !== "AbortError") this.#fail(); // else paused, or another chapter was opened
       });
   }
   // Without verse timings, the highlight follows by how far through the words it is.
@@ -340,74 +317,52 @@ export class Reader {
     }
     return this.cum;
   }
-  // About how many seconds into the recording a piece begins.
+  // About how many seconds into the recording a piece begins. A piece with no verse number, such as a
+  // heading, counts with the verse before it.
   #timeAt(i) {
-    const start = this.starts?.[this.#verseOf(i)];
-    if (start !== undefined) return start;
-    if (this.starts) return 0;
+    if (this.starts) {
+      const verse = this.#firstVerses()
+        .slice(0, i + 1)
+        .findLast((v) => this.starts[v] !== undefined);
+      return this.starts[verse] ?? 0;
+    }
     const w = this.#weights(),
       total = w[w.length - 1] || 1;
     return ((w[i - 1] || 0) / total) * (this.audio.duration || 0);
   }
-  // The number of the verse a piece is in, as text. The chapter's name has none.
-  #verseOf(i) {
-    return this.blocks?.[i]?.querySelector("[data-number]")?.dataset.number;
+  // The number of the first verse in each piece. The chapter's name and the headings have none.
+  #firstVerses() {
+    this.firsts ??= this.blocks.map(
+      (el) => parseInt(el?.querySelector("[data-number]")?.dataset.number, 10) || null,
+    );
+    return this.firsts;
   }
-  // Moves the highlight along as the recording plays.
+  // Moves the highlight along as the recording plays. The page may show another version than the one being
+  // read, with several verses in a paragraph, so the mark goes to the piece the verse is in.
   #followAudio() {
     if (!this.audio?.duration || !this.usingAudio) return;
+    let i;
     if (this.starts) {
       const now = this.audio.currentTime + 0.1;
-      const verse = Object.keys(this.starts).findLast((v) => this.starts[v] <= now);
-      if (verse === this.#verseOf(this.index)) return;
-      this.index = Math.max(0, verse ? this.chunks.findIndex((_, i) => this.#verseOf(i) === verse) : 0);
-      this.onChunk?.(this.index);
-      return;
+      const verse = Number(Object.keys(this.starts).findLast((v) => this.starts[v] <= now));
+      i = verse ? this.#firstVerses().findLastIndex((v) => v && v <= verse) : 0;
+    } else {
+      const w = this.#weights(),
+        at = (this.audio.currentTime / this.audio.duration) * w[w.length - 1];
+      i = w.findIndex((x) => x >= at);
     }
-    const w = this.#weights(),
-      total = w[w.length - 1] || 1;
-    const at = (this.audio.currentTime / this.audio.duration) * total;
-    const i = Math.max(
-      0,
-      w.findIndex((x) => x >= at),
-    );
-    if (i !== this.index) {
-      this.index = i;
-      this.onChunk?.(i);
-    }
-  }
-  // Says one piece with the device's voice, then calls itself for the next until the chapter ends.
-  #speakNext() {
-    if (!this.playing) return;
-    if (this.index >= this.chunks.length) {
-      this.playing = false;
-      closeSpeaker();
-      this.onChunk?.(-1);
-      this.onState?.("ended");
-      this.onEnd?.();
-      return;
-    }
-    this.onChunk?.(this.index);
-    const { rate, volume, voiceName } = this;
-    say(this.chunks[this.index], { rate, volume, voiceName }, (how) => {
-      if (!this.playing) return;
-      if (how === "ended" || how === "error") {
-        this.index += 1;
-        this.#speakNext();
-        return;
-      }
-      // Cut off, or it never started: keep the place, and let the button say Read aloud again.
-      this.pause();
-      if (how === "silent") this.onSilent?.();
-    });
+    i = Math.max(0, i);
+    if (i === this.index) return;
+    this.index = i;
+    this.onChunk?.(i);
   }
   // Stops for now and remembers the place. The highlight goes, so it can't be mistaken for a mark
   // someone made; play() puts it back.
   pause() {
     this.playing = false;
     this.onChunk?.(-1);
-    if (this.usingAudio && this.audio) this.audio.pause();
-    stopSaying(); // stopping, then starting again from the same piece, is more reliable than pause() on iOS
+    if (this.usingAudio) this.audio.pause();
+    closeSpeaker();
     this.onState?.("paused");
   }
   setRate(r) {
@@ -418,31 +373,20 @@ export class Reader {
     this.volume = v;
     if (this.audio) this.audio.volume = v;
   }
-  toggle() {
-    this.playing ? this.pause() : this.play();
-  }
   restart() {
     this.stop();
-    this.index = 0;
-    if (this.audio && this.usingAudio) this.audio.currentTime = 0;
     this.play();
   }
   // Goes back one piece, and keeps reading if it was already reading.
   back() {
-    const was = this.playing;
-    if (this.usingAudio && this.audio) {
-      this.index = Math.max(0, this.index - 1);
-      this.audio.currentTime = this.#timeAt(this.index);
-      if (was) this.onChunk?.(this.index);
-      return;
-    }
-    this.stop();
     this.index = Math.max(0, this.index - 1);
-    if (was) this.play();
+    if (this.usingAudio) this.audio.currentTime = this.#timeAt(this.index);
+    if (this.playing) this.onChunk?.(this.index);
   }
-  // Stops completely and clears the highlight.
+  // Stops completely, clears the highlight and goes back to the start of the chapter.
   stop() {
     this.playing = false;
+    this.index = 0;
     this.onChunk?.(-1);
     if (this.audio) {
       this.audio.pause();

@@ -637,11 +637,11 @@ const MORE_SCENES = {
         "A farmer who plants only a few seeds gets only a little grain. A farmer who plants many seeds gets a lot!",
         "green_pasture",
         [
-          ["wheat_clump", 60, 92, { y: 194, loop: "sway" }],
+          ["wheat_tall", 60, 92, { y: 194, loop: "sway" }],
           ["man_blue", 134, 110, { bows: true }],
           ["grain_basket", 198, 56, { y: 194, loop: "" }],
-          ["wheat_clump", 262, 92, { y: 194, loop: "sway" }],
-          ["wheat_clump", 322, 92, { y: 194, loop: "sway" }],
+          ["wheat_tall", 262, 92, { y: 194, loop: "sway" }],
+          ["wheat_tall", 322, 92, { y: 194, loop: "sway" }],
         ],
       ],
       [
@@ -705,19 +705,17 @@ const MORE_SCENES = {
         [
           ["grain_basket", 116, 54, { y: 194, loop: "" }],
           ["man_blue", 184, 110, { bows: true }],
-          ["wheat_clump", 268, 92, { y: 194, loop: "sway" }],
+          ["wheat_tall", 268, 92, { y: 194, loop: "sway" }],
         ],
       ],
       [
         9,
         "Do not get tired of doing good. If we do not give up, the harvest will come!",
-        "green_pasture",
+        "wheat_field_gold",
         [
-          ["wheat_clump", 56, 92, { y: 194, loop: "sway" }],
           ["young_woman_joyful_gold", 128, 106, { hops: true }],
           ["vegetable_basket", 190, 54, { y: 194, loop: "" }],
           ["young_man_joyful_rust", 252, 108, LEFT],
-          ["wheat_clump", 322, 92, { y: 194, loop: "sway" }],
         ],
       ],
       [
@@ -875,9 +873,8 @@ const MORE_SCENES = {
       [
         23,
         "Whatever you do, work at it with your whole heart, because you are doing it for the Lord.",
-        "green_pasture",
+        "wheat_field_gold",
         [
-          ["wheat_clump", 62, 92, { y: 194, loop: "sway" }],
           ["servant_female_basket", 138, 108],
           ["grain_basket", 200, 54, { y: 194, loop: "" }],
           ["man_blue", 268, 110, { ...LEFT, bows: true }],
@@ -1236,7 +1233,7 @@ const MORE_SCENES = {
         "Can trouble or danger or being hungry take us away from the love of Jesus? No!",
         "storm_sea",
         [["paul", 180, 108, { y: 172, shade: false }]],
-        { dark: 0.1, front: boat(180, 158, 1) + waves("storm_waves", 172) },
+        { dark: 0.1, behind: sail(180, 158, 1, "torn"), front: boat(180, 158, 1) + waves("storm_waves", 172) },
       ],
     ],
   },
@@ -1407,14 +1404,12 @@ const MORE_SCENES = {
       [
         3,
         "Everyone will be glad, the way people are glad when the harvest comes in!",
-        "green_pasture",
+        "wheat_field_gold",
         [
-          ["wheat_clump", 46, 92, { y: 194, loop: "sway" }],
           ["young_man_joyful_rust", 112, 108, { hops: true, start: 2 }],
           ["grain_basket", 170, 54, { y: 194, loop: "" }],
           ["girl_joyful", 218, 86, { ...LEFT, hops: true }],
           ["young_woman_joyful_gold", 276, 106, LEFT],
-          ["wheat_clump", 330, 92, { y: 194, loop: "sway" }],
         ],
       ],
       [
@@ -2337,7 +2332,7 @@ const MORE_SCENES = {
         "James writes a letter to God’s people, who live in many places far away.",
         "home_room_2",
         [
-          ["old_man_joyful", 126, 114, { talks: true }],
+          ["reuben", 126, 114, { talks: true }],
           ["scroll_on_reading_stand", 222, 84, { y: 196, loop: "" }],
         ],
         { light: 222 },
@@ -2415,7 +2410,7 @@ const MORE_SCENES = {
         "hill_country_olive_fig_trees",
         [
           ["man_blue", 92, 110, { bows: true }],
-          ["wheat_clump", 172, 84, { y: 194, loop: "" }],
+          ["wheat_tall", 172, 84, { y: 194, loop: "" }],
           ["elder_red", 258, 116, LEFT],
         ],
       ],
@@ -2432,11 +2427,9 @@ const MORE_SCENES = {
       [
         22,
         "When they cut the grain, they must leave some at the edges of the field for people who are poor, and for people from far away.",
-        "green_pasture",
+        "wheat_field_gold",
         [
-          ["wheat_clump", 74, 88, { y: 194, loop: "" }],
           ["young_woman_standing_rust", 176, 108, { bows: true }],
-          ["wheat_clump", 280, 88, { y: 194, loop: "" }],
         ],
       ],
       [
@@ -3589,7 +3582,7 @@ const MORE_SCENES = {
         "green_pasture",
         [
           ["jesus_adult_solemn", 126, 122, { talks: true }],
-          ["wheat_clump", 246, 98, { y: 194, loop: "sway" }],
+          ["wheat_tall", 246, 98, { y: 194, loop: "sway" }],
         ],
       ],
       [
@@ -4817,8 +4810,9 @@ const MORE_SCENES = {
         "mountain_top",
         [
           ["jesus", 114, 122],
-          ["peter_open", 218, 112, { ...LEFT, bows: true }],
-          ["james_son_of_zebedee", 284, 108, LEFT],
+          ["peter_open", 206, 110, { ...LEFT, bows: true }],
+          ["james_son_of_zebedee", 266, 106, LEFT],
+          ["john_apostle", 322, 104, LEFT],
         ],
       ],
     ],
@@ -4888,51 +4882,6 @@ const MORE_SCENES = {
   "2KI.4": {
     pages: [
       [
-        2,
-        "“What do you have in the house?” Elisha asks. She has nothing but a jar of oil.",
-        "home_room",
-        [
-          ["young_woman_worried_rust", 100, 110, { talks: true, start: 4 }],
-          ["water_pitcher", 164, 46, { y: 196, loop: "" }],
-          ["elisha", 244, 116, { ...LEFT, talks: true }],
-        ],
-      ],
-      [
-        3,
-        "Elisha tells her to borrow empty jars from all her neighbors. “Do not gather just a few,” he says.",
-        "ancient_city_street",
-        [
-          ["young_woman_standing_rust", 84, 110, { comes: -1 }],
-          ["isaac", 144, 78, { comes: -1 }],
-          ["water_pitcher", 192, 46, { y: 196, loop: "" }],
-          ["water_pitcher", 224, 46, { y: 196, loop: "" }],
-          ["old_woman_standing", 290, 104, { ...LEFT, talks: true }],
-        ],
-      ],
-      [
-        6,
-        "“Bring me another,” she says to her son. But there are no more jars, and the oil stops.",
-        "home_room",
-        [
-          ["young_woman_standing_rust", 92, 112, { talks: true }],
-          ["water_pitcher", 160, 46, { y: 197, loop: "" }],
-          ["water_pitcher", 194, 46, { y: 197, loop: "" }],
-          ["water_pitcher", 228, 46, { y: 197, loop: "" }],
-          ["samuel_boy", 286, 82, LEFT],
-        ],
-      ],
-      [
-        7,
-        "“Go, sell the oil, and pay your debt,” Elisha tells her. There is enough left for her and her sons to live on!",
-        "flat_roof_home",
-        [
-          ["elisha", 84, 116, { talks: true }],
-          ["young_woman_standing_rust", 182, 110, LEFT],
-          ["samuel_boy", 244, 80, LEFT],
-          ["isaac", 298, 78, { ...LEFT, hops: true }],
-        ],
-      ],
-      [
         8,
         "In another town, a kind woman asks Elisha to come in for a meal. After that, he stops there every time he passes by.",
         "home_room",
@@ -4957,7 +4906,7 @@ const MORE_SCENES = {
         "Elisha wants to thank her. “At this time next year, you will hold a son in your arms,” he says. She can hardly believe it!",
         "home_room_2",
         [
-          ["elisha", 112, 118, { talks: true }],
+          ["elisha_talking", 112, 118, { talks: true }],
           ["young_woman_standing_plum", 236, 112, LEFT],
         ],
       ],
@@ -4974,12 +4923,10 @@ const MORE_SCENES = {
       [
         18,
         "The boy grows. One day he is out in the field with his father, and his head hurts very badly.",
-        "green_pasture",
+        "wheat_field_gold",
         [
-          ["wheat_and_barley", 48, 92, { y: 194, loop: "sway" }],
           ["old_man_worried", 138, 112, { bows: true }],
           ["samuel_boy_sad", 216, 84, LEFT],
-          ["wheat_and_barley", 310, 92, { y: 194, loop: "sway" }],
         ],
       ],
       [
@@ -5009,7 +4956,7 @@ const MORE_SCENES = {
         "home_room_2",
         [
           ["samuel_boy_ill", 132, 134, { y: 198, loop: "" }],
-          ["elisha", 274, 116, { flip: true, asleep: true }],
+          ["elisha_praying", 270, 108, LEFT],
         ],
         { light: 160 },
       ],
@@ -5018,7 +4965,7 @@ const MORE_SCENES = {
         "The boy’s body gets warm. Then he sneezes seven times, and he opens his eyes!",
         "home_room_2",
         [
-          ["elisha", 116, 118],
+          ["elisha_praying", 110, 108],
           ["samuel_boy", 224, 88, LEFT],
         ],
         { light: 224 },
@@ -5028,7 +4975,7 @@ const MORE_SCENES = {
         "“Pick up your son,” Elisha tells her. She bows down to the ground. Then she takes her boy in her arms.",
         "home_room_2",
         [
-          ["elisha", 84, 116],
+          ["elisha_talking", 84, 116],
           ["samuel_boy", 190, 86],
           ["young_woman_joyful_plum", 262, 112, { ...LEFT, bows: true }],
         ],
@@ -5429,51 +5376,6 @@ const MORE_SCENES = {
         "desert_dusk",
         [["moses_kneeling_prayer", 180, 116]],
         { light: 180 },
-      ],
-    ],
-  },
-  "GEN.22": {
-    pages: [
-      [
-        4,
-        "On the third day, Abraham sees the place far away. “Stay here with the donkey,” he tells his servants. “The boy and I will go over there to worship, and then we will return to you.”",
-        "hill_country_olive_fig_trees",
-        [
-          ["man_blue", 46, 104, { comes: -1 }],
-          ["donkey_saddled", 118, 84, { comes: -1 }],
-          ["youth_rust", 184, 94, { comes: -1 }],
-          ["abraham", 252, 116, { comes: -1 }],
-          ["boy_standing", 316, 84, { comes: -1 }],
-        ],
-      ],
-      [
-        15,
-        "The angel calls to Abraham again. God will bless him. His family will be as many as the stars in the sky and the sand by the sea.",
-        "hills_night",
-        [
-          ["abraham", 150, 118],
-          ["boy_standing", 218, 86],
-        ],
-        { front: starlight(34, 80) },
-      ],
-      [
-        18,
-        "“And through your offspring all nations of the earth will be blessed, because you have obeyed My voice,” God says.",
-        "hill_country_olive_fig_trees",
-        [["abraham_praying", 180, 110]],
-        { light: 180 },
-      ],
-      [
-        19,
-        "Abraham goes back to his servants, and they set out for home together.",
-        "wilderness_desert_road",
-        [
-          ["abraham", 88, 116, { comes: -1 }],
-          ["boy_standing", 154, 86, { comes: -1 }],
-          ["donkey_saddled", 222, 84, { comes: -1 }],
-          ["man_blue", 286, 104, { comes: -1 }],
-          ["youth_rust", 332, 92, { comes: -1 }],
-        ],
       ],
     ],
   },

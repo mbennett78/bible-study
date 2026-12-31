@@ -1,21 +1,29 @@
 // The kids' story library: every story as a little book, with a name, the chapters it covers and its
 // pages. A story that runs on through several chapters is one book (js/content/story-books.js), and
 // any other chapter with enough pages is a book by itself, so new stories join the library on their own.
+// The big stories take their pages from many chapters (js/content/big-stories.js), and come first.
+import { BIG_STORIES } from "../content/big-stories.js";
 import { STORY_BOOKS } from "../content/story-books.js";
 import { BOOK_BY_ID } from "../core/books.js";
 import { passageStrip, storyChapters, storyTitle } from "./art.js";
+import { ownPages } from "./pages-big-stories.js";
+import { drawOnly } from "./picture-book.js";
 
 const FEWEST = 5; // with fewer pages it doesn't feel like a story
 
 // The picture of one chapter's story, as it is on the Bible page, and the words of each of its pages.
 export function storyChapter(key) {
   const [book, chapter] = key.split(".");
-  const { svg, caption } = passageStrip(book, Number(chapter), "animated");
+  const { svg, caption = "" } = book === "OWN" ? { svg: ownPages() } : passageStrip(book, Number(chapter), "animated");
   const words = [...svg.matchAll(/data-words="([^"]*)"/g)].map((m) => m[1]);
   const verses = [...svg.matchAll(/data-from="(\d+)"/g)].map((m) => Number(m[1]));
   const sentence = /[.!?”]$/.test(caption) ? caption : `${caption}.`;
   return { svg, verses, words: words.length ? words : [sentence] };
 }
+
+// Only its words, or only one of its pages drawn: much quicker, for the library.
+const wordsOf = (key) => drawOnly(null, () => storyChapter(key));
+export const storyPage = (key, page) => drawOnly(page, () => storyChapter(key)).svg;
 
 // "GEN 37, GEN 40-41, DEU 10:5-12" → [["GEN", 37, 37], ["GEN", 40, 41], ["DEU", 10, 10, [5, 12]]]
 const spansOf = (chapters) =>
@@ -52,7 +60,7 @@ function makeBook(id, [title, spans, cover = 1]) {
       const key = `${book}.${chapter}`;
       if (!storyTitle(key)) continue;
       // Some neighbors share one picture; a book shows it once.
-      const { words: lines, verses } = storyChapter(key);
+      const { words: lines, verses } = wordsOf(key);
       lines.forEach((words, page) => {
         const verse = verses[page] || 1;
         if (verse < first || verse > last) return;
@@ -64,9 +72,36 @@ function makeBook(id, [title, spans, cover = 1]) {
   return { id, book, title, place: placeName(spans), spans, pages, cover: cover - 1 };
 }
 
+// "MAT 28:2#2" → { key: "MAT.28", page: 2 }, the second page that starts at that verse.
+function pageAt(where, chapters) {
+  const [, key, verse, nth = 1, from] = where.match(/^(\w+ \d+):(\d+)(?:#(\d))?(?: (\w+))?$/);
+  const id = key.replace(" ", ".");
+  if (!chapters.has(id)) chapters.set(id, wordsOf(id));
+  const { verses, words } = chapters.get(id);
+  const starts = verses.length ? verses : [1]; // a chapter with one picture
+  const page = starts.flatMap((start, i) => (start === Number(verse) ? [i] : []))[nth - 1];
+  return { key: id, page, words: words[page], from: from || id.split(".")[0] };
+}
+// "Luke, Matthew and Acts": the parts of the Bible a big story comes from, in the order it tells them.
+function comesFrom(pages) {
+  const names = [...new Set(pages.map(({ from }) => BOOK_BY_ID[from]?.name).filter(Boolean))];
+  return names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0];
+}
+function bigBooks() {
+  const chapters = new Map();
+  return BIG_STORIES.map(({ id, title, theme, cover, pages: plan }) => {
+    const pages = plan.map((entry) => {
+      const [where, words] = [entry].flat();
+      const page = pageAt(where, chapters);
+      return { ...page, words: words || page.words };
+    });
+    return { id: `BIG.${id}`, book: "BIG", title, theme, place: comesFrom(pages), spans: [], pages, cover: cover - 1 };
+  });
+}
+
 let books = null;
 
-// Every book, in Bible order.
+// Every book: the big stories, and then the others in Bible order.
 export function storyBooks() {
   if (books) return books;
   const taken = new Set();
@@ -78,7 +113,7 @@ export function storyBooks() {
     starts.set(key, [...(starts.get(key) || []), [title, spans, cover]]);
     for (const [id, from, to, verses] of spans) for (let c = from; c <= to && !verses; c++) taken.add(`${id}.${c}`);
   }
-  books = storyChapters()
+  const small = storyChapters()
     .filter((key) => starts.has(key) || !taken.has(key))
     .flatMap((key) => {
       const [book, chapter] = key.split(".");
@@ -88,5 +123,6 @@ export function storyBooks() {
       );
     })
     .filter(({ pages }) => pages.length >= FEWEST);
+  books = [...bigBooks(), ...small];
   return books;
 }

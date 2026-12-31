@@ -72,7 +72,12 @@ function fromDevotional(ref) {
           ...lessonParts(`${keyRef(d.focus.at).name}:${d.focus.verses}`),
           words(d.focus.read),
           ...d.focus.asks.map(([about, ask]) => question({ about, ask })),
-          ...(d.focus.outside ? [heading(d.focus.outside.title), words(d.focus.outside.read)] : []),
+          ...(d.focus.outside
+            ? [
+                heading(d.focus.outside.title),
+                words([d.focus.outside.read, d.focus.outside.more].filter(Boolean).join(" ")),
+              ]
+            : []),
         ]
       : []),
     ...d.think.map(question),

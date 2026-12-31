@@ -987,7 +987,6 @@ const chariotFire = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale($
   ${[24, 40].map((a) => `<g transform="translate(${a} -4)"><path d="M-9 0 C -10 -6, 8 -8, 10 -4 L 14 -10 L 15 -6 L 12 0 Z" fill="#ff8a3d"/><path d="M-7 0 L -9 6 M -3 0 L -3 6 M 5 0 L 6 6 M 9 0 L 11 6" stroke="#ff8a3d" stroke-width="1.8" stroke-linecap="round"/><path d="M12 -9 C 8 -16, 4 -12, 2 -8" stroke="#ffd36b" stroke-width="2" fill="none"/></g>`).join("")}
   <path d="M10 -6 L 18 -6" stroke="#c94c2a" stroke-width="1.2"/></g>`;
 
-const stoneRow = (x, y, n, c1 = "#c9b48a", c2 = "#b9a374") => Array.from({ length: n }, (_, i) => `<rect x="${x + i * 12}" y="${y}" width="11" height="7" rx="1" fill="${i % 2 ? c1 : c2}" stroke="#9a8458" stroke-width=".5"/>`).join("");
 
 const pig = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="-6" rx="9" ry="6" fill="#f2a7b5"/><circle cx="9" cy="-8" r="4.6" fill="#f2a7b5"/><ellipse cx="13" cy="-7.4" rx="2" ry="1.6" fill="#e48a9c"/><path d="M8 -12 L 9 -15 L 11 -12" fill="#e48a9c"/><circle cx="10" cy="-9" r=".7" fill="#333"/>
   <path d="M-5 -1 L -5 2 M 5 -1 L 5 2" stroke="#e48a9c" stroke-width="2.2" stroke-linecap="round"/><path d="M-9 -7 c -3 -1 -2 -4 0 -3" stroke="#e48a9c" stroke-width="1" fill="none"/></g>`;
@@ -1145,13 +1144,6 @@ const STORY_ART = {
     <g transform="translate(180 82)"><circle cx="0" cy="-12" r="6" fill="#e8b98f"/><path d="M-6.4 -13 C -7 -20, 7 -20, 6.4 -13 C 4 -16, -4 -16, -6.4 -13 Z" fill="#3b2b20"/>${eyes([[-2.2, -12.4], [2.2, -12.4]], .9)}<path d="M-2 -9 Q 0 -7.4, 2 -9" stroke="#6b3d2a" stroke-width=".8" fill="none"/><path d="M-16 -4 C -8 -8, 8 -8, 16 -4" stroke="#fff" stroke-width="1.6" fill="none" opacity=".9"/></g>
     ${Array.from({ length: 7 }, (_, i) => `<g transform="translate(${126 + i * 18} 30)"><circle r="6.4" fill="${i < 6 ? "#fff6c8" : "#f5c542"}" stroke="#c9a35a" stroke-width=".8"/><text y="2.6" text-anchor="middle" font-size="7.5" font-weight="700" fill="#7a5a2a" font-family="sans-serif">${i + 1}</text></g>`).join("")}
     ${kid(70, 62, .85, "#a65a6a", "#e9e2d0")}${kid(92, 62, .8, "#5b8fb9", "#f1c84b")}${palm(30, 60, .55)}${palm(336, 60, .5)}`, ["#cfeefc", "#f2fbff"]],
-  wall: ["Nehemiah and the people rebuild the wall of Jerusalem", () => `${sun(40, 16, 8)}<path d="M0 74 C 90 70, 270 70, 360 74 L 360 90 L 0 90 Z" fill="#d9b77a"/>
-    ${stoneRow(150, 67, 18)}${stoneRow(156, 60, 17)}${stoneRow(150, 53, 14)}${stoneRow(156, 46, 10)}${stoneRow(150, 39, 6)}
-    <rect x="262" y="24" width="30" height="50" fill="#c9b48a"/><path d="M268 74 L 268 52 C 268 42, 286 42, 286 52 L 286 74 Z" fill="#6e5236"/>
-    ${kid(210, 38, .7, "#6aa06a", "#e9e2d0")}<path d="M216 22 L 224 18" stroke="#8a8a8a" stroke-width="1.6" stroke-linecap="round"/>
-    ${elder(100, 82, 1, "#5b6fb9", "#e9e2d0")}<path d="M108 58 L 128 48" stroke="#e8b98f" stroke-width="2.2" stroke-linecap="round"/>
-    ${kid(60, 82, .85, "#a65a6a", "#f1c84b")}<rect x="52" y="48" width="14" height="8" rx="1" fill="#b9a374" stroke="#9a8458" stroke-width=".5"/>
-    ${kid(320, 82, .85, "#c9a35a", "#e9e2d0")}<rect x="312" y="48" width="14" height="8" rx="1" fill="#c9b48a" stroke="#9a8458" stroke-width=".5"/>`, ["#cfeefc", "#fbf2dd"]],
   sermon: ["Jesus teaches on the mountain: “Blessed are...”", () => `${sun(330, 16, 8)}<path d="M80 90 C 120 40, 200 26, 260 40 C 300 50, 340 70, 360 90 Z" fill="#8cc46a"/><path d="M0 76 C 90 70, 270 72, 360 76 L 360 90 L 0 90 Z" fill="#9bd06f"/>
     ${jesusK(206, 46, .9)}<path d="M212 30 L 226 22" stroke="#fdf8ea" stroke-width="3.4" stroke-linecap="round"/>
     ${[[40, 86, "#5b8fb9", "#e9e2d0"], [66, 86, "#a65a6a", "#f1c84b"], [92, 84, "#6aa06a", "#e9e2d0"], [118, 82, "#c9a35a", "#f4f1ea"], [144, 78, "#7f6cc8", "#e9e2d0"], [270, 80, "#5b8fb9", "#f1c84b"], [296, 84, "#a65a6a", "#e9e2d0"], [322, 86, "#6aa06a", "#f4f1ea"]].map(([a, b, r, c], i) => kid(a, b, i % 3 === 1 ? .7 : .82, r, c)).join("")}
@@ -1278,7 +1270,7 @@ const STORIES = {
   nets: ["LUK.5"], zacchaeus: ["LUK.19"], prodigal: ["LUK.15"], samaritan: ["LUK.10"],
   cross: ["MAT.27", "MRK.15", "LUK.23", "JHN.19"], tomb: ["MAT.28", "MRK.16", "LUK.24", "JHN.20"], pentecost: ["ACT.2"], ship: ["ACT.27"],
   baptism: ["MAT.3", "MRK.1", "LUK.3"], cana: ["JHN.2"], lazarus: ["JHN.11"], palms: ["MAT.21", "MRK.11", "JHN.12"], supper: ["MAT.26", "MRK.14", "LUK.22", "JHN.13"], damascus: ["ACT.9"],
-  samson: ["JDG.13", "JDG.14", "JDG.15", "JDG.16"], elisha: ["2KI.2"], wall: ["NEH.2", "NEH.3"],
+  samson: ["JDG.13", "JDG.14", "JDG.15", "JDG.16"], elisha: ["2KI.2"],
   children: ["MAT.19", "MRK.10", "LUK.18"], peter: ["ACT.12"], forgive: ["GEN.42", "GEN.43", "GEN.44", "GEN.45"], hannah: ["1SA.1", "1SA.2"], prison: ["ACT.16"], oil: ["2KI.4"], josiah: ["2KI.22", "2KI.23", "2CH.34"], mite: ["MRK.12", "LUK.21"], philip: ["ACT.8"],
   abram: ["GEN.12"], ravens: ["1KI.17"], bones: ["EZK.37"], roof: ["MRK.2"], healings: ["MAT.9"], mountain: ["MAT.17", "MRK.9"], arrest: ["JHN.18"], eutychus: ["ACT.20"], blind: ["JHN.9"], cain: ["GEN.4"], rock: ["EXO.17"], spies: ["NUM.13"], balaam: ["NUM.22"], writing: ["DAN.5"], potter: ["JER.18"], whisper: ["1KI.19"], newearth: ["REV.21", "REV.22"], bethesda: ["JHN.5"], mercy: ["JHN.8"], calling: ["MAT.4"], parables: ["MAT.13"], ready: ["MAT.25"], patmos: ["REV.1"], calf: ["EXO.32"], rooftop: ["2SA.11"], kingdavid: ["2SA.6"], nathan: ["2SA.12"], visitors: ["GEN.18"], stew: ["GEN.25"], vegetables: ["DAN.1"],
   jairus: ["MRK.5"], well: ["JHN.4"], lostsheep: ["MAT.18"], lepers: ["LUK.17"], ascension: ["ACT.1"], gate: ["ACT.3"],
@@ -1287,7 +1279,8 @@ const STORIES = {
 };
 
 // The chapters with a kids' story, in Bible order ("GEN.1"), and the short name of a chapter's story.
-const drawingOf = (key) => Object.keys(STORIES).find((name) => STORIES[name].includes(key));
+const DRAWINGS = new Map(Object.entries(STORIES).reverse().flatMap(([name, keys]) => keys.map((key) => [key, name])));
+const drawingOf = (key) => DRAWINGS.get(key);
 export const storyChapters = () =>
   BOOKS.flatMap(({ id, chapters }) => Array.from({ length: chapters }, (_, i) => `${id}.${i + 1}`)).filter(drawingOf);
 export function storyTitle(key) {
@@ -1334,7 +1327,6 @@ const KIDS_FX = {
   samson: () => `${fx.glow(180, 52, 26, "#fff1a8")}${fx.birds(18, 6)}`,
   elisha: () => `${fx.sparks(200, 30, 50, "#ffb347")}${fx.glow(210, 28, 24, "#ffd36b")}`,
   naaman: () => `${fx.shimmer(80)}${fx.twinkles([[180, 60], [168, 66], [194, 64]], "#fff")}`,
-  wall: () => `${fx.birds(14, 3)}${fx.drift(20, 6)}`,
   sermon: () => `${fx.birds(16, 2)}${fx.butterfly(250, 66, "#f08ab0")}`,
   children: () => `${fx.butterfly(80, 50, "#f5c542")}${fx.butterfly(290, 56, "#f08ab0", 3)}${fx.glow(180, 46, 18, "#fff6c8")}`,
   peter: () => `${fx.glow(208, 50, 26, "#fff6c8")}${fx.twinkles([[200, 30], [230, 46], [186, 60]], "#fff")}`,

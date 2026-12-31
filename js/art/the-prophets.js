@@ -3,7 +3,7 @@
 // (Jeremiah 38) and the king's dream of a tree (Daniel 4). Each scene is { seconds, parts }.
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { DESERT_ROAD, GREEN_ROAD, downTheRoad } from "./on-the-road.js";
-import { flying, fromTo, timeline, walking } from "./real-motion.js";
+import { onFoot, flying, fromTo, timeline, walking } from "./real-motion.js";
 import { rainAndGrass } from "./sky-and-weather.js";
 import { beam, dreamEdge, flames, rain, shadow, shine, waves } from "./scenery.js";
 
@@ -124,9 +124,9 @@ export const farmerWaits = { ...seedGrows, parts: [...seedGrows.parts.slice(0, -
 export const sheepComeHome = { seconds: SOARS, parts: [
   backdrop("green_pasture"),
   paint(beam(180, 210), { loop: "glow" }),
-  walking(SOARS, [put("lamb", -30, 178, 50, still)], [[0.4, -30, 178], [4.6, 118, 178]], { step: 0.3, held: [148, 0] }),
-  walking(SOARS, [put("lamb", 390, 182, 52, { ...still, ...LEFT })], [[1.4, 390, 182], [6, 246, 182]], { step: 0.3, held: [-144, 0] }),
-  walking(SOARS, [put("lamb", -30, 196, 58, still)], [[2.8, -30, 196], [8, 170, 196]], { step: 0.3, held: [200, 0] }),
+  walking(SOARS, onFoot(SOARS, "lamb", -30, 178, 50, [0.4, 4.6]), [[0.4, -30, 178], [4.6, 118, 178]], { step: 0.3, held: [148, 0] }),
+  walking(SOARS, onFoot(SOARS, "lamb", 390, 182, 52, [1.4, 6], LEFT), [[1.4, 390, 182], [6, 246, 182]], { step: 0.3, held: [-144, 0] }),
+  walking(SOARS, onFoot(SOARS, "lamb", -30, 196, 58, [2.8, 8]), [[2.8, -30, 196], [8, 170, 196]], { step: 0.3, held: [200, 0] }),
 ] };
 
 /* ---------- Daniel's dream (Daniel 7) ---------- */
