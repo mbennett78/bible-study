@@ -114,20 +114,26 @@ import {
   wormComes,
 } from "./jonah-and-the-vine.js";
 import {
+  ANIMALS_SECONDS,
   DAY_SECONDS,
   DUST_SECONDS,
+  FILL_SECONDS,
+  FRUIT_SECONDS,
   GROW_SECONDS,
   LAND_SECONDS,
   LEAP_SECONDS,
   LIGHT_SECONDS,
   SWORD_SECONDS,
+  animalsCome,
   dayAndNight,
   dustToMan,
   fishAndBirds,
+  foodForAll,
   guardedGarden,
   landRises,
   lightComes,
   plantsGrow,
+  seaAndSkyFill,
   theyLeave,
 } from "./in-the-beginning.js";
 import { furnace } from "./friends-in-the-fire.js";
@@ -273,8 +279,8 @@ const creation = (chapter) =>
       {
         from: 20,
         words: "On the fifth day, God fills the sea with fish and the sky with birds.",
-        seconds: 10,
-        parts: [backdrop("creation_day5_fish_birds")],
+        seconds: FILL_SECONDS,
+        parts: seaAndSkyFill(),
       },
       {
         from: 22,
@@ -286,17 +292,8 @@ const creation = (chapter) =>
         from: 24,
         words:
           "On the sixth day, God makes the animals: big ones, little ones, and even the ones that crawl on the ground.",
-        seconds: 11,
-        parts: [
-          backdrop("creation_meadow"),
-          put("camel", 58, 166, 92, { loop: "breathe" }),
-          put("cow", 148, 172, 84, { loop: "breathe", wait: 2 }),
-          put("lion", 246, 172, 90, { loop: "breathe", wait: 1 }),
-          put("donkey", 322, 172, 88, { flip: true, loop: "breathe", wait: 3 }),
-          put("lamb", 104, 198, 48, HOPS),
-          put("fox", 196, 198, 50, { loop: "breathe", wait: 1 }),
-          put("goat", 292, 200, 54, { flip: true, loop: "breathe", wait: 2 }),
-        ],
+        seconds: ANIMALS_SECONDS,
+        parts: animalsCome(),
       },
       {
         from: 26,
@@ -309,16 +306,8 @@ const creation = (chapter) =>
         from: 29,
         words:
           "God gives them plants and fruit to eat. He looks at everything He has made, and it is very good!",
-        seconds: 11,
-        parts: [
-          backdrop("creation_meadow"),
-          paint(beam(180, 230)),
-          put("fig_tree", 268, 186, 112, { loop: "sway", wait: 2 }),
-          put("grapevine_growing", 84, 190, 84, { loop: "sway" }),
-          put("wheat_and_barley", 176, 184, 82, { loop: "sway", wait: 1 }),
-          put("wildflowers", 136, 200, 48, { loop: "sway" }),
-          put("lamb", 218, 200, 48, HOPS),
-        ],
+        seconds: FRUIT_SECONDS,
+        parts: foodForAll(),
       },
     ],
   );
