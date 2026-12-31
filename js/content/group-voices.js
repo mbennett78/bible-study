@@ -6108,9 +6108,9 @@ export const GROUP_VOICES = {
       guide: {
         heading: "Look closely",
         at: "LEV.13",
-        verses: "1-8,45-46",
+        verses: "45-46",
         title: "Close enough to touch",
-        quote: "I am the LORD, who brought you up out of the land of Egypt so that I would be your God; therefore be holy, because I am holy.",
+        quote: "He must live alone in a place outside the camp.",
         read: "Leviticus 11 to 15 can be slow going. It tells Israel what is “clean” and what is “unclean.” Some animals could be eaten, and others couldn't. Childbirth, a skin disease, mildew on a wall, or a flow of blood could make someone unclean for a while.\nIt helps to know that unclean didn't mean sinful, or dirty, or not worth much. It meant that a person had to wait and wash before coming to God's tent. God gives the reason in chapter 11. He is holy, and His people were to be holy, too, and different from the nations around them.\nBut rules like these can go wrong in our hands. It's a short step from “you must wait” to “you aren't one of us.”\nThis study compares keeping people at a distance with coming close. As you read, notice what it cost a sick person to be unclean, and what God provided for them.",
         asks: [
           [
