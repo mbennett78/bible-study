@@ -12,6 +12,21 @@ const wordSheet = document.createElement("dialog");
 
 // The word under someone's finger.
 function wordAt(x, y) {
+  const at = letterAt(x, y);
+  if (!at) return null;
+  const { node, offset } = at;
+  const t = node.textContent,
+    isW = (c) => /[A-Za-z’'-]/.test(c);
+  let a = offset,
+    b = offset;
+  while (a > 0 && isW(t[a - 1])) a--;
+  while (b < t.length && isW(t[b])) b++;
+  const word = t.slice(a, b).replace(/^[’'-]+|[’'-]+$/g, "");
+  return word.length > 1 ? { word, node } : null;
+}
+
+// The place in the text nearest to a point on the screen.
+function letterAt(x, y) {
   let node, offset;
   if (document.caretPositionFromPoint) {
     const p = document.caretPositionFromPoint(x, y);
@@ -26,15 +41,13 @@ function wordAt(x, y) {
       offset = r.startOffset;
     }
   }
-  if (!node || node.nodeType !== 3) return null;
-  const t = node.textContent,
-    isW = (c) => /[A-Za-z’'-]/.test(c);
-  let a = offset,
-    b = offset;
-  while (a > 0 && isW(t[a - 1])) a--;
-  while (b < t.length && isW(t[b])) b++;
-  const word = t.slice(a, b).replace(/^[’'-]+|[’'-]+$/g, "");
-  return word.length > 1 ? { word, node } : null;
+  return node?.nodeType === 3 ? { node, offset } : null;
+}
+
+// The number of the verse at a point on the screen, or 0 if there isn't one.
+export function verseAt(x, y) {
+  const at = letterAt(x, y);
+  return at && $("#reader").contains(at.node) ? verseOf(at.node) : 0;
 }
 
 // A light dotted line under the words worth looking up (names of God and the chapter's key

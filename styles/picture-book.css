@@ -179,7 +179,7 @@
 
 /* The kids' story stays at the top of the page while the Bible text scrolls under it */
 #passageArt.pinned {
-  --art-top: var(--top-h, 60px);
+  --art-top: calc(var(--top-h, 60px) + var(--listen-h, 0px));
   position: sticky;
   top: var(--art-top);
   z-index: 3;
@@ -189,7 +189,7 @@
   transition: top .28s ease; /* along with the header */
 }
 body.bars-away #passageArt.pinned {
-  --art-top: calc(var(--top-h, 60px) - var(--top-slide, 0px) + var(--top-clear));
+  --art-top: calc(var(--top-h, 60px) - var(--top-slide, 0px) + var(--top-clear) + var(--listen-h, 0px));
 }
 /* Never more than about a third of the screen, however wide it is */
 #passageArt.pinned > :is(.picture-book, .moving-story, svg.storybook) {

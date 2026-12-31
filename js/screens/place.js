@@ -84,7 +84,7 @@ export function restorePlace() {
   storyAtVerse(v); // first, because longer words make the story taller
   window.scrollTo(
     0,
-    window.scrollY + m.getBoundingClientRect().top - ($(".topbar")?.offsetHeight || 0) - pinnedArt() - 12,
+    window.scrollY + m.getBoundingClientRect().top - ($(".topbar")?.offsetHeight || 0) - pinned() - 12,
   );
   setLastY(window.scrollY); // the app moved the page, not the reader: keep the menus showing
 }
@@ -98,12 +98,15 @@ let holdSpot = null,
   settleTimer = 0;
 
 // The line just under the top bar, where reading starts.
-export const holdLine = () => Math.max(0, $(".topbar")?.getBoundingClientRect().bottom || 0) + pinnedArt();
+export const holdLine = () => Math.max(0, $(".topbar")?.getBoundingClientRect().bottom || 0) + pinned();
 
-// How much room the kids' story picture takes, when it stays at the top (styles/picture-book.css).
-function pinnedArt() {
-  const art = $("#passageArt");
-  return art && !artBeside() && getComputedStyle(art).position === "sticky" ? art.offsetHeight : 0;
+// How much room is taken by what stays at the top under the header: the kids' story picture
+// (styles/picture-book.css), and Read aloud's buttons while it's on (styles/listen.css).
+function pinned() {
+  const art = $("#passageArt"),
+    bar = $("#listenBar"),
+    stays = (el) => el && getComputedStyle(el).position === "sticky";
+  return (stays(art) && !artBeside() ? art.offsetHeight : 0) + (stays(bar) ? bar.offsetHeight : 0);
 }
 
 // On a wide screen the story picture is beside the text instead of above it.

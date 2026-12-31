@@ -466,18 +466,6 @@ export async function showXref(r, back, { icon = "🔗", open = `📖 Open ${r.n
       : `<p class="muted small-print">This passage couldn't load just now.</p>`;
 }
 
-// Read aloud folds into one small bar: Play is one tap, and "More" opens volume, speed,
-// the sleep timer, repeat and Read to me. It stays open once someone opens it.
-function syncListenFold() {
-  const open = store.get("listenOpen") === true;
-  $("#listenBar")?.classList.toggle("is-folded", !open);
-  $("#listenMore")?.setAttribute("aria-expanded", String(open));
-  if ($("#listenMore"))
-    $("#listenMore").innerHTML = open
-      ? `Fewer <span aria-hidden="true">▴</span>`
-      : `More <span aria-hidden="true">▾</span><span class="sr-only"> read-aloud choices: volume, speed, sleep timer, repeat, read to me</span>`;
-}
-
 // A− and A+: the size of the Bible words, the same setting as in Settings, under Appearance.
 function stepText(by) {
   const n = Math.max(15, Math.min(36, store.get("textSize") + by));
@@ -500,11 +488,6 @@ export function initStudySheet() {
   document.body.append(studySheet);
   $("#textLess").addEventListener("click", () => stepText(-2));
   $("#textMore").addEventListener("click", () => stepText(2));
-  $("#listenMore")?.addEventListener("click", () => {
-    store.set("listenOpen", store.get("listenOpen") !== true);
-    syncListenFold();
-  });
-  syncListenFold();
   document
     .querySelectorAll("[data-sheet]")
     .forEach((b) => b.addEventListener("click", () => openStudySheet(b.dataset.sheet)));
