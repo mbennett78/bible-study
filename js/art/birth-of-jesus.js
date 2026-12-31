@@ -62,6 +62,9 @@ const heavenlyHost = () => [
   ]),
 ];
 
+// Mary and Joseph beside the manger, with the baby in it.
+const byTheManger = () => [someone("mary_gentle", 142, { y: 172, size: 102 }), someone("joseph", 222, { ...LEFT, y: 174, size: 110 }), put("jesus_manger", 182, 192, 78, { loop: "breathe", asleep: true })];
+
 const HURRY = 11;
 const hurry = () => [
   seenFrom([170, 104, 1.06], [214, 92, 1.3], [
@@ -86,14 +89,20 @@ export const beforeTheBirth = (chapter) =>
       ...temple(10), ...angel(262, 170, LEFT), someone("zechariah_priest_neutral", 100, { size: 114, at: leaves(24, 29) }), someone("zechariah_startled", 100, { size: 114, at: shows(23, 28) }),
     ])] },
     { from: 13, words: "“Do not be afraid, Zechariah,” the angel says. God has heard his prayer. He and Elizabeth will have a son named John.", seconds: 12, parts: [seenFrom([184, 100, 1.04], [184, 104, 1.24], [
-      ...temple(12), paint(beam(262, 170), { loop: "glow" }), put("angel_standing", 262, 170, 114, { ...air, ...LEFT, loop: "float" }), someone("zechariah_startled", 100, { size: 114 }),
+      ...temple(12), paint(beam(262, 170), { loop: "glow" }), put("angel_standing", 262, 170, 114, { ...air, loop: "float" }), someone("zechariah_startled", 100, { size: 114 }),
     ])] },
     { from: 18, words: "Zechariah does not believe it. So he cannot speak until it comes true! Outside, he makes signs with his hands.", seconds: 11, parts: [seenFrom([180, 100, 1.02], [170, 110, 1.2], [
       backdrop("temple_courtyard"), put("man_blue_sad", 236, 172, 84, { ...LEFT, loop: "breathe" }), put("old_woman_standing", 196, 164, 76, { ...LEFT, loop: "breathe", wait: 1 }), put("youth_rust_sad", 280, 188, 90, { ...LEFT, loop: "breathe", wait: 2 }), put("young_woman_standing_gold", 322, 170, 82, { ...LEFT, loop: "breathe" }), someone("zechariah_startled", 104, { size: 118, y: 194 }),
     ])] },
-    { from: 26, words: "God sends the angel Gabriel to Nazareth, to a young woman named Mary. She is troubled. What could his greeting mean?", seconds: 12, parts: [seenFrom([180, 100, 1], [190, 104, 1.14], [backdrop("mary_angel_annunciation")])] },
-    { from: 30, words: "“Do not be afraid, Mary,” the angel says. She will have a son, Jesus. He is the Son of God, and He will be King forever.", seconds: 12, parts: [seenFrom([120, 100, 1.24], [186, 100, 1], [backdrop("mary_angel_annunciation")])] },
-    { from: 38, words: "“I am the Lord’s servant,” Mary answers. She believes what God has said. Then the angel leaves.", seconds: 11, parts: [seenFrom([110, 104, 1.4], [92, 92, 2.05], [backdrop("mary_angel_annunciation")])] },
+    { from: 26, words: "God sends the angel Gabriel to Nazareth, to a young woman named Mary. She is troubled. What could his greeting mean?", seconds: 12, parts: [seenFrom([160, 100, 1.1], [190, 104, 1.14], [
+      backdrop("home_room_2"), ...changes("mary", "mary_frightened", 128, 34, { size: 112 }), ...angel(244, 178),
+    ])] },
+    { from: 30, words: "“Do not be afraid, Mary,” the angel says. She will have a son, Jesus. He is the Son of God, and He will be King forever.", seconds: 12, parts: [seenFrom([190, 104, 1.14], [178, 108, 1.34], [
+      backdrop("home_room_2"), paint(beam(244, 170), { loop: "glow" }), ...changes("mary_concerned", "mary_gentle", 128, 46, { size: 112 }), put("angel_standing", 244, 178, 114, { ...air, loop: "float" }),
+    ])] },
+    { from: 38, words: "“I am the Lord’s servant,” Mary answers. She believes what God has said. Then the angel leaves.", seconds: 11, parts: [seenFrom([178, 112, 1.34], [152, 122, 1.4], [
+      backdrop("home_room_2"), ...changes("mary_gentle", "mary_praises", 128, 62, { size: 112 }), ...angel(244, 178, { goes: true }),
+    ])] },
     { from: 39, words: "Mary hurries to the hill country to see Elizabeth.", seconds: 11, parts: downTheRoad(11, GREEN_ROAD, [["mary", 176, 118]], { step: 0.72, hop: 1.6 }) },
     { from: 40, words: "When Elizabeth hears Mary, the baby inside her jumps for joy! Elizabeth is so happy that Mary has come.", seconds: 11, parts: [seenFrom([200, 100, 1.02], [186, 112, 1.24], [
       backdrop("flat_roof_home"), someone("elizabeth_greeting_mary", 134, { size: 112 }), ...comes(11, [["mary_speaks", 400, 232, { size: 104, long: 3.4, ...LEFT }]]),
@@ -113,14 +122,19 @@ export const jesusIsBorn = (chapter) =>
   storybook(chapter, "birth", "Mary and Joseph travel to Bethlehem. Baby Jesus is born and laid in a manger. Shepherds in the fields are afraid when an angel comes, but the news is good, and they hurry to see the baby. Simeon and Anna thank God for Him. Later, when He is twelve, Jesus sits with the teachers in the temple.", [
     { from: 1, words: "Caesar wants all the people counted. Everyone goes to their own town.", seconds: 11, parts: people(11) },
     { from: 4, words: "Mary and Joseph travel to Bethlehem. Mary is going to have her baby soon.", seconds: 9, parts: [seenFrom([150, 100, 1.12], [204, 100, 1.04], [backdrop("mary_joseph_journey_bethlehem")])] },
-    { from: 6, words: "Baby Jesus is born! Mary wraps Him up and lays Him in a manger, because there is no room for them in the inn.", seconds: 11, parts: [seenFrom([180, 100, 1], [172, 116, 1.34], [backdrop("jesus_birth_manger")])] },
+    { from: 6, words: "Baby Jesus is born! Mary wraps Him up and lays Him in a manger, because there is no room for them in the inn.", seconds: 11, parts: [
+      seenFrom([180, 100, 1.02], [150, 104, 1.2], [backdrop("mary_holds_baby_jesus")]),
+      together([seenFrom([176, 104, 1.04], [180, 124, 1.3], [backdrop("stable_night"), ...byTheManger()])], { at: shows(46, 53) }),
+    ] },
     { from: 8, words: "That night, shepherds are in the fields nearby, watching over their sheep.", seconds: 11, parts: [seenFrom([200, 100, 1], [172, 112, 1.2], [
       ...night(), town(236, 76, 92), put("shepherd_old", 226, 176, 92, { ...LEFT, loop: "breathe", wait: 1 }), put("shepherd_blue", 146, 158, 78, { ...LEFT, loop: "breathe", wait: 2 }), ...flock([284, 170, 38], [322, 180, 46, true], [44, 172, 40], [268, 184, 46, true]), ...fire(156, 184, 42), someone("shepherd_red", 92, { size: 104, y: 192 }), ...flock([34, 197, 52], [208, 198, 50]),
     ])] },
-    { from: 9, words: "An angel comes in bright light, and the shepherds are afraid. “Do not be afraid!” he says. A Savior has been born.", seconds: 12, parts: [seenFrom([120, 120, 1.5], [200, 92, 1.06], [backdrop("shepherds_hear_angel")])] },
+    { from: 9, words: "An angel comes in bright light, and the shepherds are afraid. “Do not be afraid!” he says. A Savior has been born.", seconds: 12, parts: [seenFrom([206, 90, 1.1], [180, 100, 1], [backdrop("shepherds_hear_angel")])] },
     { from: 13, words: "Many angels praise God: “Glory to God in the highest, and on earth peace to men on whom His favor rests!”", seconds: 12, parts: heavenlyHost() },
     { from: 15, words: "“Let us go to Bethlehem,” the shepherds say. They hurry off to find the baby.", seconds: HURRY, parts: hurry() },
-    { from: 16, words: "They find Mary and Joseph, and the baby lying in the manger, just as the angel told them.", seconds: 11, parts: [seenFrom([180, 100, 1], [172, 114, 1.26], [backdrop("shepherds_visit_baby_jesus")])] },
+    { from: 16, words: "They find Mary and Joseph, and the baby lying in the manger, just as the angel told them.", seconds: 11, parts: [seenFrom([180, 100, 1], [178, 118, 1.2], [
+      backdrop("stable_night"), ...byTheManger(), ...comes(11, [["shepherd_old", -60, 86, { long: 3.6, size: 100, low: -14 }], ["shepherd_blue", -110, 44, { long: 4, size: 98, low: 2 }], ["shepherd_red", 410, 276, { ...LEFT, long: 3.4, size: 104, low: 2 }]]),
+    ])] },
     { from: 17, words: "The shepherds tell people about Jesus, and everyone is amazed. Then they go back to their sheep, praising God.", seconds: 11, parts: [seenFrom([180, 100, 1], [184, 108, 1.14], [
       backdrop("village_road"), someone("young_woman_joyful_blue", 312, { size: 92, y: 176, ...LEFT }), someone("young_woman_joyful_gold", 226, { size: 94, y: 180, ...LEFT }), someone("old_man_joyful", 276, { size: 106, y: 195, ...LEFT }), ...comes(11, [["shepherd_blue", -60, 104, { long: 4, size: 88, low: -22 }], ["shepherd_old", -110, 62, { long: 4, size: 96, low: -8 }], ["shepherd_red", -30, 146, { long: 4, size: 106 }]]),
     ])] },
