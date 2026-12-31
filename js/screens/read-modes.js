@@ -31,8 +31,8 @@ import { createSplit, splitContent, viewsContent } from "./split.js";
 let beforeSplit = "study"; // where ✕ goes back to
 
 // The split screen opens on Verse by verse. It can show Scholars and views, the same chapter in another
-// version, the devotional, somewhere to write, or another open passage, so two passages can be read together: splitWith is that passage, and
-// splitWords its text.
+// version, the devotional, somewhere to write, or another open passage, so two passages can be read
+// together: splitWith is that passage, and splitWords its text.
 export let splitWith = null,
   splitWords = null,
   splitPick = false;
