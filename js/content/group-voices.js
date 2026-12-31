@@ -860,6 +860,216 @@ export const GROUP_VOICES = {
       ],
       live: "Talk with somebody whose accent isn't like yours, and ask where home is.",
     },
+    "RUT.4": {
+      outside: {
+        title: "A farmer's year on a stone",
+        read: "In 1908 a small slab of limestone was found at Gezer, west of Jerusalem. You could hold it in one hand. Someone had scratched the farmer's year on it, about three thousand years ago: two months of olives, two of planting, a month for barley, then a month of “harvest and festivity.” A name is in the corner: Abiyah.",
+        more: "What was it for? Marek Dospěl gives three guesses: a farmer's almanac, a writing exercise, or a blessing for the crops. Nobody knows. But it shows what people counted time by. Ruth and Naomi came home “at the beginning of the barley harvest,” and everything in the book happens in the few weeks after that.",
+        from: [
+          {
+            who: "Marek Dospěl, Bible History Daily, August 12, 2026",
+            url: "https://www.biblicalarchaeology.org/daily/biblical-artifacts/inscriptions/the-gezer-calendar/",
+          },
+        ],
+      },
+      asks: [
+        ["Then and now", "Their year was told by crops. By what do you tell yours: school, paydays, holidays, seasons?"],
+        ["Look closely", "Follow the harvest through the book (1:22, 2:23, 3:2). What changes for Naomi while the grain comes in?"],
+      ],
+      live: "Write your own year in seven short lines, the way Abiyah did.",
+    },
+    "1SA.3": {
+      outside: {
+        title: "What was left at Shiloh",
+        read: "Archaeologists have dug at Shiloh for years, looking for signs of the place where Hannah prayed. In the 1980s Israel Finkelstein found a great heap of animal bones there. They came from young animals, many with marks of burning or cutting, and most were from the right side. In Leviticus 7, the right thigh is the priest's share.",
+        more: "Scott Stripling, who digs there now, thinks that it fits the Bible well. Finkelstein didn't read it that way. He dated the bones to a time before Samuel, and thought that they came from Canaanite worship. In 2019 Stripling's team also found a stone horn from the corner of an altar. People have been bringing gifts to that hill for a very long time.",
+        from: [
+          {
+            who: "John Burger, Aleteia, November 2, 2019",
+            url: "https://aleteia.org/2019/11/02/excavation-at-site-of-ancient-shiloh-offers-evidence-for-biblical-accounts",
+          },
+        ],
+      },
+      asks: [
+        ["Weigh it", "Two archaeologists look at the same bones and tell two stories. What would you want to know before you chose between them?"],
+        ["Look closely", "How do Eli's sons treat the offerings in 2:12–17? How is that different from what Hannah brings?"],
+      ],
+      live: "Go somewhere people have prayed for a long time, even just to sit for five minutes.",
+    },
+    "1SA.7": {
+      outside: {
+        title: "Where did the Philistines come from?",
+        read: "In the Bible the Philistines are simply the enemy down on the coast. Scientists have now read the DNA of ten people buried at Ashkelon, one of their cities. Four of them were babies, laid to rest under the floors of houses more than three thousand years ago. Those babies carried traces of southern Europe.",
+        more: "That fits with an old idea, that the Philistines came over the sea when their own world was falling apart. In people buried there later, that European trace is almost gone, because families had married their neighbors. The scientists say that it's too early to name one home country, and ten people is a small group.",
+        from: [
+          {
+            who: "Bruce Bower, Science News, July 3, 2019",
+            url: "https://www.sciencenews.org/article/ancient-dna-origins-philistines-bible-europe-israel",
+          },
+        ],
+      },
+      asks: [
+        ["Think it through", "The enemy in this story buried their babies close to home. Does knowing that change how you read these chapters? How?"],
+        [
+          "Look closely",
+          "What do the Philistines understand about God in 6:1–9? How does it compare with what Israel had thought about the ark in 4:3?",
+        ],
+      ],
+      live: "Learn one new thing today about where a neighbor's family came from.",
+    },
+    "1SA.31": {
+      outside: {
+        title: "Looking for Ziklag",
+        read: "When David and his men came home to Ziklag, it had been burned down. In 2019 archaeologists said that they may have found it, at a place called Khirbet a-Ra'i, in the hills southwest of Jerusalem. A Philistine town had stood there first. A later village from about David's time ended in a great fire, with nearly a hundred jars left in it.",
+        more: "Is it really Ziklag? No sign with a name has turned up. The people who dug there say that the name, the history and the map all fit. Over the years, eleven other places have been suggested, and they think that none of those fit as well. Many towns burned in those days, so it's a good guess, and still a guess.",
+        from: [
+          {
+            who: "JNS and Israel Hayom, July 8, 2019",
+            url: "https://www.israelhayom.com/2019/07/08/archaeologists-announce-discovery-of-the-biblical-city-of-ziklag/",
+          },
+          {
+            who: "Strata, volume 37, 2019 (summary)",
+            url: "https://cris.huji.ac.il/en/publications/was-khirbet-al-rai-ancient-ziklag-4/",
+          },
+        ],
+      },
+      asks: [
+        ["Weigh it", "What would it take for you to say, “Yes, that's the place”? Does it matter to your faith whether they're right?"],
+        ["Look closely", "In 30:6 David is as heartbroken as his men, and they turn on him. What does he do first? What does he do next?"],
+      ],
+      live: "Find Ziklag on a Bible map, and see how far David was from Bethlehem.",
+    },
+    "1KI.22": {
+      outside: {
+        title: "A king two inches tall",
+        read: "In 2017 a volunteer at a dig in the far north of Israel found a little head, two inches high. It's a man with a careful beard, long hair and a striped band around it, made of a shiny, glasslike material. He was made in the 800s B.C., when Ahab was king.",
+        more: "Whom does it show? The diggers think that it was a real person, and probably an important one. Ahab is on their list, and so are Jehu, two kings of Damascus and a king from the coast. The town was near the border, so it could be any of them. Someone once went to a lot of trouble over this face, and today nobody can say whose it is.",
+        from: [
+          {
+            who: "Robin Ngo, Bible History Daily, June 15, 2018",
+            url: "https://www.biblicalarchaeology.org/daily/news/iron-age-royal-abel-beth-maacah/",
+          },
+          {
+            who: "Ilan Ben Zion, The Times of Israel, June 9, 2018",
+            url: "https://www.timesofisrael.com/rare-sculpted-head-of-mystery-biblical-king-found-in-northern-israel/",
+          },
+        ],
+      },
+      asks: [
+        ["Then and now", "Kings had their faces made to be remembered. What do people do for that today? How long do you think it lasts?"],
+        ["Look closely", "Ahab dresses up as somebody else in 22:30. What was he hoping for? What happens?"],
+      ],
+      live: "Write a name on the back of one old family photo, so that somebody will know.",
+    },
+    "2KI.5": {
+      outside: {
+        title: "The other king's side of the story",
+        read: "2 Kings 3 names a king of Moab: Mesha. In 1868 a black stone turned up in Dhiban, in what is now Jordan, and it was Mesha talking. Omri of Israel had oppressed Moab for a long time, he says. Then his god Chemosh helped him to win the towns back.",
+        more: "The stone nearly didn't make it. People quarreled over it, and it was broken to pieces, but a copy had already been made, and the pieces were put together again. It names Omri, and it names the LORD. Mesha leaves out the campaign in 2 Kings 3, and the Bible leaves out the towns that Mesha took. Each side tells its own part.",
+        by: "William Brown writes for World History Encyclopedia. The stone is in the Louvre, in Paris.",
+        from: [
+          {
+            who: "William Brown, World History Encyclopedia, February 11, 2019",
+            url: "https://www.worldhistory.org/Moabite_Stone_%5BMesha_Stele%5D/",
+          },
+        ],
+      },
+      asks: [
+        ["Weigh it", "Mesha tells what he won and skips the rest. Where do you see that today? How do you find out the other half?"],
+        ["Look closely", "How does the battle in 2 Kings 3 end, in verses 26 and 27? What questions does the writer leave open?"],
+      ],
+      live: "Think of an old quarrel. Tell yourself the story once from the other person's side.",
+    },
+    "2KI.12": {
+      outside: {
+        title: "Is this what Jehu looked like?",
+        read: "A tall black stone from Assyria, found in 1846, stands in London today. In one of its small carved pictures, a man crouches at the feet of King Shalmaneser. The words above him call him Iaua, of the house of Omri, and list his gifts: silver, gold, a golden bowl. Scholars believe that he is Jehu, king of Israel.",
+        more: "The picture tells of the year 841 B.C., close to the beginning of his reign. The Bible doesn't mention this moment at all. And there's something odd about the caption. Jehu wasn't from Omri's family. He's the one who wiped it out. To the Assyrians, it seems, any king of Israel belonged to “the House of Omri.”",
+        by: "Jonathan Taylor wrote this for a website about the ancient city of Nimrud, where the stone stood.",
+        from: [
+          {
+            who: "Jonathan Taylor, The Nimrud Project, 2019",
+            url: "https://oracc.museum.upenn.edu/nimrud/livesofobjects/blackobelisk/",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Think it through",
+          "In 2 Kings 9 and 10 everyone is afraid of Jehu. On the stone he's the one bowing. What do you learn from having both pictures?",
+        ],
+        ["Look closely", "Read 10:28–31. What did Jehu do well, and what did he leave alone? How does the writer sum up his heart?"],
+      ],
+      live: "Ask someone what you were like ten years ago. Listen to the whole answer.",
+    },
+    "2KI.17": {
+      outside: {
+        title: "Names on an Assyrian list",
+        read: "“The king of Assyria captured Samaria and carried away the Israelites,” says 2 Kings 17:6, and it names the places: Halah, Gozan and the cities of the Medes. What happened to them there? Karen Radner, a historian, has looked for them in Assyria's own letters and lists. She found some.",
+        more: "King Sargon claims that he took 27,280 people. Families were moved together, with what they owned, because he wanted them to settle and work. One list has thirteen chariot commanders from Samaria, and several of their names have God's name in them. Another man from Samaria shows up in Gozan in 700 B.C., selling a bathhouse. We call them the lost tribes. They were people with jobs and neighbors.",
+        by: "Karen Radner is a historian of the ancient Near East in Munich.",
+        from: [
+          {
+            who: "Karen Radner, in The Last Days of the Kingdom of Israel, 2018",
+            url: "https://epub.ub.uni-muenchen.de/58863/1/Radner_Lost_tribes_of_Israel_BZAW_511_2018.pdf",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Then and now",
+          "Some of those men worked for the king who took their home, and kept names that remembered God. What do people today hold on to when they have to start over somewhere?",
+        ],
+        ["Look closely", "The writer stops the story to explain it (17:7–17). Which reasons does he repeat?"],
+      ],
+      live: "Say hello to someone who has moved here from far away, and ask what they miss.",
+    },
+    "2KI.23": {
+      outside: {
+        title: "A small name from a burned building",
+        read: "In a burned building in the oldest part of Jerusalem, archaeologists found a bit of clay that had once sealed a document. It has two lines on it: “(Belonging) to Nathan-Melek, Servant of the King.” The building burned in the sixth century B.C. The letters are from the years around King Josiah.",
+        more: "Now read 2 Kings 23:11. When Josiah clears the horses of the sun god out of the temple, the writer mentions that they stood near the room of an official named Nathan-melech. It's the only time the Bible names him. Is it the same man? There's no way to be sure, says Megan Sauter, but it's possible.",
+        from: [
+          {
+            who: "Megan Sauter, Bible History Daily, April 16, 2019",
+            url: "https://www.biblicalarchaeology.org/daily/biblical-artifacts/artifacts-and-the-bible/nathan-melek-servant-of-the-king/",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Think it through",
+          "Fire destroyed the papers and baked the seal, so the smallest thing lasted. What small thing of yours might outlast the big ones?",
+        ],
+        ["Look closely", "How many places does Josiah clean out in 23:4–14? What does the list tell you about how things had been for years?"],
+      ],
+      live: "Find a place on your phone or in a drawer that needs clearing out, and do it.",
+    },
+    "2KI.25": {
+      outside: {
+        title: "Oil for the king of Judah",
+        read: "Over a hundred years ago, a German team digging in Babylon found a room full of clay tablets. They were lists of who got food and oil: a carpenter, and people from Tyre, Egypt and Greece. One name comes up more than once. It's Jehoiachin, king of Judah, with ten measures of oil for him and two and a half for his five sons.",
+        more: "So this king, who was eighteen when he was taken away, was alive in Babylon, and someone was feeding him and his children. The Bible's last lines about him come from much later, when a new king lets him out of prison and gives him a seat at the table. Matthew lists him, under the name Jeconiah, in the family of Jesus.",
+        from: [
+          {
+            who: "Jona Lendering, Livius.org, 2015, updated October 12, 2020",
+            url: "https://www.livius.org/articles/person/jehoiachin-in-babylonia/",
+          },
+          {
+            who: "Bryan Windle, Bible Archaeology Report, November 13, 2020",
+            url: "https://biblearchaeologyreport.com/2020/11/13/king-jehoiachin-an-archaeological-biography/",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Think it through",
+          "Somebody wrote those lists to keep track of oil. What do they tell you that the writer of Kings might have been glad to know?",
+        ],
+        ["Connect it", "Compare the last four verses of 2 Kings with God's promise in 2 Samuel 7:16. Why do you think the book ends here?"],
+      ],
+      live: "Set one more place at your table this week, and fill it.",
+    },
   },
   // Heart, Mind and Soul: the whole person, and finding joy in Christ.
   themes: {
@@ -1674,6 +1884,166 @@ export const GROUP_VOICES = {
         ["Look closely", "In 3:12–13, what is the danger if nobody encourages us? How would you tell encouraging someone from flattering them?"],
       ],
       live: "Write three lines of thanks to somebody, and send them before you can polish them.",
+    },
+    "1SA.20": {
+      outside: {
+        title: "What a friend does to your heartbeat",
+        read: "What does a good friend do for you? Zara Abrams gathered what researchers have found. In one study, people did something hard while their hearts were measured. The ones with a friend sitting beside them stayed calmer than those who did it alone. In another, blood pressure stayed lower with a friend who was really on their side than with one they had mixed feelings about.",
+        more: "It isn't only the closest friends who count. People are happier on days when they've talked with more neighbors and near strangers than usual. There's a hard number in the article too. In 2021, twelve percent of adults in the United States said that they had no close friends. In 1990 it was three.",
+        by: "Zara Abrams writes for the magazine of the American Psychological Association.",
+        from: [
+          {
+            who: "Zara Abrams, Monitor on Psychology, June 1, 2023",
+            url: "https://www.apa.org/monitor/2023/06/cover-story-science-friendship",
+          },
+        ],
+      },
+      asks: [
+        ["The whole person", "When did somebody just being there calm you down? Where did you feel it: your breath, your shoulders, your sleep?"],
+        ["Think it through", "Jonathan stands to lose a throne because of this friendship. What does he get? Look at 20:12–17 and 20:41–42."],
+      ],
+      live: "Send a message to a friend you haven't talked to in months. Two lines will do.",
+    },
+    "1SA.24": {
+      outside: {
+        title: "Does getting even feel good?",
+        read: "Kevin Carlsmith, a psychologist, set up a game where one player cheated the others out of money. Some groups got the chance to punish the cheater, and everyone who could do it did. They expected to feel better. They felt worse than the people who'd had no chance to get back at anybody.",
+        more: "Why? He thinks that revenge makes us go on thinking about it. People who can't do anything tell themselves that it wasn't so important, and they move on. Those who punish keep turning it over in their minds. Revenge, he says, “keeps the wound open and fresh.” The article adds that wanting justice is real, and that good laws help people to leave it in someone else's hands.",
+        from: [
+          {
+            who: "Michael Price, Monitor on Psychology, June 2009",
+            url: "https://www.apa.org/monitor/2009/06/revenge",
+          },
+        ],
+      },
+      asks: [
+        ["The whole person", "What happens in your body when you go over an old wrong again? What helps you to stop?"],
+        ["Think it through", "David doesn't say that Saul did nothing wrong. What does he say, and in whose hands does he leave it (24:11–15)?"],
+      ],
+      live: "When an old hurt comes up today, notice it, and hand it to God in one sentence.",
+    },
+    "2SA.12": {
+      outside: {
+        title: "What power does to us",
+        read: "Why do people who were kind on the way up sometimes change at the top? Jason Marsh writes that power itself seems to do something to us. Research suggests that people who have it become more impulsive, think more about what they want, and get worse at seeing things the way others see them.",
+        more: "The psychologist Dacher Keltner calls it a paradox. We tend to give power to people who understand others, and then having it wears that understanding away. Most of us have power over somebody: a child, a worker, someone waiting for our answer. It doesn't have to be a throne.",
+        by: "Jason Marsh is the editor of Greater Good Magazine, from the University of California, Berkeley.",
+        from: [
+          {
+            who: "Jason Marsh, Greater Good Magazine, November 28, 2007",
+            url: "https://greatergood.berkeley.edu/article/item/the_psychology_of_power",
+          },
+        ],
+      },
+      asks: [
+        ["The whole person", "Over whom do you have some power? How would you know if you'd stopped seeing things from their side?"],
+        ["Think it through", "How often is somebody “sent” in 2 Samuel 11? Who does the sending in 12:1? What does that show you?"],
+      ],
+      live: "Ask someone who depends on you, “What is it like on your end?” Then only listen.",
+    },
+    "2SA.15": {
+      outside: {
+        title: "When a family stops talking",
+        read: "Karl Pillemer asked more than 1,300 Americans about their families. More than one in four had cut off contact with a relative. Then he listened to people who'd found a way back to each other. What had made the difference?",
+        more: "Most of them had stopped waiting for the other person to agree about the past, or to say sorry. They thought about their own part in it. They decided on the least they could live with. They stopped trying to change the other person, and thought about now instead of then. Not every distance should be closed, though. Sometimes it's right to stay away, when somebody is abusive or dangerous.",
+        by: "Karl Pillemer studies families at Cornell University.",
+        from: [
+          {
+            who: "James Dean, Cornell Chronicle, September 10, 2020",
+            url: "https://news.cornell.edu/node/319960",
+          },
+        ],
+      },
+      asks: [
+        ["The whole person", "What does silence between two people do to the rest of the house?"],
+        [
+          "Think it through",
+          "David brings Absalom home, but for two years he won't see him (14:24, 28). What was still missing? Who else needed to be heard in this family?",
+        ],
+      ],
+      live: "If it's safe, think of one small, true thing you could say to someone you've stopped talking to.",
+    },
+    "2SA.19": {
+      outside: {
+        title: "Let me say his name",
+        read: "What helps when somebody has died? Researchers asked 372 people who had lost a child, a parent, a partner or a brother or sister. What they valued most was someone who was simply there and didn't try to fix it. One person wrote, “Just letting me mention his name without awkward silence or changing the subject.”",
+        more: "What hurt? Advice nobody had asked for, being hurried, and friends who stopped calling. Meals and help with the children were welcome, above all when people didn't wait to be asked. And the ones who got the best marks were the pets. Most of those who answered were women who had lost a child, so it may not be the same for everybody.",
+        from: [
+          {
+            who: "Joanne Cacciatore and others, PLOS ONE, May 27, 2021",
+            url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8158955",
+          },
+        ],
+      },
+      asks: [
+        ["The whole person", "What did somebody do for you in a time of grief that really helped? What didn't?"],
+        [
+          "Think it through",
+          "David says his son's name again and again (18:33). Joab gives him advice (19:5–7). What did David need, and what did his people need?",
+        ],
+      ],
+      live: "Say the name of someone who has died to a person who misses them.",
+    },
+    "1KI.4": {
+      outside: {
+        title: "What old people want you to know",
+        read: "Karl Pillemer, who studies aging, went looking for wisdom in the place he thought had the most of it. His project collected advice from more than 1,500 older Americans. They talked about marriage, work, children and regret. Worry less, many of them said. Travel more. Don't have favorites among your children.",
+        more: "Some of the lines are short enough for a refrigerator door. “Enjoy and love people.” “Choose to be happy.” And about grown children: “Don't interfere!” They weren't all saying the same thing, and not all of it is in the Bible. But they'd been asked, and they had an answer ready.",
+        from: [
+          {
+            who: "George Lowery, Cornell Chronicle, August 15, 2011",
+            url: "https://news.cornell.edu/node/270671",
+          },
+        ],
+      },
+      asks: [
+        ["The whole person", "What has an older person told you that turned out to be true?"],
+        [
+          "Think it through",
+          "David's last advice has two very different parts (2:2–4 and 2:5–9). Which would you want to pass on? What do you do with the rest?",
+        ],
+      ],
+      live: "Ask someone over seventy, “What do you wish more people knew?”",
+    },
+    "1KI.11": {
+      outside: {
+        title: "More, and then more",
+        read: "Does having more make us happier? Tori DeAngelis asked the researchers. People whose lives are built around money, things and looks tend to have lower moods and more trouble in their relationships. As whole countries have grown richer, happiness hasn't grown along with it.",
+        more: "It isn't simple, though. Being poor is hard, and money that pays for food and rent matters very much. Researchers also don't know which comes first. Wanting things may make us unhappy, or being unhappy and unsure may make us want things. Tim Kasser, who has studied it for years, says that people often turn to things when they haven't felt safe.",
+        from: [
+          {
+            who: "Tori DeAngelis, Monitor on Psychology, June 2004",
+            url: "https://www.apa.org/monitor/jun04/discontents",
+          },
+        ],
+      },
+      asks: [
+        ["The whole person", "What do you reach for, or shop for, when you feel unsure of yourself?"],
+        ["Think it through", "Chapter 10 lists what Solomon owned. Chapter 11 says what happened to his heart. Where do you see the turn begin?"],
+      ],
+      live: "Wait one day before you buy something you don't need. See whether you still want it.",
+    },
+    "1KI.19": {
+      outside: {
+        title: "Tired and alone",
+        read: "Researchers in Berkeley kept eighteen healthy young adults awake for a night. The next day they watched videos of people walking toward them, and pressed a button when someone got too close. After a night without sleep, they wanted others to stay much farther away, up to 60 percent farther. Tired people pull back from others.",
+        more: "It went the other way as well. Strangers who watched short videos of the tired people thought that they seemed lonely, and felt a bit lonelier themselves. There was good news at the end. After a single good night's sleep, says Matthew Walker, people feel more outgoing again.",
+        by: "Matthew Walker studies sleep at the University of California, Berkeley.",
+        from: [
+          {
+            who: "Yasmin Anwar, University of California, August 22, 2018",
+            url: "https://www.universityofcalifornia.edu/news/poor-sleep-can-literally-kill-your-social-life",
+          },
+        ],
+      },
+      asks: [
+        ["The whole person", "How can you tell when you're lonely, and when you're just very tired?"],
+        [
+          "Think it through",
+          "List what God gives Elijah in chapter 19, in order: sleep, food, a question, company. Why might it come in that order?",
+        ],
+      ],
+      live: "Go to bed half an hour earlier tonight, and let that be your prayer.",
     },
   },
 };

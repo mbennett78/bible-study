@@ -127,6 +127,18 @@ export default {
     reflect: "Where have you done just enough, when you could have given it everything?",
     extra: [{ about: "Growing older", ask: "Elisha put his hands over the king's hands. Who has done that for you, and for whom could you do it?" }],
   },
+  16: {
+    think: [
+      { about: "Fear", ask: "What have you agreed to because you were scared?" },
+      { about: "Everyday life", ask: "When has something that looked impressive somewhere else not belonged at home?" },
+    ],
+    title: "The altar from Damascus",
+    verse: "7",
+    quote: "I am your servant and your son. Come up and save me from the hands of the kings of Aram and Israel, who are rising up against me.",
+    read: "Two kings are marching on Jerusalem, and Ahaz is frightened. He sends for help, and he sends for it to Assyria, with silver from God's house. The help comes. Then he sees an altar in Damascus that he likes, has one made just like it, and slides God's altar over to the side.",
+    reflect: "When you're afraid, whom do you write to first?",
+    extra: [{ about: "Connect it", ask: "Isaiah spoke to Ahaz at this very time. Read Isaiah 7:1–9. What was he asked to do instead?" }],
+  },
   17: {
     think: [
       { about: "Everyday life", ask: "What do you run after, and what is it making of you?" },
