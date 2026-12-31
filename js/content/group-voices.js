@@ -5127,7 +5127,7 @@ export const GROUP_VOICES = {
           more: "Winton went home to London and kept his job. The rest of his time went into getting those children out. He raised money, and he found families in Britain who would take them in. Other people were working hard in Prague, too. Between March and August of 1939, eight groups of children left the city. About 669 of them reached Britain safely.\nThen the war began, and it was over. Most people never knew what he had done. In 1988, almost fifty years later, his wife Grete found an old scrapbook. It had the children's names in it, and their pictures.\nYou can count 669 children and be impressed. But he hadn't saved a number. He had needed one home for each of them, and that meant a name, a face, and a door that somebody opened.",
           from: [
             {
-              who: "United States Holocaust Memorial Museum, read December 2026",
+              who: "United States Holocaust Memorial Museum, last edited September 30, 2026",
               url: "https://encyclopedia.ushmm.org/content/en/article/nicholas-winton-and-the-rescue-of-children-from-czechoslovakia-1938-1939",
             },
           ],
@@ -5270,7 +5270,7 @@ export const GROUP_VOICES = {
           more: "Christians of many kinds still read it. It's called The Practice of the Presence of God.\nLawrence didn't think that he had to go somewhere quiet to be with God. “The time of business does not with me differ from the time of prayer,” he said. In the middle of all the noise, with several people calling for different things at once, he was as calm as if he were on his knees.\nIt hadn't always been easy. The book says that his first ten years were hard ones. When he noticed that his mind had wandered, he just came back to God and went on.\nHe didn't have a cloud over his kitchen that anyone could see. He believed that God was there anyway, and he lived as if it were true.",
           from: [
             {
-              who: "Brother Lawrence, The Practice of the Presence of God (1692)",
+              who: "Brother Lawrence (died 1691), The Practice of the Presence of God",
               url: "https://www.gutenberg.org/ebooks/5657",
             },
             {
