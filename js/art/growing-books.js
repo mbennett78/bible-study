@@ -144,9 +144,12 @@ export const GROWING = {
         "They walk through hills and valleys for forty days. They see big cities with high walls.",
         "ancient_fortress_gate",
         [
-          ["joshua", 206, 104, { comes: -1 }],
-          ["man_green", 140, 104, { comes: -1 }],
-          ["man_blue", 74, 102, { comes: -1 }],
+          ["young_man_standing", 236, 70, { y: 160, comes: -1, start: 1.4 }],
+          ["simeon", 176, 70, { y: 158, comes: -1, start: 1.8 }],
+          ["levi", 112, 70, { y: 160, comes: -1, start: 2.2 }],
+          ["joshua", 262, 108, { comes: -1 }],
+          ["man_green", 158, 104, { comes: -1, start: 0.8 }],
+          ["man_blue", 66, 104, { comes: -1, start: 1.2 }],
         ],
       ],
       [

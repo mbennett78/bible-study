@@ -1024,7 +1024,7 @@ const SCENES = [
     "Paul says that nothing in all the world can keep us away from the love of God in Christ Jesus.",
     "hills_dusk",
     [
-      ["paul", 126, 116, { talks: true }],
+      ["paul_speaking", 126, 116, { talks: true }],
       ["young_woman_joyful_gold", 206, 106, LEFT],
       ["boy_standing", 262, 84, { ...LEFT, hops: true }],
     ],
@@ -1090,9 +1090,7 @@ const SCENES = [
     "Paul says that we are saved by grace, through faith. It is a gift from God, not something we earn.",
     "home_room",
     [
-      ["paul", 126, 116, { talks: true }],
-      ["scroll_on_reading_stand", 188, 62, { y: 194, loop: "" }],
-      ["young_woman_joyful_blue", 252, 106, LEFT],
+      ["paul_writing", 176, 196, { y: 198, loop: "" }],
     ],
   ],
   [
@@ -1262,7 +1260,7 @@ const SCENES = [
     "Peter says to give all your worries to God, because He cares for you.",
     "hills_dusk",
     [
-      ["peter_open", 126, 114, { talks: true }],
+      ["peter_reaching", 126, 114, { talks: true }],
       ["boy_scared", 210, 86, LEFT],
       ["young_woman_standing_blue", 270, 104, LEFT],
     ],
@@ -1273,7 +1271,7 @@ const SCENES = [
     "Peter writes to people who believe in Jesus. God has given them everything they need to live His way, he says.",
     "home_room",
     [
-      ["peter_open", 108, 118, { talks: true }],
+      ["peter_reaching", 108, 118, { talks: true }],
       ["scroll_on_reading_stand", 196, 66, { y: 194, loop: "" }],
     ],
   ],

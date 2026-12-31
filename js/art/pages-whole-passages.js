@@ -1103,22 +1103,21 @@ export const WHOLE_PASSAGES = {
         1,
         "“If I speak in the tongues of men and of angels, but have not love, I am only a ringing gong or a clanging cymbal.”",
         "ancient_city_street",
-        [["paul", 180, 118, { talks: true }]],
+        [["paul_speaking", 180, 118, { talks: true }]],
       ],
       [
         2,
         "“If I have the gift of prophecy and can fathom all mysteries and all knowledge,”",
         "home_room",
         [
-          ["paul", 126, 114, { talks: true }],
-          ["scroll_on_reading_stand", 212, 66, { y: 194, loop: "" }],
+          ["paul_writing", 176, 196, { y: 198, loop: "" }],
         ],
       ],
       [
         2,
         "“and if I have absolute faith so as to move mountains, but have not love, I am nothing.”",
         "wilderness_desert_road",
-        [["paul", 180, 116, { talks: true }]],
+        [["paul_speaking", 180, 116, { talks: true }]],
       ],
       [
         3,
@@ -1173,7 +1172,7 @@ export const WHOLE_PASSAGES = {
         8,
         "“where there is knowledge, it will be dismissed. For we know in part and we prophesy in part, but when the perfect comes, the partial passes away.”",
         "desert_road_dawn",
-        [["paul", 180, 116, { talks: true }]],
+        [["paul_speaking", 180, 116, { talks: true }]],
         { light: 180 },
       ],
       [
@@ -1182,7 +1181,7 @@ export const WHOLE_PASSAGES = {
         "ancient_city_street",
         [
           ["boy_standing", 124, 88, { hops: true }],
-          ["paul", 236, 116, { ...LEFT, talks: true }],
+          ["paul_speaking", 236, 116, { ...LEFT, talks: true }],
         ],
       ],
       [
@@ -1198,7 +1197,7 @@ export const WHOLE_PASSAGES = {
         "hills_night",
         [
           ["stars", 180, 60],
-          ["paul", 180, 116, { talks: true }],
+          ["paul_speaking", 180, 116, { talks: true }],
         ],
         { light: 180 },
       ],

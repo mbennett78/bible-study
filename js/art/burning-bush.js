@@ -1,4 +1,5 @@
 // Moses and the burning bush (Exodus 3 and 4): the bush that does not burn up, the signs, and the way back to Egypt.
+import { seenFrom } from "./camera.js";
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { makingBricks } from "./baby-moses.js";
 import { onFoot, timeline, walking } from "./real-motion.js";
@@ -112,7 +113,7 @@ const PAGES = {
     { from: 6, words: "“I am the God of your father, the God of Abraham, the God of Isaac, and the God of Jacob.” Moses hides his face. He is afraid to look at God.", seconds: 11, parts: holyGround(...barefoot("moses_hides_face", 126, { size: 118 })) },
     { from: 7, words: "God has seen how His people are hurting in Egypt. “I have heard them crying out,” He says. “I have come down to rescue them.”", ...makingBricks() },
     { from: 10, words: "“Therefore, go!” God says. “I am sending you to Pharaoh to bring My people the Israelites out of Egypt.”", seconds: 10, parts: holyGround(...barefoot("moses_barefoot")) },
-    { from: 11, words: "“Who am I, that I should go to Pharaoh?” Moses asks. “I will surely be with you,” God says.", seconds: 10, parts: near("moses_barefoot_worried") },
+    { from: 11, words: "“Who am I, that I should go to Pharaoh?” Moses asks. “I will surely be with you,” God says.", seconds: 10, parts: [seenFrom([180, 100, 1], [168, 104, 1.25], [backdrop("moses_kneels_by_bush")])] },
     { from: 13, words: "Moses asks what God’s name is. “I AM WHO I AM,” God says. He is the LORD. “This is My name forever.”", seconds: 11, parts: [...near("moses_hides_face", { ...still, loop: "breathe" }), paint(beam(250, 220, "#fff3c4"), { loop: "glow" })] },
     { from: 19, words: "God knows the king of Egypt will say no. But God will do great wonders there, and then the king will let His people go.", seconds: 10, parts: at("egypt_hall", someone("pharaoh_angry", 180, { size: 124 })) },
   ],
@@ -122,7 +123,7 @@ const PAGES = {
     { from: 4, words: "“Stretch out your hand and grab it by the tail,” God says. Moses catches it, and it is a staff again.", seconds: CATCH, parts: snakeToStaff() },
     { from: 6, words: "Moses puts his hand inside his cloak. When he takes it out, it is sick and white as snow! He puts it back in, and God makes it well.", seconds: HAND, parts: whiteHand() },
     { from: 10, words: "“I am slow of speech and tongue,” Moses says. God asks him, “Who gave man his mouth?” God made him, and God will help him speak.", seconds: 11, parts: near("moses_barefoot_worried") },
-    { from: 13, words: "“Please, Lord, send someone else.” Now God is angry with Moses. But He says that Moses’ brother, Aaron, will speak for him.", seconds: 11, parts: near("moses_barefoot_worried") },
+    { from: 13, words: "“Please, Lord, send someone else.” Now God is angry with Moses. But He says that Moses’ brother, Aaron, will speak for him.", seconds: 11, parts: [seenFrom([112, 96, 2.1], [170, 100, 1.2], holyGround(...barefoot("moses_barefoot_worried")))] },
     { from: 18, words: "Moses asks Jethro if he may go back to his people. “Go in peace,” Jethro says.", seconds: 10, parts: desert(paint(tent(304, 172, 0.95)), put("lamb", 32, 190, 48), someone("moses_staff_solemn", 112, { size: 120 }), someone("old_man_joyful", 218, { size: 114, ...LEFT })) },
     { from: 20, words: "Moses sets out for Egypt with his wife, his sons and a donkey. In his hand is the staff of God.", seconds: ROAD, parts: setsOut() },
     { from: 27, words: "God sends Aaron into the desert to meet his brother. Aaron finds Moses at the mountain of God and kisses him.", seconds: MEET, parts: aaronComes() },

@@ -1,4 +1,5 @@
 // The New Testament part of the kids' storybooks told page by page. How an entry is written: pages-full-stories.js.
+import { touches } from "./he-touches-them.js";
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { WALK, sheepFollow, wolfComes } from "./along-the-way.js";
 import { abrahamGoes } from "./the-letters.js";
@@ -244,8 +245,7 @@ export const NEW_TESTAMENT = {
         "Jesus goes away from there. Large crowds follow Him, and He heals them all.",
         "sea_of_galilee",
         [
-          ["jesus", 104, 122],
-          ["sick_man_standing_joyful", 196, 110, { ...LEFT, hops: true }],
+          ...touches(104, "sick_man_sitting_ill", 112, { by: 48, becomes: "sick_man_sitting_begging" }),
           ["old_woman_standing", 260, 106, { ...LEFT, comes: 1 }],
           ["girl_joyful", 316, 84, { ...LEFT, hops: true, start: 2 }],
         ], { many: "calm" },
@@ -262,8 +262,7 @@ export const NEW_TESTAMENT = {
         "Jesus heals a man who cannot see or talk, and the crowds are amazed.",
         "village_road",
         [
-          ["jesus", 116, 122],
-          ["sick_man_standing_joyful", 200, 112, { ...LEFT, hops: true }],
+          ...touches(116, "bartimaeus_blind", 114, { becomes: "bartimaeus_sees" }),
           ["young_woman_joyful_gold", 268, 106, { ...LEFT, hops: true, start: 2 }],
           ["old_man_joyful", 324, 106, LEFT],
         ], { many: "glad" },
@@ -339,8 +338,7 @@ export const NEW_TESTAMENT = {
         "Beside the Sea of Galilee, big crowds bring people who cannot walk, see or talk. Jesus heals them.",
         "sea_of_galilee",
         [
-          ["jesus", 108, 122],
-          ["sick_man_standing_joyful", 194, 110, { ...LEFT, hops: true }],
+          ...touches(108, "kneeling_man_brown", 122, { becomes: "kneeling_man_glad" }),
           ["young_woman_joyful_gold", 258, 106, { ...LEFT, comes: 1 }],
           ["old_man_joyful", 316, 106, { ...LEFT, hops: true, start: 2 }],
         ], { many: "calm" },
@@ -399,8 +397,10 @@ export const NEW_TESTAMENT = {
         "“But what about you?” Jesus asks. “Who do you say I am?” Peter answers, “You are the Christ, the Son of the living God.”",
         "rocky_spring_oasis",
         [
-          ["peter_open", 128, 118, { talks: true, start: 4 }],
-          ["jesus", 226, 122, LEFT],
+          ["andrew", 36, 104],
+          ["john_apostle", 88, 104],
+          ["peter_reaching", 156, 118, { talks: true, start: 4 }],
+          ["jesus", 250, 122, LEFT],
         ],
         { light: 226 },
       ],
@@ -675,7 +675,9 @@ export const NEW_TESTAMENT = {
         "sea_of_galilee",
         [
           ["jesus", 138, 122],
-          ["young_man_troubled_blue", 222, 112, { ...LEFT, comes: 1 }],
+          ["kneeling_man_brown", 212, 122],
+          ["man_green_sad", 268, 108, { ...LEFT, talks: true }],
+          ["young_woman_worried_rust", 318, 104, LEFT],
         ],
       ],
       [
@@ -684,7 +686,7 @@ export const NEW_TESTAMENT = {
         "sea_of_galilee",
         [
           ["jesus", 92, 120],
-          ["young_man_standing_blue", 176, 110, { talks: true }],
+          ["kneeling_man_glad", 172, 122, { talks: true }],
           ["man_green", 252, 108, LEFT],
           ["young_woman_joyful_gold", 316, 106, { ...LEFT, hops: true }],
         ],
@@ -740,8 +742,7 @@ export const NEW_TESTAMENT = {
         "Jesus touches the man’s eyes. At first people look like trees walking around! Jesus touches his eyes again, and he sees everything clearly.",
         "river_road",
         [
-          ["jesus", 126, 122],
-          ["young_man_standing_blue", 218, 112, { ...LEFT, hops: true, start: 5 }],
+          ...touches(140, "young_man_troubled_blue", 112, { becomes: "young_man_standing_blue" }),
         ],
         { light: 218 },
       ],
@@ -750,8 +751,10 @@ export const NEW_TESTAMENT = {
         "“But what about you?” Jesus asks His friends. “Who do you say I am?” Peter answers, “You are the Christ.”",
         "rocky_spring_oasis",
         [
-          ["peter_open", 128, 118, { talks: true, start: 4 }],
-          ["jesus", 226, 122, LEFT],
+          ["andrew", 36, 104],
+          ["john_apostle", 88, 104],
+          ["peter_reaching", 156, 118, { talks: true, start: 4 }],
+          ["jesus", 250, 122, LEFT],
         ],
         { light: 226 },
       ],
@@ -845,10 +848,9 @@ export const NEW_TESTAMENT = {
         "As the sun goes down, people bring everyone who is sick. Jesus puts His hands on each one and heals them.",
         "hills_dusk",
         [
-          ["jesus", 176, 122],
-          ["sick_man_standing_joyful", 88, 110, { hops: true }],
-          ["sick_man_sitting_ill", 254, 100, LEFT],
-          ["young_woman_joyful_blue", 326, 106, { ...LEFT, hops: true, start: 2 }],
+          ["young_woman_joyful_blue", 78, 106],
+          ...touches(158, "sick_man_sitting_ill", 114, { by: 48, becomes: "sick_man_sitting_begging" }),
+          ["old_woman_ill", 304, 128, { y: 200, loop: "" }],
         ],
         { many: "calm", light: 176 },
       ],
@@ -1036,10 +1038,9 @@ export const NEW_TESTAMENT = {
         "“Woman, you are set free from your disability,” Jesus says, and He puts His hands on her. Right away she stands up straight and praises God!",
         "stone_hall",
         [
-          ["jesus", 128, 122, { talks: true }],
-          ["old_woman_standing", 222, 116, { ...LEFT, hops: true, start: 5 }],
+          ...touches(144, "old_woman_grieving", 104, { by: 52, becomes: "old_woman_standing" }),
         ],
-        { light: 222, many: "calm" },
+        { light: 200, many: "calm" },
       ],
       [
         14,
@@ -1073,8 +1074,7 @@ export const NEW_TESTAMENT = {
         "Jesus goes to a leader’s house to eat on the Sabbath. A sick man is there, and Jesus heals him.",
         "home_room",
         [
-          ["jesus", 124, 120],
-          ["sick_man_standing_worried", 212, 110, LEFT],
+          ...touches(124, "sick_man_standing_worried", 110, { becomes: "sick_man_standing_joyful" }),
           ["leader_gray", 304, 112, LEFT],
         ],
       ],
@@ -1834,7 +1834,7 @@ export const NEW_TESTAMENT = {
         "Peter and John tell everyone that Jesus is alive. The leaders are upset and lock them up for the night.",
         "temple_courtyard",
         [
-          ["peter_open", 104, 114, { talks: true }],
+          ["peter_reaching", 104, 114, { talks: true }],
           ["john_apostle", 166, 108],
           ["soldier_standing", 236, 114, { ...LEFT, comes: 1 }],
           ["leader_gray", 308, 112, { ...LEFT, talks: true, start: 4 }],
@@ -1845,7 +1845,7 @@ export const NEW_TESTAMENT = {
         "The next day they ask who made the lame man well. Filled with the Holy Spirit, Peter says that it was Jesus.",
         "stone_hall",
         [
-          ["peter_open", 100, 116, { talks: true, start: 4 }],
+          ["peter_reaching", 100, 116, { talks: true, start: 4 }],
           ["john_apostle", 164, 108],
           ["leader_gray", 256, 114, { ...LEFT, talks: true }],
           ["leader_stern", 316, 108, LEFT],
@@ -1858,7 +1858,7 @@ export const NEW_TESTAMENT = {
         "stone_hall",
         [
           ["zechariah_startled", 92, 114, { talks: true }],
-          ["peter_open", 206, 116, { ...LEFT, talks: true, start: 5 }],
+          ["peter_reaching", 206, 116, { ...LEFT, talks: true, start: 5 }],
           ["john_apostle", 272, 108, LEFT],
         ],
       ],
@@ -1907,7 +1907,7 @@ export const NEW_TESTAMENT = {
         "The apostles call everyone together. They need to keep praying and teaching God’s Word, so somebody else must help with the food.",
         "ancient_city_street",
         [
-          ["peter_open", 96, 112, { talks: true }],
+          ["peter_reaching", 96, 112, { talks: true }],
           ["john_apostle", 156, 106],
           ["man_green", 242, 108, LEFT],
           ["young_woman_standing_blue", 304, 104, LEFT],
@@ -1919,7 +1919,7 @@ export const NEW_TESTAMENT = {
         "The apostles ask the people to choose seven good, wise men to help. Stephen is one of them.",
         "ancient_city_street",
         [
-          ["peter_open", 70, 112, { talks: true }],
+          ["peter_reaching", 70, 112, { talks: true }],
           ["john_apostle", 128, 106],
           ["sick_man_standing_joyful", 214, 124, { ...LEFT, hops: true, start: 5 }],
           ["philip_apostle", 276, 108, LEFT],
@@ -2063,7 +2063,7 @@ export const NEW_TESTAMENT = {
         "Peter tells the believers in Jerusalem how God sent him to people who are not Jewish.",
         "home_room_2",
         [
-          ["peter_open", 112, 116, { talks: true }],
+          ["peter_reaching", 112, 116, { talks: true }],
           ["elder_red", 212, 112, LEFT],
           ["man_green", 284, 108, LEFT],
         ],
@@ -2118,7 +2118,7 @@ export const NEW_TESTAMENT = {
         "ancient_city_street",
         [
           ["man_blue", 72, 112],
-          ["paul", 146, 116, { talks: true }],
+          ["paul_speaking", 146, 116, { talks: true }],
           ["young_man_standing", 236, 108, LEFT],
           ["young_woman_standing_gold", 302, 106, LEFT],
         ],
@@ -2186,7 +2186,7 @@ export const NEW_TESTAMENT = {
         "The governor there wants to hear God’s Word. A magician tries to stop him, and for a time the magician cannot see.",
         "stone_hall",
         [
-          ["paul", 96, 118, { talks: true }],
+          ["paul_speaking", 96, 118, { talks: true }],
           ["pontius_pilate_stern_questioning", 202, 114, LEFT],
           ["man_green_sad", 296, 110, { ...LEFT, shakes: true }],
         ],
@@ -2207,7 +2207,7 @@ export const NEW_TESTAMENT = {
         "In another city, Paul tells how God kept His promise, and raised Jesus from the dead to save us.",
         "ancient_city_street",
         [
-          ["paul", 112, 120, { talks: true }],
+          ["paul_speaking", 112, 120, { talks: true }],
           ["elder_red", 208, 110, LEFT],
           ["young_woman_standing_gold", 268, 106, LEFT],
           ["youth_rust", 324, 96, LEFT],
@@ -2235,7 +2235,7 @@ export const NEW_TESTAMENT = {
         "In Lystra there is a man who has never been able to walk. He listens closely to Paul.",
         "village_road",
         [
-          ["paul", 112, 118, { talks: true }],
+          ["paul_speaking", 112, 118, { talks: true }],
           ["man_blue", 48, 108],
           ["sick_man_sitting_begging", 222, 108, LEFT],
         ],
@@ -2288,7 +2288,7 @@ export const NEW_TESTAMENT = {
         "Then they sail home and tell the church all that God has done.",
         "sea_of_galilee",
         [
-          ["paul", 126, 116, { talks: true }],
+          ["paul_speaking", 126, 116, { talks: true }],
           ["man_blue", 194, 112],
           ["young_woman_joyful_blue", 268, 108, { ...LEFT, hops: true }],
           ["old_man_joyful", 326, 106, LEFT],
@@ -2315,7 +2315,7 @@ export const NEW_TESTAMENT = {
         "The leaders meet in Jerusalem. Peter says that we are all saved in the same way, through the grace of the Lord Jesus.",
         "home_room",
         [
-          ["peter_open", 124, 118, { talks: true }],
+          ["peter_reaching", 124, 118, { talks: true }],
           ["elder_red", 224, 112, LEFT],
           ["man_green", 294, 110, LEFT],
         ],
@@ -2327,7 +2327,7 @@ export const NEW_TESTAMENT = {
         "home_room",
         [
           ["man_blue", 82, 112],
-          ["paul", 152, 116, { talks: true }],
+          ["paul_speaking", 152, 116, { talks: true }],
           ["elder_red", 246, 112, LEFT],
           ["peter_open", 314, 110, LEFT],
         ],
@@ -2375,7 +2375,7 @@ export const NEW_TESTAMENT = {
         "In Ephesus, Paul meets some men who know only about John’s baptism. They are baptized in the name of Jesus, and the Holy Spirit comes on them.",
         "nile_bank",
         [
-          ["paul", 112, 118, { talks: true }],
+          ["paul_speaking", 112, 118, { talks: true }],
           ["young_man_joyful_rust", 212, 110, { ...LEFT, hops: true }],
           ["man_green", 278, 108, LEFT],
         ],
@@ -2386,7 +2386,7 @@ export const NEW_TESTAMENT = {
         "For three months Paul teaches boldly in the synagogue. When some people will not listen, he teaches every day in a hall instead.",
         "stone_hall",
         [
-          ["paul", 104, 116, { talks: true }],
+          ["paul_speaking", 104, 116, { talks: true }],
           ["man_green", 208, 108, LEFT],
           ["young_woman_standing_plum", 268, 104, LEFT],
           ["youth_rust", 322, 94, LEFT],
@@ -2397,7 +2397,7 @@ export const NEW_TESTAMENT = {
         "He keeps on for two years. People in the whole land around Ephesus hear the word of the Lord.",
         "ancient_city_street",
         [
-          ["paul", 104, 116, { talks: true }],
+          ["paul_speaking", 104, 116, { talks: true }],
           ["old_man_joyful", 200, 106, LEFT],
           ["young_woman_standing_gold", 260, 104, { ...LEFT, comes: 1 }],
           ["boy_standing", 314, 82, { ...LEFT, comes: 1 }],
@@ -2453,7 +2453,7 @@ export const NEW_TESTAMENT = {
         26,
         "Paul has been telling people that gods made by hands are not gods at all. So fewer people buy the silver shrines.",
         "ancient_city_street",
-        [["paul", 180, 118, { talks: true }]],
+        [["paul_speaking", 180, 118, { talks: true }]],
       ],
       [
         30,
@@ -2516,7 +2516,7 @@ export const NEW_TESTAMENT = {
         "In Jerusalem the believers are glad to see him. He tells them what God has done, and they praise God.",
         "home_room",
         [
-          ["paul", 114, 118, { talks: true }],
+          ["paul_speaking", 114, 118, { talks: true }],
           ["reuben", 206, 112, LEFT],
           ["old_man_joyful", 276, 108, { ...LEFT, hops: true }],
         ],
@@ -2538,7 +2538,7 @@ export const NEW_TESTAMENT = {
         "Paul asks if he may talk to the people. He stands on the steps, and everyone gets quiet.",
         "ancient_fortress_gate",
         [
-          ["paul", 126, 118, { talks: true }],
+          ["paul_speaking", 126, 118, { talks: true }],
           ["soldier_standing", 52, 112],
           ["man_green", 232, 108, LEFT],
           ["man_blue", 296, 106, LEFT],
@@ -2624,7 +2624,7 @@ export const NEW_TESTAMENT = {
         "Paul tells them that he is a Roman citizen. It is against the law to hurt him, and the commander is afraid.",
         "stone_hall",
         [
-          ["paul", 126, 118, { talks: true }],
+          ["paul_speaking", 126, 118, { talks: true }],
           ["soldier_standing", 238, 114, { ...LEFT, shakes: true }],
         ],
       ],
@@ -2702,7 +2702,7 @@ export const NEW_TESTAMENT = {
         "stone_hall",
         [
           ["youth_rust", 96, 96],
-          ["paul", 170, 114, { talks: true }],
+          ["paul_speaking", 170, 114, { talks: true }],
           ["soldier_standing", 262, 114, { ...LEFT, comes: 1 }],
         ],
         { dark: 0.15 },
@@ -2776,7 +2776,7 @@ export const NEW_TESTAMENT = {
         "Paul answers calmly. He worships God, and he believes that the dead will be raised.",
         "stone_hall",
         [
-          ["paul", 126, 120, { talks: true }],
+          ["paul_speaking", 126, 120, { talks: true }],
           ["soldier_standing", 50, 112],
           ["pontius_pilate_stern_questioning", 248, 118, LEFT],
         ],
@@ -2786,7 +2786,7 @@ export const NEW_TESTAMENT = {
         "Felix and his wife, Drusilla, listen to Paul talk about faith in Jesus. Felix gets scared and sends him away.",
         "palace_windows",
         [
-          ["paul", 104, 118, { talks: true }],
+          ["paul_speaking", 104, 118, { talks: true }],
           ["pontius_pilate_stern_questioning", 216, 118, { ...LEFT, shakes: true }],
           ["young_woman_standing_plum", 294, 110, LEFT],
         ],
@@ -2822,7 +2822,7 @@ export const NEW_TESTAMENT = {
         "Paul says that he has done nothing wrong.",
         "stone_hall",
         [
-          ["paul", 122, 118, { talks: true }],
+          ["paul_speaking", 122, 118, { talks: true }],
           ["soldier_standing", 50, 112],
           ["pontius_pilate_stern_questioning", 248, 118, LEFT],
         ],
@@ -2833,7 +2833,7 @@ export const NEW_TESTAMENT = {
         "stone_hall",
         [
           ["pontius_pilate_stern_questioning", 118, 120, { talks: true, start: 5 }],
-          ["paul", 238, 118, { ...LEFT, talks: true }],
+          ["paul_speaking", 238, 118, { ...LEFT, talks: true }],
         ],
       ],
       [
@@ -2871,7 +2871,7 @@ export const NEW_TESTAMENT = {
         16,
         "Jesus sent him to help people turn from darkness to light, so that God would forgive their sins.",
         "palace_throne",
-        [["paul", 180, 122, { talks: true }]],
+        [["paul_speaking", 180, 122, { talks: true }]],
         { light: 180 },
       ],
       [
@@ -2888,7 +2888,7 @@ export const NEW_TESTAMENT = {
         "Paul wishes that everyone listening would believe too. The king says that Paul has done nothing wrong.",
         "palace_throne",
         [
-          ["paul", 112, 118, { talks: true }],
+          ["paul_speaking", 112, 118, { talks: true }],
           ["king_red", 226, 120, LEFT],
           ["young_woman_standing_gold", 302, 110, LEFT],
         ],
@@ -2903,7 +2903,7 @@ export const NEW_TESTAMENT = {
         "In Thessalonica, Paul shows from the Scriptures that the Christ had to suffer and rise from the dead. Many people believe.",
         "stone_hall",
         [
-          ["paul", 92, 116, { talks: true }],
+          ["paul_speaking", 92, 116, { talks: true }],
           ["scroll_on_reading_stand", 156, 60, { y: 194, loop: "" }],
           ["man_green", 226, 108, LEFT],
           ["young_woman_standing_gold", 288, 106, LEFT],
@@ -2943,7 +2943,7 @@ export const NEW_TESTAMENT = {
         "In Athens, Paul is upset to see idols all over the city. He talks about Jesus every day in the marketplace.",
         "ancient_city_street",
         [
-          ["paul", 104, 116, { talks: true }],
+          ["paul_speaking", 104, 116, { talks: true }],
           ["man_blue", 214, 110, { ...LEFT, comes: 1 }],
           ["youth_rust", 268, 98, { ...LEFT, comes: 1 }],
         ],
@@ -2966,7 +2966,7 @@ export const NEW_TESTAMENT = {
         "God wants people to look for Him and find Him. He is not far from any one of us.",
         "hills_dusk",
         [
-          ["paul", 104, 114, { talks: true }],
+          ["paul_speaking", 104, 114, { talks: true }],
           ["young_woman_standing_blue", 206, 108, LEFT],
           ["man_green", 272, 110, LEFT],
         ],
@@ -2977,7 +2977,7 @@ export const NEW_TESTAMENT = {
         "God raised Jesus from the dead! Some people laugh. Some want to hear more, and some believe, like Dionysius and a woman named Damaris.",
         "ancient_city_street",
         [
-          ["paul", 94, 114, { talks: true }],
+          ["paul_speaking", 94, 114, { talks: true }],
           ["old_man_joyful", 196, 110, LEFT],
           ["young_woman_joyful_plum", 266, 108, { ...LEFT, hops: true }],
         ],
