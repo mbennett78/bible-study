@@ -1,11 +1,11 @@
 // The three ways to read: Bible only, Study Bible and Split screen.
-import { devotionalFor, loadDevotionals } from "../content/devotionals.js";
+import { devotionalFor } from "../content/devotionals.js";
 import { bookNotesReady } from "../content/notes.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 import { getChapter, reportFums } from "../core/text.js";
 import { versionList } from "./bible-versions.js";
-import { drawDevotional } from "./devotional.js";
+import { drawBeside, groupEndingAt } from "./devotional.js";
 import { keepingVerse, setMargin } from "./drawers.js";
 import { updateFollow } from "./follow-along.js";
 import { keyRef } from "./my-reading.js";
@@ -118,7 +118,9 @@ function splitChoices() {
     ["views", "Scholars and views"],
     ...(versionList().length > 1 ? [["versions", "Two versions"]] : []),
     // Stays on the list while it's showing, even on a chapter that has none yet.
-    ...(devotionalFor(last.book, last.chapter) || splitShows === "devotional"
+    ...(devotionalFor(last.book, last.chapter) ||
+    groupEndingAt(last.book, last.chapter) ||
+    splitShows === "devotional"
       ? [["devotional", "Devotional"]]
       : []),
     ...($("#triviaBtn").classList.contains("no-check") ? [] : [["check", "Quick check"]]),
@@ -262,7 +264,7 @@ export function initReadModes() {
         return {
           key: `devotional.${ref}`,
           value: "devotional",
-          draw: (el) => loadDevotionals(book).then(() => drawDevotional(el, ref)),
+          draw: (el) => drawBeside(el, book, chapter),
         };
       if (splitShows === "notes" || splitShows === "journal")
         return {

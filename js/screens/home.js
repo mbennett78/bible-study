@@ -44,8 +44,8 @@ export function pathCardsHtml() {
           ? "Pick up again"
           : "Start this study";
     return `<div class="path-card${isActive ? " is-active" : ""}${featured ? " my-bible" : ""}" data-study="${id}">
-      <div class="pc-top"><span class="pc-icon">${PATH_ICONS[id]}</span><div><h2>${esc(p.name)}</h2>${isActive ? `<span class="pc-badge">Your current path</span>` : ""}</div></div>
-      <p>${esc(p.blurb)}</p>
+      <div class="pc-top"><span class="pc-icon">${PATH_ICONS[id]}</span><div><small class="pc-kind">Bible study · ${esc(p.kind)}</small><h2>${esc(p.title)}</h2>${isActive ? `<span class="pc-badge">Your current path</span>` : ""}</div></div>
+      <p><strong>${esc(p.lens)}.</strong> ${esc(p.blurb)}</p>
       ${done ? `<div class="bar"><span style="width:${(done / total) * 100}%"></span></div><span class="pc-meta">${done} of ${total.toLocaleString("en-US")} chapters read</span>` : ""}
       <div class="pc-actions"><button class="small" data-start="${id}"${featured ? ` data-read-now="1"` : ""}>${label}</button>${isActive ? `<button class="quiet-link" data-stages="${id}">See ${featured ? "sections" : "stages"}</button>` : ""}</div>
     </div>`;
