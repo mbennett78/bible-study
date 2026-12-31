@@ -515,7 +515,7 @@ export const BIG_STORIES = [
       ["MAT 28:19", "Jesus tells His friends to go and tell people in every nation about Him."],
       ["ACT 1:1", "Then He goes up to heaven, and a cloud hides Him. One day He will come back."],
       ["ACT 2:3", "God sends the Holy Spirit to help them, and they tell the whole world the good news."],
-      ["REV 21:3", "At the end of the Bible, John sees what is coming: a new heaven and a new earth, and a shining city from God."],
+      ["OWN 1:10 REV", "At the end of the Bible, John sees what is coming: a new heaven and a new earth, and a shining city from God."],
       ["REV 21:1", "God will live with His people. He will wipe away every tear, and no one will be sad or hurt anymore."],
     ],
   },

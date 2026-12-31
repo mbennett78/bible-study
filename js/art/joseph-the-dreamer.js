@@ -74,9 +74,9 @@ const NEAR = 12;
 const hereHeComes = () => at("hill_country_olive_fig_trees",
   walking(NEAR, [put("joseph_grateful", 176, 126, 30, still)], [[0.4, 176, 126], [10, 182, 150, 1.75]], { step: 0.6, hop: 1.2, held: [4, 14, 1, 1.4] }),
   someone("reuben", 268, { size: 112, ...LEFT }),
-  someone("man_blue_angry", 58, { size: 110 }),
+  someone("dan", 58, { size: 110 }),
   someone("levi", 118, { size: 108 }),
-  someone("man_green_angry", 322, { size: 108, ...LEFT }),
+  someone("simeon_worried", 322, { size: 108, ...LEFT }),
 );
 const PASS = 13;
 const camelsCome = () => at("desert_palm_road",
@@ -246,7 +246,7 @@ export const joseph = (chapter) => ({
     { from: 1, words: "In Egypt, a man named Potiphar buys Joseph. He is the captain of Pharaoh’s guard.", seconds: 10, parts: at("egypt_hall", someone("joseph_tunic_scared", 122, { size: 108 }), someone("potiphar", 240, { size: 122, ...LEFT })) },
     { from: 2, words: "But the LORD is with Joseph! Everything he does goes well. So Potiphar puts him in charge of his whole house.", seconds: 10, parts: at("egypt_hall", paint(shine(132, 120, 90, "#fff0c0", 0.9), { loop: "glow" }), someone("joseph_tunic", 132, { size: 110 }), put("grain_basket", 66, 194, 60, still), put("bread_basket", 196, 196, 50, still), someone("potiphar", 274, { size: 120, ...LEFT })) },
     { from: 17, words: "Then Potiphar’s wife tells a lie about Joseph. He did nothing wrong, but Potiphar is very angry, and he puts him in prison.", seconds: LOCKED, parts: toPrison() },
-    { from: 21, words: "Even in prison, the LORD is with Joseph. The man in charge trusts him and lets him take care of all the prisoners.", seconds: 10, parts: cell(paint(shine(150, 120, 90, "#fff0c0", 0.9), { loop: "glow" }), someone("joseph_tunic", 150, { size: 112 }), put("bread_basket", 206, 194, 52, still), someone("man_green_sad", 296, { size: 104, ...LEFT }), someone("man_blue_sad", 50, { size: 106 })) },
+    { from: 21, words: "Even in prison, the LORD is with Joseph. The man in charge trusts him and lets him take care of all the prisoners.", seconds: 10, parts: cell(paint(shine(150, 120, 90, "#fff0c0", 0.9), { loop: "glow" }), someone("joseph_tunic", 150, { size: 112 }), put("bread_basket", 206, 194, 52, still), someone("jailer_joyful", 286, { size: 112, ...LEFT })) },
   ]),
   "GEN.40": () => storybook(chapter, "prison", "In prison, Joseph meets Pharaoh's cupbearer and his baker. They both have dreams, and God helps Joseph tell what they mean. The cupbearer goes free, but he forgets about Joseph.", [
     { from: 1, words: "Pharaoh is angry with his cupbearer and his baker, and he puts them in the same prison. Joseph takes care of them.", seconds: 10, parts: cell(someone("joseph_tunic", 92, { size: 110 }), someone("cupbearer", 206, { size: 110 }), someone("baker", 292, { size: 110, ...LEFT })) },

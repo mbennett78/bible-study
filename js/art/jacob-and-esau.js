@@ -130,7 +130,7 @@ const PAGES = {
     { from: 26, words: "Isaac eats the food and smells Esau’s clothes. So he gives Jacob the blessing: “May God give to you the dew of heaven and the richness of the earth.”", seconds: BLESSES, parts: blesses() },
     { from: 30, words: "Jacob has just left when Esau comes home with his tasty food. “Who are you?” asks Isaac. Isaac shakes all over. He knows he was tricked.", seconds: HUNTER, parts: hunterReturns() },
     { from: 34, words: "Esau cries out loud. “Bless me too, O my father!” But the blessing has already been given to Jacob.", seconds: 11, parts: [backdrop("esau_discovers_blessing", { hush: true })] },
-    { from: 41, words: "Esau is very angry. He plans to kill his brother Jacob one day.", seconds: 9, parts: at("hills_dusk", someone("esau_young_angry", 180, { size: 126, mood: "blush" })) },
+    { from: 41, words: "Esau is very angry. He plans to kill his brother Jacob one day.", seconds: 12, parts: at("hills_dusk", paint(tent(206, 150, 0.8)), walking(12, [put("jacob_young_worried", 256, 160, 62, still)], [[1.5, 256, 160], [10.5, 338, 154, 0.86]], { step: 0.55, hop: 1.2, held: [50, -4] }), someone("esau_young_angry", 92, { size: 132, mood: "blush" })) },
     { from: 42, words: "Rebekah finds out. “Flee at once to my brother Laban,” she tells Jacob. He must stay there until Esau is not angry anymore.", seconds: 10, parts: at(CAMP, camp(180), someone("rebekah_worried", 124, { size: 112 }), someone("jacob_young_worried", 238, { size: 114, ...LEFT })) },
   ],
   "GEN.28": [

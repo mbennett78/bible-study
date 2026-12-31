@@ -1,6 +1,7 @@
 // The pages that are drawn for the big stories only (js/content/big-stories.js), where no chapter has the
 // picture they need. Written like the pages in pages-short-stories.js; the number is the page's place here.
 import { backdrop, storybook } from "./picture-book.js";
+import { seenFrom } from "./camera.js";
 import { pagesOf } from "./pages-short-stories.js";
 
 const LEFT = { flip: true };
@@ -34,9 +35,8 @@ const PAGES = [
     ["paul", 278, 114, { flip: true, comes: 1 }],
   ]],
   [7, "Jude writes a letter too. He calls himself “a servant of Jesus Christ and a brother of James.”", "home_room_2", [
-    ["young_man_standing", 126, 112, { talks: true }],
-    ["scroll_on_reading_stand", 222, 84, { y: 196, loop: "" }],
-  ], { light: 222 }],
+    ["jude_writing", 176, 196, { y: 198, flip: true, loop: "" }],
+  ], { light: 200 }],
   [8, "Jude tells everyone, “Keep yourselves in the love of God.” Once he did not believe in Jesus. Now he helps other people to believe.", "home_room", [
     ["young_man_standing", 104, 112, { talks: true }],
     ["young_woman_standing_plum", 196, 106, LEFT],
@@ -51,6 +51,11 @@ const PAGES = [
     ["young_woman_standing_rust", 256, 106, LEFT],
     ["james_son_of_zebedee", 320, 108, LEFT],
   ], { light: 160 }],
+  // The shining city, near, before the whole picture on the last page (Revelation 21:1-2)
+  [10, "At the end of the Bible, John sees what is coming: a new heaven and a new earth, and a shining city from God.", {
+    seconds: 12,
+    parts: [seenFrom([250, 56, 2.6], [246, 62, 1.9], [backdrop("new_heaven_new_earth")])],
+  }],
 ];
 
 export const ownPages = () => storybook("OWN.1", "own", "Pages of the big Bible stories.", pagesOf(PAGES)).trim();
