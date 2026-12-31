@@ -89,7 +89,7 @@ export function updateDone() {
   top.innerHTML = done
     ? doneLineHtml(book, chapter)
     : before
-      ? `<span class="done-words">You read ${esc(name)} on ${esc(fmtDate(before))}. It isn't checked off in your ${esc(PATH_BY_ID[store.get("activePath")].name)} yet.</span>`
+      ? `<span class="done-words">You read ${esc(name)} on ${esc(fmtDate(before))}. It isn't checked off in this Bible study, ${esc(PATH_BY_ID[store.get("activePath")].title)}, yet.</span>`
       : "";
   $("#markRead").hidden = done;
   $("#markRead .mr-words").textContent = `Mark ${name} completed`;

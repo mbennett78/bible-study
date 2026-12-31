@@ -52,8 +52,8 @@ import {
 } from "./at-mount-sinai.js";
 import { COMES, ROUT, chariotsCome, theyRunAway } from "./deborah-and-barak.js";
 import { LIMPS, WRESTLES, limps, wrestles } from "./jacob-wrestles.js";
-import { FAR_OFF, farOff } from "./lot-is-led-out.js";
-import { GOES_UP, templeGoesUp } from "./the-temple-goes-up.js";
+import { FAR_OFF, farOff, smokeOnThePlain } from "./lot-is-led-out.js";
+import { GOES_UP, ON_THE_SEA, logsAtSea, templeGoesUp } from "./the-temple-goes-up.js";
 import { NEW_TESTAMENT } from "./pages-full-stories-new.js";
 import { PSALMS_AND_LETTERS } from "./pages-psalms-and-letters.js";
 import {
@@ -363,6 +363,17 @@ const OLD_TESTAMENT = {
         ],
       ],
       [
+        3,
+        "Lot makes a big meal for them. He bakes bread, and they eat together.",
+        "home_night",
+        [
+          ["man_blue", 78, 112, { talks: true }],
+          ["bread_on_table", 160, 66, { y: 198, loop: "" }],
+          ["young_man_standing_gold", 236, 112, LEFT],
+          ["young_man_standing_blue", 300, 112, LEFT],
+        ],
+      ],
+      [
         12,
         "The people of the city have done terrible things. The angels tell Lot to take his family and get out.",
         "home_night",
@@ -387,7 +398,7 @@ const OLD_TESTAMENT = {
       ],
       [
         17,
-        "The angels say to run and not look back. God lets Lot go to a little town nearby.",
+        "The angels tell them to run for their lives. They must not look back, and they must not stop!",
         "desert_road_dawn",
         [
           ["man_blue", 230, 112, { comes: -1 }],
@@ -396,9 +407,35 @@ const OLD_TESTAMENT = {
         ],
       ],
       [
+        20,
+        "The mountains are too far away for Lot. He asks if he may run to a little town nearby, and the angel says yes.",
+        "desert_hills",
+        [
+          ["man_blue_sad", 128, 112, { talks: true }],
+          ["girl_scared", 68, 86],
+          ["young_man_standing_gold", 232, 114, { ...LEFT, talks: true, start: 5 }],
+        ],
+      ],
+      [
+        23,
+        "When the sun comes up, Lot is at the little town. It is called Zoar.",
+        "village_road",
+        [
+          ["man_blue", 150, 112, { comes: -1 }],
+          ["girl_standing", 96, 88, { comes: -1 }],
+          ["girl_scared", 52, 86, { comes: -1 }],
+        ],
+        { light: 200 },
+      ],
+      [
         24,
         "The LORD sends fire on the city, and it is gone. Lot’s wife looks back, and she becomes a pillar of salt.",
         { seconds: FAR_OFF, hush: true, parts: farOff() },
+      ],
+      [
+        27,
+        "Early the next morning, Abraham looks down at the plain. He sees thick smoke going up, far away.",
+        { seconds: FAR_OFF, hush: true, parts: smokeOnThePlain() },
       ],
       [
         29,
@@ -924,10 +961,31 @@ const OLD_TESTAMENT = {
         ],
       ],
       [
+        6,
+        "They bring their sheep and cattle too, and everything they own. It is a long way to Egypt!",
+        "desert_palm_road",
+        [
+          ["lamb", 74, 58, { y: 194, comes: -1 }],
+          ["cow", 158, 96, { y: 196, comes: -1 }],
+          ["man_green", 244, 110, { comes: -1 }],
+          ["boy_standing", 306, 80, { comes: -1 }],
+        ],
+      ],
+      [
         28,
         "Joseph rides out to meet his father. He hugs him and cries for a long time.",
         "joseph_reunites_with_jacob",
         [],
+      ],
+      [
+        30,
+        "At last Jacob has seen Joseph’s face again. Now he knows that his son is still alive!",
+        "desert_oasis",
+        [
+          ["jacob_older_staff", 132, 118, { talks: true }],
+          ["joseph_egypt", 226, 120, LEFT],
+        ],
+        { light: 180 },
       ],
     ],
   ],
@@ -2041,6 +2099,17 @@ const OLD_TESTAMENT = {
         { light: 180 },
       ],
       [
+        6,
+        "Each leader gives Moses his staff. Now there are twelve, and Aaron’s staff is one of them.",
+        "desert_bend",
+        [
+          ["moses_staff_solemn", 78, 118, { talks: true }],
+          ["elder_red", 170, 114, LEFT],
+          ["man_green", 240, 110, { ...LEFT, comes: 1, talks: true, start: 3 }],
+          ["old_man_joyful", 304, 108, LEFT],
+        ],
+      ],
+      [
         7,
         "Moses leaves the staffs in God’s tent overnight.",
         "desert_night",
@@ -2108,6 +2177,16 @@ const OLD_TESTAMENT = {
         ],
       ],
       [
+        6,
+        "Moses and Aaron go to the Tent of Meeting and bow down before the LORD. His bright glory shines!",
+        "desert_palm_road",
+        [
+          ["moses_kneeling_prayer", 112, 112, { bows: true }],
+          ["elder_red_sad", 58, 108, { bows: true }],
+        ],
+        { behind: tent(270, 170, 1.2), light: 270 },
+      ],
+      [
         7,
         "God tells Moses to take the staff and speak to the rock, and water will come out.",
         "desert_road_dawn",
@@ -2131,12 +2210,36 @@ const OLD_TESTAMENT = {
         { hush: true },
       ],
       [
+        27,
+        "Moses, Aaron and Aaron’s son Eleazar climb up Mount Hor, just as the LORD said. All the people watch them go.",
+        "desert_hills",
+        [
+          ["moses_staff_solemn", 236, 112, { comes: -1 }],
+          ["elder_red_sad", 166, 106, { comes: -1 }],
+          ["young_man_troubled_blue", 100, 104, { comes: -1 }],
+        ],
+        { hush: true },
+      ],
+      [
         28,
-        "On a mountain, Moses gives Aaron’s priest clothes to Aaron’s son Eleazar. Aaron dies there, and everyone is sad.",
+        "On the mountain, Moses gives Aaron’s priest clothes to Aaron’s son Eleazar. Aaron dies there.",
+        "mountain_top",
+        [
+          ["moses_staff_solemn", 134, 116],
+          ["young_man_troubled_blue", 236, 110, LEFT],
+        ],
+        { hush: true },
+      ],
+      [
+        29,
+        "When the people see that Aaron has died, they are very sad. They cry for him for thirty days.",
         "desert_dusk",
         [
-          ["moses_staff_solemn", 124, 116],
-          ["young_man_troubled_blue", 230, 110, LEFT],
+          ["moses_staff_solemn", 66, 116],
+          ["young_man_troubled_blue", 138, 110],
+          ["man_blue_sad", 216, 108, { flip: true, mood: "cry" }],
+          ["young_woman_worried_gold", 276, 104, LEFT],
+          ["boy_scared", 326, 80, LEFT],
         ],
         { hush: true },
       ],
@@ -5060,6 +5163,55 @@ const OLD_TESTAMENT = {
       ],
     ],
   ],
+  "1KI.5": [
+    "Solomon gets ready to build",
+    [
+      [
+        1,
+        "Hiram, the king of Tyre, was always a friend of David. Now he sends men to greet Solomon.",
+        "palace_throne",
+        [
+          ["solomon", 266, 120, LEFT],
+          ["man_blue", 60, 108, { comes: -1, bows: true, start: 3 }],
+          ["man_green", 128, 110, { comes: -1 }],
+        ],
+      ],
+      [
+        5,
+        "Solomon sends back a message. He is going to build a house for the LORD, and he needs tall, strong cedar trees.",
+        "palace_windows",
+        [
+          ["solomon", 96, 120, { talks: true }],
+          ["youth_rust", 200, 98, { ...LEFT, bows: true, start: 5 }],
+        ],
+      ],
+      [
+        7,
+        "King Hiram is so glad! He thanks the LORD for giving David such a wise son. Solomon may have all the wood he needs.",
+        "palace_throne",
+        [
+          ["king_red_arm_out", 112, 120, { talks: true }],
+          ["youth_rust", 230, 98, LEFT],
+        ],
+      ],
+      [
+        9,
+        "Hiram’s men tie the logs together and float them down the sea, all the way to Solomon.",
+        { seconds: ON_THE_SEA, parts: logsAtSea() },
+      ],
+      [
+        11,
+        "Year after year, Solomon gives Hiram wheat and olive oil for his family. The two kings are friends.",
+        "hill_country_olive_fig_trees",
+        [
+          ["solomon", 92, 118, { talks: true }],
+          ["grain_basket", 160, 56, { y: 196, loop: "" }],
+          ["grain_basket", 206, 56, { y: 196, loop: "" }],
+          ["king_red", 280, 118, LEFT],
+        ],
+      ],
+    ],
+  ],
   "1KI.6": [
     "Solomon builds the temple",
     [
@@ -5388,7 +5540,27 @@ const OLD_TESTAMENT = {
     [
       [
         1,
-        "Elisha’s friends are cutting down trees by the Jordan River. An iron ax head falls in, and it was borrowed!",
+        "Elisha’s friends need a bigger place to meet. They want to cut down trees by the Jordan River and build one.",
+        "village_road",
+        [
+          ["man_green", 84, 108, { talks: true }],
+          ["young_man_standing_blue", 148, 106],
+          ["elisha", 262, 116, LEFT],
+        ],
+      ],
+      [
+        3,
+        "They ask Elisha to come along, and he says yes. They walk to the Jordan River together.",
+        "river_road",
+        [
+          ["elisha", 88, 114, { comes: -1 }],
+          ["man_green", 158, 108, { comes: -1 }],
+          ["young_man_standing_blue", 222, 106, { comes: -1 }],
+        ],
+      ],
+      [
+        5,
+        "They cut down trees by the river. An iron ax head falls into the water, and it was borrowed!",
         { seconds: SINKS, parts: ironSinks() },
       ],
       [
@@ -5398,7 +5570,27 @@ const OLD_TESTAMENT = {
       ],
       [
         15,
-        "Another day, an army is all around the city, and Elisha’s servant is afraid. God lets him see that the hills are full of horses and chariots of fire.",
+        "Another day, an army is all around the city. Elisha’s servant sees the soldiers, and he is afraid.",
+        "ancient_fortress_gate",
+        [
+          ["soldier_standing", 200, 96, { ...LEFT, comes: 1 }],
+          ["soldier_standing", 254, 100, { ...LEFT, comes: 1 }],
+          ["soldier_standing", 312, 104, { ...LEFT, comes: 1 }],
+          ["youth_rust_sad", 70, 98, { shakes: true }],
+        ],
+      ],
+      [
+        16,
+        "Elisha tells him not to be afraid. More are on their side than on the side of the army.",
+        "flat_roof_home",
+        [
+          ["elisha", 122, 116, { talks: true }],
+          ["youth_rust_sad", 214, 98, LEFT],
+        ],
+      ],
+      [
+        17,
+        "Elisha prays, and God opens the servant’s eyes. The hills are full of horses and chariots of fire!",
         "elisha_servant_chariots_fire",
         [],
       ],
@@ -5668,6 +5860,17 @@ const OLD_TESTAMENT = {
         { hush: true },
       ],
       [
+        4,
+        "One night the king of Judah and his soldiers run away through a gate. But the army of Babylon catches him.",
+        "hills_night",
+        [
+          ["soldier_standing", 74, 106, { comes: -1 }],
+          ["king_red_sad", 156, 116, { comes: -1 }],
+          ["soldier_standing", 236, 106, { comes: -1 }],
+        ],
+        { hush: true },
+      ],
+      [
         8,
         "They burn God’s temple and the houses, and they break down the walls.",
         "hills_dusk",
@@ -5696,6 +5899,28 @@ const OLD_TESTAMENT = {
           ["man_green_sad", 164, 110, { bows: true }],
           ["old_woman_standing", 236, 104, LEFT],
           ["wheat_tall", 314, 90, { y: 194, loop: "" }],
+        ],
+      ],
+      [
+        13,
+        "The soldiers carry away the gold, the silver and the bronze from God’s temple. They take it all to Babylon.",
+        "wilderness_desert_road",
+        [
+          ["soldier_standing", 70, 108, { comes: -1 }],
+          ["donkey_saddled", 168, 92, { y: 194, comes: -1 }],
+          ["soldier_standing", 262, 108, { comes: -1 }],
+        ],
+        { hush: true },
+      ],
+      [
+        24,
+        "A man named Gedaliah takes care of the people who are left. He tells them not to be afraid. They can live in the land.",
+        "hill_country_olive_fig_trees",
+        [
+          ["man_blue", 92, 114, { talks: true }],
+          ["man_green_sad", 194, 108, LEFT],
+          ["old_woman_standing", 256, 104, LEFT],
+          ["youth_rust", 314, 96, LEFT],
         ],
       ],
       [

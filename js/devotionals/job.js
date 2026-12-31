@@ -48,6 +48,18 @@ export default {
     reflect: "What do you believe about why bad things happen? How sure are you?",
     extra: [{ about: "Prayer", ask: "Before you visit someone who's hurting, what could you ask God for?" }],
   },
+  9: {
+    think: [
+      { about: "With others", ask: "Who steps in when two people you love can't talk to each other? What does that person do well?" },
+      { about: "Everyday life", ask: "When have you felt too small to be heard? What would have helped?" },
+    ],
+    title: "Nobody in between",
+    verse: "33",
+    quote: "Nor is there a mediator between us, to lay his hand upon us both.",
+    read: "Job isn't arguing that God is weak. He knows who made the stars. That is what makes it so hard: how does a person bring a complaint to someone that great? He wishes for somebody to stand between them, with a hand on each. For now, he says, he is on his own.",
+    reflect: "If someone could put one hand on you and one on God, what would you want that person to say?",
+    extra: [{ about: "A closer look", ask: "Read 1 Timothy 2:5 beside verse 33. What do you hear when you put the two together?" }],
+  },
   14: {
     think: [
       { about: "Nature", ask: "Where have you seen something green come back after you thought it was dead?" },
@@ -95,6 +107,30 @@ export default {
     read: "Job describes miners hanging from ropes in the dark, looking for silver and sapphires. People can find almost anything, he says. He's sure of one thing that nobody has ever dug up. It can't be bought, either.",
     reflect: "Who is the wisest person you've known? How could you tell?",
     extra: [{ about: "In your words", ask: "Read the last verse. How would you say it to a friend?" }],
+  },
+  31: {
+    think: [
+      { about: "At work", ask: "Job says that he listened when his workers had a complaint (verse 13). Who has listened to you like that?" },
+      { about: "Everyday life", ask: "What would you like people to be able to say about how you treated them?" },
+    ],
+    title: "An open door",
+    verse: "32",
+    quote: "but no stranger had to lodge on the street, for my door has been open to the traveler",
+    read: "This is the last long speech Job makes. He goes back over his life: his eyes, his money, his workers, the poor, even his enemies. If he has done wrong, he says, let it be shown. Then he signs his name and waits for God to answer.",
+    reflect: "If you looked back over your own life the way Job does, where would you start?",
+    extra: [{ about: "A closer look", ask: "In verse 15 Job gives his reason for being fair to his servants. What is it, and where else does it apply?" }],
+  },
+  37: {
+    think: [
+      { about: "Nature", ask: "What kind of weather makes you stop and look?" },
+      { about: "Hard times", ask: "Does a big sky make your troubles feel smaller, or make you feel smaller?" },
+    ],
+    title: "Stand still",
+    verse: "14",
+    quote: "Listen to this, O Job; stand still and consider the wonders of God.",
+    read: "Elihu is still talking, and he points at the sky: thunder, lightning, snow, ice and wind. We can't take it all in, he says, and we can't take in God either. In the very next chapter, God speaks to Job out of a whirlwind.",
+    reflect: "What helps you to stand still long enough to notice?",
+    extra: [{ about: "A closer look", ask: "Verse 13 gives more than one reason why God might send a storm. What does that say to anyone who is sure they know why?" }],
   },
   38: {
     think: [

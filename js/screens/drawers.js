@@ -127,7 +127,9 @@ export function renderMargin() {
     : "";
   if (active && showStudy) {
     const p = PATH_BY_ID[active];
+    $("#margin").dataset.study = active; // a study's own list wears its color, so it can't be mistaken for My Bible
     $("#marginTitle").textContent = `Bible study: ${p.title}`;
+    html += `<p class="margin-says"><em>Only what you've checked off in this Bible study.</em></p>`;
     const plan = store.get("yearPace") ? todayPlan(active) : null;
     if (plan)
       html += `<div class="margin-today">${plan.left ? `Today: ${esc(plan.label)}` : "Today's reading is done ✓"}</div>`;
@@ -142,7 +144,9 @@ export function renderMargin() {
       });
     });
   } else {
+    delete $("#margin").dataset.study;
     $("#marginTitle").textContent = "My Bible";
+    html += `<p class="margin-says"><em>👣 Everywhere you've walked in the Bible, in any study or on your own. Each Bible study keeps its own path.</em></p>`;
     const row = (b) => {
       const n = store.readCount(b.id);
       const first =

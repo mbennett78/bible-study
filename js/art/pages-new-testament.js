@@ -1494,14 +1494,14 @@ const gate = (chapter) =>
         seconds: 10,
         parts: [
           backdrop("temple_courtyard"),
-          someone("sick_man_sitting_begging", 112, { y: 214, size: 104 }),
+          someone("sick_man_sitting_begging", 112, { size: 104 }),
           someone("peter_open", 220, { flip: true, size: 110, comes: 1 }),
           someone("john_apostle", 286, { size: 106, flip: true, comes: 1 }),
         ],
       },
       {
         from: 6,
-        words: "In the name of Jesus, Peter tells him to walk. The man jumps up and praises God!",
+        words: "Peter takes his hand and helps him up. At once his feet and ankles are strong! The man jumps up.",
         seconds: 11,
         parts: [backdrop("peter_john_heal_lame_man")],
       },
