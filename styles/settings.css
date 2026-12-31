@@ -423,7 +423,7 @@ html.touring, html.touring body { overflow: hidden; }
 .welcome-back h2 { margin: 6px 0; font-family: var(--serif); font-size: 1.6rem; }
 .welcome-back p { font-size: 1.2rem; margin: 0 0 8px; }
 .welcome-back .still-stuck { margin-top: 14px; font-size: 1rem; }
-#bereanOffer h2 { padding: 0 34px; }
+#listenAsk h2 { margin-bottom: 14px; padding: 0 34px; font-size: 1.4rem; }
 .wb-new {
   width: 100%;
   min-height: 52px;

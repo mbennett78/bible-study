@@ -165,9 +165,12 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M8 5v14l11-7z" fill="currentColor"/></svg>
           <span>Read aloud</span>
         </button>
+        <button type="button" class="listen-more" id="readOff" aria-label="Stop: turn off Read aloud" hidden>Stop</button>
         <span class="text-btns" role="group" aria-label="Size of the Bible words"><button type="button" id="textLess" aria-label="A−, smaller words">A−</button><button type="button" id="textMore" aria-label="A+, larger words">A+</button></span>
+        <span class="listen-note" id="hearing" hidden>Hearing the Berean</span>
         <button type="button" class="listen-more" id="listenMore" aria-expanded="false" aria-controls="listenBar">More <span aria-hidden="true">▾</span><span class="sr-only"> read-aloud choices: volume, speed, sleep timer, repeat, read to me</span></button>
         <span class="listen-ctl voice-pick" id="voicePick" role="group" aria-label="Natural voice" hidden>Voice <button type="button" data-voice="male" aria-pressed="false">Male</button><button type="button" data-voice="female" aria-pressed="false">Female</button></span>
+        <span class="listen-ctl voice-pick" id="pagePick" role="group" aria-label="On the page while listening" hidden>Page <button type="button" data-page="mine" aria-pressed="false">My version</button><button type="button" data-page="berean" aria-pressed="false">Berean</button></span>
         <label class="listen-ctl" id="volumeCtl">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span class="sr-only">Volume</span>
@@ -407,7 +410,7 @@
 
       <details class="card set-part">
         <summary><h2>Read aloud</h2><small data-now="aloud">Voice, speed and hands-free</small></summary>
-        <label class="field">Reader voice
+        <label class="field">Buddy's voice
           <select class="voice-select"></select>
         </label>
         <label class="field">Reading speed
@@ -415,7 +418,7 @@
         </label>
         <label class="switch-row"><span>Read to me<small>Reads each chapter aloud and goes on to the next by itself, until you turn it off</small></span><input type="checkbox" id="modeDrive" role="switch"></label>
         <label class="switch-row"><span>Voice commands<small>Say "next", "pause", "play", "repeat" or "mark read"</small></span><input type="checkbox" id="modeVoice" role="switch"></label>
-        <label class="switch-row"><span>Recorded narrator for the ESV<small>With an ESV key, the ESV is read by a real person's recorded voice. Other versions, and times without a signal, use this device's voice.</small></span><input type="checkbox" role="switch" id="humanVoice"></label>
+        <label class="switch-row"><span>Recorded narrator for the ESV<small>With an ESV key, the ESV is read by a real person's recorded voice. Every other version is read in the Berean, by the male or female voice.</small></span><input type="checkbox" role="switch" id="humanVoice"></label>
       </details>
 
       <details class="card set-part">
@@ -688,7 +691,6 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Settings</button>
     </div>
     <p class="drive-ref" id="driveRef"></p>
-    <label class="drive-voice">Reader voice <select class="voice-select" aria-label="Reader voice"></select></label>
     <p class="drive-status" id="driveStatus">Tap play to start</p>
     <button class="drive-play" id="drivePlay" aria-label="Play">Play</button>
     <div class="drive-row">

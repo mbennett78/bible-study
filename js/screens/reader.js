@@ -15,7 +15,7 @@ import { pathChapters } from "../core/paths.js";
 import { chunksFrom } from "../core/speech.js";
 import { store } from "../core/store.js";
 import { BEREAN } from "../core/voices.js";
-import { bibleGatewayUrl, esvAudioUrl, getChapter, reportFums, saveAhead } from "../core/text.js";
+import { bibleGatewayUrl, getChapter, reportFums, saveAhead } from "../core/text.js";
 import { signedInUser } from "./account.js";
 import { resetChat } from "./buddy-chat.js";
 import { buddyFeelsPassage } from "./buddy-visits.js";
@@ -33,7 +33,7 @@ import { tabFollows } from "./open-passages.js";
 import { placeOpened, restorePlace } from "./place.js";
 import { enlargeButton, storyReady } from "./story-pages.js";
 import { updateTriviaHint } from "./quick-check.js";
-import { driveOn, reader, syncNarrator, syncPlayBtn, useNaturalVoice } from "./read-aloud.js";
+import { backToOwnVersion, carriesOn, driveOn, reader, syncPlayBtn, useVoice } from "./read-aloud.js";
 import { split, splitSwap } from "./read-modes.js";
 import { renderNotes } from "./resources.js";
 import { splitContent } from "./split.js";
@@ -64,8 +64,7 @@ export function neighbors(book, ch) {
 export const refName = (r) => `${BOOK_BY_ID[r.book].name} ${r.chapter}`;
 
 export let loadToken = 0;
-let autoplayNext = false;
-let readArmed = false; // "Read to me" is reading in this visit (never starts by itself when the app opens)
+let autoplayNext = false; // the chapter being opened is read aloud as soon as its words are here
 
 // Loads a book's study notes if they aren't here yet, then shows them. The panel says so if they can't be had.
 export let notesFailed = false;
@@ -92,6 +91,8 @@ export function loadChapterNotes(book) {
 //   5. Save the next chapters for reading offline.
 //   6. If the words can't be had, say why and what to do.
 export async function openChapter(book, chapter, { scroll = true } = {}) {
+  if (carriesOn(book, chapter)) autoplayNext = true;
+  backToOwnVersion();
   splitSwap(book, chapter);
   store.set("last", { book, chapter });
   placeOpened(book, chapter);
@@ -171,13 +172,7 @@ export async function openChapter(book, chapter, { scroll = true } = {}) {
     buddyFeelsPassage(readerEl.textContent, `${book}.${chapter}`);
     if (!$("#drive").hidden) $("#driveText").innerHTML = readerEl.innerHTML;
     reader.load(chunksFrom(readerEl), `${BOOK_BY_ID[book].name}, chapter ${chapter}.`);
-    // The ESV has a real narrator, and the Berean has recorded voices. The device's own voice reads the rest.
-    reader.audioFor =
-      version === "ESV" && store.get("humanVoice") !== false && !result.offline
-        ? () => esvAudioUrl(book, chapter)
-        : null;
-    useNaturalVoice(version, book, chapter);
-    syncNarrator(null);
+    useVoice(book, chapter);
     applyVerseMarks(book, chapter);
     storyReady();
     restorePlace();
@@ -206,8 +201,8 @@ export async function openChapter(book, chapter, { scroll = true } = {}) {
         }
         saveAhead(version, ahead);
       }, 2500);
-    // Read to me: once it's on and started, every chapter opened is read aloud.
-    if (autoplayNext || (readArmed && driveOn() && !$("#view-read").hidden)) {
+    // Once Read aloud is on, every chapter opened is read.
+    if (autoplayNext) {
       autoplayNext = false;
       reader.play();
     }
@@ -411,10 +406,6 @@ export function renderPassageArt(book, chapter) {
 // Other screens can't change this file's own values, so they use these.
 export const setAutoplayNext = (value) => {
   autoplayNext = value;
-};
-
-export const setReadArmed = (value) => {
-  readArmed = value;
 };
 
 // Connects the Completed button and sets up the text. Runs once, when the app starts.
