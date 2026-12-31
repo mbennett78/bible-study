@@ -6326,10 +6326,11 @@ const MORE_SCENES = {
         "“Now draw some out,” Jesus says, “and take it to the master of the banquet.” The servants do just what He says.",
         "flat_roof_home",
         [
-          ["jesus", 84, 120, { talks: true }],
-          ["servant_male_jug", 190, 112, LEFT],
-          ["youth_rust", 268, 98, LEFT],
+          ["jesus", 70, 120, { talks: true }],
+          ["servant_male_jug", 254, 110, { ...LEFT, y: 180 }],
+          ["youth_rust", 318, 98, { ...LEFT, y: 182 }],
         ],
+        { front: prop("stone_jars", 126, 148, 138, 50) },
       ],
       [
         11,
@@ -6349,6 +6350,7 @@ const MORE_SCENES = {
           ["old_man_joyful", 122, 114, { talks: true }],
           ["bridegroom", 238, 116],
         ],
+        { front: '<image href="img/kids/cup_wine.webp" x="140" y="110.500" width="22" height="22"/>' },
       ],
     ],
   },
