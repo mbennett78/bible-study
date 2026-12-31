@@ -1337,7 +1337,7 @@ const OLD_TESTAMENT = {
           ["man_green", 200, 108, { ...LEFT, start: 4, talks: true }],
           ["young_woman_standing_gold", 260, 106, LEFT],
           ["boy_standing", 314, 82, LEFT],
-        ],
+        ], { many: "calm" },
       ],
       [
         4,
@@ -1355,7 +1355,7 @@ const OLD_TESTAMENT = {
           ["scroll_on_reading_stand", 158, 58, { y: 196, loop: "" }],
           ["old_man_joyful", 226, 108, { ...LEFT, talks: true, start: 5 }],
           ["young_woman_standing_gold", 288, 106, LEFT],
-        ],
+        ], { many: "calm" },
       ],
       [
         9,
@@ -1470,7 +1470,7 @@ const OLD_TESTAMENT = {
           ["young_woman_crying_plum", 172, 108, cries],
           ["man_green_sad", 250, 108, LEFT],
         ],
-        { hush: true },
+        { many: "worried", hush: true },
       ],
       [
         7,
@@ -1491,7 +1491,7 @@ const OLD_TESTAMENT = {
           ["old_man_joyful", 92, 106, { bows: true }],
           ["young_woman_standing_blue", 180, 106, { bows: true }],
           ["man_green", 266, 108, { ...LEFT, bows: true }],
-        ],
+        ], { many: "calm" },
       ],
       [
         11,
@@ -1606,7 +1606,7 @@ const OLD_TESTAMENT = {
           ["young_woman_worried_rust", 262, 104, LEFT],
           ["man_green_sad", 322, 106, LEFT],
         ],
-        { light: 96, behind: shine(96, 102, 80, "#fff9c4", 1), front: shine(96, 111, 35, "#ffe08a", 0.34) },
+        { many: "worried", light: 96, behind: shine(96, 102, 80, "#fff9c4", 1), front: shine(96, 111, 35, "#ffe08a", 0.34) },
       ],
     ],
   ],
@@ -1622,7 +1622,7 @@ const OLD_TESTAMENT = {
           ["man_blue", 206, 108, LEFT],
           ["young_woman_standing_rust", 268, 106, LEFT],
           ["boy_standing", 324, 82, LEFT],
-        ],
+        ], { many: "calm" },
       ],
       [
         4,
@@ -1693,7 +1693,7 @@ const OLD_TESTAMENT = {
           ["old_man_joyful", 188, 110, { comes: -1 }],
           ["young_woman_joyful_gold", 252, 106, { ...LEFT, comes: 1 }],
           ["servant_male_jug", 316, 106, { ...LEFT, comes: 1 }],
-        ],
+        ], { many: "glad" },
       ],
       [
         5,
@@ -1703,7 +1703,7 @@ const OLD_TESTAMENT = {
           ["moses_staff_raised", 116, 120, { talks: true, start: 5 }],
           ["servant_female_basket", 224, 108, { ...LEFT, comes: 1 }],
           ["servant_male_jug", 294, 108, { ...LEFT, comes: 1 }],
-        ],
+        ], { many: "calm" },
       ],
       [
         8,
@@ -1758,7 +1758,7 @@ const OLD_TESTAMENT = {
           ["moses_staff_solemn", 212, 116, { comes: -1 }],
           ["man_green", 138, 106, { comes: -1 }],
           ["camel", 60, 100, { comes: -1 }],
-        ],
+        ], { many: "calm" },
       ],
     ],
   ],
@@ -1784,7 +1784,7 @@ const OLD_TESTAMENT = {
           ["man_blue", 226, 108, { comes: -1 }],
           ["young_woman_standing_rust", 160, 106, { comes: -1 }],
           ["camel", 74, 102, { comes: -1 }],
-        ],
+        ], { many: "calm" },
       ],
       [
         29,
@@ -1826,7 +1826,7 @@ const OLD_TESTAMENT = {
           ["young_woman_crying_rust", 166, 106],
           ["youth_rust_sad", 232, 94, { ...LEFT, talks: true }],
           ["man_blue_sad", 300, 108, { ...LEFT, talks: true, start: 3 }],
-        ],
+        ], { many: "worried" },
       ],
       [
         11,
@@ -1894,7 +1894,7 @@ const OLD_TESTAMENT = {
           ["young_woman_joyful_blue", 172, 112, { comes: -1 }],
           ["man_green", 242, 110, { comes: -1 }],
           ["girl_joyful", 306, 84, { hops: true }],
-        ],
+        ], { many: "calm" },
       ],
     ],
   ],
@@ -1911,7 +1911,7 @@ const OLD_TESTAMENT = {
           ["girl_scared", 192, 84, { shakes: true }],
           ["elder_red_sad", 252, 110, LEFT],
           ["youth_rust_sad", 318, 94, { ...LEFT, shakes: true }],
-        ],
+        ], { many: "worried" },
       ],
       [
         6,
@@ -1922,7 +1922,7 @@ const OLD_TESTAMENT = {
           ["man_green", 62, 112, { talks: true, start: 3 }],
           ["man_blue_sad", 236, 108, LEFT],
           ["boy_scared", 300, 84, LEFT],
-        ],
+        ], { many: "worried" },
       ],
       [
         13,
@@ -2003,7 +2003,7 @@ const OLD_TESTAMENT = {
           ["man_blue", 186, 110, { ...LEFT, comes: 1 }],
           ["man_green", 250, 110, { ...LEFT, comes: 1 }],
           ["joshua", 312, 110, { ...LEFT, comes: 1 }],
-        ],
+        ], { many: "calm" },
       ],
       [
         10,
@@ -2014,7 +2014,7 @@ const OLD_TESTAMENT = {
           ["man_green", 186, 108, LEFT],
           ["young_woman_standing_gold", 250, 106, LEFT],
           ["boy_standing", 306, 82, LEFT],
-        ],
+        ], { many: "calm" },
       ],
     ],
   ],
@@ -2040,7 +2040,7 @@ const OLD_TESTAMENT = {
           ["elder_red_sad", 138, 110],
           ["man_blue_angry", 238, 110, { ...angryLeft, talks: true }],
           ["man_green_sad", 306, 108, { ...LEFT, talks: true, start: 3 }],
-        ],
+        ], { many: "worried" },
       ],
       [
         6,
@@ -2107,7 +2107,7 @@ const OLD_TESTAMENT = {
           ["young_woman_worried_gold", 276, 104, LEFT],
           ["boy_scared", 326, 80, LEFT],
         ],
-        { hush: true },
+        { many: "worried", hush: true },
       ],
     ],
   ],
@@ -2196,7 +2196,7 @@ const OLD_TESTAMENT = {
           ["joshua", 224, 116, { ...LEFT, bows: true }],
           ["elder_red", 310, 106, LEFT],
           ["man_blue", 56, 104],
-        ],
+        ], { many: "calm" },
       ],
       [
         21,
@@ -2206,7 +2206,7 @@ const OLD_TESTAMENT = {
           ["joshua", 124, 118, { comes: -1 }],
           ["zechariah_priest_neutral", 226, 116, LEFT],
         ],
-        { behind: tent(316, 168, 0.8) },
+        { many: "calm", behind: tent(316, 168, 0.8) },
       ],
       [
         22,
@@ -2217,7 +2217,7 @@ const OLD_TESTAMENT = {
           ["joshua", 152, 116],
           ["man_green", 236, 108, LEFT],
           ["young_woman_joyful_gold", 296, 108, LEFT],
-        ],
+        ], { many: "calm" },
       ],
     ],
   ],
@@ -2233,7 +2233,7 @@ const OLD_TESTAMENT = {
           ["man_blue", 196, 108, LEFT],
           ["young_woman_standing_rust", 258, 106, LEFT],
           ["boy_standing", 314, 82, LEFT],
-        ],
+        ], { many: "calm" },
       ],
       [
         4,
@@ -2300,7 +2300,7 @@ const OLD_TESTAMENT = {
           ["man_blue", 220, 108, LEFT],
           ["young_woman_standing_rust", 280, 108, LEFT],
           ["boy_standing", 328, 82, LEFT],
-        ],
+        ], { many: "calm" },
       ],
       [
         3,
@@ -2411,7 +2411,7 @@ const OLD_TESTAMENT = {
           ["man_blue_sad", 212, 108, { ...LEFT, bows: true, start: 4 }],
           ["young_woman_standing_rust", 276, 106, LEFT],
           ["boy_standing", 326, 82, LEFT],
-        ],
+        ], { many: "calm" },
       ],
       [
         6,
@@ -2439,7 +2439,7 @@ const OLD_TESTAMENT = {
           ["elder_red", 220, 112, LEFT],
           ["girl_standing", 284, 84, LEFT],
           ["boy_standing", 326, 82, LEFT],
-        ],
+        ], { many: "calm" },
       ],
       [
         19,
@@ -2480,7 +2480,7 @@ const OLD_TESTAMENT = {
           ["servant_female_basket", 208, 106, { ...LEFT, comes: 1 }],
           ["man_blue", 276, 108, LEFT],
           ["boy_standing", 326, 82, LEFT],
-        ],
+        ], { many: "calm" },
       ],
       [
         16,
@@ -2491,7 +2491,7 @@ const OLD_TESTAMENT = {
           ["young_man_joyful_rust", 172, 108, { ...LEFT, talks: true }],
           ["old_man_joyful", 238, 108, { ...LEFT, talks: true, start: 3 }],
           ["young_woman_joyful_gold", 304, 106, LEFT],
-        ],
+        ], { many: "glad" },
       ],
     ],
   ],
@@ -2617,7 +2617,7 @@ const OLD_TESTAMENT = {
           ["man_green", 200, 108, LEFT],
           ["young_woman_standing_gold", 260, 106, LEFT],
           ["boy_standing", 312, 82, LEFT],
-        ],
+        ], { many: "calm" },
       ],
       [
         11,
@@ -2697,7 +2697,7 @@ const OLD_TESTAMENT = {
           ["man_blue_sad", 176, 110, { ...LEFT, shakes: true }],
           ["elder_red_sad", 262, 106, LEFT],
           ["man_green", 322, 106, LEFT],
-        ],
+        ], { many: "calm" },
       ],
       [
         19,
@@ -2822,7 +2822,7 @@ const OLD_TESTAMENT = {
           ["man_blue_angry", 82, 108, { ...angry, talks: true }],
           ["joshua", 172, 118, { ...LEFT, talks: true, start: 4 }],
           ["elder_red", 262, 112, LEFT],
-        ],
+        ], { many: "worried" },
       ],
       [
         22,
@@ -2876,7 +2876,7 @@ const OLD_TESTAMENT = {
           ["joshua_armored_battle_ready", 164, 120, { comes: -1 }],
           ["soldier_standing", 254, 110, { comes: -1 }],
           ["youth_rust", 322, 92, { comes: -1 }],
-        ],
+        ], { many: "israel" },
       ],
       [
         8,
@@ -2914,7 +2914,7 @@ const OLD_TESTAMENT = {
           ["joshua_armored_battle_ready", 128, 122, { talks: true }],
           ["man_green", 236, 104, LEFT],
           ["youth_rust", 292, 92, LEFT],
-        ],
+        ], { many: "calm" },
       ],
       [
         13,
@@ -3015,7 +3015,7 @@ const OLD_TESTAMENT = {
           ["man_blue", 206, 108, { ...LEFT, comes: 1 }],
           ["young_woman_standing_gold", 262, 106, { ...LEFT, comes: 1 }],
           ["youth_rust", 318, 94, { ...LEFT, comes: 1 }],
-        ],
+        ], { many: "calm" },
       ],
       [
         2,
@@ -3058,7 +3058,7 @@ const OLD_TESTAMENT = {
           ["old_man_joyful", 92, 116],
           ["young_man_joyful_rust", 278, 110, { ...LEFT, talks: true }],
           ["girl_joyful", 330, 82, { ...LEFT, hops: true }],
-        ],
+        ], { many: "glad" },
       ],
       [
         19,
@@ -3080,7 +3080,7 @@ const OLD_TESTAMENT = {
           ["girl_joyful", 194, 84, { hops: true }],
           ["young_man_joyful_rust", 254, 108, LEFT],
           ["old_woman_standing", 316, 104, LEFT],
-        ],
+        ], { many: "glad" },
       ],
       [
         27,
@@ -3089,7 +3089,7 @@ const OLD_TESTAMENT = {
         [
           ["old_man_joyful", 108, 118, { talks: true }],
           ["stones", 210, 112, { loop: "" }],
-        ],
+        ], { many: "calm" },
       ],
     ],
   ],
@@ -3104,7 +3104,7 @@ const OLD_TESTAMENT = {
           ["angel_standing_serious", 108, 128, { talks: true }],
           ["man_blue_sad", 220, 108, LEFT],
           ["elder_red_sad", 288, 110, LEFT],
-        ],
+        ], { many: "worried" },
       ],
       [
         2,
@@ -3114,7 +3114,7 @@ const OLD_TESTAMENT = {
           ["angel_standing_serious", 112, 126],
           ["man_green_sad", 222, 108, LEFT],
           ["young_woman_worried_rust", 290, 106, LEFT],
-        ],
+        ], { many: "worried" },
       ],
       [
         4,
@@ -3125,7 +3125,7 @@ const OLD_TESTAMENT = {
           ["man_green_sad", 180, 108, { bows: true }],
           ["elder_red_sad", 256, 110, LEFT],
         ],
-        { hush: true },
+        { many: "worried", hush: true },
       ],
       [
         5,
@@ -3146,7 +3146,7 @@ const OLD_TESTAMENT = {
           ["man_green", 190, 108, LEFT],
           ["young_woman_joyful_gold", 254, 108, LEFT],
           ["boy_standing", 308, 82, { ...LEFT, hops: true }],
-        ],
+        ], { many: "glad" },
       ],
       [
         8,
@@ -3223,7 +3223,7 @@ const OLD_TESTAMENT = {
           ["chariot", 150, 104, { loop: "" }],
           ["man_blue_sad", 254, 106, { ...LEFT, bows: true }],
           ["girl_scared", 316, 84, { ...LEFT, shakes: true }],
-        ],
+        ], { many: "worried" },
       ],
       [
         4,
@@ -3250,7 +3250,7 @@ const OLD_TESTAMENT = {
           ["man_green", 216, 108, { comes: -1 }],
           ["young_man_standing_gold", 272, 106, { comes: -1 }],
           ["youth_rust", 324, 94, { comes: -1 }],
-        ],
+        ], { many: "israel" },
       ],
       [
         13,
@@ -3306,7 +3306,7 @@ const OLD_TESTAMENT = {
           ["gideon", 104, 118],
           ["man_green", 208, 110, LEFT],
           ["young_man_joyful_rust", 276, 108, LEFT],
-        ],
+        ], { many: "glad" },
       ],
       [
         23,
@@ -3501,7 +3501,7 @@ const OLD_TESTAMENT = {
           ["man_green", 206, 108, LEFT],
           ["young_woman_standing_gold", 268, 106, LEFT],
           ["youth_rust", 322, 92, LEFT],
-        ],
+        ], { many: "calm" },
       ],
       [
         5,
@@ -3587,7 +3587,7 @@ const OLD_TESTAMENT = {
           ["man_blue_angry", 200, 108, { ...LEFT, talks: true }],
           ["levi", 264, 108, { ...LEFT, talks: true, start: 3 }],
           ["youth_rust", 320, 92, LEFT],
-        ],
+        ], { many: "worried" },
       ],
     ],
   ],
@@ -3672,7 +3672,7 @@ const OLD_TESTAMENT = {
           ["vegetable_basket", 246, 66, { y: 196, loop: "" }],
           ["servant_male_jug", 204, 98],
         ],
-        { behind: tent(318, 170, 0.8) },
+        { many: "calm", behind: tent(318, 170, 0.8) },
       ],
       [
         23,
@@ -3683,7 +3683,7 @@ const OLD_TESTAMENT = {
           ["old_man_joyful", 96, 104, { hops: true }],
           ["young_woman_joyful_gold", 264, 104, { ...LEFT, hops: true }],
           ["girl_joyful", 322, 82, { ...LEFT, hops: true, start: 2 }],
-        ],
+        ], { many: "glad" },
       ],
     ],
   ],
@@ -3699,7 +3699,7 @@ const OLD_TESTAMENT = {
           ["man_blue", 210, 108, LEFT],
           ["young_woman_standing_gold", 272, 108, LEFT],
           ["youth_rust", 324, 92, LEFT],
-        ],
+        ], { many: "calm" },
       ],
       [
         6,
@@ -3715,7 +3715,7 @@ const OLD_TESTAMENT = {
           ["elder_red", 104, 120, { talks: true }],
           ["saul_talking", 206, 118, { ...LEFT, bows: true }],
           ["man_blue", 290, 106, LEFT],
-        ],
+        ], { many: "calm" },
       ],
       [
         17,
@@ -3736,7 +3736,7 @@ const OLD_TESTAMENT = {
           ["young_woman_worried_rust", 256, 106, { ...LEFT, shakes: true }],
           ["man_green_sad", 316, 108, { ...LEFT, bows: true }],
         ],
-        { dark: 0.25 },
+        { many: "worried", dark: 0.25 },
       ],
       [
         20,
@@ -3747,7 +3747,7 @@ const OLD_TESTAMENT = {
           ["man_blue", 220, 108, LEFT],
           ["young_woman_standing_gold", 284, 106, LEFT],
         ],
-        { light: 120 },
+        { many: "calm", light: 120 },
       ],
     ],
   ],
@@ -3934,7 +3934,7 @@ const OLD_TESTAMENT = {
           ["young_man_troubled_blue", 184, 112, LEFT],
           ["man_green", 260, 108, { ...LEFT, talks: true }],
           ["man_blue", 318, 106, { ...LEFT, talks: true, start: 3 }],
-        ],
+        ], { many: "israel" },
       ],
     ],
   ],
@@ -3959,7 +3959,7 @@ const OLD_TESTAMENT = {
           ["soldier_standing", 204, 114, { comes: -1 }],
           ["soldier_standing", 266, 112, { comes: -1 }],
           ["man_green", 324, 106, { comes: -1 }],
-        ],
+        ], { many: "israel" },
       ],
       [
         9,
@@ -4443,7 +4443,7 @@ const OLD_TESTAMENT = {
           ["david_determined_sling", 118, 116, { comes: -1 }],
           ["soldier_standing", 198, 108, { comes: -1 }],
           ["man_blue", 266, 106, { comes: -1 }],
-        ],
+        ], { many: "israel" },
       ],
       [
         18,
@@ -4921,7 +4921,7 @@ const OLD_TESTAMENT = {
           ["solomon", 190, 120, LEFT],
           ["young_man_joyful_rust", 278, 108, { ...LEFT, hops: true }],
           ["girl_joyful", 330, 84, { ...LEFT, hops: true }],
-        ],
+        ], { many: "glad" },
       ],
       [
         50,
@@ -4984,7 +4984,7 @@ const OLD_TESTAMENT = {
           ["vegetable_basket", 202, 50, { y: 194, loop: "" }],
           ["girl_joyful", 254, 84, LEFT],
           ["young_man_joyful_rust", 310, 108, LEFT],
-        ],
+        ], { many: "glad" },
       ],
       [
         25,
@@ -5209,7 +5209,7 @@ const OLD_TESTAMENT = {
           ["man_green_sad", 212, 108],
           ["man_blue_sad", 268, 106, { talks: true }],
           ["youth_rust_sad", 320, 92],
-        ],
+        ], { many: "worried" },
       ],
       [
         16,
@@ -5220,7 +5220,7 @@ const OLD_TESTAMENT = {
           ["young_woman_worried_rust", 168, 106, { comes: -1 }],
           ["man_green_sad", 240, 108, { comes: -1 }],
           ["boy_standing", 300, 82, { comes: -1 }],
-        ],
+        ], { many: "worried" },
       ],
       [
         18,
@@ -5240,7 +5240,7 @@ const OLD_TESTAMENT = {
           ["man_green", 200, 108, { ...LEFT, talks: true }],
           ["youth_rust", 260, 94, { ...LEFT, hops: true }],
           ["old_man_joyful", 318, 104, { ...LEFT, hops: true }],
-        ],
+        ], { many: "calm" },
       ],
       [
         22,
@@ -5260,7 +5260,7 @@ const OLD_TESTAMENT = {
           ["king_red", 104, 118, { ...LEFT, comes: 1 }],
           ["soldier_standing", 208, 110, { ...LEFT, comes: 1 }],
           ["soldier_standing", 274, 110, { ...LEFT, comes: 1 }],
-        ],
+        ], { many: "israel" },
       ],
       [
         27,
@@ -5441,7 +5441,7 @@ const OLD_TESTAMENT = {
           ["soldier_standing", 254, 100, { ...LEFT, comes: 1 }],
           ["soldier_standing", 312, 104, { ...LEFT, comes: 1 }],
           ["youth_rust_sad", 70, 98, { shakes: true }],
-        ],
+        ], { many: "enemy" },
       ],
       [
         16,
@@ -5574,7 +5574,7 @@ const OLD_TESTAMENT = {
           ["young_woman_joyful_gold", 214, 106, { ...LEFT, hops: true }],
           ["old_man_joyful", 278, 106, { ...LEFT, hops: true }],
           ["girl_joyful", 328, 80, { ...LEFT, hops: true }],
-        ],
+        ], { many: "glad" },
       ],
     ],
   ],
@@ -5637,7 +5637,7 @@ const OLD_TESTAMENT = {
           ["king_red_sad", 112, 118, { bows: true }],
           ["man_green_sad", 194, 108, LEFT],
           ["soldier_standing", 292, 112, LEFT],
-        ],
+        ], { many: "enemy" },
       ],
       [
         14,
@@ -5664,7 +5664,7 @@ const OLD_TESTAMENT = {
           ["young_woman_joyful_blue", 188, 108, { ...LEFT, hops: true }],
           ["old_man_joyful", 256, 108, { ...LEFT, hops: true }],
           ["girl_joyful", 316, 84, { ...LEFT, hops: true }],
-        ],
+        ], { many: "glad" },
       ],
     ],
   ],
@@ -5721,7 +5721,7 @@ const OLD_TESTAMENT = {
           ["girl_scared", 250, 84],
           ["old_woman_grieving", 306, 102, LEFT],
         ],
-        { hush: true },
+        { many: "worried", hush: true },
       ],
       [
         4,
@@ -5752,7 +5752,7 @@ const OLD_TESTAMENT = {
           ["man_blue_sad", 262, 106, { comes: -1 }],
           ["youth_rust_sad", 316, 94, { comes: -1 }],
         ],
-        { hush: true },
+        { many: "worried", hush: true },
       ],
       [
         12,
@@ -5785,7 +5785,7 @@ const OLD_TESTAMENT = {
           ["man_green_sad", 194, 108, LEFT],
           ["old_woman_standing", 256, 104, LEFT],
           ["youth_rust", 314, 96, LEFT],
-        ],
+        ], { many: "calm" },
       ],
       [
         27,
@@ -5944,7 +5944,7 @@ const OLD_TESTAMENT = {
           ["elder_red", 184, 110, { ...LEFT, comes: 1 }],
           ["young_woman_standing_gold", 246, 106, { ...LEFT, comes: 1 }],
           ["boy_standing", 300, 82, { ...LEFT, comes: 1 }],
-        ],
+        ], { many: "calm" },
       ],
       [
         14,
@@ -5983,7 +5983,7 @@ const OLD_TESTAMENT = {
           ["david_king_standing", 96, 116, { bows: true }],
           ["zechariah_priest_neutral", 286, 112, { ...LEFT, talks: true }],
         ],
-        { behind: altar(190, 186, 1), light: 190 },
+        { many: "glad", behind: altar(190, 186, 1), light: 190 },
       ],
       [
         28,
@@ -5993,7 +5993,7 @@ const OLD_TESTAMENT = {
           ["young_woman_joyful_blue", 54, 106, { hops: true, start: 2 }],
           ["david_king_joyful", 132, 116, { hops: true }],
           ["priests_carry_ark", 262, 170, { y: 188, loop: "" }],
-        ],
+        ], { many: "glad" },
       ],
       [
         29,
@@ -6029,7 +6029,7 @@ const OLD_TESTAMENT = {
           ["bread_basket", 166, 48, { y: 194, loop: "" }],
           ["young_woman_joyful_gold", 226, 106, { ...LEFT, comes: 1 }],
           ["old_man_joyful", 290, 108, { ...LEFT, comes: 1 }],
-        ],
+        ], { many: "glad" },
       ],
       [
         4,
@@ -6113,7 +6113,7 @@ const OLD_TESTAMENT = {
           ["young_man_joyful_rust", 206, 108, { ...LEFT, hops: true, start: 3 }],
           ["young_woman_joyful_gold", 270, 108, LEFT],
           ["girl_joyful", 322, 82, { ...LEFT, hops: true, start: 2 }],
-        ],
+        ], { many: "glad" },
       ],
       [
         43,
@@ -6345,7 +6345,7 @@ const OLD_TESTAMENT = {
           ["gold_bowls", 156, 62, { y: 194, loop: "" }],
           ["man_blue", 222, 108, LEFT],
           ["elder_red", 288, 110, { ...LEFT, bows: true, start: 5 }],
-        ],
+        ], { many: "calm" },
       ],
       [
         5,
@@ -6366,7 +6366,7 @@ const OLD_TESTAMENT = {
           ["old_man_joyful", 200, 110, { ...LEFT, comes: 1 }],
           ["young_woman_joyful_gold", 266, 108, { ...LEFT, comes: 1 }],
           ["young_man_joyful_rust", 326, 106, { ...LEFT, comes: 1 }],
-        ],
+        ], { many: "glad" },
       ],
       [
         8,
@@ -6459,14 +6459,14 @@ const OLD_TESTAMENT = {
         [
           ["solomon", 88, 118, { comes: -1 }],
           ["tabernacle_sanctuary", 226, 120, { y: 176, loop: "" }],
-        ],
+        ], { many: "calm" },
       ],
       [
         6,
         "At God’s tent, Solomon gives a thousand offerings to the LORD.",
         "hills_dusk",
         [["solomon", 96, 118]],
-        { behind: altar(216, 184, 1), front: flames(216, 142, 0.5) },
+        { many: "calm", behind: altar(216, 184, 1), front: flames(216, 142, 0.5) },
       ],
       [
         7,
@@ -6603,7 +6603,7 @@ const OLD_TESTAMENT = {
           ["youth_rust_sad", 84, 98, { comes: -1, talks: true }],
           ["king_red_sad", 196, 120, { flip: true, becomes: "king_red_sad" }],
           ["man_green_sad", 288, 108, LEFT],
-        ],
+        ], { many: "worried" },
       ],
       [
         3,
@@ -6615,7 +6615,7 @@ const OLD_TESTAMENT = {
           ["young_woman_standing_blue", 188, 104, { ...LEFT, comes: 1 }],
           ["boy_standing", 242, 82, { ...LEFT, comes: 1 }],
           ["man_blue", 304, 108, { ...LEFT, comes: 1 }],
-        ],
+        ], { many: "worried" },
       ],
       [
         6,
@@ -6679,7 +6679,7 @@ const OLD_TESTAMENT = {
           ["soldier_standing", 206, 112, { ...LEFT, comes: 1 }],
           ["man_green", 266, 108, { ...LEFT, comes: 1 }],
           ["man_blue", 322, 106, { ...LEFT, comes: 1 }],
-        ],
+        ], { many: "israel" },
       ],
       [
         21,
@@ -6690,7 +6690,7 @@ const OLD_TESTAMENT = {
           ["man_green", 206, 106, { comes: -1 }],
           ["king_red", 128, 118, { comes: -1 }],
           ["soldier_standing", 56, 110, { comes: -1 }],
-        ],
+        ], { many: "israel" },
       ],
       [
         24,
@@ -6827,7 +6827,7 @@ const OLD_TESTAMENT = {
           ["boy_standing", 194, 82, { comes: -1 }],
           ["man_blue", 254, 108, { ...LEFT, comes: 1 }],
           ["old_man_joyful", 318, 106, { ...LEFT, comes: 1 }],
-        ],
+        ], { many: "glad" },
       ],
       [
         18,
@@ -6996,7 +6996,7 @@ const OLD_TESTAMENT = {
           ["man_green_sad", 236, 108, { comes: -1 }],
           ["youth_rust_sad", 306, 96, { comes: -1 }],
         ],
-        { hush: true },
+        { many: "worried", hush: true },
       ],
       [21, "The land rests for seventy years, just as God had told Jeremiah.", "quiet_landscape", [], {}],
       [
@@ -7019,7 +7019,7 @@ const OLD_TESTAMENT = {
           ["young_woman_joyful_gold", 208, 108, { comes: -1 }],
           ["boy_standing", 264, 82, { comes: -1 }],
           ["man_blue", 316, 108, { comes: -1 }],
-        ],
+        ], { many: "calm" },
       ],
     ],
   ],
@@ -7046,7 +7046,7 @@ const OLD_TESTAMENT = {
           ["gold_bowls", 142, 60, { y: 194, loop: "" }],
           ["man_green", 212, 108, { ...LEFT, comes: 1 }],
           ["donkey", 296, 90, { y: 190, comes: 1 }],
-        ],
+        ], { many: "glad" },
       ],
       [
         7,
@@ -7082,7 +7082,7 @@ const OLD_TESTAMENT = {
           ["elder_red", 92, 114, { bows: true }],
           ["man_green", 288, 108, { ...LEFT, comes: 1 }],
         ],
-        { behind: altar(192, 184, 1) },
+        { many: "calm", behind: altar(192, 184, 1) },
       ],
       [
         7,
@@ -7104,7 +7104,7 @@ const OLD_TESTAMENT = {
           ["temple_foundation", 180, 150, { loop: "" }],
           ["young_man_joyful_rust", 270, 108, { ...LEFT, hops: true }],
           ["girl_joyful", 324, 84, { ...LEFT, hops: true, start: 2 }],
-        ],
+        ], { many: "glad" },
       ],
       [
         12,
@@ -7168,7 +7168,7 @@ const OLD_TESTAMENT = {
           ["temple_foundation", 176, 150, { loop: "" }],
           ["man_green", 256, 108, { ...LEFT, comes: 1 }],
           ["young_man_joyful_rust", 316, 106, { ...LEFT, comes: 1 }],
-        ],
+        ], { many: "calm" },
       ],
       [
         3,
@@ -7368,7 +7368,7 @@ const OLD_TESTAMENT = {
           ["paul_praying", 262, 100, { ...LEFT, bows: true, start: 2 }],
           ["young_man_kneeling_rust", 322, 96, { ...LEFT, bows: true, start: 3 }],
         ],
-        { light: 106 },
+        { many: "calm", light: 106 },
       ],
       [
         7,
@@ -7380,7 +7380,7 @@ const OLD_TESTAMENT = {
           ["boy_standing", 206, 80, LEFT],
           ["elder_red", 268, 110, { talks: true, start: 4 }],
           ["man_blue", 330, 104, { ...LEFT, bows: true }],
-        ],
+        ], { many: "calm" },
       ],
       [
         9,
@@ -7391,7 +7391,7 @@ const OLD_TESTAMENT = {
           ["elder_red", 136, 112, { talks: true, start: 4 }],
           ["young_woman_crying_plum", 228, 106, { ...criesLeft, bows: true }],
           ["youth_rust_sad", 294, 94, criesLeft],
-        ],
+        ], { many: "worried" },
       ],
       [
         12,
@@ -7414,7 +7414,7 @@ const OLD_TESTAMENT = {
           ["girl_joyful", 156, 84, { y: 196, hops: true }],
           ["boy_standing", 214, 82, { y: 196, flip: true, hops: true, start: 2 }],
           ["young_woman_joyful_blue", 294, 108, { ...LEFT, hops: true, start: 3 }],
-        ],
+        ], { many: "glad" },
       ],
     ],
   ],
@@ -7430,7 +7430,7 @@ const OLD_TESTAMENT = {
           ["young_woman_standing_plum", 166, 106],
           ["elder_red_sad", 240, 110, { ...LEFT, bows: true }],
           ["youth_rust_sad", 306, 94, LEFT],
-        ],
+        ], { many: "worried" },
       ],
       [
         3,
@@ -7831,7 +7831,7 @@ const OLD_TESTAMENT = {
           ["mordecai_royal", 110, 118],
           ["young_man_joyful_rust", 216, 108, LEFT],
           ["young_man_standing", 280, 108, LEFT],
-        ],
+        ], { many: "glad" },
       ],
       [17, "The next day they rest. It is a day of feasting and joy!", feastOfJoy(CLOTH)],
       [

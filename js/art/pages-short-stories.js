@@ -5,7 +5,7 @@
 //   becomes: the face they change to on the page
 import { pressOn, theRace } from "./the-letters.js";
 import { backdrop, changes, paint, someone, storybook } from "./picture-book.js";
-import { FIRE_PILLAR, beam, moon, rain, shaded, starlight, sun } from "./scenery.js";
+import { FIRE_PILLAR, army, beam, crowd, moon, rain, shaded, starlight, sun } from "./scenery.js";
 
 const LEFT = { flip: true };
 
@@ -1366,12 +1366,20 @@ const IN_SKY = {
     ),
 };
 
+// many: how the crowd behind the people feels ("calm", "glad", "worried"), or whose army it is ("israel", "enemy").
+// Every other page sees the crowd from its other side, so it does not look the same each time.
+const manyPeople = (many, cast) => {
+  const drawn = (/israel|enemy/.test(many) ? army : crowd)(180, 156, 350, many);
+  return cast.length % 2 ? drawn : `<g transform="matrix(-1 0 0 1 360 0)">${drawn}</g>`;
+};
+
 // Draws one of them: something behind, the people, something in front, and a light or a darkness over it.
-export const drawScene = ([place, cast, { behind, front, light, dark, fire, wet, hush } = {}]) => [
+export const drawScene = ([place, cast, { many, behind, front, light, dark, fire, wet, hush } = {}]) => [
   backdrop(place, { hush }),
   ...(dark ? [paint(`<rect width="360" height="200" fill="#1c1a33" opacity="${dark}"/>`, { light: true })] : []),
   ...(light ? [paint(beam(light, 170), { light: true })] : []),
   ...(fire ? [paint(FIRE_PILLAR, { loop: "flicker" })] : []),
+  ...(many ? [paint(manyPeople(many, cast))] : []),
   ...(behind ? [paint(behind)] : []),
   ...cast.flatMap(([name, x, size, { becomes, ...options } = {}]) => {
     if (IN_SKY[name]) return paint(IN_SKY[name](x, 34), { loop: options.loop });

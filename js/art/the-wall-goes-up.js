@@ -58,7 +58,7 @@ export const NEHEMIAH = {
       [["king_red_arm_out", 112, 122, { talks: true }], ["nehemiah_joyful", 244, 118, { ...LEFT, hops: true, start: 3 }]]],
     [12, "Nehemiah rides around Jerusalem at night and looks over the broken wall.", { seconds: RIDES, parts: ridesByNight() }],
     [17, "Nehemiah asks the people to help, and they start to build.", "wall_ruined",
-      [["nehemiah_points", 92, 118, { talks: true }], ["man_blue", 194, 108, LEFT], ["young_woman_joyful_gold", 252, 104, { ...LEFT, hops: true, start: 5 }], ["youth_rust", 312, 94, { ...LEFT, hops: true, start: 5.5 }]]],
+      [["nehemiah_points", 92, 118, { talks: true }], ["man_blue", 194, 108, LEFT], ["young_woman_joyful_gold", 252, 104, { ...LEFT, hops: true, start: 5 }], ["youth_rust", 312, 94, { ...LEFT, hops: true, start: 5.5 }]], { many: "calm" }],
   ]],
   "NEH.3": ["Everyone builds the wall", [
     [1, "The priests build one gate. Next to them another family builds, and another, all the way around the city.", "wall_ruined",

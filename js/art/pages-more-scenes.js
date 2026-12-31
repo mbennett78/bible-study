@@ -124,7 +124,7 @@ const MORE_SCENES = {
           ["man_blue", 214, 108, { comes: -1 }],
           ["young_woman_worried_plum", 146, 106, { comes: -1 }],
           ["youth_rust_sad", 84, 94, { comes: -1 }],
-        ],
+        ], { many: "worried" },
       ],
       [
         5,
@@ -159,7 +159,7 @@ const MORE_SCENES = {
           ["young_woman_worried_plum", 262, 106, { ...LEFT, bows: true, start: 3 }],
           ["man_green_sad", 322, 106, LEFT],
         ],
-        { light: 96 },
+        { many: "worried", light: 96 },
       ],
       [
         8,
@@ -294,7 +294,7 @@ const MORE_SCENES = {
           ["grain_basket", 188, 54, { y: 194, loop: "" }],
           ["bread_basket", 236, 50, { y: 194, loop: "" }],
           ["old_man_joyful", 298, 110, { ...LEFT, hops: true, start: 2 }],
-        ],
+        ], { many: "glad" },
       ],
     ],
   },
@@ -1484,7 +1484,7 @@ const MORE_SCENES = {
           ["man_green", 194, 110, { ...LEFT, comes: 1 }],
           ["young_woman_joyful_gold", 262, 108, { ...LEFT, comes: 1 }],
           ["boy_standing", 318, 84, { ...LEFT, comes: 1 }],
-        ],
+        ], { many: "glad" },
       ],
       [
         4,
@@ -2435,7 +2435,7 @@ const MORE_SCENES = {
           ["man_green", 194, 110, LEFT],
           ["old_woman_standing", 256, 104, LEFT],
           ["girl_standing", 310, 82, LEFT],
-        ],
+        ], { many: "calm" },
       ],
     ],
   },
@@ -3230,7 +3230,7 @@ const MORE_SCENES = {
           ["man_blue", 208, 108, { ...LEFT, comes: 1 }],
           ["young_woman_standing_gold", 268, 104, { ...LEFT, comes: 1 }],
           ["old_man_joyful", 322, 106, LEFT],
-        ],
+        ], { many: "calm" },
       ],
       [
         11,
@@ -3239,7 +3239,7 @@ const MORE_SCENES = {
         [
           ["man_blue", 128, 112, { comes: -1 }],
           ["sick_man_standing_joyful", 234, 110, { ...LEFT, hops: true }],
-        ],
+        ], { many: "calm" },
       ],
       [
         13,
@@ -3519,7 +3519,7 @@ const MORE_SCENES = {
           ["man_blue", 224, 108, { ...LEFT, comes: 1 }],
           ["young_woman_joyful_gold", 282, 104, { ...LEFT, comes: 1 }],
           ["boy_standing", 328, 80, { ...LEFT, comes: 1 }],
-        ],
+        ], { many: "glad" },
       ],
       [
         21,
@@ -4581,7 +4581,7 @@ const MORE_SCENES = {
           ["young_woman_joyful_gold", 138, 106, { bows: true }],
           ["man_green", 222, 108, LEFT],
           ["girl_joyful", 288, 84, { ...LEFT, hops: true }],
-        ],
+        ], { many: "glad" },
       ],
     ],
   },
@@ -5048,7 +5048,7 @@ const MORE_SCENES = {
           ["jesus", 180, 122, { talks: true }],
           ["andrew", 82, 106],
           ["philip_apostle", 274, 106, LEFT],
-        ],
+        ], { many: "calm" },
       ],
       [
         20,
@@ -5236,7 +5236,7 @@ const MORE_SCENES = {
           ["man_green", 192, 108],
           ["elder_red_sad", 290, 114, LEFT],
         ],
-        { behind: tent(318, 166, 0.8) },
+        { many: "worried", behind: tent(318, 166, 0.8) },
       ],
       [
         2,
@@ -5247,7 +5247,7 @@ const MORE_SCENES = {
           ["young_woman_standing_gold", 190, 106, LEFT],
           ["youth_rust", 254, 94, LEFT],
           ["man_blue", 314, 108, LEFT],
-        ],
+        ], { many: "calm" },
       ],
       [
         4,
@@ -5309,7 +5309,7 @@ const MORE_SCENES = {
           ["campfire", 180, 66, { y: 194 }],
           ["man_blue_sad", 262, 108, LEFT],
           ["youth_rust_sad", 318, 92, LEFT],
-        ],
+        ], { many: "worried" },
       ],
       [
         21,
@@ -5330,7 +5330,7 @@ const MORE_SCENES = {
           ["young_woman_crying_plum", 246, 106, { flip: true, mood: "cry" }],
           ["man_green_sad", 312, 108, LEFT],
         ],
-        { hush: true },
+        { many: "worried", hush: true },
       ],
       [
         32,
@@ -5348,7 +5348,7 @@ const MORE_SCENES = {
         "“Behold, I will rain down bread from heaven for you,” the LORD tells Moses. Each day the people can go out and gather enough for that day.",
         "wilderness_desert_road",
         [["moses_staff_solemn", 180, 120]],
-        { light: 180, behind: tent(312, 168, 0.9) },
+        { many: "calm", light: 180, behind: tent(312, 168, 0.9) },
       ],
       [
         15,
@@ -5360,7 +5360,7 @@ const MORE_SCENES = {
           ["man_green", 252, 108, LEFT],
           ["girl_standing", 314, 84, { ...LEFT, hops: true }],
         ],
-        { behind: tent(330, 160, 0.8) },
+        { many: "calm", behind: tent(330, 160, 0.8) },
       ],
       [
         19,
@@ -5425,7 +5425,7 @@ const MORE_SCENES = {
           ["man_blue_angry", 180, 108, { ...LEFT, talks: true }],
           ["young_woman_worried_rust", 248, 106, { ...LEFT, talks: true, start: 2.5 }],
           ["youth_rust_sad", 312, 94, LEFT],
-        ],
+        ], { many: "worried" },
       ],
       [
         4,
@@ -5598,7 +5598,7 @@ const MORE_SCENES = {
           ["young_woman_standing_gold", 268, 106, LEFT],
           ["peter_open", 326, 106, LEFT],
         ],
-        { light: 104 },
+        { many: "calm", light: 104 },
       ],
       [
         39,
@@ -5630,7 +5630,7 @@ const MORE_SCENES = {
           ["old_man_joyful", 284, 106, { ...LEFT, hops: true, start: 3 }],
           ["girl_joyful", 332, 82, { ...LEFT, hops: true, start: 2 }],
         ],
-        { light: 160 },
+        { many: "glad", light: 160 },
       ],
     ],
   },
@@ -5678,13 +5678,13 @@ const MORE_SCENES = {
           ["young_woman_standing_gold", 206, 106, { ...LEFT, comes: -1 }],
           ["man_blue", 266, 108, LEFT],
           ["old_man_joyful", 322, 106, { ...LEFT, hops: true }],
-        ],
+        ], { many: "calm" },
       ],
       [
         25,
         "In the crowd is a woman who has been sick for twelve years. She has spent all her money on doctors, but she has only gotten worse.",
         "ancient_city_street",
-        [["young_woman_ill_plum", 180, 114]],
+        [["young_woman_ill_plum", 180, 114]], { many: "calm" },
       ],
       [
         30,
@@ -5988,7 +5988,7 @@ const MORE_SCENES = {
           ["young_woman_joyful_gold", 146, 108],
           ["boy_standing", 210, 86, { hops: true, start: 3 }],
           ["joshua", 286, 116, { ...LEFT, talks: true, start: 2.4 }],
-        ],
+        ], { many: "glad" },
       ],
       [
         2,
@@ -6243,7 +6243,7 @@ const MORE_SCENES = {
           ["girl_joyful", 196, 86],
           ["old_man_joyful", 254, 108, LEFT],
           ["man_green", 318, 110, LEFT],
-        ],
+        ], { many: "glad" },
       ],
     ],
   },
@@ -6435,7 +6435,7 @@ const MORE_SCENES = {
           ["woman_at_well", 172, 108, { ...LEFT, talks: true }],
           ["man_green", 242, 110, { ...LEFT, bows: true }],
           ["young_woman_joyful_blue", 308, 106, { ...LEFT, hops: true }],
-        ],
+        ], { many: "glad" },
       ],
       [
         42,

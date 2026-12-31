@@ -72,7 +72,7 @@ export const GROWING_GOSPELS = {
         ["girl_standing", 122, 80],
         ["man_green", 252, 104, LEFT],
         ["old_woman_standing", 318, 100, LEFT],
-      ], { light: 180 }],
+      ], { many: "calm", light: 180 }],
     ],
   },
   "MAT.15": {
@@ -91,7 +91,7 @@ export const GROWING_GOSPELS = {
         ["philip_apostle_worried", 96, 110, { talks: true }],
         ["andrew", 166, 108, { shakes: true }],
         ["jesus", 262, 122, LEFT],
-      ]],
+      ], { many: "calm" }],
       [39, "Now nobody has to walk home hungry. Jesus sends the people on their way, and He sails across the lake.", "sea_of_galilee", [
         ["jesus", 96, 122],
         ["young_woman_joyful_gold", 200, 106, LEFT],
@@ -208,7 +208,7 @@ export const GROWING_GOSPELS = {
         ["old_woman_standing", 200, 104, { ...LEFT, bows: true }],
         ["man_blue", 256, 108, LEFT],
         ["elder_red", 314, 106, LEFT],
-      ]],
+      ], { many: "worried" }],
       [12, "They go from place to place and tell people to turn back to God. Many sick people are made well!", "village_road", [
         ["peter_open", 78, 110, { talks: true }],
         ["andrew", 146, 108],
@@ -238,7 +238,7 @@ export const GROWING_GOSPELS = {
         ["young_woman_standing_gold", 242, 104, comesLeft],
         ["boy_standing", 290, 82, comesLeft],
         ["old_man_joyful", 334, 102, comesLeft],
-      ]],
+      ], { many: "glad" }],
       [46, "Jesus sends His friends ahead in the boat. Then He goes up on a mountain to pray.", "hills_night", [["jesus_praying", 180, 118]], { light: 180 }],
       [48, "Out on the lake, the wind is against them. They row and row, and it is very hard.", { seconds: SECONDS, parts: strongWind() }],
       [49, "Then Jesus comes to them, walking on the water! They are terrified. “Take courage! It is I. Do not be afraid,” He says.", { seconds: SECONDS, parts: comesInTheNight() }],
@@ -298,7 +298,7 @@ export const GROWING_GOSPELS = {
         ["john_apostle", 94, 106, { y: 194, comes: -1 }],
         ["peter_open", 226, 110, { y: 195, comes: -1 }],
         ["jesus", 166, 122, { comes: -1 }],
-      ]],
+      ], { many: "calm" }],
       [12, "At the gate they meet people who are very sad. A young man has died, and they are carrying him out of the town. He was his mother’s only son.", "ancient_fortress_gate", [
         ["old_woman_grieving", 70, 102, { mood: "cry" }],
           ["widow_nain", 134, 108, { mood: "cry" }],
@@ -475,7 +475,7 @@ export const GROWING_GOSPELS = {
         ["young_woman_joyful_blue", 222, 106, LEFT],
         ["boy_standing", 270, 84, hopsLeft()],
         ["old_man_joyful", 322, 106, LEFT],
-      ]],
+      ], { many: "glad" }],
       [23, "Then they go back to cheer up the new believers. In every church they choose leaders, and they pray for them.", "home_room", [
         ["paul_praying", 98, 108, { bows: true }],
         ["man_blue", 164, 110, { bows: true }],
@@ -501,7 +501,7 @@ export const GROWING_GOSPELS = {
         ["paul", 140, 116, { comes: -1, talks: true }],
         ["elder_red", 232, 112, LEFT],
         ["old_man_joyful", 302, 108, hopsLeft(3)],
-      ]],
+      ], { many: "glad" }],
       [13, "Then James speaks. “Brothers, listen to me!” he says. We should not make it hard for people of other nations who are turning to God.", "home_room", [
         ["reuben", 106, 118, { talks: true }],
         ["peter_open", 206, 112, LEFT],
@@ -583,7 +583,7 @@ export const GROWING_GOSPELS = {
         ["man_blue", 200, 108, { ...LEFT, comes: 1, talks: true }],
         ["young_woman_worried_gold", 262, 104, comesLeft],
         ["boy_standing", 318, 82, comesLeft],
-      ]],
+      ], { many: "calm" }],
       [43, "“I must preach the good news of the kingdom of God to the other towns as well,” Jesus says. And so He goes on, from town to town.", "hills_road", [
         ["man_blue", 56, 106],
         ["young_woman_joyful_gold", 116, 104],
