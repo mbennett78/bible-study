@@ -56,7 +56,7 @@ export const BIG_STORIES = [
     cover: 17,
     pages: [
       ["MAT 21:7", "Jesus rides into Jerusalem on a donkey. People lay cloaks and branches on the road and shout, “Hosanna!”"],
-      ["JHN 13:1", "Jesus knows that He will soon leave His friends. He loves them to the very end. He kneels down and washes their feet."],
+      ["JHN 13:10", "Jesus knows that He will soon leave His friends. He loves them to the very end. He kneels down and washes their feet."],
       ["LUK 22:19", "At supper Jesus gives thanks for the bread and shares it. “This is My body, given for you; do this in remembrance of Me.”"],
       "JHN 13:31",
       "MAT 26:36",

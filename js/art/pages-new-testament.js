@@ -631,7 +631,7 @@ const supper = (chapter) =>
       {
         from: { "JHN.13": 1 },
         words:
-          "Jesus kneels down and washes the feet of His disciples. Peter does not want Him to, but Jesus tells him it matters.",
+          "So Jesus washes Peter’s feet too, and He dries them with the towel.",
         seconds: 11,
         parts: [backdrop("jesus_washes_peter_feet")],
       },

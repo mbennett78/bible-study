@@ -1,5 +1,6 @@
 // The kids' picture books for the Old Testament. Tools: js/art/picture-book.js and scenery.js.
 // Each page follows its passage, in order. God is never drawn as a person.
+import { jumpsForJoy } from "./acting.js";
 import { upTheMountain } from "./abraham-and-isaac.js";
 import { jarsOfOil } from "./elisha-and-the-oil.js";
 import { bonesRattle } from "./the-prophets.js";
@@ -38,6 +39,8 @@ import {
   waterLifts,
   windAndCalm,
   FAMILY_SECONDS,
+  KIND_SECONDS,
+  OUT_SECONDS,
   FOOD_SECONDS,
   PARADE_SECONDS,
   ROOF_SECONDS,
@@ -49,6 +52,7 @@ import {
   familyGoesIn,
   gatheringFood,
   longWait,
+  rainbowInTheClouds,
   roofLifts,
   springsBurst,
   toldToComeOut,
@@ -147,6 +151,7 @@ import {
   shaded,
   shadow,
   starlight,
+  sun,
   table,
   tent,
   tower,
@@ -378,8 +383,8 @@ const noah = (chapter) =>
           backdrop("hill_country_olive_fig_trees"),
           put("noahs_ark", 244, 184, 172),
           someone("noah_relieved_joy", 62, { size: 114 }),
-          put("noah_son_green_joyful", 118, 190, 100, HOPS),
-          put("noah_son_gold_joyful", 164, 196, 100, { ...HOPS, wait: 1 }),
+          jumpsForJoy(put("noah_son_green_joyful", 118, 190, 100), 9, 1, 0.6),
+          jumpsForJoy(put("noah_son_gold_joyful", 164, 196, 100), 9, 1.4, 0.7),
         ],
       },
       {
@@ -399,7 +404,7 @@ const noah = (chapter) =>
         from: { "GEN.7": 9 },
         words:
           "Here come the donkeys, the lions and the foxes! Every kind of animal comes, and every kind of bird.",
-        seconds: PARADE_SECONDS,
+        seconds: KIND_SECONDS,
         parts: everyKind(),
       },
       {
@@ -504,7 +509,7 @@ const noah = (chapter) =>
         from: { "GEN.8": 18 },
         words:
           "Out they all come, onto dry ground! First come the people, and then the animals, one kind after another.",
-        seconds: PARADE_SECONDS,
+        seconds: OUT_SECONDS,
         parts: everyoneOut(),
       },
       {
@@ -516,9 +521,9 @@ const noah = (chapter) =>
           paint(altar(214, 184, 1)),
           paint(flames(214, 140, 0.7), { loop: "flicker" }),
           someone("noah_praying", 128, { size: 116 }),
-          someone("noahs_wife_joyful", 52, { size: 104 }),
+          someone("noahs_wife_calm", 52, { size: 104 }),
           someone("noah_son_blue_joyful", 280, { size: 106, flip: true }),
-          someone("noah_daughter_teal_joyful", 328, { size: 100, flip: true }),
+          someone("noah_daughter_teal_calm", 328, { size: 100, flip: true }),
         ],
       },
       {
@@ -528,13 +533,19 @@ const noah = (chapter) =>
         seconds: 14,
         parts: [
           backdrop("green_pasture"),
-          put("wheat_and_barley", 60, 194, 92, { loop: "sway" }),
-          put("wheat_and_barley", 308, 194, 92, { loop: "sway", wait: 2 }),
-          someone("boy_standing", 150, { size: 86 }),
-          someone("young_woman_standing_gold", 212, { size: 106, flip: true }),
-          paint(shadow(0.55), { at: mornings }),
-          paint(starlight(20, 60), { at: mornings }),
-          paint(moon(300, 34), { at: mornings }),
+          paint(sun(58, 34, 17), { at: leaves(48, 68) }),
+          // The grain comes up and grows ripe; then one evening comes, as the words say "day and night".
+          ...[60, 308].map((x, i) =>
+            together([put("wheat_and_barley", x, 194, 92, { loop: "sway", wait: i * 2 })], {
+              around: [x, 194],
+              at: { "0-6": [0, 0, 1, 0.3], "44-100": [0, 0, 1, 1] },
+            }),
+          ),
+          someone("noah_son_green_calm", 146, { size: 106 }),
+          someone("noah_daughter_green_calm", 214, { size: 100, flip: true }),
+          paint(shadow(0.5), { at: shows(50, 78) }),
+          paint(starlight(20, 60), { at: shows(64, 86) }),
+          paint(moon(300, 34), { at: shows(62, 82) }),
         ],
       },
     ],
@@ -1242,12 +1253,12 @@ const rainbow = (chapter) =>
         seconds: 9,
         parts: [
           backdrop("mountain_after_flood"),
-          paint(altar(180, 180, 0.8)),
-          paint(flames(180, 142, 0.5), { loop: "flicker" }),
-          someone("noah_praying", 104, { size: 104 }),
-          someone("noahs_wife_joyful", 40, { size: 98 }),
-          someone("noah_son_green_joyful", 250, { flip: true, size: 102 }),
-          someone("noah_daughter_green_joyful", 316, { size: 96, flip: true }),
+          someone("noah_son_blue_calm", 236, { size: 72, y: 160 }),
+          someone("noah_daughter_teal_calm", 268, { size: 68, y: 161, flip: true }),
+          put("sheep_walk_b", 316, 166, 34, { loop: "nod" }),
+          someone("noah_calm", 128, { size: 114 }),
+          someone("noahs_wife_calm", 66, { size: 104, y: 190 }),
+          someone("noah_daughter_green_calm", 316, { size: 100, flip: true }),
         ],
       },
       {
@@ -1260,7 +1271,7 @@ const rainbow = (chapter) =>
           paint(beam(180, 190)),
           put("camel", 42, 180, 84, { loop: "breathe" }),
           someone("noah_relieved_joy", 128, { size: 114 }),
-          someone("noahs_wife_joyful", 192, { size: 100 }),
+          someone("noahs_wife_calm", 192, { size: 100 }),
           someone("noah_son_gold_joyful", 246, { size: 104, flip: true }),
           put("lamb", 292, 196, 48, HOPS),
           put("fox", 330, 194, 52, { flip: true, loop: "breathe" }),
@@ -1271,7 +1282,7 @@ const rainbow = (chapter) =>
         words:
           "God puts a rainbow in the clouds. It is the sign of His promise never to flood the whole earth again.",
         seconds: 12,
-        parts: [backdrop("noah_rainbow")],
+        parts: rainbowInTheClouds(),
       },
       {
         from: 20,
