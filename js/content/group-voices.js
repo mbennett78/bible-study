@@ -1282,7 +1282,7 @@ export const GROUP_VOICES = {
         verses: "1-21",
         title: "Words for everyone",
         quote: "And God spoke all these words:",
-        read: "In Exodus 19 and 20, Israel reaches Mount Sinai, and God speaks the Ten Commandments. The whole camp is standing there. It isn't a secret for the priests, or a private word to a king. Farmers hear it, and so do servants, mothers and children.\nLater God writes it down, on stone. And Moses writes, too, so that he can read it to the people (24:4, 7).\nIn that part of the world, most people couldn't read. The Egyptians used hundreds of little pictures for their writing, and it took years of school to learn them. So reading was mostly for a few trained people, and everyone else had to take their word for it.\nThis study compares words that are kept for a few people with words that are given to everybody. As you read, notice who is there to hear.",
+        read: "In Exodus 19 and 20, Israel reaches Mount Sinai, and God speaks the Ten Commandments. “I am the LORD your God,” He begins, “who brought you out of the land of Egypt.” The whole camp is there to hear it. It isn't a secret for the priests, or a private word to a king.\nThe people are so afraid that they ask Moses to speak to them instead of God (20:18–19).\nLater God writes it down, on stone. And Moses writes, too, so that he can read it to the people (24:4, 7).\nIn that part of the world, most people couldn't read. Reading was mostly for a few trained people, and everyone else had to take their word for it.\nThis study compares words that are kept for a few people with words that are given to everybody. As you read, notice who is there to hear.",
         asks: [
           ["Look closely", "Read Exodus 20:1–21. Who hears God speak, and what do they do?"],
           ["Then and now", "What does a person need today in order to read and understand the Bible for themselves?"],
@@ -1328,7 +1328,7 @@ export const GROUP_VOICES = {
         verses: "28-36",
         title: "The danger you knew about",
         quote: "But if the ox has a habit of goring, and its owner has been warned yet does not restrain it",
-        read: "Exodus 21 to 24 is the first long set of laws that God gives to Israel after the Ten Commandments. Some of them are hard to read today, and we should be honest about that. In chapter 24, the people promise to obey, and Moses seals the covenant with blood.\nMany of the laws are about accidents. One of them is about an ox. If an ox kills somebody, and nobody could have known that it would, its owner isn't to blame. But what if the ox had done it before? What if people had warned him, and he let it walk around anyway? Then he has to answer for it.\nA few verses later there's a man who digs a hole and doesn't cover it.\nThis study compares waiting until someone gets hurt with taking care of a danger that you already know about. As you read, look for what each owner knew.",
+        read: "Exodus 21 to 24 is the first long set of laws that God gives to Israel after the Ten Commandments. Some of them are hard to read today, and we should be honest about that. In chapter 24, the people promise to obey, and Moses seals the covenant with blood.\nMany of the laws are about accidents. One of them is about an ox. If an ox kills somebody, and nobody could have known that it would, its owner isn't to blame. But what if the ox had done it before? What if people had warned him, and he let it walk around anyway? Then he could be put to death, or have to pay whatever is asked for his life (21:29–30).\nA few verses later there's a man who digs a hole and doesn't cover it.\nThis study compares waiting until someone gets hurt with taking care of a danger that you already know about. As you read, look for what each owner knew.",
         asks: [
           ["Look closely", "Read Exodus 21:28–36. What makes the difference between an accident and something that the owner has to answer for?"],
           ["Then and now", "Which safety rules do you live with every day, and what do you think happened before they were made?"],
@@ -4026,7 +4026,7 @@ export const GROUP_VOICES = {
           ["Compare", "What does Zacchaeus say that he will do, and what had Jesus already done for him?"],
           [
             "Your own life",
-            "Is there someone to whom you've said sorry, but haven't yet made it right?",
+            "To whom have you said sorry, but not yet made it right?",
             "It may be something small, such as a thing that you borrowed or a promise that you forgot.",
           ],
           ["Pull it together", "How can making something right help to heal the person who did the harm, too?"],
@@ -5157,7 +5157,7 @@ export const GROUP_VOICES = {
         verses: "7-14",
         title: "Standing up for the guilty",
         quote: "But Moses sought the favor of the LORD his God",
-        read: "Exodus 32 to 34 is one of the saddest parts of the story, and one of the kindest. Moses is up on the mountain with God, and it's taking a long time. The people get tired of waiting. They ask Aaron for a god that they can see, and he makes them a calf out of gold. Only weeks before, they'd promised to obey.\nGod is angry, and He tells Moses about it. Moses is angry, too, when he sees it. He breaks the stone tablets. About three thousand people die that day, and later there's a plague. It's hard to read, and the Bible doesn't hide it. Sin is serious.\nBut listen to Moses in between. He doesn't say that they aren't so bad. He says, “Oh, what a great sin these people have committed!” And then he asks God to forgive them.\nThis study compares walking away from guilty people with standing before God for them. As you read, notice what Moses is willing to give up.",
+        read: "Exodus 32 to 34 is one of the saddest parts of the story, and one of the kindest. Moses is up on the mountain with God, and it's taking a long time. The people get tired of waiting. They ask Aaron for a god that they can see, and he makes them a calf out of gold. Only weeks before, they'd promised to obey.\nGod is angry, and He tells Moses about it. Moses pleads for them, and God relents. He doesn't destroy them (32:14). Then Moses goes down and sees it for himself, and he is angry, too. He breaks the stone tablets. About three thousand people die that day, and later there's a plague. It's hard to read, and the Bible doesn't hide it. Sin is serious.\nBut listen to Moses in between. He doesn't say that they aren't so bad. He says, “Oh, what a great sin these people have committed!” And then he asks God to forgive them.\nThis study compares walking away from guilty people with standing before God for them. As you read, notice what Moses is willing to give up.",
         asks: [
           ["Look closely", "Read Exodus 32:7–14 and 32:30–32. What does Moses ask God for, and what reasons does he give?"],
           ["What it means", "What does it take to say that something is a great sin, and still ask for mercy?"],
@@ -5238,7 +5238,7 @@ export const GROUP_VOICES = {
         },
         side: {
           before: 5,
-          title: "“What difference will it make?”",
+          title: "What difference will it make?",
           read: "Andrew's question is a very natural one. We look at how much is needed, and we look at what we've got, and we'd rather not embarrass ourselves.\nThe women with the goat hair didn't have any gold, as far as we're told. They had a skill, and they used it. The boy had his lunch. God used both of them.\nTheirs is the way to follow. He isn't asking us to bring what somebody else has. He asks for what's in our hands, and for a willing heart, and He takes care of what happens after that. We may never see where it ends up. That's all right. The priests who served God in that tent stood under a roof that somebody's grandmother may have spun.",
         },
         live: {
@@ -5252,7 +5252,7 @@ export const GROUP_VOICES = {
         heading: "Look closely",
         at: "EXO.40",
         verses: "16-38",
-        title: "God moves in",
+        title: "God comes to stay",
         quote: "Then the cloud covered the Tent of Meeting, and the glory of the LORD filled the tabernacle.",
         read: "Exodus 38 to 40 is the end of the book. The last pieces are finished, and everything is counted. The priests' clothes are sewn. Moses looks over all the work, and he blesses the people who did it. Then, on the first day of a new year, he puts the tent up.\nAnd God comes. The cloud covers the tent, and His glory fills it, so that even Moses can't go in.\nRemember what God said before any of it was made. “I will dwell among the Israelites and be their God” (29:45). That's why He brought them out of Egypt. He wasn't looking for a building. He wanted to live with them, right there in the middle of the camp, with the cooking fires and the crying babies.\nThis study compares keeping God in one special place with living every day in His company. As you read, notice where the cloud is, and when.",
         asks: [
@@ -6377,7 +6377,7 @@ export const GROUP_VOICES = {
         verses: "1-8",
         title: "The view from the bottom of the mountain",
         quote: "we do not know what has happened to him!",
-        read: "In Exodus 32 to 34, two things are happening at the same time. At the top of the mountain, God is giving Moses the plans for a tent, because He wants to live with His people. At the bottom, the people are looking up at a cloud, and nobody has come down.\nIt's been weeks. “We do not know what has happened to him!” they say. So they fill in the blank themselves. They decide that Moses is gone, and they make a god that they can see.\nIf they could have seen the top of the mountain, they'd have known that God was planning something good for them. But they couldn't. All they had was His promise.\nThis study looks at waiting from both places. It compares filling the silence with our own story and trusting God in the part that we can't see. As you read, notice what the people know, and what they only guess.",
+        read: "In Exodus 32 to 34, two things are happening at the same time. At the top of the mountain, God is giving Moses the plans for a tent, because He wants to live with His people. At the bottom, the people are looking up at a cloud, and nobody has come down.\nIt's been weeks. “We do not know what has happened to him!” they say. So they fill in the blank themselves. They decide that Moses is gone, and they make a god that they can see.\nIf they could have seen the top of the mountain, they'd have known that God was planning something good for them. But they couldn't. They did have His promise. They also had His command not to make idols (20:4), and they'd said that they would obey (24:3).\nThis study looks at waiting from both places. It compares filling the silence with our own story and trusting God in the part that we can't see. As you read, notice what the people know, and what they only guess.",
         asks: [
           ["Look closely", "Read Exodus 32:1–8. What do the people know for sure, and what do they decide without knowing?"],
           ["Step inside", "You're standing in the camp, and it's been more than a month. What are people around you saying?"],
@@ -6455,7 +6455,7 @@ export const GROUP_VOICES = {
         side: {
           before: 5,
           title: "One more thing, or the one thing",
-          read: "From where Martha stood, there was too much to do and nobody to help. From where Jesus sat, there was a friend whom He'd come to see.\nMore looks good. It looks generous and hard-working. That's why it's so easy to miss when it gets in the way. The workers in Exodus couldn't build, because of all the gifts for the building.\nKnowing what is enough is the way to follow. It isn't about being lazy, or giving less than we should. Israel gave with all their hearts, and Moses blessed them for it (39:43). But he kept his eyes on what God had asked them to do. When you don't know what to cut, start where Mary did. Sit down first and listen. It helps you to see the rest.",
+          read: "From where Martha stood, there was too much to do and nobody to help. From where Jesus sat, there was a friend whom He'd come to see.\nMore looks good. It looks generous and hard-working. That's why it's so easy to miss when it gets in the way. The workers in Exodus had to leave the building, because of all the gifts for it.\nKnowing what is enough is the way to follow. It isn't about being lazy, or giving less than we should. Israel gave with all their hearts, and Moses blessed them for it (39:43). But he kept his eyes on what God had asked them to do. When you don't know what to cut, start where Mary did. Sit down first and listen. It helps you to see the rest.",
         },
         live: {
           try: "Take one thing off your list this week, and don't put another in its place.",

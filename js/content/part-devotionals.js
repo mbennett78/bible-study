@@ -241,7 +241,7 @@ export const PARTS = {
       side: {
         before: 5,
         title: "The storehouse, or the One who gives",
-        read: "Pharaoh had cities full of grain, and it didn't make him kind, or safe, or thankful. Some of the Israelites tried to make a little storehouse of their own. By morning it had maggots in it.\nAgur asks for his portion, and he leaves the rest with God. He isn't being careless. He just doesn't want his full cupboard to do God's job.\nHis is the way to follow. God isn't against saving. On the sixth day He told them to gather twice as much, and it kept perfectly well. Joseph once stored up grain for seven years, because God had shown him that he should. The question is what we lean on. A cupboard can be empty next week. God fed them for forty years.",
+        read: "Pharaoh had cities full of grain, and it didn't make him kind, or safe, or thankful. Some of the Israelites tried to make a little storehouse of their own. By morning it had maggots in it.\nAgur asks for his portion, and he leaves the rest with God. He isn't being careless. He just doesn't want his full cupboard to do God's job.\nHis is the way to follow. God isn't against saving. On the sixth day He told them to gather twice as much, and it kept perfectly well. Joseph once stored up grain for seven years, because God had shown him that a famine was coming. The question is what we lean on. A cupboard can be empty next week. God fed them for forty years.",
       },
       live: {
         try: "Before you shop this week, make a meal from what you already have. Share it if you can.",
