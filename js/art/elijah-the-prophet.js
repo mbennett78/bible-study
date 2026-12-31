@@ -167,8 +167,8 @@ const PLOWS = 12;
 const cloak = (x, y, size, opts = {}) => put("elijah_cloak", x, y + size, size, { ...air, ...still, around: [x, y], ...opts });
 const ELISHA = 200;
 const cloakOnElisha = () => at("green_pasture",
-  paint(`<g stroke="#8a6234" stroke-width="5" stroke-linecap="round" opacity=".75"><path d="M130 186 H 352 M140 196 H 352"/></g>`),
-  put("ox", 322, 188, 92, still), put("ox", 288, 194, 96, { loop: "breathe" }),
+  paint('<image href="img/kids/plowed_field.webp" x="60" y="136" width="324" height="66"/>'),
+  put("ox", 322, 184, 92, still), put("ox", 288, 190, 96, { loop: "breathe" }), paint(prop("plow", 212, 148, 80, 49)),
   someone("elisha_startled", ELISHA, { size: 108 }),
   someone("elijah", 82, { size: 116 }),
   cloak(ELISHA, 128, 62, { held: [0, 0, 1], at: timeline(PLOWS)([0, 1.6, 2.2, 3.4, PLOWS], (t) => (t < 2 ? [-104, -10, t < 1 ? 0 : 1, 0.7, -30] : t < 3 ? [-58, -46, 1, 1, -16] : [0, 0, 1])) }),

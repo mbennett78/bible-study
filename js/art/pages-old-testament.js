@@ -1666,7 +1666,7 @@ const kingDavid = (chapter) =>
         parts: [
           backdrop("wilderness_desert_road"),
           someone("david_king_standing", 92, { size: 118, talks: true }),
-          put("ark_of_covenant_gold", 212, 190, 98),
+          put("ark_of_covenant_gold", 212, 178, 98),
           someone("man_green", 306, { size: 102, flip: true }),
         ],
       },
@@ -1677,10 +1677,9 @@ const kingDavid = (chapter) =>
         parts: [
           town(),
           paint(crowd(180, 150, 340, "glad")),
-          put("ark_of_covenant_gold", 270, 176, 82),
-          someone("david_king_joyful", 156, { size: 122 }),
-          someone("young_woman_joyful_plum", 48, { size: 92 }),
-          someone("youth_rust", 322, { size: 88, flip: true }),
+          put("priests_carry_ark", 106, 192, 172, { loop: "", comes: -1 }),
+          someone("david_king_joyful", 246, { size: 122 }),
+          someone("young_woman_joyful_plum", 326, { size: 92, flip: true }),
         ],
       },
     ],

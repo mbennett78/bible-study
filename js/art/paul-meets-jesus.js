@@ -16,14 +16,14 @@ const BARNABAS = "man_blue";
 
 /* ---------- On the road ---------- */
 const ROAD = 12;
-const onTheWay = () => downTheRoad(ROAD, DESERT_ROAD, [["man_green", 70, 106], ["thomas_red", 152, 100, 190], ["paul_angry", 232, 108]]);
+const onTheWay = () => downTheRoad(ROAD, DESERT_ROAD, [["man_green", 70, 106], ["friend_red", 152, 100, 190], ["paul_angry", 232, 108]]);
 const FLASH = 12;
 // The light comes all at once, then stays.
 const lightFromHeaven = (sudden) => at("road_to_damascus",
   paint(beam(270, 260, "#fff8dc"), { held: [0, 0, 0.55], at: timeline(FLASH)(sudden ? [0, 0.8, 1.1, 1.8, 3, FLASH] : fromTo(0, FLASH, 12), sudden ? (t) => [0, 0, t < 1 ? 0 : t < 2 ? 1 : 0.55] : (t) => [0, 0, 0.5 + 0.18 * Math.sin(t * 1.05)]) }),
 );
 const LED = 13;
-const ledByTheHand = () => at("ancient_fortress_gate", ...traveling(LED, [["man_green_sad", 172 - 200, 108, 196], ["paul_blind", 120 - 200, 108, 194], ["thomas_red", 64 - 200, 102, 192]], 200, [0.2, 11], { step: 0.62 }));
+const ledByTheHand = () => at("ancient_fortress_gate", ...traveling(LED, [["man_green_sad", 172 - 200, 108, 196], ["paul_blind", 120 - 200, 108, 194], ["friend_red", 64 - 200, 102, 192]], 200, [0.2, 11], { step: 0.62 }));
 
 /* ---------- Ananias ---------- */
 const SEES = 13;
@@ -34,7 +34,7 @@ const heSeesAgain = () => {
     paint(shine(x, 130, 80, "#fff0b8", 0.7), { held: [0, 0, 1], at: timeline(SEES)([0, 3, 5, SEES], (t) => [0, 0, t < 4 ? 0 : 1]) }),
     someone(ANANIAS, 128, { size: 116 }),
     someone("paul_praying", x, { size: 104, held: [0, 0, 0], at: timeline(SEES)([0, opens, opens + MOMENT, SEES], (t) => [0, 0, t <= opens ? 1 : 0]) }),
-    someone("paul", x, { size: 112, held: [0, 0, 1], at: timeline(SEES)([0, opens, opens + MOMENT, SEES], (t) => [0, 0, t <= opens ? 0 : 1]) }),
+    someone("paul_calm", x, { size: 112, held: [0, 0, 1], at: timeline(SEES)([0, opens, opens + MOMENT, SEES], (t) => [0, 0, t <= opens ? 0 : 1]) }),
     // Something like scales falls from his eyes.
     ...[[-8, 2.6], [10, 3], [-4, 3.5], [7, 3.9]].map(([dx, start], i) =>
       paint(`<path d="M${x + dx - 4} 132 q 4 -5 8 0 q -4 5 -8 0 Z" fill="#dfe6e2" stroke="#7f8f8a" stroke-width=".9"/>`, {
@@ -75,7 +75,7 @@ const BASKET_BACK = `<ellipse cx="${WALL_X}" cy="98" rx="30" ry="7" fill="#6e442
 const BASKET = prop("paul_basket", 82, 94, 68, 40);
 const ROPES = `<path d="M${WALL_X - 20} -60 L ${WALL_X - 29} 98 M${WALL_X + 20} -60 L ${WALL_X + 29} 98" stroke="#5a3a1c" stroke-width="3.400" stroke-linecap="round"/><path d="M${WALL_X - 20} -60 L ${WALL_X - 29} 98 M${WALL_X + 20} -60 L ${WALL_X + 29} 98" stroke="#d3a566" stroke-width="1.900" stroke-linecap="round"/>`;
 const downTheWall = () => at("city_wall_night",
-  together([paint(BASKET_BACK), together([put("paul", WALL_X, 142, 80, { ...air, ...still })], { within: [[WALL_X - 40, 20], [WALL_X + 40, 20], [WALL_X + 40, 116], [WALL_X - 40, 116]] }), paint(BASKET), paint(ROPES)], {
+  together([paint(BASKET_BACK), together([put("paul_calm", WALL_X, 142, 80, { ...air, ...still })], { within: [[WALL_X - 40, 20], [WALL_X + 40, 20], [WALL_X + 40, 116], [WALL_X - 40, 116]] }), paint(BASKET), paint(ROPES)], {
     around: [WALL_X, 40], held: [0, 30, 1],
     // Hand over hand, a little at a time, swinging just a bit.
     at: timeline(DOWN)([0, ...fromTo(1, 10.6, 24), DOWN], (t) => {
@@ -110,11 +110,11 @@ const PAGES = [
   { from: 17, words: "So Ananias goes. He puts his hands on Saul and calls him “Brother Saul.” The Lord Jesus has sent him to help.", seconds: 11, parts: at("home_room", someone(ANANIAS, 150, { size: 118 }), someone("paul_praying", 208, { size: 104, ...LEFT })) },
   { from: 18, words: "Something like scales falls from Saul’s eyes, and he can see again!", seconds: SEES, parts: heSeesAgain() },
   { from: 18, words: "Saul gets up and is baptized.", seconds: DIPS, parts: isBaptized() },
-  { from: 19, words: "He eats some food and feels strong again. He stays with the friends of Jesus in Damascus.", seconds: 10, parts: at("home_room_2", someone("paul", 116, { size: 114 }), put("bread_on_table", 186, 198, 76, still), someone(ANANIAS, 256, { size: 114, ...LEFT }), someone("young_woman_standing_gold", 318, { size: 102, ...LEFT })) },
+  { from: 19, words: "He eats some food and feels strong again. He stays with the friends of Jesus in Damascus.", seconds: 10, parts: at("home_room_2", someone("paul_calm", 116, { size: 114 }), put("bread_on_table", 186, 198, 76, still), someone(ANANIAS, 256, { size: 114, ...LEFT }), someone("young_woman_standing_gold", 318, { size: 102, ...LEFT })) },
   { from: 20, words: "Right away Saul tells everyone about Jesus. “He is the Son of God,” he says. The people can hardly believe it!", seconds: 11, parts: at(TOWN, someone("paul", 98, { size: 122 }), someone("man_green_sad", 212, { size: 112, ...LEFT }), someone("young_woman_worried_gold", 270, { size: 102, ...LEFT }), someone("silas_worried", 324, { size: 104, ...LEFT })) },
   { from: 23, words: "Some people want to kill Saul, and they watch the city gates. So one night his friends let him down the wall in a basket!", seconds: DOWN, parts: downTheWall() },
   { from: 26, words: "In Jerusalem, the friends of Jesus are afraid of Saul. They do not believe that he follows Jesus now.", seconds: 11, parts: at(TOWN, someone("paul_sad", 86, { size: 116 }), someone("john_apostle_sorrow", 214, { size: 104, ...LEFT }), someone("philip_apostle_worried", 266, { size: 106, ...LEFT }), someone("james_son_of_zebedee_worried", 322, { size: 108, ...LEFT })) },
-  { from: 27, words: "But Barnabas helps him. He tells them how Saul saw the Lord, and how boldly he spoke about Jesus.", seconds: 11, parts: at(TOWN, someone("paul", 66, { size: 112 }), someone(BARNABAS, 140, { size: 118 }), someone("john_apostle", 236, { size: 104, ...LEFT }), someone("peter_open", 306, { size: 114, ...LEFT })) },
+  { from: 27, words: "But Barnabas helps him. He tells them how Saul saw the Lord, and how boldly he spoke about Jesus.", seconds: 11, parts: at(TOWN, someone("paul_calm", 66, { size: 112 }), someone(BARNABAS, 140, { size: 118 }), someone("john_apostle", 236, { size: 104, ...LEFT }), someone("peter_open", 306, { size: 114, ...LEFT })) },
   { from: 31, words: "Now the church has peace. It grows and grows, and the Holy Spirit helps them.", seconds: 10, parts: at("hill_country_olive_fig_trees", someone("young_woman_joyful_gold", 60, { size: 104 }), someone("young_man_joyful_rust", 122, { size: 106 }), someone("silas", 192, { size: 110 }), someone("girl_joyful", 246, { size: 76, ...LEFT }), someone("young_woman_joyful_plum", 302, { size: 106, ...LEFT })) },
   { from: 32, words: "Peter visits the believers in Lydda. A man named Aeneas lives there. He cannot walk, and he has been in bed for eight years.", seconds: 11, parts: at("home_room_2", someone("peter_open_sad", 96, { size: 116 }), put("sick_man_lying_on_mat", 230, 200, 112, still)) },
   { from: 34, words: "“Aeneas,” Peter says, “Jesus Christ heals you! Get up and put away your mat.” And right away he gets up!", seconds: RISES, parts: aeneasGetsUp() },

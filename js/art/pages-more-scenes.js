@@ -30,7 +30,7 @@ import { BRINGS, bringsTheDonkey } from "./bring-the-donkey.js";
 import { feast, pagesOf, seated } from "./pages-short-stories.js";
 import { jesusAndTheTwelve } from "./the-twelve.js";
 import { silver } from "./zacchaeus.js";
-import { altar, bareTable, boat, crowd, flames, sail, starlight, tent, tower, waves, prop } from "./scenery.js";
+import { altar, bareTable, boat, cloudOfGlory, crowd, flames, sail, starlight, tent, tower, waves, prop } from "./scenery.js";
 import {
   rainAndGrass,
   ravensFed,
@@ -1248,7 +1248,7 @@ const MORE_SCENES = {
         35,
         "Can trouble or danger or being hungry take us away from the love of Jesus? No!",
         "storm_sea",
-        [["paul", 180, 108, { y: 172, shade: false }]],
+        [["paul_calm", 180, 108, { y: 172, shade: false }]],
         { dark: 0.1, behind: sail(180, 158, 1, "torn"), front: boat(180, 158, 1) + waves("storm_waves", 172) },
       ],
     ],
@@ -2847,7 +2847,7 @@ const MORE_SCENES = {
         "A friend named Onesiphorus was not ashamed that Paul was in chains. He looked and looked in Rome until he found him!",
         "roman_prison",
         [
-          ["paul", 126, 114],
+          ["paul_calm", 126, 114],
           ["man_blue", 238, 112, { ...LEFT, comes: 1 }],
         ],
         { dark: 0.2, light: 180 },
@@ -3351,7 +3351,7 @@ const MORE_SCENES = {
         [
           ["young_man_standing", 120, 110, { comes: -1 }],
           ["bread_on_table", 184, 54, { y: 196, loop: "" }],
-          ["paul", 262, 114, LEFT],
+          ["paul_calm", 262, 114, LEFT],
         ],
         { dark: 0.2 },
       ],
@@ -3406,7 +3406,7 @@ const MORE_SCENES = {
           ["peter_open", 222, 112, LEFT],
           ["john_apostle", 288, 108, LEFT],
         ],
-        { light: 112 },
+        { light: 112, behind: cloudOfGlory(180, 2, 260) },
       ],
       [
         23,
@@ -3727,7 +3727,7 @@ const MORE_SCENES = {
         "In the city of Corinth, Paul meets a man named Aquila and his wife, Priscilla.",
         "ancient_city_street",
         [
-          ["paul", 90, 114],
+          ["paul_calm", 90, 114],
           ["man_blue", 212, 110, { ...LEFT, comes: 1 }],
           ["young_woman_joyful_gold", 274, 106, { ...LEFT, comes: 1 }],
         ],
@@ -3737,10 +3737,10 @@ const MORE_SCENES = {
         "They make tents, and so does Paul. He stays with them, and they work together.",
         "wilderness_desert_road",
         [
-          ["wilderness_tents", 262, 128, { y: 192, loop: "" }],
-          ["paul", 62, 112, { bows: true }],
-          ["man_blue", 124, 108, { bows: true }],
-          ["young_woman_standing_gold", 176, 104, LEFT],
+          ["tent", 286, 132, { y: 182, loop: "" }],
+          ["man_blue", 196, 108, { ...LEFT, y: 178 }],
+          ["young_woman_standing_gold", 246, 104, { ...LEFT, y: 180 }],
+          ["paul_sews", 128, 138, { y: 196, loop: "" }],
         ],
       ],
       [
@@ -3766,7 +3766,7 @@ const MORE_SCENES = {
         "Then Paul says goodbye. He sails away across the sea, and Priscilla and Aquila go with him.",
         "calm_sea",
         [
-          ["paul", 132, 94, { y: 168, shade: false, talks: true }],
+          ["paul_calm", 132, 94, { y: 168, shade: false, talks: true }],
           ["man_blue", 188, 90, { y: 168, shade: false }],
           ["young_woman_standing_gold", 236, 86, { y: 168, shade: false, flip: true }],
         ],
@@ -3853,9 +3853,9 @@ const MORE_SCENES = {
         "prison_cell",
         [
           ["peter_open", 78, 112, { goes: 1, start: 5 }],
-          ["andrew", 34, 100, { y: 178, goes: 1, start: 5 }],
-          ["john_apostle", 142, 106, { goes: 1, start: 5 }],
-          ["angel_standing", 262, 124, { ...LEFT, talks: true }],
+          ["andrew", 34, 100, { y: 178, goes: 1, start: 6 }],
+          ["john_apostle", 142, 106, { goes: 1, start: 5.5 }],
+          ["angel_standing", 262, 124, { ...LEFT, goes: 1, start: 4 }],
         ],
         { light: 262 },
       ],
@@ -4160,14 +4160,14 @@ const MORE_SCENES = {
         2,
         "God tells Jeremiah, “Go down at once to the potter’s house.” God will give him a message there.",
         "ancient_city_street",
-        [["joshua", 180, 116, { comes: -1 }]],
+        [["jeremiah", 180, 116, { comes: -1 }]],
         { light: 180 },
       ],
       [
         8,
         "If people turn away from doing wrong, God will not send the trouble that He planned.",
         "hills_dusk",
-        [["joshua", 180, 118, { talks: true }]],
+        [["jeremiah", 180, 118, { talks: true }]],
         { light: 180 },
       ],
       [
@@ -4175,7 +4175,7 @@ const MORE_SCENES = {
         "God sends Jeremiah to ask the people to turn back to Him.",
         "temple_courtyard",
         [
-          ["joshua", 98, 112, { talks: true }],
+          ["jeremiah", 98, 112, { talks: true }],
           ["elder_red", 212, 112, { ...LEFT, comes: 1 }],
           ["man_blue", 284, 108, { ...LEFT, comes: 1 }],
         ],
@@ -4185,7 +4185,7 @@ const MORE_SCENES = {
         "But they say, “It is hopeless. We will follow our own plans.” They will not listen, and Jeremiah is sad.",
         "temple_courtyard",
         [
-          ["joshua_sad", 98, 114],
+          ["jeremiah_sad", 98, 114],
           ["man_green_angry", 222, 112, { ...LEFT, shakes: true }],
           ["man_blue_angry", 296, 110, { ...LEFT, talks: true }],
         ],
@@ -4348,7 +4348,8 @@ const MORE_SCENES = {
         "home_room",
         [
           ["paul_speaking", 78, 112, { talks: true }],
-          ["eutychus", 178, 100],
+          ["bread_on_table", 134, 56, { y: 196, loop: "" }],
+          ["eutychus", 190, 100],
           ["young_woman_joyful_gold", 246, 106, { ...LEFT, hops: true }],
           ["old_man_joyful", 312, 108, LEFT],
         ],
@@ -4358,7 +4359,7 @@ const MORE_SCENES = {
         "On his way to Jerusalem, Paul sends for the leaders of the church in Ephesus. He wants to see them one more time.",
         "sea_of_galilee",
         [
-          ["paul", 100, 114],
+          ["paul_calm", 100, 114],
           ["elder_red", 212, 112, { ...LEFT, comes: 1 }],
           ["man_green", 280, 108, { ...LEFT, comes: 1 }],
         ],
@@ -4753,13 +4754,12 @@ const MORE_SCENES = {
         "Then a bright cloud covers them. God’s voice says, “This is My beloved Son, in whom I am well pleased. Listen to Him!”",
         "mountain_top",
         [
-          ["white_cloud", 160, 190, { y: 122, loop: "", shade: false }],
           ["jesus", 116, 122],
           ["peter_open_sad", 212, 108, { ...LEFT, shakes: true }],
           ["james_son_of_zebedee_worried", 268, 106, LEFT],
           ["john_apostle_sorrow", 322, 104, LEFT],
         ],
-        { light: 180 },
+        { light: 180, behind: cloudOfGlory(180, 2, 260) },
       ],
       [
         7,
@@ -5077,11 +5077,10 @@ const MORE_SCENES = {
         "A cloud covers them, and a voice says, “This is My Son, whom I have chosen. Listen to Him!”",
         "mountain_top",
         [
-          ["white_cloud", 180, 120, { y: 84, loop: "", shade: false }],
           ["peter_open_sad", 122, 106, { bows: true }],
           ["john_apostle_sorrow", 236, 100, { ...LEFT, bows: true }],
         ],
-        { light: 180 },
+        { light: 180, behind: cloudOfGlory(180, 2, 260) },
       ],
       [
         36,
