@@ -120,17 +120,17 @@ export const PATHS = [
   },
   {
     id: "audience",
-    title: "Through Their Eyes",
-    lens: "Seeing others as God sees them",
+    title: "Through Different Eyes",
+    lens: "Seeing others, and ourselves, as God sees us",
     kind: "By audience",
     name: "Study by Audience/Type",
     short: "Audience",
     blurb:
       "Read the books grouped by who they were first written to, so you hear them the way the first readers did.",
     welcome:
-      "Through Their Eyes takes us through all 66 books of the Bible, grouped by the people they were first written to. In this study, we will try to hear each book the way its first readers may have heard it, and see a story from more than one person's side. We will make connections between the people in the Bible and the people around us now.",
+      "Through Different Eyes takes us through all 66 books of the Bible, grouped by the people they were first written to. In this study, we will try to hear each book the way its first readers may have heard it, and look at a story from more than one side, including our own. We will make connections between the people in the Bible, the people around us now, and the way we see things ourselves.",
     devotionals:
-      "In this study, many of them step inside a moment in the story, ask what each person may have seen or felt, and help us notice the people around us today.",
+      "In this study, many of them step inside a moment in the story, ask what each person may have seen or felt, and invite us to look again at the people around us and at our own point of view.",
     note: 'Some audiences are debated (Hebrews, James and 1 Peter) and one is unknown (Job). Tap "Who it was written to" beside those books to read why, with sources.',
     stages: [
       {
