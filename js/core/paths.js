@@ -207,7 +207,7 @@ export const PATHS = [
   },
   {
     id: "themes",
-    title: "Heart, Mind and Soul",
+    title: "Body, Heart, Mind and Soul",
     lens: "Finding joy in Christ",
     kind: "By theme",
     name: "Study by Theme",
@@ -215,9 +215,9 @@ export const PATHS = [
     blurb:
       "Follow the big themes of the Bible, pairing Old and New Testament books that speak to each other.",
     welcome:
-      "Heart, Mind and Soul follows the big themes of the Bible, such as rescue, faithful love, wisdom and hope, through all 66 books. In this study, we will read Old and New Testament books that speak to the same theme. We will make connections between what people in the Bible lived through and what we think, feel and believe.",
+      "Body, Heart, Mind and Soul follows the big themes of the Bible, such as rescue, faithful love, wisdom and hope, through all 66 books. In this study, we will read Old and New Testament books that speak to the same theme. We will make connections between what people in the Bible lived through and what we think, feel and believe.",
     devotionals:
-      "In this study, many of them are about caring for your whole self: heart, mind, body and soul. Some bring in what research says about health, wellness and psychology.",
+      "In this study, many of them are about caring for your whole self: body, heart, mind and soul. Some bring in what research says about health, wellness and psychology.",
     note: "Every book belongs to many themes. Each one is placed where its theme is strongest, so the whole Bible is still covered once.",
     stages: [
       {

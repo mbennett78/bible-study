@@ -10,7 +10,7 @@ try {
   for (const [id, name] of [
     ["general", "The Great Commandments"],
     ["chronological", "Walking Through Time"],
-    ["themes", "Heart, Mind and Soul"],
+    ["themes", "Body, Heart, Mind and Soul"],
     ["audience", "Through Their Eyes"],
   ]) {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });

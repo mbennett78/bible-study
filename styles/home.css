@@ -654,4 +654,8 @@ body[data-view="path"] .vine { visibility: hidden; }
 #studyWelcome .continue-btn { width: 100%; margin: 0; text-align: center; }
 .sn-about { flex: none; min-height: 44px; padding: 6px 14px; border: 1px solid #fff; border-radius: 999px; background: none; color: #fff; font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
 /* On a phone the About button takes the place of the picture, so the name keeps its room. */
-@media (max-width: 559.98px) { .study-now .sn-top .pc-icon { display: none; } }
+@media (max-width: 559.98px) {
+  .study-now .sn-top { flex-wrap: wrap; }
+  .study-now .sn-top .pc-icon { display: none; }
+  .sn-top > div { flex-basis: 9rem; }
+}

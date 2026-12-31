@@ -1458,7 +1458,7 @@ export const GROUP_VOICES = {
       live: "Ask someone who loves you, “What do you see in me that I don't?” Then only listen.",
     },
   },
-  // Heart, Mind and Soul: the whole person, and finding joy in Christ.
+  // Body, Heart, Mind and Soul: the whole person, and finding joy in Christ.
   themes: {
     "GEN.9": {
       guide: {

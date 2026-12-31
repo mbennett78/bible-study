@@ -75,7 +75,7 @@ try {
   check(
     "the four studies are under Bible study, in order",
     (await page.$$eval("#pathView .path-switch .ps-name", (h) => h.map((x) => x.textContent).join("|"))) ===
-      "The Great Commandments|Walking Through Time|Heart, Mind and Soul|Through Their Eyes",
+      "The Great Commandments|Walking Through Time|Body, Heart, Mind and Soul|Through Their Eyes",
   );
   check("and it shows even when a path has no start date", await page.isVisible("#continuePath"));
   await page.click(".tabbar [data-view=home]");
