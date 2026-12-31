@@ -3,10 +3,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { storyChapters, storyTitle } from "../../js/art/art.js";
 import { storyBooks } from "../../js/art/story-books.js";
+import { BIG_STORIES } from "../../js/content/big-stories.js";
 import { FAVORITES, STORY_BOOKS } from "../../js/content/story-books.js";
 import { BOOKS } from "../../js/core/books.js";
 
 const books = storyBooks();
+const inOrder = books.filter(({ theme }) => !theme); // all but the big stories, which come first
 
 test("every story book has a short name, enough pages, and words on each page", () => {
   assert.ok(books.length > 150, String(books.length));
@@ -20,7 +22,7 @@ test("every story book has a short name, enough pages, and words on each page", 
 });
 
 test("the library is in Bible order, and no whole chapter is in two books", () => {
-  const order = books.map(({ id }) => {
+  const order = inOrder.map(({ id }) => {
     const [book, chapter] = id.split(".");
     return BOOKS.findIndex((b) => b.id === book) * 1000 + Number(chapter);
   });
@@ -29,7 +31,7 @@ test("the library is in Bible order, and no whole chapter is in two books", () =
     [...order].sort((a, b) => a - b),
   );
   const seen = new Set();
-  for (const { title, spans } of books)
+  for (const { title, spans } of inOrder)
     for (const [book, from, to, verses] of spans)
       // A few verses that finish a story may be in the chapter's own book too.
       for (let c = from; c <= to && !verses; c++) {
@@ -46,6 +48,18 @@ test("every planned book and every favorite is in the library", () => {
       books.some((b) => b.id === id),
       id,
     );
+});
+
+test("every big story has one theme, and tells each page once", () => {
+  assert.equal(books.length - inOrder.length, BIG_STORIES.length);
+  for (const { id, theme, pages } of books.filter((book) => book.theme)) {
+    assert.ok(theme.length <= 60 && theme.endsWith("."), `${id}: ${theme}`);
+    assert.equal(
+      new Set(pages.map(({ key, page }) => `${key} ${page}`)).size,
+      pages.length,
+      `${id} shows a picture twice`,
+    );
+  }
 });
 
 test("every chapter with a story has a name", () => {

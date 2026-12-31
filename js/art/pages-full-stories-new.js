@@ -594,8 +594,8 @@ export const NEW_TESTAMENT = {
         "flat_roof_home",
         [
           ["mary", 124, 112, { comes: -1 }],
-          ["levi", 194, 110, { ...LEFT, talks: true }],
-          ["man_blue", 258, 108, LEFT],
+          ["reuben", 194, 112, { ...LEFT, talks: true }],
+          ["young_man_standing", 258, 108, LEFT],
         ],
       ],
       [
@@ -1376,8 +1376,8 @@ export const NEW_TESTAMENT = {
         "It is time for a big feast in Jerusalem. Jesus’ own brothers do not believe in Him yet.",
         "flat_roof_home",
         [
-          ["levi", 148, 110, { shakes: true }],
-          ["man_blue", 214, 108, { talks: true }],
+          ["young_man_standing", 142, 108],
+          ["reuben", 214, 112, { talks: true }],
           ["jesus", 302, 120, LEFT],
         ],
       ],

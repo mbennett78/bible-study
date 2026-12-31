@@ -31,7 +31,7 @@ const SHELL = [
   ...inFolder("js/art", [
     "art", "birth-of-jesus", "christmas", "faces", "living-places", "moving-kit", "moving-new-testament", "moving-old-testament",
     "goliath-falls", "five-loaves", "daniel-and-the-lions", "david-is-chosen", "nets-full-of-fish", "on-the-road", "a-farmer-sows", "acting", "along-the-way", "at-mount-sinai", "the-temple-goes-up", "lot-is-led-out", "deborah-and-barak", "jacob-wrestles", "balaams-donkey", "tower-of-babel", "days-of-samuel", "the-iron-floats", "the-wall-goes-up", "prison-doors", "bring-the-donkey", "the-storm-is-still", "walks-on-the-water", "naaman-in-the-river", "rebekah-at-the-well", "ruth-and-boaz", "queen-esther", "paul-meets-jesus", "pauls-shipwreck", "wise-king-solomon", "the-holy-spirit-comes", "walls-of-jericho", "joseph-the-dreamer", "jacob-and-esau", "joseph-forgives", "gideon", "hannah-and-samuel", "burning-bush", "let-my-people-go", "elijah-the-prophet", "let-the-children-come", "lost-and-found", "friends-in-the-fire", "through-the-roof", "zacchaeus", "good-samaritan", "the-lord-is-my-shepherd", "jesus-is-alive", "jesus-with-his-friends", "growing-books", "growing-gospels", "in-the-beginning", "jonah-and-the-vine", "jonah-at-sea", "lions-den", "moses-basket", "moving-stories", "noah-and-the-ark", "pages-full-stories", "pages-full-stories-new", "pages-more-scenes", "pages-new-testament", "pages-old-testament", "pages-psalms-and-letters", "pages-short-stories", "pages-whole-passages", "painting-motion", "picture-book", "real-motion", "red-sea", "samson", "scenery", "sky-and-weather", "the-prophets", "the-chronicles", "the-letters", "stickers", "tablets-break",
-    "story-books", "storybook", "versepic",
+    "pages-big-stories", "story-books", "storybook", "versepic",
   ]),
   ...inFolder("js/buddy", [
     "buddy", "buddybank", "buddydays", "buddygrow", "buddyguide", "common-questions",
@@ -43,7 +43,7 @@ const SHELL = [
   ...inFolder("js/games/seasons", ["christmas", "easter", "freedom", "love", "thanksgiving"]),
   ...inFolder("js/content", [
     "app-places", "bible-studies", "bookstats", "daily", "devotionals", "glossary", "guide", "history", "intros", "kids-videos", "map-places", "notes", "notes-more", "outlines", "part-devotionals",
-    "prompts", "song-words", "songs", "story-books", "story-titles", "teacher-videos", "teachers", "topics", "verse-notes", "whatsnew",
+    "big-stories", "prompts", "song-words", "songs", "story-books", "story-titles", "teacher-videos", "teachers", "topics", "verse-notes", "whatsnew",
   ]),
   // Study notes, one file per book
   ...inFolder("js/chapters", [

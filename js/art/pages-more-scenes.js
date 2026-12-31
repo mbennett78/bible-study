@@ -2337,7 +2337,7 @@ const MORE_SCENES = {
         "James writes a letter to God’s people, who live in many places far away.",
         "home_room_2",
         [
-          ["old_man_joyful", 126, 114, { talks: true }],
+          ["reuben", 126, 114, { talks: true }],
           ["scroll_on_reading_stand", 222, 84, { y: 196, loop: "" }],
         ],
         { light: 222 },

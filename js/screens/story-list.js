@@ -1,5 +1,6 @@
-// The kids' story library: every story book in Bible order, with the best-known ones first, a box to
-// find one by name, and buttons that jump to each part. A story's cover is drawn when its row is opened. It opens from any [data-stories] button. Tapping a story opens its book on top, so
+// The kids' story library: the best-known story books first, then the big stories (a whole life, or one
+// theme), and then every book in Bible order, with a box to find one by name and buttons that jump to each
+// part. A story's cover is drawn when its row is opened. It opens from any [data-stories] button. Tapping a story opens its book on top, so
 // closing the book comes back to the same place in the library.
 import { storyBooks, storyChapter } from "../art/story-books.js";
 import { FAVORITES } from "../content/story-books.js";
@@ -45,8 +46,9 @@ function drawCovers(rows) {
   }
 }
 
-const favorite = (story) =>
-  `<button type="button" class="sl-cover" data-story="${story.id}">${coverOf(story)}<span>${esc(story.title)}</span></button>`;
+const withCover = (story) =>
+  `<button type="button" class="sl-cover" data-story="${story.id}">${coverOf(story)}<span>${esc(story.title)}${story.theme ? `<small>${esc(story.theme)}</small>` : ""}</span></button>`;
+const covers = (stories) => `<div class="sl-covers">${stories.map(withCover).join("")}</div>`;
 
 const bookRows = ({ id, name }) => {
   const stories = storyBooks().filter((story) => story.book === id);
@@ -56,6 +58,7 @@ const bookRows = ({ id, name }) => {
 
 const PARTS = [
   ["fav", "Favorites"],
+  ["big", "Big stories"],
   ["OT", "Old Testament"],
   ["NT", "New Testament"],
 ];
@@ -66,11 +69,12 @@ const testament = (part) =>
     .map(bookRows)
     .join("")}`;
 
-const everything = () =>
-  `${heading(PARTS[0])}<div class="sl-covers">${FAVORITES.map((id) => storyBooks().find((b) => b.id === id))
-    .filter(Boolean)
-    .map(favorite)
-    .join("")}</div>${testament(PARTS[1])}${testament(PARTS[2])}`;
+const everything = () => {
+  const all = storyBooks();
+  const favorites = FAVORITES.map((id) => all.find((story) => story.id === id)).filter(Boolean);
+  const big = all.filter((story) => story.theme);
+  return `${heading(PARTS[0])}${covers(favorites)}${heading(PARTS[1])}${covers(big)}${testament(PARTS[2])}${testament(PARTS[3])}`;
+};
 
 function fill(looking = "") {
   const words = plain(looking.trim());
