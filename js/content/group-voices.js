@@ -2465,6 +2465,56 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "LEV.20": {
+      guide: {
+        heading: "Along the way",
+        at: "LEV.19",
+        verses: "30-37",
+        title: "Holy at the market",
+        quote: "You shall maintain honest scales and weights, an honest ephah, and an honest hin.",
+        read: "Leviticus 16 to 20 starts in the holiest room in Israel and ends up in the street. Chapter 16 describes the Day of Atonement. Once a year the high priest goes behind the veil. One goat is sacrificed for the people's sins. He confesses their sins over another, and it's sent away into the wilderness. Chapter 17 says why blood matters: “the life of the flesh is in the blood.”\nThen God tells His people not to live like Egypt or Canaan. He forbids many kinds of sexual sin, and giving children to a god called Molech. In chapter 20 the penalty for many of these is death.\nChapter 19 begins with one sentence that holds it all together. “Be holy because I, the LORD your God, am holy.” What does that look like? It looks like honoring your parents, paying a worker on time, and using honest weights.\nThis study compares being holy at worship with being holy at work. As you read, notice how ordinary some of these places are.",
+        asks: [
+          ["Look closely", "Read Leviticus 19:30–37. What does God care about in these verses, and what reason does He keep giving?"],
+          ["Then and now", "Where could someone “shave a little off” today, without anyone finding out?"],
+          ["Think it through", "Why would the God who gave Israel the Day of Atonement also talk to them about scales?"],
+          ["Compare", "What are the sellers in Amos 8 waiting for, and who pays for it?"],
+          ["Your own life", "At your work or with your money, what is hardest to be completely honest about?"],
+          ["Pull it together", "If someone knew you only from Monday to Friday, what would they learn about God?"],
+        ],
+        outside: {
+          before: 2,
+          title: "The weight that was too heavy",
+          read: "Before there were coins, people weighed silver on a scale, with stones on the other side. In 2021, researchers in Jerusalem showed a tiny polished stone, about 2,700 years old. It's half an inch wide, and it has two lines cut into the top. They read that as “two gerahs.”",
+          more: "Then they weighed it. A two-gerah stone should be a little less than one gram. This one was more than three times that. Eli Shukron and Hagai Cohen-Klonymus believe that it belonged to a cheat. A dishonest trader could keep two sets of stones, a heavy one for buying and a light one for selling.\nNot everyone agrees. David Hendin, who writes about ancient coins, wrote a week later that the two lines are probably an Egyptian way to write the number eight. If so, the stone is a bit too light. He says that it may still have been used to cheat, but only by a little, like a thumb on the scale.\nSo we can't be sure about this one stone. But it shows how easy it could be. A seller could cheat you with something that fit between two fingers, and you might never find out.",
+          from: [
+            {
+              who: "Stuart Winer, The Times of Israel, September 2, 2021",
+              url: "https://www.timesofisrael.com/stone-cold-sting-ancient-jerusalem-weight-points-to-2700-year-old-hustle/",
+            },
+            {
+              who: "David Hendin, CoinWeek, September 10, 2021",
+              url: "https://coinweek.com/ancient-coins/tempest-over-a-cheaters-weight/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "AMO.8",
+          verses: "4-7",
+          title: "When will the Sabbath end?",
+          read: "The prophet Amos spoke to people who kept the holy days. They closed up for the Sabbath.\nBut he tells us what they were thinking about while they rested. “When will the Sabbath end, that we may market wheat?” They wanted to get back to their shops and “cheat with dishonest scales.” They made the measure smaller and the price higher. They even swept up the chaff and sold it with the wheat.\nThe people who paid for it were the poor. And God says something frightening. “I will never forget any of their deeds.”",
+        },
+        side: {
+          before: 5,
+          title: "Holy for a day, or all week",
+          read: "The sellers in Amos' time looked fine on the Sabbath. They were in the right place, and they were wishing that it was over.\nIn Leviticus there's no wall between the two. The God who meets the high priest behind the veil is standing at the market, too. He sees the stone in the seller's bag. “I am the LORD,” He says, again and again, after one plain rule and then another.\nThat's the way to follow. It doesn't mean that we have to earn our place with God by being perfect at work. The Day of Atonement comes first, in chapter 16, and the scales come after. For Christians, Jesus has done what those goats could only point to. We're forgiven first. Then we get to show what He is like, in how we fill out a form or give back the right change.",
+        },
+        live: {
+          try: "Look for one small place this week where you could round things in your own favor, and don't.",
+          pray: "Ask God to go with you to work, or to the store, and to make you the same person there that you are when you pray.",
+        },
+      },
+    },
   },
   // Heart, Mind and Soul: the whole person, and finding joy in Christ.
   themes: {
@@ -4074,23 +4124,53 @@ export const GROUP_VOICES = {
       live: "Ask someone older than you for their help or advice with something real.",
     },
     "ROM.5": {
-      outside: {
-        title: "What can grow afterward",
-        read: "Paul says that suffering can lead to perseverance, character and hope (5:3–4). In the 1990s, two psychologists, Richard Tedeschi and Lawrence Calhoun, gave a name to something they kept seeing. After a terrible time, many people said that they had also changed for the better. They called it post-traumatic growth.",
-        more: "People spoke of being closer to others, being stronger than they'd thought, enjoying life more, or a deeper faith. Tedeschi guesses that it's half to two-thirds of people. So it isn't everybody, and it doesn't mean that the pain is over. The psychologist H'Sien Hayward warns against rushing to talk about growth with somebody who is hurting. Paul says “we” here. He is speaking about his own troubles, too.",
-        by: "Lorna Collier wrote this for the magazine of the American Psychological Association.",
-        from: [
-          {
-            who: "Lorna Collier, Monitor on Psychology, November 2016",
-            url: "https://www.apa.org/monitor/2016/11/growth-trauma",
-          },
+      guide: {
+        heading: "The whole person",
+        at: "ROM.5",
+        verses: "1-11",
+        title: "A hope that holds",
+        quote: "And hope does not disappoint us, because God has poured out His love into our hearts through the Holy Spirit, whom He has given us.",
+        read: "In Romans 4, Paul tells about Abraham. God had promised him a son, and he was about a hundred years old. He looked at the facts. He knew how old his body was, and Sarah's. But he trusted that God could do what He had promised, and “it was credited to him as righteousness.” He hadn't earned it.\nPaul says that this is for us, too. In chapter 5 he tells what we have when we trust in Jesus. We have peace with God. We have hope. Adam's sin brought death to everyone, he says, and Christ's gift brings life.\nHe also says something surprising about trouble. “We also rejoice in our sufferings.” He doesn't say that suffering is good, or that it doesn't hurt. He says that God can bring something out of it, step by step, and that the last step is hope.\nThis study compares hoping that things will turn out well with a hope that rests on God's love. As you read, notice what Paul says that God has already done.",
+        asks: [
+          ["Look closely", "Read Romans 5:1–11. What are the steps from suffering to hope, and what does Paul say hope rests on?"],
+          ["Mind and body", "What happens in you, in your sleep or your energy, when you start to lose hope?"],
+          ["Think it through", "How is hope different from pretending that everything is fine?"],
+          ["Compare", "What has the writer of Lamentations 3 been through, and what does he call to mind?"],
+          [
+            "Your own life",
+            "What has a hard time given you that you wouldn't have had without it? If it's too soon to say, write what you need today.",
+          ],
+          ["Pull it together", "Paul says that Christ died for us “while we were still sinners.” How does that make hope steadier?"],
         ],
+        outside: {
+          before: 3,
+          title: "What hope goes with",
+          read: "Researchers at Harvard looked at the lives of nearly 13,000 older people in the United States. They wanted to know whether hope makes any difference as we age. How hopeful was each person at the start? And how were they doing later on, in body, mind and friendships?",
+          more: "The people with more hope tended to do better. They had fewer long-term illnesses and less trouble sleeping. They were more satisfied with their lives, and they were less distressed.\nA study like this shows what goes together. It can't promise that hope will keep anyone well. Hopeful people get sick, too, and it isn't their fault.\nEverett Worthington, a psychologist who worked on it, says that “hope is not the same as optimism.” Optimism expects that things will go well. He says that hope can be fed. Good friends help, and so do moving our bodies, a steady marriage, and belonging to a church or another faith community.\nIf your hope is gone, and life doesn't feel worth living, please tell someone today. In the United States you can call or text 988 at any hour.",
+          from: [
+            {
+              who: "Brian McNeill, VCU News, February 14, 2020",
+              url: "https://news.vcu.edu/article/for_older_adults_hope_may_be_a_key_piece_for_improving_health",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LAM.3",
+          verses: "16-26",
+          title: "New every morning",
+          read: "Jerusalem has been destroyed. The man who is speaking is in deep grief, and he doesn't hide it. “My soul has been deprived of peace,” he says. “I have forgotten what prosperity is.” He even says that his hope is gone.\nThen something shifts. Nothing around him has changed. The city is still in ruins. But he makes himself remember one thing. “Yet I call this to mind, and therefore I have hope.”\nWhat does he remember? God's love hasn't come to an end. His mercies “are new every morning; great is Your faithfulness!” So he'll wait, and he'll wait quietly. He's still crying in the next chapters. But he has something to hold on to while he cries.",
+        },
+        side: {
+          before: 5,
+          title: "It'll be fine, or God is faithful",
+          read: "We like to tell each other, “It'll be fine.” We mean it kindly. But sometimes it isn't fine, and then that kind of hope has nothing left to stand on.\nThe man in Lamentations couldn't say that it would be fine. He said that God was faithful. Paul says the same thing. We don't have to guess whether God loves us by how our week is going. He showed it already, when Christ died for us, before we had done anything to deserve it.\nThat's the hope to follow. It can sit in a hospital room. It can cry. It doesn't have to be cheerful, and it doesn't have to be strong every day.\nIf you can't find any hope of your own this morning, borrow these words. Somebody wrote them among the ruins, and they held.",
+        },
+        live: {
+          try: "Put Lamentations 3:22–23 beside your bed, and read it before you look at anything else tomorrow morning.",
+          pray: "Tell God where you've lost hope. Then say one thing that you know is true about Him.",
+        },
       },
-      asks: [
-        ["Heart", "What is the difference between finding something good in your own hard time, and being told by someone else to look for it?"],
-        ["Look closely", "In 5:5–8, what does Paul's hope rest on? What is different from hoping that things will turn out well?"],
-      ],
-      live: "Sit with someone who is having a hard time, and don't try to find the bright side for them.",
     },
     "ROM.13": {
       outside: {
@@ -4713,6 +4793,59 @@ export const GROUP_VOICES = {
         live: {
           try: "Before you buy something extra this week, say what you already have out loud. Then give something small away.",
           pray: "Tell God, “This is enough,” and name what you mean. Ask Him for a willing heart.",
+        },
+      },
+    },
+    "ROM.3": {
+      guide: {
+        heading: "The whole person",
+        at: "ROM.3",
+        verses: "9-26",
+        title: "Better than most",
+        quote: "for all have sinned and fall short of the glory of God,",
+        read: "Paul hasn't been to Rome yet, so he writes the Christians there a long letter about the good news. He's “not ashamed” of it, he says. But he starts with the bad news.\nIn chapter 1 he describes people who turn away from God. He names sexual sin, including men with men and women with women, and he names greed, envy, gossip and pride. It's easy to read that list and think of someone else.\nThen comes chapter 2. “You, therefore, have no excuse, you who pass judgment on another.” He's talking to the good people now, the ones who were nodding. By chapter 3 he has reached everybody. “There is no one righteous, not even one.”\nWhy would he tell us that? He isn't trying to crush us. He wants us to stop comparing, so that we can hear what comes next. This study compares measuring ourselves against other people with coming to God as we are. As you read, notice where the word “but” turns everything around.",
+        asks: [
+          ["Look closely", "Read Romans 3:9–26. What does Paul say is true of everyone, and what does God do about it?"],
+          ["Mind", "When you feel bad about something you did, whom do you compare yourself with?"],
+          ["Think it through", "What does it cost us to keep on being “better than most”?"],
+          ["Compare", "What does Simon see when he looks at the woman, and what does Jesus see?"],
+          ["Your own life", "What would be a relief to stop defending?"],
+          [
+            "Pull it together",
+            "If grace is free, and everyone needs it, how does that change the way you look at the person you find hardest to like?",
+          ],
+        ],
+        outside: {
+          before: 3,
+          title: "I'm more honest than you are",
+          read: "Two psychologists in London, Ben Tappin and Ryan McKay, gave 270 people a list of thirty traits. Some had to do with being good, such as honest and fair. Others had to do with being friendly or being able. How well did each one fit them? And how well did it fit the average person?",
+          more: "People tend to rate themselves above average on nearly every good thing, and that can't be true of all of us. Some of it makes sense, though. We know ourselves better than we know strangers, so we give the stranger a careful, middle score.\nThe researchers worked out how much could be explained that way. For being friendly, all of it could. For being good, hardly any of it could. We're the most unreasonable just where we feel the most sure, in thinking that we're more honest and more fair than other people.\nIt didn't even seem to go along with feeling better about ourselves.\nThe two of them warn that it can do harm. When both sides of a fight are sure that they're the good ones, it gets harder to stop.\nIt's only one study. But it sounds a lot like Romans 2.",
+          from: [
+            {
+              who: "Ben Tappin and Ryan McKay, Social Psychological and Personality Science, 2016",
+              url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5641986",
+            },
+            {
+              who: "Tania Lombrozo, NPR, January 23, 2017",
+              url: "https://www.npr.org/sections/13.7/2017/01/23/511164613/do-you-suffer-from-illusions-of-moral-superiority",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.7",
+          verses: "36-50",
+          title: "Two people at one table",
+          read: "Simon, a Pharisee, has Jesus over for dinner. A woman comes in whom the whole town knows as a sinner. She cries, and her tears fall on Jesus' feet, and she dries them with her hair.\nSimon thinks that if Jesus were a prophet, He'd know what kind of woman she is. Jesus knows. He also knows what Simon is thinking, and He tells him about two men who owed money. One owed a lot and one owed less, and neither one could pay. Both were forgiven.\nThen He asks, “Do you see this woman?” She came with nothing to defend. “Your sins are forgiven,” He says to her. “Go in peace.”",
+        },
+        side: {
+          before: 5,
+          title: "Comparing, or coming",
+          read: "Simon had less to be sorry for, or so he thought. It kept him from asking for anything. He had Jesus at his own table, and he spent the time judging someone else.\nThe woman didn't tell Jesus that others were worse. She came as she was, and she left with peace.\nHers is the way to follow. When we compare, we have to keep on doing it, because there's always someone ahead of us and someone behind. It's tiring, and it makes us hard on people. “For all have sinned” puts us on the same floor as everybody else. And the very next words are for all of us, too. We “are justified freely by His grace.”\nYou don't have to be better than anyone to be loved by God. You can put that down.",
+        },
+        live: {
+          try: "When you catch yourself thinking “At least I'm not like…,” stop and say, “We both need grace.”",
+          pray: "Tell God one true thing about yourself, with no excuses and no comparing. Then thank Him for Romans 3:24.",
         },
       },
     },
@@ -6153,6 +6286,56 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "LEV.20": {
+      guide: {
+        heading: "Look closely",
+        at: "LEV.19",
+        verses: "9-18",
+        title: "Leave the edges",
+        quote: "Do not seek revenge or bear a grudge against any of your people, but love your neighbor as yourself. I am the LORD.",
+        read: "Someone once asked Jesus which commandment was the greatest. He gave two answers, and the second one comes from Leviticus. “Love your neighbor as yourself.” It's here, in chapter 19.\nWhat leads up to it? In chapter 16, on the Day of Atonement, God makes a way for the people's sins to be taken away. In 17 and 18 He tells them not to live like the nations around them, in worship or in sex, and chapter 20 gives the penalties, some of them death. Between them, chapter 19 says what love looks like on an ordinary day.\nIt's very practical. Don't lie. Pay people when you said you would. Don't trip a blind man. Don't spread stories about anyone. And when you cut your grain, don't go all the way to the edge of the field. Leave some for the poor and for the foreigner.\nThis study compares keeping everything that we have a right to with leaving some of it for someone else. As you read, notice how many kinds of neighbors there are.",
+        asks: [
+          ["Look closely", "Read Leviticus 19:9–18. Which people does God name here, and what does each one need?"],
+          ["What it means", "The poor could come and gather for themselves. What does that give a person that a handout doesn't?"],
+          ["Think it through", "How does love that has to be planned differ from love that we feel?"],
+          ["Compare", "What did the rich man in Luke 16 have at his own gate, and what did he do about it?"],
+          ["Your own life", "What does the edge of your field look like? Think of time, money, food or attention."],
+          ["Pull it together", "Why do you think Jesus put this command right beside loving God?"],
+        ],
+        outside: {
+          before: 3,
+          title: "They still leave the edges",
+          read: "In Bedford, Virginia, Danny Johnson grows apples and peaches. On many farms, some of the crop gets left behind. It may have a spot on it, or it wouldn't pay to send workers back for it. So Johnson lets other people come and get it.",
+          more: "They're called gleaners, just as in the Bible. A Christian group called the Society of St. Andrew sends them. In 2010, more than 30,000 of them saved 18 million pounds of food, and it went to pantries, churches and shelters.\nFrom Johnson's orchards alone, over the years, they had carried away more than 900,000 pounds.\nJennifer Rich went with her Baptist church one October day, and they picked 1,500 pounds of apples for a food pantry. “Gleaning is a way for me to feel like I'm being a better steward of what God provided,” she said.\nA farmer in North Carolina, Brent Barbee, gives thousands of pounds a year. Why does he do it? “It's the right thing to do,” he said.\nMost of us don't have a field. But we all have something left over at the edges.",
+          from: [
+            {
+              who: "Baptist News Global, December 5, 2011",
+              url: "https://baptistnews.com/article/salvagedproducemeetsneedsofhungerministries/",
+            },
+            {
+              who: "Leah Chester-Davis, Carolina Country, May 2018",
+              url: "https://www.carolinacountry.com/story/extending-the-harvest-for-the-hungry",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.16",
+          verses: "19-31",
+          title: "The man at the gate",
+          read: "Jesus tells a story about a rich man who eats well every day. At his gate lies a man named Lazarus, who is covered with sores. Lazarus would be glad just to have the crumbs from the table.\nWe aren't told that the rich man was cruel to him, or that he sent him away. He seems to have done nothing at all.\nThey both die. Now Lazarus is comforted, and the rich man is in torment. He begs for someone to go and warn his brothers. “They have Moses and the Prophets,” Abraham says. “Let your brothers listen to them.” Leviticus is one of the books of Moses. It had been telling them all along to leave something for the poor.",
+        },
+        side: {
+          before: 5,
+          title: "All of it, or some for you",
+          read: "A farmer in Israel could have said, “I plowed it, I planted it, and it's mine.” He'd have been right about the plowing. But God had given him the land and the rain, and He asked him to stop before he got to the edge.\nThe rich man in Luke never stopped to look. The need was right there at his gate, and he got used to it.\nGod's way is the one to follow. It isn't about feeling guilty for having a good harvest. He doesn't tell the farmer to give up the whole field. He asks him to plan to have something left, so that a neighbor can come and find it.\nIf we use up every hour and every dollar, there's nothing at the edge when someone needs us. Love leaves a little room.",
+        },
+        live: {
+          try: "Leave an edge this week. Keep one evening free, or set some food or money aside, before you know who it's for.",
+          pray: "Ask God to show you who is at your gate. Then ask Him to help you not to get used to it.",
+        },
+      },
+    },
   },
   audience: {
     "GEN.9": {
@@ -7560,6 +7743,55 @@ export const GROUP_VOICES = {
         live: {
           try: "Talk with someone who is ill or going through something hard, and ask them about a part of their life that has nothing to do with it.",
           pray: "Pray for that person by name. Tell God three things about them that you're thankful for.",
+        },
+      },
+    },
+    "LEV.20": {
+      guide: {
+        heading: "Inside the scene",
+        at: "LEV.19",
+        verses: "13-18",
+        title: "In someone else's shoes",
+        quote: "You must not curse the deaf or place a stumbling block before the blind, but you shall fear your God. I am the LORD.",
+        read: "Leviticus 16 to 20 was read to the whole community. In chapter 16, everyone hears how their sins will be taken away on the Day of Atonement. In 17, 18 and 20 they hear what they must never do, though the nations around them do it, and what the penalty is. In the middle, in chapter 19, God starts talking about the people next to them.\nImagine that you're standing in that crowd. You're a worker who lives from one day's pay to the next. You're blind, and people have moved things in your way for a joke. You're a foreigner, or you're old and it's hard to get up. Then you hear God say that He has seen you.\nNow imagine that you're none of those. You'd have to think about what a stone in the path is like for a man who can't see it.\nThis study compares judging things by how they are for me with asking how they are for someone else. As you read, notice whom God speaks up for.",
+        asks: [
+          ["Look closely", "Read Leviticus 19:13–18 and 19:32–34. Whom does God protect here, and from what?"],
+          ["Step inside", "Choose one of those people. How might it have felt to hear these words read out loud in front of everybody?"],
+          ["Think it through", "A deaf man wouldn't hear a curse. Why does it matter to God anyway?"],
+          ["Compare", "What does Barzillai tell David about being eighty, and how does David answer him?"],
+          ["Your own life", "Who around you is having a harder day than people realize, and how could you find out?"],
+          [
+            "Pull it together",
+            "God told Israel to remember that they had been foreigners. What have you been through that helps you understand someone else?",
+          ],
+        ],
+        outside: {
+          before: 3,
+          title: "A suit that makes you old",
+          read: "At the Massachusetts Institute of Technology, there's a suit called AGNES. It has weights and bungee cords, thick gloves, goggles that blur what you see, and shoes that make it hard to balance. When you put it on, you find out a little of what it may be like to be in your eighties, with some health problems.",
+          more: "A reporter put it on to buy groceries, ride the subway and cross a busy street. Joe Coughlin, who runs the lab, says that it gives students “a taste of the friction, frustration, and fatigue that older adults often experience.”\nThe actor Chris Hemsworth wore it for a television series. He's very strong, and at first he tried to push his way through. By the second day he could see that it wouldn't work. He had to slow down, and to let other people help him.\nA suit can't tell anyone everything. You can take it off at the end of the day, and many people in their eighties are doing very well. But the ones who wear it often come away surprised. The street had always been hard to cross for somebody. They just hadn't felt it.",
+          from: [
+            {
+              who: "Adam Felts, MIT News, January 20, 2023",
+              url: "https://news.mit.edu/2023/unique-mit-suit-helps-people-better-understand-aging-experience-0120",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "2SA.19",
+          verses: "31-39",
+          title: "An old friend says no",
+          read: "King David is going home after a terrible war. Barzillai, who is eighty, fed him and his people when they were in trouble, and David wants to thank him. “Cross over with me, and I will provide for you at my side in Jerusalem.”\nIt's a generous offer. But Barzillai tells him what eighty is like. He can't taste his food, and he can't hear the singers. He wants to go back to his own town, near the grave of his father and mother. He asks David to take Chimham instead.\nDavid doesn't argue. “I will do for him what is good in your sight,” he says. He kisses the old man, blesses him, and lets him go home.",
+        },
+        side: {
+          before: 5,
+          title: "How it is for me, or how it is for you",
+          read: "David's offer was a kind one, but it wasn't what Barzillai needed. Most of us start from what we'd like ourselves. If the path is clear to me, it's clear.\nBut David listened. He let Barzillai tell him what would be good, and then he gave him that.\nThat's the way to follow, and it's what God asks for in Leviticus 19. We can't always know what it's like to be somebody else. We can stop and ask, and believe them when they tell us.\nGod asks this of us because it's how He is. He had seen Israel when they were strangers in Egypt. And in Jesus He didn't only look at our lives from the outside. He got hungry and tired, and He wept. He knows what the path is like from down here.",
+        },
+        live: {
+          try: "Ask an older person, or someone with a disability, “What's something that people don't realize is hard?” Then listen.",
+          pray: "Thank God that He sees what your days are really like. Ask Him to help you notice what someone else's day is like.",
         },
       },
     },
