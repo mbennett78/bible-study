@@ -3406,7 +3406,7 @@ const MORE_SCENES = {
           ["peter_open", 222, 112, LEFT],
           ["john_apostle", 288, 108, LEFT],
         ],
-        { light: 112, behind: cloudOfGlory(180, 78, 300) },
+        { light: 112, behind: cloudOfGlory(180, 2, 260) },
       ],
       [
         23,
@@ -4160,14 +4160,14 @@ const MORE_SCENES = {
         2,
         "God tells Jeremiah, “Go down at once to the potter’s house.” God will give him a message there.",
         "ancient_city_street",
-        [["joshua", 180, 116, { comes: -1 }]],
+        [["jeremiah", 180, 116, { comes: -1 }]],
         { light: 180 },
       ],
       [
         8,
         "If people turn away from doing wrong, God will not send the trouble that He planned.",
         "hills_dusk",
-        [["joshua", 180, 118, { talks: true }]],
+        [["jeremiah", 180, 118, { talks: true }]],
         { light: 180 },
       ],
       [
@@ -4175,7 +4175,7 @@ const MORE_SCENES = {
         "God sends Jeremiah to ask the people to turn back to Him.",
         "temple_courtyard",
         [
-          ["joshua", 98, 112, { talks: true }],
+          ["jeremiah", 98, 112, { talks: true }],
           ["elder_red", 212, 112, { ...LEFT, comes: 1 }],
           ["man_blue", 284, 108, { ...LEFT, comes: 1 }],
         ],
@@ -4185,7 +4185,7 @@ const MORE_SCENES = {
         "But they say, “It is hopeless. We will follow our own plans.” They will not listen, and Jeremiah is sad.",
         "temple_courtyard",
         [
-          ["joshua_sad", 98, 114],
+          ["jeremiah_sad", 98, 114],
           ["man_green_angry", 222, 112, { ...LEFT, shakes: true }],
           ["man_blue_angry", 296, 110, { ...LEFT, talks: true }],
         ],

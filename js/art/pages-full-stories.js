@@ -6,11 +6,13 @@
 import {
   fourBeasts,
   greatTree,
+  letDown,
   letterCarried,
   pulledUp,
   rainAndFruit,
   riverDeepens,
   riverTrees,
+  ropesComeDown,
   sheepComeHome,
   threeBeasts,
   throneOfFire,
@@ -8066,7 +8068,7 @@ const OLD_TESTAMENT = {
         "Jeremiah writes a letter to the people who were taken away to Babylon.",
         "home_room",
         [
-          ["joshua", 130, 118, { talks: true }],
+          ["jeremiah", 130, 118, { talks: true }],
           ["scroll_on_reading_stand", 192, 62, { y: 194, loop: "" }],
           ["youth_rust_scroll", 254, 98, LEFT],
         ],
@@ -8165,7 +8167,7 @@ const OLD_TESTAMENT = {
         "God tells Jeremiah to write down all His words. Jeremiah says them out loud, and Baruch writes them on a scroll.",
         "home_room",
         [
-          ["joshua", 118, 118, { talks: true }],
+          ["jeremiah", 118, 118, { talks: true }],
           ["young_man_standing_gold", 234, 106, LEFT],
           ["scroll_on_reading_stand", 180, 62, { y: 194, loop: "" }],
         ],
@@ -8198,7 +8200,7 @@ const OLD_TESTAMENT = {
         "But nobody can destroy God’s words. Jeremiah and Baruch write them all again, and add even more.",
         "home_night",
         [
-          ["joshua", 118, 118, { talks: true }],
+          ["jeremiah", 118, 118, { talks: true }],
           ["young_man_standing_gold", 234, 106, LEFT],
           ["scroll_on_reading_stand", 180, 62, { y: 194, loop: "" }],
           ["lamp_on_table", 306, 56, { y: 194, loop: "" }],
@@ -8213,13 +8215,7 @@ const OLD_TESTAMENT = {
       [
         1,
         "Some leaders do not like what Jeremiah says. They let him down into a deep well with no water in it, only mud.",
-        "ancient_city_street",
-        [
-          ["cistern", 176, 104, { loop: "" }],
-          ["joshua_sad", 176, 88, { y: 150, shade: false }],
-          ["reuben", 82, 108, { talks: true }],
-          ["levi", 278, 110, LEFT],
-        ],
+        letDown,
       ],
       [
         7,
@@ -8233,13 +8229,7 @@ const OLD_TESTAMENT = {
       [
         11,
         "He lets down ropes, with soft old rags to put under Jeremiah’s arms so that the ropes will not hurt him.",
-        "ancient_city_street",
-        [
-          ["cistern", 176, 104, { loop: "" }],
-          ["joshua_sad", 176, 88, { y: 150, shade: false }],
-          ["ethiopian_eunuch", 276, 114, { ...LEFT, comes: 1 }],
-          ["man_green", 86, 106, { comes: -1 }],
-        ],
+        ropesComeDown,
       ],
       [13, "They pull Jeremiah up, out of the well. He stays in the courtyard of the guard.", pulledUp],
     ],
