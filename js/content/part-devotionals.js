@@ -606,7 +606,7 @@ export const PARTS = {
         ],
         [
           "Connect it",
-          "The carpenters in Paris had drawings to follow, and could make the roof the same again. Read Haggai 2:3–9. What does God say to people whose new building will never look like the old one?",
+          "The carpenters in Paris had the old measurements to follow, and could make the roof the same again. Read Haggai 2:3–9. What does God say to people whose new building will never look like the old one?",
         ],
         [
           "Pull it together",
@@ -616,7 +616,7 @@ export const PARTS = {
       outside: {
         before: 3,
         title: "A roof made twice",
-        read: "Fire destroyed most of the oak roof frame of Notre-Dame in Paris in 2019. More than 60 carpenters made it again, with about 1,300 oaks and hand axes, following drawings made before the fire. One of them, Rémy Desmonts, remembered everyone gathered around something “bigger than all of us.”",
+        read: "Fire destroyed most of the oak roof frame of Notre-Dame in Paris in 2019. More than 60 carpenters made it again, with about 1,300 oaks and hand axes, following measurements taken before the fire. Desmonts, from the family firm that shared the work, remembered everyone gathered around something “bigger than all of us.”",
         from: [
           {
             who: "Hannah McGivern, The Art Newspaper, December 2, 2024",
