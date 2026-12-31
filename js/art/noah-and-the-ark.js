@@ -461,7 +461,6 @@ export const everyoneOut = () => {
     out("camel", 74, 14, [470, 194, 1], { two: true, takes: 9 }),
     out("fox", 44, 15.8, [212, 200, 1], { two: true, takes: 5 }),
     out("sheep", 48, 17.2, [156, 200, 1], { two: true, takes: 4.6 }),
-    flying("dove", OUT_SECONDS, 36, [[0, 100, 62], [2, 100, 62], [9, 410, 30], [OUT_SECONDS, 410, 30]]),
   ];
 };
 
