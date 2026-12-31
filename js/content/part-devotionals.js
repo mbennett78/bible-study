@@ -1294,40 +1294,57 @@ export const PARTS = {
   freedom: {
     focus: {
       heading: "The whole person",
-      at: "ROM.7",
-      verses: "15-25",
-      title: "I do what I don't want to do",
-      quote: "For I do not do the good I want to do.",
-      read: "Paul writes this as “I,” and readers have long discussed which time of life he means. Almost everyone recognizes the feeling. He knows what is good. He even delights in it. Then he watches himself do something else. His mind pulls one way and his body another, and he ends up calling for someone to rescue him.",
+      at: "ROM.8",
+      verses: "1-17",
+      title: "No condemnation",
+      quote: "Therefore, there is now no condemnation for those who are in Christ Jesus.",
+      read: "If grace is free, why not go on sinning? Paul asks that question himself in Romans 6, and he answers it. “Certainly not!” We were “buried with Him through baptism into death,” he says, so that we can live a new life. Sin isn't our master any more.\nThen, in chapter 7, he tells the truth about how hard that is. “For I do not do the good I want to do.” Readers have long discussed which time of life he means. But most of us know the feeling. He ends up calling for help. “Who will rescue me from this body of death?”\nChapter 8 answers him. It doesn't begin with a plan, or with a scolding. It begins with “no condemnation.” And it ends by saying that nothing in all creation can separate us from the love of God in Christ.\nThis study compares two things that we may do after we fail. We can beat ourselves up, or we can come back to God and get up again. As you read, notice what the Spirit does in chapter 8.",
       asks: [
-        ["A way in", "Where do you know this from your own week: wanting one thing and doing another?"],
-        [
-          "Think it through",
-          "Wood talks about habits, and Paul talks about sin living in him. Where do the two descriptions overlap, and what does each one see that the other leaves out?",
-        ],
-        ["Connect it", "Read Galatians 5:13–23. What does Paul say freedom is for? How does that fit with the struggle in Romans 7?"],
-        [
-          "Pull it together",
-          "Paul asks “Who will rescue me?” and not “How can I try harder?” Read on to Romans 8:2. What would you say is a person's part in becoming free, and what is God's?",
-        ],
+        ["Look closely", "Read Romans 8:1–17. What does Paul say the Spirit does for those who belong to Christ?"],
+        ["Mind", "What do you usually say to yourself after you've failed at something again?"],
+        ["Think it through", "Why does Paul talk about “no condemnation” before he talks about putting sin to death?"],
+        ["Compare", "In Zechariah 3, who speaks against Joshua, and who speaks up for him?"],
+        ["Your own life", "Where are you still punishing yourself for something that you've already brought to God?"],
+        ["Pull it together", "How would you explain the difference between being sorry and being condemned?"],
       ],
       outside: {
-        before: 2,
-        title: "Easier than willpower",
-        read: "Psychologist Wendy Wood finds that about 43 percent of what people do each day is repeated in the same setting, much of it by habit. People who seem to have strong self-control, she says, often rely on it less than we think. They set up their days so that the good choice is the easy one.",
-        more: "In one of Wood's studies, people practiced moving a joystick to choose carrots on a screen. Later they could choose carrots or M&M's. With the screen set up the same way, more than 60 percent still picked carrots. When the layout changed, many more went for the candy. Wood says a new habit takes two or three months, not 21 days, and that a big change like a move can be a good time to begin.",
-        by: "Wendy Wood is a psychologist who has studied habits for about 30 years and wrote Good Habits, Bad Habits.",
+        before: 3,
+        title: "The students who let it go",
+        read: "At Carleton University in Canada, researchers followed 134 first-year students through two rounds of exams. Many of them had put off studying for the first one. Afterward some were hard on themselves about it, and some forgave themselves. Who would do better the next time?",
+        more: "You might think that it would be the ones who were hard on themselves. It wasn't. Students who had forgiven themselves felt less bad between the exams, and they put off less studying for the second one. That was clearest for the ones who had put off the most.\nWhy would that be? Feeling awful about a thing can make us want to stay away from it. When the bad feeling lifts, it's easier to go back and open the book.\nOne of the researchers, Timothy Pychyl, adds a warning. Some people may forgive themselves just so that they can forget about it and do it again.\nPutting off homework isn't the same as sin, and forgiving ourselves isn't the same as being forgiven by God. But it does say something about us. Beating ourselves up may not help us as much as we think.",
         from: [
           {
-            who: "Wendy Wood, talking with Michaela Barnett in Behavioral Scientist, October 2019",
-            url: "https://behavioralscientist.org/good-habits-bad-habits-a-conversation-with-wendy-wood/",
+            who: "Christian Jarrett, British Psychological Society Research Digest, May 4, 2010",
+            url: "https://bps.org.uk/research-digest/cure-procrastination-forgive-yourself",
+          },
+          {
+            who: "Timothy A. Pychyl, Psychology Today, March 14, 2009",
+            url: "https://www.psychologytoday.com/us/blog/dont-delay/200903/self-forgiveness-reduces-procrastination",
           },
         ],
       },
-      live: {
-        try: "Pick one good thing you keep meaning to do. Change something in the room so that it's easier to start.",
-        pray: "Tell God about one thing you keep doing and wish you didn't. Use Paul's question if you have no words: “Who will rescue me?”",
+      connect: {
+        before: 4,
+        at: "ZEC.3",
+        verses: "1-5",
+        title: "Clean clothes",
+        read: "The prophet Zechariah sees Joshua, the high priest, standing before the angel of the LORD. His clothes are filthy. Satan stands beside him to accuse him.\nNobody says that the clothes are clean. They aren't. But before Joshua can say a word, the LORD speaks up. “The LORD rebukes you, Satan!” Then the filthy clothes come off. “See, I have removed your iniquity, and I will clothe you with splendid robes.”\nJoshua doesn't wash the clothes himself, and he doesn't argue his case. Someone else does it for him. In Romans 8:34 Paul says that Christ Jesus is at the right hand of God, and that “He is interceding for us.”",
       },
+      side: {
+        before: 5,
+        title: "Beaten down, or lifted up",
+        read: "There's a voice that says, “Look at you. You'll never change.” It sounds as if it's taking sin seriously. But it only leaves us standing there in dirty clothes.\nGod takes sin more seriously than that. He sent His Son to deal with it. So He can say “no condemnation” and mean it, and in the same chapter He can tell us to put sin to death, by the Spirit.\nThat's the way to follow. Tell God the truth about what you did. If you've hurt someone, make it right as well as you can. Then get up.\nGod's children don't have to stay on the floor to show Him that they're sorry. Paul says that the Spirit we've been given doesn't make us slaves to fear again. He teaches us to say, “Abba! Father!”",
+      },
+      live: {
+        try: "The next time you fail, say Romans 8:1 out loud before you say anything else to yourself. Then do the next right thing.",
+        pray: "Bring God the thing you keep going back to. Thank Him that Jesus is speaking up for you, and ask His Spirit to help you today.",
+      },
+      was: [
+        "Where do you know this from your own week: wanting one thing and doing another?",
+        "Wood talks about habits, and Paul talks about sin living in him. Where do the two descriptions overlap, and what does each one see that the other leaves out?",
+        "Read Galatians 5:13–23. What does Paul say freedom is for? How does that fit with the struggle in Romans 7?",
+        "Paul asks “Who will rescue me?” and not “How can I try harder?” Read on to Romans 8:2. What would you say is a person's part in becoming free, and what is God's?",
+      ],
     },
     at: "GAL.5",
     think: [

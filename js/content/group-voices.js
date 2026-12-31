@@ -1511,26 +1511,50 @@ export const GROUP_VOICES = {
       },
     },
     "LEV.25": {
-      outside: {
-        title: "A list of names, burned",
-        read: "Trinity Moravian Church in Winston-Salem, North Carolina, has about 200 members, and they don't agree about politics. Together they raised more than $17,000 in 2026 and wiped out more than $2.2 million of their neighbors' medical debt. Old bills can be bought for pennies on the dollar. The church calls it the Debt Jubilee Project.",
-        more: "At a service their pastor, John Jackman, burned a list of 1,631 names of people in the county who no longer owed the money. In Leviticus 25, a horn sounds in the fiftieth year, land goes back to the families who had to sell it, and people who sold themselves go free. We don't know how often Israel really kept it, since the Bible never describes a Jubilee year taking place. The hope in it has lasted all the same.",
-        by: "Noam Levey reports on health care costs for KFF Health News.",
-        from: [
-          {
-            who: "Noam Levey, Michigan Public and KFF Health News, June 28, 2026",
-            url: "https://www.michiganpublic.org/2026-06-28/these-church-members-disagree-on-politics-together-theyre-wiping-out-medical-debt",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "LEV.25",
+        verses: "8-17",
+        title: "The verse on the bell",
+        quote: "So you are to consecrate the fiftieth year and proclaim liberty in the land for all its inhabitants.",
+        read: "Leviticus 21 to 25 is about people and times that are set apart for God. In 21 and 22 there are rules for the priests and for the offerings. Chapter 23 is Israel's calendar, from the Passover to the Feast of Tabernacles. In chapter 24, a man curses God's name and is put to death, and the same law is given for the foreigner and the native.\nChapter 25 gives the land a rest every seventh year. Then, after forty-nine years, a horn sounds through the whole country. It's the Jubilee. Families go back to land that they had to sell. Israelites who sold themselves because they were poor go home free.\nGod gives His reason. “The land must not be sold permanently, because it is Mine.” The people are His, too.\nIt's honest to say that this freedom had a limit. The chapter lets Israelites keep people from other nations as slaves for life (25:44–46).\nThis study compares saying “liberty” with really setting people free. As you read, notice who goes home in the Jubilee.",
+        asks: [
+          ["Look closely", "Read Leviticus 25:8–17 and 25:39–43. What happens when the horn sounds, and what reason does God give?"],
+          ["Then and now", "What fine words about freedom or fairness do people hang on their walls today, and where are they hard to live up to?"],
+          ["Think it through", "What would it change in a country if nobody could lose their family's land forever?"],
+          ["Compare", "In Jeremiah 34, what do the people promise, and what do they do afterward?"],
+          ["Your own life", "What good promise have you made that you're tempted to take back?"],
+          ["Pull it together", "What does the Jubilee show you about what God wants for people who have lost everything?"],
         ],
+        outside: {
+          before: 2,
+          title: "Before it was the Liberty Bell",
+          read: "In 1751, Isaac Norris ordered a bell for the Pennsylvania State House in Philadelphia. He chose a verse to go around the top. “Proclaim Liberty Throughout All the Land Unto All the Inhabitants thereof.” It's Leviticus 25:10. For many years it was only the State House bell.",
+          more: "Slavery was still going on in much of the country. Then people who were working to end it read what was on the bell. All the land. All the inhabitants. It said just what they were trying to say.\nIn 1835 a paper called The Anti-Slavery Record gave it a new name, the Liberty Bell. It took years for the name to catch on. By 1846 the bell was cracked for good, and it couldn't be rung.\nLater, women who were asking for the right to vote had a copy made, and they took it all over Pennsylvania in 1915. They called it the Justice Bell, and they kept it silent until women could vote, in 1920.\nThe verse hadn't changed in all that time. But people kept hearing it, and asking whether it was true yet.",
+          from: [
+            {
+              who: "National Park Service, “The Liberty Bell,” updated July 2, 2026",
+              url: "https://www.nps.gov/inde/learn/historyculture/stories-libertybell.htm",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JER.34",
+          verses: "8-17",
+          title: "They took it back",
+          read: "It's hundreds of years after Leviticus. King Zedekiah and the people of Jerusalem make a covenant to let their Hebrew slaves go free. They make it in God's own house, and they do it. For a little while, people are free.\nThen they change their minds. They go and take the same men and women back, and force them to be slaves again.\nGod had been pleased when they let them go. Now He says that they have profaned His name. “You have not proclaimed freedom, each man for his brother and for his neighbor.” Judgment is coming on the city. The right words had been said, in the right place. But they didn't last.",
+        },
+        side: {
+          before: 5,
+          title: "The word, or the deed",
+          read: "The people in Jeremiah's time knew the word “liberty.” They had even proclaimed it. It cost them something, and then they wanted it back.\nIn Leviticus, God puts the freedom on the calendar. The date is coming whether the owner is in the mood or not. The horn sounds on the Day of Atonement, the same day that the people are forgiven. Then they are to let others go.\nThat's the way to follow. God cares about what happens to the person at the end of our fine words.\nJesus once read aloud from Isaiah in the synagogue. He said that He had been sent “to proclaim liberty to the captives” (Luke 4:18). He didn't take it back, though it cost Him His life. When we make a good promise, we can ask Him to help us keep it on the day that it starts to cost us.",
+        },
+        live: {
+          try: "Think of one promise you've let slide. Do one thing this week to keep it.",
+          pray: "Thank God for the freedom that He keeps on giving. Ask Him to make you someone whose word is good.",
+        },
       },
-      asks: [
-        ["Then and now", "Who would be the first to cheer if a Jubilee were announced today? Who might not be glad? Why?"],
-        [
-          "Look closely",
-          "Find the reasons God gives in 25:23, 25:38 and 25:42. Whose are the land and the people? How does that change what an owner may do?",
-        ],
-      ],
-      live: "Let one small debt go this week, of money or of a favor, and don't mention it.",
     },
     "NUM.25": {
       at: "NUM.24",
@@ -2512,6 +2536,54 @@ export const GROUP_VOICES = {
         live: {
           try: "Look for one small place this week where you could round things in your own favor, and don't.",
           pray: "Ask God to go with you to work, or to the store, and to make you the same person there that you are when you pray.",
+        },
+      },
+    },
+    "LEV.27": {
+      at: "LEV.26",
+      guide: {
+        heading: "Along the way",
+        at: "LEV.26",
+        verses: "33-45",
+        title: "Remembered far from home",
+        quote:
+          "Yet in spite of this, when they are in the land of their enemies, I will not reject or despise them so as to destroy them and break My covenant with them; for I am the LORD their God.",
+        read: "Leviticus ends with two roads. In chapter 26, God tells Israel what will happen if they walk with Him. There will be rain and bread and peace, and “I will walk among you and be your God.”\nThen He tells them what will happen if they won't listen. It's hard to read. It gets worse step by step, with sickness, hunger and war. At last they lose the land itself, and they're scattered among the nations. The land gets the rest that they never gave it.\nBut that isn't the last word. If they confess what they've done, God will remember His covenant with Jacob, Isaac and Abraham.\nChapter 27 is about vows, and things that people promise to God. It's quieter, but it fits. God has just said how He keeps His word, and now He talks about them keeping theirs.\nThis study compares being forgotten with being disciplined by Someone who still remembers. As you read, notice what God says He won't do.",
+        asks: [
+          ["Look closely", "Read Leviticus 26:33–45. What will the people lose, and what will God remember?"],
+          ["Then and now", "When families have to start over in another country, what do they hold on to so that they won't forget who they are?"],
+          ["Think it through", "What do the warnings in this chapter tell you about what God wanted for Israel?"],
+          ["Compare", "What does 2 Chronicles 36 say God did before the exile, and what happened at the end of it?"],
+          ["Your own life", "When has a hard time made you wonder whether God had forgotten you?"],
+          ["Pull it together", "How would you answer someone who says that God gives up on people?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The people of Judahtown",
+          read: "In 586 BC Babylon destroyed Jerusalem and took many of its people away. What happened to them there? More than 150 clay tablets give us a glimpse. They come from villages in Babylonia, and one of the villages was called Al-Yahudu. George Heath-Whyte, who has studied them, translates it as “Judahtown.”",
+          more: "They're ordinary papers, only in clay. They're small enough to fit in a pocket. Somebody owes a load of dates. Somebody rents a house, or sells an animal, or gets married. The Judeans had been given land to farm, and they paid taxes on it. Some fell into debt, and some did well.\nMany of them still had God's name inside their own. You can see it in the ending “Yahu” or “Yawa.” In the families that can be traced, almost nobody named a child after one of Babylon's gods. One man even changed his name from Bel-shazzar to Yahu-shazzar. He took out the name of the god Bel, and put in the name of the LORD.\nThe tablets weren't dug up by archaeologists, so we don't know exactly where they were found. But they show a people who were a long way from home, and hadn't disappeared.",
+          from: [
+            {
+              who: "George Heath-Whyte, Tyndale House, March 31, 2023",
+              url: "https://tyndale.cam.ac.uk/explore/articles/the-al-yahudu-tablets/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "2CH.36",
+          verses: "14-23",
+          title: "Seventy years, and then",
+          read: "This is the last page of 2 Chronicles, and it's what Leviticus 26 had warned about. God had sent messengers “again and again,” because “He had compassion on them.” The people laughed at them.\nThen Babylon comes. The temple is burned, and the wall is broken down. Those who are left are carried away. The writer remembers Leviticus. “So the land enjoyed its Sabbath rest.”\nBut he doesn't stop there. Seventy years go by, and a new king, Cyrus of Persia, sends out a letter. There will be a house for the LORD in Jerusalem again. Whoever belongs to God's people “may go up.” God had stirred the king's spirit. He had remembered.",
+        },
+        side: {
+          before: 5,
+          title: "Forgotten, or remembered",
+          read: "From inside the exile, it must have been easy to think that it was all over. The temple was gone, and God seemed to have let go.\nLeviticus had already told them otherwise. God was angry about their sin, and He didn't hide it. But He never said that He would forget them. He said, “I will remember My covenant.”\nThat's the truth to hold on to. Not every hard time is a punishment, and we shouldn't tell anyone that theirs is. Jesus wouldn't let His disciples say it about the man born blind (John 9:3). But if we have wandered, the way home is the same one that's in this chapter. We confess it, and we humble ourselves, and we find that God hasn't lost our name.\nThose farmers in Judahtown wrote His name into their children's names. He had never stopped knowing theirs.",
+        },
+        live: {
+          try: "Write down one promise of God on a small card, and carry it in your pocket this week, like one of those tablets.",
+          pray: "If you've been away from God, tell Him so. If you've only felt far away, tell Him that. Thank Him that He remembers you.",
         },
       },
     },
@@ -4849,6 +4921,52 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "ROM.11": {
+      guide: {
+        heading: "The whole person",
+        at: "ROM.11",
+        verses: "17-36",
+        title: "Too deep to figure out",
+        quote: "O, the depth of the riches of the wisdom and knowledge of God! How unsearchable are His judgments, and untraceable His ways!",
+        read: "These three chapters are some of the hardest that Paul ever wrote, and they begin with tears. Most of his own people, Israel, haven't believed in Jesus. “I have deep sorrow and unceasing anguish in my heart,” he says.\nHas God's promise failed? No, Paul says. In chapter 9 he writes about God's mercy, and God's right to choose. In chapter 10 he writes that “everyone who calls on the name of the Lord will be saved,” and that people need someone to tell them. In chapter 11 he says that God hasn't rejected Israel. Gentiles have been grafted in, like a wild branch into an olive tree. So “do not be arrogant.”\nHow do God's choosing and our believing fit together? Christians who love the Bible have answered that differently for centuries, and also what “all Israel will be saved” means. We won't settle it here.\nBut notice how Paul himself finishes. He ends up praising God. This study compares needing to have God all figured out with trusting Him where we can't see. As you read, watch for the word “mercy.”",
+        asks: [
+          ["Look closely", "Read Romans 11:17–36. What does Paul warn the Gentile believers about, and how does he end?"],
+          ["Heart", "Paul disagrees with people whom he loves, and he grieves for them. How is that different from being angry with them?"],
+          ["Think it through", "What makes it so hard to say “I don't know” or “I could be wrong”?"],
+          ["Compare", "What does Isaiah 55 say about God's thoughts, and what does it invite people to do anyway?"],
+          ["Your own life", "Which question about God would you like to have answered, and how do you live with it for now?"],
+          ["Pull it together", "What are you sure of about God that helps you with the things you aren't sure of?"],
+        ],
+        outside: {
+          before: 3,
+          title: "I might be wrong",
+          read: "Mark Leary, a psychologist at Duke University, studied people who can say, “I might be wrong.” It's called intellectual humility. It doesn't mean having no beliefs, or being weak. He and his coworkers did four studies to find out what difference it makes.",
+          more: "In one of them, people read an essay about religion that they might disagree with. The ones who were surest that they couldn't be wrong thought less of the writer. They rated the writer as less honest, less able and less warm. The humbler ones were less likely to judge the writer's character by the essay.\nHumble people were also better at telling a strong argument from a weak one.\nWere religious people more humble about it, or less? There was almost no difference, and there was almost none between liberals and conservatives. It can be learned, or lost, on any side.\nA Christian can be sure of Jesus, and still be humble about how much we understand. Paul was sure that nothing could separate us from God's love. Three chapters later, he's saying that God's ways are beyond him.",
+          from: [
+            {
+              who: "Alison Jones, Duke Today, March 17, 2017",
+              url: "https://today.duke.edu/2017/03/modest-personality-trait-intellectual-humility-packs-punch",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ISA.55",
+          verses: "6-13",
+          title: "Higher than the heavens",
+          read: "“For My thoughts are not your thoughts,” God says through Isaiah, “neither are your ways My ways.” They're as far above ours as the sky is above the ground.\nYou could take that to mean that God is far away. But look at what comes just before it. “Seek the LORD while He may be found.” Let the wicked come back, “for He will freely pardon.” That's what is so hard to understand about Him. He forgives more than we would.\nThen He talks about rain and snow. We don't have to know how they do their work. The ground gets wet, and there is bread. God says that His word is like that, and it will do what He sends it to do.",
+        },
+        side: {
+          before: 5,
+          title: "Figured out, or trusted",
+          read: "It feels safe to have God figured out. But a God who fits inside our heads would be a very small one. And when we're sure that we have all of it right, we start to look down on the people who don't. That's just what Paul was afraid of. “You do not support the root, but the root supports you.”\nPaul shows us the better way. He quotes the Scriptures, and he makes his case. Then he comes to the edge of what he knows, and he worships.\nWe can do that, too. Some things are clear. God is merciful, Christ died and rose, and everyone who calls on Him will be saved. We can stand on those. The rest we can keep on studying, and talk about kindly, and leave with God.\nWe don't have to be the ones who know.",
+        },
+        live: {
+          try: "Talk with a Christian who sees something differently from you. Ask one real question, and don't answer back right away.",
+          pray: "Pray for someone you love who doesn't believe, as Paul did. Then tell God what you don't understand, and read Romans 11:33 aloud to Him.",
+        },
+      },
+    },
   },
   general: {
     "GEN.4": {
@@ -6336,6 +6454,104 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "LEV.25": {
+      guide: {
+        heading: "Look closely",
+        at: "LEV.25",
+        verses: "35-43",
+        title: "The debt somebody else paid",
+        quote:
+          "Now if your countryman becomes destitute and cannot support himself among you, then you are to help him as you would a foreigner or stranger, so that he can continue to live among you.",
+        read: "These chapters are about giving God His due. In 21 and 22, the priests must be careful with holy things, and nobody may bring God the animal that isn't good enough. In 23 there's a year of feasts, with days to rest, to be sorry and to be glad. In 24 a man curses God's name and is put to death, and penalties are made to fit the harm that was done.\nThen, in chapter 25, love for God turns toward the neighbor who has run out of money. He may have sold his field. He may even have sold himself. God says to lend to him without interest, and to sell him food without making a profit. A relative can buy him back. And in the fiftieth year, the Jubilee, he goes home free.\nWhy? “Because the Israelites are My servants, whom I brought out of the land of Egypt.” They'd all been set free once. The law still let them keep slaves from other nations (25:44–46), but God never lets them forget what He did for them.\nThis study compares holding on to what we're owed with letting it go. As you read, look for God's reasons.",
+        asks: [
+          ["Look closely", "Read Leviticus 25:35–43. What may a person not do to a neighbor who has become poor?"],
+          ["What it means", "How does remembering Egypt change the way that they should treat someone who owes them?"],
+          ["Think it through", "What is it like to receive a gift that you could never pay back?"],
+          ["Compare", "What does the servant in Matthew 18 forget when he walks out of the king's door?"],
+          ["Your own life", "Who owes you something, such as money, thanks or an apology, and what would it look like to loosen your grip?"],
+          ["Pull it together", "What does letting go of a debt have to do with loving God?"],
+        ],
+        outside: {
+          before: 3,
+          title: "A letter about a bill",
+          read: "At Easter one year, Pathway Church in Wichita, Kansas, did something with about $22,000. They gave it to a group that buys up old medical bills. Those bills are so hard to collect that they sell for pennies on the dollar. The money was enough to wipe out $2.2 million that 1,600 people owed.",
+          more: "The people got letters saying that their debt was gone. They hadn't asked for it, and they didn't have to do anything.\nPathway's pastor, Larry Wren, saw it as a picture of Easter. Someone had paid a debt that they could never have paid themselves.\nOther churches did it, too. Fincastle Baptist Church in Virginia helped to clear more than $2.7 million, most of all for veterans. A church in Maryland wiped out $1.9 million for 900 families, and didn't put its name on the letters. The pastor, Kenny Camacho, wanted it to be a gift with no strings.\nIn about a year and a half, eighteen churches had cleared $34.4 million. They'll never meet most of the people they helped. But somewhere a family opened a letter, and the bill was gone.",
+          from: [
+            {
+              who: "Roxie Hammill, KFF Health News, June 3, 2019",
+              url: "https://kffhealthnews.org/news/churches-wipe-out-millions-in-medical-debt-for-others/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MAT.18",
+          verses: "21-35",
+          title: "Ten thousand talents",
+          read: "Peter asks Jesus how many times he has to forgive someone. Would seven be enough? Jesus answers with a story.\nA servant owes his king ten thousand talents, far more than he could ever pay. He begs for more time. Instead, the king “forgave his debt, and released him.”\nThe same man goes out and finds another servant who owes him a much smaller amount. He chokes him. “Pay back what you owe me!” That man begs, too, and he's thrown into prison.\nWhen the king hears about it, he is angry. “Shouldn’t you have had mercy on your fellow servant, just as I had on you?” Jesus says that His Father will do the same to us, unless we forgive from the heart.",
+        },
+        side: {
+          before: 5,
+          title: "Holding on, or letting go",
+          read: "The servant wasn't wrong about the money. The other man did owe it. But he'd just been forgiven a fortune, and it hadn't gotten as far as his hands.\nGod told Israel to begin somewhere else. Don't begin with what he owes you. Begin with Egypt. You were slaves, and I brought you out.\nThat's the way to follow. Loving God with all our heart means remembering what He has done for us, and then we have something to give. For Christians the cross is where we begin.\nIt doesn't mean that we have to pretend nothing happened. If someone has hurt you or cheated you, you may still need to be careful, or to get help, and you don't have to hand them more money. But you can stop choking them in your heart. You can leave it with the King, and walk home free yourself.",
+        },
+        live: {
+          try: "Let one thing go this week that you could rightly ask for, and don't mention it.",
+          pray: "Tell God about something He forgave you. Then name the person who is hardest for you to release, and ask Him for help.",
+        },
+      },
+    },
+    "LEV.27": {
+      at: "LEV.26",
+      guide: {
+        heading: "Look closely",
+        at: "LEV.26",
+        verses: "3-20",
+        title: "A warning is a kindness",
+        quote: "I will walk among you and be your God, and you will be My people.",
+        read: "Israel is still camped at Mount Sinai, and Leviticus is almost over. Before they go, God tells them plainly what is ahead.\nChapter 26 begins with good things. If they keep His commandments, there will be rain, full barns and quiet nights, and best of all, God will walk among them. Then come the warnings, and they're long and frightening. If they turn away, He'll send trouble. If they still won't listen, there will be more, until they lose their homes and their land.\nNotice how often it says “if.” At every step there is a chance to stop and turn around. And at the very end God promises that He won't break His covenant with them.\nChapter 27 is about vows. When you've promised something to God, don't trade it for something cheaper.\nHow can such hard words be loving? This study compares keeping quiet to be nice with telling the truth because you care. As you read, notice what God wants for them.",
+        asks: [
+          ["Look closely", "Read Leviticus 26:3–20. What does God want to give His people, and what does He say will happen if they refuse?"],
+          ["What it means", "What is the difference between a warning and a threat?"],
+          ["Think it through", "Why do people stop paying attention to a warning after a while?"],
+          ["Compare", "What is the watchman's job in Ezekiel 33, and what does God say that He takes no pleasure in?"],
+          ["Your own life", "Who has loved you enough to tell you something you didn't want to hear?"],
+          ["Pull it together", "How can we speak the truth to someone so that they can tell we're on their side?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The stone on the hill",
+          read: "In Aneyoshi, a little village on the coast of Japan, there's a stone tablet ten feet high at the edge of the village. It was put up long ago for the people who would come later. “Remember the calamity of the great tsunamis,” it says. “Do not build any homes below this point.”",
+          more: "In many places people built their homes right down by the water. The people of Aneyoshi believed the stone. They taught the children about it in school.\nOn March 11, 2011, there was a huge earthquake, and then the sea came in. Yuto Kimura was twelve. His mother picked him up from school, and the whole village climbed to higher ground. The houses above the stone were still standing.\nThere are many such stones along that coast. In other places people had forgotten them, or had trusted in sea walls. Thousands died, and we shouldn't blame them. A professor there, Fumihiko Imamura, says that it takes about three generations for people to forget.\nWhoever carved that stone never met Yuto. They were looking out for him all the same.",
+          from: [
+            {
+              who: "Associated Press, CBS News, April 6, 2011",
+              url: "https://www.cbsnews.com/news/ancient-stone-markers-warned-of-tsunamis",
+            },
+            {
+              who: "Danny Lewis, Smithsonian Magazine, August 31, 2015",
+              url: "https://www.smithsonianmag.com/smart-news/century-old-warnings-against-tsunamis-dot-japans-coastline-180956448/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "EZK.33",
+          verses: "1-11",
+          title: "The watchman on the wall",
+          read: "Ezekiel lives among the exiles in Babylon. The things that Leviticus 26 warned about are coming true, and God gives him a job. He's to be a watchman.\nA watchman stands where he can see. If danger is coming, he blows the horn. He can't make anybody listen. But if he sees the danger and says nothing, God holds him responsible.\nThen God tells Ezekiel what is in His own heart. “I take no pleasure in the death of the wicked, but rather that the wicked should turn from their ways and live.” And then He pleads with them. “Turn! Turn from your evil ways! For why should you die, O house of Israel?”",
+        },
+        side: {
+          before: 5,
+          title: "Being nice, or being loving",
+          read: "It's easier to say nothing. The watchman could have kept quiet, and nobody would have been upset with him until it was too late.\nGod doesn't do that. He sees the wave a long way off, and He puts up a stone. He would rather have His people upset with Him than lose them.\nThat's the kind of love to follow, with care. We aren't God, and we can't see as far as He does. We don't know why things happen to other people, and it isn't our place to tell them that their trouble is a punishment. But if a friend is walking toward something that will hurt them, love says so, gently and in private, and it stays.\nAnd when a hard word comes to us from the Bible, we can remember who put it there. He wants us to live.",
+        },
+        live: {
+          try: "If there's a hard thing that you need to say to someone you love, pray first, then say it kindly, face to face.",
+          pray: "Thank God for telling you the truth. Ask Him which warning you've been walking past.",
+        },
+      },
+    },
   },
   audience: {
     "GEN.9": {
@@ -7792,6 +8008,104 @@ export const GROUP_VOICES = {
         live: {
           try: "Ask an older person, or someone with a disability, “What's something that people don't realize is hard?” Then listen.",
           pray: "Thank God that He sees what your days are really like. Ask Him to help you notice what someone else's day is like.",
+        },
+      },
+    },
+    "LEV.25": {
+      guide: {
+        heading: "Inside the scene",
+        at: "LEV.25",
+        verses: "1-7",
+        title: "The year of empty fields",
+        quote: "But in the seventh year there shall be a Sabbath of complete rest for the land—a Sabbath to the LORD.",
+        read: "Leviticus 21 to 25 has something for everyone in the camp. Priests hear how they must live. A priest with a physical defect can't serve at the altar, but he may still eat the holy food. Everyone hears the calendar of feasts. In chapter 24 they see a man put to death for cursing God's name.\nThen, in chapter 25, God talks about farming. They don't have a farm yet. They're in the desert, and He's telling them about fields that they'll have some day. For six years they can plant and harvest. In the seventh, they must leave the land alone.\nImagine that you're a father or mother standing there. You've been hungry in this desert. What goes through your mind? God already knows, and He says it for them. “What will we eat in the seventh year?”\nThis study compares looking at our lives as something we have to hold up by ourselves with looking at them as something God holds. As you read, notice whose land it is.",
+        asks: [
+          ["Look closely", "Read Leviticus 25:1–7 and 25:18–22. What are the people told to stop doing, and what does God promise?"],
+          ["Step inside", "If you had to explain the seventh year to your children, what might be the hardest part to say?"],
+          ["Think it through", "How might a poor man, a servant and a landowner each have looked at that year?"],
+          ["Compare", "How many times does the rich man in Luke 12 say “I” or “my,” and whom does he talk to?"],
+          ["Your own life", "What are you afraid will fall apart if you stop for a day?"],
+          ["Pull it together", "How does it change the way you see your work if the field belongs to God?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The farmer who stopped",
+          read: "Doron Toweg grew eggplants in Israel, as his father and grandfather had farmed before him. He was the only one who supplied them to one of the country's big food companies. Then, in 2014, the seventh year came around, and he decided to keep it. He destroyed his whole crop.",
+          more: "The company thought that something had fallen on his head. It stopped buying from him. Some of his other customers were unhappy, and so were people he owed money to. He says that it was a difficult time.\nTo anyone looking at the numbers, it made no sense. To many religious Jews, he had done something brave. The next time the seventh year came, about 3,000 people visited the farm in two weeks.\nIt isn't simple. The family has had to live on less, and a charity helps farmers like them with some of their costs. Many other farmers in Israel keep on working through the year, under an arrangement that some rabbis allow.\nChristians don't have to keep this law. But we can still look at that bare field, and ask what the farmer saw there that the company didn't.",
+          from: [
+            {
+              who: "Deborah Danan, Jewish Telegraphic Agency, April 20, 2022",
+              url: "https://www.jta.org/2022/04/20/israel/why-these-israeli-farmers-became-heroes-after-killing-their-crops-hint-its-in-the-bible",
+            },
+            {
+              who: "NPR, December 26, 2021",
+              url: "https://www.npr.org/2021/12/26/1066377153/israel-gaza-farm-bible-rest",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.12",
+          verses: "13-21",
+          title: "Bigger barns",
+          read: "Jesus tells about a rich man whose land does very well. It does so well that he runs out of room. He thinks it over by himself. “I will tear down my barns and will build bigger ones,” he says. Then he'll have enough for many years, and he can take it easy.\nHe doesn't mention God, or a neighbor. He's sure about the years ahead.\n“You fool!” God says to him. “This very night your life will be required of you. Then who will own what you have accumulated?”\nJesus doesn't say that it was wrong to have a good harvest. He says that the man stored it up for himself, and was “not rich toward God.”",
+        },
+        side: {
+          before: 5,
+          title: "My barn, or His field",
+          read: "The man in the story looked at his grain and saw safety. He counted on it for years that he didn't have.\nThe farmers in Leviticus were asked to look at an empty field and see God. He had promised that the sixth year would bring enough. But they'd have to stop working before they could find out what it was like to be kept.\nTheir way is the one to follow. It doesn't mean that saving is wrong, or that we shouldn't plan. Joseph stored up grain in Egypt, and it saved many lives. It means that we don't trust the barn more than the One who fills it.\nFrom where we stand, rest can look like falling behind. From where God stands, it may be the time when we finally look up and see who has been feeding us.",
+        },
+        live: {
+          try: "Pick a few hours this week and leave your work alone. When you start to worry, look at what God has already provided.",
+          pray: "Tell God what you're afraid to put down. Ask Him to help you see it as His.",
+        },
+      },
+    },
+    "LEV.27": {
+      at: "LEV.26",
+      guide: {
+        heading: "Inside the scene",
+        at: "LEV.26",
+        verses: "36-45",
+        title: "Would He want to hear from me?",
+        quote:
+          "But for their sake I will remember the covenant with their fathers, whom I brought out of the land of Egypt in the sight of the nations, that I might be their God. I am the LORD.",
+        read: "Who first heard Leviticus 26? They were people at Mount Sinai, with the promised land still ahead of them. God tells them about rain and harvest and peace if they'll walk with Him. Then He tells them about hunger, war and exile if they won't. Chapter 27 goes on to vows that they may make, and how to keep them.\nBut there were other listeners. Hundreds of years later it happened, and there were Israelites living far away, in the land of their enemies. This chapter had described them. They'd be so frightened that “even the sound of a windblown leaf will put them to flight.”\nImagine reading that in Babylon. You'd know that your people had been warned. Would you think that God would want to hear from you?\nThen you'd come to verse 44. “I will not reject or despise them.”\nThis study compares how we think God sees us when we've been away with what He says about it. As you read, notice what He's waiting for.",
+        asks: [
+          ["Look closely", "Read Leviticus 26:36–45. How do the people feel in exile, and what does God say about them?"],
+          ["Step inside", "You're in Babylon, and someone reads verse 44 to you. What might you want to ask?"],
+          ["Think it through", "Why do we so often guess wrong about how glad someone would be to hear from us?"],
+          ["Compare", "What does Daniel admit in his prayer, and what does he count on when he asks God to listen?"],
+          ["Your own life", "When you've stayed away from God for a while, how do you imagine that He looks at you?"],
+          ["Pull it together", "How might you treat someone who's been gone a long time, if you've seen how God treats you?"],
+        ],
+        outside: {
+          before: 3,
+          title: "“It's been too long”",
+          read: "Have you ever thought of an old friend, picked up the phone, and put it down again? It's been too long, we think, and it would be strange. Peggy Liu, at the University of Pittsburgh, wondered whether we're right about that. She and three other researchers tested it with more than 5,900 people.",
+          more: "In some of the experiments, people sent a short note, or a small gift, to someone they hadn't been in touch with for a while. They guessed how much it would be appreciated. Then the researchers asked the person who got it.\nThe senders guessed too low, again and again. The people on the other end were happier about it than they had expected. A big part of it was the surprise. The ones who got the note noticed that more than the senders had expected.\nAnd it was when the note was the most surprising that the senders were the furthest off.\nWe look at it from our side, where it feels awkward. On the other side somebody is standing at the mailbox, smiling.\nThose are only people, of course. We can't measure God that way. But He has told us what He thinks, so we don't have to guess.",
+          from: [
+            {
+              who: "American Psychological Association, July 11, 2022",
+              url: "https://www.apa.org/news/press/releases/2022/07/friends-enjoy-being-reached",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "DAN.9",
+          verses: "1-19",
+          title: "A prayer from far away",
+          read: "Daniel is in Babylon. He's been reading Jeremiah, and he sees that the exile is supposed to last seventy years. So he starts to pray.\nHe doesn't make excuses. “We have sinned and done wrong,” he says. He knows that this is what was written in the Law of Moses, and he says that God was right.\nBut listen to how he asks. “O Lord, listen! O Lord, forgive! O Lord, hear and act!” He isn't afraid that God will hang up on him. And he tells us why. “We are not presenting our petitions before You because of our righteous acts, but because of Your great compassion.”",
+        },
+        side: {
+          before: 5,
+          title: "What we imagine, or what He says",
+          read: "When we've been away, we make up God's side of the conversation. We imagine that He's tired of us, or that He'll want to know where we've been. So we wait a little longer, and it gets harder.\nDaniel didn't go by what he imagined. He went by what he'd read. God had said that if His people confessed and humbled themselves, He would remember. So Daniel confessed, and he asked.\nThat's the way to follow. God doesn't pretend that the sin didn't matter. Leviticus 26 is very clear about that. But the same chapter says that He won't throw His people away.\nJesus told about a father who saw his son “while he was still in the distance” and ran to him (Luke 15:20). That's what it looks like from the other side.",
+        },
+        live: {
+          try: "Send a short note to someone you've lost touch with. You don't have to explain why it's been so long.",
+          pray: "If you've been away from God, just start talking. You can borrow Daniel's words: “O Lord, listen! O Lord, forgive!”",
         },
       },
     },
