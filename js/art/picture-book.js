@@ -5,7 +5,7 @@
 
 import { actTogether } from "./acting.js";
 import { FACES } from "./faces.js";
-import { LIVING_PLACES } from "./living-places.js";
+import { signsOfLife } from "./living-places.js";
 import { tear } from "./scenery.js";
 
 // Characters whose file holds three poses side by side: looking, talking, eyes closed. The poses are
@@ -197,11 +197,11 @@ const areaBox = ([x, y, w, h]) => `left:${num(x / 3.6)}%;top:${num(y / 2)}%;widt
 // with its own area. piece: that part of the painting itself, which stirs about the point it hangs from.
 // full: enough is moving on the page already.
 const howMany = (parts) => parts.reduce((n, { group }) => n + (group ? howMany(group) : 1), 0);
-function alive([svg, loop, area, pivot], { place, hush }, full) {
+function alive([svg, loop, area, pivot], { place, hush }, k, full) {
   if (!area) return scene(svg, loop);
   if ((hush && loop !== "lids") || (full && loop)) return "";
   const [x, y, w, h] = area;
-  if (svg) return `<div class="pb-part" style="${areaBox(area)}">${scene(svg, loop, area)}</div>`;
+  if (svg) return `<div class="pb-part" style="${areaBox(area)}${loop === "lids" ? `--wait:${-num((k * 3.7) % 5.6)}s` : ""}">${scene(svg, loop, area)}</div>`;
   const at = `url(img/kids/place_${place}.webp) ${num((x * 100) / (360 - w))}% ${num((y * 100) / (200 - h))}% / ${num(36000 / w)}% ${num(20000 / h)}%`;
   const [ax, ay] = pivot || [x + w / 2, y];
   return `<div class="pb-part" style="${areaBox(area)}"><i class="pb-move pb-piece${loop === "hang" ? " cloth" : ""} do-${loop}" style="background:${at};transform-origin:${num(((ax - x) * 100) / w)}% ${num(((ay - y) * 100) / h)}%"></i></div>`;
@@ -226,7 +226,10 @@ function drawParts(id, parts, addCss, { start = 0, share = 100, runs, when = "" 
   return parts.map((item, i) => {
     const group = item.group && drawParts(`${id}-${i}`, item.group, addCss, { start, share, runs, when }).join("");
     const place = item.place && `<img class="pb-place${item.hush ? " hush" : ""}" src="img/kids/place_${item.place}.webp" alt="" loading="lazy" decoding="async">`;
-    if (place && !item.at) return place + (LIVING_PLACES[item.place]?.() || []).map((sign) => alive(sign, item, howMany(parts) > 11)).join("");
+    if (place && !item.at) {
+      const signs = signsOfLife(item.place).map((sign, k) => alive(sign, item, k, howMany(parts) > 11)).join("");
+      return signs ? `<div class="pb-part pb-scene${item.hush ? " hush" : ""}">${place}${signs}</div>` : place;
+    }
       const { box = "", art, shade, area } = group ? { art: group } : place ? { art: place } : item.svg ? drawing(item) : item.looks ? strip(item, { id: `${id}-${i}`, when, add: addCss }, { start, share, runs }) : picture(item);
       const looks = Object.entries(item.at || {}).sort(([a], [b]) => parseFloat(a) - parseFloat(b));
       const times = looks.some(([, look]) => pose(look) !== pose(looks[0][1])) ? looks : []; // some only stand in another place

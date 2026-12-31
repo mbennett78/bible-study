@@ -1,6 +1,7 @@
 // Small signs of life in the painted places (img/kids/place_<name>), wherever a story uses them: light
 // that glows softly, a lamp or a fire, a cloud's shadow passing, a tear on a sad face. Everything sits
 // at its spot in the 360 x 200 scene. js/art/picture-book.js draws them on top of the painting.
+import { EYES } from "./blinking-eyes.js";
 import { cloudShadow, flush, shine, tear } from "./scenery.js";
 
 const holy = (x, y, r, color, strength) => [shine(x, y, r, color, strength), "shine"];
@@ -33,7 +34,21 @@ const lamp = (x, y) => [
   [shine(x + 9, y - 10, 34, "#ffb04a", 0.5), "ember", [x - 26, y - 45, 70, 70]],
 ];
 
-export const LIVING_PLACES = {
+// Closed eyes over the open ones of one face, for a blink.
+const lids = (face) => {
+  const seen = face.split(" ");
+  const eyes = [seen.slice(0, 4), seen.slice(4, 8)].map((eye) => eye.map(Number));
+  const [x, y] = [Math.min(...eyes.map(([ex, , w]) => ex - w / 2)) - 2, Math.min(...eyes.map(([, ey, , h]) => ey - h / 2)) - 2];
+  const [right, low] = [Math.max(...eyes.map(([ex, , w]) => ex + w / 2)) + 2, Math.max(...eyes.map(([, ey, , h]) => ey + h / 2)) + 2];
+  const lid = ([ex, ey, w, h], color) => {
+    const [rx, ry] = [w / 2 + 0.9, h / 2 + 0.9];
+    return `<ellipse cx="${ex}" cy="${ey}" rx="${rx}" ry="${ry}" fill="#${color}"/><path d="M${ex - rx * 0.9} ${ey + ry * 0.1} Q ${ex} ${ey + ry * 1.05} ${ex + rx * 0.9} ${ey + ry * 0.1}" fill="none" stroke="#3a2014" stroke-width="${Math.max(0.6, h * 0.13)}" stroke-linecap="round"/>`;
+  };
+  return [lid(eyes[0], seen[8]) + lid(eyes[1], seen[9]), "lids", [x, y, right - x, low - y]];
+};
+export const signsOfLife = (place) => [...(LIVING_PLACES[place]?.() || []), ...(EYES[place] || []).map(lids)];
+
+const LIVING_PLACES = {
   // Rooms, streets and roads that many stories use
   home_room: () => [cloth(152, 34, 44, 52)],
   home_room_2: () => [cloth(164, 34, 44, 52)],
