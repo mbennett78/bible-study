@@ -357,6 +357,15 @@
 .parts-row { display: flex; align-items: center; gap: 10px; }
 .parts-row .parts-bar { flex: 1; }
 .sn-pct { flex: none; font-size: .88rem; font-weight: 700; }
+.see-path { display: block; width: 100%; min-height: 44px; padding: 8px 4px; border: 0; background: none; color: var(--text); font: inherit; font-size: .95rem; text-align: left; cursor: pointer; }
+.see-path span { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+#seePathEnd { text-align: center; font-weight: 700; }
+.see-path[hidden] { display: none; }
+#seePathEnd span { text-decoration: none; }
+.tap-to { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 6px 0 10px; font-size: .9rem; }
+.tap-to > span { flex: 1 0 100%; }
+.tap-to button { min-height: 44px; padding: 6px 14px; border: 2px solid var(--st); border-radius: 999px; background: none; color: var(--text); font: inherit; font-weight: 700; cursor: pointer; }
+.tap-to [aria-pressed="true"] { background: var(--st); color: #fff; }
 /* One piece per part, filled as it's read; the part they're in has a ring */
 .parts-bar { display: flex; gap: 4px; margin: 2px 0; }
 .parts-bar span { flex: 1; height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
@@ -625,3 +634,24 @@ body[data-view="path"] .vine { visibility: hidden; }
 .bs-deeper { margin-top: 18px; }
 .bs-list .stage-n { flex: none; background: var(--accent); color: var(--bg); }
 .bs-deeper .sd-read { margin: 18px 0 -4px; }
+
+/* ---------- The welcome to a Bible study ---------- */
+#studyWelcome { width: min(480px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0 18px; border: 0; border-radius: 24px; background: var(--surface); color: var(--text); }
+#studyWelcome::backdrop { background: rgb(0 0 0 / .45); }
+#studyWelcome .sw-top { margin: 0 -18px; padding: 12px 48px 10px; background: var(--st); color: #fff; text-align: center; }
+#studyWelcome .pc-icon svg { width: 34px; height: 34px; }
+#studyWelcome .sw-top small { display: block; }
+#studyWelcome h2 { margin: 2px 0; font-family: var(--serif); font-size: 1.4rem; color: inherit; }
+#studyWelcome .sw-top p { margin: 0; font-style: italic; }
+#studyWelcome > p { margin: 12px 0; line-height: 1.5; }
+#studyWelcome h3 { margin: 14px 0 2px; font-family: var(--sans); font-size: 1rem; }
+#studyWelcome ul { margin: 0 0 8px; padding: 0; list-style: none; }
+#studyWelcome li { display: flex; gap: 12px; padding: 6px 0; line-height: 1.5; }
+#studyWelcome li strong { display: block; }
+#studyWelcome p.sw-new { margin: 0 0 8px; color: var(--muted); font-size: .85rem; text-align: center; }
+/* The button stays in view, however small the screen. */
+#studyWelcome .sw-go { position: sticky; bottom: 0; margin: 0 -18px; padding: 8px 18px 14px; background: var(--surface); }
+#studyWelcome .continue-btn { width: 100%; margin: 0; text-align: center; }
+.sn-about { flex: none; min-height: 44px; padding: 6px 14px; border: 1px solid #fff; border-radius: 999px; background: none; color: #fff; font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
+/* On a phone the About button takes the place of the picture, so the name keeps its room. */
+@media (max-width: 559.98px) { .study-now .sn-top .pc-icon { display: none; } }

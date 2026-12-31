@@ -1419,3 +1419,26 @@ body.journal-only #view-books > :is(h1, .mybible-sub, .mybible-go, .segments) { 
 .rs-going button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
 .rs-about button { display: block; width: 100%; min-height: 44px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
 .rs-about small { display: block; color: var(--muted); }
+
+/* A journal for each Bible study: the row on the Journal page, and the window, like a filled-in workbook */
+#studyJournals h2 { margin: 18px 0 8px; font-size: 1.15rem; }
+.sj-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 8px; }
+.sj-list button { display: flex; flex-direction: column; justify-content: center; min-height: 52px; padding: 8px 14px; border: 1px solid var(--line); border-left: 8px solid var(--st, var(--accent)); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.sj-list small { color: var(--muted); font-size: .9rem; }
+.sj-page { margin: 16px 0 0; padding: 16px; border: 1px solid var(--line); border-top: 6px solid var(--st, var(--accent)); border-radius: 14px; }
+.sj-page h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 1.4rem; }
+.sj-study { margin: 0; color: var(--muted); font-size: .9rem; font-weight: 700; }
+.sj-title { margin: 0 0 6px; font-family: var(--serif); font-size: 1.1rem; font-style: italic; }
+.sj-about { margin: 0 0 12px; color: var(--muted); }
+.sj-page ol { margin: 0; padding: 0; list-style: none; counter-reset: ask; }
+.sj-page li { margin: 14px 0 0; }
+.sj-page .ma-ask { margin: 0 0 6px; font-weight: 700; }
+.sj-page .ma-ask::before { counter-increment: ask; content: counter(ask) ". "; }
+.sj-page .ma-text { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); white-space: pre-line; overflow-wrap: anywhere; }
+.sj-page .ee-pic { box-sizing: border-box; margin: 8px 0 0; }
+.sj-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 32px; color: var(--muted); }
+.sj-foot .quiet-link { min-height: 44px; }
+.sj-round { margin: 26px 0 0; }
+.sj-paper :is(.sj-page, .sj-round) { border-color: #bbb; }
+.sj-paper .ma-text { border: 1px solid #ccc; background: none; }
+.sj-paper li { break-inside: avoid; }

@@ -1,7 +1,7 @@
 // Devotionals on the Bible study page: one in every part, answered right there; the answers stay with the
 // part, gather in "My answers in this study", and match the ones under a chapter.
 // Run: node tests/e2e/studydevotionals.mjs
-import { chromium, serve, check, finish } from "./harness.mjs";
+import { WELCOMED, chromium, serve, check, finish } from "./harness.mjs";
 
 const SAVED = {
   apiBibleKey: "k",
@@ -11,6 +11,7 @@ const SAVED = {
   wordTipSeen: true,
   style: "chapel",
   lookPicked: true,
+  studyWelcomed: WELCOMED,
   activePath: "chronological",
   pathStarted: { chronological: "2026-11-20T00:00:00Z" },
   pathRead: { chronological: { "GEN.1": "2026-11-20T00:00:00Z", "GEN.2": "2026-11-20T00:00:00Z" } },
@@ -90,7 +91,7 @@ async function run([label, viewport, uiScale]) {
   const part = one.locator(".sd-row").first();
   await part.locator("summary").first().click();
   await part.locator(".dv-q").first().waitFor();
-  says("a part's study has four questions", (await part.locator(".dv-focus > .dv-q").count()) === 4);
+  says("a part's study has five questions", (await part.locator(".dv-focus > .dv-q").count()) === 5);
   const steps = part.locator(".dv-focus");
   says(
     "the rest of the part is folded",

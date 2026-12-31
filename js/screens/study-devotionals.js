@@ -11,6 +11,7 @@ import {
 import { esc } from "../core/dom.js";
 import { PATH_BY_ID, pathChapters } from "../core/paths.js";
 import { store } from "../core/store.js";
+import { answerHtml, hasAnswer } from "./answer-box.js";
 import { answersOn, drawDevotional, keepAnswers, renderDevotional, statusOf } from "./devotional.js";
 import { journalLocked } from "./journal-lock.js";
 import { keyRef } from "./my-reading.js";
@@ -84,7 +85,7 @@ function showStatus(row) {
 
 /* ----- My answers in this study ----- */
 
-const answersNow = () => store.allEntries().filter((e) => e.kind === "devotion" && !e.walk && e.text);
+const answersNow = () => store.allEntries().filter((e) => e.kind === "devotion" && !e.walk && hasAnswer(e));
 
 // Every devotional in this study with something written on it, in the study's order: [{ key, name, stage }].
 // It looks among this round's answers, or among the ones it's given.
@@ -112,9 +113,7 @@ function showAnswers(view) {
   box.querySelector(".ma-list").innerHTML = list
     .map(
       ({ key, stage, name }) => `<section><h3>${esc(name)}</h3>
-      ${answersOn(key)
-        .map((e) => `<p class="ma-ask">${esc(e.title)}</p><p class="ma-text">${esc(e.text)}</p>`)
-        .join("")}
+      ${answersOn(key).map(answerHtml).join("")}
       <button type="button" class="small" data-answer-go="${esc(key)}" data-stage="${stage}">Open or change</button></section>`,
     )
     .join("");
@@ -164,7 +163,7 @@ export async function startOver(pathId) {
 // The answers that go with one saved study. A study saved before answers were kept with it shows the ones
 // written during it, which are still in the study too.
 function answersFrom(saved) {
-  const all = store.allEntries().filter((e) => e.kind === "devotion" && e.text);
+  const all = store.allEntries().filter((e) => e.kind === "devotion" && hasAnswer(e));
   if (saved.answersKept) return all.filter((e) => e.walk === saved.id);
   const during = (e) => e.updated >= saved.started && e.updated <= saved.ended;
   return all.filter((e) => !e.walk && during(e) && (e.part || saved.reads[e.ref]));
@@ -183,7 +182,7 @@ export async function savedAnswersHtml(saved) {
       ({ key, name }) =>
         `<section><h3>${esc(name)}</h3>${answers
           .filter((e) => (e.part || e.ref) === key)
-          .map((e) => `<p class="ma-ask">${esc(e.title)}</p><p class="ma-text">${esc(e.text)}</p>`)
+          .map(answerHtml)
           .join("")}</section>`,
     )
     .join("")}</div></details>`;

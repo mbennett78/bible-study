@@ -104,6 +104,11 @@ try {
       `${label}: other chapters bring different questions`,
       !asked.includes(await words()) && /Job 1$/.test((await page.textContent(".trivia-kind")).trim()),
     );
+    check(
+      `${label}: a question from another chapter says so`,
+      /^Looking back at Job 1: /.test(await words()),
+      await words(),
+    );
     await page.click("#triviaClose");
     await start();
     check(

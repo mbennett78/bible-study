@@ -24,6 +24,7 @@ import { refName } from "./reader.js";
 import { renderResolution } from "./resolution.js";
 import { notesTab, showRef } from "./resources.js";
 import { renderSplitWriting } from "./split-writing.js";
+import { drawStudyJournals } from "./study-journal.js";
 import { showMyNotesHere } from "./verse-tools.js";
 
 export const JOURNAL_BOXES = [
@@ -49,12 +50,13 @@ const whenSaved = (e) =>
 
 // The journal under each chapter: the same "Add entry" buttons, with the chapter attached,
 // and this chapter's entries listed underneath. Older three-box notes stay readable and editable.
-export function renderJournal() {
+// "answers" false leaves the devotional's boxes alone, because someone is writing in one.
+export function renderJournal({ answers = true } = {}) {
   const { book, chapter } = store.get("last");
   const key = `${book}.${chapter}`;
   const inner = $("#journalInner");
   showMyNotesHere(book, chapter);
-  renderDevotional();
+  if (answers) renderDevotional();
   renderSplitWriting();
   const locked = notesLocked();
   // The oldest chapter notes also hold prayers and thanks, so either lock keeps them in.
@@ -231,8 +233,8 @@ const ENTRY_KINDS = [
     ph: "Anything you want to keep: a class outline, a list, ideas. Type a verse like Romans 8:28 and it becomes a link.",
     notesOnly: true,
   },
-  // Answers to a chapter's devotional (js/screens/devotional.js). They live with the chapter and in
-  // Everything I've written, and aren't listed on the Journal page.
+  // Answers to a devotional (js/screens/devotional.js). They live under their question, in their study's
+  // journal and in Everything I've written, and aren't listed among the daily entries.
   {
     kind: "devotion",
     label: "Devotional",
@@ -354,6 +356,7 @@ export function renderDiaryToday() {
       )
       .join("")}</div>
     <button type="button" class="written-go" data-see-journal>📖 See my journal</button>
+    <div id="studyJournals"></div>
     <button type="button" class="written-go" data-written>📑 Everything I've written</button>
     <div id="resolutionSpot"></div>
     <div id="entryEditor"></div>`;
@@ -361,6 +364,7 @@ export function renderDiaryToday() {
     .querySelectorAll("[data-add]")
     .forEach((b) => b.addEventListener("click", () => openEntry({ kind: b.dataset.add })));
   el.append(card);
+  drawStudyJournals();
   if (editing && (!entryHost || entryHost.id === "entryEditor")) openEntry(editing);
 }
 

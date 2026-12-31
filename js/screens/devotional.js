@@ -7,8 +7,9 @@
 // answered or skipped, or "I've finished" tapped.
 //
 // Answers save by themselves as journal-style entries of their own kind ("devotion"), one for each
-// question, so they back up and sync like everything else. The journal passcode covers them. They stay
-// out of the Journal and Notes lists unless someone adds a copy there.
+// question, so they back up and sync like everything else. The journal passcode covers them. They show in the
+// journal of their study (study-journal.js), and in the Journal and Notes lists if someone adds a copy there.
+// The box for one answer is in answer-box.js.
 import {
   chapterOf,
   devotionalAt,
@@ -22,18 +23,18 @@ import {
 import { $, esc } from "../core/dom.js";
 import { PATH_BY_ID } from "../core/paths.js";
 import { store } from "../core/store.js";
+import { copyTo, hasAnswer, hideJustWritten, questionHtml, wireAnswer } from "./answer-box.js";
 import { undoLine } from "./delete-line.js";
 import { drawGroup, groupCount, groupHere, groupStatus } from "./group-devotional.js";
-import { journalLocked, notesLocked } from "./journal-lock.js";
-import { renderJournal, renderJournalList, unlockButton } from "./journal.js";
-import { renderNotesList } from "./my-notes.js";
+import { journalLocked } from "./journal-lock.js";
+import { unlockButton } from "./journal.js";
 import { keyRef } from "./my-reading.js";
 import { goPassage } from "./open-passages.js";
-import { showBeside } from "./read-modes.js";
+import { showBeside, showPassageBeside } from "./read-modes.js";
 
 // The entry that holds the answer to one question. It's the same on every device, so two devices
 // never end up with two answers to one question: "dv-RUT.2-1x9k3f".
-const answerId = (ref, ask) => {
+export const answerId = (ref, ask) => {
   let h = 5381;
   for (const c of ask) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0;
   return `dv-${ref}-${h.toString(36)}`;
@@ -50,7 +51,7 @@ export const answersOn = (ref) =>
 // What every saved answer says about where it belongs. An answer about a part of a study is also filed under
 // the chapter its verse is from, so the lists of notes can name a passage. "study" is the study they were on
 // when they first wrote it, so starting that one over leaves the answers of the other three alone.
-const filedUnder = (ref, id) => ({
+export const filedUnder = (ref, id) => ({
   kind: "devotion",
   ref: chapterOf(ref),
   study: store.entry(id)?.study || store.get("activePath") || "",
@@ -62,8 +63,8 @@ const filedUnder = (ref, id) => ({
 // Which questions were skipped, and whether they tapped "I've finished" (true), or took that back (false).
 // It's an entry with no words in it, so it syncs but never shows in a list.
 const markId = (ref) => `dv-${ref}-marks`;
-const marksOn = (ref) => ({ skipped: [], done: null, ...store.entry(markId(ref)) });
-const setMarks = (ref, changes) => {
+export const marksOn = (ref) => ({ skipped: [], done: null, ...store.entry(markId(ref)) });
+export const setMarks = (ref, changes) => {
   const { skipped, done } = { ...marksOn(ref), ...changes };
   store.saveEntry(markId(ref), { ...filedUnder(ref, markId(ref)), skipped, done });
 };
@@ -71,7 +72,7 @@ const setMarks = (ref, changes) => {
 // Whether one question has been answered or skipped.
 export const isHandled = (ref, ask) => {
   const id = answerId(ref, ask);
-  return Boolean(store.entry(id)?.text) || marksOn(ref).skipped.includes(id);
+  return hasAnswer(store.entry(id)) || marksOn(ref).skipped.includes(id);
 };
 
 // "done", "started", or "" for a devotional. The questions behind "More questions" aren't needed to finish.
@@ -85,7 +86,8 @@ export function statusOf(ref) {
   const handled = (ask) => [...answered, ...skipped].includes(answerId(ref, ask));
   const short = [...d.think.map((x) => x.ask), d.reflect],
     focus = d.focus?.asks.map(([, ask]) => ask);
-  if (done !== false && (short.every(handled) || focus?.every(handled))) return "done";
+  // "was" holds the questions a study had before it was rewritten: whoever finished those stays finished.
+  if (done !== false && [short, focus, d.focus?.was].some((asks) => asks?.every(handled))) return "done";
   return answered.length || skipped.length ? "started" : "";
 }
 
@@ -108,28 +110,6 @@ export function saveSoon(save) {
 }
 
 /* ----- What it looks like ----- */
-
-// One question. The box to write in stays away until they tap "Write", and a skipped question shrinks
-// to one line.
-function questionHtml(ref, { about, ask, blip }, locked) {
-  const id = answerId(ref, ask),
-    text = locked ? "" : store.entry(id)?.text || "",
-    skipped = !text && marksOn(ref).skipped.includes(id);
-  if (skipped)
-    return `<section class="dv-q is-skipped" data-answer="${id}"><p class="dv-ask">${esc(ask)}</p><button type="button" data-dv-back>Bring back</button></section>`;
-  return `<section class="dv-q" data-answer="${id}">
-    ${about ? `<p class="dv-about">${esc(about)}</p>` : ""}
-    ${blip ? `<p class="dv-blip">${esc(blip.text)} <a href="${esc(blip.url)}" target="_blank" rel="noopener">${esc(blip.from)} ↗</a> <small>${esc(blip.date)}</small></p>` : ""}
-    <p class="dv-ask">${esc(ask)}</p>
-    ${
-      locked
-        ? ""
-        : `<div class="dv-acts"${text ? " hidden" : ""}><button type="button" data-dv-write>✎ Write</button><button type="button" data-dv-skip aria-label="Skip this question">✕ Skip</button></div>
-    <div class="dv-write"${text ? "" : " hidden"}><textarea rows="2" aria-label="My answer: ${esc(ask)}" placeholder="A word or two is plenty…">${esc(text)}</textarea>
-    <div class="dv-row"><span role="status">${text ? "Saved ✓" : "Saves by itself"}</span><button type="button" class="dv-trash" aria-expanded="false">🗑 Delete</button><button type="button" class="wr-gone" hidden>Yes, delete it</button></div></div>`
-    }
-  </section>`;
-}
 
 // A Bible quote in quotation marks. Someone speaking inside it gets single ones, as in print.
 const quoted = (text) => `“${esc(text.replaceAll("“", "‘").replaceAll("”", "’"))}”`;
@@ -191,6 +171,13 @@ const shortHtml = (ref, d, show) => `${d.think.map(show).join("")}
       <p>${esc(d.read)}</p></div>
     ${show({ about: "To reflect on", ask: d.reflect })}`;
 
+// A text with a line break between its paragraphs.
+const paragraphs = (text) =>
+  text
+    .split("\n")
+    .map((p) => `<p>${esc(p)}</p>`)
+    .join("");
+
 // The outside piece of a study: who said it, what it says in our own short words, and where to read it.
 export const outsideHtml = ({
   title,
@@ -200,25 +187,40 @@ export const outsideHtml = ({
   from,
   kind = "Another voice",
 }) => `<aside class="dv-voice"><p class="dv-about">${esc(kind)}</p><h4>${esc(title)}</h4>
-    <p>${esc(read)}</p>${more ? `<p>${esc(more)}</p>` : ""}${by ? `<p class="dv-by">${esc(by)}</p>` : ""}<p class="dv-from">From: ${from.map(({ who, url }) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(who)} ↗</a>`).join(" · ")}</p></aside>`;
+    ${paragraphs(read)}${more ? paragraphs(more) : ""}${by ? `<p class="dv-by">${esc(by)}</p>` : ""}<p class="dv-from">From: ${from.map(({ who, url }) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(who)} ↗</a>`).join(" · ")}</p></aside>`;
 
-// A part of a study path with that path's own focus ("Inside the scene"): one passage and three or four
-// questions that go deeper as they go, with a writer, an article or some research just above the question that
-// builds on it. It is one sitting, so everything else the part has is folded below.
-function focusHtml(ref, d, show, card) {
-  const f = d.focus;
-  const question = ([about, ask], i) =>
-    `${f.outside?.before === i + 1 ? outsideHtml(f.outside) : ""}${show({ about, ask })}`;
-  return `<section class="dv-study dv-focus"><p class="dv-about">${esc(f.heading)}</p>
-    <div class="dv-read"><h3>${esc(f.title)}</h3>
-      <blockquote>${quoted(f.quote)} <cite>${esc(rangeOf(ref, f))}, BSB</cite></blockquote>
-      <p>${esc(f.read)}</p></div>
+// Another passage to put next to this one: a short summary for whoever doesn't read it all, and a button that
+// opens it beside the page.
+const connectHtml = ({ at, verses, title, read }) => `<aside class="dv-connect">
+    <p class="dv-about">Making connections</p><h4>${esc(title)}</h4>
+    <p>Read ${esc(rangeOf(at, { verses }))}. Here is what happens there.</p>${paragraphs(read)}
+    <button type="button" class="small" data-dv-beside="${esc(`${at}.${parseInt(verses)}`)}">◫ Open ${esc(keyRef(at).name)} in split screen</button></aside>`;
+
+// What the two passages show when they're put side by side, said plainly once the reader has compared them.
+const sideHtml = ({ title, read }) => `<aside class="dv-connect dv-side">
+    <p class="dv-about">Side by side</p><h4>${esc(title)}</h4>${paragraphs(read)}</aside>`;
+
+// One study with its path's own focus ("Inside the scene"), written to be followed from top to bottom: what
+// these chapters are about, then one question at a time. An article or some research, and another passage to
+// compare and what the two show together, each come just before the question that builds on them ("before"). A question may have a line or two
+// that leads into it. An older one, not rewritten yet, has its quote first and no passage to compare.
+export function guideHtml(f, show) {
+  const comesFirst = (x, i) => x?.before === i + 1;
+  const question = ([about, ask, lead], i) =>
+    `${comesFirst(f.outside, i) ? outsideHtml(f.outside) : ""}${comesFirst(f.connect, i) ? connectHtml(f.connect) : ""}${comesFirst(f.side, i) ? sideHtml(f.side) : ""}
+    ${lead ? `<p class="dv-lead">${esc(lead)}</p>` : ""}${show({ about, ask })}`;
+  const quote = `<blockquote>${quoted(f.quote)} <cite>${esc(rangeOf(f.at, f))}, BSB</cite></blockquote>`,
+    read = paragraphs(f.read);
+  return `<p class="dv-about">${esc(f.heading)}</p>
+    <div class="dv-read"><h3>${esc(f.title)}</h3>${f.connect ? read + quote : quote + read}</div>
     <button type="button" class="small" data-dv-open="${esc(`${f.at}.${parseInt(f.verses)}`)}">📖 Open ${esc(keyRef(f.at).name)}</button>
-    ${card ? besideButton : ""}
     ${f.asks.map(question).join("")}
-    ${weekRow(f, show)}</section>
-    <details class="dv-extra"><summary>More to explore</summary>${shortHtml(ref, d, show)}${passageRows(ref, d, show)}${weekRow(d, show)}</details>`;
+    ${weekRow(f, show)}`;
 }
+
+// A part of a study path that has its own focus. It is one sitting, so everything else the part has is folded below.
+const focusHtml = (ref, d, show) => `<section class="dv-study dv-focus">${guideHtml(d.focus, show)}</section>
+    <details class="dv-extra"><summary>More to explore</summary>${shortHtml(ref, d, show)}${passageRows(ref, d, show)}${weekRow(d, show)}</details>`;
 
 // Every question on a devotional, in the order of the page.
 const allAsks = (d) => [
@@ -234,7 +236,7 @@ const allAsks = (d) => [
 // showEnding hides what doesn't apply.
 const ENDING = `<p class="dv-done" role="status" hidden><b>✓ Finished</b><button type="button" data-dv-undone>↩ Undo</button></p>
     <button type="button" class="dv-finish" data-dv-done>✓ I've finished this one</button>
-    <details class="dv-keep" hidden><summary>My answers: copy or delete</summary>
+    <details class="dv-keep" hidden><summary>All my answers here: copy or delete</summary>
       <button type="button" data-dv-copy="day">✎ Add to my Journal</button><button type="button" data-dv-copy="note">📝 Add to my Notes</button><button type="button" class="dv-trash" data-dv-clear>🗑 Delete them all</button><button type="button" class="wr-gone" data-dv-clear-yes hidden>Yes, delete them all</button><p role="status" class="dv-copied"></p></details>`;
 
 // Brings the end of the page up to date without drawing it again. Leaving a box to tap a button saves the
@@ -245,7 +247,7 @@ function showEnding(host, ref) {
   const done = statusOf(ref) === "done";
   end.querySelector(".dv-done").hidden = !done;
   end.querySelector(".dv-finish").hidden = done;
-  end.querySelector(".dv-keep").hidden = !answersOn(ref).length;
+  end.querySelector(".dv-keep").hidden = journalLocked() || !answersOn(ref).length;
 }
 
 // The whole devotional for one chapter. "close" adds a row on top with Quick check and an ✕, for the card
@@ -254,7 +256,7 @@ function devotionalHtml(ref, d, { close, locked }) {
   const asks = allAsks(d).map((ask) => answerId(ref, ask));
   // A question that has been changed since they answered it: their answer still shows, with the old words.
   const earlier = locked ? [] : answersOn(ref).filter((e) => !asks.includes(e.id));
-  const show = (x) => questionHtml(ref, x, locked);
+  const show = (x) => questionHtml(ref, x);
   return `${
     close
       ? `<div class="dv-top"><div class="dv-pick" role="group" aria-label="What to do with this chapter">
@@ -263,14 +265,14 @@ function devotionalHtml(ref, d, { close, locked }) {
       : ""
   }
     <p class="muted dv-say">On your own or with others. Think it over, talk about it, or write. Skip any you like.</p>
-    ${locked ? `<div data-dv-lock></div>` : ""}
-    ${d.focus ? focusHtml(ref, d, show, close) : `${shortHtml(ref, d, show)}${studyHtml(ref, d, show, close)}`}
+    ${locked && answersOn(ref).length ? `<div data-dv-lock></div>` : ""}
+    ${d.focus ? focusHtml(ref, d, show) : `${shortHtml(ref, d, show)}${studyHtml(ref, d, show, close)}`}
     ${earlier.length ? `<h3>Your earlier answers</h3>${earlier.map((e) => show({ ask: e.title })).join("")}` : ""}
     <details class="dv-extra"><summary>${d.extra ? "More questions, if you'd like them" : "Go further"}</summary>${(d.extra || []).map(show).join("")}
       <p class="dv-more">${d.extra ? "<b>Go further:</b> " : ""}${[...(d.more || []), studyGuide(keyRef(chapterOf(ref)).book)].map((m) => `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.who)}: ${esc(m.what)} ↗</a>`).join(" · ")}</p>
       <p class="dv-bible">Bible quotes are from the <a href="https://berean.bible" target="_blank" rel="noopener">Berean Standard Bible</a>.</p></details>
     <button type="button" class="small dv-lesson" data-add-lesson="devotional:${esc(ref)}">＋ Add to a lesson</button>
-    <div class="dv-end">${locked ? "" : ENDING}</div>`;
+    <div class="dv-end">${ENDING}</div>`;
 }
 
 /* ----- Making it work ----- */
@@ -302,13 +304,7 @@ export function drawDevotional(host, ref, { close = false, onChange = () => {} }
     keepAnswers();
     showBeside("devotional");
   });
-  host.querySelectorAll("[data-dv-open]").forEach((b) =>
-    b.addEventListener("click", () => {
-      keepAnswers();
-      const [book, chapter, verse] = b.dataset.dvOpen.split(".");
-      goPassage(book, Number(chapter), Number(verse));
-    }),
-  );
+  wirePassages(host);
   // "redraw" shows a skip, a finish or a delete everywhere the devotional is showing.
   const redraw = () => {
     drawDevotional(host, ref, { close, onChange });
@@ -318,17 +314,54 @@ export function drawDevotional(host, ref, { close = false, onChange = () => {} }
     showHint();
     onChange();
   };
-  host.querySelectorAll(".dv-q").forEach((q) => wireAnswer(host, ref, q, redraw, changed));
-  if (locked) return;
+  const saved = () => {
+    showEnding(host, ref);
+    changed();
+  };
+  host.querySelectorAll(".dv-q").forEach((q) => wireAnswer(ref, q, redraw, saved));
   wireEnding(host, ref, redraw);
   showEnding(host, ref);
 }
 
+// Connects the buttons that open a passage: in its own place, or beside what they're doing.
+function wirePassages(host) {
+  const on = (attr, go) =>
+    host.querySelectorAll(`[${attr}]`).forEach((b) =>
+      b.addEventListener("click", () => {
+        keepAnswers();
+        const [book, chapter, verse] = b.getAttribute(attr).split(".");
+        go(book, Number(chapter), Number(verse), b);
+      }),
+    );
+  on("data-dv-open", (book, chapter, verse) => goPassage(book, chapter, verse));
+  // Under the chapter being read, the passage opens in the split screen, next to that chapter.
+  // Anywhere else there is no room beside them, so it opens as usual.
+  on("data-dv-beside", (book, chapter, verse, b) => {
+    if (!b.closest("#devotionInner")) return goPassage(book, chapter, verse);
+    // Closing the split screen brings them back to this spot.
+    showPassageBeside(book, chapter, verse, () => {
+      $("#devotionBox").open = true;
+      $(`#devotionInner [data-dv-beside="${book}.${chapter}.${verse}"]`)?.scrollIntoView({ block: "center" });
+    });
+  });
+}
+
+// One study to follow from top to bottom, for a group of chapters that isn't the main one of its part.
+export const drawGuide = (host, ref, guide, onChange) =>
+  drawAsks(host, ref, (show) => guideHtml(guide, show), onChange);
+
 // Just some questions ({ ask, blip }), for a page that has its own layout, such as a session of a short Bible study.
-export function drawQuestions(host, ref, questions, onChange = () => {}) {
+export const drawQuestions = (host, ref, questions, onChange) =>
+  drawAsks(host, ref, (show) => questions.map(show).join(""), onChange);
+
+// Draws questions and connects them. "html" is given what turns one question into its card.
+function drawAsks(host, ref, html, onChange = () => {}) {
   const draw = () => {
-    host.innerHTML = questions.map((q) => questionHtml(ref, q, journalLocked())).join("");
-    host.querySelectorAll(".dv-q").forEach((q) => wireAnswer(host, ref, q, redraw, onChange));
+    const wasOpen = [...host.querySelectorAll("details")].map((x) => x.open);
+    host.innerHTML = html((q) => questionHtml(ref, q));
+    host.querySelectorAll("details").forEach((x, i) => (x.open = Boolean(wasOpen[i])));
+    wirePassages(host);
+    host.querySelectorAll(".dv-q").forEach((q) => wireAnswer(ref, q, redraw, onChange));
   };
   const redraw = () => {
     draw();
@@ -376,114 +409,19 @@ function wireEnding(host, ref, redraw) {
   });
 }
 
-// Connects one question: writing, skipping, and deleting with Undo.
-function wireAnswer(host, ref, q, redraw, changed) {
-  const id = q.dataset.answer;
-  const skip = (on) => () => {
-    keepAnswers();
-    const others = marksOn(ref).skipped.filter((x) => x !== id);
-    setMarks(ref, { skipped: on ? [...others, id] : others });
-    redraw();
-  };
-  q.querySelector("[data-dv-skip]")?.addEventListener("click", skip(true));
-  q.querySelector("[data-dv-back]")?.addEventListener("click", skip(false));
-  const box = q.querySelector("textarea");
-  if (!box) return;
-  const acts = q.querySelector(".dv-acts"),
-    write = q.querySelector(".dv-write"),
-    ask = q.querySelector(".dv-ask").textContent,
-    row = q.querySelector(".dv-row"),
-    trash = q.querySelector(".dv-trash"),
-    gone = q.querySelector(".wr-gone");
-  // The red Delete shows only after 🗑 is tapped.
-  const sure = (on) => {
-    gone.hidden = !on;
-    trash.setAttribute("aria-expanded", String(on));
-  };
-  // Opens the box to write in, or puts it away.
-  const writing = (on) => {
-    acts.hidden = on;
-    write.hidden = !on;
-  };
-  // Nothing is drawn again while they type, so the keyboard stays where it is.
-  const refresh = () => {
-    sure(false);
-    showEnding(host, ref);
-    changed();
-  };
-  q.querySelector("[data-dv-write]").addEventListener("click", () => {
-    writing(true);
-    box.focus();
-  });
-  box.addEventListener("input", () => {
-    row.querySelector("[role=status]").textContent = "Saving…";
-    saveSoon(() => {
-      const text = box.value.trim();
-      if (text) store.saveEntry(id, { ...filedUnder(ref, id), title: ask, text });
-      else if (store.entry(id)) store.deleteEntry(id);
-      row.querySelector("[role=status]").textContent = text ? "Saved ✓" : "Saves by itself";
-      refresh();
-    });
-  });
-  box.addEventListener("change", keepAnswers); // left the box: save now
-  trash.addEventListener("click", () => sure(gone.hidden));
-  gone.addEventListener("click", () => {
-    keepAnswers();
-    const had = Boolean(box.value.trim()),
-      back = store.removeWritten("entries", id);
-    box.value = "";
-    writing(false);
-    refresh();
-    if (!had) return; // an empty box was only put away
-    const undo = undoLine(
-      () => {
-        back();
-        box.value = store.entry(id)?.text || "";
-        undo.remove();
-        writing(true);
-        refresh();
-      },
-      () => undo.remove(),
-    );
-    q.append(undo);
-  });
-}
-
-// Puts a copy of all the answers in the Journal ("day") or Notes ("note"), as one entry. Adding again
-// after writing more updates that copy, unless they've changed the copy themselves; then it's a new one.
+// Puts a copy of all the answers in the Journal ("day") or Notes ("note"), as one entry.
 function copyAnswers(host, ref, kind) {
   keepAnswers();
-  const say = host.querySelector(".dv-copied");
-  if (kind === "note" ? notesLocked() : journalLocked()) {
-    say.textContent = "Those are locked. Unlock them first, then tap this again.";
-    return;
-  }
   // In the order of the page, with each question in bold above its answer.
   const order = [...host.querySelectorAll(".dv-q")].map((q) => q.dataset.answer);
-  const text = answersOn(ref)
-    .sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id))
-    .map((e) => `**${e.title}**\n${e.text}`)
-    .join("\n\n");
-  let id = `dv-copy-${kind}-${ref}`;
-  const was = store.entry(id);
-  if (was && was.text !== was.copied) id += `-${Date.now().toString(36)}`;
-  store.saveEntry(id, {
-    kind,
+  host.querySelector(".dv-copied").textContent = copyTo(kind, {
+    key: ref,
     ref: chapterOf(ref),
     title: ref.startsWith("part:")
       ? `${devotionalAt(ref).title} (devotional)`
       : `${keyRef(ref).name} devotional`,
-    text,
-    copied: text,
-    ...(kind === "day" ? { opener: "My Reflection" } : {}),
+    answers: answersOn(ref).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id)),
   });
-  renderJournalList();
-  renderNotesList();
-  renderJournal();
-  // Drawing the page again replaced that line, so look for it afresh.
-  host.querySelector(".dv-keep").open = true;
-  host.querySelector(".dv-copied").textContent =
-    `${was?.text === text ? "Already in" : "Added to"} your ${kind === "note" ? "Notes" : "Journal"} ✓`;
 }
 
 /* ----- The card below Quick check ----- */
@@ -530,7 +468,11 @@ export const groupEndingAt = (book, chapter) => {
 export async function drawBeside(el, book, chapter) {
   await loadDevotionals(book);
   const group = groupEndingAt(book, chapter);
-  if (!group) return drawDevotional(el, `${book}.${chapter}`);
+  if (!group) {
+    drawDevotional(el, `${book}.${chapter}`);
+    if (outsideNoteDue()) el.prepend(Object.assign(document.createElement("p"), OUTSIDE_NOTE));
+    return;
+  }
   await Promise.all([loadVoices(), group.study && loadParts()]);
   drawGroup(el, group, { card: false, onChange: () => renderDevotional({ except: el }) });
 }
@@ -588,10 +530,31 @@ export function renderDevotional({ except } = {}) {
     });
 }
 
+// The first time someone opens a devotional without being on a Bible study, it says so. Only once, and it stays
+// until they close that devotional.
+const OUTSIDE_NOTE = {
+  className: "dv-outside",
+  textContent:
+    "These questions go with this one chapter. They aren't part of a Bible study. To follow a study, tap Bible study in the menu.",
+};
+function outsideNoteDue() {
+  if (store.get("activePath") || store.get("outsideNote")) return false;
+  store.set("outsideNote", true);
+  return true;
+}
+
 // Nothing typed is lost when the app is put away. Runs once, when the app starts.
 export function initDevotional() {
+  const box = $("#devotionBox"),
+    note = $("#outsideNote");
+  note.textContent = OUTSIDE_NOTE.textContent;
+  box.addEventListener("toggle", () => {
+    note.hidden = !(box.open && outsideNoteDue());
+  });
   window.addEventListener("pagehide", keepAnswers);
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "hidden") keepAnswers();
+    if (document.visibilityState !== "hidden") return;
+    keepAnswers();
+    hideJustWritten();
   });
 }

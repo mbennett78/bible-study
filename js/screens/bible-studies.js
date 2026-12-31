@@ -8,6 +8,7 @@ import { BOOK_BY_ID } from "../core/books.js";
 import { esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 import { shownLook } from "./appearance.js";
+import { answerHtml } from "./answer-box.js";
 import { answersOn, drawQuestions, isFinished, keepAnswers, setFinished } from "./devotional.js";
 import { journalLocked, unlockForm } from "./journal-lock.js";
 import { fmtDate } from "./my-reading.js";
@@ -155,10 +156,7 @@ function answersHtml(s, title, walk) {
     .filter((x) => x.answers.length);
   if (!written.length) return "";
   return `<details class="my-answers"><summary><strong>${esc(title)}</strong><span class="count">${written.reduce((n, x) => n + x.answers.length, 0)}</span></summary><div class="ma-list">${written
-    .map(
-      (x) =>
-        `<section><h3>${esc(x.name)}</h3>${x.answers.map((e) => `<p class="ma-ask">${esc(e.title)}</p><p class="ma-text">${esc(e.text)}</p>`).join("")}</section>`,
-    )
+    .map((x) => `<section><h3>${esc(x.name)}</h3>${x.answers.map(answerHtml).join("")}</section>`)
     .join("")}</div></details>`;
 }
 
@@ -188,8 +186,8 @@ function drawSession(view, id, n) {
   view
     .querySelectorAll("[data-bs-deeper]")
     .forEach((host) => drawQuestions(host, ref, [x.deeper[host.dataset.bsDeeper]]));
-  if (journalLocked())
-    view.querySelector("[data-bs-ask]").append(unlockForm("journal", () => drawSession(view, id, n)));
+  if (journalLocked() && answersOn(ref).length)
+    view.querySelector("[data-bs-ask]").prepend(unlockForm("journal", () => drawSession(view, id, n)));
   // Reading a passage, and coming back to this session.
   const goRead = ({ at, verses }) => {
     const { book, chapter } = passageOf({ at, verses });
