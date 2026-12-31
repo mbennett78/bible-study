@@ -13,7 +13,7 @@ export const WALK = 12;
 // "As they entered the village": Jesus and His friends on the way to Jerusalem (Luke 17:11).
 export const toJerusalem = () => downTheRoad(WALK, GREEN_ROAD, [["john_apostle", 86, 106], ["peter_open", 154, 110], ["jesus", 236, 120]]);
 // "And as they were on their way, they were cleansed." (17:14)
-export const madeWell = () => downTheRoad(WALK, GREEN_ROAD, [["old_man_joyful", 52, 104, 188], ["man_green", 116, 108], ["young_man_joyful_rust", 184, 106, 189], ["sick_man_standing_joyful", 248, 108], ["youth_rust", 312, 94, 190]], { step: 0.42, hop: 3 });
+export const madeWell = () => downTheRoad(WALK, GREEN_ROAD, [["thomas_red", 34, 86, 168], ["levi", 88, 88, 166], ["friend_red", 154, 88, 167], ["reuben", 218, 88, 166], ["benjamin", 280, 86, 168], ["old_man_joyful", 52, 104, 188], ["man_green", 116, 108], ["young_man_joyful_rust", 184, 106, 189], ["sick_man_standing_joyful", 248, 108], ["youth_rust", 312, 94, 190]], { step: 0.42, hop: 3 });
 // "Beginning with Moses and all the Prophets, He explained to them." (24:27)
 export const toEmmaus = () => downTheRoad(WALK, GREEN_ROAD, [["friend_gold", 92, 112], ["jesus", 176, 122], ["friend_red", 266, 110]], { step: 0.66 });
 // "He goes on ahead of them, and his sheep follow him." (John 10:4)
