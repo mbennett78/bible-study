@@ -569,6 +569,44 @@ export const PARTS = {
     reflect: "What small beginning in your life deserves a cheer?",
   },
   jesus: {
+    focus: {
+      heading: "Look closely",
+      at: "LUK.19",
+      verses: "1-10",
+      title: "What love did next",
+      quote: "if I have cheated anyone, I will repay it fourfold",
+      read: "Jesus once said that everything hangs on two commandments: love God, and love your neighbor. Luke doesn't use those words here. He shows us a rich man running, climbing, hurrying down, and then standing up to speak. Follow what Zacchaeus does with his feet, his house and his money, and see where the two commandments turn up.",
+      asks: [
+        ["What does it say?", "List everything Zacchaeus does, from verse 3 to verse 8. Where does the turning point come, as you read it?"],
+        [
+          "What does it mean?",
+          "Which of his actions show love for God, and which show love for his neighbors? Are there any you can't put in only one list?",
+        ],
+        [
+          "Connect it",
+          "Compare Zacchaeus with the rich ruler in Luke 18:18–27, one chapter earlier. Both are wealthy, and both want something from Jesus. What does each one do next? What do you think made the difference?",
+        ],
+        [
+          "Pull it together",
+          "Think of two people who served God from another place in life: a king, a servant, a prisoner. What pattern do all three share? Where do you see it in your own life, or not yet?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "More than he owed",
+        read: "Writer Robin Gallaher Branch says that tax collectors were accused of cheating and widely seen as traitors. The Law asked a person who had cheated to pay it back with something added. Zacchaeus, she writes, promises to do more than that.",
+        from: [
+          {
+            who: "Robin Gallaher Branch, Bible History Daily, December 9, 2022",
+            url: "https://www.biblicalarchaeology.org/daily/people-cultures-in-the-bible/people-in-the-bible/making-amends/",
+          },
+        ],
+      },
+      live: {
+        try: "Is there something small you could put right: a debt, a promise, an apology? Do a little more than you owe.",
+        pray: "Ask God to show you one way to love Him this week by loving someone near you.",
+      },
+    },
     at: "LUK.19",
     think: [
       { about: "Everyday life", ask: "Which person who met Jesus would you most like to have been standing next to?" },
@@ -1787,6 +1825,47 @@ export const PARTS = {
     reflect: "Is there someone you've kept at a distance whom you could get to know?",
   },
   anyone: {
+    focus: {
+      heading: "Inside the scene",
+      at: "JHN.19",
+      verses: "25-30",
+      title: "The ones who stayed",
+      quote: "Near the cross of Jesus stood His mother",
+      read: "Most of His friends have run. Peter has said three times that he doesn't know Him. Here, close enough to be spoken to, stand His mother, a few other women and one disciple. John doesn't tell us what Mary said, or if she said anything. He tells us that she stood there, and that Jesus, in the middle of His own suffering, looked at her and made sure she had a home.",
+      asks: [
+        [
+          "A way in",
+          "Look slowly around the scene: the soldiers, the women, the disciple, Mary. Whose face do you keep coming back to? Why that one?",
+        ],
+        [
+          "Change places",
+          "Stand beside Mary, and remember what she was told when He was a baby (Luke 2:34–35). What might it have taken to stay? What would you want to ask her, instead of guessing?",
+        ],
+        [
+          "Who isn't there?",
+          "John doesn't mention His brothers here. Read John 7:5 and Acts 1:14. What do we know about them, what don't we know, and what changed? How does that affect the way you see people who don't show up?",
+        ],
+        [
+          "Pull it together",
+          "Jesus sees what someone else needs while He is suffering Himself. Who near you may be carrying something you haven't noticed, even if they seem fine? What in this scene helps you see them?",
+        ],
+      ],
+      outside: {
+        before: 2,
+        title: "Imagine, and then ask",
+        read: "Tal Eyal, Mary Steffel and Nicholas Epley tested how well we read other people. Imagining ourselves in someone's place made people less wrapped up in their own view, but it didn't make their guesses more accurate. Asking the person did.",
+        from: [
+          {
+            who: "Jill Suttie, Greater Good Magazine, UC Berkeley, May 22, 2018",
+            url: "https://greatergood.berkeley.edu/article/item/how_putting_yourself_in_someone_elses_shoes_may_backfire",
+          },
+        ],
+      },
+      live: {
+        try: "Pick someone who always seems to have it together. Ask how they really are, and give them time to answer.",
+        pray: "Pray for someone who is standing beside another person's pain today. If that's you, tell God what it's like.",
+      },
+    },
     at: "JHN.20",
     think: [
       { about: "The first readers", ask: "Which of these people would you have wanted to talk to afterward? What would you ask?" },
