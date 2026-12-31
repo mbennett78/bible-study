@@ -581,26 +581,55 @@ export const GROUP_VOICES = {
       },
     },
     "GEN.28": {
-      outside: {
-        title: "Stones that stand for something",
-        read: "Jacob wakes from his dream, stands his stone on end and pours oil over it. Bill Hamblin and Daniel Peterson explain that such stones were a custom in his world. They were left rough and uncut. One might mark a place where God had met someone, a grave, or a promise between people.",
-        more: "They turn up again and again in the Bible. Moses sets up twelve of them, one for each tribe. After crossing the Jordan, the people do much the same at Gilgal. Much later, Hezekiah and Josiah tore down pillars that had been put up for other gods. Hamblin and Peterson point out that a plain stone fit a people who weren't to make images of God. It showed that something had happened there without trying to show what God looks like.",
-        by: "Bill Hamblin and Daniel Peterson wrote this for the Deseret News in Utah.",
-        from: [
-          {
-            who: "Bill Hamblin and Daniel Peterson, Deseret News, October 28, 2016",
-            url: "https://www.deseret.com/2016/10/28/20599269/hamblin-peterson-patriarchs-and-the-tradition-of-standing-stones",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "GEN.28",
+        verses: "10-22",
+        title: "A stairway he didn't build",
+        quote: "Surely the LORD is in this place, and I was unaware of it.",
+        read: "Genesis 26 to 28 follows the promise from Isaac to Jacob, and the family doesn't make it look easy. Jacob puts on his brother's clothes and lies to his blind father, and he gets the blessing. Now Esau wants to kill him. So Jacob runs, all by himself, with a stone for a pillow.\nThat night he dreams of a ladder that rests on the earth and reaches up to heaven. The Hebrew word may mean a stairway. People in Jacob's world knew about stairways to the gods. Genesis says that his grandfather's family came from Ur, a city that's famous for one.\nBut in this dream, nobody is climbing up to find God. The angels go up and down, and the LORD Himself speaks to a man who is running away from what he did. This study compares the stairways that people build with the one that God lets down. As you read, notice what God promises, and what He doesn't bring up.",
+        asks: [
+          ["Look closely", "Read Genesis 28:10–22. What does God promise Jacob, and what has Jacob done to earn it?"],
+          ["Then and now", "What do people do today to try to climb up to God?"],
+          ["Think it through", "Why might God have come to Jacob there, and not at home?"],
+          ["Compare", "Who is the stairway in John 1, and what does that change?"],
+          ["Your own life", "Where has God met you when you weren't looking for Him?"],
+          ["Pull it together", "What would change this week if you believed “I am with you” every morning?"],
         ],
+        outside: {
+          before: 2,
+          title: "The stairs at Ur",
+          read: "In southern Iraq, you can still see the great ziggurat of Ur. It's a huge stepped platform made of mud brick, and it's older than Moses. King Ur-Nammu began it about 4,100 years ago, in honor of the moon god, who was the special god of the city. Three long staircases climb the front and meet at a gate.",
+          more: "The bottom part alone took about 720,000 baked bricks, and some of them weigh as much as 33 pounds. A temple once stood at the top. It's gone now, though some blue glazed bricks have been found that may have come from it. The builders even left holes in the walls, so that the damp mud inside could dry out.\nThe ziggurat has been repaired twice, once by a king of Babylon in the 500s BC and once in the time of Saddam Hussein. It came through two modern wars with some damage. In 2009, American soldiers gave the place back to the people of Iraq who look after its history.\nAll those bricks were carried up in honor of a god who never answered. Abraham's grandson was asleep on the ground, and the living God came to him.",
+          by: "Michael Taylor, who wrote one of these articles, served as a soldier in Iraq.",
+          from: [
+            {
+              who: "Michael Taylor, Archaeology, March 1, 2011",
+              url: "https://archaeology.org/issues/online/letters-from/letter-from-iraq-the-ziggurat-endures/",
+            },
+            {
+              who: "Smarthistory, read in December 2026",
+              url: "https://smarthistory.org/?p=1038",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JHN.1",
+          verses: "43-51",
+          title: "“You will all see heaven open”",
+          read: "Nearly two thousand years after Jacob, a man named Nathanael comes to see Jesus. He isn't sure that anything good can come from Nazareth. Jesus looks at him and says, “Here is a true Israelite, in whom there is no deceit.”\nIt's an interesting thing to say. Israel is the new name that God gave to Jacob, and Jacob had been full of deceit. Nathanael is amazed that Jesus knows him. Jesus tells him that he'll see greater things. “You will all see heaven open and the angels of God ascending and descending on the Son of Man.”\nThose are the angels in Jacob's dream. Jesus is saying that the place where heaven and earth meet is a person.",
+        },
+        side: {
+          before: 5,
+          title: "Climbing up, or being met",
+          read: "The people of Ur built as high as they could, and it's still a wonder to look at. Maybe they wanted what most people want, which is to be near to something greater than they are. But a stairway made of bricks can only go as far as people can carry them.\nJacob didn't build anything. He had lied and run, and he was asleep. God came to him and said, “I am with you, and I will watch over you wherever you go.” In John, Jesus says that He is where those stairs come down.\nSo the response to follow is what Jacob does in the morning. He doesn't start climbing. He wakes up amazed, he worships, and he makes a promise. He still has a lot to learn, and it'll take him twenty years. God goes with him the whole way.",
+        },
+        live: {
+          try: "Choose one ordinary place that you pass every day. When you go by, say, “Surely the LORD is in this place.”",
+          pray: "Thank Jesus for coming all the way down to us. Tell Him where you've been running.",
+        },
       },
-      asks: [
-        ["Then and now", "How do people mark the places where something important happened to them? Is there a place you would mark?"],
-        [
-          "Think it through",
-          "Jacob has just deceived his father and is running from his brother. What does God say to him in 28:13–15, and what doesn't He say? What do you make of that?",
-        ],
-      ],
-      live: "Put a small stone where you'll see it. Let it stand for one time when God was with you.",
     },
     "GEN.41": {
       outside: {
@@ -701,28 +730,51 @@ export const GROUP_VOICES = {
       },
     },
     "GEN.31": {
-      outside: {
-        title: "What a shepherd owed the owner",
-        read: "Jacob and Laban argue about wages and lost animals. Old laws and contracts from Mesopotamia deal with the same things. In the Code of Hammurabi, a herdsman had yearly pay. If he cheated the owner, he had to pay back ten times over. If a lion killed an animal, he could swear before God that he was innocent.",
-        more: "In that case, the loss was the owner's. In another contract, a shepherd named Dada agreed to replace any goat or sheep that went missing. So the Bible's first readers would have understood what Jacob was saying in Genesis 31:39: “I did not bring you anything torn by wild beasts; I bore the loss myself.” He is telling Laban that he did more than a shepherd had to do.",
-        from: [
-          {
-            who: "Biblical Archaeology Review, May/June 2009",
-            url: "https://library.biblicalarchaeology.org/sidebar/contracts-of-kings-and-shepherds/",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "GEN.31",
+        verses: "36-55",
+        title: "“I bore the loss myself”",
+        quote: "I did not bring you anything torn by wild beasts; I bore the loss myself.",
+        read: "Genesis 29 to 31 covers twenty years of Jacob's life. He falls in love with Rachel, and he works seven years for her. On the wedding night, her father Laban gives him Leah instead. The man who tricked his father has met someone who can do the same to him.\nHe stays, and he works. He has a big, unhappy family, and a boss who keeps changing his pay. When he finally leaves, Laban comes after him, and twenty years of anger come out. Jacob tells him what it was like. There was heat in the day and frost at night, and he got no sleep.\nIt sounds like an argument that you might hear today, and it is a very old one. People in Jacob's world had laws about exactly these things. This study compares doing only what the contract says with caring for the sheep. As you read, notice what Jacob did that he didn't have to do.",
+        asks: [
+          ["Look closely", "Read Genesis 31:36–42. What does Jacob say that he did for Laban?"],
+          ["Then and now", "What do workers and bosses still argue about today?"],
+          ["Think it through", "Why would a shepherd pay for a loss that wasn't his fault?"],
+          ["Compare", "What is the difference between the hired hand and the good shepherd in John 10?"],
+          ["Your own life", "Who has looked after you in ways that nobody paid them for?"],
+          ["Pull it together", "Where could you do a little more than you have to, because you care?"],
         ],
+        outside: {
+          before: 2,
+          title: "What the law said about lost sheep",
+          read: "Almost 3,800 years ago, King Hammurabi of Babylon had a list of laws carved in stone, and some of them were about shepherds. A herdsman was paid in grain by the year. If the flock got smaller because of him, he had to make it good. If he stole from the owner, he had to pay back ten times as much.",
+          more: "But if a lion killed a sheep, the law was on the shepherd's side. He could swear before God that he was innocent, and the owner had to take the loss.\nWe have contracts from that time, too, written on clay. In one of them, a shepherd named Dada takes charge of 64 goats. If any are lost, he has to answer for them. These agreements were usually made for a year at a time, and the animals were counted when they were sheared. In Genesis 31, Laban is out shearing his sheep when Jacob slips away.\nSo when Jacob says “I bore the loss myself,” people of his time would have known what he meant. The laws in Babylon wouldn't have made him pay for an animal that a wild beast had killed. Jacob paid for it out of his own pocket.\nThe story in Genesis fits the world that it tells about, right down to the sheep.",
+          by: "The article compares Jacob's agreement with Laban to these old contracts.",
+          from: [
+            {
+              who: "Biblical Archaeology Review, May/June 2009",
+              url: "https://library.biblicalarchaeology.org/sidebar/contracts-of-kings-and-shepherds/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JHN.10",
+          verses: "11-18",
+          title: "The shepherd who stays",
+          read: "Jesus is talking to people who know about sheep. He tells them about a hired hand. When the hired hand sees a wolf coming, he runs away. He is being paid to be there, and the sheep aren't his. The wolf scatters the flock.\nThen He tells them who He is. “I am the good shepherd,” He says. “The good shepherd lays down His life for the sheep.” He knows His own sheep, and they know Him. There are others, too, who aren't in this fold yet, and He's going to bring them in.\nNobody is making Him do it. “No one takes it from Me,” He says about His life, “but I lay it down of My own accord.”",
+        },
+        side: {
+          before: 5,
+          title: "What the contract says, or what love does",
+          read: "Laban counts everything. “These flocks are my flocks! Everything you see is mine!” The hired hand counts, too. He looks at the wolf, and he looks at his wages, and he goes.\nJacob isn't a perfect man, and he has plans of his own for that flock. But on those cold nights he stayed with the sheep, and he took the losses on himself. It's a small picture of something much bigger. When the wolf came for us, the good shepherd didn't run, and He didn't send us the bill. He bore the loss Himself.\nThat's what to follow. There's nothing wrong with a fair contract, and God cares about fair pay. He saw how Laban treated Jacob. But the people we remember are the ones who stayed when they could have gone home.",
+        },
+        live: {
+          try: "Thank someone who does more than their job asks. Tell them exactly what you noticed.",
+          pray: "Thank Jesus, the good shepherd, for not running away. Ask Him who He wants you to stay close to.",
+        },
       },
-      asks: [
-        [
-          "Weigh it",
-          "Read Genesis 31:38–42 as if you were settling the quarrel. What is Jacob's strongest point? What might Laban say back, looking at chapter 30?",
-        ],
-        [
-          "Then and now",
-          "Fair pay and honest work were argued over 4,000 years ago too. What helps two people trust each other when money is involved?",
-        ],
-      ],
-      live: "Thank someone who does more than their job asks, and say exactly what you noticed.",
     },
     "GEN.36": {
       at: "GEN.35",
@@ -2393,7 +2445,7 @@ export const GROUP_VOICES = {
         verses: "1-17",
         title: "More than a fresh start",
         quote: "no one can see the kingdom of God unless he is born again.",
-        read: "John 3 and 4 put two people side by side. Nicodemus is a respected teacher, and he comes to Jesus at night. The woman in chapter 4 is a Samaritan, and we aren't even told her name. She meets Him in the middle of the day. One of them seems to have everything in order, and the other has had a hard life. Jesus talks with both of them about something new.\nHe tells Nicodemus that he must be born again. Nicodemus can't make sense of it. How can someone who is already old start over? He is thinking about what a man can do. Jesus is talking about what God does. “Spirit is born of the Spirit,” He says.\nMost of us have tried to start over. We make promises on New Year's Day, or on a Monday. This study compares a fresh start that we make with a new life that God gives. As you read, notice who does the work.",
+        read: "John 3 and 4 put two people side by side. Nicodemus is a respected teacher, and he comes to Jesus at night. The woman in chapter 4 is a Samaritan, and we aren't even told her name. She meets Him in the middle of the day. One of them seems to have everything in order, and the other has had a hard life. Jesus talks with both of them about something new.\nHe tells Nicodemus that he must be born again. Nicodemus can't make sense of it. How can someone who is already old start over? He is thinking about what a man can do. Jesus is talking about what God does. A person must be “born of water and the Spirit,” He says. Many Christians hear baptism in the word “water.” Others hear physical birth, or the washing that Ezekiel promised.\nMost of us have tried to start over. We make promises on New Year's Day, or on a Monday. This study compares a fresh start that we make with a new life that God gives. As you read, notice who does the work.",
         asks: [
           ["Look closely", "Read John 3:1–17. What does Nicodemus ask, and how does Jesus answer him?"],
           ["Mind", "When have you tried to become a new person by trying harder?"],
@@ -2402,7 +2454,7 @@ export const GROUP_VOICES = {
           ["Your own life", "Where are you tired of starting over?"],
           [
             "Pull it together",
-            "What would it look like to ask God to do what you haven't been able to do?",
+            "What would it look like to come to God for what you haven't been able to do?",
             "Jesus says that the Spirit is like the wind. We can't see it, but we can see what it moves.",
           ],
         ],
@@ -2428,12 +2480,12 @@ export const GROUP_VOICES = {
           at: "EZK.36",
           verses: "24-28",
           title: "A new heart",
-          read: "Hundreds of years before Nicodemus, God's people were living far from home, in Babylon. They had been warned again and again, and they hadn't changed. Through the prophet Ezekiel, God makes them a promise, and nearly every line of it begins with what He will do.\n“I will also sprinkle clean water on you, and you will be clean,” He says. “I will give you a new heart and put a new spirit within you; I will remove your heart of stone and give you a heart of flesh.” Then He goes further. “I will put My Spirit within you.” After that, they will walk in His ways. As a teacher in Israel, Nicodemus would have known these words.",
+          read: "Hundreds of years before Nicodemus, God's people were living far from home, in Babylon. They had been warned again and again, and they hadn't changed. Through the prophet Ezekiel, God makes them a promise, and nearly every line of it begins with what He will do.\n“I will also sprinkle clean water on you, and you will be clean,” He says. “I will give you a new heart and put a new spirit within you; I will remove your heart of stone and give you a heart of flesh.” Then He goes further. “I will put My Spirit within you.” After that, they will walk in His ways. As a teacher in Israel, Nicodemus would likely have known these words.",
         },
         side: {
           before: 5,
           title: "Trying harder, or being made new",
-          read: "A fresh start says, “I will.” I will do better, and this time I'll keep it up. In Ezekiel it is God who says, “I will.” I will wash you. I will give you a heart that can feel. I will be with you from the inside.\nThat's what Jesus is telling Nicodemus. Here is a good man, who knows a great deal and has tried hard, and what he needs is a gift. So does the woman at the well, and so do we. The better response is to stop trying to make ourselves new, and to ask God to do it.\nIt doesn't mean that we do nothing. In Ezekiel, the people do walk in God's ways, but the new heart comes first. And we see Nicodemus again. In John 19, he comes to help bury Jesus, and he brings a costly gift with him.",
+          read: "A fresh start says, “I will.” I will do better, and this time I'll keep it up. In Ezekiel it is God who says, “I will.” I will wash you. I will give you a heart that can feel. I will be with you from the inside.\nThat's what Jesus is telling Nicodemus. Here is a good man, who knows a great deal and has tried hard, and what he needs is a gift. So does the woman at the well, and so do we. The better response is to stop trying to make ourselves new, and to come to God for it.\nIt doesn't mean that we do nothing. In Ezekiel, the people do walk in God's ways, but the new heart comes first. And we see Nicodemus again. In John 19, he comes to help bury Jesus, and he brings a costly gift with him.",
         },
         live: {
           try: "If you make a New Year's resolution, write a prayer under it. Say what you're asking God to do.",
@@ -2594,7 +2646,7 @@ export const GROUP_VOICES = {
         side: {
           before: 5,
           title: "Hide it, or go and tell",
-          read: "The four men start out by hiding what they've found. You can understand it, because they had been hungry, too. But it isn't long before it feels wrong. There is more than enough, and people they know are dying without it.\nAndrew doesn't wait at all. He hasn't got it all worked out. He has known Jesus for one day. He goes to the person who is closest to him, and he says what he has found.\nHis is the way to follow, and it isn't hard. He doesn't give a speech, and Philip doesn't win an argument. They bring a person to Jesus and let Him do the rest. Andrew's brother turned out to be Peter. You never know who it is that you're inviting.",
+          read: "The four men start out by hiding what they've found. You can understand it, because they had been hungry, too. But it isn't long before it feels wrong. There is more than enough, and the people in the city are starving.\nAndrew doesn't wait at all. He hasn't got it all worked out. He has known Jesus for one day. He goes to the person who is closest to him, and he says what he has found.\nHis is the way to follow, and it isn't hard. He doesn't give a speech, and Philip doesn't win an argument. They bring a person to Jesus and let Him do the rest. Andrew's brother turned out to be Peter. You never know who it is that you're inviting.",
         },
         live: {
           try: "Tell one person something good that God has done for you this week. Then ask for their good news, and be glad with them.",
@@ -2603,45 +2655,102 @@ export const GROUP_VOICES = {
       },
     },
     "JHN.7": {
-      outside: {
-        title: "Gathering what is left",
-        read: "After everyone had eaten, Jesus said, “Gather the pieces that are left over, so that nothing will be wasted” (John 6:12). In Cornwall, England, volunteers go into the fields after the harvest and gather what the farmers couldn't sell: potatoes, kale, carrots and more. It helps feed about 10,000 people a week.",
-        more: "It's called gleaning, and it is very old. In Leviticus 19, God tells farmers to leave the edges of the field for the poor and the foreigner. In 1788, an English court ruled that gleaning was trespassing, and later on machines left less behind to pick up. Now it is coming back. One network in Britain has 3,000 volunteers and has saved more than 500 metric tons of food. In the United States, church volunteers do it too.",
-        by: "Natasha Khullar Relph wrote this for Grist, a news site about the environment.",
-        from: [
-          {
-            who: "Natasha Khullar Relph, Grist, January 24, 2025",
-            url: "https://grist.org/food-and-agriculture/gleaning-the-ancient-practice-fighting-modern-food-waste/",
-          },
+      guide: {
+        heading: "The whole person",
+        at: "JHN.5",
+        verses: "1-15",
+        title: "“Do you want to get well?”",
+        quote: "“Do you want to get well?”",
+        read: "In John 5 to 7, Jesus keeps meeting people in need. He heals a man who hasn't been able to walk. He feeds a hungry crowd and tells them that He is the bread of life. At a feast in Jerusalem, He calls out to anyone who is thirsty.\nThe first of them has been an invalid for thirty-eight years. He is lying beside a pool with many other sick people. Jesus asks him what sounds like a strange question. “Do you want to get well?”\nThe man doesn't say yes. He explains why it hasn't happened. He has no one to help him, and somebody else always gets there first. Jesus doesn't scold him for it. He tells him to get up, and the man does.\nThis study is about being stuck, and about the difference between explaining why we can't change and telling Jesus what we want. As you read, listen for what the man says, and for what he leaves out.",
+        asks: [
+          ["Look closely", "Read John 5:1–15. What does Jesus ask, and how does the man answer Him?"],
+          ["Mind", "How might thirty-eight years of waiting change what a person hopes for?"],
+          ["Think it through", "What could someone lose by getting well?"],
+          ["Compare", "How is Bartimaeus's answer to Jesus different from the answer of the man at the pool?"],
+          ["Your own life", "Suppose Jesus asked you that same question. What would come to mind first?"],
+          ["Pull it together", "What would you say to Him, if you answered in one short sentence?"],
         ],
+        outside: {
+          before: 3,
+          title: "Why don't people change?",
+          read: "You'd think that anyone would change if their health depended on it. A study in 1971 looked at people with glaucoma, an eye disease. They had been told that they would go blind if they didn't use their eye drops. More than half of them still didn't use the drops as they should.",
+          more: "It would be easy to say that such people are lazy, or that they don't care. But the article says that people who are stuck are pulled in two directions. One part of them wants to change. Another part wants to stay where they are, because it's what they know. The word for that is ambivalence.\nPushing hard is likely to backfire, and people dig in. So some counselors have learned to ask instead. What do you want? What would be better? In that way, people hear themselves say why it matters. A review of many studies found that about half of the people got better with this kind of help, compared with a little more than a third of the others.\nJesus could have told the man everything that was wrong. He asked him a question.",
+          by: "This is about change in general. If you're ill, your doctor is the one to ask about your treatment.",
+          from: [
+            {
+              who: "Scientific American Mind, June 2007",
+              url: "https://www.scientificamerican.com/article/why-dont-people-change/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MRK.10",
+          verses: "46-52",
+          title: "“What do you want Me to do for you?”",
+          read: "A blind man named Bartimaeus is begging beside the road near Jericho. When he hears that Jesus is passing by, he starts to shout. “Jesus, Son of David, have mercy on me!” People tell him to be quiet. He shouts even louder.\nJesus stops and asks for him. Bartimaeus throws off his cloak, jumps up and comes. Then Jesus asks a question that seems to have an obvious answer, just as He did at the pool. “What do you want Me to do for you?”\n“Rabboni,” he says, “let me see again.” And at once he can see. He doesn't go back to his place beside the road. He follows Jesus.",
+        },
+        side: {
+          before: 5,
+          title: "Why it can't happen, or what I want",
+          read: "The man at the pool tells Jesus about the problem. Everything he says is probably true. He has been let down for a long time, and he may not have dared to hope any more. Bartimaeus has reasons to give up, too, and a crowd is telling him to be quiet. But when Jesus asks, he says what he wants.\nHis is the answer to follow. He doesn't explain, and he doesn't make it smaller to be safe. He asks.\nBut look at how kind Jesus is to the other man. He didn't get the answer right, and he didn't even know who was talking to him. Jesus healed him anyway. So if “I want to” is more than you can say today, you can start with “I have no one to help me.” He will hear that, too.",
+        },
+        live: {
+          try: "Write one sentence that starts with “Jesus, I want …” Don't add a reason why it won't work.",
+          pray: "If you aren't sure that you want to change, tell Him that. Ask Him to help you want it.",
+        },
       },
-      asks: [
-        ["Body", "Jesus had just made more than enough. Why do you think He still wanted the leftovers picked up?"],
-        ["Soul", "The next day He talks about a different bread (6:26–35). What are people hungry for that food can't fill?"],
-      ],
-      live: "Make a meal this week from what you already have, or give some food to a pantry near you.",
     },
     "JHN.10": {
-      outside: {
-        title: "Do sheep know who you are?",
-        read: "Jesus says that sheep know their shepherd's voice. It turns out that they can know a face too. In 2017, scientists at Cambridge taught eight sheep to pick out photos of a few famous people. They chose the right face about 8 times out of 10.",
-        more: "Then the scientists slipped in a photo of the person who looked after the sheep every day. Nobody had trained them for that one. The sheep looked, looked again, and picked their keeper over a stranger about 7 times out of 10. They had learned that face just by spending time together, about two hours a day. In John 10:14, Jesus says that the knowing goes both ways: “I know My sheep and My sheep know Me.”",
-        by: "Professor Jenny Morton led the study at the University of Cambridge.",
-        from: [
-          {
-            who: "University of Cambridge, November 8, 2017",
-            url: "https://www.cam.ac.uk/research/news/sheep-are-able-to-recognise-human-faces-from-photographs",
-          },
+      guide: {
+        heading: "The whole person",
+        at: "JHN.9",
+        verses: "13-38",
+        title: "One thing he did know",
+        quote: "There is one thing I do know: I was blind, but now I see!",
+        read: "John 8 to 10 is full of arguments about who Jesus is. In the middle of them is a man who was born blind. Jesus puts mud on his eyes and tells him to wash, and he comes back seeing.\nYou'd expect a party. Instead, there is an investigation. The neighbors aren't sure that it's really him. The leaders call in his parents, and they are afraid. Anyone who says that Jesus is the Christ will be put out of the synagogue. So they say as little as they can. “Ask him,” they say. “He is old enough to speak for himself.”\nAnd he does. He doesn't know the answers to all of their questions, but he won't take back what happened to him. It costs him his place in the synagogue. This study compares keeping quiet to stay safe with saying the one thing you know. As you read, notice who comes to find him afterward.",
+        asks: [
+          ["Look closely", "Read John 9:13–38. What do the parents say, and what does their son say?"],
+          ["Body and mind", "What does it feel like when you're the only one in the room who sees it differently?"],
+          ["Think it through", "How can one other person make it easier to tell the truth?"],
+          ["Compare", "What gives Peter and John the courage to answer the same kind of leaders?"],
+          ["Your own life", "When have you stayed quiet because you were afraid of being left out?"],
+          [
+            "Pull it together",
+            "What is one thing that you know Jesus has done for you?",
+            "The man couldn't explain everything. He could say that much.",
+          ],
         ],
+        outside: {
+          before: 3,
+          title: "It only takes one",
+          read: "In the 1950s, Solomon Asch asked college students to look at some lines and say which two were the same length. It was easy. But each student was in a room with others who were in on the test, and those others all gave the same wrong answer out loud. About three out of four students went along with them at least once.",
+          more: "Most of them knew better. When they were asked about it later, they said that they hadn't wanted to look foolish. One student said, “I knew it was wrong, but I didn't want to look stupid.” It's a strong pull. We want to belong, and it can hurt to stand alone.\nThen Asch changed one thing. He had one other person in the room give the right answer. That was all it took. Students went along with the group only about one time in twenty after that, when it had been about one time in three before.\nOne voice made it easier for the next person. You may never know who was waiting for somebody to say it first. And it's worth remembering that about a quarter of the students never went along at all.",
+          by: "Solomon Asch was a psychologist at Swarthmore College.",
+          from: [
+            {
+              who: "Saul McLeod, Simply Psychology, September 21, 2026",
+              url: "https://www.simplypsychology.org/asch-conformity.html",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ACT.4",
+          verses: "5-22",
+          title: "“We cannot stop speaking”",
+          read: "After Jesus rises from the dead, Peter and John heal a man who has never been able to walk, and they tell the crowd whose power did it. They're arrested. The next day, they have to stand in front of the rulers in Jerusalem.\nThe rulers are surprised. These are ordinary men without much schooling, and they aren't afraid. The rulers take note “that these men had been with Jesus.” The man who was healed is standing right there, so there isn't much that they can say. They order the two of them never to speak about Jesus again.\n“We cannot stop speaking about what we have seen and heard,” Peter and John reply.",
+        },
+        side: {
+          before: 5,
+          title: "Staying safe, or saying what you know",
+          read: "We can understand the parents. The synagogue was the center of their life, and they could lose all of it. John doesn't tell us that they stopped loving their son. He only says that they were afraid. Peter knew that fear, too. Not many weeks before, he had said that he didn't even know Jesus.\nThe son and the two apostles show us the better way. None of them wins by being clever. They say what they've seen, and they don't add to it or take it back.\nIt isn't free. The man is thrown out. But then comes the loveliest line in the chapter. Jesus hears about it, and He goes and finds him. In the next chapter, Jesus says that He is the good shepherd, and that He knows His sheep. The man had just met Him.",
+        },
+        live: {
+          try: "When someone says a true thing that isn't popular, be the second voice. Tell them that you agree.",
+          pray: "Thank Jesus for one thing you know He has done. Ask Him for a chance to say it.",
+        },
       },
-      asks: [
-        ["Mind", "The sheep learned one face from ordinary days together. What does that suggest about how people come to know God?"],
-        [
-          "Soul",
-          "In chapter 9, the man who was healed knows more about Jesus each time he is asked. Trace what he says in verses 11, 17, 33 and 38. What changes?",
-        ],
-      ],
-      live: "Spend ten quiet minutes with a few verses from John 10. Read them slowly, without hurrying to the end.",
     },
     "JHN.17": {
       outside: {
@@ -4103,6 +4212,109 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "EXO.11": {
+      at: "EXO.9",
+      guide: {
+        heading: "Look closely",
+        at: "EXO.9",
+        verses: "27-35",
+        title: "Sorry until the hail stops",
+        quote: "When Pharaoh saw that the rain and hail and thunder had ceased, he sinned again and hardened his heart—he and his officials.",
+        read: "Exodus 8 to 11 tells about eight of the plagues in Egypt, and it gives the warning before the last one. Frogs, gnats, flies, sickness, hail, locusts and darkness come one after another. God is showing Egypt, and Israel, who He is.\nWatch Pharaoh as you read. He isn't always stubborn. When the frogs come, he asks Moses to pray. When the hail comes, he says, “This time I have sinned.” When the locusts come, he asks for forgiveness. Each time, Moses prays, and the trouble stops. And each time, Pharaoh changes his mind.\nHe also tries to bargain. They may go, but not very far. Only the men may go. They may go, but without their animals. This study compares being sorry about the trouble with being sorry enough to change. As you read, notice what Pharaoh does when he feels better.",
+        asks: [
+          ["Look closely", "Read Exodus 8:8–15 and 9:27–35. What does Pharaoh promise, and when does he break it?"],
+          ["What it means", "Moses tells Pharaoh that he still doesn't fear the LORD. How can Moses tell?"],
+          ["Think it through", "How can you tell the difference between being sorry and being sorry that you got caught?"],
+          ["Compare", "What does Zacchaeus do that shows he has changed?"],
+          ["Your own life", "Is there something that you've promised God more than once?"],
+          ["Pull it together", "What is one thing that you could make right with somebody this week?"],
+        ],
+        outside: {
+          before: 3,
+          title: "He pleaded guilty",
+          read: "Chuck Colson was one of the most powerful men in Washington. He worked for President Nixon, and he was known for doing whatever it took to win. In 1973, when the White House was in deep trouble, a friend read to him from a book by C. S. Lewis about pride. Afterward, Colson sat in his car and cried, and he prayed.",
+          more: "Many people didn't believe it. A powerful man in trouble had suddenly found God, and it looked too easy. One newspaper writer made fun of him for it.\nThen Colson did something that he didn't have to do. In June 1974, he pleaded guilty to a crime. His own lawyer had told him not to. He had spread damaging information about a man who was facing trial, and he said so in court. He was sentenced to one to three years, and he served seven months. He lost his law license.\nIn prison he read the Bible, and he prayed with other prisoners. When he got out, he didn't forget them. He started Prison Fellowship, and it has taken the good news into prisons all over the world.\nNobody can see into another person's heart. But the change was still there after the trouble was over.",
+          by: "Chuck Colson died in 2012. Jonathan Aitken, who wrote about him, had been to prison himself.",
+          from: [
+            {
+              who: "Jonathan Aitken, Christianity Today, 2012",
+              url: "https://christianitytoday.com/?p=196700",
+            },
+            {
+              who: "Jenny Rogers, Baptist Press, September 30, 2003",
+              url: "https://www.baptistpress.com/resource-library/news/chuck-colsons-life-transformation-chronicled-in-new-bio/",
+            },
+            {
+              who: "Emily Belz, WORLD, read in December 2026",
+              url: "https://wng.org/articles/setting-captives-free-1620624155",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.19",
+          verses: "1-10",
+          title: "“I will repay it fourfold”",
+          read: "Zacchaeus is a chief tax collector, and he's rich. The people of Jericho don't like him. He wants to see Jesus, but he is short and the crowd is in the way, so he climbs a tree.\nJesus stops and looks up. “Zacchaeus, hurry down, for I must stay at your house today.” The crowd grumbles, because Jesus is going to eat with a sinner.\nNobody has told Zacchaeus what to do. He stands up and says it himself. He'll give half of what he owns to the poor. If he has cheated anyone, he'll pay back four times as much. “Today salvation has come to this house,” Jesus says.",
+        },
+        side: {
+          before: 5,
+          title: "Sorry for the trouble, or ready to change",
+          read: "Pharaoh and Zacchaeus both have power, and both have taken from other people. Pharaoh says all of the right words. “I have sinned.” “Forgive my sin.” But he wants the hail to stop, and when it does, he's finished. He bargains to see how little he can give up.\nZacchaeus doesn't bargain. There's no hail falling on his house. Jesus has been kind to him, and it changes what he wants. He starts to work out how much he can give back.\nHis is the way to follow. God heard Pharaoh's cry every time, and He took the trouble away. He is that patient with us, too. But words are where turning around begins. You can tell that it's real when the storm has passed and you're still walking in the new direction.",
+        },
+        live: {
+          try: "Go back to one promise you made to God when things were hard. Do the first part of it today.",
+          pray: "Ask God to show you where you've been bargaining with Him. Thank Him for being patient.",
+        },
+      },
+    },
+    "EXO.15": {
+      guide: {
+        heading: "Look closely",
+        at: "EXO.14",
+        verses: "10-31",
+        title: "Between the army and the sea",
+        quote: "The LORD will fight for you; you need only to be still.",
+        read: "Exodus 12 to 15 is the night that Israel never forgets. Each family brushes the blood of a lamb on its doorframe, and death passes over the house. They leave Egypt so quickly that the bread hasn't had time to rise.\nA few days later, they're camped beside the sea, and they look up. Pharaoh has changed his mind again, and his chariots are coming. There is water in front of them and an army behind them. They're terrified. They tell Moses that they would rather have stayed slaves.\n“Do not be afraid,” Moses says. “Stand firm and you will see the LORD's salvation.” God opens a road where there wasn't one, and on the other side they sing. Three days after that, they're thirsty, and they grumble again. This study compares looking at the trouble with looking at God. As you read, notice what they're looking at each time.",
+        asks: [
+          ["Look closely", "Read Exodus 14:10–31. What do the people say when they're afraid, and what does Moses answer?"],
+          ["What it means", "Moses tells them to be still, and then God tells them to go forward. How can both be true?"],
+          ["Think it through", "How do you decide when to act and when to wait for God?"],
+          ["Compare", "What do the people of Judah do while they're still in danger?"],
+          ["Your own life", "Where do you feel trapped, with no way out that you can see?"],
+          ["Pull it together", "What has God already brought you through that could help you trust Him now?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The north wind and the broken boiler",
+          read: "George Müller took care of orphans in Bristol, England. He ran homes for them, and he prayed for everything they needed. In December 1857, the boiler that kept one of the houses warm began to leak. To mend it, they would have to put out the fire. Then a freezing north wind began to blow, and the house was full of small children.",
+          more: "The boiler had to be fixed, and Müller couldn't do anything about the weather. So he asked God for two things. He asked for the wind to change, and he asked that the workers would have “a mind to work.”\nThe wind turned around and blew from the south. And the workmen offered to go on through the night, so that the job would be finished sooner.\nYou can say that the weather changes by itself, and it often does. Müller took it as the answer to his prayer. The repair still had to be done, and people worked hard to do it. What they couldn't do, he had left to God. He was still caring for orphans many years later.",
+          by: "Müller, who was born in Prussia, was a leader among the Christians called the Brethren.",
+          from: [
+            {
+              who: "Dan Graves, Christian History, issue 128, 2018",
+              url: "https://christianhistoryinstitute.org/magazine/article/even-the-wind-obeyed",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "2CH.20",
+          verses: "1-24",
+          title: "“Our eyes are upon You”",
+          read: "Hundreds of years later, a huge army is on its way to attack Judah. King Jehoshaphat is alarmed, and he calls everyone together to pray, even the little children. He reminds God, and maybe himself, of what God has done before. He ends with one of the most honest prayers in the Bible. “We do not know what to do, but our eyes are upon You.”\nGod's answer sounds a lot like the one at the sea. “Stand firm, and see the salvation of the LORD.” In the morning they march out, and the king puts singers in front of the soldiers. They're giving thanks before anything has happened. When they get there, the battle is already over.",
+        },
+        side: {
+          before: 5,
+          title: "Singing after, and singing before",
+          read: "At the Red Sea, the people see the army and forget everything else. They've just watched God break the power of Egypt, and it doesn't cross their minds. They sing when they're safe on the other side, and it's a wonderful song. But three days later there's no water, and the singing has stopped.\nJehoshaphat's people are afraid, too. The difference is where they look. They remember first, and then they ask, and then they sing while the enemy is still there.\nThat's the way to follow. It isn't pretending. “We do not know what to do” is about as plain as you can be. It's telling God the truth about the trouble, and telling yourself the truth about God. He was just as faithful to the people who grumbled. But they missed a good deal of peace along the way.",
+        },
+        live: {
+          try: "Before you ask God for help with something this week, thank Him out loud for one time He helped you before.",
+          pray: "Use Jehoshaphat's prayer for whatever you're facing. “I do not know what to do, but my eyes are upon You.”",
+        },
+      },
+    },
   },
   audience: {
     "GEN.9": {
@@ -4816,6 +5028,109 @@ export const GROUP_VOICES = {
         live: {
           try: "Do one chore or errand for someone who is worn out. Don't wait for them to ask.",
           pray: "If you're the tired one, tell Jesus only that. If you're not, pray for someone who is.",
+        },
+      },
+    },
+    "EXO.11": {
+      at: "EXO.9",
+      guide: {
+        heading: "Inside the scene",
+        at: "EXO.9",
+        verses: "13-26",
+        title: "The Egyptians who listened",
+        quote: "Those among Pharaoh’s officials who feared the word of the LORD hurried to bring their servants and livestock to shelter",
+        read: "We usually read about the plagues in Exodus 8 to 11 from Israel's side. This time, stand with the Egyptians. Your king is in a contest with a God you don't know, and it's your well, your cattle and your field that are being ruined.\nBy the seventh plague, something is changing. Moses gives a warning. Tomorrow there will be hail such as Egypt has never seen, and anyone left outside will die. But this time he also tells the Egyptians how to be safe. Bring everything in.\nAnd some of them do. Pharaoh's own officials split into two groups overnight. Some fear the word of the LORD, and they hurry. Others pay no attention, and they leave their servants and animals in the field. The same words reached all of them. This study compares hearing a warning with acting on it. As you read, think about who was standing in those fields.",
+        asks: [
+          ["Look closely", "Read Exodus 9:13–26. What does God tell the Egyptians to do, and who does it?"],
+          ["Change places", "If you were a servant in one of those fields, what would you hope that your master believed?"],
+          ["Think it through", "Why do people ignore a warning, even when it's a kind one?"],
+          ["Compare", "How is the king of Nineveh different from the king of Egypt?"],
+          ["Your own life", "Has anyone ever warned you out of love, and how did you take it?"],
+          ["Pull it together", "Who depends on you to listen well to God?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The girl who knew what the water meant",
+          read: "In December 2004, Tilly Smith was 10 years old, and she was on vacation with her family at Maikhao Beach in Thailand. She noticed that the sea was full of bubbles, and that the tide had suddenly gone out. Other people stood and watched. Tilly had learned about this at school two weeks before. She told her mother that a tsunami was coming.",
+          more: "Her parents could have said that she was only a child on vacation. They listened. They warned the other tourists and the people who worked at the hotel, and the beach was quickly cleared. A few minutes later, the wave came in.\nThat tsunami was one of the worst disasters of our time, and a great many people died along those coasts. On that beach, no one was killed or badly hurt. About a hundred people were safe because a girl had paid attention in class, and because the grown-ups believed her.\nTilly gave the credit to her geography teacher, Andrew Kearney. He had taught the lesson. She had remembered it and spoken up, and her parents had acted on it. If any one of them hadn't, it might have ended differently.",
+          by: "Tilly Smith is from Surrey, in England.",
+          from: [
+            {
+              who: "Irish Examiner, January 1, 2005",
+              url: "https://www.irishexaminer.com/world/arid-30182792.html",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JON.3",
+          verses: "1-10",
+          title: "A king who got up from his throne",
+          read: "Jonah walks into Nineveh, a great city that belongs to Israel's enemies, and he gives them a very short sermon. “Forty more days and Nineveh will be overturned!” He doesn't say that there's any way out.\nThe people believe God. All of them, “from the greatest of them to the least,” put on sackcloth, the rough clothes that people wore when they were in grief. When the king hears about it, he gets up from his throne, takes off his robe, and sits down in ashes. He tells everyone to turn away from violence. “Who knows?” he says. “God may turn and relent.” And God spares the city.",
+        },
+        side: {
+          before: 5,
+          title: "Two kings who were warned",
+          read: "Pharaoh hears Moses again and again, and he keeps his seat. He has seen more than Nineveh ever saw. The people around him pay for it. The servants who were left outside in the hail hadn't made the choice. Somebody made it for them.\nThe king of Nineveh gets one sentence from a stranger, and he gets up. He doesn't know if it will help. He only knows that it's true, and that a whole city is looking to him.\nHis is the response to follow, and so is that of the Egyptians who hurried. God's warnings are a kindness. He could have sent the hail without a word. He told them the day before, and He told them where to be safe. When we listen, we aren't the only ones who are safer for it. Our children may be, too.",
+        },
+        live: {
+          try: "Think of one warning in the Bible that you tend to skip. Read it again as if a friend had written it.",
+          pray: "Pray for the people who depend on you. Ask God to make you quick to listen.",
+        },
+      },
+    },
+    "EXO.15": {
+      guide: {
+        heading: "Inside the scene",
+        at: "EXO.12",
+        verses: "31-42",
+        title: "The people who went along",
+        quote: "And a mixed multitude also went up with them, along with great droves of livestock, both flocks and herds.",
+        read: "Exodus 12 to 15 takes Israel out of Egypt in the middle of the night. There is so much happening that it's easy to miss a short sentence in chapter 12. “And a mixed multitude also went up with them.”\nWho were they? The Bible doesn't say much. They weren't Israelites. Some of them may have been Egyptians, and some may have been slaves from other nations. They had seen what the LORD did. When the moment came, they left with His people, carrying what they could.\nEverybody is in a hurry that night. The dough goes on their shoulders before it has risen. Think about standing in the doorway with a few minutes to choose. This study compares the things we carry with the people, and the God, we go with. As you read, look for what God says about the foreigners among them (12:43–49).",
+        asks: [
+          ["Look closely", "Read Exodus 12:31–42. What do the people carry with them, and who goes with them?"],
+          ["Change places", "If you had to leave your home tonight, what would you take?"],
+          ["Think it through", "What might make somebody leave their own people and follow Israel's God?"],
+          ["Compare", "What does Ruth give up when she goes with Naomi, and what does she gain?"],
+          ["Your own life", "Who came along with your family, or your church, from somewhere else?"],
+          ["Pull it together", "How could you make room for someone who is new to God's people?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The most important thing",
+          read: "Brian Sokol is a photographer. He has asked refugees one question. When you had to leave your home, what was the most important thing that you brought with you? He worked with the United Nations refugee agency, and more than sixty people from six countries have answered him. Then he took a picture of each of them holding it.",
+          more: "Magboola, who was 20, fled from Sudan with her three daughters after soldiers came to their village. She brought a cooking pot. It was “small enough to carry, yet big enough to feed my family,” she said. They walked for twelve days.\nDowla, who was 22, had six children. She brought a wooden pole. When the little ones were too tired to walk, she hung them from it, one on each side. “Bringing my children to safety was a balancing act,” she said.\nElizabeth, who was 72 and came from Angola, brought her Bible. Her pastor had given it to her on the day that she was baptized.\nA young woman named Alia, who can't see and uses a wheelchair, had fled from the war in Syria. The only thing that mattered, she said, was “my soul, nothing more.”",
+          by: "The refugee agency published the pictures between 2013 and 2019.",
+          from: [
+            {
+              who: "UNHCR, May 28, 2019",
+              url: "https://www.unhcr.org/spotlight/2019/05/most-important-thing-global/",
+            },
+            {
+              who: "UNHCR, January 8, 2015",
+              url: "https://www.unhcr.org/spotlight/2015/01/most-important-thing-sudan/",
+            },
+            {
+              who: "UNHCR, March 13, 2013",
+              url: "https://www.unhcr.org/spotlight/2013/03/most-important-thing-syria/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "RUT.1",
+          verses: "6-18",
+          title: "“Your God will be my God”",
+          read: "Naomi is an Israelite who has been living in the country of Moab. Her husband and her two sons have died there, and she's going home with nothing. Her sons' wives start out with her. On the road, she tells them to turn around. They're young, and they can marry again among their own people.\nThey both cry. Orpah kisses her and goes back. Ruth holds on to her. “Wherever you go, I will go,” she says. “Your people will be my people, and your God will be my God.”\nRuth has nothing in Bethlehem, and nobody has promised her anything. She goes anyway.",
+        },
+        side: {
+          before: 5,
+          title: "What you carry, or who you go with",
+          read: "In both stories, somebody stands on a road and has to choose. Staying would be easier to understand. Orpah goes home, and the Bible doesn't blame her for it. Naomi had told her to go, and she had loved Naomi, too.\nRuth and the crowd that left Egypt choose something that they can't hold in their hands. They choose a people, and the God of those people. We don't know how much they understood about Him yet.\nTheirs is the way to follow. And look at how God answers it. In that same chapter of Exodus, He makes room for the foreigner who wants to keep the Passover. Ruth, who came from Moab, became the great-grandmother of King David. Nobody who comes to Him has to stay on the outside. The things that they left behind aren't even named.",
+        },
+        live: {
+          try: "Sit with somebody new at church, or invite someone who is far from their family to a meal.",
+          pray: "Pray for families who had to leave home this year. Thank God that He made room for you.",
         },
       },
     },
