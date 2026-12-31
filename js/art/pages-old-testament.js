@@ -1,5 +1,6 @@
 // The kids' picture books for the Old Testament. Tools: js/art/picture-book.js and scenery.js.
 // Each page follows its passage, in order. God is never drawn as a person.
+import { bonesRattle } from "./the-prophets.js";
 import { BUILDS, RIDES, ridesByNight, startToBuild } from "./the-wall-goes-up.js";
 import { RISES, towerRises } from "./tower-of-babel.js";
 import { DESERT_ROAD, downTheRoad } from "./on-the-road.js";
@@ -403,7 +404,7 @@ const jobStorm = (chapter) =>
 const abram = (chapter) =>
   storybook(chapter, "abram", "God tells Abram to leave his home and go to a land He will show him. Abram sets out with Sarai, his nephew Lot and all they have. In the new land he builds an altar to the Lord.", [
     { from: 1, words: "God tells Abram to leave his home and go to a land He will show him.", seconds: 8, parts: [backdrop("flat_roof_home"), paint(beam(130, 170), { at: shows(12, 40) }), someone("abraham", 130, { size: 116, bows: true })] },
-    { from: 4, words: "Abram sets out with Sarai, his nephew Lot and all they have.", seconds: 13, parts: downTheRoad(13, DESERT_ROAD, [["camel", 52, 108, 190], ["sheep", 118, 46, 199], ["sarah_older_neutral", 166, 104], ["timothy", 226, 98], ["abraham", 292, 114]], { hop: 1.5 }) },
+    { from: 4, words: "Abram sets out with Sarai, his nephew Lot and all they have.", seconds: 13, parts: downTheRoad(13, DESERT_ROAD, [["camel", 52, 108, 190], ["sheep", 118, 46, 199], ["sarah_older_neutral", 166, 104], ["man_blue", 226, 98], ["abraham", 292, 114]], { hop: 1.5 }) },
     { from: 6, words: "They come to the land of Canaan. God promises to give this land to Abram’s family.", seconds: 11, parts: [backdrop("abraham_promised_land")] },
     { from: 8, words: "Abram builds an altar to the Lord.", seconds: 11, parts: [backdrop("hills_dusk"), put("olive_tree", 40, 164, 118, { loop: "sway" }), paint(tent(306, 172, 0.95)), paint(altar(196, 188, 1)), paint(beam(150, 150), { at: shows(15, 40) }), someone("abraham", 116, { size: 112, bows: true }), someone("sarah_older_neutral", 268, { size: 96 })] },
   ]);
@@ -456,6 +457,7 @@ const vegetables = (chapter) =>
   storybook(chapter, "vegetables", "Daniel and his three friends are taken far away to Babylon. Daniel asks to eat vegetables and drink water instead of the king's food. God makes them strong and wise, and the king finds no one like them.", [
     { from: 1, words: "Daniel and his three friends are taken from home to the king’s palace in Babylon.", seconds: 9, parts: [backdrop("palace_throne"), someone("daniel_serious", 82, { size: 108, comes: -1 }), ...[["shadrach_concerned", 158], ["meshach_concerned", 224], ["abednego_concerned", 290]].map(([n, x], i) => someone(n, x, { size: 100, wait: i * 2 }))] },
     { from: 8, words: "Daniel does not want the king’s food. He asks for vegetables and water for ten days.", seconds: 11, parts: [backdrop("palace_windows"), someone("daniel_vegetables_and_water", 118, { size: 118 }), put("vegetable_basket", 204, 197, 54), someone("shadrach_calm", 256, { size: 100, flip: true }), someone("meshach_calm", 316, { size: 100, flip: true })] },
+    { from: 15, words: "After ten days, Daniel and his friends look healthier than everyone who ate the king’s food!", seconds: 10, parts: [backdrop("palace_windows"), someone("daniel_joyful", 118, { size: 118, hops: true }), someone("shadrach_joyful", 206, { size: 100, flip: true }), someone("meshach_joyful", 264, { size: 100, flip: true, hops: true, start: 2 }), someone("abednego_joyful", 322, { size: 100, flip: true })] },
     { from: 17, words: "God gives them wisdom. The king talks with them and finds no one else like them.", seconds: 11, parts: [backdrop("palace_throne"), someone("nebuchadnezzar_awed", 62, { size: 122, bows: true }), someone("daniel_relief", 148, { size: 108, talks: true }), ...[["shadrach_joyful", 212], ["meshach_joyful", 270], ["abednego_joyful", 328]].map(([n, x], i) => someone(n, x, { size: 98, wait: i * 2, flip: true }))] },
   ]);
 
@@ -498,7 +500,7 @@ const rooftop = (chapter) =>
 const bones = (chapter) =>
   storybook(chapter, "bones", "In a vision, God shows Ezekiel a valley full of dry bones. Ezekiel speaks God’s words, and the bones become living people. God promises to bring His people home.", [
     { from: 1, words: "In a vision, God shows Ezekiel a valley full of dry bones.", seconds: 9, parts: [backdrop("ezekiel_dry_bones_valley")] },
-    { from: 4, words: "Ezekiel speaks God’s words to the bones, and they begin to come together.", seconds: 10, parts: [backdrop("ezekiel_bones_connect")] },
+    { from: 4, words: "Ezekiel speaks God’s words to the bones, and they begin to come together.", ...bonesRattle },
     { from: 9, words: "Breath comes into them, and they live! They stand up, a very great army.", seconds: 11, parts: [backdrop("wilderness_desert_road"), paint(beam(180, 300), { at: shows(5, 40) }), ...["soldier_standing", "young_man_standing", "young_woman_standing_rust", "young_man_standing_blue", "soldier_standing", "young_man_standing_gold"].map((name, i) => someone(name, 40 + i * 56, { size: 96, y: 180 + (i % 2) * 12, at: shows(10 + i * 6, 26 + i * 6) }))] },
     { from: 11, words: "God says His people feel like dry bones, with no hope. He promises to give them life and bring them home.", seconds: 11, parts: [backdrop("hill_country_olive_fig_trees"), someone("ezekiel_prophet", 60, { size: 116 }), someone("young_woman_joyful_plum", 134, { size: 98 }), someone("young_man_joyful_rust", 200, { size: 98, y: 192 }), someone("old_man_joyful", 268, { size: 102 }), someone("girl_joyful", 326, { size: 76, y: 196 })] },
   ]);
@@ -592,15 +594,15 @@ const balaam = (chapter) =>
 // Daniel's answer (5:17-28).
 const writing = (chapter) =>
   storybook(chapter, "writing", "King Belshazzar gives a great feast and drinks from the cups of God's temple. The fingers of a hand write on the wall, and the king is frightened. Daniel tells him what the writing means.", [
-    { from: 1, words: "King Belshazzar gives a great feast. They drink from gold cups that were taken from God’s temple.", seconds: 9, parts: [backdrop("persian_palace_room"), someone("man_green", 84, { ...air, y: 182, size: 102 }), someone("elder_red", 180, { ...air, y: 180, size: 102 }), someone("man_blue", 276, { ...air, y: 182, size: 102, flip: true }), paint(table(180, 198, 290))] },
+    { from: 1, words: "King Belshazzar gives a great feast. They drink from gold cups that were taken from God’s temple.", seconds: 9, parts: [backdrop("persian_palace_room"), someone("man_green", 84, { ...air, y: 182, size: 102, hops: true }), someone("elder_red", 180, { ...air, y: 180, size: 102 }), someone("man_blue", 276, { ...air, y: 182, size: 102, flip: true, talks: true }), paint(table(180, 198, 290))] },
     { from: 5, words: "The fingers of a hand write on the wall! The king is so frightened that his knees knock together. They send for Daniel.", seconds: 12, parts: [backdrop("writing_on_wall")] },
-    { from: 17, words: "Daniel tells the king the truth. The king was proud and did not honor God, and now his kingdom will be given to others.", seconds: 10, parts: [backdrop("persian_palace_room"), someone("daniel_serious", 180, { size: 122 })] },
+    { from: 17, words: "Daniel tells the king the truth. He was proud and did not honor God, so his kingdom will go to others. That same night, it does!", seconds: 10, parts: [backdrop("persian_palace_room"), someone("daniel_serious", 120, { size: 118, talks: true }), someone("king_red_sad", 248, { size: 124, flip: true, shakes: true })] },
   ]);
 
 // Jeremiah watches a potter shape clay (Jeremiah 18:1-4), and God speaks to him about His people (18:5-6).
 const potter = (chapter) =>
   storybook(chapter, "potter", "Jeremiah watches a potter shape a clay jar. It goes wrong, so the potter makes it into a new one. God says His people are like clay in His hand.", [
-    { from: 1, words: "God sends Jeremiah to watch a potter. A clay jar goes wrong, so the potter shapes it into a new one.", seconds: 11, parts: [backdrop("jeremiah_potter")] },
+    { from: 1, words: "Jeremiah watches the potter work at his wheel. A clay jar goes wrong, so the potter shapes it into a new one.", seconds: 11, parts: [backdrop("jeremiah_potter")] },
     { from: 5, words: "God says His people are like that clay in the potter’s hand.", seconds: 10, parts: [backdrop("jeremiah_potter")] },
   ]);
 
@@ -612,7 +614,7 @@ const offering = (chapter) =>
 const tabernacle = onePicture("The tabernacle stands finished in the desert, and a bright cloud covers it.", "The tabernacle, a tent for worshiping God, is finished. A cloud covers it, and the glory of the LORD fills it.", "tabernacle_cloud");
 const bronze = onePicture("Moses holds up a bronze snake on a pole, and the people look at it.", "Snakes bite the people, and they are sorry for what they said. God tells Moses to put a bronze snake on a pole. Everyone who looks at it lives.", "bronze_serpent_pole");
 const nebo = onePicture("Moses stands on a mountain and looks out over the land God promised.", "God shows Moses the whole land He promised to His people. Moses sees it from the mountain, and there he dies.", "moses_promised_land", { hush: true });
-const temple = onePicture("The ark is in the new temple, and a bright cloud fills it while King Solomon and the priests watch.", "The priests bring the ark into the new temple. A cloud fills it, for the glory of the LORD is there.", "solomon_temple_cloud");
+const temple = onePicture("The ark is in the new temple, and a bright cloud fills it while King Solomon and the priests watch.", "The temple is finished! The priests bring the ark into it. A cloud fills it, for the glory of the LORD is there.", "solomon_temple_cloud");
 const sheba = onePicture("The queen of Sheba brings gifts to King Solomon and asks him questions.", "The queen of Sheba comes a long way to ask King Solomon hard questions. He answers them all, and she praises God.", "queen_sheba_visits_solomon");
 const hezekiah = onePicture("King Hezekiah kneels in the temple with a letter spread out in front of him.", "King Hezekiah gets a letter with threats in it. He spreads it out before the LORD and prays, and God saves the city.", "hezekiah_prays_letter");
 const seraphs = onePicture("In the temple, Isaiah sees a bright throne, smoke, and seraphs with six wings.", "Isaiah sees a vision of the LORD’s glory. Seraphs, each with six wings, call to one another that the LORD is holy.", "isaiah_temple_seraphs");

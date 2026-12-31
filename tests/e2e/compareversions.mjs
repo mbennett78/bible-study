@@ -121,8 +121,10 @@ try {
         !(await page.isVisible(".sp-version")) && (await page.isVisible(".sp-add")),
       );
       await pick(".sp-title", "versions");
+      check(`${label}: it starts on the NIV`, (await chosen(".sp-version")) === "NIV");
+      await pick(".sp-version", "B:kjvid");
       check(
-        `${label}: the same chapter opens in the King James`,
+        `${label}: the King James can be picked instead`,
         (await chosen(".sp-version")) === "KJV" &&
           (await page.$$(".sp-words [data-number]")).length === 36 &&
           (await page.textContent(".sp-words")).includes(kjv[0]),
@@ -201,10 +203,15 @@ try {
         });
         await page.waitForTimeout(500);
         check(
-          `${label}: reading the King James puts the NASB beside it`,
-          (await chosen(".sp-version")) === "NASB" &&
-            /New American/.test(await page.textContent(".sp-words")) &&
-            /Lockman\.org/.test(await page.textContent(".sp-words .copyright")),
+          `${label}: reading the King James puts another version beside it`,
+          (await chosen(".sp-version")) === "NIV" && /New American/.test(await page.textContent(".sp-words")),
+        );
+      }
+      if (!KJV) {
+        await pick(".sp-version", "NASB");
+        check(
+          `${label}: the NASB's credit links to its publisher`,
+          /Lockman\.org/.test(await page.textContent(".sp-words .copyright")),
         );
       }
       await pick(".sp-version", "B:nivid");

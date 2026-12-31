@@ -66,7 +66,7 @@ export const STORY_BOOKS = [
   ["Hezekiah trusts God", "2KI 18-20"],
   ["Josiah and the lost scroll", "2KI 22-23", 3],
   ["Solomon’s temple", "2CH 3-7"],
-  ["God’s people go home", "EZR 1, EZR 3, EZR 6"],
+  ["God’s people go home", "EZR 1, EZR 3-6"],
   ["Ezra’s long trip", "EZR 7-8"],
   ["Nehemiah builds the wall", "NEH 1-6"],
   ["Ezra reads God’s Law", "NEH 8-9, NEH 12"],

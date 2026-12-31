@@ -94,12 +94,28 @@ html { touch-action: pan-y; }
 /* iPad: Buddy rests in the side menu, below the buttons. Above the menu, so he can be picked up. */
 .buddy { z-index: 9; }
 .buddy-say { z-index: 10; }
-.buddy.in-rail {
+.buddy:is(.in-rail, .on-bar) {
   --surface: var(--page);
   --accent: var(--on-page);
   --accent-soft: color-mix(in srgb, var(--on-page) 18%, transparent);
 }
 .buddy.in-rail.visiting { transform: translateX(6px); }
+/* Put on a toolbar, he's small enough to leave the buttons in reach, and he goes away and comes back
+   with the bar while someone reads. */
+html .buddy.on-bar.on-bar:not(.buddy-inline):not(.dragging) { width: 50px; height: 58px; opacity: 1; }
+/* On a computer the book list is part of the page, so put there he stands in front of it. */
+@media (min-width: 1000px) { body.margin-open:not(.ref-drawer-out) :is(.buddy.put, .buddy.put ~ .buddy-say) { z-index: 16; } }
+.buddy.on-bar .buddy-bubble { display: none; }
+.buddy.on-bar .buddy-pop { font-size: .8rem; }
+.buddy:is([data-bar="top"], [data-bar="bottom"]) { transition: opacity .2s ease; }
+body.bars-away .buddy.on-bar.on-bar:is([data-bar="top"], [data-bar="bottom"]):not(.dragging) { opacity: 0; pointer-events: none; }
+@media (pointer: coarse) { html.typing .buddy.on-bar[data-bar="bottom"] { visibility: hidden; } }
+.buddy-clear {
+  position: fixed;
+  inset: var(--top-clear) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  visibility: hidden;
+  pointer-events: none;
+}
 .buddy.in-rail:not(.dragging) { width: 88px; height: 104px; }
 body[data-view="read"] .buddy.in-rail:not(.dragging) { width: 76px; height: 90px; opacity: .9; }
 

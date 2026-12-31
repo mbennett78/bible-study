@@ -86,13 +86,14 @@ function splitPassage() {
   };
 }
 
-// The chapter being read, in a second version: the one they compared with last, or the King James. If
-// that's the version they are already reading, the next one on the list.
+// The chapter being read, in a second version: the one they compared with last, or the NIV, or the
+// King James. If that's the version they are already reading, the next of those.
 function splitVersions() {
   const { book, chapter } = store.get("last"),
     versions = versionList().filter(([v]) => v !== store.get("version")),
     [version] =
       versions.find(([v]) => v === store.get("splitVersion")) ||
+      versions.find(([, label]) => /^NIV|^New International/i.test(label)) ||
       versions.find(([, label]) => /^KJV|^King James/i.test(label)) ||
       versions[0];
   // "NASB 2020" is just "NASB" here, unless another version would then look the same.
