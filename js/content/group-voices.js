@@ -1502,7 +1502,7 @@ export const GROUP_VOICES = {
         side: {
           before: 5,
           title: "A closed gate, or a way home",
-          read: "It's easy to make a rule about who has to stay out. It takes more work to plan for the day that they come back.\nGod planned for it. The sick person didn't have to find his own way in. The priest went out to him. There was a bird set free over the open field, a bath, clean clothes and oil on his head. A poor person could bring a smaller offering. Everyone would know that he was home.\nJesus did even more. He went out to people like that, and He healed them. Hebrews 13:12 says that He Himself “suffered outside the city gate.”\nThat's the way to follow. Sometimes people have to be apart for a while, for good reasons. But we can be the ones who watch the road, and who go out to meet them.",
+          read: "It's easy to make a rule about who has to stay out. It takes more work to plan for the day that they come back.\nGod planned for it. The sick person didn't have to find his own way in. The priest went out to him. There was a bird set free over the open field, a bath, clean clothes and oil on his head. The priest also made offerings “to make atonement for him,” and then “he will be clean.” Everyone would know that he was home.\nJesus did even more. He went out to people like that, and He healed them. Hebrews 13:12 says that He Himself “suffered outside the city gate.”\nThat's the way to follow. Sometimes people have to be apart for a while, for good reasons. But we can be the ones who watch the road, and who go out to meet them.",
         },
         live: {
           try: "Call or write to someone who has been sick at home or away for a while. Tell them that they're missed.",
@@ -2452,7 +2452,7 @@ export const GROUP_VOICES = {
           at: "2SA.6",
           verses: "1-15",
           title: "The ark on a cart",
-          read: "David wants to bring the ark of God to Jerusalem. He puts it on a new cart, with music and thirty thousand men. In Exodus 25, God had said that it was to be carried on poles.\nThe oxen stumble. Uzzah reaches out and takes hold of the ark, and he dies. David is angry, and then he's afraid. “How can the ark of the LORD ever come to me?” he asks.\nFor three months it stays in another man's house, and God blesses everyone there. So David tries again. This time men carry it. After six steps he stops to make a sacrifice. Then he dances “with all his might.”",
+          read: "David wants to bring the ark of God to Jerusalem. He puts it on a new cart, with music and thirty thousand men. In Exodus 25, God had said that it was to be carried on poles.\nThe oxen stumble. Uzzah reaches out and takes hold of the ark, and God strikes him down for his irreverence. David is angry, and then he's afraid. “How can the ark of the LORD ever come to me?” he asks.\nFor three months it stays in another man's house, and God blesses everyone there. So David tries again. This time men carry it. After six steps he stops to make a sacrifice. Then he dances “with all his might.”",
         },
         side: {
           before: 5,
@@ -6064,13 +6064,13 @@ export const GROUP_VOICES = {
         verses: "1-13",
         title: "Love that listens",
         quote: "So Aaron and his sons did everything the LORD had commanded through Moses.",
-        read: "Leviticus 8 to 10 is about the first priests. For seven days Aaron and his sons are washed, dressed, anointed and taught. Then Aaron makes the offerings for the first time. God's glory appears, and the people shout for joy and fall facedown.\nRight after that, two of his sons bring fire that God didn't ask for, and they die. It's a shock. The chapter doesn't say what was in their hearts, only that it was “contrary to His command.”\nWhat are we to do with a story like this? It helps to know what the priests were for. They stood between God and the people. They made the offerings, and they taught everyone else what God had said. If they made up their own way, the people couldn't know Him truly, and lives were at stake.\nThis study compares giving God what we feel like giving with listening to what He asks. As you read, notice how much care Moses takes with every step.",
+        read: "Leviticus 8 to 10 is about the first priests. For seven days Aaron and his sons are washed, dressed, anointed and taught. Then Aaron makes the offerings for the first time. God's glory appears, and the people shout for joy and fall facedown.\nRight after that, two of his sons bring fire that God didn't ask for. Fire comes out from the LORD and consumes them. It's a shock. The chapter doesn't say what was in their hearts, only that it was “contrary to His command.”\nWhat are we to do with a story like this? It helps to know what the priests were for. They stood between God and the people. They made the offerings, and they taught everyone else what God had said. If they made up their own way, the people couldn't know Him truly, and lives were at stake.\nThis study compares giving God what we feel like giving with listening to what He asks. As you read, notice how much care Moses takes with every step.",
         asks: [
           ["Look closely", "Read Leviticus 8:1–13. What does Moses do for Aaron and his sons before they do anything for God?"],
           ["What it means", "What reason does God give in Leviticus 10:10–11 for asking the priests to be so careful?"],
           ["Think it through", "When someone you love asks for one thing and gets another, what does it say to them?"],
           ["Compare", "What does Jesus say in John 14 about love and His commands, and what does He promise?"],
-          ["Your own life", "Is there something that God has clearly asked of you, and you've been offering Him something else instead?"],
+          ["Your own life", "What has God clearly asked of you, and what have you been offering Him instead?"],
           ["Pull it together", "How would you explain to a friend that obeying God can be a way of loving Him?"],
         ],
         outside: {
@@ -7469,7 +7469,7 @@ export const GROUP_VOICES = {
         verses: "1-20",
         title: "When there's nothing to say",
         quote: "And when Moses heard this explanation, he was satisfied.",
-        read: "In Leviticus 8 to 10, a family gets the most important job in Israel. Aaron and his four sons are dressed in their new clothes. After seven days, Aaron lifts his hands and blesses the people, and they shout for joy. It could have been a day for him to remember all his life.\nThen his two oldest sons bring fire that God had not told them to bring, and they die in front of the tent. Moses tells Aaron what God had said about His holiness. “But Aaron remained silent.”\nHe can't go to the burial. He's on duty, with the oil still on his head. Later that day Moses finds that an offering wasn't eaten as it should have been, and he's angry with the two sons who are left. Then Aaron finally speaks.\nThis study compares correcting someone who is hurting with listening to them first. As you read, put yourself in Aaron's place, and then in Moses' place.",
+        read: "In Leviticus 8 to 10, a family gets the most important job in Israel. Aaron and his four sons are dressed in their new clothes. After seven days, Aaron lifts his hands and blesses the people, and they shout for joy. It could have been a day for him to remember all his life.\nThen his two oldest sons bring fire that God had not told them to bring. Fire comes out from the LORD and consumes them. Moses tells Aaron what God had said about His holiness. “But Aaron remained silent.”\nHe can't go to the burial. He's on duty, with the oil still on his head. Later that day Moses finds that an offering wasn't eaten as it should have been, and he's angry with the two sons who are left. Then Aaron finally speaks.\nThis study compares correcting someone who is hurting with listening to them first. As you read, put yourself in Aaron's place, and then in Moses' place.",
         asks: [
           ["Look closely", "Read Leviticus 10:1–20. When is Aaron silent, when does he speak, and what does he say?"],
           ["Step inside", "If you were Eleazar or Ithamar, what would that afternoon have been like for you?"],
@@ -7522,7 +7522,7 @@ export const GROUP_VOICES = {
           ["Step inside", "If you were that person's sister or son, what would you miss, and what could you still do for them?"],
           ["Think it through", "What happens to people when everyone calls them by the thing that's wrong with them?"],
           ["Compare", "In Mark 1, what does Jesus do before He says anything, and why does that matter?"],
-          ["Your own life", "Have you ever felt that people saw your problem and not you?"],
+          ["Your own life", "When have you felt that people saw your problem and not you?"],
           ["Pull it together", "Whom do you know mostly by their illness, their trouble or their past, and what else is true about them?"],
         ],
         outside: {
