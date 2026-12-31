@@ -9,6 +9,7 @@ import { touches } from "./he-touches-them.js";
 import { elijahSeesRain, farmerWaits, homeAgain, seedGrows } from "./the-prophets.js";
 import { GROWING } from "./growing-books.js";
 import { WALK, asksTheReader, runsUp, sitsWithHim, takeAwayTheStone, tellsTheGoodNews, toEmmaus, toJerusalem } from "./along-the-way.js";
+import { peterLooksIn } from "./jesus-with-his-friends.js";
 import { inTraining, onesimusGoes } from "./the-letters.js";
 import {
   DRIES,
@@ -4632,8 +4633,7 @@ const MORE_SCENES = {
       [
         12,
         "Peter gets up and runs to the tomb. He bends down and sees only the linen cloths. He goes away, wondering what happened.",
-        "empty_tomb_sunrise",
-        [["peter_open", 96, 112, { comes: -1, bows: true }]],
+        peterLooksIn(),
       ],
       [
         17,
@@ -4659,7 +4659,7 @@ const MORE_SCENES = {
           ["friend_red", 154, 108, LEFT],
           ["jesus", 262, 120, LEFT],
         ],
-        { dark: 0.15 },
+        { dark: 0.3 },
       ],
       [
         31,
@@ -6388,10 +6388,10 @@ const MORE_SCENES = {
         "Just then His disciples come back with food. They are surprised to see Him talking with her, but nobody asks Him why.",
         "hill_country_olive_fig_trees",
         [
-          ["jesus", 90, 118],
-          ["bread_basket", 158, 46, { y: 194, loop: "" }],
-          ["peter_open", 226, 110, { ...LEFT, comes: 1 }],
-          ["john_apostle", 300, 108, { ...LEFT, comes: 1 }],
+          ["cistern", 142, 80, { y: 180, loop: "" }],
+          ["jesus", 72, 118],
+          ["peter_brings_bread", 236, 110, { ...LEFT, comes: 1 }],
+          ["john_apostle", 312, 108, { ...LEFT, comes: 1 }],
         ],
       ],
       [
@@ -6399,9 +6399,9 @@ const MORE_SCENES = {
         "“Rabbi, eat something,” they say. But Jesus tells them, “My food is to do the will of Him who sent Me and to finish His work.”",
         "hill_country_olive_fig_trees",
         [
-          ["jesus_sitting_talking", 108, 108, { talks: true, start: 4 }],
-          ["bread_basket", 174, 46, { y: 194, loop: "" }],
-          ["peter_reaching", 240, 110, { ...LEFT, talks: true }],
+          ["cistern", 40, 80, { y: 178, loop: "" }],
+          ["jesus_sitting_talking", 120, 108, { talks: true, start: 4 }],
+          ["peter_brings_bread", 222, 110, { ...LEFT, talks: true }],
           ["john_apostle", 308, 108, LEFT],
         ],
       ],
