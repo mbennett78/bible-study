@@ -2,14 +2,14 @@
 // a long blast of the rams' horns, a great shout, and the wall falls down where it stands.
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { fromTo, shaking, timeline, walking } from "./real-motion.js";
-import { army, beam, crowd, shaded, shine, starlight, tent } from "./scenery.js";
+import { army, beam, crowd, shaded, shine, starlight, tent, prop } from "./scenery.js";
 
 const air = { shade: false };
 const LEFT = { flip: true };
 const jericho = (...parts) => [backdrop("ancient_fortress_gate"), ...parts];
 
 // A ram's horn at a priest's lips. (x, y) and size are the priest's own.
-const horn = (x, y, size) => shaded(["#f3e2ba", "#d9b780", "#a97a45"], (bone) => `<g transform="translate(${x + size * 0.1} ${y - size * 0.675}) scale(${size / 136}) rotate(-24)"><path d="M-2 -1 C 5 9, 20 11, 29 -14 L 43 -10 C 35 19, 9 23, -3 4 Z" fill="${bone}" stroke="#5b3a1e" stroke-width="2" stroke-linejoin="round"/><path d="M8 9 l 4 7 M16 8 l 5 8 M23 2 l 9 5" stroke="#8a5f33" stroke-width="1.2" fill="none"/><ellipse cx="36" cy="-12" rx="7.4" ry="2.8" transform="rotate(16 36 -12)" fill="#5b3a1e"/></g>`);
+const horn = (x, y, size) => `<g transform="translate(${x} ${y}) scale(${size / 40})">${prop("jericho_horn", -2.8, -40.7, 24.5, 22.4)}</g>`;
 const priest = (x, y, size, options) => [put("priest_marching", x, y, size, options), paint(horn(x, y, size))];
 // The sound, going out from a horn again and again.
 const sound = (seconds, x, y, start, times = 5) =>
@@ -21,6 +21,16 @@ const sound = (seconds, x, y, start, times = 5) =>
       at: timeline(seconds)([0, ...beats.flatMap((t) => [t, t + 0.35, t + 0.95]), seconds], (t) => [0, 0, beats.some((beat) => Math.abs(t - beat - 0.35) < 0.01) ? 1 : 0]),
     });
   });
+
+// "Praise Him with the sound of the horn; praise Him with the harp and lyre." (Psalm 150:3)
+export const PRAISE = 11;
+export const hornAndHarp = () => [
+  backdrop("green_pasture"),
+  ...priest(92, 194, 112, { loop: "" }),
+  ...sound(PRAISE, 134, 112, 1),
+  put("harp", 196, 194, 62, { loop: "" }),
+  someone("david", 268, { size: 112, ...LEFT }),
+];
 
 // The people in a line: soldiers first, then the priests with their horns, the ark, and the rest behind.
 const LINE = [
@@ -136,7 +146,7 @@ const charge = () => ruins(
 
 const OUT = 12;
 const rahab = () => ruins(
-  ...[["man_blue", 96, 150, 60, 84, 194], ["young_woman_joyful_plum", 126, 146, 58, 152, 192], ["old_man_joyful", 150, 144, 56, 208, 196], ["old_woman_standing", 172, 144, 54, 258, 192], ["man_green", 196, 142, 56, 316, 194]].map(([name, x, y, size, tx, ty], i) =>
+  ...[["spy_blue", 96, 150, 60, 84, 194], ["rahab_joyful", 126, 146, 58, 152, 192], ["old_man_joyful", 150, 144, 56, 208, 196], ["old_woman_standing", 172, 144, 54, 258, 192], ["man_green", 196, 142, 56, 316, 194]].map(([name, x, y, size, tx, ty], i) =>
     walking(OUT, [put(name, x, y, size)], [[0.4 + i * 0.3, x, y, 1], [6.2 + i * 0.3, tx, ty, 1.82]], { step: 0.44 + i * 0.03, held: [tx - x, ty - y, 1, 1.82] }),
   ),
 );
@@ -156,6 +166,6 @@ export const wallsOfJericho = (chapter) =>
     { from: 20, words: "All the people give a great shout. And the wall falls down!", seconds: FALL, parts: wallsFall() },
     { from: 20, words: "The big, strong wall is gone. Everyone goes straight into the city, just as the LORD said.", seconds: IN, parts: charge() },
     { from: 22, words: "Joshua remembers the promise to Rahab. The two spies bring her out, with her father and mother and all her family. They are safe!", seconds: OUT, parts: rahab() },
-    { from: 25, words: "Rahab helped God’s people, and now she lives with them.", seconds: 10, parts: [backdrop("hills_dusk"), paint(tent(296, 158, 1.05)), someone("young_woman_joyful_plum", 148, { size: 120 }), someone("girl_joyful", 216, { size: 86, ...LEFT }), someone("old_woman_standing", 78, { size: 106 })] },
+    { from: 25, words: "Rahab helped God’s people, and now she lives with them.", seconds: 10, parts: [backdrop("hills_dusk"), paint(tent(296, 158, 1.05)), someone("rahab_joyful", 148, { size: 120 }), someone("girl_joyful", 216, { size: 86, ...LEFT }), someone("old_woman_standing", 78, { size: 106 })] },
     { from: 27, words: "The LORD is with Joshua, and people all through the land hear about it.", seconds: 10, parts: [backdrop("desert_road_dawn"), paint(beam(180, 180)), paint(crowd(180, 156, 350, "glad")), put("joshua_armored_neutral", 180, 194, 136, { loop: "breathe" })] },
   ]);

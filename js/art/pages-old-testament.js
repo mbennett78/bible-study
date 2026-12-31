@@ -1677,10 +1677,11 @@ const kingDavid = (chapter) =>
         seconds: 11,
         parts: [
           town(),
+          paint(crowd(180, 150, 340, "glad")),
           put("ark_of_covenant_gold", 270, 176, 82),
           someone("david_king_joyful", 156, { size: 122 }),
           someone("young_woman_joyful_plum", 48, { size: 92 }),
-          someone("youth_rust", 332, { size: 88, flip: true }),
+          someone("youth_rust", 322, { size: 88, flip: true }),
         ],
       },
     ],
@@ -2174,10 +2175,11 @@ const rock = (chapter) =>
         seconds: 11,
         parts: [
           backdrop("desert_dusk"),
-          put("stones", 330, 186, 80),
-          someone("elder_red", 106, { size: 104 }),
-          someone("moses_staff_raised", 180, { size: 118 }),
-          someone("man_blue", 256, { size: 102, flip: true }),
+          // He sits on the stone they brought, and one of them stands on each side, a hand under each arm.
+          put("stones_bare", 184, 204, 146, { loop: "" }),
+          put("moses_hands_up_tired", 180, 180, 128, { loop: "breathe" }),
+          someone("man_blue", 111, { size: 108 }),
+          someone("elder_red", 258, { size: 114 }),
         ],
       },
     ],

@@ -3,7 +3,7 @@
 import { seenFrom } from "./camera.js";
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { fromTo, onFoot, timeline, walking } from "./real-motion.js";
-import { beam, shadow, shaded, shine, starlight } from "./scenery.js";
+import { beam, shadow, shine, starlight, prop } from "./scenery.js";
 
 const air = { shade: false };
 const LEFT = { flip: true };
@@ -27,7 +27,7 @@ const flock = (seconds, from, to, { size = 114, y = 190, sheep = FLOCK, end = 1,
 const glints = [[232, 112], [262, 118], [296, 113], [330, 119], [206, 116], [281, 108]].map(([x, y], i) => paint(`<path d="M${x - 8} ${y} q 8 -3 16 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`, { loop: "twinkle", wait: i }));
 
 // Oil, in a small jar beside him; drops of gold on his head.
-const OIL = shaded(["#d79a62", "#b87443", "#8a5230"], (clay) => `<path d="M196 170 h64 v8 h-64 Z M204 178 h8 v18 h-8 Z M244 178 h8 v18 h-8 Z" fill="#9a6234" stroke="#5b3a1e" stroke-width="1.8" stroke-linejoin="round"/><path d="M222 142 h12 v6 c 12 4, 14 22, 0 22 h-12 c -14 0, -12 -18, 0 -22 Z" fill="${clay}" stroke="#5b3a1e" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="228" cy="142" rx="7.4" ry="2.6" fill="#e9b93f" stroke="#5b3a1e" stroke-width="1.6"/>`);
+const OIL = prop("shepherd_oil", 192, 135.4, 72, 64.6);
 const POUR = 10;
 const drops = [[104, 0.8], [118, 1.7], [110, 2.7], [124, 3.6], [112, 4.6]].map(([x, start]) =>
   paint(`<path d="M${x} 26 c 3.4 5, 5 8, 0 11 c -5 -3, -3.4 -6, 0 -11 Z" fill="#f0c04a" stroke="#b98420" stroke-width=".8"/>`, {

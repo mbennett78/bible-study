@@ -96,9 +96,9 @@ export const NEHEMIAH = {
   ]],
   "NEH.6": ["The wall is finished", [
     [2, "Sanballat wants the work to stop. He sends Nehemiah a message to come and meet him, but he is planning to hurt him.", "wall_rising",
-      [["nehemiah_lifts_stone", 92, 116], ["youth_rust", 216, 96, { ...LEFT, comes: 1 }]]],
+      [["nehemiah_lifts_stone", 92, 116], ["youth_rust_scroll", 216, 96, { ...LEFT, comes: 1 }]]],
     [3, "Nehemiah will not go. He is doing a great work, he says, and he cannot come down. Four times they ask, and four times he says no.", "wall_rising",
-      [["nehemiah_points", 92, 118, { talks: true }], ["youth_rust", 216, 96, { goes: 1, start: 5 }]]],
+      [["nehemiah_points", 92, 118, { talks: true }], ["youth_rust_scroll", 216, 96, { goes: 1, start: 5 }]]],
     [9, "They try to scare the builders. Nehemiah prays and asks God to make his hands strong.", "wall_rising", [["nehemiah_praying", 180, 112, { bows: true }]], { light: 180 }],
     [15, "In fifty-two days, the wall is finished!", { seconds: FINISHED, parts: wallIsFinished() }],
     [16, "Even their enemies can see that God helped them do it.", "wall_finished",

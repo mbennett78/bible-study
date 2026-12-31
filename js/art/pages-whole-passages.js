@@ -21,7 +21,7 @@ const commandments = {
       ["man_green", 176, 104, LEFT],
       ["girl_standing", 224, 82, LEFT],
     ],
-    { light: 92 },
+    { light: 92, many: "calm" },
   ],
   oneGod: [
     "hills_dusk",
@@ -64,7 +64,7 @@ const commandments = {
   work: [
     "green_pasture",
     [
-      ["wheat_clump", 66, 88, { y: 194, loop: "sway" }],
+      ["wheat_tall", 66, 88, { y: 194, loop: "sway" }],
       ["man_green", 148, 114, { bows: true }],
       ["grain_basket", 206, 54, { y: 194, loop: "" }],
       ["young_woman_standing_gold", 266, 108, LEFT],
@@ -301,10 +301,10 @@ export const WHOLE_PASSAGES = {
         "“When you reap the harvest of your land, you are not to reap to the very edges of your field or gather the gleanings of your harvest.”",
         "green_pasture",
         [
-          ["wheat_clump", 54, 90, { y: 194, loop: "sway" }],
+          ["wheat_tall", 54, 90, { y: 194, loop: "sway" }],
           ["man_green", 132, 112, { bows: true }],
           ["grain_basket", 190, 54, { y: 194, loop: "" }],
-          ["wheat_clump", 306, 94, { y: 194, loop: "sway" }],
+          ["wheat_tall", 306, 94, { y: 194, loop: "sway" }],
         ],
       ],
       [
@@ -312,8 +312,10 @@ export const WHOLE_PASSAGES = {
         "“You must not strip your vineyard bare or gather its fallen grapes. Leave them for the poor and the foreigner. I am the LORD your God.”",
         "hill_country_olive_fig_trees",
         [
+          ["grapevine_growing", 38, 88, { y: 150, loop: "" }],
+          ["grapevine_growing", 322, 88, { y: 150, loop: "" }],
           ["old_woman_standing", 104, 106, { talks: true, start: 5 }],
-          ["bread_basket", 168, 52, { y: 194, loop: "" }],
+          ["grapevine", 170, 44, { y: 197, loop: "" }],
           ["young_woman_joyful_gold", 236, 108, { ...LEFT, bows: true }],
           ["boy_standing", 292, 84, LEFT],
         ],
@@ -373,7 +375,7 @@ export const WHOLE_PASSAGES = {
         [
           ["wilderness_tents", 180, 104, SKY],
           ["moses_staff_solemn", 122, 120],
-          ["elder_red", 232, 114, LEFT],
+          ["aaron_priest", 232, 114, LEFT],
         ],
       ],
       [
@@ -382,7 +384,7 @@ export const WHOLE_PASSAGES = {
         "wilderness_desert_road",
         [
           ["wilderness_tents", 180, 104, SKY],
-          ["elder_red", 82, 116, { talks: true }],
+          ["aaron_priest", 82, 116, { talks: true }],
           ["young_woman_standing_rust", 182, 108, LEFT],
           ["boy_standing", 234, 84, LEFT],
           ["man_green", 290, 110, LEFT],
@@ -419,7 +421,7 @@ export const WHOLE_PASSAGES = {
         "“So they shall put My name on the Israelites, and I will bless them.”",
         "hill_country_olive_fig_trees",
         [
-          ["elder_red", 84, 112],
+          ["aaron_priest", 84, 112],
           ["young_man_joyful_rust", 160, 108],
           ["young_woman_joyful_plum", 224, 106],
           ["girl_joyful", 282, 84, { ...LEFT, hops: true }],
@@ -571,9 +573,9 @@ export const WHOLE_PASSAGES = {
         "“a time to kill and a time to heal, a time to break down and a time to build,”",
         "ancient_city_street",
         [
-          ["man_blue", 104, 112, { talks: true }],
-          ["building_stones", 190, 96, { y: 197, loop: "" }],
-          ["youth_rust", 276, 98, { ...LEFT, comes: 1 }],
+          ["wall_builder", 134, 104, { bows: true }],
+          ["building_stones", 206, 72, { y: 192, loop: "" }],
+          ["carries_stone_blue", 278, 110, { ...LEFT, comes: 1 }],
         ],
       ],
       [
@@ -603,7 +605,7 @@ export const WHOLE_PASSAGES = {
         [
           ["man_green", 108, 112, { bows: true }],
           ["stones_bare", 186, 74, { y: 194, loop: "" }],
-          ["man_blue", 266, 112, { ...LEFT, comes: 1 }],
+          ["carries_stone_blue", 266, 112, { ...LEFT, comes: 1 }],
         ],
       ],
       [
@@ -857,7 +859,7 @@ export const WHOLE_PASSAGES = {
         7,
         "“knock, and the door will be opened to you.”",
         "flat_roof_home",
-        [["youth_rust", 232, 102, { ...LEFT, comes: 1 }]],
+        [["youth_rust", 128, 74, { ...LEFT, y: 134, comes: 1, talks: true, start: 4 }]],
       ],
       [
         8,
@@ -1044,7 +1046,7 @@ export const WHOLE_PASSAGES = {
       [
         16,
         "“that everyone who believes in Him shall not perish but have eternal life.”",
-        "desert_road_dawn",
+        "hill_country_olive_fig_trees",
         [
           ["old_man_joyful", 62, 106, { bows: true }],
           ["girl_joyful", 118, 88, { hops: true }],

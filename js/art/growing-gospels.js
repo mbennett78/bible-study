@@ -1,8 +1,10 @@
 // More pages for the stories of Jesus and His apostles, so that each one has a beginning, a high point
 // and an ending of its own. Written like the pages in growing-books.js, which passes them on.
+import { prop } from "./scenery.js";
 import { touches } from "./he-touches-them.js";
 import { feast, seated } from "./pages-short-stories.js";
 import { STORM, theyWakeHim, whoIsThis } from "./the-storm-is-still.js";
+import { jesusAndTheTwelve } from "./the-twelve.js";
 import { CALMS, comesInTheNight, SECONDS, strongWind, windStops } from "./walks-on-the-water.js";
 
 const LEFT = { flip: true };
@@ -15,8 +17,7 @@ const bier = (x, y) =>
   `<g transform="translate(${x} ${y})" stroke="#5b3a1e" stroke-width="1.8" stroke-linejoin="round"><path d="M-68 6 H 68 V 12 H -68 Z" fill="#a06f43"/><path d="M-44 6 C -44 -12, -30 -16, -20 -12 C -4 -8, 24 -10, 42 -4 C 47 -2, 48 2, 48 6 V 17 C 30 21, 16 15, 2 19 C -14 22, -30 15, -44 19 Z" fill="#f1e2c4"/><path d="M-30 -14 V 17 M-20 -12 V 17 M20 -9 V 17 M30 -7 V 17" fill="none" stroke="#b4583f" stroke-width="3.4"/></g>`;
 
 // A bowl of water with a towel beside it (John 13:4-5).
-const basin = (x, y) =>
-  `<g transform="translate(${x} ${y})" stroke="#5b3a1e" stroke-width="1.6" stroke-linejoin="round"><ellipse cx="0" cy="3" rx="25" ry="4" fill="#3a2410" opacity=".28" stroke="none"/><path d="M-22 -12 C -21 0, -12 4, 0 4 C 12 4, 21 0, 22 -12 Z" fill="#c98a52"/><ellipse cx="0" cy="-12" rx="22" ry="5.4" fill="#a86c3c"/><ellipse cx="0" cy="-11.4" rx="18.5" ry="3.8" fill="#8fd0e6" stroke="#5a9fb8" stroke-width="1"/><path d="M-9 -12 q 4 -1.6 9 0" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/><path d="M12 -15 C 18 -18, 25 -16, 27 -12 V 3 L 17 5 V -10 Z" fill="#f6efdf"/><path d="M18 1.4 L 27 -0.4 M18 -2 L 27 -3.8" fill="none" stroke="#7fa3c4" stroke-width="1.4"/></g>`;
+const basin = (x, y) => prop("water_basin", x - 29, y - 21.4, 60, 32.4);
 
 export const GROWING_GOSPELS = {
   "MAT.8": {
@@ -134,7 +135,7 @@ export const GROWING_GOSPELS = {
     starts: { 8: 11 },
     pages: [
       [4, "The workers work hard, all through the long, hot day.", "hill_country_olive_fig_trees", [
-        ["grapevine", 322, 62, { y: 82, shade: false, loop: "" }],
+        ["grapevine_growing", 322, 88, { y: 150, loop: "" }],
         ["man_blue", 96, 110, { bows: true }],
         ["young_man_standing", 214, 108, { ...LEFT, bows: true, start: 3 }],
         ["levi", 288, 108, { ...LEFT, bows: true, start: 5 }],
@@ -169,7 +170,7 @@ export const GROWING_GOSPELS = {
       ]],
       [20, "The mother of James and John comes to Jesus with a request. She wants her sons to have the two best seats in His kingdom.", "desert_road_dawn", [
         ["jesus", 88, 122],
-        ["old_woman_standing", 172, 104, { ...LEFT, bows: true, talks: true }],
+        ["mother_kneels_rust", 172, 98, LEFT],
         ["james_son_of_zebedee", 246, 108, LEFT],
         ["john_apostle", 314, 106, LEFT],
       ]],
@@ -403,10 +404,10 @@ export const GROWING_GOSPELS = {
         feast(),
       ], { light: 184 }],
       [4, "Jesus gets up from supper. He takes a towel and pours water into a bowl. Then He begins to wash His friends’ feet, like a servant would.", "home_night", [
-        ["jesus", 124, 122],
-        ["andrew", 262, 106, LEFT],
-        ["john_apostle", 318, 102, LEFT],
-      ], { front: basin(196, 190), light: 150 }],
+        ["jesus_writes", 140, 112, { y: 184, loop: "breathe" }],
+        ["andrew", 250, 106, LEFT],
+        ["john_apostle", 312, 102, LEFT],
+      ], { front: basin(186, 192), light: 160 }],
       [6, "“Lord, are You going to wash my feet?” Peter asks. “Never shall You wash my feet!”", "home_night", [
         ["jesus", 112, 122],
         ["peter_open_sad", 254, 114, { ...LEFT, talks: true, shakes: true }],
@@ -518,12 +519,12 @@ export const GROWING_GOSPELS = {
   "LUK.2": {
     starts: { 48: 49 },
     pages: [
-      [44, "They think He is with the other travelers. They look for Him among their family and friends, but He is not there.", "desert_road_dawn", [
+      [44, "They think He is with the other travelers. They look for Him among their family and friends, but He is not there.", "desert_palm_road", [
         ["old_man_worried", 62, 106],
         ["young_woman_worried_gold", 124, 102],
         ["mary_sad", 216, 108, { ...LEFT, talks: true }],
         ["joseph_sad", 290, 112, { ...LEFT, talks: true, start: 4 }],
-      ]],
+      ], { many: "calm" }],
       [48, "“Child, why have You done this to us?” Mary asks. “Your father and I have been anxiously searching for You.”", "temple_courtyard", [
         ["mary_sad", 112, 108, { talks: true }],
         ["joseph_sad", 56, 112],
@@ -592,15 +593,8 @@ export const GROWING_GOSPELS = {
         ["sick_man_standing_worried", 226, 108, comesLeft],
         ["old_woman_standing", 282, 104, comesLeft],
         ["man_blue", 334, 106, comesLeft],
-      ]],
-      [16, "The twelve are Peter, James, John, Andrew, Philip, Bartholomew, Matthew, Thomas, another James, Thaddaeus, Simon, and Judas, who will turn against Him.", "hill_country_olive_fig_trees", [
-        ["peter_open", 46, 104],
-        ["james_son_of_zebedee", 98, 102],
-        ["john_apostle", 146, 102],
-        ["jesus", 206, 120],
-        ["andrew", 264, 102, LEFT],
-        ["philip_apostle", 314, 102, LEFT],
-      ], { light: 206 }],
+      ], { many: "glad" }],
+      [16, "The twelve are Peter, James, John, Andrew, Philip, Bartholomew, Matthew, Thomas, another James, Thaddaeus, Simon, and Judas, who will turn against Him.", "hill_country_olive_fig_trees", jesusAndTheTwelve, { light: 206 }],
     ],
   },
   "ACT.3": {

@@ -1,5 +1,6 @@
 // Two nights when prison doors opened: an angel leads Peter out (Acts 12), and the ground shakes while
 // Paul and Silas are singing (Acts 16).
+import { prop } from "./scenery.js";
 import { backdrop, inTurn, paint, put, someone, storybook, together } from "./picture-book.js";
 import { SAILS_SECONDS, WHOLE, aboard, quietSea, sailing } from "./jonah-at-sea.js";
 import { ease, fromTo, puff, shaking, timeline, traveling, walking } from "./real-motion.js";
@@ -224,7 +225,7 @@ export const singingInPrison = (chapter) =>
     { from: 26, words: "Suddenly the ground shakes! All the doors fly open, and everyone’s chains come loose.", seconds: QUAKE, parts: quake() },
     { from: 28, words: "The jailer thinks that everyone has run away. But Paul calls out, “Do not harm yourself! We are all here!”", seconds: 11, parts: [backdrop("paul_silas_earthquake")] },
     { from: 30, words: "The jailer asks, “Sirs, what must I do to be saved?” They tell him, “Believe in the Lord Jesus and you will be saved, you and your household.”", seconds: 12, parts: whatMustIDo() },
-    { from: 33, words: "That same night the jailer washes their sore backs. Then he and his whole family are baptized.", seconds: 11, parts: at("home_night", jailer("joyful", 98), put("water_pitcher", 160, 194, 46, still), someone("paul", 220, { size: 112, ...LEFT }), someone("silas", 288, { size: 110, ...LEFT })) },
+    { from: 33, words: "That same night the jailer washes their sore backs. Then he and his whole family are baptized.", seconds: 11, parts: at("home_night", jailer("joyful", 98), paint(prop("water_basin", 130, 171, 62, 35)), someone("paul", 220, { size: 112, ...LEFT }), someone("silas", 288, { size: 110, ...LEFT })) },
     { from: 34, words: "The jailer believes in Jesus, and he feeds them at his home.", seconds: 10, parts: at("home_night", ...[["paul", 84], ["silas", 148], ["jailer_joyful", 214], ["young_woman_joyful_blue", 276]].map(([name, x]) => someone(name, x, { size: 108, y: 178, shade: false, flip: x > 180 })), put("feast_table", 180, 207, 270, { shade: false })) },
     { from: 40, words: "In the morning the rulers let Paul and Silas go free. They go back to Lydia’s house to cheer up the other believers.", seconds: 11, parts: at("flat_roof_home", ...traveling(11, [["silas", 84 - 160, 110], ["paul", 154 - 160, 112]], 160, [0.3, 5], { step: 0.55 }), someone("young_woman_joyful_plum", 252, { size: 108, ...LEFT }), someone("man_green", 318, { size: 106, ...LEFT })) },
   ]);

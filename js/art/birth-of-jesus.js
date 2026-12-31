@@ -4,7 +4,7 @@ import { seenFrom } from "./camera.js";
 import { downTheRoad, GREEN_ROAD } from "./on-the-road.js";
 import { backdrop, changes, paint, put, someone, storybook, together } from "./picture-book.js";
 import { fromTo, timeline, walking } from "./real-motion.js";
-import { beam, shine } from "./scenery.js";
+import { beam, crowd, shine } from "./scenery.js";
 
 const air = { shade: false };
 const LEFT = { flip: true };
@@ -127,7 +127,7 @@ export const jesusIsBorn = (chapter) =>
     { from: 22, words: "Mary and Joseph bring Jesus to the temple. Simeon has waited a long time to see Him. He and Anna thank God.", seconds: 11, parts: [seenFrom([90, 100, 1.4], [206, 100, 1.14], [backdrop("simeon_anna_baby")])] },
     { from: 39, words: "They go home to Nazareth. Jesus grows strong and wise, and God’s grace is on Him.", seconds: 10, parts: [seenFrom([180, 100, 1], [150, 100, 1.16], [backdrop("joseph_carpentry")])] },
     { from: 41, words: "When Jesus is twelve, they go to Jerusalem for the Passover. On the way home, Mary and Joseph can’t find Him!", seconds: 11, parts: [
-      backdrop("desert_road_dawn"), ...changes("mary", "mary_sad", 146, 34, { size: 104 }), ...changes("joseph", "joseph_sad", 214, 34, { size: 108 }), someone("man_blue", 296, { size: 92 }), someone("old_woman_standing", 62, { size: 94 }),
+      backdrop("desert_palm_road"), paint(crowd(180, 150, 340, "calm")), ...changes("mary", "mary_sad", 146, 34, { size: 104 }), ...changes("joseph", "joseph_sad", 214, 34, { size: 108 }), someone("man_blue", 296, { size: 92 }), someone("old_woman_standing", 62, { size: 94 }),
     ] },
     { from: 45, words: "They hurry back to Jerusalem and look for Him.", seconds: 11, parts: [
       backdrop("ancient_city_street"), ...comes(11, [["joseph_sad", -30, 214, { long: 6, size: 108 }], ["mary_sad", -90, 146, { long: 6, size: 104 }]]),

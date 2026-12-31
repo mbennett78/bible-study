@@ -27,7 +27,9 @@ import { bricks } from "./tower-of-babel.js";
 import { SPEAKS, SQUEEZES, TURNS, pressesTheWall, sheSpeaks, turnsAside } from "./balaams-donkey.js";
 import { BRINGS, bringsTheDonkey } from "./bring-the-donkey.js";
 import { feast, pagesOf, seated } from "./pages-short-stories.js";
-import { altar, boat, crowd, flames, sail, starlight, tent, tower, waves, pit } from "./scenery.js";
+import { jesusAndTheTwelve } from "./the-twelve.js";
+import { silver } from "./zacchaeus.js";
+import { altar, bareTable, boat, crowd, flames, sail, starlight, tent, tower, waves, pit, prop } from "./scenery.js";
 import {
   rainAndGrass,
   ravensFed,
@@ -244,7 +246,7 @@ const MORE_SCENES = {
         "palace_throne",
         [
           ["king_red", 116, 122, { talks: true }],
-          ["daniel_older", 234, 116, { ...LEFT, bows: true }],
+          ["daniel_older_purple", 234, 116, { ...LEFT, bows: true }],
         ],
       ],
       [
@@ -821,7 +823,7 @@ const MORE_SCENES = {
         "Two friends, Tychicus and Onesimus, carry the letter to Colossae and tell everyone the news about Paul.",
         "wilderness_desert_road",
         [
-          ["philip_evangelist_scroll", 138, 110, { comes: -1 }],
+          ["philip_evangelist", 138, 110, { comes: -1 }],
           ["young_man_standing", 216, 108, { comes: -1 }],
         ],
       ],
@@ -830,7 +832,7 @@ const MORE_SCENES = {
         "The letter is read out loud to the whole church. Then they send it on, so that another church can hear it too.",
         "home_room_2",
         [
-          ["philip_evangelist_scroll", 84, 110, { talks: true }],
+          ["philip_evangelist", 84, 110, { talks: true }],
           ["old_man_joyful", 176, 106, LEFT],
           ["young_woman_joyful_gold", 236, 106, LEFT],
           ["boy_standing", 292, 84, LEFT],
@@ -923,7 +925,7 @@ const MORE_SCENES = {
         5,
         "David remembers how afraid he was. It felt like big, wild waves going over him.",
         "lake_night",
-        [["david_sad", 180, 108, { y: 172, shade: false }]],
+        [["david_ready_sad", 180, 108, { y: 172, shade: false }]],
         { front: waves("storm_waves", 150) },
       ],
       [
@@ -1046,7 +1048,7 @@ const MORE_SCENES = {
         [
           ["abraham_praying", 118, 104, { bows: true }],
           ["man_blue", 214, 110, { ...LEFT, talks: true }],
-          ["elder_red", 284, 112, LEFT],
+          ["leader_gray", 284, 112, LEFT],
         ],
       ],
       [
@@ -1055,7 +1057,7 @@ const MORE_SCENES = {
         "ancient_fortress_gate",
         [
           ["abraham", 112, 118],
-          ["elder_red", 226, 114, { ...LEFT, talks: true }],
+          ["leader_gray", 226, 114, { ...LEFT, talks: true }],
           ["man_green", 300, 108, LEFT],
         ],
       ],
@@ -1065,7 +1067,7 @@ const MORE_SCENES = {
         "ancient_fortress_gate",
         [
           ["abraham_praying", 112, 104, { bows: true }],
-          ["elder_red", 226, 114, LEFT],
+          ["leader_gray", 226, 114, LEFT],
           ["man_green", 300, 108, LEFT],
         ],
       ],
@@ -1075,7 +1077,7 @@ const MORE_SCENES = {
         "ancient_fortress_gate",
         [
           ["abraham", 112, 118],
-          ["elder_red", 226, 114, { ...LEFT, talks: true }],
+          ["leader_gray", 226, 114, { ...LEFT, talks: true }],
           ["man_green", 300, 108, LEFT],
         ],
       ],
@@ -1085,7 +1087,7 @@ const MORE_SCENES = {
         "village_road",
         [
           ["abraham", 92, 118, { bows: true }],
-          ["elder_red", 248, 114, LEFT],
+          ["leader_gray", 248, 114, LEFT],
           ["man_blue", 316, 106, LEFT],
         ],
         { front: scales(170, 190) },
@@ -1120,13 +1122,8 @@ const MORE_SCENES = {
       [
         5,
         "First Jesus showed Himself to Peter, and then to His twelve closest friends.",
-        "upper_room_windows",
-        [
-          ["jesus", 180, 120],
-          ["peter_open", 92, 108, { hops: true }],
-          ["john_apostle", 258, 106, { ...LEFT, comes: 1 }],
-          ["andrew", 318, 106, { ...LEFT, comes: 1 }],
-        ],
+        "home_night",
+        jesusAndTheTwelve,
         { light: 180 },
       ],
       [
@@ -2079,8 +2076,8 @@ const MORE_SCENES = {
         "Starting a fight is like letting out a flood of water. Stop before it begins.",
         "rocky_spring_oasis",
         [
-          ["boy_standing", 150, 90],
-          ["youth_rust", 226, 98, { ...LEFT, shakes: true }],
+          ["man_blue_angry", 128, 108, { talks: true }],
+          ["man_green_angry", 236, 108, { ...LEFT, shakes: true }],
         ],
       ],
       [
@@ -2360,7 +2357,7 @@ const MORE_SCENES = {
         [
           ["man_blue", 92, 110, { bows: true }],
           ["wheat_tall", 172, 84, { y: 194, loop: "" }],
-          ["elder_red", 258, 116, LEFT],
+          ["aaron_priest", 258, 116, LEFT],
         ],
       ],
       [
@@ -2370,7 +2367,7 @@ const MORE_SCENES = {
         [
           ["young_woman_standing_gold", 104, 108, { bows: true }],
           ["bread_basket", 176, 52, { y: 194, loop: "" }],
-          ["elder_red", 256, 116, LEFT],
+          ["aaron_priest", 256, 116, LEFT],
         ],
       ],
       [
@@ -2396,7 +2393,7 @@ const MORE_SCENES = {
         27,
         "Then comes the Day of Atonement. It is a quiet, serious day. Nobody works, and the priest makes an offering for the people’s sins.",
         "desert_dusk",
-        [["elder_red", 180, 120, { bows: true }]],
+        [["aaron_priest", 180, 120, { bows: true }]],
         { light: 180 },
       ],
       [
@@ -2528,8 +2525,8 @@ const MORE_SCENES = {
         "Give thanks to the LORD, and play for Him on the harp.",
         "flat_roof_home",
         [
-          ["young_man_joyful_rust", 134, 110, { hops: true }],
-          ["harp", 226, 80, { y: 194, loop: "" }],
+          ["david", 148, 116, { talks: true }],
+          ["girl_joyful", 232, 86, { ...LEFT, hops: true, start: 2 }],
         ],
       ],
       [
@@ -3006,8 +3003,8 @@ const MORE_SCENES = {
         "Mary Magdalene and her friends bring spices to the tomb. “Who will roll away the stone?” they wonder.",
         "hills_dusk",
         [
-          ["mary_magdalene_awe", 92, 110, { comes: -1 }],
-          ["young_woman_worried_blue", 180, 106, { comes: -1 }],
+          ["mary_magdalene_worried", 92, 110, { comes: -1 }],
+          ["woman_carries_spices", 180, 106, { comes: -1 }],
           ["old_woman_standing", 262, 104, { comes: -1 }],
         ],
       ],
@@ -3036,7 +3033,7 @@ const MORE_SCENES = {
         "Mary goes to tell His friends, who are crying. She says that Jesus is alive, but they do not believe her!",
         "home_room",
         [
-          ["mary_magdalene_awe", 96, 112, { comes: -1, talks: true }],
+          ["mary_magdalene_joyful", 96, 112, { comes: -1, talks: true }],
           ["peter_open_sad", 212, 110, LEFT],
           ["john_apostle_sorrow", 280, 106, LEFT],
         ],
@@ -3124,10 +3121,11 @@ const MORE_SCENES = {
       [
         21,
         "In the morning, Peter sees the fig tree. It has dried up, all the way down to its roots! “Have faith in God,” Jesus tells them.",
-        "wilderness_desert_road",
+        "green_pasture",
         [
-          ["jesus", 120, 122, { talks: true, start: 4 }],
-          ["peter_reaching", 236, 112, { ...LEFT, talks: true }],
+          ["jesus", 78, 122, { talks: true, start: 4 }],
+          ["fig_tree_dry", 262, 132, { y: 188, loop: "" }],
+          ["peter_reaching", 172, 112, { talks: true }],
         ],
       ],
       [
@@ -3481,10 +3479,9 @@ const MORE_SCENES = {
         "Jesus comes to Bethany, and His friends make Him a dinner. Martha serves the food. Lazarus is there too!",
         "home_room",
         [
-          ["martha_serving", 66, 110, { comes: -1 }],
-          ["bread_on_table", 150, 62, { y: 196, loop: "" }],
-          ["jesus", 228, 118, LEFT],
-          ["lazarus_alive_joyful", 306, 110, LEFT],
+          ...seated(["andrew", 124], ["jesus", 186, { y: 176, talks: true }], ["lazarus_alive_joyful", 250, LEFT], ["thomas", 308, LEFT]),
+          feast("feast_table_2"),
+          ["martha_serving", 48, 118, { comes: -1 }],
         ],
       ],
       [
@@ -3574,8 +3571,8 @@ const MORE_SCENES = {
         "The men with Daniel do not see anything, but they are so scared that they run away and hide.",
         "nile_bank",
         [
-          ["youth_rust_sad", 74, 100],
-          ["man_green_sad", 142, 108],
+          ["youth_rust_sad", 74, 100, { goes: -1, start: 1.4 }],
+          ["man_green_sad", 142, 108, { goes: -1, start: 0.6 }],
           ["daniel_afraid", 270, 114],
         ],
         { light: 320 },
@@ -3838,24 +3835,27 @@ const MORE_SCENES = {
       [
         18,
         "The high priest and his friends are jealous. They put the apostles in jail.",
-        "stone_hall",
+        "roman_prison",
         [
-          ["soldier_standing", 66, 114],
-          ["peter_open_sad", 178, 110, { comes: 1 }],
-          ["john_apostle_sorrow", 254, 104, { comes: 1 }],
+          ["andrew", 58, 98, { y: 176 }],
+          ["james_son_of_zebedee", 112, 98, { y: 172 }],
+          ["peter_open_sad", 158, 112, { comes: 1 }],
+          ["john_apostle_sorrow", 220, 104, { comes: 1 }],
+          ["soldier_standing", 304, 114, LEFT],
         ],
         { hush: true, dark: 0.3 },
       ],
       [
         19,
         "In the night, an angel of the Lord opens the doors of the jail and leads them out!",
-        "stone_hall",
+        "prison_cell",
         [
           ["peter_open", 78, 112, { goes: 1, start: 5 }],
+          ["andrew", 34, 100, { y: 178, goes: 1, start: 5 }],
           ["john_apostle", 142, 106, { goes: 1, start: 5 }],
           ["angel_standing", 262, 124, { ...LEFT, talks: true }],
         ],
-        { dark: 0.35, light: 262 },
+        { light: 262 },
       ],
       [
         21,
@@ -3864,6 +3864,7 @@ const MORE_SCENES = {
         [
           ["peter_reaching", 82, 112, { talks: true }],
           ["john_apostle", 142, 106],
+          ["andrew", 38, 98, { y: 174 }],
           ["man_green", 222, 108, LEFT],
           ["young_woman_standing_gold", 280, 104, LEFT],
           ["boy_standing", 326, 80, LEFT],
@@ -3872,7 +3873,7 @@ const MORE_SCENES = {
       [
         23,
         "The officers go to get them from the jail. The doors are locked and the guards are there, but nobody is inside!",
-        "stone_hall",
+        "roman_prison",
         [
           ["soldier_standing", 98, 116, { comes: -1 }],
           ["roman_tomb_guard_a_alert", 258, 116, { ...LEFT, talks: true }],
@@ -3905,8 +3906,10 @@ const MORE_SCENES = {
         "The apostles go away full of joy, because they were able to suffer for Jesus.",
         "ancient_city_street",
         [
-          ["peter_open", 142, 116, { hops: true }],
-          ["john_apostle", 218, 110, { ...LEFT, hops: true }],
+          ["james_son_of_zebedee", 70, 100, { y: 174 }],
+          ["andrew", 292, 102, { ...LEFT, y: 176 }],
+          ["peter_open", 138, 116, { hops: true }],
+          ["john_apostle", 218, 110, { ...LEFT, hops: true, start: 2 }],
         ],
       ],
     ],
@@ -4376,7 +4379,7 @@ const MORE_SCENES = {
         "An angel of the Lord tells Philip to go south, to the desert road.",
         "hill_country_olive_fig_trees",
         [
-          ["philip_evangelist_scroll", 116, 114, { bows: true }],
+          ["philip_evangelist", 116, 114, { bows: true }],
           ["angel_standing", 244, 122, { ...LEFT, talks: true }],
         ],
         { light: 244 },
@@ -4406,7 +4409,7 @@ const MORE_SCENES = {
         "The Spirit of the Lord takes Philip away. He goes on to other towns, and he tells the good news in every one.",
         "ancient_city_street",
         [
-          ["philip_evangelist_scroll", 92, 114, { comes: -1, talks: true }],
+          ["philip_evangelist", 92, 114, { comes: -1, talks: true }],
           ["young_woman_joyful_gold", 206, 106, LEFT],
           ["man_green", 266, 108, LEFT],
           ["boy_standing", 320, 82, { ...LEFT, hops: true }],
@@ -4590,6 +4593,7 @@ const MORE_SCENES = {
         "empty_tomb_sunrise",
         [
           ["mary_magdalene_worried", 150, 108, { comes: -1 }],
+          ["woman_carries_spices", 34, 102, { comes: -1 }],
           ["young_woman_worried_gold", 84, 106, { comes: -1 }],
         ],
       ],
@@ -4758,9 +4762,9 @@ const MORE_SCENES = {
         "mountain_top",
         [
           ["jesus", 118, 122, { comes: -1, talks: true, start: 4 }],
-          ["peter_open_sad", 212, 106, { ...LEFT, shakes: true }],
-          ["john_apostle_sorrow", 270, 104, { ...LEFT, bows: true }],
-          ["james_son_of_zebedee_worried", 324, 104, { ...LEFT, shakes: true }],
+          ["peter_kneeling_sorry", 206, 96, { ...LEFT, y: 196 }],
+          ["john_apostle_kneeling", 262, 94, { ...LEFT, y: 184, shakes: true }],
+          ["james_kneeling", 322, 96, { ...LEFT, y: 196, shakes: true, start: 2 }],
         ],
       ],
       [
@@ -4894,7 +4898,7 @@ const MORE_SCENES = {
         "A servant carries him to his mother. She holds him on her lap until noon, and then he dies.",
         "home_room",
         [
-          ["young_woman_crying_plum", 88, 112],
+          ["mother_kneels_plum", 170, 112, { y: 186 }],
           ["samuel_boy_ill", 224, 134, { y: 198, loop: "" }],
         ],
         { hush: true },
@@ -4905,7 +4909,7 @@ const MORE_SCENES = {
         "hill_country_olive_fig_trees",
         [
           ["donkey_saddled", 56, 88],
-          ["young_woman_crying_plum", 146, 110, { bows: true }],
+          ["mother_kneels_plum", 190, 98],
           ["elisha_sad", 246, 116, LEFT],
           ["youth_rust_sad", 312, 98, LEFT],
         ],
@@ -5000,12 +5004,7 @@ const MORE_SCENES = {
         1,
         "Jesus calls His twelve friends together. He gives them power to make sick people well, and He sends them out to tell about God’s kingdom.",
         "hill_country_olive_fig_trees",
-        [
-          ["jesus", 104, 120, { talks: true }],
-          ["peter_open", 200, 110, { ...LEFT, comes: 1 }],
-          ["james_son_of_zebedee", 258, 106, { ...LEFT, comes: 1 }],
-          ["philip_apostle", 314, 104, LEFT],
-        ],
+        jesusAndTheTwelve,
       ],
       [
         6,
@@ -5043,12 +5042,8 @@ const MORE_SCENES = {
       [
         14,
         "“Have them sit down in groups of about fifty each,” Jesus says. So everyone sits down.",
-        "green_pasture",
-        [
-          ["jesus", 180, 122, { talks: true }],
-          ["andrew", 82, 106],
-          ["philip_apostle", 274, 106, LEFT],
-        ], { many: "calm" },
+        "sermon_on_mount",
+        [],
       ],
       [
         20,
@@ -5119,7 +5114,7 @@ const MORE_SCENES = {
         "Nathan’s story begins. There was a rich man who had a great many sheep and cows.",
         "green_pasture",
         [
-          ["king_red", 92, 114, { talks: true }],
+          ["leader_gray", 92, 114, { talks: true }],
           ["cow", 186, 84, { y: 186 }],
           ["lamb", 252, 56, { y: 192 }],
           ["lamb", 314, 60, { y: 196, flip: true }],
@@ -5141,7 +5136,7 @@ const MORE_SCENES = {
         "One day a visitor came. The rich man did not use one of his own sheep for dinner. He took the poor man’s little lamb!",
         "hills_dusk",
         [
-          ["king_red", 92, 116, { goes: -1, comes: -1 }],
+          ["leader_gray", 92, 116, { goes: -1, comes: -1 }],
           ["lamb", 164, 58, { y: 194, goes: -1, comes: -1 }],
           ["man_green_sad", 256, 108, LEFT],
           ["girl_scared", 316, 82, { ...LEFT, shakes: true }],
@@ -5501,6 +5496,7 @@ const MORE_SCENES = {
           ["boy_standing", 266, 82, { ...LEFT, comes: 1 }],
           ["man_green", 320, 108, { ...LEFT, comes: 1 }],
         ],
+        { many: "calm" },
       ],
       [
         2,
@@ -5513,6 +5509,7 @@ const MORE_SCENES = {
           ["old_woman_standing", 256, 104, LEFT],
           ["girl_standing", 312, 82, LEFT],
         ],
+        { many: "calm" },
       ],
       [
         3,
@@ -5524,7 +5521,7 @@ const MORE_SCENES = {
           ["young_woman_standing_gold", 254, 106, { ...LEFT, bows: true, start: 5 }],
           ["youth_rust", 314, 94, { ...LEFT, bows: true, start: 4 }],
         ],
-        { light: 100 },
+        { light: 100, many: "calm" },
       ],
       [
         4,
@@ -5954,11 +5951,11 @@ const MORE_SCENES = {
       [
         5,
         "The LORD comes down to see the city and the tower that the people are building.",
-        "desert_road_dawn",
+        "wilderness_desert_road",
         [
-          ["man_green", 70, 108, { bows: true }],
-          ["man_blue", 290, 108, { ...LEFT, talks: true }],
-          ["youth_rust", 326, 94, LEFT],
+          ["man_lays_bricks", 64, 88, { bows: true }],
+          ["man_lifts_brick", 262, 92, { ...LEFT, comes: 1 }],
+          ["woman_carries_clay", 322, 96, { ...LEFT, comes: 1, start: 1.6 }],
         ],
         { light: 180, behind: TOWER },
       ],
@@ -5967,11 +5964,12 @@ const MORE_SCENES = {
         "So they stop building. God sends them out to live all over the earth.",
         "wilderness_desert_road",
         [
-          ["man_green", 64, 108, { comes: 1 }],
-          ["young_woman_standing_gold", 124, 104, { comes: 1 }],
-          ["camel", 208, 96, { comes: -1, start: 4.5 }],
-          ["joshua", 302, 110, { comes: -1 }],
+          ["man_green", 74, 108, { ...LEFT, goes: -1, start: 2 }],
+          ["young_woman_standing_gold", 134, 104, { ...LEFT, goes: -1, start: 2.6 }],
+          ["camel", 306, 96],
+          ["joshua", 232, 110],
         ],
+        { behind: `<g transform="translate(74 76) scale(.55)">${TOWER}</g>` },
       ],
       [
         9,
@@ -6005,7 +6003,7 @@ const MORE_SCENES = {
       [
         3,
         "“Come, let us make bricks,” they say. They want to build a city, with a tower that reaches up to the sky.",
-        "desert_road_dawn",
+        "egypt_brickyard",
         [
           ["joshua", 64, 114, { talks: true }],
           ["man_lays_bricks", 172, 100, { y: 190, bows: true }],
@@ -6168,7 +6166,7 @@ const MORE_SCENES = {
         1,
         "Josiah becomes king when he is only eight years old. He does what is right in God’s eyes.",
         "palace_throne",
-        [["boy_standing", 180, 104, { bows: true }]],
+        [["boy_king_josiah", 180, 104, { bows: true }]],
       ],
       [
         3,
@@ -6178,7 +6176,7 @@ const MORE_SCENES = {
           ["solomon", 84, 118, { talks: true }],
           ["man_blue", 204, 110, { ...LEFT, bows: true }],
           ["building_stones", 256, 78, { y: 198, loop: "" }],
-          ["youth_rust", 306, 96, { ...LEFT, bows: true, start: 2 }],
+          ["carries_stone_rust", 312, 110, { ...LEFT, comes: 1 }],
         ],
       ],
     ],
@@ -6266,12 +6264,12 @@ const MORE_SCENES = {
         "In the temple He finds people selling cattle, sheep and doves. Others sit at tables full of money.",
         "temple_courtyard",
         [
-          ["cow", 60, 82, { flip: true }],
-          ["lamb", 128, 56],
-          ["man_green", 184, 108, { talks: true }],
+          ["cow", 46, 82, { flip: true }],
+          ["lamb", 104, 54],
+          ["man_green", 196, 108, { talks: true }],
           ["jesus_adult_solemn", 324, 118, { ...LEFT, comes: 1 }],
         ],
-        { front: moneyTable(256, 193) },
+        { front: moneyTable(262, 193) },
       ],
       [
         17,
@@ -6613,14 +6611,11 @@ function bow(x, y) {
   return `<g transform="translate(${x} ${y})"><path d="M0 -30 C 17 -20, 17 20, 0 30" fill="none" stroke="#5b3a1e" stroke-width="4.6" stroke-linecap="round"/><path d="M0 -30 C 17 -20, 17 20, 0 30" fill="none" stroke="#a86d3c" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -30 V 30" stroke="#f3e6c8" stroke-width="1.2"/></g>`;
 }
 
-// A low table with piles of coins, and a cage with two doves beside it (John 2:14)
+// A low table with piles of silver coins, and a cage with two doves beside it (John 2:14)
 function moneyTable(x, y) {
   const pile = (px, n) =>
-    Array.from({ length: n }, (_, i) => `<ellipse cx="${px}" cy="${-27 - i * 3}" rx="5.5" ry="2.2" fill="#e9c35a" stroke="#7a5418" stroke-width="1"/>`).join("");
-  const dove = (dx) =>
-    `<path d="M${dx} -6 q 2 -8 8 -6 q 3 -5 6 -1 l 3 1 l -3 1 q 0 6 -7 6 z" fill="#fdfaf2" stroke="#5b3a1e" stroke-width="1"/><circle cx="${dx + 11.5}" cy="-12" r=".8" fill="#3a2414"/>`;
-  const bars = [0, 7, 14, 21, 28, 35].map((b) => `M${b} -20 V 0`).join(" ");
-  return `<g transform="translate(${x} ${y})" stroke-linejoin="round"><ellipse cx="0" cy="1" rx="40" ry="4" fill="#3a2414" opacity=".2"/><path d="M-28 -22 V 0 M28 -22 V 0" stroke="#5b3a1e" stroke-width="6"/><path d="M-28 -22 V 0 M28 -22 V 0" stroke="#96623a" stroke-width="3.4"/><rect x="-36" y="-26" width="72" height="7" rx="2" fill="#a9713f" stroke="#5b3a1e" stroke-width="1.6"/>${pile(-22, 4)}${pile(-8, 2)}${pile(7, 5)}${pile(22, 3)}<g transform="translate(-17 0)">${dove(1)}${dove(17)}<path d="${bars}" stroke="#7a4e28" stroke-width="1.4" fill="none"/><path d="M-1 -20 H 36 M-1 0 H 36" stroke="#7a4e28" stroke-width="2.6"/></g></g>`;
+    Array.from({ length: n }, (_, i) => `<g transform="translate(${px} ${y - 14 - i * 2.4}) scale(1 .5)">${silver(0.62)}</g>`).join("");
+  return `${bareTable(x, y, 84)}${pile(x - 24, 5)}${pile(x - 8, 3)}${pile(x + 8, 6)}${pile(x + 23, 4)}<image href="img/kids/dove_cage.webp" x="${x - 138}" y="${y - 43}" width="48" height="48"/>`;
 }
 
 // The glowing coal from the altar, held in tongs from the right (Isaiah 6:6-7).
@@ -6647,7 +6642,7 @@ function scales(x, y) {
 
 // The branch from the stump of Jesse (Isaiah 11:1)
 function stump(x, y) {
-  return `<g transform="translate(${x} ${y})"><image href="img/kids/tree_stump.webp" x="-84" y="-164" width="166" height="166"/><g transform="translate(-6 -18)"><path d="M8 -36 C 12 -56, 8 -66, 14 -84" fill="none" stroke="#5d7d3a" stroke-width="3.4" stroke-linecap="round"/><path d="M11 -56 C 22 -68, 32 -64, 34 -60 C 28 -52, 18 -50, 11 -56 Z M10 -66 C -2 -76, -12 -72, -14 -68 C -8 -60, 2 -58, 10 -66 Z M14 -82 C 8 -94, 14 -102, 18 -104 C 24 -98, 22 -88, 14 -82 Z" fill="#8bb04e" stroke="#4a6a2c" stroke-width="1.6" stroke-linejoin="round"/></g></g>`;
+  return `<g transform="translate(${x} ${y})"><image href="img/kids/tree_stump.webp" x="-84" y="-164" width="166" height="166"/>${prop("green_branch", -24, -126, 56, 76)}</g>`;
 }
 
 // For one chapter: where its first pages start now, and the pages that join it.
