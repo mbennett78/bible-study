@@ -13,8 +13,10 @@ import {
   chapterOf,
   devotionalAt,
   devotionalFor,
+  hasLoaded,
   loadDevotionals,
   loadParts,
+  loadVoices,
   studyGuide,
 } from "../content/devotionals.js";
 import { $, esc } from "../core/dom.js";
@@ -190,7 +192,7 @@ const shortHtml = (ref, d, show) => `${d.think.map(show).join("")}
     ${show({ about: "To reflect on", ask: d.reflect })}`;
 
 // The outside piece of a study: who said it, what it says in our own short words, and where to read it.
-const outsideHtml = ({
+export const outsideHtml = ({
   title,
   read,
   more,
@@ -528,7 +530,7 @@ export async function drawBeside(el, book, chapter) {
   await loadDevotionals(book);
   const group = groupEndingAt(book, chapter);
   if (!group) return drawDevotional(el, `${book}.${chapter}`);
-  if (group.study) await loadParts();
+  await (group.study ? loadParts() : loadVoices());
   drawGroup(el, group, { card: false, onChange: () => renderDevotional({ except: el }) });
 }
 
@@ -538,7 +540,7 @@ async function showGroup(inner, group) {
     { showing } = inner.dataset;
   box.hidden = false;
   box.dataset.study = group.path; // the study's own color; a chapter's own devotional stays plain
-  if (group.study) await loadParts();
+  await (group.study ? loadParts() : loadVoices());
   if (inner.dataset.showing !== showing) return; // they moved on while it loaded
   const hint = () => {
     const status = groupStatus(group);
@@ -577,11 +579,11 @@ export function renderDevotional({ except } = {}) {
     if (host !== except && !except?.contains(host))
       drawDevotional(host, host.dataset.devotional, drawnWith.get(host));
   });
-  // The first chapter opened in a book: its devotionals are still on their way.
-  if (!ready)
+  // The first chapter opened in a book: its devotionals are still on their way. A chapter without one of its
+  // own needs them too, because the questions for its whole group may come after it.
+  if (!hasLoaded(book))
     loadDevotionals(book).then(() => {
-      const now = store.get("last");
-      if (now.book === book && devotionalFor(now.book, now.chapter)) renderDevotional();
+      if (hasLoaded(book) && store.get("last").book === book) renderDevotional();
     });
 }
 

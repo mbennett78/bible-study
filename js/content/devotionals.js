@@ -47,7 +47,7 @@ export const DEVOTIONAL_CHAPTERS = {
   EZR: [1, 3, 4, 5, 6, 7, 8],
   NEH: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13],
   EST: [2, 3, 4, 5, 6, 7, 8],
-  JOB: [1, 2, 3, 4, 14, 19, 23, 28, 38, 42],
+  JOB: [1, 2, 3, 4, 9, 14, 19, 23, 28, 38, 42],
   PSA: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 54, 55, 56, 57, 61, 62, 63, 64, 65, 66, 67, 69, 70, 71, 72, 73, 74, 77, 80, 81, 82, 84, 85, 86, 87, 88, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 107, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150],
   PRO: [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31],
   ECC: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
@@ -112,6 +112,9 @@ const loaded = {}; // "RUT" -> its chapters, once the file has loaded
 // One chapter's devotional, or null when there is none or its book hasn't loaded yet.
 export const devotionalFor = (book, chapter) => loaded[book]?.[chapter] || null;
 
+// Whether a book's devotionals have loaded, or it never had any.
+export const hasLoaded = (book) => !DEVOTIONAL_BOOKS.has(book) || Boolean(loaded[book]);
+
 // Loads a book's devotionals. Offline before the book was ever opened, there are simply none to show.
 export const loadDevotionals = (book) =>
   !DEVOTIONAL_BOOKS.has(book) || loaded[book]
@@ -144,6 +147,22 @@ export const loadParts = () =>
         },
         () => {},
       );
+
+let voices = null; // js/content/group-voices.js, once it has loaded
+
+// Loads the outside voices that come at the end of a group of chapters.
+export const loadVoices = () =>
+  voices
+    ? Promise.resolve()
+    : import("./group-voices.js").then(
+        (m) => {
+          voices = m.GROUP_VOICES;
+        },
+        () => {},
+      );
+
+// The outside voice for a group of chapters on a study path, or null when it has none or they haven't loaded.
+export const voiceFor = ({ path, book, last }) => voices?.[path]?.[`${book}.${last}`] || null;
 
 // Where a part's devotional and its answers are kept, such as "part:land". Null until they've loaded.
 export const partKey = (pathId, stage) => (parts ? `part:${parts.PART_ORDER[pathId][stage]}` : null);

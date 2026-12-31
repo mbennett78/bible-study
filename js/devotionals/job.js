@@ -48,6 +48,18 @@ export default {
     reflect: "What do you believe about why bad things happen? How sure are you?",
     extra: [{ about: "Prayer", ask: "Before you visit someone who's hurting, what could you ask God for?" }],
   },
+  9: {
+    think: [
+      { about: "With others", ask: "Who steps in when two people you love can't talk to each other? What does that person do well?" },
+      { about: "Everyday life", ask: "When have you felt too small to be heard? What would have helped?" },
+    ],
+    title: "Nobody in between",
+    verse: "33",
+    quote: "Nor is there a mediator between us, to lay his hand upon us both.",
+    read: "Job isn't arguing that God is weak. He knows who made the stars. That is what makes it so hard: how does a person bring a complaint to someone that great? He wishes for somebody to stand between them, with a hand on each. For now, he says, he is on his own.",
+    reflect: "If someone could put one hand on you and one on God, what would you want that person to say?",
+    extra: [{ about: "A closer look", ask: "Read 1 Timothy 2:5 beside verse 33. What do you hear when you put the two together?" }],
+  },
   14: {
     think: [
       { about: "Nature", ask: "Where have you seen something green come back after you thought it was dead?" },

@@ -244,6 +244,40 @@ try {
     await page.context().close();
   }
 
+  // A group without a study of its own ends with an outside voice. Job 7 has no devotional of its own, and it's
+  // the first thing opened here, so the group has to wait for the book's questions to load.
+  {
+    const page = await open({ width: 390, height: 844 }, on("chronological", ["JOB", 7]));
+    await page.view("read");
+    await page.waitForSelector("#devotionInner .dv-voice", { state: "attached" });
+    await page.click("#devotionBox > summary");
+    check(
+      "a group ends with an outside voice, its link and one thing to try",
+      (await page.getAttribute("#devotionInner .dv-voice a", "href")).startsWith("https://") &&
+        (await page.isVisible("#devotionInner .dg-try")),
+    );
+    const total = Number(/(\d+) questions/.exec(await page.textContent("#devotionHint"))?.[1]);
+    check("the card counts every question", total === (await page.locator("#devotionInner .dv-q").count()));
+    const q = page.locator(".dg-asks .dv-q").first();
+    await q.locator("[data-dv-write]").click();
+    await q.locator("textarea").fill("like a text left unanswered");
+    await page.waitForTimeout(800);
+    await page.go("JOB", 14);
+    await page.go("JOB", 7);
+    check(
+      "an answer to an outside voice's question is still there",
+      (await page.locator(".dg-asks textarea").first().inputValue()) === "like a text left unanswered",
+    );
+    await page.view("path");
+    await page.waitForSelector("#myAnswers:not([hidden])", { state: "attached" });
+    check(
+      "and it's in the study's answers",
+      /like a text left unanswered/.test(await page.textContent("#myAnswers")),
+    );
+    check("outside voice: no page errors", !page.errors.length, page.errors.join(" | "));
+    await page.context().close();
+  }
+
   // No study chosen: every chapter keeps its own devotional.
   {
     const page = await open({ width: 390, height: 844 }, { last: { book: "GEN", chapter: 2 } });
