@@ -529,7 +529,7 @@ const noah = (chapter) =>
         seconds: 14,
         parts: [
           backdrop("green_pasture"),
-          paint(sun(58, 34, 17), { at: leaves(48, 68) }),
+          paint(sun(178, 26, 16), { at: leaves(48, 68) }),
           // The grain comes up and grows ripe; then one evening comes, as the words say "day and night".
           ...[60, 308].map((x, i) =>
             together([put("wheat_and_barley", x, 194, 92, { loop: "sway", wait: i * 2 })], {

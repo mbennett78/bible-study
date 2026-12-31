@@ -1314,7 +1314,7 @@ export const NEW_TESTAMENT = {
       [
         14,
         "The Word became a person and lived with us. John tells us that this is Jesus Christ.",
-        "jesus_birth_manger",
+        "mary_holds_baby_jesus",
         [],
       ],
       [
