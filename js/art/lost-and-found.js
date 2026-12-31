@@ -2,7 +2,7 @@
 import { seenFrom } from "./camera.js";
 import { backdrop, changes, paint, put, someone, storybook } from "./picture-book.js";
 import { fromTo, timeline, walking } from "./real-motion.js";
-import { shaded, shine, starlight } from "./scenery.js";
+import { shaded, shine, starlight, prop } from "./scenery.js";
 import { silver } from "./zacchaeus.js";
 
 const LEFT = { flip: true };
@@ -51,7 +51,7 @@ const rollsAway = () => [
   put("water_pitcher", 332, 196, 56, { ...air, loop: "" }),
 ];
 const SWEEP = 12;
-const broom = shaded(["#f0d28e", "#cf9f52", "#94682c"], (straw) => `<path d="M0 -92 L 0 -26" stroke="#4f3216" stroke-width="5.4" stroke-linecap="round"/><path d="M0 -92 L 0 -26" stroke="#a8743f" stroke-width="3.2" stroke-linecap="round"/><path d="M-6 -28 H 6 L 15 0 C 6 4, -6 4, -15 0 Z" fill="${straw}" stroke="#5b3a1e" stroke-width="1.6" stroke-linejoin="round"/><path d="M-3 -24 L -7 -1 M1 -24 L 1 1 M4 -24 L 9 -1 M-7 -20 H 7" stroke="#94682c" stroke-width="1.2"/>`);
+const broom = prop("broom", -19, -96, 38, 103);
 const sweeps = () => [
   backdrop("home_night"),
   paint(shine(92, 122, 110, "#ffdf9a", 0.75), { loop: "flicker" }),
@@ -135,7 +135,7 @@ const runsToHim = () => [
   walking(HOME, [put(FATHER, 52, 192, 114, { loop: "" })], [[2.6, 52, 192], [7.4, 146, 192]], { step: 0.26, hop: 6, held: [40, 0] }),
 ];
 const ROBE = 11;
-const folded = shaded(["#2f9a7a", "#1f7a60", "#145443"], (cloth) => `<path d="M282 146 q 18 -7 36 0 l 2 13 q -20 7 -40 0 Z" fill="${cloth}" stroke="#0e3a2e" stroke-width="1.6" stroke-linejoin="round"/><path d="M284 152 q 16 -5 33 0" stroke="#e3b84a" stroke-width="2.6" fill="none"/>`);
+const folded = prop("folded_robe", 276, 138.5, 48, 28);
 const robe = () => [
   seenFrom([180, 100, 1.02], [176, 116, 1.3], [
     backdrop("flat_roof_home"),

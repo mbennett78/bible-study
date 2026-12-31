@@ -30,8 +30,8 @@ export const GROWING = {
     starts: { 12: 13 },
     pages: [
       [12, "Caleb asks for the hill country that God promised him. Strong people live there, in big cities with high walls. But Caleb hopes to win it with the LORD’s help.", "hill_country_olive_fig_trees", [
-        ["old_man_joyful", 124, 118, { talks: true }],
-        ["joshua", 238, 118, { flip: true }],
+        ["caleb_old", 124, 118, { talks: true }],
+        ["joshua_old", 238, 118, { flip: true }],
       ]],
     ],
   },

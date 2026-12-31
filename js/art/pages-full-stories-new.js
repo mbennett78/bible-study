@@ -1,10 +1,11 @@
 // The New Testament part of the kids' storybooks told page by page. How an entry is written: pages-full-stories.js.
 import { touches } from "./he-touches-them.js";
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
-import { WALK, sheepFollow, wolfComes } from "./along-the-way.js";
+import { WALK, dogsCome, sheepFollow, wolfComes } from "./along-the-way.js";
 import { abrahamGoes } from "./the-letters.js";
 import { feast, seated } from "./pages-short-stories.js";
-import { boat, sail, shaded, waves, pit } from "./scenery.js";
+import { boat, sail, waves, pit, prop } from "./scenery.js";
+import { jesusAndTheTwelve } from "./the-twelve.js";
 
 const LEFT = { flip: true };
 const criesLeft = { flip: true, mood: "cry" };
@@ -12,11 +13,7 @@ const angry = { mood: "blush" };
 const angryLeft = { flip: true, mood: "blush" };
 
 // A Roman silver coin, large enough to see (Luke 20:24).
-const COIN = shaded(
-  ["#f4f1ea", "#c9c4b8", "#8f897c"],
-  (silver) =>
-    `<circle cx="150" cy="142" r="6.5" fill="${silver}" stroke="#5b3a1e" stroke-width="1.3"/><path d="M148 145 q .5 -2 -.5 -3 q -1 -3 2 -3.5 q 2.5 0 2.5 2 l 1 1 l -1 .5 q 0 1.5 -1.5 1.5 l .5 1.5 Z" fill="#7d7769"/>`,
-);
+const COIN = `<image href="img/kids/silver_coin.webp" x="208" y="122" width="22" height="22"/>`;
 
 // The seven baskets left over (Matthew 15:37; Mark 8:8).
 const SEVEN = [
@@ -31,9 +28,7 @@ const SEVEN = [
 
 // One of the idols that stand all over Athens (Acts 17:16), with its shadow on the ground.
 const idol = (x, y, tall) => `<ellipse cx="${x}" cy="${y - 1}" rx="${tall * 0.28}" ry="4" fill="#3a2414" opacity="0.25"/><image href="img/kids/gold_statue.webp" x="${x - tall * 0.229}" y="${y - tall}" width="${tall * 0.458}" height="${tall}"/>`;
-// The coats laid at Saul's feet (Acts 7:58), folded and piled up.
-const coat = (y, wide, [cloth, edge]) => `<path d="M${-wide} ${y} q -4 -7 3 -12 q ${wide} -8 ${2 * wide - 6} 0 q 7 5 3 12 q ${-wide} 6 ${-2 * wide} 0 Z" fill="${cloth}"/><path d="M${3 - wide} ${y - 5} q ${wide} 6 ${2 * wide - 6} 0" stroke="${edge}" stroke-width="2" fill="none"/>`;
-const pileOfCoats = (x, y) => `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="2" rx="36" ry="6" fill="#3a2416" opacity="0.28"/><g stroke="#4a2c18" stroke-width="1.6" stroke-linejoin="round">${coat(0, 30, ["#8c5a34", "#c89a62"])}${coat(-10, 28, ["#4f6277", "#93a5b5"])}${coat(-20, 26, ["#a8743c", "#e2bb7a"])}${coat(-30, 23, ["#7a4a4a", "#c08c80"])}</g></g>`;
+const pileOfCoats = (x, y) => prop("coats", x - 40, y - 50, 80, 62);
 
 export const NEW_TESTAMENT = {
   // Matthew
@@ -58,13 +53,18 @@ export const NEW_TESTAMENT = {
         "Their names are Peter, Andrew, James, John, Philip, Bartholomew, Thomas, Matthew, another James, Thaddaeus, Simon, and Judas, who later turned against Jesus.",
         "green_pasture",
         [
-          ["peter_open", 36, 104, { hops: true, start: 3 }],
-          ["andrew", 86, 102],
-          ["james_son_of_zebedee", 134, 104],
-          ["john_apostle", 182, 102],
-          ["philip_apostle", 230, 102, LEFT],
-          ["thomas", 278, 102, { ...LEFT, hops: true }],
-          ["matthew", 326, 102, LEFT],
+          ["man_blue", 62, 92, { y: 166 }],
+          ["simeon", 112, 92, { y: 166 }],
+          ["benjamin", 160, 92, { y: 166 }],
+          ["elisha", 208, 92, { ...LEFT, y: 166 }],
+          ["judas_iscariot", 306, 92, { ...LEFT, y: 166 }],
+          ["peter_open", 36, 100, { y: 196, talks: true, start: 3 }],
+          ["andrew", 86, 98, { y: 196 }],
+          ["james_son_of_zebedee", 136, 100, { y: 196 }],
+          ["john_apostle", 184, 98, { y: 196 }],
+          ["philip_apostle", 232, 98, { ...LEFT, y: 196 }],
+          ["thomas", 280, 98, { ...LEFT, y: 196 }],
+          ["matthew", 328, 98, { ...LEFT, y: 196 }],
         ],
       ],
       [
@@ -319,7 +319,7 @@ export const NEW_TESTAMENT = {
         "She kneels in front of Jesus. “Lord, help me!” she says. She does not give up.",
         "orchard_road",
         [
-          ["young_woman_crying_rust", 142, 106, { mood: "cry", bows: true }],
+          ["mother_kneels_rust", 146, 98],
           ["jesus_adult_solemn", 230, 122, LEFT],
         ],
       ],
@@ -488,7 +488,7 @@ export const NEW_TESTAMENT = {
         "Jesus tells a story. Early in the morning a farmer hires workers for his vineyard, and they agree on a day’s pay.",
         "hill_country_olive_fig_trees",
         [
-          ["grapevine", 322, 62, { y: 82, shade: false, loop: "" }],
+          ["grapevine_growing", 322, 88, { y: 150, loop: "" }],
           ["old_man_joyful", 118, 116, { talks: true }],
           ["man_blue", 216, 110, { ...LEFT, comes: 1 }],
           ["young_man_standing", 282, 108, { ...LEFT, comes: 1 }],
@@ -590,15 +590,7 @@ export const NEW_TESTAMENT = {
         13,
         "Jesus goes up on a mountain and chooses twelve apostles. They will be with Him, and He will send them out to preach.",
         "hills_dusk",
-        [
-          ["jesus", 180, 124, { talks: true }],
-          ["peter_open", 44, 100],
-          ["andrew", 88, 102],
-          ["james_son_of_zebedee", 130, 104],
-          ["john_apostle", 234, 104, { ...LEFT, comes: 1 }],
-          ["matthew", 280, 102, { ...LEFT, comes: 1 }],
-          ["thomas", 324, 100, { ...LEFT, comes: 1 }],
-        ],
+        jesusAndTheTwelve,
       ],
       [
         31,
@@ -656,7 +648,7 @@ export const NEW_TESTAMENT = {
         "home_room",
         [
           ["jesus", 124, 122],
-          ["young_woman_crying_rust", 226, 108, { ...criesLeft, bows: true }],
+          ["mother_kneels_rust", 222, 98, LEFT],
         ],
       ],
       [
@@ -893,15 +885,7 @@ export const NEW_TESTAMENT = {
         13,
         "In the morning He chooses twelve of His followers and calls them apostles.",
         "hills_dusk",
-        [
-          ["jesus", 180, 124, { talks: true }],
-          ["peter_open", 44, 100],
-          ["andrew", 88, 102],
-          ["james_son_of_zebedee", 130, 104],
-          ["john_apostle", 234, 104, { ...LEFT, comes: 1 }],
-          ["matthew", 280, 102, { ...LEFT, comes: 1 }],
-          ["thomas", 324, 100, { ...LEFT, comes: 1 }],
-        ],
+        jesusAndTheTwelve,
       ],
       [
         17,
@@ -1145,12 +1129,7 @@ export const NEW_TESTAMENT = {
       [
         21,
         "Dogs come and lick his sores. The rich man has so much, but he does not help.",
-        "village_road",
-        [
-          ["sick_man_sitting_begging", 130, 104],
-          ["rich_young_man", 262, 114],
-        ],
-        { hush: true },
+        { seconds: WALK, hush: true, parts: dogsCome() },
       ],
       [
         22,
@@ -1234,7 +1213,7 @@ export const NEW_TESTAMENT = {
         "Jesus tells a story. “A man planted a vineyard, rented it out to some tenants, and went away for a long time.”",
         "hill_country_olive_fig_trees",
         [
-          ["grapevine", 322, 62, { y: 82, shade: false, loop: "" }],
+          ["grapevine_growing", 322, 88, { y: 150, loop: "" }],
           ["old_man_joyful", 104, 112, { talks: true }],
           ["man_blue", 206, 108, { ...LEFT, comes: 1 }],
           ["levi", 266, 106, { ...LEFT, comes: 1 }],
@@ -1245,7 +1224,7 @@ export const NEW_TESTAMENT = {
         "At harvest time the owner sends servants to get his share of the grapes. The farmers hurt them and give them nothing.",
         "hill_country_olive_fig_trees",
         [
-          ["grapevine", 322, 62, { y: 82, shade: false, loop: "" }],
+          ["grapevine_growing", 322, 88, { y: 150, loop: "" }],
           ["youth_rust_sad", 116, 98, { shakes: true }],
           ["man_blue_angry", 210, 110, { ...LEFT, shakes: true }],
           ["man_green_angry", 268, 108, LEFT],
@@ -1639,7 +1618,7 @@ export const NEW_TESTAMENT = {
         "Jesus says, “I am the true vine, and My Father is the keeper of the vineyard.”",
         "hill_country_olive_fig_trees",
         [
-          ["grapevine", 322, 62, { y: 82, shade: false, loop: "" }],
+          ["grapevine_growing", 322, 88, { y: 150, loop: "" }],
           ["jesus", 166, 122, { talks: true }],
           ["peter_open", 78, 108],
         ],
@@ -1649,8 +1628,9 @@ export const NEW_TESTAMENT = {
         "The keeper of a vineyard takes care of the branches. He trims the good ones so they will grow even more fruit.",
         "hill_country_olive_fig_trees",
         [
-          ["grapevine", 322, 62, { y: 82, shade: false, loop: "" }],
-          ["old_man_joyful", 180, 114, { bows: true }],
+          ["grapevine_growing", 316, 84, { y: 158, loop: "" }],
+          ["old_man_joyful", 136, 118, { bows: true }],
+          ["grapevine_growing", 214, 116, { y: 196, loop: "" }],
         ],
       ],
       [
@@ -1660,7 +1640,7 @@ export const NEW_TESTAMENT = {
         [
           ["jesus", 128, 122, { talks: true }],
           ["andrew", 226, 108, LEFT],
-          ["grapevine", 322, 62, { y: 82, shade: false, loop: "" }],
+          ["grapevine_growing", 322, 88, { y: 150, loop: "" }],
         ],
       ],
       [
@@ -1671,7 +1651,7 @@ export const NEW_TESTAMENT = {
           ["jesus", 180, 122, { talks: true }],
           ["john_apostle", 92, 108],
           ["philip_apostle", 262, 106, LEFT],
-          ["grapevine", 322, 62, { y: 82, shade: false, loop: "" }],
+          ["grapevine_growing", 322, 88, { y: 150, loop: "" }],
         ],
       ],
       [
@@ -2134,6 +2114,7 @@ export const NEW_TESTAMENT = {
           ["girl_joyful", 260, 82, { ...LEFT, hops: true }],
           ["man_green", 318, 108, LEFT],
         ],
+        { many: "glad" },
       ],
       [
         28,
@@ -2151,7 +2132,7 @@ export const NEW_TESTAMENT = {
         "Barnabas and Saul carry the gifts to the leaders in Judea.",
         "hills_road",
         [
-          ["man_blue", 128, 114, { comes: -1 }],
+          ["man_blue_jar", 128, 114, { comes: -1 }],
           ["paul", 214, 116, { comes: -1 }],
         ],
       ],
@@ -2447,13 +2428,14 @@ export const NEW_TESTAMENT = {
           ["man_blue_angry", 132, 114, { ...angry, talks: true, shakes: true }],
           ["levi", 220, 110, { ...LEFT, shakes: true }],
           ["man_green", 288, 108, LEFT],
-        ], { many: "worried" },
+        ], { many: "worried", front: idol(62, 192, 58) },
       ],
       [
         26,
         "Paul has been telling people that gods made by hands are not gods at all. So fewer people buy the silver shrines.",
         "ancient_city_street",
-        [["paul_speaking", 180, 118, { talks: true }]],
+        [["paul_speaking", 134, 118, { talks: true }], ["man_green", 212, 106, LEFT]],
+        { front: idol(276, 188, 74) + idol(322, 194, 56) },
       ],
       [
         30,
@@ -2658,7 +2640,7 @@ export const NEW_TESTAMENT = {
       [
         11,
         "That night the Lord stands near Paul and tells him to be brave. Paul will tell about Him in Rome too.",
-        "home_night",
+        "prison_cell",
         [["paul", 180, 118, { bows: true }]],
         { light: 180 },
       ],
@@ -2667,6 +2649,11 @@ export const NEW_TESTAMENT = {
         "More than forty men make a secret plan to kill Paul.",
         "ancient_city_street",
         [
+          ["reuben_angry", 40, 98, { y: 172 }],
+          ["youth_rust", 120, 90, { y: 168 }],
+          ["man_green", 194, 98, { ...LEFT, y: 170 }],
+          ["philip_apostle_worried", 270, 96, { ...LEFT, y: 170 }],
+          ["man_blue", 330, 98, { ...LEFT, y: 172 }],
           ["levi", 84, 112, { talks: true }],
           ["man_blue_angry", 154, 110, { ...LEFT, talks: true }],
           ["man_green_angry", 226, 108, LEFT],
@@ -2688,13 +2675,12 @@ export const NEW_TESTAMENT = {
       [
         16,
         "But Paul’s nephew hears about the plan! He hurries to Paul and tells him.",
-        "stone_hall",
+        "roman_prison",
         [
           ["paul", 116, 114],
           ["youth_rust", 210, 98, { ...LEFT, comes: 1 }],
           ["soldier_standing", 314, 114, LEFT],
         ],
-        { dark: 0.15 },
       ],
       [
         17,
@@ -2918,6 +2904,7 @@ export const NEW_TESTAMENT = {
           ["youth_rust_sad", 172, 98, { shakes: true }],
           ["zechariah_priest_neutral", 270, 112, LEFT],
         ],
+        { many: "worried" },
       ],
       [
         10,

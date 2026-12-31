@@ -1,7 +1,7 @@
 // Four friends bring a man who cannot walk to Jesus, down through the roof (Mark 2:1-12).
 import { backdrop, changes, paint, put, someone, storybook, together } from "./picture-book.js";
 import { fromTo, timeline, walking } from "./real-motion.js";
-import { crowd as farPeople, shaded, shine } from "./scenery.js";
+import { crowd as farPeople, shaded, shine, prop } from "./scenery.js";
 
 const LEFT = { flip: true };
 const air = { shade: false };
@@ -119,7 +119,7 @@ const getsUp = () => inside(
 );
 
 // The mat, rolled up under his arm.
-const rolled = (x, y, s) => shaded(["#f0d49a", "#d2a65f", "#94682f"], (straw) => `<g transform="translate(${x} ${y}) scale(${s}) rotate(-14) translate(${-x} ${-y})"><rect x="${x - 25}" y="${y - 6.5}" width="50" height="13" rx="6.5" fill="${straw}" stroke="#6a4420" stroke-width="1.5"/><path d="M${x - 11} ${y - 6.5} v13 M${x + 11} ${y - 6.5} v13" stroke="#8a4a2a" stroke-width="2.4"/><ellipse cx="${x + 22}" cy="${y}" rx="3" ry="5" fill="#b98a47" stroke="#6a4420" stroke-width="1"/></g>`);
+const rolled = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${prop("rolled_mat", -29.8, -16.4, 59.7, 32.7)}</g>`;
 const withMat = (x, y, size, options) => [put("sick_man_standing_joyful", x, y, size, { loop: "", ...options }), paint(rolled(x, y - size * 0.34, size / 114))];
 const OUT = 12;
 const walksOut = () => outside(

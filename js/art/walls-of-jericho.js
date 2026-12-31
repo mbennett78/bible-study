@@ -2,14 +2,14 @@
 // a long blast of the rams' horns, a great shout, and the wall falls down where it stands.
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { fromTo, shaking, timeline, walking } from "./real-motion.js";
-import { army, beam, crowd, shaded, shine, starlight, tent } from "./scenery.js";
+import { army, beam, crowd, shaded, shine, starlight, tent, prop } from "./scenery.js";
 
 const air = { shade: false };
 const LEFT = { flip: true };
 const jericho = (...parts) => [backdrop("ancient_fortress_gate"), ...parts];
 
 // A ram's horn at a priest's lips. (x, y) and size are the priest's own.
-const horn = (x, y, size) => shaded(["#f3e2ba", "#d9b780", "#a97a45"], (bone) => `<g transform="translate(${x + size * 0.1} ${y - size * 0.675}) scale(${size / 136}) rotate(-24)"><path d="M-2 -1 C 5 9, 20 11, 29 -14 L 43 -10 C 35 19, 9 23, -3 4 Z" fill="${bone}" stroke="#5b3a1e" stroke-width="2" stroke-linejoin="round"/><path d="M8 9 l 4 7 M16 8 l 5 8 M23 2 l 9 5" stroke="#8a5f33" stroke-width="1.2" fill="none"/><ellipse cx="36" cy="-12" rx="7.4" ry="2.8" transform="rotate(16 36 -12)" fill="#5b3a1e"/></g>`);
+const horn = (x, y, size) => `<g transform="translate(${x} ${y}) scale(${size / 40})">${prop("jericho_horn", -2.8, -40.7, 24.5, 22.4)}</g>`;
 const priest = (x, y, size, options) => [put("priest_marching", x, y, size, options), paint(horn(x, y, size))];
 // The sound, going out from a horn again and again.
 const sound = (seconds, x, y, start, times = 5) =>

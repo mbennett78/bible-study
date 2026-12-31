@@ -1,9 +1,9 @@
 // The story of baby Moses (Exodus 1:1 to 2:10): the brickyard in Egypt, the brave midwives, and the
 // covered basket among the reeds, which stays shut until Pharaoh's daughter opens it (2:6).
 import { seenFrom } from "./camera.js";
-import { backdrop, paint, put, someone, together } from "./picture-book.js";
+import { backdrop, changes, paint, put, someone, together } from "./picture-book.js";
 import { ease, fromTo, timeline, walking } from "./real-motion.js";
-import { shaded } from "./scenery.js";
+import { shaded, prop } from "./scenery.js";
 
 const LEFT = { flip: true };
 const AIR = { shade: false };
@@ -100,7 +100,7 @@ const hidden = () => ({
   parts: [
     seenFrom([190, 104, 1.05], [172, 112, 1.34], [
       backdrop("home_night"),
-      put("young_woman_plum_with_baby", 150, 194, 122, { loop: "breathe" }),
+      ...changes("young_woman_plum_with_baby", "moses_mother_worried", 150, 36, { size: 122, y: 194 }),
       put("girl_standing", 226, 196, 88, { ...LEFT, loop: "breathe", wait: 1.5 }),
     ]),
     paint(mood("#141a3c", 0, 0.45)),
@@ -108,7 +108,7 @@ const hidden = () => ({
 });
 
 const TARS = 11;
-const tarPot = shaded(["#a8683c", "#7c4a2c", "#4f2c18"], (clay) => `<ellipse cx="276" cy="190" rx="25" ry="4.500" fill="#2b170c" opacity=".3"/><path d="M256 164 C 250 192, 302 192, 296 164 Z" fill="${clay}" stroke="#4b2a15" stroke-width="1.600"/><ellipse cx="276" cy="164" rx="20" ry="5.400" fill="#1d1410" stroke="#4b2a15" stroke-width="1.600"/><path d="M284 164 L302 138" stroke="#8a5a2e" stroke-width="3.400" stroke-linecap="round"/>`);
+const tarPot = prop("tar_pot", 247, 134, 59, 64.5);
 const makesTheBasket = () => ({
   seconds: TARS,
   parts: [

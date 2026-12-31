@@ -3,7 +3,7 @@
 import { net } from "./nets-full-of-fish.js";
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { ease, fromTo, timeline } from "./real-motion.js";
-import { shine, sun, bareTable, wheat } from "./scenery.js";
+import { shine, sun, bareTable, wheat, prop } from "./scenery.js";
 
 const LEFT = { flip: true };
 const still = { loop: "" };
@@ -88,7 +88,7 @@ export const yeast = () => [
 
 // "When it was full, the men pulled it ashore. Then they sat down and sorted the good fish into
 // containers." (13:48)
-const basket = (x, y) => `<path d="M${x - 25} ${y - 24} L ${x - 19} ${y} Q ${x} ${y + 5} ${x + 19} ${y} L ${x + 25} ${y - 24} Q ${x} ${y - 16} ${x - 25} ${y - 24} Z" fill="#c08a4a" stroke="#6b431f" stroke-width="1.800" stroke-linejoin="round"/>${[-15, -9, -3].map((d) => `<path d="M${x - 25 - d / 6} ${y + d} q ${x > 0 ? 25 : 25} 7 ${50 + d / 3} 0" fill="none" stroke="#7d5226" stroke-width="1.200"/>`).join("")}`;
+const basket = (x, y) => prop("paul_basket", x - 31, y - 29, 62, 37);
 export const SORTS = 12;
 export const sortsFish = () => {
   const tosses = [[158, 190, 2], [186, 194, 4.8], [204, 188, 7.6]];

@@ -4,7 +4,6 @@
 // the next page the Philistines run away and Israel is glad.
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { MOMENT, fromTo, puff, radians, shaking, timeline } from "./real-motion.js";
-import { fallenGiant } from "./scenery.js";
 
 const INK = "#5b3a1e";
 // When each thing happens, in seconds.
@@ -96,7 +95,7 @@ const crackedGround = (x, y) => {
   return `<g transform="translate(${x} ${y})" stroke-linecap="round" stroke-linejoin="round" fill="none">
     <ellipse rx="112" ry="27" fill="#8a5f38" opacity=".35"/><ellipse cy="2" rx="101" ry="22" fill="#6e4829" opacity=".4"/>
     <path d="M-110 3 C -96 34, 96 34, 110 3" stroke="#f0cf94" stroke-width="2.4" opacity=".8"/>
-    <path d="${cracks}" stroke="#f0cf94" stroke-width="4" opacity=".55" transform="translate(.6 1.4)"/><path d="${cracks}" stroke="#4a2e18" stroke-width="2.2"/></g>`;
+    <path d="${cracks}" stroke="#f0cf94" stroke-width="2.6" opacity=".5" transform="translate(.5 1.1)"/><path d="${cracks}" stroke="#6b4426" stroke-width="1.3" opacity=".85"/></g>`;
 };
 const dustAt = (...where) => puff(THROW_SECONDS, ...where, THUD - 0.12);
 
@@ -119,7 +118,8 @@ function giant(x, y, size) {
   ];
 }
 
-const DOWN = [257, 191, 0.92]; // between his feet, once he lies there, and his size
+// He lies facedown, his head toward David.
+const giantLies = (options) => paint('<ellipse cx="258" cy="178" rx="92" ry="17" fill="#3a2414" opacity=".32"/><image href="img/kids/goliath_down.webp" x="166" y="116" width="184" height="73.9"/>', options);
 const MIDDLE = [257, 157];
 const hidden = [0, 0, 0];
 
@@ -130,7 +130,7 @@ export const stoneHits = () => [
       backdrop("ancient_battle_armies_distance"),
       paint(crackedGround(...MIDDLE), { held: hidden, at: appears(THUD) }),
       ...giant(284, 192, 168),
-      paint(fallenGiant(...DOWN), { held: hidden, at: appears(THUD) }),
+      giantLies({ held: hidden, at: appears(THUD) }),
       dustAt([[170, 168, 17], [150, 176, 13], [188, 176, 15]], [170, 172], [-34, -6], 1.5),
       dustAt([[318, 168, 17], [340, 176, 13], [300, 176, 15]], [318, 172], [30, -6], 1.5),
       dustAt([[206, 150, 21], [238, 140, 25], [272, 146, 23], [224, 172, 18], [258, 174, 20], [290, 168, 17]], [246, 168], [0, -10], 1.45),
@@ -163,7 +163,7 @@ export const giantIsDown = () => [
       together([backdrop("valley_philistines", { pace: "linear", at: crowd([...fromTo(0, 5.6, 112), FALL_SECONDS], (t) => fleeing(Math.min(t, 5.5))) })], { within: OVER_THE_HILL }),
       backdrop("valley_israel_glad", { pace: "linear", at: crowd([0, 1.6 - MOMENT, ...fromTo(1.6, 7.2, 100), FALL_SECONDS], cheering) }),
       paint(crackedGround(...MIDDLE)),
-      paint(fallenGiant(...DOWN)),
+      giantLies(),
       someone("david_determined_sling", 96, { size: 112 }),
       paint(`<g transform="translate(211 193)">${PEBBLE}</g>`),
     ],

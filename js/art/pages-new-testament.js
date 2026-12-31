@@ -1138,7 +1138,7 @@ const lazarus = (chapter) =>
 
 // Rich people give large amounts; a poor widow gives two small coins, all she has (Mark 12:41-44).
 const coin = (x, y) =>
-  `<circle cx="${x}" cy="${y}" r="4" fill="#c9853c" stroke="#5b3a1e" stroke-width="1.6"/>`;
+  `<image href="img/kids/copper_coin.webp" x="${x - 5.5}" y="${y - 5.5}" width="11" height="11"/>`;
 const mite = (chapter) =>
   storybook(
     chapter,

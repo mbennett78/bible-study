@@ -2,7 +2,7 @@
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { music } from "./friends-in-the-fire.js";
 import { MOMENT, strides, timeline, traveling, walking } from "./real-motion.js";
-import { shine } from "./scenery.js";
+import { shine, prop } from "./scenery.js";
 
 const LEFT = { flip: true };
 const still = { loop: "" };
@@ -25,7 +25,7 @@ export const mordecaiWalksBy = scene(13, GATE,
   walking(13, [put("man_green", 60, 196, 116, still)], [[0.4, 60, 196], [8.5, 268, 196]], { step: 0.6, hop: 1.4, held: [120, 0] }),
 );
 
-const CROWN = `<g stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"><path d="M-22 6 L -26 -12 L -13 -3 L 0 -18 L 13 -3 L 26 -12 L 22 6 Q 0 12 -22 6 Z" fill="#f0bf3c"/><circle cx="0" cy="-3" r="3.4" fill="#7b4fa3"/><circle cx="-13" cy="1" r="2" fill="#c5342b"/><circle cx="13" cy="1" r="2" fill="#c5342b"/></g>`;
+const CROWN = prop("crown", -30, -22, 60, 35);
 const CROWNED = 6;
 const QUEEN = 240;
 const crownAt = (t) => {
@@ -52,7 +52,7 @@ export const estherGoesIn = scene(13, THRONE,
   walking(13, [put("esther_worried", 410, 196, 116, { ...still, ...LEFT })], [[0.6, 410, 196], [8.4, 262, 196]], { step: 0.95, hop: 1, held: [-148, 0] }),
 );
 
-const SCEPTER = `<g stroke="${INK}" stroke-width="1.400" stroke-linejoin="round"><path d="M-2.400 14 V -40 h4.800 V 14 Z" fill="#e9b638"/><circle cx="0" cy="-46" r="7" fill="#f6d257"/><path d="M-5 -38 h10" stroke-width="2.600"/></g>`;
+const SCEPTER = prop("scepter", -11, -57, 22, 75);
 const FIST = `<g stroke="${INK}" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round"><path d="M-8 3 Q -7 -6 0 -6.500 Q 7 -6.500 7 0 Q 7 6 0 6.500 Q -6 7 -8 3 Z" fill="#dd9f63"/><path d="M1 -2.600 h5.400 M1 1.200 h5.600" fill="none"/></g>`;
 const HAND = [161, 126];
 // He holds it out, she comes near and stops, and then she puts out her hand and touches its tip.

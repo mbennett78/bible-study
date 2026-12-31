@@ -108,19 +108,6 @@ export const buddingStaff = (x, y) => {
 // A painted tent, open at the front; `night` dims it for a dark scene.
 export const tent = (x, y, s = 1, night = false) => place(x, y, s, `<ellipse cx="0" cy="-3" rx="78" ry="6" fill="#3a2414" opacity=".2"/><image href="img/kids/tent.webp" x="-80" y="-114" width="160" height="119"${night ? ' style="filter:brightness(.62) saturate(.85)"' : ""}/>`);
 
-// Goliath after he falls facedown (1 Samuel 17:49), seen from behind his feet: the soles of his sandals,
-// his cape over his back, his arms flung out and the back of his helmet. x, y: between his feet.
-export const fallenGiant = (x, y, s = 1) => {
-  const both = (half) => `${half}<g transform="scale(-1 1)">${half}</g>`;
-  const edge = `stroke="${INK}" stroke-width="1.7" stroke-linejoin="round"`; // finer, to match the painted people
-  const [skin, hair, leather] = ["#e6ac7c", "#4a2f20", "#6a452c"];
-  const arm = `<path d="M-40 -56 C -58 -66, -74 -62, -88 -52 L -80 -36 C -68 -42, -56 -40, -42 -34 Z" fill="${skin}" ${edge}/><path d="M-70 -61 L -90 -51 L -82 -35 L -64 -42 Z" fill="${leather}" ${edge}/><path d="M-88 -52 C -100 -54, -108 -46, -104 -38 C -102 -30, -90 -28, -81 -36 Z" fill="${skin}" ${edge}/><path d="M-104 -42 l 9 3 M-101 -35 l 9 0" stroke="#5b3a1e" stroke-width="1.6" stroke-linecap="round"/>`;
-  const curls = `<circle cx="-24" cy="-74" r="9" fill="${hair}" ${edge}/><circle cx="-29" cy="-64" r="8" fill="${hair}" ${edge}/>`;
-  const foot = `<path d="M-36 -34 C -36 -46, -10 -46, -10 -34 L -12 -14 H -34 Z" fill="${skin}" ${edge}/><path d="M-36 -33 C -28 -28, -18 -28, -10 -33" fill="none" stroke="${leather}" stroke-width="5"/><g transform="rotate(-9 -24 -10)"><path d="M-24 -32 C -13 -32, -13 -20, -14 -13 C -10 -6, -9 5, -24 5 C -39 5, -38 -6, -34 -13 C -35 -20, -35 -32, -24 -32 Z" fill="#8a5a34" ${edge}/><path d="M-24 -27 C -18 -27, -18 -19, -19 -13 C -16 -6, -15 0, -24 0 C -33 0, -32 -6, -29 -13 C -30 -19, -30 -27, -24 -27 Z" fill="#a8733f"/><path d="M-28 -20 h8 M-29 -6 h10" stroke="#8a5a34" stroke-width="1.8" stroke-linecap="round"/></g>`;
-  const strips = [-42, -28, -14, 0, 14, 28].map((at) => `<path d="M${at} -44 h14 l 1 18 q -8 6, -16 0 Z" fill="${leather}" ${edge}/>`).join("");
-  return place(x, y, s, `<ellipse cx="0" cy="-33" rx="100" ry="6" fill="#3a2414" opacity=".28"/><ellipse cx="0" cy="1" rx="46" ry="6" fill="#3a2414" opacity=".28"/>${both(arm)}${both(curls)}${shaded(["#d3a755", "#a87b34", "#7a5524"], (bronze) => `<path d="M-25 -66 C -27 -104, 27 -104, 25 -66 Z" fill="${bronze}" ${edge}/><path d="M-4 -94 h8 v28 h-8 Z" fill="${bronze}" ${edge}/>`)}${shaded(["#a5433a", "#873029", "#5f1f1c"], (cape) => `<path d="M-46 -62 C -30 -80, 30 -80, 46 -62 C 54 -52, 54 -42, 52 -36 C 30 -28, -30 -28, -52 -36 C -54 -42, -54 -52, -46 -62 Z" fill="${cape}" ${edge}/>`)}<path d="M-26 -70 C -32 -56, -32 -46, -30 -40 M0 -74 V -46 M26 -70 C 32 -56, 32 -46, 30 -40" fill="none" stroke="#4e1815" stroke-width="2.2" stroke-linecap="round" opacity=".5"/>${strips}<path d="M-46 -46 C -20 -40, 20 -40, 46 -46" fill="none" stroke="#5b3a1e" stroke-width="7" stroke-linecap="round"/><path d="M-46 -46 C -20 -40, 20 -40, 46 -46" fill="none" stroke="#7d5433" stroke-width="4" stroke-linecap="round"/>${both(foot)}`);
-};
-
 // A strong city wall, `w` wide, with a gate.
 export const cityWall = (x, y, w = 200, h = 84, gate = true) => {
   const teeth = "h10 v10 h10 v-10 ".repeat(Math.round(w / 20));
@@ -200,3 +187,6 @@ export const pit = (x, y, wide) => {
   });
   return `<ellipse cx="${x}" cy="${y}" rx="${wide / 2}" ry="${tall / 2 + 3}" fill="#6b4726"/><ellipse cx="${x}" cy="${y + 3}" rx="${wide * 0.45}" ry="${tall / 2 - 1}" fill="#2e1c0e"/>${rim.join("")}`;
 };
+
+// A small painted thing (img/kids/prop_<name>.webp) in the box it is meant to fill.
+export const prop = (name, x, y, width, height) => `<image href="img/kids/prop_${name}.webp" x="${x}" y="${y}" width="${width}" height="${height}"/>`;

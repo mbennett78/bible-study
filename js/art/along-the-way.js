@@ -47,6 +47,15 @@ export const takeAwayTheStone = () => {
   ];
 };
 
+// "Even the dogs came and licked his sores." (Luke 16:21) The rich man looks away.
+export const dogsCome = () => [
+  backdrop("village_road"),
+  strides(WALK, "dog", [[0.8, -40, 192], [5, 78, 188]], 82, { step: 0.3, held: [118, -4] }),
+  strides(WALK, "dog", [[1.8, 236, 160], [5.6, 206, 184]], 72, { step: 0.3, flip: true, held: [-30, 24] }),
+  someone("sick_man_sitting_begging", 146, { size: 104 }),
+  someone("rich_young_man", 300, { size: 114 }),
+];
+
 // "The hired hand is not the shepherd. When he sees the wolf coming, he runs away." (John 10:12)
 export const wolfComes = () => {
   const [sees, gone] = [4.2, 7.4];

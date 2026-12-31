@@ -1,10 +1,10 @@
 // The iron ax head falls into the Jordan, and floats (2 Kings 6:5-7).
+import { prop } from "./scenery.js";
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { MOMENT, foam, fromTo, splash, timeline } from "./real-motion.js";
 
 const LEFT = { flip: true };
-const EDGE = 'stroke="#4a3220" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"';
-const IRON = `<path d="M-12 -7 C -4 -5, 3 -6, 10 -11 C 15 -5, 15 7, 10 13 C 3 7, -4 6, -12 8 Z" fill="#8f979d" ${EDGE}/><path d="M9 -8 C 12 -3, 12 5, 9 10" fill="none" stroke="#dfe5e8" stroke-width="2"/><ellipse cx="-7" cy="0" rx="2.4" ry="4.6" fill="#4a3a30"/>`;
+const IRON = prop("iron_axe", -16, -15, 33.8, 32);
 const HANDLE = `<path d="M0 6 C 1 -10, -1 -24, 1 -38" fill="none" stroke="#4a2c18" stroke-width="6" stroke-linecap="round"/><path d="M0 6 C 1 -10, -1 -24, 1 -38" fill="none" stroke="#a8703c" stroke-width="3.6" stroke-linecap="round"/>`;
 const WATER = [184, 104]; // where it falls in
 const arc = (from, to, high, start, end) => (t) => {

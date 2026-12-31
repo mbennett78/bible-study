@@ -3,7 +3,7 @@
 import { CLOSE, DECK, DIP, WHOLE, aboard, drawn, heaving, onTheWaves, over, quietSea, sailing, storm } from "./jonah-at-sea.js";
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { MOMENT, ease, foam, fromTo, springs, splash, timeline, walking } from "./real-motion.js";
-import { beam, shadow, shine } from "./scenery.js";
+import { beam, shadow, shine, prop } from "./scenery.js";
 
 const LEFT = { flip: true };
 const air = { shade: false };
@@ -49,7 +49,7 @@ const angelComes = () => {
 const beBrave = () => storm(near([["youth_rust", 450], ["paul", 660, { size: 110 }], ["soldier_standing", 860, LEFT], ["sailor_worried", 1040, LEFT]], 100), CLOSE);
 
 // "They dropped four anchors from the stern and prayed for daybreak." The stern is where the little house is.
-const ANCHOR = `<g fill="none" stroke="#3c3a3d" stroke-width="3.4" stroke-linecap="round"><path d="M0 -17 V 5 M-6 -11 H 6 M-10 -3 C -9 7, 9 7, 10 -3"/><circle cx="0" cy="-20" r="2.6" stroke-width="2.200"/></g>`;
+const ANCHOR = prop("anchor", -14, -26.6, 28, 35.6);
 const anchorsDrop = () => {
   const drops = [[1.2, 66], [2.6, 46], [4, 88], [5.4, 28]];
   const from = 122;

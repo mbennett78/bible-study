@@ -4,7 +4,7 @@ import { feast, seated } from "./pages-short-stories.js";
 import { herds } from "./scenery.js";
 
 const LEFT = { flip: true };
-const ASHES = `<path d="M8 203 C 12 190, 32 192, 42 183 C 60 188, 76 176, 98 181 C 120 174, 136 184, 152 184 C 170 188, 188 192, 192 203 Z" fill="#a39a93" stroke="#6d625b" stroke-width="1.4" stroke-linejoin="round"/><path d="M32 195 q 6 -3 12 0 M54 190 q 7 -3 13 0 M134 191 q 6 -3 12 0 M160 196 q 6 -3 11 0" fill="none" stroke="#d3ccc6" stroke-width="1.6" stroke-linecap="round"/>`;
+const ASHES = `<image href="img/kids/ash_heap.webp" x="4" y="160" width="192" height="50"/>`;
 const HERD = [["camel", 156, 98, { y: 184 }], ["ox", 244, 88, { y: 186 }], ["donkey", 322, 78, { y: 188, flip: true }], ["lamb", 112, 48, { y: 198 }]];
 
 export const JOB = {
