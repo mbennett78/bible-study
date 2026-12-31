@@ -7,8 +7,6 @@ import { beam, shadow, shine, starlight, tent, prop } from "./scenery.js";
 const LEFT = { flip: true };
 const still = { loop: "" };
 const FAR = 300;
-const INK = "#4a2c18";
-const edge = `stroke="${INK}" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"`;
 const at = (place, ...parts) => [backdrop(place), ...parts];
 const CAMP = "wilderness_desert_road";
 const HILLS = "hill_country_olive_fig_trees";
@@ -20,9 +18,8 @@ const bow = (x, y, turn = 14) => paint(`<g transform="translate(${x} ${y}) rotat
 const STEAM = `<path d="M-9 0 C -15 -8, -4 -14, -10 -24 M1 -3 C -5 -12, 7 -17, 1 -29 M11 0 C 5 -8, 17 -14, 11 -23" fill="none" stroke="#fffaf0" stroke-width="2.6" stroke-linecap="round" opacity=".7"/>`;
 const bowl = (stew = "stew_bowl") => prop(stew, -19, -15.6, 38, 27.6);
 const pot = (x, y) => [
-  put("campfire", x, y + 4, 46, still), paint(shine(x, y - 8, 52, "#ffb545", 0.55), { loop: "glow" }),
-  paint(`<g transform="translate(${x} ${y - 22})"><path d="M-22 -12 H 22 C 26 8, 14 18, 0 18 C -14 18, -26 8, -22 -12 Z" fill="#5d5049" ${edge}/><ellipse cx="0" cy="-12" rx="23" ry="6" fill="#b5502a" ${edge}/><path d="M-9 -13 h3 M1 -11 h3 M9 -13.5 h3" stroke="#f0b45c" stroke-width="2" stroke-linecap="round"/></g>`),
-  paint(`<g transform="translate(${x} ${y - 38})">${STEAM}</g>`, { loop: "drift" }),
+  paint(shine(x, y - 14, 56, "#ffb545", 0.5), { loop: "glow" }), paint(prop("stew_pot", x - 36, y - 45, 72, 56)),
+  paint(`<g transform="translate(${x - 2} ${y - 38})">${STEAM}</g>`, { loop: "drift" }),
 ];
 const HUNT = 11;
 const growUp = () => at(HILLS,

@@ -3,7 +3,7 @@
 import { DESERT_ROAD, downTheRoad } from "./on-the-road.js";
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { fromTo, MOMENT, onFoot, splash, timeline, walking } from "./real-motion.js";
-import { beam, dreamCloud, shine, table, tent, prop } from "./scenery.js";
+import { beam, dreamCloud, shine, tent, prop } from "./scenery.js";
 
 const LEFT = { flip: true };
 const air = { shade: false };
@@ -22,12 +22,12 @@ const longTrip = () => downTheRoad(ROAD, DESERT_ROAD, [["camel_saddled", 46, 104
 const COMES = 11;
 const comesWithJar = () => at(WELL, evening,
   put("camel_saddled", 322, 184, 96, { loop: "breathe" }), someone("abrahams_servant_amazed", 254, { y: 194, size: 112, ...LEFT }),
-  walking(COMES, [jar(-58, 128, 40), ...onFoot(COMES, "rebekah", -40, 194, 108, [0.4, 6])], [[0.4, -40, 194], [6, 126, 194]], { step: 0.6, hop: 1.2, held: [166, 0] }),
+  walking(COMES, onFoot(COMES, "rebekah_jar", -40, 194, 108, [0.4, 6]), [[0.4, -40, 194], [6, 126, 194]], { step: 0.6, hop: 1.2, held: [166, 0] }),
 );
 
 // The drinking trough, and the water that rises in it each time she pours.
 const TROUGH = [236, 176];
-const trough = put("stone_trough", TROUGH[0], 196, 96, { ...still, shade: false });
+const trough = put("stone_trough", TROUGH[0], 197, 82, { ...still, shade: false });
 // She fills the jar at the spring, runs over, pours it out, and runs back for more (24:20).
 const WATERS = 14;
 const RUNS = [[0.6, 2.4], [6.6, 8.4]]; // from the spring to the trough
@@ -37,22 +37,23 @@ const watersCamels = () => {
   const move = timeline(WATERS);
   const run = ([from, to], left) => {
     const [a, b] = left ? [pours, spring] : [spring, pours];
-    const goes = walking(WATERS, [jar(a + (left ? 16 : -16), 132, 36), ...onFoot(WATERS, "rebekah", a, 194, 104, [from, to], left ? LEFT : {})], [[from, a, 194], [to, b, 194]], { step: 0.44, hop: 2.4, held: [0, 0, 0] });
+    const goes = walking(WATERS, onFoot(WATERS, "rebekah_jar", a, 194, 104, [from, to], left ? LEFT : {}), [[from, a, 194], [to, b, 194]], { step: 0.44, hop: 2.4, held: [0, 0, 0] });
     // She is seen only from the moment she starts until she is there.
     const seen = (t) => (t > from && t <= to ? 1 : 0);
     const steps = [0, from, from + MOMENT, ...fromTo(from, to, Math.round((to - from) * 10)).slice(1), to + MOMENT, WATERS];
     return { ...goes, at: timeline(WATERS)(steps, (t) => { const s = Math.min(1, Math.max(0, (t - from) / (to - from))); const beat = (t / 0.44) * Math.PI; return [(b - a) * s, -2.4 * Math.abs(Math.sin(beat)), seen(t), 1, 2.6 * Math.sin(beat)]; }) };
   };
   const rests = [[0, RUNS[0][0], spring], [RUNS[0][1], BACK[0][0], pours], [BACK[0][1], RUNS[1][0], spring], [RUNS[1][1], BACK[1][0], pours], [BACK[1][1], WATERS, spring]];
-  const waits = rests.map(([from, to, x], i) => put("rebekah_standing", x, 194, 104, { ...(x === spring ? LEFT : {}), loop: "", held: [0, 0, i === 1 ? 1 : 0], at: move([0, from, from + MOMENT, to, to + MOMENT, WATERS], (t) => [0, 0, (t > from || !from) && t <= to ? 1 : 0]) }));
-  const tips = [RUNS[0][1], RUNS[1][1]].map((from) =>
-    jar(pours + 24, 160, 34, { around: [pours + 18, 148], pace: "linear", held: [0, 0, 0], at: move([0, from, from + MOMENT, from + 0.6, from + 1.9, from + 2.15, from + 2.2, WATERS], (t) => [0, 0, t > from && t < from + 2.18 ? 1 : 0, 1, t < from + 0.4 || t > from + 2 ? 0 : 92]) }));
-  const pour = [RUNS[0][1], RUNS[1][1]].map((from) =>
-    paint(`<path d="M${pours + 38} 146 C ${pours + 47} 148, ${pours + 48} 156, ${pours + 47} 164 h7 C ${pours + 56} 154, ${pours + 52} 143, ${pours + 40} 141 Z" fill="#8fd3e6" stroke="#4f9fb4" stroke-width="1"/>`, { held: [0, 0, 0], at: move([0, from + 0.6, from + 0.75, from + 1.8, from + 1.9, WATERS], (t) => [0, 0, t > from + 0.7 && t < from + 1.85 ? 1 : 0]) }));
+  // At the trough she tips the jar first, and then stands with it on her shoulder again.
+  const POURS = 2.2;
+  const tips = (x, from) => x === pours && [from, from + POURS];
+  const between = (name, x, from, to, shown) => put(name, x, 194, 104, { ...(x === spring ? LEFT : {}), ...still, held: [0, 0, shown ? 1 : 0], at: move([...new Set([0, from, from + MOMENT, to, to + MOMENT, WATERS])], (t) => [0, 0, (t > from || !from) && t <= to ? 1 : 0]) });
+  const waits = rests.map(([from, to, x]) => between("rebekah_jar_walk_a", x, tips(x, from) ? from + POURS : from, to));
+  const pouring = RUNS.map(([, from], i) => between("rebekah_pours", pours, from, from + POURS, i === 0));
   return at(WELL, evening,
     put("camel_saddled", 252, 168, 88, { loop: "nod", wait: 1 }), put("camel_saddled", 324, 188, 108, { loop: "nod", wait: 3 }),
-    trough, run(RUNS[0]), run(BACK[0], true), run(RUNS[1]), run(BACK[1], true), ...waits, ...pour, ...tips,
-    ...splash(WATERS, [TROUGH[0] - 6, 162], [RUNS[0][1], RUNS[1][1]].map((from) => from + 0.9), { high: 16, wide: 22, drops: 8 }),
+    trough, run(RUNS[0]), run(BACK[0], true), run(RUNS[1]), run(BACK[1], true), ...waits, ...pouring,
+    ...splash(WATERS, [TROUGH[0] - 26, 163], [RUNS[0][1], RUNS[1][1]].map((from) => from + 0.9), { high: 16, wide: 22, drops: 8 }),
   );
 };
 
@@ -93,7 +94,7 @@ const PAGES = [
   { from: 22, words: "The servant gives her a gold ring and two gold bracelets. He asks who her father is. She is from Abraham’s own family!", seconds: GIVES, parts: at(WELL, evening, put("camel_saddled", 322, 184, 100, { loop: "breathe" }), someone("rebekah_laughing", 130, { y: 194, size: 110 }), someone("abrahams_servant_joyful", 228, { y: 194, size: 114, ...LEFT }), paint(shine(194, 122, 22, "#ffe9a8", 0.9), { loop: "glow" }), paint(`<g transform="translate(194 122) scale(.9)">${GIFTS}</g>`)) },
   { from: 26, words: "He bows down and thanks God. The LORD has led him all the way to the right place.", seconds: 11, parts: at(WELL, evening, put("camel_saddled", 306, 186, 104, { loop: "breathe" }), paint(beam(180, 150), { loop: "glow" }), someone("abrahams_servant_praying", 180, { y: 195, size: 116 })) },
   { from: 28, words: "Rebekah runs home to tell her family all about it. Her brother Laban hurries out to bring the servant to their house.", seconds: HOME, parts: runsHome() },
-  { from: 33, words: "They give him food, but he will not eat yet. First he tells them how God answered his prayer.", seconds: 11, parts: at("home_room", someone("man_green", 66, { y: 180, size: 110 }), someone("rebekah_standing", 130, { y: 180, size: 104 }), someone("abrahams_servant_joyful", 226, { y: 180, size: 112, ...LEFT }), someone("old_woman_standing", 308, { y: 180, size: 104, ...LEFT }), paint(table(184, 198, 250))) },
+  { from: 33, words: "They give him food, but he will not eat yet. First he tells them how God answered his prayer.", seconds: 11, parts: at("home_room", someone("man_green", 66, { y: 180, size: 110 }), someone("rebekah_standing", 130, { y: 180, size: 104 }), someone("abrahams_servant_joyful", 226, { y: 180, size: 112, ...LEFT }), someone("old_woman_standing", 300, { y: 180, size: 104, ...LEFT }), put("feast_table", 180, 207, 270, { ...air, ...still })) },
   { from: 50, words: "This is from the LORD, they say. Rebekah may go with you and marry Isaac! The servant gives them beautiful presents.", seconds: 11, parts: at("home_room", someone("old_man_joyful", 54, { size: 108 }), someone("man_green", 122, { size: 112 }), someone("rebekah_joyful", 206, { size: 108 }), put("silver_coins", 252, 196, 34, still), someone("abrahams_servant_joyful", 306, { size: 114, ...LEFT })) },
   { from: 58, words: "In the morning they ask Rebekah, “Will you go with this man?” “I will go,” she says.", seconds: 11, parts: at("home_room_2", someone("old_woman_standing", 62, { size: 108 }), someone("man_green", 130, { size: 112 }), someone("rebekah_hands_folded", 214, { size: 110, ...LEFT }), someone(SERVANT, 302, { size: 114, ...LEFT })) },
   { from: 61, words: "So Rebekah says goodbye to her family. She rides away on a camel, all the way to a new land.", seconds: ROAD, parts: ridesAway() },
