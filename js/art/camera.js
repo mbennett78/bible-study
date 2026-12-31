@@ -76,8 +76,9 @@ function closeTo(parts) {
   return zoom < 1.14 ? undefined : [(left + right) / 2, 200, zoom];
 }
 // Pages in the same place take turns: the whole place, and then its people from close by, so a talk that goes on
-// for some pages isn't seen from one spot all the time.
+// for some pages isn't seen from one spot all the time. When Jesus puts His hand on someone, that is always seen
+// from close by.
 export function comeNear(parts, seenWhole) {
-  const closer = seenWhole && closeTo(parts);
+  const closer = (seenWhole || parts.some(({ name }) => name === "jesus_heals")) && closeTo(parts);
   return closer ? [{ group: parts, around: [180, 100], at: { 0: view(closer) } }] : parts;
 }

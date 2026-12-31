@@ -3,6 +3,9 @@
 //   "BOOK.chapter": [[first verse, words, painted place, people and things, options] ...], drawn like a
 //   one-scene story (js/art/pages-short-stories.js)
 // `starts` says where the first page of the older story starts now, when new pages come before it.
+import { backdrop } from "./picture-book.js";
+import { seenFrom } from "./camera.js";
+import { touches } from "./he-touches-them.js";
 import { elijahSeesRain, farmerWaits, homeAgain, seedGrows } from "./the-prophets.js";
 import { GROWING } from "./growing-books.js";
 import { WALK, asksTheReader, runsUp, sitsWithHim, takeAwayTheStone, tellsTheGoodNews, toEmmaus, toJerusalem } from "./along-the-way.js";
@@ -3289,9 +3292,8 @@ const MORE_SCENES = {
         "Jesus puts His hands on the children and blesses them.",
         "flat_roof_home",
         [
-          ["girl_joyful", 114, 86, { hops: true }],
-          ["jesus", 178, 122],
-          ["boy_standing", 236, 84, { ...LEFT, hops: true, start: 2 }],
+          ["girl_joyful", 104, 86],
+          ...touches(166, "boy_standing", 84, { by: 40 }),
           ["young_woman_joyful_gold", 300, 106, LEFT],
         ],
         { light: 178 },
@@ -3432,8 +3434,8 @@ const MORE_SCENES = {
         "hill_country_olive_fig_trees",
         [
           ["jesus_adult_solemn", 104, 120],
-          ["man_green_sad", 216, 110, { ...LEFT, bows: true }],
-          ["boy_scared", 284, 82, LEFT],
+          ["father_kneeling_worried", 206, 122, { bows: true }],
+          ["boy_troubled", 288, 82, LEFT],
         ],
       ],
       [
@@ -3936,11 +3938,17 @@ const MORE_SCENES = {
         "Jesus goes from town to town, telling the good news. His twelve disciples go with Him. Mary Magdalene and other women help too.",
         "ancient_city_street",
         [
-          ["jesus", 180, 122],
-          ["peter_open", 78, 110, { comes: -1 }],
-          ["john_apostle", 128, 106, { comes: -1 }],
-          ["young_woman_standing_rust", 246, 106, { ...LEFT, comes: 1 }],
-          ["young_woman_standing_gold", 304, 106, LEFT],
+          ["andrew", 46, 92, { y: 168 }],
+          ["james_son_of_zebedee", 92, 92, { y: 168 }],
+          ["philip_apostle", 138, 92, { y: 168 }],
+          ["thomas", 226, 92, { ...LEFT, y: 168 }],
+          ["matthew", 274, 92, { ...LEFT, y: 168 }],
+          ["man_blue", 322, 92, { ...LEFT, y: 168 }],
+          ["peter_open", 70, 108],
+          ["john_apostle", 122, 104],
+          ["young_woman_standing_rust", 250, 104, LEFT],
+          ["young_woman_standing_gold", 304, 104, LEFT],
+          ["jesus", 184, 122, { talks: true, y: 192 }],
         ],
       ],
       [
@@ -4008,7 +4016,7 @@ const MORE_SCENES = {
         "sea_of_galilee",
         [
           ["jesus_adult_solemn", 122, 120],
-          ["jairus_sad", 238, 108, { ...LEFT, comes: 1, bows: true }],
+          ["jairus_kneeling", 218, 120, { bows: true, start: 1.5 }],
         ],
       ],
       [
@@ -4033,7 +4041,7 @@ const MORE_SCENES = {
         "ancient_city_street",
         [
           ["jesus_adult_solemn", 104, 120, { talks: true, start: 5 }],
-          ["man_green_sad", 210, 108, { ...LEFT, shakes: true }],
+          ["jairus_worried", 204, 110, { ...LEFT, shakes: true }],
           ["youth_rust_sad", 284, 100, { ...LEFT, comes: 1 }],
         ],
         { hush: true },
@@ -4049,8 +4057,8 @@ const MORE_SCENES = {
         "Jesus tells them to give her something to eat. Her mother and father are so amazed!",
         "home_room",
         [
-          ["man_green", 52, 110],
-          ["young_woman_joyful_plum", 112, 104],
+          ["jairus_glad", 52, 112],
+          ["jairus_wife", 112, 104],
           ["girl_joyful", 170, 84, { hops: true }],
           ["bread_on_table", 226, 54, { y: 196, loop: "" }],
           ["jesus", 292, 118, LEFT],
@@ -4124,8 +4132,7 @@ const MORE_SCENES = {
         "That evening the whole town comes to the door, and Jesus heals many sick people.",
         "flat_roof_home",
         [
-          ["jesus", 92, 120],
-          ["sick_man_standing_joyful", 190, 108, { ...LEFT, hops: true }],
+          ...touches(92, "sick_man_sitting_ill", 112, { by: 48, becomes: "sick_man_sitting_begging" }),
           ["young_woman_standing_gold", 252, 104, { ...LEFT, comes: 1 }],
           ["boy_standing", 310, 82, { ...LEFT, comes: 1 }],
         ],
@@ -4144,7 +4151,7 @@ const MORE_SCENES = {
         "hill_country_olive_fig_trees",
         [
           ["jesus_adult_solemn", 118, 120],
-          ["sick_man_standing_worried", 238, 108, { ...LEFT, comes: 1, bows: true }],
+          ["leper_kneeling", 230, 120, { bows: true, start: 1.5 }],
         ],
       ],
       [
@@ -4152,8 +4159,7 @@ const MORE_SCENES = {
         "Jesus cares about him so much. He reaches out and touches him. “I am willing,” He says. “Be clean!” And the man is well!",
         "hill_country_olive_fig_trees",
         [
-          ["jesus", 126, 122, { talks: true }],
-          ["sick_man_standing_joyful", 228, 110, { ...LEFT, hops: true, start: 4 }],
+          ...touches(150, "leper_kneeling", 122, { becomes: "leper_made_well" }),
         ],
         { light: 180 },
       ],
@@ -5686,10 +5692,10 @@ const MORE_SCENES = {
         "Jesus goes with Jairus. A big crowd follows along and presses in all around Him.",
         "ancient_city_street",
         [
-          ["man_green_sad", 60, 108, { goes: 1 }],
-          ["jesus", 138, 118, { goes: 1 }],
-          ["young_woman_standing_gold", 206, 106, { ...LEFT, comes: -1 }],
-          ["man_blue", 266, 108, LEFT],
+          ["young_woman_standing_gold", 44, 104],
+          ["jesus", 124, 120, { comes: -1 }],
+          ["jairus_worried", 196, 110, { comes: -1 }],
+          ["man_blue", 268, 108, LEFT],
           ["old_man_joyful", 322, 106, { ...LEFT, hops: true }],
         ], { many: "calm" },
       ],
@@ -5728,7 +5734,7 @@ const MORE_SCENES = {
           ["girl_ill", 96, 141, { y: 198, loop: "" }],
           ["jesus_adult_solemn", 192, 118, { comes: 1 }],
           ["old_woman_grieving", 256, 100, { ...LEFT, y: 180, bows: true }],
-          ["man_green_sad", 318, 106, LEFT],
+          ["jairus_worried", 322, 108, LEFT],
         ],
       ],
       [
@@ -5739,8 +5745,8 @@ const MORE_SCENES = {
           ["jesus", 70, 118],
           ["girl_joyful", 150, 88, { hops: true }],
           ["bread_on_table", 206, 68, { y: 197, loop: "" }],
-          ["young_woman_joyful_plum", 262, 104, LEFT],
-          ["man_green", 306, 110, { ...LEFT, bows: true }],
+          ["jairus_wife", 262, 104, LEFT],
+          ["jairus_glad", 316, 110, LEFT],
         ],
       ],
     ],
@@ -6213,8 +6219,7 @@ const MORE_SCENES = {
         "People who are blind and people who cannot walk come to Jesus in the temple, and He heals them.",
         "temple_courtyard",
         [
-          ["jesus", 104, 120],
-          ["sick_man_standing_joyful", 190, 108],
+          ...touches(104, "bartimaeus_blind", 112, { becomes: "bartimaeus_sees" }),
           ["old_man_joyful", 252, 106, LEFT],
           ["sick_man_sitting_begging", 316, 94, LEFT],
         ],
@@ -6391,33 +6396,17 @@ const MORE_SCENES = {
       [
         9,
         "The woman is surprised. Jews and Samaritans do not have much to do with each other. “How can You ask for a drink from me, a Samaritan woman?” she says.",
-        "hill_country_olive_fig_trees",
-        [
-          ["jesus_sitting_talking", 156, 106],
-          ["cistern", 226, 72, { y: 194, loop: "" }],
-          ["woman_at_well", 294, 110, { ...LEFT, talks: true }],
-        ],
+        { seconds: 11, parts: [seenFrom([180, 100, 1.1], [276, 76, 1.7], [backdrop("woman_at_jacobs_well")])] },
       ],
       [
         15,
         "“But whoever drinks the water I give him will never thirst,” Jesus says. She wants that water! Then He tells her things about her life that no stranger could know.",
-        "hill_country_olive_fig_trees",
-        [
-          ["jesus_sitting_talking", 156, 106, { talks: true, start: 5 }],
-          ["cistern", 226, 72, { y: 194, loop: "" }],
-          ["woman_at_well", 294, 110, { ...LEFT, talks: true }],
-        ],
+        { seconds: 12, parts: [seenFrom([108, 80, 1.7], [190, 90, 1.15], [backdrop("woman_at_jacobs_well")])] },
       ],
       [
         25,
         "The woman says that she knows the Messiah is coming. Jesus answers, “I who speak to you am He.”",
-        "hill_country_olive_fig_trees",
-        [
-          ["jesus_sitting_talking", 156, 106, { talks: true, start: 5 }],
-          ["cistern", 226, 72, { y: 194, loop: "" }],
-          ["woman_at_well", 294, 110, { ...LEFT, talks: true }],
-        ],
-        { light: 156 },
+        { seconds: 11, parts: [seenFrom([276, 76, 1.75], [100, 76, 1.75], [backdrop("woman_at_jacobs_well")])] },
       ],
       [
         27,

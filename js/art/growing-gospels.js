@@ -1,5 +1,6 @@
 // More pages for the stories of Jesus and His apostles, so that each one has a beginning, a high point
 // and an ending of its own. Written like the pages in growing-books.js, which passes them on.
+import { touches } from "./he-touches-them.js";
 import { feast, seated } from "./pages-short-stories.js";
 import { STORM, theyWakeHim, whoIsThis } from "./the-storm-is-still.js";
 import { CALMS, comesInTheNight, SECONDS, strongWind, windStops } from "./walks-on-the-water.js";
@@ -33,8 +34,7 @@ export const GROWING_GOSPELS = {
         ["peter_open", 306, 108, LEFT],
       ], { light: 92 }],
       [16, "That evening, many more people are brought to Jesus. He heals everyone who is sick.", "hills_dusk", [
-        ["jesus", 98, 122],
-        ["sick_man_standing_joyful", 186, 110, hopsLeft()],
+        ...touches(98, "sick_man_sitting_ill", 112, { by: 48, becomes: "sick_man_sitting_begging" }),
         ["old_woman_standing", 250, 106, comesLeft],
         ["man_green_ill", 316, 104, comesLeft],
       ], { many: "worried" }],
@@ -50,7 +50,7 @@ export const GROWING_GOSPELS = {
         ["leader_gray", 40, 104, { y: 182, shakes: true }],
       ]],
       [18, "A leader bows down in front of Jesus. His daughter has just died. He believes that she will live if Jesus puts His hand on her. Jesus gets up and goes with him.", "village_road", [
-        ["man_green_sad", 138, 108, { bows: true }],
+        ["jairus_kneeling", 132, 118, { ...LEFT, bows: true }],
         ["jesus", 230, 122, LEFT],
         ["peter_open_sad", 306, 106, LEFT],
       ]],
@@ -60,10 +60,9 @@ export const GROWING_GOSPELS = {
         ["old_man_worried", 288, 106, comesLeft],
       ]],
       [29, "Jesus touches their eyes, and they can see! They tell everyone about Him.", "village_road", [
-        ["jesus", 112, 122],
-        ["young_man_standing_blue", 208, 110, hopsLeft()],
+        ...touches(112, "young_man_troubled_blue", 110, { becomes: "young_man_standing_blue" }),
         ["old_man_joyful", 284, 106, hopsLeft(2)],
-      ], { light: 208 }],
+      ], { light: 168 }],
       [35, "Jesus goes to all the towns and villages. He teaches, and He heals the sick. He cares about the people, because they are like sheep without a shepherd.", "hills_dusk", [
         ["jesus", 180, 124],
         ["young_woman_standing_rust", 74, 102],
@@ -108,19 +107,20 @@ export const GROWING_GOSPELS = {
       ]],
       [15, "“Lord, have mercy on my son,” the father says. The boy is suffering. He often falls into the fire or into the water.", "hill_country_olive_fig_trees", [
         ["jesus_adult_solemn", 100, 122],
-        ["man_green_sad", 210, 108, { ...LEFT, bows: true, talks: true }],
-        ["man_blue_sad", 316, 104, LEFT],
+        ["father_kneeling_worried", 204, 120, { y: 190, talks: true }],
+        ["boy_troubled", 282, 80, { ...LEFT, y: 182, shakes: true }],
+        ["man_blue_sad", 334, 100, { ...LEFT, y: 180 }],
       ]],
       [16, "The father has already brought him to Jesus’ disciples, but they could not make him well. “Bring the boy here to Me,” Jesus says.", "hill_country_olive_fig_trees", [
         ["jesus", 98, 122, { talks: true }],
-        ["man_green_sad", 190, 108, LEFT],
-        ["boy_scared", 246, 80, LEFT],
-        ["andrew", 316, 106, { ...LEFT, shakes: true }],
+        ["father_kneeling_worried", 190, 116, { y: 190 }],
+        ["boy_troubled", 258, 80, LEFT],
+        ["andrew", 324, 106, { ...LEFT, shakes: true }],
       ]],
       [17, "“All things are possible to him who believes!” Jesus says. The father cries out, “I do believe; help my unbelief!”", "hill_country_olive_fig_trees", [
         ["jesus", 108, 122, { talks: true }],
-        ["man_green_sad", 212, 110, { ...criesLeft, talks: true, start: 4 }],
-        ["boy_scared", 276, 80, LEFT],
+        ["father_kneeling_worried", 208, 122, { talks: true, start: 4 }],
+        ["boy_troubled", 288, 80, LEFT],
       ], { light: 108 }],
       [19, "Later, when they are alone with Jesus, the disciples ask why they could not help the boy.", "home_room", [
         ["andrew", 82, 110],
@@ -192,9 +192,8 @@ export const GROWING_GOSPELS = {
         ["man_green", 328, 104, LEFT],
       ]],
       [34, "Jesus feels sorry for them and touches their eyes. At once they can see! They get up and follow Him.", "desert_palm_road", [
-        ["sick_man_standing_joyful", 92, 112, { hops: true }],
-        ["young_man_standing_blue", 166, 110, { hops: true, start: 2 }],
-        ["jesus", 262, 122, LEFT],
+        ["sick_man_standing_joyful", 110, 112],
+        ...touches(232, "young_man_troubled_blue", 110, { left: true, becomes: "young_man_standing_blue" }),
       ], { light: 130 }],
     ],
   },
@@ -202,8 +201,7 @@ export const GROWING_GOSPELS = {
     starts: { 30: 38 },
     pages: [
       [5, "He puts His hands on a few sick people and heals them. But He is amazed that the people do not believe.", "ancient_city_street", [
-        ["jesus", 116, 122],
-        ["old_woman_standing", 200, 104, { ...LEFT, bows: true }],
+        ...touches(104, "sick_man_sitting_ill", 112, { by: 48 }),
         ["man_blue", 256, 108, LEFT],
         ["elder_red", 314, 106, LEFT],
       ], { many: "worried" }],
@@ -261,17 +259,16 @@ export const GROWING_GOSPELS = {
         ["andrew", 270, 106, { comes: -1 }],
       ]],
       [33, "Jesus takes him away from the crowd. He puts His fingers in the man’s ears, and He touches his tongue.", "orchard_road", [
-        ["jesus", 146, 122],
-        ["young_man_troubled_blue", 214, 112, LEFT],
-      ], { many: "calm" }],
+        ...touches(152, "kneeling_man_brown", 122),
+      ]],
       [34, "Jesus looks up to heaven. “Ephphatha!” He says. That means, “Be opened!”", "orchard_road", [
         ["jesus", 134, 122, { talks: true }],
-        ["young_man_troubled_blue", 226, 112, LEFT],
+        ["kneeling_man_brown", 222, 122],
       ], { light: 180 }],
       [37, "“He has done all things well!” the people say. “He makes even the deaf hear and the mute speak!”", "sea_of_galilee", [
         ["old_man_joyful", 74, 106, { talks: true }],
         ["young_woman_joyful_gold", 136, 106, { hops: true }],
-        ["young_man_standing_blue", 206, 110, LEFT],
+        ["kneeling_man_glad", 206, 122],
         ["girl_joyful", 262, 82, hopsLeft(2)],
         ["man_green", 322, 104, LEFT],
       ]],

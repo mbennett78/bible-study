@@ -1245,8 +1245,8 @@ const jairus = (chapter) =>
         parts: [
           backdrop("sea_of_galilee"),
           someone("man_blue", 320, { size: 92, flip: true, talks: true }),
-          someone("jesus", 236, { size: 114, flip: true }),
-          someone("man_green_sad", 132, { mood: "cry", size: 106, bows: true }),
+          someone("jesus", 116, { size: 118 }),
+          someone("jairus_kneeling", 214, { size: 118, bows: true, start: 1.5 }),
         ],
       },
       {
@@ -1264,7 +1264,7 @@ const jairus = (chapter) =>
         parts: [
           backdrop("ancient_city_street"),
           someone("man_blue_sad", 320, { size: 98, flip: true, comes: 1 }),
-          someone("man_green_sad", 226, { mood: "cry", size: 106, flip: true, shakes: true }),
+          someone("jairus_worried", 218, { size: 112, flip: true, shakes: true }),
           someone("jesus", 126, { size: 114, talks: true, start: 5 }),
         ],
       },
@@ -1716,8 +1716,8 @@ const mountain = (chapter) =>
         parts: [
           backdrop("hill_country_olive_fig_trees"),
           someone("jesus", 104, { size: 114 }),
-          someone("man_green_sad", 226, { size: 104, flip: true, comes: 1, talks: true }),
-          someone("boy_scared", 292, { size: 78, flip: true, comes: 1 }),
+          someone("father_kneeling_worried", 212, { size: 118, bows: true, start: 1.5 }),
+          someone("boy_troubled", 292, { size: 80, flip: true }),
         ],
       },
       {

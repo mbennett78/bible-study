@@ -1,4 +1,5 @@
 // The New Testament part of the kids' storybooks told page by page. How an entry is written: pages-full-stories.js.
+import { touches } from "./he-touches-them.js";
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { WALK, sheepFollow, wolfComes } from "./along-the-way.js";
 import { abrahamGoes } from "./the-letters.js";
@@ -244,8 +245,7 @@ export const NEW_TESTAMENT = {
         "Jesus goes away from there. Large crowds follow Him, and He heals them all.",
         "sea_of_galilee",
         [
-          ["jesus", 104, 122],
-          ["sick_man_standing_joyful", 196, 110, { ...LEFT, hops: true }],
+          ...touches(104, "sick_man_sitting_ill", 112, { by: 48, becomes: "sick_man_sitting_begging" }),
           ["old_woman_standing", 260, 106, { ...LEFT, comes: 1 }],
           ["girl_joyful", 316, 84, { ...LEFT, hops: true, start: 2 }],
         ], { many: "calm" },
@@ -262,8 +262,7 @@ export const NEW_TESTAMENT = {
         "Jesus heals a man who cannot see or talk, and the crowds are amazed.",
         "village_road",
         [
-          ["jesus", 116, 122],
-          ["sick_man_standing_joyful", 200, 112, { ...LEFT, hops: true }],
+          ...touches(116, "bartimaeus_blind", 114, { becomes: "bartimaeus_sees" }),
           ["young_woman_joyful_gold", 268, 106, { ...LEFT, hops: true, start: 2 }],
           ["old_man_joyful", 324, 106, LEFT],
         ], { many: "glad" },
@@ -339,8 +338,7 @@ export const NEW_TESTAMENT = {
         "Beside the Sea of Galilee, big crowds bring people who cannot walk, see or talk. Jesus heals them.",
         "sea_of_galilee",
         [
-          ["jesus", 108, 122],
-          ["sick_man_standing_joyful", 194, 110, { ...LEFT, hops: true }],
+          ...touches(108, "kneeling_man_brown", 122, { becomes: "kneeling_man_glad" }),
           ["young_woman_joyful_gold", 258, 106, { ...LEFT, comes: 1 }],
           ["old_man_joyful", 316, 106, { ...LEFT, hops: true, start: 2 }],
         ], { many: "calm" },
@@ -675,7 +673,9 @@ export const NEW_TESTAMENT = {
         "sea_of_galilee",
         [
           ["jesus", 138, 122],
-          ["young_man_troubled_blue", 222, 112, { ...LEFT, comes: 1 }],
+          ["kneeling_man_brown", 212, 122],
+          ["man_green_sad", 268, 108, { ...LEFT, talks: true }],
+          ["young_woman_worried_rust", 318, 104, LEFT],
         ],
       ],
       [
@@ -684,7 +684,7 @@ export const NEW_TESTAMENT = {
         "sea_of_galilee",
         [
           ["jesus", 92, 120],
-          ["young_man_standing_blue", 176, 110, { talks: true }],
+          ["kneeling_man_glad", 172, 122, { talks: true }],
           ["man_green", 252, 108, LEFT],
           ["young_woman_joyful_gold", 316, 106, { ...LEFT, hops: true }],
         ],
@@ -740,8 +740,7 @@ export const NEW_TESTAMENT = {
         "Jesus touches the man’s eyes. At first people look like trees walking around! Jesus touches his eyes again, and he sees everything clearly.",
         "river_road",
         [
-          ["jesus", 126, 122],
-          ["young_man_standing_blue", 218, 112, { ...LEFT, hops: true, start: 5 }],
+          ...touches(140, "young_man_troubled_blue", 112, { becomes: "young_man_standing_blue" }),
         ],
         { light: 218 },
       ],
@@ -845,10 +844,9 @@ export const NEW_TESTAMENT = {
         "As the sun goes down, people bring everyone who is sick. Jesus puts His hands on each one and heals them.",
         "hills_dusk",
         [
-          ["jesus", 176, 122],
-          ["sick_man_standing_joyful", 88, 110, { hops: true }],
-          ["sick_man_sitting_ill", 254, 100, LEFT],
-          ["young_woman_joyful_blue", 326, 106, { ...LEFT, hops: true, start: 2 }],
+          ["young_woman_joyful_blue", 78, 106],
+          ...touches(158, "sick_man_sitting_ill", 114, { by: 48, becomes: "sick_man_sitting_begging" }),
+          ["old_woman_ill", 304, 128, { y: 200, loop: "" }],
         ],
         { many: "calm", light: 176 },
       ],
@@ -1036,10 +1034,9 @@ export const NEW_TESTAMENT = {
         "“Woman, you are set free from your disability,” Jesus says, and He puts His hands on her. Right away she stands up straight and praises God!",
         "stone_hall",
         [
-          ["jesus", 128, 122, { talks: true }],
-          ["old_woman_standing", 222, 116, { ...LEFT, hops: true, start: 5 }],
+          ...touches(144, "old_woman_grieving", 104, { by: 52, becomes: "old_woman_standing" }),
         ],
-        { light: 222, many: "calm" },
+        { light: 200, many: "calm" },
       ],
       [
         14,
@@ -1073,8 +1070,7 @@ export const NEW_TESTAMENT = {
         "Jesus goes to a leader’s house to eat on the Sabbath. A sick man is there, and Jesus heals him.",
         "home_room",
         [
-          ["jesus", 124, 120],
-          ["sick_man_standing_worried", 212, 110, LEFT],
+          ...touches(124, "sick_man_standing_worried", 110, { becomes: "sick_man_standing_joyful" }),
           ["leader_gray", 304, 112, LEFT],
         ],
       ],
