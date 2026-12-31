@@ -1,16 +1,18 @@
 // Four friends bring a man who cannot walk to Jesus, down through the roof (Mark 2:1-12).
 import { backdrop, changes, paint, put, someone, storybook, together } from "./picture-book.js";
 import { fromTo, timeline, walking } from "./real-motion.js";
-import { shaded, shine } from "./scenery.js";
+import { crowd as farPeople, shaded, shine } from "./scenery.js";
 
 const LEFT = { flip: true };
 const air = { shade: false };
-const inside = (...parts) => [backdrop("home_room"), ...parts];
+// The house is full all through the story: more people behind the ones who are near.
+const inside = (...parts) => [backdrop("home_room"), paint(farPeople(180, 152, 330)), ...parts];
 const outside = (...parts) => [backdrop("flat_roof_home"), ...parts];
 const crowd = [["man_green", 52, 104], ["young_woman_standing_gold", 100, 98], ["elder_red", 150, 104], ["man_blue", 202, 102]];
 
 const NEWS = 11;
 const theyCome = () => outside(
+  paint(farPeople(250, 150, 230)),
   ...[["young_man_standing", 60, 98], ["young_woman_joyful_gold", 112, 100], ["man_green", 166, 106], ["girl_joyful", 214, 78], ["old_man_joyful", 262, 104], ["man_blue", 316, 104]].map(([name, x, size], i) =>
     walking(NEWS, [put(name, x + 300, 190 + (i % 2) * 4, size, LEFT)], [[0.3, x + 300, 190], [4.6 + i * 0.5, x, 190]], { step: 0.36 + (i % 3) * 0.04, held: [-300, 0] }),
   ),
@@ -31,7 +33,7 @@ const fourFriends = () => [
   backdrop("ancient_city_street"),
   walking(CARRY, carried(-130, 188), [[0.3, -130, 188], [7.4, 184, 188]], { step: 0.62, hop: 1.8, held: [314, 0] }),
 ];
-const noWayIn = () => outside(...crowd.map(([name, x, size]) => someone(name, x, { size, y: 176 })), together(carried(272, 192)));
+const noWayIn = () => outside(paint(farPeople(120, 154, 300)), ...crowd.map(([name, x, size]) => someone(name, x, { size, y: 176 })), together(carried(272, 192)));
 
 // On top of the flat roof: clay and branches come away, and the hole grows.
 const DIG = 13;
@@ -59,8 +61,7 @@ const dust = (x, side, start) =>
 const bends = (mine, lean) => ({ loop: "", at: timeline(DIG)([0, ...digs.filter((_, i) => i % 2 === mine).flatMap((d) => [d - 0.35, d, d + 0.35]), DIG], (t) => (digs.some((d) => Math.abs(t - d) < 0.01) ? [0, 2, 1, 1, lean] : [0, 0, 1, 1, 0])) });
 const HOLE = `M118 150 L 128 138 L 150 133 L 176 135 L 204 131 L 228 137 L 243 149 L 232 160 L 206 165 L 180 162 L 152 166 L 130 160 Z`;
 const openRoof = () => [
-  backdrop("hill_country_olive_fig_trees"),
-  paint(shaded(["#f0d7a4", "#ddb880", "#c0915a"], (clay) => `<path d="M-4 112 H 364 V 204 H -4 Z" fill="${clay}"/><path d="M-4 104 H 364 V 118 H -4 Z" fill="#e9cc96" stroke="#7d5630" stroke-width="1.6"/><path d="M30 104 v14 M84 104 v14 M140 104 v14 M196 104 v14 M250 104 v14 M306 104 v14" stroke="#b98d58" stroke-width="1.2"/><path d="M24 136 l 10 4 M310 176 l 12 -3 M60 186 l 9 3 M286 132 l 8 3 M330 146 l 6 4" stroke="#a87b48" stroke-width="1.6" stroke-linecap="round"/>`)),
+  backdrop("clay_roof"),
   put("man_green_sad", 128, 134, 88, { loop: "breathe" }),
   put("man_blue_sad", 234, 134, 88, { loop: "breathe", ...LEFT }),
   paint(`<path d="${HOLE}" fill="#3a2414" stroke="#8a6036" stroke-width="4" stroke-linejoin="round"/><path d="M134 142 L 228 156 M128 154 L 214 136" stroke="#6b4526" stroke-width="5" stroke-linecap="round"/>`, {
@@ -122,6 +123,7 @@ const rolled = (x, y, s) => shaded(["#f0d49a", "#d2a65f", "#94682f"], (straw) =>
 const withMat = (x, y, size, options) => [put("sick_man_standing_joyful", x, y, size, { loop: "", ...options }), paint(rolled(x, y - size * 0.34, size / 114))];
 const OUT = 12;
 const walksOut = () => outside(
+  paint(farPeople(200, 152, 320, "glad")),
   ...[["old_man_joyful", 40, 104], ["young_woman_joyful_gold", 92, 100], ["man_green", 300, 104, LEFT], ["man_blue", 340, 102, LEFT]].map(([name, x, size, options]) => someone(name, x, { size, y: 180, ...options })),
   walking(OUT, withMat(84, 166, 74), [[0.5, 84, 166, 1], [6.2, 204, 194, 1.5]], { step: 0.46, hop: 4, held: [120, 28, 1, 1.5] }),
 );
@@ -135,10 +137,10 @@ export const roof = (chapter) =>
     { from: 4, words: "They have an idea! They go up on the flat roof, right above Jesus, and make a big opening in it.", seconds: DIG, parts: openRoof() },
     { from: 4, words: "Down, down, down they lower him on his mat, right in front of Jesus!", seconds: LOWER, parts: lowered() },
     { from: 5, words: "Jesus sees how much they believe. “Son, your sins are forgiven,” He tells the man.", seconds: 10, parts: inside(someone("jesus", 104, { size: 118 }), lying(206, LEFT), someone("elder_red", 312, { size: 104, y: 180, ...LEFT })) },
-    { from: 6, words: "Some teachers of the law are sitting there. They think to themselves, “Who can forgive sins but God alone?”", seconds: 10, parts: [backdrop("home_room_2"), someone("zechariah_priest_neutral", 92, { size: 116 }), someone("elder_red_sad", 182, { size: 112 }), someone("man_blue_angry", 272, { size: 112, ...LEFT })] },
-    { from: 8, words: "They did not say it out loud, but Jesus knows. “Why are you thinking these things in your hearts?” He asks.", seconds: 10, parts: [backdrop("home_room_2"), someone("jesus", 96, { size: 120 }), someone("elder_red_sad", 208, { size: 110, ...LEFT }), ...changes("man_blue_angry", "man_blue_sad", 288, 45, { size: 110, ...LEFT })] },
+    { from: 6, words: "Some teachers of the law are sitting there. They think to themselves, “Who can forgive sins but God alone?”", seconds: 10, parts: [backdrop("home_room_2"), paint(farPeople(180, 152, 330)), someone("zechariah_priest_neutral", 92, { size: 116 }), someone("elder_red_sad", 182, { size: 112 }), someone("man_blue_angry", 272, { size: 112, ...LEFT })] },
+    { from: 8, words: "They did not say it out loud, but Jesus knows. “Why are you thinking these things in your hearts?” He asks.", seconds: 10, parts: [backdrop("home_room_2"), paint(farPeople(180, 152, 330)), someone("jesus", 96, { size: 120 }), someone("elder_red_sad", 208, { size: 110, ...LEFT }), ...changes("man_blue_angry", "man_blue_sad", 288, 45, { size: 110, ...LEFT })] },
     { from: 10, words: "He wants them to know that He “has authority on earth to forgive sins.” So He looks at the man who cannot walk.", seconds: 10, parts: inside(paint(shine(130, 100, 100, "#fff0c0", 0.7), { loop: "glow" }), someone("jesus", 116, { size: 128 }), lying(238, LEFT)) },
     { from: 11, words: "“I tell you, get up, pick up your mat, and go home.” And right away, the man gets up!", seconds: RISE, parts: getsUp() },
     { from: 12, words: "He picks up his mat and walks out in front of them all.", seconds: OUT, parts: walksOut() },
-    { from: 12, words: "Everyone is amazed. They praise God and say, “We have never seen anything like this!”", seconds: 10, parts: outside(someone("old_man_joyful", 60, { size: 110 }), ...withMat(152, 190, 114), someone("young_woman_joyful_gold", 236, { size: 108, ...LEFT }), someone("girl_joyful", 306, { size: 86, ...LEFT })) },
+    { from: 12, words: "Everyone is amazed. They praise God and say, “We have never seen anything like this!”", seconds: 10, parts: outside(paint(farPeople(200, 152, 320, "glad")), someone("old_man_joyful", 60, { size: 110 }), ...withMat(152, 190, 114), someone("young_woman_joyful_gold", 236, { size: 108, ...LEFT }), someone("girl_joyful", 306, { size: 86, ...LEFT })) },
   ]);

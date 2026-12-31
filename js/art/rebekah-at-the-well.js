@@ -72,13 +72,13 @@ const FIELD = "hills_dusk";
 const isaacSees = () => at(FIELD,
   walking(SEES, [...onFoot(SEES, "camel_saddled", -10, 140, 34, [0, SEES - 1])], [[0, -10, 140], [SEES - 1, 150, 158, 1.9]], { step: 0.92, hop: 0.6, held: [90, 10, 1, 1.5] }),
   walking(SEES, [...onFoot(SEES, "camel_saddled", -60, 138, 34, [0, SEES - 1])], [[0, -60, 138], [SEES - 1, 82, 154, 1.8]], { step: 0.92, hop: 0.6, held: [80, 10, 1, 1.4] }),
-  someone("isaac", 268, { size: 116, ...LEFT }),
+  someone("isaac_grown", 268, { size: 116, ...LEFT }),
 );
 const MEETS = 11;
 const theyMeet = () => at(FIELD,
   put("camel_saddled", 52, 186, 112, { loop: "breathe" }), someone(SERVANT, 116, { size: 108 }),
   someone("rebekah_hands_folded", 188, { size: 110 }),
-  walking(MEETS, [put("isaac", 380, 195, 114, { ...LEFT, ...still })], [[0.6, 380, 195], [5.4, 272, 195]], { step: 0.55, hop: 1.6, held: [-108, 0] }),
+  walking(MEETS, [put("isaac_grown", 380, 195, 114, { ...LEFT, ...still })], [[0.6, 380, 195], [5.4, 272, 195]], { step: 0.55, hop: 1.6, held: [-108, 0] }),
 );
 
 const GIVES = 11;
@@ -100,7 +100,7 @@ const PAGES = [
   { from: 61, words: "So Rebekah says goodbye to her family. She rides away on a camel, all the way to a new land.", seconds: ROAD, parts: ridesAway() },
   { from: 63, words: "One evening, Isaac goes out to the field to think. He looks up, and he sees camels coming!", seconds: SEES, parts: isaacSees() },
   { from: 64, words: "Rebekah sees Isaac too. She gets down from her camel and covers herself with her veil, and he comes to meet her.", seconds: MEETS, parts: theyMeet() },
-  { from: 67, words: "Isaac marries Rebekah, and he loves her. He had been sad since his mother died, and now he is comforted.", seconds: 11, parts: at("green_pasture", paint(tent(292, 176, 1)), paint(shine(152, 124, 100, "#ffe9a8", 0.6), { loop: "glow" }), someone("isaac", 116, { size: 116 }), someone("rebekah_laughing", 200, { size: 110, ...LEFT })) },
+  { from: 67, words: "Isaac marries Rebekah, and he loves her. He had been sad since his mother died, and now he is comforted.", seconds: 11, parts: at("green_pasture", paint(tent(292, 176, 1)), paint(shine(152, 124, 100, "#ffe9a8", 0.6), { loop: "glow" }), someone("isaac_grown", 116, { size: 116 }), someone("rebekah_laughing", 200, { size: 110, ...LEFT })) },
 ];
 
 export const rebekahAtTheWell = (chapter) =>

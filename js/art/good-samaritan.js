@@ -1,6 +1,6 @@
 // The good Samaritan (Luke 10:25-37), and Martha and Mary (10:38-42). The hurt man never smiles, and the
 // robbers are only seen running away.
-import { seenFrom } from "./baby-moses.js";
+import { seenFrom } from "./camera.js";
 import { backdrop, paint, put, someone, storybook } from "./picture-book.js";
 import { LOVE_NEIGHBOR } from "./pages-whole-passages.js";
 import { drawScene } from "./pages-short-stories.js";

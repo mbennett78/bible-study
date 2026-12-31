@@ -252,6 +252,7 @@ export const PSALMS_AND_LETTERS = {
           ["girl_joyful", 236, 86, { ...LEFT, hops: true, start: 1 }],
           ["young_man_joyful_rust", 298, 110, { ...LEFT, hops: true, start: 3 }],
         ],
+        { many: "glad" },
       ],
       [
         3,
@@ -441,7 +442,7 @@ export const PSALMS_AND_LETTERS = {
           ["old_man_joyful", 182, 110, { hops: true, start: 2 }],
           ["girl_joyful", 246, 88, { ...LEFT, hops: true, start: 1 }],
         ],
-        { light: 180 },
+        { many: "glad", light: 180 },
       ],
       [
         2,
@@ -479,6 +480,7 @@ export const PSALMS_AND_LETTERS = {
           ["young_woman_joyful_plum", 224, 108, { ...LEFT, hops: true, start: 2 }],
           ["boy_standing", 286, 86, { ...LEFT, hops: true, start: 3 }],
         ],
+        { many: "glad" },
       ],
       [
         6,
@@ -517,7 +519,7 @@ export const PSALMS_AND_LETTERS = {
       [
         9,
         "“Go up on a high mountain, O Zion, herald of good news.” Say, “Here is your God!”",
-        "hill_country_olive_fig_trees",
+        "mountain_top",
         [["young_man_joyful_rust", 180, 116, { hops: true }]],
         { light: 180 },
       ],
@@ -615,14 +617,14 @@ export const PSALMS_AND_LETTERS = {
       [
         13,
         "“I can do all things through Christ who gives me strength.”",
-        "stone_hall",
+        "roman_prison",
         [["paul", 180, 120, { talks: true }]],
         { light: 180 },
       ],
       [
         18,
         "The people of Philippi had sent Paul gifts to help him, and he thanks them.",
-        "stone_hall",
+        "roman_prison",
         [
           ["paul", 108, 116, { talks: true }],
           ["vegetable_basket", 176, 56, BESIDE],
@@ -632,7 +634,7 @@ export const PSALMS_AND_LETTERS = {
       [
         19,
         "“And my God will supply all your needs according to His glorious riches in Christ Jesus.”",
-        "stone_hall",
+        "roman_prison",
         [["paul", 180, 120, { talks: true }]],
         { light: 180 },
       ],

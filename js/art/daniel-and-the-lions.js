@@ -1,6 +1,6 @@
 // Daniel and the lions' den, the whole of Daniel 6: the unfair law, the open window, the night in the den,
 // and the king who runs there at dawn. The moment he is thrown in is in lions-den.js.
-import { seenFrom } from "./baby-moses.js";
+import { seenFrom } from "./camera.js";
 import { DEN_SECONDS, daniel } from "./lions-den.js";
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { fromTo, puff, timeline, walking } from "./real-motion.js";

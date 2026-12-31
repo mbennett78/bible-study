@@ -5,6 +5,7 @@
 
 import { actTogether } from "./acting.js";
 import { FACES } from "./faces.js";
+import { comeNear, inGroups, lookCloser } from "./camera.js";
 import { signsOfLife } from "./living-places.js";
 import { tear } from "./scenery.js";
 
@@ -17,7 +18,8 @@ const TWO_POSES = new Set([
   "david_with_bread", "job_sick_kneeling", "wise_man_green", "wise_man_red",
   "noah_calm", "noah_nervous", "noah_angry", "noahs_wife_calm", "noahs_wife_nervous", "noahs_wife_basket", "noah_daughter_rose_basket", "noah_son_gold_basket", "noah_son_blue_calm", "noah_son_blue_nervous", "noah_son_blue_frightened", "noah_daughter_teal_calm", "noah_daughter_teal_nervous", "noah_son_gold_calm", "noah_son_gold_nervous", "noah_son_gold_embarrassed", "noah_daughter_rose_calm", "noah_daughter_rose_nervous", "noah_son_green_calm", "noah_son_green_nervous", "noah_son_green_frightened", "noah_daughter_green_calm", "noah_daughter_green_nervous", "david_frightened", "david_nervous", "esther_frightened", "esther_nervous", "mary_nervous", "mary_frightened",
   "naaman", "naaman_ill", "naaman_angry", "joseph_egypt_serious", "paul_angry", "paul_blind", "fox", "ox", "pig_adult", "piglet", "cow_thin", "man_green_angry", "isaiah", "nicodemus", "abraham", "adam", "adam_bare", "eve_bare", "eve_with_fruit", "adam_skins", "eve_skins", "eve_empty_hands", "angel", "camel", "camel_saddled", "cow", "daniel", "daniel_afraid", "daniel_joyful", "daniel_kneeling", "daniel_standing", "daniel_troubled", "david", "deborah", "donkey", "donkey_saddled", "donkey_worried", "donkey_foal", "elder_red", "father_red", "rich_young_man", "elijah", "elisha", "gideon", "gideon_worried", "esther", "ethiopian_eunuch", "eve", "goat", "horse",
-  "paul_riding", "isaac", "jacob", "jesus", "jesus_boy", "jesus_manger", "job", "job_kneeling", "john_the_baptist", "jonah", "jonah_angry", "joseph", "joseph_colorful_coat", "joseph_egypt", "joshua", "joshua_angry", "joshua_puzzled", "king_red", "king_red_angry", "lamb", "leah", "lion", "man_blue", "man_blue_angry", "man_green",
+  "paul_riding", "samuel_old", "isaac", "ezekiel", "jacob", "jesus", "jesus_boy", "jesus_manger", "job", "job_kneeling", "john_the_baptist", "jonah", "jonah_angry", "joseph", "joseph_colorful_coat", "joseph_egypt", "joshua", "joshua_angry", "joshua_puzzled", "king_red", "king_red_angry", "lamb", "leah", "lion", "man_blue", "man_blue_angry", "man_green",
+  "friend_red",
   "shepherd_red",
   "shepherd_blue",
   "shepherd_old", "mary", "mary_magdalene", "mordecai_royal", "king_arm_out", "king_holding_scepter", "moses", "moses_written_tablets", "noah", "paul", "peter", "peter_open", "queen_of_sheba", "rachel", "rebekah", "ruth", "samuel_boy", "sarah", "saul_angry", "solomon", "solomon_arm_out", "king_red_arm_out", "timothy", "whale", "youth_rust",
@@ -338,15 +340,21 @@ export function storybook(chapter, name, label, pages, rest) {
     return pictureBook(name, label, acted, rest) + told;
   }
   let css = "";
+  const seen = {};
+  let whole; // the place that the page before showed as a whole
   const sheets = here.map((page, p) => {
+    const painting = page.parts[0]?.place;
+    const parts = comeNear(lookCloser(inGroups(page.parts), seen[painting] || 0), whole === painting);
+    whole = parts[0]?.place;
+    seen[painting] = (seen[painting] || 0) + 1;
     const id = `${name}-${p}`;
     const runs = `${page.seconds || 8}s ease-in-out both`;
     const draw = (parts, name) => drawParts(name, actTogether(parts, page.seconds || 8), (line) => (css += line), { runs, when: ".now " }).join("");
     const inside = !wanted(p)
       ? ""
       : page.gentle
-      ? `<div class="pb-told">${draw(page.parts, id)}</div><div class="pb-gentle">${draw(page.gentle, `${id}g`)}</div>`
-      : draw(page.parts, id);
+      ? `<div class="pb-told">${draw(parts, id)}</div><div class="pb-gentle">${draw(page.gentle, `${id}g`)}</div>`
+      : draw(parts, id);
     // A long verse can have more than one page.
     const last = p + 1 < here.length ? Math.max(startOf(page), startOf(here[p + 1]) - 1) : 999;
     return `<div class="pb-page ${id}${p ? "" : " now"}" data-from="${p ? startOf(page) : 1}" data-to="${last}" data-words="${page.words}">${inside}</div>`;

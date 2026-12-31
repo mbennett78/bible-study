@@ -2,7 +2,7 @@
 // a long blast of the rams' horns, a great shout, and the wall falls down where it stands.
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { fromTo, shaking, timeline, walking } from "./real-motion.js";
-import { beam, shaded, shine, starlight, tent } from "./scenery.js";
+import { army, beam, crowd, shaded, shine, starlight, tent } from "./scenery.js";
 
 const air = { shade: false };
 const LEFT = { flip: true };
@@ -25,11 +25,12 @@ const sound = (seconds, x, y, start, times = 5) =>
 // The people in a line: soldiers first, then the priests with their horns, the ark, and the rest behind.
 const LINE = [
   ["joshua_armored_neutral", 0, 1],
-  ["man_green", -34, 0.98],
-  ...Array.from({ length: 7 }, (_, i) => ["priest", -70 - i * 27, 0.92]),
-  ["ark", -290, 1.42],
-  ["man_blue", -352, 0.98],
-  ["youth_rust", -384, 0.9],
+  ["israel_soldier", -32, 0.94],
+  ["israel_soldier", -62, 0.94],
+  ...Array.from({ length: 7 }, (_, i) => ["priest", -98 - i * 27, 0.92]),
+  ["ark", -318, 1.42],
+  ["man_blue", -380, 0.98],
+  ["youth_rust", -412, 0.9],
 ];
 const march = (seconds, [from, to], y, size, { quiet, stop = 0.92 } = {}) =>
   LINE.map(([who, behind, tall], i) => {
@@ -60,6 +61,7 @@ const seven = () => [
 
 const BLAST = 12;
 const longBlast = () => jericho(
+  paint(army(180, 152, 330)),
   ...[[52, 192, 118], [140, 196, 118], [228, 192, 118]].flatMap(([x, y, size], i) => [...priest(x, y, size), ...sound(BLAST, x + size * 0.46, y - size * 0.8, 0.8 + i * 0.3)]),
   put("joshua_armored_battle_ready", 314, 194, 104, { ...LEFT, loop: "breathe" }),
 );
@@ -144,9 +146,9 @@ export const wallsOfJericho = (chapter) =>
     { from: 1, words: "The gates of Jericho are shut up tight because of God’s people. No one goes out, and no one comes in.", seconds: 10, parts: jericho(put("joshua_armored_neutral", 92, 194, 112, { loop: "breathe" })) },
     { from: 2, words: "The LORD tells Joshua that He is giving him the city. “March around the city with all the men of war, circling the city one time. Do this for six days.”", seconds: 12, parts: [backdrop("desert_road_dawn"), paint(beam(180, 180)), paint(shine(180, 40, 110, "#fff3c4", 0.7), { loop: "glow" }), someone("joshua_armored_prayer", 180, { size: 122 })] },
     { from: 4, words: "Seven priests will walk in front of the ark with seven rams’ horns. Can you count them?", seconds: SEVEN, parts: seven() },
-    { from: 5, words: "On the seventh day there will be a long blast of the horn. Then everyone must give a mighty shout, and the wall will fall down!", seconds: 11, parts: [backdrop("wilderness_desert_road"), put("joshua_armored_neutral", 72, 192, 118, { loop: "breathe" }), someone("man_green", 178, { size: 108, ...LEFT }), someone("young_woman_standing_gold", 236, { size: 104, ...LEFT }), someone("boy_standing", 284, { size: 80, ...LEFT }), someone("man_blue", 328, { size: 106, ...LEFT })] },
+    { from: 5, words: "On the seventh day there will be a long blast of the horn. Then everyone must give a mighty shout, and the wall will fall down!", seconds: 11, parts: [backdrop("wilderness_desert_road"), paint(crowd(190, 154, 340)), put("joshua_armored_neutral", 72, 192, 118, { loop: "breathe" }), someone("man_green", 178, { size: 108, ...LEFT }), someone("young_woman_standing_gold", 236, { size: 104, ...LEFT }), someone("boy_standing", 284, { size: 80, ...LEFT }), someone("man_blue", 328, { size: 106, ...LEFT })] },
     { from: 8, words: "Off they go! The soldiers walk first. The priests blow their horns, and the ark of the LORD comes behind them.", seconds: 14, parts: jericho(...march(14, [30, 470], 192, 80)) },
-    { from: 10, words: "But no one may say a word. Joshua tells them, “Do not let one word come out of your mouth until the day I tell you to shout.” Shhh!", seconds: 12, parts: jericho(put("joshua_armored_neutral", 62, 194, 114, { loop: "breathe" }), ...["man_green", "young_woman_standing_rust", "girl_standing", "man_blue"].map((name, i) => someone(name, 168 + i * 50, { size: name.startsWith("girl") ? 80 : 104, ...LEFT }))) },
+    { from: 10, words: "But no one may say a word. Joshua tells them, “Do not let one word come out of your mouth until the day I tell you to shout.” Shhh!", seconds: 12, parts: jericho(paint(crowd(180, 152, 330)), put("joshua_armored_neutral", 62, 194, 114, { loop: "breathe" }), ...["man_green", "young_woman_standing_rust", "girl_standing", "man_blue"].map((name, i) => someone(name, 168 + i * 50, { size: name.startsWith("girl") ? 80 : 104, ...LEFT }))) },
     { from: 11, words: "They go around the city one time. Then they go back to their camp and sleep.", seconds: 10, parts: [backdrop("desert_night"), paint(starlight(28, 76), { loop: "glow" }), paint(tent(64, 134, 0.62, true)), paint(tent(300, 136, 0.66, true)), paint(tent(182, 130, 0.46, true)), paint(tent(112, 168, 0.98, true)), paint(tent(272, 172, 1.05, true)), paint(shine(188, 180, 60, "#ffb454", 0.5), { loop: "flicker" }), put("campfire", 188, 196, 46, air)] },
     { from: 14, words: "The next day they do it again. One, two, three, four, five, six! They go around once each day for six days.", seconds: 13, parts: jericho(...march(13, [60, 350], 180, 62), ...count(13, 6, day, 0.8, 1.8)) },
     { from: 15, words: "On the seventh day they get up at dawn. This time they go around the city seven times!", seconds: 14, parts: jericho(paint(`<rect width="360" height="200" fill="#e8743a" opacity=".3"/>`, { at: { "0-10": [0, 0, 1], "60-100": [0, 0, 0] } }), ...march(14, [60, 350], 180, 62), ...count(14, 7, round, 0.8, 1.6)) },
@@ -155,5 +157,5 @@ export const wallsOfJericho = (chapter) =>
     { from: 20, words: "The big, strong wall is gone. Everyone goes straight into the city, just as the LORD said.", seconds: IN, parts: charge() },
     { from: 22, words: "Joshua remembers the promise to Rahab. The two spies bring her out, with her father and mother and all her family. They are safe!", seconds: OUT, parts: rahab() },
     { from: 25, words: "Rahab helped God’s people, and now she lives with them.", seconds: 10, parts: [backdrop("hills_dusk"), paint(tent(296, 158, 1.05)), someone("young_woman_joyful_plum", 148, { size: 120 }), someone("girl_joyful", 216, { size: 86, ...LEFT }), someone("old_woman_standing", 78, { size: 106 })] },
-    { from: 27, words: "The LORD is with Joshua, and people all through the land hear about it.", seconds: 10, parts: [backdrop("desert_road_dawn"), paint(beam(180, 180)), put("joshua_armored_neutral", 180, 194, 136, { loop: "breathe" })] },
+    { from: 27, words: "The LORD is with Joshua, and people all through the land hear about it.", seconds: 10, parts: [backdrop("desert_road_dawn"), paint(beam(180, 180)), paint(crowd(180, 156, 350, "glad")), put("joshua_armored_neutral", 180, 194, 136, { loop: "breathe" })] },
   ]);

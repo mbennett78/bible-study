@@ -100,7 +100,7 @@ const promise = () => [
   ...heaven(), paint(beam(150, 260, "#fff3c4"), { held: [0, 0, 1], at: timeline(PROMISE)([0, 1, 4, PROMISE], (t) => [0, 0, t < 2 ? 0 : 1]) }),
   put("jacob_asleep_on_stone", 86, 202, 150, { loop: "breathe" }),
 ];
-const ROCK = `<path d="M-15 0 C -19 -20, -17 -48, -9 -60 C -4 -66, 7 -65, 11 -57 C 18 -42, 19 -18, 15 0 Z" fill="#a89b8a" ${edge}/><path d="M-9 -58 C -13 -40, -13 -20, -10 -3" fill="none" stroke="#c9bdaa" stroke-width="4" stroke-linecap="round" opacity=".8"/><path d="M4 -46 l5 7 l-3 7 M2 -20 l6 5" fill="none" stroke="#776a5c" stroke-width="1.6"/>`;
+const ROCK = `<image href="img/kids/bethel_stone.webp" x="-18.5" y="-66" width="37" height="66.6"/>`;
 const OIL = `<path d="M-8 -60 C -4 -66, 7 -65, 11 -57 C 12 -48, 8 -46, 7 -34 C 6 -28, 3 -28, 2 -36 C 1 -44, -2 -44, -3 -30 C -4 -22, -8 -24, -8 -34 Z" fill="#f2c14a" opacity=".85"/>`;
 const PILLAR = 13;
 const setsUpStone = () => at("desert_road_dawn",
@@ -108,14 +108,14 @@ const setsUpStone = () => at("desert_road_dawn",
   paint(ROCK, { around: [0, 0], held: [226, 194, 1, 0.84, 0], at: timeline(PILLAR)([0, 1, 3.4, PILLAR], (t) => [226, t < 2 ? 184 : 194, 1, 0.84, t < 2 ? 88 : 0]) }),
   paint(`<g transform="translate(226 194) scale(.84)">${OIL}</g>`, { held: [0, 0, 1], at: timeline(PILLAR)([0, 6.8, 8.6, PILLAR], (t) => [0, 0, t < 7 ? 0 : 1]) }),
   paint('<path d="M211 122 C 219 123, 224 129, 225 142" fill="none" stroke="#f2c14a" stroke-width="3.4" stroke-linecap="round"/>', { held: [0, 0, 0], at: timeline(PILLAR)([0, 6, 6.3, 9.6, 10, PILLAR], (t) => [0, 0, t > 6.1 && t < 9.8 ? 1 : 0]) }),
-  paint(`<path d="M-8 -12 C -15 -2, -12 14, 0 14 C 12 14, 15 -2, 8 -12 L 7 -18 H -7 Z" fill="#c4703c" ${edge}/><path d="M-6 -13 H 6" stroke="${INK}" stroke-width="1.4"/>`, { around: [0, 0], held: [190, 130, 0, 0.8, 0], at: timeline(PILLAR)([0, 4.2, 4.6, 5.2, 6, 9.8, 10.6, 11.2, 11.6, PILLAR], (t) => [t > 5.5 && t < 10 ? 196 : 186, t > 5.5 && t < 10 ? 122 : 142, t < 4.4 || t > 11.4 ? 0 : 1, 0.8, t > 5.5 && t < 10 ? 78 : 0]) }),
+  paint('<image href="img/kids/small_jar.webp" x="-16" y="-18" width="32" height="32"/>', { around: [0, 0], held: [190, 130, 0, 0.8, 0], at: timeline(PILLAR)([0, 4.2, 4.6, 5.2, 6, 9.8, 10.6, 11.2, 11.6, PILLAR], (t) => [t > 5.5 && t < 10 ? 196 : 186, t > 5.5 && t < 10 ? 122 : 142, t < 4.4 || t > 11.4 ? 0 : 1, 0.8, t > 5.5 && t < 10 ? 78 : 0]) }),
 );
 
 const PAGES = {
   "GEN.25": [
-    { from: 21, words: "Isaac and Rebekah have no children. Isaac prays for Rebekah, and God hears his prayer. She is going to have twins!", seconds: 10, parts: at(CAMP, camp(180), paint(beam(180, 180), { loop: "glow" }), someone("old_man_joyful", 118, { size: 118 }), someone("rebekah_joyful", 238, { size: 110, ...LEFT })) },
+    { from: 21, words: "Isaac and Rebekah have no children. Isaac prays for Rebekah, and God hears his prayer. She is going to have twins!", seconds: 10, parts: at(CAMP, camp(180), paint(beam(180, 180), { loop: "glow" }), someone("isaac_grown_praying", 118, { size: 118 }), someone("rebekah_joyful", 238, { size: 110, ...LEFT })) },
     { from: 22, words: "The babies push and push inside her. God tells Rebekah that two nations will come from her sons, and the older will serve the younger.", seconds: 11, parts: at(HILLS, paint(beam(180, 170), { loop: "glow" }), someone("rebekah_worried", 180, { size: 122 })) },
-    { from: 25, words: "Esau is born first. He is red and hairy all over! Then comes his brother, holding on to Esau’s heel. They name him Jacob.", seconds: 11, parts: at(CAMP, camp(180), someone("old_man_joyful", 62, { size: 116 }), someone("rebekah_joyful", 302, { size: 110, ...LEFT }), put("baby_esau_in_basket", 150, 198, 70, { loop: "sway" }), put("baby_in_basket", 216, 198, 66, { loop: "sway", wait: 2 })) },
+    { from: 25, words: "Esau is born first. He is red and hairy all over! Then comes his brother, holding on to Esau’s heel. They name him Jacob.", seconds: 11, parts: at(CAMP, camp(180), someone("isaac_grown", 62, { size: 116 }), someone("rebekah_joyful", 302, { size: 110, ...LEFT }), put("baby_esau_in_basket", 150, 198, 70, { loop: "sway" }), put("baby_in_basket", 216, 198, 66, { loop: "sway", wait: 2 })) },
     { from: 27, words: "The boys grow up. Esau loves the open fields, and he is a good hunter. Jacob is quiet and likes to stay near the tents.", seconds: HUNT, parts: growUp() },
     { from: 29, words: "One day Jacob is cooking red stew. Esau comes in from the field, tired and very, very hungry. “Let me eat some of that red stew,” he says.", seconds: HUNGRY, parts: comesHungry() },
     { from: 31, words: "“First sell me your birthright,” says Jacob. That is the special place of the firstborn son. Esau is so hungry that he says yes.", seconds: 11, parts: [backdrop("esau_sells_birthright")] },

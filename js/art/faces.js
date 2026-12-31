@@ -32,7 +32,7 @@ export const FACES = {
   jonah_angry: [48, 37, 64, 32],
   joseph: [45, 42, 65, 40],
   joseph_colorful_coat: [45, 29, 56, 25],
-  joseph_egypt: [45, 29, 56, 25],
+  joseph_egypt: [44, 23, 56, 21],
   joshua: [47, 25, 57, 22],
   king_red: [49, 25, 62, 25],
   king_red_angry: [49, 25, 62, 25],

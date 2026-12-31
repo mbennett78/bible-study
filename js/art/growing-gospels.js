@@ -11,7 +11,7 @@ const criesLeft = { flip: true, mood: "cry" };
 
 // The plain wooden stretcher that two men carry, with a striped cloth over it (Luke 7:12-14).
 const bier = (x, y) =>
-  `<g transform="translate(${x} ${y})" stroke="#5b3a1e" stroke-width="1.8" stroke-linejoin="round"><path d="M-68 6 H 68 V 12 H -68 Z" fill="#a06f43"/><path d="M-44 6 C -44 -12, -30 -16, -20 -12 C -4 -8, 24 -10, 42 -4 C 47 -2, 48 2, 48 6 V 20 L 40 16 L 32 21 L 24 16 L 16 21 L 8 16 L 0 21 L -8 16 L -16 21 L -24 16 L -32 21 L -40 16 L -44 19 Z" fill="#f1e2c4"/><path d="M-30 -14 V 17 M-20 -12 V 17 M20 -9 V 17 M30 -7 V 17" fill="none" stroke="#b4583f" stroke-width="3.4"/></g>`;
+  `<g transform="translate(${x} ${y})" stroke="#5b3a1e" stroke-width="1.8" stroke-linejoin="round"><path d="M-68 6 H 68 V 12 H -68 Z" fill="#a06f43"/><path d="M-44 6 C -44 -12, -30 -16, -20 -12 C -4 -8, 24 -10, 42 -4 C 47 -2, 48 2, 48 6 V 17 C 30 21, 16 15, 2 19 C -14 22, -30 15, -44 19 Z" fill="#f1e2c4"/><path d="M-30 -14 V 17 M-20 -12 V 17 M20 -9 V 17 M30 -7 V 17" fill="none" stroke="#b4583f" stroke-width="3.4"/></g>`;
 
 // A bowl of water with a towel beside it (John 13:4-5).
 const basin = (x, y) =>
@@ -32,12 +32,12 @@ export const GROWING_GOSPELS = {
         ["old_woman_standing", 224, 112, { ...LEFT, comes: 1 }],
         ["peter_open", 306, 108, LEFT],
       ], { light: 92 }],
-      [16, "That evening, many more people are brought to Jesus. He heals everyone who is sick.", "flat_roof_home", [
+      [16, "That evening, many more people are brought to Jesus. He heals everyone who is sick.", "hills_dusk", [
         ["jesus", 98, 122],
         ["sick_man_standing_joyful", 186, 110, hopsLeft()],
         ["old_woman_standing", 250, 106, comesLeft],
-        ["boy_standing", 314, 84, hopsLeft(2)],
-      ]],
+        ["man_green_ill", 316, 104, comesLeft],
+      ], { many: "worried" }],
       [25, "They wake Him up. “Lord, save us!” they cry. “We are perishing!”", { seconds: STORM, parts: theyWakeHim() }],
       [27, "“What kind of man is this?” they ask. “Even the winds and the sea obey Him!”", { seconds: STORM, parts: whoIsThis() }],
     ],
@@ -45,11 +45,9 @@ export const GROWING_GOSPELS = {
   "MAT.9": {
     pages: [
       [10, "Jesus eats at Matthew’s house, and many tax collectors come too. Some leaders do not like it. “It is not the healthy who need a doctor, but the sick,” Jesus says.", "home_room", [
-        ["matthew", 72, 106],
-        ["jesus", 146, 118, { talks: true }],
-        ["bread_on_table", 216, 70, { y: 198, loop: "" }],
-        ["levi", 270, 106, LEFT],
-        ["elder_red", 330, 108, { ...LEFT, shakes: true }],
+        ...seated(["matthew", 112], ["jesus", 182, { y: 176, talks: true }], ["levi", 246], ["man_blue", 306]),
+        feast("feast_table_2"),
+        ["leader_gray", 40, 104, { y: 182, shakes: true }],
       ]],
       [18, "A leader bows down in front of Jesus. His daughter has just died. He believes that she will live if Jesus puts His hand on her. Jesus gets up and goes with him.", "village_road", [
         ["man_green_sad", 138, 108, { bows: true }],
@@ -72,7 +70,7 @@ export const GROWING_GOSPELS = {
         ["girl_standing", 122, 80],
         ["man_green", 252, 104, LEFT],
         ["old_woman_standing", 318, 100, LEFT],
-      ], { light: 180 }],
+      ], { many: "calm", light: 180 }],
     ],
   },
   "MAT.15": {
@@ -91,7 +89,7 @@ export const GROWING_GOSPELS = {
         ["philip_apostle_worried", 96, 110, { talks: true }],
         ["andrew", 166, 108, { shakes: true }],
         ["jesus", 262, 122, LEFT],
-      ]],
+      ], { many: "calm" }],
       [39, "Now nobody has to walk home hungry. Jesus sends the people on their way, and He sails across the lake.", "sea_of_galilee", [
         ["jesus", 96, 122],
         ["young_woman_joyful_gold", 200, 106, LEFT],
@@ -195,7 +193,7 @@ export const GROWING_GOSPELS = {
       ]],
       [34, "Jesus feels sorry for them and touches their eyes. At once they can see! They get up and follow Him.", "desert_palm_road", [
         ["sick_man_standing_joyful", 92, 112, { hops: true }],
-        ["young_man_joyful_rust", 166, 110, { hops: true, start: 2 }],
+        ["young_man_standing_blue", 166, 110, { hops: true, start: 2 }],
         ["jesus", 262, 122, LEFT],
       ], { light: 130 }],
     ],
@@ -208,7 +206,7 @@ export const GROWING_GOSPELS = {
         ["old_woman_standing", 200, 104, { ...LEFT, bows: true }],
         ["man_blue", 256, 108, LEFT],
         ["elder_red", 314, 106, LEFT],
-      ]],
+      ], { many: "worried" }],
       [12, "They go from place to place and tell people to turn back to God. Many sick people are made well!", "village_road", [
         ["peter_open", 78, 110, { talks: true }],
         ["andrew", 146, 108],
@@ -238,7 +236,7 @@ export const GROWING_GOSPELS = {
         ["young_woman_standing_gold", 242, 104, comesLeft],
         ["boy_standing", 290, 82, comesLeft],
         ["old_man_joyful", 334, 102, comesLeft],
-      ]],
+      ], { many: "glad" }],
       [46, "Jesus sends His friends ahead in the boat. Then He goes up on a mountain to pray.", "hills_night", [["jesus_praying", 180, 118]], { light: 180 }],
       [48, "Out on the lake, the wind is against them. They row and row, and it is very hard.", { seconds: SECONDS, parts: strongWind() }],
       [49, "Then Jesus comes to them, walking on the water! They are terrified. “Take courage! It is I. Do not be afraid,” He says.", { seconds: SECONDS, parts: comesInTheNight() }],
@@ -265,7 +263,7 @@ export const GROWING_GOSPELS = {
       [33, "Jesus takes him away from the crowd. He puts His fingers in the man’s ears, and He touches his tongue.", "orchard_road", [
         ["jesus", 146, 122],
         ["young_man_troubled_blue", 214, 112, LEFT],
-      ]],
+      ], { many: "calm" }],
       [34, "Jesus looks up to heaven. “Ephphatha!” He says. That means, “Be opened!”", "orchard_road", [
         ["jesus", 134, 122, { talks: true }],
         ["young_man_troubled_blue", 226, 112, LEFT],
@@ -283,30 +281,32 @@ export const GROWING_GOSPELS = {
     starts: { 11: 14, 36: 38 },
     pages: [
       [3, "The officer hears about Jesus. He asks some Jewish leaders to go to Him and ask for help.", "ancient_city_street", [
-        ["soldier_standing", 96, 116, { talks: true }],
+        ["officer_standing", 96, 118, { talks: true }],
         ["elder_red", 212, 110, LEFT],
         ["man_blue", 284, 108, LEFT],
       ]],
       [8, "“I tell one to go, and he goes, and another to come, and he comes,” says the officer. He knows that Jesus only has to say the word.", "stone_hall", [
-        ["soldier_standing", 104, 118, { talks: true }],
+        ["officer_standing", 104, 120, { talks: true }],
         ["man_green", 214, 106, { goes: 1, start: 4 }],
       ]],
       [11, "Jesus and His friends come to a town called Nain. A big crowd is walking with them.", "ancient_fortress_gate", [
-        ["jesus", 96, 122, { comes: -1 }],
-        ["peter_open", 178, 108, { comes: -1 }],
-        ["john_apostle", 236, 104, { comes: -1 }],
-        ["young_woman_standing_gold", 292, 104, { comes: -1 }],
-      ]],
+        ["andrew", 60, 92, { y: 172, comes: -1 }],
+        ["young_woman_standing_gold", 122, 90, { y: 170, comes: -1 }],
+        ["james_son_of_zebedee", 252, 92, { y: 172, comes: -1 }],
+        ["john_apostle", 94, 106, { y: 194, comes: -1 }],
+        ["peter_open", 226, 110, { y: 195, comes: -1 }],
+        ["jesus", 166, 122, { comes: -1 }],
+      ], { many: "calm" }],
       [12, "At the gate they meet people who are very sad. A young man has died, and they are carrying him out of the town. He was his mother’s only son.", "ancient_fortress_gate", [
         ["old_woman_grieving", 70, 102, { mood: "cry" }],
-          ["young_woman_crying_rust", 134, 108, { mood: "cry" }],
+          ["widow_nain", 134, 108, { mood: "cry" }],
         ["man_blue_sad", 206, 112, LEFT],
           ["man_green_sad", 326, 112, LEFT],
         ],
-        { hush: true, front: bier(266, 150) }],
+        { hush: true, many: "worried", front: bier(266, 150) }],
       [13, "Jesus sees his mother, and He cares about her very much. “Do not weep,” He says.", "ancient_fortress_gate", [
         ["jesus", 136, 122],
-        ["young_woman_crying_rust", 230, 108, criesLeft],
+        ["widow_nain", 230, 108, criesLeft],
       ]],
       [21, "Jesus is healing many people. “Go back and report to John what you have seen and heard,” He says. People who could not see can see, and people who could not walk can walk!", "village_road", [
         ["jesus", 112, 122, { talks: true }],
@@ -315,14 +315,14 @@ export const GROWING_GOSPELS = {
         ["sick_man_standing_joyful", 322, 106, hopsLeft()],
       ]],
       [36, "A leader named Simon asks Jesus to come and eat at his house.", "home_room", [
-        ["elder_red", 104, 114, { talks: true }],
-        ["bread_on_table", 176, 70, { y: 198, loop: "" }],
-        ["jesus", 256, 122, comesLeft],
+        ...seated(["levi", 60], ["man_blue", 300]),
+        ["elder_red", 124, 112, { y: 178, talks: true }],
+        feast("feast_table_2"),
+        ["jesus", 232, 122, { ...comesLeft, y: 178 }],
       ]],
       [39, "Simon is not pleased. He thinks that Jesus must not know about all the wrong things she has done.", "home_room", [
-        ["elder_red", 146, 116, { shakes: true }],
-        ["bread_on_table", 226, 70, { y: 198, loop: "" }],
-        ["levi", 290, 108, LEFT],
+        ...seated(["elder_red", 134, { shakes: true }], ["levi", 216, LEFT], ["man_blue", 290, LEFT]),
+        feast("feast_table_2"),
       ]],
       [41, "So Jesus tells him a story. Two men owe money, one of them much more than the other. They cannot pay it back, and the man they owe forgives them both!", "ancient_city_street", [
         ["old_man_joyful", 104, 114, { talks: true }],
@@ -330,9 +330,8 @@ export const GROWING_GOSPELS = {
         ["youth_rust", 274, 96, hopsLeft(5)],
       ]],
       [43, "Which one will love him more? Simon says it is the one who was forgiven more. “You have judged correctly,” Jesus says.", "home_room", [
-        ["jesus", 116, 122, { talks: true, start: 5 }],
-        ["bread_on_table", 186, 70, { y: 198, loop: "" }],
-        ["elder_red", 258, 112, { ...LEFT, talks: true }],
+        ...seated(["jesus", 122, { talks: true, start: 5 }], ["elder_red", 232, { ...LEFT, talks: true }], ["levi", 304, LEFT]),
+        feast("feast_table_2"),
       ]],
       [44, "“Do you see this woman?” Jesus asks Simon. Simon did not give Him any water for His feet. But she washed them with her tears.", "home_room", [
         ["young_woman_worried_plum", 62, 106],
@@ -357,7 +356,7 @@ export const GROWING_GOSPELS = {
         ["young_woman_joyful_gold", 224, 106, hopsLeft(1)],
         ["boy_standing", 276, 84, hopsLeft(2)],
         ["man_green", 328, 104, LEFT],
-      ]],
+      ], { many: "glad" }],
     ],
   },
   "JHN.1": {
@@ -387,15 +386,15 @@ export const GROWING_GOSPELS = {
   },
   "JHN.5": {
     pages: [
-      [11, "“The man who made me well told me, ‘Pick up your mat and walk,’” he says. But he does not know who it was. Jesus has slipped away.", "ancient_city_street", [
+      [11, "“The man who made me well told me, ‘Pick up your mat and walk,’” he says. But he does not know who it was. Jesus has slipped away.", "bethesda_pools", [
         ["sick_man_standing_joyful", 108, 112, { talks: true }],
-        ["elder_red", 222, 112, LEFT],
-        ["man_blue_angry", 298, 110, LEFT],
+        ["leader_gray", 226, 114],
+        ["leader_stern", 298, 118],
       ]],
       [15, "Now the man knows! He goes and tells the leaders that it was Jesus who made him well.", "temple_courtyard", [
         ["sick_man_standing_joyful", 116, 112, { comes: -1, talks: true, start: 1 }],
-        ["elder_red", 232, 112, LEFT],
-        ["man_blue", 304, 108, LEFT],
+        ["leader_gray", 236, 114],
+        ["leader_stern", 306, 118],
       ], { light: 116 }],
     ],
   },
@@ -434,15 +433,14 @@ export const GROWING_GOSPELS = {
     starts: { 9: 11 },
     pages: [
       [8, "He bends down and writes on the ground again. One by one, they all go away, the older ones first.", "temple_courtyard", [
-        ["jesus_adult_solemn", 84, 118, { bows: true }],
-        ["young_woman_worried_rust", 158, 106, LEFT],
-        ["old_man_worried", 310, 108, { goes: 1, start: 1 }],
-        ["elder_red_sad", 262, 108, { goes: 1, start: 2.6 }],
-        ["man_blue_sad", 214, 106, { goes: 1, start: 4.4 }],
+        ["jesus_writes", 84, 106, { y: 192 }],
+        ["accused_woman", 172, 108],
+        ["leader_gray", 318, 112, { goes: 1, start: 1 }],
+        ["leader_stern", 262, 114, { goes: 1, start: 3.2 }],
       ]],
       [9, "Everyone who was angry has gone away. Jesus stands up. “Woman, where are your accusers?” He asks. “Has no one condemned you?”", "temple_courtyard", [
         ["jesus", 130, 122, { talks: true }],
-        ["young_woman_worried_rust", 232, 108, LEFT],
+        ["accused_woman", 232, 110],
       ]],
     ],
   },
@@ -473,7 +471,7 @@ export const GROWING_GOSPELS = {
         ["young_woman_joyful_blue", 222, 106, LEFT],
         ["boy_standing", 270, 84, hopsLeft()],
         ["old_man_joyful", 322, 106, LEFT],
-      ]],
+      ], { many: "glad" }],
       [23, "Then they go back to cheer up the new believers. In every church they choose leaders, and they pray for them.", "home_room", [
         ["paul_praying", 98, 108, { bows: true }],
         ["man_blue", 164, 110, { bows: true }],
@@ -499,7 +497,7 @@ export const GROWING_GOSPELS = {
         ["paul", 140, 116, { comes: -1, talks: true }],
         ["elder_red", 232, 112, LEFT],
         ["old_man_joyful", 302, 108, hopsLeft(3)],
-      ]],
+      ], { many: "glad" }],
       [13, "Then James speaks. “Brothers, listen to me!” he says. We should not make it hard for people of other nations who are turning to God.", "home_room", [
         ["reuben", 106, 118, { talks: true }],
         ["peter_open", 206, 112, LEFT],
@@ -581,7 +579,7 @@ export const GROWING_GOSPELS = {
         ["man_blue", 200, 108, { ...LEFT, comes: 1, talks: true }],
         ["young_woman_worried_gold", 262, 104, comesLeft],
         ["boy_standing", 318, 82, comesLeft],
-      ]],
+      ], { many: "calm" }],
       [43, "“I must preach the good news of the kingdom of God to the other towns as well,” Jesus says. And so He goes on, from town to town.", "hills_road", [
         ["man_blue", 56, 106],
         ["young_woman_joyful_gold", 116, 104],
@@ -632,24 +630,24 @@ export const GROWING_GOSPELS = {
         ["young_woman_joyful_gold", 226, 106, LEFT],
         ["old_man_joyful", 288, 108, LEFT],
         ["boy_standing", 336, 82, LEFT],
-      ]],
+      ], { many: "glad" }],
       [12, "Everyone runs to see. “Why are you surprised by this?” Peter asks. He tells them that it was Jesus who made the man strong.", "temple_courtyard", [
         ["sick_man_standing_joyful", 54, 108],
         ["peter_open", 126, 116, { talks: true }],
         ["man_green", 222, 108, comesLeft],
         ["young_woman_standing_plum", 278, 106, comesLeft],
         ["youth_rust", 330, 94, comesLeft],
-      ]],
+      ], { many: "glad" }],
     ],
   },
   "ACT.20": {
     pages: [
       [10, "“Do not be alarmed!” Paul tells everyone. “He is still alive!”", "village_road", [
         ["paul", 96, 116, { talks: true }],
-        ["youth_rust", 172, 98],
+        ["eutychus", 172, 100],
         ["young_woman_joyful_plum", 246, 106, LEFT],
         ["man_blue", 312, 108, LEFT],
-      ], { light: 172 }],
+      ], { light: 172, dark: 0.36 }],
       [24, "Paul must go to Jerusalem, and hard things may happen to him there. But he wants to finish the work Jesus gave him, telling people the good news.", "sea_of_galilee", [
         ["paul", 92, 116, { talks: true }],
         ["elder_red", 200, 110, LEFT],

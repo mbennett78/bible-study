@@ -14,6 +14,7 @@ import { CALMS, STORM, allIsCalm, heSleeps } from "./the-storm-is-still.js";
 import { DESERT_ROAD, downTheRoad } from "./on-the-road.js";
 import { paulMeetsJesus } from "./paul-meets-jesus.js";
 import { theHolySpiritComes } from "./the-holy-spirit-comes.js";
+import { seenFrom } from "./camera.js";
 import { childrenAndBartimaeus } from "./let-the-children-come.js";
 import { prodigal } from "./lost-and-found.js";
 import { roof } from "./through-the-roof.js";
@@ -26,10 +27,10 @@ import { fiveLoaves } from "./five-loaves.js";
 import { goodSamaritan } from "./good-samaritan.js";
 import { jesusIsAlive } from "./jesus-is-alive.js";
 import { breakfastOnTheShore, marySeesJesus } from "./jesus-with-his-friends.js";
-import { backdrop, onePicture, paint, pictureBook, put, someone, storybook } from "./picture-book.js";
+import { backdrop, onePicture, paint, pictureBook, put, someone, storybook, together } from "./picture-book.js";
 import { drawScene } from "./pages-short-stories.js";
 import { LOVE_GOD, LOVE_NEIGHBOR } from "./pages-whole-passages.js";
-import { WOOD, beam, moon, shaded, shadow, starlight, sun, table } from "./scenery.js";
+import { beam, crowd, moon, shadow, starlight, sun, shine } from "./scenery.js";
 
 // Changes used often: appearing, fading away. People stand in their places and never slide.
 const shows = (start, end) => ({ [`0-${start}`]: [0, 0, 0], [`${end}-100`]: [0, 0, 1] });
@@ -85,7 +86,7 @@ const magi = (chapter) =>
             ["camel_saddled", 128, 84, 184],
             ["camel_saddled", 230, 84, 184],
             ["wise_man_red", 74, 98],
-            ["man_blue", 176, 98],
+            ["wise_man_blue", 176, 100],
             ["wise_man_green", 278, 98],
           ],
           { night: starlight(18, 60) + sun(306, 30, 5, "#fff3c4"), hop: 1.4 },
@@ -430,7 +431,7 @@ const nets = (chapter) =>
         from: 8,
         words: "Peter falls at Jesus’ knees. “Go away from me, Lord,” he says, “for I am a sinful man.”",
         seconds: LETS_DOWN,
-        parts: fallsAtHisKnees(),
+        parts: [seenFrom([140, 110, 1.35], [128, 108, 1.7], fallsAtHisKnees())],
       },
       {
         from: 10,
@@ -535,9 +536,6 @@ const cana = (chapter) =>
         seconds: 9,
         parts: [
           backdrop("home_room"),
-          paint(
-            `<path d="M0 16 q 45 30 90 0 q 45 30 90 0 q 45 30 90 0 q 45 30 90 0" fill="none" stroke="#7a9a55" stroke-width="7"/>`,
-          ),
           someone("mary_sad", 118, { size: 108 }),
           someone("jesus", 206, { size: 112 }),
           someone("man_blue", 304, { flip: true, size: 104 }),
@@ -549,9 +547,6 @@ const cana = (chapter) =>
         seconds: 8,
         parts: [
           backdrop("home_room_2"),
-          paint(
-            `<path d="M0 16 q 45 30 90 0 q 45 30 90 0 q 45 30 90 0 q 45 30 90 0" fill="none" stroke="#7a9a55" stroke-width="7"/>`,
-          ),
           someone("jesus", 58, { size: 110 }),
           put("mary_cana_directing", 158, 188, 114, { loop: "breathe", talks: true }),
           someone("youth_rust", 262, { size: 92, flip: true, bows: true }),
@@ -825,7 +820,7 @@ const cross = (chapter) =>
         parts: [
           backdrop("stone_hall"),
           someone("pontius_pilate_stern_questioning", 116, { size: 118, talks: true }),
-          someone("jesus", 236, { size: 112, flip: true }),
+          someone("jesus_adult_solemn", 236, { size: 112, flip: true }),
           someone("roman_tomb_guard_b_alert", 306, { size: 108, flip: true }),
         ],
       },
@@ -835,10 +830,11 @@ const cross = (chapter) =>
         seconds: 9,
         parts: [
           backdrop("stone_hall"),
+          paint(crowd(180, 150, 340, "worried")),
           someone("pontius_pilate_stern_questioning", 70, { size: 116 }),
           someone("jesus_adult_solemn", 140, { size: 112 }),
-          someone("man_green_angry", 226, { size: 106, flip: true, talks: 1 }),
-          someone("man_blue_angry", 276, { size: 108, flip: true, talks: 2 }),
+          someone("leader_gray", 226, { size: 106, flip: true, talks: 1 }),
+          someone("leader_stern", 276, { size: 108, flip: true, talks: 2 }),
           someone("roman_tomb_guard_b_alert", 330, { size: 108, flip: true }),
         ],
       },
@@ -849,7 +845,7 @@ const cross = (chapter) =>
         parts: [
           backdrop("stone_hall"),
           someone("pontius_pilate_handwashing", 150, { size: 120 }),
-          someone("jesus", 250, { size: 112, flip: true }),
+          someone("jesus_adult_solemn", 250, { size: 112, flip: true }),
         ],
       },
       {
@@ -988,7 +984,7 @@ const cross = (chapter) =>
         from: { "MAT.27": 59, "MRK.15": 46, "LUK.23": 53 },
         words: "Joseph wraps Jesus in linen and lays Him in a tomb.",
         seconds: 9,
-        parts: [backdrop("tomb_closed"), someone("mary_magdalene_grief", 92, { size: 108 })],
+        parts: [seenFrom([72, 112, 1.6], [72, 112, 1.6], [backdrop("nicodemus_spices_burial", { hush: true })])],
       },
       {
         from: { "JHN.19": 39 },
@@ -1047,10 +1043,10 @@ const risen = (chapter) =>
         seconds: 10,
         parts: [
           backdrop("home_night"),
-          someone("man_green", 84, { ...air, y: 182, size: 104 }),
+          someone("friend_gold", 84, { ...air, y: 182, size: 108 }),
           someone("jesus", 180, { ...air, y: 180, size: 114 }),
-          someone("man_blue", 276, { ...air, y: 182, size: 102, flip: true }),
-          paint(table(180, 198, 280)),
+          someone("friend_red", 276, { ...air, y: 182, size: 104, flip: true }),
+          put("feast_table", 180, 207, 270, { loop: "", shade: false }),
         ],
       },
       {
@@ -1065,11 +1061,13 @@ const risen = (chapter) =>
         seconds: 11,
         parts: [
           backdrop("home_night"),
-          someone("jesus", 180, { size: 118 }),
-          someone("peter_open", 88, { size: 104, hops: true }),
-          someone("john_apostle", 36, { size: 98, bows: true }),
-          someone("man_blue", 270, { size: 102, flip: true }),
-          someone("man_green", 326, { size: 98, flip: true, bows: true }),
+          someone("james_son_of_zebedee", 98, { size: 92, y: 168 }),
+          someone("matthew", 256, { size: 92, y: 168, flip: true }),
+          someone("friend_red", 330, { size: 94, y: 174, flip: true }),
+          someone("jesus", 180, { size: 122 }),
+          someone("john_apostle", 40, { size: 104, y: 190 }),
+          someone("peter_open", 100, { size: 108, y: 195, bows: true }),
+          someone("andrew", 288, { size: 106, y: 194, flip: true, bows: true }),
         ],
       },
     ],
@@ -1145,12 +1143,6 @@ const lazarus = (chapter) =>
 // Rich people give large amounts; a poor widow gives two small coins, all she has (Mark 12:41-44).
 const coin = (x, y) =>
   `<circle cx="${x}" cy="${y}" r="4" fill="#c9853c" stroke="#5b3a1e" stroke-width="1.6"/>`;
-const chest = () =>
-  shaded(
-    WOOD,
-    (wood) =>
-      `<path d="M150 190 v-34 h56 v34 Z" fill="${wood}" stroke="#5b3a1e" stroke-width="2.2"/><path d="M146 156 h64 v-9 h-64 Z" fill="#d9a266" stroke="#5b3a1e" stroke-width="2.2"/><path d="M168 151 h20" stroke="#4e3527" stroke-width="4"/>`,
-  );
 const mite = (chapter) =>
   storybook(
     chapter,
@@ -1198,7 +1190,8 @@ const mite = (chapter) =>
         seconds: 8,
         parts: [
           backdrop("temple_courtyard"),
-          paint(chest()),
+          paint(crowd(180, 150, 340, "calm")),
+          put("temple_money_box", 178, 194, 74, { loop: "" }),
           someone("young_man_standing_gold", 96, { size: 112, comes: -1 }),
           someone("young_man_standing_blue", 42, { size: 106, comes: -1 }),
           someone("jesus", 300, { flip: true, size: 108 }),
@@ -1214,9 +1207,9 @@ const mite = (chapter) =>
         parts: [
           backdrop("temple_courtyard"),
           paint(beam(130, 150), { at: shows(35, 60) }),
-          paint(chest()),
+          put("temple_money_box", 178, 194, 74, { loop: "" }),
           someone("old_woman_standing", 92, { size: 106, comes: -1 }),
-          paint(coin(170, 144) + coin(184, 144)),
+          paint(coin(166, 162) + coin(180, 158)),
           someone("jesus", 270, { flip: true, size: 112, talks: true, start: 4 }),
           someone("peter_open", 325, { flip: true, size: 102 }),
         ],
@@ -1226,6 +1219,12 @@ const mite = (chapter) =>
 
 // Jairus asks Jesus to help his little girl (Mark 5:22-24). "Do not be afraid; just believe" (5:36).
 // Jesus takes her by the hand and she gets up, and He tells them to give her food (5:41-43).
+// The rest of the hundred sheep, grazing farther off (Luke 15:4, Matthew 18:12).
+const farSheep = Array.from({ length: 34 }, (_, i) => {
+  const row = i % 3;
+  const size = 17 + row * 5;
+  return `<image href="img/kids/${i % 4 === 1 ? "sheep_resting" : "sheep_walk_a"}.webp" x="${18 + ((i * 53) % 326)}" y="${111 + row * 9}" width="${size}" height="${size}"/>`;
+}).join("");
 const jairus = (chapter) =>
   storybook(
     chapter,
@@ -1353,6 +1352,7 @@ const lostSheep = (chapter) =>
         seconds: 8,
         parts: [
           backdrop("green_pasture"),
+          paint(farSheep),
           ...[
             [210, 160, 44],
             [252, 172, 48],
@@ -1421,7 +1421,7 @@ const lepers = (chapter) =>
           "lake_dawn",
           [
             ["jesus", 126, 120, { talks: true }],
-            ["bearded_man_kneeling", 244, 98, { flip: true }],
+            ["thankful_man_kneeling", 244, 98],
           ],
         ]),
       },
@@ -1433,7 +1433,7 @@ const lepers = (chapter) =>
           "lake_dawn",
           [
             ["jesus", 116, 120, { talks: true }],
-            ["sick_man_standing_joyful", 240, 110, { flip: true, hops: true, start: 5 }],
+            ["thankful_man_standing", 240, 110, { flip: true, hops: true, start: 5 }],
           ],
         ]),
       },
@@ -1566,8 +1566,8 @@ const patmos = (chapter) =>
         seconds: 11,
         parts: [
           backdrop("lake_dawn"),
-          paint(beam(236, 260), { loop: "twinkle", at: shows(5, 40) }),
-          someone("john_revelator_awe", 84, { size: 116 }),
+          together([paint(shine(244, 104, 130, "#fff6d0", 0.95), { loop: "glow" }), put("jesus_shining", 244, 186, 142, { shade: false })], { at: shows(2, 16) }),
+          someone("john_revelator_awe", 76, { size: 108 }),
         ],
       },
       {
@@ -1621,7 +1621,7 @@ const bethesda = (chapter) =>
         words: "Near a pool in Jerusalem lies a man who has been ill for thirty-eight years.",
         seconds: 9,
         parts: [
-          backdrop("ancient_fortress_gate"),
+          backdrop("bethesda_pools"),
           someone("jesus", 84, { size: 112, comes: -1 }),
           put("sick_man_lying_ill", 224, 192, 118),
         ],
@@ -1688,7 +1688,7 @@ const arrest = (chapter) =>
         parts: [
           backdrop("stone_hall"),
           someone("pontius_pilate_stern_questioning", 116, { size: 118, talks: true }),
-          someone("jesus", 236, { size: 112, flip: true }),
+          someone("jesus_adult_solemn", 236, { size: 112, flip: true }),
         ],
       },
     ],

@@ -494,11 +494,12 @@ export const rainbowInTheClouds = () => {
 // The clouds gather while Noah looks up (7:4).
 export const cloudsGather = () => {
   const move = timeline(CALM_SECONDS);
-  const cloud = (x, y, size, starts, comes) => put("thunderstorm", x, y, size, { ...air, pace: "linear", held: [0, 0], at: move([0, ...fromTo(starts, starts + 6, 20), CALM_SECONDS], (t) => [comes * (1 - ease((t - starts) / 6)), 1.5 * Math.sin(t)]) });
+  // A bank of dark clouds comes down over the hills.
+  const clouds = paint(`<image href="img/kids/storm_bank.webp" x="-40" y="-40" width="440" height="122"/>`, { pace: "linear", held: [0, -90], at: move(fromTo(0, CALM_SECONDS, 24), (t) => [4 * Math.sin(t * 0.7), -90 * (1 - ease(Math.min(1, t / 8)))]) });
   return [
     backdrop("hill_country_olive_fig_trees"), paint(`<rect width="360" height="200" fill="#27324f"/>`, { at: { "0-10": [0, 0, 0], "75-100": [0, 0, 0.34] } }),
+    clouds,
     put("noahs_ark", 250, 184, 158),
-    cloud(66, 82, 84, 0.6, -170), cloud(300, 72, 78, 1.8, 170),
     someone("noah_worried_storm", 96, { size: 116 }),
   ];
 };

@@ -151,25 +151,25 @@ import { rebekahAtTheWell } from "./rebekah-at-the-well.js";
 import { ruthAndBoaz } from "./ruth-and-boaz.js";
 import { wiseKingSolomon } from "./wise-king-solomon.js";
 import { naamanInTheRiver } from "./naaman-in-the-river.js";
-import { babyMosesPages, seenFrom } from "./baby-moses.js";
+import { babyMosesPages } from "./baby-moses.js";
+import { seenFrom } from "./camera.js";
 import { davidPages } from "./david-and-goliath.js";
 import { samsonStory } from "./samson.js";
+import { feast, seated } from "./pages-short-stories.js";
 import { BREAK_SECONDS, tabletsBreak } from "./tablets-break.js";
 import {
   altar,
   beam,
   flames,
-  house,
   moon,
   rain,
   shaded,
   shadow,
+  shine,
   starlight,
   sun,
-  table,
   tent,
-  tower,
-} from "./scenery.js";
+  tower, army, crowd } from "./scenery.js";
 
 // Changes used often: appearing, fading away. People stand in their places and never slide.
 const shows = (start, end) => ({ [`0-${start}`]: [0, 0, 0], [`${end}-100`]: [0, 0, 1] });
@@ -771,11 +771,9 @@ const jordan = (chapter) =>
         words: "The river is in the way. The priests go first, carrying the ark of the covenant.",
         seconds: 8,
         parts: [
-          backdrop("nile_shore"),
-          someone("man_blue", 66, { y: 190, size: 100, comes: -1 }),
-          someone("elder_red", 206, { y: 190, size: 100, comes: -1 }),
-          put("ark_of_the_covenant", 136, 182, 84, { ...air, comes: -1 }),
-          someone("joshua_armored_neutral", 288, { y: 192, size: 106, flip: true }),
+          backdrop("river_bank"),
+          put("priests_carry_ark", 132, 194, 172, { ...air, comes: -1 }),
+          someone("joshua_armored_neutral", 300, { y: 194, size: 104, flip: true }),
         ],
       },
       {
@@ -788,17 +786,7 @@ const jordan = (chapter) =>
         from: 17,
         words: "The priests stand still in the middle, and all the people cross on dry ground.",
         seconds: 14,
-        parts: [
-          backdrop("wilderness_desert_road"),
-          put("parted_sea_right_wall", 330, 192, 150, { ...air, wide: true }),
-          someone("man_blue", 116, { y: 150, size: 76 }),
-          someone("elder_red", 226, { y: 150, size: 76 }),
-          put("ark_of_the_covenant", 172, 146, 64, air),
-          someone("joshua_armored_neutral", 60, { size: 96 }),
-          someone("youth_rust", 128, { size: 84, goes: 1 }),
-          someone("young_woman_standing_gold", 196, { size: 88, goes: 1 }),
-          put("lamb", 244, 197, 42, { loop: "breathe", goes: 1 }),
-        ],
+        parts: [backdrop("jordan_all_cross")],
       },
     ],
   );
@@ -1473,12 +1461,13 @@ const jobStorm = (chapter) =>
         words: "He tells of the sea, the stars and the wild animals He made.",
         seconds: 13,
         parts: [
-          backdrop("lake_night"),
-          put("whale", 292, 74, 48, { ...air, loop: "float" }),
-          someone("job_open_arms", 180, { size: 110 }),
-          put("lion_calm", 70, 196, 104, { loop: "breathe" }),
-          put("horse", 270, 196, 78, { loop: "breathe", wait: 2 }),
-          put("goat", 330, 198, 58, { flip: true, loop: "breathe", wait: 3 }),
+          backdrop("creation_night"),
+          paint(starlight(30, 44), { loop: "glow" }),
+          paint(moon(86, 26, 11)),
+          paint(shine(86, 44, 130, "#cdd8ff", 0.3)),
+          put("horse", 196, 104, 46, { loop: "breathe", wait: 2 }),
+          put("goat", 158, 122, 38, { loop: "breathe", wait: 3 }),
+          put("lion_calm", 238, 146, 70, { loop: "breathe", flip: true }),
         ],
       },
     ],
@@ -1722,7 +1711,7 @@ const nathan = (chapter) =>
           "David is very sorry. He says he has sinned against the LORD, and Nathan tells him God has taken away his sin.",
         seconds: 11,
         parts: [
-          backdrop("stone_hall"),
+          backdrop("palace_throne"),
           paint(beam(214, 130), { at: shows(20, 50) }),
           someone("david_king_kneeling_sorry", 214, { size: 116 }),
           someone("elder_red", 98, { size: 110, bows: true }),
@@ -1752,6 +1741,7 @@ const calf = (chapter) =>
         seconds: 10,
         parts: [
           backdrop("wilderness_desert_road"),
+          paint(crowd(236, 152, 250, "glad")),
           someone("moses_angry_tablets", 76, { size: 128 }),
           someone("young_woman_joyful_gold", 160, { size: 92 }),
           put("gold_calf", 226, 190, 92, { shade: true }),
@@ -1769,7 +1759,13 @@ const calf = (chapter) =>
         from: 19,
         words: "The stone tablets lie in pieces. The people have done a great wrong.",
         seconds: 8,
-        parts: [backdrop("moses_broken_tablets_on_ground", { hush: true })],
+        parts: [
+          // From his sad face down to the pieces on the ground.
+          paint(`<image href="img/kids/moses_broken_tablets_tall.webp" width="360" height="360"/>`, {
+            held: [0, -150],
+            at: { "0-14": [0, -8], "64-100": [0, -158] },
+          }),
+        ],
       },
       {
         from: 31,
@@ -1799,7 +1795,7 @@ const rooftop = (chapter) =>
         from: 14,
         words: "Then David does something even worse. He has Uriah sent to the worst of the fighting.",
         seconds: 10,
-        parts: [backdrop("ancient_battle_armies_distance"), someone("soldier_standing", 180, { size: 108 })],
+        parts: [backdrop("ancient_battle_armies_distance"), someone("soldier_standing_worried", 180, { size: 108 }), put("israel_soldier_worried", 96, 178, 92, { loop: "breathe" }), put("israel_soldier", 262, 176, 90, { loop: "breathe" })],
       },
       {
         from: 27,
@@ -1835,11 +1831,12 @@ const bones = (chapter) =>
         seconds: 11,
         parts: [
           backdrop("wilderness_desert_road"),
+          paint(army(180, 156, 350)),
           paint(beam(180, 300), { at: shows(5, 40) }),
           ...[
             "soldier_standing",
             "young_man_standing",
-            "young_woman_standing_rust",
+            "soldier_standing",
             "young_man_standing_blue",
             "soldier_standing",
             "young_man_standing_gold",
@@ -1859,7 +1856,7 @@ const bones = (chapter) =>
         seconds: 11,
         parts: [
           backdrop("hill_country_olive_fig_trees"),
-          someone("ezekiel_prophet", 60, { size: 116 }),
+          someone("ezekiel", 60, { size: 116 }),
           someone("young_woman_joyful_plum", 134, { size: 98 }),
           someone("young_man_joyful_rust", 200, { size: 98, y: 192 }),
           someone("old_man_joyful", 268, { size: 102 }),
@@ -2026,7 +2023,7 @@ const cain = (chapter) =>
           backdrop("hill_country_olive_fig_trees"),
           put("wheat_and_barley", 70, 186, 104, { loop: "sway" }),
           put("wheat_and_barley", 286, 186, 108, { loop: "sway", wait: 2 }),
-          someone("james_son_of_zebedee", 168, { size: 118 }),
+          someone("cain", 168, { size: 118 }),
           put("vegetable_basket", 226, 198, 54),
           put("wheat_and_barley", 334, 200, 86, { loop: "sway", wait: 1 }),
         ],
@@ -2044,7 +2041,7 @@ const cain = (chapter) =>
         seconds: 9,
         parts: [
           backdrop("hills_dusk"),
-          someone("james_son_of_zebedee_angry", 112, { size: 114, mood: "blush" }),
+          someone("cain_angry", 112, { size: 114, mood: "blush" }),
           someone("reuben", 262, { size: 112, flip: true }),
         ],
       },
@@ -2056,7 +2053,7 @@ const cain = (chapter) =>
         parts: [
           backdrop("hill_country_olive_fig_trees"),
           paint(beam(180, 150)),
-          someone("james_son_of_zebedee_angry", 180, { size: 116 }),
+          someone("cain_angry", 180, { size: 116 }),
         ],
       },
       {
@@ -2066,7 +2063,7 @@ const cain = (chapter) =>
         parts: [
           backdrop("wilderness_desert_road"),
           put("grass", 58, 198, 76, { loop: "sway" }),
-          someone("james_son_of_zebedee_angry", 136, { size: 116 }),
+          someone("cain_angry", 136, { size: 116 }),
           someone("reuben", 220, { size: 114 }),
           put("grass", 304, 200, 72, { loop: "sway", wait: 2 }),
         ],
@@ -2086,7 +2083,7 @@ const cain = (chapter) =>
         parts: [
           backdrop("desert_dusk"),
           paint(beam(180, 150)),
-          someone("james_son_of_zebedee_angry", 180, { size: 114 }),
+          someone("cain_angry", 180, { size: 114 }),
         ],
       },
       {
@@ -2096,7 +2093,7 @@ const cain = (chapter) =>
         seconds: 11,
         parts: [
           backdrop("desert_dusk"),
-          someone("james_son_of_zebedee_worried", 178, { size: 116 }),
+          someone("cain_ashamed", 178, { size: 118 }),
           put("stones_bare", 76, 200, 82),
           put("grass", 292, 202, 58),
         ],
@@ -2109,7 +2106,7 @@ const cain = (chapter) =>
         parts: [
           backdrop("desert_dusk"),
           paint(beam(180, 170)),
-          someone("james_son_of_zebedee_worried", 180, { size: 118 }),
+          someone("cain_worried", 180, { size: 118 }),
         ],
       },
       {
@@ -2118,7 +2115,7 @@ const cain = (chapter) =>
         seconds: 10,
         parts: [
           backdrop("wilderness_desert_road"),
-          someone("james_son_of_zebedee_worried", 236, { size: 104 }),
+          someone("cain_ashamed", 236, { size: 104 }),
         ],
       },
       {
@@ -2126,12 +2123,10 @@ const cain = (chapter) =>
         words: "Cain has a son named Enoch. Then he builds a city, and he names it after his son.",
         seconds: 10,
         parts: [
-          backdrop("desert_road_dawn"),
-          paint(house(254, 172, 0.85)),
-          paint(house(326, 180, 0.75)),
-          someone("james_son_of_zebedee", 88, { size: 112 }),
-          someone("samuel_boy", 146, { size: 70, y: 192 }),
-          put("stones_bare", 190, 200, 58),
+          backdrop("flat_roof_home"),
+          someone("cain", 176, { size: 112 }),
+          someone("samuel_boy", 228, { size: 70, y: 192 }),
+          put("wall_builder", 304, 190, 92),
         ],
       },
       {
@@ -2281,10 +2276,7 @@ const writing = (chapter) =>
         seconds: 9,
         parts: [
           backdrop("persian_palace_room"),
-          someone("man_green", 84, { ...air, y: 182, size: 102, hops: true }),
-          someone("elder_red", 180, { ...air, y: 180, size: 102 }),
-          someone("man_blue", 276, { ...air, y: 182, size: 102, flip: true, talks: true }),
-          paint(table(180, 198, 290)),
+          ...[...seated(["man_green", 58], ["old_man_joyful", 118], ["man_blue", 246], ["official_plum", 306]), ["king_red_arm_out", 182, 122, { y: 178 }], feast("feast_table_2")].map(([name, x, size, options]) => put(name, x, options.y ?? 187, size, options)),
         ],
       },
       {
@@ -2294,7 +2286,7 @@ const writing = (chapter) =>
         seconds: 10,
         parts: [
           backdrop("persian_palace_room"),
-          someone("daniel_serious", 120, { size: 118, talks: true }),
+          someone("daniel_older_pointing", 120, { size: 122, talks: true }),
           someone("king_red_sad", 248, { size: 124, flip: true, shakes: true }),
         ],
       },

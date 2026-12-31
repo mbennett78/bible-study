@@ -6,7 +6,7 @@ import { shine } from "./scenery.js";
 const still = { loop: "" };
 export const FAR_OFF = 13;
 const CITY = [70, 98];
-const SALT = '<path d="M-9 0 C-8 -14 -8 -26 -6 -37 C-6 -45 6 -45 6 -37 C8 -26 8 -14 9 0 Z" fill="#f4f1ea" stroke="#8d8274" stroke-width="1.6" stroke-linejoin="round"/><path d="M-3 -34 C-4 -22 -4 -12 -5 -3" stroke="#d5cec0" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M-14 1 C-8 -5 8 -5 14 1 Z" fill="#ece6d8" stroke="#8d8274" stroke-width="1.2"/>';
+const SALT = '<image href="img/kids/salt_pillar.webp" x="-26" y="-51" width="52" height="52"/>';
 const smoke = (x, size) =>
   put("far_smoke", x, CITY[1], size, { ...still, shade: false, pace: "linear", around: [x, CITY[1]], held: [0, 0, 0.85, 1],
     at: timeline(FAR_OFF)([0, 4.5, 9, FAR_OFF], (t) => [0, 0, 0.85, 0.62 + 0.38 * Math.min(1, t / 9)]) });

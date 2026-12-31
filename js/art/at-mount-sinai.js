@@ -78,3 +78,28 @@ export const theyGetReady = () => [
   ...[190, 222, 254, 288, 322].map((x, i) => put("stones_bare", x, 176 + (i % 2) * 3, 26, air)),
   someone("young_woman_standing_gold", 138, { size: 104 }), someone("moses_staff_solemn", 236, { ...LEFT, size: 112, y: 196, talks: true }),
 ];
+
+// The cloud of glory on the mountain (Exodus 24:15-18).
+const bank = (x, y, wide) => paint(`<image href="img/kids/cloud_bank.webp" x="${x - wide / 2}" y="${y}" width="${wide}" height="${wide * 0.48}"/>`, { loop: "drift" });
+const cloudBehind = [bank(262, 22, 140)];
+const cloudInFront = [bank(240, 44, 118), bank(290, 50, 108)];
+const high = put("mount_sinai", 262, 184, 232, air);
+export const cloudCoversIt = () => [
+  backdrop("desert_road_dawn"), high, paint(shine(262, 70, 76), { loop: "glow" }), ...cloudBehind, ...cloudInFront,
+  walking(12, [put("moses_staff_solemn", 60, 196, 114, air)], [[0.6, 60, 196], [6, 176, 178, 0.74]], { step: 0.6, hop: 2, held: [116, -18, 1, 0.74] }),
+];
+export const godCallsFromIt = () => [
+  backdrop("desert_road_dawn"), high, paint(shine(262, 70, 76), { loop: "glow" }), ...cloudBehind, ...cloudInFront,
+  someone("joshua", 40, { size: 88, y: 178 }), someone("moses_kneeling_prayer", 122, { size: 108 }),
+];
+export const likeAFire = () => [
+  backdrop("desert_night"), high, paint(shine(262, 66, 70, "#ffb04a", 0.95), { loop: "glow" }),
+  ...[[236, 48], [288, 44], [262, 66]].map(([x, h]) => paint(`<image href="img/kids/big_flame.webp" x="${x - h * 0.46}" y="${96 - h}" width="${h * 0.92}" height="${h}"/>`, { loop: "flicker", around: [x, 96] })),
+  paint(tent(34, 160, 0.66)),
+  someone("man_blue_sad", 74, { size: 102 }), someone("boy_standing", 116, { size: 78, y: 192 }), someone("young_woman_standing_gold", 156, { size: 100 }),
+];
+export const intoTheCloud = () => [
+  backdrop("desert_road_dawn"), high, paint(shine(262, 70, 80), { loop: "glow" }), ...cloudBehind,
+  walking(12, [put("moses_staff_solemn", 150, 188, 96, air)], [[0.6, 150, 188], [6, 236, 132, 0.5], [8, 250, 112, 0.42]], { step: 0.6, hop: 1.6, held: [100, -76, 0, 0.42] }),
+  ...cloudInFront,
+];
