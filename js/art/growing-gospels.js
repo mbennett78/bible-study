@@ -103,12 +103,22 @@ export const GROWING_GOSPELS = {
         ["jesus", 226, 122, { ...LEFT, talks: true }],
         ["john_apostle", 304, 104, LEFT],
       ]],
+      [15, "“Lord, have mercy on my son,” the father says. The boy is suffering. He often falls into the fire or into the water.", "hill_country_olive_fig_trees", [
+        ["jesus_adult_solemn", 100, 122],
+        ["man_green_sad", 210, 108, { ...LEFT, bows: true, talks: true }],
+        ["man_blue_sad", 316, 104, LEFT],
+      ]],
       [16, "The father has already brought him to Jesus’ disciples, but they could not make him well. “Bring the boy here to Me,” Jesus says.", "hill_country_olive_fig_trees", [
         ["jesus", 98, 122, { talks: true }],
         ["man_green_sad", 190, 108, LEFT],
         ["boy_scared", 246, 80, LEFT],
         ["andrew", 316, 106, { ...LEFT, shakes: true }],
       ]],
+      [17, "“All things are possible to him who believes!” Jesus says. The father cries out, “I do believe; help my unbelief!”", "hill_country_olive_fig_trees", [
+        ["jesus", 108, 122, { talks: true }],
+        ["man_green_sad", 212, 110, { ...criesLeft, talks: true, start: 4 }],
+        ["boy_scared", 276, 80, LEFT],
+      ], { light: 108 }],
       [19, "Later, when they are alone with Jesus, the disciples ask why they could not help the boy.", "home_room", [
         ["andrew", 82, 110],
         ["philip_apostle_worried", 150, 110, { talks: true }],
@@ -123,7 +133,6 @@ export const GROWING_GOSPELS = {
       [4, "The workers work hard, all through the long, hot day.", "hill_country_olive_fig_trees", [
         ["grapevine", 322, 62, { y: 82, shade: false, loop: "" }],
         ["man_blue", 96, 110, { bows: true }],
-        ["grain_basket", 160, 44, { y: 196, loop: "" }],
         ["young_man_standing", 214, 108, { ...LEFT, bows: true, start: 3 }],
         ["levi", 288, 108, { ...LEFT, bows: true, start: 5 }],
       ]],
@@ -168,11 +177,22 @@ export const GROWING_GOSPELS = {
         ["james_son_of_zebedee_worried", 276, 106, LEFT],
         ["john_apostle_sorrow", 332, 102, LEFT],
       ]],
+      [22, "“You do not know what you are asking,” Jesus tells them. His Father will choose who sits in those seats.", "desert_road_dawn", [
+        ["jesus", 116, 122, { talks: true }],
+        ["james_son_of_zebedee", 214, 108, LEFT],
+        ["john_apostle", 284, 106, LEFT],
+      ]],
+      [32, "Jesus stops and calls them. “What do you want Me to do for you?” He asks. “Lord, let our eyes be opened,” they answer.", "desert_palm_road", [
+        ["sick_man_sitting_begging", 92, 104, { talks: true, start: 5 }],
+        ["young_man_troubled_blue", 166, 108, { talks: true, start: 6 }],
+        ["jesus", 262, 122, { ...LEFT, talks: true }],
+        ["man_green", 328, 104, LEFT],
+      ]],
       [34, "Jesus feels sorry for them and touches their eyes. At once they can see! They get up and follow Him.", "desert_palm_road", [
-        ["jesus", 116, 122],
-        ["sick_man_standing_joyful", 206, 112, hopsLeft()],
-        ["young_man_joyful_rust", 278, 110, hopsLeft(2)],
-      ], { light: 206 }],
+        ["sick_man_standing_joyful", 92, 112, { hops: true }],
+        ["young_man_joyful_rust", 166, 110, { hops: true, start: 2 }],
+        ["jesus", 262, 122, LEFT],
+      ], { light: 130 }],
     ],
   },
   "MRK.6": {
@@ -309,7 +329,16 @@ export const GROWING_GOSPELS = {
         ["bread_on_table", 186, 70, { y: 198, loop: "" }],
         ["elder_red", 258, 112, { ...LEFT, talks: true }],
       ]],
-      [47, "She has done many wrong things, Jesus says, and they are forgiven. That is why she shows so much love. “Your faith has saved you; go in peace,” He tells her.", "home_room", [
+      [44, "“Do you see this woman?” Jesus asks Simon. Simon did not give Him any water for His feet. But she washed them with her tears.", "home_room", [
+        ["young_woman_worried_plum", 62, 106],
+        ["jesus", 146, 122, { talks: true }],
+        ["elder_red", 268, 112, LEFT],
+      ]],
+      [47, "She has done many wrong things, Jesus says, and they are forgiven. That is why she shows so much love.", "home_room", [
+        ["jesus", 132, 122, { talks: true }],
+        ["young_woman_worried_plum", 230, 110, LEFT],
+      ]],
+      [50, "“Your faith has saved you; go in peace,” Jesus tells the woman.", "home_room", [
         ["jesus", 132, 122, { talks: true }],
         ["young_woman_joyful_plum", 230, 110, LEFT],
       ], { light: 230 }],
