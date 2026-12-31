@@ -1378,7 +1378,7 @@ export const GROUP_VOICES = {
         verses: "1-14",
         title: "A god they could see",
         quote: "Come, make us gods who will go before us.",
-        read: "In Exodus 32 to 34, Moses has been on the mountain for forty days, and the people are tired of waiting. They ask Aaron for a god who will go in front of them. He takes their gold earrings and makes a calf. “Tomorrow shall be a feast to the LORD,” he tells them.\nAbout forty days earlier they'd said that they would do everything that God told them. One of the first things He had told them was not to make an idol.\nWhat follows is hard to read. Moses breaks the stone tablets, and about three thousand people die. But he also begs God to forgive them, and God doesn't leave. He tells Moses His name again, “compassionate and gracious, slow to anger.” He writes the words on new stone.\nThis study compares a god that we can shape with the God who shapes us. As you read, notice what the people wanted, and why they wanted it right then.",
+        read: "In Exodus 32 to 34, Moses has been on the mountain for forty days, and the people are tired of waiting. They ask Aaron for a god who will go in front of them. He takes their gold earrings and makes a calf. “Tomorrow shall be a feast to the LORD,” he tells them.\nAbout forty days earlier they'd said that they would do everything that God told them. One of the first things He had told them was not to make an idol.\nWhat follows is hard to read. Moses breaks the stone tablets, and about three thousand people die. But he also begs God for them, and “the LORD relented” from destroying them all. God doesn't leave. He tells Moses His name again, “compassionate and gracious, slow to anger.” He writes the words on new stone.\nThis study compares a god that we can shape with the God who shapes us. As you read, notice what the people wanted, and why they wanted it right then.",
         asks: [
           ["Look closely", "Read Exodus 32:1–14. What reason do the people give for wanting a god, and what does Moses remind God of?"],
           ["Then and now", "What do people hold on to today when God seems slow?"],
@@ -1465,25 +1465,50 @@ export const GROUP_VOICES = {
     },
     "LEV.15": {
       at: "LEV.14",
-      outside: {
-        title: "Forty days on a ship",
-        read: "When a disease could spread, Israel kept the sick person outside the camp. Peter Tyson, who wrote a short history of quarantine for NOVA, says that rules like these go back to the time when the Old Testament was written. During the Black Death, other places came to them the hard way. Venice made ships lie at anchor for forty days, and the word for forty gave us “quarantine.”",
-        more: "The port of Ragusa, now Dubrovnik in Croatia, kept travelers from plague towns apart for a month, to be cleaned “by sun and wind.” The rules in Leviticus are about more than health, though. They cover mold in a house and cloth, and they're about who may come near to God's tent. And they don't end with sending someone out. Chapter 14 has a priest walk out to the person, and a whole week of steps to bring them home.",
-        from: [
-          {
-            who: "Peter Tyson, NOVA, PBS, October 12, 2004",
-            url: "https://www.pbs.org/wgbh/nova/body/short-history-of-quarantine.html",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "LEV.14",
+        verses: "1-20",
+        title: "The way back in",
+        quote: "The priest is to go outside the camp to examine him,",
+        read: "Leviticus 11 to 15 is one of the harder parts of the Bible to read, so here's some help. These chapters sort things into “clean” and “unclean.” They cover animals that could be eaten, childbirth, skin diseases, mildew, and what comes out of the body.\nUnclean didn't mean that a person had sinned. Having a baby isn't a sin, and neither is a rash. It meant that for now, someone couldn't come to the tent where God lived among them. Often it was over by evening, after a bath.\nThe hardest one was a serious skin disease. That person had to live outside the camp. But chapter 14 is all about what happens when he's well again. There's a whole ceremony just to bring him home.\nThis study compares shutting people out with making a way back in. As you read, notice who goes out to meet the person, and what happens at the end.",
+        asks: [
+          ["Look closely", "Read Leviticus 14:1–20. What are the steps that bring the person back, and who takes each one?"],
+          ["Then and now", "When have you or your town had to keep apart from other people, and what was it like to come back together?"],
+          ["Think it through", "Why might someone who is healed still need to be welcomed back?"],
+          ["Compare", "What do the ten men in Luke 17 ask for, and what does each of them do afterward?"],
+          ["Your own life", "Who has been away from your church or your family for a long time?"],
+          ["Pull it together", "What does it tell you about God that He gave as much attention to the return as to the rule?"],
         ],
+        outside: {
+          before: 2,
+          title: "Forty days",
+          read: "The word “quarantine” comes from “quaranta,” the Italian word for forty. When the plague was killing people all over Europe, the port of Dubrovnik began to make travelers wait before they could come in. That was in 1377, and it's the first time that we know of. Venice kept ships waiting for forty days.",
+          more: "In 1423, Venice opened the first permanent hospital for plague, on an island. Eugenia Tognotti, a historian who has written about all this, says that nobody knows for sure why it was forty days. It may have come from an old idea about medicine, or from the forty days that Jesus spent in the desert.\nKeeping sick people apart may have saved lives. But she also tells about the harm that it did. Armed guards stood on the roads. Strangers, Jewish people and people with leprosy were kept out of some cities, sick or not. It was often the poor who were locked up, and people were so afraid of it that they ran away.\nLeviticus doesn't tell us that its rules were given for health. It says that they had to do with God's tent. But it does share a question with those cities. When someone has had to go outside, how do they get back in?",
+          from: [
+            {
+              who: "Eugenia Tognotti, Emerging Infectious Diseases, February 2013",
+              url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3559034",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.17",
+          verses: "11-19",
+          title: "Ten men at a distance",
+          read: "Outside a village, ten men with leprosy see Jesus. They stop “at a distance,” and they have to shout. “Jesus, Master, have mercy on us!”\nHe tells them, “Go, show yourselves to the priests.” That's straight out of Leviticus 14. The priest is the one who can say that they're clean, so that they can go home. They aren't healed yet when He says it. It happens as they walk.\nOne of them turns around. He's a Samaritan, a foreigner. He praises God with a loud voice and falls down at Jesus' feet to thank Him. He isn't at a distance anymore. Jesus asks where the other nine are.",
+        },
+        side: {
+          before: 5,
+          title: "A closed gate, or a way home",
+          read: "It's easy to make a rule about who has to stay out. It takes more work to plan for the day that they come back.\nGod planned for it. The sick person didn't have to find his own way in. The priest went out to him. There was a bird set free over the open field, a bath, clean clothes and oil on his head. A poor person could bring a smaller offering. Everyone would know that he was home.\nJesus did even more. He went out to people like that, and He healed them. Hebrews 13:12 says that He Himself “suffered outside the city gate.”\nThat's the way to follow. Sometimes people have to be apart for a while, for good reasons. But we can be the ones who watch the road, and who go out to meet them.",
+        },
+        live: {
+          try: "Call or write to someone who has been sick at home or away for a while. Tell them that they're missed.",
+          pray: "Name someone who feels far away. Ask God to show you how to make it easier for them to come back.",
+        },
       },
-      asks: [
-        ["Then and now", "Think of a time when people had to keep apart. What did it protect? What did it cost?"],
-        [
-          "Look closely",
-          "In 14:1–9, who does what to bring the person back? What would each step have meant to someone who had lived alone outside the camp?",
-        ],
-      ],
-      live: "Get in touch with someone who has been away for a while, and tell them that they've been missed.",
     },
     "LEV.25": {
       outside: {
@@ -2269,7 +2294,11 @@ export const GROUP_VOICES = {
           more: "Michael Homan, who studies the tents of the Bible, set that picture beside the book of Exodus. The camp is a rectangle, twice as long as it is wide, and so is the courtyard of the tabernacle. Both open toward the east. Inside each one is a tent with two rooms, and the inner room is the important one. In the pharaoh's inner room, winged figures stand on each side of the king's name. In Israel's, two winged cherubim face each other over the mercy seat.\nHoman thinks that Israel's tent may have been a kind of royal war camp for God. That's one scholar's view, and not everybody dates the exodus to the same time as Ramesses. But a tent like that would have been easy to understand. This is where the King lives.\nWhat is inside is different, though. The Egyptian carving points to the king. In the tabernacle there was no statue of God at all.",
           from: [
             {
-              who: "Michael M. Homan, Bible Review, December 2000: the pharaoh's camp at Abu Simbel",
+              who: "Michael M. Homan, “The Divine Warrior in His Tent,” Bible Review, December 2000 (his idea in brief)",
+              url: "https://library.biblicalarchaeology.org/images/bsbr160602200ljpg/",
+            },
+            {
+              who: "Bible Review, December 2000: the pharaoh's camp at Abu Simbel",
               url: "https://library.biblicalarchaeology.org/images/bsbr160602800ljpg/",
             },
             {
@@ -2303,7 +2332,7 @@ export const GROUP_VOICES = {
         verses: "1-17",
         title: "More than a name on a list",
         quote: "See, I have called by name Bezalel son of Uri, the son of Hur, of the tribe of Judah.",
-        read: "In Exodus 28 to 31, God is still telling Moses about the tent, and now He talks about the people who will serve there. Aaron and his sons will be priests. Their clothes are described piece by piece, and so are the offerings that set them apart. Then come the incense, the washing basin and the holy oil.\nLook for names as you read. Aaron carries the names of Israel's twelve tribes on his shoulders, cut into stone. He carries them again over his heart. When the people are counted, each man gives the same half shekel, whether he's rich or poor.\nThen God calls two craftsmen by name, Bezalel and Oholiab. He fills Bezalel with His Spirit so that he can work in metal, stone and wood. And He tells all of them to stop and rest on the Sabbath.\nThese people had worked for Pharaoh. This study compares being counted for our work with being known by God. As you read, notice what God gives to His workers.",
+        read: "In Exodus 28 to 31, God is still telling Moses about the tent, and now He talks about the people who will serve there. Aaron and his sons will be priests. Their clothes are described piece by piece, and so are the offerings that set them apart. Then come the incense, the washing basin and the holy oil.\nLook for names as you read. Aaron carries the names of Israel's twelve tribes on his shoulders, cut into stone. He carries them again over his heart. When the people are counted, each man gives the same half shekel, whether he's rich or poor.\nThen God calls two craftsmen by name, Bezalel and Oholiab. He fills Bezalel with His Spirit so that he can work in metal, stone and wood. And He tells all of them to stop and rest on the Sabbath. He was very serious about it. Anyone who worked on that day was to be put to death.\nThese people had worked for Pharaoh. This study compares being counted for our work with being known by God. As you read, notice what God gives to His workers.",
         asks: [
           ["Look closely", "Read Exodus 31:1–17. What does God give Bezalel, and what does He tell all the workers to do every seventh day?"],
           ["Then and now", "Where do people keep track of you by a number, a score or a time sheet, and how does it feel?"],
@@ -2387,6 +2416,52 @@ export const GROUP_VOICES = {
         live: {
           try: "Give one thing away this week that nobody asked you for, and choose something that you like.",
           pray: "Pray David's words from 1 Chronicles 29:14, and name three things that came to you from God's hand.",
+        },
+      },
+    },
+    "LEV.10": {
+      guide: {
+        heading: "Along the way",
+        at: "LEV.9",
+        verses: "22-24",
+        title: "Coming near with care",
+        quote: "To those who come near Me I will show My holiness, and in the sight of all the people I will reveal My glory.",
+        read: "Leviticus 8 to 10 tells how Israel's priests began their work. Moses washes Aaron and his four sons, dresses them, and pours oil on Aaron's head. They stay at the tent for seven days. On the eighth day Aaron makes the offerings and blesses the people. God's glory appears, fire comes out from His presence, and the people shout for joy.\nThen two of Aaron's sons, Nadab and Abihu, bring fire that God hadn't told them to bring. Fire comes out again, and they die.\nThis is a hard story. The Bible tells us what they did wrong, that it was “contrary to His command,” but it doesn't tell us why they did it. Aaron says nothing.\nThese chapters have a lot of steps, and here's what they were for. They showed how people who sin could come close to a holy God and live. This study compares treating God casually with coming to Him with care. As you read, notice how often it says “as the LORD had commanded.”",
+        asks: [
+          ["Look closely", "Read Leviticus 9:22–10:3. Fire comes out from the LORD twice. What is different the second time?"],
+          ["Then and now", "What places or moments still make people lower their voices and slow down?"],
+          ["Think it through", "How can a person become careless with something that is holy to them?"],
+          ["Compare", "How does David feel at each point in 2 Samuel 6, and what changes the second time the ark is moved?"],
+          ["Your own life", "When does your own time with God start to feel like a habit that you rush through?"],
+          ["Pull it together", "How can we have real reverence for God and real joy at the same time?"],
+        ],
+        outside: {
+          before: 2,
+          title: "Rules for another temple",
+          read: "Israel wasn't the only nation with rules for its priests. The Hittites lived in what is now Turkey. One of their clay texts, written sometime between 1450 and 1350 BC, gives orders to the people who worked in their temples. Some of it sounds a little like Leviticus.",
+          more: "The workers who bake the daily bread have to wash, trim their nails and put on clean clothes. No pig or dog may come to the kitchen door. At night they have to put out the hearth with water. “Be very careful with fire in the temple,” the text says. If someone is careless and the temple burns, he's guilty, and his family suffers with him.\nIt also gives a reason. A god is like a master with a slave, it says. If you serve him well, he's pleased. If you make him angry, he may hurt you or your family.\nSo people in that world already knew that you don't stroll up to a god. What stands out in Leviticus is what comes before the fire. God had said, “I will dwell among the Israelites.” He wanted to be near them, and all that care was so that they could be near Him.",
+          from: [
+            {
+              who: "Hittite instructions for temple officials, translated by E. H. Sturtevant, 1934",
+              url: "https://intertextual.bible/read/instructions-for-temple-officials",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "2SA.6",
+          verses: "1-15",
+          title: "The ark on a cart",
+          read: "David wants to bring the ark of God to Jerusalem. He puts it on a new cart, with music and thirty thousand men. In Exodus 25, God had said that it was to be carried on poles.\nThe oxen stumble. Uzzah reaches out and takes hold of the ark, and he dies. David is angry, and then he's afraid. “How can the ark of the LORD ever come to me?” he asks.\nFor three months it stays in another man's house, and God blesses everyone there. So David tries again. This time men carry it. After six steps he stops to make a sacrifice. Then he dances “with all his might.”",
+        },
+        side: {
+          before: 5,
+          title: "Casual, or careful",
+          read: "Nadab and Abihu were priests. They had been that close to God for only about a week. We aren't told what they were thinking, but they brought what they chose, and not what He had asked for.\nThe first time, David did something like that. He had good music and a good plan, and he left out what God had said. The second time he was careful, and look at how glad he was! Being careful didn't take away his joy. He danced.\nThat's the way to follow. God isn't touchy, like the gods that other nations were afraid of. He's holy, and He is good. In Jesus, He invites us to come to Him with confidence (Hebrews 4:16). We don't have to be scared to pray. But we can remember who it is that we're talking to.",
+        },
+        live: {
+          try: "Before you pray today, stop for one slow breath, and think about who God is before you say what you need.",
+          pray: "Tell God one thing about Him that amazes you. Thank Him that He lets you come close.",
         },
       },
     },
@@ -3759,7 +3834,7 @@ export const GROUP_VOICES = {
         read: "Exodus 32 to 34 is full of anger, and there's a reason for it. While Moses is on the mountain with God, the people make a golden calf and bow down to it. They had promised to obey Him only weeks before.\nGod is angry. Moses is, too. He throws down the stone tablets and they shatter. That day about three thousand people die, and later there's a plague. The Bible doesn't hide any of it, and it treats their sin as something terrible.\nBut that isn't where it ends. Moses pleads for the people, and God listens. He promises to go with them. Then He passes in front of Moses and tells him who He is, and one of the first things He says is that He is “slow to anger.”\nThis study compares feeding our anger with being slow to it. As you read, notice what God says about mercy, and what He says about guilt.",
         asks: [
           ["Look closely", "Read Exodus 34:1–9. What does God say about Himself, and what does Moses do when he hears it?"],
-          ["Mind and body", "How does your body tell you that you're getting angry?"],
+          ["Mind and body", "What do you notice in your body just before you say something in anger?"],
           ["Think it through", "God is slow to anger, and He doesn't leave the guilty unpunished. Why do we need both of those to be true?"],
           ["Compare", "Jonah knows that God is slow to anger. Why does that make him so unhappy?"],
           ["Your own life", "What anger have you been keeping warm?"],
@@ -3858,7 +3933,7 @@ export const GROUP_VOICES = {
           ["Body and mind", "What do you like to make, fix, cook or grow, and how do you feel while you're doing it?"],
           ["Think it through", "Why do we call some gifts spiritual and leave others out?"],
           ["Compare", "What does the third servant say about his master, and what does he do because of it?"],
-          ["Your own life", "Is there a gift that you've put away, and what made you stop?"],
+          ["Your own life", "What gift have you put away, and what made you stop?"],
           ["Pull it together", "Who could be helped by something that you know how to do?"],
         ],
         outside: {
@@ -4628,7 +4703,7 @@ export const GROUP_VOICES = {
           at: "2CO.9",
           verses: "6-15",
           title: "A cheerful giver",
-          read: "Paul is collecting money for Christians who are in need. The church in Corinth has promised to help.\nHe doesn't want to squeeze it out of them. “Each one should give what he has decided in his heart to give,” he says, “not out of regret or compulsion. For God loves a cheerful giver.”\nThen he tells them where it all comes from. God gives seed to the farmer, and He gives bread. He can give them what they need, so that they'll have enough to do good. He doesn't promise that they'll be rich. He says that people will thank God because of them. And he ends with the gift that is bigger than all the others, one that he can't even describe.",
+          read: "Paul is collecting money for Christians who are in need. The church in Corinth has promised to help.\nHe doesn't want to squeeze it out of them. “Each one should give what he has decided in his heart to give,” he says, “not out of regret or compulsion. For God loves a cheerful giver.”\nThen he tells them where it all comes from. God gives seed to the farmer, and He gives bread. He can give them enough to do good. “You will be enriched in every way to be generous,” Paul says. The riches are for giving, and people will thank God because of them. And he ends with the gift that is bigger than all the others, one that he can't even describe.",
         },
         side: {
           before: 5,
@@ -5982,6 +6057,102 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "LEV.10": {
+      guide: {
+        heading: "Look closely",
+        at: "LEV.8",
+        verses: "1-13",
+        title: "Love that listens",
+        quote: "So Aaron and his sons did everything the LORD had commanded through Moses.",
+        read: "Leviticus 8 to 10 is about the first priests. For seven days Aaron and his sons are washed, dressed, anointed and taught. Then Aaron makes the offerings for the first time. God's glory appears, and the people shout for joy and fall facedown.\nRight after that, two of his sons bring fire that God didn't ask for, and they die. It's a shock. The chapter doesn't say what was in their hearts, only that it was “contrary to His command.”\nWhat are we to do with a story like this? It helps to know what the priests were for. They stood between God and the people. They made the offerings, and they taught everyone else what God had said. If they made up their own way, the people couldn't know Him truly, and lives were at stake.\nThis study compares giving God what we feel like giving with listening to what He asks. As you read, notice how much care Moses takes with every step.",
+        asks: [
+          ["Look closely", "Read Leviticus 8:1–13. What does Moses do for Aaron and his sons before they do anything for God?"],
+          ["What it means", "What reason does God give in Leviticus 10:10–11 for asking the priests to be so careful?"],
+          ["Think it through", "When someone you love asks for one thing and gets another, what does it say to them?"],
+          ["Compare", "What does Jesus say in John 14 about love and His commands, and what does He promise?"],
+          ["Your own life", "Is there something that God has clearly asked of you, and you've been offering Him something else instead?"],
+          ["Pull it together", "How would you explain to a friend that obeying God can be a way of loving Him?"],
+        ],
+        outside: {
+          before: 3,
+          title: "One page that saved lives",
+          read: "Surgeons spend years in training. Would it help them to read out a checklist? Eight hospitals tried it, from Seattle to New Delhi to a small town in Tanzania. The list was one page long, and it took only a few minutes. The team stopped to go through it three times: before the patient went to sleep, before the first cut, and before the patient left the room.",
+          more: "They followed 7,688 patients in all, before the list and after. The number of people who died after a big operation went from about 15 in a thousand to 8 in a thousand. Serious problems dropped by more than a third.\n“The results are startling,” said Dr. Atul Gawande, who helped to lead the study.\nThese were good doctors. They knew how to operate. The list was there for the ordinary things that a busy, skilled person can skip on a normal day.\nLeviticus isn't a checklist for surgery, and God isn't a hospital. But the study shows something that we often forget. When a life is in your hands, going step by step isn't cold. It's one of the ways to care for someone. A nurse who checks your name twice is being kind to you.",
+          from: [
+            {
+              who: "Harvard Gazette, January 14, 2009",
+              url: "https://news.harvard.edu/gazette/story/2009/01/surgical-safety-checklist-drops-deaths-and-complications-by-more-than-one-third/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JHN.14",
+          verses: "15-24",
+          title: "If you love Me",
+          read: "It's the night before Jesus dies, and He's saying goodbye to His friends. “If you love Me, you will keep My commandments,” He tells them.\nHe doesn't say it like a boss. In the same breath He promises them a Helper, the Holy Spirit, who will be with them forever. “I will not leave you as orphans,” He says.\nOne of them asks Him a question, and He says it again. The person who loves Him will keep His word. Then He adds something wonderful. “My Father will love him, and We will come to him and make Our home with him.” Obeying and being close to God go together here. You can't pull them apart.",
+        },
+        side: {
+          before: 5,
+          title: "What I'd like to give, or what He asks",
+          read: "Think of someone who never listens to you, but brings you flowers. The flowers are nice. But after a while you'd trade them all for being heard.\nNadab and Abihu brought God something, but it wasn't what He had said. Jesus shows us a different kind of love. It listens first. He lived that way Himself. In John 14:31 He says that He does what the Father has commanded, so that the world will know that He loves the Father.\nHis is the way to follow. We don't obey so that God will start to love us. He washed the priests and dressed them before they ever lit a fire. We obey because He has been good to us, and because His words keep us, and the people around us, safe.",
+        },
+        live: {
+          try: "Ask someone you love, “What would help you most this week?” Then do that, and not what you would have picked.",
+          pray: "Tell God, “I'm listening.” Ask Him to bring to mind one thing that He has already asked of you.",
+        },
+      },
+    },
+    "LEV.15": {
+      at: "LEV.14",
+      guide: {
+        heading: "Look closely",
+        at: "LEV.13",
+        verses: "1-8,45-46",
+        title: "Close enough to touch",
+        quote: "I am the LORD, who brought you up out of the land of Egypt so that I would be your God; therefore be holy, because I am holy.",
+        read: "Leviticus 11 to 15 can be slow going. It tells Israel what is “clean” and what is “unclean.” Some animals could be eaten, and others couldn't. Childbirth, a skin disease, mildew on a wall, or a flow of blood could make someone unclean for a while.\nIt helps to know that unclean didn't mean sinful, or dirty, or not worth much. It meant that a person had to wait and wash before coming to God's tent. God gives the reason in chapter 11. He is holy, and His people were to be holy, too, and different from the nations around them.\nBut rules like these can go wrong in our hands. It's a short step from “you must wait” to “you aren't one of us.”\nThis study compares keeping people at a distance with coming close. As you read, notice what it cost a sick person to be unclean, and what God provided for them.",
+        asks: [
+          [
+            "Look closely",
+            "Read Leviticus 13:1–8 and 13:45–46. How does the priest make sure before he decides, and what does the sick person lose?",
+          ],
+          ["What it means", "In Leviticus 11:44–45, what reason does God give for all of this?"],
+          ["Think it through", "How can wanting to be holy turn into looking down on people?"],
+          ["Compare", "What does God show Peter in Acts 10, and what does Peter do that he had never done before?"],
+          ["Your own life", "Whom do you keep at arm's length, and what are you afraid of?"],
+          ["Pull it together", "How can we love someone up close and still stay faithful to God?"],
+        ],
+        outside: {
+          before: 3,
+          title: "A hand on his shoulder",
+          read: "Dr. Paul Brand was a Christian surgeon who treated people with leprosy in India. One day he was looking at a young man's hands. In his broken Tamil, he told him that the disease could be stopped, and that he might be able to move his fingers better. He expected the man to smile.",
+          more: "The young man began to sob instead. Dr. Brand turned to his assistant. Had he said something wrong?\nShe asked the man, and then she told the doctor what he said. “No, doctor. He says he is crying because you put your hand around his shoulder.” Until he came there, nobody had touched him for many years.\nPhilip Yancey, who wrote books with Dr. Brand, tells that story. He says that leprosy is hard to catch. About 95 out of 100 people are naturally protected from it. Today it can be cured with medicine. But for a long time, people were so afraid of it that the loneliness hurt as much as the disease.\nThe skin diseases in Leviticus weren't all what we call leprosy. But someone who had to call out “Unclean, unclean!” would have understood that young man.",
+          from: [
+            {
+              who: "Philip Yancey, December 9, 2019",
+              url: "https://philipyancey.com/the-holy-disease/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ACT.10",
+          verses: "9-35",
+          title: "Peter goes inside",
+          read: "Peter has kept the food laws of Leviticus all his life. One day he's praying on a roof, and he sees a sheet come down from heaven, full of animals. A voice tells him to eat. “No, Lord!” he says. “I have never eaten anything impure or unclean.”\n“Do not call anything impure that God has made clean,” the voice says. It happens three times.\nWhile he's still wondering about it, three men come to the gate. They've been sent by Cornelius, a Roman officer. The next day Peter goes with them, and he walks into a Gentile's house. “God has shown me that I should not call any man impure or unclean,” he says.",
+        },
+        side: {
+          before: 5,
+          title: "At arm's length, or close",
+          read: "God gave Israel those laws, and Peter was right to keep them. But now God was doing something new. Because of Jesus, people from every nation could come in. Peter could have stayed on his roof. He went, and a whole household heard the good news.\nJesus had shown him how. He touched people with leprosy, and it didn't make Him unclean. It made them clean.\nThat's the way to follow. We can keep away from sin without keeping away from people. It doesn't mean that we have no limits. A nurse wears gloves, and some people really aren't safe for us to be near. But most of the people whom we avoid aren't dangerous. They're sick, or strange to us, or sad. Someone may be waiting for a hand on the shoulder.",
+        },
+        live: {
+          try: "Sit next to someone who usually sits alone. If it's welcome, shake their hand.",
+          pray: "Ask God to show you a person you've been avoiding, and to help you see what He sees.",
+        },
+      },
+    },
   },
   audience: {
     "GEN.9": {
@@ -7288,6 +7459,107 @@ export const GROUP_VOICES = {
         live: {
           try: "Ask one person who loves you, “Is there something that I do that's hard on you?” Then say thank you, and don't explain.",
           pray: "Pray Psalm 19:12, “Cleanse me from my hidden faults.” Then be quiet for a minute.",
+        },
+      },
+    },
+    "LEV.10": {
+      guide: {
+        heading: "Inside the scene",
+        at: "LEV.10",
+        verses: "1-20",
+        title: "When there's nothing to say",
+        quote: "And when Moses heard this explanation, he was satisfied.",
+        read: "In Leviticus 8 to 10, a family gets the most important job in Israel. Aaron and his four sons are dressed in their new clothes. After seven days, Aaron lifts his hands and blesses the people, and they shout for joy. It could have been a day for him to remember all his life.\nThen his two oldest sons bring fire that God had not told them to bring, and they die in front of the tent. Moses tells Aaron what God had said about His holiness. “But Aaron remained silent.”\nHe can't go to the burial. He's on duty, with the oil still on his head. Later that day Moses finds that an offering wasn't eaten as it should have been, and he's angry with the two sons who are left. Then Aaron finally speaks.\nThis study compares correcting someone who is hurting with listening to them first. As you read, put yourself in Aaron's place, and then in Moses' place.",
+        asks: [
+          ["Look closely", "Read Leviticus 10:1–20. When is Aaron silent, when does he speak, and what does he say?"],
+          ["Step inside", "If you were Eleazar or Ithamar, what would that afternoon have been like for you?"],
+          ["Think it through", "What might make it hard to notice that someone is grieving when there's work to be done?"],
+          ["Compare", "What do Job's friends do in the first seven days, and why don't they speak?"],
+          ["Your own life", "When you were hurting, who helped you the most, and what did they do?"],
+          ["Pull it together", "What did Moses find out by listening that he couldn't have seen by looking?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Two visitors",
+          read: "Joseph Bayly was a Christian author, and he and his wife lost three of their children. One was a baby, one was five, and one was eighteen. In his book The View from a Hearse, he remembers two people who came to see him while he was grieving.",
+          more: "The first one talked the whole time. He spoke of God's plans, and why it had happened, and the hope that we have after death. Bayly believed all of it. But he wasn't moved, he says, “except to wish he'd go away.”\nThe second one came in and sat down next to him. He stayed for more than an hour, and he didn't ask probing questions. When Bayly said something, he listened, and gave a short answer. He prayed a simple prayer, and he left. Bayly was comforted, and he hated to see him go.\nA pastor in Arizona tells that story to people who want to help a friend and don't know how. The first visitor wasn't wrong about God. He just didn't seem to see the man in front of him.",
+          from: [
+            {
+              who: "Scottsdale Bible Church, “How to Comfort a Grieving Friend” (page read in 2026)",
+              url: "https://scottsdalebible.com/?p=80140",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JOB.2",
+          verses: "7-13",
+          title: "Seven days on the ground",
+          read: "Job has lost his children and everything he owned, and now he's covered with sores. He's sitting in the ashes.\nThree friends hear about it. Each of them leaves home, and they agree to “go and sympathize with Job and comfort him.” From far away they can hardly tell that it's him. They cry out loud. Then they sit down on the ground next to him, for seven days and seven nights, “but no one spoke a word to him because they saw how intense his suffering was.”\nLater they start to explain things to him, for many chapters, and God says that they were wrong. But that first week, they were good friends.",
+        },
+        side: {
+          before: 5,
+          title: "Correcting, or listening",
+          read: "Moses had a point. There was a rule, and it hadn't been followed. But on that day, of all days, Aaron couldn't sit down and eat as if nothing had happened. He told his brother so, in a few words, and he asked what would be right in God's eyes.\nMoses could have argued. He listened, and he was satisfied.\nThat's the way to follow. It doesn't mean that nothing matters except feelings. God's holiness mattered that day more than anything else. But sometimes what looks like carelessness is a broken heart. If we ask first, we may find that out.\nAnd if you're the one who is silent today, you don't owe anybody an explanation. The Bible doesn't scold Aaron for having no words.",
+        },
+        live: {
+          try: "Go and sit with someone who is grieving, or call them. Don't try to explain anything. Let them talk, or not talk.",
+          pray: "If you have words for your own losses, tell God. If you don't, just sit with Him. He knows.",
+        },
+      },
+    },
+    "LEV.15": {
+      at: "LEV.14",
+      guide: {
+        heading: "Inside the scene",
+        at: "LEV.13",
+        verses: "40-46",
+        title: "She has a name",
+        quote: "A diseased person must wear torn clothes and let his hair hang loose, and he must cover his mouth and cry out, ‘Unclean, unclean!’",
+        read: "Leviticus 11 to 15 is a list of what made an Israelite “clean” or “unclean,” from food and childbirth to skin diseases and mildew. We can read it as rules. Try reading it as people, too.\nThere's a mother with a new baby, who has to wait to go back to the tent. There's a man who finds a spot on his arm and has to show it to the priest. He's shut away for seven days, and then maybe for seven more. What did he think about all week?\nBeing unclean wasn't a sin. Often it was over by evening. But for someone with a serious skin disease, it could mean living alone outside the camp, for as long as it lasted. God made a way for them to come back when they were well, and chapter 14 describes it with great care.\nThis study compares seeing a condition with seeing a person. As you read, imagine being the one outside.",
+        asks: [
+          ["Look closely", "Read Leviticus 13:40–46. What does this person have to wear, say and do, and where do they live?"],
+          ["Step inside", "If you were that person's sister or son, what would you miss, and what could you still do for them?"],
+          ["Think it through", "What happens to people when everyone calls them by the thing that's wrong with them?"],
+          ["Compare", "In Mark 1, what does Jesus do before He says anything, and why does that matter?"],
+          ["Your own life", "Have you ever felt that people saw your problem and not you?"],
+          ["Pull it together", "Whom do you know mostly by their illness, their trouble or their past, and what else is true about them?"],
+        ],
+        outside: {
+          before: 3,
+          title: "“My name is Olivia”",
+          read: "In 1934, Olivia Robello was a young woman in Hawaii, and she was engaged to be married. Then a doctor told her that she had leprosy. She was taken from her home to a hospital, and she became patient number 3306. Three years later she was sent to Kalaupapa, a peninsula that she wasn't allowed to leave.",
+          more: "About 8,000 people were sent there between 1866 and 1969. It was the law. Husbands were taken from their wives, and babies from their mothers.\nOlivia lived there for the rest of her life. She worked in the hospital, and she got married. There was a cure by then, from 1946 on, but the law lasted until 1969. When a railing and a fence were finally taken down, she wrote that it gave them a feeling that they “almost belonged to the human race again.”\nIn 1988 she published a book about her life. “My name is Olivia,” she wrote. “It's not L-E-P-E-R.”\nWhat the Bible calls a skin disease wasn't always the same illness as hers. But she helps us hear what it can be like to be known for only one thing.",
+          from: [
+            {
+              who: "National Park Service, Olivia Robello Breitha, updated September 13, 2022",
+              url: "https://www.nps.gov/articles/000/olivia-robello-breitha.htm",
+            },
+            {
+              who: "National Park Service, In Their Own Words, updated October 20, 2026",
+              url: "https://www.nps.gov/kala/learn/historyculture/words.htm",
+            },
+            {
+              who: "National Park Service, A Brief History of Kalaupapa, updated December 19, 2022",
+              url: "https://www.nps.gov/kala/learn/historyculture/a-brief-history-of-kalaupapa.htm",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MRK.1",
+          verses: "40-45",
+          title: "He reached out His hand",
+          read: "A man with leprosy comes to Jesus and gets down on his knees. He doesn't doubt that Jesus can help him. He isn't sure that Jesus wants to. “If You are willing, You can make me clean,” he says.\nMark tells us what Jesus felt. He was “moved with compassion.” Then He “reached out His hand and touched the man.” He could have healed him with a word. He touched him first.\n“I am willing,” He said. “Be clean!”\nThen Jesus sends him to the priest with the offering that Moses commanded. He's keeping Leviticus 14, so that this man can go home to his people.",
+        },
+        side: {
+          before: 5,
+          title: "A condition, or a person",
+          read: "The priest had to look at the spot. That was his job, and he had to be honest about it. But a spot isn't a person. God knew the name of everyone who ever lived outside that camp.\nJesus saw the man before He saw the disease. The man had asked, “Are You willing?” It may be the question that a lot of people are really asking when they tell us what's wrong with them.\nHis is the way to follow. We can be truthful about sickness, addiction or sin, and still see someone whom God made. We can use their name. We can ask about their garden, or their grandchildren, and not only about their treatment.\nAnd if you're the one who feels as if you've turned into your problem, listen to Jesus. “I am willing,” He said.",
+        },
+        live: {
+          try: "Talk with someone who is ill or going through something hard, and ask them about a part of their life that has nothing to do with it.",
+          pray: "Pray for that person by name. Tell God three things about them that you're thankful for.",
         },
       },
     },
