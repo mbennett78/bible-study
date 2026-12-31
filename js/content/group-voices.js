@@ -1558,25 +1558,54 @@ export const GROUP_VOICES = {
     },
     "NUM.25": {
       at: "NUM.24",
-      outside: {
-        title: "Balaam's name on a wall",
-        read: "On March 17, 1967, workers were digging at Deir Alla in Jordan. One of them, Ali Abdul-Rasul, saw traces of letters on pieces of plaster. Put together, they told of a night vision given to “Balaam son of Beor, a seer of the gods.” That is the name of the prophet in Numbers 22.",
-        more: "The writing is from around 800 BC, long after the time that Numbers describes. In it many gods meet, and Balaam learns that a disaster is coming. It's a different story from the one in the Bible. Nathan Steinmeyer says that it doesn't prove that Balaam lived. It does show that people east of the Jordan still told stories about him, on the same side of the river where Israel camps in these chapters.",
-        from: [
-          {
-            who: "Nathan Steinmeyer, Bible History Daily, November 4, 2022",
-            url: "https://www.biblicalarchaeology.org/daily/ancient-cultures/ancient-israel/balaam-son-of-beor-part-three/",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "NUM.23",
+        verses: "7-12",
+        title: "A word that wasn't for sale",
+        quote: "How can I curse those whom God has not cursed? How can I denounce those whom the LORD has not denounced?",
+        read: "Israel has come almost to the Jordan River. Balak, the king of Moab, is afraid. He has seen what happened to the kings next to him. So he sends for a man named Balaam, who's famous for his blessings and curses, and he offers to pay him well.\nGod tells Balaam that he mustn't curse these people, because they're blessed. Balaam goes with the king's men, and on the road his own donkey sees the angel that he can't see. Then he stands on a hill and opens his mouth, and a blessing comes out. Balak takes him to another hill, and then to a third. It's a blessing every time.\nIn chapter 25 something worse than a curse happens. Israelite men go to the women of Moab and bow down to their gods. A plague kills 24,000 people. Numbers 31:16 says that it was Balaam's advice.\nThis study compares words that can be bought with the word of God, which can't. As you read, notice how many times Balak tries.",
+        asks: [
+          ["Look closely", "Read Numbers 23:7–12. What did Balak pay for, and why can't Balaam give it to him?"],
+          ["Then and now", "Where do you see people today being paid to say what someone wants to hear?"],
+          ["Think it through", "Balaam spoke God's words, and he still did great harm. What does that tell you about a gifted speaker?"],
+          ["Compare", "What does Simon want to buy in Acts 8, and what does Peter tell him to do?"],
+          ["Your own life", "When have you been tempted to change what you say in order to be liked or paid?"],
+          ["Pull it together", "What has God said that you can count on, no matter who says something else?"],
         ],
+        outside: {
+          before: 3,
+          title: "Balaam's name on a wall",
+          read: "On March 17, 1967, workers were digging at Deir Alla in Jordan. One of them, Ali Abdul-Rasul, saw traces of letters on some pieces of plaster. When the pieces were put together, they told about something that was shown in the night to “Balaam son of Beor, a seer of the gods.”",
+          more: "That's the same name as the man in Numbers 22. The writing was done around 800 BC, long after the time that Numbers tells about. In this story many gods come together, and Balaam finds out that a disaster is on the way.\nIt isn't the story that's in the Bible. Nathan Steinmeyer, who writes about archaeology, says that it doesn't prove that Balaam lived. But it shows that people on that side of the river were still telling stories about him hundreds of years later.\nSo Balaam's name was a big one. Moab's king knew what he was doing when he sent for him. If anybody's words could be bought to stop Israel, his could.\nThat makes Numbers 23 stronger. A famous seer, with a rich reward waiting, stood up over God's people, and he couldn't curse them. The plaster remembers a man who saw things. Numbers tells us about the God who decided what he could say.",
+          from: [
+            {
+              who: "Nathan Steinmeyer, Bible History Daily, November 4, 2022",
+              url: "https://www.biblicalarchaeology.org/daily/ancient-cultures/ancient-israel/balaam-son-of-beor-part-three/",
+            },
+            {
+              who: "Livius, on the Deir Alla inscription of about 800 BC, read December 2026",
+              url: "https://www.livius.org/sources/content/deir-alla-inscription?level=3",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ACT.8",
+          verses: "9-24",
+          title: "Your silver",
+          read: "Simon has made people in Samaria wonder for a long time with his magic. They call him “the Great Power.” Then Philip comes and tells them about Jesus. They believe, and they're baptized, and Simon is, too.\nPeter and John come and lay their hands on people, and they receive the Holy Spirit. Simon is watching. He gets out his money. “Give me this power as well,” he says.\nPeter is very plain with him. “May your silver perish with you, because you thought you could buy the gift of God with money!”\nBut he doesn't stop there. He tells Simon to repent, and to pray. And Simon asks them to pray for him.",
+        },
+        side: {
+          before: 5,
+          title: "For sale, or freely given",
+          read: "Balak thought that anything could be had for the right price. So did Simon. They weren't unusual. People had always paid for luck, and for a word from the gods.\nBut God's blessing wasn't on the market. Nobody paid Him to bless Israel, and nobody could pay Him to stop. He'd given His word to Abraham long before.\nHis word is the one to trust. It isn't for sale, and that means that nobody can buy it out from under you.\nBalaam is a warning, too. He knew what God had said, and he said it well, and then he helped to lead people away. Second Peter says that he “loved the wages of wickedness” (2 Peter 2:15). We can speak true words and still need a true heart. That can't be bought either, but God gives it to those who ask.",
+        },
+        live: {
+          try: "Find one promise of God that you can say from memory. Say it when someone tells you that you're not worth much.",
+          pray: "Thank God that He can't be paid to change His mind about you. Ask Him to make your words and your heart match.",
+        },
       },
-      asks: [
-        ["Weigh it", "What does a find like this tell us, and what doesn't it tell us? How much does it matter to you either way?"],
-        [
-          "Connect it",
-          "Balaam can only bless Israel, yet in chapter 25 they get into trouble on their own. Read 31:16 too. What did a curse fail to do that something else managed?",
-        ],
-      ],
-      live: "Look up at the sky tonight and read Balaam's words in Numbers 24:17.",
     },
     "DEU.30": {
       outside: {
@@ -2781,6 +2810,56 @@ export const GROUP_VOICES = {
         live: {
           try: "Put one small thing where you'll see it every day, such as a verse by the sink. Each time you see it, thank God for one thing He has done.",
           pray: "Thank God for something that He did for you long ago. Ask Him to keep you from forgetting it.",
+        },
+      },
+    },
+    "NUM.21": {
+      guide: {
+        heading: "Along the way",
+        at: "NUM.21",
+        verses: "4-9",
+        title: "Look, and live",
+        quote: "Make a fiery serpent and mount it on a pole. When anyone who is bitten looks at it, he will live.",
+        read: "The years in the wilderness are almost over. In Numbers 20 Miriam dies, and there's no water again. Moses is told to speak to a rock. He calls the people rebels and hits it instead, and God says that he won't lead the people into the land. Edom won't let Israel pass through. Then Aaron dies on a mountain.\nIn chapter 21 Israel wins its first battle of the journey into the land. But the road is long, and the people lose patience. They speak against God, and they say that they hate the bread He gives them. He sends poisonous snakes among them, and many people die.\nThey tell Moses that they've sinned, and they ask him to pray. God doesn't take the snakes away at once. He tells Moses to make a snake of bronze and put it up on a pole. Anyone who has been bitten can look at it, and live.\nThis study compares trying to save ourselves with looking to the help that God gives. As you read, notice what the bitten person has to do, and how little it is.",
+        asks: [
+          ["Look closely", "Read Numbers 21:4–9. What do the people ask for, and what does God give them instead?"],
+          ["Then and now", "Where do people turn today when something has gone wrong that they can't fix?"],
+          ["Think it through", "Why might it be hard for a person to do something as simple as look?"],
+          ["Compare", "In John 3, how does Jesus say that He is like the snake on the pole?"],
+          ["Your own life", "What have you been trying to fix by yourself that you could bring to God?"],
+          ["Pull it together", "How would you explain to a friend what it means to look to Jesus?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The doctor and the cobras",
+          read: "For most of history, a bite from a deadly snake meant that you could only wait. In 1891 a French doctor named Albert Calmette was working in Saigon, in what is now Vietnam. Heavy rains drove cobras into the huts of a village, and he went to work to find something that would help.",
+          more: "He gave animals a very small amount of cobra venom, too little to kill them. Their bodies learned to fight it. Then he took something from their blood that could be given to a person who had been bitten.\nBy 1895 he was making it in France, with the help of horses. It was the world's first antivenom. More than 120 years later, it's still made in much the same way. In many countries there still isn't enough of it.\nSomebody who's been bitten can't make the cure. He hasn't got time. It has to come from outside of him, and then he has to accept it.\nThat's the part that's like Numbers 21. The bronze snake wasn't medicine, and there was no healing power in the metal. God healed them. But the people who'd been bitten were just as helpless, and the help came from Someone else. All that they could do was look.",
+          from: [
+            {
+              who: "Susan Scutti, Global Health Matters, U.S. National Institutes of Health, September/October 2022",
+              url: "https://fic.nih.gov/News/GlobalHealthMatters/september-october-2022/Pages/antivenom-brief-history.aspx",
+            },
+            {
+              who: "Emily Osterloff and Kerry Lotzof, Natural History Museum, London, read December 2026",
+              url: "https://nhm.ac.uk/discover/mastering-venom.html",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JHN.3",
+          verses: "9-17",
+          title: "Lifted up",
+          read: "One night a teacher named Nicodemus comes to talk to Jesus. He knows the books of Moses very well, but he can't understand what Jesus is telling him.\nSo Jesus reminds him of a story that he knows. “Just as Moses lifted up the snake in the wilderness, so the Son of Man must be lifted up, that everyone who believes in Him may have eternal life.” John uses the words “lifted up” for the cross.\nThen comes the verse that so many people know by heart. “For God so loved the world that He gave His one and only Son.”\nAnd the next one tells us why He came. He didn't come “to condemn the world, but to save the world through Him.”",
+        },
+        side: {
+          before: 5,
+          title: "Saving myself, or looking up",
+          read: "Imagine a man in that camp who's been bitten. He could tie up his leg. He could say that it wasn't so bad, or he could try to kill every snake.\nOr he could believe what God had said, and turn his head.\nThat's the way to follow. It wasn't that the look was worth anything. It showed that he trusted God to do what He'd promised.\nJesus says that it's the same with Him. We've all been bitten by sin, and we can't cure it. God has lifted up His Son. Trusting Him is where it starts, and the rest of our lives is learning to keep looking.\nThe Bible tells one more thing about the bronze snake. Many years later people were burning incense to it, and King Hezekiah broke it in pieces (2 Kings 18:4). It was only meant to point to God.",
+        },
+        live: {
+          try: "Read John 3:14–17 out loud. Then tell somebody, in your own words, what Jesus has done for you.",
+          pray: "Tell God the thing that you can't fix. Then look to Jesus, and thank Him that He came to save.",
         },
       },
     },
@@ -5361,6 +5440,99 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "LEV.15": {
+      at: "LEV.14",
+      guide: {
+        heading: "The whole person",
+        at: "LEV.14",
+        verses: "1-9",
+        title: "The way back in",
+        quote: "The priest is to go outside the camp to examine him, and if the skin disease of the afflicted person has healed,",
+        read: "These chapters are about food, childbirth, skin diseases, mold and the body. They can be strange to read. It helps to know one word. “Unclean” here isn't the same as sinful. A mother who had just had a baby was unclean, and so was a son who'd buried his father. It meant that you couldn't come to God's tent just then. God is holy, and people had to learn to tell the difference.\nThe Bible doesn't say much about the reasons. Some readers think that health was part of it. What it does say is, “be holy, because I am holy.”\nSome of it must have been very hard. A person with a skin disease had to live alone outside the camp, for as long as it lasted.\nBut don't stop at chapter 13. In chapter 14 the priest goes out to that person. There's a way to come home, and it takes eight days.\nThis study compares leaving people on the outside with helping them come back in. As you read, look for each step on the way home.",
+        asks: [
+          ["Look closely", "Read Leviticus 14:1–9. Where does the priest go, and what are the steps that bring the person home?"],
+          ["Body and heart", "What does being sick, or being kept apart, do to more than your body?"],
+          ["Think it through", "After someone has been away for a long time, what might make it hard to walk back in?"],
+          ["Compare", "How does the woman in Mark 5 come to Jesus, and what does she hear from Him?"],
+          ["Your own life", "When have you felt that you were on the outside, and what would have helped?"],
+          ["Pull it together", "What does God show us about Himself when He sends the priest out to the person?"],
+        ],
+        outside: {
+          before: 3,
+          title: "A short hug",
+          read: "What happens to people when nobody touches them, and when somebody does? Researchers in Germany and the Netherlands looked at more than 130 studies from many countries. About 10,000 people had taken part. They wanted to know if a kind touch does any good, and how much.",
+          more: "It did. People who had been touched in a kind way had less pain, and they were less anxious and less sad. It helped a little with blood pressure, too. For babies, it was the parents' touch that helped the most.\nIt didn't have to go on for a long time. “Even a short hug has a positive impact,” says Julian Packheiser, one of the researchers.\nThere's a lot that they don't know yet. And not everyone wants to be touched. Some people have been hurt, and it's good to ask first. There are other ways to be close, such as a chair pulled up beside a bed.\nBut think of the person in Leviticus 13, who lived alone and had to call out, “Unclean, unclean!” That's a long time to be without a hand on your shoulder. In chapter 14 the priest comes near. When the person is well, he goes home to people who can hold him. God had made a way back to them, and to Himself.",
+          from: [
+            {
+              who: "Ruhr University Bochum, April 9, 2024",
+              url: "https://www.eurekalert.org/news-releases/1040559",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MRK.5",
+          verses: "25-34",
+          title: "Who touched Me?",
+          read: "A woman has been bleeding for twelve years. By the law in Leviticus 15, she's been unclean all that time, and so is anyone who touches the place where she sits. She has spent all her money on doctors, and she's worse.\nShe comes up behind Jesus in a crowd. “If only I touch His garments, I will be healed.” And she is.\nThen He stops and asks who touched Him. She comes “trembling in fear” and falls down in front of Him, and she tells Him everything.\nHe doesn't scold her. He calls her “Daughter.” “Your faith has healed you. Go in peace and be free of your affliction.”",
+        },
+        side: {
+          before: 5,
+          title: "Kept out, or brought home",
+          read: "The law in Leviticus protected the camp, and it kept God's tent holy. It didn't say that the sick person was worth less. God gave more verses to bringing people back than we might expect.\nIt would have been easy for the crowd in Mark 5 to forget about that woman, or for her to slip away. Jesus stopped for her. She was well, and now the crowd could hear Him call her “Daughter.”\nThat's the way to follow. When someone has been away, because of illness, or shame, or grief, they may not know if they're welcome. We can go to them.\nJesus went even further than the priest did. Hebrews says that He “suffered outside the city gate, to sanctify the people by His own blood” (Hebrews 13:12). He went outside so that we could come in.",
+        },
+        live: {
+          try: "Visit or call someone who's been shut in or away for a while. Tell them that there's a place saved for them.",
+          pray: "Tell Jesus the thing that makes you feel like staying at the back of the crowd. Listen for what He calls you.",
+        },
+      },
+    },
+    "LEV.20": {
+      guide: {
+        heading: "The whole person",
+        at: "LEV.16",
+        verses: "20-22",
+        title: "Carried away",
+        quote: "The goat will carry on itself all their iniquities into a solitary place, and the man will release it into the wilderness.",
+        read: "Once a year, Israel had a day when everything stopped. It's called the Day of Atonement, and Leviticus 16 tells about it. The high priest offered a goat for the people's sins, and he took its blood behind the curtain. Then came something that everyone could see. He put both of his hands on a second goat, and he said the people's sins out loud over it. A man led it away into the wilderness, with the sins on it, until it was gone.\nThe chapters after that tell how forgiven people should live. They mustn't copy Egypt or Canaan. There are plain commands about sex and family. Nobody may give a child to the god Molech. The penalties are severe.\nIn the middle is chapter 19. Leave some grain for the poor. Pay the worker today. Don't carry a grudge. “Love your neighbor as yourself.”\nThis study compares carrying our forgiven sins around with letting God take them away. As you read, watch where the goat goes.",
+        asks: [
+          ["Look closely", "Read Leviticus 16:20–22. What does Aaron do with his hands and his voice, and what happens to the goat?"],
+          ["Heart", "What old wrong of your own do you still take out and look at?"],
+          ["Think it through", "How might it have helped people to watch the goat until they couldn't see it any more?"],
+          ["Compare", "Where does Micah say that God will put our sins, and why does He forgive?"],
+          ["Your own life", "After God has forgiven you, what makes it hard to leave the thing alone?"],
+          ["Pull it together", "How would being free of it change the way that you treat a neighbor who has wronged you?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The paper in the trash",
+          read: "At Nagoya University in Japan, researchers made some people angry on purpose. Each person wrote a short opinion, and then got it back with an insulting comment. After that they all wrote down how they felt. Some of them kept the paper. The others threw it in the trash, or put it through a shredder.",
+          more: "The ones who kept the paper were still angry. For the ones who threw it away, the anger went back to about where it had been before the insult. “We were amazed that anger was eliminated almost entirely,” says Nobuyuki Kawai, who led the study.\nIt had to go. Writing it down wasn't enough if it was still there on the desk.\nIt was a small kind of anger, about a rude comment, and nobody should think that a deep hurt goes into the trash that easily. And feelings aren't the same as sin. Sin is real, and throwing away a piece of paper can't take care of it.\nBut it helps us to see what God was doing in Leviticus 16. He could have just told the people that they were forgiven. He let them see it leave. Their sins were named, and put on another, and taken to a place where nobody would go and get them.",
+          from: [
+            {
+              who: "Nagoya University, April 10, 2024",
+              url: "https://en.nagoya-u.ac.jp/news/articles/research_information_202/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MIC.7",
+          verses: "18-20",
+          title: "Into the depths of the sea",
+          read: "Micah has had to say hard things. He has told his people plainly what they've done and what will come of it. His book could have ended there.\nInstead, it ends with a question. “Who is a God like You, who pardons iniquity?” He says that God doesn't stay angry forever, “because He delights in loving devotion.” God isn't forgiving them with a sigh. He's glad to do it.\nThen Micah says where the sins will go. “You will cast out all our sins into the depths of the sea.” In those days nobody could go down and bring anything back.",
+        },
+        side: {
+          before: 5,
+          title: "Still carrying it, or letting it go",
+          read: "Some of us have been forgiven, and we still go out to the wilderness to look for the goat. It feels like the humble thing to do. But the goat was meant to be gone.\nIsrael did this every year, because it was never quite finished. Then Jesus came, and He did it once. The Bible says that He came “to do away with sin by the sacrifice of Himself” (Hebrews 9:26).\nSo believe Him. That's the way to follow. We say what we did, and we make it right if we can. Then we leave it where He put it.\nIf the thought comes back, that doesn't mean that you aren't forgiven. Tell it where the goat went. And if a weight won't lift for a long time, tell someone who can help you, such as a pastor or a counselor.",
+        },
+        live: {
+          try: "Write down one thing that God has forgiven. Read Micah 7:19 over it, and then tear it up and throw it away.",
+          pray: "Put your hand on your heart and name what you did. Then thank Jesus that He has carried it away.",
+        },
+      },
+    },
   },
   general: {
     "GEN.4": {
@@ -7137,6 +7309,108 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "NUM.21": {
+      guide: {
+        heading: "Look closely",
+        at: "NUM.20",
+        verses: "2-13",
+        title: "Must we bring you water?",
+        quote:
+          "Because you did not trust Me to show My holiness in the sight of the Israelites, you will not bring this assembly into the land that I have given them.",
+        read: "Israel is back at Kadesh, near the land. Miriam has just died. There's no water, and the people blame Moses and Aaron, as they have so many times before.\nGod doesn't say a word against the people this time. He tells Moses to take his staff and speak to the rock, and He'll give them water. Moses gathers everyone. But he scolds them. “Listen now, you rebels, must we bring you water out of this rock?” Then he hits it twice.\nThe water comes, and everybody drinks. But God tells Moses and Aaron that they won't bring the people into the land.\nEdom won't let them pass, and Aaron dies. After that the people complain again, and God sends poisonous snakes. Then He gives them a way to live. By the end of chapter 21, they've beaten two kings.\nThis study compares drawing attention to ourselves with pointing people to God. As you read, look for the difference between what God told Moses to do and what he did.",
+        asks: [
+          ["Look closely", "Read Numbers 20:2–13. What did God tell Moses to do, and what did Moses say and do?"],
+          ["What it means", "God gave water even though Moses was wrong. What does that show you about Him?"],
+          ["Think it through", "What can being tired, or sad, or blamed do to the way we talk to people?"],
+          ["Compare", "What do the people of Lystra want to do for Paul and Barnabas, and how do the two of them answer?"],
+          ["Your own life", "Whose help have you left out when you told a story about something that you did?"],
+          ["Pull it together", "How can the way that we do a good thing help people to see God, or make it harder?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The names he didn't say",
+          read: "On April 12, 1955, there was wonderful news. A new vaccine against polio worked. Parents had been afraid of that disease every summer. When Dr. Jonas Salk stood up to speak at the University of Michigan, there was an “avalanche of applause.” Some of the people who had worked with him were sitting there, too.",
+          more: "He thanked many people. He didn't thank them.\n“Some of them were crying after we left,” said Julius Youngner, who had worked out a fast way to test for the virus. Fifty years later it still hurt. Salk, he said, “made the world think that he had done it all by himself.”\nWe should be fair. Howard Markel, who studies the history of medicine, says that Salk was flustered. His son Peter thinks that he only wanted to be brief, and that he was sorry afterward. The vaccine was still good, and it kept many children well.\nBut it's a little like the day at the rock. The gift was real, and people drank. Then there was the word “we.” Moses said, “Must we bring you water?” and he left out the One who was bringing it. We can do something good and still let people look in the wrong place for whom to thank.",
+          from: [
+            {
+              who: "Associated Press, News On 6, April 11, 2005",
+              url: "https://www.newson6.com/story/5e368bc02f69d76f620a2d72/salk-had-help-developing-polio-vaccine",
+            },
+            {
+              who: "Howard Markel, PBS NewsHour, April 12, 2013",
+              url: "https://www.pbs.org/newshour/health/the-day-polio-began-losing-its-grip-on-america",
+            },
+            {
+              who: "Pittsburgh Tribune-Review, on the vaccine's 50th anniversary, 2005",
+              url: "https://archive.triblive.com/news/youngner-proud-to-be-a-part-of-history-still-angered-by-salks-slight",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ACT.14",
+          verses: "8-18",
+          title: "Only men, like you",
+          read: "In a town called Lystra, there's a man who has never walked. Paul sees that he has faith, and calls out to him, “Stand up on your feet!” The man jumps up.\nThe crowd goes wild. They think that the gods have come down. They call Barnabas Zeus and Paul Hermes, and a priest brings out bulls to sacrifice to them.\nPaul and Barnabas tear their clothes and run into the crowd. “We too are only men, human like you,” they shout. They tell them about the living God, who made everything, and who sends the rain and fills their hearts “with food and gladness.”\nEven then, they can hardly make the people stop.",
+        },
+        side: {
+          before: 5,
+          title: "Look at me, or look at Him",
+          read: "It's easy to feel for Moses. He was old, his sister had just died, and he'd been blamed for years. Psalm 106 says that he “spoke rashly with his lips.” The Bible doesn't say everything about why it was so serious. It does say that he didn't trust God to show His holiness there.\nPaul and Barnabas had a crowd that adored them, and they ran to give it away.\nTheirs is the way to follow. When something good comes through us, we can say where it came from. We can name the people who helped, too. That's one way to love God and our neighbor in the same breath.\nAnd God was still kind to Moses. He never saw the land from inside in those days. But the Gospels show him on a mountain there, talking with Jesus (Luke 9:30–31).",
+        },
+        live: {
+          try: "Think of something you're proud of. Tell one person who helped you with it, and thank them by name.",
+          pray: "Thank God for the good things that you've been given credit for. Tell Him that you know where they came from.",
+        },
+      },
+    },
+    "NUM.25": {
+      at: "NUM.24",
+      guide: {
+        heading: "Look closely",
+        at: "NUM.22",
+        verses: "1-12",
+        title: "While they didn't know",
+        quote: "Do not go with them. You are not to curse this people, for they are blessed.",
+        read: "Israel is camped by the Jordan River. Picture people cooking supper and putting children to bed. Meanwhile, a frightened king is trying to have them cursed.\nHis name is Balak, and he has sent for Balaam. But God speaks to Balaam first. He stops him on the road, with an angel and a donkey that talks. Then, from three hilltops, God turns every curse into a blessing. The Bible never says that the people down in the tents heard about it that day.\nIn chapter 25 we see what kind of people they were. The men go after the women of Moab and worship their god, Baal of Peor. Many die, by sword and by plague, before it's over. They weren't blessed because they were good. They were blessed because God had promised.\nThis study compares thinking that God is only at work when we see it with trusting that He cares for us when we don't. As you read, notice who is talking about Israel, and who isn't there.",
+        asks: [
+          ["Look closely", "Read Numbers 22:1–12. What does Balak want, and what does God say about Israel?"],
+          ["What it means", "Israel turned to other gods right after this. What does that tell you about why God had protected them?"],
+          ["Think it through", "Why is it easier to notice the trouble that came than the trouble that didn't?"],
+          ["Compare", "What does Jesus tell Peter in Luke 22 that Peter hadn't known?"],
+          ["Your own life", "Looking back, where can you see that God was caring for you before you knew it?"],
+          ["Pull it together", "How could you do good this week for someone who may never find out?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The night nobody heard about",
+          read: "Just after midnight one night in 1983, an alarm went off in a bunker near Moscow. The screens said that five missiles were on their way from the United States. Stanislav Petrov was the officer on duty. He had about fifteen minutes to decide what to tell the men above him.",
+          more: "“My cozy armchair felt like a red-hot frying pan and my legs went limp,” he said later.\nIt didn't seem right to him. Why would anyone start a war with only five missiles? And the radar on the ground didn't show any. So he reported that it was a false alarm. He was right.\nAll over the world, people got up the next morning and had breakfast. They didn't know. It was fifteen years before the story came out. He'd left the military by then, and for a while he was so poor that he grew potatoes to live on. He died in 2017, and it was months before most of the world heard about it.\nWe've all been kept safe by people whose names we don't know. It's something like that in Numbers 22. As far as we're told, nobody in the camp knew what God had just stopped, so nobody could thank Him for it. He had cared for them anyway.",
+          from: [
+            {
+              who: "Jason Daley, Smithsonian Magazine, September 18, 2017",
+              url: "https://www.smithsonianmag.com/smart-news/man-who-saved-world-nuclear-annihilation-dies-77-180964934/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.22",
+          verses: "31-34",
+          title: "I have prayed for you",
+          read: "It's the night before Jesus dies, and His friends are at the table with Him. He turns to Peter and calls him by his old name.\n“Simon, Simon, Satan has asked to sift all of you like wheat. But I have prayed for you, Simon, that your faith will not fail.”\nThis is the first that Peter has heard of it. He's sure that he'll be all right. “I am ready to go with You even to prison and to death,” he says. Before morning he'll say three times that he doesn't know Jesus.\nJesus knows that already. He has still prayed for him, and He's already thinking about what comes afterward. “And when you have turned back, strengthen your brothers.”",
+        },
+        side: {
+          before: 5,
+          title: "What I can see, or what He's doing",
+          read: "Israel didn't see the king on the hill, and Peter didn't see the one who wanted to sift him. Each of them was in more danger than he knew, and each was better cared for than he knew.\nWe can live as if God is only there when we notice Him. Or we can trust that He's awake while we sleep.\nThe second is the way to follow. It doesn't mean that nothing bad ever reaches us. People who love God get hurt, and we often can't say why. Peter did fall that night. But he was held, and he came back.\nPaul says that Christ Jesus is “at the right hand of God,” and that He “is interceding for us” (Romans 8:34). Somebody is speaking for you right now, in a room that you can't see into.",
+        },
+        live: {
+          try: "Do one kind thing today that nobody will ever trace back to you. Pray for someone without telling them.",
+          pray: "Thank God for the things that He has kept from you, though you can't name them. Then thank Jesus for praying for you.",
+        },
+      },
+    },
   },
   audience: {
     "GEN.9": {
@@ -8891,6 +9165,99 @@ export const GROUP_VOICES = {
         live: {
           try: "Before bed, write down three things that helped you along today and that you didn't have to earn.",
           pray: "Tell God what you wish you had. Then thank Him, slowly, for what's already in your hands.",
+        },
+      },
+    },
+    "NUM.21": {
+      guide: {
+        heading: "Inside the scene",
+        at: "NUM.20",
+        verses: "22-29",
+        title: "His father's robe",
+        quote: "After Moses had removed Aaron’s garments and put them on his son Eleazar, Aaron died there on top of the mountain.",
+        read: "A lot of people are lost in these two chapters. Miriam dies at Kadesh. Then Moses strikes the rock that he was told to speak to, and he and Aaron learn that they won't enter the land. Aaron dies next. After that there are snakes in the camp, and many more people die before God gives them a bronze snake to look at. The journey goes on, and there are battles.\nStop for a while on Mount Hor. Three men climb it, and everyone watches them go. One is Aaron. One is his brother, Moses. One is his son, Eleazar. God has told Moses and Aaron what will happen at the top.\nMoses takes the high priest's clothes off his brother and puts them on his nephew. These are the robes with the names of Israel over the heart. Then Aaron dies.\nTwo men come down, and one of them is wearing his father's clothes.\nThis study compares seeing a loss only as an end with seeing what's been handed on, too. As you read, notice who is there, and what they do before Aaron dies.",
+        asks: [
+          ["Look closely", "Read Numbers 20:22–29. What happens to Aaron's clothes, and what do the people do afterward?"],
+          ["Step inside", "You're Eleazar, walking back into the camp. What is it like when people look up and see you in those robes?"],
+          ["Think it through", "How can something that belonged to a person make their absence hurt more and comfort us, both at once?"],
+          ["Compare", "What does Elisha do with his own clothes, and then with Elijah's cloak?"],
+          ["Your own life", "What did someone who's gone teach you that you still use?"],
+          ["Pull it together", "What would you like to hand on to the people who come after you, and how have you begun?"],
+        ],
+        outside: {
+          before: 3,
+          title: "A bear from a red jacket",
+          read: "In San Diego, volunteers for Sharp HospiceCare make teddy bears. They don't use new cloth. After someone has died, the family brings a shirt, or a blouse, or a pair of pajamas, and a volunteer cuts it out and sews it into a bear. They've made thousands of them.",
+          more: "Joyce Anderson's daughter-in-law, Danielle, was a young mother who died of breast cancer. Soon afterward, Joyce lost her own mother, too. The family chose clothes that each of them had worn. When the bears came, she said, “I was flooded with emotion and appreciation for the love, care and detail.”\nBonnie Sue Patterson has been sewing them for more than twenty years. After her husband died, she made one from his red plaid jacket. It helps the person who is grieving, she says, “and it blesses you too.”\nA bear can't take anyone's place. But a sleeve that somebody used to wear can still be held.\nEleazar had more than a keepsake. He had his father's robes, and his father's work to do. Both show us the same thing about grief. The person is gone, and we cry for them. But not everything they gave us goes with them.",
+          from: [
+            {
+              who: "Sharp Health News, June 27, 2024",
+              url: "https://www.sharp.com/health-news/handmade-memory-bears-offer-comfort-to-grieving-families",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "2KI.2",
+          verses: "9-15",
+          title: "The cloak on the ground",
+          read: "Elisha has followed the prophet Elijah for years, and he knows that this is the last day. They're walking and talking when a chariot of fire comes between them, and Elijah is taken up in a whirlwind.\n“My father, my father!” Elisha cries. Then he can't see him any more. He takes hold of his own clothes and tears them in two.\nElijah's cloak is lying there. Elisha picks it up and walks back to the river. “Where now is the LORD, the God of Elijah?” he asks, and he strikes the water.\nIt opens for him, too. The prophets who are watching can see it. “The spirit of Elijah rests on Elisha.”",
+        },
+        side: {
+          before: 5,
+          title: "Only an ending, or something handed on",
+          read: "From the camp, it might have looked as if it was all over. The only high priest whom Israel had ever had was gone. But when Eleazar came down in those robes, people could see that God wasn't finished.\nBoth things were true, and nobody was told to choose. Elisha tore his clothes before he picked up the cloak. The whole nation cried for Aaron for thirty days, and only then did they move on.\nThat's a good way to see it. Take the time to cry. You don't have to be brave by Friday. Then, when you're able, look at what's been put into your hands.\nAaron's robes went from one priest to another, because each of them died. The Bible says of Jesus that “because Jesus lives forever, He has a permanent priesthood” (Hebrews 7:24). He won't need to hand it on.",
+        },
+        live: {
+          try: "Take out something that belonged to a person you miss. Tell someone the story that goes with it.",
+          pray: "Tell God whom you miss. Thank Him for one thing that they gave you, and ask Him to help you use it well.",
+        },
+      },
+    },
+    "NUM.25": {
+      at: "NUM.24",
+      guide: {
+        heading: "Inside the scene",
+        at: "NUM.22",
+        verses: "21-35",
+        title: "What the donkey saw",
+        quote: "Then the LORD opened Balaam’s eyes, and he saw the angel of the LORD standing in the road with a drawn sword in his hand.",
+        read: "Think of this story from three places.\nFrom the hills, Balak looks down at the tents of Israel, and he's afraid. He wants Balaam to curse them. From the road, Balaam is on his way to a king who has promised to honor him. And under Balaam is his donkey. She sees something that the great seer can't.\nThree times she turns away from the angel, and three times he beats her. He thinks that she's making a fool of him. Then God lets her speak, and she asks him a very fair question. Has she ever done this before? “No,” he says. Then his eyes are opened.\nAfter that he sees much better. He looks at Israel and can only bless them. But it doesn't last for anyone. In chapter 25 the men of Israel worship Moab's god, and 24,000 people die.\nThis study compares being sure that we see everything with letting someone show us what we've missed. As you read, notice how angry Balaam is, and at whom.",
+        asks: [
+          ["Look closely", "Read Numbers 22:21–35. What does the donkey do each time, and why does she do it?"],
+          ["Step inside", "You're one of Balaam's two servants, walking behind. What do you think is going on?"],
+          ["Think it through", "What makes us blame the one who slows us down, before we've asked why?"],
+          ["Compare", "In John 9, what do the leaders keep saying that they “know,” and what does the man say that he knows?"],
+          ["Your own life", "Who has been trying to tell you something, and what have you made of it?"],
+          ["Pull it together", "What question could you ask next time, before you decide what somebody is up to?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The gorilla on the scan",
+          read: "Trafton Drew studies attention. He wanted to know if experts can miss something that's right in front of them. So he took some lung scans, the kind that doctors look at to find cancer, and he put a picture of a gorilla on them. It was about as big as a matchbook.",
+          more: "Then he asked radiologists to look for the small spots that might mean cancer. These are people who are trained to look, and do it every day.\nEighty-three percent of them didn't see the gorilla.\nTheir eyes were fine. “They look right at it,” Drew says, “but because they're not looking for a gorilla, they don't see that it's a gorilla.” They were thinking hard about something else.\nIt isn't only doctors. When ordinary people were given a test like it, about half of them missed the gorilla.\nBalaam was an expert at seeing, too. Kings sent for him because of it. But on that road he looked right past an angel. The donkey wasn't smarter than he was. She saw it, and he didn't, and he hit her instead of asking her why.",
+          from: [
+            {
+              who: "NPR, on a 2013 study by Trafton Drew and Jeremy Wolfe",
+              url: "https://www.npr.org/sections/health-shots/2013/02/11/171409656/why-even-radiologists-can-miss-a-gorilla-hiding-in-plain-sight",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JHN.9",
+          verses: "24-41",
+          title: "Are we blind too?",
+          read: "Jesus has given sight to a man who was born blind. Some of the leaders don't like it, and they send for the man again. “We know that this man is a sinner,” they say about Jesus.\nThe man doesn't pretend to know more than he does. “There is one thing I do know: I was blind, but now I see!”\nThey have the learning, and he used to beg. When he tries to reason with them, they're furious. “You are instructing us?” And they throw him out.\nJesus goes and finds him, and the man believes and worships Him. Some Pharisees overhear. “Are we blind too?” they ask. Jesus tells them that their trouble is that they claim they can see.",
+        },
+        side: {
+          before: 5,
+          title: "I know, or show me",
+          read: "Balaam was sure about the donkey. The leaders were sure about the beggar. In both stories, the one whom nobody would have asked was the one who could see.\nThe man in John 9 had a better way. He said what he knew, and he said what he didn't know. When Jesus spoke to him, he asked, “Who is He, Sir?”\nThat's the way to look at things. It doesn't mean that everyone who disagrees with us is right. It means that we can stop and ask, before we get angry.\nBalaam did get there, at least on the road. “I did not realize that you were standing in the road,” he told the angel. God could have let him ride on. He opened his eyes instead. We can ask Him for that, too, even when it's a child, or a stranger, whom He uses to do it.",
+        },
+        live: {
+          try: "The next time someone gets in your way, ask one question before you say anything else. “What do you see?”",
+          pray: "Tell God that you don't see everything. Ask Him to open your eyes, and to help you listen to whomever He sends.",
         },
       },
     },
