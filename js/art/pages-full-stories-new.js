@@ -2114,6 +2114,7 @@ export const NEW_TESTAMENT = {
           ["girl_joyful", 260, 82, { ...LEFT, hops: true }],
           ["man_green", 318, 108, LEFT],
         ],
+        { many: "glad" },
       ],
       [
         28,
@@ -2427,13 +2428,14 @@ export const NEW_TESTAMENT = {
           ["man_blue_angry", 132, 114, { ...angry, talks: true, shakes: true }],
           ["levi", 220, 110, { ...LEFT, shakes: true }],
           ["man_green", 288, 108, LEFT],
-        ], { many: "worried" },
+        ], { many: "worried", front: idol(62, 192, 58) },
       ],
       [
         26,
         "Paul has been telling people that gods made by hands are not gods at all. So fewer people buy the silver shrines.",
         "ancient_city_street",
-        [["paul_speaking", 180, 118, { talks: true }]],
+        [["paul_speaking", 134, 118, { talks: true }], ["man_green", 212, 106, LEFT]],
+        { front: idol(276, 188, 74) + idol(322, 194, 56) },
       ],
       [
         30,
@@ -2638,7 +2640,7 @@ export const NEW_TESTAMENT = {
       [
         11,
         "That night the Lord stands near Paul and tells him to be brave. Paul will tell about Him in Rome too.",
-        "home_night",
+        "prison_cell",
         [["paul", 180, 118, { bows: true }]],
         { light: 180 },
       ],
@@ -2647,6 +2649,11 @@ export const NEW_TESTAMENT = {
         "More than forty men make a secret plan to kill Paul.",
         "ancient_city_street",
         [
+          ["reuben_angry", 40, 98, { y: 172 }],
+          ["youth_rust", 120, 90, { y: 168 }],
+          ["man_green", 194, 98, { ...LEFT, y: 170 }],
+          ["philip_apostle_worried", 270, 96, { ...LEFT, y: 170 }],
+          ["man_blue", 330, 98, { ...LEFT, y: 172 }],
           ["levi", 84, 112, { talks: true }],
           ["man_blue_angry", 154, 110, { ...LEFT, talks: true }],
           ["man_green_angry", 226, 108, LEFT],
@@ -2668,13 +2675,12 @@ export const NEW_TESTAMENT = {
       [
         16,
         "But Paul’s nephew hears about the plan! He hurries to Paul and tells him.",
-        "stone_hall",
+        "roman_prison",
         [
           ["paul", 116, 114],
           ["youth_rust", 210, 98, { ...LEFT, comes: 1 }],
           ["soldier_standing", 314, 114, LEFT],
         ],
-        { dark: 0.15 },
       ],
       [
         17,
@@ -2898,6 +2904,7 @@ export const NEW_TESTAMENT = {
           ["youth_rust_sad", 172, 98, { shakes: true }],
           ["zechariah_priest_neutral", 270, 112, LEFT],
         ],
+        { many: "worried" },
       ],
       [
         10,

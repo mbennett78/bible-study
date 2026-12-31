@@ -404,10 +404,10 @@ export const GROWING_GOSPELS = {
         feast(),
       ], { light: 184 }],
       [4, "Jesus gets up from supper. He takes a towel and pours water into a bowl. Then He begins to wash His friends’ feet, like a servant would.", "home_night", [
-        ["jesus", 124, 122],
-        ["andrew", 262, 106, LEFT],
-        ["john_apostle", 318, 102, LEFT],
-      ], { front: basin(196, 190), light: 150 }],
+        ["jesus_writes", 140, 112, { y: 184, loop: "breathe" }],
+        ["andrew", 250, 106, LEFT],
+        ["john_apostle", 312, 102, LEFT],
+      ], { front: basin(186, 192), light: 160 }],
       [6, "“Lord, are You going to wash my feet?” Peter asks. “Never shall You wash my feet!”", "home_night", [
         ["jesus", 112, 122],
         ["peter_open_sad", 254, 114, { ...LEFT, talks: true, shakes: true }],

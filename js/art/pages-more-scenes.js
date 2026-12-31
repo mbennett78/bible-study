@@ -3840,24 +3840,27 @@ const MORE_SCENES = {
       [
         18,
         "The high priest and his friends are jealous. They put the apostles in jail.",
-        "stone_hall",
+        "roman_prison",
         [
-          ["soldier_standing", 66, 114],
-          ["peter_open_sad", 178, 110, { comes: 1 }],
-          ["john_apostle_sorrow", 254, 104, { comes: 1 }],
+          ["andrew", 58, 98, { y: 176 }],
+          ["james_son_of_zebedee", 112, 98, { y: 172 }],
+          ["peter_open_sad", 158, 112, { comes: 1 }],
+          ["john_apostle_sorrow", 220, 104, { comes: 1 }],
+          ["soldier_standing", 304, 114, LEFT],
         ],
         { hush: true, dark: 0.3 },
       ],
       [
         19,
         "In the night, an angel of the Lord opens the doors of the jail and leads them out!",
-        "stone_hall",
+        "prison_cell",
         [
           ["peter_open", 78, 112, { goes: 1, start: 5 }],
+          ["andrew", 34, 100, { y: 178, goes: 1, start: 5 }],
           ["john_apostle", 142, 106, { goes: 1, start: 5 }],
           ["angel_standing", 262, 124, { ...LEFT, talks: true }],
         ],
-        { dark: 0.35, light: 262 },
+        { light: 262 },
       ],
       [
         21,
@@ -3866,6 +3869,7 @@ const MORE_SCENES = {
         [
           ["peter_reaching", 82, 112, { talks: true }],
           ["john_apostle", 142, 106],
+          ["andrew", 38, 98, { y: 174 }],
           ["man_green", 222, 108, LEFT],
           ["young_woman_standing_gold", 280, 104, LEFT],
           ["boy_standing", 326, 80, LEFT],
@@ -3874,7 +3878,7 @@ const MORE_SCENES = {
       [
         23,
         "The officers go to get them from the jail. The doors are locked and the guards are there, but nobody is inside!",
-        "stone_hall",
+        "roman_prison",
         [
           ["soldier_standing", 98, 116, { comes: -1 }],
           ["roman_tomb_guard_a_alert", 258, 116, { ...LEFT, talks: true }],
@@ -3907,8 +3911,10 @@ const MORE_SCENES = {
         "The apostles go away full of joy, because they were able to suffer for Jesus.",
         "ancient_city_street",
         [
-          ["peter_open", 142, 116, { hops: true }],
-          ["john_apostle", 218, 110, { ...LEFT, hops: true }],
+          ["james_son_of_zebedee", 70, 100, { y: 174 }],
+          ["andrew", 292, 102, { ...LEFT, y: 176 }],
+          ["peter_open", 138, 116, { hops: true }],
+          ["john_apostle", 218, 110, { ...LEFT, hops: true, start: 2 }],
         ],
       ],
     ],
