@@ -73,6 +73,7 @@ import { FLOATS, SINKS, ironFloats, ironSinks } from "./the-iron-floats.js";
 import { JOB } from "./job-the-faithful.js";
 import { NEHEMIAH, wallTop } from "./the-wall-goes-up.js";
 import { IN_EGYPT } from "./baby-moses.js";
+import { GOD_LEADS } from "./crossing-the-sea.js";
 import { feast, pagesOf, seated } from "./pages-short-stories.js";
 import { WHOLE_PASSAGES } from "./pages-whole-passages.js";
 import {
@@ -98,26 +99,6 @@ const angryLeft = { flip: true, mood: "blush" };
 
 // The red cord in Rahab's window (Joshua 2:18-21).
 const RED_CORD = `<path d="M92 90 C 88 104, 97 116, 91 130 C 87 140, 94 146, 92 154" fill="none" stroke="#5e1712" stroke-width="5" stroke-linecap="round"/><path d="M92 90 C 88 104, 97 116, 91 130 C 87 140, 94 146, 92 154" fill="none" stroke="#c5342b" stroke-width="3.4" stroke-linecap="round"/>`;
-// The tall cloud that led God's people by day (Exodus 13:21).
-const CLOUD_PILLAR = shaded(
-  [
-    ["#fff", 0.95],
-    ["#fff", 0.7],
-    ["#fff", 0],
-  ],
-  (soft) =>
-    [
-      [276, 14, 56, 30],
-      [262, 40, 44, 30],
-      [284, 62, 46, 32],
-      [266, 90, 42, 32],
-      [280, 116, 44, 30],
-      [270, 140, 52, 24],
-    ]
-      .map(([x, y, rx, ry]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${soft}"/>`)
-      .join(""),
-  { round: true },
-);
 // A cloth with bread and a jug set out on the ground, for a shared meal.
 const CLOTH = `<path d="M128 176 h108 l 14 20 h-136 Z" fill="#e9d6ad" stroke="#5b3a1e" stroke-width="1.8" stroke-linejoin="round"/><path d="M121 186 h122" stroke="#b9713f" stroke-width="2" opacity=".6"/>`;
 
@@ -1172,65 +1153,7 @@ const OLD_TESTAMENT = {
   ],
   // Exodus to Judges
   "EXO.1": ["Pharaoh is cruel to God’s people, and two brave midwives save the babies", IN_EGYPT],
-  "EXO.13": [
-    "God leads the way",
-    [
-      [
-        3,
-        "Moses tells the people to remember the day God brought them out of Egypt. Every year they will eat bread made without yeast.",
-        "wilderness_desert_road",
-        [
-          ["moses_staff_solemn", 96, 118],
-          ["bread_basket", 158, 48, { y: 194, loop: "" }],
-          ["man_blue", 222, 108, LEFT],
-          ["boy_standing", 278, 84, LEFT],
-          ["girl_standing", 324, 84, LEFT],
-        ],
-      ],
-      [
-        17,
-        "God does not take them the short way, where they might see war and turn back. He leads them through the desert.",
-        "wilderness_desert_road",
-        [
-          ["moses_staff_solemn", 236, 118],
-          ["man_green", 160, 108],
-          ["young_woman_standing_gold", 100, 106],
-          ["lamb", 44, 54, { y: 194 }],
-        ],
-      ],
-      [
-        19,
-        "Moses takes the bones of Joseph along. Long ago, Joseph had asked to be carried home.",
-        "desert_road_dawn",
-        [["moses_staff_solemn", 180, 120]],
-        { hush: true },
-      ],
-      [
-        21,
-        "By day the LORD goes ahead of them in a tall cloud, to show them the way.",
-        "wilderness_desert_road",
-        [
-          ["moses_staff_solemn", 134, 116],
-          ["man_green", 74, 106],
-          ["young_woman_standing_gold", 28, 100],
-          ["boy_standing", 186, 82],
-        ],
-        { behind: CLOUD_PILLAR },
-      ],
-      [
-        22,
-        "By night He goes ahead of them in a tall fire, to give them light. He never leaves them.",
-        "desert_night",
-        [
-          ["moses_staff_solemn", 100, 112],
-          ["man_green", 48, 98],
-          ["youth_rust", 150, 92],
-          ["lamb", 186, 44, { y: 196 }],
-        ],
-        { fire: true },
-      ],
-    ],
-  ],
+  "EXO.13": ["God leads the way", GOD_LEADS],
   "EXO.18": [
     "Jethro visits Moses and gives him good advice",
     [

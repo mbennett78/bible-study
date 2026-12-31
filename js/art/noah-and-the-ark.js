@@ -201,8 +201,11 @@ export const windAndCalm = () => {
 // around it, and no place for a dove to rest (8:9).
 const ON_ROCK = [190, 178, 128];
 const openSea = () => [backdrop("calm_sea"), paint(waves("calm_waves", 134), { loop: "drift", wait: 3 })];
-const seaInFront = (y) => paint(waves("calm_waves", y) + `<rect y="${y + 60}" x="-28" width="416" height="120" fill="#2f7fa8"/>`, { loop: "drift", wait: 8 });
-const onTheMountain = (...rest) => [...openSea(), ...shutArk(...ON_ROCK), ...rest, seaInFront(150)];
+const seaInFront = (y) => paint(`<image href="img/kids/calm_waves.webp" x="-28" y="${y}" width="416" height="110" preserveAspectRatio="none"/>`, { loop: "drift", wait: 8 });
+// The mountaintop the ark stands on, seen through the water just under the waves. The other tops show
+// only later (8:5).
+const mountaintop = (options = {}) => paint(`<image href="img/kids/mountaintop_underwater.webp" x="40" y="162" width="300" height="50"/>`, options);
+const onTheMountain = (...rest) => [...openSea(), ...shutArk(...ON_ROCK), ...rest, seaInFront(150), mountaintop()];
 // The water goes down, and the ark with it, until it stands on the rock under the water.
 export const comesToRest = () => {
   const move = timeline(CALM_SECONDS);
@@ -216,7 +219,8 @@ export const comesToRest = () => {
       [
         ...openSea(),
         together(shutArk(...ON_ROCK), { pace: "linear", around: [x, y], held: [0, 0], at: move(times, floating) }),
-        together([seaInFront(150)], { pace: "linear", held: [0, 0], at: move(times, (t) => [0, -26 * (1 - ease(t / 7)) + 0.8 * Math.sin(t * 1.5)]) }),
+        together([seaInFront(150)], { pace: "linear", held: [0, 0], at: move(times, (t) => [0, -26 * (1 - ease(t / 7)) + 0.8 * Math.sin(t * 1.5) * (1 - ease(t / 9))]) }),
+        mountaintop({ pace: "linear", held: [0, 0, 1], at: move(times, (t) => [0, 0, ease((t - 1.4) / 3)]) }),
       ],
       shaking(CALM_SECONDS, LANDS, 1.8),
     ),
