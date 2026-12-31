@@ -69,12 +69,13 @@ export const sun = (x, y, r = 15, color = "#fff1b0") =>
   shaded([[color, 0.95], [color, 0.32], [color, 0]], (fill) => `<circle cx="${x}" cy="${y}" r="${r * 3.4}" fill="${fill}"/>`, { round: true }) + `<circle cx="${x}" cy="${y}" r="${r}" fill="#fffbe6"/>`;
 export const moon = (x, y, r = 12) => sun(x, y, r, "#dfe6ff");
 // Small stars high in the sky, in front of a night scene, but never on the two trees of the hills.
+// The two odd steps scatter them evenly, with no two side by side.
 const onTree = ([x, y]) => Math.hypot((x - 63) / 66, (y - 36) / 36) < 1 || Math.hypot((x - 312) / 45, (y - 50) / 30) < 1;
 export const starlight = (n = 26, bottom = 78) =>
-  Array.from({ length: n * 2 }, (_, i) => [(i * 83 + 17) % 352, 5 + ((i * 47) % bottom) / 2, i])
+  Array.from({ length: n * 2 }, (_, i) => [4 + ((i * 0.7549 + 0.05) % 1) * 352, 5 + ((i * 0.5698 + 0.4) % 1) * (bottom / 2), i])
     .filter((spot) => !onTree(spot))
     .slice(0, n)
-    .map(([x, y, i]) => `<circle cx="${x}" cy="${num(y)}" r="${0.7 + (i % 3) * 0.3}" fill="#fff8dc" opacity="${0.55 + (i % 4) * 0.14}"/>`)
+    .map(([x, y, i]) => `<circle cx="${num(x)}" cy="${num(y)}" r="${0.7 + (i % 3) * 0.3}" fill="#fff8dc" opacity="${0.55 + (i % 4) * 0.14}"/>`)
     .join("");
 
 /* ---------- Pieces to stand in a scene ---------- */

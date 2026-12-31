@@ -68,7 +68,7 @@ const STAIRWAY = prop("stairway", 150, -9.4, 132, 199.4);
 const DREAM = 16;
 const angel = (x, y, s, x2, y2, s2, flip) => walking(DREAM, [put("angel_standing", x, y, 76, { ...still, flip })], [[0, x, y, s], [DREAM, x2, y2, s2]], { step: 0.8, hop: 1.4, held: [(x2 - x) / 2, (y2 - y) / 2, 1, (s + s2) / 2] });
 const heaven = () => [
-  backdrop("hills_night"), paint(starlight(), { loop: "twinkle" }), paint(shine(216, 0, 130, "#fff3c4", 0.95), { loop: "glow" }), paint(beam(216, 150)), paint(STAIRWAY),
+  backdrop("desert_night"), paint(starlight(), { loop: "twinkle" }), paint(shine(216, 0, 130, "#fff3c4", 0.95), { loop: "glow" }), paint(beam(216, 150)), paint(STAIRWAY),
 ];
 const dream = () => [
   ...heaven(),
