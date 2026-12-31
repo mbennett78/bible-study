@@ -138,6 +138,20 @@ const margins = async () => {
     let b = await drag(width - 4, y);
     check(`${tag}: he sits in the right margin while reading`, b.r >= width - 1, JSON.stringify(b));
     check(`${tag}: small there, off the words`, b.r - b.l <= 52, `${b.r - b.l}`);
+    // Put to rest while someone scrolls, he still doesn't fade into the border's picture.
+    const front = await page.evaluate(
+      ([x, y]) => {
+        const el = document.querySelector(".buddy");
+        el.classList.add("tucked");
+        const look = getComputedStyle(el);
+        const top = document.elementFromPoint(x, y)?.closest(".buddy") === el;
+        const solid = look.opacity === "1" && look.filter.split("drop-shadow").length > 4;
+        el.classList.remove("tucked");
+        return { top, solid };
+      },
+      [b.x, b.y],
+    );
+    check(`${tag}: in front of the border, solid`, front.top && front.solid, JSON.stringify(front));
     await page.click(".tabbar [data-view=home]");
     await page.waitForTimeout(700);
     b = await box();

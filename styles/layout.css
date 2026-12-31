@@ -110,6 +110,13 @@ html .buddy.on-bar.on-bar:not(.buddy-inline):not(.dragging) { width: 50px; heigh
 html body.bars-away .buddy.on-bar.on-bar:not(.dragging) { opacity: .75; }
 /* Put in a side margin while reading, he's small there too, to keep off the words. */
 body[data-view="read"] .buddy.at-edge.put:not(.buddy-inline):not(.dragging) { width: 50px; height: 58px; }
+/* In front of the border there, never faded into it: solid, with a clean light outline all around like a
+   sticker, so he shows on every look's picture. Picked up, he floats above everything on the page. */
+html body .buddy.at-edge.put:not(.buddy-inline):not(.dragging), html body .buddy.dragging { opacity: 1; }
+.buddy.at-edge.put, .buddy.dragging {
+  filter: drop-shadow(1.5px 0 0 var(--surface)) drop-shadow(-1.5px 0 0 var(--surface)) drop-shadow(0 1.5px 0 var(--surface)) drop-shadow(0 -1.5px 0 var(--surface)) drop-shadow(0 2px 3px rgb(0 0 0 / .45));
+}
+.buddy.dragging.dragging { z-index: 17; }
 @media (pointer: coarse) { html.typing .buddy.on-bar[data-bar="bottom"] { visibility: hidden; } }
 .buddy-clear {
   position: fixed;
