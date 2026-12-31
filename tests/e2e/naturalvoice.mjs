@@ -124,7 +124,7 @@ try {
     check(`${name}: at the end it stays on the chapter`, (await saved("last")).chapter === 4);
     check(
       `${name}: and offers the next one`,
-      (await label()) === "Read John 5" && (await page.isVisible("#readOn")),
+      (await label()) === "Next chapter" && (await page.isVisible("#readOn")),
     );
     await shot("end");
     await next();
@@ -153,8 +153,26 @@ try {
     );
     await page.click("#playBtn");
 
-    // Voice and page, in More.
+    // Voice and page, in More, which closes from the top right like a window.
     await page.waitForTimeout(1300);
+    await page.click("#listenMore");
+    const corner = await page.evaluate(() => {
+      const [box, close] = ["#listenChoices", "#listenClose"].map((s) =>
+        document.querySelector(s).getBoundingClientRect(),
+      );
+      return [close.top - box.top, box.right - close.right, close.height].map(Math.round);
+    });
+    check(
+      `${name}: the settings have a Close button at the top right`,
+      corner[0] < 24 && corner[1] < 32 && corner[2] >= 44,
+      corner.join(),
+    );
+    await shot("more");
+    await page.click("#listenClose");
+    check(`${name}: Close closes them`, !(await page.isVisible("#listenChoices")));
+    await page.click("#listenMore");
+    await page.keyboard.press("Escape");
+    check(`${name}: Escape does too`, !(await page.isVisible("#listenChoices")));
     await page.click("#listenMore");
     await page.click("#voicePick [data-voice=female]");
     await page.waitForTimeout(500);
@@ -163,7 +181,6 @@ try {
       voices.asked.includes("af_heart/JHN.6.m4a") && (await label()) === "Pause",
     );
     check(`${name}: Female is marked`, await page.isVisible('[data-voice=female][aria-pressed="true"]'));
-    await shot("more");
     await page.click("#pagePick [data-page=berean]");
     await page.waitForTimeout(700);
     check(
@@ -253,7 +270,7 @@ try {
     check(`${name}: reading the Berean, it isn't asked`, !(await asking()) && (await label()) === "Pause");
     check(
       `${name}: and there's no page to choose`,
-      !(await page.isVisible("#pagePick")) && !(await page.isVisible("#hearing")),
+      !(await page.isVisible("#pagePick")) && !/Berean/.test(await page.textContent("#hearing")),
     );
     await page.click("#readOff");
     await page.waitForTimeout(400);

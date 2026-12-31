@@ -72,4 +72,16 @@ export default {
     reflect: "What ordinary thing could you ask God for today?",
     extra: [{ about: "Family", ask: "How did someone call you home when you were a child?" }],
   },
+  14: {
+    think: [
+      { about: "Everyday life", ask: "Which plain thing in your kitchen do you use for something that matters?" },
+      { about: "Hope", ask: "When has it been brighter at the end of a day than you thought it would be?" },
+    ],
+    title: "Holy bells and cooking pots",
+    verse: "20",
+    quote: "On that day, HOLY TO THE LORD will be inscribed on the bells of the horses, and the cooking pots in the house of the LORD will be like the sprinkling bowls before the altar.",
+    read: "These last chapters of Zechariah are full of pictures, and Christians understand them in different ways. There is war and grief in them, and light in the evening, and water running out of Jerusalem. The book ends with something small. The words on the high priest's forehead, “HOLY TO THE LORD,” are now on horses' bells, and every pot in town is holy.",
+    reflect: "What in your ordinary day would you write those words on?",
+    extra: [{ about: "A closer look", ask: "Read Exodus 28:36–38. Who wore these words at first? What has changed by the time you get to Zechariah 14?" }],
+  },
 };

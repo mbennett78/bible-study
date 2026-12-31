@@ -198,7 +198,7 @@ export class Reader {
     this.blocks = [null, ...chunks.blocks];
     this.chunks = [intro, ...chunks];
     this.index = 0;
-    this.from = 0;
+    this.from = this.verse = 0;
     this.cum = this.firsts = null;
   }
   // Starts reading, or goes on from where it was paused.
@@ -213,6 +213,27 @@ export class Reader {
   playFrom(seconds) {
     this.from = seconds;
     this.play();
+  }
+  // Goes to the start of a verse, forward or back, and reads on from there.
+  playVerse(verse) {
+    this.verse = verse; // kept until the recording is ready to jump there
+    this.index = Math.max(
+      0,
+      this.#firstVerses().findLastIndex((v) => v && v <= verse),
+    );
+    if (this.usingAudio && this.audio.duration) this.#goToVerse();
+    this.onChunk?.(this.index, true); // they're looking at it, so the page stays still
+  }
+  // Jumps to the verse that was asked for. It's done at once when the verse times are here, so the tap
+  // is answered right away.
+  async #goToVerse() {
+    if (!this.starts) await this.startsReady;
+    const { verse } = this;
+    this.verse = 0;
+    if (!verse) return;
+    // The page's version may number a verse the Berean leaves out; then it's the one before.
+    const known = Object.keys(this.starts || {}).findLast((v) => v <= verse);
+    this.audio.currentTime = known ? this.starts[known] : this.#timeAt(this.index);
   }
   // Finds the recording and plays it.
   async #startAudio() {
@@ -294,8 +315,13 @@ export class Reader {
     // A recording that was just opened starts at the part they had reached, if there is one.
     const { index, from } = this;
     this.from = 0;
-    if ((index > 0 || from) && this.audio.currentTime === 0) {
+    if (this.audio.currentTime === 0) {
       const goThere = async () => {
+        if (this.verse) {
+          this.#goToVerse();
+          return;
+        }
+        if (!index && !from) return;
         await this.startsReady;
         this.audio.currentTime = from || this.#timeAt(index);
       };
@@ -340,7 +366,7 @@ export class Reader {
   // Moves the highlight along as the recording plays. The page may show another version than the one being
   // read, with several verses in a paragraph, so the mark goes to the piece the verse is in.
   #followAudio() {
-    if (!this.audio?.duration || !this.usingAudio) return;
+    if (!this.audio?.duration || !this.usingAudio || this.verse) return;
     let i;
     if (this.starts) {
       const now = this.audio.currentTime + 0.1;
@@ -386,7 +412,7 @@ export class Reader {
   // Stops completely, clears the highlight and goes back to the start of the chapter.
   stop() {
     this.playing = false;
-    this.index = 0;
+    this.index = this.verse = 0;
     this.onChunk?.(-1);
     if (this.audio) {
       this.audio.pause();

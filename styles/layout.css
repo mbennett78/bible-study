@@ -313,19 +313,11 @@ dialog:modal:not(.quest, .side, .ink-sheet, .story-book) {
 }
 
 /* Read page: three areas above the text (open passages, study buttons, read aloud), each in
-   its own box, outlined in the look's color. Open passages has a thicker, stronger outline. */
-.listen-bar, .listen-bar.is-folded {
-  margin: 0 0 14px;
-  padding: 10px 12px 12px;
-  border: 2px solid var(--box, var(--accent));
-  border-radius: 16px;
-  background: var(--surface);
-}
-
+   its own box, outlined in the look's color. Open passages has a thicker, stronger outline.
+   (The read-aloud bar is in listen.css.) */
 /* Dark mode only darkens Fishing Boat and For kids (gray outlines there); every other look keeps its own color. */
 :root:not([data-style="masculine"]):not([data-style="animated"]) { --box: var(--accent); }
-.listen-bar.is-folded { padding: 8px 12px; }
-.study-btns button, .pt, .listen-more {
+.study-btns button, .pt, .listen-btn {
   border-color: color-mix(in srgb, var(--box, var(--accent)) 45%, var(--surface));
 }
 .pt.is-on, .jump-btn { border-color: var(--box, var(--accent)); }
@@ -435,37 +427,6 @@ body.ref-drawer-out .pull-tabs { z-index: 15; right: min(440px, 100vw - 44px); }
 #view-read .reader {
   --col: 100cqi;
   font-size: max(var(--reading-size), min(var(--reading-size) * 1.45, var(--reading-size) + (var(--col) - 860px) * .012));
-}
-.text-btns { margin-left: auto; display: inline-flex; gap: 6px; }
-.text-btns button {
-  min-width: 42px;
-  min-height: 40px;
-  padding: 0 8px;
-  border: 1px solid color-mix(in srgb, var(--box, var(--accent)) 45%, var(--surface));
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--text);
-  font: inherit;
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-}
-#textLess { font-size: .85rem; }
-#textMore { font-size: 1.1rem; }
-.text-btns button:disabled { opacity: .4; }
-.text-btns + .listen-more { margin-left: 0; }
-@media (max-width: 430px) {
-  .listen-bar.is-folded { gap: 6px; padding: 8px; }
-  .listen-bar.is-folded .listen-play {
-    padding-left: 10px;
-    padding-right: 12px;
-    gap: 6px;
-    font-size: .92rem;
-    white-space: nowrap;
-  }
-  .listen-bar.is-folded .listen-more { padding: 8px 9px; white-space: nowrap; }
-  .text-btns { gap: 4px; }
-  .text-btns button { min-width: 36px; padding: 0 4px; }
 }
 @keyframes refOut { from { translate: 40px 0; opacity: .3; } }
 @media (prefers-reduced-motion: reduce) { #view-read > #studyNotes { animation: none !important; } }
@@ -772,13 +733,15 @@ body:not([data-view="read"]) .pass-bar .pt-go { padding-right: 14px; }
 }
 .pass-bar .jump-btn strong { font-size: .92rem; white-space: nowrap; }
 .pass-bar .way-back { padding-left: 14px; }
+.way-back strong { overflow: hidden; text-overflow: ellipsis; }
 .pass-bar .way-back[hidden] { display: none; }
 .way-back:not([hidden]) + .jump-btn .jump-more { display: none; }
-/* on a phone, Jump is just its bookmark while the way back is showing, so the passages keep their room */
-@media (max-width: 559.98px) {
+/* on a phone or a short screen, Jump is just its bookmark while the way back is showing, so the passages keep their room */
+@media (max-width: 559.98px), (max-width: 999.98px) and (max-height: 760px) {
   .way-back:not([hidden]) + .jump-btn strong { display: none; }
   .way-back:not([hidden]) + .jump-btn { padding: 4px 12px; }
 }
+@media (max-width: 559.98px) { .pass-bar .way-back { max-width: max(7rem, 100% - 15.5rem); } }
 .pass-bar .pass-tabs {
   position: relative;
   display: flex;
@@ -791,6 +754,13 @@ body:not([data-view="read"]) .pass-bar .pt-go { padding-right: 14px; }
   scrollbar-width: none;
 }
 .pass-bar .pass-tabs::-webkit-scrollbar { display: none; }
+.pass-tabs { --before: 0px; --after: 0px; }
+.pass-tabs.more-before { --before: 12px; }
+.pass-tabs.more-after { --after: 12px; }
+.pass-tabs:is(.more-before, .more-after) {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--before), #000 calc(100% - var(--after)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--before), #000 calc(100% - var(--after)), transparent);
+}
 .pass-bar .pt { flex: none; min-height: 40px; }
 .pass-bar .pt button { white-space: nowrap; }
 /* The three ways to read, in a bar of their own under the open passages. The one in use is filled in.
@@ -813,9 +783,20 @@ body:not([data-view="read"]) .pass-bar .pt-go { padding-right: 14px; }
 }
 .pass-bar .read-mode button[aria-pressed="true"] { background: var(--on-page); color: var(--page-deep); }
 @media (min-width: 1000px), (min-width: 700px) and (max-height: 760px), (min-width: 560px) and (max-height: 499.98px) {
-  .pass-bar { flex-wrap: nowrap; }
-  .pass-bar .read-mode { flex: none; }
+  /* the open passages always keep room for one whole name: without it, the ways to read go to a row of their own */
+  .pass-bar .pass-tabs { flex: 1000 1 10.5rem; }
+  .pass-bar .read-mode { flex: 1 0 auto; }
   .pass-bar .read-mode button { font-size: .95rem; }
+}
+/* a phone held sideways has height for one row only: there the way back gives up its last letters first */
+@media (max-height: 499.98px) {
+  .pass-bar { flex-wrap: nowrap; }
+  .pass-bar .way-back { flex: 0 100 auto; min-width: 48px; }
+}
+/* an open Duo held sideways, and other narrow ones: words without the little pictures leave the passages more room */
+@media (min-width: 700px) and (max-width: 999.98px) and (max-height: 760px) {
+  .pass-bar .read-mode :is(.rm-pic, .split-mark) { display: none; }
+  .pass-bar .read-mode button { padding: 2px 7px; }
 }
 @media (max-height: 499.98px) { .pass-bar .read-mode :is(.rm-pic, .split-mark) { display: none; } }
 /* a small phone held sideways: smaller words, so all three fit even with the largest text */
@@ -834,11 +815,6 @@ body:not([data-view="read"]) .pass-bar .pt-go { padding-right: 14px; }
 @media (max-width: 599.98px) { .pass-bar { gap: 5px 6px; } }
 @media (max-width: 699.98px) and (max-height: 499.98px) { .pass-bar { margin-bottom: -6px; } }
 @media (max-width: 430px) { .pass-bar { padding-left: 8px; padding-right: 8px; } }
-@media (max-width: 388px) {
-  .listen-bar.is-folded { gap: 4px; padding: 8px 6px; }
-  .text-btns button { min-width: 34px; }
-  .listen-bar.is-folded .listen-more { padding: 8px 6px; }
-}
 
 /* The four study buttons, in the look's own soft colors, between two lines. */
 .study-btns {

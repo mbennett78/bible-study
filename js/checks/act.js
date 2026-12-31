@@ -10,11 +10,11 @@ export default {
   ],
   2: [
     "act1", "act2",
-    ["What did the sound from heaven seem like?", "A violent rushing wind", "A trumpet", "A great choir", "Falling rain", "2"],
-    ["What amazed the crowd about the way the disciples spoke?", "Each person heard them in his own language", "They spoke in whispers", "They spoke only in Greek", "They sang every word", "6-8"],
-    ["What did some people joke that the disciples were?", "Drunk", "Lost", "Asleep", "Rich", "13"],
-    ["Which prophet did Peter quote?", "Joel", "Jonah", "Haggai", "Hosea", "16"],
-    ["What did the believers do with what they had?", "Shared it with anyone in need", "Hid it", "Gave it to the king", "Sold it to buy land", "44-45"],
+    ["What did the sound from heaven seem like?", "A violent rushing wind", "A trumpet", "A great choir", "Falling rain", "2", "The verse says it was like a wind. Then they saw what looked like tongues of fire."],
+    ["What amazed the crowd about the way the disciples spoke?", "Each person heard them in his own language", "They spoke in whispers", "They spoke only in Greek", "They sang every word", "6-8", "The crowd came from many countries, and the speakers were from Galilee."],
+    ["What did some people joke that the disciples were?", "Drunk", "Lost", "Asleep", "Rich", "13", "Peter answered that it was only the third hour of the day, about nine in the morning."],
+    ["Which prophet did Peter quote?", "Joel", "Jonah", "Haggai", "Hosea", "16", "Peter was explaining that what they saw had been promised long before."],
+    ["What did the believers do with what they had?", "Shared it with anyone in need", "Hid it", "Gave it to the king", "Sold it to buy land", "44-45", "They sold what they had to share it with anyone in need."],
     ["Which line best sums up Acts 2?", "The Spirit comes at Pentecost, and Peter preaches", "Eutychus falls from a window, and Paul says goodbye", "Philip explains Isaiah to an Ethiopian official", "Barnabas and Saul are sent on a first journey", "1-47"],
   ],
   3: [

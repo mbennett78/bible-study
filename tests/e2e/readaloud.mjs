@@ -82,7 +82,10 @@ try {
   await page.waitForTimeout(500);
   check("turned off: the next chapter isn't read", !/JHN\.3/.test(heard()), heard());
 
+  check("a tap anywhere else closed the settings", !(await page.isVisible("#listenChoices")));
+
   // Off, then on again: the question comes first, and a no turns the switch off.
+  await page.click("#listenMore");
   await page.click("#driveQuick");
   check("turned on again, it asks how to listen", await page.isVisible("#listenAsk[open]"));
   await page.click("#listenAsk [data-no]");
@@ -104,7 +107,9 @@ try {
   check("the switch still shows on", await page.$eval("#driveQuick", (i) => i.checked));
 
   // The sleep timer: at the end of the chapter it stops, whatever the switch says.
+  await page.click("#listenMore");
   await page.selectOption("#sleepSel", "chapter");
+  await page.click("#listenClose");
   await page.click("#playBtn");
   await page.waitForTimeout(5200);
   check("the sleep timer stops at the end of the chapter", !/JHN\.4/.test(heard()), heard());

@@ -1,5 +1,5 @@
 // Turning or folding the phone while reading: the tabs on the right edge always fit between the header and
-// the bottom of the screen, some Bible words always show, and a story book fills the screen exactly.
+// the bottom of the screen, some Bible words and the open passage's name always show, and a story book fills the screen exactly.
 // Run: node tests/e2e/turning.mjs
 import { chromium, serve, check, finish } from "./harness.mjs";
 
@@ -45,6 +45,10 @@ const trouble = () => {
     .filter(seen)
     .filter((e) => e.getBoundingClientRect().bottom > floor + 1 || e.getBoundingClientRect().top < roof - 1)
     .map((e) => e.id);
+  // The passage being read shows its whole name in the row of open passages, even with the way back there
+  const row = document.querySelector("#passTabs").getBoundingClientRect();
+  const name = document.querySelector("#passTabs .is-on .pt-go").getBoundingClientRect();
+  if (name.left < row.left - 1 || name.right > row.right + 1) wrong.push("the open passage is cut off");
   const pane = document.querySelector(".split-pane");
   const below = seen(pane) && !document.body.classList.contains("split-side");
   if ((below ? pane.getBoundingClientRect().top : floor) - roof < 90) wrong.push("no room for the Bible");
@@ -72,6 +76,14 @@ async function turn(device, shapes, style, uiScale) {
       style,
       uiScale,
       last: { book: "ACT", chapter: 2 },
+      passTabs: {
+        list: [
+          { book: "GEN", chapter: 1, v: 1 },
+          { book: "ACT", chapter: 2, v: 1 },
+          { book: "PSA", chapter: 119, v: 5 },
+        ],
+        at: 1,
+      },
     }),
   );
   const page = await ctx.newPage();
@@ -88,6 +100,11 @@ async function turn(device, shapes, style, uiScale) {
   await page.goto(site.url);
   await page.click(".tabbar [data-view=read]");
   await page.waitForSelector(".reader .v");
+  await page.evaluate(() => {
+    const back = document.querySelector("#wayBack");
+    back.hidden = false;
+    back.querySelector("strong").textContent = "‹ Bible study";
+  });
   for (const mode of style === "animated" ? ["study"] : ["study", "split"]) {
     await page.click(`[data-readmode=${mode}]`);
     for (const s of [...shapes, shapes[0]]) {
