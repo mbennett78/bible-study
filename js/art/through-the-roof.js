@@ -8,7 +8,6 @@ const air = { shade: false };
 // The house is full all through the story: more people behind the ones who are near.
 const inside = (...parts) => [backdrop("home_room"), paint(farPeople(180, 152, 330)), ...parts];
 const outside = (...parts) => [backdrop("flat_roof_home"), ...parts];
-const crowd = [["man_green", 52, 104], ["young_woman_standing_gold", 100, 98], ["elder_red", 150, 104], ["man_blue", 202, 102]];
 
 const NEWS = 11;
 const theyCome = () => outside(
@@ -18,22 +17,14 @@ const theyCome = () => outside(
   ),
 );
 
-// The man on his mat, held up by a pole on each side; one friend at each corner.
-const carried = (x, y) => [
-  put("man_green_sad", x - 62, y - 8, 104, { loop: "" }),
-  put("man_blue_sad", x + 62, y - 8, 104, { loop: "", ...LEFT }),
-  paint(`<path d="M${x - 74} ${y - 44} H ${x + 74}" stroke="#5b3a1e" stroke-width="5.4" stroke-linecap="round"/><path d="M${x - 74} ${y - 44.6} H ${x + 74}" stroke="#a8743f" stroke-width="3" stroke-linecap="round"/>`),
-  put("sick_man_lying_on_mat", x, y - 38, 84, { ...air, loop: "" }),
-  paint(`<path d="M${x - 86} ${y - 34} H ${x + 86}" stroke="#5b3a1e" stroke-width="6" stroke-linecap="round"/><path d="M${x - 86} ${y - 34.7} H ${x + 86}" stroke="#b98048" stroke-width="3.4" stroke-linecap="round"/>`),
-  put("young_man_troubled_gold", x - 92, y + 4, 104, { loop: "" }),
-  put("youth_rust_sad", x + 92, y + 4, 104, { loop: "", ...LEFT }),
-];
+// The man on his mat; the four friends have their hands around the poles.
+const carried = (x, y) => [paint(prop("four_friends", x - 150, y - 118, 300, 132))];
 const CARRY = 12;
 const fourFriends = () => [
   backdrop("ancient_city_street"),
   walking(CARRY, carried(-130, 188), [[0.3, -130, 188], [7.4, 184, 188]], { step: 0.62, hop: 1.8, held: [314, 0] }),
 ];
-const noWayIn = () => outside(paint(farPeople(120, 154, 300)), ...crowd.map(([name, x, size]) => someone(name, x, { size, y: 176 })), together(carried(272, 192)));
+const noWayIn = () => outside(paint(farPeople(170, 154, 340)), ...[["young_woman_standing_gold", 46, 98], ["elder_red", 96, 104], ["old_woman_standing", 146, 96]].map(([name, x, size]) => someone(name, x, { size, y: 172 })), together(carried(206, 189)));
 
 // On top of the flat roof: clay and branches come away, and the hole grows.
 const DIG = 13;
