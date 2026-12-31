@@ -168,7 +168,7 @@ try {
   );
   check(
     "read before the study: the top says so, and it can still be checked off",
-    /isn't checked off in your Traditional Study yet/.test(await again.textContent("#doneTop")) &&
+    /isn't checked off in this Bible study, The Great Commandments, yet/.test(await again.textContent("#doneTop")) &&
       (await again.isVisible("#markRead")),
   );
   await again.evaluate(() => scrollTo(0, 0));

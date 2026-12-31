@@ -125,7 +125,7 @@ export function archiveHtml() {
     .map((a) => {
       const total = pathChapters(a.pathId).length;
       const n = Object.keys(a.reads).length;
-      return `<button class="archive-row" data-archive="${esc(a.id)}"><strong>${esc(PATH_BY_ID[a.pathId].name)}</strong><span class="tag">${n === total ? "Finished ✓" : `${n} of ${total}`}</span><small>${fmtDate(a.started)} to ${fmtDate(a.ended)}</small></button>`;
+      return `<button class="archive-row" data-archive="${esc(a.id)}"><strong>${esc(PATH_BY_ID[a.pathId].title)}</strong><span class="tag">${n === total ? "Finished ✓" : `${n} of ${total}`}</span><small>${fmtDate(a.started)} to ${fmtDate(a.ended)}</small></button>`;
     })
     .join("")}</div>`;
 }
@@ -149,7 +149,7 @@ async function showArchive(id) {
   const view = $("#pathView");
   view.innerHTML = `${headerScene(shownLook())}
     <button class="small" id="archiveBack">‹ Back to my studies</button>
-    <h1>${esc(p.name)}</h1>
+    <h1>${esc(p.title)}</h1>
     <p class="readonly-note">Saved study, from ${fmtDate(a.started)} to ${fmtDate(a.ended)}: ${Object.keys(a.reads).length} of ${list.length} chapters read${journals ? `, ${journals} journal entr${journals === 1 ? "y" : "ies"} written` : ""}${rounds.length ? `, ${rounds.length} trivia round${rounds.length === 1 ? "" : "s"} played` : ""}. Tap any chapter to read it again.</p>
     <div id="archiveAnswers"></div>
     ${p.stages

@@ -1,0 +1,967 @@
+// One outside voice for the end of a group of chapters: an article, some research or a find that shows the reading
+// in a different light, two questions that build on it, and one small thing to try. For the groups that don't have
+// a whole study of their own (js/content/reading-groups.js). Kept by study, then by the group's last chapter.
+//
+//   "GEN.9": { at, outside: { title, read, more, by, from: [{ who, url }] }, asks: [[about, ask], …], live: "…" }
+//
+// "at" is the chapter its answers are kept with, when the last chapter has no devotional of its own.
+//
+// The rules are the ones for a study in part-devotionals.js: our own short words, only from a page we have read,
+// named, dated and linked. Once it's live a question is never reworded, because answers are kept under its words.
+export const GROUP_VOICES = {
+  // Walking Through Time: history and the world back then, and what has changed.
+  chronological: {
+    "GEN.4": {
+      outside: {
+        title: "Where the two rivers meet",
+        read: "Genesis 2 names the Tigris (Hiddekel) and the Euphrates among Eden's rivers. In southern Iraq, those two feed what was once the largest wetland in Eurasia. Late in the last century most of it was drained. An engineer named Azzam Alwash set out to help bring the water back.",
+        more: "When this article was first printed, in 2004, about 40 percent of the marshes had been flooded again, and tens of thousands of people had returned. It was far from finished. Dams upstream held back much of the water, and what there was could be too salty to drink. Alwash didn't expect to get everything back. He called his project Eden Again. The Bible doesn't tell us where the garden was, only that these rivers were part of its story.",
+        by: "Azzam Alwash worked as an engineer in Los Angeles. He and his wife, Suzie, started Eden Again in 2001.",
+        from: [{ who: "Pat McDonnell Iwair, AramcoWorld, first printed May 2004", url: "https://aramcoworld.com/articles/2023/reviving-eden" }],
+      },
+      asks: [
+        [
+          "Then and now",
+          "In Genesis 2:15 the man is put in the garden “to cultivate and keep it.” In 3:23 he is sent out to work the ground. What has changed between those two verses, and what is still the same?",
+        ],
+        [
+          "Connect it",
+          "Alwash worked on something he knew he couldn't fully restore. What makes that kind of work worth doing? Where do you see hope for something broken in Genesis 3 and 4?",
+        ],
+      ],
+      live: "Take care of one small piece of ground this week: a pot, a yard, a stretch of sidewalk.",
+    },
+    "GEN.9": {
+      outside: {
+        title: "A flood story on a clay tablet",
+        read: "Irving Finkel of the British Museum translated a clay tablet from Mesopotamia that is about 4,000 years old. It tells of a great flood too. It gives building instructions for a boat, and it has animals going aboard two by two. That boat, though, is round.",
+        more: "Finkel wrote a book about it, “The Ark Before Noah,” and engineers planned to build the boat to see if it would float. People explain the likeness in different ways. Some think that one story borrowed from another. Others think that many peoples remembered the same event. The tablet itself doesn't settle it, but it does show how long, and how widely, people have been telling a story like this.",
+        by: "Irving Finkel was an assistant keeper at the British Museum, in charge of items from the Middle East.",
+        from: [
+          {
+            who: "Sam Lane, PBS NewsHour, January 24, 2014",
+            url: "https://www.pbs.org/newshour/world/new-evidence-suggests-noahs-ark-may-have-been-round",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Weigh it",
+          "Two old flood stories share some details and differ in others. What would you want to know before deciding how they are related?",
+        ],
+        [
+          "Look closely",
+          "Read Genesis 6:5–8 and 9:8–17 again. What does Genesis want you to know about why the flood came, and about what God promised afterward?",
+        ],
+      ],
+      live: "Ask someone in your family for a story that has been handed down. Notice which details everybody keeps.",
+    },
+    "GEN.11": {
+      outside: {
+        title: "Kings who signed their bricks",
+        read: "The builders in Genesis 11 bake bricks and want to make a name for themselves. Kings in that same part of the world really did have their names pressed into bricks. In 2023, researchers studied 32 of them from Mesopotamia, some from the time of Nebuchadnezzar.",
+        more: "They weren't after the names alone. Clay holds tiny grains of iron oxide, and when a brick is fired, they keep a record of the earth's magnetic field that day. The king's name tells roughly when that was. So bricks that were meant to make a king remembered now help scientists learn how the earth itself has changed, and help them date other things that were baked in a fire.",
+        by: "The study was led by Matthew Howland of Wichita State University, with researchers in London and California.",
+        from: [
+          {
+            who: "University College London, December 19, 2023",
+            url: "https://www.ucl.ac.uk/news/2023/dec/mesopotamian-bricks-unveil-strength-earths-ancient-magnetic-field",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Then and now",
+          "The kings got their wish, and we still know some of their names. Besides a name, what would you want people to remember about you?",
+        ],
+        [
+          "Connect it",
+          "Compare “make a name for ourselves” in Genesis 11:4 with God's words to Abram in 12:2. Who gives the name in each one, and what is it for?",
+        ],
+      ],
+      live: "Do one good thing this week and leave your name off it.",
+    },
+    "JOB.3": {
+      outside: {
+        title: "Another man who asked why",
+        read: "Job wasn't the only one in the ancient world to ask why good people suffer. A poem from Mesopotamia tells of a wealthy official who falls ill. He prays, and his gods don't answer. His heirs carry off his belongings while he is still alive.",
+        more: "In the end he is healed, and he praises the god Marduk. Joshua J. Mark points out what the two works share: a man who hasn't earned his trouble, and who won't curse his god. He also quotes the scholar Samuel Noah Kramer, who thought the older poem “in no way compares” with Job in breadth, but valued it as an early attempt to put human suffering into words.",
+        by: "Joshua J. Mark writes for World History Encyclopedia, a free history site.",
+        from: [
+          {
+            who: "Joshua J. Mark, World History Encyclopedia, January 20, 2023",
+            url: "https://www.worldhistory.org/article/226/the-ludlul-bel-nimeqi---not-merely-a-babylonian-jo/",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Think it through",
+          "We hear what is said in heaven in chapters 1 and 2, and Job never does. How does knowing that change the way you read chapter 3?",
+        ],
+        [
+          "Then and now",
+          "People have asked why the innocent suffer for thousands of years. Where do you hear that question today, and what kind of answer are people hoping for?",
+        ],
+      ],
+      live: "Write down one honest question for God. You don't have to answer it yet.",
+    },
+    "JOB.7": {
+      at: "JOB.4",
+      outside: {
+        title: "A loom that waited 3,500 years",
+        read: "Job says that his days are “swifter than a weaver’s shuttle” (7:6). Archaeologists in Spain have now studied a loom from about 3,500 years ago. A fire brought the building down on top of it, and that is what saved it: pine frame, clay weights and all.",
+        more: "The weights are lighter than usual for that time and place, about 200 grams each. Researchers think that it may have been used for finer cloth, perhaps of wool. Looms are mostly wood and thread, so they hardly ever last. The textile scholar Karina Grömer called it “really remarkable” to find one just as it was standing. Job's words come from a world where everybody knew how fast that shuttle flew.",
+        from: [
+          {
+            who: "Ryley Graham, Smithsonian Magazine, March 24, 2026",
+            url: "https://www.smithsonianmag.com/smart-news/a-bronze-age-loom-sheds-new-light-on-mediterranean-textile-practices-180988426/",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Then and now",
+          "Job reaches for things he sees every day: a shuttle, a breath, streams that dry up (6:15). What would you point to today to say how fast life goes, or how it feels when a friend lets you down?",
+        ],
+        [
+          "Think it through",
+          "Eliphaz speaks in chapters 4 and 5, and Job answers in 6 and 7. What does Job seem to need from his friend? What does he get?",
+        ],
+      ],
+      live: "Ask a friend who is having a hard time, “Do you want advice, or just company?” Then go by the answer.",
+    },
+    "JOB.11": {
+      at: "JOB.9",
+      outside: {
+        title: "The seven sisters have a big family",
+        read: "Job calls God the Maker of the Pleiades (9:9), a little cluster of stars you can still see without a telescope. In November 2025, astronomers reported that it is about 20 times bigger than anyone had thought. They found thousands of its stars scattered across the whole sky.",
+        more: "They worked it out from how fast the stars spin. Young stars turn quickly and older ones slow down, so the spin works like a clock and shows which ones were born together. Andrew Boyle, who led the study, talks about “long-lost siblings.” The report also mentions that these stars appear in the Old Testament. Job looked up at the same cluster and said that God does “great things beyond searching out.”",
+        by: "Andrew Boyle is a graduate student at the University of North Carolina at Chapel Hill.",
+        from: [
+          {
+            who: "University of North Carolina, ScienceDaily, November 16, 2025",
+            url: "https://www.sciencedaily.com/releases/2025/11/251116105945.htm",
+          },
+        ],
+      },
+      asks: [
+        ["A way in", "When did you last look up at the stars for a while? What did it do to whatever was on your mind?"],
+        [
+          "Look closely",
+          "Bildad (chapter 8) and Zophar (chapter 11) say many true-sounding things about God. What do they get wrong about Job? How can someone say something true and still hurt a person with it?",
+        ],
+        [
+          "Connect it",
+          "In 9:8–10 God is the One who made the stars, and in 10:8–12 the One who shaped Job by hand. Read Psalm 8:3–4 too. How do those two pictures of God fit together for you?",
+        ],
+        [
+          "Pull it together",
+          "Job says, “Let me know why” (10:2). What is the difference between questioning God and walking away from Him? Which one do you hear in these chapters?",
+        ],
+      ],
+      live: "On a clear winter night, find the Pleiades near Orion. Tell God one thing that you don't understand.",
+    },
+    "JOB.14": {
+      outside: {
+        title: "A tree from an old seed",
+        read: "“There is hope for a tree,” Job says (14:7). Date seeds about 2,000 years old have been dug up at ancient sites. Two scientists in Israel, Sarah Sallon and Elaine Solowey, planted some to see what would happen. One of them grew. They called the tree Methuselah.",
+        more: "Then they tried seeds from Qumran, where the Dead Sea Scrolls were found, and six more trees came up. Two of those were female, and Methuselah is male. So Sallon hoped that one day they would give fruit, like the dates that people in the Bible ate. Job looks at a tree that sprouts “at the scent of water” and wonders if there is anything like that for him.",
+        by: "Elaine Solowey is a researcher at the Arava Institute of Environmental Studies in Israel.",
+        from: [
+          {
+            who: "NPR, February 6, 2020",
+            url: "https://www.npr.org/sections/thesalt/2020/02/06/803186316/dates-like-jesus-ate-scientists-revive-ancient-trees-from-2-000-year-old-seeds",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Think it through",
+          "Job sees more hope for a tree than for a person, and yet he goes on asking (14:7–15). Which line sounds the most hopeless to you, and which the most hopeful?",
+        ],
+        ["Connect it", "Read John 12:24 and 1 Corinthians 15:42–44. What do seeds help Jesus and Paul to say? How might Job have heard it?"],
+      ],
+      live: "Plant one seed, or water something that looks past saving. Let it remind you to pray.",
+    },
+    "JOB.19": {
+      outside: {
+        title: "The oldest sentence is about lice",
+        read: "Job wants his words written down, even “chiseled in stone forever” (19:23–24). In 2016, archaeologists at Lachish in Israel dug up a tiny ivory comb. Five years later, someone noticed letters on it. It's the first whole sentence ever found in the old Canaanite alphabet, from perhaps 1700 to 1550 BC.",
+        more: "It says, “May this tusk root out the lice of the hair and the beard.” The comb is smaller than a matchbox, and its letters are only a few millimeters tall. Not everyone is sure of the date, but other scholars have praised the work. Kings had great things carved about themselves. Here is somebody with an itch, and those are the words that lasted. Job's words, the ones he feared would be lost, are still being read too.",
+        by: "Madeleine Mumcuoglu spotted the letters in a photograph. Yosef Garfinkel of Hebrew University worked on the translation.",
+        from: [
+          {
+            who: "Margaret Osborne, Smithsonian Magazine, November 10, 2022",
+            url: "https://www.smithsonianmag.com/smart-news/scientists-translate-the-oldest-sentence-written-in-the-first-alphabet-180981101/",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Then and now",
+          "Most of what we write today is gone by tomorrow. What do you have in writing that you'd never throw away? What does Job most want people to know (19:25–27)?",
+        ],
+        [
+          "Think it through",
+          "Look at how alone Job feels in 19:13–20, just before he says “I know that my Redeemer lives.” What do you make of those two standing side by side?",
+        ],
+      ],
+      live: "Write down one sentence of what you believe, by hand. Keep it where somebody could find it.",
+    },
+    "JOB.28": {
+      outside: {
+        title: "Nine thousand shafts in the desert",
+        read: "Job 28 describes miners cutting shafts far from where anyone lives. At Timna, in the desert of southern Israel, there are about 9,000 of them, for copper. Seen from the air, they look like polka dots. It's so dry there that scraps of dyed cloth and the food people ate have lasted about 3,000 years.",
+        more: "Miners chipped out the greenish ore and hauled it up. Others melted it in furnaces of clay, with bellows to keep the fire hot. The skilled furnace workers ate better than the miners did, and there was even fish from the Mediterranean. Archaeologists still debate who ran the mines, and what they can tell us about Edom and the time of Solomon. We don't know which mines the writer of Job had seen, but it was work like this.",
+        by: "The dig is led by the archaeologist Erez Ben-Yosef.",
+        from: [
+          {
+            who: "Matti Friedman, Smithsonian Magazine, December 2021",
+            url: "https://www.smithsonianmag.com/history/archaeological-dig-reignites-debate-old-testament-historical-accuracy-180979011/",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Then and now",
+          "People in Job 28 will go to any depth for silver and copper. What do people today go to great lengths to get? What do you?",
+        ],
+        [
+          "Look closely",
+          "The chapter asks twice where wisdom can be found (28:12, 20). Follow its answer down to verse 28. What does it say wisdom is, and what do you notice about where it isn't?",
+        ],
+      ],
+      live: "Think of a decision you're facing. Before you look anything up, ask God for wisdom.",
+    },
+    "JOB.42": {
+      outside: {
+        title: "The goats came back",
+        read: "God asks Job if he knows when the mountain goats give birth (39:1). About a hundred years ago, zoologists looked for those goats, called ibex, in the same hills. They couldn't find any. Guns had become common after World War I, and people had hunted them almost out of existence there.",
+        more: "Later, hunting was banned, and little by little the herds grew. In good times there have been as many as a thousand. Then a drought that lasted from 2000 to 2009 cut them down to about a quarter of that. Alon Tal, who tells the story, also finds the goats in Psalm 104 and in the story of David hiding from Saul. God asks Job about creatures that Job doesn't take care of, and that God does.",
+        by: "Alon Tal is a professor of public policy at Tel Aviv University.",
+        from: [
+          { who: "Alon Tal, The Times of Israel blogs, October 16, 2019", url: "https://blogs.timesofisrael.com/the-remarkable-return-of-the-ibex/" },
+        ],
+      },
+      asks: [
+        [
+          "Think it through",
+          "Job asked why he was suffering. God answers with stars, snow, goats and wild donkeys. Why do you think God answers that way? What does Job seem to receive, even without a reason?",
+        ],
+        [
+          "Pull it together",
+          "Job says, “My ears had heard of You, but now my eyes have seen You” (42:5). After the whole book, what would you tell a friend who asks why good people suffer? What would you leave unsaid?",
+        ],
+      ],
+      live: "Spend ten minutes watching something wild: a bird, a squirrel, the sky. God looks after it without your help.",
+    },
+    "GEN.25": {
+      outside: {
+        title: "Money before there were coins",
+        read: "To bury Sarah, Abraham weighs out four hundred shekels of silver, “according to the standard of the merchants” (23:16). There were no coins yet. Archaeologists have studied 28 pieces of silver from four hoards, found at Gezer, Megiddo, Shiloh and Tell el-Ajjul. They date from around 1600 BC.",
+        more: "The pieces aren't pretty. They were cut up roughly, because only the weight mattered. A shekel was a weight, a little under 10 grams, before it was ever a coin. The silver itself came from far off, some of it likely from what is now Turkey. So trade already tied distant places together, and an agreed weight let strangers deal fairly with one another. In Genesis, that is how Abraham comes to own his first piece of the promised land: a grave.",
+        by: "The study was led by Tzilla Eshel of the University of Haifa.",
+        from: [{ who: "Tom Metcalfe, Live Science, 2023", url: "https://livescience.com/ancient-silver-hoards-israel-gaza" }],
+      },
+      asks: [
+        [
+          "Look closely",
+          "Ephron offers the field as a gift, and Abraham insists on paying in front of witnesses (23:10–18). Why might that have mattered to him?",
+        ],
+        [
+          "Connect it",
+          "God promised Abraham the whole land, and at the end he owns a field with a cave. Read Hebrews 11:8–13. How do you live with a promise that you've seen only a small part of?",
+        ],
+      ],
+      live: "Visit a grave, or look at a photo of someone you miss. Thank God for one thing they gave you.",
+    },
+    "GEN.28": {
+      outside: {
+        title: "Stones that stand for something",
+        read: "Jacob wakes from his dream, stands his stone on end and pours oil over it. Bill Hamblin and Daniel Peterson explain that such stones were a custom in his world. They were left rough and uncut. One might mark a place where God had met someone, a grave, or a promise between people.",
+        more: "They turn up again and again in the Bible. Moses sets up twelve of them, one for each tribe. After crossing the Jordan, the people do much the same at Gilgal. Much later, Hezekiah and Josiah tore down pillars that had been put up for other gods. Hamblin and Peterson point out that a plain stone fit a people who weren't to make images of God. It showed that something had happened there without trying to show what God looks like.",
+        by: "Bill Hamblin and Daniel Peterson wrote this for the Deseret News in Utah.",
+        from: [
+          {
+            who: "Bill Hamblin and Daniel Peterson, Deseret News, October 28, 2016",
+            url: "https://www.deseret.com/2016/10/28/20599269/hamblin-peterson-patriarchs-and-the-tradition-of-standing-stones",
+          },
+        ],
+      },
+      asks: [
+        ["Then and now", "How do people mark the places where something important happened to them? Is there a place you would mark?"],
+        [
+          "Think it through",
+          "Jacob has just deceived his father and is running from his brother. What does God say to him in 28:13–15, and what doesn't He say? What do you make of that?",
+        ],
+      ],
+      live: "Put a small stone where you'll see it. Let it stand for one time when God was with you.",
+    },
+    "GEN.41": {
+      outside: {
+        title: "When grain was money in the bank",
+        read: "Joseph stores up so much grain in Egypt's cities that he stops keeping track. Archaeologists from the University of Chicago uncovered at least seven round silos of mud brick in the middle of an old Egyptian town, Tell Edfu. Each was 18 to 21 feet across. They date from around 1630 to 1520 BC.",
+        more: "Egypt had no coins, so grain did the work of money. That made the silos a bank as well as a pantry, and whoever controlled them held real power. Nadine Moeller, who directed the dig, called grain “the sinews of power for the pharaoh.” Nobody is saying that these silos were Joseph's. They do help us picture what Pharaoh was handing to a man who had been in prison that very morning.",
+        by: "Nadine Moeller was an assistant professor at the University of Chicago's Oriental Institute at the time.",
+        from: [
+          {
+            who: "University of Chicago News, July 1, 2008",
+            url: "https://news.uchicago.edu/story/archaeologists-find-silos-and-administration-center-early-egyptian-city",
+          },
+        ],
+      },
+      asks: [
+        ["Then and now", "What does a country, a town or a family put by today for hard years? What is easy to forget until it's needed?"],
+        [
+          "Look closely",
+          "Joseph has been a favorite son, a slave, a prisoner and now a ruler. In chapters 39 to 41, what changes about him, and what stays the same wherever he is?",
+        ],
+      ],
+      live: "Put something aside for somebody else's hard time: a can of food, a little money, an hour.",
+    },
+    "GEN.50": {
+      outside: {
+        title: "A family arrives, painted on a wall",
+        read: "In an Egyptian tomb at Beni Hasan, a wall painting shows a group from the lands to the northeast coming into Egypt. Gary Byers dates it to about 1892 BC. There are men, women and children, donkeys, and a man carrying a lyre. The Egyptians wear plain white. The visitors' clothes are many-colored.",
+        more: "The writing beside it says there were thirty-seven of them, and it names their leader, Ibsha. Byers says that a family on the move like this is “reminiscent of Jacob's family traveling to Egypt.” He is careful to add that no one thinks these are the Israelites. What the painting shows is that families like Jacob's did make such a journey, with their animals and their music, and that somebody in Egypt found it worth painting.",
+        by: "Gary Byers writes for the Associates for Biblical Research, a group that studies archaeology in support of the Bible.",
+        from: [
+          {
+            who: "Gary Byers, Associates for Biblical Research, September 9, 2009",
+            url: "https://biblearchaeology.org/research-articles/the-beni-hasan-asiatics-and-the-biblical-patriarchs/",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Weigh it",
+          "What can a painting like this tell us about Jacob's family, and what can't it tell us? Why is it worth knowing the difference?",
+        ],
+        [
+          "Pull it together",
+          "Genesis starts in a garden and ends with a coffin in Egypt (50:26). Read Joseph's words in 50:24–25 again. What has God promised, what has He already done, and what are people still waiting for?",
+        ],
+      ],
+      live: "Ask how your own family came to live where it does. Write down what you learn.",
+    },
+    "GEN.18": {
+      outside: {
+        title: "A marriage contract from Abraham's world",
+        read: "A clay tablet about 4,000 years old, found at Kültepe in Turkey, records the marriage of Laqipum and Hatala. It plans for a sorrow that Sarah would have known. If they had no child within two years, Hatala was to buy a slave woman to have one for her husband.",
+        more: "The contract looked after the couple with care. Four people witnessed it. Laqipum couldn't simply marry someone else, and whichever of them asked for a divorce had to pay the other in silver. One researcher says that the slave woman would have been freed after the birth of a first son. Nobody knows if it ever came to that. It helps explain why Sarah's idea in Genesis 16 may not have shocked her neighbors.",
+        by: "The tablet was studied by a team led by Harran University in Turkey.",
+        from: [
+          {
+            who: "Vittoria Traverso, Atlas Obscura, November 10, 2017",
+            url: "https://www.atlasobscura.com/articles/cuneiform-tablet-marriage-contract-infertility-surrogate-mother-assyrian",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Then and now",
+          "The contract settles what the husband and wife owe each other. In Genesis 16, who asks Hagar where she has come from and where she is going? Why might that matter?",
+        ],
+        ["Connect it", "Sarah's plan was an accepted way of doing things. What is widely accepted today that can still leave somebody hurt?"],
+      ],
+      live: "Learn the name of someone whose work you count on, and use it when you thank them.",
+    },
+    "GEN.31": {
+      outside: {
+        title: "What a shepherd owed the owner",
+        read: "Jacob and Laban argue about wages and lost animals. Old laws and contracts from Mesopotamia deal with the same things. In the Code of Hammurabi, a herdsman had yearly pay. If he cheated the owner, he had to pay back ten times over. If a lion killed an animal, he could swear before God that he was innocent.",
+        more: "In that case, the loss was the owner's. In another contract, a shepherd named Dada agreed to replace any goat or sheep that went missing. So the Bible's first readers would have understood what Jacob was saying in Genesis 31:39: “I did not bring you anything torn by wild beasts; I bore the loss myself.” He is telling Laban that he did more than a shepherd had to do.",
+        from: [
+          {
+            who: "Biblical Archaeology Review, May/June 2009",
+            url: "https://library.biblicalarchaeology.org/sidebar/contracts-of-kings-and-shepherds/",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Weigh it",
+          "Read Genesis 31:38–42 as if you were settling the quarrel. What is Jacob's strongest point? What might Laban say back, looking at chapter 30?",
+        ],
+        [
+          "Then and now",
+          "Fair pay and honest work were argued over 4,000 years ago too. What helps two people trust each other when money is involved?",
+        ],
+      ],
+      live: "Thank someone who does more than their job asks, and say exactly what you noticed.",
+    },
+    "GEN.36": {
+      at: "GEN.35",
+      outside: {
+        title: "Looking for Esau's people",
+        read: "Genesis 36:31 lists “the kings who reigned in the land of Edom before any king reigned over the Israelites.” Were there really kings that early? In 2019, a team from Tel Aviv and San Diego looked for an answer in piles of slag, the waste left over from making copper.",
+        more: "They studied hundreds of samples from old mines in Jordan and Israel. Over about 500 years, less copper was left behind in the waste, so the workers were getting better at it. Later, sites far apart all worked the same way. The team sees one organized kingdom there, as early as the time that Genesis describes. Many archaeologists have pictured a loose group of tribes instead, so this is a finding to weigh, not the last word.",
+        by: "The study was led by Erez Ben-Yosef of Tel Aviv University and Tom Levy of the University of California, San Diego.",
+        from: [
+          {
+            who: "Tel Aviv University, September 18, 2019",
+            url: "https://www.aftau.org/news_item/tau-researchers-discover-evidence-of-biblical-kingdom-of-edom-in-arava-desert/",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Look closely",
+          "Genesis follows Jacob's family, and yet it gives a whole chapter to Esau's. Why might it matter that his children and kings are named?",
+        ],
+        [
+          "Connect passages",
+          "Read Genesis 25:23, Genesis 33:4 and Deuteronomy 23:7. What do they add up to about how these two families were meant to see each other?",
+        ],
+      ],
+      live: "Look up one name on the side of your family that you know the least about.",
+    },
+    "GEN.45": {
+      outside: {
+        title: "Newcomers in the Nile Delta",
+        read: "Teeth keep a record of where a person grew up. In 2020, researchers tested the teeth of 75 people buried long ago at Tell el-Dab'a, a city in Egypt's Nile Delta. More than half of them had spent their childhood somewhere else.",
+        more: "They hadn't all come from one homeland, and many were women. Most arrived before the Hyksos, rulers with foreign roots, took power there. The team thinks that those rulers rose from families already living in the Delta, and didn't invade. The study doesn't mention Joseph, and it can't tell us about him. It does show that the Egypt of long ago had room for newcomers, and that some of them rose very high.",
+        by: "Chris Stantis led the study at Bournemouth University in England.",
+        from: [
+          {
+            who: "Chris Stantis and others, PLOS ONE, July 15, 2020",
+            url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7363063",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Look closely",
+          "In Genesis 42:23 and 43:32 there is an interpreter in the room, and people eat at separate tables. What do those details tell you about Joseph's life in Egypt?",
+        ],
+        [
+          "Then and now",
+          "Joseph has an Egyptian name, a family and a high office, and he still weeps for his brothers. What do people carry with them when they make a life in a new place?",
+        ],
+      ],
+      live: "Ask someone who has moved far from home what they miss the most.",
+    },
+    "JOB.24": {
+      at: "JOB.23",
+      outside: {
+        title: "A stone that marked the line",
+        read: "“Men move boundary stones,” Job says in 24:2. It was a quiet way to steal land. Archaeologists in northern Israel found a real one, much later than Job, from Roman times. The Greek words cut into it mark the border between the fields of two villages.",
+        more: "It was found at Abel Beth Maacah and announced in 2025. The stone goes back to the emperor Diocletian, who changed how land was taxed. It names two villages, Tirthas and Golgol, that no one knew about before, and even the official who measured the land. Behind a stone like this were families who farmed there and paid the tax. If someone moved it, they were the ones who would feel it.",
+        by: "Naama Yahalom-Mack, Nava Panitz-Cohen and Robert Mullins led the dig. Avner Ecker and Uzi Leibner read the inscription.",
+        from: [
+          {
+            who: "The Hebrew University of Jerusalem, January 20, 2025",
+            url: "https://www.eurekalert.org/news-releases/1070698",
+          },
+        ],
+      },
+      asks: [
+        ["Look closely", "Make a list of the people who are wronged in Job 24:2–12. What do they have in common?"],
+        [
+          "Weigh it",
+          "Job's friends say that wicked people always pay for it. What does Job see in chapter 24 that doesn't fit? How would you answer him?",
+        ],
+        ["Then and now", "What would moving a boundary stone look like today?"],
+      ],
+      live: "Return something you borrowed, or settle something small that you owe.",
+    },
+    "JOB.31": {
+      outside: {
+        title: "“I have not”: a list from Egypt",
+        read: "In ancient Egypt, some people were buried with a list of 42 wrongs that they could say they had never done. “I have not stolen,” one of them says. “I have not uttered lies.” The soul was to say these words to 42 judges after death.",
+        more: "Then the heart was put on a scale, with the white feather of truth on the other side. In Job 31, Job goes through a list too, and in verse 6 he asks, “let God weigh me with honest scales.” But he isn't getting ready for the next world. He wants an answer now, while he is alive, from the God he knows. And a lot of his list is about how he treated people who had less than he did.",
+        by: "Joshua J. Mark wrote this for World History Encyclopedia.",
+        from: [
+          {
+            who: "Joshua J. Mark, World History Encyclopedia, April 27, 2017",
+            url: "https://worldhistory.org/The_Negative_Confession",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Compare",
+          "Put Job's list in 31:13–32 beside the Ten Commandments in Exodus 20. What does Job hold himself to that goes further than a rule?",
+        ],
+        ["Weigh it", "Job ends with “Here is my signature.” Do you hear confidence, pain, pride, or something else? Which verses make you think so?"],
+      ],
+      live: "Pick one line from Job's list, such as the open door in verse 32, and do it once this week.",
+    },
+    "JOB.37": {
+      outside: {
+        title: "The man who studies snowflakes",
+        read: "“For He says to the snow, ‘Fall on the earth,’” Elihu says in Job 37:6. Kenneth Libbrecht, a physics professor at Caltech, has spent years asking how a snowflake gets its shape. Each one starts as a tiny six-sided crystal of ice and grows as it gathers water from the air.",
+        more: "Why do some turn into thin, flat plates and others into slender columns? Libbrecht's idea is that a sharp edge grows faster, which makes it sharper still. Temperature decides which edges win. He called it “a real advance in snowflake science.” He also said that he couldn't yet explain just what the molecules are doing. An expert on something as small as a snowflake still had questions left.",
+        by: "Kenneth Libbrecht is a professor of physics at Caltech, known as “the snowflake guru.”",
+        from: [
+          {
+            who: "Kimm Fesenmaier, Caltech, December 6, 2011",
+            url: "https://caltech.edu/news/snowflake-science-2023",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Compare",
+          "Elihu asks, “Do you know how God dispatches the clouds?” (37:15). We know much more about the weather now. Does that make his question weaker, stronger or just different?",
+        ],
+        [
+          "Look back",
+          "Elihu is the youngest, and he waited to speak (32:4–7). Which of his points help Job, and which ones miss what Job has been saying?",
+        ],
+      ],
+      live: "Watch the sky for five minutes without your phone, and write down three things you see.",
+    },
+  },
+  // Heart, Mind and Soul: the whole person, and finding joy in Christ.
+  themes: {
+    "GEN.9": {
+      outside: {
+        title: "Fifteen minutes of wonder",
+        read: "For eight weeks, 52 older adults took a short walk once a week. Half of them were asked to look for something that filled them with awe. That half felt more compassion, gratitude and other good feelings day to day. The others walked even more often, but their feelings didn't change much.",
+        more: "They also took pictures of themselves along the way. As the weeks went by, the people looking for wonder took up less of the picture, left more room for what was around them, and smiled wider. Virginia Sturm, who led the study, called it a very simple thing to do. After the flood, God gives Noah something to look up at too: a bow in the clouds.",
+        by: "Virginia Sturm is a professor of neurology and psychiatry at the University of California, San Francisco.",
+        from: [
+          {
+            who: "Nicholas Weiler, UC San Francisco, September 21, 2020",
+            url: "https://www.ucsf.edu/news/2020/09/418551/awe-walks-boost-emotional-well-being",
+          },
+        ],
+      },
+      asks: [
+        ["Body and mind", "When has something outdoors made your worries feel smaller? What was it about that moment?"],
+        [
+          "Connect it",
+          "In Genesis 9:13–16, who is the rainbow meant to remind? What does it say about God that He gives a sign people can see, and not only words?",
+        ],
+      ],
+      live: "Take a 15-minute walk, or sit by a window. Look for one thing that makes you say “wow,” and thank God for it.",
+    },
+    "GEN.11": {
+      outside: {
+        title: "Impressive, or good?",
+        read: "Elizabeth Svoboda asked what happens when people chase status. She describes a study of college students. How eager they were to learn said far more about what they would earn later than the name of their school did. And when people are asked for their heroes, they tend to name family and people who cared for them.",
+        more: "Another study she describes, by Robb Willer at Stanford, watched people in groups decide how much to give. The ones who gave the most ended up being respected the most. So the thing the builders of Babel wanted, to be somebody, may come more easily to people who aren't reaching for it. She ends by asking what a big number of followers really tells us about respect.",
+        by: "Elizabeth Svoboda is the author of “What Makes a Hero?”, a book about the science of selflessness.",
+        from: [
+          {
+            who: "Elizabeth Svoboda, Greater Good Magazine, April 3, 2019",
+            url: "https://greatergood.berkeley.edu/article/item/What_Happens_When_We_Seek_Status_Instead_of_Goodness",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Mind",
+          "Genesis 11:4 gives two reasons for the tower: a name, and not being scattered. What fears could be behind those reasons? Which one do you know best?",
+        ],
+        ["Heart", "Who are your own heroes? What do they have in common with each other, and with the builders?"],
+      ],
+      live: "Tell one of your heroes what they did for you. If they're gone, tell somebody about them.",
+    },
+    "GEN.14": {
+      outside: {
+        title: "Learning helps, but not right away",
+        read: "Abram is seventy-five when he sets out for a place he hasn't seen. Two studies published in 2025 followed older adults through the first years of the pandemic. Those who kept on learning new skills were less likely to say that they felt lonely or depressed.",
+        more: "It didn't feel good at once. While they were learning, they weren't always happier than anyone else. A year later, though, they were handling stress better than people who hadn't tried anything new. In one of the studies, people over 58 had taken up drawing, photography or a language before the hard years came. The effort they had already made seemed to help carry them through.",
+        by: "The studies come from the University of California, Riverside. Lilian Azer was the lead author, with the psychologist Rachel Wu.",
+        from: [
+          {
+            who: "Jules Bernstein, UC Riverside News, August 6, 2025",
+            url: "https://news.ucr.edu/articles/2025/08/06/seniors-mental-health-payoff-staying-curious",
+          },
+        ],
+      },
+      asks: [
+        ["Mind", "What is something new you did that was hard at first and good for you later? What kept you at it?"],
+        [
+          "Connect it",
+          "In chapter 12 Abram is afraid, and has Sarai say that she is his sister. In chapter 13 he lets Lot choose the land first. What do you think might have changed in him in between?",
+        ],
+      ],
+      live: "Spend ten minutes on something you're not good at yet.",
+    },
+    "GEN.18": {
+      outside: {
+        title: "The good a hello can do",
+        read: "Abraham runs out to meet three strangers in the heat of the day. The psychologist Gillian Sandstrom studies much smaller meetings. In one study, 60 people buying coffee either kept it quick or stopped to chat with the person at the counter. The ones who chatted left in a better mood and felt more like they belonged.",
+        more: "She became curious about this as a student, when a woman selling hot dogs smiled and waved back at her every day. In another study, people counted every talk they had for six days. On the whole, those who had more of them with people they barely knew were happier. Teachers have had students try it too. Introverts and extroverts alike said that they wanted to keep going.",
+        from: [{ who: "NPR, May 9, 2026", url: "https://www.npr.org/2026/05/09/g-s1-119761/hello-greeting-strangers-benefit-social-ties" }],
+      },
+      asks: [
+        [
+          "Heart",
+          "Count the things Abraham and Sarah do for their guests in 18:1–8. Then read Hebrews 13:2. What does it take to welcome someone when you don't know who they are?",
+        ],
+        [
+          "Soul",
+          "Sarah laughs to herself at the promise, and God asks, “Is anything too difficult for the LORD?” (18:14). What different kinds of laughter are there? Which one do you hear, and what makes you think so?",
+        ],
+      ],
+      live: "Learn the name of one person you see often but have never really met.",
+    },
+    "GEN.22": {
+      outside: {
+        title: "To know that you matter",
+        read: "Twice Hagar ends up alone in the desert, and twice God finds her. She is the one who calls Him “the God who sees me” (16:13). The psychologist Gordon Flett studies that need. He describes mattering as “that feeling of being significant to others, that others see you as important.”",
+        more: "In a small study of 60 people working from home, the ones who felt invisible were also less satisfied with their work and less well in general. It was only a first look, and the researchers say so. Flett's advice is simple: “We shouldn't assume people know they are important. We need to show them.”",
+        by: "Gordon Flett is a professor emeritus of psychology at York University in Canada. He did this study with Tsorng-Yeh Lee, who teaches nursing.",
+        from: [
+          {
+            who: "YFile, York University, June 7, 2026",
+            url: "https://www.yorku.ca/yfile/2026/06/07/york-study-feeling-invisible-at-work-has-consequences/",
+          },
+        ],
+      },
+      asks: [
+        ["Heart", "When did somebody make you feel seen? What exactly did they do?"],
+        [
+          "Look closely",
+          "In 21:14–19, who gives up, who cries, and whom does God hear? The well shows up only after God opens Hagar's eyes. What do you make of that?",
+        ],
+      ],
+      live: "Pick someone whose work usually goes unnoticed. Tell them what you've noticed.",
+    },
+    "GEN.25": {
+      outside: {
+        title: "Don't decide on an empty stomach",
+        read: "Esau comes in hungry and trades away his birthright for a bowl of stew. Researchers at the University of Dundee tested 50 people twice, once after eating and once without having eaten that day. When they were hungry, they were far more likely to take something small now over something bigger later.",
+        more: "Usually, people were willing to wait 35 days if it meant that a reward would double. Hungry, they would wait only 3. And it wasn't just about food. Money and other rewards went the same way. The lead researcher, Benjamin Vincent, said that preferences “shifted dramatically from the long to short term.” He wondered what that could mean for other big choices people make when they haven't eaten.",
+        by: "Benjamin Vincent studied how people make decisions, at the University of Dundee in Scotland.",
+        from: [
+          {
+            who: "University of Dundee, September 16, 2019",
+            url: "https://www.dundee.ac.uk/stories/dont-make-major-decisions-empty-stomach-research-suggests",
+          },
+        ],
+      },
+      asks: [
+        ["Body", "Esau says, “I am about to die” (25:32). When does something feel so urgent that you can't see past it? What helps you to wait?"],
+        [
+          "Connect it",
+          "Esau trades something lasting for something he wants right now. Read Matthew 4:1–4, where Jesus is hungry too. What does Jesus hold on to, and how?",
+        ],
+      ],
+      live: "Before a big decision this week, eat something, sleep on it, and pray about it. Then choose.",
+    },
+    "GEN.28": {
+      outside: {
+        title: "What dreams do overnight",
+        read: "Jacob falls asleep afraid and alone, and he dreams. Scientists at the University of California, Irvine showed 125 women some pictures, a few of them upsetting, and then let them sleep. Those who remembered dreaming recalled the pictures better in the morning, and the upsetting ones bothered them less.",
+        more: "Those who didn't remember a dream showed no such change. And the happier the dream had been, the less the hard pictures upset them the next day. So dreaming may help us keep what matters while it takes away some of the sting. It was one study, and it doesn't explain what God said to Jacob that night. It does suggest that the way we're made, a night's rest does more for us than we notice.",
+        by: "Sara Mednick is a professor of cognitive sciences who leads the sleep lab. Jing Zhang was the study's lead author.",
+        from: [
+          {
+            who: "Heather Ashbach, UC Irvine News, May 13, 2024",
+            url: "https://news.uci.edu/2024/05/13/dreaming-is-linked-to-improved-memory-consolidation-and-emotion-regulation",
+          },
+        ],
+      },
+      asks: [
+        ["Body", "How does a problem look to you at midnight, and how does it look in the morning? What do you think makes the difference?"],
+        [
+          "Soul",
+          "Read what God says to Jacob in 28:13–15, and then Jacob's vow in 28:20–22. What is God offering him? What does Jacob still seem unsure about?",
+        ],
+      ],
+      live: "Tonight, put your phone away early. Tell God the day's biggest worry, and leave it with Him while you sleep.",
+    },
+    "GEN.31": {
+      outside: {
+        title: "A bigger pie",
+        read: "Rachel has Jacob's love and envies Leah's children. Leah has children and longs for Jacob's love. Jennifer Lerner, a psychologist at Harvard, says that comparing ourselves with others is something nearly everybody does. The trouble starts when we think of life as one pie, so that a bigger slice for you means a smaller one for me.",
+        more: "She has some suggestions. One is to see how good things for others can be good for everybody. When a friend wins a prize for a book, for example, we all get to read the book. Another is to stop measuring yourself against other people, and to look back at who you used to be. Seeing how far you've come, she says, tends to make you grateful instead of bitter.",
+        by: "Jennifer Lerner is a psychologist at the Harvard Kennedy School who has studied emotions and decisions.",
+        from: [
+          {
+            who: "Lian Parsons, Harvard Gazette, March 29, 2022",
+            url: "https://news.harvard.edu/gazette/story/2022/03/whats-a-little-envy-amongst-friends/",
+          },
+        ],
+      },
+      asks: [
+        ["Mind", "Whom do you tend to compare yourself with? What does it do to your joy?"],
+        [
+          "Look closely",
+          "Read the names Leah gives her first four sons, and her reasons (29:32–35). What do you hear changing from the first to the fourth?",
+        ],
+      ],
+      live: "Congratulate somebody on the very thing you wish you had, and mean as much of it as you can.",
+    },
+    "GEN.36": {
+      at: "GEN.35",
+      outside: {
+        title: "Brothers and sisters can start again",
+        read: "Jacob and Esau meet after twenty years, and they weep. The therapist Karen Gail Lewis works with grown brothers and sisters. She calls siblings the “peers, with whom we practice skills of loving and fighting.” In one German study, 28 percent said there had been at least one stretch when they were cut off from each other.",
+        more: "The article tells about two pairs who found their way back. It helped to talk about growing up, and to find out that they hadn't had the same childhood in the same house. It helped to see the parts they'd been handed, like the good one or the troublemaker, and to ask if those still fit. It helped to talk to each other, and not through a parent. One of them says, “I feel like I have my sister back.”",
+        by: "Karen Gail Lewis has worked with siblings for decades and wrote a book called “Sibling Therapy.”",
+        from: [
+          {
+            who: "NPR, The Science of Siblings, April 29, 2024",
+            url: "https://www.npr.org/sections/health-shots/2024/04/29/1247490899/siblings-brother-sister-adult-therapy-counseling-family",
+          },
+        ],
+      },
+      asks: [
+        ["Heart", "What part were you given in your family when you were young? Does it still fit you?"],
+        [
+          "Think it through",
+          "Jacob wrestles in the night, limps in the morning, and only then meets Esau (32:24–33:4). What might that night have had to do with how he meets his brother? And afterward, the two live apart (33:12–17). What do you make of that?",
+        ],
+      ],
+      live: "Pray for one person in your family by name. If it's safe and right to, send them a kind word.",
+    },
+    "GEN.41": {
+      outside: {
+        title: "Hope, more than happiness",
+        read: "Joseph helps a man in prison and asks him to put in a good word. The man forgets, for two whole years. What keeps a person going? Researchers at the University of Missouri ran six studies with more than 2,300 people. Of all the good feelings they looked at, hope had the most to do with finding life meaningful.",
+        more: "Happiness, contentment and excitement didn't do the same thing as steadily. The researchers think that hope can be built up, too. Notice good moments, even small ones. Look for growth in yourself and in others. Take care of something or someone. And remember that things can change. Genesis tells us what Joseph did in prison and not how he felt, but he was taking care of people there, and he noticed when they looked sad.",
+        by: "Laura King is a professor of psychology at the University of Missouri. Megan Edwards led the research as a doctoral student.",
+        from: [
+          {
+            who: "Eric Stann, University of Missouri, June 18, 2025",
+            url: "https://showme.missouri.edu/2025/hope-is-the-key-to-a-meaningful-life-according-to-new-research/",
+          },
+        ],
+      },
+      asks: [
+        ["Mind", "What is the difference, for you, between hoping and wishing? What has kept your hope alive in a long wait?"],
+        [
+          "Connect it",
+          "Joseph names his sons for what he has been through (41:51–52). Read Romans 5:3–5 beside that. What does each one say that trouble can lead to?",
+        ],
+      ],
+      live: "Do one small, caring thing in the middle of whatever you're waiting for.",
+    },
+    "GEN.50": {
+      outside: {
+        title: "A muscle we can build",
+        read: "Joseph has every reason to stay angry. A study led from Harvard followed more than 200,000 people in 22 countries. Those who said they tended to forgive were doing a bit better a year later, mostly in how they felt inside. The article calls the link “not strong but not trivial either.”",
+        more: "Richard Cowden, who led the study, was looking at forgiveness as a habit, something people do over and over, more than as one big moment. He calls it a “muscle we can build.” In an earlier trial, people worked through a short workbook on forgiveness by themselves, in about three hours. Joseph's forgiving isn't quick either. He weeps many times along the way, and seventeen years after the reunion his brothers still need to hear it again.",
+        by: "Richard Cowden is a research scientist with the Human Flourishing Program at Harvard.",
+        from: [
+          {
+            who: "Alvin Powell, Harvard Gazette, April 8, 2026",
+            url: "https://news.harvard.edu/gazette/story/2026/04/how-forgiving-can-improve-well-being",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Heart",
+          "In 50:20 Joseph calls what they did evil, and in 50:21 he speaks kindly to them. How can both be part of forgiving? What do people sometimes confuse with it?",
+        ],
+        ["Pull it together", "Look back over Joseph's life, from the robe to these last words. Where do you see joy in it? Where did it come from?"],
+      ],
+      live: "Pick something small to forgive this week. If a big one comes to mind, you can simply tell God about it.",
+    },
+    "JHN.4": {
+      outside: {
+        title: "Thirsty before you know it",
+        read: "Jesus is tired from the road, and He asks a woman for a drink. Scientists at the University of Connecticut found that being just slightly short of water, about one and a half percent, can change people's mood, their energy and how clearly they think. By the time you feel thirsty, you may already be there.",
+        more: "They tested young, healthy women and men. It made no difference if people had been walking on a treadmill or sitting still. The women's moods dropped more than the men's did. Danone, a company that sells food and drinks, helped to pay for the research, which is worth knowing too. Jesus starts with plain, ordinary thirst, His own, and goes on from there to a thirst the woman may not have had a name for.",
+        by: "Lawrence Armstrong, who led the research, was a professor of physiology at the University of Connecticut.",
+        from: [
+          { who: "Colin Poitras, UConn Today, February 21, 2012", url: "https://today.uconn.edu/2012/02/even-mild-dehydration-can-alter-mood/" },
+        ],
+      },
+      asks: [
+        ["Body and soul", "What are the signs that your body is running low? What are the signs that your soul is?"],
+        [
+          "Look closely",
+          "Follow what the woman calls Jesus in 4:9, 4:11, 4:19 and 4:29. What is she finding out? What do you make of the jar she leaves behind?",
+        ],
+      ],
+      live: "Each time you pour a glass of water today, say one short prayer before you drink it.",
+    },
+    "JHN.12": {
+      outside: {
+        title: "Why we cry",
+        read: "“Jesus wept” (11:35). Lorna Collier asked researchers what tears are for. In one study, people who saw a face with tears for only a moment were more willing to help than when there were no tears. Robert Provine, who studied faces and tears, says that they help people understand each other.",
+        more: "It turns out that a good cry doesn't always make us feel better. When young women kept a diary of it, about 3 in 10 felt better after crying, 6 in 10 felt the same, and 1 in 10 felt worse. What helped most was having someone kind there. Crying in front of people who made them feel ashamed made it worse. The neighbors in Bethany saw Jesus' tears and said, “See how He loved him!”",
+        by: "Lorna Collier wrote this for the American Psychological Association's magazine.",
+        from: [{ who: "Lorna Collier, Monitor on Psychology, February 2014", url: "https://www.apa.org/monitor/2014/02/cry" }],
+      },
+      asks: [
+        ["Heart", "What were you taught about crying? Who is a safe person for your tears?"],
+        [
+          "Think it through",
+          "Jesus has said that He is going to wake Lazarus (11:11), and still He weeps with Mary. What does that tell you about Him? What does it say about grieving when you also have hope?",
+        ],
+      ],
+      live: "Be the kind person nearby. Sit with someone who is sad, and don't try to fix it.",
+    },
+    "JHN.14": {
+      outside: {
+        title: "Clean, dry socks",
+        read: "Jesus kneels with a towel and washes His friends' feet. Judy Bolton-Fasman went along with her daughter Anna, a medical student, to a church in Ann Arbor, Michigan, where people without homes come for a hot breakfast. Behind a screen, Anna peels off damp socks, checks for sores and trims toenails.",
+        more: "Everyone leaves with clean, dry socks and hears that she'll be back. Bolton-Fasman noticed how much people seemed to long just to be touched with kindness, and that her daughter never judged anybody. It makes her think of the rabbi Abraham Joshua Heschel, who wrote about “radical amazement,” of Abraham running out to meet strangers, and of Jesus washing His disciples' feet.",
+        from: [
+          {
+            who: "Judy Bolton-Fasman, WBUR Cognoscenti, December 16, 2025",
+            url: "https://www.wbur.org/cognoscenti/2025/12/16/homeless-in-america-feet-washing-judy-bolton-fasman",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Heart",
+          "Jesus washes everyone's feet, and He already knows what Judas is going to do (13:11). What does that say to you about serving people who are hard to love?",
+        ],
+        [
+          "Connect it",
+          "In 14:1 and 14:27 Jesus tells His friends not to let their hearts be troubled, on the night when He has the most to be troubled about. How do His words and the washing go together?",
+        ],
+      ],
+      live: "Give away a new pair of socks, or do one humble job that nobody will thank you for.",
+    },
+    "JHN.21": {
+      outside: {
+        title: "How many meals did you share?",
+        read: "Peter has failed, and has gone back to fishing. Jesus makes a fire and says, “Come, have breakfast.” The World Happiness Report for 2025 looked at how often people eat with others. Those who share more meals tend to be happier with their lives, and it matched happiness about as well as income did.",
+        more: "In the United States, about 1 in 4 people said that they had eaten every meal alone the day before. That is up by more than half since 2003, and it has changed the most for the young. Micah Kaats, who helped write the report, is careful here. It could be that eating together makes people happier, or that happier people eat together more. It may be some of each. Either way, a meal seems to hold more than food.",
+        by: "Micah Kaats was a doctoral student at the Harvard Kennedy School.",
+        from: [
+          {
+            who: "Jacob Sweet, Harvard Gazette, April 10, 2025",
+            url: "https://news.harvard.edu/gazette/story/2025/04/is-dining-with-others-a-sign-of-happiness-world-happiness-report/",
+          },
+        ],
+      },
+      asks: [
+        ["Body and heart", "Which meal in your life do you remember best? Who was there, and what made it matter?"],
+        [
+          "Look closely",
+          "Peter said three times by a charcoal fire that he didn't know Jesus (18:18–27). What do you notice in 21:9–17? Why might Jesus feed him first and ask him the questions afterward?",
+        ],
+      ],
+      live: "Ask somebody to eat with you this week. Breakfast counts.",
+    },
+    "GEN.45": {
+      outside: {
+        title: "What makes an apology work",
+        read: "Researchers asked 755 people to judge different apologies. Six things can go into one: regret, an explanation, taking responsibility, promising to change, offering to repair the harm, and asking for forgiveness. One mattered most. “Say it is your fault, that you made a mistake,” says Roy Lewicki.",
+        more: "Offering to put things right came second. Asking to be forgiven mattered least. “That's the one you can leave out if you have to,” he says. Read Genesis 44 with that in mind. Judah doesn't explain what happened years ago, and he doesn't ask to be let off. He offers to stay as a slave so that his youngest brother can go home. He doesn't know yet that he is talking to Joseph.",
+        by: "Roy Lewicki is professor emeritus of management and human resources at Ohio State University.",
+        from: [
+          {
+            who: "Jeff Grabmeier, Ohio State News, April 12, 2016",
+            url: "https://news.osu.edu/the-6-elements-of-an-effective-apology-according-to-science/",
+          },
+        ],
+      },
+      asks: [
+        ["Mind", "Which of the six parts can you find in Genesis 42–45? Which ones are missing, and does Joseph seem to need them?"],
+        ["Heart", "Which part of an apology is the hardest for you to say? Which one do you most need to hear?"],
+      ],
+      live: "If there's something small you've been meaning to make right, take the first step this week.",
+    },
+    "JHN.2": {
+      outside: {
+        title: "Joy grows when it's shared",
+        read: "For 10 days, almost 300 people, aged 25 to 85, answered short questions about their day, six times a day. When they had told someone about something good, they felt more grateful, and closer to the person they told.",
+        more: "It helped even more when the other person was glad with them. People who often shared good news, and were met with enthusiasm, were the most grateful of all. And yet people had shared something good only about a quarter of the times they were asked. “We should be sharing positive events,” says Alexandra Gray, who worked on the study. In John 1, Andrew and Philip each find something wonderful, and the first thing they do is go and tell someone.",
+        by: "Jill Suttie is a psychologist who writes for Greater Good, a magazine from the University of California, Berkeley.",
+        from: [
+          {
+            who: "Jill Suttie, Greater Good Magazine, January 23, 2024",
+            url: "https://greatergood.berkeley.edu/article/item/why_we_should_share_our_good_news_not_just_our_struggles",
+          },
+        ],
+      },
+      asks: [
+        ["Heart", "Who is the first person you call with good news? What do they do that makes you want to call them?"],
+        [
+          "Soul",
+          "Follow the good news from person to person in John 1:35–51. What does each one say, and what do they leave for the other to find out?",
+        ],
+      ],
+      live: "Tell someone about one good thing from your day. Then ask for theirs, and be glad with them.",
+    },
+    "JHN.7": {
+      outside: {
+        title: "Gathering what is left",
+        read: "After everyone had eaten, Jesus said, “Gather the pieces that are left over, so that nothing will be wasted” (John 6:12). In Cornwall, England, volunteers go into the fields after the harvest and gather what the farmers couldn't sell: potatoes, kale, carrots and more. It helps feed about 10,000 people a week.",
+        more: "It's called gleaning, and it is very old. In Leviticus 19, God tells farmers to leave the edges of the field for the poor and the foreigner. In 1788, an English court ruled that gleaning was trespassing, and later on machines left less behind to pick up. Now it is coming back. One network in Britain has 3,000 volunteers and has saved more than 500 metric tons of food. In the United States, church volunteers do it too.",
+        by: "Natasha Khullar Relph wrote this for Grist, a news site about the environment.",
+        from: [
+          {
+            who: "Natasha Khullar Relph, Grist, January 24, 2025",
+            url: "https://grist.org/food-and-agriculture/gleaning-the-ancient-practice-fighting-modern-food-waste/",
+          },
+        ],
+      },
+      asks: [
+        ["Body", "Jesus had just made more than enough. Why do you think He still wanted the leftovers picked up?"],
+        ["Soul", "The next day He talks about a different bread (6:26–35). What are people hungry for that food can't fill?"],
+      ],
+      live: "Make a meal this week from what you already have, or give some food to a pantry near you.",
+    },
+    "JHN.10": {
+      outside: {
+        title: "Do sheep know who you are?",
+        read: "Jesus says that sheep know their shepherd's voice. It turns out that they can know a face too. In 2017, scientists at Cambridge taught eight sheep to pick out photos of a few famous people. They chose the right face about 8 times out of 10.",
+        more: "Then the scientists slipped in a photo of the person who looked after the sheep every day. Nobody had trained them for that one. The sheep looked, looked again, and picked their keeper over a stranger about 7 times out of 10. They had learned that face just by spending time together, about two hours a day. In John 10:14, Jesus says that the knowing goes both ways: “I know My sheep and My sheep know Me.”",
+        by: "Professor Jenny Morton led the study at the University of Cambridge.",
+        from: [
+          {
+            who: "University of Cambridge, November 8, 2017",
+            url: "https://www.cam.ac.uk/research/news/sheep-are-able-to-recognise-human-faces-from-photographs",
+          },
+        ],
+      },
+      asks: [
+        ["Mind", "The sheep learned one face from ordinary days together. What does that suggest about how people come to know God?"],
+        [
+          "Soul",
+          "In chapter 9, the man who was healed knows more about Jesus each time he is asked. Trace what he says in verses 11, 17, 33 and 38. What changes?",
+        ],
+      ],
+      live: "Spend ten quiet minutes with a few verses from John 10. Read them slowly, without hurrying to the end.",
+    },
+    "JHN.17": {
+      outside: {
+        title: "What happens when you pray for a friend",
+        read: "John 17 is a prayer, and much of it is for other people. Can praying for someone change the one who prays? In one study, people did one of three things every day for four weeks: they prayed for a friend, prayed about anything, or thought good thoughts about a friend.",
+        more: "The ones who prayed for their friend were more forgiving at the end than both of the other groups. In another study, people who prayed for their partner were readier to forgive them. The article is careful about what this means. Research can look at the person who prays, but it can't measure God's answer. Still, it says, “prayer may not move a rock, but it often inspires people to move rocks.”",
+        by: "Annelise Jolley wrote this for the John Templeton Foundation, drawing on a review by the psychologist Kevin Ladd.",
+        from: [
+          {
+            who: "Annelise Jolley, John Templeton Foundation, April 14, 2026",
+            url: "https://www.templeton.org/news/research-the-surprising-power-of-prayer-in-relationships",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Soul",
+          "What does Jesus ask for His friends in John 17:11–23, and what does He not ask for? What does that show about what He wants most for them?",
+        ],
+        ["Heart", "Is there someone who is easier to be upset with than to pray for? What might change in you if you prayed for them all week?"],
+      ],
+      live: "Choose one friend and pray for them every day this week, by name.",
+    },
+    "JHN.19": {
+      outside: {
+        title: "So that no one dies alone",
+        read: "In 2001, a nurse in Oregon named Sandra Clarke was called away from a dying man who had no visitors. He died before she could get back. She started a program so that volunteers could sit with people like him. It is called No One Dies Alone, and it has spread around the world.",
+        more: "Volunteers don't give medical care. They read aloud, pray, play music or hold a hand. They tell the person their name, even if the person isn't awake. “There's dignity and love, even in death,” says Shawn Kiley, who works at a hospital near Los Angeles that has the program. In John 19, a few people stay near the cross. They can't stop what is happening. John tells us that they were there, and that Jesus saw them.",
+        from: [
+          {
+            who: "Valerie Schremp Hahn, Catholic Health World, July 21, 2025",
+            url: "https://www.chausa.org/news-and-publications/publications/catholic-health-world/archives/july-2025/compassionate-presence---no-one-dies-alone-volunteers-sit-with-patients-in-their-final-hours",
+          },
+        ],
+      },
+      asks: [
+        ["Heart", "When has somebody stayed with you when they couldn't fix anything? What did it mean to you?"],
+        [
+          "Soul",
+          "Joseph of Arimathea and Nicodemus had kept their distance, and now they come for the body (19:38–42). What might have moved them to come forward then?",
+        ],
+      ],
+      live: "Sit with someone who is sick, sad or on their own this week. You don't need the right words.",
+    },
+  },
+};

@@ -1,6 +1,8 @@
 // The groups of chapters a study path stops after: every chapter is in one, and every written study has a place.
 import assert from "node:assert/strict";
 import test from "node:test";
+import { DEVOTIONAL_CHAPTERS } from "../../js/content/devotionals.js";
+import { GROUP_VOICES } from "../../js/content/group-voices.js";
 import { PARTS, PART_ORDER } from "../../js/content/part-devotionals.js";
 import { GROUP_ENDS, GROUP_STUDIES, groupAt } from "../../js/content/reading-groups.js";
 import { BOOKS } from "../../js/core/books.js";
@@ -39,4 +41,32 @@ test("every written study comes after the group its passage is in, and nowhere e
     }
     assert.deepEqual(GROUP_STUDIES[id], expected, id);
   }
+});
+
+test("every outside voice ends a group without a study, is short, and names a linked, dated source", () => {
+  const words = (text) => text.split(/\s+/).length;
+  for (const [id, voices] of Object.entries(GROUP_VOICES))
+    for (const [key, { at = key, outside, asks, live }] of Object.entries(voices)) {
+      const [book, last] = key.split("."),
+        group = groupAt(id, book, Number(last)),
+        name = `${id} ${key}`;
+      assert.equal(group.last, Number(last), `${name} isn't the end of a group`);
+      assert.equal(group.study, "", `${name} already has a study`);
+      // Its answers open from "My answers in this study", so they need a chapter that has a devotional.
+      const kept = Number(at.split(".")[1]);
+      assert.ok(group.chapters.includes(kept) && DEVOTIONAL_CHAPTERS[book].includes(kept), `${name}: ${at}`);
+      const own = group.chapters.filter((c) => DEVOTIONAL_CHAPTERS[book].includes(c)).length,
+        count = Math.min(4, own * 2) > own ? Math.min(4, own * 2) : own;
+      assert.ok(
+        count + asks.length >= 4 && count + asks.length <= 8,
+        `${name}: ${count + asks.length} questions`,
+      );
+      assert.ok(outside.title && live && asks.every(([about, ask]) => about && ask), name);
+      assert.ok(words(outside.read) <= 70, `${name}: read is ${words(outside.read)} words`);
+      assert.ok(words(outside.more) <= 85, `${name}: more is ${words(outside.more)} words`);
+      assert.ok(words(outside.by || "") <= 25, `${name}: by`);
+      for (const { who, url } of outside.from)
+        assert.ok(/\d{4}/.test(who) && url.startsWith("https://"), `${name}: source`);
+      for (const [, ask] of asks) assert.ok(words(ask) <= 45, `${name}: ${ask}`);
+    }
 });

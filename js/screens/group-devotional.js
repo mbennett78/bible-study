@@ -4,11 +4,18 @@
 //
 // Every answer is kept with the chapter or the study its question came from, just as it always was. So answers
 // written before there were groups are still here, and starting a study over finds them all.
-import { devotionalFor, studyGuide } from "../content/devotionals.js";
+import { devotionalFor, studyGuide, voiceFor } from "../content/devotionals.js";
 import { groupAt } from "../content/reading-groups.js";
 import { esc } from "../core/dom.js";
 import { store } from "../core/store.js";
-import { drawDevotional, drawQuestions, isHandled, keepAnswers, statusOf } from "./devotional.js";
+import {
+  drawDevotional,
+  drawQuestions,
+  isHandled,
+  keepAnswers,
+  outsideHtml,
+  statusOf,
+} from "./devotional.js";
 
 // The group being read, or null when they aren't on a path, or the group is one chapter with no study of its own.
 export function groupHere(book, chapter) {
@@ -65,7 +72,11 @@ export function groupStatus(group) {
 
 // How many questions wait at the end of a group.
 export const groupCount = (group) =>
-  Math.min(8, pick(group).reduce((n, p) => n + p.questions.length, 0) + (group.study ? 4 : 0));
+  Math.min(
+    8,
+    pick(group).reduce((n, p) => n + p.questions.length, 0) +
+      (group.study ? 4 : voiceFor(group)?.asks.length || 0),
+  );
 
 // Draws the chapters' questions, each under its chapter's name.
 function drawPicked(box, group, onChange) {
@@ -76,6 +87,17 @@ function drawPicked(box, group, onChange) {
     drawQuestions(part.lastElementChild, `${group.book}.${chapter}`, questions, onChange);
     box.append(part);
   }
+}
+
+// Draws the group's outside voice, the questions that build on it, and one thing to try. Those answers are kept
+// with the group's last chapter, or the one it names. They aren't needed to finish: finishing goes by the chapters' own questions.
+function drawVoice(box, group, onChange) {
+  const voice = voiceFor(group);
+  if (!voice) return;
+  box.innerHTML = `${outsideHtml(voice.outside)}<div class="dg-asks"></div>
+    <p class="dg-try"><b>One thing to try:</b> ${esc(voice.live)}</p>`;
+  const asks = voice.asks.map(([about, ask]) => ({ about, ask }));
+  drawQuestions(box.querySelector(".dg-asks"), voice.at || `${group.book}.${group.last}`, asks, onChange);
 }
 
 // Puts a group's questions in the card, or in the split screen ("card" false), which has a list and an ✕ of its
@@ -89,7 +111,7 @@ export function drawGroup(host, group, { card = true, onChange, onCheck, onClose
       <button type="button" class="ws-close" data-dg="close" aria-label="Close the devotional">✕</button></div>`
       : ""
   }
-    ${group.study ? `<div class="dg-study"></div><details class="dv-extra"><summary>One more from each chapter</summary><div class="dg-picked"></div></details>` : `<p class="muted dv-say">You've read ${esc(group.name)}. Think it over, talk about it, or write. Skip any you like.</p><div class="dg-picked"></div>`}
+    ${group.study ? `<div class="dg-study"></div><details class="dv-extra"><summary>One more from each chapter</summary><div class="dg-picked"></div></details>` : `<p class="muted dv-say">You've read ${esc(group.name)}. Think it over, talk about it, or write. Skip any you like.</p><div class="dg-picked"></div><div class="dg-voice"></div>`}
     ${group.study ? "" : `<div class="dg-end"></div>`}`;
   host.querySelector("[data-dg=check]")?.addEventListener("click", onCheck);
   host.querySelector("[data-dg=close]")?.addEventListener("click", onClose);
@@ -112,6 +134,7 @@ export function drawGroup(host, group, { card = true, onChange, onCheck, onClose
     });
   };
   if (group.study) drawDevotional(host.querySelector(".dg-study"), group.study, { onChange });
+  else drawVoice(host.querySelector(".dg-voice"), group, changed);
   drawPicked(host.querySelector(".dg-picked"), group, changed);
   showEnd();
 }

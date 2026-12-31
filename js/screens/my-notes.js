@@ -29,7 +29,7 @@ export function defaultHeading(e) {
   if (e.kind === "church") return "Notes";
   if (e.kind === "class") return "Bible class";
   if (e.kind === "study" && e.path && PATH_BY_ID[e.path])
-    return `${PATH_BY_ID[e.path].name}${e.ref ? `: ${keyRef(e.ref).name}` : ""}`;
+    return `${PATH_BY_ID[e.path].title}${e.ref ? `: ${keyRef(e.ref).name}` : ""}`;
   if (e.ref) return `Notes on ${keyRef(e.ref).name}`;
   return e.created ? `Note, ${fmtDate(e.created)}` : "A short heading, like Sunday school outline";
 }
@@ -100,7 +100,7 @@ export function renderNotesList(justSaved = null) {
   const groupOf = (e) =>
     by === "study"
       ? e.kind === "study" && PATH_BY_ID[e.path]
-        ? `${PATH_BY_ID[e.path].name} study`
+        ? `Bible study: ${PATH_BY_ID[e.path].title}`
         : NOTE_LABEL[noteGroup(e.kind)] || NOTE_LABEL[e.kind] || "Notes"
       : by === "passage"
         ? aboutPicked(e)?.name || "No passage named"
@@ -130,7 +130,7 @@ export function renderNotesList(justSaved = null) {
           : [],
       );
       return `${head}<article class="note-card np-entry nk-${e.kind}${e.id === justSaved ? " just-saved" : ""}${open ? " tapped" : ""}" data-entry-id="${e.id}">
-      <button type="button" class="wr-trash np-bin" data-bin="${e.id}" aria-label="Delete ${esc(e.title || defaultHeading(e))}">🗑</button><button type="button" class="nc-open" data-note="${e.id}" aria-expanded="${open}"><span class="nc-kind">${k.icon} ${esc(NOTE_LABEL[e.kind])} · ${esc(timeOf(e.created))}${e.kind === "study" && PATH_BY_ID[e.path] ? `<small class="nc-path">${esc(PATH_BY_ID[e.path].name)} path</small>` : ""}</span><strong class="nc-title">${esc(e.title || defaultHeading(e))}</strong>${e.speaker ? `<span class="nc-sub">${esc(e.speaker)}</span>` : ""}</button>${e.id === justSaved ? `<p class="np-saved" role="status">Saved ✓</p>` : ""}
+      <button type="button" class="wr-trash np-bin" data-bin="${e.id}" aria-label="Delete ${esc(e.title || defaultHeading(e))}">🗑</button><button type="button" class="nc-open" data-note="${e.id}" aria-expanded="${open}"><span class="nc-kind">${k.icon} ${esc(NOTE_LABEL[e.kind])} · ${esc(timeOf(e.created))}${e.kind === "study" && PATH_BY_ID[e.path] ? `<small class="nc-path">${esc(PATH_BY_ID[e.path].title)} path</small>` : ""}</span><strong class="nc-title">${esc(e.title || defaultHeading(e))}</strong>${e.speaker ? `<span class="nc-sub">${esc(e.speaker)}</span>` : ""}</button>${e.id === justSaved ? `<p class="np-saved" role="status">Saved ✓</p>` : ""}
       ${refs.length ? `<p class="nc-refs">${refs.map((r) => refButton(r)).join(" ")}</p>` : ""}
       ${(e.quotes || []).map((q, i) => quoteCardHtml(q, i, false)).join("")}
       ${body ? `<div class="nc-snip nf-${esc(e.font || "classic")}">${body}</div>` : ""}
@@ -245,8 +245,8 @@ const noteRange = (list) => {
 
 // The Bible studies these notes belong to.
 const studyPathsLine = (list) => {
-  const p = [...new Set(list.map((e) => PATH_BY_ID[e.path]?.name).filter(Boolean))];
-  return p.length ? ` · ${p.join(", ")} path${p.length > 1 ? "s" : ""}` : "";
+  const p = [...new Set(list.map((e) => PATH_BY_ID[e.path]?.title).filter(Boolean))];
+  return p.length ? ` · ${p.join(" · ")}` : "";
 };
 
 // The notes that match the search box and the filter.

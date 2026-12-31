@@ -129,12 +129,19 @@ async function run([label, viewport, uiScale]) {
     "My Bible opens on every book they've read in, other studies' too",
     (await page.isVisible(ruth)) && !(await page.isVisible('#marginBody .margin-book[data-b="LEV"]')),
   );
+  says(
+    "and My Bible says it's everywhere, not one study",
+    /in any study or on your own/.test(await page.textContent("#marginBody .margin-says")) &&
+      !(await page.getAttribute("#margin", "data-study")),
+  );
   await press("#marginBody .margin-rest summary");
   says("the other books are one tap away", await page.isVisible('#marginBody .margin-book[data-b="LEV"]'));
   await press('#marginBody [data-which="study"]');
   says(
     "This study shows the study's own parts",
     !(await page.locator("#marginBody .margin-rest").count()) &&
+      /only what/i.test(await page.textContent("#marginBody .margin-says")) &&
+      Boolean(await page.getAttribute("#margin", "data-study")) &&
       (await page.locator("#marginBody .margin-stage").count()) > 5,
   );
   says("no errors", !errors.length, errors.join("; "));
