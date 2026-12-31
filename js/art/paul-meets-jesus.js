@@ -62,9 +62,15 @@ const isBaptized = () => {
 
 /* ---------- Down the wall in a basket ---------- */
 const DOWN = 14;
-const WALL_X = 116;
+export const WALL_X = 116;
 const WINDOW = `<path d="M${WALL_X - 30} 62 V 34 C ${WALL_X - 30} 6, ${WALL_X + 30} 6, ${WALL_X + 30} 34 V 62 Z" fill="#f0bf68" stroke="#3a2f3c" stroke-width="3"/>`;
 const SILL = `<path d="M${WALL_X - 37} 60 h74 v8 h-74 Z" fill="#8f86a0" stroke="#3a2f3c" stroke-width="2"/>`;
+// The window in the city wall, and who stands in it.
+export const wallWindow = (...people) => [
+  paint(WINDOW),
+  together(people, { within: [[WALL_X - 28, 14], [WALL_X + 28, 14], [WALL_X + 28, 61], [WALL_X - 28, 61]] }),
+  paint(SILL),
+];
 const BASKET_BACK = `<ellipse cx="${WALL_X}" cy="98" rx="30" ry="7" fill="#6e4420" stroke="${INK}" stroke-width="1.600"/>`;
 const BASKET = shaded(["#e2b574", "#c08c4c", "#8a5a2b"], (straw) => `<path d="M${WALL_X - 30} 98 C ${WALL_X - 28} 118, ${WALL_X - 24} 128, ${WALL_X - 18} 130 H ${WALL_X + 18} C ${WALL_X + 24} 128, ${WALL_X + 28} 118, ${WALL_X + 30} 98 C ${WALL_X + 18} 106, ${WALL_X - 18} 106, ${WALL_X - 30} 98 Z" fill="${straw}" stroke="${INK}" stroke-width="1.800"/><path d="M${WALL_X - 28} 110 q 28 9 56 0 M${WALL_X - 25} 120 q 25 7 50 0 M${WALL_X - 14} 104 v26 M${WALL_X} 105 v25 M${WALL_X + 14} 104 v26" fill="none" stroke="#7a4f24" stroke-width="1.300" opacity=".8"/>`);
 const ROPES = `<path d="M${WALL_X - 20} -60 L ${WALL_X - 29} 98 M${WALL_X + 20} -60 L ${WALL_X + 29} 98" stroke="#5a3a1c" stroke-width="3.400" stroke-linecap="round"/><path d="M${WALL_X - 20} -60 L ${WALL_X - 29} 98 M${WALL_X + 20} -60 L ${WALL_X + 29} 98" stroke="#d3a566" stroke-width="1.900" stroke-linecap="round"/>`;
@@ -78,9 +84,8 @@ const downTheWall = () => at("city_wall_night",
     }),
   }),
   // The window, and the wall above it, come over the rope, so that it comes out at the sill.
-  together([backdrop("city_wall_night")], { within: [[WALL_X - 30, 0], [WALL_X + 30, 0], [WALL_X + 30, 22], [WALL_X - 30, 22]] }), paint(WINDOW),
-  together([put("young_man_standing_blue", WALL_X - 13, 92, 72, { ...air, ...still }), put("young_man_standing_gold", WALL_X + 14, 90, 72, { ...air, ...still, ...LEFT })], { within: [[WALL_X - 28, 14], [WALL_X + 28, 14], [WALL_X + 28, 61], [WALL_X - 28, 61]] }),
-  paint(SILL),
+  together([backdrop("city_wall_night")], { within: [[WALL_X - 30, 0], [WALL_X + 30, 0], [WALL_X + 30, 22], [WALL_X - 30, 22]] }),
+  ...wallWindow(put("young_man_standing_blue", WALL_X - 13, 92, 72, { ...air, ...still }), put("young_man_standing_gold", WALL_X + 14, 90, 72, { ...air, ...still, ...LEFT })),
 );
 
 /* ---------- Peter, Aeneas and Tabitha ---------- */

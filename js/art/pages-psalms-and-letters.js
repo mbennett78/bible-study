@@ -12,6 +12,7 @@ import {
 } from "./sky-and-weather.js";
 import { eaglesWings, runNotWeary, straightHighway } from "./the-prophets.js";
 import { everlastingWay, wingsOfTheDawn } from "./sky-and-weather.js";
+import { PRAISE, hornAndHarp } from "./walls-of-jericho.js";
 
 const LEFT = { flip: true };
 const lamb = (x, y, size, options) => ["lamb", x, size, { y, ...options }];
@@ -453,12 +454,7 @@ export const PSALMS_AND_LETTERS = {
       [
         3,
         "“Praise Him with the sound of the horn; praise Him with the harp and lyre.”",
-        "green_pasture",
-        [
-          ["david", 124, 114, { talks: true }],
-          HARP(196),
-          ["young_man_joyful_rust", 270, 110, { ...LEFT, hops: true }],
-        ],
+        { seconds: PRAISE, parts: hornAndHarp() },
       ],
       [
         4,

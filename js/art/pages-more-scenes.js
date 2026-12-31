@@ -244,7 +244,7 @@ const MORE_SCENES = {
         "palace_throne",
         [
           ["king_red", 116, 122, { talks: true }],
-          ["daniel_older", 234, 116, { ...LEFT, bows: true }],
+          ["daniel_older_purple", 234, 116, { ...LEFT, bows: true }],
         ],
       ],
       [
@@ -821,7 +821,7 @@ const MORE_SCENES = {
         "Two friends, Tychicus and Onesimus, carry the letter to Colossae and tell everyone the news about Paul.",
         "wilderness_desert_road",
         [
-          ["philip_evangelist_scroll", 138, 110, { comes: -1 }],
+          ["philip_evangelist", 138, 110, { comes: -1 }],
           ["young_man_standing", 216, 108, { comes: -1 }],
         ],
       ],
@@ -830,7 +830,7 @@ const MORE_SCENES = {
         "The letter is read out loud to the whole church. Then they send it on, so that another church can hear it too.",
         "home_room_2",
         [
-          ["philip_evangelist_scroll", 84, 110, { talks: true }],
+          ["philip_evangelist", 84, 110, { talks: true }],
           ["old_man_joyful", 176, 106, LEFT],
           ["young_woman_joyful_gold", 236, 106, LEFT],
           ["boy_standing", 292, 84, LEFT],
@@ -4376,7 +4376,7 @@ const MORE_SCENES = {
         "An angel of the Lord tells Philip to go south, to the desert road.",
         "hill_country_olive_fig_trees",
         [
-          ["philip_evangelist_scroll", 116, 114, { bows: true }],
+          ["philip_evangelist", 116, 114, { bows: true }],
           ["angel_standing", 244, 122, { ...LEFT, talks: true }],
         ],
         { light: 244 },
@@ -4406,7 +4406,7 @@ const MORE_SCENES = {
         "The Spirit of the Lord takes Philip away. He goes on to other towns, and he tells the good news in every one.",
         "ancient_city_street",
         [
-          ["philip_evangelist_scroll", 92, 114, { comes: -1, talks: true }],
+          ["philip_evangelist", 92, 114, { comes: -1, talks: true }],
           ["young_woman_joyful_gold", 206, 106, LEFT],
           ["man_green", 266, 108, LEFT],
           ["boy_standing", 320, 82, { ...LEFT, hops: true }],
@@ -4894,7 +4894,7 @@ const MORE_SCENES = {
         "A servant carries him to his mother. She holds him on her lap until noon, and then he dies.",
         "home_room",
         [
-          ["young_woman_crying_plum", 88, 112],
+          ["mother_kneels_plum", 170, 112, { y: 186 }],
           ["samuel_boy_ill", 224, 134, { y: 198, loop: "" }],
         ],
         { hush: true },
@@ -4905,7 +4905,7 @@ const MORE_SCENES = {
         "hill_country_olive_fig_trees",
         [
           ["donkey_saddled", 56, 88],
-          ["young_woman_crying_plum", 146, 110, { bows: true }],
+          ["mother_kneels_plum", 190, 98],
           ["elisha_sad", 246, 116, LEFT],
           ["youth_rust_sad", 312, 98, LEFT],
         ],
@@ -5954,11 +5954,11 @@ const MORE_SCENES = {
       [
         5,
         "The LORD comes down to see the city and the tower that the people are building.",
-        "desert_road_dawn",
+        "wilderness_desert_road",
         [
-          ["man_green", 70, 108, { bows: true }],
-          ["man_blue", 290, 108, { ...LEFT, talks: true }],
-          ["youth_rust", 326, 94, LEFT],
+          ["man_lays_bricks", 64, 88, { bows: true }],
+          ["man_lifts_brick", 262, 92, { ...LEFT, comes: 1 }],
+          ["woman_carries_clay", 322, 96, { ...LEFT, comes: 1, start: 1.6 }],
         ],
         { light: 180, behind: TOWER },
       ],
@@ -5967,11 +5967,12 @@ const MORE_SCENES = {
         "So they stop building. God sends them out to live all over the earth.",
         "wilderness_desert_road",
         [
-          ["man_green", 64, 108, { comes: 1 }],
-          ["young_woman_standing_gold", 124, 104, { comes: 1 }],
-          ["camel", 208, 96, { comes: -1, start: 4.5 }],
-          ["joshua", 302, 110, { comes: -1 }],
+          ["man_green", 74, 108, { ...LEFT, goes: -1, start: 2 }],
+          ["young_woman_standing_gold", 134, 104, { ...LEFT, goes: -1, start: 2.6 }],
+          ["camel", 306, 96],
+          ["joshua", 232, 110],
         ],
+        { behind: `<g transform="translate(74 76) scale(.55)">${TOWER}</g>` },
       ],
       [
         9,
@@ -6005,7 +6006,7 @@ const MORE_SCENES = {
       [
         3,
         "“Come, let us make bricks,” they say. They want to build a city, with a tower that reaches up to the sky.",
-        "desert_road_dawn",
+        "egypt_brickyard",
         [
           ["joshua", 64, 114, { talks: true }],
           ["man_lays_bricks", 172, 100, { y: 190, bows: true }],

@@ -11,7 +11,7 @@ const smoke = (x, size) =>
   put("far_smoke", x, CITY[1], size, { ...still, shade: false, pace: "linear", around: [x, CITY[1]], held: [0, 0, 0.85, 1],
     at: timeline(FAR_OFF)([0, 4.5, 9, FAR_OFF], (t) => [0, 0, 0.85, 0.62 + 0.38 * Math.min(1, t / 9)]) });
 export const farOff = () => {
-  const walkers = [["man_blue_sad", 190, 108], ["girl_scared", 146, 86], ["girl_scared", 110, 82]];
+  const walkers = [["simeon_worried", 190, 108], ["girl_scared", 146, 86], ["girl_scared", 110, 82]];
   const far = 90;
   return [
     backdrop("desert_dusk"),

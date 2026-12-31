@@ -22,11 +22,11 @@ export const sheepFollow = () => downTheRoad(WALK, GREEN_ROAD, [["lamb", 44, 50,
 // The Ethiopian rides home, reading, and Philip runs up to the chariot (Acts 8:27-30).
 const RIDE = [["horse", 296, 118, 190], ["chariot", 206, 104, 194, [], [put("ethiopian_eunuch_questioning", 188, 163, 98, air)]]];
 export const ridesHome = () => downTheRoad(WALK, DESERT_ROAD, RIDE, { step: 0.4, hop: 0.7 });
-export const runsUp = () => downTheRoad(WALK, DESERT_ROAD, [...RIDE, ["philip_evangelist_scroll", 76, 106, 196]], { step: 0.32, hop: 2.4 });
+export const runsUp = () => downTheRoad(WALK, DESERT_ROAD, [...RIDE, ["philip_evangelist", 76, 106, 196]], { step: 0.32, hop: 2.4 });
 
 // The chariot stands still by the road, and Philip climbs up and sits with the man (Acts 8:30-35).
 const ETHIOPIAN = "ethiopian_eunuch_questioning";
-const PHILIP = "philip_evangelist_scroll";
+const PHILIP = "philip_evangelist";
 const chariotWaits = (...people) => [backdrop("desert_bend"), put("horse", 312, 188, 118, { loop: "" }), ...people, put("chariot", 206, 196, 172, { loop: "" })];
 export const asksTheReader = () => [
   seenFrom([180, 100, 1], [160, 104, 1.14], chariotWaits(put(ETHIOPIAN, 190, 146, 108, { ...air, flip: true, talks: true, start: 4 }), someone(PHILIP, 62, { size: 112, y: 196, talks: true }))),

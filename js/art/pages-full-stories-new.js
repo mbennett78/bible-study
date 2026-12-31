@@ -1933,7 +1933,7 @@ export const NEW_TESTAMENT = {
         "flat_roof_home",
         [
           ["sick_man_standing_worried", 48, 118],
-          ["philip_evangelist_scroll", 104, 104],
+          ["philip_evangelist", 104, 104],
           ["man_blue", 158, 104],
           ["levi", 212, 104],
           ["man_green", 266, 104, { ...LEFT, hops: true, start: 2 }],

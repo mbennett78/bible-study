@@ -1044,7 +1044,7 @@ export const WHOLE_PASSAGES = {
       [
         16,
         "“that everyone who believes in Him shall not perish but have eternal life.”",
-        "desert_road_dawn",
+        "hill_country_olive_fig_trees",
         [
           ["old_man_joyful", 62, 106, { bows: true }],
           ["girl_joyful", 118, 88, { hops: true }],

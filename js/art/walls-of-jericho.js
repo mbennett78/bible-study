@@ -22,6 +22,16 @@ const sound = (seconds, x, y, start, times = 5) =>
     });
   });
 
+// "Praise Him with the sound of the horn; praise Him with the harp and lyre." (Psalm 150:3)
+export const PRAISE = 11;
+export const hornAndHarp = () => [
+  backdrop("green_pasture"),
+  ...priest(92, 194, 112, { loop: "" }),
+  ...sound(PRAISE, 134, 112, 1),
+  put("harp", 196, 194, 62, { loop: "" }),
+  someone("david", 268, { size: 112, ...LEFT }),
+];
+
 // The people in a line: soldiers first, then the priests with their horns, the ark, and the rest behind.
 const LINE = [
   ["joshua_armored_neutral", 0, 1],
@@ -136,7 +146,7 @@ const charge = () => ruins(
 
 const OUT = 12;
 const rahab = () => ruins(
-  ...[["man_blue", 96, 150, 60, 84, 194], ["young_woman_joyful_plum", 126, 146, 58, 152, 192], ["old_man_joyful", 150, 144, 56, 208, 196], ["old_woman_standing", 172, 144, 54, 258, 192], ["man_green", 196, 142, 56, 316, 194]].map(([name, x, y, size, tx, ty], i) =>
+  ...[["spy_blue", 96, 150, 60, 84, 194], ["rahab_joyful", 126, 146, 58, 152, 192], ["old_man_joyful", 150, 144, 56, 208, 196], ["old_woman_standing", 172, 144, 54, 258, 192], ["man_green", 196, 142, 56, 316, 194]].map(([name, x, y, size, tx, ty], i) =>
     walking(OUT, [put(name, x, y, size)], [[0.4 + i * 0.3, x, y, 1], [6.2 + i * 0.3, tx, ty, 1.82]], { step: 0.44 + i * 0.03, held: [tx - x, ty - y, 1, 1.82] }),
   ),
 );
@@ -156,6 +166,6 @@ export const wallsOfJericho = (chapter) =>
     { from: 20, words: "All the people give a great shout. And the wall falls down!", seconds: FALL, parts: wallsFall() },
     { from: 20, words: "The big, strong wall is gone. Everyone goes straight into the city, just as the LORD said.", seconds: IN, parts: charge() },
     { from: 22, words: "Joshua remembers the promise to Rahab. The two spies bring her out, with her father and mother and all her family. They are safe!", seconds: OUT, parts: rahab() },
-    { from: 25, words: "Rahab helped God’s people, and now she lives with them.", seconds: 10, parts: [backdrop("hills_dusk"), paint(tent(296, 158, 1.05)), someone("young_woman_joyful_plum", 148, { size: 120 }), someone("girl_joyful", 216, { size: 86, ...LEFT }), someone("old_woman_standing", 78, { size: 106 })] },
+    { from: 25, words: "Rahab helped God’s people, and now she lives with them.", seconds: 10, parts: [backdrop("hills_dusk"), paint(tent(296, 158, 1.05)), someone("rahab_joyful", 148, { size: 120 }), someone("girl_joyful", 216, { size: 86, ...LEFT }), someone("old_woman_standing", 78, { size: 106 })] },
     { from: 27, words: "The LORD is with Joshua, and people all through the land hear about it.", seconds: 10, parts: [backdrop("desert_road_dawn"), paint(beam(180, 180)), paint(crowd(180, 156, 350, "glad")), put("joshua_armored_neutral", 180, 194, 136, { loop: "breathe" })] },
   ]);

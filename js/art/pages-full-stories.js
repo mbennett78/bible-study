@@ -74,12 +74,12 @@ import { FLOATS, SINKS, ironFloats, ironSinks } from "./the-iron-floats.js";
 import { JOB } from "./job-the-faithful.js";
 import { NEHEMIAH, wallTop } from "./the-wall-goes-up.js";
 import { IN_EGYPT } from "./baby-moses.js";
+import { downTheRope, redCord } from "./rahabs-window.js";
 import { GOD_LEADS } from "./crossing-the-sea.js";
 import { feast, pagesOf, seated } from "./pages-short-stories.js";
 import { WHOLE_PASSAGES } from "./pages-whole-passages.js";
 import {
   altar,
-  cityWall,
   dreamCloud,
   flames,
   herds,
@@ -103,8 +103,6 @@ const SPEAR = (x) => `<path d="M${x} 192 L ${x + 4} 92" stroke="#4a2c18" stroke-
 // Naboth's vineyard (1 Kings 21:1).
 const VINEYARD = [["grapevine_growing", 40, 78, { y: 154, loop: "" }], ["grapevine_growing", 176, 66, { y: 142, loop: "" }], ["grapevine_growing", 318, 96, { y: 164, loop: "" }]];
 
-// The red cord in Rahab's window (Joshua 2:18-21).
-const RED_CORD = `<path d="M92 90 C 88 104, 97 116, 91 130 C 87 140, 94 146, 92 154" fill="none" stroke="#5e1712" stroke-width="5" stroke-linecap="round"/><path d="M92 90 C 88 104, 97 116, 91 130 C 87 140, 94 146, 92 154" fill="none" stroke="#c5342b" stroke-width="3.4" stroke-linecap="round"/>`;
 // A cloth with bread and a jug set out on the ground, for a shared meal.
 const CLOTH = `<path d="M128 176 h108 l 14 20 h-136 Z" fill="#e9d6ad" stroke="#5b3a1e" stroke-width="1.8" stroke-linejoin="round"/><path d="M121 186 h122" stroke="#b9713f" stroke-width="2" opacity=".6"/>`;
 
@@ -353,7 +351,7 @@ const OLD_TESTAMENT = {
         "Two angels come to the city of Sodom in the evening. Lot asks them to stay at his house.",
         "ancient_fortress_gate",
         [
-          ["man_blue", 112, 112, { bows: true, start: 5 }],
+          ["simeon", 112, 112, { bows: true, start: 5 }],
           ["young_man_standing_gold", 212, 114, { ...LEFT, comes: 1 }],
           ["young_man_standing_blue", 280, 114, { ...LEFT, comes: 1 }],
         ],
@@ -362,7 +360,7 @@ const OLD_TESTAMENT = {
         3,
         "Lot makes a big meal for them. He bakes bread, and they eat together.",
         "home_night",
-        [...seated(["man_blue", 84, { talks: true }], ["young_man_standing_gold", 210], ["young_man_standing_blue", 276, LEFT]), feast()],
+        [...seated(["simeon", 84, { talks: true }], ["young_man_standing_gold", 210], ["young_man_standing_blue", 276, LEFT]), feast()],
       ],
       [
         12,
@@ -371,7 +369,7 @@ const OLD_TESTAMENT = {
         [
           ["young_man_standing_gold", 80, 112, { talks: true }],
           ["young_man_standing_blue", 146, 112, { talks: true, start: 3 }],
-          ["man_blue_sad", 246, 110, LEFT],
+          ["simeon_worried", 246, 110, LEFT],
         ],
       ],
       [
@@ -380,7 +378,7 @@ const OLD_TESTAMENT = {
         "desert_road_dawn",
         [
           ["young_man_standing_gold", 60, 112, { comes: -1 }],
-          ["man_blue_sad", 122, 110, { comes: -1 }],
+          ["simeon_worried", 122, 110, { comes: -1 }],
           ["young_woman_standing_rust", 184, 108, { comes: -1 }],
           ["girl_standing", 236, 88, { comes: -1 }],
           ["girl_scared", 278, 88, { comes: -1 }],
@@ -392,7 +390,7 @@ const OLD_TESTAMENT = {
         "The angels tell them to run for their lives. They must not look back, and they must not stop!",
         "desert_road_dawn",
         [
-          ["man_blue", 230, 112, { comes: -1 }],
+          ["simeon", 230, 112, { comes: -1 }],
           ["girl_scared", 164, 88, { comes: -1 }],
           ["girl_standing", 112, 88, { comes: -1 }],
         ],
@@ -402,7 +400,7 @@ const OLD_TESTAMENT = {
         "The mountains are too far away for Lot. He asks if he may run to a little town nearby, and the angel says yes.",
         "desert_hills",
         [
-          ["man_blue_sad", 128, 112, { talks: true }],
+          ["simeon_worried", 128, 112, { talks: true }],
           ["girl_scared", 68, 86],
           ["young_man_standing_gold", 232, 114, { ...LEFT, talks: true, start: 5 }],
         ],
@@ -412,7 +410,7 @@ const OLD_TESTAMENT = {
         "When the sun comes up, Lot is at the little town. It is called Zoar.",
         "village_road",
         [
-          ["man_blue", 150, 112, { comes: -1 }],
+          ["simeon", 150, 112, { comes: -1 }],
           ["girl_standing", 96, 88, { comes: -1 }],
           ["girl_scared", 52, 86, { comes: -1 }],
         ],
@@ -2490,9 +2488,9 @@ const OLD_TESTAMENT = {
         "Joshua sends two men to look over the city of Jericho. They stay at the house of a woman named Rahab.",
         "ancient_fortress_gate",
         [
-          ["man_blue", 96, 108, { comes: -1 }],
+          ["spy_blue", 96, 108, { comes: -1 }],
           ["man_green", 160, 110, { comes: -1 }],
-          ["young_woman_standing_rust", 268, 112, LEFT],
+          ["rahab_standing", 268, 112, LEFT],
         ],
       ],
       [
@@ -2506,37 +2504,27 @@ const OLD_TESTAMENT = {
         "Rahab has heard what the LORD has done, and she believes in Him. She asks the men to keep her family safe, and they promise.",
         "home_night",
         [
-          ["young_woman_standing_rust", 196, 118, { ...LEFT, talks: true }],
-          ["man_blue", 78, 108, { talks: true, start: 5 }],
+          ["rahab_standing", 196, 118, { ...LEFT, talks: true }],
+          ["spy_blue", 78, 108, { talks: true, start: 5 }],
           ["man_green", 280, 110, LEFT],
         ],
       ],
       [
         15,
         "Her house is part of the city wall. She lets the men down by a rope through the window, and they get away.",
-        "hills_night",
-        [
-          ["man_blue", 220, 108, { comes: -1, start: 2 }],
-          ["man_green", 286, 110, { comes: -1, start: 2 }],
-        ],
-        { behind: cityWall(70, 192, 150, 130) },
+        downTheRope(),
       ],
       [
         18,
         "Rahab ties a red cord in her window, so that they will know her house when they come back.",
-        "home_room",
-        [
-          ["young_woman_standing_rust", 176, 120, LEFT],
-          ["old_woman_standing", 262, 106, LEFT],
-        ],
-        { behind: RED_CORD },
+        redCord(),
       ],
       [
         23,
         "For three days the two men hide in the hills. Then they come back to Joshua and tell him everything. The LORD is giving them the land!",
         "hill_country_olive_fig_trees",
         [
-          ["man_blue", 60, 108, { comes: -1, talks: true, start: 4 }],
+          ["spy_blue", 60, 108, { comes: -1, talks: true, start: 4 }],
           ["man_green", 128, 110, { comes: -1 }],
           ["joshua", 266, 118, LEFT],
         ],
@@ -7557,9 +7545,9 @@ const OLD_TESTAMENT = {
         "King Xerxes shows off his riches for one hundred and eighty days. Then he gives a big feast in the palace garden.",
         "palace_throne",
         [
-          ["king_red", 120, 126],
-          ["man_blue", 226, 106, LEFT],
-          ["elder_red", 296, 110, LEFT],
+          ["king_red", 180, 118, { y: 172, shade: false }],
+          ...seated(["man_blue", 66, { talks: true }], ["simeon", 122], ["man_green", 240, LEFT], ["elder_red", 300, LEFT]),
+          feast("feast_table_2"),
         ],
       ],
       [
@@ -7634,6 +7622,7 @@ const OLD_TESTAMENT = {
           ["man_blue", 104, 118],
           ["young_man_kneeling_rust", 206, 98, LEFT],
           ["paul_praying", 282, 100, LEFT],
+          ["kneeling_man_brown", 326, 92, { ...LEFT, y: 186 }],
         ],
       ],
       [
@@ -7668,7 +7657,7 @@ const OLD_TESTAMENT = {
         1,
         "Mordecai hears about the plan. He tears his clothes, puts on rough cloth and cries out loud in the city.",
         "ancient_city_street",
-        [["man_green_sad", 180, 122, cries]],
+        [["mordecai_sackcloth_sad", 180, 122, cries]],
       ],
       [
         4,
@@ -7693,7 +7682,7 @@ const OLD_TESTAMENT = {
         "Mordecai says that perhaps she became queen for a time like this.",
         "ancient_fortress_gate",
         [
-          ["man_green", 138, 120],
+          ["mordecai_sackcloth_sad", 138, 120],
           ["servant_male_jug", 240, 108, LEFT],
         ],
       ],
@@ -8471,13 +8460,13 @@ const OLD_TESTAMENT = {
       [
         28,
         "A year later the king walks on his roof. He says that he made this great city all by himself.",
-        "palace_windows",
-        [["nebuchadnezzar_angry", 150, 118, { comes: -1, talks: true }]],
+        "babylon_roof",
+        [["nebuchadnezzar_awed", 176, 118, { comes: -1, talks: true }]],
       ],
       [
         31,
         "He loses his kingdom that very hour, just as God said.",
-        "palace_windows",
+        "babylon_roof",
         [["nebuchadnezzar_startled", 180, 118, { shakes: true }]],
       ],
       [

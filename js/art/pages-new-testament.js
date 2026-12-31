@@ -1987,7 +1987,7 @@ const cornelius = (chapter) =>
         seconds: 11,
         parts: [
           backdrop("home_room"),
-          someone("joshua_armored_neutral", 236, { size: 116, flip: true, shakes: true, start: 3 }),
+          someone("cornelius_kneeling", 240, { size: 108, shakes: true, start: 3 }),
           someone("angel_standing", 118, { size: 122, talks: true }),
         ],
       },
