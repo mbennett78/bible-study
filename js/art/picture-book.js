@@ -202,7 +202,7 @@ function alive([svg, loop, area, pivot], { place, hush }, k, full) {
   if ((hush && loop !== "lids") || (full && loop)) return "";
   const [x, y, w, h] = area;
   if (svg) return `<div class="pb-part" style="${areaBox(area)}${loop === "lids" ? `--wait:${-num((k * 3.7) % 5.6)}s` : ""}">${scene(svg, loop, area)}</div>`;
-  const at = `url(img/kids/place_${place}.webp) ${num((x * 100) / (360 - w))}% ${num((y * 100) / (200 - h))}% / ${num(36000 / w)}% ${num(20000 / h)}%`;
+  const at = `url(img/kids/place_${place}.webp) ${num((x * 100) / (360 - w))}% ${num((y * 100) / (200 - h))}% / ${num(36000 / w)}% ${num(20000 / h)}% no-repeat`;
   const [ax, ay] = pivot || [x + w / 2, y];
   return `<div class="pb-part" style="${areaBox(area)}"><i class="pb-move pb-piece${loop === "hang" ? " cloth" : ""} do-${loop}" style="background:${at};transform-origin:${num(((ax - x) * 100) / w)}% ${num(((ay - y) * 100) / h)}%"></i></div>`;
 }
