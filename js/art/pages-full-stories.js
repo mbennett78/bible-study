@@ -5388,7 +5388,27 @@ const OLD_TESTAMENT = {
     [
       [
         1,
-        "Elisha’s friends are cutting down trees by the Jordan River. An iron ax head falls in, and it was borrowed!",
+        "Elisha’s friends need a bigger place to meet. They want to cut down trees by the Jordan River and build one.",
+        "village_road",
+        [
+          ["man_green", 84, 108, { talks: true }],
+          ["young_man_standing_blue", 148, 106],
+          ["elisha", 262, 116, LEFT],
+        ],
+      ],
+      [
+        3,
+        "They ask Elisha to come along, and he says yes. They walk to the Jordan River together.",
+        "river_road",
+        [
+          ["elisha", 88, 114, { comes: -1 }],
+          ["man_green", 158, 108, { comes: -1 }],
+          ["young_man_standing_blue", 222, 106, { comes: -1 }],
+        ],
+      ],
+      [
+        5,
+        "They cut down trees by the river. An iron ax head falls into the water, and it was borrowed!",
         { seconds: SINKS, parts: ironSinks() },
       ],
       [
@@ -5398,7 +5418,27 @@ const OLD_TESTAMENT = {
       ],
       [
         15,
-        "Another day, an army is all around the city, and Elisha’s servant is afraid. God lets him see that the hills are full of horses and chariots of fire.",
+        "Another day, an army is all around the city. Elisha’s servant sees the soldiers, and he is afraid.",
+        "ancient_fortress_gate",
+        [
+          ["soldier_standing", 200, 96, { ...LEFT, comes: 1 }],
+          ["soldier_standing", 254, 100, { ...LEFT, comes: 1 }],
+          ["soldier_standing", 312, 104, { ...LEFT, comes: 1 }],
+          ["youth_rust_sad", 70, 98, { shakes: true }],
+        ],
+      ],
+      [
+        16,
+        "Elisha tells him not to be afraid. More are on their side than on the side of the army.",
+        "flat_roof_home",
+        [
+          ["elisha", 122, 116, { talks: true }],
+          ["youth_rust_sad", 214, 98, LEFT],
+        ],
+      ],
+      [
+        17,
+        "Elisha prays, and God opens the servant’s eyes. The hills are full of horses and chariots of fire!",
         "elisha_servant_chariots_fire",
         [],
       ],

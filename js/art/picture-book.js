@@ -277,6 +277,21 @@ export function pictureBook(name, label, pages, rest = pages.length - 1) {
 let moreScenes = () => ({ starts: {}, pages: [] });
 export const joinScenes = (scenes) => (moreScenes = scenes);
 
+// Which pages a storybook draws. The library needs only the words of each page (none), and one page for a
+// cover, and there are hundreds of books: drawing them all would keep a phone waiting for seconds.
+let wanted = () => true;
+export const drawsNothing = () => wanted === none;
+const none = () => false;
+export function drawOnly(page, work) {
+  const before = wanted;
+  wanted = page === null ? none : (p) => p === page;
+  try {
+    return work();
+  } finally {
+    wanted = before;
+  }
+}
+
 // A storybook a child turns page by page (js/screens/story-book.js). Each page also says which verse
 // it starts from, and its words. A story told in more than one chapter gives a verse for each one,
 // { "MAT.28": 1, "MRK.16": 1 }, and a chapter with only one page of it plays the whole story instead.
@@ -289,6 +304,7 @@ export function storybook(chapter, name, label, pages, rest) {
     return joins ? verse : starts[verse] || verse;
   };
   const here = pages.length ? [...more, ...pages].filter(startOf).sort((a, b) => startOf(a) - startOf(b)) : [];
+  if (here.length < 2 && drawsNothing()) return here.length ? `<!--told:${here[0].words}-->` : "";
   if (here.length < 2) {
     // With a single page, its words go under the picture (kidsStory in js/art/art.js reads them).
     const told = here.length ? `<!--told:${here[0].words}-->` : "";
@@ -300,7 +316,9 @@ export function storybook(chapter, name, label, pages, rest) {
     const id = `${name}-${p}`;
     const runs = `${page.seconds || 8}s ease-in-out both`;
     const draw = (parts, name) => drawParts(name, actTogether(parts, page.seconds || 8), (line) => (css += line), { runs, when: ".now " }).join("");
-    const inside = page.gentle
+    const inside = !wanted(p)
+      ? ""
+      : page.gentle
       ? `<div class="pb-told">${draw(page.parts, id)}</div><div class="pb-gentle">${draw(page.gentle, `${id}g`)}</div>`
       : draw(page.parts, id);
     // A long verse can have more than one page.
