@@ -164,6 +164,7 @@ export function seasonOffer() {
   const s = seasonFor();
   if (
     !s ||
+    store.kidsVisit() ||
     s.looks.includes(store.get("style")) ||
     store.get("style") === "seasons" ||
     (store.get("seasonAsked") || {})[s.key]

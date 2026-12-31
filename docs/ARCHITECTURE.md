@@ -79,6 +79,7 @@
 | `js/content/teachers.js`, `js/content/teacher-videos.js` | The video library: its shelves of teachers, and which video is about which passage (loaded on demand) |
 | `js/screens/songs.js`, `js/content/songs.js`, `js/content/song-words.js` | Songs and radio: songs by chapter and topic, favorites, kids' songs and stations, with the words of old hymns loaded on demand |
 | `js/screens/kids-look.js`, `js/content/kids-videos.js`, `styles/kids-look.css` | The lighter app in the For kids look: its Stories tab, its Reference & Resources, and cartoons by chapter |
+| `js/screens/kids-visit.js` | The Kids' Bible for a while: switching to it and back from the Adult or Kids menu at the top, with a grown-up look, place and way of reading kept in `js/core/store.js` |
 | `js/games/seasons.js`, `js/games/seasons/`, `js/games/season-art.js` | The games through the year: when each season runs, its questions (loaded only in season) and its artwork |
 | `js/screens/settings-layout.js` | Settings as a short list of buttons, each opening its own page, and the Find box |
 | `js/screens/resolution.js` | An optional New Year's resolution, shown only around the new year |

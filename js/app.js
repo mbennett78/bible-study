@@ -45,6 +45,7 @@ import { initInstall } from "./screens/install.js";
 import { applyInvite, initInvite, inviteWelcome, wireShareKey } from "./screens/invite.js";
 import { initJournalLock } from "./screens/journal-lock.js";
 import { initKidsLook } from "./screens/kids-look.js";
+import { initKidsVisit } from "./screens/kids-visit.js";
 import { initLively } from "./screens/lively.js";
 import { initStoryPages, storyHasRoom } from "./screens/story-pages.js";
 import { initMicrophone } from "./screens/microphone.js";
@@ -102,6 +103,7 @@ initMyReading();
 initReadAloud();
 initDrawers();
 initKidsLook();
+initKidsVisit();
 initJournalLock();
 initGames();
 initBuddyVisits();
@@ -190,6 +192,8 @@ async function startAccount() {
   const wait = !signedInUser ? 15000 : navigator.onLine === false ? 300 : 2500;
   clearDeletedPeople(); // anyone who deleted their account on another device
   if (!signedInUser) {
+    store.endKidsVisit(); // signed out: the next person starts on their own Bible
+    applyAppearance();
     setSignedInUser(
       await showGate(
         linkArrival === "expired"
