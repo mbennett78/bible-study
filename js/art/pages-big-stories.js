@@ -26,7 +26,7 @@ const PAGES = [
   ], { light: 190 }],
   // Moses runs away (Exodus 2:11-15)
   [5, "Moses grows up. One day he sees an Egyptian beating one of God’s people, and he kills the Egyptian. Pharaoh is angry, so Moses runs far away.", "desert_hills", [
-    ["moses_staff_worried", 118, 118, { goes: 1, start: 2.4 }],
+    ["moses_younger_worried", 84, 118, { goes: 1, start: 2.4 }],
   ]],
   [6, "Later, Paul comes to Jerusalem to visit Peter. He sees James there too, “the Lord’s brother.”", "home_room", [
     ["reuben", 88, 114, { talks: true }],
