@@ -76,8 +76,8 @@ export const robeTears = () => {
 /* ---------- Up the cliff (14:4-15) ---------- */
 const CLIFF = `<image href="img/kids/cliff.webp" x="166" y="76" width="210" height="132"/>`;
 const guards = (options = {}) => [[270, 0], [322, 0.3]].map(([x, late], i) => put("soldier_standing", x, 88 + i * 3, 74, { ...LEFT, ...still, ...options, start: 1 + late }));
-export const lookUpTheCliff = () => [backdrop("desert_road_dawn"), paint(CLIFF), ...guards(), someone("youth_rust", 54, { size: 92 }), someone("young_man_standing_blue", 116, { size: 108, talks: true })];
-export const guardsCall = () => [backdrop("desert_road_dawn"), paint(CLIFF), ...guards({ talks: true }), someone("youth_rust", 54, { size: 92 }), someone("young_man_standing_blue", 116, { size: 108 })];
+export const lookUpTheCliff = () => [backdrop("desert_road_dawn"), paint(CLIFF), ...guards(), someone("youth_rust", 54, { size: 92 }), someone("jonathan", 116, { size: 108, talks: true })];
+export const guardsCall = () => [backdrop("desert_road_dawn"), paint(CLIFF), ...guards({ talks: true }), someone("youth_rust", 54, { size: 92 }), someone("jonathan", 116, { size: 108 })];
 export const CLIMBS = 14;
 export const upTheCliff = () => {
   const shakes = 8.2;
@@ -88,7 +88,7 @@ export const upTheCliff = () => {
     backdrop("desert_road_dawn"), paint(CLIFF),
     flees(326, 91, 0), flees(290, 88, 1),
     climb("youth_rust", 48, 76, 1.4, [[1.6, 160, 192], [2.8, 188, 162], [4, 206, 136], [5.4, 212, 132]]),
-    climb("young_man_standing_blue", 104, 88, 0.4, [[1.4, 170, 188], [2.7, 194, 160], [4, 212, 134], [5.3, 230, 106], [6.4, 250, 86]]),
+    climb("jonathan", 104, 88, 0.4, [[1.4, 170, 188], [2.7, 194, 160], [4, 212, 134], [5.3, 230, 106], [6.4, 250, 86]]),
     puff(CLIMBS, [[196, 164, 4], [214, 138, 4], [232, 110, 4]], [214, 138], [-10, 14], 1.6, 3.2, 1.8),
     puff(CLIMBS, [[270, 86, 5], [300, 88, 7], [336, 90, 6]], [300, 88], [0, -9], 2, shakes, 2),
     puff(CLIMBS, [[196, 200, 6], [250, 202, 8], [320, 202, 7]], [260, 202], [-6, -8], 1.8, shakes + 0.2, 2),
@@ -122,7 +122,7 @@ export const STATUE_IN_BED = `<g ${EDGE}><path d="M44 186 v12 M164 186 v12" stro
 const BOW = (x, y) => `<path d="M${x} ${y - 34} C ${x + 17} ${y - 18}, ${x + 17} ${y + 18}, ${x} ${y + 34}" fill="none" stroke="#5a371f" stroke-width="4.4" stroke-linecap="round"/><path d="M${x} ${y - 34} C ${x + 17} ${y - 18}, ${x + 17} ${y + 18}, ${x} ${y + 34}" fill="none" stroke="#a8703c" stroke-width="2.4" stroke-linecap="round"/><path d="M${x} ${y - 34} V ${y + 34}" stroke="#f3e6c8" stroke-width="1"/>`;
 const ARROW = `<path d="M-17 0 H 15" stroke="#6f4424" stroke-width="2.2" stroke-linecap="round"/><path d="M13 -3.4 L 22 0 L 13 3.4 Z" fill="#8d8a86" stroke="#4a4038" stroke-width="1"/><path d="M-18 0 l -6 -4 h 7 l 5 4 l -5 4 h -7 Z" fill="#f2ead8" stroke="#6f4424" stroke-width=".9"/>`;
 const hiding = (mood, options = {}) => [put(mood, 318, 184, 92, { ...LEFT, ...options }), put("stones", 292, 196, 116, still)];
-export const secretPlan = () => [backdrop("green_pasture"), ...hiding("david_ready"), someone("young_man_standing_blue", 106, { size: 116, talks: true })];
+export const secretPlan = () => [backdrop("green_pasture"), ...hiding("david_ready"), someone("jonathan", 106, { size: 116, talks: true })];
 export const SHOOTS = 12;
 export const arrowSign = () => {
   const [shoots, lands] = [2.4, 3.7];
@@ -134,7 +134,7 @@ export const arrowSign = () => {
   };
   return [backdrop("green_pasture"),
     ...hiding("david_ready_sad", still),
-    together([someone("young_man_standing_blue", 62, { size: 116, loop: "" }), paint(BOW(84, 138))], { pace: "linear", around: [62, 194], held: [0, 0], at: timeline(SHOOTS)([0, 0.8, shoots - 0.2, shoots, shoots + 0.5, 5, 5.4, 5.8, 6.2, SHOOTS], (t) => [0, 0, 1, 1, t === shoots - 0.2 ? -5 : t === shoots ? 2 : t === 5.4 || t === 6.2 ? 3 : 0]) }),
+    together([someone("jonathan", 62, { size: 116, loop: "" }), paint(BOW(84, 138))], { pace: "linear", around: [62, 194], held: [0, 0], at: timeline(SHOOTS)([0, 0.8, shoots - 0.2, shoots, shoots + 0.5, 5, 5.4, 5.8, 6.2, SHOOTS], (t) => [0, 0, 1, 1, t === shoots - 0.2 ? -5 : t === shoots ? 2 : t === 5.4 || t === 6.2 ? 3 : 0]) }),
     paint(ARROW, { pace: "linear", around: [0, 0], held: flight(lands), at: timeline(SHOOTS)([0, shoots, shoots + MOMENT, ...fromTo(shoots, lands, 16).slice(1), SHOOTS], (t) => (t <= shoots ? [...from, 0, 1, 0] : flight(t))) }),
     puff(SHOOTS, [[222, 196, 3], [232, 197, 3]], [226, 196], [3, -4], 1.5, lands, 1),
     walking(SHOOTS, [put("boy_standing", 140, 198, 82, still)], [[lands + 1.6, 140, 198], [lands + 3.4, 186, 198]], { step: 0.36, hop: 3, held: [46, 0] }),

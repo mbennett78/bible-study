@@ -2356,7 +2356,7 @@ const MORE_SCENES = {
         "In the first month there is the Passover. Then for seven days the people eat flat bread, made without yeast.",
         "home_room",
         [
-          ["man_green", 82, 110, { talks: true }],
+          ["man_blue", 82, 110, { talks: true }],
           ["bread_on_table", 180, 72, { y: 194, loop: "" }],
           ["young_woman_joyful_plum", 272, 108, LEFT],
         ],
@@ -2421,12 +2421,16 @@ const MORE_SCENES = {
       [
         42,
         "All that week they live in little shelters. It helps their children remember how God led His people out of Egypt.",
-        "desert_night",
+        "hills_night",
         [
-          ["man_blue", 122, 110, { talks: true }],
-          ["boy_standing", 184, 84, { talks: true, start: 5 }],
-          ["young_woman_standing_gold", 246, 108, LEFT],
+          ["branch_booth", 66, 92, { y: 158, loop: "" }],
+          ["branch_booth", 302, 98, { y: 160, loop: "" }],
+          ["branch_booth", 184, 150, { y: 188, loop: "" }],
+          ["man_blue", 106, 106, { y: 194, talks: true }],
+          ["boy_standing", 182, 84, { y: 194, talks: true, start: 5 }],
+          ["young_woman_standing_gold", 254, 104, { ...LEFT, y: 194 }],
         ],
+        { light: 184 },
       ],
       [
         44,
