@@ -14,7 +14,7 @@ export const GROUP_VOICES = {
     "GEN.4": {
       outside: {
         title: "Where the two rivers meet",
-        read: "Genesis 2 names the Tigris (Hiddekel) and the Euphrates among Eden's rivers. In southern Iraq, those two feed what was once the largest wetland in Eurasia. Late in the last century most of it was drained. An engineer named Azzam Alwash set out to help bring the water back.",
+        read: "Genesis 2 names the Tigris and the Euphrates among Eden's rivers. In southern Iraq, those two feed what was once the largest wetland in Eurasia. Late in the last century most of it was drained. An engineer named Azzam Alwash set out to help bring the water back.",
         more: "When this article was first printed, in 2004, about 40 percent of the marshes had been flooded again, and tens of thousands of people had returned. It was far from finished. Dams upstream held back much of the water, and what there was could be too salty to drink. Alwash didn't expect to get everything back. He called his project Eden Again. The Bible doesn't tell us where the garden was, only that these rivers were part of its story.",
         by: "Azzam Alwash worked as an engineer in Los Angeles. He and his wife, Suzie, started Eden Again in 2001.",
         from: [{ who: "Pat McDonnell Iwair, AramcoWorld, first printed May 2004", url: "https://aramcoworld.com/articles/2023/reviving-eden" }],

@@ -57,6 +57,16 @@ const setDone = (group, done) =>
     done,
   });
 
+// Where the answers to a group's outside voice are kept: with its last chapter, or the one the voice names.
+const voiceRef = (group, voice) => voice.at || `${group.book}.${group.last}`;
+
+// Whether they've answered or skipped a question about the outside voice. It starts a group, but is never needed
+// to finish it.
+const voiceStarted = (group) => {
+  const voice = voiceFor(group);
+  return !!voice?.asks.some(([, ask]) => isHandled(voiceRef(group, voice), ask));
+};
+
 // "done", "started" or "" for a group. A chapter finished on its own counts as handled here too.
 export function groupStatus(group) {
   if (group.study) return statusOf(group.study);
@@ -67,7 +77,7 @@ export function groupStatus(group) {
     return questions.map((q) => statusOf(ref) === "done" || isHandled(ref, q.ask));
   });
   if (done !== false && handled.every(Boolean)) return "done";
-  return handled.some(Boolean) ? "started" : "";
+  return handled.some(Boolean) || voiceStarted(group) ? "started" : "";
 }
 
 // How many questions wait at the end of a group.
@@ -97,7 +107,7 @@ function drawVoice(box, group, onChange) {
   box.innerHTML = `${outsideHtml(voice.outside)}<div class="dg-asks"></div>
     <p class="dg-try"><b>One thing to try:</b> ${esc(voice.live)}</p>`;
   const asks = voice.asks.map(([about, ask]) => ({ about, ask }));
-  drawQuestions(box.querySelector(".dg-asks"), voice.at || `${group.book}.${group.last}`, asks, onChange);
+  drawQuestions(box.querySelector(".dg-asks"), voiceRef(group, voice), asks, onChange);
 }
 
 // Where these chapters are in the story: who, when and why. It comes first, so nobody starts in the middle.

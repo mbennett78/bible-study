@@ -272,6 +272,10 @@ try {
       "an answer to an outside voice's question is still there",
       (await page.locator(".dg-asks textarea").first().inputValue()) === "like a text left unanswered",
     );
+    check(
+      "answering only a question on the article starts the group",
+      (await page.getAttribute("#devotionBox", "data-status")) === "started",
+    );
     await page.go("JOB", 3);
     await page.click("#devotionBox > summary");
     const story = page.locator("#devotionInner .dg-story");
