@@ -10,8 +10,8 @@ export default {
       today: [{ who: "David Guzik", say: "Luke checked his facts with people who had been there, he says, and wrote them down in order. He used plain words that ordinary readers could follow.", url: "https://enduringword.com/bible-commentary/luke-1/" }],
     },
     { v: [5, 17], head: "Your prayer has been heard",
-      text: "Zacharias and Elizabeth are good, faithful people, and they have been disappointed for years. While Zacharias is serving in the temple, an angel tells him that they will have a son named John, who will get people ready for the Lord.",
-      agree: "God had heard Zacharias and Elizabeth, even after so many years.",
+      text: "Zechariah and Elizabeth are good, faithful people, and they have been disappointed for years. While Zechariah is serving in the temple, an angel tells him that they will have a son named John, who will get people ready for the Lord.",
+      agree: "God had heard Zechariah and Elizabeth, even after so many years.",
       old: [
         ["johnson", "It is \"one of cheer. Thy prayer is heard.\""],
         ["fourfold", "John's name means \"the Lord is gracious.\""],
@@ -19,7 +19,7 @@ export default {
       today: [{ who: "David Guzik", say: "Zechariah was told that his prayer had been heard. Guzik says God can answer long after people have stopped expecting it.", url: "https://enduringword.com/bible-commentary/luke-1/" }],
     },
     { v: [18, 25], head: "Nine quiet months",
-      text: "Zacharias asks for proof and is told he won't speak until it happens. He goes home in silence, and God keeps His word anyway. Elizabeth says the Lord has looked on her with favor.",
+      text: "Zechariah asks for proof and is told he won't speak until it happens. He goes home in silence, and God keeps His word anyway. Elizabeth says the Lord has looked on her with favor.",
       old: [
         ["jfb", "\"Mary believed what was far harder without a sign.\""],
         ["fourfold", "It was \"a sign; and also a punishment for having sought a sign.\""],
@@ -61,7 +61,7 @@ export default {
       today: [{ who: "Ray Comfort", say: "Mary rejoices in God her Savior after learning that she will bear the Messiah. Comfort notes how much her prayer sounds like Hannah's.", url: "https://livingwaters.com/the-seven-most-thankful-people-in-the-bible/" }],
     },
     { v: [57, 66], head: "His name is John",
-      text: "The neighbors expect the baby to be named after his father. Zacharias writes, \"His name is John,\" and he can speak again. His first words are praise.",
+      text: "The neighbors expect the baby to be named after his father. Zechariah writes, \"His name is John,\" and he can speak again. His first words are praise.",
       agree: "The neighbors could see that God had been kind to Elizabeth.",
       old: [
         ["mhenry", "\"They acknowledged that the Lord had magnified his mercy to her.\""],
@@ -70,7 +70,7 @@ export default {
       today: [{ who: "David Guzik", say: "Zechariah wrote down the name God had chosen and could speak again. Guzik sees a second chance here, the kind God still gives.", url: "https://enduringword.com/bible-commentary/luke-1/" }],
     },
     { v: [67, 80], head: "The sunrise from on high",
-      text: "Zacharias sings about what God is starting to do. His own son will go ahead of the Lord, and the Lord will come like a sunrise to people sitting in the dark.",
+      text: "Zechariah sings about what God is starting to do. His own son will go ahead of the Lord, and the Lord will come like a sunrise to people sitting in the dark.",
       agree: "John would get people ready, and Jesus would bring light.",
       old: [
         ["johnson", "\"Christ is the morning light, the rising sun.\""],
@@ -432,7 +432,7 @@ export default {
       today: [{ who: "Alistair Begg", say: "He sees in this man a picture of people cut off from God. Jesus brings him back, changes him, and sends him home to tell what God has done.", url: "https://www.truthforlife.org/resources/sermon/man-tombs/" }],
     },
     { v: [40, 56], head: "Daughter",
-      text: "Jairus is in a hurry, for his little girl is dying. Jesus stops for a woman who has been sick for twelve years, as long as that girl has been alive. Nobody has to compete for His time. He helps them both.",
+      text: "Jairus is in a hurry, for his little girl is dying. Jesus stops for a woman who has been sick for twelve years, as long as that girl has been alive. Then word comes that the girl has died. Jesus goes on to the house, takes her hand, and she gets up.",
       old: [
         ["gill", "\"He addressed her in a very affable and affectionate manner.\""],
       ],
@@ -517,7 +517,7 @@ export default {
   ],
   10: [
     { v: [1, 12], head: "Lambs among wolves",
-      text: "Jesus sends out seventy more, in pairs, with a blessing to give at every door: \"Peace to this house.\" Some old copies say seventy-two.",
+      text: "Jesus sends out seventy-two others, in pairs, with a blessing to give at every door: \"Peace to this house.\" Some old copies say seventy.",
       agree: "Jesus wanted His messengers to bring peace to every home that would welcome it.",
       old: [
         ["gill", "\"First say, peace be to this house.\""],
@@ -621,7 +621,7 @@ export default {
   ],
   12: [
     { v: [1, 12], head: "Worth more than many sparrows",
-      text: "There is no use pretending, because everything comes to light. And there is no need to be afraid. God knows every sparrow and the number of your hairs. For \"the blasphemy against the Spirit,\" see Scholars and views in Matthew 12.",
+      text: "There is no use pretending, because everything comes to light. Jesus says not to fear people, who can only kill the body, but to fear God, who \"has authority to throw you into hell\" (12:5). Then He tells His friends not to be afraid, because God knows every sparrow and the number of your hairs. For \"the blasphemy against the Spirit,\" see Scholars and views in Matthew 12.",
       agree: "God's friends can trust His care, and they don't have to be afraid.",
       old: [
         ["clarke", "Not trusting \"in the providence and goodness of God is the source of all human inquietudes and fears.\""],
@@ -672,7 +672,7 @@ export default {
   ],
   13: [
     { v: [1, 5], head: "Were they worse?",
-      text: "People had died in two terrible events. Jesus says twice that it wasn't because they were worse than others. Everyone needs to turn to God. Background tells about Siloam.",
+      text: "People had died in two terrible events. Jesus says twice that it wasn't because they were worse than others. He also says twice, \"unless you repent, you too will all perish.\" Background tells about Siloam.",
       agree: "When something bad happens to people, it doesn't mean that they were worse than others.",
       old: [
         ["clarke", "\"It is very wrong to suppose that those who suffer by the sword, or by natural accidents, are the most culpable before God.\""],
@@ -705,7 +705,7 @@ export default {
       ],
     },
     { v: [22, 30], head: "The narrow door",
-      text: "Somebody asks how many will be saved. Jesus turns it into a personal question. Come in while the door is open. People will come from every direction to sit at God's table.",
+      text: "Somebody asks how many will be saved. Jesus turns it into a personal question. Come in while the door is open. Once the master shuts it, some are left outside, knocking. People will come from every direction to sit at God's table.",
       old: [
         ["johnson", "\"The language implies that effort, earnest, agonizing is necessary.\""],
         ["gill", "\"To strive\" is \"to be diligent in the use of means.\""],
@@ -828,7 +828,7 @@ export default {
       today: [{ who: "Alistair Begg", say: "Jesus speaks to people who loved money. He says the law still stands, and the kingdom is open to those who humbly see that they need a Savior.", url: "https://www.truthforlife.org/resources/sermon/law-and-gospel/" }],
     },
     { v: [19, 31], head: "The man at the gate",
-      text: "A rich man eats well every day and steps past Lazarus at his own gate. After they die, everything is turned around. The warning is for those of us who still have time to notice someone.",
+      text: "A rich man eats well every day while Lazarus lies hungry at his gate. After they die, Lazarus is comforted and the rich man is in agony. The warning is for those of us who still have time to notice someone.",
       sides: { ask: "Is this a story or something that happened?",
         share: "Christians agree that life goes on after death, that how we treat people matters to God, and that the time to turn to Him is now.",
         differ: "One view says Jesus made up this story to teach a point. The other says He was telling what happened to two real people.",
@@ -940,9 +940,9 @@ export default {
     },
   ],
   19: [
-    { v: [1, 10], head: "Zaccheus, hurry and come down",
-      text: "A rich tax collector is up in a tree, trying to see. Jesus knows his name and invites Himself to stay. By the end of the visit, Zaccheus is giving his money away.",
-      agree: "Jesus went looking for Zaccheus, and Zaccheus changed.",
+    { v: [1, 10], head: "Zacchaeus, hurry down",
+      text: "A rich tax collector is up in a tree, trying to see. Jesus knows his name and invites Himself to stay. By the end of the visit, Zacchaeus is giving half of what he owns to the poor.",
+      agree: "Jesus went looking for Zacchaeus, and Zacchaeus changed.",
       old: [
         ["moody", "\"Curiosity took Zacchaeus up the tree, but Love brought him down.\""],
         ["fourfold", "\"He knew the feeling of Zacchaeus toward him as well as he knew his name.\""],
@@ -1069,8 +1069,8 @@ export default {
     },
   ],
   22: [
-    { v: [1, 6], head: "Thirty days' worth of trouble",
-      text: "As Passover comes near, Judas goes to the chief priests and makes a deal. They are glad, and he starts looking for a quiet moment.",
+    { v: [1, 6], head: "Judas makes a deal",
+      text: "As Passover comes near, Judas goes to the chief priests and offers to hand Jesus over. They are glad, and he starts looking for a quiet moment.",
       old: [
         ["johnson", "\"He gave himself up to do the work of Satan.\""],
         ["clarke", "\"The devil filled the heart of Judas with avarice\", which is greed."],

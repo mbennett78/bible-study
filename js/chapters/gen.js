@@ -315,7 +315,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["waltke", "kidner"] }, 
     refs: [["GAL.4", "Galatians 4:21-31", "Hagar and Sarah as two covenants"], ["GEN.21", "Genesis 21:17", "God heard the voice of the boy"]],
   },
   17: {
-    intro: "When Abram is 99, God appears as El Shaddai, God Almighty, and confirms His covenant. He renames Abram \"Abraham,\" father of a multitude, and Sarai \"Sarah,\" and promises that Sarah will bear a son, Isaac, within a year. Circumcision becomes the sign of the covenant, and Abraham obeys that same day.",
+    intro: "When Abram is 99, God appears as El Shaddai, God Almighty, and confirms His covenant. He renames Abram \"Abraham,\" father of many nations, and Sarai \"Sarah,\" and promises that Sarah will bear a son, Isaac, within a year. Circumcision becomes the sign of the covenant, and Abraham obeys that same day.",
     v: [
       ["17:1", "Walk before Me, and be blameless", "God Almighty (El Shaddai) calls Abram to a whole-hearted life lived in His presence."],
       ["17:5", "Abraham", "\"Father of many nations.\" Paul says Abraham is the father of all who believe, Jew and Gentile (Romans 4:16-17)."],

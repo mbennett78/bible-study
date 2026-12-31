@@ -98,7 +98,7 @@ export default {
       today: [{ who: "Chuck Swindoll", say: "Moses' objections sounded humble, he says, and underneath them was fear. The answer was confidence in God's presence, not in Moses' own ability.", url: "https://insight.org/broadcasts/message/who-me-lord" }],
     },
     { v: [10, 17], head: "Moses asks God to send someone else",
-      text: "Moses says he isn't a good speaker. God made his mouth and will help him talk. God is upset, but He sends Aaron to help him too.",
+      text: "Moses says he isn't a good speaker. God made his mouth and will help him talk. God is angry with Moses, but He sends Aaron to help him too.",
       agree: "God can use people who feel weak.",
       old: [
         ["gill", "God \"did not reject him from his service as he might have done.\""],
@@ -114,7 +114,7 @@ export default {
       today: [{ who: "Chuck Swindoll", say: "Moses stops objecting and goes. Swindoll says God prepares the way for people who follow His methods and His timing.", url: "https://insight.org/broadcasts/message/gods-will-gods-way" }],
     },
     { v: [24, 26], head: "A strange night",
-      text: "These verses are hard to understand. Moses hadn't circumcised his son, which was the sign of God's promise to Abraham. Zipporah acts quickly, and Moses lives.",
+      text: "These verses are hard to understand. The LORD meets him on the way and is \"about to kill him.\" Moses hadn't circumcised his son, which was the sign of God's promise to Abraham. Zipporah acts quickly, and Moses lives.",
       agree: "The trouble came because Moses hadn't circumcised his son.",
       old: [
         ["jfb", "Moses \"seems to have felt his sickness as a merited chastisement for his sinful omission.\""],
@@ -169,7 +169,7 @@ export default {
       ],
     },
     { v: [14, 27], head: "Moses and Aaron's family",
-      text: "This family list shows where Moses and Aaron came from. They were real people from the tribe of Levi.",
+      text: "This family list shows where Moses and Aaron came from. They came from the tribe of Levi.",
       agree: "Moses tells his family's story without praising himself.",
       old: [
         ["mhenry", "\"He sought not his own praise, but wrote with a sincere regard to truth.\""],
@@ -306,7 +306,7 @@ export default {
       ],
     },
     { v: [29, 36], head: "The night they were set free",
-      text: "There is great sadness in every Egyptian home. Pharaoh tells the people to go right away.",
+      text: "At midnight the firstborn die, from Pharaoh's own son to the prisoner's. There isn't a house without someone dead. Pharaoh tells the people to go right away.",
       old: [
         ["mhenry", "\"Prince and peasant stand upon the same level before God's judgments.\""],
         ["jfb", "The Egyptians were made \"to feel something of what they had made His people feel.\""],
@@ -352,7 +352,7 @@ export default {
       today: [{ who: "Wilbur Fields", say: "Someone who has just started following Jesus may miss the old life when things get hard, just as Israel did.", url: "https://www.abiblecommentary.com/biblecommentaryonexodusfourteen.pdf" }],
     },
     { v: [15, 31], head: "A path through the sea",
-      text: "God sends a strong wind, and the people walk across on dry ground. The army that chased them is gone. Now the people trust God and Moses.",
+      text: "God sends a strong wind, and the people walk across on dry ground. The water comes back and covers the army that chased them. Now the people trust God and Moses.",
       old: [
         ["moody", "\"Faith seems to be as feeble as a wall of waters.\""],
         ["gill", "The people \"believed his promises, and the fulfilment of them.\""],
@@ -765,7 +765,7 @@ export default {
       ],
     },
     { v: [15, 29], head: "Broken tablets",
-      text: "Moses sees the calf and smashes the stone tablets. This is a hard story, and many people die. It shows how serious it was to break the promise they had just made.",
+      text: "Moses sees the calf and smashes the stone tablets. This is a hard story, and about three thousand people die. It shows how serious it was to break the promise they had just made.",
       old: [
         ["mhenry", "\"Moses was the meekest man on the earth, and yet when he saw the calf, and the dancing, his anger waxed hot.\""],
         ["jfb", "\"The zeal and courage of Moses was astonishing.\""],
