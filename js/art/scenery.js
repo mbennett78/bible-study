@@ -132,12 +132,12 @@ export const shadow = (opacity = 0.5) => `<rect width="360" height="200" fill="#
 
 // Herds far off on a pasture, in small groups: [kind, x, y, size]. herds(2) shows twice as many.
 const FAR_HERDS = [
-  ["camel", 134, 112, 30], ["camel", 158, 116, 32], ["camel", 118, 120, 32], ["ox", 236, 114, 27], ["ox", 262, 118, 28], ["donkey", 318, 116, 24], ["donkey", 338, 120, 25],
-  ["sheep", 182, 126, 15], ["sheep", 196, 122, 14], ["sheep", 208, 128, 15], ["sheep", 220, 124, 14], ["sheep", 190, 134, 16], ["sheep", 286, 128, 15], ["sheep", 300, 132, 16],
+  ["camel", 130, 87, 21], ["camel", 152, 88, 21], ["camel", 112, 89, 22], ["ox", 236, 100, 22], ["ox", 262, 104, 22], ["donkey", 318, 102, 19], ["donkey", 338, 106, 20],
+  ["sheep", 182, 112, 12], ["sheep", 196, 108, 11], ["sheep", 208, 114, 12], ["sheep", 220, 110, 11], ["sheep", 190, 120, 13], ["sheep", 286, 114, 12], ["sheep", 300, 118, 13],
 ];
 const MORE_HERDS = [
-  ["camel", 84, 116, 31], ["camel", 176, 111, 29], ["ox", 214, 111, 26], ["ox", 286, 113, 27], ["donkey", 300, 111, 23], ["donkey", 270, 128, 26],
-  ["sheep", 150, 131, 16], ["sheep", 164, 136, 17], ["sheep", 224, 135, 17], ["sheep", 240, 131, 16], ["sheep", 320, 133, 16], ["sheep", 334, 138, 17], ["sheep", 206, 139, 17],
+  ["camel", 84, 102, 25], ["camel", 176, 97, 23], ["ox", 214, 97, 21], ["ox", 286, 99, 22], ["donkey", 300, 97, 18], ["donkey", 270, 114, 21],
+  ["sheep", 150, 117, 13], ["sheep", 164, 122, 14], ["sheep", 224, 121, 14], ["sheep", 240, 117, 13], ["sheep", 320, 119, 13], ["sheep", 334, 124, 14], ["sheep", 206, 125, 14],
 ];
 export const herds = (n = 1) =>
   [...(n > 1 ? MORE_HERDS : []), ...FAR_HERDS].map(([name, x, y, size], i) => `<image href="img/kids/${name}_walk_a.webp" x="${-size / 2}" y="${-size}" width="${size}" height="${size}" transform="translate(${x} ${y})${i % 3 === 1 ? " scale(-1 1)" : ""}"/>`).join("");

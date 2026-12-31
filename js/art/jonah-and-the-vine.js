@@ -24,9 +24,10 @@ export const vineGrows = () => {
   const move = timeline(VINE_SECONDS);
   const grown = (t) => 0.06 + 0.94 * ease((t - 0.6) / 5);
   return outside(
+    // Behind him, so that no leaf passes over his face.
+    together([paint(GREEN, { loop: "sway" })], { pace: "linear", around: FOOT, held: [0, 0], at: move(fromTo(0, VINE_SECONDS, 60), (t) => [0, 0, 1, grown(t), 4 * Math.sin(t * 2.2) * (1 - ease((t - 0.6) / 6))]) }),
     jonah("jonah", 176, { at: move([0, 5.6, 6, VINE_SECONDS], (t) => [0, 0, t > 5.8 ? 0 : 1]), held: [0, 0, 0] }),
     jonah("jonah_relieved", 176, { at: move([0, 5.6, 6, VINE_SECONDS], (t) => [0, 0, t > 5.8 ? 1 : 0]) }),
-    together([paint(GREEN, { loop: "sway" })], { pace: "linear", around: FOOT, held: [0, 0], at: move(fromTo(0, VINE_SECONDS, 60), (t) => [0, 0, 1, grown(t), 4 * Math.sin(t * 2.2) * (1 - ease((t - 0.6) / 6))]) }),
   );
 };
 

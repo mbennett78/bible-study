@@ -649,7 +649,7 @@ export const PSALMS_AND_LETTERS = {
       [
         9,
         "“This is how God’s love was revealed among us: God sent His one and only Son into the world, so that we might live through Him.”",
-        "jesus_birth_manger",
+        "mary_holds_baby_jesus",
         [],
       ],
       [

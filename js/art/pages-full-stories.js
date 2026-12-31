@@ -124,8 +124,8 @@ const onTheCamel = (woman, child, x, y) => [
 const ridingHome = () => ({
   seconds: 12,
   parts: downTheRoad(12, DESERT_ROAD, [
-    ["camel_saddled", 176, 122, 184, [], onTheCamel("rachel_joyful", "samuel_boy", 170, 146)],
-    ["camel_saddled", 70, 128, 194, [], onTheCamel("leah_standing", "boy_standing", 64, 153)],
+    ["camel_saddled", 176, 122, 184, [], onTheCamel("rachel_joyful", "samuel_boy", 170, 150)],
+    ["camel_saddled", 70, 128, 194, [], onTheCamel("leah_standing", "boy_standing", 64, 157)],
     ["jacob", 290, 118, 194],
   ]),
 });
