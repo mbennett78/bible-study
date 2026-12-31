@@ -1,5 +1,6 @@
 // The kids' picture books for the Old Testament. Tools: js/art/picture-book.js and scenery.js.
 // Each page follows its passage, in order. God is never drawn as a person.
+import { upTheMountain } from "./abraham-and-isaac.js";
 import { bonesRattle } from "./the-prophets.js";
 import { BUILDS, RIDES, ridesByNight, startToBuild } from "./the-wall-goes-up.js";
 import { RISES, towerRises } from "./tower-of-babel.js";
@@ -1906,48 +1907,13 @@ const visitors = (chapter) =>
     ],
   );
 
-// Abraham and Isaac go up the mountain (22:1-8). The angel stops Abraham, and Isaac is not harmed
-// (22:11-12). A ram is caught in the bushes (22:13-14).
+// Abraham and Isaac go up the mountain (js/art/abraham-and-isaac.js).
 const moriah = (chapter) =>
   storybook(
     chapter,
     "moriah",
     "God tests Abraham. He walks to a mountain with his son Isaac, and Isaac asks where the lamb is. An angel calls to Abraham to stop, and Isaac is safe. God provides a ram instead.",
-    [
-      {
-        from: 1,
-        words:
-          "God tests Abraham. He asks him to give Isaac, the son he loves, as an offering on a mountain far away. Abraham gets up early and goes.",
-        seconds: 10,
-        parts: [backdrop("abraham_isaac_travel_to_mountain")],
-      },
-      {
-        from: 6,
-        words:
-          "Isaac carries the wood. He asks his father where the lamb is, and Abraham says God will provide it.",
-        seconds: 10,
-        parts: [backdrop("isaac_carrying_wood_asks_father")],
-      },
-      {
-        from: 9,
-        words: "Abraham builds an altar and lays the wood on it.",
-        seconds: 8,
-        parts: [backdrop("abraham_prepares_stone_altar")],
-      },
-      {
-        from: 11,
-        words: "Just then the angel of the LORD calls to Abraham and tells him not to hurt the boy. Abraham stops. Isaac is safe!",
-        seconds: 10,
-        parts: [backdrop("angel_stops_abraham_ram_in_brush")],
-      },
-      {
-        from: 13,
-        words:
-          "God has provided a ram, caught in the bushes. Abraham names that place The LORD Will Provide.",
-        seconds: 10,
-        parts: [backdrop("father_son_relieved_after_rescue")],
-      },
-    ],
+    upTheMountain(),
   );
 
 // Daniel and his friends are taken to Babylon (1:1-7). They ask for vegetables and water (1:8-16),

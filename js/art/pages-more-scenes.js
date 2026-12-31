@@ -5433,51 +5433,6 @@ const MORE_SCENES = {
       ],
     ],
   },
-  "GEN.22": {
-    pages: [
-      [
-        4,
-        "On the third day, Abraham sees the place far away. “Stay here with the donkey,” he tells his servants. “The boy and I will go over there to worship, and then we will return to you.”",
-        "hill_country_olive_fig_trees",
-        [
-          ["man_blue", 46, 104, { comes: -1 }],
-          ["donkey_saddled", 118, 84, { comes: -1 }],
-          ["youth_rust", 184, 94, { comes: -1 }],
-          ["abraham", 252, 116, { comes: -1 }],
-          ["boy_standing", 316, 84, { comes: -1 }],
-        ],
-      ],
-      [
-        15,
-        "The angel calls to Abraham again. God will bless him. His family will be as many as the stars in the sky and the sand by the sea.",
-        "hills_night",
-        [
-          ["abraham", 150, 118],
-          ["boy_standing", 218, 86],
-        ],
-        { front: starlight(34, 80) },
-      ],
-      [
-        18,
-        "“And through your offspring all nations of the earth will be blessed, because you have obeyed My voice,” God says.",
-        "hill_country_olive_fig_trees",
-        [["abraham_praying", 180, 110]],
-        { light: 180 },
-      ],
-      [
-        19,
-        "Abraham goes back to his servants, and they set out for home together.",
-        "wilderness_desert_road",
-        [
-          ["abraham", 88, 116, { comes: -1 }],
-          ["boy_standing", 154, 86, { comes: -1 }],
-          ["donkey_saddled", 222, 84, { comes: -1 }],
-          ["man_blue", 286, 104, { comes: -1 }],
-          ["youth_rust", 332, 92, { comes: -1 }],
-        ],
-      ],
-    ],
-  },
   "EXO.16": {
     pages: [
       [
