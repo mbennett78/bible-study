@@ -472,7 +472,7 @@ export const PSALMS_AND_LETTERS = {
         "ancient_city_street",
         [
           ["young_man_joyful_rust", 82, 112, { hops: true }],
-          ["old_man_joyful", 156, 108, { hops: true, start: 1 }],
+          ["old_man_cymbals", 156, 108, { hops: true, start: 1 }],
           ["young_woman_joyful_plum", 224, 108, { ...LEFT, hops: true, start: 2 }],
           ["boy_standing", 286, 86, { ...LEFT, hops: true, start: 3 }],
         ],
@@ -665,8 +665,7 @@ export const PSALMS_AND_LETTERS = {
         "“No one has ever seen God; but if we love one another, God remains in us, and His love is perfected in us.”",
         "ancient_city_street",
         [
-          ["young_woman_standing_gold", 104, 108, { comes: -1 }],
-          ["bread_basket", 162, 52, BESIDE],
+          ["young_woman_gold_serves", 112, 108, { comes: -1 }],
           ["old_woman_standing", 224, 106, LEFT],
           ["boy_standing", 284, 84, LEFT],
         ],

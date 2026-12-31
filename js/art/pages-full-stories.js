@@ -2622,8 +2622,7 @@ const OLD_TESTAMENT = {
         "wheat_field_gold",
         [
           ["man_blue", 144, 110],
-          ["bread_basket", 202, 48, { y: 194, loop: "" }],
-          ["young_woman_joyful_gold", 262, 108, LEFT],
+          ["young_woman_gold_serves", 256, 108, LEFT],
         ],
       ],
       [
@@ -7137,11 +7136,13 @@ const OLD_TESTAMENT = {
         "Some old people remember the first temple, and they cry. Others shout for joy, and you cannot tell one sound from the other.",
         "hills_dusk",
         [
-          ["old_man_joyful", 72, 108],
+          ["old_man_worried", 72, 108, { mood: "cry" }],
           ["elder_red_sad", 136, 108, { ...cries, bows: true }],
           ["temple_foundation", 212, 150, { loop: "" }],
           ["young_man_joyful_rust", 288, 108, { ...LEFT, hops: true }],
+          ["girl_joyful", 334, 82, { ...LEFT, hops: true, start: 2 }],
         ],
+        { many: "calm" },
       ],
     ],
   ],
@@ -7427,8 +7428,7 @@ const OLD_TESTAMENT = {
         "They go home to eat and drink, and to share with people who have nothing.",
         "flat_roof_home",
         [
-          ["young_woman_joyful_gold", 176, 106, { comes: -1 }],
-          ["bread_basket", 224, 48, { y: 194, loop: "" }],
+          ["young_woman_gold_serves", 184, 106, { comes: -1 }],
           ["old_woman_standing", 276, 106, { ...LEFT, bows: true, start: 4 }],
           ["girl_joyful", 326, 82, { ...LEFT, hops: true }],
         ],
@@ -7455,10 +7455,10 @@ const OLD_TESTAMENT = {
         "The people come together. They do not eat, and they wear rough clothes to show that they are sorry.",
         "ancient_city_street",
         [
-          ["man_green_sad", 96, 108, { bows: true }],
-          ["young_woman_standing_plum", 166, 106],
-          ["elder_red_sad", 240, 110, { ...LEFT, bows: true }],
-          ["youth_rust_sad", 306, 94, LEFT],
+          ["mordecai_sackcloth_sad", 78, 108, { bows: true }],
+          ["young_woman_rough_clothes", 146, 106],
+          ["young_man_rough_clothes", 222, 98, { ...LEFT, bows: true, start: 3 }],
+          ["youth_rough_clothes_sad", 300, 94, LEFT],
         ], { many: "worried" },
       ],
       [
@@ -7467,10 +7467,11 @@ const OLD_TESTAMENT = {
         "ancient_city_street",
         [
           ["elder_red", 90, 114, { talks: true }],
-          ["young_man_kneeling_rust", 176, 100],
-          ["young_woman_standing_plum", 252, 106, LEFT],
-          ["man_green_sad", 316, 104, criesLeft],
+          ["young_man_rough_clothes", 176, 100],
+          ["young_woman_rough_clothes", 252, 106, LEFT],
+          ["mordecai_sackcloth_sad", 316, 104, criesLeft],
         ],
+        { many: "worried" },
       ],
       [
         6,
@@ -7917,7 +7918,7 @@ const OLD_TESTAMENT = {
         "hills_night",
         [
           ["full_moon", 280, 60],
-          ["lion_calm", 160, 116],
+          ["lion", 160, 116, { comes: -1 }],
         ],
       ],
       [
