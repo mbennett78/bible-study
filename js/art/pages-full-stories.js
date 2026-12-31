@@ -1936,7 +1936,7 @@ const OLD_TESTAMENT = {
     [
       [
         1,
-        "Miriam and Aaron speak against their brother Moses. “Does the LORD speak only through Moses?” they say.",
+        "Miriam and Aaron speak against their brother Moses. They say that God speaks through them too.",
         "desert_palm_road",
         [
           ["young_woman_worried_blue", 76, 114, { talks: true }],
@@ -5646,7 +5646,7 @@ const OLD_TESTAMENT = {
       ],
       [
         8,
-        "Hezekiah asks for a sign, and God makes the shadow on the steps go backward!",
+        "Hezekiah asks for a sign, and God makes the shadow on the steps go backward! And the king gets well.",
         "palace_windows",
         [
           ["king_red", 122, 120],

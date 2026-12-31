@@ -124,7 +124,7 @@ export const STORY_BOOKS = [
   ["Jesus teaches at the temple", "LUK 21"],
   ["The Last Supper", "LUK 22:1-53"],
   ["Peter hears the rooster", "LUK 22:34, LUK 22:54-62"],
-  ["John gets the people ready", "LUK 3, JHN 3:22"],
+  ["John gets the people ready", "LUK 3, JHN 3:22-30"],
   ["The good Samaritan", "LUK 10:1-37", 9],
   ["Mary and Martha", "LUK 10:38-42"],
   ["The road to Emmaus", "LUK 24", 6],

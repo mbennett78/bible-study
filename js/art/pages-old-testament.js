@@ -1917,7 +1917,7 @@ const moriah = (chapter) =>
       {
         from: 1,
         words:
-          "God tells Abraham to go to a mountain far away. Abraham gets up early and goes with his son Isaac.",
+          "God tests Abraham. He asks him to give Isaac, the son he loves, as an offering on a mountain far away. Abraham gets up early and goes.",
         seconds: 10,
         parts: [backdrop("abraham_isaac_travel_to_mountain")],
       },
@@ -1936,7 +1936,7 @@ const moriah = (chapter) =>
       },
       {
         from: 11,
-        words: "The angel of the LORD calls to Abraham to stop. Isaac is safe!",
+        words: "Just then the angel of the LORD calls to Abraham and tells him not to hurt the boy. Abraham stops. Isaac is safe!",
         seconds: 10,
         parts: [backdrop("angel_stops_abraham_ram_in_brush")],
       },

@@ -1068,9 +1068,30 @@ export const WHOLE_PASSAGES = {
       ],
       [
         22,
-        "John the Baptist is still baptizing people, at a place with plenty of water.",
+        "Later, John is still baptizing people, at a place with plenty of water. Now Jesus’ disciples are baptizing people too.",
         "john_baptizes_people",
         [],
+      ],
+      [
+        26,
+        "Some of John’s friends are upset. “Look, everyone is going to Him,” they say about Jesus.",
+        "river_bank",
+        [
+          ["john_the_baptist", 226, 124, { flip: true }],
+          ["old_man_worried", 76, 112, { comes: -1, talks: true }],
+          ["young_man_standing_blue", 134, 112, { comes: -1, start: 0.4 }],
+        ],
+      ],
+      [
+        30,
+        "But John is not upset. He is full of joy! “He must increase; I must decrease,” John says.",
+        "river_bank",
+        [
+          ["john_the_baptist", 180, 134, { talks: true }],
+          ["old_man_joyful", 72, 110],
+          ["young_man_joyful_rust", 292, 112, { flip: true }],
+        ],
+        { light: 180 },
       ],
     ],
   ],

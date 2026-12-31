@@ -2054,7 +2054,7 @@ const malta = onePicture(
 );
 const lambScroll = onePicture(
   "John sees a Lamb beside a scroll with seven seals, in front of a bright throne.",
-  "In his vision, John sees a scroll with seven seals. Only the Lamb, Jesus, is worthy to open it.",
+  "Then John sees the Lamb, Jesus, who died and is alive. He takes the scroll. Only He is worthy to open it!",
   "revelation_lamb_scroll",
 );
 const shore = onePicture(
