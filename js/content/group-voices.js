@@ -76,7 +76,7 @@ export const GROUP_VOICES = {
           ["Compare", "Why do you think Isaiah reminded his people of Noah, of all the stories he could have chosen?"],
           [
             "Then and now",
-            "What story has your own family kept telling, and what does it help you remember?",
+            "What story does your own family keep telling?",
             "Isaiah's readers had been handed the story of Noah by people who lived long before them.",
           ],
         ],
@@ -128,7 +128,7 @@ export const GROUP_VOICES = {
         quote: "Come, let us make bricks and bake them thoroughly.",
         read: "Genesis 10 and 11 take us from Noah's family to Abram's. Chapter 10 lists the nations, and some of its names are places that archaeologists have dug up, such as Babylon, Erech and Nineveh. Chapter 11 begins on a plain in Shinar, which is an old name for the land around Babylon.\nThe story notices how people there built things. “So they used brick instead of stone, and tar instead of mortar,” it says. That fits the place. Southern Iraq has plenty of clay and very little stone, and its cities were built of brick. Many of them had a great stepped tower, called a ziggurat. Some readers think that the tower of Babel was one of those. Genesis doesn't say which tower it was, or when it was built.\nAt the end of the chapter, one family leaves the city of Ur and heads for Canaan. The rest of the Bible will follow that family. As you read, notice the difference between a name that people make for themselves and a name that they are given.",
         asks: [
-          ["Look closely", "Read Genesis 11:1–9 again. What do the people say they want, and what do they end up with?"],
+          ["Look closely", "Read Genesis 11:1–9 again. How does the ending compare with what the people wanted?"],
           ["Then and now", "Where do people put their names today, so that they will be remembered?"],
           ["Compare", "What do Nebuchadnezzar and the builders of Babel have in common?"],
           ["Look again", "What does Nebuchadnezzar understand at the end of Daniel 4 that he didn't understand on the roof?"],
@@ -165,7 +165,7 @@ export const GROUP_VOICES = {
         side: {
           before: 5,
           title: "A name you make, or a name you're given",
-          read: "The builders and Nebuchadnezzar say nearly the same thing. They talk about what they have built, and they say that it's for their own name and glory. The builders end up scattered, and the king ends up in a field.\nNebuchadnezzar's story goes on, though. He looks up to heaven, and he praises God as the One whose kingdom really does last. He had history on his side when he said it. His great city fell into ruins, and today we read his name on broken bricks.",
+          read: "The builders and Nebuchadnezzar say nearly the same thing. They talk about what they have built, and they say that it's for their own name and glory. The builders end up scattered, and the king ends up in a field.\nNebuchadnezzar's story goes on, though. He looks up to heaven, and he praises God as the One whose kingdom really does last. He was right. His great city fell into ruins, and today we read his name on broken bricks.",
         },
       },
     },
@@ -206,7 +206,7 @@ export const GROUP_VOICES = {
           at: "JAS.5",
           verses: "7-11",
           title: "How Job was remembered",
-          read: "Many centuries later, James writes to Christians who are having a hard time. He tells them to be patient, and he gives them the picture of a farmer, who has to wait for the rain and can't hurry the crop.\nThen he reminds them of someone they already know. “You have heard of Job's perseverance,” he says, “and have seen the outcome from the Lord. The Lord is full of compassion and mercy.” James had read the whole book, with the terrible day, the long silence, and the bitter words. The word he chose for Job was perseverance.",
+          read: "Many centuries later, James writes to Christians who are having a hard time. He tells them to be patient, and he gives them the picture of a farmer, who has to wait for the rain and can't hurry the crop.\nThen he reminds them of someone they already know. “You have heard of Job's perseverance,” he says, “and have seen the outcome from the Lord. The Lord is full of compassion and mercy.” James knew the whole story, with the terrible day, the long silence, and the bitter words. The word he chose for Job was perseverance.",
         },
         side: {
           before: 5,
@@ -227,7 +227,7 @@ export const GROUP_VOICES = {
         verses: "14-30",
         title: "The friend who explained",
         quote: "A despairing man should have the kindness of his friend",
-        read: "In Job 4 to 7, the silence ends. Eliphaz is the first of the three friends to speak. In those days, wisdom was something that older people gathered by watching life and handed on in sayings, and that is what he does here.\nHe starts out kindly. He reminds Job of the many people that Job has helped. Then he explains. He says that, as far as he has seen, innocent people don't come to ruin, and those who plant trouble harvest it. He tells Job to turn to God, and then everything will be all right. Some of it sounds wise, and other parts of the Bible say similar things. But he is saying it to a man who has just buried ten children and hasn't done anything to deserve it.\nJob's answer is full of things from everyday life in his world, such as a weaver's loom, a caravan looking for water, and a hired man waiting for his pay. As you read, notice what he is asking his friend for.",
+        read: "In Job 4 to 7, the silence ends. Eliphaz is the first of the three friends to speak. In those days, wisdom was something that older people gathered by watching life and handed on in sayings, and that is what he does here.\nHe starts out kindly. He reminds Job of the many people that Job has helped. Then he explains. He says that, as far as he has seen, innocent people don't come to ruin, and those who plant trouble harvest it. He tells Job to turn to God, and then everything will be all right. Some of it sounds wise, and other parts of the Bible say similar things. But he is saying it to a man who has just lost ten children and hasn't done anything to deserve it.\nJob's answer is full of things from everyday life in his world, such as a weaver's loom, a caravan looking for water, and a hired man waiting for his pay. As you read, notice what he is asking his friend for.",
         asks: [
           ["Look closely", "Read Job 6:14–21. What does Job compare his friends to, and why?"],
           ["Then and now", "What would you point to today to say how quickly life goes by?"],
@@ -257,7 +257,7 @@ export const GROUP_VOICES = {
         side: {
           before: 4,
           title: "Explaining, or staying close",
-          read: "Eliphaz had an answer, and he gave it to a man who needed a friend. He was so sure of how the world works that he couldn't hear that Job was different. At the end of the book, God tells him that he hasn't spoken rightly (42:7).\nJesus really did have the answer, and He still wept first. His is the better way to comfort someone. He paid attention to each sister and gave each of them what she needed.\nThis doesn't make Eliphaz a bad friend in every way. He came a long way, and he sat on the ground for a week. But when we're with someone who is hurting, it helps to remember which part of his visit did Job some good.",
+          read: "Eliphaz had an answer, and he gave it to a man who needed a friend. He was so sure of how the world works that he couldn't hear that Job was different. At the end of the book, God tells him that he hasn't spoken rightly (42:7).\nJesus really did have the answer, and He still wept first. His is the better way to comfort someone. He paid attention to each sister and gave each of them what she needed.\nThis doesn't make Eliphaz a bad friend in every way. He left his home to come, and he sat on the ground for a week. But when we're with someone who is hurting, it helps to remember which part of his visit did Job some good.",
         },
         live: {
           try: "Ask a friend who is having a hard time, “Do you want advice, or just company?” Then go by the answer.",
@@ -1473,7 +1473,7 @@ export const GROUP_VOICES = {
         asks: [
           ["Look closely", "Read Genesis 11:3–4. How many times do the builders say “us” or “ourselves”?"],
           ["Think it through", "Which do you hear more strongly in the builders' words, the wish to be known or the fear of being scattered?"],
-          ["Heart", "Who are your own heroes, and what do they have in common?", "Most people name someone close to them, and not someone famous."],
+          ["Heart", "What do your own heroes have in common?", "Most people name someone close to them, and not someone famous."],
           ["Compare", "How is what James and John want like what the builders of Babel want?"],
           [
             "Weigh it",
@@ -1524,7 +1524,7 @@ export const GROUP_VOICES = {
         asks: [
           ["Look closely", "Read Genesis 12:11–13 and then 13:8–9. What is Abram trying to protect each time?"],
           ["Mind", "Where do you see fear narrowing what Abram can think about in Egypt?"],
-          ["Compare", "What does the widow have in common with Abram in the famine, and what does she do differently?"],
+          ["Compare", "What does the widow do in her famine that Abram didn't do in his?"],
           ["Body and mind", "How can you tell, in your body or in your thoughts, when the fear of not having enough has taken hold of you?"],
           [
             "Your own life",
@@ -1560,7 +1560,7 @@ export const GROUP_VOICES = {
         side: {
           before: 4,
           title: "What fear does, and what trust does",
-          read: "In Egypt, Abram was afraid, and fear closed his hand. He could think only about staying alive, and somebody else paid for it. The widow had more reason to be afraid than he did. But she trusted what God had said, and she opened her hand.\nHers is the better response, and by chapter 13 Abram shows it, too. He lets Lot have the best land, because he believes that God will take care of him.\nTrust doesn't mean pretending that there is plenty. The widow counted her flour, and she knew how little there was. It means that fear doesn't get to make the decision. And the time in Egypt was one bad moment, not the whole man. God stayed with Abram, and He kept teaching him.",
+          read: "In Egypt, Abram was afraid, and fear closed his hand. He could think only about staying alive, and somebody else paid for it. The widow had more reason to be afraid than he did. But she trusted what God had said, and she opened her hand.\nHers is the better response, and by chapter 13 Abram shows it, too. He lets Lot have the best land, and it looks like he trusts God to take care of him.\nTrust doesn't mean pretending that there is plenty. The widow counted her flour, and she knew how little there was. It means that fear doesn't get to make the decision. And the time in Egypt was one bad moment, not the whole man. God stayed with Abram, and He kept teaching him.",
         },
         live: {
           try: "Let someone else choose first this week, and don't mention that you did.",
@@ -2689,7 +2689,7 @@ export const GROUP_VOICES = {
         quote: "So Noah did everything precisely as God had commanded him.",
         read: "Genesis 5 to 9 takes us from Adam's family to Noah's, and then through the flood. By Noah's time the earth is “full of violence.” It hurts God to see it. The Bible says that He “was grieved in His heart.”\nIn the middle of all that is one man who lives differently. Genesis says that Noah “walked with God.” God tells him what is coming and gives him work to do. It's a huge job, and it isn't only for himself. It's for his wife, his sons, their wives, and every kind of animal.\nHere is something you might miss. In all the time that he is building, Genesis doesn't record one word that Noah says. It tells us what he did. This study looks for the two great commandments, to love God and to love your neighbor, in the lives of the people we meet. As you read, notice how much you can learn about a person from what they do.",
         asks: [
-          ["Look closely", "Read Genesis 6:9–22. What does the passage tell you about Noah, and what does it tell you about the world around him?"],
+          ["Look closely", "Read Genesis 6:9–22. How is Noah different from the world around him?"],
           [
             "What it means",
             "What do you think it means to walk with God?",
@@ -2708,7 +2708,7 @@ export const GROUP_VOICES = {
           before: 3,
           title: "The village that opened its doors",
           read: "During the Second World War, the villagers of Le Chambon, in the hills of southern France, took in thousands of people who were running from the Nazis. Most of them were Jews, and many were children. The villagers fed them, made false papers for them, and helped some of them reach Switzerland. When the police came, they hid them in barns and fields.",
-          more: "Their pastor, André Trocmé, liked to end his sermons by telling people to love their neighbors and then to go and practice it. His wife, Magda, was asked later how they had decided to do something so dangerous. She said that there wasn't a decision to make. They did what they thought had to be done.\nIt was a secret that a whole village kept. Joseph Atlas, who was a refugee there, said that nobody in all that time ever asked him if he was a Jew. After the war, the villagers hardly talked about it. Many of them told their stories only in the 1980s, when people from outside came and asked. “It was normal for us to help,” one man from the town said.",
+          more: "Their pastor, André Trocmé, liked to end his sermons by telling people to love their neighbors and then to go and practice it. His wife, Magda, was asked later how they had decided to do something so dangerous. She said that there wasn't a decision to make. They did what they thought had to be done.\nIt was a secret that a whole village kept. Joseph Atlas, who was a refugee there, said that nobody in all that time ever asked him if he was a Jew. After the war, the villagers hardly talked about it. Many of them told their stories only in the 1980s, when people from outside came and asked. “It was normal for us to help,” says a man who works in the town today.",
           from: [
             {
               who: "The Christian Science Monitor, May 15, 2008",
@@ -2747,7 +2747,7 @@ export const GROUP_VOICES = {
         quote: "let us build for ourselves a city with a tower that reaches to the heavens",
         read: "Genesis 10 and 11 cover the years between Noah and Abram. Chapter 10 is a list of families that grew into nations. Then chapter 11 tells about a city and a tower that never got finished.\nThere is nothing wrong with bricks, or with working together. The people of Babel are good at both. So it helps to listen closely to what they say. “Let us build for ourselves a city,” they tell each other, and they want to “make a name” for themselves. God had told Noah's family to fill the earth. These people want to stay in one place.\nNow think about the two great commandments, to love God and to love your neighbor. Look for either one in what the builders say. We build things, too. We build houses, careers, families and savings, and they take up most of our days. As you go through this study, ask who each thing is being built for.",
         asks: [
-          ["Look closely", "Read Genesis 11:1–9. Who do the builders talk about, and who do they leave out?"],
+          ["Look closely", "Read Genesis 11:1–9. Who do the builders leave out when they talk about their plans?"],
           [
             "What it means",
             "Why do you think God stops this work, when He could have let them finish?",
@@ -2756,13 +2756,13 @@ export const GROUP_VOICES = {
           ["Compare", "How is the way Gaudí thought about his tower different from the way the builders of Babel thought about theirs?"],
           ["Connect it", "What does the farmer have in common with the builders of Babel?"],
           ["Pull it together", "How could you tell, from the outside, who a person is building for?", "You've now seen two towers and a barn."],
-          ["Your own life", "What are you building right now, and who is it for?"],
+          ["Your own life", "Who are you building for right now?"],
         ],
         outside: {
           before: 3,
           title: "A tower that stops short on purpose",
           read: "In 2026 the tallest tower was finished on a church in Barcelona, Spain, called the Sagrada Família. It is 172.5 meters high, which makes this the tallest church in the world. It could have been higher. The architect, Antoni Gaudí, planned for it to stay a little lower than Montjuïc, a hill in the city, because he didn't want what people make to rise above what God made.",
-          more: "Gaudí took over the work in 1883, and he gave the rest of his life to it. He knew that it was going slowly. “My client is not in a hurry,” he is remembered for saying, and he meant God. In his last years he slept in a small room in his workshop there. In 1926, on his way to church, he was hit by a streetcar. People thought that he was a homeless man, and he didn't get help right away. He died two days later.\nHe never saw the tower. It was finished about a hundred years after his death, by people who weren't born when he started, and the church still isn't done. It may take ten more years. Not everyone is happy about that, because finishing the front would mean tearing down homes across the street.",
+          more: "Gaudí took over the work in 1883, and he gave the rest of his life to it. He knew that it was going slowly. “My client is not in a hurry,” he is remembered for saying, and he meant God. In his last years he slept in a small room in his workshop there. In 1926, on his way to church, he was hit by a streetcar. People thought that he was a homeless man, and he didn't get help right away. He died a few days later.\nHe never saw the tower. It was finished about a hundred years after his death, by people who weren't born when he started, and the church still isn't done. It may take ten more years. Not everyone is happy about that, because finishing the front would mean tearing down homes across the street.",
           by: "Antoni Gaudí (1852–1926) was a Catholic architect from Catalonia, in Spain.",
           from: [
             {
@@ -2917,7 +2917,7 @@ export const GROUP_VOICES = {
         quote: "so that they will not understand one another’s speech",
         read: "Genesis 10 and 11 tell how one family spread out and became many nations. Chapter 10 names them, clan by clan and language by language. Chapter 11 tells about the day when everybody stopped understanding each other.\nPicture the building site. Some people are shaping bricks, some are baking them, and some are carrying tar. All of them speak the same language. Then God mixes up their speech. The Bible gives us no names here, and it doesn't describe what it was like. It only says that they stopped building and were scattered.\nSo we have to wonder about the people. Somebody may have asked for a brick and gotten a blank look. Somebody may have thought that a friend was making fun of them. Some may have been frightened, and some may have been angry. As you read, think about how it feels when you can't make yourself understood, and about the people near you who feel that way every day.",
         asks: [
-          ["Look closely", "Read Genesis 11:5–9. What changes for the builders in these verses, and what does the Bible leave out?"],
+          ["Look closely", "Read Genesis 11:5–9. What changes for the builders in these verses?"],
           ["Change places", "Imagine that you're one of the builders. What would you do first when nobody understood you?"],
           ["Think it through", "What did the travelers and the people they met do that helped them understand each other?"],
           ["Compare", "At Babel people hear each other and can't understand. What is different for the crowd in Acts 2?"],

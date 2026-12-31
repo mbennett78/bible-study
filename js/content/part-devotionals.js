@@ -76,7 +76,7 @@ export const PARTS = {
       quote: "Leave your country, your kindred, and your father’s household, and go to the land I will show you.",
       read: "Genesis 12 to 14 is where the story narrows. Until now it has been about the whole world. From here on it follows one family, and it starts with a man named Abram, who is seventy-five years old.\nIn Abram's world, your family and your land were your safety. They fed you, protected you, and buried you. There were no police to call, and there was no bank. God asks Abram to leave all of that, and He doesn't tell him where he is going. He says only that He will show him.\nAbram goes. He walks at the pace of his animals, from Haran down through Canaan, and he stops along the way to build altars. It doesn't all go well. A famine sends him to Egypt, where he is afraid and hides the truth about his wife. Later there is a quarrel over grazing land, and then a war. As you follow him, notice what he carries with him from place to place, and what he has had to leave behind.",
       asks: [
-        ["Look closely", "Read Genesis 12:1–9. What does God ask Abram to do, and what does He promise to do Himself?"],
+        ["Look closely", "Read Genesis 12:1–9. What does God promise to do for Abram if he goes?"],
         ["Then and now", "What makes a person feel safe today, the way that family and land did in Abram's time?"],
         ["Compare", "Abram and Jacob both leave home. How are their reasons for leaving different?"],
         ["Your own life", "When have you had to start on something before you knew how it would turn out?"],
@@ -1746,7 +1746,7 @@ export const PARTS = {
           "What do these two moments tell you about how God sees people who have done wrong?",
           "In Genesis 3:21, God makes clothes for Adam and Eve before they leave the garden. In Luke 15:22, the father calls for the best robe.",
         ],
-        ["Your own life", "Whose side of a story have you been guessing at, and what could you ask them?"],
+        ["Your own life", "Whose side of a story have you been guessing at, when you could ask?"],
       ],
       outside: {
         before: 3,
