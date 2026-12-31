@@ -363,8 +363,11 @@ body.hide-visits #visitLine { display: none; }
   color: var(--text);
   box-shadow: 0 1px 4px rgb(0 0 0 / .15);
 }
+/* Bible only puts the study helps away. On a Bible study, its Quick check and questions stay at the end of the chapter. */
 body.plain-reading #passageArt, body.plain-reading #bookIntro,
-body.plain-reading #studyNotes:not(.ref-drawer:not([hidden]) > *), body.plain-reading .study-tools,
+body.plain-reading #studyNotes:not(.ref-drawer:not([hidden]) > *),
+body.plain-reading #pathBanner[hidden] ~ .study-tools,
+body.plain-reading .study-tools > :not(.is-check),
 body.plain-reading #flourish, body.plain-reading .visit-line, body.plain-reading .word-tip {
   display: none !important;
 }

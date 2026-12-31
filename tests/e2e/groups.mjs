@@ -87,6 +87,16 @@ try {
       !(await page.isVisible("#groupLine")) &&
         /Genesis 1–4: 6 questions/.test(await page.textContent("#devotionHint")),
     );
+    await page.click('[data-readmode="plain"]');
+    await page.waitForTimeout(500);
+    says(
+      "Bible only keeps the study's questions, and puts the other study helps away",
+      (await page.isVisible("#triviaBtn")) &&
+        (await page.isVisible("#devotionBox")) &&
+        !(await page.isVisible("#journalBox")),
+    );
+    await page.click('[data-readmode="study"]');
+    await page.waitForTimeout(500);
     await page.click("#devotionBox > summary");
     says(
       "the row of buttons on top doesn't cover the first line",

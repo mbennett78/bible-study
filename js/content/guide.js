@@ -130,7 +130,7 @@ export const QUICK_GUIDE = [
   { icon: "📖", title: "Reading", tips: [
     "Tap Read at the bottom. It opens right where you left off. After an hour with nobody using it, the app goes back to Home, and Read still opens your place. To pick a book and chapter, tap Read the Bible on Home, or the wide Books button at the top (on an iPad, the name at the top, like Genesis 12). The arrows beside it go to the next or last chapter.",
     "The app always remembers your place. Close it any time; it opens right where you left off.",
-    "Bible only shows just the words. Study Bible adds four buttons above the passage: Setting the stage, Background, Cross-references, and When and where (with maps).",
+    "Bible only shows just the words, and a Bible study's own questions if you're on one. Study Bible adds four buttons above the passage: Setting the stage, Background, Cross-references, and When and where (with maps).",
     "Jump to another passage opens a second passage in a tab, so your place stays one tap away.",
     "▶ Read aloud reads the chapter to you. More ▾ has the speed and a sleep timer.",
     "🔍 at the top finds a verse: type a few words you remember, or a reference like John 3:16.",

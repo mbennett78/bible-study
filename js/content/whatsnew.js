@@ -5,6 +5,7 @@ export const NEWS = [
     id: "2026-12-26",
     title: "What's new this week",
     items: [
+      "📓 A journal for each Bible study: tap ＋ Write my answer under any question, or ✏️ By hand, and it's kept in that study's own journal on the Journal page, ready to print. The first devotionals are rewritten too, with more to guide you from one question to the next.",
       "🗺️ Your study path is easier to find: while you read in a Bible study, tap the colored line at the top, or See what I've completed at the end. It opens your path at that chapter. Choose Check it off there to check chapters off, or take a check away. Each study also has a short welcome.",
       "🧒 Kids' Bible in one tap: while you're reading, tap Adult at the top, beside the book's name, and pick Kids' Bible. Pick Adult Bible there to go right back to your own look and place.",
       "🧭 New names for the four Bible studies: The Great Commandments, Walking Through Time, Heart, Mind and Soul, and Through Their Eyes. Your place and your answers are just as you left them. The thinking questions now come after a few chapters that go together, with only a Quick check in between.",
