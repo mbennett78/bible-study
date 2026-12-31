@@ -97,7 +97,7 @@ const waterPoured = () => at(CARMEL,
 );
 const FIRE = 13;
 const FALLS = 2.4;
-const flame = (x, y, size, opts) => put("altar_flame", x, y, size, { ...air, ...opts });
+const flame = (x, y, size, opts) => put("big_flame", x, y, size, { ...air, ...opts });
 const burns = (t) => (t < FALLS + 0.2 ? 0 : t < 7.5 ? 1 : t < 9.6 ? 0.55 : 0);
 const fireFalls = () => [
   backdrop("hills_dusk"),
@@ -160,7 +160,7 @@ const windQuakeFire = () => [
     ...ROCKS.map(([x, y, size, dx, dy, start]) => put("loose_stone", x, y + size / 2, size, { ...air, ...still, pace: "linear", around: [x, y], held: [dx, dy, 1, 1, 90], at: timeline(SHAKES)([0, start - MOMENT, ...fromTo(start, start + 1.4, 10), SHAKES], (t) => { const f = Math.min(1, Math.max(0, (t - start) / 1.4)); return [dx * f, dy * f * f, t < start ? 0 : 1, 1, dx * 3 * f]; }) })),
     ...[0.6, 2, 3.4].map((start) => paint(WIND, { pace: "linear", held: [0, 0, 0], at: timeline(SHAKES)([0, start, start + 0.7, start + 1.4, SHAKES], (t) => [t <= start ? -60 : t < start + 1 ? 90 : 250, 0, t === start + 0.7 ? 1 : 0]) })),
   ], shaking(SHAKES, 5.4, 8)),
-  together([[34, 92], [92, 70], [262, 74], [326, 96]].map(([x, size], n) => put("altar_flame", x, 206, size, { ...air, flip: n % 2 === 1, loop: n % 2 ? "sway" : "flicker", wait: n * 0.3 })), { ...seen(SHAKES, 8.4) }),
+  together([[34, 92], [92, 70], [262, 74], [326, 96]].map(([x, size], n) => put("big_flame", x, 206, size, { ...air, flip: n % 2 === 1, loop: n % 2 ? "sway" : "flicker", wait: n * 0.3 })), { ...seen(SHAKES, 8.4) }),
 ];
 const PLOWS = 12;
 // The cloak hangs from [x, y]; `at` swings, drops or throws it.

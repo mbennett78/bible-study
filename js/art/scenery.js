@@ -135,7 +135,7 @@ export const lick = (x, y, w, h, bend) => {
   const p = (dx, up) => `${(x + dx * w + bend * up * up * w).toFixed(1)} ${(y - up * h).toFixed(1)}`;
   return `M${p(-0.8, 0)} C ${p(-1.35, 0.22)}, ${p(-1.1, 0.42)}, ${p(-0.55, 0.58)} C ${p(-0.1, 0.72)}, ${p(-0.35, 0.86)}, ${p(0.1, 1)} C ${p(0.25, 0.86)}, ${p(0.75, 0.78)}, ${p(0.7, 0.56)} C ${p(1.0, 0.62)}, ${p(1.05, 0.7)}, ${p(1.0, 0.76)} C ${p(1.5, 0.5)}, ${p(1.45, 0.2)}, ${p(0.85, 0)} Z`;
 };
-export const flames = (x, y, s = 1) => place(x, y, s, `<image href="img/kids/altar_flame.webp" x="-60" y="-89" width="117" height="117"/>`);
+export const flames = (x, y, s = 1) => place(x, y, s, `<image href="img/kids/big_flame.webp" x="-44" y="-93" width="88" height="95.5"/>`);
 
 // A low table with bread and a cup.
 export const bareTable = (x, y, w) => `<image href="img/kids/low_table.webp" x="${x - w / 2}" y="${y - w * 0.18}" width="${w}" height="${w * 0.27}" preserveAspectRatio="none"/>`;

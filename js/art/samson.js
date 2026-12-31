@@ -162,7 +162,7 @@ const gates = () => {
   return [
     backdrop("hills_night"),
     paint(Array.from({ length: 24 }, (_, i) => `<circle cx="${(i * 131 + 9) % 352}" cy="${4 + ((i * 29) % 27)}" r="${0.7 + (i % 3) * 0.4}" fill="#fff8dc"/>`).join(""), { loop: "twinkle" }),
-    paint(`<path d="M118 200 C 170 176, 206 134, 262 128 C 306 126, 336 140, 366 152 V 204 H 118 Z" fill="#34472f"/><path d="M118 200 C 170 176, 206 134, 262 128 C 306 126, 336 140, 366 152" fill="none" stroke="#4b6240" stroke-width="3"/>`),
+    paint(`<image href="img/kids/night_hill.webp" x="0" y="0" width="360" height="202.7"/>`),
     walking(GATES, [paint(gate(40, 138)), strong(40, 118, { y: 196, loop: "" })], places, { step: 0.6, hop: 3 }),
   ];
 };

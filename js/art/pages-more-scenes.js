@@ -5954,11 +5954,11 @@ const MORE_SCENES = {
       [
         5,
         "The LORD comes down to see the city and the tower that the people are building.",
-        "desert_road_dawn",
+        "wilderness_desert_road",
         [
-          ["man_green", 70, 108, { bows: true }],
-          ["man_blue", 290, 108, { ...LEFT, talks: true }],
-          ["youth_rust", 326, 94, LEFT],
+          ["man_lays_bricks", 64, 88, { bows: true }],
+          ["man_lifts_brick", 262, 92, { ...LEFT, comes: 1 }],
+          ["woman_carries_clay", 322, 96, { ...LEFT, comes: 1, start: 1.6 }],
         ],
         { light: 180, behind: TOWER },
       ],
@@ -5967,11 +5967,12 @@ const MORE_SCENES = {
         "So they stop building. God sends them out to live all over the earth.",
         "wilderness_desert_road",
         [
-          ["man_green", 64, 108, { comes: 1 }],
-          ["young_woman_standing_gold", 124, 104, { comes: 1 }],
-          ["camel", 208, 96, { comes: -1, start: 4.5 }],
-          ["joshua", 302, 110, { comes: -1 }],
+          ["man_green", 74, 108, { ...LEFT, goes: -1, start: 2 }],
+          ["young_woman_standing_gold", 134, 104, { ...LEFT, goes: -1, start: 2.6 }],
+          ["camel", 306, 96],
+          ["joshua", 232, 110],
         ],
+        { behind: `<g transform="translate(74 76) scale(.55)">${TOWER}</g>` },
       ],
       [
         9,
@@ -6005,7 +6006,7 @@ const MORE_SCENES = {
       [
         3,
         "“Come, let us make bricks,” they say. They want to build a city, with a tower that reaches up to the sky.",
-        "desert_road_dawn",
+        "egypt_brickyard",
         [
           ["joshua", 64, 114, { talks: true }],
           ["man_lays_bricks", 172, 100, { y: 190, bows: true }],

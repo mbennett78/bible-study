@@ -48,12 +48,12 @@ const kingIsAfraid = () => ({
 });
 
 // The brickyard: one lays bricks, others carry them and the clay, and the overseer gives orders.
-const WORKS = 13;
-const effort = (start, beat) => timeline(WORKS)(fromTo(0, WORKS, WORKS * 6), (t) => {
+export const WORKS = 13;
+export const effort = (start, beat) => timeline(WORKS)(fromTo(0, WORKS, WORKS * 6), (t) => {
   const s = (((t - start) % beat) + beat) % beat / beat; // down to the wall, a while there, and back
   return [0, 0, 1, 1, 5.5 * (ease(s * 3) - ease((s - 0.55) * 3))];
 });
-const carries = (name, [from, to], y, size, [start, end], options = {}) =>
+export const carries = (name, [from, to], y, size, [start, end], options = {}) =>
   walking(WORKS, [put(name, from, y, size, { ...STILL, ...options })], [[start, from, y], [end, to, y]], { step: 0.72, hop: 1.1, held: [(to - from) / 2, 0] });
 export const makingBricks = () => ({
   seconds: WORKS,

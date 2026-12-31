@@ -1,5 +1,6 @@
 // Moses and Pharaoh (Exodus 5 to 12): the troubles that come to Egypt, the first Passover, and the way out.
 import { backdrop, inTurn, paint, put, someone, storybook, together } from "./picture-book.js";
+import { WORKS, effort } from "./baby-moses.js";
 import { fromTo, MOMENT, onFoot, puff, splash, timeline, walking } from "./real-motion.js";
 import { beam, shadow, shine, table } from "./scenery.js";
 
@@ -15,16 +16,14 @@ const before = (pharaoh, moses = "moses_staff_solemn", look = {}) => palace(
 );
 
 /* ---------- Bricks without straw ---------- */
-const brick = (x, y) => `<path d="M${x} ${y} h22 v11 h-22 Z" fill="#b98352" stroke="#6b4526" stroke-width="1.4"/><path d="M${x + 4} ${y + 4} l5 1 M${x + 13} ${y + 7} l5 -1" stroke="#e0bb74" stroke-width="1.2"/>`;
-const BRICKS = [0, 1, 2, 3].flatMap((row) => Array.from({ length: 5 - row }, (_, i) => brick(4 + row * 11 + i * 22, 183 - row * 11))).join("");
-const STRAW = `<g stroke="#c39a3f" stroke-width="2.2" stroke-linecap="round">${Array.from({ length: 11 }, (_, i) => `<path d="M${-15 + i * 3} ${6 - (i % 3) * 2} L ${-11 + i * 2.2} ${-15 - (i % 4) * 2}"/>`).join("")}</g><path d="M-13 -4 Q 0 0 14 -4" stroke="#8a5f2a" stroke-width="3" fill="none" stroke-linecap="round"/>`;
 const STUBBLE = `<g stroke="#c9a04a" stroke-width="2" stroke-linecap="round">${[[206, 190], [232, 178], [262, 192], [292, 182], [322, 194], [344, 180]].map(([x, y]) => `<path d="M${x} ${y} l-4 -9 M${x + 3} ${y} l0 -12 M${x + 6} ${y} l4 -9"/>`).join("")}</g>`;
-const HAUL = 13;
-const gatherStraw = () => at("wilderness_desert_road",
-  paint(BRICKS), paint(STUBBLE),
-  ...[["man_blue_sad", 338, 194, 108, 0.4], ["youth_rust_sad", 286, 184, 92, 1.2], ["man_green_sad", 402, 190, 106, 0.8]].map(([name, x, y, size, start]) =>
-    walking(HAUL, [put(name, x, y, size, { ...LEFT, ...still }), paint(`<g transform="translate(${x - 12} ${y - size * 0.32})">${STRAW}</g>`)], [[start, x, y], [start + 9, x - 166, y]], { step: 0.78, hop: 1.2, held: [-110, 0] }),
-  ),
+const HAUL = WORKS;
+const gatherStraw = () => at("egypt_brickyard",
+  paint(STUBBLE),
+  put("man_lays_bricks", 74, 196, 96, { loop: "", at: effort(0.6, 3.8), pace: "linear", around: [42, 196] }),
+  put("egyptian_overseer", 326, 160, 72, { ...LEFT, loop: "nod" }),
+  walking(HAUL, [put("man_carries_straw", 400, 192, 112, { ...LEFT, ...still })], [[0.4, 400, 192], [9.8, 194, 192]], { step: 0.78, hop: 1.2, held: [-150, 0] }),
+  walking(HAUL, [put("man_carries_straw", 400, 166, 74, { ...LEFT, ...still })], [[2.4, 400, 166], [HAUL - 0.6, 244, 166]], { step: 0.8, hop: 0.9, held: [-120, 0] }),
 );
 
 /* ---------- The staffs ---------- */
@@ -199,7 +198,7 @@ const PAGES = {
   ],
   "EXO.6": [
     { from: 1, words: "“Now you will see what I will do to Pharaoh,” the LORD tells Moses. God has heard His people, and He remembers His promise.", seconds: 11, parts: at("desert_road_dawn", paint(beam(180, 190), { loop: "glow" }), someone("moses_staff_solemn", 180, { size: 126 })) },
-    { from: 9, words: "Moses tells the people. But they are so tired and so sad that they do not listen.", seconds: 10, parts: at("wilderness_desert_road", paint(BRICKS), someone("moses_staff_worried", 152, { size: 118 }), someone("man_blue_sad", 226, { size: 104, ...LEFT }), someone("young_woman_crying_rust", 284, { size: 102, mood: "cry", ...LEFT }), someone("youth_rust_sad", 336, { size: 92, ...LEFT })) },
+    { from: 9, words: "Moses tells the people. But they are so tired and so sad that they do not listen.", seconds: 10, parts: at("egypt_brickyard", someone("moses_staff_worried", 152, { size: 118 }), someone("man_blue_sad", 226, { size: 104, ...LEFT }), someone("young_woman_crying_rust", 284, { size: 102, mood: "cry", ...LEFT }), someone("youth_rust_sad", 336, { size: 92, ...LEFT })) },
   ],
   "EXO.7": [
     { from: 10, words: "Aaron throws down his staff in front of Pharaoh, and it becomes a snake!", seconds: 10, parts: palace(someone("moses_staff_solemn", 48, { size: 114 }), someone("elder_red", 112, { size: 112 }), put("serpent", 194, 196, 72, { ...LEFT, loop: "breathe" }), someone("pharaoh_troubled", 292, { size: 124, ...LEFT })) },

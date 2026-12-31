@@ -353,7 +353,7 @@ const OLD_TESTAMENT = {
         "Two angels come to the city of Sodom in the evening. Lot asks them to stay at his house.",
         "ancient_fortress_gate",
         [
-          ["man_blue", 112, 112, { bows: true, start: 5 }],
+          ["simeon", 112, 112, { bows: true, start: 5 }],
           ["young_man_standing_gold", 212, 114, { ...LEFT, comes: 1 }],
           ["young_man_standing_blue", 280, 114, { ...LEFT, comes: 1 }],
         ],
@@ -362,7 +362,7 @@ const OLD_TESTAMENT = {
         3,
         "Lot makes a big meal for them. He bakes bread, and they eat together.",
         "home_night",
-        [...seated(["man_blue", 84, { talks: true }], ["young_man_standing_gold", 210], ["young_man_standing_blue", 276, LEFT]), feast()],
+        [...seated(["simeon", 84, { talks: true }], ["young_man_standing_gold", 210], ["young_man_standing_blue", 276, LEFT]), feast()],
       ],
       [
         12,
@@ -371,7 +371,7 @@ const OLD_TESTAMENT = {
         [
           ["young_man_standing_gold", 80, 112, { talks: true }],
           ["young_man_standing_blue", 146, 112, { talks: true, start: 3 }],
-          ["man_blue_sad", 246, 110, LEFT],
+          ["simeon_worried", 246, 110, LEFT],
         ],
       ],
       [
@@ -380,7 +380,7 @@ const OLD_TESTAMENT = {
         "desert_road_dawn",
         [
           ["young_man_standing_gold", 60, 112, { comes: -1 }],
-          ["man_blue_sad", 122, 110, { comes: -1 }],
+          ["simeon_worried", 122, 110, { comes: -1 }],
           ["young_woman_standing_rust", 184, 108, { comes: -1 }],
           ["girl_standing", 236, 88, { comes: -1 }],
           ["girl_scared", 278, 88, { comes: -1 }],
@@ -392,7 +392,7 @@ const OLD_TESTAMENT = {
         "The angels tell them to run for their lives. They must not look back, and they must not stop!",
         "desert_road_dawn",
         [
-          ["man_blue", 230, 112, { comes: -1 }],
+          ["simeon", 230, 112, { comes: -1 }],
           ["girl_scared", 164, 88, { comes: -1 }],
           ["girl_standing", 112, 88, { comes: -1 }],
         ],
@@ -402,7 +402,7 @@ const OLD_TESTAMENT = {
         "The mountains are too far away for Lot. He asks if he may run to a little town nearby, and the angel says yes.",
         "desert_hills",
         [
-          ["man_blue_sad", 128, 112, { talks: true }],
+          ["simeon_worried", 128, 112, { talks: true }],
           ["girl_scared", 68, 86],
           ["young_man_standing_gold", 232, 114, { ...LEFT, talks: true, start: 5 }],
         ],
@@ -412,7 +412,7 @@ const OLD_TESTAMENT = {
         "When the sun comes up, Lot is at the little town. It is called Zoar.",
         "village_road",
         [
-          ["man_blue", 150, 112, { comes: -1 }],
+          ["simeon", 150, 112, { comes: -1 }],
           ["girl_standing", 96, 88, { comes: -1 }],
           ["girl_scared", 52, 86, { comes: -1 }],
         ],
