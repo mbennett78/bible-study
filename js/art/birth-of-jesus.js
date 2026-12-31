@@ -4,11 +4,10 @@ import { seenFrom } from "./camera.js";
 import { downTheRoad, GREEN_ROAD } from "./on-the-road.js";
 import { backdrop, changes, paint, put, someone, storybook, together } from "./picture-book.js";
 import { fromTo, timeline, walking } from "./real-motion.js";
-import { beam, shaded, shine } from "./scenery.js";
+import { beam, shine } from "./scenery.js";
 
 const air = { shade: false };
 const LEFT = { flip: true };
-const INK = "#5b2e16";
 const shows = (start, end) => ({ [`0-${start}`]: [0, 0, 0], [`${end}-100`]: [0, 0, 1] });
 const leaves = (start, end) => ({ [`0-${start}`]: [0, 0, 1], [`${end}-100`]: [0, 0, 0] });
 // An angel in a light that grows; with `goes`, both fade away again near the end of the page.
@@ -23,11 +22,10 @@ const comes = (seconds, people, y = 190) =>
 
 // The small golden altar in the temple, with incense burning on it.
 const ALTAR = [186, 166];
-const goldAltar = (x, y) => shaded(["#ffe08a", "#e2aa3a", "#a8741f"], (gold) =>
-  `<g transform="translate(${x} ${y})" stroke="${INK}" stroke-width="2" stroke-linejoin="round"><path d="M-17 0 L -15 -40 H 15 L 17 0 Z" fill="${gold}"/><path d="M-21 -40 L -21 -52 L -15 -46 H 15 L 21 -52 V -40 Z" fill="${gold}"/><path d="M-20 0 H 20 V 6 H -20 Z" fill="${gold}"/><path d="M-10 -8 V -32 H 10 V -8 Z" fill="none" stroke-width="1.4"/><path d="M-9 -46 C -6 -52, 6 -52, 9 -46 Z" fill="#e2622a" stroke-width="1.2"/></g>`);
+const goldAltar = put("incense_altar", ALTAR[0], ALTAR[1] + 8, 96, { loop: "", shade: false });
 // Its smoke: soft wisps, one after another, that widen as they rise.
 const incense = (seconds) => {
-  const [x, y] = [ALTAR[0], ALTAR[1] - 52];
+  const [x, y] = [ALTAR[0], ALTAR[1] - 60];
   const [long, every] = [4.4, 0.8]; // each has two wisps, one a little after the other
   return Array.from({ length: Math.floor(seconds / every) }, (_, i) => {
     const start = i * every;
@@ -43,7 +41,7 @@ const incense = (seconds) => {
     });
   });
 };
-const temple = (seconds) => [backdrop("ancient_temple_interior"), paint(goldAltar(...ALTAR)), ...incense(seconds)];
+const temple = (seconds) => [backdrop("ancient_temple_interior"), goldAltar, ...incense(seconds)];
 
 // Stars high in the sky, two halves that shine in turn.
 const stars = (half) => Array.from({ length: 17 }, (_, i) => `<circle cx="${(i * 131 + half * 67 + 9) % 352}" cy="${4 + ((i * 29 + half * 13) % 27)}" r="${0.7 + (i % 3) * 0.4}" fill="#fff8dc"/>`).join("");

@@ -177,7 +177,7 @@ const westWind = () => at("nile_shore", paint(BARE), ...swarmPasses(-1), wind(-1
 const lightInside = () => at("home_room",
   paint(shine(180, 112, 170, "#ffe9a8", 0.7), { loop: "glow" }),
   someone("man_green", 58, { ...air, size: 108 }), someone("girl_joyful", 118, { ...air, size: 82 }), someone("young_woman_joyful_plum", 306, { ...air, size: 106, flip: true }), someone("boy_standing", 246, { ...air, size: 82, flip: true }),
-  paint(table(182, 198, 128)), put("oil_lamp", 182, 176, 36, { ...air, ...still }), paint(shine(182, 154, 34, "#ffd978", 0.9), { loop: "flicker" }),
+  put("lamp_on_table", 182, 198, 96, { ...air, ...still }), paint(shine(182, 154, 34, "#ffd978", 0.9), { loop: "flicker" }),
 );
 
 /* ---------- Out of Egypt ---------- */
@@ -233,7 +233,7 @@ const PAGES = {
   "EXO.12": [
     { from: 3, words: "God tells His people how to be safe. Each family chooses a lamb, a perfect one.", seconds: 10, parts: at("home_room", someone("father_red", 92, { size: 116 }), someone("boy_standing", 168, { size: 84 }), put("lamb", 226, 194, 58, LEFT), someone("young_woman_standing_plum", 298, { size: 108, ...LEFT })) },
     { from: 7, words: "They put some of the lamb’s blood around the door. God will see it, and He will pass over that house.", seconds: 10, parts: at("passover_doorway") },
-    { from: 8, words: "That night they eat quickly, with their sandals on, ready to go. This meal is called the Passover.", seconds: 11, parts: [backdrop("home_night"), someone("father_red", 58, { ...air, size: 110 }), someone("girl_standing", 122, { ...air, size: 80 }), someone("man_green", 270, { ...air, size: 108, flip: true }), someone("youth_rust", 212, { ...air, size: 86, flip: true }), paint(table(170, 198, 250)), put("flatbread_plate", 170, 176, 46, { ...air, ...still }), someone("young_woman_standing_plum", 322, { size: 104, flip: true })] },
+    { from: 8, words: "That night they eat quickly, with their sandals on, ready to go. This meal is called the Passover.", seconds: 11, parts: [backdrop("home_night"), someone("father_red", 58, { ...air, size: 110 }), someone("girl_standing", 122, { ...air, size: 80 }), someone("man_green", 270, { ...air, size: 108, flip: true }), someone("youth_rust", 212, { ...air, size: 86, flip: true }), paint(table(170, 198, 250)), someone("young_woman_standing_plum", 322, { size: 104, flip: true })] },
     { from: 29, words: "At midnight there is loud crying in Egypt, for in every home someone has died. God’s people are safe.", seconds: 11, parts: [backdrop("passover_mourning", { hush: true })], gentle: [backdrop("passover_doorway", { hush: true })] },
     { from: 31, words: "Pharaoh calls for Moses and Aaron in the night. “Get up, leave my people!” he says. “Go, worship the LORD as you have requested.”", seconds: 10, parts: [...palace(someone("elder_red", 54, { size: 112 }), someone("moses_staff_solemn", 122, { size: 120 })), paint(shadow(0.5)), paint(shine(280, 120, 90, "#ffd98c", 0.6), { loop: "flicker" }), someone("pharaoh_troubled", 282, { size: 124, ...LEFT })] },
     { from: 37, words: "God’s people walk out of Egypt with their children, their animals and their bread. After 430 years, they are free!", seconds: MARCH, parts: marchOut() },

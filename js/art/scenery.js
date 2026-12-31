@@ -138,8 +138,9 @@ export const lick = (x, y, w, h, bend) => {
 export const flames = (x, y, s = 1) => place(x, y, s, `<image href="img/kids/altar_flame.webp" x="-60" y="-89" width="117" height="117"/>`);
 
 // A low table with bread and a cup.
-export const table = (x, y, w = 200) => `<path d="M${x - w / 2} ${y - 26} h${w} v9 h-${w} Z" fill="#a86d3c" ${line}/><path d="M${x - w / 2 + 16} ${y - 17} v17 M${x + w / 2 - 16} ${y - 17} v17" stroke="#7a4c28" stroke-width="7"/>
-  <ellipse cx="${x - 24}" cy="${y - 32}" rx="17" ry="8" fill="#d9a05a" ${line}/><path d="M${x - 32} ${y - 35} l5 4 M${x - 24} ${y - 37} l5 4" stroke="#a86d3c" stroke-width="1.6"/><path d="M${x + 18} ${y - 46} h16 c 0 11, -3 12, -6 13 v5 h5 h-14 h5 v-5 c -3 -1, -6 -2, -6 -13 Z" fill="#c9853c" ${line}/>`;
+export const bareTable = (x, y, w) => `<image href="img/kids/low_table.webp" x="${x - w / 2}" y="${y - w * 0.18}" width="${w}" height="${w * 0.27}" preserveAspectRatio="none"/>`;
+export const table = (x, y, w = 200) =>
+  `${bareTable(x, y, w)}<image href="img/kids/flatbread_plate.webp" x="${x - 46}" y="${y - w * 0.18 - 26}" width="42" height="42"/><image href="img/kids/cup_wine.webp" x="${x + 16}" y="${y - w * 0.18 - 9}" width="20" height="20"/>`;
 
 // Rows of ripe grain.
 export const grain = (y = 160) => Array.from({ length: 26 }, (_, i) => `<path d="M${i * 14.4 + 3} ${y + (i % 3) * 5 + 26} q ${(i % 2) * 6 - 3} -20 ${(i % 2) * 6 - 2} -36" fill="none" stroke="#c9962e" stroke-width="2.6"/><ellipse cx="${i * 14.4 + 1 + (i % 2) * 6}" cy="${y + (i % 3) * 5 - 14}" rx="3.6" ry="8.5" fill="#edc04f" stroke="#a97a1f" stroke-width="1"/>`).join("");
