@@ -29,7 +29,7 @@ export function usualGroup(id) {
   const groups = new Set(pathChapters(id).map((c) => groupAt(id, c.book, c.chapter)));
   const sizes = [...groups].map((g) => g.chapters.length).sort((a, b) => a - b);
   const at = (part) => sizes[Math.floor(sizes.length * part)];
-  return `${at(0.1)} to ${at(0.75)}`;
+  return `${at(0.1)} to ${at(0.9)}`;
 }
 
 // How many chapters a day finish a study in a year.
