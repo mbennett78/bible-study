@@ -28,6 +28,40 @@ const templeRoof = `<g stroke="#7a5530" stroke-width="1.6" stroke-linejoin="roun
 
 export const GROWING = {
   ...GROWING_GOSPELS,
+  "1KI.8": {
+    pages: [
+      [
+        22,
+        "Solomon prays in front of all the people. There is no God like the LORD! Even the highest heavens are too small to hold Him.",
+        "temple_courtyard",
+        [["solomon_kneeling", 180, 118]],
+        { light: 180 },
+      ],
+      [
+        28,
+        "He asks God to hear His people when they pray, and to forgive them.",
+        "temple_courtyard",
+        [
+          ["solomon_kneeling", 90, 114],
+          ["young_man_kneeling_rust", 196, 94, { ...LEFT, bows: true }],
+          ["old_man_joyful", 262, 106, { ...LEFT, bows: true, start: 2 }],
+          ["girl_standing", 320, 82, LEFT],
+        ],
+        { light: 90 },
+      ],
+      [
+        66,
+        "They keep a feast for many days. Then everyone goes home, so glad for all the good things the LORD has done.",
+        "hills_road",
+        [
+          ["man_green", 286, 108, { goes: 1, start: 3 }],
+          ["young_woman_joyful_gold", 214, 106, { goes: 1, start: 3 }],
+          ["boy_standing", 156, 82, { hops: true }],
+          ["old_man_joyful", 92, 108, { talks: true }],
+        ],
+      ],
+    ],
+  },
   "GEN.12": {
     pages: [
       [

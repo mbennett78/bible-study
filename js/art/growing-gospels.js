@@ -463,6 +463,16 @@ export const GROWING_GOSPELS = {
       ]],
     ],
   },
+  "MRK.14": {
+    pages: [
+      [31, "“Even if I have to die with You, I will never deny You,” Peter says. All the other friends say the same thing.", "hills_night", [
+        ["jesus_adult_solemn", 84, 122],
+        ["peter_open_sad", 172, 114, { ...LEFT, talks: true }],
+        ["andrew", 246, 106, { ...LEFT, talks: true, start: 5 }],
+        ["james_son_of_zebedee_worried", 310, 104, LEFT],
+      ]],
+    ],
+  },
   "ACT.3": {
     starts: { 6: 7 },
     pages: [
