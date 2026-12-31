@@ -55,8 +55,8 @@ const isBaptized = () => {
   return at("spring_pool",
     together([put(ANANIAS, 126, 200, 120, { ...air, ...still })], { held: [0, 0, 1, 1, 0, line(0)], at: timeline(DIPS)([0, DIPS], () => [0, 0, 1, 1, 0, line(0)]) }),
     together([put("paul_praying", 196, 198, 116, { ...air, ...still })], { held: [0, 0, 1, 1, 0, line(0)], at: timeline(DIPS)([0, 3, ...fromTo(3.1, 7.4, 14), DIPS], (t) => [0, down(t), 1, 1, 0, line(down(t))]) }),
-    ...[126, 196].map((x) => paint(`<path d="M${x - 42} ${LINE} q 10 -4 21 0 t 21 0 t 21 0 t 21 0" fill="none" stroke="#e8fbfb" stroke-width="2" stroke-linecap="round"/><path d="M${x - 30} ${LINE + 8} q 10 -3 20 0 t 20 0 t 20 0" fill="none" stroke="#d3f1f3" stroke-width="1.500" stroke-linecap="round"/>`, { loop: "drift" })),
-    ...[3.6, 6.4].map((start) => paint(`<ellipse cx="196" cy="${LINE + 2}" rx="34" ry="7" fill="none" stroke="#f2ffff" stroke-width="1.800"/>`, { around: [196, LINE + 2], held: [0, 0, 0], at: timeline(DIPS)([0, start, start + 0.2, start + 1.2, start + 2.6, DIPS], (t) => [0, 0, t > start && t < start + 1.3 ? 0.9 : 0, t <= start ? 0.8 : t < start + 1 ? 0.9 : t < start + 2 ? 1.6 : 2.2]) })),
+    ...[126, 196].map((x) => paint(`<path d="M${x - 42} ${LINE} q 10 -4 21 0 t 21 0 t 21 0 t 21 0" fill="none" stroke="#e8fbfb" stroke-width="1.200" opacity=".6" stroke-linecap="round"/><path d="M${x - 30} ${LINE + 8} q 10 -3 20 0 t 20 0 t 20 0" fill="none" stroke="#d3f1f3" stroke-width="1" opacity=".5" stroke-linecap="round"/>`, { loop: "drift" })),
+    ...[3.6, 6.4].map((start) => paint(`<ellipse cx="196" cy="${LINE + 2}" rx="34" ry="7" fill="none" stroke="#f2ffff" stroke-width="1.200"/>`, { around: [196, LINE + 2], held: [0, 0, 0], at: timeline(DIPS)([0, start, start + 0.2, start + 1.2, start + 2.6, DIPS], (t) => [0, 0, t > start && t < start + 1.3 ? 0.5 : 0, t <= start ? 0.8 : t < start + 1 ? 0.9 : t < start + 2 ? 1.6 : 2.2]) })),
   );
 };
 
