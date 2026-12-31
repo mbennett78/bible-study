@@ -1233,7 +1233,7 @@ const MORE_SCENES = {
         "Can trouble or danger or being hungry take us away from the love of Jesus? No!",
         "storm_sea",
         [["paul", 180, 108, { y: 172, shade: false }]],
-        { dark: 0.1, front: boat(180, 158, 1) + waves("storm_waves", 172) },
+        { dark: 0.1, behind: sail(180, 158, 1, "torn"), front: boat(180, 158, 1) + waves("storm_waves", 172) },
       ],
     ],
   },

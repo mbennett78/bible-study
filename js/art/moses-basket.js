@@ -52,11 +52,11 @@ export const sisterWatches = () => [
 ];
 export const princessSees = () => [
   backdrop("nile_shore"), put("palm_tree", 342, 158, 124, { loop: "sway" }), ...reeds([30, 116, 58]), ...floating(112, 113, 58), ...reeds([172, 120, 54]),
-  someone("esther", 232, { flip: true, size: 124 }), someone("servant_female_basket", 304, { flip: true, size: 108 }),
+  someone("pharaohs_daughter", 232, { flip: true, size: 124 }), someone("servant_female_basket", 304, { flip: true, size: 108 }),
 ];
 export const heIsCrying = () => [
   backdrop("nile_shore"), put("palm_tree", 334, 158, 124, { loop: "sway" }), ...reeds([92, 116, 62]), ...floating(148, 116, 76, { cries: true }), ...reeds([204, 118, 56]),
-  someone("esther_worried", 254, { flip: true, size: 130 }), ...reeds([36, 194, 84]),
+  someone("pharaohs_daughter_surprised", 254, { flip: true, size: 130 }), ...reeds([36, 194, 84]),
 ];
 
 // Cut reeds in a bundle on the floor, ready to weave.

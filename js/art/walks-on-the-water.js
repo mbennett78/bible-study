@@ -12,7 +12,8 @@ export const SECONDS = 12;
 /* ---------- The boat, the wind and the waves ---------- */
 const rider = ([name, x, y, size, options]) => put(name, x, y, size, { ...air, loop: "breathe", ...options });
 // A boat with people in it. They all rise and tip with the waves together.
-export const boatOf = (seconds, x, y, s, people, wild) => onTheWaves(seconds, [paint(sail(x, y, s)), ...people.map(rider), paint(boat(x, y, s))], wild);
+// The wind tears at the sail in a storm; on a quiet sea it is rolled up.
+export const boatOf = (seconds, x, y, s, people, wild) => onTheWaves(seconds, [paint(sail(x, y, s, wild(0) > 0.3 ? "torn" : "furled")), ...people.map(rider), paint(boat(x, y, s))], wild);
 // The waves close to us heave the other way.
 export const near = (seconds, wild, y = 166) =>
   together([paint(waves("storm_waves", y), { loop: "drift", wait: 8 })], { pace: "linear", held: [0, 0], at: timeline(seconds)(fromTo(0, seconds, seconds * 6), (t) => [0, -4 * wild(t) * Math.sin(t * 1.55 + 0.6)]) });

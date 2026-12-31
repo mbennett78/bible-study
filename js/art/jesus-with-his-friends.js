@@ -58,10 +58,10 @@ const inBoat = (names, x = 180, y = 166) => names.map(([name, dx, size, options]
 const sea = (names, { x = 180, behind = [], front = [], dark = 0 } = {}) => [
   backdrop("calm_sea"),
   ...(dark ? [night(dark)] : []),
-  paint(sail(x, 142, 0.95)),
+  paint(sail(x, 140, 1.08, "furled"), { loop: "float" }),
   ...behind,
   ...inBoat(names, x),
-  paint(boat(x, 138, 1.08), { loop: "float" }),
+  paint(boat(x, 140, 1.08), { loop: "float" }),
   ...front,
   paint(waves("calm_waves", 164), { loop: "drift", wait: 8 }),
   ...(dark ? [night(dark * 0.55)] : []),
@@ -87,7 +87,7 @@ const netOfFish = (x, y, w = 58, h = 26) => [
 ];
 
 const shore = (people) => [backdrop("lake_dawn"), ...people];
-const farBoat = (x = 250) => [put("peter", x - 24, 90, 46, { ...air, loop: "breathe" }), put("john_apostle", x + 18, 90, 44, { ...air, ...LEFT, loop: "breathe" }), together([paint(boat(x, 79, 0.56))], { held: [0, 0, 1, 1, 0, 98], at: timeline(11)([0, 11], () => [0, 0, 1, 1, 0, 98]) }),
+const farBoat = (x = 250) => [paint(sail(x, 79, 0.56, "furled")), put("peter", x - 24, 90, 46, { ...air, loop: "breathe" }), put("john_apostle", x + 18, 90, 44, { ...air, ...LEFT, loop: "breathe" }), together([paint(boat(x, 79, 0.56))], { held: [0, 0, 1, 1, 0, 98], at: timeline(11)([0, 11], () => [0, 0, 1, 1, 0, 98]) }),
   // The water comes up its side.
   paint(`<path d="M${x - 50} 98 q 12 -3 25 0 t 25 0 t 25 0 t 25 0 M${x - 62} 102 q 10 -2 20 0 M${x + 34} 103 q 12 -2 26 0" fill="none" stroke="#e6f4fb" stroke-width="1.5" stroke-linecap="round"/>`, { loop: "drift" })];
 const fire = (x, y = 194) => [paint(shine(x, y - 22, 46, "#ffcf7a", 0.7), { loop: "ember" }), put("campfire", x, y, 44, { ...air, loop: "flicker" })];
@@ -120,7 +120,7 @@ const ROW = 11;
 const rows = () => [
   backdrop("calm_sea"),
   walking(ROW, [
-    paint(sail(200, 142, 0.9)), ...inBoat([["andrew", -52, 82, LEFT], ["john_apostle", -4, 84, LEFT], ["thomas_red", 46, 80, LEFT]], 200), paint(boat(200, 138, 1)),
+    paint(sail(200, 140, 1, "furled")), ...inBoat([["andrew", -52, 82, LEFT], ["john_apostle", -4, 84, LEFT], ["thomas_red", 46, 80, LEFT]], 200), paint(boat(200, 140, 1)),
     paint(`<path d="M284 142 Q 300 150 312 158" fill="none" stroke="#c9a66b" stroke-width="2.6"/>`), ...netOfFish(350, 172, 46, 22),
   ], [[0.2, 200, 170], [10, 140, 170]], { step: 1.1, hop: 1.4, held: [-40, 0] }),
   paint(waves("calm_waves", 164), { loop: "drift", wait: 8 }),
