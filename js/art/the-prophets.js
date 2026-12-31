@@ -5,7 +5,7 @@ import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { DESERT_ROAD, GREEN_ROAD, downTheRoad } from "./on-the-road.js";
 import { onFoot, flying, fromTo, timeline, walking } from "./real-motion.js";
 import { rainAndGrass } from "./sky-and-weather.js";
-import { beam, dreamEdge, flames, rain, shadow, shine, waves } from "./scenery.js";
+import { beam, dreamEdge, rain, shadow, shine, waves } from "./scenery.js";
 
 const still = { loop: "" };
 const LEFT = { flip: true };
@@ -95,11 +95,12 @@ export const greatTree = { seconds: FALLS, parts: [
   backdrop("green_pasture"),
   paint(STUMP, { pace: "linear", held: [0, 0, 1], at: timeline(FALLS)([0, 6.2, 6.31, FALLS], (t) => [0, 0, t > 6.3 ? 1 : 0]) }),
   // It grows, shakes as it is chopped, and comes down; the stump stays, so the bottom of the trunk is cut away.
-  together([put("fruit_tree", 184, 182, 158, { ...still, shade: false })], { pace: "linear", around: [184, 156], held: [0, 0, 0], at: timeline(FALLS)(fromTo(0, FALLS, 72), (t) => {
+  together([put("fruit_tree", 184, 188, 206, { ...still, shade: false })], { pace: "linear", around: [184, 156], held: [0, 0, 0], at: timeline(FALLS)(fromTo(0, FALLS, 72), (t) => {
     const s = between(t, 6.3, 8.4) ** 3;
     const settles = t > 8.4 && t < 9 ? -3 * Math.sin((t - 8.4) * 5.2) : 0;
     return [6 * s, -20 * s, 1 - between(t, 9.6, 10.6), 0.62 + 0.38 * smooth(between(t, 0, 4)), t < 5 ? 0.7 * Math.sin(t * 2) : t < 6.3 ? 1.6 * Math.sin(t * 16) : 84 * s + settles, t < 6.3 ? 230 : 156];
   }) }),
+  put("goat", 62, 184, 56, { loop: "breathe" }), put("cow", 306, 186, 74, { ...LEFT, loop: "breathe" }),
   paint(dreamEdge),
 ] };
 
@@ -148,15 +149,15 @@ export const fourBeasts = { seconds: 12, hush: true, parts: [
   paint(waves("storm_waves", 146)),
 ] };
 
-// "A throne like flames of fire", and lights all around it, more than anyone can count. Nobody is drawn on it.
+// "A throne like flames of fire", and more angels than anyone can count. Nobody is drawn on it.
+const throneFlame = (x, tall, side = 1) => `<image href="img/kids/big_flame.webp" x="${-tall * 0.46}" y="${-tall}" width="${tall * 0.92}" height="${tall}" transform="translate(${x} 104) scale(${side} 1)"/>`;
+const angels = (many, y, size, shift = 0) => Array.from({ length: many }, (_, i) => `<image href="img/kids/angel_standing_serious.webp" x="${-size / 2}" y="${y - size}" width="${size}" height="${size}" transform="translate(${shift + ((i + 0.5) * 360) / many} 0)${i >= many / 2 ? " scale(-1 1)" : ""}"/>`).join("");
 export const throneOfFire = { seconds: 12, hush: true, parts: [
-  backdrop("desert_night"),
-  paint(shadow(0.3)),
-  paint(shine(180, 104, 130, "#ffd98a", 0.75), { loop: "glow" }),
-  paint(Array.from({ length: 90 }, (_, i) => `<circle cx="${(4 + ((i * 217.5) % 352)).toFixed(1)}" cy="${(10 + ((i * 103.3) % 118)).toFixed(1)}" r="${0.9 + (i % 4) * 0.4}" fill="#fff3c8"/>`).join(""), { loop: "twinkle" }),
-  paint(flames(140, 170, 0.8), { loop: "flicker" }), paint(flames(220, 170, 0.8), { loop: "flicker", wait: 0.4 }),
-  paint(`<g stroke="#a8741f" stroke-width="2" stroke-linejoin="round"><path d="M150 168 V 74 C 150 48, 210 48, 210 74 V 168 Z" fill="#ffe08a"/><path d="M160 122 V 78 C 160 62, 200 62, 200 78 V 122 Z" fill="#fff4cf"/><path d="M140 124 h80 v14 h-80 Z" fill="#ffd45a"/><path d="M144 138 h72 v30 h-72 Z" fill="#f6c14b"/><path d="M130 168 h100 v10 h-100 Z" fill="#ffe08a"/></g>`),
-  paint(flames(180, 186, 0.55), { loop: "flicker", wait: 0.8 }),
+  backdrop("heaven"),
+  paint(throneFlame(136, 46) + throneFlame(224, 46, -1), { loop: "flicker" }),
+  paint(throneFlame(114, 34) + throneFlame(246, 34, -1), { loop: "sway" }),
+  paint(angels(14, 142, 40) + angels(11, 166, 52, 4)),
+  paint(angels(8, 197, 68)),
 ] };
 
 // "One like the Son of Man", with the clouds of heaven. Jesus used this name for Himself (Mark 14:62).
@@ -164,7 +165,7 @@ export const withTheClouds = { seconds: 12, hush: true, parts: [
   backdrop("desert_night"),
   paint(shine(180, 84, 150, "#fff3c8", 0.95), { loop: "glow" }),
   together([
-    put("jesus", 180, 142, 104, { ...still, shade: false }),
-    put("white_cloud", 122, 148, 78, { ...still, shade: false }), put("white_cloud", 238, 148, 78, { ...still, shade: false }), put("white_cloud", 180, 160, 92, { ...still, shade: false }),
+    put("jesus", 180, 156, 124, { ...still, shade: false }),
+    put("white_cloud", 122, 180, 84, { ...still, shade: false }), put("white_cloud", 238, 180, 84, { ...still, shade: false }), put("white_cloud", 180, 192, 96, { ...still, shade: false }),
   ], { around: [180, 100], held: [0, 0, 1, 1], at: timeline(12)([0, 0.4, 5.4, 12], (t) => [0, t < 1 ? -26 : 0, 1, t < 1 ? 0.75 : 1]) }),
 ] };

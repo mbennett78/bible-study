@@ -2,7 +2,7 @@
 // Jonathan climbs the cliff, and David gets away from Saul.
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { MOMENT, fromTo, puff, shaking, timeline, walking } from "./real-motion.js";
-import { downTheRoad, GREEN_ROAD } from "./on-the-road.js";
+import { DESERT_ROAD, downTheRoad, GREEN_ROAD } from "./on-the-road.js";
 import { cityWall, shaded, shadow, shine, starlight } from "./scenery.js";
 
 const LEFT = { flip: true };
@@ -39,17 +39,26 @@ export const idolFalls = () => {
 const WHEEL = (x) => `<image href="img/kids/cart_wheel.webp" x="${x - 19}" y="153" width="38" height="38"/>`;
 const bed = (x) => shaded(["#d3a262", "#a06d36", "#7a4e24"], (wood) => `<g stroke="#5b3a1a" stroke-width="2" stroke-linejoin="round"><path d="M${x + 50} 163 L${x + 128} 158 l0 5 L${x + 50} 169 Z" fill="${wood}"/><path d="M${x - 58} 157 h116 v11 h-116 Z" fill="${wood}"/></g>`);
 export const cart = (x) => bed(x) + WHEEL(x - 34) + WHEEL(x + 34);
+// It rolls along a road that goes by, until the page ends. The riders stand in it, so they are drawn first; a load stands on top.
+export const rollingCart = (seconds, x, { riders = [], load = [] }) => {
+  const stops = seconds - 0.8;
+  const jolt = (t) => (t > stops ? [0, 0] : [0, -0.9 * Math.abs(Math.sin(t * 5.2)), 1, 1, 0.5 * Math.sin(t * 5.2)]);
+  const wheel = (at) => together([paint(WHEEL(at))], { pace: "linear", around: [at, 172], held: [0, 0, 1, 1, 0], at: timeline(seconds)([0, stops, seconds], (t) => [0, 0, 1, 1, t ? 0 : -1440]) });
+  return together([...riders, paint(bed(x)), wheel(x - 34), wheel(x + 34), ...load], { pace: "linear", around: [x, 188], at: timeline(seconds)(fromTo(0, seconds, 110), jolt) });
+};
 export const ROLLS = 14;
 export const cowsBringTheArk = () => {
-  const x = 92;
-  const scene = downTheRoad(ROLLS, GREEN_ROAD, [["cow", 226, 92, 182], ["cow", 286, 96, 194]], { step: 0.6, hop: 0.7 });
-  const jolt = (t) => (t > ROLLS - 0.8 ? [0, 0] : [0, -0.9 * Math.abs(Math.sin(t * 5.2)), 1, 1, 0.5 * Math.sin(t * 5.2)]);
-  const rolling = together([
-    paint(bed(x)),
-    ...[-34, 34].map((side) => together([paint(WHEEL(x + side))], { pace: "linear", around: [x + side, 172], held: [0, 0, 1, 1, 0], at: timeline(ROLLS)([0, ROLLS - 0.8, ROLLS], (t) => [0, 0, 1, 1, t ? 0 : -1440]) })),
-    put("ark_of_covenant_gold", x, 159, 84, { ...still, shade: false }),
-  ], { pace: "linear", around: [x, 188], at: timeline(ROLLS)(fromTo(0, ROLLS, 110), jolt) });
+  const scene = downTheRoad(ROLLS, DESERT_ROAD, GREEN_ROAD, [["cow", 226, 92, 182], ["cow", 286, 96, 194]], { step: 0.6, hop: 0.7 });
+  const rolling = rollingCart(ROLLS, 92, { load: [put("ark_of_covenant_gold", 92, 159, 84, { ...still, shade: false })] });
   return [...scene.slice(0, -2), rolling, ...scene.slice(-2)];
+};
+// "The sons of Israel took their father Jacob in the carts Pharaoh had sent to carry him, along with their children and
+// wives." (Genesis 46:5)
+export const wagonsToEgypt = () => {
+  const inWagon = (name, x, size, options) => put(name, x, 163, size, { ...still, shade: false, ...options });
+  const scene = downTheRoad(ROLLS, DESERT_ROAD, [["ox", 236, 92, 182], ["ox", 296, 96, 194]], { step: 0.6, hop: 0.7 });
+  const wagon = rollingCart(ROLLS, 98, { riders: [inWagon("young_woman_standing_gold", 60, 84), inWagon("jacob_older_staff", 104, 92), inWagon("boy_standing", 142, 66)] });
+  return [...scene.slice(0, -2), wagon, ...scene.slice(-2)];
 };
 
 /* ---------- Samuel's robe tears (15:27) ---------- */

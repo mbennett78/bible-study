@@ -135,7 +135,7 @@ const MORE_SCENES = {
           ["young_woman_worried_plum", 140, 106, { talks: true, start: 3 }],
           ["man_green_angry", 210, 108, { talks: true, start: 5 }],
           ["moses_staff_worried", 298, 118, LEFT],
-        ],
+        ], { many: "worried" },
       ],
       [
         6,
@@ -144,7 +144,9 @@ const MORE_SCENES = {
         [
           ["youth_rust_sad", 70, 94, { shakes: true }],
           ["young_woman_worried_plum", 136, 106, { shakes: true }],
-          ["serpent", 232, 52, { y: 190 }],
+          ["serpent", 206, 36, { y: 164 }],
+          ["serpent", 26, 34, { y: 168, flip: true }],
+          ["serpent", 238, 54, { y: 192 }],
           ["man_green_ill", 312, 104, LEFT],
         ],
         { behind: tent(250, 162, 0.8), dark: 0.15, hush: true },
@@ -178,7 +180,7 @@ const MORE_SCENES = {
         "As they drink, they praise false gods made of gold, silver, wood and stone.",
         "persian_palace_room",
         [
-          ["king_red", 96, 122, { talks: true }],
+          ["king_red_arm_out", 96, 122, { talks: true }],
           ["gold_bowls", 178, 62, { y: 194, loop: "" }],
           ["elder_red", 254, 110, { ...LEFT, bows: true }],
           ["man_green", 318, 108, { ...LEFT, bows: true, start: 3 }],
@@ -216,7 +218,7 @@ const MORE_SCENES = {
         "persian_palace_room",
         [
           ["king_red_sad", 104, 122, { talks: true }],
-          ["daniel_serious", 244, 116, { ...LEFT, comes: 1 }],
+          ["daniel_older", 244, 116, { ...LEFT, comes: 1 }],
         ],
       ],
       [
@@ -224,7 +226,7 @@ const MORE_SCENES = {
         "“You may keep your gifts for yourself,” Daniel says. He will tell the king what the words mean.",
         "persian_palace_room",
         [
-          ["daniel_serious", 124, 118, { talks: true }],
+          ["daniel_older", 124, 118, { talks: true }],
           ["king_red_sad", 248, 122, LEFT],
         ],
       ],
@@ -240,7 +242,7 @@ const MORE_SCENES = {
         "palace_throne",
         [
           ["king_red", 116, 122, { talks: true }],
-          ["daniel_serious", 234, 116, { ...LEFT, bows: true }],
+          ["daniel_older", 234, 116, { ...LEFT, bows: true }],
         ],
       ],
       [
@@ -6006,10 +6008,11 @@ const MORE_SCENES = {
         "“Come, let us make bricks,” they say. They want to build a city, with a tower that reaches up to the sky.",
         "desert_road_dawn",
         [
-          ["joshua", 96, 116, { talks: true }],
-          ["man_green", 268, 114, { ...LEFT, comes: 1 }],
+          ["joshua", 64, 114, { talks: true }],
+          ["man_lays_bricks", 172, 100, { y: 190, bows: true }],
+          ["man_green", 256, 108, LEFT],
+          ["woman_carries_clay", 318, 102, { ...LEFT, comes: 1 }],
         ],
-        { behind: bricks(182, 190, 1.15) },
       ],
     ],
   },

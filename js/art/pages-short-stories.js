@@ -695,7 +695,7 @@ const SCENES = [
     "Sun and moon, sea creatures, snow and wind, trees, animals, kings and children: praise the LORD!",
     "nile_shore",
     [
-      ["whale", 226, 46, { y: 74, shade: false, loop: "float" }],
+      ["whale", 226, 46, { y: 78, shade: false, loop: "float" }],
       ["cow", 60, 82],
       ["girl_joyful", 134, 90, { hops: true }],
       ["boy_standing", 198, 86, { hops: true, start: 2 }],

@@ -155,19 +155,19 @@ import { babyMosesPages } from "./baby-moses.js";
 import { seenFrom } from "./camera.js";
 import { davidPages } from "./david-and-goliath.js";
 import { samsonStory } from "./samson.js";
+import { feast, seated } from "./pages-short-stories.js";
 import { BREAK_SECONDS, tabletsBreak } from "./tablets-break.js";
 import {
   altar,
   beam,
   flames,
-  house,
   moon,
   rain,
   shaded,
   shadow,
+  shine,
   starlight,
   sun,
-  table,
   tent,
   tower, crowd } from "./scenery.js";
 
@@ -1461,12 +1461,13 @@ const jobStorm = (chapter) =>
         words: "He tells of the sea, the stars and the wild animals He made.",
         seconds: 13,
         parts: [
-          backdrop("lake_night"),
-          put("whale", 292, 74, 48, { ...air, loop: "float" }),
-          someone("job_open_arms", 180, { size: 110 }),
-          put("lion_calm", 70, 196, 104, { loop: "breathe" }),
-          put("horse", 270, 196, 78, { loop: "breathe", wait: 2 }),
-          put("goat", 330, 198, 58, { flip: true, loop: "breathe", wait: 3 }),
+          backdrop("creation_night"),
+          paint(starlight(30, 44), { loop: "glow" }),
+          paint(moon(86, 26, 11)),
+          paint(shine(86, 44, 130, "#cdd8ff", 0.3)),
+          put("horse", 196, 104, 46, { loop: "breathe", wait: 2 }),
+          put("goat", 158, 122, 38, { loop: "breathe", wait: 3 }),
+          put("lion_calm", 238, 146, 70, { loop: "breathe", flip: true }),
         ],
       },
     ],
@@ -2021,7 +2022,7 @@ const cain = (chapter) =>
           backdrop("hill_country_olive_fig_trees"),
           put("wheat_and_barley", 70, 186, 104, { loop: "sway" }),
           put("wheat_and_barley", 286, 186, 108, { loop: "sway", wait: 2 }),
-          someone("james_son_of_zebedee", 168, { size: 118 }),
+          someone("cain", 168, { size: 118 }),
           put("vegetable_basket", 226, 198, 54),
           put("wheat_and_barley", 334, 200, 86, { loop: "sway", wait: 1 }),
         ],
@@ -2039,7 +2040,7 @@ const cain = (chapter) =>
         seconds: 9,
         parts: [
           backdrop("hills_dusk"),
-          someone("james_son_of_zebedee_angry", 112, { size: 114, mood: "blush" }),
+          someone("cain_angry", 112, { size: 114, mood: "blush" }),
           someone("reuben", 262, { size: 112, flip: true }),
         ],
       },
@@ -2051,7 +2052,7 @@ const cain = (chapter) =>
         parts: [
           backdrop("hill_country_olive_fig_trees"),
           paint(beam(180, 150)),
-          someone("james_son_of_zebedee_angry", 180, { size: 116 }),
+          someone("cain_angry", 180, { size: 116 }),
         ],
       },
       {
@@ -2061,7 +2062,7 @@ const cain = (chapter) =>
         parts: [
           backdrop("wilderness_desert_road"),
           put("grass", 58, 198, 76, { loop: "sway" }),
-          someone("james_son_of_zebedee_angry", 136, { size: 116 }),
+          someone("cain_angry", 136, { size: 116 }),
           someone("reuben", 220, { size: 114 }),
           put("grass", 304, 200, 72, { loop: "sway", wait: 2 }),
         ],
@@ -2081,7 +2082,7 @@ const cain = (chapter) =>
         parts: [
           backdrop("desert_dusk"),
           paint(beam(180, 150)),
-          someone("james_son_of_zebedee_angry", 180, { size: 114 }),
+          someone("cain_angry", 180, { size: 114 }),
         ],
       },
       {
@@ -2091,7 +2092,7 @@ const cain = (chapter) =>
         seconds: 11,
         parts: [
           backdrop("desert_dusk"),
-          someone("james_son_of_zebedee_worried", 178, { size: 116 }),
+          someone("cain_ashamed", 178, { size: 118 }),
           put("stones_bare", 76, 200, 82),
           put("grass", 292, 202, 58),
         ],
@@ -2104,7 +2105,7 @@ const cain = (chapter) =>
         parts: [
           backdrop("desert_dusk"),
           paint(beam(180, 170)),
-          someone("james_son_of_zebedee_worried", 180, { size: 118 }),
+          someone("cain_worried", 180, { size: 118 }),
         ],
       },
       {
@@ -2113,7 +2114,7 @@ const cain = (chapter) =>
         seconds: 10,
         parts: [
           backdrop("wilderness_desert_road"),
-          someone("james_son_of_zebedee_worried", 236, { size: 104 }),
+          someone("cain_ashamed", 236, { size: 104 }),
         ],
       },
       {
@@ -2121,12 +2122,10 @@ const cain = (chapter) =>
         words: "Cain has a son named Enoch. Then he builds a city, and he names it after his son.",
         seconds: 10,
         parts: [
-          backdrop("desert_road_dawn"),
-          paint(house(254, 172, 0.85)),
-          paint(house(326, 180, 0.75)),
-          someone("james_son_of_zebedee", 88, { size: 112 }),
-          someone("samuel_boy", 146, { size: 70, y: 192 }),
-          put("stones_bare", 190, 200, 58),
+          backdrop("flat_roof_home"),
+          someone("cain", 176, { size: 112 }),
+          someone("samuel_boy", 228, { size: 70, y: 192 }),
+          put("wall_builder", 304, 190, 92),
         ],
       },
       {
@@ -2276,10 +2275,7 @@ const writing = (chapter) =>
         seconds: 9,
         parts: [
           backdrop("persian_palace_room"),
-          someone("man_green", 84, { ...air, y: 182, size: 102, hops: true }),
-          someone("elder_red", 180, { ...air, y: 180, size: 102 }),
-          someone("man_blue", 276, { ...air, y: 182, size: 102, flip: true, talks: true }),
-          paint(table(180, 198, 290)),
+          ...[...seated(["man_green", 58], ["old_man_joyful", 118], ["man_blue", 246], ["official_plum", 306]), ["king_red_arm_out", 182, 122, { y: 178 }], feast("feast_table_2")].map(([name, x, size, options]) => put(name, x, options.y ?? 187, size, options)),
         ],
       },
       {
@@ -2289,7 +2285,7 @@ const writing = (chapter) =>
         seconds: 10,
         parts: [
           backdrop("persian_palace_room"),
-          someone("daniel_serious", 120, { size: 118, talks: true }),
+          someone("daniel_older_pointing", 120, { size: 122, talks: true }),
           someone("king_red_sad", 248, { size: 124, flip: true, shakes: true }),
         ],
       },

@@ -147,8 +147,17 @@ export const grain = (y = 160) => Array.from({ length: 26 }, (_, i) => `<path d=
 // Darkness, to lift or fall over a whole scene.
 export const shadow = (opacity = 0.5) => `<rect width="360" height="200" fill="#1b2142" opacity="${opacity}"/>`;
 
-// A small house with a flat roof and an open door; `mark` paints the doorframe, as on Passover night.
-export const house = (x, y, s = 1, mark = "") => place(x, y, s, shaded(["#f2dfb6", "#e3c893", "#c2a06a"], (clay) => `<path d="M-62 0 V -84 H 62 V 0 Z" fill="${clay}" ${line}/><path d="M-68 -84 h136 v-9 h-136 Z" fill="#c9a263" ${line}/><path d="M-20 0 V -50 H 20 V 0 Z" fill="#6b4630" ${line}/>${mark ? `<path d="M-24 0 V -54 H 24 V 0" fill="none" stroke="${mark}" stroke-width="6"/>` : ""}<path d="M36 -62 h14 v16 h-14 Z M-50 -62 h14 v16 h-14 Z" fill="#ffd98a" ${line}/>`));
+// Herds far off on a pasture, in small groups: [kind, x, y, size]. herds(2) shows twice as many.
+const FAR_HERDS = [
+  ["camel", 134, 112, 30], ["camel", 158, 116, 32], ["camel", 118, 120, 32], ["ox", 236, 114, 27], ["ox", 262, 118, 28], ["donkey", 318, 116, 24], ["donkey", 338, 120, 25],
+  ["sheep", 182, 126, 15], ["sheep", 196, 122, 14], ["sheep", 208, 128, 15], ["sheep", 220, 124, 14], ["sheep", 190, 134, 16], ["sheep", 286, 128, 15], ["sheep", 300, 132, 16],
+];
+const MORE_HERDS = [
+  ["camel", 84, 116, 31], ["camel", 176, 111, 29], ["ox", 214, 111, 26], ["ox", 286, 113, 27], ["donkey", 300, 111, 23], ["donkey", 270, 128, 26],
+  ["sheep", 150, 131, 16], ["sheep", 164, 136, 17], ["sheep", 224, 135, 17], ["sheep", 240, 131, 16], ["sheep", 320, 133, 16], ["sheep", 334, 138, 17], ["sheep", 206, 139, 17],
+];
+export const herds = (n = 1) =>
+  [...(n > 1 ? MORE_HERDS : []), ...FAR_HERDS].map(([name, x, y, size], i) => `<image href="img/kids/${name}_walk_a.webp" x="${-size / 2}" y="${-size}" width="${size}" height="${size}" transform="translate(${x} ${y})${i % 3 === 1 ? " scale(-1 1)" : ""}"/>`).join("");
 
 // A tower of baked brick, `n` of its five steps built so far.
 export const tower = (x, y, n = 5) => {
