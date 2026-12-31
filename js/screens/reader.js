@@ -28,7 +28,7 @@ import { applyInvite } from "./invite.js";
 import { renderJournal } from "./journal.js";
 import { isKidsLook } from "./looks.js";
 import { updateFavorite, updateVisitLine } from "./my-reading.js";
-import { showView } from "./navigation.js";
+import { fitBookName, showView } from "./navigation.js";
 import { tabFollows } from "./open-passages.js";
 import { placeOpened, restorePlace } from "./place.js";
 import { enlargeButton, storyReady } from "./story-pages.js";
@@ -102,6 +102,7 @@ export async function openChapter(book, chapter, { scroll = true } = {}) {
   // 2. Everything around the text
   const version = store.get("version");
   $("#refLabel").textContent = `${BOOK_BY_ID[book].name} ${chapter}`;
+  fitBookName();
   document.title = `${BOOK_BY_ID[book].name} ${chapter} · Bible Study`;
   $("#gatewayLink").href = bibleGatewayUrl(version, book, chapter);
   updateDone();
@@ -163,22 +164,8 @@ export async function openChapter(book, chapter, { scroll = true } = {}) {
       });
     }
     // 4. The words are on the page: credit the publisher, then add marks and notes
-    $("#copyright").textContent = result.copyright;
-    // The publishers' terms: the NASB's notice links to Lockman.org, and text from API.Bible
-    // names and links API.Bible.
-    if (version !== "ESV" && version !== BEREAN) {
-      const link = (href, t) =>
-        Object.assign(document.createElement("a"), {
-          href,
-          textContent: t,
-          target: "_blank",
-          rel: "noopener",
-        });
-      if (/NASB|Lockman/i.test(result.copyright || ""))
-        $("#copyright").append(" ", link("https://www.lockman.org", "www.Lockman.org"));
-      $("#copyright").append(" Bible text through ", link("https://api.bible", "API.Bible"), ".");
-      reportFums(result.fums);
-    }
+    $("#copyright").innerHTML = creditHtml(version, result.copyright);
+    if (version !== "ESV" && version !== BEREAN) reportFums(result.fums);
     store.recordVisit(book, chapter);
     updateVisitLine();
     buddyFeelsPassage(readerEl.textContent, `${book}.${chapter}`);
@@ -273,6 +260,17 @@ export async function openChapter(book, chapter, { scroll = true } = {}) {
     });
     $("#retry")?.addEventListener("click", () => openChapter(book, chapter));
   }
+}
+
+// The credit under a chapter. The publishers' terms: the NASB's notice links to Lockman.org, and text
+// from API.Bible names and links API.Bible.
+export function creditHtml(version, copyright = "") {
+  const link = (href, t) => `<a href="${href}" target="_blank" rel="noopener">${t}</a>`;
+  if (version === "ESV" || version === BEREAN) return esc(copyright);
+  const lockman = /NASB|Lockman/i.test(copyright)
+    ? ` ${link("https://www.lockman.org", "www.Lockman.org")}`
+    : "";
+  return `${esc(copyright)}${lockman} Bible text through ${link("https://api.bible", "API.Bible")}.`;
 }
 
 // Text comes from the publishers' APIs; keep only harmless markup.

@@ -219,7 +219,7 @@ body:not([data-view="read"]) .ref-button::before { content: "📖"; margin-right
 
 /* The Bible is one tap away on every screen: the book-and-chapter button and the version
    switch stay at the top, so anyone can follow along with a sermon from anywhere. */
-body:not([data-view="read"]) .top-ref .step-btn { display: none; }
+body:not([data-view="read"]) .topbar .step-btn { display: none; }
 @media (max-width: 760px) { body:not([data-view="read"]) .top-title { display: none; } }
 .top-ref { display: inline-flex; align-items: center; }
 /* ✕ Close, on every page but Home and Read: back to where they were. */
