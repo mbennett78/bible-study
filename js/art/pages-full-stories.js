@@ -72,6 +72,7 @@ import {
 import { FLOATS, SINKS, ironFloats, ironSinks } from "./the-iron-floats.js";
 import { JOB } from "./job-the-faithful.js";
 import { NEHEMIAH, wallTop } from "./the-wall-goes-up.js";
+import { IN_EGYPT } from "./baby-moses.js";
 import { feast, pagesOf, seated } from "./pages-short-stories.js";
 import { WHOLE_PASSAGES } from "./pages-whole-passages.js";
 import {
@@ -1170,65 +1171,7 @@ const OLD_TESTAMENT = {
     ],
   ],
   // Exodus to Judges
-  "EXO.1": [
-    "Pharaoh is cruel to God’s people, and two brave midwives save the babies",
-    [
-      [
-        1,
-        "Jacob’s family grows and grows in Egypt, until there are very many of them.",
-        "nile_shore",
-        [
-          ["old_man_joyful", 58, 108],
-          ["young_woman_standing_gold", 126, 106],
-          ["boy_standing", 176, 80],
-          ["girl_standing", 220, 80],
-          ["man_blue", 276, 108, LEFT],
-          ["youth_rust", 328, 92, LEFT],
-        ],
-      ],
-      [
-        8,
-        "A new king does not know about Joseph. He is afraid because God’s people are so many.",
-        "egypt_hall",
-        [
-          ["pharaoh_troubled", 232, 124, LEFT],
-          ["elder_red", 118, 112],
-        ],
-      ],
-      [
-        11,
-        "He makes them slaves, and they have to work very hard with clay and bricks.",
-        "wilderness_desert_road",
-        [
-          ["stones", 60, 92, { loop: "" }],
-          ["man_blue_sad", 138, 108],
-          ["youth_rust_sad", 206, 96],
-          ["man_green_sad", 278, 108, LEFT],
-          ["stones", 330, 70, { loop: "" }],
-        ],
-      ],
-      [
-        15,
-        "Pharaoh gives a terrible order: the baby boys must not live. But two midwives, Shiphrah and Puah, honor God, and they do not obey him.",
-        "egypt_hall",
-        [
-          ["pharaoh_angry", 290, 122, angryLeft],
-          ["young_woman_standing_blue", 92, 112],
-          ["young_woman_standing_gold", 160, 112],
-        ],
-      ],
-      [
-        20,
-        "The babies live! God is good to the midwives and gives them families of their own.",
-        "home_room",
-        [
-          ["young_woman_joyful_blue", 116, 114],
-          ["baby_in_basket", 180, 78, { y: 198, loop: "" }],
-          ["young_woman_joyful_gold", 246, 112, LEFT],
-        ],
-      ],
-    ],
-  ],
+  "EXO.1": ["Pharaoh is cruel to God’s people, and two brave midwives save the babies", IN_EGYPT],
   "EXO.13": [
     "God leads the way",
     [

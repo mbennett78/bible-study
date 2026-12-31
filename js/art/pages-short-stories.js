@@ -1387,7 +1387,9 @@ export const pagesOf = (pages) =>
   pages.map(([from, words, ...scene]) => ({
     from,
     words,
-    ...(scene[0].parts
+    ...(typeof scene[0] === "function"
+      ? scene[0]()
+      : scene[0].parts
       ? scene[0]
       : { seconds: Math.max(8, Math.round(words.length / 13)), parts: drawScene(scene) }),
   }));

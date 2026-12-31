@@ -4,7 +4,7 @@
 //   shakes: true, trembles                                bows: true, leans down and up again
 // start: the second it begins. When nothing moves, everyone stands where the picture puts them.
 import { together } from "./picture-book.js";
-import { animalWalks, fromTo, onFoot, paceOf, timeline, walking } from "./real-motion.js";
+import { animalWalks, ease, fromTo, onFoot, paceOf, timeline, walking } from "./real-motion.js";
 
 const DOING = ["comes", "goes", "talks", "hops", "shakes", "bows"];
 const acts = (part) => DOING.some((what) => part[what]);
@@ -42,10 +42,11 @@ function act(part, seconds, far) {
   }
   const during = (look) => together([{ ...who, loop: hops ? "" : who.loop }], { ...feet, held: [0, 0], at: timeline(seconds)(fromTo(0, seconds, Math.round(seconds * (hops || shakes ? 10 : 5))), look) });
   const turn = flip ? -1 : 1;
-  if (talks) return during((t) => (t < start || t > seconds - 1 ? [0, 0] : [0, 0, 1, 1, turn * (1.6 * Math.max(0, Math.sin((t - start) * 1.9)) + 0.9 * Math.sin((t - start) * 3.1))]));
+  const rests = (t, long) => ease((t - start) / long) * ease((seconds - 0.6 - t) / long); // begins and ends softly
+  if (talks) return during((t) => (t < start || t > seconds - 0.6 ? [0, 0] : [0, 0, 1, 1, turn * rests(t, 0.7) * (1.6 * Math.max(0, Math.sin((t - start) * 1.9)) + 0.9 * Math.sin((t - start) * 3.1))]));
   if (hops) return during((t) => [0, t < start || t > start + 7 * beat ? 0 : -9 * Math.abs(Math.sin(((t - start) / beat) * Math.PI)) * (1 - (t - start) / 6)]);
-  if (shakes) return during((t) => [t < start ? 0 : 0.9 * Math.sin(t * 27), 0]);
+  if (shakes) return during((t) => [t < start ? 0 : 0.9 * rests(t, 0.9) * Math.sin(t * 27), 0]);
   if (!bows) return part;
   // Down, a while there, and up again.
-  return during((t) => { const s = Math.min(1, Math.max(0, (t - start) / 1.1)) - Math.min(1, Math.max(0, (t - start - 3.4) / 1.2)); return [0, 0, 1, 1, turn * (/kneel|praying/.test(name) ? 14 : 9) * s]; });
+  return during((t) => { const s = ease((t - start) / 1.1) - ease((t - start - 3.4) / 1.2); return [0, 0, 1, 1, turn * (/kneel|praying/.test(name) ? 14 : 9) * s]; });
 }
