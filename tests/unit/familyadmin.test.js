@@ -14,6 +14,8 @@ const [OWNER, ADMIN, ADMIN2, MEMBER] = [1, 2, 3, 4].map(id);
 
 // A fresh family, and a list of every change the function makes to an account.
 let people, changes, handler;
+let backups = [],
+  questions = [];
 function newFamily() {
   changes = [];
   people = {
@@ -30,7 +32,8 @@ const pretendSupabase = () => {
     eq: () => table(name),
     gte: () => table(name),
     order: () => table(name),
-    range: async () => ({ data: [], error: null }),
+    range: async () => ({ data: name === "ai_usage" ? questions : [], error: null }),
+    then: (done) => done({ data: name === "user_backups" ? backups : [], error: null }),
     delete: () => table(name),
     maybeSingle: async () => rows,
     upsert: async (row) => (changes.push(["save", name, row]), { error: null }),
@@ -116,6 +119,7 @@ test("an admin can't remove anyone, make admins, change the code or count the lo
     ["code", { code: "" }],
     ["code", { code: "NEWCODE12345" }],
     ["looks", {}],
+    ["used", {}],
   ])
     assert.equal((await ask(ADMIN, action, more)).error, "not_allowed", action);
   assert.deepEqual(changes, []);
@@ -136,11 +140,29 @@ test("only the organizer makes and stops admins, and their own mark can't be cha
 test("everyone else, and anyone with a made-up mark, gets nothing", async () => {
   newFamily();
   people[MEMBER].user_metadata = { role: "organizer" }; // the part people can change themselves
-  for (const action of ["list", "code", "add", "password", "email", "looks", "remove", "role"]) {
+  for (const action of ["list", "code", "add", "password", "email", "looks", "used", "remove", "role"]) {
     assert.equal((await ask(MEMBER, action, { id: ADMIN, admin: true })).error, "not_allowed", action);
     assert.equal((await ask("nobody", action, { id: ADMIN })).error, "signin", action);
   }
   people[MEMBER].app_metadata.role = "boss";
   assert.equal((await ask(MEMBER, "list")).error, "not_allowed");
+  assert.deepEqual(changes, []);
+});
+
+test("the totals of who uses what leave out the organizer, and never say who", async () => {
+  newFamily();
+  const now = new Date().toISOString();
+  const row = (n, more) => ({ user_id: id(n), updated_at: now, visits: { "JHN.1": {} }, ...more });
+  const busy = { visits: { "JHN.1": {}, "GEN.1": {} }, games: "2" };
+  backups = [
+    row(1, { ...busy, style: "animated", asked: ["q1"], studies: { themes: { "GEN.1": now } } }),
+    row(2, busy),
+    row(3, { ...busy, studies: { themes: {} } }),
+    row(4, { ...busy, games: null, spins: "1", updated_at: "2026-01-01T00:00:00Z" }),
+    row(5, {}),
+  ];
+  questions = [{ user_id: OWNER }, { user_id: ADMIN }, { user_id: ADMIN }];
+  const { used } = await ask(OWNER, "used");
+  assert.deepEqual(used, { week: 3, read: 3, studies: 0, check: 0, games: 3, buddy: "few", kids: 0 });
   assert.deepEqual(changes, []);
 });

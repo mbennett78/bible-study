@@ -376,6 +376,10 @@ export function fakeSupabase(people, family = {}) {
         x.app = body.admin ? { role: "admin" } : {};
         return json(200, { ok: true });
       }
+      if (body.action === "used")
+        return json(200, {
+          used: { week: 9, read: 7, studies: 3, check: "few", games: 4, buddy: "few", kids: 0 },
+        });
       if (body.action === "looks")
         return json(200, { looks: { christmas: 3, classic: 1, chapel: 1 }, counted: 5, simple: 1 });
       if (body.action === "code") {
