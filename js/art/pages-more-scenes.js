@@ -29,7 +29,7 @@ import { BRINGS, bringsTheDonkey } from "./bring-the-donkey.js";
 import { feast, pagesOf, seated } from "./pages-short-stories.js";
 import { jesusAndTheTwelve } from "./the-twelve.js";
 import { silver } from "./zacchaeus.js";
-import { altar, bareTable, boat, crowd, flames, sail, starlight, tent, tower, waves, pit } from "./scenery.js";
+import { altar, bareTable, boat, crowd, flames, sail, starlight, tent, tower, waves, pit, prop } from "./scenery.js";
 import {
   rainAndGrass,
   ravensFed,
@@ -1122,13 +1122,8 @@ const MORE_SCENES = {
       [
         5,
         "First Jesus showed Himself to Peter, and then to His twelve closest friends.",
-        "upper_room_windows",
-        [
-          ["jesus", 180, 120],
-          ["peter_open", 92, 108, { hops: true }],
-          ["john_apostle", 258, 106, { ...LEFT, comes: 1 }],
-          ["andrew", 318, 106, { ...LEFT, comes: 1 }],
-        ],
+        "home_night",
+        jesusAndTheTwelve,
         { light: 180 },
       ],
       [
@@ -6647,7 +6642,7 @@ function scales(x, y) {
 
 // The branch from the stump of Jesse (Isaiah 11:1)
 function stump(x, y) {
-  return `<g transform="translate(${x} ${y})"><image href="img/kids/tree_stump.webp" x="-84" y="-164" width="166" height="166"/><g transform="translate(-6 -18)"><path d="M8 -36 C 12 -56, 8 -66, 14 -84" fill="none" stroke="#5d7d3a" stroke-width="3.4" stroke-linecap="round"/><path d="M11 -56 C 22 -68, 32 -64, 34 -60 C 28 -52, 18 -50, 11 -56 Z M10 -66 C -2 -76, -12 -72, -14 -68 C -8 -60, 2 -58, 10 -66 Z M14 -82 C 8 -94, 14 -102, 18 -104 C 24 -98, 22 -88, 14 -82 Z" fill="#8bb04e" stroke="#4a6a2c" stroke-width="1.6" stroke-linejoin="round"/></g></g>`;
+  return `<g transform="translate(${x} ${y})"><image href="img/kids/tree_stump.webp" x="-84" y="-164" width="166" height="166"/>${prop("green_branch", -24, -126, 56, 76)}</g>`;
 }
 
 // For one chapter: where its first pages start now, and the pages that join it.

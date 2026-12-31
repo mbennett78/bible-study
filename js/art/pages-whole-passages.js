@@ -64,7 +64,7 @@ const commandments = {
   work: [
     "green_pasture",
     [
-      ["wheat_clump", 66, 88, { y: 194, loop: "sway" }],
+      ["wheat_tall", 66, 88, { y: 194, loop: "sway" }],
       ["man_green", 148, 114, { bows: true }],
       ["grain_basket", 206, 54, { y: 194, loop: "" }],
       ["young_woman_standing_gold", 266, 108, LEFT],
@@ -301,10 +301,10 @@ export const WHOLE_PASSAGES = {
         "“When you reap the harvest of your land, you are not to reap to the very edges of your field or gather the gleanings of your harvest.”",
         "green_pasture",
         [
-          ["wheat_clump", 54, 90, { y: 194, loop: "sway" }],
+          ["wheat_tall", 54, 90, { y: 194, loop: "sway" }],
           ["man_green", 132, 112, { bows: true }],
           ["grain_basket", 190, 54, { y: 194, loop: "" }],
-          ["wheat_clump", 306, 94, { y: 194, loop: "sway" }],
+          ["wheat_tall", 306, 94, { y: 194, loop: "sway" }],
         ],
       ],
       [

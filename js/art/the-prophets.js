@@ -72,7 +72,10 @@ export const seedGrows = { seconds: GROWS, parts: [
   backdrop("green_pasture"),
   paint(shadow(0.25)),
   cloud(96, 196), cloud(262, 208),
-  ...[[62, 0], [136, 0.7], [214, 0.3], [290, 1]].map(([x, wait]) => put("wheat_clump", x, 178 + wait * 14, 74, { ...still, shade: false, around: [x, 178 + wait * 14], held: [0, 0, 1, 1], at: timeline(GROWS)([0, 1.5, 3, 5, 7, 9.5, GROWS], (t) => { const s = smooth(between(t, 1.5 + wait, 9)); return [0, 0, between(t, 1.5 + wait, 3.4 + wait), 0.12 + 0.88 * s]; }) })),
+  ...[[54, 178, 0], [128, 194, 0.7], [226, 180, 0.3], [306, 196, 1]].flatMap(([x, y, wait]) => [
+    put("wheat_young", x, y, 80, { ...still, shade: false, around: [x, y], held: [0, 0, 0, 1], at: timeline(GROWS)([0, 1, 2, 4, 6, 7, 8, GROWS], (t) => [0, 0, between(t, 1 + wait, 1.8 + wait) * (1 - between(t, 6.2 + wait, 7 + wait)), 0.15 + 0.85 * smooth(between(t, 1 + wait, 6 + wait))]) }),
+    put("wheat_tall", x, y, 88, { ...still, shade: false, around: [x, y], held: [0, 0, 1, 1], at: timeline(GROWS)([0, 5.4, 6.4, 7.4, 9, GROWS], (t) => [0, 0, between(t, 5.6 + wait, 6.4 + wait), 0.9 + 0.1 * smooth(between(t, 5.6 + wait, 9))]) }),
+  ]),
   paint(rain, { loop: "rain" }),
 ] };
 

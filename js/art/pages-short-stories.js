@@ -1322,7 +1322,7 @@ const SCENES = [
     "Jesus knocks at the door",
     "Jesus says He stands at the door and knocks. If anyone hears Him and opens it, He will come in.",
     "flat_roof_home",
-    [["jesus", 124, 122]],
+    [["jesus_heals", 132, 98, { flip: true, y: 164 }]],
   ],
   [
     "REV.7",
