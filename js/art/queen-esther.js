@@ -2,7 +2,7 @@
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { music } from "./friends-in-the-fire.js";
 import { MOMENT, strides, timeline, traveling, walking } from "./real-motion.js";
-import { shine, prop } from "./scenery.js";
+import { crowd, prop, shine } from "./scenery.js";
 
 const LEFT = { flip: true };
 const still = { loop: "" };
@@ -86,14 +86,16 @@ export const goodNewsRides = scene(12, GATE,
 );
 
 export const mordecaiComesOut = scene(13, CITY,
+  paint(crowd(180, 150, 340, "glad")),
   someone("young_woman_joyful_blue", 42, { size: 102, y: 180 }), someone("girl_joyful", 96, { size: 82, y: 184 }),
   someone("old_man_joyful", 322, { size: 106, y: 184, ...LEFT }), someone("young_man_joyful_rust", 270, { size: 104, y: 180, ...LEFT }),
   ...traveling(13, [["mordecai_royal", 184 - 260, 120]], 260, [0.300, 8]),
   ...music(13, [[70, 84, 2], [292, 82, 4], [120, 92, 7], [326, 78, 9]]),
 );
 
-export const feastOfJoy = (cloth) => scene(13, CITY,
-  paint(cloth), someone("old_man_joyful", 74, { size: 108 }), someone("girl_joyful", 128, { size: 84 }), put("flatbread_plate", 182, 190, 46, still),
-  someone("young_woman_joyful_gold", 242, { size: 106, ...LEFT }), someone("young_man_joyful_rust", 308, { size: 108, ...LEFT }),
+export const feastOfJoy = scene(13, CITY,
+  paint(crowd(180, 144, 340, "glad")),
+  ...[["old_man_joyful", 76], ["girl_joyful", 136, { size: 92 }], ["mordecai_royal", 192], ["young_woman_joyful_gold", 250, LEFT], ["young_man_joyful_rust", 304, LEFT]].map(([name, x, options]) => someone(name, x, { size: 108, y: 178, shade: false, ...options })),
+  put("feast_table", 180, 207, 270, { ...still, shade: false }),
   ...music(13, [[104, 86, 1], [276, 84, 3.500], [170, 96, 6], [330, 82, 8.500]]),
 );

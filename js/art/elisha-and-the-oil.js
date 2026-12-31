@@ -41,7 +41,7 @@ export const jarsOfOil = () => pagesOf([
   [2, "“What do you have in the house?” Elisha asks. She has nothing but a jar of oil.", "home_room",
     [["young_woman_worried_rust", 100, 110, { talks: true, start: 4 }], ["small_jar", 166, 32, { y: 197, loop: "" }], ["elisha_talking", 244, 116, { ...LEFT, talks: true }]]],
   [3, "Elisha tells her to borrow empty jars from all her neighbors. “Do not gather just a few,” he says.", "ancient_city_street",
-    [["young_woman_standing_rust", 74, 110, { comes: -1 }], ["samuel_boy", 134, 78, { comes: -1 }], ["water_pitcher", 186, 46, JAR], ["small_jar", 219, 32, JAR], ["water_pitcher", 252, 46, JAR], ["old_woman_standing", 308, 104, { ...LEFT, talks: true }]]],
+    [["young_woman_standing_rust", 74, 110, { comes: -1 }], ["samuel_boy", 134, 78, { comes: -1 }], ...[[196, 40], [226, 38], [254, 40]].map(([x, size]) => ["water_pitcher", x, size, { ...JAR, y: 180 }]), ["water_pitcher", 178, 48, JAR], ["small_jar", 211, 33, JAR], ["water_pitcher", 242, 46, JAR], ["small_jar", 272, 31, JAR], ["old_woman_standing", 308, 104, { ...LEFT, talks: true }]]],
   [5, "She pours her little bit of oil, and it fills every jar.", { seconds: POURS, parts: fillsEveryJar() }],
   [6, "“Bring me another,” she says to her son. But there are no more jars, and the oil stops.", "home_room",
     [["mother_with_jug", 84, 122, { talks: true }], ...[138, 174, 210, 246].map((x) => ["small_jar", x, 32, JAR]), ["samuel_boy", 306, 84, { ...LEFT, y: 186 }]]],
