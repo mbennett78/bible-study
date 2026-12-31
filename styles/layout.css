@@ -217,6 +217,7 @@ html[data-contrast] .sc-group > summary .count {
   .topbar .ref-button svg { flex: none; width: 20px; height: 20px; color: var(--text); }
   .topbar .step-btn {
     flex: none;
+    margin: -2px 0; /* a full 44px for a finger, without making its line taller */
     min-width: 40px;
     min-height: 44px;
     font-size: 1.7rem;
@@ -644,6 +645,7 @@ body.ref-drawer-out .pull-tabs { z-index: 15; right: min(440px, 100vw - 44px); }
 :is(.pick-pill, .version-switch):has(select:focus-visible) > span { outline: 3px solid var(--gold); outline-offset: 2px; }
 .topbar .version-switch { position: relative; flex: none; padding: 3px 0; background: none; }
 .top-ref { gap: 6px; }
+.vs-short { display: block; max-width: 6.4rem; line-height: 34px; overflow: hidden; text-overflow: ellipsis; }
 .ref-button:has(.is-brief)::before { display: none !important; }
 #refLabel.is-brief { font-size: 0 !important; }
 #refLabel.is-brief::after { content: attr(data-brief); font-size: 1.15rem; }
@@ -673,6 +675,7 @@ body.ref-drawer-out .pull-tabs { z-index: 15; right: min(440px, 100vw - 44px); }
   .topbar .top-ref .ref-button { padding: 6px 7px 6px 10px; }
   .topbar { padding-left: 10px; padding-right: 10px; }
   .topbar .step-btn { min-width: 30px; }
+  .vs-short { max-width: 4.9rem; }
 }
 
 /* Microphone and speaker: line icons in the button's own color, big enough for older eyes and
