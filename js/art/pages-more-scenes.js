@@ -9,6 +9,7 @@ import { touches } from "./he-touches-them.js";
 import { elijahSeesRain, farmerWaits, homeAgain, seedGrows } from "./the-prophets.js";
 import { GROWING } from "./growing-books.js";
 import { WALK, asksTheReader, runsUp, sitsWithHim, takeAwayTheStone, tellsTheGoodNews, toEmmaus, toJerusalem } from "./along-the-way.js";
+import { peterLooksIn } from "./jesus-with-his-friends.js";
 import { inTraining, onesimusGoes } from "./the-letters.js";
 import {
   DRIES,
@@ -29,7 +30,7 @@ import { BRINGS, bringsTheDonkey } from "./bring-the-donkey.js";
 import { feast, pagesOf, seated } from "./pages-short-stories.js";
 import { jesusAndTheTwelve } from "./the-twelve.js";
 import { silver } from "./zacchaeus.js";
-import { altar, bareTable, boat, crowd, flames, sail, starlight, tent, tower, waves, pit, prop } from "./scenery.js";
+import { altar, bareTable, boat, crowd, flames, sail, starlight, tent, tower, waves, prop } from "./scenery.js";
 import {
   rainAndGrass,
   ravensFed,
@@ -3518,7 +3519,8 @@ const MORE_SCENES = {
         [
           ["philip_apostle", 98, 114],
           ["young_man_standing_blue", 214, 110, { ...LEFT, comes: 1 }],
-          ["man_green", 280, 108, { ...LEFT, comes: 1, talks: true }],
+          ["friend_gold", 274, 108, { ...LEFT, comes: 1, talks: true }],
+          ["youth_rust", 330, 96, { ...LEFT, y: 182, comes: 1 }],
         ],
       ],
       [
@@ -4059,7 +4061,9 @@ const MORE_SCENES = {
         [
           ["jesus_adult_solemn", 150, 122],
           ["angel_standing", 262, 114, { ...LEFT, comes: 1 }],
-          ["fox", 56, 54, { y: 194, loop: "", comes: -1 }],
+          ["fox", 62, 54, { y: 196, loop: "", comes: -1 }],
+          ["lion_calm", 40, 72, { y: 166, loop: "breathe" }],
+          ["sparrow", 206, 26, { y: 186, loop: "" }],
         ],
         { light: 262 },
       ],
@@ -4276,7 +4280,9 @@ const MORE_SCENES = {
         [
           ["youth_rust_sad", 150, 108, { bows: true }],
           ],
-        { behind: pit(222, 188, 76) + `<path d="M262 194 q 10 -22 26 -20 q 18 2 24 20 Z" fill="#9a6e42" stroke="#5a3d22" stroke-width="1.6"/>` },
+        {
+          behind: `<g style="filter:brightness(.72)">${prop("dug_hole", 206, 152, 104, 47.5)}${prop("purse", 236, 160, 22, 23.6)}</g>`,
+        },
       ],
       [
         21,
@@ -4503,7 +4509,7 @@ const MORE_SCENES = {
         "He picks up his mat and walks! But it is the Sabbath, the day of rest, and some leaders do not like it.",
         "bethesda_pools",
         [
-          ["sick_man_standing_joyful", 100, 112, { hops: true }],
+          ["healed_man_carries_mat", 100, 112, { hops: true }],
           ["leader_gray", 236, 114, LEFT],
           ["leader_stern", 304, 118, { ...LEFT, talks: true }],
         ],
@@ -4632,8 +4638,7 @@ const MORE_SCENES = {
       [
         12,
         "Peter gets up and runs to the tomb. He bends down and sees only the linen cloths. He goes away, wondering what happened.",
-        "empty_tomb_sunrise",
-        [["peter_open", 96, 112, { comes: -1, bows: true }]],
+        peterLooksIn(),
       ],
       [
         17,
@@ -4659,7 +4664,7 @@ const MORE_SCENES = {
           ["friend_red", 154, 108, LEFT],
           ["jesus", 262, 120, LEFT],
         ],
-        { dark: 0.15 },
+        { dark: 0.3 },
       ],
       [
         31,
@@ -5364,7 +5369,7 @@ const MORE_SCENES = {
         "desert_road_dawn",
         [
           ["moses_staff_solemn", 88, 118, { talks: true }],
-          ["bread_basket", 172, 48, { y: 194, loop: "" }],
+          ["manna_basket", 172, 48, { y: 194, loop: "" }],
           ["man_blue_sad", 240, 108, LEFT],
           ["youth_rust_sad", 306, 94, LEFT],
         ],
@@ -5375,8 +5380,8 @@ const MORE_SCENES = {
         "wilderness_desert_road",
         [
           ["young_woman_joyful_blue", 92, 108, { comes: -1 }],
-          ["bread_basket", 152, 50, { y: 194, loop: "" }],
-          ["bread_basket", 200, 50, { y: 194, loop: "" }],
+          ["manna_basket", 152, 50, { y: 194, loop: "" }],
+          ["manna_basket", 200, 50, { y: 194, loop: "" }],
           ["man_green", 262, 110, { ...LEFT, comes: 1 }],
           ["girl_joyful", 322, 82, { ...LEFT, hops: true, start: 3 }],
         ],
@@ -5388,7 +5393,7 @@ const MORE_SCENES = {
         "wilderness_desert_road",
         [
           ["girl_joyful", 112, 88, { hops: true }],
-          ["bread_basket", 176, 50, { y: 196, loop: "" }],
+          ["manna_basket", 176, 50, { y: 196, loop: "" }],
           ["boy_standing", 238, 84, { ...LEFT, hops: true, start: 2 }],
           ["old_woman_standing", 302, 106, LEFT],
         ],
@@ -6388,10 +6393,10 @@ const MORE_SCENES = {
         "Just then His disciples come back with food. They are surprised to see Him talking with her, but nobody asks Him why.",
         "hill_country_olive_fig_trees",
         [
-          ["jesus", 90, 118],
-          ["bread_basket", 158, 46, { y: 194, loop: "" }],
-          ["peter_open", 226, 110, { ...LEFT, comes: 1 }],
-          ["john_apostle", 300, 108, { ...LEFT, comes: 1 }],
+          ["cistern", 142, 80, { y: 180, loop: "" }],
+          ["jesus", 72, 118],
+          ["peter_brings_bread", 236, 110, { ...LEFT, comes: 1 }],
+          ["john_apostle", 312, 108, { ...LEFT, comes: 1 }],
         ],
       ],
       [
@@ -6399,9 +6404,9 @@ const MORE_SCENES = {
         "“Rabbi, eat something,” they say. But Jesus tells them, “My food is to do the will of Him who sent Me and to finish His work.”",
         "hill_country_olive_fig_trees",
         [
-          ["jesus_sitting_talking", 108, 108, { talks: true, start: 4 }],
-          ["bread_basket", 174, 46, { y: 194, loop: "" }],
-          ["peter_reaching", 240, 110, { ...LEFT, talks: true }],
+          ["cistern", 40, 80, { y: 178, loop: "" }],
+          ["jesus_sitting_talking", 120, 108, { talks: true, start: 4 }],
+          ["peter_brings_bread", 222, 110, { ...LEFT, talks: true }],
           ["john_apostle", 308, 108, LEFT],
         ],
       ],

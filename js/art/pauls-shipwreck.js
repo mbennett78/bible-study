@@ -12,13 +12,13 @@ const SECONDS = 12;
 const night = paint(shadow(0.4));
 const near = (who, size = 104) => who.map(([name, across, options]) => aboard(CLOSE, name, across, size, options));
 
-const setsSail = () => quietSea(sailing([aboard(WHOLE, "sailor_rope", 420, 66), aboard(WHOLE, "soldier_standing", 760, 68), aboard(WHOLE, "paul", 960, 68)], -210));
+const setsSail = () => quietSea(sailing([aboard(WHOLE, "sailor_rope", 420, 66), aboard(WHOLE, "soldier_standing", 760, 68), aboard(WHOLE, "paul_calm", 960, 68)], -210));
 
 // He walks over from the soldier's side to his friends in Sidon (27:3).
 const visitsFriends = () => [backdrop("ancient_city_street"),
   someone("soldier_standing", 52, { size: 108 }),
   someone("young_woman_joyful_gold", 252, { size: 106, ...LEFT }), someone("man_green", 318, { size: 108, ...LEFT }),
-  walking(SECONDS, [put("paul", 104, 195, 110, still)], [[1, 104, 195], [4, 186, 195]], { step: 0.55, hop: 1.6, held: [82, 0] }),
+  walking(SECONDS, [put("paul_calm", 104, 195, 110, still)], [[1, 104, 195], [4, 186, 195]], { step: 0.55, hop: 1.6, held: [82, 0] }),
 ];
 // In the harbor, before they sail on (27:9-12).
 const warnsThem = () => [backdrop("calm_sea"),
@@ -44,9 +44,9 @@ const angelComes = () => {
   const appears = { held: [0, 0, 1], at: timeline(SECONDS)([0, 1.6, 3.4, SECONDS], (t) => [0, 0, t > 2 ? 1 : 0]) };
   return [...storm([], CLOSE), night,
     paint(shine(...ANGEL, 118, "#ffe9a8", 1), { ...appears, loop: "glow" }),
-    onTheWaves(SECONDS, [aboard(CLOSE, "paul", 600, 108), together([aboard(CLOSE, "angel_standing", 850, 122, LEFT)], appears)], () => 0.55)];
+    onTheWaves(SECONDS, [aboard(CLOSE, "paul_calm", 600, 108), together([aboard(CLOSE, "angel_standing", 850, 122, LEFT)], appears)], () => 0.55)];
 };
-const beBrave = () => storm(near([["youth_rust", 450], ["paul", 660, { size: 110 }], ["soldier_standing", 860, LEFT], ["sailor_worried", 1040, LEFT]], 100), CLOSE);
+const beBrave = () => storm(near([["youth_rust", 450], ["paul_calm", 660, { size: 110 }], ["soldier_standing", 860, LEFT], ["sailor_worried", 1040, LEFT]], 100), CLOSE);
 
 // "They dropped four anchors from the stern and prayed for daybreak." The stern is where the little house is.
 const ANCHOR = prop("anchor", -14, -26.6, 28, 35.6);
@@ -69,8 +69,8 @@ const anchorsDrop = () => {
 };
 const eats = () => {
   const [sky, ...ship] = storm([
-    ...near([["youth_rust", 455], ["soldier_standing", 860, LEFT], ["sailor_rope", 1050, LEFT]], 100), aboard(CLOSE, "paul", 650, 110),
-    put("flatbread_plate", ...CLOSE.spot(755, DECK + 6), 30, air),
+    ...near([["youth_rust", 455], ["soldier_standing", 860, LEFT], ["sailor_rope", 1050, LEFT]], 100), aboard(CLOSE, "paul_speaking", 650, 110),
+    put("flatbread_plate", CLOSE.spot(650, DECK)[0] + 36, CLOSE.spot(650, DECK)[1] - 56, 26, air), // on his open hand
   ], CLOSE);
   return [sky, paint(beam(150, 190, "#ffe0a0"), { loop: "glow" }), ...ship];
 };
@@ -101,7 +101,7 @@ const jumps = [[1, "sailor_rope", 268, 1010], [3.4, "youth_rust", 214, 900]];
 const everyoneSwims = () => [
   backdrop("storm_sea"), paint(beam(300, 200, "#ffe9bd")), paint(SAND),
   together([
-    drawn("jonah_ship_storm", WHOLE), aboard(WHOLE, "soldier_standing", 640, 66), aboard(WHOLE, "paul", 760, 68),
+    drawn("jonah_ship_storm", WHOLE), aboard(WHOLE, "soldier_standing", 640, 66), aboard(WHOLE, "paul_calm", 760, 68),
     ...jumps.map(([when, name, , across]) => put(name, ...WHOLE.spot(across, DECK), 66, { ...air, ...still, held: [0, 0, 0], at: timeline(SECONDS)([0, when - MOMENT, when, SECONDS], (t) => [0, 0, t < when ? 1 : 0]) })),
   ], { around: [330, 176], held: [-70, 0, 1, 0.78, -4], at: timeline(SECONDS)([0, SECONDS], () => [-70, 0, 1, 0.78, -4]) }),
   ...jumps.map(([when, name, to]) => over(SECONDS, name, 52, when, [to - 40, 118], to, 20, 60, 1)),
