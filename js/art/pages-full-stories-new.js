@@ -58,13 +58,18 @@ export const NEW_TESTAMENT = {
         "Their names are Peter, Andrew, James, John, Philip, Bartholomew, Thomas, Matthew, another James, Thaddaeus, Simon, and Judas, who later turned against Jesus.",
         "green_pasture",
         [
-          ["peter_open", 36, 104, { hops: true, start: 3 }],
-          ["andrew", 86, 102],
-          ["james_son_of_zebedee", 134, 104],
-          ["john_apostle", 182, 102],
-          ["philip_apostle", 230, 102, LEFT],
-          ["thomas", 278, 102, { ...LEFT, hops: true }],
-          ["matthew", 326, 102, LEFT],
+          ["man_blue", 62, 92, { y: 166 }],
+          ["simeon", 112, 92, { y: 166 }],
+          ["benjamin", 160, 92, { y: 166 }],
+          ["elisha", 208, 92, { ...LEFT, y: 166 }],
+          ["judas_iscariot", 306, 92, { ...LEFT, y: 166 }],
+          ["peter_open", 36, 100, { y: 196, talks: true, start: 3 }],
+          ["andrew", 86, 98, { y: 196 }],
+          ["james_son_of_zebedee", 136, 100, { y: 196 }],
+          ["john_apostle", 184, 98, { y: 196 }],
+          ["philip_apostle", 232, 98, { ...LEFT, y: 196 }],
+          ["thomas", 280, 98, { ...LEFT, y: 196 }],
+          ["matthew", 328, 98, { ...LEFT, y: 196 }],
         ],
       ],
       [
@@ -319,7 +324,7 @@ export const NEW_TESTAMENT = {
         "She kneels in front of Jesus. “Lord, help me!” she says. She does not give up.",
         "orchard_road",
         [
-          ["young_woman_crying_rust", 142, 106, { mood: "cry", bows: true }],
+          ["mother_kneels_rust", 146, 98],
           ["jesus_adult_solemn", 230, 122, LEFT],
         ],
       ],
@@ -656,7 +661,7 @@ export const NEW_TESTAMENT = {
         "home_room",
         [
           ["jesus", 124, 122],
-          ["young_woman_crying_rust", 226, 108, { ...criesLeft, bows: true }],
+          ["mother_kneels_rust", 222, 98, LEFT],
         ],
       ],
       [

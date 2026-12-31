@@ -859,7 +859,7 @@ export const WHOLE_PASSAGES = {
         7,
         "“knock, and the door will be opened to you.”",
         "flat_roof_home",
-        [["youth_rust", 232, 102, { ...LEFT, comes: 1 }]],
+        [["youth_rust", 128, 74, { ...LEFT, y: 134, comes: 1, talks: true, start: 4 }]],
       ],
       [
         8,

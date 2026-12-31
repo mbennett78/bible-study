@@ -3574,8 +3574,8 @@ const MORE_SCENES = {
         "The men with Daniel do not see anything, but they are so scared that they run away and hide.",
         "nile_bank",
         [
-          ["youth_rust_sad", 74, 100],
-          ["man_green_sad", 142, 108],
+          ["youth_rust_sad", 74, 100, { goes: -1, start: 1.4 }],
+          ["man_green_sad", 142, 108, { goes: -1, start: 0.6 }],
           ["daniel_afraid", 270, 114],
         ],
         { light: 320 },
@@ -4758,9 +4758,9 @@ const MORE_SCENES = {
         "mountain_top",
         [
           ["jesus", 118, 122, { comes: -1, talks: true, start: 4 }],
-          ["peter_open_sad", 212, 106, { ...LEFT, shakes: true }],
-          ["john_apostle_sorrow", 270, 104, { ...LEFT, bows: true }],
-          ["james_son_of_zebedee_worried", 324, 104, { ...LEFT, shakes: true }],
+          ["peter_kneeling_sorry", 206, 96, { ...LEFT, y: 196 }],
+          ["john_apostle_kneeling", 262, 94, { ...LEFT, y: 184, shakes: true }],
+          ["james_kneeling", 322, 96, { ...LEFT, y: 196, shakes: true, start: 2 }],
         ],
       ],
       [
