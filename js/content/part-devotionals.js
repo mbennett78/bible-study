@@ -210,39 +210,49 @@ export const PARTS = {
       verses: "2-21",
       title: "Enough for today",
       quote: "Each one gathered as much as he needed to eat.",
-      read: "It's only the second month after Egypt, and the people are hungry. They remember the pots of meat and leave out the whips. God answers with bread that comes every morning and won't keep overnight. For people who have lived by someone else's quota, this is a new way to count: gather what you need, and trust that there will be more tomorrow.",
+      read: "In Exodus 16 to 18, Israel has been free for about a month. They're in the desert, the food is gone, and Egypt has started to look good to them. “There we sat by pots of meat,” they say. Then they run out of water, and an enemy attacks them.\nGod gives them what they need, but not in the way that they were used to. In Egypt they had built “store cities” for Pharaoh, where a king could keep what he had for years. Out here there's no storehouse at all. The bread comes in the morning, and it's enough for that day. If they try to keep some, it spoils.\nThink how strange that must have been. They couldn't see tomorrow's food. All they had was God's word that it would come.\nThis study compares counting on what we've stored with counting on the One who gives it. As you read, notice what happens to the people who gather a lot, and to the people who gather a little.",
       asks: [
-        ["A way in", "“What is it?” they ask. When did help come to you in a form you didn't recognize at first?"],
-        [
-          "Then and now",
-          "They couldn't keep manna overnight, and we can keep food for months. What has storing things made better for us? What might it have made harder?",
-        ],
-        [
-          "Connect it",
-          "Jesus teaches us to pray for “our daily bread” (Matthew 6:11), and tells of a man who builds bigger barns (Luke 12:16–21). What do you see when you read all three together?",
-        ],
-        [
-          "Pull it together",
-          "God says this bread is also a test (verse 4). From what happens next, what would you say was being tested, and how did the people do?",
-        ],
+        ["Look closely", "Read Exodus 16:2–21. What does God tell the people to do with the bread, and what happens when some of them don't listen?"],
+        ["Then and now", "They could keep manna for a day, and we can keep food for months. How does that change the way we think about tomorrow?"],
+        ["Think it through", "How can you tell when saving for later has turned into being afraid?"],
+        ["Compare", "What does the writer of Proverbs 30 ask God for, and what reasons does he give?"],
+        ["Your own life", "What do you keep extra of, just in case?"],
+        ["Pull it together", "What would it look like to plan for tomorrow and still trust God for today?"],
       ],
       outside: {
         before: 2,
-        title: "A third of what we have",
-        read: "The Food and Drug Administration says that 30 to 40 percent of the food supply in the United States is estimated to go to waste. In 2010, stores and homes lost about 133 billion pounds of it.",
-        more: "That much food was worth about $161 billion. The agency counts what was lost along with it: meals that could have helped families in need, and the water, energy and work that went into growing, moving and storing it. The country has set a goal of cutting food waste in half by 2030.",
-        by: "The Food and Drug Administration is the U.S. agency that looks after food safety.",
+        title: "What ends up in the trash",
+        read: "Most of us have never seen a morning with no food in the house. In the United States, there's so much that we lose track of it. The Food and Drug Administration says that 30 to 40 percent of our food supply is estimated to go to waste.",
+        more: "In one year, 2010, stores and homes in this country lost about 133 billion pounds of food. It was worth about 161 billion dollars. Food takes up more room in our landfills than anything else that we throw away.\nNobody plans it that way. We buy a little extra to be safe, it gets pushed to the back, and then it's too late. It isn't so different from the bread that began to smell in the desert.\nThere are people who can't store anything because they have too little, and that's a different kind of trouble. The country has set a goal of cutting the waste in half by 2030, and one reason is that some of it could have fed them.\nWhen Israel measured what they'd gathered, “he who gathered much had no excess, and he who gathered little had no shortfall.” Everybody had enough.",
         from: [
           {
-            who: "“Food Loss and Waste,” U.S. Food and Drug Administration, updated January 2025",
+            who: "U.S. Food and Drug Administration, updated January 2025",
             url: "https://www.fda.gov/food/consumers/food-loss-and-waste",
           },
         ],
       },
-      live: {
-        try: "Look through your kitchen before you shop this week. Make one meal from what's already there, and share it if you can.",
-        pray: "Ask God for what you need today, and only today. See how that feels.",
+      connect: {
+        before: 4,
+        at: "PRO.30",
+        verses: "5-9",
+        title: "Not too much, not too little",
+        read: "A man named Agur asks God for two things before he dies. The first is that God will keep lies far away from him. The second is about money and food, and it's a surprising prayer.\n“Give me neither poverty nor riches,” he says. “Feed me with the bread that is my portion.”\nHe tells God why. If he has too much, he might say, “Who is the LORD?” and forget that he needs Him. If he has too little, he might steal. So he asks for enough. He knows himself pretty well, and he wants to stay close to God more than he wants to be rich.",
       },
+      side: {
+        before: 5,
+        title: "The storehouse, or the One who gives",
+        read: "Pharaoh had cities full of grain, and it didn't make him kind, or safe, or thankful. Some of the Israelites tried to make a little storehouse of their own. By morning it had maggots in it.\nAgur asks for his portion, and he leaves the rest with God. He isn't being careless. He just doesn't want his full cupboard to do God's job.\nHis is the way to follow. God isn't against saving. On the sixth day He told them to gather twice as much, and it kept perfectly well. Joseph once stored up grain for seven years, because God had shown him that he should. The question is what we lean on. A cupboard can be empty next week. God fed them for forty years.",
+      },
+      live: {
+        try: "Before you shop this week, make a meal from what you already have. Share it if you can.",
+        pray: "Ask God for what you need today, and only today. Notice how that feels.",
+      },
+      was: [
+        "“What is it?” they ask. When did help come to you in a form you didn't recognize at first?",
+        "They couldn't keep manna overnight, and we can keep food for months. What has storing things made better for us? What might it have made harder?",
+        "Jesus teaches us to pray for “our daily bread” (Matthew 6:11), and tells of a man who builds bigger barns (Luke 12:16–21). What do you see when you read all three together?",
+        "God says this bread is also a test (verse 4). From what happens next, what would you say was being tested, and how did the people do?",
+      ],
     },
     at: "EXO.19",
     think: [

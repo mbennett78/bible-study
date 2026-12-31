@@ -1087,7 +1087,7 @@ export const GROUP_VOICES = {
         verses: "15-21",
         title: "Whose names we know",
         quote: "Then the king of Egypt said to the Hebrew midwives, whose names were Shiphrah and Puah,",
-        read: "Exodus 1 to 4 opens with a new king in Egypt, “who did not know Joseph.” He sees how many Israelites there are, and he's afraid of them. So he makes them slaves, and then he orders the death of their baby boys.\nPeople have argued for a long time about which king he was. Egypt's kings had their names carved in stone, on temples and on statues, so that nobody would ever forget them. Exodus doesn't tell us this one's name. It just calls him the king of Egypt, or Pharaoh.\nBut it does tell us the names of two midwives. They were called Shiphrah and Puah. They helped mothers have their babies, and they wouldn't kill the little boys.\nThis study compares the people whom the world remembers with the people whom God remembers. As you read chapters 1 and 2, notice how many of the people who save lives are women.",
+        read: "Exodus 1 to 4 opens with a new king in Egypt, “who did not know Joseph.” He sees how many Israelites there are, and he's afraid of them. So he makes them slaves, and then he orders the death of their baby boys.\nPeople have argued for a long time about which king he was. Egypt's kings had their names carved in stone, on temples and on statues, so that nobody would ever forget them. Exodus doesn't tell us this one's name. It just calls him the king of Egypt, or Pharaoh.\nBut it does tell us the names of two midwives. They were called Shiphrah and Puah. They helped mothers have their babies, and they wouldn't kill the little boys.\nThis study compares the people whom the world remembers with the people whom God remembers. In chapter 3 you'll hear another name, too. When Moses asks God what He is called, God says, “I AM.” As you read, notice whose names we are given.",
         asks: [
           ["Look closely", "Read Exodus 1:15–2:10. Which women protect a child, and how does each of them do it?"],
           ["Then and now", "Whose names get remembered today, and whose work goes unnoticed?"],
@@ -1119,7 +1119,7 @@ export const GROUP_VOICES = {
         side: {
           before: 5,
           title: "The king with no name",
-          read: "If you had asked anyone in Egypt who mattered most, they'd have pointed to the palace. The king had the army, the builders and the stone. He did everything he could to be remembered.\nGod was looking at a different place. He was watching two midwives, a mother with a basket, and a girl standing in the reeds. When He told the story, He wrote down who helped the babies.\nMary saw the same thing about Him. He notices the people whom the powerful walk past.\nSo that's the way to follow. We don't have to spend our lives trying to be noticed. We can do the next right thing for the person in front of us, and leave the remembering to God. He's good at it. More than three thousand years later, we still know their names.",
+          read: "If you had asked anyone in Egypt who mattered most, they'd have pointed to the palace. The king had the army, the builders and the stone. Kings like him did everything they could to be remembered.\nGod was looking at a different place. He was watching two midwives, a mother with a basket, and a girl standing at a distance to see what would happen. When He told the story, He wrote down who helped the babies.\nMary saw the same thing about Him. He notices the people whom the powerful walk past.\nSo that's the way to follow. We don't have to spend our lives trying to be noticed. We can do the next right thing for the person in front of us, and leave the remembering to God. He's good at it. More than three thousand years later, we still know their names.",
         },
         live: {
           try: "Thank a nurse, a midwife, or anyone else who takes care of mothers and babies.",
@@ -1136,7 +1136,7 @@ export const GROUP_VOICES = {
         quote: "No straw has been given to your servants, yet we are told, ‘Make bricks!’",
         read: "In Exodus 5 to 7, Moses brings God's message to Pharaoh. “Let My people go.” Pharaoh says no, and he makes their work even harder. They have to gather their own straw, and they still have to make the same number of bricks.\nEgypt is famous for what it built. We can still see its temples and its painted tombs. Most of what we know about them was written or painted for the people in charge.\nExodus tells us the story from the other end. It tells us who mixed the mud. It tells us what the overseers said to them, and what happened to them when they fell behind. It even lets us hear them ask, “Why are you treating your servants this way?”\nThis study compares counting the bricks with seeing the people who make them. As you read, notice what Pharaoh counts, and what God hears.",
         asks: [
-          ["Look closely", "Read Exodus 5:6–19. What does Pharaoh want to know about his workers, and what does he never ask?"],
+          ["Look closely", "Read Exodus 5:6–19. What does Pharaoh care about, and what happens to the workers?"],
           ["Then and now", "Who makes the things that you use every day, and how much do you know about them?"],
           ["Think it through", "What does Exodus let you hear that a painting in an official's tomb wouldn't?"],
           ["Compare", "What does the law in Deuteronomy 24 ask Israel to remember, and what are they told to do because of it?"],
@@ -1169,7 +1169,7 @@ export const GROUP_VOICES = {
         side: {
           before: 5,
           title: "Counting bricks, or seeing people",
-          read: "Pharaoh knows exactly how many bricks he should get in a day. He doesn't know, or doesn't care, what it costs the men who make them. When they tell him, he calls them lazy.\nGod's law starts somewhere else. It pictures one worker at the end of one day, who needs his pay in order to eat that night. The people who had been counted were told never to treat others that way.\nTheirs is the way to follow, even when we're only the ones who buy the bricks. Behind nearly everything we use is a person whom we'll never meet. God knows that person's name. He doesn't look at the wall and admire how high it is. He listens for the ones who built it, and He asks us to remember them, too.",
+          read: "Pharaoh knows exactly how many bricks he should get in a day. He doesn't know, or doesn't care, what it costs the men who make them. When they tell him, he calls them lazy.\nGod's law starts somewhere else. It pictures one worker at the end of one day, who needs his pay in order to eat that night. The people who had been counted were told never to treat others that way.\nGod's law is the way to follow, even when we're only the ones who buy the bricks. Behind nearly everything we use is a person whom we'll never meet. God knows that person's name. He doesn't look at the wall and admire how high it is. He listens for the ones who built it, and He asks us to remember them, too.",
         },
         live: {
           try: "Find out who made one thing that you use every day, or where it was made.",
@@ -1185,7 +1185,7 @@ export const GROUP_VOICES = {
         verses: "22-33",
         title: "What Egypt counted on",
         quote: "The thunder will cease, and there will be no more hail, so that you may know that the earth is the LORD’s.",
-        read: "Exodus 8 to 11 goes on with the plagues that began in chapter 7. God strikes Egypt again and again, and Pharaoh won't give in.\nThe first plague was on the Nile. It would be hard to say how much that river meant. Egypt gets almost no rain. Every summer the river flooded, and it left good black soil behind. A good flood meant bread. A bad one meant hunger.\nThen, one by one, the other things that Egypt counted on are shaken, too. There are the animals, the crops and the people's health. For three days, even the sun is dark.\nGod isn't only punishing Egypt. He says why He's doing it. It's so that they will know that He is the LORD, and that “the earth is the LORD’s” (9:29). This study compares trusting what we can measure with trusting the One who made it. As you read, notice what each plague touches, and what Egypt can't fix.",
+        read: "Exodus 8 to 11 goes on with the plagues that began in chapter 7. God strikes Egypt again and again, and Pharaoh won't give in.\nThe first plague was on the Nile. It would be hard to say how much that river meant. Egypt gets almost no rain. Every summer the river flooded, and it left good black soil behind. A good flood meant bread. A bad one meant hunger.\nThen, one by one, the other things that Egypt counted on are shaken, too. There are the animals, the crops and the people's health. For three days, even the sun is dark. In chapter 11, God warns of the last and worst plague, the death of every firstborn son in Egypt.\nGod isn't only punishing Egypt. He says why He's doing it. It's so that they will know that He is the LORD, and that “the earth is the LORD’s” (9:29). This study compares trusting what we can measure with trusting the One who made it. As you read, notice what each plague touches, and what Egypt can't fix.",
         asks: [
           [
             "Look closely",
@@ -1215,7 +1215,7 @@ export const GROUP_VOICES = {
           at: "PSA.104",
           verses: "10-30",
           title: "The open hand",
-          read: "This psalm is a long walk through the world, and all the way along, the writer is talking to God. God sends the springs down into the valleys. He makes the grass grow for the cattle, and He brings food out of the earth for people. The lions ask Him for their dinner, and even the great sea is full of creatures that He made.\n“All creatures look to You to give them their food in due season,” it says. “When You open Your hand, they are satisfied with good things.”\nPeople still go out to work in this psalm, “until evening.” Farmers still plant. But they know whose hand it comes from.",
+          read: "This psalm is a long walk through the world, and much of the way, the writer is talking to God. God sends the springs down into the valleys. He makes the grass grow for the cattle, and He brings food out of the earth for people. The lions ask Him for their dinner, and even the great sea is full of creatures that He made.\n“All creatures look to You to give them their food in due season,” it says. “When You open Your hand, they are satisfied with good things.”\nPeople still go out to work in this psalm, “until evening.” Farmers still plant. But they know whose hand it comes from.",
         },
         side: {
           before: 5,
@@ -1235,7 +1235,7 @@ export const GROUP_VOICES = {
         verses: "1-18",
         title: "Whose victory was it?",
         quote: "I will sing to the LORD, for He is highly exalted. The horse and rider He has thrown into the sea.",
-        read: "Exodus 12 to 15 is the night that Israel never stopped remembering. They eat the Passover with their shoes on. They leave Egypt in a hurry. Then they're caught between the sea and the finest army in the world, and God opens a road through the water.\nWhen it's over, they sing. This was a time when winning a battle was something to write about. Kings had their victories carved in stone, with their own names on them in big letters.\nSo listen to what Israel puts in its song. There isn't one word about how brave they were. That's honest, because they had been terrified. Moses isn't praised, and he isn't even mentioned. The song is about the LORD, from the first line to the last.\nThis study compares making a name for ourselves with giving God the credit. As you read, look for the word “I” in the enemy's part of the song.",
+        read: "Exodus 12 to 15 is the night that Israel never stopped remembering. They put the blood of a lamb on their houses, and the LORD passes over them. They eat the meal with their shoes on. They leave Egypt in a hurry. Then they're caught between the sea and Pharaoh's army, and God opens a road through the water.\nWhen it's over, they sing. This was a time when winning a battle was something to write about. Kings had their victories carved in stone, with their own names on them in big letters.\nSo listen to what Israel puts in its song. There isn't one word about how brave they were. That's honest, because they had been terrified. Moses isn't praised, and he isn't even mentioned. The song is about the LORD, from the first line to the last.\nThis study compares making a name for ourselves with giving God the credit. As you read, look for the word “I” in the enemy's part of the song.",
         asks: [
           ["Look closely", "Read Exodus 15:1–18. What does the song say that God did, and what does the enemy say in verse 9?"],
           ["Then and now", "How do people today make sure that everyone knows about their victories?"],
@@ -1276,48 +1276,100 @@ export const GROUP_VOICES = {
       },
     },
     "EXO.20": {
-      outside: {
-        title: "Letters scratched in the Sinai",
-        read: "The Sinai is where God gives Israel His words. It is also where some of the oldest alphabet writing has been found. At Serabit el-Khadim, a turquoise mine, someone scratched simple signs on the walls around 4,000 years ago. The picture of an ox became the letter A.",
-        more: "The scholar Orly Goldwasser thinks that Canaanite miners who couldn't read Egyptian worked it out for themselves: draw a thing, and use only the first sound of its name. Christopher Rollston doubts that. He thinks it took people who already knew how to write. Either way, a small set of letters is much easier to learn than all of Egypt's picture-writing. Our own ABCs go back to those signs.",
-        by: "Lydia Wilson wrote this for Smithsonian Magazine.",
-        from: [
-          {
-            who: "Lydia Wilson, Smithsonian Magazine, January 5, 2021",
-            url: "https://www.smithsonianmag.com/history/inventing-alphabet-180976520/",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "EXO.20",
+        verses: "1-21",
+        title: "Words for everyone",
+        quote: "And God spoke all these words:",
+        read: "In Exodus 19 and 20, Israel reaches Mount Sinai, and God speaks the Ten Commandments. The whole camp is standing there. It isn't a secret for the priests, or a private word to a king. Farmers hear it, and so do servants, mothers and children.\nLater God writes it down, on stone. And Moses writes, too, so that he can read it to the people (24:4, 7).\nIn that part of the world, most people couldn't read. The Egyptians used hundreds of little pictures for their writing, and it took years of school to learn them. So reading was mostly for a few trained people, and everyone else had to take their word for it.\nThis study compares words that are kept for a few people with words that are given to everybody. As you read, notice who is there to hear.",
+        asks: [
+          ["Look closely", "Read Exodus 20:1–21. Who hears God speak, and what do they do?"],
+          ["Then and now", "What does a person need today in order to read and understand the Bible for themselves?"],
+          ["Think it through", "What changes when ordinary people can hear and check the words for themselves?"],
+          ["Compare", "In Nehemiah 8, how do Ezra and the Levites make sure that everyone can follow?"],
+          ["Your own life", "Who helped you to understand the Bible, and how did they do it?"],
+          ["Pull it together", "Why might God want a child to know His words, and not only a scholar?"],
         ],
+        outside: {
+          before: 2,
+          title: "The ABCs of the Sinai",
+          read: "In 1905, Flinders and Hilda Petrie were digging in the Sinai, at an old turquoise mine called Serabit el-Khadim. They noticed some odd scratches on a wall and on a few small statues. They weren't Egyptian writing. They turned out to be some of the oldest alphabet letters that anyone has ever found, from around 4,000 years ago.",
+          more: "Here's how it worked. Somebody took a picture of an ox and used it only for the first sound in the word for ox, “aleph.” A picture of a house, “bet,” made the sound “b.” Aleph, bet. It's where our word “alphabet” comes from. Instead of hundreds of signs, you only needed a few.\nWho thought of it? Orly Goldwasser, who studies ancient Egypt, believes that it was miners from Canaan who couldn't read at all. Christopher Rollston, who studies ancient Hebrew, doesn't think so. He says that it was more likely people who could already read Egyptian. They haven't settled it.\nThese scratches don't tell us anything about Moses. They're older than he was, and they name a goddess of Canaan. But they do show that a simple way to write was already known in the Sinai, long before Israel camped there. A few letters could carry a message to almost anybody.",
+          from: [
+            {
+              who: "Lydia Wilson, Smithsonian Magazine, January 5, 2021",
+              url: "https://www.smithsonianmag.com/history/inventing-alphabet-180976520/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "NEH.8",
+          verses: "1-12",
+          title: "All who could understand",
+          read: "Hundreds of years later, God's people have come home from being captives in Babylon. They come together in the square, “men and women and all who could listen and understand.” They ask Ezra to bring out the Book of the Law.\nHe reads it out loud from sunrise until noon. They all stand up. Other men move through the crowd and explain it, “so that the people could understand what was being read.”\nAt first the people cry when they hear it. Then they're told to go home and have a feast, and to share it with anyone who has nothing. They're full of joy, “because they understood the words that had been made known to them.”",
+        },
+        side: {
+          before: 5,
+          title: "For a few, or for everyone",
+          read: "Knowledge can be a kind of power. When only a few people can read the rules, those few can say whatever they like about them.\nGod did it another way. He spoke where the whole camp could hear Him. He had it written down, and He told parents to teach it to their children at home and on the road (Deuteronomy 6:7). Ezra followed Him. He read it to everybody, and he made sure that they understood.\nThat's the way to follow. We still need good teachers, and there's no shame in needing help with a hard page. But a good teacher helps you see it for yourself. You're holding a book that people once waited all morning, on their feet, to hear. It was meant for you, too.",
+        },
+        live: {
+          try: "Copy out one of the Ten Commandments by hand, and put it where you'll see it.",
+          pray: "Thank God for whoever taught you to read. Ask Him to help you understand what you read today.",
+        },
       },
-      asks: [
-        [
-          "Connect passages",
-          "In Exodus 20 the people hear God's words, and in 24:4 and 24:12 those words are written down. What does writing do that hearing can't? What can be lost?",
-        ],
-        [
-          "Look closely",
-          "Before the first commandment, God says who He is and what He has done (20:2). How does that change the way you read the ten that follow?",
-        ],
-      ],
-      live: "Copy out one of the Ten Commandments by hand, and keep it where you'll see it.",
     },
     "EXO.24": {
-      outside: {
-        title: "The ox that was known to gore",
-        read: "What if an ox kills someone? Exodus 21:28–32 has an answer, and so does the Code of Hammurabi, a stone from Babylon that is centuries older than Moses. Both ask the same question: did the owner know that the ox was dangerous?",
-        more: "In Hammurabi's law, if the owner had been warned and did nothing, he paid 30 shekels of silver for the death of a free person's son. In Exodus, he could lose his own life. The aim is different too. Hammurabi's stone shows the king as a “king of justice.” In Exodus, the laws are part of a covenant between God and a whole people, and Moses reads them aloud to everyone (24:7).",
-        by: "Caleb Howard wrote this for Tyndale House, a Bible research center in Cambridge, England.",
-        from: [
-          {
-            who: "Caleb Howard, Tyndale House, November 22, 2023",
-            url: "https://tyndale.cam.ac.uk/explore/articles/hammurabi/",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "EXO.21",
+        verses: "28-36",
+        title: "The danger you knew about",
+        quote: "But if the ox has a habit of goring, and its owner has been warned yet does not restrain it",
+        read: "Exodus 21 to 24 is the first long set of laws that God gives to Israel after the Ten Commandments. Some of them are hard to read today, and we should be honest about that. In chapter 24, the people promise to obey, and Moses seals the covenant with blood.\nMany of the laws are about accidents. One of them is about an ox. If an ox kills somebody, and nobody could have known that it would, its owner isn't to blame. But what if the ox had done it before? What if people had warned him, and he let it walk around anyway? Then he has to answer for it.\nA few verses later there's a man who digs a hole and doesn't cover it.\nThis study compares waiting until someone gets hurt with taking care of a danger that you already know about. As you read, look for what each owner knew.",
+        asks: [
+          ["Look closely", "Read Exodus 21:28–36. What makes the difference between an accident and something that the owner has to answer for?"],
+          ["Then and now", "Which safety rules do you live with every day, and what do you think happened before they were made?"],
+          ["Think it through", "Why do people put off fixing a danger that they know about?"],
+          ["Compare", "What does the law about the roof in Deuteronomy 22 ask people to do, and when do they have to do it?"],
+          ["Your own life", "What have you been meaning to fix, or to warn someone about?"],
+          ["Pull it together", "What do these laws show you about how much a life is worth to God?"],
         ],
+        outside: {
+          before: 2,
+          title: "The locked door",
+          read: "On March 25, 1911, a fire broke out in a clothing factory in New York City, the Triangle Waist Company. It was nearly time to go home. Many of the workers couldn't get out, because a door had been locked to keep them at their work. That day 146 people died. Most of them were immigrant women in their teens and twenties.",
+          more: "It wasn't that nobody had known. In 1909, workers had gone on strike, and they had asked for doors that weren't locked and fire escapes that worked. The owners said no to the union. There were a few pails of water in case of fire. The fire department's ladders only reached the sixth floor, and the factory was on the eighth, ninth and tenth.\nThe two owners were put on trial, and the jury found them not guilty.\nBut the city couldn't forget it. New York set up a group to look at thousands of workplaces, and more than twenty new laws came out of it. They were about fires, buildings and the safety of workers, and other states followed.\nExodus asked the question a long time before. Had he been warned?",
+          from: [
+            {
+              who: "Patrick J. Kiger, HISTORY, March 25, 2019 (updated June 30, 2025)",
+              url: "https://www.history.com/articles/triangle-shirtwaist-factory-fire-labor-safety-laws",
+            },
+            {
+              who: "Erin Blakemore, National Geographic, March 25, 2020",
+              url: "https://www.nationalgeographic.com/history/article/triangle-shirtwaist-factory-fire-transformed-protections-american-workers",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "DEU.22",
+          verses: "6-8",
+          title: "A railing on the roof",
+          read: "In Bible times, many houses had flat roofs. People used them like another room, to work, to talk, or to sleep where it was cool. It was easy to step too close to the edge.\nSo there's a law for anyone who is building a new house. “You are to construct a railing around your roof,” it says, so that nobody falls off and is killed.\nLook at when it has to be done. It's while the house is still being built. Nobody has fallen yet, and maybe nobody ever would have. The verses just before it are about being careful with a mother bird. God cares about small lives, too.",
+        },
+        side: {
+          before: 5,
+          title: "After somebody falls, or before",
+          read: "We're usually quick to act once something terrible has happened. By then, it's too late for somebody.\nThe owner of the ox had time. People had told him. So had the owners of the factory, because the workers had asked. The man with the railing does it differently. He looks at his own roof and thinks about someone else's child.\nHis is the way to follow. Loving your neighbor isn't only about being kind to him when he's hurt. It's also about the things that he'll never know you did, such as the step you fixed, the door you left unlocked, or the hard talk that you didn't put off. We can't stop everything, and accidents still happen that are nobody's fault. But when we've been warned, God asks us to care enough to do something.",
+        },
+        live: {
+          try: "Fix one thing at home this week that could hurt somebody.",
+          pray: "Pray for people who work in dangerous places. Ask God whether there's a warning that you've been putting off.",
+        },
       },
-      asks: [
-        ["Weigh it", "Both laws hold someone responsible for a danger they knew about. Where would that idea matter today?"],
-        ["Look closely", "Read Exodus 22:21–27 and 23:4–9. Who is being looked after there, and what reasons does God give?"],
-      ],
-      live: "Fix one small thing at home that could hurt somebody.",
     },
     "EXO.34": {
       outside: {
@@ -3206,7 +3258,7 @@ export const GROUP_VOICES = {
           at: "MAT.11",
           verses: "25-30",
           title: "“I will give you rest”",
-          read: "Jesus is talking to a crowd. He has just thanked His Father for showing Himself to people who are like little children, and not only to people who are wise.\nThen He says to all of them, “Come to Me, all you who are weary and burdened, and I will give you rest.” He doesn't ask first why they're so tired, or whether they've earned it.\nHe does talk about a yoke. That was a wooden bar that joined two animals so that they could pull together. Following Jesus still means work. But He says, “Learn from Me, for I am gentle and humble in heart.” He's a different kind of master.",
+          read: "Jesus is talking to a crowd. He has just thanked His Father for hiding these things from the wise and showing them to little children.\nThen He says to all of them, “Come to Me, all you who are weary and burdened, and I will give you rest.” He doesn't ask first why they're so tired, or whether they've earned it.\nHe does talk about a yoke. That was a wooden bar that joined two animals so that they could pull together. Following Jesus still means work. But He says, “Learn from Me, for I am gentle and humble in heart.” He's a different kind of master.",
         },
         side: {
           before: 5,
@@ -3227,7 +3279,7 @@ export const GROUP_VOICES = {
         verses: "27-35",
         title: "Sorry until it stops",
         quote: "When Pharaoh saw that the rain and hail and thunder had ceased, he sinned again and hardened his heart—he and his officials.",
-        read: "Exodus 8 to 11 tells about most of the plagues that God sends on Egypt. There are frogs, gnats, flies, hail, locusts and darkness. Each time, God says the same thing to Pharaoh. “Let My people go.”\nWatch what Pharaoh does. When it hurts, he sends for Moses, and he sounds sorry. “This time I have sinned,” he says after the hail. Moses prays, and the hail stops. Then, as soon as the sky is clear, Pharaoh changes his mind.\nIt happens over and over. Sometimes Exodus says that he hardened his own heart (8:15), and sometimes it says that the LORD hardened it (10:20). Christians have thought hard about how those fit together, and the Bible says both. What we can all see is a man who wants the trouble to end, and doesn't want to change.\nThis study compares being sorry about the trouble with being sorry about the wrong. As you read, count the times that Pharaoh makes a promise.",
+        read: "Exodus 8 to 11 tells about most of the plagues that God sends on Egypt. There are frogs, gnats, flies, hail, locusts and darkness. Again and again, God says to Pharaoh, “Let My people go.”\nWatch what Pharaoh does. When it hurts, he sends for Moses, and he sounds sorry. “This time I have sinned,” he says after the hail. Moses prays, and the hail stops. Then, as soon as the sky is clear, Pharaoh changes his mind.\nIt happens over and over. Sometimes Exodus says that he hardened his own heart (8:15), and sometimes it says that the LORD hardened it (10:20). Christians have thought hard about how those fit together, and the Bible says both. What we can all see is a man who wants the trouble to end, and doesn't want to change.\nThis study compares being sorry about the trouble with being sorry about the wrong. As you read, count the times that Pharaoh makes a promise.",
         asks: [
           ["Look closely", "Read Exodus 9:27–35 and 10:16–20. What does Pharaoh say, and what does he do when the plague is over?"],
           ["Mind", "What makes “I was wrong” so hard to say?"],
@@ -3239,8 +3291,8 @@ export const GROUP_VOICES = {
         outside: {
           before: 3,
           title: "“I guess I am wrong”",
-          read: "Most of us are afraid that we'll look weak if we admit a mistake. Adam Fetterman, a psychologist at the University of Houston, tested it. He showed people an argument on Facebook that his team had made up. One person had better facts. The other person was losing, and that person's last answer came in four different versions.",
-          more: "In one version, the person wrote, “I guess I am wrong,” and said thank you. In another, the person thanked the other one for the facts, but didn't quite admit it. In the third, the person dug in. “I still think I am right and you are wrong.” In the last, the person didn't answer at all.\nThe one who admitted it came out best. People thought that this person was more likable and more capable, and they'd rather talk with him or her again.\nSo the thing that we're afraid of may be the wrong way around. Fetterman says that these are early results, and that real life is more complicated. He also gives a warning that would have fit Pharaoh. If you only say it to end the argument or to look good, people can usually tell, and it's likely to backfire.",
+          read: "Most of us are afraid that we'll look weak if we admit a mistake. Adam Fetterman, a psychologist at the University of Houston, tested it. He showed people an argument on Facebook that his team had made up. One person had better facts. The other person was losing. Different people in the study saw that person end the argument in different ways.",
+          more: "Some saw the person write, “I guess I am wrong and you are right on this.” Some saw only, “The evidence is pretty strong.” Some saw the person dig in. “I still think I am right and you are wrong.” And some saw no answer at all.\nThe one who admitted it came out best. People thought that this person was more likable and more capable, and they'd rather talk with him or her again.\nSo the thing that we're afraid of may be the wrong way around. Fetterman says that these are early results, and that real life is more complicated. He also gives a warning that would have fit Pharaoh. If you only say it to end the argument or to look good, people can usually tell, and it's likely to backfire.",
           from: [
             {
               who: "Jill Suttie, Greater Good Magazine, June 27, 2022",
@@ -3273,7 +3325,7 @@ export const GROUP_VOICES = {
         verses: "1-21",
         title: "From crying out to singing",
         quote: "The LORD is my strength and my song, and He has become my salvation.",
-        read: "Exodus 12 to 15 begins on the night of the first Passover. Israel leaves Egypt in a hurry. Then the road ends at the sea, and Pharaoh's army is coming up behind them.\nThey're terrified. They cry out to the LORD, and then they turn on Moses. Weren't there enough graves in Egypt, they ask him, that you had to bring us out here to die? Fear does that. It looks for someone to blame.\nMoses says, “The LORD will fight for you; you need only to be still.” God opens the sea, and they walk through it.\nOn the other side, the very same people start to sing. They sing together, with Miriam and the women playing tambourines and dancing. The song isn't about how brave they were. It's about what God did.\nThis study compares what fear does to people with what praise does. As you read, notice how many times the song says “You” to God.",
+        read: "Exodus 12 to 15 begins on the night of the first Passover. The people put the blood of a lamb on their houses, and the LORD passes over them. Israel leaves Egypt in a hurry. Then the road ends at the sea, and Pharaoh's army is coming up behind them.\nThey're terrified. They cry out to the LORD, and then they turn on Moses. Weren't there enough graves in Egypt, they ask him, that you had to bring us out here to die? Fear does that. It looks for someone to blame.\nMoses says, “The LORD will fight for you; you need only to be still.” God opens the sea, and they walk through it.\nOn the other side, the very same people start to sing. They sing together, with Miriam and the women playing tambourines and dancing. The song isn't about how brave they were. It's about what God did.\nThis study compares what fear does to people with what praise does. As you read, notice how many times the song says “You” to God.",
         asks: [
           ["Look closely", "Read Exodus 14:10–14 and 15:1–13. How do the people talk when they're afraid, and how do they talk afterward?"],
           ["Body", "What happens in you when you sing with other people, or listen to them sing?"],
@@ -3314,42 +3366,98 @@ export const GROUP_VOICES = {
       },
     },
     "EXO.18": {
-      outside: {
-        title: "People want to help more than we think",
-        read: "Asking for help is hard. We think we'll be a bother. Xuan Zhao, a psychologist at Stanford, ran several experiments and found that we get it wrong. People were more willing to help than the ones asking expected, and they minded it less.",
-        more: "Zhao also points out that most help comes only after someone asks. It works better when you ask for something clear: what you need, why it matters and by when. Children as young as seven may already think that asking makes them look less able. In Exodus 17, Moses needs two friends to hold up his arms. In Exodus 18, he learns to share his work.",
-        by: "Xuan Zhao is a social psychologist and research scientist at Stanford University.",
-        from: [
-          {
-            who: "Stanford Report, September 8, 2022",
-            url: "https://news.stanford.edu/stories/2022/09/asking-help-hard-people-want-help-realize",
-          },
+      guide: {
+        heading: "The whole person",
+        at: "EXO.16",
+        verses: "9-30",
+        title: "Tomorrow's bread",
+        quote: "Then Moses said to them, “No one may keep any of it until morning.”",
+        read: "In Exodus 16 to 18, God takes care of tired, hungry people in the desert. He gives them bread, meat and water. He helps them when they're attacked. He sends Moses' father-in-law, Jethro, with good advice when the work is too much for one man.\nBut the bread comes with a rule. Each morning there will be enough for that day, and they aren't to keep any of it overnight. Some of them do it anyway. By morning it smells, and it's full of maggots.\nIt isn't hard to see why they might have tried. They'd been hungry. What if there wasn't any tomorrow?\nWorry works like that. It reaches out for tomorrow while it's still today, and it can take hold of the whole person, in the stomach, in the mind and in bed at night. This study compares carrying tomorrow with receiving today. As you read, notice how often God gives something “each day” or “every morning.”",
+        asks: [
+          ["Look closely", "Read Exodus 16:9–30. What rules does God give about the bread, and what does each one ask the people to trust?"],
+          ["Mind and body", "Where in your body do you feel worry first?"],
+          ["Think it through", "What does worry promise to do for us, and what does it really do?"],
+          ["Compare", "What reasons does Jesus give for not worrying?"],
+          ["Your own life", "What are you carrying today that belongs to tomorrow?"],
+          ["Pull it together", "What has God already given you for this one day?"],
         ],
+        outside: {
+          before: 3,
+          title: "What if you wrote down every worry?",
+          read: "Two psychologists at Penn State asked 29 students to do just that. All of the students worried so much that it was hurting their lives. For ten days they wrote down whatever they were worried about. Then, for about a month, they went back and checked. Had it happened, or not?",
+          more: "About 91 out of every 100 worries didn't come true. Of the ones that did, almost a third turned out better than the student had expected.\nThe students with the most worries that never happened also tended to get the most relief by the end. It's a small study, and most of the students were young women, so it can't speak for everybody. And some worries do come true. Anyone who has been through that knows it.\nBut it shows us something about worry. It talks as if it knows the future, and most of the time it's wrong. It makes us live through hard days that never come.\nIf worry has taken over your days or your sleep, that isn't a weak faith. It's something that can be treated. A doctor or a counselor can help, and asking for help is a good way to take care of what God gave you.",
+          by: "Lucas LaFreniere and Michelle Newman did this research.",
+          from: [
+            {
+              who: "LaFreniere and Newman, Behavior Therapy, 2020 (first online July 2019)",
+              url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7233480",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MAT.6",
+          verses: "25-34",
+          title: "Look at the birds",
+          read: "Jesus is sitting on a hillside, and He's teaching people for whom food and clothes were real worries. He tells them to look up. The birds don't plant or store anything in barns, “and yet your heavenly Father feeds them.” Then He points to the flowers. They don't sew, and they're dressed better than a king.\n“Are you not much more valuable than they?” He asks.\nHe doesn't say that there won't be any trouble. He says, “Today has enough trouble of its own.” He tells them where to put their minds, too. “Seek first the kingdom of God,” He says, and the Father, who knows what they need, will take care of the rest.",
+        },
+        side: {
+          before: 5,
+          title: "Carrying tomorrow, or receiving today",
+          read: "The people who kept the bread weren't greedy, as far as we're told. They may just have been afraid. But the bread wasn't made to be carried into tomorrow, and it went bad in their hands.\nJesus shows us the other way. We can plan, and work, and still leave tomorrow with the Father. He's already there.\nThat's the way to follow, and it's one that we learn slowly. God didn't give Israel one big pile of bread and tell them to stop worrying. He gave them a small, plain reason to trust Him, and then He did it again the next day. Trust can grow like that. If today is all that you can manage, that's all right. Today is what He gave you bread for.",
+        },
+        live: {
+          try: "Write down one worry with today's date on it. Look at it again in a month.",
+          pray: "Open your hands. Name tomorrow's trouble, and give it to God. Then thank Him for three things from today.",
+        },
       },
-      asks: [
-        ["Mind", "Moses hadn't asked for help in chapter 18; Jethro noticed (18:13–18). What keeps a capable person from seeing that they need it?"],
-        ["Body", "In these chapters God gives food, water, rest and helpers. Which of them do you have the hardest time accepting?"],
-      ],
-      live: "Ask one person for one small, clear thing you could use help with.",
     },
     "EXO.20": {
-      outside: {
-        title: "What happened when pastors stopped resting",
-        read: "Do people whose job is to talk about rest get any? Researchers followed United Methodist pastors who went to workshops on keeping a Sabbath. They checked on them after three months, and again after nine.",
-        more: "Those who rested more felt a greater sense of accomplishment. Those who let it slip were more anxious, and felt less well in their ministry. The study can't prove that the rest was the cause, because there was no other group to compare them with, and some things didn't change at all. In Exodus 20, God doesn't give rest as a reward for finishing. He gives it to everyone in the house, workers and animals too.",
-        by: "R. J. Proeschold-Bell of Duke University is the first of the study's nine authors.",
-        from: [
-          {
-            who: "Journal of Psychology and Theology, June 1, 2022",
-            url: "https://scholars.duke.edu/publication/1498265",
-          },
+      guide: {
+        heading: "The whole person",
+        at: "EXO.20",
+        verses: "8-11",
+        title: "A day you don't have to earn",
+        quote: "Remember the Sabbath day by keeping it holy.",
+        read: "In Exodus 19 and 20, Israel camps at the foot of Mount Sinai. There's thunder and smoke, and God gives them the Ten Commandments. They're about how to love God, and how to live with other people.\nOne of the longest is about rest. Six days are for work, and the seventh belongs to God. Nobody has to work on that day. It's for the children and the servants, the foreigners, and even the animals.\nThink of who is hearing it. A few months ago, these people were slaves. When they asked for time to worship God, Pharaoh called them lazy and gave them more to do. A day of rest is still new to them. They first heard of it a few weeks before, with the manna.\nThis study compares rest as a prize for people who have finished with rest as a gift from God. As you read, notice what reason God gives for it.",
+        asks: [
+          ["Look closely", "Read Exodus 20:8–11. Who gets to rest, and what reason does God give?"],
+          ["Body", "What happens to your body and your temper when you go too long without stopping?"],
+          ["Think it through", "What are we afraid will happen if we stop?"],
+          ["Compare", "What does Jesus say the Sabbath is for, and what does He do on that day?"],
+          ["Your own life", "When did you last rest without feeling that you had to earn it?"],
+          ["Pull it together", "God rested when His work was very good. What does it mean to you that He invites you to rest with Him?"],
         ],
+        outside: {
+          before: 3,
+          title: "When pastors stopped to rest",
+          read: "Pastors tell other people to rest, but many of them don't do it themselves. Researchers followed a group of United Methodist pastors who had gone to a workshop on keeping a Sabbath. They checked on them three months later, and again after nine months. By then, many of the pastors were resting more often than before.",
+          more: "Those who rested more had a greater sense that their work was accomplishing something. That may be a surprise, because we often think that rest gets in the way.\nThose who had let their day of rest slip were worse off. They were more anxious, and their own spiritual life suffered in their work.\nThe researchers are honest about what they can't say. They had no other group to compare with, so they can't prove that the rest was the cause. Some of the things that they measured didn't change at all.\nStill, it fits with what many tired people know. When we've got too much to do, rest is often the first thing that we give up, and it may be the thing that we needed most.",
+          by: "R. J. Proeschold-Bell, a researcher at Duke University, led the study.",
+          from: [
+            {
+              who: "Journal of Psychology and Theology, June 1, 2022",
+              url: "https://scholars.duke.edu/publication/1498265",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MRK.2",
+          verses: "23-28",
+          title: "Made for people",
+          read: "Jesus and His disciples are walking through a field on the Sabbath. The disciples are hungry, and they pick some grain to eat. The Pharisees don't like it. They've worked hard to protect the day, and they say that picking grain is breaking it.\nJesus reminds them of David, who was hungry once, too. Then He says, “The Sabbath was made for man, not man for the Sabbath.” And He says that He is Lord of it.\nKeep reading into chapter 3. On another Sabbath, Jesus sees a man whose hand is withered. He heals him, right there in the synagogue. It was a good day to be made well.",
+        },
+        side: {
+          before: 5,
+          title: "A prize, or a gift",
+          read: "A prize goes to the one who has finished. If rest is a prize, most of us will never get it, because there's always something left to do.\nA gift comes from someone who loves you. God didn't say, “When you've built enough, you may stop.” He put the day there first, and He gave it to the servant just the same as to the master.\nA gift is the way that Jesus sees it, too, and it's the way to follow. Christians don't all agree about which day to keep, or how. Paul tells us not to judge each other over it (Colossians 2:16). But all of us have bodies that God made to need rest, and a Lord who says, “Come to Me.” When we stop, we're telling the truth about who holds the world up. It isn't us.",
+        },
+        live: {
+          try: "Pick two hours this week with nothing to finish. Decide now what you'll leave alone.",
+          pray: "Tell God what you're afraid will fall apart if you stop. Ask Him to hold it for you.",
+        },
       },
-      asks: [
-        ["Soul", "Exodus 20:11 and Deuteronomy 5:15 give two different reasons for the Sabbath. What are they, and which one speaks to you more?"],
-        ["Body", "What makes it hard for you to stop: the work itself, or what you think will happen if you do?"],
-      ],
-      live: "Set aside a few hours this week with nothing to finish. Decide beforehand what you'll leave alone.",
     },
     "EXO.34": {
       outside: {
@@ -3901,6 +4009,57 @@ export const GROUP_VOICES = {
         ["Look closely", "Read 5:6–11. What comes just before verse 7 and just after it? What does that add?"],
       ],
       live: "Write down three worries and today's date, and pray over the list. Look at it again in a month.",
+    },
+    "EXO.24": {
+      guide: {
+        heading: "The whole person",
+        at: "EXO.22",
+        verses: "1-15",
+        title: "Sorry, and then what?",
+        quote:
+          "If a fire breaks out and spreads to thornbushes so that it consumes stacked or standing grain, or the whole field, the one who started the fire must make full restitution.",
+        read: "Exodus 21 to 24 is full of laws for ordinary days. What if you hurt someone in a fight? What if your ox gets loose, or the fire that you lit burns up your neighbor's field? Some of these laws are hard to read, especially the ones about servants. But one idea comes up again and again. The person who did the damage has to help put it right.\nIf you hurt a man and he can't work, you pay for his lost time, and you see that he is completely healed (21:19). If you let your animals eat somebody's field, you pay him back from the best of your own.\nIn chapter 24, the people promise to do all of this, and Moses seals the covenant with blood.\nThis study compares saying that we're sorry with making it right. As you read, notice what the law asks for after the harm is done.",
+        asks: [
+          ["Look closely", "Read Exodus 22:1–15. Which kinds of harm are listed, and what does the person who caused each one have to do?"],
+          ["Mind and body", "How do you feel when someone says sorry but nothing changes?"],
+          ["Think it through", "Why is an offer to fix it so much harder to give than the word “sorry”?"],
+          ["Compare", "What does Zacchaeus say that he will do, and what had Jesus already done for him?"],
+          [
+            "Your own life",
+            "Is there someone to whom you've said sorry, but haven't yet made it right?",
+            "It may be something small, such as a thing that you borrowed or a promise that you forgot.",
+          ],
+          ["Pull it together", "How can making something right help to heal the person who did the harm, too?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The parts of a good apology",
+          read: "What makes an apology work? Roy Lewicki, who taught at Ohio State University, tested it with 755 people. They read different apologies from someone who had made a mistake on a client's taxes, and they said how good each one was. There were six things that an apology could have in it. The more it had, the better it worked.",
+          more: "Two things mattered the most. The first was to take responsibility. “Say it is your fault, that you made a mistake,” Lewicki says.\nThe second was an offer to fix what was broken. Talk is cheap, and an offer shows that you mean it.\nAfter those came saying that you regret it, explaining what went wrong, and promising not to do it again. Asking to be forgiven came last. That doesn't mean that forgiveness isn't important. It may be that people don't want to be asked for something before they've been given anything.\nThese people were only reading about a mistake at work, and real life is harder. Lewicki says that a person's voice and eyes matter, too. But it's close to what Exodus had been saying for a very long time.",
+          from: [
+            {
+              who: "Jeff Grabmeier, Ohio State News, April 12, 2016",
+              url: "https://news.osu.edu/the-6-elements-of-an-effective-apology-according-to-science/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.19",
+          verses: "1-10",
+          title: "Four times as much",
+          read: "Zacchaeus is a tax collector in Jericho, and he's rich. People don't like him. He wants to see Jesus, but he's too short to see over the crowd, so he climbs a tree.\nJesus stops, looks up, and calls him by name. “I must stay at your house today,” He says. People grumble about it, but Zacchaeus is full of joy.\nThen he stands up and makes a promise. He'll give half of what he has to the poor. “If I have cheated anyone, I will repay it fourfold.” As far as we're told, nobody had asked him to. Jesus had come to him first, and then he wanted to put things right. “Today salvation has come to this house,” Jesus says.",
+        },
+        side: {
+          before: 5,
+          title: "Only words, or words and hands",
+          read: "It feels good to say sorry and be done. But the neighbor still has a burned field.\nThe law in Exodus asks for more, and it's kind to both people. The one who was hurt gets back what he lost. The one who did it gets something to do besides feeling bad. Zacchaeus shows how it looks when the heart is in it. He doesn't ask how little he can pay.\nHis is the way to follow. We don't make things right so that Jesus will love us. He came to Zacchaeus's house before a single coin was paid back. We do it because He did. Some things can't be paid back, and sometimes the kindest thing is to leave the other person alone. But when we can mend it, love picks up a hammer.",
+        },
+        live: {
+          try: "Give back one thing, pay one thing, or fix one thing that you owe somebody.",
+          pray: "Ask God to show you one person you've hurt. Ask Him what would help them, and not only what would make you feel better.",
+        },
+      },
     },
   },
   general: {
@@ -4848,7 +5007,7 @@ export const GROUP_VOICES = {
         verses: "1-9",
         title: "Your enemy's donkey",
         quote: "If you see the donkey of one who hates you fallen under its load, do not leave it there; you must help him with it.",
-        read: "After the Ten Commandments, Exodus 21 to 24 gets down to everyday life. What if my ox hurts someone? What if a fire that I lit burns up my neighbor's field? What if I borrow an animal and it dies? Some of these laws are hard for us to read today, such as the ones about servants. Many of them come down to one thing. If you caused the harm, you make it right.\nThen, in chapter 23, there's a law about a donkey. It belongs to somebody who hates you. It has fallen down under its load, and you happen to be walking by.\nNobody would blame you if you kept on walking. God says to stop and help. You'd have to work side by side with the very person who can't stand you.\nThis study compares walking past an enemy in trouble with stopping to help. As you read, notice that God doesn't wait for the two of them to make up first. Then, in chapter 24, the people promise to do all that God has said, and Moses seals the covenant with blood.",
+        read: "After the Ten Commandments, Exodus 21 to 24 gets down to everyday life. What if my ox hurts someone? What if a fire that I lit burns up my neighbor's field? What if I borrow an animal and it dies? Some of these laws are hard for us to read today, such as the ones about servants. Many of them come down to one thing. If you caused the harm, you make it right.\nThen, in chapter 23, there's a law about a donkey. It belongs to somebody who hates you. It has fallen down under its load, and you happen to be walking by.\nNobody would blame you if you kept on walking. God says to stop and help. You'd have to work side by side with the very person who can't stand you.\nIn chapter 24, the people promise to do all that God has said, and Moses seals the covenant with blood.\nThis study compares walking past an enemy in trouble with stopping to help. As you read, notice that God doesn't wait for the two of them to make up first.",
         asks: [
           ["Look closely", "Read Exodus 23:1–9. What does God say to do for someone who hates you?"],
           ["What it means", "How might it change two people to lift a load together?"],
@@ -4939,6 +5098,202 @@ export const GROUP_VOICES = {
         live: {
           try: "Give something this week that nobody asked you for. It can be small.",
           pray: "Hold out your hands, open. Thank God for what He has put in them, and ask Him what it's for.",
+        },
+      },
+    },
+    "EXO.31": {
+      guide: {
+        heading: "Look closely",
+        at: "EXO.28",
+        verses: "9-30",
+        title: "Names over his heart",
+        quote: "Whenever Aaron enters the Holy Place, he shall bear the names of the sons of Israel over his heart",
+        read: "In Exodus 28 to 31, God tells Moses how to make the special clothes for the priests, how to set them apart for their work, and how they'll serve Him in the tent. It's a long list. There is gold, blue and purple cloth, and little bells along the bottom of a robe.\nSlow down when you come to the stones. Aaron will wear two on his shoulders, and the names of Israel's twelve tribes are cut into them. On his chest he'll wear twelve more, with one name on each. When he goes in to stand before God, he doesn't go alone. He carries everyone's name with him, over his heart.\nThey weren't all easy people to carry. In chapter 32, they'll make a golden calf.\nThis study compares seeing people as a crowd with carrying them by name. As you read, notice where the names are, and what they're for.",
+        asks: [
+          ["Look closely", "Read Exodus 28:9–30. Where are the names, and what does God say that they're for?"],
+          ["What it means", "What is the difference between praying for “everyone” and praying for someone by name?"],
+          ["Think it through", "What makes it easy to stop seeing people one at a time?"],
+          ["Compare", "Zion thinks that God has forgotten her. What does He say, and where has He written her?"],
+          ["Your own life", "Whose names would be on your stones?"],
+          [
+            "Pull it together",
+            "Hebrews 7:25 says that Jesus “always lives to intercede” for those who come to God through Him. What does it mean to you that He carries your name?",
+          ],
+        ],
+        outside: {
+          before: 3,
+          title: "The scrapbook",
+          read: "In the winter of 1938, a young man named Nicholas Winton went to Prague. There were camps there full of families who had run away from the Nazis. A friend had asked him to come and see. He started to take down the names of children whose parents wanted to get them out.",
+          more: "Winton went home to London and kept his job. The rest of his time went into getting those children out. He raised money, and he found families in Britain who would take them in. Other people were working hard in Prague, too. Between March and August of 1939, eight groups of children left the city. About 669 of them reached Britain safely.\nThen the war began, and it was over. Most people never knew what he had done. In 1988, almost fifty years later, his wife Grete found an old scrapbook. It had the children's names in it, and their pictures.\nYou can count 669 children and be impressed. But he hadn't saved a number. He had needed one home for each of them, and that meant a name, a face, and a door that somebody opened.",
+          from: [
+            {
+              who: "United States Holocaust Memorial Museum, read December 2026",
+              url: "https://encyclopedia.ushmm.org/content/en/article/nicholas-winton-and-the-rescue-of-children-from-czechoslovakia-1938-1939",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ISA.49",
+          verses: "13-18",
+          title: "Written on His hands",
+          read: "God's people have been through terrible things. Their city, Zion, is speaking here as if she were a person. “The LORD has forsaken me,” she says. “The Lord has forgotten me!”\nGod answers with a question. Can a mother forget the baby that she's nursing? Even if she could, He says, “I will not forget you!”\nThen He says something that you can almost see. “Behold, I have inscribed you on the palms of My hands.” Aaron had the names on stones, and he could take them off. God says that His people are written on Him.",
+        },
+        side: {
+          before: 5,
+          title: "A crowd, or a name",
+          read: "It's easier to care about “people” in general. It doesn't cost very much. A name is different. When you know someone's name, you begin to wonder how they are.\nGod told Aaron to take the names in with him every time, so that they'd be remembered before Him. And God Himself says that He doesn't forget even one.\nThat's the way to follow. We can't carry everybody, and He hasn't asked us to. We can carry a few people by name, before God and in what we do. And we're being carried, too. Aaron grew old and died, but Jesus “lives forever,” and He's praying for us now. When you feel like one face in a very big crowd, remember that He knows which one you are.",
+        },
+        live: {
+          try: "Write five names on a card, and keep it somewhere close to you this week.",
+          pray: "Say each name slowly to God, and ask for one thing for each person. Then add your own.",
+        },
+      },
+    },
+    "EXO.34": {
+      guide: {
+        heading: "Look closely",
+        at: "EXO.32",
+        verses: "7-14",
+        title: "Standing up for the guilty",
+        quote: "But Moses sought the favor of the LORD his God",
+        read: "Exodus 32 to 34 is one of the saddest parts of the story, and one of the kindest. Moses is up on the mountain with God, and it's taking a long time. The people get tired of waiting. They ask Aaron for a god that they can see, and he makes them a calf out of gold. Only weeks before, they'd promised to obey.\nGod is angry, and He tells Moses about it. Moses is angry, too, when he sees it. He breaks the stone tablets. About three thousand people die that day, and later there's a plague. It's hard to read, and the Bible doesn't hide it. Sin is serious.\nBut listen to Moses in between. He doesn't say that they aren't so bad. He says, “Oh, what a great sin these people have committed!” And then he asks God to forgive them.\nThis study compares walking away from guilty people with standing before God for them. As you read, notice what Moses is willing to give up.",
+        asks: [
+          ["Look closely", "Read Exodus 32:7–14 and 32:30–32. What does Moses ask God for, and what reasons does he give?"],
+          ["What it means", "What does it take to say that something is a great sin, and still ask for mercy?"],
+          ["Think it through", "Whom do we find it hardest to pray for, and why?"],
+          ["Compare", "What does Jesus ask His Father for on the cross, and for whom?"],
+          ["Your own life", "Who has stood up for you when you were in the wrong?"],
+          ["Pull it together", "Read Exodus 34:6–7. How does God describe Himself after all of this?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The chaplain at Nuremberg",
+          read: "After the Second World War, the men who had led Nazi Germany were put on trial in the city of Nuremberg. The army asked Henry Gerecke to be a pastor to them. He was a Lutheran preacher from St. Louis, and two of his sons had been serving in the army. He thought and prayed about it for a long time. Then he said yes.",
+          more: "Fifteen of the prisoners were Protestants, and he went to see them in their cells. He didn't tell them that what they'd done was all right. When Hermann Goering asked for communion without believing in Jesus, Gerecke told him no. He gave it only to those who, as far as he could tell, were truly sorry and trusted in Christ.\nThere was a rumor that he might be sent home. So the prisoners wrote a letter to his wife, Alma, and asked her to let him stay. “We simply have come to love him,” they said. He stayed. He walked to the gallows with some of them, and he prayed with them there.\nAfterward, some people thought that he should never have gone to those men at all. It's not hard to understand why. Only God knows what was in their hearts at the end. But they'd heard that there was mercy, from someone who told the truth about their sin.",
+          from: [
+            {
+              who: "Daria Labinsky, National Archives, May 20, 2014",
+              url: "https://text-message.blogs.archives.gov/2014/05/20/the-chaplain-at-nuremberg/",
+            },
+            {
+              who: "Kimberly Winston, The Christian Century, August 25, 2014",
+              url: "https://www.christiancentury.org/article/2014-08/how-american-pastor-ministered-nazis-nuremberg",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.23",
+          verses: "32-43",
+          title: "“Father, forgive them”",
+          read: "Jesus is nailed to a cross between two criminals. The soldiers are throwing dice for His clothes. The leaders are laughing at Him. “Let Him save Himself,” they say.\nHe prays for them. “Father, forgive them, for they do not know what they are doing.”\nOne of the criminals makes fun of Him, too. The other one says that the two of them are getting what they deserve, and that Jesus has done nothing wrong. Then he asks, “Jesus, remember me when You come into Your kingdom!”\nThere's nothing left that this man can do to make up for his life. Jesus tells him, “Today you will be with Me in Paradise.”",
+        },
+        side: {
+          before: 5,
+          title: "Walking away, or standing between",
+          read: "Moses had every reason to walk away. God had even offered to start over with him. He could have been the father of a great nation. Instead, he goes back up the mountain and asks God to forgive the people. If not, he says, “please blot me out of the book that You have written.”\nGod tells him no. Moses can't take their place. But many years later, Jesus could, and He did.\nStanding before God for guilty people is the way to follow. It doesn't mean that we call wrong right, or that nobody has to face what they've done. It means that we don't stop hoping. We aren't anyone's judge. We can ask God to have mercy, because we know how much we've needed it.",
+        },
+        live: {
+          try: "Speak kindly about somebody whom everyone else has given up on.",
+          pray: "Pray for one person whom you find it hard to forgive or to feel sorry for. Then read Exodus 34:6 out loud.",
+        },
+      },
+    },
+    "EXO.37": {
+      at: "EXO.36",
+      guide: {
+        heading: "Look closely",
+        at: "EXO.35",
+        verses: "20-29",
+        title: "What they had in their hands",
+        quote: "And all the skilled women whose hearts were stirred spun the goat hair.",
+        read: "In Exodus 35 to 37, the work on God's tent begins. After the golden calf, this is a fresh start. Moses tells everyone what is needed, and he says that anyone whose heart is willing may bring something.\nThey all go home, and then they come back. Some of them bring gold, or gemstones, or purple cloth. Others bring wood. Some women know how to spin, so they sit down and spin. They make blue and purple yarn, and they spin the rough hair of goats.\nThe goat hair won't be seen very much. It goes over the beautiful curtains, and then two more covers go on top of it (26:7–14). The Bible takes time to tell us about the women who made it anyway.\nThis study compares thinking that what we have is too small with bringing it to God. As you read, notice how many different kinds of gifts there are.",
+        asks: [
+          ["Look closely", "Read Exodus 35:20–29. What do people bring, and what does the Bible say about their hearts?"],
+          ["What it means", "Why do you think the Bible tells us about the goat hair as well as the gold?"],
+          ["Think it through", "What makes us think that our gift is too small to matter?"],
+          ["Compare", "In John 6, what does Andrew say about the boy's lunch, and what does Jesus do with it?"],
+          ["Your own life", "What can you do with your hands, or your time, that could help somebody?"],
+          ["Pull it together", "God could have made the tent by Himself. What does it tell you about Him that He let the people help?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Four thousand quilts",
+          read: "Charlotte Kirkegaard is 94, and she lives in Iowa. She started making quilts in the 1960s, when her husband was a pastor. The basement of their house was so full of cloth that it was called the “quilt factory.” The quilts are for people whom she has never met. Her family thinks that she has made about 4,000 of them.",
+          more: "When she was at her busiest, she finished a quilt or more every day. People gave her the cloth. When she was running low, she did what she always did. “I pray for fabric,” she says.\nThe quilts go to Lutheran World Relief, along with thousands more from other churches. In 2025, almost 320,000 of them were sent to 15 countries. Some went to a refugee camp in the Democratic Republic of Congo, and some went to people here in the United States who had been through a disaster.\nA quilt can be a blanket at night. She likes to think about where hers have ended up. “I think about how these go to so many places people will never travel to,” she says. She has only just stopped sewing.",
+          from: [
+            {
+              who: "Lutheran World Relief, 2026",
+              url: "https://lwr.org/blog/2026/charlotte-kirkegaards-quilting-journey-finding-purpose-through-serving-others",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JHN.6",
+          verses: "1-13",
+          title: "Five loaves and two fish",
+          read: "A huge crowd has followed Jesus, and they're hungry. Philip does the math. Even eight months' pay wouldn't buy enough bread for everyone to have a bite.\nAndrew has found a boy with some food, five small loaves and two fish. “But what difference will these make among so many?” he asks.\nJesus doesn't say that it's too little. He takes it, gives thanks, and passes it around. About five thousand men eat, and everybody has as much as they want. When they pick up what is left, there are twelve baskets full. We're never even told the boy's name.",
+        },
+        side: {
+          before: 5,
+          title: "“What difference will it make?”",
+          read: "Andrew's question is a very natural one. We look at how much is needed, and we look at what we've got, and we'd rather not embarrass ourselves.\nThe women with the goat hair didn't have any gold, as far as we're told. They had a skill, and they used it. The boy had his lunch. God used both of them.\nTheirs is the way to follow. He isn't asking us to bring what somebody else has. He asks for what's in our hands, and for a willing heart, and He takes care of what happens after that. We may never see where it ends up. That's all right. The priests who served God in that tent stood under a roof that somebody's grandmother may have spun.",
+        },
+        live: {
+          try: "Make, cook, mend or write something this week, and give it away.",
+          pray: "Hold out your hands, and look at them. Ask God what He would like to do with them today.",
+        },
+      },
+    },
+    "EXO.40": {
+      guide: {
+        heading: "Look closely",
+        at: "EXO.40",
+        verses: "16-38",
+        title: "God moves in",
+        quote: "Then the cloud covered the Tent of Meeting, and the glory of the LORD filled the tabernacle.",
+        read: "Exodus 38 to 40 is the end of the book. The last pieces are finished, and everything is counted. The priests' clothes are sewn. Moses looks over all the work, and he blesses the people who did it. Then, on the first day of a new year, he puts the tent up.\nAnd God comes. The cloud covers the tent, and His glory fills it, so that even Moses can't go in.\nRemember what God said before any of it was made. “I will dwell among the Israelites and be their God” (29:45). That's why He brought them out of Egypt. He wasn't looking for a building. He wanted to live with them, right there in the middle of the camp, with the cooking fires and the crying babies.\nThis study compares keeping God in one special place with living every day in His company. As you read, notice where the cloud is, and when.",
+        asks: [
+          ["Look closely", "Read Exodus 40:16–38. What happens when the work is finished, and what does the cloud do after that?"],
+          ["What it means", "What does it tell you about God that He wanted His tent in the middle of the camp?"],
+          ["Think it through", "When do you find it easy to forget that God is with you?"],
+          ["Compare", "John writes that Jesus “made His dwelling among us.” How is that like Exodus 40, and what is new?"],
+          ["Your own life", "Which ordinary part of your day could you spend with God?"],
+          ["Pull it together", "Exodus starts with slaves crying out, and it ends like this. What has God shown you about Himself along the way?"],
+        ],
+        outside: {
+          before: 3,
+          title: "God in the kitchen",
+          read: "In the 1600s there was a cook named Lawrence in a monastery in Paris. He had been a soldier, and he had been hurt. He didn't even like kitchen work. But he decided to do every small thing out of love for God, and to talk with Him all through the day. After he died, people put his letters and some of his talks into a little book.",
+          more: "Christians of many kinds still read it. It's called The Practice of the Presence of God.\nLawrence didn't think that he had to go somewhere quiet to be with God. “The time of business does not with me differ from the time of prayer,” he said. In the middle of all the noise, with several people calling for different things at once, he was as calm as if he were on his knees.\nIt hadn't always been easy. The book says that his first ten years were hard ones. When he noticed that his mind had wandered, he just came back to God and went on.\nHe didn't have a cloud over his kitchen that anyone could see. He believed that God was there anyway, and he lived as if it were true.",
+          from: [
+            {
+              who: "Brother Lawrence, The Practice of the Presence of God (1692)",
+              url: "https://www.gutenberg.org/ebooks/5657",
+            },
+            {
+              who: "Christianity Today, August 8, 2008",
+              url: "https://www.christianitytoday.com/history/people/innertravelers/brother-lawrence.html",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JHN.1",
+          verses: "9-18",
+          title: "He lived among us",
+          read: "John wants us to know who Jesus is. He's the One through whom the world was made, and He came into it. Many people didn't know Him. But to everyone who received Him, He gave the right to become children of God.\nThen John says, “The Word became flesh and made His dwelling among us. We have seen His glory.” The word that he uses for “made His dwelling” has a tent in it. It's as if he said that God had pitched His tent with us.\nIn Exodus, the glory was so great that Moses couldn't go in. In Jesus, people could see Him, sit down at the table with Him, and touch His hand.",
+        },
+        side: {
+          before: 5,
+          title: "A place to visit, or a life together",
+          read: "It's easy to think of God as someone we go and see. We do it on Sunday, or when we're in trouble, and then we go home.\nExodus ends in another way. The cloud is there by day, and the fire is there by night, “in the sight of all the house of Israel through all their journeys.” When it moves, they move. God isn't waiting at the end of the road. He's walking it with them.\nLiving every day in His company is the way to follow. We still need to come together and worship, just as Israel did. But He doesn't stay behind when we leave. Through Jesus, God came nearer than the cloud ever was, and those who belong to Him are never without Him. That's true in the kitchen, too.",
+        },
+        live: {
+          try: "Choose one chore, and do it for God today, start to finish.",
+          pray: "Stop three times today, wherever you are, and say, “You're here.”",
         },
       },
     },
@@ -5962,6 +6317,199 @@ export const GROUP_VOICES = {
         live: {
           try: "Learn the name of someone you see often and don't know. Use it the next time you meet.",
           pray: "Tell God about the place where you live, room by room. Thank Him that He isn't far away.",
+        },
+      },
+    },
+    "EXO.31": {
+      guide: {
+        heading: "Inside the scene",
+        at: "EXO.31",
+        verses: "1-11",
+        title: "The same work, seen another way",
+        quote: "And I have filled him with the Spirit of God, with skill, ability, and knowledge in all kinds of craftsmanship,",
+        read: "Exodus 28 to 31 tells how the priests will dress, how they'll be set apart, and how they'll serve in God's tent. Then, in chapter 31, God talks about the people who will make it all.\nHe calls one of them by name. Bezalel can work with gold, and he can carve wood and cut stones. Another man, Oholiab, will help him. God says that He has filled Bezalel with His Spirit, so that he can do this work.\nFrom the outside, you'd see a man at a bench with dust on his arms. You might walk right by him on your way to see the priest in his fine robe. God sees someone doing holy work.\nThis study looks at one thing from two angles, and this time it's about our own eyes. It compares seeing our work as only a job with seeing it as something that we do for God. As you read, notice what God calls Bezalel's skill.",
+        asks: [
+          ["Look closely", "Read Exodus 31:1–11. What does God say about Bezalel, and where does his skill come from?"],
+          [
+            "Step inside",
+            "You're Bezalel, and someone tells you what God has said about your work. How might you look at your tools the next morning?",
+          ],
+          ["Think it through", "What makes some work look important to us, and other work look small?"],
+          ["Compare", "What does Paul say in Colossians 3 about whom we're working for?"],
+          ["Your own life", "Which part of your day would look different if you saw it as something you do for God?"],
+          ["Pull it together", "Who does work around you that you could learn to see in a new way?"],
+        ],
+        outside: {
+          before: 3,
+          title: "“That's part of me”",
+          read: "Amy Wrzesniewski, who studies work, once talked with 28 people who cleaned rooms at a hospital. They all had the same job. But when she asked about it, it sounded like two different jobs. Some said that it was mostly about the pay. They did what they had to, and they didn't enjoy it much.",
+          more: "Others said that their work meant a great deal to them. They did things that weren't on any list. They spent time with patients who were upset, and they walked visitors back to their cars, even though they could have been in trouble for it.\nShe asked one of them why she did it. “That's not part of my job,” the woman said, “but that's part of me.”\nNobody had given her a new title or more money. She'd found another way to see what she was there for. She wasn't only cleaning a floor. She was helping sick people.\nIt doesn't make a bad job good. If a job is unfair or unsafe, it's right to say so, or to look for another one. And work isn't what makes a person valuable. But how we see it can change what we notice, and whom.",
+          by: "Amy Wrzesniewski was a professor at Yale when this was written.",
+          from: [
+            {
+              who: "Shana Lebowitz, World Economic Forum, December 4, 2015",
+              url: "https://www.weforum.org/stories/jobs-and-the-future-of-work/how-successful-people-find-meaning-in-their-work/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "COL.3",
+          verses: "12-24",
+          title: "Whatever you do",
+          read: "Paul is writing to Christians in the city of Colossae. He talks about how to treat each other, with kindness, patience and forgiveness. “And whatever you do, in word or deed,” he says, “do it all in the name of the Lord Jesus.”\nThen he speaks to different people in the house, one after another. Some of them were slaves. Their work was hard, and it wasn't fair, and hardly anybody would have thanked them for it. Paul doesn't say that slavery was good. He tells them that Someone sees them. “It is the Lord Christ you are serving.”\nAnd he tells masters that they have a Master in heaven, too (4:1).",
+        },
+        side: {
+          before: 5,
+          title: "Just a job, or a gift to God",
+          read: "Two people can do the very same thing, side by side, and see something completely different. One of them sees a dirty floor. The other sees a person who'll sleep better in a clean room.\nGod looked at a man with a chisel, and He said that His own Spirit was in the work. Paul looked at people whom nobody noticed, and he said that they were serving Christ.\nSeeing it as a gift to God is the way to follow. It doesn't mean that you have to love every minute. Some days, work is just hard. But you can ask, “Who is this for?” That question may change how you do it. It can also change how you see the person who brings your food, or fixes the road. God may know that person as a Bezalel.",
+        },
+        live: {
+          try: "Thank someone whose work you usually don't notice. Tell them what it did for you.",
+          pray: "Before you start work or a chore tomorrow, say, “Lord, this is for You.”",
+        },
+      },
+    },
+    "EXO.34": {
+      guide: {
+        heading: "Inside the scene",
+        at: "EXO.32",
+        verses: "1-8",
+        title: "The view from the bottom of the mountain",
+        quote: "we do not know what has happened to him!",
+        read: "In Exodus 32 to 34, two things are happening at the same time. At the top of the mountain, God is giving Moses the plans for a tent, because He wants to live with His people. At the bottom, the people are looking up at a cloud, and nobody has come down.\nIt's been weeks. “We do not know what has happened to him!” they say. So they fill in the blank themselves. They decide that Moses is gone, and they make a god that they can see.\nIf they could have seen the top of the mountain, they'd have known that God was planning something good for them. But they couldn't. All they had was His promise.\nThis study looks at waiting from both places. It compares filling the silence with our own story and trusting God in the part that we can't see. As you read, notice what the people know, and what they only guess.",
+        asks: [
+          ["Look closely", "Read Exodus 32:1–8. What do the people know for sure, and what do they decide without knowing?"],
+          ["Step inside", "You're standing in the camp, and it's been more than a month. What are people around you saying?"],
+          ["Think it through", "When we don't know what's going on, why do we so often imagine the worst?"],
+          ["Compare", "What does Saul see while he waits for Samuel, and what does he miss?"],
+          ["Your own life", "Where are you waiting right now, and what story have you been telling yourself about it?"],
+          ["Pull it together", "What did God say about Himself in Exodus 34:6–7, and how could that help you while you wait?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Worse than knowing",
+          read: "Researchers in London asked 45 people to play a computer game. They had to turn over rocks, and some of the rocks had snakes under them. If there was a snake, the person got a small, real shock on the hand. The researchers watched how much people sweated, and how large the dark part of their eyes grew.",
+          more: "You might think that people would be the most upset when they knew that a shock was coming. They weren't. They were the most upset when the chance was fifty-fifty.\n“It turns out that it's much worse not knowing you are going to get a shock than knowing you definitely will or won't,” said Archy de Berker, who led the study.\nIt isn't all bad. The people whose stress went up and down along with the danger were also better at guessing which rocks had snakes. That uneasy feeling can help us to pay attention.\nBut it's strong, and it wants to be over. That may help us to understand the people in the camp. A calf that they could see may have felt better than a cloud that they couldn't see through. Understanding them doesn't make it right. It may help us to notice when we're doing the same.",
+          from: [
+            {
+              who: "University College London, March 29, 2016",
+              url: "https://www.ucl.ac.uk/news/2016/mar/uncertainty-can-cause-more-stress-inevitable-pain",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "1SA.13",
+          verses: "5-14",
+          title: "Seven days",
+          read: "Saul is Israel's first king, and he's in trouble. A huge army is coming, and his own soldiers are hiding in caves. Samuel, the prophet, has told him to wait for seven days. Then Samuel will come and offer the sacrifice.\nSaul waits. The seventh day comes, and Samuel isn't there. More and more of his men are leaving. So Saul stops waiting, and he offers it himself.\n“Just as he finished offering the burnt offering, Samuel arrived.”\nSaul explains what he saw. The men were leaving, the enemy was close, and Samuel was late. All of that was true. But he'd had a command from God, and he let go of it.",
+        },
+        side: {
+          before: 5,
+          title: "My story, or God's promise",
+          read: "From where Saul stood, it looked as if there was nothing else that he could do. From where the people stood, it looked as if Moses was never coming back. What they could see was real. It just wasn't all there was.\nMoses couldn't see everything, either. Later, on the mountain, he asked to see God's glory. God didn't show him everything. He told him who He is, “compassionate and gracious, slow to anger, abounding in loving devotion.”\nHolding on to that is the way to follow. When we don't know what God is doing, we can still go by what we know about Him. Waiting is hard, and He knows that it is. You may be standing at the bottom of the mountain today. You can't see the top from there. He can see you.",
+        },
+        live: {
+          try: "The next time someone doesn't answer you, think of three kind reasons why before you decide what it means.",
+          pray: "Tell God what you don't know. Then tell Him three things that you do know about Him.",
+        },
+      },
+    },
+    "EXO.37": {
+      at: "EXO.36",
+      guide: {
+        heading: "Inside the scene",
+        at: "EXO.36",
+        verses: "1-7",
+        title: "Enough",
+        quote: "The people are bringing more than enough for doing the work the LORD has commanded us to do.",
+        read: "In Exodus 35 to 37, the people build the tent for God. They're so glad to help that they keep on bringing things, “morning after morning.” It's a beautiful picture, and it's also turning into a problem.\nLook at it through the eyes of the workers. Every morning there's another pile. They have to stop what they're doing, and in the end all of them leave their work and go to Moses. “The people are bringing more than enough,” they tell him.\nA leader could easily have said, “Wonderful! Bring some more.” Moses sends a message through the whole camp. Stop. We have enough.\nThis study is about how we see our own choices. It compares adding more with knowing what is enough, so that the most important thing can get done. As you read, notice what the workers can do again once the giving stops.",
+        asks: [
+          ["Look closely", "Read Exodus 36:1–7. What do the workers tell Moses, and what does he do about it?"],
+          ["Step inside", "You were on your way with one more gift when you heard the message. What might you have thought?"],
+          ["Think it through", "Why is it often harder to stop a good thing than to start one?"],
+          ["Compare", "What does Jesus say to Martha, and what does He say about Mary?"],
+          ["Your own life", "What good thing could you take out of your week, so that something better has room?"],
+          ["Pull it together", "How would you decide what the most important thing is?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The answer we forget to look for",
+          read: "When we want to make something better, what do we do first? In 2021, researchers at the University of Virginia tested it with more than 1,500 people. In one test, 91 people had to make a pattern match on both sides. They could add colored boxes or take some away. Only 18 of them took any away.",
+          more: "They tried it with Lego blocks, too. Adding a block cost ten cents, and taking one away was free. Without a hint, fewer than half of the people took a block away. When somebody reminded them that they could, most of them did.\nThey also looked at 651 ideas that people had sent to the new president of a university. Only about one in ten was an idea for stopping something.\nIt isn't that we can't do it. It just doesn't come to mind. Taking something away takes “more effort to find,” says Benjamin Converse, who worked on the study. And when we're busy or have a lot on our minds, we miss it even more often.\nMoses had a whole nation to look after. He still thought of it, because he listened to the people who were doing the work.",
+          from: [
+            {
+              who: "Diana Kwon, Scientific American, 2021",
+              url: "https://www.scientificamerican.com/article/our-brain-typically-overlooks-this-brilliant-problem-solving-strategy/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.10",
+          verses: "38-42",
+          title: "One thing",
+          read: "Jesus comes to visit two sisters. Martha invites Him in, and there's a lot to get ready. Mary sits down at His feet and listens to Him.\nMartha is doing something good. She's taking care of her guests. But she's upset, and it comes out. “Lord, do You not care that my sister has left me to serve alone?”\nJesus isn't harsh with her. He says her name twice. “You are worried and upset about many things,” He tells her. “But only one thing is necessary.” He doesn't say that the dinner is wrong. He says that Mary has chosen the good part, and that nobody is going to take it away from her.",
+        },
+        side: {
+          before: 5,
+          title: "One more thing, or the one thing",
+          read: "From where Martha stood, there was too much to do and nobody to help. From where Jesus sat, there was a friend whom He'd come to see.\nMore looks good. It looks generous and hard-working. That's why it's so easy to miss when it gets in the way. The workers in Exodus couldn't build, because of all the gifts for the building.\nKnowing what is enough is the way to follow. It isn't about being lazy, or giving less than we should. Israel gave with all their hearts, and Moses blessed them for it (39:43). But he kept his eyes on what God had asked them to do. When you don't know what to cut, start where Mary did. Sit down first and listen. It helps you to see the rest.",
+        },
+        live: {
+          try: "Take one thing off your list this week, and don't put another in its place.",
+          pray: "Read Luke 10:41–42 with your own name in it. Then sit with Jesus for five minutes, and listen.",
+        },
+      },
+    },
+    "EXO.40": {
+      guide: {
+        heading: "Inside the scene",
+        at: "EXO.39",
+        verses: "32-43",
+        title: "One peg at a time",
+        quote: "The Israelites had done all the work just as the LORD had commanded Moses.",
+        read: "Exodus 38 to 40 finishes the tent, and the book. If you're reading quickly, it can feel slow. There are clasps, posts, ropes and tent pegs. We've heard about all of them before.\nNow read it as one of the people who made them. You've spent months on curtains, or on fifty little clasps. You can't see the whole thing yet. It's lying in pieces all over the camp.\nThen comes the day when everybody carries their piece to Moses. He puts it together, one board and one peg at a time. In chapter 40, the Bible says again and again that it was done “just as the LORD had commanded him.” And then God's glory fills it.\nThis study compares looking only at the finish with being faithful in the next small step. As you read, notice how many small things had to be done before the big day came.",
+        asks: [
+          ["Look closely", "Read Exodus 39:32–43. How many different pieces can you count, and what does Moses do when he has seen them all?"],
+          ["Step inside", "You made one tent peg. How do you think you'd feel when you saw the cloud come down?"],
+          ["Think it through", "What makes us give up on something when we can't see that it's getting anywhere?"],
+          ["Compare", "What does God say to Zerubbabel about small things, and whose power will finish the work?"],
+          ["Your own life", "What is one small step that you could take again tomorrow?"],
+          [
+            "Pull it together",
+            "God led them on from there, one day at a time (40:36–38). How might that change the way you look at your own progress?",
+          ],
+        ],
+        outside: {
+          before: 3,
+          title: "What do you do on Tuesday?",
+          read: "James Clear writes about habits. His book Atomic Habits has helped many people to make small changes that last. He says that most of us think about goals, but that what we do every day matters more. A coach's goal is to win the championship. What gets him there is how he runs practice.",
+          more: "Clear calls that a system. He doesn't mean anything complicated. It's the thing that you do on an ordinary day.\nHe gives some reasons. The winner and the loser usually had the same goal, so the goal can't be what made the difference. And when all that we want is the finish, we tell ourselves that we can't be happy until we get there. If we stumble, we feel like failures. It's better, he says, to “fall in love with the process.”\nIt's a good way to look at a Bible study, too, or at a friendship, or at getting well again. One missed day isn't the end. You pick up the next piece.\nThere's something that a book about habits can't promise. The people of Israel did the work faithfully, and it still wasn't what made the tent holy. That happened when God came.",
+          by: "James Clear is the author of Atomic Habits (2018).",
+          from: [
+            {
+              who: "James Clear, from Atomic Habits, October 28, 2013 (updated 2020)",
+              url: "https://jamesclear.com/goals-systems",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ZEC.4",
+          verses: "6-10",
+          title: "The day of small things",
+          read: "Hundreds of years later, God's people are building again. They've come home from Babylon, and the temple is in ruins. A leader named Zerubbabel has laid the foundation, but the work has gone slowly. It doesn't look like much beside the one that they lost.\nGod sends him a message through the prophet Zechariah. “Not by might nor by power, but by My Spirit.” Zerubbabel's hands started this house, God says, and his hands will finish it.\nThen comes a question for anyone who is shaking their head over how small it is. “Who has despised the day of small things?” God is glad to see the builder with a simple tool in his hand.",
+        },
+        side: {
+          before: 5,
+          title: "Only the finish, or the next step",
+          read: "If you only look at the finish, today seems like a waste. You made a clasp. You laid a stone. Who would call that worship?\nGod does. He had the clasps and the pegs written down in His book. He told Zerubbabel that He was glad about a builder with a plumb line in his hand.\nBeing faithful in the next small step is the way to follow. It keeps us from giving up, and it keeps us from being proud, because we know who does the part that we can't do. We bring the pieces, and He brings the glory. You may be a long way from done today, in your work, in your family, or in your own heart. Set up one more post. He's in the middle of the camp.",
+        },
+        live: {
+          try: "Pick one small, good thing, and do it at the same time every day this week. If you miss a day, start again the next.",
+          pray: "Tell God about something that's going slowly. Ask Him to help you with the next piece, and to do what only He can.",
         },
       },
     },
