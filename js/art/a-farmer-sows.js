@@ -1,5 +1,6 @@
 // Jesus' stories of the seeds: the path, the rocks, the good soil, the weeds, the yeast and the net
 // (Matthew 13, Mark 4, Luke 8).
+import { net } from "./nets-full-of-fish.js";
 import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { ease, fromTo, timeline } from "./real-motion.js";
 import { shine, sun, table, wheat } from "./scenery.js";
@@ -95,9 +96,9 @@ export const sortsFish = () => {
   return [
     backdrop("sea_of_galilee"), someone("andrew", 78, { size: 112 }), someone("james_son_of_zebedee", 326, { size: 112, ...LEFT }),
     paint(`<path d="M112 196 Q 126 176 176 178 Q 232 176 240 197 Q 178 206 112 196 Z" fill="#8a6a40" opacity=".28"/>`),
-    ...[[134, 190, 32], [170, 184, 32], [218, 190, 32]].map(([x, y, size], i) => put("fish", x, y, size, { shade: false, flip: i === 1, pace: "linear", around: [x, y - 8], held: [0, 0], at: timeline(SORTS)(fromTo(0, SORTS, 60), (t) => [0, -1.6 * Math.abs(Math.sin(t * 4 + i)), 1, 1, 7 * Math.sin(t * 5 + i * 2)]) })),
+    ...[[128, 192, 34], [150, 184, 34], [172, 191, 36], [196, 182, 34], [220, 191, 34]].map(([x, y, size], i) => put("fish", x, y, size, { shade: false, flip: i === 1, pace: "linear", around: [x, y - 8], held: [0, 0], at: timeline(SORTS)(fromTo(0, SORTS, 60), (t) => [0, -1.6 * Math.abs(Math.sin(t * 4 + i)), 1, 1, 7 * Math.sin(t * 5 + i * 2)]) })),
     ...tosses.map(([x, y, start], i) => put("fish", x, y, 32, { shade: false, flip: i === 1, pace: "linear", around: [x, y - 8], held: [bx - x, by - 14 - y, 1, 0.8, 70], at: timeline(SORTS)([0, start, ...fromTo(start + 0.06, start + 0.9, 10), SORTS], (t) => { const s = Math.min(1, Math.max(0, (t - start) / 0.9)); return [(bx - x) * s, (by - 14 - y) * s - 30 * Math.sin(Math.PI * s), 1, 1 - 0.2 * s, 70 * s]; }) })),
-    paint(`<g fill="none"><path d="M108 197 Q 126 172 176 174 Q 234 172 244 198" stroke="#8d6d42" stroke-width="3"/><path d="M108 197 Q 126 172 176 174 Q 234 172 244 198 Q 178 208 108 197" stroke="#f5e8c8" stroke-width="1.700"/><path d="${Array.from({ length: 9 }, (_, i) => `M${116 + i * 14} 198 L ${132 + i * 12} ${177 + (i % 2)} M${236 - i * 14} 198 L ${220 - i * 12} ${177 + (i % 2)}`).join(" ")}" stroke="#f5e8c8" stroke-width="1" opacity=".85"/></g>`),
+    paint(net(176, 170, 142, 28, 0.12)),
     paint(basket(bx, by)),
   ];
 };

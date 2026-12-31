@@ -47,7 +47,7 @@ export const GROWING_GOSPELS = {
       [10, "Jesus eats at Matthew’s house, and many tax collectors come too. Some leaders do not like it. “It is not the healthy who need a doctor, but the sick,” Jesus says.", "home_room", [
         ...seated(["matthew", 112], ["jesus", 182, { y: 176, talks: true }], ["levi", 246], ["man_blue", 306]),
         feast("feast_table_2"),
-        ["elder_red", 40, 104, { y: 182, shakes: true }],
+        ["leader_gray", 40, 104, { y: 182, shakes: true }],
       ]],
       [18, "A leader bows down in front of Jesus. His daughter has just died. He believes that she will live if Jesus puts His hand on her. Jesus gets up and goes with him.", "village_road", [
         ["man_green_sad", 138, 108, { bows: true }],
@@ -193,7 +193,7 @@ export const GROWING_GOSPELS = {
       ]],
       [34, "Jesus feels sorry for them and touches their eyes. At once they can see! They get up and follow Him.", "desert_palm_road", [
         ["sick_man_standing_joyful", 92, 112, { hops: true }],
-        ["young_man_joyful_rust", 166, 110, { hops: true, start: 2 }],
+        ["young_man_standing_blue", 166, 110, { hops: true, start: 2 }],
         ["jesus", 262, 122, LEFT],
       ], { light: 130 }],
     ],
@@ -644,10 +644,10 @@ export const GROWING_GOSPELS = {
     pages: [
       [10, "“Do not be alarmed!” Paul tells everyone. “He is still alive!”", "village_road", [
         ["paul", 96, 116, { talks: true }],
-        ["youth_rust", 172, 98],
+        ["eutychus", 172, 100],
         ["young_woman_joyful_plum", 246, 106, LEFT],
         ["man_blue", 312, 108, LEFT],
-      ], { light: 172 }],
+      ], { light: 172, dark: 0.36 }],
       [24, "Paul must go to Jerusalem, and hard things may happen to him there. But he wants to finish the work Jesus gave him, telling people the good news.", "sea_of_galilee", [
         ["paul", 92, 116, { talks: true }],
         ["elder_red", 200, 110, LEFT],

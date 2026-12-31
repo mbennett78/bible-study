@@ -100,27 +100,21 @@ const toPrison = () => cell(
   walking(LOCKED, [put("joseph_tunic_scared", -40, 192, 112, still)], [[0.4, -40, 192], [4.6, 150, 192]], { step: 0.6, hop: 1.6, held: [190, 0] }),
 );
 
+// The cup in the cupbearer's hand.
+const pharaohsCup = (x, size) => put("pharaohs_cup", x + size * 0.27, 194 - size * 0.545, size * 0.24, { ...air, ...still });
 // The cupbearer's dream: a vine with three branches that buds, blossoms and bears grapes.
 const VINE = 12;
-const grapes = (x, y) => `<g fill="#7c4a96" stroke="#46235a" stroke-width="1.1">${[[0, 0], [8, 0], [-8, 0], [4, 7], [-4, 7], [0, 14], [8, 7.5], [-8, 7.5], [0, 7]].map(([a, b]) => `<circle cx="${x + a}" cy="${y + b}" r="4.8"/>`).join("")}</g>`;
-const leaf = (x, y, s, turn) => `<path transform="translate(${x} ${y}) rotate(${turn}) scale(${s})" d="M0 0 C -9 -4, -10 -13, -4 -16 C -3 -21, 3 -21, 4 -16 C 10 -13, 9 -4, 0 0 Z" fill="#6f9c46" stroke="#3f5f28" stroke-width="1.3"/>`;
-const BRANCHES = [["M206 160 C 200 120, 176 96, 150 78", 150, 78], ["M206 160 C 206 116, 208 88, 214 54", 214, 54], ["M206 160 C 214 122, 246 100, 272 82", 272, 82]];
-const vineDream = () => cell(
-  dark(0.45),
-  paint(`<g fill="#fffaf0" stroke="#8a7a66" stroke-width="1.6"><circle cx="100" cy="112" r="4"/><circle cx="114" cy="100" r="7"/><path d="M132 150 C 104 146, 106 104, 130 96 C 118 54, 156 30, 180 38 C 200 8, 256 10, 268 34 C 304 26, 330 58, 316 88 C 340 108, 326 150, 298 152 C 286 176, 250 178, 234 168 C 214 180, 180 180, 170 164 C 156 170, 138 164, 132 150 Z"/></g>`),
-  someone("man_blue", 62, { size: 108 }),
-  paint(`<path d="M206 166 C 204 150, 208 140, 206 128" stroke="#7b5531" stroke-width="7" fill="none" stroke-linecap="round"/>`),
-  ...BRANCHES.map(([line, x, y], i) => together([
-    paint(`<path d="${line}" stroke="#7b5531" stroke-width="4" fill="none" stroke-linecap="round"/>${leaf(x, y, 0.95, i * 40 - 40)}${leaf((x + 206) / 2, (y + 130) / 2, 0.8, 60 - i * 60)}`),
-    paint(grapes(x + [-3, 9, 3][i], y + 14), { around: [x, y + 4], held: [0, 0, 1, 1], at: timeline(VINE)([0, 5 + i * 0.7, 7 + i * 0.7, VINE], (t) => [0, 0, t < 6 + i * 0.7 ? 0 : 1, t < 6 + i * 0.7 ? 0.2 : 1]) }),
-  ], { around: [206, 160], held: [0, 0, 1, 1], at: timeline(VINE)([0, 0.8 + i * 0.7, 3 + i * 0.7, VINE], (t) => [0, 0, t < 2 + i * 0.7 ? 0 : 1, t < 2 + i * 0.7 ? 0.25 : 1]) })),
+const vineDream = () => at("green_pasture", dusk,
+  put("grapevine_growing", 226, 196, 164, { ...still, around: [224, 196], held: [0, 0, 1, 1], at: timeline(VINE)([0, ...fromTo(0.6, 5.4, 12), VINE], (t) => { const s = 0.2 + 0.8 * Math.min(1, Math.max(0, (t - 0.6) / 4.8)); return [0, 0, 1, s]; }) }),
+  someone("cupbearer", 92, { size: 116 }), pharaohsCup(92, 116),
+  paint(dreamEdge),
 );
 
 // The baker's dream: three baskets of bread on his head, and birds at the top one.
 const BIRDS = 12;
 const breadDream = () => at("ancient_city_street", dusk,
-  someone("man_green", 180, { size: 94 }),
-  ...[[104, 48], [84, 44], [64, 40]].map(([y, size]) => put("bread_basket", 177, y, size, { ...air, ...still })),
+  someone("baker", 180, { size: 100 }),
+  ...[[100, 48], [80, 44], [60, 40]].map(([y, size]) => put("bread_basket", 178, y, size, { ...air, ...still })),
   flying("raven", BIRDS, 44, [[0.4, 40, 72], [3, 136, 56], [BIRDS, 140, 54]]),
   flying("raven", BIRDS, 44, [[1.4, 330, 78], [4.4, 220, 52], [BIRDS, 216, 54]], true),
   paint(dreamEdge),
@@ -255,11 +249,11 @@ export const joseph = (chapter) => ({
     { from: 21, words: "Even in prison, the LORD is with Joseph. The man in charge trusts him and lets him take care of all the prisoners.", seconds: 10, parts: cell(paint(shine(150, 120, 90, "#fff0c0", 0.9), { loop: "glow" }), someone("joseph_tunic", 150, { size: 112 }), put("bread_basket", 206, 194, 52, still), someone("man_green_sad", 296, { size: 104, ...LEFT }), someone("man_blue_sad", 50, { size: 106 })) },
   ]),
   "GEN.40": () => storybook(chapter, "prison", "In prison, Joseph meets Pharaoh's cupbearer and his baker. They both have dreams, and God helps Joseph tell what they mean. The cupbearer goes free, but he forgets about Joseph.", [
-    { from: 1, words: "Pharaoh is angry with his cupbearer and his baker, and he puts them in the same prison. Joseph takes care of them.", seconds: 10, parts: cell(someone("joseph_tunic", 92, { size: 110 }), someone("man_blue_sad", 214, { size: 108, ...LEFT }), someone("man_green_sad", 294, { size: 108, ...LEFT })) },
+    { from: 1, words: "Pharaoh is angry with his cupbearer and his baker, and he puts them in the same prison. Joseph takes care of them.", seconds: 10, parts: cell(someone("joseph_tunic", 92, { size: 110 }), someone("cupbearer", 206, { size: 110 }), someone("baker", 292, { size: 110, ...LEFT })) },
     { from: 5, words: "One night they each have a dream, and in the morning they are sad. “Don’t interpretations belong to God?” says Joseph. “Tell me your dreams.”", seconds: 12, parts: at("joseph_interprets_prison_dreams") },
     { from: 9, words: "The cupbearer saw a vine with three branches. It grew grapes, and he squeezed them into Pharaoh’s cup. In three days, says Joseph, you will work for Pharaoh again!", seconds: VINE, parts: vineDream() },
     { from: 16, words: "The baker saw three baskets of bread on his head, and birds were eating from the top one. This dream is sad. In three days, says Joseph, the baker will die.", seconds: BIRDS, parts: breadDream() },
-    { from: 20, words: "Three days later it all happens just as Joseph said. The cupbearer gives Pharaoh his cup again.", seconds: 10, parts: at("egypt_hall", someone("man_blue", 116, { size: 112 }), someone("pharaoh_kind", 246, { size: 122, ...LEFT })) },
+    { from: 20, words: "Three days later it all happens just as Joseph said. The cupbearer gives Pharaoh his cup again.", seconds: 10, parts: at("egypt_hall", someone("cupbearer", 122, { size: 114 }), pharaohsCup(122, 114), someone("pharaoh_kind", 246, { size: 122, ...LEFT })) },
     { from: 23, words: "“Please remember me,” Joseph had asked him. But the cupbearer forgets all about him.", seconds: 11, parts: [...cell(), someone("joseph_tunic", 150, { size: 112 }), dark(0.28)] },
   ]),
   "GEN.41": () => storybook(chapter, "cows", "Pharaoh dreams of seven fat cows and seven thin cows that come up out of the river. No one can tell him what it means but Joseph, and Joseph says the answer comes from God. Pharaoh puts Joseph in charge of Egypt, and he stores up grain so people will have food.", [
@@ -267,7 +261,7 @@ export const joseph = (chapter) => ({
     { from: 2, words: "In his dream, seven cows come up out of the river. They are healthy and fat, and they eat the grass and reeds.", seconds: COWS, parts: fatCows() },
     { from: 3, words: "Then seven sick, thin cows come up out of the river too. They eat up the seven fat cows! But they still look just as thin.", seconds: EATEN, parts: thinCows() },
     { from: 5, words: "He dreams again. Seven plump heads of grain grow on one stalk. Then seven thin ones swallow them up!", seconds: GRAIN, parts: grainDream() },
-    { from: 8, words: "Pharaoh is troubled, and none of his wise men can tell him what it means. Then the cupbearer remembers Joseph!", seconds: 11, parts: at("egypt_hall", someone("pharaoh_troubled", 180, { size: 122 }), someone("man_blue", 74, { size: 110 }), someone("old_man_worried", 270, { size: 106, ...LEFT }), someone("man_green_sad", 324, { size: 104, ...LEFT })) },
+    { from: 8, words: "Pharaoh is troubled, and none of his wise men can tell him what it means. Then the cupbearer remembers Joseph!", seconds: 11, parts: at("egypt_hall", someone("pharaoh_troubled", 180, { size: 122 }), someone("cupbearer", 78, { size: 112 }), someone("old_man_worried", 270, { size: 106, ...LEFT }), someone("man_green_sad", 324, { size: 104, ...LEFT })) },
     { from: 16, words: "They hurry Joseph out of prison. “I myself cannot do it,” he tells Pharaoh, “but God will give Pharaoh a sound answer.”", seconds: 11, parts: at("joseph_interprets_pharaoh_dreams") },
     { from: 29, words: "God is showing Pharaoh what He will do. For seven years there will be plenty of food. Then for seven years there will be almost none.", seconds: YEARS, parts: sevenAndSeven() },
     { from: 41, words: "“I hereby place you over all the land of Egypt,” Pharaoh tells him. He gives Joseph his ring, fine clothes and a gold chain.", seconds: 11, parts: at("egypt_hall", paint(shine(132, 116, 96, "#fff0c0", 0.95), { loop: "glow" }), someone("joseph_egypt", 132, { size: 116 }), someone("pharaoh_kind", 258, { size: 122, ...LEFT })) },

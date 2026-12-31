@@ -9,7 +9,7 @@ const air = { shade: false };
 const quietWaves = (y = 168) => paint(waves("lake_waves", y), { loop: "drift", wait: 8 });
 
 // A net that hangs over the side of the boat from (x, y): `wide`, `deep`, and round when it is full.
-const net = (x, y, wide, deep, full, torn = false) => {
+export const net = (x, y, wide, deep, full, torn = false) => {
   const at = (u, v) => [x + (u - 0.5) * wide * (1 + full * Math.sin(Math.PI * v) - 0.55 * v * v), y + deep * v + 5 * Math.sin(Math.PI * u) * v];
   const thread = (points) => `M${points.map(([a, b]) => `${a.toFixed(1)} ${b.toFixed(1)}`).join(" L ")}`;
   const lines = [];

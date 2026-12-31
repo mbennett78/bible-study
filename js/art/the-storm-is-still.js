@@ -1,7 +1,7 @@
 // Jesus sleeps in the boat in a great storm, and tells the wind and the sea to be still (Mark 4:35-41).
 import { backdrop, paint, together } from "./picture-book.js";
 import { ease, foam, splash, timeline } from "./real-motion.js";
-import { rain, shine, waves } from "./scenery.js";
+import { crowd, rain, shine, waves } from "./scenery.js";
 import { GUSTS, boatOf, near, wind } from "./walks-on-the-water.js";
 
 const LEFT = { flip: true };
@@ -38,4 +38,7 @@ const quiet = (people) => [backdrop("calm_lake"), boatOf(STORM, ...BOAT, people,
 // "Who is this, that even the wind and the sea obey Him?" (4:41)
 export const whoIsThis = () => quiet([["peter_open", 92, 164, 98], ["john_apostle", 150, 164, 92, LEFT], ["jesus", 244, 166, 106, LEFT]]);
 // He teaches the people on the shore from the boat (4:1).
-export const teachesFromTheBoat = () => quiet([["jesus_sitting_talking", 180, 168, 110]]);
+export const teachesFromTheBoat = () => {
+  const [lake, ...rest] = quiet([["jesus_sitting_talking", 180, 168, 110]]);
+  return [lake, paint(crowd(88, 92, 190, "calm") + crowd(272, 92, 190, "calm")), ...rest];
+};

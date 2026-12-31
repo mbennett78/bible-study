@@ -2,16 +2,15 @@
 import { backdrop, changes, paint, put, someone, storybook } from "./picture-book.js";
 import { MOMENT, onFoot, timeline, traveling, walking } from "./real-motion.js";
 import { DESERT_ROAD, downTheRoad } from "./on-the-road.js";
-import { table } from "./scenery.js";
 
 const LEFT = { flip: true };
 const still = { loop: "" };
 const at = (place, ...parts) => [backdrop(place), ...parts];
 const INK = "#4a2c18";
 
-const SACK = `<path d="M-19 0 C -25 -14, -22 -30, -13 -36 L -16 -43 C -8 -40, 8 -40, 16 -43 L 13 -36 C 22 -30, 25 -14, 19 0 C 10 3, -10 3, -19 0 Z" fill="#cfa66c" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/><path d="M-13 -36 C -6 -33, 6 -33, 13 -36" stroke="${INK}" stroke-width="1.6" fill="none"/><path d="M-9 -28 C -12 -18, -12 -10, -9 -5 M10 -26 C 12 -18, 12 -12, 10 -6" stroke="#a37a44" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
-const GRAIN = `<path d="M-13 -38 C -8 -47, 8 -47, 13 -38 C 6 -35, -6 -35, -13 -38 Z" fill="#edc458" stroke="#8a5f1e" stroke-width="1.3"/><path d="M-6 -41 h2 M0 -43 h2 M5 -40 h2 M-1 -39 h2" stroke="#a8761f" stroke-width="1.3" stroke-linecap="round"/>`;
-const sack = (x, y, s = 1, full = true) => paint(`<g transform="translate(${x} ${y}) scale(${s})">${SACK}${full ? GRAIN : ""}</g>`);
+// A sack stands on (x, y): full of grain, or empty.
+const sackArt = (full = true) => `<image href="img/kids/grain_sack${full ? "" : "_empty"}.webp" x="-29" y="-43" width="58" height="44.6"/>`;
+const sack = (x, y, s = 1, full = true) => paint(`<g transform="translate(${x} ${y}) scale(${s})">${sackArt(full)}</g>`);
 const PURSE = `<path d="M-8 6 C -11 -1, -6 -6, -4 -8 L -6 -12 L 0 -10 L 6 -12 L 4 -8 C 6 -6, 11 -1, 8 6 C 4 8, -4 8, -8 6 Z" fill="#8d5f3c" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/><path d="M-4 -8 H 4" stroke="#e7c983" stroke-width="1.8"/><circle cx="9" cy="6" r="3" fill="#dfe5e8" stroke="#66717a" stroke-width="1"/><circle cx="-1" cy="8" r="3" fill="#dfe5e8" stroke="#66717a" stroke-width="1"/>`;
 // A servant leans over an open sack, puts in what he is holding, and stands up again with empty hands.
 const LEAN = 30;
@@ -45,7 +44,7 @@ const silverInSacks = () => at("home_room",
   someone("asher", 330, { size: 102, ...LEFT }), someone("reuben_worried", 272, { size: 104, ...LEFT }),
   // The bags of silver lie in the open sacks.
   ...[178, 222].map((x) => paint(`<g transform="translate(${x} 151)">${PURSE}</g>`)),
-  sack(178, 197, 1, false), sack(222, 197, 1, false),
+  sack(170, 198, 1), sack(226, 199, 1),
 );
 
 /* ---------- The silver cup ---------- */
@@ -80,7 +79,7 @@ const brothers = (benjamin) => [
 const HOME = 12;
 const loadedDonkeys = () => at("nile_shore",
   walking(HOME, [
-    ...[[30 - FAR, 88], [112 - FAR, 90]].flatMap(([x, size]) => [paint(`<g transform="translate(${x - 8} ${194 - size * 0.34}) scale(.56)">${SACK}${GRAIN}</g>`), ...onFoot(HOME, "donkey", x, 194, size, [0.3, 10])]),
+    ...[[30 - FAR, 88], [112 - FAR, 90]].flatMap(([x, size]) => [paint(`<g transform="translate(${x - 8} ${194 - size * 0.34}) scale(.56)">${sackArt()}</g>`), ...onFoot(HOME, "donkey", x, 194, size, [0.3, 10])]),
     put("benjamin", 178 - FAR, 196, 88, still), put("judah", 232 - FAR, 196, 106, still), put("reuben", 290 - FAR, 196, 104, still),
   ], [[0.3, 0, 194], [10, FAR + 22, 194]], { step: 0.5, hop: 1.7, inside: true, held: [FAR, 0] }),
 );
@@ -101,7 +100,7 @@ const PAGES = {
     { from: 23, words: "“Do not be afraid,” Joseph’s servant tells them. He brings Simeon out to them, and he gives them water to wash their feet.", seconds: 11, parts: at("egypt_hall", someone("servant_male_jug", 64, { size: 108 }), someone("simeon", 130, { size: 104 }), someone("benjamin", 212, { size: 90, ...LEFT }), someone("reuben", 264, { size: 106, ...LEFT }), someone("asher", 322, { size: 104, ...LEFT })) },
     { from: 29, words: "Then Joseph sees Benjamin, his own little brother. “May God be gracious to you, my son,” he says.", seconds: 11, parts: at("joseph_meets_benjamin") },
     { from: 30, words: "Joseph loves him so much that he starts to cry. He hurries to another room, so that no one will see.", seconds: 10, parts: at("palace_windows", someone("joseph_egypt_sad", 180, { size: 126, mood: "cry" })) },
-    { from: 31, words: "He washes his face and comes back. “Serve the meal,” he says. Benjamin gets five times as much food as anyone else!", seconds: 11, parts: at("egypt_hall", someone("joseph_egypt", 54, { size: 114 }), someone("reuben", 144, { size: 104 }), someone("benjamin", 204, { size: 94 }), someone("judah", 262, { size: 104, ...LEFT }), someone("dan", 322, { size: 102, ...LEFT }), paint(table(200, 198, 210))) },
+    { from: 31, words: "He washes his face and comes back. “Serve the meal,” he says. Benjamin gets five times as much food as anyone else!", seconds: 11, parts: at("egypt_hall", someone("joseph_egypt", 38, { size: 112 }), ...[["reuben", 134, 108], ["benjamin", 194, 98], ["judah", 252, 108], ["dan", 308, 106]].map(([name, x, size], i) => put(name, x, 180, size, { shade: false, flip: i > 1 })), put("feast_table_2", 218, 208, 262, { ...still, shade: false })) },
   ],
   "GEN.44": [
     { from: 1, words: "Joseph has one more test. He tells his servant to hide his silver cup in Benjamin’s sack.", seconds: HIDES, parts: cupHidden() },

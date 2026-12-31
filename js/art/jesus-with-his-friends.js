@@ -3,7 +3,7 @@
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { seenFrom } from "./camera.js";
 import { MOMENT, fromTo, splash, timeline, walking } from "./real-motion.js";
-import { boat, cave, sail, shadow, shine, waves } from "./scenery.js";
+import { boat, sail, shadow, shine, waves } from "./scenery.js";
 
 const air = { shade: false };
 const LEFT = { flip: true };
@@ -38,9 +38,9 @@ const race = () => [
 
 // Inside the tomb: the stone bench, the linen cloths lying there, and the cloth for His head by itself.
 const inside = (people) => [
-  paint(cave("#7b6050")),
+  backdrop("tomb_inside"),
   paint(shine(52, 92, 120, "#ffe9b5", 0.8)),
-  paint(`<g stroke="#5b2e16" stroke-width="2" stroke-linejoin="round"><path d="M176 138 h166 l8 12 v32 h-182 v-32 Z" fill="#a08067"/><path d="M168 150 h182" fill="none"/>
+  paint(`<g stroke="#5b2e16" stroke-width="2" stroke-linejoin="round">
     <path d="M196 140 C 206 126, 226 134, 240 129 C 254 124, 268 132, 280 140 C 276 148, 288 154, 282 162 C 262 158, 240 168, 224 160 C 214 164, 204 160, 202 152 Z" fill="${LINEN}"/>
     <path d="M212 144 C 226 138, 240 146, 262 140 M 222 153 C 238 148, 250 156, 268 150" fill="none" stroke="#b9a98b" stroke-width="1.4"/>
     <rect x="304" y="131" width="30" height="13" rx="6.5" fill="${LINEN}"/><path d="M328 137.5 a4 4 0 1 0 -4 4" fill="none" stroke="#b9a98b" stroke-width="1.4"/></g>`),

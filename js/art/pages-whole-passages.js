@@ -160,6 +160,7 @@ const HILLSIDE = [
     ["girl_joyful", 262, 86, LEFT],
     ["man_blue", 316, 106, LEFT],
   ],
+  { many: "calm" },
 ];
 const child = (x, options) => ["girl_joyful", x, 90, options];
 
@@ -917,7 +918,7 @@ export const WHOLE_PASSAGES = {
         "temple_courtyard",
         [
           ["jesus", 136, 122, { talks: true }],
-          ["zechariah_priest_neutral", 244, 114, LEFT],
+          ["leader_gray", 244, 114, LEFT],
         ],
       ],
     ],

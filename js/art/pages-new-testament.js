@@ -30,7 +30,7 @@ import { breakfastOnTheShore, marySeesJesus } from "./jesus-with-his-friends.js"
 import { backdrop, onePicture, paint, pictureBook, put, someone, storybook } from "./picture-book.js";
 import { drawScene } from "./pages-short-stories.js";
 import { LOVE_GOD, LOVE_NEIGHBOR } from "./pages-whole-passages.js";
-import { WOOD, beam, moon, shaded, shadow, starlight, sun } from "./scenery.js";
+import { beam, crowd, moon, shadow, starlight, sun } from "./scenery.js";
 
 // Changes used often: appearing, fading away. People stand in their places and never slide.
 const shows = (start, end) => ({ [`0-${start}`]: [0, 0, 0], [`${end}-100`]: [0, 0, 1] });
@@ -86,7 +86,7 @@ const magi = (chapter) =>
             ["camel_saddled", 128, 84, 184],
             ["camel_saddled", 230, 84, 184],
             ["wise_man_red", 74, 98],
-            ["man_blue", 176, 98],
+            ["wise_man_blue", 176, 100],
             ["wise_man_green", 278, 98],
           ],
           { night: starlight(18, 60) + sun(306, 30, 5, "#fff3c4"), hop: 1.4 },
@@ -826,7 +826,7 @@ const cross = (chapter) =>
         parts: [
           backdrop("stone_hall"),
           someone("pontius_pilate_stern_questioning", 116, { size: 118, talks: true }),
-          someone("jesus", 236, { size: 112, flip: true }),
+          someone("jesus_adult_solemn", 236, { size: 112, flip: true }),
           someone("roman_tomb_guard_b_alert", 306, { size: 108, flip: true }),
         ],
       },
@@ -836,10 +836,11 @@ const cross = (chapter) =>
         seconds: 9,
         parts: [
           backdrop("stone_hall"),
+          paint(crowd(180, 150, 340, "worried")),
           someone("pontius_pilate_stern_questioning", 70, { size: 116 }),
           someone("jesus_adult_solemn", 140, { size: 112 }),
-          someone("man_green_angry", 226, { size: 106, flip: true, talks: 1 }),
-          someone("man_blue_angry", 276, { size: 108, flip: true, talks: 2 }),
+          someone("leader_gray", 226, { size: 106, flip: true, talks: 1 }),
+          someone("leader_stern", 276, { size: 108, flip: true, talks: 2 }),
           someone("roman_tomb_guard_b_alert", 330, { size: 108, flip: true }),
         ],
       },
@@ -850,7 +851,7 @@ const cross = (chapter) =>
         parts: [
           backdrop("stone_hall"),
           someone("pontius_pilate_handwashing", 150, { size: 120 }),
-          someone("jesus", 250, { size: 112, flip: true }),
+          someone("jesus_adult_solemn", 250, { size: 112, flip: true }),
         ],
       },
       {
@@ -1148,12 +1149,6 @@ const lazarus = (chapter) =>
 // Rich people give large amounts; a poor widow gives two small coins, all she has (Mark 12:41-44).
 const coin = (x, y) =>
   `<circle cx="${x}" cy="${y}" r="4" fill="#c9853c" stroke="#5b3a1e" stroke-width="1.6"/>`;
-const chest = () =>
-  shaded(
-    WOOD,
-    (wood) =>
-      `<path d="M150 190 v-34 h56 v34 Z" fill="${wood}" stroke="#5b3a1e" stroke-width="2.2"/><path d="M146 156 h64 v-9 h-64 Z" fill="#d9a266" stroke="#5b3a1e" stroke-width="2.2"/><path d="M168 151 h20" stroke="#4e3527" stroke-width="4"/>`,
-  );
 const mite = (chapter) =>
   storybook(
     chapter,
@@ -1201,7 +1196,8 @@ const mite = (chapter) =>
         seconds: 8,
         parts: [
           backdrop("temple_courtyard"),
-          paint(chest()),
+          paint(crowd(180, 150, 340, "calm")),
+          put("temple_money_box", 178, 194, 74, { loop: "" }),
           someone("young_man_standing_gold", 96, { size: 112, comes: -1 }),
           someone("young_man_standing_blue", 42, { size: 106, comes: -1 }),
           someone("jesus", 300, { flip: true, size: 108 }),
@@ -1217,9 +1213,9 @@ const mite = (chapter) =>
         parts: [
           backdrop("temple_courtyard"),
           paint(beam(130, 150), { at: shows(35, 60) }),
-          paint(chest()),
+          put("temple_money_box", 178, 194, 74, { loop: "" }),
           someone("old_woman_standing", 92, { size: 106, comes: -1 }),
-          paint(coin(170, 144) + coin(184, 144)),
+          paint(coin(166, 162) + coin(180, 158)),
           someone("jesus", 270, { flip: true, size: 112, talks: true, start: 4 }),
           someone("peter_open", 325, { flip: true, size: 102 }),
         ],
@@ -1229,6 +1225,12 @@ const mite = (chapter) =>
 
 // Jairus asks Jesus to help his little girl (Mark 5:22-24). "Do not be afraid; just believe" (5:36).
 // Jesus takes her by the hand and she gets up, and He tells them to give her food (5:41-43).
+// The rest of the hundred sheep, grazing farther off (Luke 15:4, Matthew 18:12).
+const farSheep = Array.from({ length: 34 }, (_, i) => {
+  const row = i % 3;
+  const size = 17 + row * 5;
+  return `<image href="img/kids/${i % 4 === 1 ? "sheep_resting" : "sheep_walk_a"}.webp" x="${18 + ((i * 53) % 326)}" y="${111 + row * 9}" width="${size}" height="${size}"/>`;
+}).join("");
 const jairus = (chapter) =>
   storybook(
     chapter,
@@ -1356,6 +1358,7 @@ const lostSheep = (chapter) =>
         seconds: 8,
         parts: [
           backdrop("green_pasture"),
+          paint(farSheep),
           ...[
             [210, 160, 44],
             [252, 172, 48],
@@ -1691,7 +1694,7 @@ const arrest = (chapter) =>
         parts: [
           backdrop("stone_hall"),
           someone("pontius_pilate_stern_questioning", 116, { size: 118, talks: true }),
-          someone("jesus", 236, { size: 112, flip: true }),
+          someone("jesus_adult_solemn", 236, { size: 112, flip: true }),
         ],
       },
     ],

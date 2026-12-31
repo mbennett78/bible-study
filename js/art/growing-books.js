@@ -400,7 +400,7 @@ export const GROWING = {
         "palace_throne",
         [
           ["king_red", 106, 122, { talks: true }],
-          ["man_green_sad", 252, 108, { ...LEFT, comes: 1 }],
+          ["man_blue_sad", 252, 108, { ...LEFT, comes: 1 }],
         ],
       ],
       [
@@ -409,7 +409,7 @@ export const GROWING = {
         "palace_throne",
         [
           ["king_red", 112, 122],
-          ["young_man_kneeling_green", 236, 98, { ...LEFT, bows: true }],
+          ["man_blue_kneeling", 236, 98, LEFT],
         ],
       ],
       [
@@ -418,7 +418,7 @@ export const GROWING = {
         "palace_throne",
         [
           ["king_red", 112, 122, { talks: true }],
-          ["man_green", 248, 108, { ...LEFT, hops: true }],
+          ["man_blue", 248, 108, { ...LEFT, hops: true }],
         ],
         { light: 180 },
       ],
@@ -427,8 +427,8 @@ export const GROWING = {
         "But then he meets a friend who owes him only a little money. He grabs him. “Pay back what you owe me!” he says.",
         "ancient_city_street",
         [
-          ["man_green_angry", 150, 112, { talks: true }],
-          ["man_blue_sad", 224, 106, { ...LEFT, shakes: true }],
+          ["man_blue_angry", 150, 112, { talks: true }],
+          ["man_green_sad", 224, 106, { ...LEFT, shakes: true }],
         ],
       ],
       [
@@ -436,8 +436,8 @@ export const GROWING = {
         "His friend begs him to be patient too. But he will not forgive, and he has his friend put in prison.",
         "ancient_city_street",
         [
-          ["man_green_angry", 98, 112],
-          ["young_man_kneeling_blue", 178, 96, LEFT],
+          ["man_blue_angry", 98, 112],
+          ["man_green_sad", 178, 104, { ...LEFT, bows: true }],
           ["soldier_standing", 288, 116, { ...LEFT, comes: 1 }],
         ],
       ],
@@ -447,7 +447,7 @@ export const GROWING = {
         "palace_throne",
         [
           ["king_red_angry", 112, 122, { talks: true }],
-          ["man_green_sad", 250, 108, { ...LEFT, shakes: true }],
+          ["man_blue_sad", 250, 108, { ...LEFT, shakes: true }],
         ],
       ],
       [

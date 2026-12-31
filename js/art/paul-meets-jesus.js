@@ -90,9 +90,8 @@ const aeneasGetsUp = () => at("home_room_2",
   put("sick_man_lying_on_mat", 230, 200, 112, { ...still, held: [0, 0, 0], at: timeline(RISES)([0, 4, 4 + MOMENT, RISES], (t) => [0, 0, t <= 4 ? 1 : 0]) }),
   put("sick_man_standing_joyful", 230, 194, 116, { loop: "breathe", held: [0, 0, 1], at: timeline(RISES)([0, 4, 4 + MOMENT, 4.6, 5, RISES], (t) => [0, t > 4.3 && t < 4.8 ? -7 : 0, t <= 4 ? 0 : 1]) }),
 );
-// A tunic she has made, held up on a line across the room.
-const tunic = (x, color, trim) => `<path d="M${x - 11} 45 L ${x - 25} 62 L ${x - 18} 69 L ${x - 12} 63 L ${x - 17} 112 H ${x + 17} L ${x + 12} 63 L ${x + 18} 69 L ${x + 25} 62 L ${x + 11} 45 Q ${x} 53 ${x - 11} 45 Z" fill="${color}" stroke="${INK}" stroke-width="1.600" stroke-linejoin="round"/><path d="M${x - 16} 106 H ${x + 16}" stroke="${trim}" stroke-width="3"/><path d="M${x - 13} 76 H ${x + 13}" stroke="${trim}" stroke-width="2.200"/><path d="M${x - 5} 82 L ${x - 7} 102 M${x + 5} 82 L ${x + 7} 102" stroke="${INK}" stroke-width="1" opacity=".35"/>`;
-const clothesLine = `<path d="M20 40 Q 180 52 340 40" fill="none" stroke="#7a4f24" stroke-width="2"/>${tunic(56, "#b9789a", "#f3dfa8")}${tunic(116, "#7fa3b8", "#f7efdc")}${tunic(244, "#d9b26a", "#8c4a5e")}${tunic(302, "#8fae84", "#f3dfa8")}`;
+// The tunics she has made, hanging on a line across the room.
+const clothesLine = `<image href="img/kids/made_clothes.webp" x="0" y="0" width="360" height="120"/>`;
 
 const PAGES = [
   { from: 1, words: "Saul is angry with the people who follow Jesus. He gets letters from the high priest, so that he can put them in prison.", seconds: 11, parts: at("temple_courtyard", someone("paul_angry", 132, { size: 122 }), someone("zechariah_priest_neutral", 236, { size: 120, ...LEFT })) },

@@ -27,6 +27,12 @@ const SEVEN = [
   [218, 198],
 ].map(([x, y]) => ["bread_basket", x, 58, { y, loop: "" }]);
 
+// One of the idols that stand all over Athens (Acts 17:16), with its shadow on the ground.
+const idol = (x, y, tall) => `<ellipse cx="${x}" cy="${y - 1}" rx="${tall * 0.28}" ry="4" fill="#3a2414" opacity="0.25"/><image href="img/kids/gold_statue.webp" x="${x - tall * 0.229}" y="${y - tall}" width="${tall * 0.458}" height="${tall}"/>`;
+// The coats laid at Saul's feet (Acts 7:58), folded and piled up.
+const coat = (y, wide, [cloth, edge]) => `<path d="M${-wide} ${y} q -4 -7 3 -12 q ${wide} -8 ${2 * wide - 6} 0 q 7 5 3 12 q ${-wide} 6 ${-2 * wide} 0 Z" fill="${cloth}"/><path d="M${3 - wide} ${y - 5} q ${wide} 6 ${2 * wide - 6} 0" stroke="${edge}" stroke-width="2" fill="none"/>`;
+const pileOfCoats = (x, y) => `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="2" rx="36" ry="6" fill="#3a2416" opacity="0.28"/><g stroke="#4a2c18" stroke-width="1.6" stroke-linejoin="round">${coat(0, 30, ["#8c5a34", "#c89a62"])}${coat(-10, 28, ["#4f6277", "#93a5b5"])}${coat(-20, 26, ["#a8743c", "#e2bb7a"])}${coat(-30, 23, ["#7a4a4a", "#c08c80"])}</g></g>`;
+
 export const NEW_TESTAMENT = {
   // Matthew
   "MAT.10": [
@@ -164,7 +170,7 @@ export const NEW_TESTAMENT = {
           ["peter_open", 106, 108, { bows: true }],
           ["john_apostle", 160, 104, { comes: -1 }],
           ["jesus", 226, 120, { comes: -1 }],
-          ["zechariah_priest_neutral", 312, 110, LEFT],
+          ["leader_gray", 312, 110, LEFT],
         ],
       ],
       [
@@ -173,8 +179,8 @@ export const NEW_TESTAMENT = {
         "green_pasture",
         [
           ["jesus", 132, 122, { talks: true }],
-          ["zechariah_priest_neutral", 238, 112, LEFT],
-          ["elder_red", 306, 110, { ...LEFT, shakes: true }],
+          ["leader_gray", 238, 112, LEFT],
+          ["leader_stern", 306, 110, { ...LEFT, shakes: true }],
         ],
         { light: 132 },
       ],
@@ -185,7 +191,7 @@ export const NEW_TESTAMENT = {
         [
           ["jesus", 126, 122],
           ["young_man_troubled_blue", 212, 112, { ...LEFT, shakes: true }],
-          ["zechariah_priest_neutral", 306, 112, LEFT],
+          ["leader_gray", 306, 112, LEFT],
         ],
       ],
       [
@@ -194,8 +200,8 @@ export const NEW_TESTAMENT = {
         "stone_hall",
         [
           ["jesus_adult_solemn", 110, 122],
-          ["elder_red", 226, 112, { ...LEFT, talks: true }],
-          ["man_blue_angry", 296, 108, { ...LEFT, shakes: true }],
+          ["leader_gray", 226, 112, { ...LEFT, talks: true }],
+          ["leader_stern", 296, 108, { ...LEFT, shakes: true }],
         ],
       ],
       [
@@ -222,8 +228,8 @@ export const NEW_TESTAMENT = {
         "The leaders are angry. They go out and make a plan to kill Jesus.",
         "village_road",
         [
-          ["man_blue_angry", 122, 108, { talks: true }],
-          ["zechariah_priest_neutral", 192, 112],
+          ["leader_stern", 122, 108, { talks: true }],
+          ["leader_gray", 192, 112],
           ["elder_red_sad", 262, 110, { ...LEFT, shakes: true }],
         ],
         { dark: 0.15 },
@@ -278,8 +284,8 @@ export const NEW_TESTAMENT = {
         "Some leaders ask why Jesus’ friends do not wash their hands the special way before they eat.",
         "village_road",
         [
-          ["zechariah_priest_neutral", 78, 114, { comes: -1 }],
-          ["elder_red", 146, 110, { comes: -1, talks: true }],
+          ["leader_gray", 78, 114, { comes: -1 }],
+          ["leader_stern", 146, 110, { comes: -1, talks: true }],
           ["jesus", 244, 122, LEFT],
         ],
       ],
@@ -547,7 +553,7 @@ export const NEW_TESTAMENT = {
         "On the Sabbath, a man with a hurt hand is in the synagogue. Some people watch to see if Jesus will heal him.",
         "stone_hall",
         [
-          ["zechariah_priest_neutral", 60, 112],
+          ["leader_gray", 60, 112],
           ["young_man_troubled_blue", 158, 112, { shakes: true }],
           ["jesus", 262, 122, { ...LEFT, comes: 1 }],
         ],
@@ -559,7 +565,7 @@ export const NEW_TESTAMENT = {
         "stone_hall",
         [
           ["jesus_adult_solemn", 128, 122, { talks: true }],
-          ["zechariah_priest_neutral", 232, 114, LEFT],
+          ["leader_gray", 232, 114, LEFT],
           ["levi", 302, 108, { ...LEFT, shakes: true }],
         ],
         { many: "calm" },
@@ -622,8 +628,8 @@ export const NEW_TESTAMENT = {
         "Some leaders are upset because Jesus’ friends do not wash their hands the special way before they eat.",
         "village_road",
         [
-          ["zechariah_priest_neutral", 74, 114, { shakes: true }],
-          ["elder_red", 138, 110, { talks: true }],
+          ["leader_gray", 74, 114, { shakes: true }],
+          ["leader_stern", 138, 110, { talks: true }],
           ["jesus", 230, 120, LEFT],
           ["peter_open", 306, 108, LEFT],
         ],
@@ -853,7 +859,7 @@ export const NEW_TESTAMENT = {
         [
           ["peter_open", 110, 108, { bows: true }],
           ["jesus", 192, 122, { ...LEFT, talks: true }],
-          ["zechariah_priest_neutral", 288, 112, { ...LEFT, comes: 1 }],
+          ["leader_gray", 288, 112, { ...LEFT, comes: 1 }],
         ],
       ],
       [
@@ -1036,7 +1042,7 @@ export const NEW_TESTAMENT = {
         "village_road",
         [
           ["jesus_adult_solemn", 118, 122, { talks: true }],
-          ["zechariah_priest_neutral", 212, 114, { ...LEFT, shakes: true }],
+          ["leader_gray", 212, 114, { ...LEFT, shakes: true }],
           ["donkey", 306, 92, { y: 190, flip: true }],
         ],
       ],
@@ -1064,14 +1070,14 @@ export const NEW_TESTAMENT = {
         [
           ["jesus", 124, 120],
           ["sick_man_standing_worried", 212, 110, LEFT],
-          ["zechariah_priest_neutral", 304, 112, LEFT],
+          ["leader_gray", 304, 112, LEFT],
         ],
       ],
       [
         7,
         "Some guests want the best seats. Jesus tells them to sit in the last place. He says, “The one who humbles himself will be exalted.”",
         "home_room",
-        [...seated(["jesus", 84], ["reuben", 148], ["elder_red", 212], ["man_green", 276]), feast()],
+        [...seated(["jesus", 84], ["reuben", 148], ["leader_gray", 212], ["man_green", 276]), feast()],
       ],
       [
         16,
@@ -1204,8 +1210,8 @@ export const NEW_TESTAMENT = {
         "temple_courtyard",
         [
           ["jesus", 116, 122, { talks: true }],
-          ["zechariah_priest_neutral", 218, 114, { ...LEFT, comes: 1 }],
-          ["elder_red", 290, 110, { ...LEFT, comes: 1 }],
+          ["leader_gray", 218, 114, { ...LEFT, comes: 1 }],
+          ["leader_stern", 290, 110, { ...LEFT, comes: 1 }],
         ],
       ],
       [
@@ -1215,7 +1221,7 @@ export const NEW_TESTAMENT = {
         [
           ["jesus_adult_solemn", 112, 122, { talks: true }],
           ["zechariah_startled", 218, 114, LEFT],
-          ["elder_red_sad", 292, 110, { ...LEFT, shakes: true }],
+          ["leader_stern", 292, 110, { ...LEFT, shakes: true }],
         ],
       ],
       [
@@ -1263,8 +1269,8 @@ export const NEW_TESTAMENT = {
         "temple_courtyard",
         [
           ["jesus_adult_solemn", 116, 122, { talks: true }],
-          ["zechariah_priest_neutral", 232, 112, LEFT],
-          ["man_blue_angry", 300, 108, { ...LEFT, shakes: true }],
+          ["leader_gray", 232, 112, LEFT],
+          ["leader_stern", 300, 108, { ...LEFT, shakes: true }],
         ],
       ],
       [
@@ -1293,7 +1299,7 @@ export const NEW_TESTAMENT = {
         "temple_courtyard",
         [
           ["jesus", 120, 122],
-          ["elder_red", 234, 112, { ...LEFT, shakes: true }],
+          ["leader_gray", 234, 112, { ...LEFT, shakes: true }],
           ["man_green", 300, 108, LEFT],
         ],
         { light: 120 },
@@ -1397,6 +1403,7 @@ export const NEW_TESTAMENT = {
           ["man_blue", 226, 108, { ...LEFT, shakes: true }],
           ["old_woman_standing", 288, 106, LEFT],
         ],
+        { many: "calm" },
       ],
       [
         14,
@@ -1408,6 +1415,7 @@ export const NEW_TESTAMENT = {
           ["man_green", 272, 108, LEFT],
           ["young_woman_standing_rust", 328, 106, LEFT],
         ],
+        { many: "calm" },
       ],
       [
         16,
@@ -1426,6 +1434,7 @@ export const NEW_TESTAMENT = {
           ["man_green", 230, 108, LEFT],
           ["boy_standing", 286, 84, LEFT],
         ],
+        { many: "calm" },
       ],
       [
         37,
@@ -1437,7 +1446,7 @@ export const NEW_TESTAMENT = {
           ["young_woman_standing_gold", 268, 108, LEFT],
           ["youth_rust", 326, 94, { ...LEFT, comes: 1 }],
         ],
-        { light: 176 },
+        { light: 176, many: "calm" },
       ],
       [
         38,
@@ -1456,6 +1465,7 @@ export const NEW_TESTAMENT = {
           ["jesus_adult_solemn", 214, 122],
           ["old_man_joyful", 298, 106, { ...LEFT, talks: true }],
         ],
+        { many: "calm" },
       ],
       [
         45,
@@ -1464,7 +1474,7 @@ export const NEW_TESTAMENT = {
         [
           ["soldier_standing", 90, 112, { comes: -1 }],
           ["soldier_standing", 158, 112, { comes: -1, talks: true }],
-          ["zechariah_priest_neutral", 270, 114, LEFT],
+          ["leader_stern", 270, 114, LEFT],
         ],
       ],
       [
@@ -1473,8 +1483,8 @@ export const NEW_TESTAMENT = {
         "stone_hall",
         [
           ["nicodemus", 122, 116, { talks: true }],
-          ["zechariah_priest_neutral", 226, 114, LEFT],
-          ["levi", 298, 110, { ...LEFT, shakes: true }],
+          ["leader_stern", 226, 114, LEFT],
+          ["leader_gray", 298, 110, { ...LEFT, shakes: true }],
         ],
       ],
     ],
@@ -1822,7 +1832,7 @@ export const NEW_TESTAMENT = {
           ["peter_open", 104, 114, { talks: true }],
           ["john_apostle", 166, 108],
           ["soldier_standing", 236, 114, { ...LEFT, comes: 1 }],
-          ["zechariah_priest_neutral", 308, 112, { ...LEFT, talks: true, start: 4 }],
+          ["leader_gray", 308, 112, { ...LEFT, talks: true, start: 4 }],
         ],
       ],
       [
@@ -1832,8 +1842,8 @@ export const NEW_TESTAMENT = {
         [
           ["peter_open", 100, 116, { talks: true, start: 4 }],
           ["john_apostle", 164, 108],
-          ["zechariah_priest_neutral", 256, 114, { ...LEFT, talks: true }],
-          ["elder_red", 316, 108, LEFT],
+          ["leader_gray", 256, 114, { ...LEFT, talks: true }],
+          ["leader_stern", 316, 108, LEFT],
         ],
         { light: 100 },
       ],
@@ -1885,17 +1895,19 @@ export const NEW_TESTAMENT = {
           ["old_woman_standing", 196, 110, { talks: true }],
           ["man_green", 286, 110, LEFT],
         ],
+        { many: "calm" },
       ],
       [
         2,
         "The apostles call everyone together. They need to keep praying and teaching God’s Word, so somebody else must help with the food.",
-        "home_room",
+        "ancient_city_street",
         [
           ["peter_open", 96, 112, { talks: true }],
           ["john_apostle", 156, 106],
-          ["man_green", 242, 108, { ...LEFT, comes: 1 }],
-          ["young_woman_standing_blue", 304, 104, { ...LEFT, comes: 1 }],
+          ["man_green", 242, 108, LEFT],
+          ["young_woman_standing_blue", 304, 104, LEFT],
         ],
+        { many: "calm" },
       ],
       [
         3,
@@ -1908,6 +1920,7 @@ export const NEW_TESTAMENT = {
           ["philip_apostle", 276, 108, LEFT],
           ["man_blue", 330, 104, LEFT],
         ],
+        { many: "calm" },
       ],
       [
         5,
@@ -1953,7 +1966,7 @@ export const NEW_TESTAMENT = {
         [
           ["sick_man_standing_joyful", 112, 129, { talks: true }],
           ["man_blue_angry", 224, 108, { ...LEFT, shakes: true }],
-          ["elder_red", 292, 110, LEFT],
+          ["leader_gray", 292, 110, LEFT],
         ],
         { light: 112 },
       ],
@@ -1962,9 +1975,9 @@ export const NEW_TESTAMENT = {
         "So they get people to tell lies about Stephen, and they take him to the leaders.",
         "stone_hall",
         [
-          ["man_blue_angry", 72, 112, { talks: true }],
+          ["leader_stern", 72, 112, { talks: true }],
           ["sick_man_standing_worried", 164, 127],
-          ["zechariah_priest_neutral", 278, 114, LEFT],
+          ["leader_gray", 278, 114, LEFT],
         ],
       ],
       [
@@ -1988,8 +2001,8 @@ export const NEW_TESTAMENT = {
         "stone_hall",
         [
           ["sick_man_standing_worried", 112, 129, { talks: true }],
-          ["zechariah_priest_neutral", 220, 114, LEFT],
-          ["elder_red", 292, 110, LEFT],
+          ["leader_gray", 220, 114, LEFT],
+          ["leader_stern", 292, 110, LEFT],
         ],
       ],
       [2, "He tells how God called Abraham to go to a new land.", "abraham_promised_land", []],
@@ -2025,8 +2038,8 @@ export const NEW_TESTAMENT = {
         58,
         "They take Stephen out of the city to kill him. A young man named Saul watches their coats.",
         "desert_dusk",
-        [["paul", 180, 116, { shakes: true }]],
-        { hush: true },
+        [["paul", 150, 116]],
+        { hush: true, front: pileOfCoats(236, 192) },
       ],
       [
         59,
@@ -2192,8 +2205,9 @@ export const NEW_TESTAMENT = {
           ["paul", 112, 120, { talks: true }],
           ["elder_red", 208, 110, LEFT],
           ["young_woman_standing_gold", 268, 106, LEFT],
-          ["youth_rust", 324, 96, { ...LEFT, comes: 1 }],
+          ["youth_rust", 324, 96, LEFT],
         ],
+        { many: "calm" },
       ],
       [
         48,
@@ -2383,6 +2397,7 @@ export const NEW_TESTAMENT = {
           ["young_woman_standing_gold", 260, 104, { ...LEFT, comes: 1 }],
           ["boy_standing", 314, 82, { ...LEFT, comes: 1 }],
         ],
+        { many: "calm" },
       ],
       [
         11,
@@ -2413,9 +2428,11 @@ export const NEW_TESTAMENT = {
           ["campfire", 186, 86, { y: 194, loop: "flicker" }],
           ["scroll_open", 186, 32, { y: 180, loop: "", shade: false }],
           ["paul", 74, 116],
+          ["scroll", 122, 26, { y: 197, loop: "" }],
           ["man_green", 262, 108, { ...LEFT, comes: 1 }],
-          ["young_woman_standing_gold", 320, 106, { ...LEFT, comes: 1 }],
+          ["young_woman_standing_gold", 320, 106, LEFT],
         ],
+        { many: "calm" },
       ],
       [
         23,
@@ -2509,6 +2526,7 @@ export const NEW_TESTAMENT = {
           ["paul_sad", 206, 114],
           ["soldier_standing", 278, 116, { ...LEFT, comes: 1 }],
         ],
+        { many: "worried" },
       ],
       [
         40,
@@ -2542,7 +2560,7 @@ export const NEW_TESTAMENT = {
         "He tells them he was born in Tarsus, grew up in Jerusalem, and studied God’s law with a teacher named Gamaliel.",
         "stone_hall",
         [
-          ["elder_red", 118, 114, { talks: true }],
+          ["leader_gray", 118, 114, { talks: true }],
           ["young_man_kneeling_rust", 228, 98, { ...LEFT, bows: true }],
         ],
       ],
@@ -2612,8 +2630,8 @@ export const NEW_TESTAMENT = {
         [
           ["soldier_standing", 74, 114, { comes: -1 }],
           ["paul", 152, 114, { comes: -1 }],
-          ["zechariah_priest_neutral", 252, 110, LEFT],
-          ["elder_red", 316, 110, LEFT],
+          ["leader_gray", 252, 110, LEFT],
+          ["leader_stern", 316, 110, LEFT],
         ],
       ],
     ],
@@ -2628,7 +2646,7 @@ export const NEW_TESTAMENT = {
         [
           ["paul", 64, 114],
           ["soldier_standing", 132, 112],
-          ["zechariah_priest_neutral", 232, 114, { ...LEFT, talks: true }],
+          ["leader_gray", 232, 114, { ...LEFT, talks: true }],
           ["levi", 300, 110, { shakes: true }],
         ],
       ],
@@ -2657,8 +2675,8 @@ export const NEW_TESTAMENT = {
         [
           ["man_blue_angry", 76, 108, { comes: -1, talks: true }],
           ["man_green_angry", 140, 108, { comes: -1 }],
-          ["zechariah_priest_neutral", 238, 110, LEFT],
-          ["elder_red", 304, 110, LEFT],
+          ["leader_gray", 238, 110, LEFT],
+          ["leader_stern", 304, 110, LEFT],
         ],
         { dark: 0.2 },
       ],
@@ -2698,6 +2716,16 @@ export const NEW_TESTAMENT = {
         "That night, hundreds of soldiers ride and walk with Paul and take him safely away.",
         "hills_night",
         [
+          ["soldier_standing", 40, 52, { y: 146, loop: "" }],
+          ["soldier_standing", 74, 55, { y: 150, loop: "" }],
+          ["soldier_standing", 112, 52, { y: 146, loop: "" }],
+          ["soldier_standing", 150, 54, { y: 149, loop: "" }],
+          ["soldier_standing", 232, 53, { y: 147, loop: "" }],
+          ["soldier_standing", 268, 56, { y: 151, loop: "" }],
+          ["soldier_standing", 304, 53, { y: 147, loop: "" }],
+          ["soldier_standing", 338, 55, { y: 150, loop: "" }],
+          ["soldier_standing", 130, 68, { y: 166, loop: "" }],
+          ["soldier_standing", 262, 70, { y: 168, loop: "" }],
           ["soldier_standing", 74, 114],
           ["paul_riding", 192, 152, { comes: -1 }],
           ["soldier_standing", 290, 114],
@@ -2733,7 +2761,7 @@ export const NEW_TESTAMENT = {
         "stone_hall",
         [
           ["pontius_pilate_stern_questioning", 78, 118],
-          ["zechariah_priest_neutral", 184, 114, { ...LEFT, talks: true }],
+          ["leader_gray", 184, 114, { ...LEFT, talks: true }],
           ["levi", 246, 110, { ...LEFT, shakes: true }],
           ["paul", 318, 112, LEFT],
         ],
@@ -2779,7 +2807,7 @@ export const NEW_TESTAMENT = {
         "There is a new governor, named Festus. The leaders ask him to send Paul to Jerusalem, because they plan to kill him on the way.",
         "palace_windows",
         [
-          ["zechariah_priest_neutral", 84, 114, { talks: true }],
+          ["leader_gray", 84, 114, { talks: true }],
           ["levi", 150, 110, { shakes: true }],
           ["pontius_pilate_stern_questioning", 262, 118, LEFT],
         ],
@@ -2911,9 +2939,10 @@ export const NEW_TESTAMENT = {
         "ancient_city_street",
         [
           ["paul", 104, 116, { talks: true }],
-          ["man_blue", 204, 110, { ...LEFT, comes: 1 }],
-          ["youth_rust", 270, 98, { ...LEFT, comes: 1 }],
+          ["man_blue", 214, 110, { ...LEFT, comes: 1 }],
+          ["youth_rust", 268, 98, { ...LEFT, comes: 1 }],
         ],
+        { behind: idol(56, 156, 88) + idol(172, 146, 62) + idol(320, 160, 92) },
       ],
       [
         22,
