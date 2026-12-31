@@ -217,14 +217,18 @@ const connectHtml = ({ at, verses, title, read }) => `<aside class="dv-connect">
     <p>Read ${esc(rangeOf(at, { verses }))}. Here is what happens there.</p>${paragraphs(read)}
     <button type="button" class="small" data-dv-beside="${esc(`${at}.${parseInt(verses)}`)}">◫ Open ${esc(keyRef(at).name)} in split screen</button></aside>`;
 
+// What the two passages show when they're put side by side, said plainly once the reader has compared them.
+const sideHtml = ({ title, read }) => `<aside class="dv-connect dv-side">
+    <p class="dv-about">Side by side</p><h4>${esc(title)}</h4>${paragraphs(read)}</aside>`;
+
 // One study with its path's own focus ("Inside the scene"), written to be followed from top to bottom: what
 // these chapters are about, then one question at a time. An article or some research, and another passage to
-// compare, each come just before the question that builds on them ("before"). A question may have a line or two
+// compare and what the two show together, each come just before the question that builds on them ("before"). A question may have a line or two
 // that leads into it. An older one, not rewritten yet, has its quote first and no passage to compare.
 export function guideHtml(f, show) {
   const comesFirst = (x, i) => x?.before === i + 1;
   const question = ([about, ask, lead], i) =>
-    `${comesFirst(f.outside, i) ? outsideHtml(f.outside) : ""}${comesFirst(f.connect, i) ? connectHtml(f.connect) : ""}
+    `${comesFirst(f.outside, i) ? outsideHtml(f.outside) : ""}${comesFirst(f.connect, i) ? connectHtml(f.connect) : ""}${comesFirst(f.side, i) ? sideHtml(f.side) : ""}
     ${lead ? `<p class="dv-lead">${esc(lead)}</p>` : ""}${show({ about, ask })}`;
   const quote = `<blockquote>${quoted(f.quote)} <cite>${esc(rangeOf(f.at, f))}, BSB</cite></blockquote>`,
     read = paragraphs(f.read);

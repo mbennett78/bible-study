@@ -1131,16 +1131,16 @@ export const PARTS = {
           "Do you hear guilt or shame in Adam's words, and why?",
           "Now go back to the garden with those two words in mind. Adam tells God, “I was afraid because I was naked; so I hid myself” (3:10).",
         ],
-        ["Compare", "Adam hid from God, and Peter jumped into the water to get to Jesus. What do you think made the difference?"],
-        ["Weigh it", "Is Peter's response closer to guilt or to shame, and why?"],
+        ["Compare", "Adam hid from God, and Peter jumped into the water to get to Jesus. What did Peter do that Adam and Eve didn't?"],
+        ["Your own life", "When you know that you've done something wrong, are you more likely to hide or to go and make it right?"],
         [
           "Pull it together",
-          "Which of the two do you think helps a person heal and grow, and why?",
-          "You've now seen two people who did something wrong and knew it.",
+          "How could you turn a thought like “I'm a bad person” into one that helps you heal and grow?",
+          "Shame and guilt can sound alike when they're inside your own head.",
         ],
         [
-          "Your own life",
-          "Think of a time when you did something wrong. What did you do next?",
+          "Take a step",
+          "What is one thing you could stop hiding and begin to make right?",
           "You can keep this one between you and God if you'd rather not write it down.",
         ],
       ],
@@ -1167,6 +1167,11 @@ export const PARTS = {
       live: {
         try: "Think of one small thing you've been avoiding telling someone. Say it this week, in one plain sentence.",
         pray: "Imagine God asking you, “Where are you?” Answer Him as honestly as you can.",
+      },
+      side: {
+        before: 4,
+        title: "Hiding, or coming back",
+        read: "Tangney's two words show how different these moments are. In the garden, Adam and Eve's response looks like shame. Before this they were “not ashamed” (2:25), but now they cover themselves, hide from God and blame someone else. It's one moment, and not their whole story. In the next chapter, Eve gives the LORD credit for her son.\nPeter's response looks like guilt. He wept over what he had done. He may have been ashamed, too, but he saw Jesus and went straight to Him, and he was given work to do again.\nPeter's is the better response. Guilt says, “I did something wrong,” and it can move us to go back and make it right. Shame says, “I am what I did,” and it keeps us hiding from the One who can help. Even then, God came looking for Adam and Eve and called, “Where are you?”",
       },
       was: [
         "What do Adam and Eve do, one step after another, once their eyes are opened? Which of those steps do you know from your own life?",
@@ -1752,6 +1757,11 @@ export const PARTS = {
       live: {
         try: "Before you decide what someone meant this week, ask them. Listen to the whole answer.",
         pray: "Ask God to help you see one person the way they are, and not the way you've guessed.",
+      },
+      side: {
+        before: 5,
+        title: "Seen, and still loved",
+        read: "Adam, Eve and the son in the story all have something to be sorry for, and the people around them see only part of it. Adam points at Eve. The older brother, later in the same chapter, won't go in to the party.\nGod sees all of it. He doesn't pretend that it didn't happen. Adam and Eve do have to leave the garden. But He clothes them first, and the father in the story runs to his son before the son can finish his speech.\nSo here is what this study will keep coming back to. We tend to guess, and then we judge by what we guessed. God asks, He knows the whole story, and He still moves toward the person.",
       },
       was: [
         "If you could whisper one sentence before anyone takes a bite, who would hear it, and what would it be?",

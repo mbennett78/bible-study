@@ -100,18 +100,18 @@ try {
       entry.part === "part:new-creation" &&
         (await page.getAttribute("#devotionBox", "data-status")) === "started",
     );
-    await page.go("GEN", 9);
+    await page.go("ISA", 5);
     says(
       "a group without a study asks about its chapters",
-      /Genesis 5–9: \d questions/.test(await page.textContent("#devotionHint")) &&
+      /Isaiah 1–5: \d questions/.test(await page.textContent("#devotionHint")) &&
         !(await page.evaluate(() => document.querySelector("#devotionBox").open)),
     );
     await page.click("#devotionBox > summary");
-    await page.write(0, "an answer on chapter 6");
+    await page.write(0, "an answer on chapter 1");
     says(
       "that answer is filed under its own chapter",
       Object.values(await page.entries()).some(
-        (e) => e.text === "an answer on chapter 6" && e.ref === "GEN.6" && e.study === "themes",
+        (e) => e.text === "an answer on chapter 1" && e.ref === "ISA.1" && e.study === "themes",
       ),
     );
     await page.click("#devotionInner .dv-finish");
@@ -123,7 +123,7 @@ try {
     await page.click("#devotionInner .dv-done button");
     says("and Undo takes that back", (await page.getAttribute("#devotionBox", "data-status")) === "started");
     await page.click("#devotionInner .dv-finish");
-    await page.go("GEN", 6);
+    await page.go("ISA", 1);
     says("a chapter with an answer keeps its own card", await page.isVisible("#devotionBox"));
     says(
       "nothing slides sideways",
@@ -147,7 +147,7 @@ try {
         .filter((e) => e.text || e.done)
         .every((e) => e.walk),
     );
-    await page.go("GEN", 9);
+    await page.go("ISA", 5);
     says("and the group starts blank", !(await page.getAttribute("#devotionBox", "data-status")));
     says("no page errors", !page.errors.length, page.errors.join(" | "));
     await page.context().close();

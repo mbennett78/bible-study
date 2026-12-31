@@ -83,6 +83,7 @@ function fromDevotional(ref) {
                 heading(d.focus.connect.title),
                 ...lessonParts(`${keyRef(d.focus.connect.at).name}:${d.focus.connect.verses}`),
                 words(d.focus.connect.read),
+                ...(d.focus.side ? [heading(d.focus.side.title), words(d.focus.side.read)] : []),
               ]
             : []),
         ]
