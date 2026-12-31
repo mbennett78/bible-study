@@ -66,5 +66,5 @@ export const goodSamaritan = (chapter) =>
       backdrop("quiet_landscape"), someone("samaritan_priest_passing_by", 76, { size: 104 }), someone("samaritan_levite_passing_by", 180, { size: 104 }), samaritan(284, { size: 110 }),
     ] },
     { from: 37, words: "“The one who showed him mercy,” the man says. Jesus tells him, “Go and do likewise.”", seconds: 10, parts: [backdrop("hill_country_olive_fig_trees"), someone("jesus", 134, { size: 116 }), someone("elder_red", 240, { size: 110, flip: true })] },
-    { from: 38, words: "Martha is busy with all the work. Her sister Mary sits and listens to Jesus. He says, “Mary has chosen the good portion, and it will not be taken away from her.”", seconds: 11, parts: [backdrop("mary_martha_listening")] },
+    { from: 38, words: "“Mary has chosen the good portion, and it will not be taken away from her,” Jesus says.", seconds: 11, parts: [backdrop("mary_martha_listening")] },
   ]);
