@@ -5,6 +5,8 @@
 .tools-title { margin: 0; font-family: var(--serif); font-size: 1.3rem; text-align: center; }
 /* One box, with a labeled part for each kind of help */
 .tool-group { border: 2px solid var(--tone); border-radius: 16px; overflow: hidden; }
+/* "hidden" makes the group a scrolling box of its own, which pushed the Devotional's row of buttons down over its first line */
+@supports (overflow: clip) { .tool-group { min-width: 0; overflow: clip; } }
 .tool-group > .tool-card { border: 0; border-radius: 0; }
 .tool-group > .tool-card ~ .tool-card { border-top: 1px solid var(--line); }
 body.hide-trivia.hide-devotional .tool-group.is-check { display: none; }
@@ -1365,6 +1367,9 @@ body.split-side[data-view="read"] main { max-width: none; margin-right: var(--sp
 }
 .devotional .dv-end [hidden] { display: none; }
 .dv-pick { display: flex; flex: 1; gap: 8px; min-width: 0; }
+/* with the header slid away, the row follows it up. Phones too old for "clip" keep it in its place at the top */
+body.bars-away .dv-top { top: calc(var(--top-clear) + var(--top-h, 62px) - var(--top-slide, 0px)); }
+@supports not (overflow: clip) { .dv-top { position: static; } }
 .dv-top .ws-close { flex: none; }
 .dv-pick button, .dv-keep button:not(.dv-trash, .wr-gone), .dv-finish, .dv-acts button, .is-skipped button {
   min-height: 44px;
