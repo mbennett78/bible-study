@@ -5,7 +5,9 @@
 // A chapter is a list of either:
 //   "job1a"                                  a question already in trivia-bank.js, by its id
 //   [question, right, wrong, wrong, wrong, verse]
-//                                            verse is "7" or "3-5"; the game shuffles the choices
+//                                            verse is "7" or "3-5"; the game shuffles the choices.
+//                                            An optional seventh piece is one short line that clears
+//                                            up the mix-up, shown to anyone who misses the question
 // Every question is about the chapter itself, with one right answer. Quotes follow the Berean
 // Standard Bible, and none is on a point where churches differ. At least six to a chapter, so
 // two rounds in a row are always different (tests/unit/trivia.test.js). Each set ends with one
@@ -98,7 +100,7 @@ function readChecks(book, chapters) {
     const ref = `${book}.${ch}`;
     out[ref] = rows.map((row) => {
       if (typeof row === "string") return inBank.get(row);
-      const [q, right, w1, w2, w3, verse] = row;
+      const [q, right, w1, w2, w3, verse, clearUp] = row;
       return {
         id: idFor(ref, q),
         refs: [ref],
@@ -107,7 +109,7 @@ function readChecks(book, chapters) {
         q,
         choices: [right, w1, w2, w3],
         a: 0,
-        why: `${name} ${ch}:${verse}`,
+        why: `${name} ${ch}:${verse}${clearUp ? `. ${clearUp}` : ""}`,
       };
     });
   }

@@ -80,7 +80,7 @@ test("every finished book has at least six different questions on every chapter"
       assert.ok(rows.length >= 6, `${at}: only ${rows.length}`);
       for (const r of rows)
         if (typeof r !== "string") {
-          assert.equal(r.length, 6, `${at}: ${r[0]}`);
+          assert.ok(r.length === 6 || (r.length === 7 && /[.?!"]$/.test(r[6])), `${at}: ${r[0]}`);
           assert.match(r[5], /^\d+(-\d+)?(, \d+(-\d+)?)*(; see \d+:\d+)?$/, `${at}: ${r[0]}`);
         }
       for (const q of CHECKS[`${id}.${ch}`]) {
