@@ -267,56 +267,109 @@ export const GROUP_VOICES = {
     },
     "JOB.11": {
       at: "JOB.9",
-      outside: {
-        title: "The seven sisters have a big family",
-        read: "Job calls God the Maker of the Pleiades (9:9), a little cluster of stars you can still see without a telescope. In November 2025, astronomers reported that it is about 20 times bigger than anyone had thought. They found thousands of its stars scattered across the whole sky.",
-        more: "They worked it out from how fast the stars spin. Young stars turn quickly and older ones slow down, so the spin works like a clock and shows which ones were born together. Andrew Boyle, who led the study, talks about “long-lost siblings.” The report also mentions that these stars appear in the Old Testament. Job looked up at the same cluster and said that God does “great things beyond searching out.”",
-        by: "Andrew Boyle is a graduate student at the University of North Carolina at Chapel Hill.",
-        from: [
-          {
-            who: "University of North Carolina, ScienceDaily, November 16, 2025",
-            url: "https://www.sciencedaily.com/releases/2025/11/251116105945.htm",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "JOB.8",
+        verses: "1-7",
+        title: "“He must have done something”",
+        quote: "if you are pure and upright, even now He will rouse Himself on your behalf",
+        read: "In Job 8 to 11, two more friends take their turn. Bildad speaks in chapter 8, and Zophar speaks in chapter 11. Job answers in between.\nBoth friends are sure of one thing. God is fair, so people get what they deserve. It was a common way to think in the ancient world, and it's easy to see why. It makes life feel safe and orderly. But look at what it leads them to say. Job has lost all ten of his children, and Bildad tells him that they must have sinned. Zophar says that Job is getting off easier than he should.\nYou already know what they don't know. Chapter 1 told you that Job was a good man, and that he didn't bring this on himself. Job knows it, too, and he can't make sense of it. He wishes for a mediator, someone who could stand between him and God and “lay his hand upon us both” (9:33). As you read, notice how sure the friends sound, and what it does to Job.",
+        asks: [
+          ["Look closely", "Read Job 8:1–7 and 11:13–15. What do Bildad and Zophar think Job should do?"],
+          ["Then and now", "Where do you hear people today say that someone must have deserved what happened to them?"],
+          ["Think it through", "How does it protect us to believe that trouble only comes to people who earn it?"],
+          ["Compare", "How is Jesus' answer about the blind man different from Bildad's answer to Job?"],
+          ["Your own life", "What could you say to someone who is suffering, instead of looking for a reason?"],
+          [
+            "Pull it together",
+            "What would it be like to have someone stand between you and God, with a hand on each?",
+            "Job could only wish for a mediator. Many centuries later, 1 Timothy 2:5 says that there is one: “the man Christ Jesus.”",
+          ],
         ],
+        outside: {
+          before: 3,
+          title: "The wish for a fair world",
+          read: "Bildad's idea never went away. In the 1960s a psychologist named Melvin Lerner had people watch someone who seemed to be getting painful electric shocks. They couldn't do anything to stop it. After a while, many of them began to look down on the person who was suffering. The more unfair it seemed, the more they did it.",
+          more: "Lerner thought that this comes from a belief that the world is fair, and that what goes around comes around. The belief isn't all bad. The psychologist Juliana Breines writes that people who hold it tend to be happier. But it can also make us harder on people who are hurting, whether from an accident, an illness, or being poor.\nShe thinks that fear is a big part of it. If a good person can lose everything for no reason, then so could we. It feels safer to find something that they did wrong. She suggests that we notice when we're doing it, and remember that it could have been us. “What the world may lack in justice,” she writes, “we can at least try to make up for in compassion.”",
+          by: "Juliana Breines is a social and health psychologist who has studied self-compassion and stress.",
+          from: [
+            {
+              who: "Juliana Breines, Psychology Today, November 24, 2013",
+              url: "https://www.psychologytoday.com/us/blog/in-love-and-war/201311/why-do-we-blame-victims",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JHN.9",
+          verses: "1-7",
+          title: "The same question, much later",
+          read: "Hundreds of years after Job was written, people were still thinking the way that Bildad did. Jesus and His disciples pass a man who has been blind since he was born. The disciples ask, “Rabbi, who sinned, this man or his parents, that he was born blind?”\nThey are talking about him as if he were a riddle to solve. Jesus says that neither the man nor his parents sinned to cause this. He says that God's works will be seen in him. Then He stops talking about the man and does something for him. He makes some mud, puts it on the man's eyes, and sends him to wash. The man comes back able to see.",
+        },
+        side: {
+          before: 5,
+          title: "Looking for blame, or helping",
+          read: "Bildad and the disciples start in the same place. They see someone suffering, and they want to know whose fault it is. Bildad decides that he knows, and he makes a grieving father's pain worse. Jesus turns the question down. Then He goes over to the man and helps him.\nJesus' way is the better one. Some trouble does come from what people have done, and the Bible says so in other places. But we usually can't see the reason, and Bildad couldn't, either. At the end of this book, God tells the friends that they were wrong.\nWhat a hurting person needs from us first is not an explanation. It's somebody who will come near and help.",
+        },
+        live: {
+          try: "If you catch yourself wondering what someone did to deserve their trouble, do something kind for them instead.",
+          pray: "Tell God about something that seems unfair to you. Job did, and God listened to every word.",
+        },
       },
-      asks: [
-        ["A way in", "When did you last look up at the stars for a while? What did it do to whatever was on your mind?"],
-        [
-          "Look closely",
-          "Bildad (chapter 8) and Zophar (chapter 11) say many true-sounding things about God. What do they get wrong about Job? How can someone say something true and still hurt a person with it?",
-        ],
-        [
-          "Connect it",
-          "In 9:8–10 God is the One who made the stars, and in 10:8–12 the One who shaped Job by hand. Read Psalm 8:3–4 too. How do those two pictures of God fit together for you?",
-        ],
-        [
-          "Pull it together",
-          "Job says, “Let me know why” (10:2). What is the difference between questioning God and walking away from Him? Which one do you hear in these chapters?",
-        ],
-      ],
-      live: "On a clear winter night, find the Pleiades near Orion. Tell God one thing that you don't understand.",
     },
     "JOB.14": {
-      outside: {
-        title: "A tree from an old seed",
-        read: "“There is hope for a tree,” Job says (14:7). Date seeds about 2,000 years old have been dug up at ancient sites. Two scientists in Israel, Sarah Sallon and Elaine Solowey, planted some to see what would happen. One of them grew. They called the tree Methuselah.",
-        more: "Then they tried seeds from Qumran, where the Dead Sea Scrolls were found, and six more trees came up. Two of those were female, and Methuselah is male. So Sallon hoped that one day they would give fruit, like the dates that people in the Bible ate. Job looks at a tree that sprouts “at the scent of water” and wonders if there is anything like that for him.",
-        by: "Elaine Solowey is a researcher at the Arava Institute of Environmental Studies in Israel.",
-        from: [
-          {
-            who: "NPR, February 6, 2020",
-            url: "https://www.npr.org/sections/thesalt/2020/02/06/803186316/dates-like-jesus-ate-scientists-revive-ancient-trees-from-2-000-year-old-seeds",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "JOB.14",
+        verses: "7-15",
+        title: "Hope for a tree",
+        quote: "For there is hope for a tree: If it is cut down, it will sprout again",
+        read: "Job 12 to 14 is one long answer. Job has listened to all three friends, and he has had enough. He tells them that the wisest thing they could do is to be quiet. He would rather talk to God.\nSo he does. He is angry, and he is worn out, but he doesn't let go. “Though He slay me, I will hope in Him,” he says (13:15). Then he looks around at the world and thinks about how short a life is. A flower comes up and is gone. A tree is different. You can cut it down to the stump, and at the smell of water it will start to grow again.\nJob wonders why it can't be that way for a person. “When a man dies, will he live again?” he asks (14:14). People long before Job had asked it, and we still do. As you read, watch his hope come up and then sink again.",
+        asks: [
+          ["Look closely", "Read Job 14:7–15. Which words sound the most hopeful to you?"],
+          ["Then and now", "What have you seen come back after you thought that it was gone for good?"],
+          ["Compare", "How do Job and Paul each use something that grows to talk about death?"],
+          ["Your own life", "What question do you still carry about someone who has died, or about dying?"],
+          [
+            "Pull it together",
+            "How can a person be honest about sadness and still hold on to hope?",
+            "Job does both in the same chapter, and he does it while he is talking to God.",
+          ],
         ],
+        outside: {
+          before: 2,
+          title: "The seeds that were only sleeping",
+          read: "In the 1960s, people digging at Masada, an old fortress near the Dead Sea, found some date seeds. Many years later, two scientists in Israel, Sarah Sallon and Elaine Solowey, got one of them to grow in 2005. The seed was around 2,000 years old. They named the tree Methuselah, after the oldest man in the Bible.",
+          more: "Methuselah was a male, and a date palm needs a mate to make fruit. So Sallon went looking for more old seeds from the desert, and six of them sprouted. One of those was a female that they called Hannah. In 2020 she was pollinated by Methuselah, and she grew a bunch of 111 dates.\nSallon tasted them. She said that they were drier than the ones we buy, “with a honey aftertaste.” About those old seeds, she said, “they were really just sleeping.”\nThis isn't the same as a person rising from the dead, and Job knew the difference. That is what hurts him. He can see that there's life hidden in a stump. He wants to know if God has hidden anything like that for us.",
+          by: "Sarah Sallon is a doctor and researcher in Jerusalem. Elaine Solowey studies desert plants in southern Israel.",
+          from: [
+            {
+              who: "JNS, September 9, 2020",
+              url: "https://www.jns.org/wire/scientists-pick-and-taste-ancient-dates-for-first-time-since-the-second-temple/",
+            },
+            {
+              who: "ISRAEL21c, by way of JNS, September 21, 2020",
+              url: "https://www.jns.org/feature/scientists-grow-fresh-dates-from-a-6th-bce-seed",
+            },
+          ],
+        },
+        connect: {
+          before: 3,
+          at: "1CO.15",
+          verses: "35-44",
+          title: "What is sown, and what is raised",
+          read: "Paul is writing to Christians in Corinth, and some of them have been saying that the dead don't rise. Earlier in the chapter he tells them why he is sure that they do. Christ died, He was buried, and He was raised, and many people saw Him alive.\nThen somebody asks what a raised body would be like. Paul talks about a seed. What you put in the ground isn't what comes up. A bare grain goes in, and God gives it a body. “What is sown is perishable; it is raised imperishable,” Paul says. “It is sown in weakness; it is raised in power.”",
+        },
+        side: {
+          before: 4,
+          title: "A question and an answer",
+          read: "Job and Paul are looking at the same kind of thing, a plant that comes up where nothing seemed to be alive. Job lived long before Jesus, and all he has is a question. Paul has an answer, because he had seen Jesus alive after He died.\nBut look at what Job does with his question. He doesn't bury it, and he doesn't walk away. He takes it to God, and for a moment he can picture it: “You will call, and I will answer” (14:15). That is the way to follow when we don't have an answer yet. We can keep talking to God.\nWhen we read the two together, Paul's hope is bigger because we know how long people had been asking.",
+        },
+        live: {
+          try: "Plant a seed, or water something that looks past saving. Let it remind you of Job's question.",
+          pray: "Tell God about someone you miss. Ask Him your question out loud.",
+        },
       },
-      asks: [
-        [
-          "Think it through",
-          "Job sees more hope for a tree than for a person, and yet he goes on asking (14:7–15). Which line sounds the most hopeless to you, and which the most hopeful?",
-        ],
-        ["Connect it", "Read John 12:24 and 1 Corinthians 15:42–44. What do seeds help Jesus and Paul to say? How might Job have heard it?"],
-      ],
-      live: "Plant one seed, or water something that looks past saving. Let it remind you to pray.",
     },
     "JOB.19": {
       outside: {
@@ -1569,23 +1622,59 @@ export const GROUP_VOICES = {
       },
     },
     "GEN.18": {
-      outside: {
-        title: "The good a hello can do",
-        read: "Abraham runs out to meet three strangers in the heat of the day. The psychologist Gillian Sandstrom studies much smaller meetings. In one study, 60 people buying coffee either kept it quick or stopped to chat with the person at the counter. The ones who chatted left in a better mood and felt more like they belonged.",
-        more: "She became curious about this as a student, when a woman selling hot dogs smiled and waved back at her every day. In another study, people counted every talk they had for six days. On the whole, those who had more of them with people they barely knew were happier. Teachers have had students try it too. Introverts and extroverts alike said that they wanted to keep going.",
-        from: [{ who: "NPR, May 9, 2026", url: "https://www.npr.org/2026/05/09/g-s1-119761/hello-greeting-strangers-benefit-social-ties" }],
+      guide: {
+        heading: "The whole person",
+        at: "GEN.16",
+        verses: "1-6",
+        title: "When waiting gets too hard",
+        quote: "Please go to my maidservant; perhaps I can build a family by her.",
+        read: "In Genesis 15 to 18, Abram and Sarai are waiting. God has promised them a child, and nothing has happened. In chapter 15, God takes Abram outside to look at the stars, and Abram believes Him. In chapter 16 they have been in Canaan for ten years, and there is still no baby.\nSarai has carried this for a long time, and she comes up with a plan. Abram can have a child with Hagar, her servant. People in that world did this, so it may have seemed sensible. But the chapter doesn't say that anybody asked God about it. The plan works, and it brings contempt, blame and cruelty into their home. Hagar ends up running away into the desert.\nGod doesn't leave any of them there. By chapter 18 He comes to their tent and promises the baby again. Sarah laughs to herself, because by now it sounds impossible. As you go through this study, notice what long waiting does to a person's thoughts, and to the way they treat others.",
+        asks: [
+          ["Look closely", "Read Genesis 16:1–6. What does Sarai say that shows how tired of waiting she is?"],
+          ["Mind", "Why is it so hard to do nothing when something matters to you?"],
+          ["Compare", "What does Hannah do with her sadness that Sarai doesn't do in chapter 16?"],
+          ["Heart and body", "How does waiting show up in you, in your sleep, your temper, or your thoughts?"],
+          ["Your own life", "What are you tempted to fix right now that you haven't prayed about yet?"],
+          [
+            "Pull it together",
+            "What do you hear in God's question to Abraham about Sarah's laugh?",
+            "“Is anything too difficult for the LORD?” He asks (18:14). Then He gives the promise one more time.",
+          ],
+        ],
+        outside: {
+          before: 2,
+          title: "The goalkeeper who can't stand still",
+          read: "In soccer, a goalkeeper facing a penalty kick has almost no time to choose. Researchers in Israel studied 286 of these kicks from top matches. The keepers dove left or right nearly 94 times out of 100. But when they stayed in the middle, they stopped a third of the shots. That was more than twice as often as when they dove.",
+          more: "So why jump? The researchers think that it has to do with regret. If you dive and the ball goes in, at least you tried. If you stand still and it goes in, you feel as if you did nothing. They called it an action bias, which means that we lean toward doing something even when waiting would be wiser.\nThey asked 32 professional goalkeepers about it. Of the ones who said that it mattered where they were standing when a goal went in, most said that they would feel worse if they had stayed in the center.\nMost of us know that feeling. Doing something, anything, can calm us down for a while. It doesn't always help the situation, and it can cost somebody else a great deal.",
+          by: "Michael Bar-Eli did the study with Ofer Azar and three other researchers.",
+          from: [
+            {
+              who: "Christian Jarrett, British Psychological Society, November 28, 2007",
+              url: "https://www.bps.org.uk/research-digest/dont-jump-advice-goalkeepers-economic-psychology",
+            },
+            {
+              who: "Bar-Eli and others, Journal of Economic Psychology, 2007",
+              url: "https://mpra.ub.uni-muenchen.de/4477/",
+            },
+          ],
+        },
+        connect: {
+          before: 3,
+          at: "1SA.1",
+          verses: "9-18",
+          title: "Hannah pours it out",
+          read: "Hundreds of years later, another woman longs for a child. Year after year, her husband's other wife taunts her until she cries and can't eat.\nOne day Hannah goes to the house of the LORD and prays through her tears. Her lips move, but no sound comes out, and the priest thinks that she is drunk. She tells him that she has “poured out my soul before the LORD.” He sends her off in peace. Then the Bible says that “she began to eat, and her face was no longer downcast.” She doesn't have a baby yet, and nobody has told her when she will. But something in her has already changed.",
+        },
+        side: {
+          before: 4,
+          title: "Taking over, or pouring it out",
+          read: "Sarai and Hannah carry the same sorrow, and there's nothing wrong with the sorrow. The difference is where they take it. In chapter 16, Sarai takes hold of the problem herself, and other people pay for it. Hannah takes her pain to God and tells Him all of it.\nHannah's is the better response. It didn't make the waiting shorter. It did mean that she wasn't alone in it, and her pain didn't turn into harm for somebody else.\nSarah's story doesn't end in chapter 16, either. God kept His promise to her, and Hebrews 11 remembers her for her faith. A bad moment in a long wait isn't the end of anybody's story.",
+        },
+        live: {
+          try: "Before you act on something that's worrying you, wait one day and pray about it first.",
+          pray: "Pour out the whole thing to God, as Hannah did. You don't have to make it sound nice.",
+        },
       },
-      asks: [
-        [
-          "Heart",
-          "Count the things Abraham and Sarah do for their guests in 18:1–8. Then read Hebrews 13:2. What does it take to welcome someone when you don't know who they are?",
-        ],
-        [
-          "Soul",
-          "Sarah laughs to herself at the promise, and God asks, “Is anything too difficult for the LORD?” (18:14). What different kinds of laughter are there? Which one do you hear, and what makes you think so?",
-        ],
-      ],
-      live: "Learn the name of one person you see often but have never really met.",
     },
     "GEN.22": {
       outside: {
@@ -2297,7 +2386,7 @@ export const GROUP_VOICES = {
     "HEB.4": {
       outside: {
         title: "They'll be gladder than you think",
-        read: "Hebrews 3:13 says to exhort one another daily: to cheer each other on. Why don't we? Amit Kumar and Nicholas Epley had people write a letter of thanks to someone who had touched their lives. First the writers guessed how it would go. Then the researchers asked those who got the letters.",
+        read: "Hebrews 3:13 says to exhort one another daily: to urge and encourage each other. Why don't we? Amit Kumar and Nicholas Epley had people write a letter of thanks to someone who had touched their lives. First the writers guessed how it would go. Then the researchers asked those who got the letters.",
         more: "The writers guessed wrong. They thought it would be more awkward than it was. They didn't expect the other person to be so surprised, or so happy. They worried about finding the right words, while the people who read them cared mostly about the warmth. If we wait until we can say it well, somebody goes without it. “Daily, as long as it is called today,” says Hebrews.",
         by: "Sandra Jones reported this for the University of Chicago.",
         from: [
@@ -3013,6 +3102,61 @@ export const GROUP_VOICES = {
         live: {
           try: "Ask someone you know well, “Is there anything you've wanted to tell me that you haven't?” Then just listen.",
           pray: "Ask God to bring to mind someone who has been overlooked, and to show you how to notice them.",
+        },
+      },
+    },
+    "GEN.18": {
+      guide: {
+        heading: "Inside the scene",
+        at: "GEN.16",
+        verses: "7-14",
+        title: "Somebody asked her",
+        quote: "where have you come from, and where are you going?",
+        read: "Genesis 15 to 18 follows Abram and Sarai as they wait for a child. In the middle of their story there is somebody else, and it's easy to read right past her. Her name is Hagar. She is an Egyptian, and she is Sarai's servant.\nListen to how people talk about her in chapter 16. Sarai says “my maidservant.” Abram says “your servant.” They decide that she will have Abram's child, and the Bible doesn't say that anyone asked her. When she becomes pregnant, she looks down on Sarai, and Sarai treats her so harshly that she runs away.\nNow she is by a spring in the desert, pregnant and alone. She may be wondering if anybody will come after her. Sit down near that spring for a few minutes. The angel of the LORD finds her there, and the first thing he says is her name. Then he asks her two questions.",
+        asks: [
+          ["Look closely", "Read Genesis 16:1–8. What does the angel do for Hagar that Sarai and Abram don't?"],
+          ["Change places", "What do you think it was like for Hagar to be asked where she had come from?"],
+          ["Think it through", "Why might one small question change the way we see a person?"],
+          ["Compare", "What do Hagar and the woman in the crowd have in common?"],
+          ["Your own life", "Whose name could you learn, or use, this week?"],
+          [
+            "Pull it together",
+            "What does it mean to you that God sees people whom others look past?",
+            "Hagar gives God a name: “You are the God who sees me” (16:13).",
+          ],
+        ],
+        outside: {
+          before: 3,
+          title: "Would they like carrots?",
+          read: "Susan Fiske studies how we see one another. She and Lasana Harris showed people photographs while a scanner watched their brains. One part of the brain usually becomes active when we think about another person's mind. When people looked at someone who was homeless, that part stayed unusually quiet. It was as if they were not quite seeing a person.",
+          more: "Then the researchers added one small question. They asked if the person in the picture would like a certain vegetable. That was all. To answer it, you have to imagine what it's like to be that person, sitting down to a meal, with likes and dislikes of their own. And the quiet part of the brain became active again.\nA question about vegetables doesn't fix anybody's troubles, and Fiske is careful about that. It didn't make people think more highly of someone's abilities. But it did help them to see that somebody was there. The angel's questions to Hagar are bigger than that, of course. They are about her past and her future, and he waits for her to answer.",
+          by: "Susan Fiske is a psychologist at Princeton University who has studied prejudice for many years.",
+          from: [
+            {
+              who: "Michael Price, Monitor on Psychology, October 2010",
+              url: "https://www.apa.org/monitor/2010/10/compassion",
+            },
+            {
+              who: "Susan Fiske, Annals of the New York Academy of Sciences, June 2009",
+              url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3777639",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.8",
+          verses: "43-48",
+          title: "“Someone touched Me”",
+          read: "A crowd is pressing in on Jesus. He is on His way to the house of an important man whose daughter is dying. Behind Him is a woman who has been bleeding for twelve years. She has spent everything she had on doctors. She touches the edge of His cloak, and she is healed.\nShe could have slipped away. But Jesus stops and asks, “Who touched Me?” Peter points out that everybody is touching Him. Jesus keeps asking. She comes forward, trembling, and in front of all those people she tells Him why she touched Him. Then He calls her “Daughter,” and He tells her to go in peace.",
+        },
+        side: {
+          before: 5,
+          title: "Used, or seen",
+          read: "In Sarai and Abram's tent, Hagar was a way to solve a problem. That is how a hurting person can come to treat somebody else, and in that moment they both did. At the spring she had a name, a past, and a future. In the crowd, Jesus could have kept walking, because the woman was already well. He stopped, and He called her “Daughter.”\nStopping to see the person is the better way, and God does it first. He finds Hagar when no one else is looking for her.\nIt's a hard story. The angel tells her to go back, and the Bible doesn't explain everything that we would like to know about that. But she doesn't go back unseen. She goes with a promise, and with a name for the God who found her.",
+        },
+        live: {
+          try: "Learn the name of someone who serves you this week. Ask them one real question.",
+          pray: "Thank God that He sees you. Then ask Him who else He would like you to see.",
         },
       },
     },
