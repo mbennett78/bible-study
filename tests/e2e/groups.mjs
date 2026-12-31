@@ -93,8 +93,8 @@ try {
       await page.evaluate(() => {
         const edge = (sel, side) =>
           document.querySelector(`#devotionInner ${sel}`).getBoundingClientRect()[side];
-        window.scrollBy(0, edge(".dg-scene", "top") - innerHeight / 2);
-        return edge(".dv-top", "bottom") <= edge(".dg-scene p", "top") + 1;
+        window.scrollBy(0, edge(".dv-top + *", "top") - innerHeight / 2);
+        return edge(".dv-top", "bottom") <= edge(".dv-top + *", "top") + 1;
       }),
     );
     says(
