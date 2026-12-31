@@ -336,7 +336,7 @@ export const NEW_TESTAMENT = {
     [16, "But Paul’s nephew hears about the plan! He hurries to Paul and tells him.", "stone_hall", [["paul", 116, 114], ["youth_rust", 210, 98, { ...LEFT, comes: 1 }], ["soldier_standing", 314, 114, LEFT]], { dark: 0.15 }],
     [17, "Paul calls one of the officers. He asks him to take the young man to the commander.", "stone_hall", [["youth_rust", 96, 96], ["paul", 170, 114, { talks: true }], ["soldier_standing", 262, 114, { ...LEFT, comes: 1 }]], { dark: 0.15 }],
     [22, "Paul’s nephew bravely tells the commander everything. The commander listens, and says not to tell anyone that they talked.", "stone_hall", [["joshua_armored_neutral", 126, 120, { talks: true }], ["youth_rust", 232, 98, LEFT]]],
-    [23, "That night, hundreds of soldiers ride and walk with Paul and take him safely away.", "hills_night", [["soldier_standing", 74, 114], ["paul_riding", 182, 152, { comes: -1 }], ["soldier_standing", 290, 114]]],
+    [23, "That night, hundreds of soldiers ride and walk with Paul and take him safely away.", "hills_night", [["soldier_standing", 74, 114], ["paul_riding", 192, 152, { comes: -1 }], ["soldier_standing", 290, 114]]],
     [26, "The commander writes a letter to Governor Felix. It says that Paul has not done anything that he should die for.", "stone_hall", [["joshua_armored_neutral", 126, 120, { talks: true }], ["scroll_on_reading_stand", 216, 66, { y: 194, loop: "" }]]],
     [33, "The horsemen bring Paul safely to the city of Caesarea. The governor reads the letter and says that he will listen to Paul.", "stone_hall", [["roman_governor_glad", 112, 118], ["paul", 214, 114, { ...LEFT, comes: 1 }], ["soldier_standing", 292, 112, { ...LEFT, comes: 1 }]]],
   ]],
