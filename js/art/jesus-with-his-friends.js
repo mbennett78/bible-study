@@ -169,6 +169,6 @@ export const breakfastOnTheShore = (chapter) =>
     { from: 11, words: "Peter pulls the net onto the shore. It is full of big fish, 153 of them! But the net is not torn.", seconds: HAUL, parts: hauls() },
     { from: 12, words: "“Come, have breakfast,” Jesus says to them. He gives them the bread, and the fish too.", seconds: 12, parts: [backdrop("resurrection_breakfast_shore")] },
     { from: 15, words: "After breakfast, Jesus asks Peter, “Simon son of John, do you love Me?” Jesus asks him three times, and Peter is hurt.", seconds: 11, parts: shore(lastPages("peter_open_sad")) },
-    { from: 17, words: "“Lord, You know all things,” Peter says. “You know I love You.” Jesus tells him, “Feed My sheep.”", seconds: 11, parts: [seenFrom([150, 130, 1.5], [150, 130, 1.65], shore(lastPages("peter_open")))] },
+    { from: 17, words: "“Lord, You know all things,” Peter says. “You know I love You.” Jesus tells him, “Feed My sheep.”", seconds: 11, parts: [seenFrom([150, 130, 1.5], [150, 130, 1.65], shore(lastPages("peter_reaching")))] },
     { from: 19, words: "Then Jesus tells him, “Follow Me.”", seconds: 10, parts: shore([walking(10, [put("peter_open", 70, 190, 110)], [[0.8, 70, 190], [8.6, 176, 190]], { step: 0.55, hop: 2.4, held: [90, 0] }), walking(10, [put("jesus", 158, 190, 122)], [[0.4, 158, 190], [8.4, 268, 190]], { step: 0.58, hop: 2.4, held: [90, 0] })]) },
   ]);

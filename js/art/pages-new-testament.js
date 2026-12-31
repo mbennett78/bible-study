@@ -331,7 +331,7 @@ const loaves = (chapter) =>
           someone("jesus", 224, { size: 112 }),
           someone("samuel_boy", 120, { size: 82, comes: -1 }),
           put("five_loaves_two_fish", 166, 198, 52, { at: shows(45, 58) }),
-          someone("peter_open", 312, { size: 104, flip: true, talks: true }),
+          someone("peter_reaching", 312, { size: 104, flip: true, talks: true }),
         ],
       },
       {
@@ -1930,7 +1930,7 @@ const gamaliel = (chapter) =>
         seconds: 10,
         parts: [
           backdrop("temple_courtyard"),
-          someone("peter_open", 150, { size: 110, talks: true }),
+          someone("peter_reaching", 150, { size: 110, talks: true }),
           someone("john_apostle", 214, { size: 102 }),
           someone("man_blue", 52, { size: 94, comes: -1 }),
           someone("young_woman_standing_gold", 312, { flip: true, size: 92, comes: 1 }),

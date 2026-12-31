@@ -407,7 +407,7 @@ const MORE_SCENES = {
         "Peter knows that he will die soon. He wants them to remember these things always.",
         "hills_dusk",
         [
-          ["peter_open", 112, 118, { talks: true }],
+          ["peter_reaching", 112, 118, { talks: true }],
           ["young_woman_standing_rust", 212, 106, LEFT],
           ["youth_rust", 272, 94, LEFT],
         ],
@@ -422,7 +422,7 @@ const MORE_SCENES = {
         18,
         "Peter heard a voice from heaven too. “This is My beloved Son, in whom I am well pleased.”",
         "hill_country_olive_fig_trees",
-        [["peter_open", 180, 120, { talks: true }]],
+        [["peter_reaching", 180, 120, { talks: true }]],
         { light: 180 },
       ],
       [
@@ -511,7 +511,7 @@ const MORE_SCENES = {
         "Peter writes to the leaders of the church. He saw what happened to Jesus with his own eyes.",
         "home_room",
         [
-          ["peter_open", 114, 114, { talks: true }],
+          ["peter_reaching", 114, 114, { talks: true }],
           ["scroll_on_reading_stand", 186, 66, { y: 194, loop: "" }],
         ],
         { light: 114 },
@@ -543,7 +543,7 @@ const MORE_SCENES = {
         "desert_night",
         [
           ["lion_fierce", 270, 116, { y: 194 }],
-          ["peter_open", 102, 112, { talks: true }],
+          ["peter_reaching", 102, 112, { talks: true }],
         ],
         { dark: 0.1 },
       ],
@@ -580,10 +580,9 @@ const MORE_SCENES = {
         "Paul writes to Timothy, who is like a son to him. Learn to live for God, he says. It is like training to be strong.",
         "home_room",
         [
-          ["paul", 108, 114, { talks: true }],
-          ["scroll_on_reading_stand", 176, 66, { y: 194, loop: "" }],
+          ["paul_writing", 176, 196, { y: 198, loop: "" }],
         ],
-        { light: 108 },
+        { light: 140 },
       ],
       [
         8,
@@ -632,10 +631,9 @@ const MORE_SCENES = {
         "Some believers far away need help. Paul writes to the church in Corinth about sharing with them.",
         "home_room_2",
         [
-          ["paul", 112, 114, { talks: true }],
-          ["scroll_on_reading_stand", 184, 66, { y: 194, loop: "" }],
+          ["paul_writing", 176, 196, { y: 198, loop: "" }],
         ],
-        { light: 112 },
+        { light: 140 },
       ],
       [
         6,
@@ -676,7 +674,7 @@ const MORE_SCENES = {
         15,
         "“Thanks be to God for His indescribable gift!” Paul writes.",
         "hills_dusk",
-        [["paul", 180, 118, { talks: true }]],
+        [["paul_speaking", 180, 118, { talks: true }]],
         { light: 180 },
       ],
     ],
@@ -744,7 +742,7 @@ const MORE_SCENES = {
         "Paul tells his friends that they are children of the light. They belong to the day!",
         "desert_road_dawn",
         [
-          ["paul", 96, 114, { talks: true }],
+          ["paul_speaking", 96, 114, { talks: true }],
           ["young_woman_joyful_blue", 196, 106, LEFT],
           ["boy_standing", 246, 84, { ...LEFT, comes: 1 }],
           ["man_blue", 304, 108, LEFT],
@@ -791,7 +789,7 @@ const MORE_SCENES = {
         24,
         "God is the One who calls you. He always keeps His promises, and He will do it.",
         "hills_dusk",
-        [["paul", 180, 118, { talks: true }]],
+        [["paul_speaking", 180, 118, { talks: true }]],
         { light: 180 },
       ],
     ],
@@ -895,9 +893,8 @@ const MORE_SCENES = {
         "Paul and Timothy write a letter to the believers in a town called Colossae.",
         "home_room_2",
         [
-          ["paul", 116, 114, { talks: true }],
-          ["scroll_on_reading_stand", 184, 66, { y: 194, loop: "" }],
-          ["timothy", 254, 108, LEFT],
+          ["paul_writing", 132, 176, { y: 198, loop: "" }],
+          ["timothy", 292, 112, LEFT],
         ],
       ],
       [
@@ -1116,10 +1113,9 @@ const MORE_SCENES = {
         "Paul writes to his friends in Corinth. He wants them to remember the good news he told them.",
         "home_room_2",
         [
-          ["paul", 106, 114, { talks: true }],
-          ["scroll_on_reading_stand", 176, 66, { y: 194, loop: "" }],
+          ["paul_writing", 176, 196, { y: 198, loop: "" }],
         ],
-        { light: 106 },
+        { light: 140 },
       ],
       [
         5,
@@ -1149,8 +1145,8 @@ const MORE_SCENES = {
       [
         8,
         "Last of all, Paul saw Him too. Paul used to hurt God’s people, but God was kind to him and changed his life.",
-        "wilderness_desert_road",
-        [["paul", 180, 118, { bows: true }]],
+        "home_night",
+        [["paul_praying", 180, 116, { bows: true }]],
         { light: 180 },
       ],
       [
@@ -1198,10 +1194,9 @@ const MORE_SCENES = {
         "Paul writes to the believers in Rome. God’s Spirit leads them, he says, and they are God’s children.",
         "home_room",
         [
-          ["paul", 104, 114, { talks: true }],
-          ["scroll_on_reading_stand", 172, 66, { y: 194, loop: "" }],
+          ["paul_writing", 176, 196, { y: 198, loop: "" }],
         ],
-        { light: 104 },
+        { light: 140 },
       ],
       [
         15,
@@ -1728,13 +1723,8 @@ const MORE_SCENES = {
       [
         1,
         "Paul is a prisoner when he writes this letter. He asks God’s people to live in a way that pleases God.",
-        "roman_prison",
-        [
-          ["paul", 122, 114, { talks: true }],
-          ["scroll_on_reading_stand", 196, 70, { y: 194, loop: "" }],
-          ["soldier_standing", 278, 114, LEFT],
-        ],
-        { dark: 0.2 },
+        "paul_writing_epistle_prison",
+        [],
       ],
       [
         2,
@@ -1792,7 +1782,7 @@ const MORE_SCENES = {
         4,
         "God is full of love and mercy. “Because of His great love for us,” Paul writes, God gives us new life with Jesus.",
         "hills_dusk",
-        [["paul", 180, 118, { talks: true }]],
+        [["paul_speaking", 180, 118, { talks: true }]],
         { light: 180 },
       ],
       [
@@ -1899,7 +1889,7 @@ const MORE_SCENES = {
         2,
         "Paul says not to just copy the world around us. Let God change the way we think.",
         "ancient_city_street",
-        [["paul", 180, 118, { talks: true }]],
+        [["paul_speaking", 180, 118, { talks: true }]],
         { light: 180 },
       ],
       [
@@ -1947,7 +1937,7 @@ const MORE_SCENES = {
         21,
         "“Do not be overcome by evil, but overcome evil with good.”",
         "hills_dusk",
-        [["paul", 180, 118, { talks: true }]],
+        [["paul_speaking", 180, 118, { talks: true }]],
         { light: 180 },
       ],
     ],
@@ -2008,7 +1998,7 @@ const MORE_SCENES = {
         8,
         "Paul says that knowing Jesus is better than anything else he ever had.",
         "roman_prison",
-        [["paul", 180, 118, { talks: true }]],
+        [["paul_speaking", 180, 118, { talks: true }]],
         { dark: 0.15, light: 180 },
       ],
       [
@@ -2043,7 +2033,7 @@ const MORE_SCENES = {
         "Epaphroditus brought help to Paul. Then he got so sick that he almost died. But God was kind to him, and he got well! Now Paul is sending him home.",
         "roman_prison",
         [
-          ["paul", 126, 114, { talks: true }],
+          ["paul_speaking", 126, 114, { talks: true }],
           ["young_man_joyful_rust", 232, 110, { ...LEFT, hops: true }],
         ],
       ],
@@ -2074,7 +2064,7 @@ const MORE_SCENES = {
         "Paul is in chains because he tells people about Jesus. When other believers see how brave he is, they get braver too!",
         "roman_prison",
         [
-          ["paul", 128, 114, { talks: true }],
+          ["paul_speaking", 128, 114, { talks: true }],
           ["soldier_standing", 246, 114, LEFT],
         ],
         { dark: 0.2 },
@@ -2826,12 +2816,8 @@ const MORE_SCENES = {
       [
         13,
         "Paul asks Timothy to come soon, and to bring his cloak and his scrolls.",
-        "roman_prison",
-        [
-          ["paul", 132, 116, { talks: true }],
-          ["scroll_on_reading_stand", 230, 84, { y: 196, loop: "" }],
-        ],
-        { dark: 0.2 },
+        "paul_writing_epistle_prison",
+        [],
       ],
       [
         17,
@@ -3094,7 +3080,7 @@ const MORE_SCENES = {
         "His friends go everywhere and tell the good news. The Lord is with them and helps them!",
         "ancient_city_street",
         [
-          ["peter_open", 78, 112, { talks: true }],
+          ["peter_reaching", 78, 112, { talks: true }],
           ["john_apostle", 140, 108],
           ["young_woman_joyful_gold", 222, 106, LEFT],
           ["old_man_joyful", 282, 106, { ...LEFT, hops: true, start: 2 }],
@@ -3142,7 +3128,7 @@ const MORE_SCENES = {
         "wilderness_desert_road",
         [
           ["jesus", 120, 122, { talks: true, start: 4 }],
-          ["peter_open", 236, 112, { ...LEFT, talks: true }],
+          ["peter_reaching", 236, 112, { ...LEFT, talks: true }],
         ],
       ],
       [
@@ -3331,7 +3317,7 @@ const MORE_SCENES = {
         "sea_of_galilee",
         [
           ["jesus", 106, 122, { talks: true, start: 4 }],
-          ["peter_open", 214, 112, { ...LEFT, talks: true }],
+          ["peter_reaching", 214, 112, { ...LEFT, talks: true }],
           ["john_apostle", 278, 108, LEFT],
         ],
       ],
@@ -3355,7 +3341,7 @@ const MORE_SCENES = {
         "Paul writes about a man named Onesimus. While Paul was in chains, Onesimus came to believe in Jesus.",
         "roman_prison",
         [
-          ["paul", 126, 114, { talks: true }],
+          ["paul_speaking", 126, 114, { talks: true }],
           ["young_man_standing", 236, 110, { ...LEFT, bows: true }],
         ],
         { dark: 0.2, light: 126 },
@@ -3385,12 +3371,8 @@ const MORE_SCENES = {
       [
         18,
         "If Onesimus did anything wrong or owes any money, Paul will pay for it himself. “I will repay it,” he writes.",
-        "roman_prison",
-        [
-          ["paul", 132, 116, { talks: true }],
-          ["scroll_on_reading_stand", 228, 84, { y: 196, loop: "" }],
-        ],
-        { light: 180 },
+        "paul_writing_epistle_prison",
+        [],
       ],
       [
         22,
@@ -3768,7 +3750,7 @@ const MORE_SCENES = {
         "Every Sabbath, Paul goes to the synagogue and talks with the people. He tells them that Jesus is the Christ.",
         "stone_hall",
         [
-          ["paul", 84, 114, { talks: true }],
+          ["paul_speaking", 84, 114, { talks: true }],
           ["elder_red", 196, 112, LEFT],
           ["man_green", 260, 108, LEFT],
           ["old_man_joyful", 320, 106, LEFT],
@@ -3881,7 +3863,7 @@ const MORE_SCENES = {
         "“Go, stand in the temple courts,” the angel says. So as soon as the sun comes up, they are there, teaching the people.",
         "temple_courtyard",
         [
-          ["peter_open", 82, 112, { talks: true }],
+          ["peter_reaching", 82, 112, { talks: true }],
           ["john_apostle", 142, 106],
           ["man_green", 222, 108, LEFT],
           ["young_woman_standing_gold", 280, 104, LEFT],
@@ -3902,7 +3884,7 @@ const MORE_SCENES = {
         "The leaders tell them to stop teaching about Jesus. But Peter and the others say, “We must obey God rather than men.”",
         "stone_hall",
         [
-          ["peter_open", 88, 114, { talks: true, start: 5 }],
+          ["peter_reaching", 88, 114, { talks: true, start: 5 }],
           ["john_apostle", 150, 108],
           ["man_green_angry", 246, 114, { ...LEFT, talks: true }],
           ["leader_stern", 312, 110, LEFT],
@@ -4212,7 +4194,7 @@ const MORE_SCENES = {
         "The disciples ask Jesus, “Who then is the greatest in the kingdom of heaven?”",
         "flat_roof_home",
         [
-          ["peter_open", 66, 110, { talks: true }],
+          ["peter_reaching", 66, 110, { talks: true }],
           ["james_son_of_zebedee", 130, 108],
           ["jesus", 262, 120, LEFT],
         ],
@@ -4233,7 +4215,7 @@ const MORE_SCENES = {
         "Peter asks how many times he should forgive someone. Seven times? No, many more times than that, Jesus tells him!",
         "hill_country_olive_fig_trees",
         [
-          ["peter_open", 110, 114, { talks: true }],
+          ["peter_reaching", 110, 114, { talks: true }],
           ["jesus", 240, 122, { ...LEFT, talks: true, start: 5 }],
         ],
       ],
@@ -4344,7 +4326,7 @@ const MORE_SCENES = {
         "The believers come together to break bread. There are many lamps in the room upstairs.",
         "home_night",
         [
-          ["paul", 80, 112, { talks: true }],
+          ["paul_speaking", 80, 112, { talks: true }],
           ["lamp_on_table", 152, 58, { y: 197, loop: "" }],
           ["lamp_on_table", 338, 54, { y: 184, loop: "" }],
           ["young_woman_standing_gold", 222, 106, LEFT],
@@ -4357,7 +4339,7 @@ const MORE_SCENES = {
         "Everyone goes upstairs, and Paul breaks bread and talks until morning. The people take the boy home alive, and they feel so much better.",
         "home_room",
         [
-          ["paul", 78, 112, { talks: true }],
+          ["paul_speaking", 78, 112, { talks: true }],
           ["eutychus", 178, 100],
           ["young_woman_joyful_gold", 246, 106, { ...LEFT, hops: true }],
           ["old_man_joyful", 312, 108, LEFT],
@@ -4378,7 +4360,7 @@ const MORE_SCENES = {
         "Paul tells them to take care of God’s people and to help the weak. “It is more blessed to give than to receive,” Jesus said.",
         "sea_of_galilee",
         [
-          ["paul", 100, 116, { talks: true }],
+          ["paul_speaking", 100, 116, { talks: true }],
           ["elder_red", 210, 112, LEFT],
           ["young_man_standing_blue", 274, 108, LEFT],
           ["man_green", 326, 108, LEFT],
@@ -4753,7 +4735,7 @@ const MORE_SCENES = {
         "“Lord, it is good for us to be here,” Peter says. He wants to put up three shelters: one for Jesus, one for Moses and one for Elijah.",
         "mountain_top",
         [
-          ["peter_open", 100, 114, { talks: true }],
+          ["peter_reaching", 100, 114, { talks: true }],
           ["jesus", 230, 122, LEFT],
         ],
         { light: 230 },
@@ -5075,7 +5057,7 @@ const MORE_SCENES = {
         "hills_dusk",
         [
           ["jesus", 124, 122],
-          ["peter_open", 226, 114, { ...LEFT, talks: true, start: 4 }],
+          ["peter_reaching", 226, 114, { ...LEFT, talks: true, start: 4 }],
           ["john_apostle", 292, 106, LEFT],
         ],
         { light: 124 },
@@ -5085,7 +5067,7 @@ const MORE_SCENES = {
         "“Master, it is good for us to be here,” Peter says. “Let us put up three shelters.” He does not know what to say!",
         "mountain_top",
         [
-          ["peter_open", 180, 114, { talks: true }],
+          ["peter_reaching", 180, 114, { talks: true }],
           ["john_apostle", 96, 106],
           ["james_son_of_zebedee", 262, 108, { ...LEFT, shakes: true }],
         ],
@@ -6324,7 +6306,7 @@ const MORE_SCENES = {
         "After Jesus rises from the dead, His disciples remember this. And they believe what He said.",
         "home_room",
         [
-          ["peter_open", 98, 114, { talks: true }],
+          ["peter_reaching", 98, 114, { talks: true }],
           ["john_apostle", 176, 110, { hops: true, start: 3 }],
           ["thomas", 254, 110, LEFT],
         ],
@@ -6426,7 +6408,7 @@ const MORE_SCENES = {
         [
           ["jesus_sitting_talking", 108, 108, { talks: true, start: 4 }],
           ["bread_basket", 174, 46, { y: 194, loop: "" }],
-          ["peter_open", 240, 110, { ...LEFT, talks: true }],
+          ["peter_reaching", 240, 110, { ...LEFT, talks: true }],
           ["john_apostle", 308, 108, LEFT],
         ],
       ],
@@ -6472,7 +6454,7 @@ const MORE_SCENES = {
         "His disciples want to know why the man was born blind. It is not because anyone did wrong, Jesus tells them, “but this happened so that the works of God would be displayed in him.”",
         "ancient_city_street",
         [
-          ["peter_open", 70, 110, { talks: true }],
+          ["peter_reaching", 70, 110, { talks: true }],
           ["john_apostle", 134, 108],
           ["jesus", 236, 118, { ...LEFT, talks: true, start: 5 }],
         ],

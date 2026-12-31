@@ -65,11 +65,13 @@ export const netsFill = () => {
 // "When Simon Peter saw this, he fell at Jesus' knees." (5:8)
 const HEAP = [[196, 152, 34, 1], [222, 148, 34, 0], [250, 150, 36, 1], [208, 142, 32, 0], [236, 139, 34, 1], [270, 146, 30, 0]];
 export const fallsAtHisKnees = () => {
-  const falls = (t) => ease((t - 1.6) / 0.9);
-  const peter = ["peter_sad", 158, 164, 98, { ...LEFT, loop: "", pace: "linear", around: [158, 164], held: [-6, 18, 1, 1, -9], at: timeline(LETS_DOWN)([0, 1.6, ...fromTo(1.7, 2.5, 6), LETS_DOWN], (t) => [-6 * falls(t), 18 * falls(t), 1, 1, -9 * falls(t)]) }];
+  const peter = [
+    ["peter_sad", 158, 164, 98, { ...LEFT, loop: "", at: { "0-18": [0, 0, 1], "27-100": [-4, 8, 0] } }],
+    ["peter_kneeling_sorry", 152, 172, 92, { ...LEFT, loop: "breathe", at: { "0-18": [4, -8, 0], "27-100": [0, 0, 1] } }],
+  ];
   return [
     backdrop("calm_lake"),
-    boatOf(LETS_DOWN, 178, 148, 1.12, [["jesus", 92, 170, 110], ...HEAP.map(([x, y, size, flip], i) => ["fish", x, y, size, { flip: !!flip, loop: i % 2 ? "breathe" : "" }]), peter], () => 0.12),
+    boatOf(LETS_DOWN, 178, 148, 1.12, [["jesus", 92, 170, 110], ...HEAP.map(([x, y, size, flip], i) => ["fish", x, y, size, { flip: !!flip, loop: i % 2 ? "breathe" : "" }]), ...peter], () => 0.12),
     quietWaves(172),
   ];
 };
