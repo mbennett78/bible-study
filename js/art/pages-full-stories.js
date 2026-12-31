@@ -5878,17 +5878,6 @@ const OLD_TESTAMENT = {
         { hush: true },
       ],
       [
-        13,
-        "The soldiers carry away the gold, the silver and the bronze from God’s temple. They take it all to Babylon.",
-        "wilderness_desert_road",
-        [
-          ["soldier_standing", 70, 108, { comes: -1 }],
-          ["donkey_saddled", 168, 92, { y: 194, comes: -1 }],
-          ["soldier_standing", 262, 108, { comes: -1 }],
-        ],
-        { hush: true },
-      ],
-      [
         11,
         "The people are taken far away to Babylon. It is a very sad time.",
         "desert_dusk",
@@ -5911,6 +5900,17 @@ const OLD_TESTAMENT = {
           ["old_woman_standing", 236, 104, LEFT],
           ["wheat_tall", 314, 90, { y: 194, loop: "" }],
         ],
+      ],
+      [
+        13,
+        "The soldiers carry away the gold, the silver and the bronze from God’s temple. They take it all to Babylon.",
+        "wilderness_desert_road",
+        [
+          ["soldier_standing", 70, 108, { comes: -1 }],
+          ["donkey_saddled", 168, 92, { y: 194, comes: -1 }],
+          ["soldier_standing", 262, 108, { comes: -1 }],
+        ],
+        { hush: true },
       ],
       [
         24,
