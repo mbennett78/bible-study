@@ -48,7 +48,7 @@ export const rollingCart = (seconds, x, { riders = [], load = [] }) => {
 };
 export const ROLLS = 14;
 export const cowsBringTheArk = () => {
-  const scene = downTheRoad(ROLLS, DESERT_ROAD, GREEN_ROAD, [["cow", 226, 92, 182], ["cow", 286, 96, 194]], { step: 0.6, hop: 0.7 });
+  const scene = downTheRoad(ROLLS, GREEN_ROAD, [["cow", 226, 92, 182], ["cow", 286, 96, 194]], { step: 0.6, hop: 0.7 });
   const rolling = rollingCart(ROLLS, 92, { load: [put("ark_of_covenant_gold", 92, 159, 84, { ...still, shade: false })] });
   return [...scene.slice(0, -2), rolling, ...scene.slice(-2)];
 };
