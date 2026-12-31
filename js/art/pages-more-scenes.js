@@ -601,7 +601,7 @@ const MORE_SCENES = {
       [
         14,
         "God has given you a gift, Timothy. Do not forget to use it!",
-        "upper_room_windows",
+        "home_room",
         [
           ["timothy", 180, 116],
           ["old_man_joyful", 92, 108, { talks: true }],
@@ -1553,7 +1553,7 @@ const MORE_SCENES = {
       [
         3,
         "Remember people who are in prison, as if you were there with them.",
-        "stone_hall",
+        "roman_prison",
         [
           ["young_man_troubled_blue", 118, 110],
           ["bread_basket", 184, 50, { y: 194, loop: "" }],
@@ -1725,7 +1725,7 @@ const MORE_SCENES = {
       [
         1,
         "Paul is a prisoner when he writes this letter. He asks God’s people to live in a way that pleases God.",
-        "stone_hall",
+        "roman_prison",
         [
           ["paul", 122, 114, { talks: true }],
           ["scroll_on_reading_stand", 196, 70, { y: 194, loop: "" }],
@@ -2004,7 +2004,7 @@ const MORE_SCENES = {
       [
         8,
         "Paul says that knowing Jesus is better than anything else he ever had.",
-        "stone_hall",
+        "roman_prison",
         [["paul", 180, 118, { talks: true }]],
         { dark: 0.15, light: 180 },
       ],
@@ -2038,7 +2038,7 @@ const MORE_SCENES = {
       [
         25,
         "Epaphroditus brought help to Paul. Then he got so sick that he almost died. But God was kind to him, and he got well! Now Paul is sending him home.",
-        "stone_hall",
+        "roman_prison",
         [
           ["paul", 126, 114, { talks: true }],
           ["young_man_joyful_rust", 232, 110, { ...LEFT, hops: true }],
@@ -2051,7 +2051,7 @@ const MORE_SCENES = {
       [
         3,
         "Paul thanks God every time he remembers his friends in Philippi, and he prays for them with joy.",
-        "stone_hall",
+        "roman_prison",
         [["paul_praying", 180, 114, { bows: true }]],
         { dark: 0.25, light: 180 },
       ],
@@ -2069,7 +2069,7 @@ const MORE_SCENES = {
       [
         14,
         "Paul is in chains because he tells people about Jesus. When other believers see how brave he is, they get braver too!",
-        "stone_hall",
+        "roman_prison",
         [
           ["paul", 128, 114, { talks: true }],
           ["soldier_standing", 246, 114, LEFT],
@@ -2499,6 +2499,7 @@ const MORE_SCENES = {
           ["man_green", 240, 110, { ...LEFT, bows: true }],
           ["man_blue", 304, 110, { ...LEFT, bows: true, start: 2 }],
         ],
+        { many: "glad" },
       ],
       [
         12,
@@ -2511,6 +2512,7 @@ const MORE_SCENES = {
           ["girl_joyful", 248, 84, { ...LEFT, hops: true, start: 3 }],
           ["boy_standing", 298, 84, { ...LEFT, hops: true, start: 4 }],
         ],
+        { many: "glad" },
       ],
     ],
   },
@@ -2527,6 +2529,7 @@ const MORE_SCENES = {
           ["girl_joyful", 212, 84, { hops: true, start: 2 }],
           ["old_man_joyful", 276, 110, { ...LEFT, hops: true, start: 3 }],
         ],
+        { many: "glad" },
       ],
       [
         7,
@@ -2820,7 +2823,7 @@ const MORE_SCENES = {
       [
         13,
         "Paul asks Timothy to come soon, and to bring his cloak and his scrolls.",
-        "stone_hall",
+        "roman_prison",
         [
           ["paul", 132, 116, { talks: true }],
           ["scroll_on_reading_stand", 230, 84, { y: 196, loop: "" }],
@@ -2830,7 +2833,7 @@ const MORE_SCENES = {
       [
         17,
         "Everyone left Paul alone, but the Lord stood by him and made him strong.",
-        "stone_hall",
+        "roman_prison",
         [["paul_praying", 180, 116, { bows: true }]],
         { dark: 0.2, light: 180 },
       ],
@@ -2842,7 +2845,7 @@ const MORE_SCENES = {
       [
         3,
         "Paul writes a letter to Timothy. He prays for him night and day.",
-        "stone_hall",
+        "roman_prison",
         [["paul_praying", 180, 114, { bows: true }]],
         { dark: 0.3, light: 180 },
       ],
@@ -2856,7 +2859,7 @@ const MORE_SCENES = {
       [
         16,
         "A friend named Onesiphorus was not ashamed that Paul was in chains. He looked and looked in Rome until he found him!",
-        "stone_hall",
+        "roman_prison",
         [
           ["paul", 126, 114],
           ["man_blue", 238, 112, { ...LEFT, comes: 1 }],
@@ -3348,7 +3351,7 @@ const MORE_SCENES = {
       [
         10,
         "Paul writes about a man named Onesimus. While Paul was in chains, Onesimus came to believe in Jesus.",
-        "stone_hall",
+        "roman_prison",
         [
           ["paul", 126, 114, { talks: true }],
           ["young_man_standing", 236, 110, { ...LEFT, bows: true }],
@@ -3358,7 +3361,7 @@ const MORE_SCENES = {
       [
         11,
         "Onesimus had been Philemon’s slave, and they have been apart for a while. Now he is a big help to Paul.",
-        "stone_hall",
+        "roman_prison",
         [
           ["young_man_standing", 120, 110, { comes: -1 }],
           ["bread_on_table", 184, 54, { y: 196, loop: "" }],
@@ -3380,7 +3383,7 @@ const MORE_SCENES = {
       [
         18,
         "If Onesimus did anything wrong or owes any money, Paul will pay for it himself. “I will repay it,” he writes.",
-        "stone_hall",
+        "roman_prison",
         [
           ["paul", 132, 116, { talks: true }],
           ["scroll_on_reading_stand", 228, 84, { y: 196, loop: "" }],
@@ -6681,7 +6684,7 @@ function scales(x, y) {
 
 // The branch from the stump of Jesse (Isaiah 11:1)
 function stump(x, y) {
-  return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="1" rx="46" ry="6" fill="#3a2414" opacity=".25"/><path d="M-44 2 C -30 -2, -27 -12, -26 -38 H 26 C 27 -12, 30 -2, 44 2 C 26 6, 14 0, 0 5 C -14 0, -26 6, -44 2 Z" fill="#8a6242" stroke="#5b3a1e" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="0" cy="-38" rx="26" ry="8" fill="#d9b483" stroke="#5b3a1e" stroke-width="1.8"/><path d="M-15 -38 a15 4.4 0 1 0 30 0 a15 4.4 0 1 0 -30 0 M-6 -38 a6 1.8 0 1 0 12 0 a6 1.8 0 1 0 -12 0" fill="none" stroke="#a87b4e" stroke-width="1.2"/><path d="M-14 -26 V -8 M2 -26 V -6 M15 -24 V -10" stroke="#6a452c" stroke-width="1.6" stroke-linecap="round"/><path d="M8 -36 C 12 -56, 8 -66, 14 -84" fill="none" stroke="#5d7d3a" stroke-width="3.4" stroke-linecap="round"/><path d="M11 -56 C 22 -68, 32 -64, 34 -60 C 28 -52, 18 -50, 11 -56 Z M10 -66 C -2 -76, -12 -72, -14 -68 C -8 -60, 2 -58, 10 -66 Z M14 -82 C 8 -94, 14 -102, 18 -104 C 24 -98, 22 -88, 14 -82 Z" fill="#8bb04e" stroke="#4a6a2c" stroke-width="1.6" stroke-linejoin="round"/></g>`;
+  return `<g transform="translate(${x} ${y})"><image href="img/kids/tree_stump.webp" x="-84" y="-164" width="166" height="166"/><g transform="translate(-6 -18)"><path d="M8 -36 C 12 -56, 8 -66, 14 -84" fill="none" stroke="#5d7d3a" stroke-width="3.4" stroke-linecap="round"/><path d="M11 -56 C 22 -68, 32 -64, 34 -60 C 28 -52, 18 -50, 11 -56 Z M10 -66 C -2 -76, -12 -72, -14 -68 C -8 -60, 2 -58, 10 -66 Z M14 -82 C 8 -94, 14 -102, 18 -104 C 24 -98, 22 -88, 14 -82 Z" fill="#8bb04e" stroke="#4a6a2c" stroke-width="1.6" stroke-linejoin="round"/></g></g>`;
 }
 
 // For one chapter: where its first pages start now, and the pages that join it.

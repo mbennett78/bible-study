@@ -848,7 +848,7 @@ const SCENES = [
     "Ezekiel sees a vision",
     "By a river in Babylon, the heavens open, and Ezekiel sees a bright, shining vision of God’s glory.",
     "nile_bank",
-    [["ezekiel_prophet", 128, 116]],
+    [["ezekiel", 128, 116]],
     { light: 240 },
   ],
   [
@@ -1182,7 +1182,7 @@ const SCENES = [
     "2TI.4",
     "I have finished the race",
     "Paul is a prisoner, and he knows his life is almost over. He has kept the faith, and the Lord stays by his side.",
-    "stone_hall",
+    "roman_prison",
     [
       ["paul_sad", 160, 116, { bows: true }],
       ["scroll_on_reading_stand", 220, 62, { y: 194, loop: "" }],
@@ -1326,7 +1326,7 @@ const SCENES = [
     "REV.7",
     "People from every nation",
     "John sees a crowd too big to count, from every nation. They praise God, and He will wipe away every tear.",
-    "hills_dusk",
+    "heaven",
     [
       ["ethiopian_eunuch", 54, 108, { hops: true, start: 3 }],
       ["young_woman_joyful_blue", 120, 106],
@@ -1334,7 +1334,7 @@ const SCENES = [
       ["girl_joyful", 238, 84, { hops: true }],
       ["young_man_joyful_rust", 300, 106, { ...LEFT, hops: true, start: 2 }],
     ],
-    { light: 180 },
+    { many: "glad", light: 180 },
   ],
 ];
 

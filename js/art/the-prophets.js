@@ -29,7 +29,7 @@ const wades = (t) => {
 };
 export const riverDeepens = { seconds: WADES, parts: [
   backdrop("nile_shore"),
-  together([put("ezekiel_prophet", 128, 176, TALL, { ...still, shade: false })], { pace: "linear", around: [128, 176], held: [54, -32, 1, 0.85, 0, 116], at: timeline(WADES)(fromTo(0, WADES, 78), (t) => {
+  together([put("ezekiel", 128, 176, TALL, { ...still, shade: false })], { pace: "linear", around: [128, 176], held: [54, -32, 1, 0.85, 0, 116], at: timeline(WADES)(fromTo(0, WADES, 78), (t) => {
     const { x, line, deep, size, feet } = wades(t);
     return [x - 128, feet - 176, 1, size, 1.4 * Math.sin(t * 3), deep > 0.5 ? 176 - (feet - line) / size : 230];
   }) }),
@@ -90,15 +90,15 @@ export const pulledUp = { seconds: PULLS, parts: [
 
 // The king dreams of a great tree, and it is cut down. Daniel is told of it on the same page.
 const FALLS = 12;
-const STUMP = `<path d="M166 176 C 170 168, 170 158, 169 150 C 176 146, 192 146, 199 150 C 198 160, 199 168, 204 176 C 192 181, 178 181, 166 176 Z" fill="#8f5d34" stroke="#4a2a16" stroke-width="2.4"/><ellipse cx="184" cy="150" rx="15" ry="4.6" fill="#e2b77e" stroke="#4a2a16" stroke-width="2"/><ellipse cx="184" cy="150" rx="8" ry="2.2" fill="none" stroke="#a9743f"/>`;
+const STUMP = `<image href="img/kids/tree_stump.webp" x="123" y="65" width="120" height="120"/>`;
 export const greatTree = { seconds: FALLS, parts: [
   backdrop("green_pasture"),
   paint(STUMP, { pace: "linear", held: [0, 0, 1], at: timeline(FALLS)([0, 6.2, 6.31, FALLS], (t) => [0, 0, t > 6.3 ? 1 : 0]) }),
   // It grows, shakes as it is chopped, and comes down; the stump stays, so the bottom of the trunk is cut away.
-  together([put("fruit_tree", 184, 188, 206, { ...still, shade: false })], { pace: "linear", around: [184, 156], held: [0, 0, 0], at: timeline(FALLS)(fromTo(0, FALLS, 72), (t) => {
+  together([put("fruit_tree", 184, 188, 206, { ...still, shade: false })], { pace: "linear", around: [184, 143], held: [0, 0, 0], at: timeline(FALLS)(fromTo(0, FALLS, 72), (t) => {
     const s = between(t, 6.3, 8.4) ** 3;
     const settles = t > 8.4 && t < 9 ? -3 * Math.sin((t - 8.4) * 5.2) : 0;
-    return [6 * s, -20 * s, 1 - between(t, 9.6, 10.6), 0.62 + 0.38 * smooth(between(t, 0, 4)), t < 5 ? 0.7 * Math.sin(t * 2) : t < 6.3 ? 1.6 * Math.sin(t * 16) : 84 * s + settles, t < 6.3 ? 230 : 156];
+    return [6 * s, -20 * s, 1 - between(t, 9.6, 10.6), 0.62 + 0.38 * smooth(between(t, 0, 4)), t < 5 ? 0.7 * Math.sin(t * 2) : t < 6.3 ? 1.6 * Math.sin(t * 16) : 84 * s + settles, t < 6.3 ? 230 : 143];
   }) }),
   put("goat", 62, 184, 56, { loop: "breathe" }), put("cow", 306, 186, 74, { ...LEFT, loop: "breathe" }),
   paint(dreamEdge),
@@ -108,7 +108,7 @@ export const greatTree = { seconds: FALLS, parts: [
 export const riverTrees = { seconds: SOARS, parts: [
   backdrop("nile_shore"),
   put("fruit_tree", 64, 178, 122, { loop: "sway", shade: false }), put("fruit_tree", 300, 182, 134, { loop: "sway", shade: false }),
-  walking(SOARS, [put("ezekiel_prophet", -30, 194, 112, still)], [[0.4, -30, 194], [6.4, 176, 194]], { held: [206, 0] }),
+  walking(SOARS, [put("ezekiel", -30, 194, 112, still)], [[0.4, -30, 194], [6.4, 176, 194]], { held: [206, 0] }),
 ] };
 
 // The rain comes at the right time, and the tree is full of fruit.

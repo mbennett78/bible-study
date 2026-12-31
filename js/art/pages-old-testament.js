@@ -169,7 +169,7 @@ import {
   starlight,
   sun,
   tent,
-  tower, crowd } from "./scenery.js";
+  tower, army, crowd } from "./scenery.js";
 
 // Changes used often: appearing, fading away. People stand in their places and never slide.
 const shows = (start, end) => ({ [`0-${start}`]: [0, 0, 0], [`${end}-100`]: [0, 0, 1] });
@@ -1831,11 +1831,12 @@ const bones = (chapter) =>
         seconds: 11,
         parts: [
           backdrop("wilderness_desert_road"),
+          paint(army(180, 156, 350)),
           paint(beam(180, 300), { at: shows(5, 40) }),
           ...[
             "soldier_standing",
             "young_man_standing",
-            "young_woman_standing_rust",
+            "soldier_standing",
             "young_man_standing_blue",
             "soldier_standing",
             "young_man_standing_gold",
@@ -1855,7 +1856,7 @@ const bones = (chapter) =>
         seconds: 11,
         parts: [
           backdrop("hill_country_olive_fig_trees"),
-          someone("ezekiel_prophet", 60, { size: 116 }),
+          someone("ezekiel", 60, { size: 116 }),
           someone("young_woman_joyful_plum", 134, { size: 98 }),
           someone("young_man_joyful_rust", 200, { size: 98, y: 192 }),
           someone("old_man_joyful", 268, { size: 102 }),

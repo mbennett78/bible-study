@@ -7970,6 +7970,7 @@ const OLD_TESTAMENT = {
           ["young_woman_standing_gold", 102, 106, { comes: -1 }],
           ["boy_standing", 50, 82, { comes: -1 }],
         ],
+        { many: "calm" },
       ],
       [
         13,
@@ -8157,6 +8158,7 @@ const OLD_TESTAMENT = {
           ["girl_joyful", 260, 82, { ...LEFT, hops: true }],
           ["elder_red", 316, 110, { ...LEFT, comes: 1 }],
         ],
+        { many: "glad" },
       ],
     ],
   ],
@@ -8183,6 +8185,7 @@ const OLD_TESTAMENT = {
           ["young_woman_standing_rust", 272, 104, { ...LEFT, comes: 1 }],
           ["man_green", 328, 106, { ...LEFT, comes: 1 }],
         ],
+        { many: "calm" },
       ],
       [
         21,
@@ -8254,7 +8257,7 @@ const OLD_TESTAMENT = {
         "God is not pleased with the leaders of His people. They are like shepherds who feed only themselves.",
         "ancient_city_street",
         [
-          ["ezekiel_prophet", 108, 118, { talks: true }],
+          ["ezekiel", 108, 118, { talks: true }],
           ["king_red", 222, 114, { ...LEFT, shakes: true }],
           ["elisha", 292, 108, LEFT],
         ],
@@ -8326,7 +8329,7 @@ const OLD_TESTAMENT = {
         23,
         "He promises one good shepherd to care for them all. They are His people, and He is their God.",
         "green_pasture",
-        [["ezekiel_prophet", 180, 120, { talks: true }]],
+        [["ezekiel", 180, 120, { talks: true }]],
         { light: 180 },
       ],
       [
@@ -8350,7 +8353,7 @@ const OLD_TESTAMENT = {
         1,
         "In a vision, Ezekiel sees water flowing out from under the door of the temple.",
         "temple_courtyard",
-        [["ezekiel_prophet", 110, 116, { comes: -1 }]],
+        [["ezekiel", 110, 116, { comes: -1 }]],
         { light: 180 },
       ],
       [
@@ -8621,7 +8624,8 @@ const OLD_TESTAMENT = {
         "hill_country_olive_fig_trees",
         [
           ["elder_red", 110, 118, { talks: true }],
-          ["man_green", 214, 110, { ...LEFT, comes: 1 }],
+          ["cedar_logs", 168, 66, { y: 197, loop: "" }],
+          ["man_green", 226, 110, { ...LEFT, comes: 1 }],
           ["man_blue", 280, 108, { ...LEFT, comes: 1 }],
         ],
         { light: 110 },

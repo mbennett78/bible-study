@@ -26,7 +26,7 @@ const husks = (y, n) => Array.from({ length: n }, (_, i) => {
   const [x, up] = [((i * 37) % 110) - 4, y - 16 + ((i * 23) % 34)];
   return `<path transform="translate(${x} ${up}) rotate(${(i * 47) % 180})" d="M-4 0 Q 0 -2.6 4 0 Q 0 2.2 -4 0 Z" fill="#ecd08a" stroke="#a9833f" stroke-width=".7"/>`;
 }).join("");
-const HEAP = `<path d="M150 194 C 166 174, 184 168, 200 172 C 218 168, 240 182, 250 194 Z" fill="#d9ae52" stroke="#7a5524" stroke-width="2"/>${Array.from({ length: 26 }, (_, i) => `<ellipse cx="${166 + ((i * 29) % 68)}" cy="${182 + ((i * 7) % 11)}" rx="2.4" ry="1.4" fill="${i % 2 ? "#f0cf7c" : "#b8893a"}"/>`).join("")}`;
+const HEAP = `<image href="img/kids/barley_heap.webp" x="142" y="152" width="122" height="46"/>`;
 export const chaff = { seconds: SECONDS, parts: [
   backdrop("desert_dusk"),
   paint(HEAP),
@@ -72,22 +72,14 @@ export const sunRuns = { seconds: SECONDS, parts: [
 ] };
 
 // A mother bird on her nest, with her little ones under her wings.
-const chick = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><circle r="11" fill="#f4dfa4" stroke="#5a371f" stroke-width="1.8"/><circle cx="-3.6" cy="-2" r="1.7" fill="#2c1c12"/><circle cx="4.4" cy="-2" r="1.7" fill="#2c1c12"/><path d="M-2 1 L 3 1 L .6 5 Z" fill="#e8923a" stroke="#5a371f" stroke-width="1"/><path d="M-2 -11 q 2 -5 4 0" fill="none" stroke="#5a371f" stroke-width="1.6"/></g>`;
 const NEST = `<path d="M176 176 C 178 196, 206 202, 236 202 C 266 202, 294 196, 296 176 C 270 186, 204 186, 176 176 Z" fill="#a8743c" stroke="#5a371f" stroke-width="2"/>${Array.from({ length: 16 }, (_, i) => `<path d="M${182 + i * 7} ${183 + (i % 3) * 5} q 8 ${i % 2 ? 5 : -4} 18 ${i % 2 ? -2 : 3}" fill="none" stroke="${i % 2 ? "#d9a866" : "#75491f"}" stroke-width="1.8" stroke-linecap="round"/>`).join("")}`;
-const wing = `<path d="M236 122 C 212 120, 186 138, 180 176 C 188 172, 192 172, 197 178 C 202 172, 208 172, 213 179 C 218 172, 224 172, 230 178 C 238 160, 240 140, 236 122 Z" fill="#b9793f" stroke="#5a371f" stroke-width="2" stroke-linejoin="round"/><path d="M226 134 C 210 140, 200 152, 196 168 M230 146 C 220 152, 214 160, 212 170" fill="none" stroke="#e0ab6c" stroke-width="2.4" stroke-linecap="round"/>`;
-const HEN = `<path d="M206 176 C 200 136, 216 114, 236 114 C 258 114, 274 138, 268 176 Z" fill="#cf9358" stroke="#5a371f" stroke-width="2"/><path d="M216 178 C 216 152, 224 140, 237 140 C 250 140, 258 152, 258 178 Z" fill="#f6e6c8"/>`;
-const HEAD = `<circle cx="237" cy="104" r="19" fill="#c4834a" stroke="#5a371f" stroke-width="2"/><path d="M222 108 C 226 118, 248 118, 252 108 C 246 104, 228 104, 222 108 Z" fill="#f6e6c8"/><circle cx="230" cy="101" r="2.6" fill="#2c1c12"/><circle cx="244" cy="101" r="2.6" fill="#2c1c12"/><circle cx="231" cy="100" r=".9" fill="#fff"/><circle cx="245" cy="100" r=".9" fill="#fff"/><path d="M232 107 h10 l-5 6 Z" fill="#e8923a" stroke="#5a371f" stroke-width="1.2" stroke-linejoin="round"/><circle cx="224" cy="107" r="2.8" fill="#eea183" opacity=".7"/><circle cx="250" cy="107" r="2.8" fill="#eea183" opacity=".7"/>`;
-const spread = (side) => ({ pace: "linear", around: [237, 126], held: [0, 0, 1, 1, 0], at: move([0, 1.4, 3.6, 8.4, 10, SECONDS], (t) => [0, 0, 1, 1, side * (t < 1.5 || t >= 10 ? 22 : 0)]) });
 export const underHerWings = { seconds: SECONDS, parts: [
   backdrop("green_pasture"),
-  someone("girl_joyful", 104, { size: 88 }),
   together([
-    paint(HEN),
-    paint(wing, spread(1)), paint(`<g transform="translate(474 0) scale(-1 1)">${wing}</g>`, spread(-1)),
-    paint(HEAD, { loop: "nod" }),
-    paint(chick(208, 172, 0.95) + chick(266, 172, 0.95) + chick(237, 168, 1), { loop: "stir" }),
-    paint(NEST),
-  ], { around: [237, 196], held: [0, 0, 1, 0.8], at: { 0: [0, 0, 1, 0.8], 100: [0, 0, 1, 0.8] } }),
+    put("sparrow", 176, 190, 124, { loop: "nod", shade: false }),
+    put("sparrow", 150, 190, 40, { loop: "stir", shade: false }), put("sparrow", 184, 188, 38, { loop: "stir", wait: 1, shade: false }), put("sparrow", 214, 190, 40, { flip: true, loop: "stir", wait: 2, shade: false }),
+    paint(`<g transform="translate(-56 0)">${NEST}</g>`),
+  ]),
 ] };
 
 // A soft rain cloud, as wide as `w`, in the top of the sky.
@@ -120,8 +112,8 @@ export const snowMelts = { seconds: SECONDS, parts: [
 // Snow outside the window (of home_room) while the family stays warm.
 export const warmAtHome = { seconds: SECONDS, parts: [
   backdrop("home_room"),
-  paint(`<svg x="64" y="41" width="63" height="55" viewBox="64 41 63 55"><rect x="64" y="41" width="63" height="55" fill="#dfeaf4" opacity=".55"/><path d="M64 96 V 80 C 82 74, 104 82, 127 76 V 96 Z" fill="#f7fbff"/>${Array.from({ length: 20 }, (_, i) => `<circle cx="${66 + ((i * 23) % 60)}" cy="${43 + ((i * 17) % 50)}" r="${0.9 + (i % 3) * 0.4}" fill="#fff"/>`).join("")}</svg>`),
-  put("lamp_on_table", 190, 196, 66), paint(shine(190, 176, 96, "#ffd98a", 0.55), { loop: "flicker" }),
+  paint(`<defs><clipPath id="snowy-window"><path d="M153.500 61 V 36 C 154 8, 205 8, 205.500 36 V 61 Z"/></clipPath></defs><g clip-path="url(#snowy-window)"><rect x="152" y="12" width="56" height="50" fill="#dfeaf4" opacity=".55"/><path d="M152 62 V 50 C 168 45, 188 53, 208 47 V 62 Z" fill="#f7fbff"/>${Array.from({ length: 20 }, (_, i) => `<circle cx="${155 + ((i * 23) % 50)}" cy="${18 + ((i * 17) % 40)}" r="${0.9 + (i % 3) * 0.4}" fill="#fff"/>`).join("")}</g>`),
+  paint(shine(190, 176, 96, "#ffd98a", 0.55), { loop: "flicker" }), put("lamp_on_table", 190, 196, 66),
   someone("girl_joyful", 88, { size: 86 }), someone("young_woman_joyful_gold", 128, { size: 112, talks: true }), someone("boy_standing", 252, { ...LEFT, size: 84, hops: true }),
 ] };
 // Lightning far away, rain, and wind that does what God says.

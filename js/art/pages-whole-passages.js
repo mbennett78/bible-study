@@ -572,7 +572,7 @@ export const WHOLE_PASSAGES = {
         "ancient_city_street",
         [
           ["man_blue", 104, 112, { talks: true }],
-          ["stones_bare", 190, 84, { y: 194, loop: "" }],
+          ["building_stones", 190, 96, { y: 197, loop: "" }],
           ["youth_rust", 276, 98, { ...LEFT, comes: 1 }],
         ],
       ],
@@ -1289,27 +1289,27 @@ export const WHOLE_PASSAGES = {
         11,
         "“Put on the full armor of God, so that you can make your stand against the devil’s schemes.”",
         "hills_dusk",
-        [["joshua_armored_neutral", 180, 122, { comes: -1 }]],
+        [["armor_soldier", 180, 128, { comes: -1 }]],
         { light: 180 },
       ],
       [
         12,
         "“For our struggle is not against flesh and blood, but against the rulers, against the authorities,”",
         "ancient_fortress_gate",
-        [["joshua_armored_neutral", 180, 122]],
+        [["armor_soldier", 180, 128]],
       ],
       [
         12,
         "“against the powers of this world’s darkness, and against the spiritual forces of evil in the heavenly realms.”",
         "dark_valley",
-        [["joshua_armored_neutral", 180, 122]],
+        [["armor_soldier", 180, 128]],
         { light: 180 },
       ],
       [
         13,
         "“Therefore take up the full armor of God, so that when the day of evil comes, you will be able to stand your ground, and having done everything, to stand.”",
         "dark_valley",
-        [["joshua_armored_battle_ready", 180, 122]],
+        [["armor_soldier", 180, 128]],
         { light: 180 },
       ],
       [
@@ -1322,7 +1322,7 @@ export const WHOLE_PASSAGES = {
         15,
         "“and with your feet fitted with the readiness of the gospel of peace.”",
         "wilderness_desert_road",
-        [["joshua_armored_neutral", 180, 122, { comes: -1 }]],
+        [["armor_soldier", 180, 128, { comes: -1 }]],
       ],
       [
         16,
@@ -1340,7 +1340,11 @@ export const WHOLE_PASSAGES = {
         18,
         "“Pray in the Spirit at all times, with every kind of prayer and petition.”",
         "hills_dusk",
-        [["joshua_armored_prayer", 180, 118, { bows: true }]],
+        [
+          ["old_woman_standing", 86, 104],
+          ["bearded_man_kneeling", 180, 112, { bows: true }],
+          ["young_man_kneeling_rust", 268, 98, { ...LEFT, bows: true, start: 2 }],
+        ],
         { light: 180 },
       ],
       [
@@ -1349,7 +1353,7 @@ export const WHOLE_PASSAGES = {
         "hills_night",
         [
           ["stars", 180, 60],
-          ["joshua_armored_prayer", 180, 118, { bows: true }],
+          ["bearded_man_kneeling", 180, 118, { bows: true }],
         ],
         { light: 180 },
       ],
