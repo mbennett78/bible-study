@@ -179,7 +179,7 @@ export default makeBook({ lang: "Greek", sources, use: ["france", "lane"] }, {
     v: [
       ["9:2", "He was transfigured before them", "On the mountain Peter, James and John see Jesus changed, His clothes shining white. They glimpse the glory He had before He came."],
       ["9:7", "This is My beloved Son, listen to Him!", "As at the baptism (1:11), the Father speaks from heaven. This time He adds: listen to Him."],
-      ["9:23", "All things are possible to him who believes", "The father said \"if You can.\" Jesus turns it around: the question is not whether He can, but whether we will trust Him."],
+      ["9:23", "All things are possible to him who believes", "The father said, \"But if You can do anything, have compassion on us and help us.\" Jesus turns it around: the question is not whether He can, but whether we will trust Him."],
       ["9:24", "I do believe; help my unbelief", "The father admits his faith is mixed with doubt and asks Jesus to help. Jesus accepts that honest prayer and heals his son."],
       ["9:35", "If anyone wants to be first, he must be the last of all and the servant of all", "The disciples had been arguing about who was greatest (9:34). Jesus says greatness means putting yourself last and serving everyone."],
       ["9:37", "Whoever welcomes one of these little children in My name welcomes Me", "Jesus takes a child in His arms. Children had little standing in that world, but welcoming one in His name is welcoming Him."],

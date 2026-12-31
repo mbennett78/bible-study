@@ -123,7 +123,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
     refs: [["MAT.21", "Matthew 21:33-43", "Jesus' parable of the vineyard"], ["JHN.15", "John 15:1-8", "The true vine"]],
   },
   6: {
-    intro: "\"In the year that King Uzziah died, I saw the Lord seated on a throne, high and exalted.\" Seraphim cry, \"Holy, holy, holy is the LORD of Hosts; all the earth is full of His glory.\" Isaiah cries, \"Woe is me, for I am ruined!\" A seraph touches his lips with a burning coal: \"Your sin is atoned for.\" God asks, \"Whom shall I send?\" Isaiah answers, \"Here am I. Send me!\"",
+    intro: "In the year King Uzziah dies, Isaiah sees the LORD on a high throne. Seraphim call out, \"Holy, holy, holy is the LORD of Hosts; all the earth is full of His glory.\" Isaiah is terrified, because he knows that he is sinful. A burning coal touches his lips and his sin is taken away. When God asks whom to send, he answers, \"Here am I. Send me!\"",
     v: [
       ["6:1", "In the year that King Uzziah died", "About 740 BC; an earthly king dies, the true King is seen."],
       ["6:3", "Holy, Holy, Holy", "The seraphim call out to one another, holy, holy, holy. Saying a word three times in Hebrew stresses it as strongly as possible."],
@@ -139,7 +139,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
     refs: [["REV.4", "Revelation 4:8", "Holy, holy, holy"], ["JHN.12", "John 12:39-41", "Isaiah saw His glory"], ["LUK.5", "Luke 5:8", "Depart from me, for I am a sinful man"]],
   },
   8: {
-    intro: "Isaiah names a son Maher-shalal-hash-baz, \"swift is the booty,\" a sign that Assyria will soon plunder Damascus and Samaria. Assyria will flood into Judah too, \"Immanuel.\" \"The LORD of Hosts is the One you shall regard as holy... And He will be a sanctuary—but to both houses of Israel a stone of stumbling and a rock of offense.\" \"To the law and to the testimony!\"",
+    intro: "Isaiah's new son gets a name that means that the plunder is coming quickly. It is a sign that Assyria will soon take the riches of Damascus and Samaria, and then sweep into Judah like a flood. Isaiah tells people to fear God and not the enemy, and to look to God's teaching instead of asking the dead for advice.",
     v: [
       ["8:8", "O Immanuel", "Assyria will flood the land like a river up to the neck. Yet this is Immanuel's land, and \"God is with us\" is still true (8:10)."],
       ["8:13", "The LORD of Hosts is the One you shall regard as holy", "People were afraid of plots and alliances. God says the One to fear is the LORD of hosts."],
@@ -168,7 +168,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
     refs: [["ROM.9", "Romans 9:27", "Paul quotes the remnant promise"], ["HAB.1", "Habakkuk 1:6-11", "God uses Babylon"]],
   },
   11: {
-    intro: "\"A shoot will spring up from the stump of Jesse, and a Branch from his roots will bear fruit. The Spirit of the LORD will rest on Him—the Spirit of wisdom and understanding.\" He will judge the poor with righteousness. \"The wolf will live with the lamb... and a little child will lead them.\" \"The earth will be full of the knowledge of the LORD as the sea.\"",
+    intro: "A new king will come from the family of Jesse, David's father, like a green shoot from a cut-down tree. God's Spirit will rest on him, and he will be fair to the poor. Even wild animals will live in peace: \"The wolf will live with the lamb.\" God will gather His scattered people from many lands.",
     v: [
       ["11:1", "A shoot will spring up from the stump of Jesse", "From David's family, cut down like a stump."],
       ["11:2", "The Spirit of the LORD will rest on Him", "The Spirit of the LORD will rest on this shoot from Jesse's family, with wisdom, understanding, counsel and might. The Spirit came on Jesus at His baptism (Matthew 3:16)."],
@@ -180,7 +180,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
     refs: [["MAT.3", "Matthew 3:16", "The Spirit descends on Jesus"], ["ROM.15", "Romans 15:12", "The root of Jesse"], ["REV.5", "Revelation 5:5", "The Root of David"]],
   },
   12: {
-    intro: "A short song for \"that day.\" \"I will praise You. Although You were angry with me, Your anger has turned away, and You have comforted me. Surely God is my salvation; I will trust and not be afraid.\" \"With joy you will draw water from the springs of salvation.\"",
+    intro: "Two short songs for the day when God rescues His people. The first gives thanks, because God's anger has turned to comfort: \"Surely God is my salvation; I will trust and not be afraid.\" It is like drawing water from a well with joy. The second tells everyone to sing about what God has done.",
     v: [
       ["12:2", "God is my salvation, I will trust and not be afraid", "This song echoes Moses' song after the Red Sea (Exodus 15:2). God is my salvation; I will trust and not be afraid."],
       ["12:3", "Draw water from the springs of salvation", "Drawing water from a well was daily work. Isaiah pictures God's people drawing joy from the wells of salvation."],
@@ -344,7 +344,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
     refs: [["REV.6", "Revelation 6:12-17", "Cosmic judgment"], ["GEN.9", "Genesis 9:16", "The everlasting covenant"]],
   },
   25: {
-    intro: "\"O LORD, You are my God; I will exalt You.\" God has been a refuge for the poor. On this mountain the LORD will prepare a lavish banquet for all peoples. \"He will swallow up death forever. The Lord GOD will wipe away the tears from every face.\" \"Surely this is our God; we have waited for Him.\"",
+    intro: "Isaiah praises God for sheltering the poor like a roof in a storm. Then he sees a great feast on God's mountain, with the best food and wine, for people from every nation. \"He will swallow up death forever.\" God will wipe away the tears from every face, and His people will say that He was worth waiting for.",
     v: [
       ["25:4", "A refuge for the poor", "God is a refuge for the poor and needy in distress, a shelter from the storm and shade from the heat."],
       ["25:6", "A lavish banquet for all the peoples", "On God's mountain He will prepare a feast of the finest food for all peoples, not only Israel."],
@@ -356,7 +356,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
     refs: [["1CO.15", "1 Corinthians 15:54", "Death has been swallowed up in victory"], ["REV.21", "Revelation 21:4", "He will wipe away every tear"], ["MAT.8", "Matthew 8:11", "Many will come from the east and the west"]],
   },
   26: {
-    intro: "A song: \"We have a strong city; salvation is established as its walls and ramparts.\" \"You will keep in perfect peace the steadfast of mind, because he trusts in You. Trust in the LORD forever, because GOD the LORD is the Rock eternal.\" \"Your dead will live; their bodies will rise. Awake and sing, you who dwell in the dust!\"",
+    intro: "A song for the day when God's people are safe in a strong city. \"You will keep in perfect peace the steadfast of mind, because he trusts in You.\" The people admit that they couldn't save themselves, however hard they tried. The chapter also holds one of the Old Testament's clearest promises of life after death: \"Your dead will live; their bodies will rise.\"",
     v: [
       ["26:3", "You will keep in perfect peace", "Hebrew: shalom shalom, peace upon peace."],
       ["26:4", "GOD the LORD is the Rock eternal", "Trust in the LORD forever, because the LORD God is an everlasting rock. He never shifts or crumbles."],
@@ -404,7 +404,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
     refs: [["MRK.7", "Mark 7:6-7", "These people honor Me with their lips"], ["MAT.11", "Matthew 11:5", "The blind receive sight"]],
   },
   30: {
-    intro: "Woe to those who go to Egypt for help without asking God. \"By repentance and rest you would be saved; your strength would lie in quiet confidence—but you were not willing.\" Yet the LORD longs to be gracious. \"Your ears will hear this command behind you: 'This is the way. Walk in it.'\"",
+    intro: "Judah sends to Egypt for help without asking God, and Isaiah says that Egypt will be no use. God offers a quieter way: \"By repentance and rest you would be saved; your strength would lie in quiet confidence—but you were not willing.\" Even so, He longs to be kind to them, to guide their steps, and to heal them.",
     v: [
       ["30:15", "Your strength would lie in quiet confidence", "Judah ran to Egypt for help. God said their strength would come from turning back to Him, resting and trusting. They refused."],
       ["30:18", "The LORD longs to be gracious to you", "Even so, the LORD waits to be gracious to them and rises to show compassion. Blessed are all who wait for Him."],
@@ -441,7 +441,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
     refs: [["JOL.2", "Joel 2:28", "I will pour out My Spirit"], ["ACT.2", "Acts 2:17", "The Spirit poured out"]],
   },
   33: {
-    intro: "\"O LORD, be gracious to us! We wait for You.\" Sinners in Zion are terrified: \"Who of us can dwell with a consuming fire?\" The one who walks righteously. \"Your eyes will see the King in His beauty.\" \"For the LORD is our Judge, the LORD is our lawgiver, the LORD is our King. It is He who will save us.\"",
+    intro: "The people of Jerusalem are in danger, and they pray, \"O LORD, be gracious to us! We wait for You.\" God answers that He will rise up. The person who is honest and fair will be safe with Him. The chapter ends with a peaceful city: \"For the LORD is our Judge, the LORD is our lawgiver, the LORD is our King.\"",
     v: [
       ["33:2", "Be our strength every morning", "LORD, be gracious to us; we wait for You. Be our strength every morning and our salvation in trouble."],
       ["33:17", "Your eyes will see the King in His beauty", "Your eyes will see the King in His beauty and a land stretching far away."],
@@ -462,7 +462,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
     refs: [["ISA.35", "Isaiah 35", "The desert will bloom"], ["REV.6", "Revelation 6:14", "The sky split like a scroll"], ["OBA.1", "Obadiah", "Edom's judgment"]],
   },
   35: {
-    intro: "\"The wilderness and the dry land will be glad; the desert will rejoice and blossom like a rose.\" \"Say to those with anxious hearts: 'Be strong, do not fear! Behold, your God will come with vengeance.'\" \"Then the eyes of the blind will be opened and the ears of the deaf unstopped. Then the lame will leap like a deer.\" A highway called the Highway of Holiness. \"The redeemed of the LORD will return and enter Zion with singing.\"",
+    intro: "The desert bursts into flower, and tired people are told, \"Be strong, do not fear!\" God is coming to save them. Blind people will see, deaf people will hear, and people who couldn't walk will leap like deer. A safe road, the Highway of Holiness, will bring God's people home to Zion, singing.",
     v: [
       ["35:1", "The desert will rejoice and blossom like a rose", "The dry desert will burst into bloom like the crocus and rejoice. When God comes, creation is renewed."],
       ["35:4", "Be strong, do not fear!", "Tell those with anxious hearts: be strong, do not fear. Your God will come and save you."],
@@ -562,7 +562,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
     refs: [["JAS.2", "James 2:23", "Abraham the friend of God"], ["HEB.13", "Hebrews 13:5-6", "I will never desert you"]],
   },
   42: {
-    intro: "The first Servant Song: \"Here is My Servant, whom I uphold, My Chosen One, in whom My soul delights. I will put My Spirit on Him.\" \"A bruised reed He will not break and a smoldering wick He will not extinguish.\" He will be a light to the nations, opening blind eyes. \"Sing to the LORD a new song.\"",
+    intro: "The first of four Servant Songs. God is pleased with His Servant, who will bring justice to the nations without shouting or crushing the weak: \"A bruised reed He will not break.\" He will be a light to the nations and open blind eyes. The whole world is called to sing, but Israel hasn't been listening.",
     v: [
       ["42:1", "Here is My Servant... in whom My soul delights", "The first of Isaiah's Servant Songs. God delights in His Servant and puts His Spirit on Him. The Father's words at Jesus' baptism echo this (Matthew 3:17; 12:18-21)."],
       ["42:3", "A bruised reed He will not break", "Gentle with the weak. Quoted in Matthew 12:18-21."],
@@ -576,7 +576,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
     refs: [["MAT.12", "Matthew 12:17-21", "Matthew quotes Isaiah 42"], ["MAT.3", "Matthew 3:17", "My beloved Son, in whom I am well-pleased"], ["LUK.2", "Luke 2:32", "A light for revelation to the Gentiles"]],
   },
   43: {
-    intro: "\"Do not fear, for I have redeemed you; I have called you by your name; you are Mine! When you pass through the waters, I will be with you.\" \"You are precious and honored in My sight... and because I love you.\" \"You are My witnesses... before Me no god was formed.\" \"Behold, I am about to do something new.\" \"I, yes I, am He who blots out your transgressions for My own sake.\"",
+    intro: "God tells His frightened people that they belong to Him: \"I have called you by your name; you are Mine!\" When they go through deep water or fire, He will be there. There is no other God, and Israel can tell the world so. He is about to do something new, and He forgives their sins for His own sake.",
     v: [
       ["43:1", "I have called you by your name; you are Mine!", "The God who created and formed Israel says: do not fear, I have redeemed you, I have called you by name, you are Mine."],
       ["43:2", "When you pass through the waters, I will be with you", "God does not promise there will be no deep waters or fire. He promises to be with His people when they go through them."],
@@ -603,7 +603,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
     refs: [["REV.1", "Revelation 1:17", "I am the first and the last"], ["EZR.1", "Ezra 1:1-4", "Cyrus's decree"], ["PSA.115", "Psalm 115:4-8", "Idols"]],
   },
   45: {
-    intro: "God speaks to Cyrus, His anointed: \"I will go before you and level the mountains... so that you may know that I am the LORD.\" \"I am the LORD, and there is no other; there is no God but Me.\" \"Turn to Me and be saved, all the ends of the earth.\" \"Every knee will bow before Me, every tongue will swear allegiance.\"",
+    intro: "God calls Cyrus, a foreign king, His anointed, and will use him to set Israel free, though Cyrus doesn't know Him. \"I am the LORD, and there is no other.\" Arguing with God about it is like clay arguing with the potter. The invitation is for everyone: \"Turn to Me and be saved, all the ends of the earth.\"",
     v: [
       ["45:1", "To Cyrus His anointed", "Cyrus was a Persian king who did not know the LORD (45:4), yet God calls him His anointed, chosen to set His people free."],
       ["45:7", "I bring prosperity and create calamity", "God forms light and darkness, brings peace and sends disaster. Nothing in history is outside His rule."],
@@ -640,7 +640,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
     refs: [["REV.18", "Revelation 18:7", "I sit as a queen"]],
   },
   48: {
-    intro: "God rebukes stubborn Israel, \"your neck is iron and your forehead is bronze.\" He told them things beforehand so they could not credit their idols. \"I have refined you, but not as silver; I have tested you in the furnace of affliction.\" \"I am the LORD your God, who teaches you for your benefit, who directs you in the way you should go.\" \"Leave Babylon!\"",
+    intro: "God told Israel ahead of time what He would do, because He knew how stubborn they were and that they would thank their idols. He has tested them, but not to destroy them. He is the one \"who directs you in the way you should go,\" and He wishes they had listened. Now they are told to leave Babylon with shouts of joy.",
     v: [
       ["48:10", "In the furnace of affliction", "Like metal tested in a furnace, God's people were refined through the hardship of exile."],
       ["48:17", "Who teaches you for your benefit", "The LORD, your Redeemer, teaches you what is good for you and leads you in the way you should go."],
@@ -651,7 +651,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
     refs: [["1PE.1", "1 Peter 1:6-7", "Faith tested by fire"], ["PSA.32", "Psalm 32:8", "I will instruct you"]],
   },
   49: {
-    intro: "The second Servant Song: \"The LORD called Me from the womb.\" The Servant feels He has labored in vain, but God says, \"It is not enough for You to be My Servant, to raise up the tribes of Jacob... I will also make You a light for the nations.\" Zion says, \"The LORD has forgotten me.\" God answers, \"Can a woman forget her nursing child?... Even if she could forget, I will not forget you! Behold, I have inscribed you on the palms of My hands.\"",
+    intro: "In the second Servant Song, God's Servant says that he was called before he was born. His work seems wasted, but God gives him a bigger task, to be \"a light for the nations.\" When Zion feels forgotten, God answers that a mother might forget her baby, but \"I will not forget you!\"",
     v: [
       ["49:1", "The LORD called Me from the womb", "The Servant speaks: the LORD called Me before I was born and named Me while I was in My mother's womb."],
       ["49:6", "A light for the nations", "Paul applies this to his mission (Acts 13:47)."],
@@ -666,7 +666,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
     refs: [["ACT.13", "Acts 13:47", "A light for the Gentiles"], ["LUK.2", "Luke 2:32", "A light of revelation"], ["JHN.20", "John 20:27", "See My hands"]],
   },
   50: {
-    intro: "The third Servant Song: \"The Lord GOD has given Me the tongue of discipleship, to sustain the weary with a word. He awakens Me morning by morning.\" \"I offered My back to those who struck Me... I did not hide My face from scorn and spittle.\" \"I have set My face like flint.\" \"Who among you fears the LORD... let him trust in the name of the LORD.\"",
+    intro: "God asks His people where they got the idea that He had sent them away for good. Then comes the third Servant Song. The Servant listens to God every morning, and he doesn't run when people beat him and spit on him: \"I offered My back to those who struck Me.\" Anyone walking in the dark is told to trust in the LORD.",
     v: [
       ["50:4", "To sustain the weary with a word", "The Servant listens to God every morning like a student, so He knows the word that can lift up the weary."],
       ["50:6", "I offered My back to those who struck Me", "The Servant offered His back to those who beat Him and did not hide His face from mocking and spitting. Jesus suffered this at His trial (Matthew 26:67)."],
@@ -691,7 +691,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
     refs: [["GEN.12", "Genesis 12:1-3", "God's call to Abraham"], ["HEB.11", "Hebrews 11:11-12", "Abraham and Sarah"]],
   },
   52: {
-    intro: "\"Awake, awake, clothe yourself with strength, O Zion!\" \"How beautiful on the mountains are the feet of those who bring good news, who proclaim peace... who say to Zion, 'Your God reigns!'\" \"Depart, depart, go out from there.\" The fourth Servant Song begins: \"Behold, My servant will prosper... His appearance was disfigured beyond that of any man.\" He will sprinkle many nations.",
+    intro: "Jerusalem is told to wake up and put on her best clothes, because God is setting her free. A messenger runs over the hills with good news: \"Your God reigns!\" The people can leave without hurrying, because God goes ahead of them and behind them. The last verses begin the fourth Servant Song, about a Servant who suffers terribly and is then lifted high.",
     v: [
       ["52:7", "How beautiful on the mountains are the feet of those who bring good news", "A runner crosses the mountains bringing news of peace: Your God reigns! Paul quotes this about those who preach the gospel (Romans 10:15)."],
       ["52:10", "All the ends of the earth will see the salvation of our God", "The LORD has bared His holy arm, rolling up His sleeve to act, and the whole world will see His salvation."],
@@ -706,7 +706,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
     refs: [["ROM.10", "Romans 10:15", "Beautiful feet"], ["ISA.53", "Isaiah 53", "The Servant's suffering continues"]],
   },
   54: {
-    intro: "\"Shout for joy, O barren woman.\" Enlarge your tent; your descendants will possess nations. God was like a husband who briefly left: \"For a brief moment I forsook you, but with great compassion I will bring you back.\" \"The mountains may be removed... my loving devotion will not depart from you.\" \"No weapon formed against you shall prosper.\"",
+    intro: "God speaks to Jerusalem as if she were a wife who had been left alone with no children. She will need a bigger tent for her family. He was angry for a moment, but His kindness is forever. \"Though the mountains may be removed and the hills may be shaken, My loving devotion will not depart from you.\"",
     v: [
       ["54:1", "Shout for joy, O barren woman", "Zion is pictured as a childless woman who will have more children than she can count. Paul quotes this in Galatians 4:27."],
       ["54:2", "Enlarge the site of your tent", "Make your tent bigger and stretch out its curtains. God is about to grow His family beyond anything they imagined."],
@@ -717,7 +717,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
     refs: [["GAL.4", "Galatians 4:27", "Rejoice, barren woman"], ["ROM.8", "Romans 8:38-39", "Nothing can separate us"]],
   },
   55: {
-    intro: "\"Come to the waters; and you without money, come, buy, and eat!... without money and without cost.\" \"Seek the LORD while He may be found.\" \"My thoughts are not your thoughts, neither are your ways My ways.\" As rain waters the earth, \"so My word that proceeds from My mouth will not return to Me empty.\" \"You will indeed go out with joy... and all the trees of the field will clap their hands.\"",
+    intro: "God invites everyone who is thirsty to come and eat and drink for free. \"Seek the LORD while He may be found.\" His thoughts are far above ours, and His word is like rain, which always does its work. His people will go out with joy, and even the hills and trees will celebrate.",
     v: [
       ["55:1", "Come, buy wine and milk without money", "Like a street seller calling out, God invites all who are thirsty to come and receive without money. Grace is free."],
       ["55:6", "Seek the LORD while He may be found", "Seek the LORD while He may be found and call on Him while He is near. Do not put it off."],
@@ -742,7 +742,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
     refs: [["MRK.11", "Mark 11:17", "My house will be called a house of prayer"], ["ACT.8", "Acts 8:26-39", "The Ethiopian eunuch"]],
   },
   57: {
-    intro: "The righteous perish and no one considers that they are taken from coming evil. God condemns idolatry on every hill. But \"I dwell in a high and holy place, and with the oppressed and humble in spirit, to restore the spirit of the lowly.\" \"Peace, peace to those far and near.\" \"There is no peace... for the wicked.\"",
+    intro: "Good people die, and nobody stops to ask why. God speaks against idols on every hill. Then He says something surprising. The One who lives in a high and holy place also lives with people who are humble and hurting, to give them new life. He offers peace to those far and near, but \"There is no peace,\" He says, for the wicked.",
     v: [
       ["57:15", "I dwell... with the contrite and humble in spirit", "The high and holy God, who lives forever, also lives with those who are humble and sorry for their sin, to revive them."],
       ["57:19", "Peace, peace to those far and near", "Peace, peace to those far away and those near. Paul echoes this about Gentiles and Jews brought together in Christ (Ephesians 2:17)."],
@@ -752,7 +752,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
     refs: [["EPH.2", "Ephesians 2:17", "Peace to those far and near"], ["PSA.51", "Psalm 51:17", "A broken and a contrite heart"]],
   },
   58: {
-    intro: "The people fast and complain that God does not notice. God answers: they fast while oppressing workers and fighting. \"Isn't this the fast that I have chosen: to break the chains of wickedness... Isn't it to share your bread with the hungry, to bring the poor and homeless into your home.\" \"Then your light will break forth like the dawn.\" Call the Sabbath a delight.",
+    intro: "People are going without food to please God, and they wonder why He doesn't seem to notice. On those same days they argue and treat their workers badly. God tells them the kind of fast He wants: to free people who are treated cruelly, feed the hungry and take in the homeless. \"Then your light will break forth like the dawn.\"",
     v: [
       ["58:3", "Why have we fasted, and You have not seen?", "The people complain that God ignores their fasting. God answers that on their fast days they still exploit their workers and quarrel."],
       ["58:6-7", "Isn't this the fast that I have chosen", "The fast God wants is to free the oppressed, share food with the hungry, shelter the homeless and clothe the naked."],
@@ -767,7 +767,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
     refs: [["MAT.6", "Matthew 6:16-18", "When you fast"], ["JAS.2", "James 2:15-17", "Faith without works"]],
   },
   59: {
-    intro: "\"The arm of the LORD is not too short to save... but your iniquities have built barriers between you and your God.\" Truth stumbles in the street. God saw there was no one to intervene, and \"so His own arm brought salvation.\" He put on righteousness like a breastplate and a helmet of salvation. \"The Redeemer will come to Zion.\"",
+    intro: "God isn't too weak to save, or too deaf to hear. It is the people's sins that have come between them and Him. The people admit it: there is no justice, and they feel their way like someone who can't see. God sees that nobody is helping, so He puts on armor and comes Himself. He promises a Redeemer and a lasting covenant.",
     v: [
       ["59:1-2", "Your iniquities have built barriers between you and your God", "God's arm is not too short to save or His ear too dull to hear. It is sin that has built a wall between people and God."],
       ["59:16", "His own arm brought salvation", "God saw that no one would step in to help, so His own arm brought salvation."],
@@ -792,7 +792,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
     refs: [["MAT.2", "Matthew 2:11", "Gold, frankincense and myrrh"], ["REV.21", "Revelation 21:23-26", "The Lamb is its lamp"], ["JHN.8", "John 8:12", "The light of the world"]],
   },
   61: {
-    intro: "\"The Spirit of the Lord GOD is on Me, because the LORD has anointed Me to preach good news to the poor. He has sent Me to bind up the brokenhearted, to proclaim liberty to the captives... to proclaim the year of the LORD's.\" He gives \"a crown of beauty for ashes, the oil of joy for mourning.\" \"He has clothed me with garments of salvation.\"",
+    intro: "Someone filled with God's Spirit announces good news for the poor, healing for broken hearts and freedom for captives. People who mourn will be given \"a crown of beauty for ashes.\" Old ruins will be rebuilt. Jesus read the opening lines in the synagogue at Nazareth and said that they had come true that day (Luke 4:16-21).",
     v: [
       ["61:1", "The Spirit of the Lord GOD is on Me", "Jesus read this in Nazareth and said, \"Today this Scripture is fulfilled in your hearing.\""],
       ["61:2", "To proclaim the year of the LORD's", "Jesus stopped reading before \"the day of vengeance.\""],
@@ -807,7 +807,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
     refs: [["LUK.4", "Luke 4:16-21", "Jesus reads Isaiah 61"], ["MAT.5", "Matthew 5:4", "Blessed are those who mourn"]],
   },
   62: {
-    intro: "\"For Zion's sake I will not keep silent.\" Zion will be called by a new name: no longer \"Forsaken\" but \"My delight is in her.\" \"As a bridegroom rejoices over his bride, so your God will rejoice over you.\" Watchmen on the walls will never be silent. \"Say to Daughter Zion: See, your Savior comes!\"",
+    intro: "\"For Zion's sake I will not keep silent.\" God will give Jerusalem a new name. She won't be called Forsaken any more, because He is as happy with her as a groom is with his bride. Guards on the walls keep praying day and night. A road is made ready, because her Savior is coming.",
     v: [
       ["62:4", "The LORD will take delight in you", "The Hebrew is Hephzibah, \"my delight is in her.\" It was also the name of King Hezekiah's wife (2 Kings 21:1)."],
       ["62:5", "As a bridegroom rejoices over his bride", "God does not merely put up with His people. He rejoices over them like a groom on his wedding day."],
@@ -821,7 +821,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
     refs: [["REV.21", "Revelation 21:2", "A bride adorned for her husband"], ["ZEP.3", "Zephaniah 3:17", "He will rejoice over you"]],
   },
   63: {
-    intro: "A warrior comes from Edom in red-stained garments: \"I have trodden the winepress alone.\" Then the prophet remembers \"the LORD's loving devotion\": \"In all their distress, He too was afflicted, and the Angel of His Presence saved them.\" But they rebelled and grieved His Holy Spirit. \"You, O LORD, are our Father; our Redeemer from Everlasting is Your name.\"",
+    intro: "A warrior comes from Edom with red stains on his clothes. He has fought alone to judge and to save. Then the prophet remembers how kind God had been to Israel: \"In all their distress, He too was afflicted.\" The people had turned against Him. Now they ask Him to look down again, and they call Him Father.",
     v: [
       ["63:3", "I have trodden the winepress alone", "A warrior returns with robes stained red, as if from treading grapes. He has defeated His enemies alone. Revelation 19:13-15 uses the same picture of Christ."],
       ["63:9", "In all their distress, He too was afflicted", "In all their suffering, God suffered too, and the angel of His presence saved them. He lifted and carried them all the days of old."],
@@ -832,7 +832,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
     refs: [["REV.19", "Revelation 19:13-15", "Robe dipped in blood"], ["EPH.4", "Ephesians 4:30", "Do not grieve the Holy Spirit"], ["HEB.4", "Hebrews 4:15", "He sympathizes with our weaknesses"]],
   },
   64: {
-    intro: "\"If only You would rend the heavens and come down.\" From ancient times no eye has seen a God besides Him, who acts for those who wait for Him. \"Each of us has become like something unclean, and all our righteous acts are like filthy rags.\" \"But now, O LORD, You are our Father; we are the clay, and You are the potter.\"",
+    intro: "The prayer goes on. The people wish that God would tear open the sky and come down. They admit that they have sinned, and that even their good deeds are like dirty rags. Still, they belong to Him: \"But now, O LORD, You are our Father; we are the clay, and You are the potter.\" Their temple is burned, and they ask Him not to stay silent.",
     v: [
       ["64:1", "If only You would rend the heavens and come down", "Isaiah longs for God to tear open the heavens and come down, so the mountains would shake at His presence."],
       ["64:4", "No ear has perceived, no eye has seen any God besides You", "No one has ever seen or heard of a God like Him, who acts for those who wait for Him. Paul echoes this in 1 Corinthians 2:9."],
@@ -844,7 +844,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
     refs: [["1CO.2", "1 Corinthians 2:9", "No eye has seen"], ["MRK.1", "Mark 1:10", "The heavens torn open at Jesus' baptism"], ["JER.18", "Jeremiah 18:1-6", "The potter's house"]],
   },
   65: {
-    intro: "\"I was found by those who did not seek Me.\" God held out His hands all day to a rebellious people. But for His servants: \"For behold, I will create new heavens and a new earth. The former things will not be remembered.\" No more weeping, long lives, homes and vineyards enjoyed. \"Before they call, I will answer.\" \"The wolf and the lamb will feed together.\"",
+    intro: "God answers. He had held out His hands all day to people who wouldn't come. Some will be judged, but His servants will sing for joy. Then comes a great promise: \"I will create new heavens and a new earth.\" There will be long life, homes, vineyards and answered prayers, and the wolf and the lamb will eat together.",
     v: [
       ["65:1", "I was found by those who did not seek Me", "Paul applies this to the Gentiles (Romans 10:20)."],
       ["65:17", "I will create new heavens and a new earth", "God will create new heavens and a new earth, and the former troubles will not even come to mind. Revelation 21:1 picks up this hope."],
@@ -859,7 +859,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["oswalt", "motyer"] }, 
     refs: [["ROM.10", "Romans 10:20-21", "Found by those who did not seek Me"], ["REV.21", "Revelation 21:1-4", "A new heaven and a new earth"], ["2PE.3", "2 Peter 3:13", "New heavens and a new earth"]],
   },
   66: {
-    intro: "\"Heaven is My throne, and earth is My footstool. What kind of house will you build for Me?\" \"This is the one I will esteem: he who is humble and contrite in spirit, who trembles at My word.\" Zion will give birth to a nation in a day. \"As a mother comforts her son, so will I comfort you.\" God will gather all nations to see His glory, and send messengers to declare it. All flesh will come to worship.",
+    intro: "Heaven is God's throne, so no building can hold Him. He looks for a person who is humble and who takes His word seriously. Jerusalem's family will grow all at once, and God says, \"As a mother comforts her son, so will I comfort you.\" People from every nation will come and see His glory. The book ends with a sober warning.",
     v: [
       ["66:1", "Heaven is My throne", "Heaven is God's throne and earth His footstool. What house could anyone build for Him? Stephen quotes this in Acts 7:49."],
       ["66:2", "He who is humble and contrite in spirit, who trembles at My word", "God made all things. The person He looks to is the one who is humble, sorry for sin, and trembles at His word."],

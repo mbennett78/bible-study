@@ -58,7 +58,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "fensham"] },
       ["Shouts and weeping", "When the foundation of the new temple was laid, the young shouted for joy, but old men who had seen Solomon's temple wept aloud, \"the people could not distinguish the shouts of joy from the sound of weeping\" (3:12-13).", "good", ["kidner", "williamsonEN"]],
       ["The altar before the walls", "They rebuilt the altar first, in the seventh month, when they still had no temple and no city wall (3:1-3, 6). They were afraid of the people around them, and they worshiped anyway. As in Solomon's day, cedar logs came by sea from Lebanon to Joppa, this time with permission from Cyrus (3:7).", "strong", ["cam_ezr_3"]],
     ],
-    refs: [["HAG.2", "Haggai 2:3", "Does it not appear to you like nothing in comparison?"], ["PSA.136", "Psalm 136", "His lovingkindness is everlasting"], ["2CH.5", "2 Chronicles 5:13", "The same praise at Solomon's temple"]],
+    refs: [["HAG.2", "Haggai 2:3", "Does it not appear to you like nothing in comparison?"], ["PSA.136", "Psalm 136", "His loving devotion endures forever"], ["2CH.5", "2 Chronicles 5:13", "The same praise at Solomon's temple"]],
   },
   4: {
     intro: "The enemies of Judah offer to help build, but Zerubbabel refuses. They then discourage the people, hire counselors against them, and write accusations to the Persian kings. The chapter jumps ahead to later letters under Xerxes and Artaxerxes, when opponents stopped work on the city walls. Then it returns: the temple work stops until the second year of Darius.",
@@ -102,7 +102,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "fensham"] },
     refs: [["PRO.21", "Proverbs 21:1", "The king's heart is a waterway in the hand of the LORD"], ["EXO.12", "Exodus 12", "The Passover"]],
   },
   7: {
-    intro: "About sixty years later, in the seventh year of Artaxerxes (458 BC), Ezra comes from Babylon. He is a priest descended from Aaron and a scribe skilled in the law of Moses. \"Ezra had set his heart to study the Law of the LORD, to practice it, and to teach.\" Artaxerxes sends him with gifts and authority to teach the law and appoint judges. Ezra praises God for His kindness.",
+    intro: "About sixty years later, in the seventh year of Artaxerxes (458 BC), Ezra comes from Babylon. He is a priest descended from Aaron and a scribe skilled in the law of Moses. \"Ezra had set his heart to study the Law of the LORD, to practice it, and to teach its statutes and ordinances in Israel.\" Artaxerxes sends him with gifts and authority to teach the law and appoint judges. Ezra praises God for His kindness.",
     v: [
       ["7:6", "The hand of the LORD his God was upon him", "A phrase repeated through Ezra and Nehemiah."],
       ["7:10", "Set his heart to study the Law of the LORD, to practice it, and to teach", "The pattern of a faithful teacher: learn it, live it, then teach it."],

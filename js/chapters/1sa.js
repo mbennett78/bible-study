@@ -69,9 +69,9 @@ export default makeBook({ lang: "Hebrew", sources, use: ["bergen", "baldwin"] },
     refs: [["LUK.1", "Luke 1:46-55", "The Magnificat"], ["LUK.2", "Luke 2:52", "Jesus grew in wisdom and stature"]],
   },
   3: {
-    intro: "\"Word of the LORD was rare.\" One night the boy Samuel hears a voice calling his name and runs to Eli three times. Eli realizes it is God and tells him to answer, \"Speak, LORD, for Your servant is listening.\" God tells Samuel of judgment on Eli's house. As Samuel grows, all Israel knows he is a prophet.",
+    intro: "In those days \"the word of the LORD was rare.\" One night the boy Samuel hears a voice calling his name and runs to Eli three times. Eli realizes it is God and tells him to answer, \"Speak, LORD, for Your servant is listening.\" God tells Samuel of judgment on Eli's house. As Samuel grows, all Israel knows he is a prophet.",
     v: [
-      ["3:1", "Word of the LORD was rare", "In those days a word from the LORD was rare and visions were few. It was a time of spiritual famine."],
+      ["3:1", "The word of the LORD was rare", "In those days a word from the LORD was rare and visions were few. It was a time of spiritual famine."],
       ["3:3", "Before the lamp of God had gone out", "Literal and symbolic: there was still hope."],
       ["3:10", "Speak, for Your servant is listening", "The LORD called the boy Samuel by name a fourth time. Taught by Eli, he answered: speak, for Your servant is listening."],
       ["3:19", "He let none of Samuel's words fall to the ground", "The LORD was with Samuel as he grew up and let none of his words fall to the ground. Everything he said from God came true."],

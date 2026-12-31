@@ -101,7 +101,7 @@ export default makeBook({ lang: "Greek", sources, use: ["towner", "knight"] }, {
     ],
     bg: [
       ["Caring for widows", "There were no pensions, so a widow without family could quickly become destitute. From the start the church cared for widows (Acts 6:1). Paul asks families to care for their own first, so the church can help those who are truly alone.", "good", ["towner", "guthrieP"]],
-      ["Honoring older people", "Respect for parents and older people was a duty in both Jewish and Roman life, and the fifth commandment asks for it (Exodus 20:12). \"A little wine instead, because of your stomach\" (5:23) was ordinary advice then. Wine was mixed with water, and doctors often recommended it.", "good", ["cam_1ti_5"]],
+      ["Honoring older people", "Respect for parents and older people was a duty in both Jewish and Roman life, and the fifth commandment asks for it (Exodus 20:12). Paul's advice to Timothy to \"use a little wine\" for his stomach (5:23) was ordinary advice then. Wine was mixed with water, and doctors often recommended it.", "good", ["cam_1ti_5"]],
     ],
     w: [["τιμή", "timē", "G5092", "honor, price", "The word means both honor and payment. \"Honor the widows\" (5:3) and \"double honor\" for elders (5:17) include practical support.", ["bdag", "knight"]]],
     refs: [["EXO.20", "Exodus 20:12", "Honor your parents"], ["DEU.25", "Deuteronomy 25:4", "Do not muzzle an ox"], ["LUK.10", "Luke 10:7", "The laborer deserves his wages"], ["JAS.1", "James 1:27", "Visit widows and orphans"]],

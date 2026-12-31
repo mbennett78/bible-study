@@ -75,7 +75,7 @@ const sources = {
 
 export default makeBook({ lang: "Hebrew", sources, use: ["waltke", "kidner"] }, {
   4: {
-    intro: "Outside Eden, Adam and Eve have two sons. Cain the farmer grows jealous when God accepts his brother Abel's offering and not his own, and he murders Abel. God marks Cain for protection even as He sends him away. Cain's line builds cities and crafts, while the chapter closes with Seth's birth and people beginning to call on the name of the LORD.",
+    intro: "Outside Eden, Adam and Eve have two sons. Cain the farmer grows angry when God accepts his brother Abel's offering and not his own, and he murders Abel. God marks Cain for protection even as He sends him away. Cain builds a city, and music and metalwork begin in his family line. The chapter closes with Seth's birth and people beginning to call on the name of the LORD.",
     v: [
       ["4:4-5", "Abel's offering and Cain's", "Abel brought \"the best portions of the firstborn of his flock\"; Cain simply brought an offering \"some of the fruit of the soil.\" Hebrews 11:4 says Abel offered \"by faith,\" so the difference lay in the heart of the worshiper, not only the kind of gift.", "scripture", ["waltke", "wenham1"]],
       ["4:7", "Sin is crouching at your door", "God warns Cain that \"sin is crouching at your door; it desires you, but you must master it.\" Sin is pictured as a wild animal waiting to pounce. The Hebrew words behind \"desires\" and \"master\" also appear in 3:16."],
@@ -751,7 +751,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["waltke", "kidner"] }, 
     refs: [["GEN.50", "Genesis 50:20", "God intended for good"], ["EPH.4", "Ephesians 4:32", "Forgiving each other"], ["ACT.7", "Acts 7:13-14", "Joseph made himself known"]],
   },
   46: {
-    intro: "Jacob sets out for Egypt. At Beersheba God speaks to him at night: \"Do not be afraid to go down to Egypt, for I will make you into a great nation there.\" Seventy members of Jacob's family are listed. Joseph meets his father in Goshen, and they weep on each other's necks.",
+    intro: "Jacob sets out for Egypt. At Beersheba God speaks to him at night: \"Do not be afraid to go down to Egypt, for I will make you into a great nation there.\" Seventy members of Jacob's family are listed. Joseph rides out in his chariot to meet his father in Goshen, puts his arms around him, and weeps.",
     v: [
       ["46:3-4", "I will go down with you", "God's presence goes with His people into a foreign land, and He promises to bring them back."],
       ["46:27", "Seventy", "The family that went down to Egypt numbered seventy. Stephen, following the Greek translation, says seventy-five (Acts 7:14), counting a few more of Joseph's descendants.", "good", ["wenham2"]],
