@@ -95,8 +95,6 @@ const breadDream = () => at("hills_night",
 /* ---------- The jars break ---------- */
 const BLAZE = 14;
 const CRASH = 3.6;
-const TORCH = prop("torch", -9, -43, 18, 47);
-const HORN = prop("horn_gideon", -4, -18, 42, 31.2);
 const SHARDS = [[-15, -26, -26, 30], [-6, -32, -10, 34], [8, -30, 14, 34], [16, -22, 28, 30], [-10, -10, -20, 14], [11, -10, 20, 14]];
 const shard = (i) => `<path d="M-8 -1 C -4 -6, 3 -7, 8 -4 L 5 2 L 1 1 L -3 5 Z" transform="rotate(${i * 50})" fill="#c4814c" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>`;
 const shards = (x, y, i) => {
@@ -106,19 +104,28 @@ const shards = (x, y, i) => {
     paint(SHARDS.map(([dx, dy, fx], n) => `<g transform="translate(${x + dx + fx} ${y + 4 + dy * 0.12})">${shard(n)}</g>`).join(""), { around: [x, y + 4], pace: "linear", held: [0, 0], at: timeline(BLAZE)([0, start - MOMENT, ...fromTo(start, start + 0.7, 6), BLAZE], (t) => { const f = Math.min(1, Math.max(0, (t - start) / 0.7)); return [0, -20 * (1 - f) - 16 * Math.sin(Math.PI * f), t < start ? 0 : 1, 0.4 + 0.6 * f]; }) }),
   ];
 };
-const JARS = [78, 174, 282, 284];
-const jarsBreak = () => [together([
-  backdrop("hills_night"),
-  ...camp(),
-  paint(shine(180, 170, 230, "#ff9d3c", 0.5), seen(BLAZE, CRASH + 0.3)),
-  paint([78, 174, 283].map((x) => shine(x, 138, 62, "#ffc96a", 0.9)).join(""), seen(BLAZE, CRASH + 0.4)),
-  // The army wakes up and runs away.
-  ...[[6, [["man_green_angry", 210, 50], ["youth_rust", 286, 44]]], [5.4, [["man_blue_angry", 246, 48], ["camel", 322, 56]]]].map(([start, two]) => walking(BLAZE, two.flatMap(([name, x, size]) => onFoot(BLAZE, name, x, 152, size, [start, start + 5], name === "camel" ? { step: 0.24 } : { still: true })), [[start, 250, 152], [start + 5, 440, 146]], { step: 0.24, hop: 3, held: [30, -1] })),
-  ...[["man_green", 36, 104], ["gideon", 132, 116], ["youth_rust", 240, 94], ["man_blue", 318, 100]].flatMap(([name, x, size], i) => [someone(name, x, { y: 197, size, loop: "" }), ...shards(x + (i === 3 ? -34 : 42), 178, i)]),
-  together([paint(JARS.map((x) => `<g transform="translate(${x} 178)">${TORCH}</g>`).join("")), paint(JARS.map((x) => flames(x, 146, 0.46)).join(""), { loop: "flicker" })], seen(BLAZE, CRASH + 0.2)),
-  together(JARS.map((x) => put("water_pitcher", x, 182, 46, still)), { held: [0, 0, 0], at: timeline(BLAZE)([0, CRASH + 0.1, CRASH + 0.1 + MOMENT, BLAZE], (t) => [0, 0, t <= CRASH + 0.1 ? 1 : 0]) }),
-  paint([[46, 132], [142, 122], [246, 140]].map(([x, y]) => `<g transform="translate(${x} ${y}) scale(.9)">${HORN}</g>`).join(""), { around: [142, 132], held: [0, 0, 1], at: timeline(BLAZE)([0, 0.8, 1.4, 2.8, 3.4, BLAZE], (t) => [0, t > 1 && t < 3 ? -4 : 0]) }),
-], shaking(BLAZE, CRASH, 2))];
+// The three men in front: [drawing, x, size, where the jar hangs, the top of the torch]. In the drawings each one
+// holds a ram's horn in one hand, and a jar (_jar) or a torch (_torch) in the other.
+const THREE = [["gideon_man", 52, 143, [88, 154], [84, 116]], ["gideon", 152, 160, [195, 174], [192, 131]], ["gideon_youth", 268, 129, [244, 177], [244, 145]]];
+const AROUND = [["gideon_man", 118, 146, 62], ["gideon_youth", 334, 158, 66]]; // two of the others, farther off
+const jarsBreak = () => {
+  const before = { held: [0, 0, 0], at: timeline(BLAZE)([0, CRASH + 0.1, CRASH + 0.1 + MOMENT, BLAZE], (t) => [0, 0, t <= CRASH + 0.1 ? 1 : 0]) };
+  const holding = (what) => [...AROUND.map(([name, x, y, size]) => put(`${name}_${what}`, x, y, size, still)), ...THREE.map(([name, x, size]) => put(`${name}_${what}`, x, 197, size, still))];
+  return [together([
+    backdrop("hills_night"),
+    ...camp(),
+    paint(shine(180, 170, 230, "#ff9d3c", 0.5), seen(BLAZE, CRASH + 0.3)),
+    // The army wakes up and runs away.
+    ...[[6, [["man_green_angry", 210, 50], ["youth_rust", 286, 44]]], [5.4, [["man_blue_angry", 246, 48], ["camel", 322, 56]]]].map(([start, two]) => walking(BLAZE, two.flatMap(([name, x, size]) => onFoot(BLAZE, name, x, 152, size, [start, start + 5], name === "camel" ? { step: 0.24 } : { still: true })), [[start, 250, 152], [start + 5, 440, 146]], { step: 0.24, hop: 3, held: [30, -1] })),
+    together(holding("jar"), before),
+    together([
+      paint(THREE.map(([, , , , [x, y]]) => shine(x, y - 10, 62, "#ffc96a", 0.9)).join("")),
+      ...holding("torch"),
+      paint(THREE.map(([, , , , [x, y]]) => flames(x, y, 0.42)).join("") + flames(132, 111, 0.18) + flames(322, 131, 0.18), { loop: "flicker" }),
+    ], seen(BLAZE, CRASH + 0.2)),
+    ...THREE.flatMap(([, , , [x, y]], i) => shards(x, Math.max(y, 178), i)),
+  ], shaking(BLAZE, CRASH, 2))];
+};
 
 const men = (list) => list.map(([name, x, size, options]) => someone(name, x, { size, ...options }));
 const PAGES = {
@@ -140,7 +147,7 @@ const PAGES = {
     { from: 12, words: "At night Gideon creeps close to the big camp with his helper. There are so many tents, and too many camels to count!", seconds: 11, parts: at("hills_night", paint(starlight(), { loop: "twinkle" }), ...camp(), put("camel", 246, 176, 58, { loop: "breathe" }), put("camel", 304, 180, 62, { loop: "breathe" }), someone("youth_rust", 36, { size: 92 }), someone("gideon", 94, { size: 114 })) },
     { from: 13, words: "He hears a man tell his friend about a dream. A loaf of bread came tumbling into the camp and knocked over a tent! “God has delivered Midian,” says the friend.", seconds: ROLLS, parts: breadDream() },
     { from: 15, words: "Now Gideon is not afraid. He bows down and worships God. Then he goes back and wakes up his men.", seconds: 10, parts: at("hills_night", paint(starlight(), { loop: "twinkle" }), paint(shine(126, 120, 100, "#cfe0ff", 0.5), { loop: "glow" }), put("gideon", 126, 194, 118, { ...still, around: [126, 194], held: [0, 0, 1, 1, 14], at: timeline(10)([0, 1, 2.6, 7.6, 9, 10], (t) => [0, 0, 1, 1, t > 2 && t < 8 ? 15 : 0]) }), someone("youth_rust", 226, { size: 94, ...LEFT })) },
-    { from: 16, words: "He gives each man a ram’s horn, and a jar with a torch hidden inside. Quietly they stand all around the camp.", seconds: 11, parts: at("hills_night", paint(starlight(), { loop: "twinkle" }), ...camp(), ...[["man_green", 40, 104, 40], ["gideon", 136, 116, 42], ["youth_rust", 244, 94, 36]].flatMap(([name, x, size, side]) => [someone(name, x, { y: 197, size }), paint(shine(x + side, 164, 20, "#ffc96a", 0.75), { loop: "glow" }), put("water_pitcher", x + side, 184, 46, still)])) },
+    { from: 16, words: "He gives each man a ram’s horn, and a jar with a torch hidden inside. Quietly they stand all around the camp.", seconds: 11, parts: at("hills_night", paint(starlight(), { loop: "twinkle" }), ...camp(), ...THREE.map(([name, x, size]) => someone(`${name}_jar`, x, { y: 197, size }))) },
     { from: 19, words: "They blow their horns and break the jars. The lights blaze! “A sword for the LORD and for Gideon!” they shout. The whole army runs away!", seconds: BLAZE, parts: jarsBreak() },
     { from: 22, words: "Gideon had only three hundred men, but God was with him. God saved His people!", seconds: 10, parts: at("desert_road_dawn", paint(shine(180, 50, 160, "#ffe9a8", 0.9), { loop: "glow" }), ...men([["man_green", 72, 108], ["young_man_joyful_rust", 126, 104], ["gideon", 190, 122], ["man_blue", 256, 106, LEFT], ["youth_rust", 308, 94, LEFT]])) },
   ],

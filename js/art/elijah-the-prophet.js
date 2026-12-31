@@ -128,8 +128,8 @@ const littleCloud = () => at("sea_of_galilee",
 const RUNS = 12;
 const rainComes = () => at(CARMEL,
   paint(shadow(0.42)),
-  walking(RUNS, [put("king_red", -154, 172, 92, { ...air, ...still }), put("chariot", -152, 192, 108, still), ...onFoot(RUNS, "horse", -70, 194, 116, [0.6, 9.4], { step: 0.24 })], [[0.6, -154, 172], [9.4, 74, 172]], { step: 0.34, hop: 1.5, held: [214, 0] }),
-  walking(RUNS, [put("elijah_staff_serious", 20, 194, 112, still)], [[0.4, 20, 194], [9, 288, 194]], { step: 0.26, hop: 5, held: [262, 0] }),
+  walking(RUNS, onFoot(RUNS, "chariot_king", -124, 194, 280, [0.6, 9.4], { step: 0.24 }), [[0.6, -124, 194], [9.4, 108, 194]], { step: 0.34, hop: 0.9, held: [220, 0] }),
+  walking(RUNS, [put("elijah_staff_serious", 20, 194, 112, still)], [[0.4, 20, 194], [9, 316, 194]], { step: 0.26, hop: 5, held: [290, 0] }),
   paint(rain, { loop: "rain" }), paint(rain, { loop: "rain", wait: 0.4 }),
 );
 

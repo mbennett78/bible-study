@@ -20,20 +20,16 @@ export const toEmmaus = () => downTheRoad(WALK, GREEN_ROAD, [["friend_gold", 92,
 export const sheepFollow = () => downTheRoad(WALK, GREEN_ROAD, [["lamb", 44, 50, 190], ["lamb", 92, 56, 197], ["lamb", 146, 54, 189], ["jesus", 238, 122]], { step: 0.6, hop: 2 });
 
 // The Ethiopian rides home, reading, and Philip runs up to the chariot (Acts 8:27-30).
-const RIDE = [["horse", 296, 118, 190], ["chariot", 206, 104, 194, [], [put("ethiopian_eunuch_questioning", 188, 163, 98, air)]]];
-export const ridesHome = () => downTheRoad(WALK, DESERT_ROAD, RIDE, { step: 0.4, hop: 0.7 });
-export const runsUp = () => downTheRoad(WALK, DESERT_ROAD, [...RIDE, ["philip_evangelist", 76, 106, 196]], { step: 0.32, hop: 2.4 });
+
+export const ridesHome = () => downTheRoad(WALK, DESERT_ROAD, [["chariot_reader", 190, 300, 196]], { hop: 0.7 });
+export const runsUp = () => downTheRoad(WALK, DESERT_ROAD, [["chariot_reader", 236, 276, 192], ["philip_evangelist", 62, 106, 196]], { step: 0.32, hop: 2.4 });
 
 // The chariot stands still by the road, and Philip climbs up and sits with the man (Acts 8:30-35).
-const ETHIOPIAN = "ethiopian_eunuch_questioning";
 const PHILIP = "philip_evangelist";
-const chariotWaits = (...people) => [backdrop("desert_bend"), put("horse", 312, 188, 118, { loop: "" }), ...people, put("chariot", 206, 196, 172, { loop: "" })];
-export const asksTheReader = () => [
-  seenFrom([180, 100, 1], [160, 104, 1.14], chariotWaits(put(ETHIOPIAN, 190, 146, 108, { ...air, flip: true, talks: true, start: 4 }), someone(PHILIP, 62, { size: 112, y: 196, talks: true }))),
-];
-const bothRide = (talks) => [put(ETHIOPIAN, 214, 143, 106, { ...air, flip: true, ...(talks === ETHIOPIAN && { talks: true }) }), put(PHILIP, 166, 150, 108, { ...air, ...(talks === PHILIP && { talks: true }) })];
-export const sitsWithHim = () => [seenFrom([180, 100, 1.05], [184, 100, 1.3], chariotWaits(...bothRide(ETHIOPIAN)))];
-export const tellsTheGoodNews = () => [seenFrom([184, 100, 1.5], [184, 100, 1.2], chariotWaits(...bothRide(PHILIP)))];
+const chariotWaits = (who) => [backdrop("desert_bend"), put(`${who}_walk_a`, 226, 196, 292, { loop: "" })];
+export const asksTheReader = () => [seenFrom([180, 100, 1], [168, 104, 1.06], [...chariotWaits("chariot_reader"), someone(PHILIP, 46, { size: 112, y: 197, talks: true })])];
+export const sitsWithHim = () => [seenFrom([180, 100, 1], [146, 84, 1.35], chariotWaits("chariot_two"))];
+export const tellsTheGoodNews = () => [seenFrom([146, 80, 1.65], [156, 88, 1.3], chariotWaits("chariot_two"))];
 
 // "So they took away the stone. Then Jesus lifted His eyes upward." (John 11:41)
 export const takeAwayTheStone = () => {
