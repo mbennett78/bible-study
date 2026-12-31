@@ -821,7 +821,7 @@ const MORE_SCENES = {
         "Two friends, Tychicus and Onesimus, carry the letter to Colossae and tell everyone the news about Paul.",
         "wilderness_desert_road",
         [
-          ["philip_evangelist_scroll", 138, 110, { comes: -1 }],
+          ["philip_evangelist", 138, 110, { comes: -1 }],
           ["young_man_standing", 216, 108, { comes: -1 }],
         ],
       ],
@@ -830,7 +830,7 @@ const MORE_SCENES = {
         "The letter is read out loud to the whole church. Then they send it on, so that another church can hear it too.",
         "home_room_2",
         [
-          ["philip_evangelist_scroll", 84, 110, { talks: true }],
+          ["philip_evangelist", 84, 110, { talks: true }],
           ["old_man_joyful", 176, 106, LEFT],
           ["young_woman_joyful_gold", 236, 106, LEFT],
           ["boy_standing", 292, 84, LEFT],
@@ -4376,7 +4376,7 @@ const MORE_SCENES = {
         "An angel of the Lord tells Philip to go south, to the desert road.",
         "hill_country_olive_fig_trees",
         [
-          ["philip_evangelist_scroll", 116, 114, { bows: true }],
+          ["philip_evangelist", 116, 114, { bows: true }],
           ["angel_standing", 244, 122, { ...LEFT, talks: true }],
         ],
         { light: 244 },
@@ -4406,7 +4406,7 @@ const MORE_SCENES = {
         "The Spirit of the Lord takes Philip away. He goes on to other towns, and he tells the good news in every one.",
         "ancient_city_street",
         [
-          ["philip_evangelist_scroll", 92, 114, { comes: -1, talks: true }],
+          ["philip_evangelist", 92, 114, { comes: -1, talks: true }],
           ["young_woman_joyful_gold", 206, 106, LEFT],
           ["man_green", 266, 108, LEFT],
           ["boy_standing", 320, 82, { ...LEFT, hops: true }],
