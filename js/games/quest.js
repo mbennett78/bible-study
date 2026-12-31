@@ -21,6 +21,7 @@
 //
 // Coins (saved per person) buy small helps in Solo and Challenge Buddy: take away two wrong
 // answers, or more time. Family games have no helps, so they stay fair.
+import { askFirst } from "../screens/ask-first.js";
 import { pick } from "../core/dom.js";
 import { SPEAKER_ON, SPEAKER_OFF } from "../core/icons.js";
 import { TRIVIA } from "./trivia-bank.js";
@@ -627,9 +628,14 @@ export function createQuest({
     dressForSeason(dlg);
     dlg.innerHTML = `<div class="q-top"><span class="q-coins" aria-label="${mine().coins} coins">🪙 <b>${mine().coins.toLocaleString()}</b></span><span class="q-title">Bible Spin</span>${sndBtn()}<button type="button" class="q-x" data-close aria-label="Close">×</button></div><div class="q-body">${html}</div>`;
     wireSnd();
-    dlg.querySelector("[data-close]").onclick = () => {
+    dlg.querySelector("[data-close]").onclick = async () => {
       // A family game keeps its place, so there's nothing to warn about.
-      if (!game || game.over || game.mode === "group" || confirm("Leave this game? It won't be saved.")) {
+      if (
+        !game ||
+        game.over ||
+        game.mode === "group" ||
+        (await askFirst("Leave this game?", "It won't be saved.", "Leave", "Keep playing"))
+      ) {
         stop();
         game = null;
         dlg.close();
@@ -1311,8 +1317,9 @@ export function createQuest({
           duelHome();
         }),
     );
-    dlg.querySelector("[data-leave]").onclick = () => {
-      if (!confirm("Leave family duels? Your name comes off the list. You can join again any time.")) return;
+    dlg.querySelector("[data-leave]").onclick = async () => {
+      const about = "Your name comes off the list. You can join again any time.";
+      if (!(await askFirst("Leave family duels?", about, "Leave"))) return;
       duels.leave().then(() => {
         save({ duelTurn: 0 });
         home();

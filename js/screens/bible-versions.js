@@ -167,6 +167,7 @@ export const setPlanVersionsLoaded = (value) => {
 
 // Settings, Reading: the list for picking their own version.
 export function initBibleVersions() {
+  document.addEventListener("look-changed", syncVersionSwitch); // the Kids' Bible keeps a version of its own
   $("#myVersion")?.addEventListener("change", (e) => {
     store.set("version", e.target.value);
     syncVersionSwitch();

@@ -1,6 +1,7 @@
 // Joseph's brothers come to Egypt for food, and he forgives them (Genesis 42 to 45).
 import { backdrop, changes, paint, put, someone, storybook } from "./picture-book.js";
 import { MOMENT, onFoot, timeline, traveling, walking } from "./real-motion.js";
+import { DESERT_ROAD, downTheRoad } from "./on-the-road.js";
 import { table } from "./scenery.js";
 
 const LEFT = { flip: true };
@@ -32,9 +33,7 @@ const bowing = (seconds, name, x, size, i, y = 194) =>
 const TRIP = 12;
 // They come into view from the left.
 const FAR = 330;
-const travels = (who) => at("wilderness_desert_road",
-  ...traveling(TRIP, [["donkey", 28 - FAR, 90, 192], ...who.map(([name, x, size]) => [name, x - FAR, size])], FAR + 22, [0.3, 10], { held: FAR }),
-);
+const travels = (who) => downTheRoad(TRIP, DESERT_ROAD, [["donkey", 46, 90, 192], ...who.map(([name, x, size]) => [name, x + 14, size])]);
 const FILLS = 12;
 const sacksFilled = () => at("egypt_hall",
   someone("joseph_egypt", 40, { size: 114 }), someone("simeon", 96, { size: 100 }),

@@ -65,6 +65,7 @@ const defaults = {
   passTabs: null, // { list: [{ book, chapter, v, used }], at }: the passages open on this device
   splitSize: null, // the split screen's notes, as shares of the screen: { tall, wide }
   splitSpots: null, // which side the split screen was moved to, for each kind of screen: { phone, duo, tall, wide, ... }: "side" or "below"
+  splitVersion: "", // the version last read beside the main one, in Two versions
   refFolded: false, // Reference & Resources put away, giving the Bible text its room
   buddyMet: false, // Buddy has introduced himself (once ever)
   place: null, // { book, chapter, v, at }: the verse they were last reading, and when; the newest wins across devices
@@ -127,6 +128,35 @@ const REVISIT_GAP_MS = 30 * 60 * 1000; // reopening within 30 minutes counts as 
 
 let state = load();
 let closed = false; // true once this person's things were taken off the device
+
+/* ---------- The Kids' Bible for a while ---------- */
+// Someone with a grown-up look can switch to the Kids' Bible and back (js/screens/kids-visit.js). It's
+// saved on this device only, apart from everything else, so their own look, place and way of reading
+// aren't touched and no other device changes. { owner, at, has: { style, last, ... } }: "has" stands in
+// for the same names in the saved data, and "at" is when it was last used.
+const VISIT_KEY = `${KEY}:kids-visit`;
+const VISIT_ENDS_AFTER = 60 * 60e3; // left alone this long, the app opens on their own Bible again
+let visit = loadVisit();
+
+function loadVisit() {
+  try {
+    const v = JSON.parse(localStorage.getItem(VISIT_KEY));
+    if (v?.has && v.owner === state.owner && Date.now() - Date.parse(v.at) < VISIT_ENDS_AFTER) return v;
+    localStorage.removeItem(VISIT_KEY);
+  } catch {
+    /* storage blocked */
+  }
+  return null;
+}
+
+function saveVisit() {
+  visit.at = new Date().toISOString();
+  try {
+    localStorage.setItem(VISIT_KEY, JSON.stringify(visit));
+  } catch {
+    /* no room: it lasts until the app closes */
+  }
+}
 
 // Fills in any settings added since the data was saved (nested objects too), then upgrades
 // it. Data saved before versioning has no dataVersion, so it starts at 1.
@@ -345,17 +375,59 @@ const startsOnNativity = () =>
   !pickedLook(state) &&
   Boolean(state.merryChristmas || !(state.setup?.shown || state.setup?.done || state.setup?.skipped));
 
+// Every entry, with the ones in "written" moved to a saved study: each answer to an entry of its own that names
+// the study it was saved with ("walk"). A marker stays behind, so no other device brings the old one back.
+function movedWith(walk, written, at) {
+  const entries = { ...(state.entries || {}) };
+  for (const id of written) {
+    const e = entries[id];
+    if (!e || e.deleted) continue;
+    if (e.text) entries[`${id}-${walk}`] = { ...e, walk };
+    entries[id] = { deleted: true, updated: at, movedTo: `${id}-${walk}` };
+  }
+  return entries;
+}
+
 export const store = {
   // A brand-new person starts on Nativity during Christmas week, until they pick a look. The
   // saved look isn't touched, so there is nothing to undo.
-  get: (k) => (k === "style" && startsOnNativity() ? "nativity" : state[k]),
+  get: (k) => {
+    if (visit && k in visit.has) return visit.has[k];
+    return k === "style" && startsOnNativity() ? "nativity" : state[k];
+  },
   set(k, v) {
+    if (visit && k in visit.has) {
+      if (k !== "style") visit.has[k] = v; // a look is chosen from their own Bible, never from here
+      saveVisit();
+      return;
+    }
     state[k] = v;
     if (k === "style") {
       state.lookPicked = true;
       state.lookPickedAt = new Date().toISOString();
     }
     save();
+  },
+  // On the Kids' Bible for a while, from a grown-up look?
+  kidsVisit: () => Boolean(visit),
+  // It opens at the chapter they're on, with its pictures moving, whatever their own look does.
+  startKidsVisit() {
+    const { last, place, passTabs, version } = structuredClone(state);
+    const has = { style: "animated", graphics: "", readMode: "study", startedPlain: false };
+    visit = { owner: state.owner, has: { ...has, last, place, passTabs, version } };
+    saveVisit();
+  },
+  // Still in use: called as the app is put away.
+  touchKidsVisit() {
+    if (visit) saveVisit();
+  },
+  endKidsVisit() {
+    visit = null;
+    try {
+      localStorage.removeItem(VISIT_KEY);
+    } catch {
+      /* storage blocked */
+    }
   },
   // Chapters read, and how many times each was opened
   isRead: (book, ch) => Boolean(state.read[`${book}.${ch}`]),
@@ -376,6 +448,7 @@ export const store = {
   },
   totalRead: () => Object.keys(state.read).length,
   recordVisit(book, ch) {
+    if (visit) return; // a child's wandering stays out of their history
     const k = `${book}.${ch}`;
     const now = new Date();
     const v = state.visits[k] || { count: 0, last: null, dates: [] };
@@ -613,14 +686,7 @@ export const store = {
       reads,
       answersKept: true, // studies saved before Dec 30, 2026 don't have this
     };
-    const entries = { ...(state.entries || {}) };
-    for (const id of written) {
-      const e = entries[id];
-      if (!e || e.deleted) continue;
-      if (e.text) entries[`${id}-${entry.id}`] = { ...e, walk: entry.id };
-      entries[id] = { deleted: true, updated: entry.ended, movedTo: `${id}-${entry.id}` };
-    }
-    state.entries = entries;
+    state.entries = movedWith(entry.id, written, entry.ended);
     state.archives = [entry, ...state.archives];
     state.pathRead = { ...state.pathRead, [pathId]: {} };
     // Un-marked everywhere, or the next backup would bring this walk back.
@@ -629,6 +695,12 @@ export const store = {
     state.pathStarted = { ...state.pathStarted, [pathId]: new Date().toISOString() };
     save();
     return entry;
+  },
+  // The same for a short Bible study, which has no chapters to check off: its answers are all there is to save.
+  archiveAnswers(id, written) {
+    const at = new Date();
+    state.entries = movedWith(`${id}-${at.getTime()}`, written, at.toISOString());
+    save();
   },
   setMode(name, on) {
     state.modes = { ...state.modes, [name]: on };
@@ -799,6 +871,7 @@ export const store = {
   // their account backup) and the new person's own comes back. Returns true if it switched.
   switchPerson(userId) {
     if (!userId || state.owner === userId) return false;
+    this.endKidsVisit();
     if (!state.owner) {
       state.owner = userId;
       save();

@@ -11,6 +11,23 @@ import { loadStrongs } from "./strongs.js";
 /* ---------- Book & chapter picker ---------- */
 const picker = $("#picker");
 
+// Names the window, with or without the way back beside it. A long name on a small phone, such as
+// "1 Thessalonians", gets a line of its own under the two buttons.
+function nameWindow(name, { back }) {
+  $("#pickerTitle").textContent = name;
+  $("#pickerBack").hidden = !back;
+  giveNameRoom();
+}
+
+// Measures the name, and moves it down if it wraps or is cut off beside the buttons.
+function giveNameRoom() {
+  const title = $("#pickerTitle"),
+    row = title.parentElement;
+  row.classList.remove("long-name");
+  const oneLine = parseFloat(getComputedStyle(title).fontSize) * 2;
+  row.classList.toggle("long-name", title.scrollWidth > title.clientWidth || title.offsetHeight > oneLine);
+}
+
 // The book picker works like a study Bible app: square tiles for every book, colored by
 // section, Old Testament then New. Tap a book for its introduction and chapters, then a
 // chapter for its verses. Typing is optional.
@@ -64,8 +81,7 @@ let pickerBookOpen = null; // the book whose chapters are showing, so Back from 
 // Step 1 of the picker: every book, as tiles.
 function pickerBooks() {
   pickerBookOpen = null;
-  $("#pickerTitle").textContent = "Books";
-  $("#pickerBack").hidden = true;
+  nameWindow("Books", { back: false });
   const here = store.get("last").book;
   const section = (t, label) =>
     `<p class="testament-title">${label}</p><div class="book-tiles">${BOOKS.filter((b) => b.testament === t)
@@ -88,8 +104,7 @@ function pickerBooks() {
 function pickerChapters(bookId) {
   const b = BOOK_BY_ID[bookId],
     intro = INTROS[bookId];
-  $("#pickerTitle").textContent = b.name;
-  $("#pickerBack").hidden = false;
+  nameWindow(b.name, { back: true });
   $("#pickerBody").innerHTML = `${
     intro
       ? `<details class="picker-intro" open><summary>About ${esc(b.name)}</summary>
@@ -110,8 +125,7 @@ function pickerChapters(bookId) {
 async function pickerVerses(bookId, chapter) {
   const b = BOOK_BY_ID[bookId];
   pickerBookOpen = bookId;
-  $("#pickerTitle").textContent = `${b.name} ${chapter}`;
-  $("#pickerBack").hidden = false;
+  nameWindow(`${b.name} ${chapter}`, { back: true });
   $("#pickerBody").innerHTML =
     `<button type="button" class="big-btn" id="pickWhole">Read all of chapter ${chapter}</button>
     <p class="testament-title">Or go to a verse</p><div class="chapter-grid" id="verseGrid"><p class="muted small-print">Loading verses…</p></div>`;
@@ -217,6 +231,7 @@ export function openPicker() {
   $("#pickerSearch").value = "";
   pickerBooks();
   if (!picker.open) picker.showModal();
+  giveNameRoom(); // it can only be measured once the window is open
 }
 
 // Straight to a chapter (and verse, like "Romans 8:28"), from any screen: quick for following a sermon.
@@ -277,8 +292,7 @@ export function initPassagePicker() {
       return;
     }
     const refs = findRefs(v);
-    $("#pickerTitle").textContent = "Find";
-    $("#pickerBack").hidden = false;
+    nameWindow("Find", { back: true });
     $("#pickerBody").innerHTML = refs.length
       ? `<div class="picker-books">${refs.map((r, i) => `<button data-i="${i}">${esc(r.name)}${r.chapter ? ` ${r.chapter}${r.verse ? `:${r.verse}` : ""}` : ""}<small>${r.chapter ? "Open" : `${BOOK_BY_ID[r.book].chapters} chapters`}</small></button>`).join("")}</div>`
       : `<p class="muted">No book matches that yet.</p>`;

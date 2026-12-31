@@ -309,6 +309,75 @@ async function quotes() {
   await ctx.close();
 }
 
+// A phone has only so much memory for pictures. While a book is open, nothing behind it is kept moving,
+// and closing the book brings everything back.
+async function nothingBehind() {
+  const { ctx, page, errors } = await start({ width: 626, height: 890 }, true);
+  await page.evaluate(() => document.querySelector(".tabbar [data-view=home]").click());
+  await page.waitForTimeout(800);
+  const behind = () =>
+    page.evaluate(
+      () => document.getAnimations().filter((a) => !a.effect.target.closest(".story-book")).length,
+    );
+  const before = await behind();
+  await openBook(page, "creation");
+  check("Behind an open book, nothing is kept moving", before > 0 && !(await behind()), `${before} before`);
+  await page.click(".story-book .ws-close");
+  await page.waitForTimeout(300);
+  const back = await page.evaluate(() => ({
+    library: getComputedStyle(document.querySelector(".story-list")).visibility,
+    onIt: Boolean(document.activeElement?.closest(".story-list")),
+  }));
+  check(
+    "Closing the book brings the library back, on the same story",
+    back.library === "visible" && back.onIt,
+    JSON.stringify(back),
+  );
+  await page.click(".story-list .ws-close");
+  await page.waitForTimeout(400);
+  check("And the pictures on the page move again", (await behind()) > before / 2, `${before} before`);
+  check("Nothing behind a book: no page errors", !errors.length, errors.join(" | "));
+  await ctx.close();
+}
+
+// A busy page can hold back or drop the "click" that follows a finger. The buttons must work without it.
+async function withoutClicks() {
+  const { ctx, page, errors } = await start({ width: 626, height: 890 }, true);
+  await openBook(page, "creation");
+  const number = () => page.textContent("#storyPage");
+  const tap = (q) => page.locator(q).tap();
+  await tap(".sb-main");
+  await tap('.sb-turn [data-turn="1"]');
+  check("One tap on Next turns one page", (await number()).startsWith("Page 2 "), await number());
+
+  await page.evaluate(() =>
+    addEventListener("click", (e) => e.target.closest(".story-book") && e.stopImmediatePropagation(), true),
+  );
+  for (let i = 0; i < 9; i++) await tap('.sb-turn [data-turn="1"]');
+  check(
+    "Next answers the finger itself, to page 11",
+    (await number()).startsWith("Page 11 "),
+    await number(),
+  );
+  await tap('.sb-turn [data-turn="-1"]');
+  check("So does Back", (await number()).startsWith("Page 10 "), await number());
+
+  const { x, y } = await page.locator('.sb-turn [data-turn="1"]').boundingBox();
+  const cdp = await ctx.newCDPSession(page);
+  const finger = (type, ...touchPoints) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints });
+  await finger("touchStart", { x: x + 20, y: y + 20 });
+  await finger("touchMove", { x: x + 20, y: y - 90 });
+  await finger("touchEnd");
+  check("A finger that slides off a button doesn't press it", (await number()).startsWith("Page 10 "));
+
+  await tap(".story-book .ws-close");
+  await page.waitForTimeout(500);
+  const { at, library } = await now(page);
+  check("Close answers too, and presses nothing in the library behind it", !at && library, `${at}`);
+  check("Fingers on the buttons: no page errors", !errors.length, errors.join(" | "));
+  await ctx.close();
+}
+
 // Some first pages share the cover's picture, and some of those pictures move by themselves.
 async function firstPages() {
   const { ctx, page, errors } = await start({ width: 820, height: 1180 }, true);
@@ -348,6 +417,8 @@ try {
     gentler(),
     quotes(),
     firstPages(),
+    nothingBehind(),
+    withoutClicks(),
   ]);
 } catch (e) {
   stopped = e;

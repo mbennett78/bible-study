@@ -2,6 +2,7 @@
 import { watchAway } from "../core/away.js";
 import { $ } from "../core/dom.js";
 import { gamePlaying } from "./games.js";
+import { leaveKidsBible } from "./kids-visit.js";
 import { showView, typingField } from "./navigation.js";
 import { reader } from "./read-aloud.js";
 import { sermonPlaying } from "./sermon-player.js";
@@ -39,6 +40,7 @@ function goHomeQuietly() {
   const typing = typingField();
   document.querySelectorAll("dialog[open]").forEach((d) => d.close());
   if (typing) document.activeElement.blur(); // puts the keyboard away; the words are kept
+  leaveKidsBible(); // an hour is up: back to their own Bible
   showView("home");
   if (!typing) switchVersion();
 }

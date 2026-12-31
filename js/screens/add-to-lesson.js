@@ -65,6 +65,16 @@ function fromDevotional(ref) {
   const { name } = keyRef(chapterOf(ref));
   return [
     heading(d.title),
+    // A study path's own focus comes first, for a part that has it.
+    ...(d.focus
+      ? [
+          heading(d.focus.title),
+          ...lessonParts(`${keyRef(d.focus.at).name}:${d.focus.verses}`),
+          words(d.focus.read),
+          ...d.focus.asks.map(([about, ask]) => question({ about, ask })),
+          ...(d.focus.outside ? [heading(d.focus.outside.title), words(d.focus.outside.read)] : []),
+        ]
+      : []),
     ...d.think.map(question),
     ...lessonParts(`${name}:${d.verse}`),
     words(d.read),

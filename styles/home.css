@@ -111,6 +111,7 @@
 .path-card .pc-meta { font-size: .78rem; color: var(--muted); }
 .path-card .pc-actions { display: flex; gap: 10px; align-items: center; margin-top: 4px; }
 .jump-row { display: flex; gap: 8px; }
+.jump-row .small { margin: 0; }
 .jump-row input {
   flex: 1;
   min-width: 0;
@@ -575,3 +576,36 @@ body:is([data-view="path"], [data-view="books"]) .read-mode { display: none; }
 
 /* Plain sides on this page: the look's own color, without its painted border */
 body[data-view="path"] .vine { visibility: hidden; }
+
+/* Short Bible studies: the way in, the list, one study, one session (js/screens/bible-studies.js) */
+.short-studies, .bs-card, .bs-list > button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+:is(.short-studies, .bs-card, .bs-list > button)::after { content: "›"; margin-left: auto; color: var(--muted); font-size: 1.7rem; line-height: 1; }
+:is(.short-studies, .bs-card) > :first-child { font-size: 1.5rem; }
+:is(.short-studies, .bs-card, .bs-list) strong { display: block; font-size: 1.1rem; }
+:is(.short-studies, .bs-card, .bs-list) small { display: block; color: var(--muted); font-size: .95rem; }
+.bs-card em { display: block; margin-top: 4px; color: var(--accent); font-size: .92rem; font-style: normal; font-weight: 700; }
+.bs-page > h1, .bs-session > h1 { margin: 6px 0 8px; }
+.bs-back { min-height: 44px; margin-top: 12px; }
+.bs-care { margin: 18px 0 0; color: var(--muted); font-size: .95rem; }
+.bs-count { margin: 14px 0 0 !important; color: var(--accent); font-weight: 700; }
+.bs-session .dv-read { margin-top: 10px; }
+.bs-line { margin: 16px 0 0 !important; }
+.bs-line b { display: block; color: var(--accent); }
+.bs-deeper { margin-top: 18px; }
+.bs-list .stage-n { flex: none; background: var(--accent); color: var(--bg); }
+.bs-deeper .sd-read { margin: 18px 0 -4px; }

@@ -1,29 +1,26 @@
 // Naaman, the commander from Aram, washes in the Jordan seven times and is healed (2 Kings 5).
-import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
+import { backdrop, inTurn, paint, put, someone, storybook, together } from "./picture-book.js";
 import { MOMENT, fromTo, onFoot, timeline, traveling, walking } from "./real-motion.js";
+import { downTheRoad, GREEN_ROAD } from "./on-the-road.js";
 
 const LEFT = { flip: true };
 const still = { loop: "" };
 const air = { shade: false };
 const at = (place, ...parts) => [backdrop(place), ...parts];
 const HOUSE = "flat_roof_home";
-const ROAD = "wilderness_desert_road";
+const ROAD = "hills_road";
 const HALL = "stone_hall";
 const INK = "#4a2c18";
 const GEHAZI = "youth_rust";
 
 /* ---------- On the road ---------- */
 const TRIP = 13;
-const FAR = 330;
 // The donkey's load rides on its back: folded fine clothes, or two sacks of earth.
 const gifts = (x) => paint(`<g stroke="${INK}" stroke-width="1.600" stroke-linejoin="round"><path d="M${x - 20} 164 q -3 -9 3 -10 h 34 q 6 1 3 10 Z" fill="#8e3b5e"/><path d="M${x - 18} 154 q -3 -8 3 -9 h 30 q 6 1 3 9 Z" fill="#3f7f8c"/><path d="M${x - 15} 145 q -3 -7 3 -8 h 24 q 6 1 3 8 Z" fill="#e3b04b"/><path d="M${x - 4} 137 L ${x - 5} 164 M${x + 5} 137 L ${x + 5} 164" stroke="#f4ead2" stroke-width="2.200"/></g>`);
 const sacks = (x) => paint(`<g stroke="${INK}" stroke-width="1.600" stroke-linejoin="round" fill="#a9825a"><path d="M${x - 19} 166 C ${x - 23} 150, ${x - 15} 142, ${x - 10} 140 L ${x - 13} 134 H ${x - 1} L ${x - 4} 140 C ${x + 2} 143, ${x + 5} 152, ${x + 1} 166 Z"/><path d="M${x - 1} 167 C ${x - 5} 152, ${x + 2} 144, ${x + 7} 142 L ${x + 4} 136 H ${x + 16} L ${x + 13} 142 C ${x + 20} 145, ${x + 23} 154, ${x + 18} 167 Z"/><path d="M${x - 12} 140 h10 M${x + 5} 142 h10" stroke="#6b4423"/></g>`);
-const loaded = (seconds, x, far, [start, end], load) =>
-  walking(seconds, [...onFoot(seconds, "donkey", x, 194, 88, [start, end]), load(x - 8)], [[start, x, 194], [end, x + far, 194]], { step: 0.72, hop: 0.8, held: [far, 0] });
-const setsOut = () => at(ROAD,
-  loaded(TRIP, 124 - FAR, FAR, [0.2, 10.8], gifts),
-  ...traveling(TRIP, [["horse", 296 - FAR, 98], ["naaman_ill", 212 - FAR, 112], ["servant_purse", 48 - FAR, 96]], FAR, [0.2, 10.8]),
-);
+const setsOut = () => downTheRoad(TRIP, GREEN_ROAD, [
+  ["donkey", 124, 88, 194, [gifts(116)]], ["horse", 296, 98], ["naaman_ill", 212, 112], ["servant_purse", 48, 96],
+], { hop: 1.2 });
 const COMES = 12;
 const comesToTheHouse = () => at(HOUSE,
   walking(COMES, [put("chariot", -60, 194, 92, still), ...onFoot(COMES, "horse", 14, 194, 90, [0.2, 5.6], { step: 0.3 })], [[0.2, -60, 194], [5.6, 34, 194]], { step: 0.36, hop: 1.2, held: [94, 0] }),
@@ -56,26 +53,24 @@ const bather = (name, shows, held) =>
   });
 const count = (n) => `<circle cx="310" cy="42" r="24" fill="#fffaf0" stroke="#7a2f5c" stroke-width="3"/><text x="310" y="53" text-anchor="middle" font-size="31" font-weight="700" fill="#7a2f5c" font-family="Georgia, 'Times New Roman', serif">${n}</text>`;
 const drops = (x) => `<g fill="#e8f8ff" stroke="#8fc9e4" stroke-width=".8">${[[-34, 6, 3], [-22, -8, 2.4], [-8, -14, 2], [9, -13, 2.4], [23, -7, 2], [35, 5, 3]].map(([dx, dy, r]) => `<path d="M${x + dx} ${LINE + dy - r * 2} q ${r * 1.4} ${r * 2.2} 0 ${r * 3} q ${-r * 1.4} ${-r * 0.8} 0 ${-r * 3} Z"/>`).join("")}</g>`;
+const DIPS = Array.from({ length: 7 }, (_, i) => FIRST + DIP * i);
+const UP = DIP * 0.62; // from going down to coming up
+// Seconds since the last time that something happened `after` going down (less than 0 before the first).
+const sinceDip = (t, after) => t - after - (DIPS.filter((goes) => goes + after <= t).pop() ?? DIPS[0]);
 const dipsSevenTimes = () => at("jordan_river",
   bather("naaman_ill", (t) => t < HEALED, 0), bather("naaman", (t) => t > HEALED, 1),
   paint(`<path d="M${X - 48} ${LINE} q 12 -4 24 0 t 24 0 t 24 0 t 24 0" fill="none" stroke="#eefaff" stroke-width="2.400" stroke-linecap="round"/><path d="M${X - 34} ${LINE + 8} q 11 -3 22 0 t 22 0 t 22 0" fill="none" stroke="#dcf2fb" stroke-width="1.600" stroke-linecap="round"/>`, { loop: "drift" }),
-  ...Array.from({ length: 7 }, (_, i) => {
-    const goes = FIRST + DIP * i;
-    const up = goes + DIP * 0.62;
-    return [
-      paint(`<ellipse cx="${X}" cy="${LINE + 2}" rx="34" ry="8" fill="none" stroke="#f4fcff" stroke-width="2.200"/>`, { around: [X, LINE + 2], held: [0, 0, 0], at: timeline(WASHES)([0, goes + 0.5, goes + 0.6, goes + 1.4, goes + 2.2, WASHES], (t) => [0, 0, t > goes + 0.55 && t < goes + 1.5 ? 0.9 : 0, t < goes + 0.7 ? 0.8 : t < goes + 1.5 ? 1.5 : 2]) }),
-      paint(drops(X), { around: [X, LINE], held: [0, 0, 0], at: timeline(WASHES)([0, up, up + MOMENT, up + 0.45, up + 0.8, WASHES], (t) => [0, t < up + 0.2 ? 4 : t < up + 0.6 ? -14 : 6, t > up && t < up + 0.6 ? 1 : 0, t < up + 0.2 ? 0.7 : 1.1]) }),
-      paint(count(i + 1), { around: [310, 42], held: [0, 0, i === 6 ? 1 : 0], at: timeline(WASHES)([0, up, up + MOMENT, up + 0.3, ...(i < 6 ? [up + DIP, up + DIP + MOMENT] : []), WASHES], (t) => [0, 0, t > up && (i === 6 || t <= up + DIP) ? 1 : 0, t < up + 0.2 && t > up ? 1.25 : 1]) }),
-    ];
-  }).flat(),
+  // Rings spread on the water as he goes down, drops fall as he comes up, and the count goes on.
+  paint(`<ellipse cx="${X}" cy="${LINE + 2}" rx="34" ry="8" fill="none" stroke="#f4fcff" stroke-width="2.200"/>`, { around: [X, LINE + 2], held: [0, 0, 0], at: timeline(WASHES)([0, ...DIPS.flatMap((goes) => [goes + 0.5, goes + 0.6, goes + 1.4, goes + 2.2]).filter((t) => t < WASHES), WASHES], (t) => { const s = sinceDip(t, 0.5); return [0, 0, s > 0.05 && s < 1 ? 0.9 : 0, s < 0.15 || s > 1.75 ? 0.8 : s < 1 ? 1.5 : 2]; }) }),
+  paint(drops(X), { around: [X, LINE], held: [0, 0, 0], at: timeline(WASHES)([0, ...DIPS.flatMap((goes) => [0, MOMENT, 0.45, 0.8].map((more) => goes + UP + more)), WASHES], (t) => { const s = sinceDip(t, UP); return [0, s < 0.2 ? 4 : s < 0.6 ? -14 : 6, s > 0 && s < 0.6 ? 1 : 0, s < 0.2 ? 0.7 : 1.1]; }) }),
+  together([inTurn(WASHES, DIPS.map((_, i) => paint(count(i + 1))), { turns: [[0, 0], ...DIPS.map((goes, i) => [goes + UP, i])], held: 6 })], { around: [310, 42], held: [0, 0, 1], at: timeline(WASHES)([0, ...DIPS.flatMap((goes) => [goes + UP, goes + UP + MOMENT, goes + UP + 0.3]), WASHES], (t) => { const s = sinceDip(t, UP); return [0, 0, s > 0 ? 1 : 0, s > 0 && s < 0.2 ? 1.25 : 1]; }) }),
 );
 
 /* ---------- Home again, and Gehazi ---------- */
 const HOME = 12;
-const goesHomeGlad = () => at(ROAD,
-  loaded(HOME, 130 - FAR, FAR, [0.2, 10], sacks), loaded(HOME, 40 - FAR, FAR, [0.2, 10], sacks),
-  ...traveling(HOME, [["horse", 304 - FAR, 96], ["naaman", 220 - FAR, 112]], FAR, [0.2, 10]),
-);
+const goesHomeGlad = () => downTheRoad(HOME, [...GREEN_ROAD].reverse(), [
+  ["donkey", 130, 88, 194, [sacks(122)]], ["donkey", 40, 88, 194, [sacks(32)]], ["horse", 304, 96], ["naaman", 220, 112],
+], { hop: 1.2 });
 const RUNS = 11;
 const gehaziRuns = () => at(ROAD,
   put("chariot", 268, 184, 92, still), put("horse", 338, 184, 90, { loop: "nod" }), someone("naaman", 196, { size: 112, ...LEFT }),
@@ -95,7 +90,7 @@ const PAGES = [
   { from: 11, words: "Naaman is angry! He thought Elisha would come out and pray for him. The rivers at home are better, he says, and off he goes.", seconds: STOMPS, parts: goesAwayAngry() },
   { from: 13, words: "But his servants talk to him kindly. If it were something hard, he would do it. So why not just wash and be clean?", seconds: 11, parts: at(ROAD, someone("servant_purse", 82, { size: 100 }), someone("servant_empty_hands", 142, { size: 102 }), someone("naaman_sad", 242, { size: 118, ...LEFT })) },
   { from: 14, words: "So Naaman goes down into the Jordan River. One, two, three, four, five, six, seven times he dips in the water!", seconds: WASHES, parts: dipsSevenTimes() },
-  { from: 14, words: "His skin is well again, as smooth as the skin of a little child! He is clean.", seconds: 10, parts: at("nile_bank", someone("servant_empty_hands", 82, { size: 102 }), someone("naaman", 180, { size: 126 }), someone("servant_purse", 276, { size: 100, ...LEFT })) },
+  { from: 14, words: "His skin is well again, as smooth as the skin of a little child! He is clean.", seconds: 10, parts: at("river_bank", someone("servant_empty_hands", 82, { size: 102 }), someone("naaman", 180, { size: 126 }), someone("servant_purse", 276, { size: 100, ...LEFT })) },
   { from: 15, words: "Naaman hurries back to Elisha. Now he knows that “there is no God in all the earth except in Israel.”", seconds: 11, parts: at(HOUSE, someone("elisha", 124, { size: 118 }), someone("naaman", 232, { size: 118, ...LEFT })) },
   { from: 16, words: "He wants to give Elisha a gift to thank him. “I will not accept it,” Elisha says.", seconds: 11, parts: at(HOUSE, someone("elisha", 104, { size: 118 }), put("silver_coins", 172, 194, 40, still), someone("naaman", 246, { size: 118, ...LEFT })) },
   { from: 17, words: "Naaman takes some earth from Israel home with him. From now on he will worship only the LORD. “Go in peace,” Elisha says.", seconds: HOME, parts: goesHomeGlad() },

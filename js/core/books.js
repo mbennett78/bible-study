@@ -73,3 +73,41 @@ export const BOOK_BY_ID = Object.fromEntries(BOOKS.map((b) => [b.id, b]));
 export const chapterName = (book, chapter) =>
   `${book === "PSA" ? "Psalm" : BOOK_BY_ID[book].name} ${chapter}`;
 export const TOTAL_CHAPTERS = BOOKS.reduce((n, b) => n + b.chapters, 0); // 1189
+
+// Shorter names for the longest ones, for when the top bar has no room for the whole name.
+const BRIEF = [
+  ["Deuteronomy", "Deut"],
+  ["Chronicles", "Chron"],
+  ["Ecclesiastes", "Eccles"],
+  ["Song of Songs", "Songs"],
+  ["Lamentations", "Lam"],
+  ["Corinthians", "Cor"],
+  ["Philippians", "Phil"],
+  ["Colossians", "Col"],
+  ["Thessalonians", "Thess"],
+  ["Revelation", "Rev"],
+  ["Zephaniah", "Zeph"],
+  ["Zechariah", "Zech"],
+  ["Leviticus", "Lev"],
+  ["Nehemiah", "Neh"],
+  ["Ephesians", "Eph"],
+  ["Galatians", "Gal"],
+  ["Philemon", "Phlm"],
+  ["Proverbs", "Prov"],
+  ["Jeremiah", "Jer"],
+  ["Ezekiel", "Ezek"],
+  ["Numbers", "Num"],
+  ["Genesis", "Gen"],
+  ["Matthew", "Matt"],
+  ["Hebrews", "Heb"],
+  ["Habakkuk", "Hab"],
+  ["Obadiah", "Obad"],
+  ["Timothy", "Tim"],
+  ["Psalms", "Ps"],
+  ["Samuel", "Sam"],
+  ["Romans", "Rom"],
+  ["Joshua", "Josh"],
+  ["Judges", "Judg"],
+  ["Exodus", "Exod"],
+];
+export const briefName = (name) => BRIEF.reduce((n, [whole, brief]) => n.replace(whole, brief), name);

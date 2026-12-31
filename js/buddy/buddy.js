@@ -358,6 +358,7 @@ export function createBuddy({
   // Where he stands. Until someone moves him: the side the app suggests (away from the corner
   // friend), and how far down (0 = top of the free space, 1 = bottom). Once they've dragged him,
   // he floats exactly where they put him: { side: "free", x, y }, each 0 to 1 of the free space.
+  // On a toolbar it's { side: "bar", on, x, y }: which one, and where the finger let go, 0 to 1 of the screen.
   let saved = null;
   try {
     saved = JSON.parse(localStorage.getItem(SPOT_KEY));
@@ -388,8 +389,62 @@ export function createBuddy({
     const rail = isRail ? { right: tr.right, top: lastBtn + 12, bottom: innerHeight - 10 } : null;
     return { top, bottom: Math.max(top + el.offsetHeight, bottom), left, rail };
   }
+  // The part of the screen that's clear of the notch and the rounded corners.
+  const clear = document.createElement("div");
+  clear.className = "buddy-clear";
+  document.body.append(clear);
+  // The toolbars he can sit on: the top bar, a phone's bottom buttons, the iPad's side menu.
+  // While reading they slide away, so where they belong is worked out without the slide.
+  function toolbars() {
+    const all = {};
+    for (const q of [".topbar", ".tabbar"]) {
+      const bar = document.querySelector(q);
+      if (!bar || getComputedStyle(bar).display === "none") continue;
+      const r = bar.getBoundingClientRect(),
+        slid = parseFloat(getComputedStyle(bar).translate.split(" ")[1]) || 0;
+      const name = q === ".topbar" ? "top" : r.height >= innerHeight * 0.5 ? "side" : "bottom";
+      if (r.height) all[name] = { left: r.left, right: r.right, top: r.top - slid, bottom: r.bottom - slid };
+    }
+    return all;
+  }
+  // Which toolbar he was dropped on, if any: the finger is on it, or it's under half of him.
+  function barUnder(r, x, y) {
+    const share = (b) =>
+      (Math.max(0, Math.min(r.right, b.right) - Math.max(r.left, b.left)) *
+        Math.max(0, Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top))) /
+      (r.width * r.height);
+    const touched = (b) => x >= b.left && x <= b.right && y >= b.top && y <= b.bottom;
+    const found = Object.entries(toolbars()).filter(([, b]) => touched(b) || share(b) >= 0.5);
+    return found.sort((a, b) => touched(b[1]) - touched(a[1]) || share(b[1]) - share(a[1]))[0]?.[0];
+  }
+  // Sets him on a toolbar: small, whole, and as close as he fits to where he was put.
+  function placeOnBar(bar) {
+    el.classList.remove("in-rail");
+    el.classList.add("on-bar");
+    el.dataset.bar = spot.on;
+    const c = clear.getBoundingClientRect(),
+      w = el.offsetWidth,
+      h = el.offsetHeight;
+    // Between two edges, or in the middle when there isn't room for him.
+    const fit = (at, from, to, size) =>
+      to - from < size ? (from + to - size) / 2 : clamp(at - size / 2, from, to - size);
+    const left = fit(spot.x * innerWidth, Math.max(bar.left, c.left), Math.min(bar.right, c.right), w),
+      top = fit(spot.y * innerHeight, Math.max(bar.top, c.top), Math.min(bar.bottom, c.bottom), h);
+    el.style.left = `${clamp(left, 0, innerWidth - w)}px`;
+    el.style.top = `${clamp(top, 0, innerHeight - h)}px`;
+    el.style.right = "";
+    el.classList.toggle("on-right", left + w / 2 > innerWidth / 2);
+    placeSay();
+  }
   // Puts him in his place on the screen.
   function place() {
+    el.classList.toggle("put", Boolean(saved)); // somewhere they chose
+    if (spot.side === "bar") {
+      const bar = toolbars()[spot.on];
+      if (bar) return placeOnBar(bar);
+    }
+    el.classList.remove("on-bar");
+    delete el.dataset.bar;
     const b = bounds(),
       h = el.offsetHeight || 84;
     // Bigger, he doesn't fit in the iPad's side menu.
@@ -397,6 +452,7 @@ export function createBuddy({
     if (!saved) spot = { side: inMenu ? "rail" : defaultSide(), y: wanderY ?? 1 };
     // On iPad he lives in the side menu (out of the page entirely), unless he's been moved.
     let side = spot.side === "rail" && !inMenu ? defaultSide() : spot.side;
+    if (side === "bar") side = "free"; // that toolbar isn't on this screen (a folded phone, say)
     if (side === "rail") {
       const span = Math.max(0, b.rail.bottom - b.rail.top - h);
       el.style.top = `${b.rail.top + clamp(spot.y, 0, 1) * span}px`;
@@ -602,10 +658,20 @@ export function createBuddy({
   el.addEventListener("pointermove", (e) => {
     if (!drag) return;
     if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return;
-    drag.moved = true;
-    el.classList.add("dragging");
-    const b = bounds();
-    el.style.top = `${clamp(drag.top + e.clientY - drag.y, b.rail ? 0 : b.top, (b.rail ? innerHeight : b.bottom) - el.offsetHeight)}px`;
+    if (!drag.moved) {
+      // Picked up off a toolbar, he's his own size again, still under the finger.
+      const small = el.classList.contains("on-bar"),
+        w = el.offsetWidth,
+        h = el.offsetHeight;
+      drag.moved = true;
+      el.classList.remove("on-bar");
+      el.classList.add("dragging");
+      if (small) {
+        drag.left -= (el.offsetWidth - w) * clamp((drag.x - drag.left) / w, 0, 1);
+        drag.top -= (el.offsetHeight - h) * clamp((drag.y - drag.top) / h, 0, 1);
+      }
+    }
+    el.style.top = `${clamp(drag.top + e.clientY - drag.y, 0, innerHeight - el.offsetHeight)}px`;
     el.style.left = `${clamp(drag.left + e.clientX - drag.x, 0, innerWidth - el.offsetWidth)}px`;
     el.style.right = "";
   });
@@ -616,13 +682,23 @@ export function createBuddy({
     drag = null;
     el.classList.remove("dragging");
     if (!was.moved) {
-      if (e.type === "pointerup") tapped();
+      if (e.type === "pointerup" && !pressUnder(e)) tapped();
       return;
     }
+    const on = barUnder(r, e.clientX, e.clientY);
     const b = bounds(),
       part = (at, from, to) => clamp((at - from) / Math.max(1, to - from), 0, 1);
-    // Dropped on the iPad's side menu, he rests there again; anywhere else, he stays put.
-    if (b.rail && r.left + r.width / 2 < b.rail.right)
+    // Dropped in the empty part of the iPad's side menu, he rests there at his usual size there. On
+    // any other toolbar he sits small, right where he's put. Anywhere else, he stays put.
+    const roomy = document.documentElement.dataset.buddySize !== "big";
+    if (on && !(on === "side" && roomy && r.top + r.height / 2 > b.rail.top))
+      spot = {
+        side: "bar",
+        on,
+        x: clamp(e.clientX / innerWidth, 0, 1),
+        y: clamp(e.clientY / innerHeight, 0, 1),
+      };
+    else if (on === "side")
       spot = { side: "rail", y: part(r.top, b.rail.top, b.rail.bottom - el.offsetHeight) };
     else {
       el.classList.remove("in-rail"); // his size out here, not his size in the menu
@@ -640,6 +716,33 @@ export function createBuddy({
     }
     place();
   };
+  // On a toolbar, a tap on his face is for him. A tap on the rest of him goes to the button he's
+  // sitting on, so every button still works. Says whether it did.
+  function pressUnder(e) {
+    if (!el.classList.contains("on-bar")) return false;
+    const f = el.querySelector(".buddy-head").getBoundingClientRect(),
+      near = 3;
+    if (
+      e.clientX > f.left - near &&
+      e.clientX < f.right + near &&
+      e.clientY > f.top - near &&
+      e.clientY < f.bottom + near
+    )
+      return false;
+    el.style.visibility = "hidden";
+    const under = document.elementFromPoint(e.clientX, e.clientY)?.closest("button, a, select, input");
+    el.style.visibility = "";
+    if (!under || under.disabled) return false;
+    if (under.matches("select, input")) {
+      under.focus();
+      try {
+        under.showPicker?.();
+      } catch {
+        /* it has the focus, so it's one more tap */
+      }
+    } else under.click();
+    return true;
+  }
   el.addEventListener("pointerup", drop);
   el.addEventListener("pointercancel", drop);
   // Keyboard and screen readers: Enter or Space opens the chat (the pointer handlers cover taps).

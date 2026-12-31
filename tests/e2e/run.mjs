@@ -6,6 +6,10 @@
 import { spawn } from "node:child_process";
 import { readdirSync } from "node:fs";
 
+// The ones that take minutes. They go first, in this order, so each of the four machines gets one.
+const LONGEST = ["storyfull", "returns", "movingstory", "touroffer"];
+const turn = (name) => (LONGEST.includes(name) ? LONGEST.indexOf(name) : LONGEST.length);
+
 const folder = new URL(".", import.meta.url).pathname;
 const args = process.argv.slice(2);
 const picked = args.filter((a) => !a.startsWith("--part="));
@@ -17,6 +21,7 @@ const names = readdirSync(folder)
   .filter((f) => f.endsWith(".mjs") && !["harness.mjs", "run.mjs"].includes(f))
   .map((f) => f.slice(0, -4))
   .filter((name) => !picked.length || picked.includes(name))
+  .sort((a, b) => turn(a) - turn(b))
   .filter((_, i) => i % parts === part - 1);
 
 const run = (name) =>

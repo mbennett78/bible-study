@@ -34,8 +34,11 @@
 | `styles/` | One style file per feature. `base.css` sets the color variables, `looks.css` holds the looks (themes), and `layout.css` loads last because it adjusts the others |
 | `js/config.js` | Deploy settings (`window.BIBLE_CONFIG`), loaded before everything else |
 | `js/app.js` | Starts the app: signs the person in, sets up each screen in order, opens the last chapter |
+| `js/preload.js` | Asks for every startup file at once, so the first opening is quick. `npm run preloads` rebuilds its list |
 | `js/screens/` | One file per page or feature. Each file's first line says what it does, and its `init…()` function connects its buttons |
 | `js/core/dom.js`, `js/core/icons.js`, `js/core/richtext.js`, `js/core/swipe.js` | Small shared helpers: finding elements, icons, formatted notes, swiping a row |
+| `js/screens/back-button.js` | The browser's Back button: one step back inside the app, and out of it only from Home |
+| `js/screens/ask-first.js` | The app's own "are you sure?" window |
 | `js/core/away.js` | When the app has been left alone long enough to go back to Home |
 | `js/core/store.js` | Saved data: defaults, versioned migrations, safety copy, per-person split |
 | `js/core/auth.js` | Supabase wrapper: sign-in, codes and links, passwords, family key, backups |
@@ -52,6 +55,7 @@
 | `js/games/trivia.js`, `js/games/trivia-bank*.js` | Question selection and the question bank (each tied to a verse) |
 | `js/games/checks.js`, `js/checks/` | Quick check questions, one file per book, loaded on demand |
 | `js/content/devotionals.js`, `js/devotionals/`, `js/screens/devotional.js` | The devotional under a chapter: its questions, one file per book, loaded on demand, and the page that saves the answers |
+| `js/content/bible-studies.js`, `js/screens/bible-studies.js` | The short Bible studies: their words, and their pages on the Bible study page |
 | `js/content/part-devotionals.js`, `js/screens/study-devotionals.js` | One devotional for each part of the four studies, answered on the Bible study page, and "My answers in this study" |
 | `js/screens/split-writing.js` | Writing notes and journal entries in the split screen |
 | `js/content/verse-notes.js`, `js/verses/` | Verse-by-verse notes and views, one file per book, loaded on demand |
@@ -75,6 +79,7 @@
 | `js/content/teachers.js`, `js/content/teacher-videos.js` | The video library: its shelves of teachers, and which video is about which passage (loaded on demand) |
 | `js/screens/songs.js`, `js/content/songs.js`, `js/content/song-words.js` | Songs and radio: songs by chapter and topic, favorites, kids' songs and stations, with the words of old hymns loaded on demand |
 | `js/screens/kids-look.js`, `js/content/kids-videos.js`, `styles/kids-look.css` | The lighter app in the For kids look: its Stories tab, its Reference & Resources, and cartoons by chapter |
+| `js/screens/kids-visit.js` | The Kids' Bible for a while: switching to it and back from the Adult or Kids menu at the top, with a grown-up look, place and way of reading kept in `js/core/store.js` |
 | `js/games/seasons.js`, `js/games/seasons/`, `js/games/season-art.js` | The games through the year: when each season runs, its questions (loaded only in season) and its artwork |
 | `js/screens/settings-layout.js` | Settings as a short list of buttons, each opening its own page, and the Find box |
 | `js/screens/resolution.js` | An optional New Year's resolution, shown only around the new year |
@@ -155,7 +160,8 @@ backup and export.
   imported `let` can only be changed by the file that owns it.
 - Browser tests use fixed waits in places. Moving them to `@playwright/test` with
   auto-waiting assertions would make them faster and less timing-sensitive.
-- With no build step, a first visit fetches about 150 small files (about 1 MB). After that the service
+- With no build step, a first visit fetches about 250 small files (under 2 MB), asked for all at once
+  by `js/preload.js`. After that the service
   worker opens the app from the device. Loading the games only when they are opened would trim the
   first visit further.
 - Verse-by-verse notes sit one book to a file (`js/verses`), and each book loads only when it is

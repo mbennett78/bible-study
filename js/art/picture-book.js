@@ -3,6 +3,7 @@
 // someone reads. Phones fetch only the pictures of the story on the screen, when it comes near.
 // styles/picture-book.css does the moving; without it, the book rests open at one still page.
 
+import { actTogether } from "./acting.js";
 import { FACES } from "./faces.js";
 import { LIVING_PLACES } from "./living-places.js";
 import { tear } from "./scenery.js";
@@ -12,14 +13,17 @@ import { tear } from "./scenery.js";
 const POSES = new Set(["daniel_worried", "goliath", "lion_fierce", "lion_calm"]);
 // These hold two: eyes open, eyes closed. So does every worried or sad face, "<name>_sad".
 const TWO_POSES = new Set([
-  "naaman", "naaman_ill", "naaman_angry", "joseph_egypt_serious", "paul_angry", "paul_blind", "fox", "ox", "pig_adult", "piglet", "cow_thin", "man_green_angry", "isaiah", "nicodemus", "abraham", "adam", "adam_bare", "eve_bare", "eve_with_fruit", "adam_skins", "eve_skins", "eve_empty_hands", "angel", "camel", "cow", "daniel", "daniel_afraid", "daniel_joyful", "daniel_kneeling", "daniel_standing", "daniel_troubled", "david", "deborah", "donkey", "donkey_worried", "donkey_foal", "elder_red", "father_red", "rich_young_man", "elijah", "elisha", "gideon", "gideon_worried", "esther", "ethiopian_eunuch", "eve", "goat", "horse", "isaac", "jacob", "jesus", "jesus_boy", "jesus_manger", "job", "job_kneeling", "john_the_baptist", "jonah", "joseph", "joseph_colorful_coat", "joseph_egypt", "joshua", "joshua_angry", "joshua_puzzled", "king_red", "king_red_angry", "lamb", "leah", "lion", "man_blue", "man_blue_angry", "man_green", "mary", "mary_magdalene", "mordecai_royal", "moses", "moses_written_tablets", "noah", "paul", "peter", "peter_open", "queen_of_sheba", "rachel", "rebekah", "ruth", "samuel_boy", "sarah", "saul_angry", "solomon", "timothy", "whale", "youth_rust",
+  "david_ready", "job_sick_kneeling", "wise_man_green", "wise_man_red",
+  "noah_calm", "noah_nervous", "noah_angry", "noahs_wife_calm", "noahs_wife_nervous", "noah_son_blue_calm", "noah_son_blue_nervous", "noah_son_blue_frightened", "noah_daughter_teal_calm", "noah_daughter_teal_nervous", "noah_son_gold_calm", "noah_son_gold_nervous", "noah_son_gold_embarrassed", "noah_daughter_rose_calm", "noah_daughter_rose_nervous", "noah_son_green_calm", "noah_son_green_nervous", "noah_son_green_frightened", "noah_daughter_green_calm", "noah_daughter_green_nervous", "david_frightened", "david_nervous", "esther_frightened", "esther_nervous", "mary_nervous", "mary_frightened",
+  "naaman", "naaman_ill", "naaman_angry", "joseph_egypt_serious", "paul_angry", "paul_blind", "fox", "ox", "pig_adult", "piglet", "cow_thin", "man_green_angry", "isaiah", "nicodemus", "abraham", "adam", "adam_bare", "eve_bare", "eve_with_fruit", "adam_skins", "eve_skins", "eve_empty_hands", "angel", "camel", "camel_saddled", "cow", "daniel", "daniel_afraid", "daniel_joyful", "daniel_kneeling", "daniel_standing", "daniel_troubled", "david", "deborah", "donkey", "donkey_saddled", "donkey_worried", "donkey_foal", "elder_red", "father_red", "rich_young_man", "elijah", "elisha", "gideon", "gideon_worried", "esther", "ethiopian_eunuch", "eve", "goat", "horse",
+  "paul_riding", "isaac", "jacob", "jesus", "jesus_boy", "jesus_manger", "job", "job_kneeling", "john_the_baptist", "jonah", "jonah_angry", "joseph", "joseph_colorful_coat", "joseph_egypt", "joshua", "joshua_angry", "joshua_puzzled", "king_red", "king_red_angry", "lamb", "leah", "lion", "man_blue", "man_blue_angry", "man_green", "mary", "mary_magdalene", "mordecai_royal", "king_arm_out", "king_holding_scepter", "moses", "moses_written_tablets", "noah", "paul", "peter", "peter_open", "queen_of_sheba", "rachel", "rebekah", "ruth", "samuel_boy", "sarah", "saul_angry", "solomon", "solomon_arm_out", "king_red_arm_out", "timothy", "whale", "youth_rust",
 ]);
 // Drawn from the waist up, so they stand at the very front, cut off by the edge of the scene.
 const HALF = new Set(["deborah", "hannah", "leah", "mary_magdalene", "miriam", "naomi", "rachel", "rebekah", "ruth", "sarah"]);
 
 // Small movements that these always have, so no page is quite still: animals shift their feet and nod,
 // plants stir in the wind, hanging grapes swing. Any other movement a page asks for comes first.
-const ANIMALS = new Set(["camel", "cow", "donkey", "donkey_foal", "fox", "goat", "horse", "lamb", "ox", "pig_adult", "piglet"]);
+const ANIMALS = new Set(["camel", "camel_saddled", "cow", "donkey", "donkey_saddled", "donkey_foal", "fox", "goat", "horse", "lamb", "ox", "pig_adult", "piglet"]);
 const PLANTS = new Set(["fig_tree", "fig_tree_leaves", "fruit_tree", "grapevine_growing", "grass", "olive_tree", "palm_tree", "papyrus_reeds", "wheat_and_barley", "wildflowers"]);
 const movement = (name, loop) => {
   if (ANIMALS.has(name) && loop === "breathe") return "nod";
@@ -36,6 +40,7 @@ const pose = ([x = 0, y = 0, opacity = 1, scale = 1, turn = 0, waterline]) =>
 
 // One picture on a page, standing at (x, y) in the 360 x 200 scene, `size` tall.
 // Options: flip (face the other way), loop (a small movement of its own, see picture-book.css),
+// small (less than its size, in a strip: see inTurn),
 // wait (seconds before it, so a crowd doesn't move as one), still (hold the first pose), shade
 // asleep (hold the closed eyes), shade (false for things in the air), wide (for the 480 x 400 places), and at: a timeline through the
 // page, { "percent" or "from-to": [x, y, opacity, scale, turn] }. With it: around ([x, y], the point it turns
@@ -60,6 +65,11 @@ export const paint = (svg, options = {}) => ({ svg, ...options });
 // Parts that move as one, such as a whole scene that shakes. within: shows them only inside this shape,
 // [[x, y], ...], so people can go behind a hill.
 export const together = (parts, options = {}) => ({ group: parts, ...options });
+// Drawings that take turns in one place, such as the legs of a walking animal or a door as it swings.
+// They lie side by side in one strip, so a phone has one moving piece and not one for each.
+// looks: pictures made with put(), all in one place, or drawings. turns: [[second, which look], ...];
+// every: seconds a look shows, when they go round and round. held: the look when nothing moves.
+export const inTurn = (seconds, looks, { turns, every, held = 0, ...options }) => ({ looks, turns, every, seconds, heldLook: held, ...options });
 // A painted place that fills the scene behind everyone (img/kids/place_<name>.webp).
 // hush: a sad scene, held completely still. at: a second look of the place, fading in over the first.
 export const backdrop = (place, { hush = false, ...options } = {}) => ({ place, hush, ...options });
@@ -75,14 +85,14 @@ function cheeks(name, mood) {
   return mark(mood, (x1 + x2) / 2, (y1 + y2) / 2 - apart, apart * 2.4, apart * 1.9);
 }
 
-function picture({ name, x, y, size, flip, still, asleep, shade = true, wide, loop, mood, wait = (x * 0.053) % 5 }) {
+function picture({ name, x, y, size, small, flip, still, asleep, shade = true, wide, loop, mood, wait = (x * 0.053) % 5 }) {
   const width = wide ? size * 1.2 : size;
   const box = `left:${num((x - width / 2) / 3.6)}%;top:${num((y - size) / 2)}%;width:${num(width / 3.6)}%;height:${num(size / 2)}%;`;
   const moves = movement(name, loop);
   const two = TWO_POSES.has(name) || name.endsWith("_sad");
   const poses = two || POSES.has(name) ? ` poses${two ? " two" : ""}${asleep ? " asleep" : still ? " held" : ""}` : "";
   const art = `<span class="pb-look${flip ? " flip" : ""}${poses}"><img src="img/kids/${name}.webp" alt="" loading="lazy" decoding="async" style="--wait:${-wait}s">${cheeks(name, mood)}</span>`;
-  return { box, art: `<span class="pb-move${moves ? ` do-${moves}` : ""}" style="animation-delay:${-wait}s">${art}</span>`, shade };
+  return { box, art: `<span class="pb-move${moves ? ` do-${moves}` : ""}" style="animation-delay:${-wait}s${small ? `;transform:scale(${num(small)});transform-origin:50% 100%` : ""}">${art}</span>`, shade };
 }
 
 // Shapes drawn in code, the size of the whole scene.
@@ -90,7 +100,103 @@ function picture({ name, x, y, size, flip, still, asleep, shade = true, wide, lo
 // that takes its colors from a copy on a hidden page would be empty.
 let drawn = 0;
 const ownColors = (svg) => (drawn++, svg.replace(/\bpbf\d+/g, `$&-${drawn}`));
-const scene = (svg, loop) => `<svg class="pb-move${loop ? ` do-${loop}` : ""}" viewBox="0 0 360 200" preserveAspectRatio="none" aria-hidden="true">${ownColors(svg)}</svg>`;
+const scene = (svg, loop, [x, y, w, h] = SCENE) => `<svg class="pb-move${loop ? ` do-${loop}` : ""}" viewBox="${x} ${y} ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${ownColors(svg)}</svg>`;
+
+// The space a small drawing needs, [x, y, wide, high], or the whole scene when that can't be read from it.
+// A phone keeps a picture in memory for every part that moves, so a drop of water gets one its own size.
+const SCENE = [0, 0, 360, 200];
+// A drawing that was moved, sized or turned as a whole: "translate(x y) scale(s) rotate(turn)".
+const MOVED = /^(<defs>(?:(?!<\/defs>).)*<\/defs>)?<g transform="translate\((-?[\d.]+) (-?[\d.]+)\)(?: scale\(([\d.]+)\))?(?: rotate\((-?[\d.]+)\))?"[^>]*>(.*)<\/g>$/s;
+const oneGroup = (inside) => {
+  let deep = 0;
+  for (const [, ends, closed] of inside.matchAll(/<(\/?)g\b[^>]*?(\/?)>/g)) {
+    if (!closed) deep += ends ? -1 : 1;
+    if (deep < 0) return false;
+  }
+  return deep === 0;
+};
+const PLAIN = /^(<\/?(path|circle|ellipse|rect|image|g|defs|radialGradient|linearGradient|stop)\b[^<>]*>)+$/;
+export function space(svg) {
+  const moved = svg.match(MOVED);
+  if (moved && oneGroup(moved[6])) {
+    const [mx, my, size, turn] = [Number(moved[2]), Number(moved[3]), Number(moved[4] || 1), (Number(moved[5] || 0) * Math.PI) / 180];
+    const box = space(moved[6]);
+    if (box === SCENE) return SCENE;
+    const [left, top, wide, high] = box;
+    const corners = [[left, top], [left + wide, top], [left, top + high], [left + wide, top + high]].map(([x, y]) => [mx + size * (x * Math.cos(turn) - y * Math.sin(turn)), my + size * (x * Math.sin(turn) + y * Math.cos(turn))]);
+    const [xs, ys] = [corners.map(([x]) => x), corners.map(([, y]) => y)];
+    return [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)];
+  }
+  // An ellipse turned about its own middle needs no more than a circle round it.
+  svg = svg.replace(/(<ellipse cx="([^"]+)" cy="([^"]+)" rx="([^"]+)" ry=")([^"]+)" transform="rotate\(-?[\d.]+ \2 \3\)"/g, (_, start, x, y, wide, high) => `${start}${Math.max(wide, high)}"`);
+  if (!PLAIN.test(svg) || /filter|class=|style=/.test(svg) || /transform="(?!rotate\(-?[\d.]+\)")/.test(svg)) return SCENE;
+  const [xs, ys] = [[], []];
+  const add = (x, y, rx = 0, ry = rx) => {
+    xs.push(x - rx, x + rx);
+    ys.push(y - ry, y + ry);
+  };
+  for (const [tag, kind] of svg.matchAll(/<(path|circle|ellipse|rect|image)\b[^>]*>/g)) {
+    const read = (name) => Number(tag.match(new RegExp(` ${name}="([^"]*)"`))?.[1]);
+    if (kind === "circle") add(read("cx"), read("cy"), read("r"));
+    if (kind === "ellipse") add(read("cx"), read("cy"), read("rx"), read("ry"));
+    if (kind === "rect" || kind === "image") {
+      const [x, y] = [read("x") || 0, read("y") || 0];
+      add(x, y);
+      add(x + read("width"), y + read("height"));
+    }
+    if (kind !== "path") continue;
+    const line = tag.match(/ d="([^"]*)"/)?.[1] || "";
+    let [px, py] = [0, 0];
+    for (const [, letter, places] of line.matchAll(/([a-z])([^a-z]*)/gi)) {
+      const turn = letter.toUpperCase();
+      const by = { M: 2, L: 2, T: 2, H: 1, V: 1, Q: 4, S: 4, C: 6, A: 7, Z: 1 }[turn];
+      if (!by) return SCENE;
+      const n = (places.match(/-?\d*\.?\d+/g) || []).map(Number);
+      const [ox, oy] = letter === turn ? [() => 0, () => 0] : [() => px, () => py]; // small letters go on from the last place
+      for (let i = 0; i + by <= n.length; i += by) {
+        const step = n.slice(i, i + by);
+        if (turn === "H" || turn === "V") [px, py] = turn === "H" ? [ox() + step[0], py] : [px, oy() + step[0]];
+        else {
+          const around = turn === "A" ? step.slice(5) : step;
+          const points = around.flatMap((_, k) => (k % 2 ? [] : [[ox() + around[k], oy() + around[k + 1]]]));
+          points.forEach(([x, y]) => add(x, y, turn === "A" ? step[0] * 2 : turn === "T" ? 12 : 0));
+          [px, py] = points.at(-1);
+        }
+        add(px, py);
+      }
+    }
+  }
+  if (/transform=/.test(svg)) { // turned about 0, 0
+    const far = Math.max(...xs.map(Math.abs)) + Math.max(...ys.map(Math.abs));
+    xs.push(-far, far);
+    ys.push(-far, far);
+  }
+  const edge = 1 + Math.max(0, ...[...svg.matchAll(/stroke-width="([\d.]+)"/g)].map(([, wide]) => wide / 2));
+  const [left, top] = [Math.min(...xs) - edge, Math.min(...ys) - edge];
+  const [wide, high] = [Math.max(...xs) + edge - left, Math.max(...ys) + edge - top];
+  return wide * high < 36000 ? [left, top, wide, high].map((n) => Number(num(n))) : SCENE;
+}
+
+function drawing({ svg, loop, at, within }) {
+  const dips = Object.values(at || {}).some((look) => look.length > 5); // a waterline is a height in the scene
+  const area = !loop && !within && !dips ? space(svg) : SCENE;
+  if (area === SCENE) return { art: scene(svg, loop) };
+  return { area, box: areaBox(area), art: scene(svg, loop, area) };
+}
+const areaBox = ([x, y, w, h]) => `left:${num(x / 3.6)}%;top:${num(y / 2)}%;width:${num(w / 3.6)}%;height:${num(h / 2)}%;`;
+
+// Drawings in turn (inTurn): a strip that is moved along behind a window.
+function strip({ looks, turns, every, seconds, heldLook }, css, { start, share, runs }) {
+  const wide = 100 / looks.length;
+  const boxes = looks.map((look) => (look.svg ? space(look.svg) : null));
+  const area = boxes[0] && [0, 1, 2, 3].map((k) => (k < 2 ? Math.min(...boxes.map((b) => b[k])) : Math.max(...boxes.map((b) => b[k - 2] + b[k])) - Math.min(...boxes.map((b) => b[k - 2]))));
+  const shown = looks.map((look, i) => `<span class="pb-window" style="left:${num(i * wide)}%;width:${num(wide)}%">${area ? scene(look.svg, "", area) : picture(look).art}</span>`).join("");
+  const slide = (i) => `transform: translateX(${num(-i * wide)}%);`;
+  if (every) css.add(`@keyframes ${css.id}-turns { ${looks.map((_, i) => `${num(i * wide)}% { ${slide(i)} }`).join(" ")} }\n[data-graphics="full"] ${css.when}.${css.id}-turns { animation: ${css.id}-turns ${num(every * looks.length)}s step-end infinite; }\n`);
+  else css.add(`@keyframes ${css.id}-turns { ${turns.map(([t, i]) => `${num(start + (share * t) / seconds)}% { ${slide(i)} }`).join(" ")} }\n[data-graphics="full"] ${css.when}.${css.id}-turns { animation: ${css.id}-turns ${runs.replace("ease-in-out", "step-end")}; }\n`);
+  const first = area ? { area, box: areaBox(area) } : picture(looks[0]);
+  return { ...first, shade: area ? false : looks[0].shade !== false, art: `<span class="pb-window"><span class="pb-strip ${css.id}-turns" style="width:${looks.length * 100}%;${slide(heldLook)}">${shown}</span></span>` };
+}
 
 // The parts of one page. Their moves become styles, given to `addCss`; start and share are the page's
 // place in the whole loop, in percent, and runs says how the moves play.
@@ -99,15 +205,18 @@ function drawParts(id, parts, addCss, { start = 0, share = 100, runs, when = "" 
     const group = item.group && drawParts(`${id}-${i}`, item.group, addCss, { start, share, runs, when }).join("");
     const place = item.place && `<img class="pb-place${item.hush ? " hush" : ""}" src="img/kids/place_${item.place}.webp" alt="" loading="lazy" decoding="async">`;
     if (place && !item.at) return place + (LIVING_PLACES[item.place]?.() || []).map(([svg, loop]) => scene(svg, loop)).join("");
-      const { box = "", art, shade } = group ? { art: group } : place ? { art: place } : item.svg ? { art: scene(item.svg, item.loop) } : picture(item);
-      const times = Object.entries(item.at || {}).sort(([a], [b]) => parseFloat(a) - parseFloat(b));
+      const { box = "", art, shade, area } = group ? { art: group } : place ? { art: place } : item.svg ? drawing(item) : item.looks ? strip(item, { id: `${id}-${i}`, when, add: addCss }, { start, share, runs }) : picture(item);
+      const looks = Object.entries(item.at || {}).sort(([a], [b]) => parseFloat(a) - parseFloat(b));
+      const times = looks.some(([, look]) => pose(look) !== pose(looks[0][1])) ? looks : []; // some only stand in another place
       if (times.length) {
         const during = (range) => range.split("-").map((n) => `${num(start + (share * n) / 100)}%`).join(", ");
         addCss(`@keyframes ${id}-${i} { ${times.map(([range, at]) => `${during(range)} { ${pose(at)} }`).join(" ")} }\n`);
         addCss(`[data-graphics="full"] ${when}.${id}-${i} { animation: ${id}-${i} ${item.pace ? runs.replace("ease-in-out", item.pace) : runs}; }\n`);
       }
-      const end = times.length ? pose(item.held || times.at(-1)[1]) : "";
-      const about = item.around ? ` transform-origin: ${num(item.around[0] / 3.6)}% ${num(item.around[1] / 2)}%;` : "";
+      const end = looks.length ? pose((times.length && item.held) || looks.at(-1)[1]) : "";
+      const [ax, ay] = item.around || (area ? [180, 192] : []);
+      const [left, top, wide, high] = area || SCENE;
+      const about = item.around || area ? ` transform-origin: ${num(((ax - left) * 100) / wide)}% ${num(((ay - top) * 100) / high)}%;` : "";
       const inside = item.within ? ` clip-path: polygon(${item.within.map(([x, y]) => `${num(x / 3.6)}% ${num(y / 2)}%`).join(", ")});` : "";
       return `<div class="pb-part ${id}-${i}${shade ? " shade" : ""}" style="${box}${end}${about}${inside}">${art}</div>`;
     });
@@ -158,13 +267,14 @@ export function storybook(chapter, name, label, pages, rest) {
   if (here.length < 2) {
     // With a single page, its words go under the picture (kidsStory in js/art/art.js reads them).
     const told = here.length ? `<!--told:${here[0].words}-->` : "";
-    return pictureBook(name, label, pages, rest) + told;
+    const acted = pages.map((page) => ({ ...page, parts: actTogether(page.parts, page.seconds) }));
+    return pictureBook(name, label, acted, rest) + told;
   }
   let css = "";
   const sheets = here.map((page, p) => {
     const id = `${name}-${p}`;
     const runs = `${page.seconds || 8}s ease-in-out both`;
-    const draw = (parts, name) => drawParts(name, parts, (line) => (css += line), { runs, when: ".now " }).join("");
+    const draw = (parts, name) => drawParts(name, actTogether(parts, page.seconds || 8), (line) => (css += line), { runs, when: ".now " }).join("");
     const inside = page.gentle
       ? `<div class="pb-told">${draw(page.parts, id)}</div><div class="pb-gentle">${draw(page.gentle, `${id}g`)}</div>`
       : draw(page.parts, id);

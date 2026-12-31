@@ -77,10 +77,12 @@ const line = `stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-li
 const place = (x, y, s, inner) => `<g transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
 
 // A wooden fishing boat; (x, y) is the middle of its rim, so people stand behind it.
-export const boat = (x, y, s = 1) => place(x, y, s, shaded(WOOD, (wood) => `<path d="M-104 -14 C -96 40, -60 48, 0 48 C 60 48, 96 40, 108 -18 C 90 -4, 60 0, 0 0 C -60 0, -90 -2, -104 -14 Z" fill="${wood}" ${line}/>
-  <path d="M-94 10 C -50 22, 50 22, 97 6 M-80 28 C -40 38, 40 38, 84 25" fill="none" stroke="#5a371f" stroke-width="1.6" opacity=".7"/><path d="M-90 4 C -48 15, 48 15, 95 0 M-86 21 C -44 32, 44 32, 90 16" fill="none" stroke="#d29a62" stroke-width="1.4" opacity=".45"/><path d="M-104 -14 C -90 -2, -60 0, 0 0 C 60 0, 90 -4, 108 -18" fill="none" stroke="#d9a266" stroke-width="4"/>`));
+export const boat = (x, y, s = 1) => place(x, y, s, `<image href="img/kids/fishing_boat.webp" x="-110" y="-24" width="224" height="76"/>`);
 // Its mast and sail, to go behind the people.
-export const sail = (x, y, s = 1) => place(x, y, s, `<path d="M0 6 V -128" stroke="#6f4424" stroke-width="6"/><path d="M4 -122 C 58 -108, 64 -60, 56 -32 L 4 -26 Z" fill="#f6ead0" ${line}/><path d="M4 -90 C 34 -84, 50 -82, 61 -80 M4 -58 C 34 -54, 48 -54, 60 -55" fill="none" stroke="#c9853c" stroke-width="4" opacity=".7"/>`);
+export const sail = (x, y, s = 1) => place(x, y, s, `<image href="img/kids/fishing_sail.webp" x="-30" y="-138" width="150" height="146"/>`);
+
+// A strip of wheat across the scene, rooted at `y`: "wheat_row" is ripe, and "wheat_green" is still growing.
+export const wheat = (y, kind = "wheat_row", high = 96) => `<image href="img/kids/${kind}.webp" x="-6" y="${y - high}" width="372" height="${high}" preserveAspectRatio="none"/>`;
 
 // Painted waves to go in front of a boat, on the painted storm_sea or calm_sea.
 export const waves = (kind, y = 158) => `<image href="img/kids/${kind}.webp" x="-28" y="${y}" width="416" height="76" preserveAspectRatio="none"/>`;
@@ -90,8 +92,16 @@ export const rain = Array.from({ length: 2 }, (_, half) =>
   Array.from({ length: 34 }, (_, i) => `<path d="M${(i * 67) % 372} ${((i * 41) % 200) - half * 200} l-3 ${11 + (i % 4) * 2}"/>`).join(""),
 ).join("").replace(/^/, '<g stroke="#dcebf7" stroke-width="1.3" stroke-linecap="round" opacity=".6">') + "</g>";
 
-// A goat-hair tent, open at the front.
-export const tent = (x, y, s = 1) => place(x, y, s, shaded(["#a98058", "#8d6748", "#64452e"], (hair) => `<path d="M-78 0 L -58 -66 C -30 -92, 30 -92, 58 -66 L 78 0 Z" fill="${hair}" ${line}/><path d="M-30 0 C -24 -40, -10 -62, 0 -76 C 10 -62, 24 -40, 30 0 Z" fill="#4e3527"/><path d="M-58 -66 L -46 0 M58 -66 L 46 0" stroke="#b98d5c" stroke-width="5" opacity=".7"/>`));
+// Aaron's staff in the morning, with leaves, pink and white blossoms and ripe almonds (Numbers 17:8).
+export const buddingStaff = (x, y) => {
+  const leaf = (at, side) => `<path transform="translate(0 ${at}) scale(${side} 1)" d="M2 0 C 8 -10, 18 -11, 23 -6 C 17 1, 9 3, 2 0 Z" fill="#7fa650" stroke="#44602c" stroke-width="1"/>`;
+  const bloom = (dx, at) => `<g transform="translate(${dx} ${at})">${[0, 72, 144, 216, 288].map((turn) => `<ellipse transform="rotate(${turn})" cy="-4.6" rx="3.4" ry="4.4" fill="#fdeef0" stroke="#d58fa0" stroke-width=".8"/>`).join("")}<circle r="2.3" fill="#e9b64a"/></g>`;
+  const almond = (dx, at, turn) => `<ellipse transform="translate(${dx} ${at}) rotate(${turn})" rx="3.6" ry="6" fill="#c98f52" stroke="#6b4020" stroke-width="1"/>`;
+  return shine(x, y - 66, 74, "#fff3c4", 0.8) + place(x, y, 1.1, `<ellipse cx="0" cy="0" rx="22" ry="4" fill="#3a2414" opacity=".25"/><path d="M0 0 C 2 -30, -3 -60, 1 -96 C 3 -116, 22 -116, 20 -100" fill="none" stroke="#5a371f" stroke-width="8" stroke-linecap="round"/><path d="M0 0 C 2 -30, -3 -60, 1 -96 C 3 -116, 22 -116, 20 -100" fill="none" stroke="#a9713f" stroke-width="5" stroke-linecap="round"/>${leaf(-34, 1)}${leaf(-46, -1)}${leaf(-62, 1)}${leaf(-76, -1)}${leaf(-92, 1)}${leaf(-100, -1)}${almond(-9, -34, 20)}${almond(11, -50, -24)}${almond(-11, -64, 24)}${bloom(7, -40)}${bloom(-9, -52)}${bloom(9, -72)}${bloom(-8, -86)}${bloom(4, -108)}<path d="M-20 1 q 6 -9 13 -6 q 7 -6 13 0 q 8 -2 12 6 Z" fill="#a9977f" stroke="#5b3a1e" stroke-width="1.2"/>`);
+};
+
+// A painted tent, open at the front; `night` dims it for a dark scene.
+export const tent = (x, y, s = 1, night = false) => place(x, y, s, `<ellipse cx="0" cy="-3" rx="78" ry="6" fill="#3a2414" opacity=".2"/><image href="img/kids/tent.webp" x="-80" y="-114" width="160" height="119"${night ? ' style="filter:brightness(.62) saturate(.85)"' : ""}/>`);
 
 // Goliath after he falls facedown (1 Samuel 17:49), seen from behind his feet: the soles of his sandals,
 // his cape over his back, his arms flung out and the back of his helmet. x, y: between his feet.
@@ -114,7 +124,7 @@ export const cityWall = (x, y, w = 200, h = 84, gate = true) => {
 };
 
 // An altar of rough stones.
-export const altar = (x, y, s = 1) => place(x, y, s, shaded(["#c2b5a2", "#a89a88", "#7d7062"], (stone) => `<path d="M-40 0 L -36 -40 L 36 -40 L 40 0 Z" fill="${stone}" ${line}/><path d="M-38 -20 h76 M-14 -40 v20 M14 -40 v20 M-24 -20 v20 M2 -20 v20 M24 -20 v20" stroke="${INK}" stroke-width="1.6" opacity=".7"/><path d="M-32 -44 h64 M-26 -50 h52" stroke="#7a4c28" stroke-width="7" stroke-linecap="round"/>`));
+export const altar = (x, y, s = 1) => place(x, y, s, `<ellipse cx="0" cy="-1" rx="50" ry="5" fill="#3a2414" opacity=".25"/><image href="img/kids/altar.webp" x="-51" y="-43" width="102" height="44.5"/>`);
 // One tongue of fire: a round belly, and a tip that curls over. Its heart is brighter.
 export const lick = (x, y, w, h, bend) => {
   const p = (dx, up) => `${(x + dx * w + bend * up * up * w).toFixed(1)} ${(y - up * h).toFixed(1)}`;
@@ -135,11 +145,11 @@ export const shadow = (opacity = 0.5) => `<rect width="360" height="200" fill="#
 // A small house with a flat roof and an open door; `mark` paints the doorframe, as on Passover night.
 export const house = (x, y, s = 1, mark = "") => place(x, y, s, shaded(["#f2dfb6", "#e3c893", "#c2a06a"], (clay) => `<path d="M-62 0 V -84 H 62 V 0 Z" fill="${clay}" ${line}/><path d="M-68 -84 h136 v-9 h-136 Z" fill="#c9a263" ${line}/><path d="M-20 0 V -50 H 20 V 0 Z" fill="#6b4630" ${line}/>${mark ? `<path d="M-24 0 V -54 H 24 V 0" fill="none" stroke="${mark}" stroke-width="6"/>` : ""}<path d="M36 -62 h14 v16 h-14 Z M-50 -62 h14 v16 h-14 Z" fill="#ffd98a" ${line}/>`));
 
-// A brick tower, `n` steps high.
-export const tower = (x, y, n = 5) => Array.from({ length: n }, (_, i) => {
-  const w = 128 - i * 20;
-  return shaded(["#b98450", "#e0b47c", "#a8713f"], (brick) => `<path d="M${x - w / 2} ${y - i * 24} v-24 h${w} v24 Z" fill="${brick}" ${line}/><path d="M${x - w / 2 + 2} ${y - i * 24 - 8} h${w - 4} m0 -8 h${4 - w}" stroke="#8f5f34" stroke-width="1.1" opacity=".55"/><path d="M${x - w / 2 + 2} ${y - i * 24 - 4} h${w - 4} M${x - w / 2 + 9} ${y - i * 24 - 12} h${w - 11} M${x - w / 2 + 2} ${y - i * 24 - 20} h${w - 4}" stroke="#8f5f34" stroke-width="8" stroke-dasharray="1.1 13" opacity=".55"/>`, { x2: 1, y2: 0 });
-}).join("");
+// A tower of baked brick, `n` of its five steps built so far.
+export const tower = (x, y, n = 5) => {
+  const high = 1.5 + n * 24.4;
+  return `<ellipse cx="${x}" cy="${y - 1}" rx="68" ry="5" fill="#3a2414" opacity=".25"/><svg x="${x - 71}" y="${num(y - high)}" width="142" height="${num(high + 1)}" viewBox="0 ${num(126.7 - high)} 142 ${num(high + 1)}"><image href="img/kids/babel_tower.webp" width="142" height="127.8"/></svg>`;
+};
 
 // What someone sees while they sleep: a painted place (img/kids/place_<name>.webp) inside a cloud, at
 // (x, y), with two small puffs leading down to the sleeper's head at `from`.

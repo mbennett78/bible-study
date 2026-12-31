@@ -219,7 +219,7 @@ body:not([data-view="read"]) .ref-button::before { content: "📖"; margin-right
 
 /* The Bible is one tap away on every screen: the book-and-chapter button and the version
    switch stay at the top, so anyone can follow along with a sermon from anywhere. */
-body:not([data-view="read"]) .top-ref .step-btn { display: none; }
+body:not([data-view="read"]) .topbar .step-btn { display: none; }
 @media (max-width: 760px) { body:not([data-view="read"]) .top-title { display: none; } }
 .top-ref { display: inline-flex; align-items: center; }
 /* ✕ Close, on every page but Home and Read: back to where they were. */
@@ -513,3 +513,10 @@ body.ref-side #refEdge { visibility: hidden; } /* #refTab, beside the text, is t
 /* ---------- Every popup's Close button: easy to see, and always on the screen ---------- */
 
 /* ---------- Read page: Open passages stays in view, and the study buttons stand apart ---------- */
+
+/* My Bible: the whole Bible or this study, and the books not started yet */
+.margin-which { display: flex; gap: 6px; margin-bottom: 12px; }
+.margin-which button { flex: 1; min-height: 44px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; font-weight: 600; }
+.margin-which button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.margin-rest { margin-top: 14px; }
+.margin-rest > summary { min-height: 44px; padding: 10px 4px; font-weight: 600; cursor: pointer; }

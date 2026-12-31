@@ -2,6 +2,7 @@
 // Pick any part of the Bible, how many questions and a timer. Questions are shuffled and
 // fresh each game (nothing repeats until a section's questions have all been used), names
 // are remembered for the leaderboard, and a great score gets a celebration with sound.
+import { askFirst } from "../screens/ask-first.js";
 import { pick } from "../core/dom.js";
 import { SPEAKER_ON, SPEAKER_OFF } from "../core/icons.js";
 import { BOOKS } from "../core/books.js";
@@ -742,12 +743,9 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
           dlg.querySelector(".g-goal-box").open = true;
         }),
     );
-    dlg.querySelector("#gResetMine")?.addEventListener("click", () => {
-      if (
-        confirm(
-          "Start your quiz progress over? Your stars, level, badges and best scores will be cleared. The leaderboard stays.",
-        )
-      ) {
+    dlg.querySelector("#gResetMine")?.addEventListener("click", async () => {
+      const about = "Your stars, level, badges and best scores will be cleared. The leaderboard stays.";
+      if (await askFirst("Start your quiz progress over?", about, "Start over")) {
         save({ mine: { ...emptyProgress(), goal: saved().mine.goal } });
         renderSetup();
       }
@@ -791,8 +789,8 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
           renderSetup();
         }),
     );
-    dlg.querySelector("#gClear")?.addEventListener("click", () => {
-      if (confirm("Clear the leaderboard on this device? Saved names stay.")) {
+    dlg.querySelector("#gClear")?.addEventListener("click", async () => {
+      if (await askFirst("Clear the leaderboard on this device?", "Saved names stay.", "Clear")) {
         save({ board: {} });
         renderSetup();
       }
@@ -874,8 +872,9 @@ export function createGame({ store, esc, lively, lookColors, myName }) {
         <button type="button" class="big-btn" id="gNext" hidden></button>
         ${solo ? "" : `<p class="g-score">${play.players.map((p) => `${esc(p.name)} ${p.right}${p.stars ? ` <span class="g-star-ico" aria-label="stars">★</span>${p.stars}` : ""}`).join(" · ")}</p>`}
       </div>`);
-    dlg.querySelector("[data-close]").onclick = () => {
-      if (play.turn === 0 || confirm("Stop this game? Scores so far won't be saved.")) {
+    dlg.querySelector("[data-close]").onclick = async () => {
+      const about = "Scores so far won't be saved.";
+      if (play.turn === 0 || (await askFirst("Stop this game?", about, "Stop", "Keep playing"))) {
         stopTimer();
         renderSetup();
       }

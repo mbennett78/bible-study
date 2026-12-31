@@ -29,6 +29,7 @@ export const FACES = {
   john_apostle_sorrow: [50, 48, 64, 46],
   john_the_baptist: [44, 38, 61, 36],
   jonah: [48, 37, 64, 32],
+  jonah_angry: [48, 37, 64, 32],
   joseph: [45, 42, 65, 40],
   joseph_colorful_coat: [45, 29, 56, 25],
   joseph_egypt: [45, 29, 56, 25],

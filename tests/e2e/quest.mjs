@@ -176,8 +176,8 @@ try {
     "then Buddy answers",
     Boolean(await page.$(".q-fb")) || Boolean(await page.$(".q-board")) || Boolean(await page.$(".q-ask")),
   );
-  page.once("dialog", (d) => d.accept());
   await page.$eval("[data-close]", (b) => b.click()).catch(() => {});
+  await page.$eval(".ask-first[open] [data-yes]", (b) => b.click()).catch(() => {}); // not asked once it's over
   await page.clock.runFor(300);
   check("closing mid-game shuts Bible Spin", !(await page.$eval("dialog.quest", (d) => d.open)));
 
@@ -212,8 +212,8 @@ try {
   await tap("[data-next]");
   await page.clock.runFor(300);
   check("family: a miss passes the device to the next player", /Grandpa/.test(await text(".q-pass h2")));
-  page.once("dialog", (d) => d.accept());
   await page.$eval("[data-close]", (b) => b.click());
+  await page.$eval(".ask-first[open] [data-yes]", (b) => b.click());
   await page.clock.runFor(300);
 
   // Practice quiz is still there.

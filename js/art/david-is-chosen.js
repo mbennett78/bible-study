@@ -1,7 +1,8 @@
 // God chooses David, the youngest of Jesse's sons, and David plays his harp for King Saul (1 Samuel 16).
 import { music } from "./friends-in-the-fire.js";
 import { backdrop, paint, put, someone, storybook } from "./picture-book.js";
-import { MOMENT, onFoot, timeline, traveling, walking } from "./real-motion.js";
+import { MOMENT, timeline, traveling, walking } from "./real-motion.js";
+import { downTheRoad, GREEN_ROAD } from "./on-the-road.js";
 import { beam, shaded, shine } from "./scenery.js";
 
 const LEFT = { flip: true };
@@ -63,14 +64,9 @@ const pours = () => {
 
 /* ---------- The king's harp player ---------- */
 const TRIP = 13;
-const FAR = 300;
-const setsOff = () => at("wilderness_desert_road",
-  walking(TRIP, [
-    ...onFoot(TRIP, "donkey", 150 - FAR, 193, 92, [0.3, 10.5]),
-    put("bread_basket", 140 - FAR, 156, 34, { shade: false, ...still }),
-  ], [[0.3, 150 - FAR, 193], [10.5, 166, 193]], { step: 0.72, hop: 0.8, held: [FAR, 0] }),
-  ...traveling(TRIP, [["david", 224 - FAR, 94], ["goat", 66 - FAR, 54, 197]], FAR + 16, [0.3, 10.5], { held: FAR }),
-);
+const setsOff = () => downTheRoad(TRIP, GREEN_ROAD, [
+  ["donkey", 166, 92, 193, [put("bread_basket", 156, 156, 34, { shade: false, ...still })]], ["david", 240, 94], ["goat", 82, 54, 197],
+], { hop: 1.2 });
 const PLAYS = 14;
 const playsForSaul = () => at("stone_hall",
   paint(shine(120, 120, 120, "#ffe9ae", 0.7), { held: [0, 0, 1], at: timeline(PLAYS)([0, 5, 9, PLAYS], (t) => [0, 0, t < 6 ? 0 : 1]) }),
@@ -83,7 +79,7 @@ const playsForSaul = () => at("stone_hall",
 
 const PAGES = [
   { from: 1, words: "“Fill your horn with oil and go,” the LORD tells Samuel. One of Jesse’s sons, in Bethlehem, will be the new king.", seconds: 10, parts: at("hills_dusk", paint(beam(180, 190), { loop: "glow" }), ...samuelWithHorn(164, 128)) },
-  { from: 4, words: "Samuel comes to Bethlehem, and the leaders of the town are afraid. “Do you come in peace?” they ask. “In peace,” he says.", seconds: 11, parts: at("ancient_city_street", someone(SAMUEL, 92, { size: 118, ...LEFT }), someone("man_green_sad", 214, { size: 108, ...LEFT }), someone("reuben_worried", 272, { size: 104, ...LEFT }), someone("father_red_sad", 326, { size: 108 })) },
+  { from: 4, words: "Samuel comes to Bethlehem, and the leaders of the town are afraid. “Do you come in peace?” they ask. “In peace,” he says.", seconds: 11, parts: at("village_road", someone(SAMUEL, 92, { size: 118, ...LEFT }), someone("man_green_sad", 214, { size: 108, ...LEFT }), someone("reuben_worried", 272, { size: 104, ...LEFT }), someone("father_red_sad", 326, { size: 108 })) },
   { from: 6, words: "Jesse brings his sons. Samuel sees Eliab first, and he thinks that this must be the one!", seconds: 10, parts: at(HILLS, someone(SAMUEL, 78, { size: 114, ...LEFT }), someone("man_blue", 184, { size: 128, ...LEFT }), someone(JESSE, 266, { size: 108, ...LEFT }), someone("silas", 326, { size: 100, ...LEFT })) },
   { from: 7, words: "But God says no. People look at the outside of a person, “but the LORD sees the heart.”", seconds: 10, parts: at(HILLS, paint(beam(118, 180), { loop: "glow" }), someone(SAMUEL, 118, { size: 126, ...LEFT }), someone("man_blue", 262, { y: 178, size: 110, ...LEFT })) },
   { from: 8, words: "One after another, seven of Jesse’s sons walk past Samuel. “The LORD has not chosen any of these,” he says.", seconds: PASS, parts: sonsPass() },

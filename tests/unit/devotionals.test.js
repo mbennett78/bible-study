@@ -109,6 +109,7 @@ test("every part of every study has a devotional, and none is left over", async 
         ...d.think.map((x) => x.ask),
         d.reflect,
         ...steps.flatMap((p) => p.asks),
+        ...(d.focus?.asks || []).map(([, ask]) => ask),
         ...(d.today ? [d.today.ask] : []),
       ];
       assert.equal(new Set(asks).size, asks.length, `${at}: the same question twice`);
@@ -128,6 +129,29 @@ test("every part of every study has a devotional, and none is left over", async 
         assert.ok(/^\d+-\d+$/.test(p.verses) && p.title && p.quote, `${at}: ${p.at}: verses, title, quote`);
         assert.equal(p.asks.length, 2, `${at}: ${p.at}: two questions`);
         assert.ok(words(p.read) <= 70, `${at}: ${p.at}: the reading is too long`);
+      }
+      // That path's own focus, such as "Inside the scene": one passage and three or four questions.
+      if (d.focus) {
+        const f = d.focus;
+        assert.ok(
+          here.has(f.at) && f.heading && f.title && f.quote && /^\d+-\d+$/.test(f.verses),
+          `${at}: focus`,
+        );
+        assert.ok(f.asks.length >= 3 && f.asks.length <= 4, `${at}: focus: three or four questions`);
+        assert.ok(words(f.read) <= 80, `${at}: focus: the reading is too long`);
+        assert.ok(f.live.try && f.live.pray, `${at}: focus: one thing to try, one to pray`);
+        if (f.outside) {
+          assert.ok(
+            f.outside.before <= f.asks.length && f.outside.title,
+            `${at}: focus: which question it is for`,
+          );
+          assert.ok(
+            words(f.outside.read) <= 70 && f.outside.from.length,
+            `${at}: focus: short, with its source`,
+          );
+          for (const x of f.outside.from)
+            assert.ok(x.who && x.url.startsWith("https://"), `${at}: focus: a source`);
+        }
       }
       if (d.parts) {
         assert.ok(steps.length >= 3 && steps.length <= 4, `${at}: three or four passages`);

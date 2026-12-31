@@ -7,7 +7,7 @@ import { puff, walking } from "./real-motion.js";
 import { shine } from "./scenery.js";
 
 const air = { shade: false };
-const road = () => backdrop("wilderness_desert_road");
+const road = () => backdrop("desert_bend");
 const hurt = (x = 236, y = 196, size = 106) => put("samaritan_injured_traveler_reclining", x, y, size, { loop: "breathe" });
 const samaritan = (x, options = {}) => someone("young_man_standing", x, { size: 106, ...options });
 const donkey = (x, options = {}) => put("samaritan_donkey_with_pack", x, 192, 106, { loop: "breathe", ...options });
@@ -60,11 +60,11 @@ export const goodSamaritan = (chapter) =>
     { from: 34, words: "He puts the man on his own animal and takes him to an inn.", seconds: TRIP, parts: toTheInn() },
     { from: 34, words: "At the inn, the Samaritan takes care of him.", seconds: 10, parts: [backdrop("home_night"), paint(shine(306, 146, 60, "#ffcf7a", 0.6), { loop: "ember" }), put("lamp_on_table", 306, 192, 54), hurt(196, 196, 118), put("water_pitcher", 262, 197, 34), someone("young_man_troubled", 102, { size: 112 })] },
     { from: 35, words: "The next day he gives the innkeeper two coins. “Take care of him,” he says. He will come back and pay for anything more.", seconds: 11, parts: [
-      backdrop("ancient_city_street"), donkey(62), samaritan(168), someone("man_blue", 260, { flip: true, size: 106 }), paint([[234, 127], [239, 125]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.3" fill="#d9dde2" stroke="#5b2e16" stroke-width="1.3"/><circle cx="${x}" cy="${y}" r="1.7" fill="none" stroke="#8d949c" stroke-width=".9"/>`).join(""), { loop: "glow" }),
+      backdrop("village_road"), donkey(62), samaritan(168), someone("man_blue", 260, { flip: true, size: 106 }), paint([[234, 127], [239, 125]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.3" fill="#d9dde2" stroke="#5b2e16" stroke-width="1.3"/><circle cx="${x}" cy="${y}" r="1.7" fill="none" stroke="#8d949c" stroke-width=".9"/>`).join(""), { loop: "glow" }),
     ] },
     { from: 36, words: "“Which of these three do you think was a neighbor to the man who fell into the hands of robbers?” Jesus asks.", seconds: 11, parts: [
       backdrop("quiet_landscape"), someone("samaritan_priest_passing_by", 76, { size: 104 }), someone("samaritan_levite_passing_by", 180, { size: 104 }), samaritan(284, { size: 110 }),
     ] },
     { from: 37, words: "“The one who showed him mercy,” the man says. Jesus tells him, “Go and do likewise.”", seconds: 10, parts: [backdrop("hill_country_olive_fig_trees"), someone("jesus", 134, { size: 116 }), someone("elder_red", 240, { size: 110, flip: true })] },
-    { from: 38, words: "Martha is busy with all the work. Her sister Mary sits and listens to Jesus. He says, “Mary has chosen the good portion, and it will not be taken away from her.”", seconds: 11, parts: [backdrop("mary_martha_listening")] },
+    { from: 38, words: "“Mary has chosen the good portion, and it will not be taken away from her,” Jesus says.", seconds: 11, parts: [backdrop("mary_martha_listening")] },
   ]);

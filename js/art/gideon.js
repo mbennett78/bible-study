@@ -76,7 +76,7 @@ const drinkers = () => at("rocky_spring_oasis",
   ...[["man_blue", 128, 96], ["youth_rust", 180, 88], ["young_man_standing_blue", 228, 90]].map(([name, x, size], i) => put(name, x, 178, size, { ...still, around: [x, 178], held: [0, 0], at: timeline(DRINK)([0, 1 + i * 0.6, 2 + i * 0.6, 3.4 + i * 0.6, 4.4 + i * 0.6, 6.4 + i * 0.4, 7.4 + i * 0.4, 9 + i * 0.4, 10 + i * 0.4, DRINK], (t) => { const s = t - i * 0.5; return [0, 0, 1, 1, (s > 1.6 && s < 3.8) || (s > 7 && s < 9.3) ? 16 : 0]; }) })),
   put("young_man_kneeling_rust", 284, 192, 78, { ...LEFT, loop: "breathe" }), put("young_man_kneeling_green", 330, 194, 78, { ...LEFT, loop: "breathe" }),
 );
-const camp = (sway = {}) => [[176, 138, 0.44], [222, 146, 0.5], [270, 138, 0.44], [318, 146, 0.52]].map(([x, y, s]) => paint(tent(x, y, s), sway));
+const camp = (sway = {}) => [[176, 138, 0.44], [222, 146, 0.5], [270, 138, 0.44], [318, 146, 0.52]].map(([x, y, s]) => paint(tent(x, y, s, true), sway));
 const ROLLS = 12;
 const LOAF = shaded(["#eebf72", "#c98d45", "#9a6129"], (crust) => `<circle r="13" fill="${crust}" stroke="${INK}" stroke-width="1.8"/><path d="M-7 -4 L 3 -8 M-7 3 L 7 -3 M-3 8 L 8 3" stroke="#8a5423" stroke-width="1.8" stroke-linecap="round"/>`);
 const HITS = 5;
@@ -95,24 +95,25 @@ const TORCH = `<path d="M0 0 V -34" stroke="${INK}" stroke-width="7" stroke-line
 const HORN = shaded(["#f6ead0", "#dcbf8c", "#a87a45"], (bone) => `<path d="M0 0 C 9 4, 18 2, 24 -10 L 34 -14 C 34 4, 20 15, 1 6 Z" fill="${bone}" stroke="${INK}" stroke-width="1.7" stroke-linejoin="round"/>`);
 const SHARDS = [[-15, -26, -26, 30], [-6, -32, -10, 34], [8, -30, 14, 34], [16, -22, 28, 30], [-10, -10, -20, 14], [11, -10, 20, 14]];
 const shard = (i) => `<path d="M-8 -1 C -4 -6, 3 -7, 8 -4 L 5 2 L 1 1 L -3 5 Z" transform="rotate(${i * 50})" fill="#c4814c" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>`;
-const torchAndJar = (x, y, i) => {
-  const start = CRASH + i * 0.12;
+const shards = (x, y, i) => {
+  const start = CRASH + 0.1 + i * 0.05;
   return [
-    paint(`<g transform="translate(${x} ${y})">${TORCH}</g>`, seen(BLAZE, start)),
-    paint(flames(x, y - 32, 0.46), { loop: "flicker", ...seen(BLAZE, start) }),
-    put("water_pitcher", x, y + 4, 46, { ...still, held: [0, 0, 0], at: timeline(BLAZE)([0, start - MOMENT, start, BLAZE], (t) => [0, 0, t < start ? 1 : 0]) }),
-    ...SHARDS.map(([dx, dy, fx, fall], n) => paint(shard(n), { around: [0, 0], pace: "linear", held: [x + dx + fx, y + 4], at: timeline(BLAZE)([0, start - MOMENT, ...fromTo(start, start + 0.7, 6), BLAZE], (t) => { const f = Math.min(1, Math.max(0, (t - start) / 0.7)); return [x + dx + fx * f, y - 14 + dy * 0.5 * Math.sin(Math.PI * f) + fall * 0.55 * f * f, t < start ? 0 : 1, 1, (fx > 0 ? 200 : -200) * f]; }) })),
+    // Its pieces fly apart, and lie on the ground.
+    paint(SHARDS.map(([dx, dy, fx], n) => `<g transform="translate(${x + dx + fx} ${y + 4 + dy * 0.12})">${shard(n)}</g>`).join(""), { around: [x, y + 4], pace: "linear", held: [0, 0], at: timeline(BLAZE)([0, start - MOMENT, ...fromTo(start, start + 0.7, 6), BLAZE], (t) => { const f = Math.min(1, Math.max(0, (t - start) / 0.7)); return [0, -20 * (1 - f) - 16 * Math.sin(Math.PI * f), t < start ? 0 : 1, 0.4 + 0.6 * f]; }) }),
   ];
 };
+const JARS = [78, 174, 282, 284];
 const jarsBreak = () => [together([
   backdrop("hills_night"),
-  ...camp({ loop: "sway" }),
+  ...camp(),
   paint(shine(180, 170, 230, "#ff9d3c", 0.5), seen(BLAZE, CRASH + 0.3)),
-  ...[78, 174, 282, 284].map((x, i) => paint(shine(x, 138, 62, "#ffc96a", 0.9), seen(BLAZE, CRASH + 0.3 + i * 0.12))),
+  paint([78, 174, 283].map((x) => shine(x, 138, 62, "#ffc96a", 0.9)).join(""), seen(BLAZE, CRASH + 0.4)),
   // The army wakes up and runs away.
-  ...[["man_green_angry", 210, 50, 6], ["man_blue_angry", 246, 48, 5.6], ["youth_rust", 286, 44, 6.3], ["camel", 322, 56, 5.4]].map(([name, x, size, start]) => walking(BLAZE, onFoot(BLAZE, name, x, 152, size, [start, start + 5], name === "camel" && { step: 0.24 }), [[start, x, 152], [start + 5, x + 190, 146]], { step: 0.24, hop: 3.4, held: [40, 0] })),
-  ...[["man_green", 36, 104], ["gideon", 132, 116], ["youth_rust", 240, 94], ["man_blue", 318, 100]].flatMap(([name, x, size], i) => [someone(name, x, { y: 197, size }), ...torchAndJar(x + (i === 3 ? -34 : 42), 178, i)]),
-  ...[[46, 132, 0], [142, 122, 0.1], [246, 140, 0.2]].map(([x, y]) => paint(`<g transform="translate(${x} ${y}) scale(.9)">${HORN}</g>`, { around: [x, y], held: [0, 0, 1], at: timeline(BLAZE)([0, 0.8, 1.4, 2.8, 3.4, 6, 7, BLAZE], (t) => [0, t > 1 && t < 3 ? -3 : 0, 1, 1, t > 1 && t < 3 ? -14 : 0]) })),
+  ...[[6, [["man_green_angry", 210, 50], ["youth_rust", 286, 44]]], [5.4, [["man_blue_angry", 246, 48], ["camel", 322, 56]]]].map(([start, two]) => walking(BLAZE, two.flatMap(([name, x, size]) => onFoot(BLAZE, name, x, 152, size, [start, start + 5], name === "camel" ? { step: 0.24 } : { still: true })), [[start, 250, 152], [start + 5, 440, 146]], { step: 0.24, hop: 3, held: [30, -1] })),
+  ...[["man_green", 36, 104], ["gideon", 132, 116], ["youth_rust", 240, 94], ["man_blue", 318, 100]].flatMap(([name, x, size], i) => [someone(name, x, { y: 197, size, loop: "" }), ...shards(x + (i === 3 ? -34 : 42), 178, i)]),
+  together([paint(JARS.map((x) => `<g transform="translate(${x} 178)">${TORCH}</g>`).join("")), paint(JARS.map((x) => flames(x, 146, 0.46)).join(""), { loop: "flicker" })], seen(BLAZE, CRASH + 0.2)),
+  together(JARS.map((x) => put("water_pitcher", x, 182, 46, still)), { held: [0, 0, 0], at: timeline(BLAZE)([0, CRASH + 0.1, CRASH + 0.1 + MOMENT, BLAZE], (t) => [0, 0, t <= CRASH + 0.1 ? 1 : 0]) }),
+  paint([[46, 132], [142, 122], [246, 140]].map(([x, y]) => `<g transform="translate(${x} ${y}) scale(.9)">${HORN}</g>`).join(""), { around: [142, 132], held: [0, 0, 1], at: timeline(BLAZE)([0, 0.8, 1.4, 2.8, 3.4, BLAZE], (t) => [0, t > 1 && t < 3 ? -4 : 0]) }),
 ], shaking(BLAZE, CRASH, 2))];
 
 const men = (list) => list.map(([name, x, size, options]) => someone(name, x, { size, ...options }));

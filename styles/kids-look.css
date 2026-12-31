@@ -20,6 +20,9 @@
   .reader .sw { text-decoration: none; }
 }
 
+/* The Kids' Bible for a while, from a grown-up look: the way into their journal steps aside too */
+body.kids-visit [data-seg="journal"] { display: none; }
+
 /* Bible only: fish swim above the words (drawn by updateMascot in js/screens/celebrations.js) */
 .kids-fish { display: none; }
 :root[data-style="animated"] body.plain-reading .kids-fish { display: block; }

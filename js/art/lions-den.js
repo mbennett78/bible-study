@@ -21,13 +21,13 @@ function falling(t) {
   return [0, 0, 1, 1 - 0.09 * Math.exp(-s / 0.16) * Math.cos(s * 14)];
 }
 const gone = [0, 0, 0];
-const afraid = (at) => put("daniel_afraid", 180, 184, 114, { pace: "linear", held: gone, at });
+const afraid = (at) => put("daniel_afraid", 180, 184, 114, { still: true, pace: "linear", held: gone, at });
 // A lion lifts its head and shoulders with a start, `late` seconds after he lands.
 const startled = (late) => {
   const from = LANDS + late;
   return { pace: "linear", at: den([0, ...fromTo(from, from + 0.5, 10), DEN_SECONDS], (t) => [0, 0, 1, 1 + (t > from && t < from + 0.5 ? 0.045 * Math.sin((Math.PI * (t - from)) / 0.5) : 0)]) };
 };
-const lion = (x, y, size, wait, late, flip) => put("lion_fierce", x, y, size, { flip, loop: "breathe", wait, ...startled(late) });
+const lion = (x, y, size, wait, late, flip) => put("lion_fierce", x, y, size, { flip, loop: "", wait, ...startled(late) });
 
 // The stone moves with each push, and stops again. At the end it drops the last bit.
 const pushed = (t) => {
@@ -41,9 +41,10 @@ const pushed = (t) => {
 
 // Grit falling from the edge of the opening, from `start`, a little behind one another.
 const grit = (start, spots) =>
-  spots.map(([x, late, r]) => {
-    const from = start + late;
-    return paint(`<circle cx="${x}" cy="44" r="${r}" fill="#c79a63" stroke="#7a5231" stroke-width=".6"/>`, {
+  [0, 1].map((turn) => {
+    const mine = spots.filter((_, i) => i % 2 === turn);
+    const from = start + mine[0][1];
+    return paint(mine.map(([x, late, r]) => `<circle cx="${x}" cy="${44 - late * 60}" r="${r}" fill="#c79a63" stroke="#7a5231" stroke-width=".6"/>`).join(""), {
       pace: "linear",
       held: [0, 0, 0],
       at: den([0, from - MOMENT, ...fromTo(from, from + 0.75, 8), from + 0.75 + MOMENT, DEN_SECONDS], (t) => (t < from || t > from + 0.75 ? [0, 0, 0] : [0, 140 * ((t - from) / 0.75) ** 2, 1])),

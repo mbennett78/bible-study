@@ -13,9 +13,12 @@
 //   content()    { title, items: [{ start, end, ref, html, top }], after, foot } or null while loading,
 //                (`gaps`: a note is only lit up on its own verses),
 //                or { key, words, at, value }: another passage to read, opened at verse `at`
+//                (`together`: it's the same chapter in another version, so the two sides scroll as one.
+//                `versions`, [[value, label]], are the versions offered, and `version` the one showing),
 //                or { key, draw, value }: a page of its own, such as the devotional; draw(element) fills it in
 //   choices()    [[value, label]]: what it can show. Left out, it only shows notes.
 //   choose(v)    one of them was picked
+//   chooseVersion(v)   another version was picked, while it shows a second version
 //   onPlace(v)   the verse the other passage is on
 //   size(v?)     reads or keeps the size, { tall, wide }, as shares of the screen
 //   leaving()    a page of its own is about to be put away
@@ -65,6 +68,7 @@ export function createSplit({
   onClose,
   choices = null,
   choose = () => {},
+  chooseVersion = () => {},
   onPlace = () => {},
   leaving = () => {},
 }) {
@@ -75,7 +79,7 @@ export function createSplit({
   });
   pane.setAttribute("aria-label", "Split screen");
   pane.innerHTML = `<div class="sp-bar" role="separator" tabindex="0" aria-label="Size of the split screen. Drag, or use the arrow keys." aria-valuemin="${MIN * 100}" aria-valuemax="${MAX * 100}"><span aria-hidden="true"></span></div>
-    <div class="sp-head">${choices ? `<select class="sp-title sp-pick" aria-label="Show in the split screen"></select>` : `<strong class="sp-title"></strong>`}<button type="button" class="sp-follow" hidden>Follow my place</button>${choices ? `<button type="button" class="sp-add">＋ Note</button>` : ""}<button type="button" class="sp-move"><span class="sp-move-pic" aria-hidden="true"></span><span class="sp-move-word"></span></button><button type="button" class="ws-close sp-x" aria-label="Close the split screen">✕</button></div>
+    <div class="sp-head">${choices ? `<select class="sp-title sp-pick" aria-label="Show in the split screen"></select>` : `<strong class="sp-title"></strong>`}<select class="sp-pick sp-version" aria-label="Version to compare" hidden></select><button type="button" class="sp-follow" hidden>Follow my place</button>${choices ? `<button type="button" class="sp-add">＋ Note</button>` : ""}<button type="button" class="sp-move"><span class="sp-move-pic" aria-hidden="true"></span><span class="sp-move-word"></span></button><button type="button" class="ws-close sp-x" aria-label="Close the split screen">✕</button></div>
     <div class="sp-body" tabindex="0" role="region" aria-label="Notes"></div>`;
   document.body.append(pane);
   pane.querySelector(".sp-add")?.addEventListener("click", () => openMyNotes({ write: true }));
@@ -83,10 +87,15 @@ export function createSplit({
     body = pane.querySelector(".sp-body"),
     again = pane.querySelector(".sp-follow"),
     move = pane.querySelector(".sp-move"),
-    title = pane.querySelector(".sp-title");
+    title = pane.querySelector(".sp-title"),
+    second = pane.querySelector(".sp-version");
   let shown = null,
     placeTimer = 0; // the other passage, when that is what it shows
   let drawn = null; // the page of its own, when that is what it shows
+  let together = false, // the two sides are the same chapter, and scroll as one
+    touched = false, // the split screen was the last thing touched, not the page
+    pageAt = -1, // where the page and the split screen were last scrolled to from here
+    paneAt = -1;
   let items = [],
     gaps = false,
     following = true,
@@ -127,6 +136,7 @@ export function createSplit({
     size({ ...size(), [key()]: Math.min(MAX, Math.max(MIN, v)) });
     layout();
     follow();
+    match(false);
   };
 
   /* ----- Keeping up with the reader ----- */
@@ -155,6 +165,63 @@ export function createSplit({
     }
     return v;
   }
+
+  /* ----- Two versions of one chapter, scrolling as one ----- */
+  // The verses in one side: each verse's number and the height it starts at, then the end of the text.
+  const starts = (root) => {
+    const list = marks(root).map((m) => ({ v: numOf(m), y: m.getBoundingClientRect().top }));
+    if (list.length) list.push({ v: list.at(-1).v + 1, y: root.getBoundingClientRect().bottom });
+    return list;
+  };
+  // How far the text has been read at a line on the screen. Halfway through verse 5 is 5.5.
+  function verseAt(list, line) {
+    const i = Math.min(
+      list.findLastIndex((x) => x.y <= line),
+      list.length - 2,
+    );
+    if (i < 0) return list[0].v;
+    const a = list[i],
+      b = list[i + 1];
+    return a.v + (b.y > a.y ? Math.min(1, (line - a.y) / (b.y - a.y)) : 0) * (b.v - a.v);
+  }
+  // The other way round: the height of verse 5.5 on the screen.
+  function heightOf(list, verse) {
+    const i = Math.max(
+      0,
+      Math.min(
+        list.findLastIndex((x) => x.v <= verse),
+        list.length - 2,
+      ),
+    );
+    const a = list[i],
+      b = list[i + 1];
+    return a.y + (b.v > a.v ? (verse - a.v) / (b.v - a.v) : 0) * (b.y - a.y);
+  }
+  // Moves one side to the verse the other is on. Each side is read a line or two below its top.
+  function match(paneLeads) {
+    const words = body.querySelector(".sp-words"),
+      page = starts(reader()),
+      other = words ? starts(words) : [];
+    if (!isOpen() || !together || !page.length || !other.length) return;
+    const from = Math.max(0, top()),
+      line = from + Math.max(36, (window.innerHeight - (sideways() ? 0 : pane.offsetHeight) - from) * 0.08),
+      inPane = body.getBoundingClientRect().top + Math.min(60, line - from);
+    if (paneLeads) {
+      window.scrollBy(0, heightOf(page, verseAt(other, inPane)) - line);
+      pageAt = window.scrollY;
+    } else {
+      const at = lineAt(), // lower than usual on the last verses, and then lower in both
+        level = sideways() ? Math.max(at, inPane) : inPane;
+      body.scrollTop += heightOf(other, verseAt(page, at)) - level;
+      paneAt = body.scrollTop;
+    }
+  }
+  // Whichever side was touched last leads. A side that was moved from here never leads.
+  for (const type of ["pointerdown", "touchstart", "wheel", "keydown"])
+    document.addEventListener(type, (e) => (touched = body.contains(e.target)), {
+      capture: true,
+      passive: true,
+    });
   // Lights up the note for the verse being read, and scrolls to it.
   function follow(jump = false) {
     if (!isOpen() || !items.length) return;
@@ -205,6 +272,11 @@ export function createSplit({
         ...choices().map(([v, label]) => new Option(label, v, false, v === (c?.value || ""))),
       );
     else title.textContent = c?.title || "Notes";
+    together = Boolean(c?.together);
+    second.hidden = !together;
+    pane.querySelector(".sp-add")?.classList.toggle("is-away", together); // its place goes to the versions
+    if (together)
+      second.replaceChildren(...c.versions.map(([v, label]) => new Option(label, v, false, v === c.version)));
     if (drawn && drawn !== c?.key) {
       drawn = null;
       leaving();
@@ -252,7 +324,10 @@ export function createSplit({
   }
   // Another passage to read: it scrolls by itself, and keeps its own place.
   function showWords({ key, words, at }) {
-    if (shown === key) return;
+    if (shown === key) {
+      match(false);
+      return;
+    }
     items = [];
     now = null;
     pinned = null;
@@ -268,12 +343,18 @@ export function createSplit({
     shown = key;
     const m = at > 1 && marks(body).find((x) => numOf(x) === at);
     if (m) body.scrollTop += m.getBoundingClientRect().top - body.getBoundingClientRect().top - 1;
+    match(false);
   }
+  second.addEventListener("change", () => chooseVersion(second.value));
   title.addEventListener("change", () => choose(title.value));
   body.addEventListener(
     "scroll",
     () => {
       clearTimeout(placeTimer);
+      if (together) {
+        if (touched && Math.abs(body.scrollTop - paneAt) > 1) match(true);
+        return;
+      }
       if (shown)
         placeTimer = setTimeout(() => {
           if (!shown || !isOpen()) return;
@@ -310,6 +391,8 @@ export function createSplit({
         tick = requestAnimationFrame(() => {
           tick = 0;
           follow();
+          if (Math.abs(window.scrollY - pageAt) > 1) match(false);
+          pageAt = -1;
         });
     },
     { passive: true },
@@ -317,6 +400,7 @@ export function createSplit({
   window.addEventListener("resize", () => {
     layout();
     follow();
+    match(false);
   });
 
   /* ----- The bar between the two ----- */
@@ -377,6 +461,7 @@ export function createSplit({
     layout();
     if (v > 1) goTo(v);
     else follow(true);
+    match(false);
   });
   pane.querySelector(".sp-x").addEventListener("click", () => onClose());
 
@@ -401,6 +486,7 @@ export function createSplit({
         items = [];
         now = null;
         shown = null;
+        together = false;
       }
     },
   };

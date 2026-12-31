@@ -1,5 +1,5 @@
 // Moses and Pharaoh (Exodus 5 to 12): the troubles that come to Egypt, the first Passover, and the way out.
-import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
+import { backdrop, inTurn, paint, put, someone, storybook, together } from "./picture-book.js";
 import { fromTo, MOMENT, onFoot, puff, splash, timeline, walking } from "./real-motion.js";
 import { beam, shadow, shine, table } from "./scenery.js";
 
@@ -73,27 +73,39 @@ const frog = (places, size, first, every = 1.3) => {
     const start = first + i * every;
     return [start - MOMENT, start, start + MOMENT, ...fromTo(start, start + LEAP, 8).slice(1, -1), start + LEAP - MOMENT, start + LEAP];
   }).flat(), HOPS];
-  const still = spot(first + every * 0.8);
   // Which way it faces changes where it lands, so each way it looks is its own drawing.
-  const looks = [["frog", false], ["frog", true], ["frog_leaping", false], ["frog_leaping", true]];
-  const shown = (t, [name, flip]) => {
-    const [i, s] = [step(t), along(t)];
-    const inAir = s > 0.001 && s < 0.999;
-    return name === (inAir ? "frog_leaping" : "frog") && flip === places[i + 1][0] < places[i][0] ? 1 : 0;
-  };
-  return looks.filter(([, flip]) => places.some(([x], i) => i && x < places[i - 1][0] === flip)).map(([name, flip]) =>
-    put(name, sx, sy, size * (name === "frog" ? 1 : 1.4), { flip, loop: "", shade: false, pace: "linear", held: [...still, shown(first + every * 0.8, [name, flip])], at: timeline(HOPS)(times, (t) => [...spot(t), shown(t, [name, flip])]) }));
+  const all = [["frog", false], ["frog", true], ["frog_leaping", false], ["frog_leaping", true]];
+  const left = (i) => places[i + 1][0] < places[i][0];
+  const looks = all.filter(([, flip]) => places.slice(1).some((_, i) => left(i) === flip));
+  const look = (name, i) => looks.findIndex(([of, flip]) => of === name && flip === left(i));
+  const turns = [[0, look("frog", 0)], ...Array.from({ length: hops }, (_, i) => [[first + i * every, look("frog_leaping", i)], [first + i * every + LEAP, look("frog", i)]]).flat()];
+  // Far away it is small, and keeps one look.
+  if (size <= 21) return [put("frog", sx, sy, size, { flip: left(0), loop: "", shade: false, pace: "linear", held: spot(first + every * 0.8), at: timeline(HOPS)(times, spot) })];
+  // The strip is as big as the leaping frog, and the sitting one is smaller in it.
+  return [together([inTurn(HOPS, looks.map(([name, flip]) => put(name, sx, sy, size * 1.4, { flip, loop: "", shade: false, small: name === "frog" ? 1 / 1.4 : undefined })), { turns, held: look("frog", step(first + every * 0.8)) })], { pace: "linear", around: [sx, sy], held: spot(first + every * 0.8), at: timeline(HOPS)(times, spot) })];
 };
-// Down the steps, over the floor and the mat: each frog has somewhere to land.
+// Up out of the river, over the bank and all along the sand. Every frog is the same painted frog.
 const NEARBY = [
-  [[[270, 81], [262, 90], [250, 99], [240, 110], [258, 113]], 14, 1.2, 1.6],
-  [[[204, 104], [218, 112], [204, 120], [224, 116]], 13, 0.6, 1.9],
-  [[[290, 119], [266, 122], [242, 118], [268, 126]], 18, 2.1, 1.8],
-  [[[164, 146], [196, 144], [228, 140], [200, 148]], 21, 0.9, 1.7],
-  [[[236, 170], [204, 166], [172, 172], [200, 176]], 26, 1.7, 2],
-  [[[346, 197], [312, 199], [274, 196], [236, 199], [196, 197]], 34, 0.5, 1.5],
+  [[[60, 116], [70, 128], [96, 136], [124, 140], [150, 138]], 20, 0.4, 1.7],
+  [[[150, 112], [158, 128], [186, 134], [214, 130], [240, 136]], 19, 1.1, 1.8],
+  [[[250, 114], [262, 130], [288, 138], [312, 134], [338, 140]], 20, 0.7, 1.9],
+  [[[20, 150], [52, 154], [84, 150], [116, 156]], 25, 1.6, 1.8],
+  [[[196, 158], [230, 162], [264, 156], [298, 162]], 26, 0.9, 1.6],
+  [[[350, 178], [312, 182], [274, 178], [236, 184], [198, 180]], 32, 0.5, 1.5],
+  [[[-20, 184], [22, 188], [62, 184], [102, 190], [142, 186]], 34, 0.8, 1.6],
+  [[[16, 114], [26, 126], [46, 132], [64, 142]], 18, 2, 1.8],
+  [[[196, 110], [206, 126], [226, 144], [246, 148]], 20, 2.6, 1.7],
+  [[[332, 112], [326, 128], [306, 148], [288, 152]], 21, 2.3, 1.8],
+  [[[-16, 164], [24, 168], [58, 170], [92, 168]], 28, 3.1, 1.7],
+  [[[372, 194], [338, 196], [300, 194], [262, 198]], 36, 2.4, 1.7],
+  [[[120, 168], [152, 172], [182, 168], [156, 164]], 27, 1.3, 1.9],
 ];
-const frogsEverywhere = () => at("frogs", ...NEARBY.flatMap((one) => frog(...one)));
+const frogsEverywhere = () => at("nile_shore",
+  ...[[108, 104], [206, 100], [308, 106]].flatMap(([x, y], i) => splash(HOPS, [x, y], 0.5 + i * 0.7, { high: 14, wide: 18, drops: 7 })),
+  ...NEARBY.filter(([[[, y]]]) => y < 160).flatMap((one) => frog(...one)),
+  someone("potiphar", 326, { size: 100, y: 176, flip: true }),
+  ...NEARBY.filter(([[[, y]]]) => y >= 160).flatMap((one) => frog(...one)),
+);
 const BED = `<path d="M150 194 V 158 H 318 V 194 M156 194 v6 M312 194 v6" fill="#a9713f" stroke="${INK}" stroke-width="2"/><path d="M146 160 C 150 144, 176 146, 200 146 H 296 C 318 146, 324 152, 322 162 V 176 C 280 182, 200 182, 146 174 Z" fill="#e8dcc0" stroke="${INK}" stroke-width="2"/><path d="M196 146 H 296 C 318 146, 324 152, 322 162 V 176 C 290 181, 240 182, 196 179 Z" fill="#3f6fa8" stroke="${INK}" stroke-width="2"/><path d="M222 146 V 181 M250 146 V 182 M278 146 V 181 M304 147 V 179" stroke="#e2b64a" stroke-width="4"/>`;
 const frogsInBed = () => palace(
   paint(`<g transform="translate(0 -10)">${BED}</g>`),
@@ -134,14 +146,15 @@ const lightning = (svg, bright) => paint(svg, { held: [0, 0, bright > 0.5 ? 1 : 
 const hailFalls = () => at("hail", together([paint(hail, { loop: "rain" })], { within: [[152, 0], [360, 0], [360, 200], [150, 200]] }), lightning(BOLT, 1), lightning(`<rect x="146" y="-10" width="224" height="130" fill="#ffffff"/>`, 0.22));
 // Places that look scattered, the same each time.
 const scattered = (n, wide) => { const s = Math.sin(n * 127.1 + 3.7) * 43758.5; return (s - Math.floor(s)) * wide; };
-const hopper = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" stroke="#5f4a16" stroke-width="1" stroke-linejoin="round"><path d="M-2 -2 C 4 -14, 16 -15, 19 -10 C 14 -4, 6 -1, -2 -2 Z" fill="#efe2a6" opacity=".9"/><path d="M-12 0 C -12 -5, -4 -5, 4 -3 L 18 1 C 8 5, -10 6, -12 0 Z" fill="#b69a3a"/><circle cx="-11" cy="-1" r="3.6" fill="#c9ae4a"/><circle cx="-12" cy="-2" r=".9" fill="#20180f" stroke="none"/><path d="M-13 -4 l-5 -4 M-12 -4 l-2 -6 M4 2 l3 -6 l5 9" fill="none"/></g>`;
+// The painted locust, facing the way it flies.
+const hopper = (x, y, s) => `<image href="img/kids/locust_flying.webp" x="${(x - 17 * s).toFixed(1)}" y="${(y - 17 * s).toFixed(1)}" width="${(34 * s).toFixed(1)}" height="${(34 * s).toFixed(1)}"/>`;
 const WINDY = 12;
 // Clouds of locusts blow across, one group after another; `way` is 1 to the left, -1 to the right.
 // They keep above everyone's face.
 const swarmPasses = (way, only = 7) => Array.from({ length: only }, (_, i) => {
   const from = way > 0 ? 380 : -150;
   const start = 0.2 + i * 1.15;
-  const group = Array.from({ length: 9 }, (_, k) => hopper(from + scattered(k + i * 9, 150), 6 + scattered(k * 3 + i * 31 + 7, 36), (0.5 + ((k + i) % 4) * 0.16) * (1 - (i % 3) * 0.12))).join("");
+  const group = Array.from({ length: 9 }, (_, k) => hopper(from + scattered(k + i * 9, 150), 4 + scattered(k * 3 + i * 31 + 7, 26), (0.5 + ((k + i) % 4) * 0.16) * (1 - (i % 3) * 0.12))).join("");
   const goes = (t) => { const s = Math.min(1, Math.max(0, (t - start) / 4.6)); return [-way * 540 * s, 9 * Math.sin(t * 5 + i)]; };
   return paint(way > 0 ? group : `<g transform="translate(-20 0) scale(-1 1)">${Array.from({ length: 9 }, (_, k) => hopper(scattered(k + i * 9, 150), 10 + scattered(k * 3 + i * 31 + 7, 92), 0.5 + ((k + i) % 4) * 0.14)).join("")}</g>`, { pace: "linear", held: [-way * (190 + i * 40), 0], at: timeline(WINDY)([0, ...fromTo(start, start + 4.6, 24), WINDY], goes) });
 });
@@ -165,7 +178,7 @@ const BACK = [["cow", -70, 162, 62], ["young_man_joyful_rust", -120, 162, 84], [
 const marchOut = () => at("desert_road_dawn",
   paint(beam(300, 200, "#ffe2a4"), { loop: "glow" }),
   ...[...BACK, ["elder_red", 26, 194, 112], ...CROWD].map(([name, x, y, size], i) =>
-    walking(MARCH, onFoot(MARCH, name, x + 60, y, size, [0.2, 13.4]), [[0.2, x + 60, y], [13.4, x + 332, y]], { step: 0.5 + (i % 4) * 0.05, hop: 1.9, held: [200, 0] })),
+    walking(MARCH, onFoot(MARCH, name, x + 60, y, size, [0.2, 13.4], { still: true }), [[0.2, x + 60, y], [13.4, x + 332, y]], { step: 0.5 + (i % 4) * 0.05, hop: 1.9, held: [200, 0] })),
   walking(MARCH, [put("moses_staff_solemn", 146, 194, 120, still)], [[0.2, 146, 194], [13.4, 418, 194]], { step: 0.6, hop: 1.7, held: [140, 0] }),
 );
 

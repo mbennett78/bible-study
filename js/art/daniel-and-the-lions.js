@@ -101,7 +101,7 @@ const sealed = () => [
   seal(240, 164, 7.5, "#a8522c", 5.4),
 ];
 
-const lion = (name, [x, y, size, wait, flip], at) => put(name, x, y, size, { flip, loop: "breathe", wait, at });
+const lion = (name, [x, y, size, wait, flip], at) => put(name, x, y, size, { flip, loop: at ? "" : "breathe", wait, at });
 const BACK = [[84, 148, 84, 3], [296, 146, 82, 1, true]];
 const FRONT = [[56, 201, 108, 5], [306, 201, 106, 2, true]];
 const calm = (places) => places.map((place) => lion("lion_calm", place));
