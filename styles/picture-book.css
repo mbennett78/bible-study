@@ -36,6 +36,16 @@
 .pb-head { position: absolute; inset: 0; overflow: hidden; }
 .pb-look.asleep img { transform: translateX(-66.667%); }
 .pb-look.two.asleep img, .pb-head.asleep img { transform: translateX(-50%); }
+/* A piece of the painting that stirs in the wind. Its soft edges hide where it was cut. */
+.pb-piece { -webkit-mask: radial-gradient(closest-side, #000 72%, transparent); mask: radial-gradient(closest-side, #000 72%, transparent); }
+.pb-piece.cloth {
+  --sides: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  -webkit-mask: linear-gradient(#000 90%, transparent), var(--sides);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(#000 90%, transparent), var(--sides);
+  mask-composite: intersect;
+}
+.do-lids { opacity: 0; } /* eyes are open when nothing moves */
 /* Faint changes on a face: tears, a blush, looking sick (cheeks in js/art/picture-book.js) */
 .pb-look i { position: absolute; display: block; }
 .pb-look svg { position: absolute; overflow: visible; }
@@ -73,6 +83,9 @@
   [data-graphics="full"] .do-sway { animation: pbSway 5s ease-in-out infinite; }
   [data-graphics="full"] .do-stir { animation: pbStir 6s ease-in-out infinite; }
   [data-graphics="full"] .do-swing { transform-origin: 50% 6%; animation: pbSway 5s ease-in-out infinite; }
+  [data-graphics="full"] .do-hang { animation: pbHang 7s ease-in-out infinite; }
+  [data-graphics="full"] .do-wave { animation: pbWave 6s ease-in-out infinite; }
+  [data-graphics="full"] .do-lids { animation: pbLids 5.6s step-end infinite; }
   [data-graphics="full"] .do-nod { animation: pbNod 9s ease-in-out infinite; }
   [data-graphics="full"] .pb-head { animation: pbHead 13s ease-in-out infinite; }
   /* A bird's three drawings take turns, so its wings beat. */
@@ -117,6 +130,9 @@
 @keyframes pbFloat { 50% { transform: translateY(-3%) rotate(1deg); } }
 @keyframes pbSway { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.4deg); } }
 @keyframes pbStir { 0%, 100% { transform: rotate(-.7deg); } 50% { transform: rotate(.9deg); } }
+@keyframes pbHang { 0%, 100% { transform: skewX(-1.1deg); } 30% { transform: skewX(.5deg) scaleY(1.004); } 60% { transform: skewX(1.3deg); } 80% { transform: skewX(-.3deg); } }
+@keyframes pbWave { 0%, 100% { transform: rotate(-1deg); } 35% { transform: rotate(1.1deg); } 55% { transform: rotate(.2deg); } 75% { transform: rotate(.8deg); } }
+@keyframes pbLids { 0%, 38%, 72%, 74.5%, 77%, 100% { opacity: 0; } 35%, 70%, 74.8% { opacity: 1; } }
 @keyframes pbNod {
   0%, 18%, 26%, 34%, 62%, 100% { transform: none; }
   10%, 48% { transform: scale(1.006, 1.02); }
