@@ -58,7 +58,7 @@ export default {
   ],
   5: [
     { v: [1, 27], head: "Say you're sorry",
-      text: "Eliphaz tells Job to ask God to forgive him, and then everything will be fine. Some of what he says about God is beautiful, but it doesn't fit Job.",
+      text: "Eliphaz tells Job to take his case to God and not to turn down God's discipline. Then everything will be fine, he says. Some of what he says about God is beautiful, but it doesn't fit Job.",
       agree: "God forgives people who turn back to Him.",
       old: [
         ["gill", "A person can \"implore his pardoning grace and mercy.\""],
@@ -97,7 +97,7 @@ export default {
   ],
   8: [
     { v: [1, 22], head: "Bildad speaks",
-      text: "Bildad says that God is always fair, which is true. Then he says that Job's children must have deserved to die. That is a cruel thing to say to a father, and it isn't true.",
+      text: "Bildad says that God is always fair, which is true. Then he says that Job's children must have deserved to die. That is a cruel thing to say to a father, and chapter 1 gives a different reason.",
       old: [
         ["gill", "God is kind to \"a sincere, upright, good man.\""],
         ["spurgeon", "\"Do I love the Lord only when temporal comforts are received from His hands?\""],
@@ -174,7 +174,7 @@ export default {
   ],
   14: [
     { v: [1, 22], head: "A flower and a tree",
-      text: "Our lives are short, like a flower. A tree that is cut down can grow again. Job wonders if a person can too.",
+      text: "Our lives are short, like a flower. A tree that is cut down can grow again. Job says that a person lies down and doesn't get up, and then he asks, \"When a man dies, will he live again?\"",
       agree: "Even here there's a little hope of life after death.",
       old: [
         ["moody", "\"They looked for resurrection before Christ's time.\""],
@@ -272,7 +272,7 @@ export default {
   ],
   22: [
     { v: [1, 20], head: "Now he makes things up",
-      text: "Eliphaz says that Job took clothes from poor people and sent widows away hungry. None of it is true.",
+      text: "Eliphaz says that Job took clothes from poor people and sent widows away hungry. Job says later that he did none of it (chapter 31).",
       old: [
         ["wesley", "\"God needs not us, or our services.\""],
       ],
@@ -339,7 +339,7 @@ export default {
   ],
   28: [
     { v: [1, 28], head: "Digging for treasure",
-      text: "People dig deep into the ground for gold and jewels. But where do you find wisdom? You can't dig it up or buy it. It starts with respecting God.",
+      text: "People dig deep into the ground for gold and jewels. But where do you find wisdom? You can't dig it up or buy it. \"The fear of the Lord, that is wisdom,\" God says. That means honoring Him.",
       agree: "Wisdom comes from God, and He shows people where to find it.",
       old: [
         ["gill", "There is a lot that nobody can dig up, but \"he reveals the secrets of his love and grace to them that fear him.\""],
@@ -488,7 +488,7 @@ export default {
   ],
   42: [
     { v: [1, 6], head: "Now I've seen You",
-      text: "Job never finds out why it all happened. But he has met God, and that is enough for him.",
+      text: "Job takes back what he said and repents \"in dust and ashes.\" He never finds out why it all happened, but now he has seen God.",
       agree: "Job didn't get all the answers, but he met God.",
       old: [
         ["moody", "\"Moses hid his face at the burning bush.\""],
