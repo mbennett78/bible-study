@@ -313,15 +313,8 @@ dialog:modal:not(.quest, .side, .ink-sheet, .story-book) {
 }
 
 /* Read page: three areas above the text (open passages, study buttons, read aloud), each in
-   its own box, outlined in the look's color. Open passages has a thicker, stronger outline. */
-.listen-bar {
-  margin: 0 0 14px;
-  padding: 8px 12px;
-  border: 2px solid var(--box, var(--accent));
-  border-radius: 16px;
-  background: var(--surface);
-}
-
+   its own box, outlined in the look's color. Open passages has a thicker, stronger outline.
+   (The read-aloud bar is in listen.css.) */
 /* Dark mode only darkens Fishing Boat and For kids (gray outlines there); every other look keeps its own color. */
 :root:not([data-style="masculine"]):not([data-style="animated"]) { --box: var(--accent); }
 .study-btns button, .pt, .listen-btn {
@@ -434,28 +427,6 @@ body.ref-drawer-out .pull-tabs { z-index: 15; right: min(440px, 100vw - 44px); }
 #view-read .reader {
   --col: 100cqi;
   font-size: max(var(--reading-size), min(var(--reading-size) * 1.45, var(--reading-size) + (var(--col) - 860px) * .012));
-}
-.text-btns { margin-left: auto; display: inline-flex; gap: 6px; }
-.text-btns button {
-  min-width: 42px;
-  min-height: 40px;
-  padding: 0 8px;
-  border: 1px solid color-mix(in srgb, var(--box, var(--accent)) 45%, var(--surface));
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--text);
-  font: inherit;
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-}
-#textLess { font-size: .85rem; }
-#textMore { font-size: 1.1rem; }
-.text-btns button:disabled { opacity: .4; }
-@media (max-width: 430px) {
-  .listen-bar { gap: 6px; padding: 8px; }
-  .text-btns { gap: 4px; }
-  .text-btns button { min-width: 36px; padding: 0 4px; }
 }
 @keyframes refOut { from { translate: 40px 0; opacity: .3; } }
 @media (prefers-reduced-motion: reduce) { #view-read > #studyNotes { animation: none !important; } }
@@ -844,10 +815,6 @@ body:not([data-view="read"]) .pass-bar .pt-go { padding-right: 14px; }
 @media (max-width: 599.98px) { .pass-bar { gap: 5px 6px; } }
 @media (max-width: 699.98px) and (max-height: 499.98px) { .pass-bar { margin-bottom: -6px; } }
 @media (max-width: 430px) { .pass-bar { padding-left: 8px; padding-right: 8px; } }
-@media (max-width: 388px) {
-  .listen-bar { gap: 4px; padding: 8px 6px; }
-  .text-btns button { min-width: 34px; }
-}
 
 /* The four study buttons, in the look's own soft colors, between two lines. */
 .study-btns {
