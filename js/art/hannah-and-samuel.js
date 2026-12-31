@@ -1,13 +1,12 @@
 // Hannah and young Samuel (1 Samuel 1 to 3): her prayer, the little robe each year, and the voice in the night.
 import { backdrop, changes, paint, put, someone, storybook } from "./picture-book.js";
-import { fromTo, timeline, traveling, walking } from "./real-motion.js";
+import { timeline, traveling, walking } from "./real-motion.js";
 import { downTheRoad, GREEN_ROAD } from "./on-the-road.js";
 import { beam, shadow, shine } from "./scenery.js";
 
 const LEFT = { flip: true };
 const still = { loop: "" };
 const at = (place, ...parts) => [backdrop(place), ...parts];
-const INK = "#4a2c18";
 const HOUSE = "ancient_temple_interior";
 const NIGHT = "temple_night";
 
@@ -19,18 +18,13 @@ const bringsSamuel = () => at(HOUSE,
   someone("elder_red", 300, { size: 112, ...LEFT }),
   ...traveling(RETURNS, [["young_woman_joyful_blue", -34, 108], ["samuel_boy", 26, 74]], 170, [0.4, 6.4]),
 );
-// A little linen robe with a stitched hem; `size` grows with Samuel.
-const ROBE = `<path d="M-8 -36 L -25 -22 C -28 -16, -27 -10, -24 -7 L -13 -14 C -13 6, -16 22, -19 36 C -6 41, 6 41, 19 36 C 16 22, 13 6, 13 -14 L 24 -7 C 27 -10, 28 -16, 25 -22 L 8 -36 C 5 -31, -5 -31, -8 -36 Z" fill="#f4ead2" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/><path d="M0 -32 V -18" stroke="${INK}" stroke-width="1.3"/><path d="M-13.5 -4 C -5 -1, 5 -1, 13.5 -4 L 14 1 C 5 4, -5 4, -14 1 Z M4 1 L 8 17 L 2 16 L 0 2 Z" fill="#5577a8" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/><path d="M-18 31 C -6 36, 6 36, 18 31 M-25 -11 L -15 -17 M25 -11 L 15 -17" stroke="#5577a8" stroke-width="2.2" fill="none"/><path d="M-8 6 C -9 14, -10 22, -11 28 M-1 20 V 32 M10 10 C 10 18, 11 24, 12 28" stroke="#cdbb95" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
+// The little robe Hannah makes each year, held up in both hands.
 const SEWS = 11;
-const sewsRobe = () => at("home_room",
-  someone("young_woman_joyful_blue", 132, { size: 116 }),
-  paint(`<g transform="scale(1.1)">${ROBE}</g>`, { around: [0, 0], held: [214, 146] , at: timeline(SEWS)([0, SEWS], () => [214, 146]) }),
-  paint(`<path d="M0 0 L 12 -9" stroke="#7d8890" stroke-width="2" stroke-linecap="round"/><path d="M0 0 C -10 6, -16 2, -22 12" stroke="#5577a8" stroke-width="1.3" fill="none"/>`, { around: [0, 0], pace: "linear", held: [206, 162], at: timeline(SEWS)(fromTo(0, SEWS, 40), (t) => [196 + 4 * ((t * 1.1) % 9), 164 - 5 * Math.abs(Math.sin(t * 3.4))]) }),
-);
+const sewsRobe = () => at("home_room", someone("hannah_holds_robe", 180, { size: 136 }));
 const GIVES = 11;
 const givesRobe = () => at(HOUSE,
-  someone("young_woman_joyful_blue", 96, { size: 112 }), someone("samuel_boy", 214, { size: 92, ...LEFT }), someone("elder_red", 300, { size: 112, ...LEFT }),
-  paint(ROBE, { around: [0, 0], held: [176, 156], at: timeline(GIVES)([0, 1.4, 4, GIVES], (t) => [t < 2 ? 138 : 176, 156]) }),
+  someone("samuel_boy", 214, { size: 92, ...LEFT }), someone("elder_red", 300, { size: 112, ...LEFT }),
+  walking(GIVES, [put("hannah_holds_robe", 112, 194, 124, still)], [[0.8, 112, 194], [4.2, 146, 194]], { step: 0.5, hop: 1.5, held: [0, 0] }),
 );
 
 /* ---------- The voice in the night ---------- */

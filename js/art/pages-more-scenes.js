@@ -4894,7 +4894,7 @@ const MORE_SCENES = {
         "A servant carries him to his mother. She holds him on her lap until noon, and then he dies.",
         "home_room",
         [
-          ["young_woman_crying_plum", 88, 112],
+          ["mother_kneels_plum", 170, 112, { y: 186 }],
           ["samuel_boy_ill", 224, 134, { y: 198, loop: "" }],
         ],
         { hush: true },
@@ -4905,7 +4905,7 @@ const MORE_SCENES = {
         "hill_country_olive_fig_trees",
         [
           ["donkey_saddled", 56, 88],
-          ["young_woman_crying_plum", 146, 110, { bows: true }],
+          ["mother_kneels_plum", 190, 98],
           ["elisha_sad", 246, 116, LEFT],
           ["youth_rust_sad", 312, 98, LEFT],
         ],

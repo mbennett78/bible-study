@@ -7557,9 +7557,9 @@ const OLD_TESTAMENT = {
         "King Xerxes shows off his riches for one hundred and eighty days. Then he gives a big feast in the palace garden.",
         "palace_throne",
         [
-          ["king_red", 120, 126],
-          ["man_blue", 226, 106, LEFT],
-          ["elder_red", 296, 110, LEFT],
+          ["king_red", 180, 118, { y: 172, shade: false }],
+          ...seated(["man_blue", 66, { talks: true }], ["simeon", 122], ["man_green", 240, LEFT], ["elder_red", 300, LEFT]),
+          feast("feast_table_2"),
         ],
       ],
       [
@@ -7634,6 +7634,7 @@ const OLD_TESTAMENT = {
           ["man_blue", 104, 118],
           ["young_man_kneeling_rust", 206, 98, LEFT],
           ["paul_praying", 282, 100, LEFT],
+          ["kneeling_man_brown", 326, 92, { ...LEFT, y: 186 }],
         ],
       ],
       [
@@ -7668,7 +7669,7 @@ const OLD_TESTAMENT = {
         1,
         "Mordecai hears about the plan. He tears his clothes, puts on rough cloth and cries out loud in the city.",
         "ancient_city_street",
-        [["man_green_sad", 180, 122, cries]],
+        [["mordecai_sackcloth_sad", 180, 122, cries]],
       ],
       [
         4,
@@ -7693,7 +7694,7 @@ const OLD_TESTAMENT = {
         "Mordecai says that perhaps she became queen for a time like this.",
         "ancient_fortress_gate",
         [
-          ["man_green", 138, 120],
+          ["mordecai_sackcloth_sad", 138, 120],
           ["servant_male_jug", 240, 108, LEFT],
         ],
       ],
