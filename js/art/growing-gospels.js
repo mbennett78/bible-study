@@ -12,9 +12,6 @@ const hopsLeft = (start = 0) => ({ flip: true, hops: true, start });
 const comesLeft = { flip: true, comes: 1 };
 const criesLeft = { flip: true, mood: "cry" };
 
-// The plain wooden stretcher that two men carry, with a striped cloth over it (Luke 7:12-14).
-const bier = (x, y) => prop("bier", x - 72, y - 18, 144, 41.8);
-
 // A bowl of water with a towel beside it (John 13:4-5).
 const basin = (x, y) => prop("water_basin", x - 29, y - 21.4, 60, 32.4);
 
@@ -295,12 +292,9 @@ export const GROWING_GOSPELS = {
         ["jesus", 166, 122, { comes: -1 }],
       ], { many: "calm" }],
       [12, "At the gate they meet people who are very sad. A young man has died, and they are carrying him out of the town. He was his mother’s only son.", "ancient_fortress_gate", [
-        ["old_woman_grieving", 70, 102, { mood: "cry" }],
-          ["widow_nain", 134, 108, { mood: "cry" }],
-        ["man_blue_sad", 206, 112, LEFT],
-          ["man_green_sad", 326, 112, LEFT],
-        ],
-        { hush: true, many: "worried", front: bier(266, 150) }],
+        ["old_woman_grieving", 34, 100, { mood: "cry" }],
+        ["widow_nain", 88, 108, { mood: "cry" }],
+      ], { hush: true, many: "worried", front: prop("nain_bier", 114, 96, 240, 105.6) }],
       [13, "Jesus sees his mother, and He cares about her very much. “Do not weep,” He says.", "ancient_fortress_gate", [
         ["jesus", 136, 122],
         ["widow_nain", 230, 108, criesLeft],

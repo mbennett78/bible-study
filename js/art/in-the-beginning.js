@@ -145,9 +145,9 @@ export const dustToMan = () => {
   return [
     backdrop("desert_road_dawn"),
     paint(beam(180, 130), { pace: "linear", at: show([0, 3, 5, DUST_SECONDS], (t) => [0, 0, t < 4 ? 0.35 : 1]) }),
-    someone("adam_bare", 180, { ...air, y: 190, size: 114, pace: "linear", at: show([0, 3.2, 5.4, DUST_SECONDS], (t) => [0, t < 4 ? 8 : 0, t < 4 ? 0 : 1]) }),
+    someone("adam_bare", 180, { ...air, y: 186, size: 114, pace: "linear", at: show([0, 3.2, 5.4, DUST_SECONDS], (t) => [0, t < 4 ? 8 : 0, t < 4 ? 0 : 1]) }),
     ...[[0.4, -14], [1.3, 12], [2.2, -4], [3, 8]].map(([start, dx]) => whirl(start, dx)),
-    put("stones_bare", 144, 218, 152, air), put("stones_bare", 218, 218, 152, { ...air, flip: true }), put("grass", 180, 214, 66, { ...air, loop: "sway" }),
+    put("dust_heap", 180, 236, 270, air),
   ];
 };
 

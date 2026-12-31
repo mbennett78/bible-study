@@ -2,7 +2,7 @@
 import { backdrop, inTurn, paint, put, someone, storybook, together } from "./picture-book.js";
 import { WORKS, effort } from "./baby-moses.js";
 import { fromTo, MOMENT, onFoot, puff, splash, timeline, walking } from "./real-motion.js";
-import { beam, lightning as stroke, shadow, shine, table, prop } from "./scenery.js";
+import { beam, lightning as stroke, shadow, shine, prop, crowd } from "./scenery.js";
 
 const LEFT = { flip: true };
 const air = { shade: false };
@@ -47,10 +47,10 @@ const riverTurnsRed = () => [
   someone("moses_staff_solemn", 60, { size: 112 }),
   someone("potiphar", 326, { size: 108, ...LEFT }), someone("pharaoh_troubled", 262, { size: 122, ...LEFT }),
 ];
-const hole = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="24" ry="8" fill="#7a5026" stroke="#5a3a1c" stroke-width="1.6"/><ellipse cx="${x}" cy="${y + 1.6}" rx="17" ry="4.8" fill="#8cc4d6"/><path d="M${x + 24} ${y + 3} c 6 -12 22 -12 28 0 Z" fill="#c4945a" stroke="#8a6234" stroke-width="1.4"/>`;
+const hole = (x, y) => prop("water_hole", x - 34, y - 18, 68, 30.8);
 const digForWater = () => at("nile_shore_red",
-  someone("potiphar", 48, { size: 108 }), paint(hole(104, 188)),
-  someone("magician_plum", 330, { size: 108, ...LEFT }), paint(hole(238, 190)),
+  someone("potiphar", 52, { size: 108, y: 186 }), paint(hole(122, 184)),
+  someone("magician_plum", 322, { size: 108, y: 190, ...LEFT }), paint(hole(242, 188)),
 );
 
 /* ---------- Frogs, gnats and flies ---------- */
@@ -115,7 +115,7 @@ const frogsEverywhere = () => at("nile_shore",
   someone("potiphar", 326, { size: 100, y: 176, flip: true }),
   ...NEARBY.filter(([[[, y]]]) => y >= 160).flatMap((one) => frog(...one)),
 );
-const BED = prop("bed_egypt", 142, 141.9, 184.4, 62.1);
+const BED = prop("bed_egypt", 142, 134, 194, 71.4);
 const frogsInBed = () => palace(
   paint(`<g transform="translate(0 -10)">${BED}</g>`),
   // Along the bed, down to the floor, and all around.
@@ -168,7 +168,7 @@ const swarmPasses = (way, only = 7) => Array.from({ length: only }, (_, i) => {
   return paint(way > 0 ? group : `<g transform="translate(-20 0) scale(-1 1)">${Array.from({ length: 9 }, (_, k) => hopper(scattered(k + i * 9, 150), 10 + scattered(k * 3 + i * 31 + 7, 92), 0.5 + ((k + i) % 4) * 0.14)).join("")}</g>`, { pace: "linear", held: [-way * (190 + i * 40), 0], at: timeline(WINDY)([0, ...fromTo(start, start + 4.6, 24), WINDY], goes) });
 });
 const wind = (way) => paint(`<g fill="none" stroke="#fbf6e4" stroke-width="2.4" stroke-linecap="round" opacity=".75"><path d="M60 40 C 110 28, 150 50, 190 38 C 206 32, 200 20, 190 26"/><path d="M170 84 C 220 72, 260 94, 300 82 C 316 76, 310 64, 300 70"/><path d="M30 122 C 80 110, 120 132, 160 120"/></g>`, { pace: "linear", held: [0, 0, 1], at: timeline(WINDY)([0, 0.4, 3, 5.4, 6, 8.6, 11, WINDY], (t) => [-way * (t < 5.5 ? (t - 3) * 40 : (t - 8.6) * 40), 0, t === 3 || t === 8.6 ? 1 : 0]) });
-const BARE = `<g fill="none" stroke="#7a5a34" stroke-linecap="round">${[[214, 176, 1], [262, 190, 1.15], [318, 178, 1]].map(([x, y, s]) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 0 C -1 -16, 1 -28, 0 -44 M0 -18 l-12 -12 M0 -26 l12 -13 M-6 -24 l-7 0 M6 -33 l8 1" stroke-width="3.4"/>`).join("")}</g>`;
+const BARE = [[190, 128, 1], [246, 136, 1.12], [306, 124, 1.05], [336, 142, 1]].map(([x, y, s]) => prop("eaten_plant", x, y, 31 * s, 54 * s)).join("");
 const westWind = () => at("nile_shore", paint(BARE), ...swarmPasses(-1), wind(-1), someone("moses_kneeling_prayer", 84, { size: 112 }));
 
 /* ---------- Dark, and light ---------- */
@@ -183,7 +183,7 @@ const MARCH = 14;
 const CROWD = [["boy_standing", -46, 196, 80], ["donkey", -96, 194, 90], ["young_woman_joyful_gold", -150, 194, 106], ["sheep", -188, 196, 52], ["man_blue", -236, 194, 110], ["girl_joyful", -280, 196, 80], ["goat", -316, 196, 54], ["old_man_joyful", -362, 194, 106]];
 const BACK = [["cow", -70, 162, 62], ["young_man_joyful_rust", -120, 162, 84], ["young_woman_joyful_plum", -166, 162, 82], ["ox", -218, 162, 62], ["man_green", -262, 162, 84], ["camel", -318, 162, 84]];
 const marchOut = () => at("desert_road_dawn",
-  paint(beam(300, 200, "#ffe2a4"), { loop: "glow" }),
+  paint(beam(300, 200, "#ffe2a4"), { loop: "glow" }), paint(crowd(180, 150, 340, "glad")),
   ...[...BACK, ["elder_red", 26, 194, 112], ...CROWD].map(([name, x, y, size], i) =>
     walking(MARCH, onFoot(MARCH, name, x + 60, y, size, [0.2, 13.4], { still: true }), [[0.2, x + 60, y], [13.4, x + 332, y]], { step: 0.5 + (i % 4) * 0.05, hop: 1.9, held: [200, 0] })),
   walking(MARCH, [put("moses_staff_solemn", 146, 194, 120, still)], [[0.2, 146, 194], [13.4, 418, 194]], { step: 0.6, hop: 1.7, held: [140, 0] }),
@@ -231,7 +231,7 @@ const PAGES = {
   "EXO.12": [
     { from: 3, words: "God tells His people how to be safe. Each family chooses a lamb, a perfect one.", seconds: 10, parts: at("home_room", someone("father_red", 92, { size: 116 }), someone("boy_standing", 168, { size: 84 }), put("lamb", 226, 194, 58, LEFT), someone("young_woman_standing_plum", 298, { size: 108, ...LEFT })) },
     { from: 7, words: "They put some of the lamb’s blood around the door. God will see it, and He will pass over that house.", seconds: 10, parts: at("passover_doorway") },
-    { from: 8, words: "That night they eat quickly, with their sandals on, ready to go. This meal is called the Passover.", seconds: 11, parts: [backdrop("home_night"), someone("father_red", 58, { ...air, size: 110 }), someone("girl_standing", 122, { ...air, size: 80 }), someone("man_green", 270, { ...air, size: 108, flip: true }), someone("youth_rust", 212, { ...air, size: 86, flip: true }), paint(table(170, 198, 250)), someone("young_woman_standing_plum", 322, { size: 104, flip: true })] },
+    { from: 8, words: "That night they eat quickly, with their sandals on, ready to go. This meal is called the Passover.", seconds: 11, parts: [backdrop("home_night"), someone("father_red", 62, { ...air, y: 180, size: 110 }), someone("girl_standing", 128, { ...air, y: 172, size: 84 }), someone("man_green", 296, { ...air, y: 180, size: 108, flip: true }), someone("youth_rust", 230, { ...air, y: 176, size: 92, flip: true }), put("feast_table", 180, 207, 270, { ...air, ...still }), someone("young_woman_standing_plum", 322, { size: 104, flip: true })] },
     { from: 29, words: "At midnight there is loud crying in Egypt, for in every home someone has died. God’s people are safe.", seconds: 11, parts: [backdrop("passover_mourning", { hush: true })], gentle: [backdrop("passover_doorway", { hush: true })] },
     { from: 31, words: "Pharaoh calls for Moses and Aaron in the night. “Get up, leave my people!” he says. “Go, worship the LORD as you have requested.”", seconds: 10, parts: [...palace(someone("elder_red", 54, { size: 112 }), someone("moses_staff_solemn", 122, { size: 120 })), paint(shadow(0.5)), paint(shine(280, 120, 90, "#ffd98c", 0.6), { loop: "flicker" }), someone("pharaoh_troubled", 282, { size: 124, ...LEFT })] },
     { from: 37, words: "God’s people walk out of Egypt with their children, their animals and their bread. After 430 years, they are free!", seconds: MARCH, parts: marchOut() },
