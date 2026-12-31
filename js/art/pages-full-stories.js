@@ -1401,7 +1401,7 @@ const OLD_TESTAMENT = {
           ["moses_kneeling_prayer", 180, 112, { bows: true }],
           ["man_green", 268, 106, { ...LEFT, bows: true }],
         ],
-        { light: 180, behind: '<ellipse cx="180" cy="184" rx="172" ry="22" fill="#2f6fc4" opacity=".55"/><ellipse cx="180" cy="184" rx="130" ry="14" fill="#8cc4f5" opacity=".6"/>' },
+        { light: 180, behind: '<defs><radialGradient id="sapphire"><stop offset="0" stop-color="#cfe9ff" stop-opacity=".95"/><stop offset=".45" stop-color="#5a9be6" stop-opacity=".9"/><stop offset=".8" stop-color="#2459b8" stop-opacity=".75"/><stop offset="1" stop-color="#2459b8" stop-opacity="0"/></radialGradient></defs><ellipse cx="180" cy="184" rx="200" ry="34" fill="url(#sapphire)"/>' },
       ],
       [
         11,
@@ -1717,8 +1717,8 @@ const OLD_TESTAMENT = {
         "wilderness_desert_road",
         [
           ["tabernacle_sanctuary", 214, 180, { y: 186, loop: "" }],
-          ["man_blue", 44, 106, { bows: true }],
-          ["woman_brings_thread", 104, 100, { y: 194, bows: true, start: 3 }],
+          ["woman_brings_thread", 44, 100, { y: 184, flip: true }],
+          ["worker_sews", 92, 122, { y: 200, loop: "" }],
         ],
       ],
     ],
