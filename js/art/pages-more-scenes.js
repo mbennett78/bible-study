@@ -30,7 +30,7 @@ import { BRINGS, bringsTheDonkey } from "./bring-the-donkey.js";
 import { feast, pagesOf, seated } from "./pages-short-stories.js";
 import { jesusAndTheTwelve } from "./the-twelve.js";
 import { silver } from "./zacchaeus.js";
-import { altar, bareTable, boat, crowd, flames, sail, starlight, tent, tower, waves, prop } from "./scenery.js";
+import { altar, bareTable, boat, cloudOfGlory, crowd, flames, sail, starlight, tent, tower, waves, prop } from "./scenery.js";
 import {
   rainAndGrass,
   ravensFed,
@@ -3406,7 +3406,7 @@ const MORE_SCENES = {
           ["peter_open", 222, 112, LEFT],
           ["john_apostle", 288, 108, LEFT],
         ],
-        { light: 112 },
+        { light: 112, behind: cloudOfGlory(180, 78, 300) },
       ],
       [
         23,
@@ -4754,13 +4754,12 @@ const MORE_SCENES = {
         "Then a bright cloud covers them. God’s voice says, “This is My beloved Son, in whom I am well pleased. Listen to Him!”",
         "mountain_top",
         [
-          ["white_cloud", 160, 190, { y: 122, loop: "", shade: false }],
           ["jesus", 116, 122],
           ["peter_open_sad", 212, 108, { ...LEFT, shakes: true }],
           ["james_son_of_zebedee_worried", 268, 106, LEFT],
           ["john_apostle_sorrow", 322, 104, LEFT],
         ],
-        { light: 180 },
+        { light: 180, behind: cloudOfGlory(180, 2, 260) },
       ],
       [
         7,
@@ -5078,11 +5077,10 @@ const MORE_SCENES = {
         "A cloud covers them, and a voice says, “This is My Son, whom I have chosen. Listen to Him!”",
         "mountain_top",
         [
-          ["white_cloud", 180, 120, { y: 84, loop: "", shade: false }],
           ["peter_open_sad", 122, 106, { bows: true }],
           ["john_apostle_sorrow", 236, 100, { ...LEFT, bows: true }],
         ],
-        { light: 180 },
+        { light: 180, behind: cloudOfGlory(180, 2, 260) },
       ],
       [
         36,

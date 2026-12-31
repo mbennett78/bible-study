@@ -90,7 +90,7 @@ import {
   shine,
   tent,
   waves,
-  buddingStaff, prop } from "./scenery.js";
+  cloudOfGlory, prop } from "./scenery.js";
 import { pouredOut } from "./the-chronicles.js";
 import { birdsAndGoats, hailOnTheArmy } from "./sky-and-weather.js";
 import { gibeonSetsOff, WALK } from "./along-the-way.js";
@@ -1572,10 +1572,9 @@ const OLD_TESTAMENT = {
         "The LORD comes down in a cloud. He says that He is kind and forgiving, slow to get angry, and full of love that never ends.",
         "desert_road_dawn",
         [
-          ["white_cloud", 180, 110, { y: 84, loop: "", shade: false }],
           ["moses_kneeling_prayer", 180, 104],
         ],
-        { light: 180 },
+        { light: 180, behind: cloudOfGlory(180, 4, 190) },
       ],
       [
         8,
@@ -1761,11 +1760,10 @@ const OLD_TESTAMENT = {
         "When the cloud lifts, the people travel. When it stays, they stay, for two days or a month or a year.",
         "wilderness_desert_road",
         [
-          ["white_cloud", 270, 90, { loop: "drift" }],
           ["moses_staff_solemn", 212, 116, { comes: -1 }],
           ["man_green", 138, 106, { comes: -1 }],
           ["camel", 60, 100, { comes: -1 }],
-        ], { many: "calm" },
+        ], { many: "calm", behind: cloudOfGlory(272, 4, 150) },
       ],
     ],
   ],
@@ -1788,11 +1786,10 @@ const OLD_TESTAMENT = {
         "One day the cloud lifts from God’s tent. The people leave Sinai, one tribe after another.",
         "desert_road_dawn",
         [
-          ["white_cloud", 270, 90, { loop: "drift" }],
           ["man_blue", 226, 108, { comes: -1 }],
           ["young_woman_standing_rust", 160, 106, { comes: -1 }],
           ["camel", 74, 102, { comes: -1 }],
-        ], { many: "calm" },
+        ], { many: "calm", behind: cloudOfGlory(272, 4, 150) },
       ],
       [
         29,
@@ -1808,12 +1805,11 @@ const OLD_TESTAMENT = {
         "The ark of the LORD goes ahead of them, to find a place to rest.",
         "desert_bend",
         [
-          ["white_cloud", 290, 84, { loop: "drift" }],
           ["priests_carry_ark", 236, 156, { y: 194, loop: "", comes: -1 }],
           ["moses_staff_solemn", 106, 116, { comes: -1 }],
           ["youth_rust", 40, 94, { comes: -1 }],
         ],
-        { many: "calm" },
+        { many: "calm", behind: cloudOfGlory(276, 2, 140) },
       ],
       [
         35,
@@ -2000,9 +1996,9 @@ const OLD_TESTAMENT = {
         "desert_bend",
         [
           ["moses_staff_solemn", 110, 116, { talks: true }],
-          ["aaron_priest", 292, 116, { ...LEFT, bows: true }],
+          ["aaron_priest_blooms", 236, 122, LEFT],
         ],
-        { behind: buddingStaff(204, 190) },
+        { light: 236 },
       ],
       [
         9,
@@ -2020,9 +2016,10 @@ const OLD_TESTAMENT = {
         "God says to keep it as a sign, so that the people will stop grumbling.",
         "desert_bend",
         [
-          ["moses_staff_solemn", 86, 114, { talks: true }],
-          ["man_green", 186, 108, LEFT],
-          ["young_woman_standing_gold", 250, 106, LEFT],
+          ["moses_staff_solemn", 60, 114, { talks: true }],
+          ["aaron_priest_blooms", 134, 116],
+          ["man_green", 214, 108, LEFT],
+          ["young_woman_standing_gold", 262, 106, LEFT],
           ["boy_standing", 306, 82, LEFT],
         ], { many: "calm" },
       ],
@@ -3707,7 +3704,7 @@ const OLD_TESTAMENT = {
         [
           ["samuel_old", 150, 118],
         ],
-        { dark: 0.3, wet: true },
+        { dark: 0.3, wet: true, behind: '<image href="img/kids/storm_bank.webp" x="-40" y="-44" width="440" height="122"/>' },
       ],
       [
         19,
@@ -4912,8 +4909,7 @@ const OLD_TESTAMENT = {
         "David keeps his promise. Solomon rides on the king’s own mule.",
         "ancient_city_street",
         [
-          ["donkey_foal", 182, 116, { y: 194, comes: -1 }],
-          ["solomon", 172, 84, { y: 146, shade: false, comes: -1 }],
+          ["solomon_riding", 184, 150, { y: 196, comes: -1 }],
           ["elder_red", 74, 112, { comes: -1 }],
           ["soldier_standing", 286, 112, LEFT],
         ],

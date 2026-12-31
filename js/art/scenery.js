@@ -97,13 +97,8 @@ export const rain = Array.from({ length: 2 }, (_, half) =>
   Array.from({ length: 34 }, (_, i) => `<path d="M${(i * 67) % 372} ${((i * 41) % 200) - half * 200} l-3 ${11 + (i % 4) * 2}"/>`).join(""),
 ).join("").replace(/^/, '<g stroke="#dcebf7" stroke-width="1.3" stroke-linecap="round" opacity=".6">') + "</g>";
 
-// Aaron's staff in the morning, with leaves, pink and white blossoms and ripe almonds (Numbers 17:8).
-export const buddingStaff = (x, y) => {
-  const leaf = (at, side) => `<path transform="translate(0 ${at}) scale(${side} 1)" d="M2 0 C 8 -10, 18 -11, 23 -6 C 17 1, 9 3, 2 0 Z" fill="#7fa650" stroke="#44602c" stroke-width="1"/>`;
-  const bloom = (dx, at) => `<g transform="translate(${dx} ${at})">${[0, 72, 144, 216, 288].map((turn) => `<ellipse transform="rotate(${turn})" cy="-4.6" rx="3.4" ry="4.4" fill="#fdeef0" stroke="#d58fa0" stroke-width=".8"/>`).join("")}<circle r="2.3" fill="#e9b64a"/></g>`;
-  const almond = (dx, at, turn) => `<ellipse transform="translate(${dx} ${at}) rotate(${turn})" rx="3.6" ry="6" fill="#c98f52" stroke="#6b4020" stroke-width="1"/>`;
-  return shine(x, y - 66, 74, "#fff3c4", 0.8) + place(x, y, 1.1, `<ellipse cx="0" cy="0" rx="22" ry="4" fill="#3a2414" opacity=".25"/><path d="M0 0 C 2 -30, -3 -60, 1 -96 C 3 -116, 22 -116, 20 -100" fill="none" stroke="#5a371f" stroke-width="8" stroke-linecap="round"/><path d="M0 0 C 2 -30, -3 -60, 1 -96 C 3 -116, 22 -116, 20 -100" fill="none" stroke="#a9713f" stroke-width="5" stroke-linecap="round"/>${leaf(-34, 1)}${leaf(-46, -1)}${leaf(-62, 1)}${leaf(-76, -1)}${leaf(-92, 1)}${leaf(-100, -1)}${almond(-9, -34, 20)}${almond(11, -50, -24)}${almond(-11, -64, 24)}${bloom(7, -40)}${bloom(-9, -52)}${bloom(9, -72)}${bloom(-8, -86)}${bloom(4, -108)}<path d="M-20 1 q 6 -9 13 -6 q 7 -6 13 0 q 8 -2 12 6 Z" fill="#a9977f" stroke="#5b3a1e" stroke-width="1.2"/>`);
-};
+// The bright painted cloud that means the Lord is there; (x, y) is the middle of its top edge.
+export const cloudOfGlory = (x, y, wide) => `<image href="img/kids/cloud_bank.webp" x="${x - wide / 2}" y="${y}" width="${wide}" height="${wide * 0.49}"/>`;
 
 // A painted tent, open at the front; `night` dims it for a dark scene.
 export const tent = (x, y, s = 1, night = false) => place(x, y, s, `<ellipse cx="0" cy="-3" rx="78" ry="6" fill="#3a2414" opacity=".2"/><image href="img/kids/tent.webp" x="-80" y="-114" width="160" height="119"${night ? ' style="filter:brightness(.62) saturate(.85)"' : ""}/>`);

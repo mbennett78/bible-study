@@ -23,7 +23,7 @@ const TWO_POSES = new Set([
   "friend_red", "friend_gold", "friend_gold_worried",
   "shepherd_red",
   "shepherd_blue",
-  "shepherd_old", "mary", "mary_magdalene", "mordecai_royal", "paul_calm", "ox_flowers", "king_arm_out", "king_holding_scepter", "moses", "moses_written_tablets", "noah", "paul", "peter", "peter_open", "queen_of_sheba", "rachel", "rebekah", "ruth", "samuel_boy", "sarah", "saul_angry", "solomon", "solomon_arm_out", "king_red_arm_out", "timothy", "whale", "youth_rust",
+  "shepherd_old", "mary", "mary_magdalene", "mordecai_royal", "paul_calm", "ox_flowers", "aaron_priest_blooms", "king_arm_out", "king_holding_scepter", "moses", "moses_written_tablets", "noah", "paul", "peter", "peter_open", "queen_of_sheba", "rachel", "rebekah", "ruth", "samuel_boy", "sarah", "saul_angry", "solomon", "solomon_arm_out", "king_red_arm_out", "timothy", "whale", "youth_rust",
 ]);
 // Drawn from the waist up, so they stand at the very front, cut off by the edge of the scene.
 const HALF = new Set(["deborah", "hannah", "leah", "mary_magdalene", "miriam", "naomi", "rachel", "rebekah", "ruth", "sarah"]);
