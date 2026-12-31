@@ -219,6 +219,104 @@ export const GROUP_SCENES = {
     scene:
       "Israel is still on the plains of Moab, with only the river left to cross. They fight Midian, in a chapter that is hard to read. Two tribes ask to settle on this side. Moses lists every place they've camped since Egypt, and God marks out the borders, the Levites' towns and the cities of refuge.",
   },
+  "DEU.4": {
+    scene:
+      "Forty years have passed since Egypt. Israel is camped east of the Jordan, and nearly everyone who was grown up back then has died. Moses knows that he won't cross the river with their children. So he talks to them, and that is most of this book. He starts by telling them how they got here.",
+  },
+  "DEU.7": {
+    scene:
+      "Moses goes over the Ten Commandments again, for people who were children at Mount Sinai or weren't born yet. Then he says the words that Jesus will call the greatest commandment: “Love the LORD your God with all your heart and with all your soul and with all your strength.” He tells them to talk about it at home, all day long.",
+  },
+  "DEU.11": {
+    scene:
+      "Moses is still speaking. He worries less about the hard years behind them than about the good ones ahead. When they have houses, bread and full barns, will they remember who gave it all to them? He reminds them of the manna and the golden calf, and asks them to love God and to love the stranger.",
+  },
+  "DEU.16": {
+    scene:
+      "Now Moses turns to what life in the land should look like. There will be one place where everyone brings their gifts to God and eats together there. Every seventh year, debts are let go. Three times a year there's a feast, and servants, foreigners, orphans and widows are to be at the table too.",
+  },
+  "DEU.21": {
+    scene:
+      "Who will lead Israel when Moses is gone? He speaks of judges, kings, priests and prophets, and sets limits for each of them. God will raise up a prophet like him, he says, and they must listen. Then come rules for courts, for war, and for a death that nobody can explain.",
+  },
+  "DEU.26": {
+    scene:
+      "These chapters are full of small, everyday laws: a neighbor's lost ox, a railing around the roof, honest weights, a worker's pay before sunset. Some are hard for us to read. Again and again Moses gives a reason: remember that you were slaves in Egypt. It ends with a basket of the first fruit and a story to tell.",
+  },
+  "DEU.30": {
+    scene:
+      "Moses looks across the river, to two mountains that face each other. When Israel gets there, blessings will be called out from one side and curses from the other. He describes both, and the curses go on much longer. But there is a way back, he says, and what God asks isn't out of reach. Choose life.",
+  },
+  "DEU.34": {
+    scene:
+      "Moses is a hundred and twenty. He tells the people not to be afraid, hands the lead to Joshua, writes down the law, and teaches everyone a song. He blesses the tribes one by one. Then he climbs Mount Nebo. God shows him the whole land, and he dies there, with the river still to cross.",
+    story: {
+      kind: "A true story",
+      title: "The night before",
+      read: "On April 3, 1968, a storm hit Memphis, and people came out to church in it anyway. Martin Luther King Jr. was in the city to stand with garbage workers who were on strike. He had a sore throat and a fever, and had sent a friend to speak for him. The friend saw the crowd and called him: you need to come.",
+      more: "He spoke without notes, and at the end he sounded like Moses. God had let him go up to the mountain, he said, and he had “seen the Promised Land.” He might not get there with them, but as a people they would. He was thirty-nine. The next evening he was shot and killed. Friends who were there remembered tears in his eyes as he sat down. Moses, too, gave his life to a road that others would finish.",
+      from: [
+        {
+          who: "King Institute, Stanford University, on the speech of April 3, 1968",
+          url: "https://kinginstitute.stanford.edu/ive-been-mountaintop",
+        },
+        { who: "Daina Ramey Berry, History.com, March 27, 2018", url: "https://www.history.com/news/martin-luther-king-jr-mountaintop-moments" },
+      ],
+      talk: "What good thing are you working toward that you may not live to see?",
+    },
+  },
+  "JOS.2": {
+    scene:
+      "Moses is dead. For forty years Joshua has been his helper, and now the people are looking at him. Three times God tells him to be strong and courageous. Across the river is Jericho, with walls and a gate. Joshua sends in two spies, and the one who hides them is Rahab, a prostitute who has heard about their God.",
+  },
+  "JOS.5": {
+    scene:
+      "The Jordan is in flood, and there's no bridge. The priests step in first, carrying the ark, and the water stops. Everyone crosses. They pile up twelve stones so that children will ask what they mean. In the new land they keep the Passover and eat its grain, and the next day there's no more manna.",
+  },
+  "JOS.8": {
+    scene:
+      "Israel walks around Jericho for seven days, and the walls fall. Rahab and her family are brought out safely. The rest of the city is destroyed, and many readers find that very hard. Then one man takes what he shouldn't, and a small town beats them. At the end they stop, build an altar, and hear the whole law read.",
+  },
+  "JOS.12": {
+    scene:
+      "The kings of Canaan band together against Israel. The people of Gibeon try something else: they put on worn-out sandals, carry moldy bread, and trick Joshua into a treaty. He keeps his word to them. Battles follow in the south and in the north, and the book lists thirty-one kings who lost.",
+  },
+  "JOS.19": {
+    scene:
+      "Joshua is old now, and there's a lot of land still to share out. These chapters are mostly borders and towns, like the papers for a house. But there are people in them. Caleb asks for a hill country at eighty-five. Five sisters ask for what they were promised. Seven tribes have to be told to get moving.",
+  },
+  "JOS.22": {
+    scene:
+      "With the land shared out, the towns of refuge are chosen, and the Levites get places to live among all the tribes. The men from east of the Jordan can finally go home. On the way they build a big altar by the river. The other tribes hear about it, think the worst, and get ready to fight.",
+  },
+  "JOS.24": {
+    scene:
+      "Many years later, Joshua is very old. He calls Israel together to say goodbye, just as Moses did. He goes back over the whole story, from Abraham on, and asks them to choose whom they'll serve. They choose the LORD, and he sets up a stone to remember it. Then three burials close the book.",
+  },
+  "JDG.3": {
+    scene:
+      "Joshua is gone, and the tribes haven't finished settling the land. Their children grow up without knowing what God has done. So a circle begins. The people turn away, an enemy takes over, they cry out, and God sends someone to save them. Then it starts again. The first of these leaders are Othniel, Ehud and Shamgar.",
+  },
+  "JDG.5": {
+    scene:
+      "For twenty years a king named Jabin has been cruel to Israel, and his general, Sisera, has nine hundred iron chariots. Deborah, a prophet, sits under a palm tree and settles people's disputes. She sends for Barak and tells him that God wants him to fight. He'll go only if she goes too. Afterward they sing about it.",
+  },
+  "JDG.8": {
+    scene:
+      "For seven years, raiders from Midian have come at harvest time and taken everything. Gideon is threshing wheat down in a winepress so that they won't see him. An angel calls him a mighty man. He asks for one sign after another. Then God cuts his army down to three hundred. The end of his life is less bright.",
+  },
+  "JDG.12": {
+    scene:
+      "Gideon turned down a crown. His son Abimelech wants one, and he kills his brothers to get it. Later comes Jephthah, whose own family drove him out until they needed him to fight. He makes a terrible vow, and his daughter pays for it. By the end, tribes of Israel are killing each other at the river.",
+  },
+  "JDG.16": {
+    scene:
+      "The Philistines have ruled over Israel for forty years. An angel tells a couple who can't have children that they'll have a son, set apart for God from birth. Samson grows up strong enough to tear a lion apart. He is less good at walking away: from a fight, from a dare, or from the wrong person.",
+  },
+  "JDG.21": {
+    scene:
+      "No more heroes come. These last chapters show what life was like inside Israel. A man makes his own idols, a tribe steals them, and a woman is abused and killed. That leads to war between the tribes. It's meant to be hard to read. The book keeps saying why: everyone did what was right in his own eyes.",
+  },
   "JOB.3": {
     scene:
       "Job lives in the land of Uz. He is good, and he is rich. He never hears the talk in heaven about why he serves God. In one day he loses his animals, his servants and all ten of his children. Then he loses his health. Three friends come and sit with him for seven days without a word, and at last Job speaks.",
@@ -356,5 +454,74 @@ export const GROUP_SCENES = {
   "JHN.21": {
     scene:
       "It is early on the first day of the week, and still dark. Mary Magdalene finds the stone moved away and thinks that someone has taken Him. Then He says her name. That evening He stands among the disciples. Thomas needs to see for himself. Some time later, by the Sea of Tiberias, Jesus cooks breakfast, and He has a question for Peter.",
+  },
+  "ROM.3": {
+    scene:
+      "Paul is writing to Christians in Rome, a church he has never visited. Some of them are Jews and some aren't, and he hopes to come soon. He begins with his thanks for them, and then with the bad news. The people outside the faith have gone wrong, and so have the people inside. Nobody can look down on anybody.",
+  },
+  "ROM.5": {
+    scene:
+      "Everyone needs help, Paul has said, and God gives it freely. Now he looks for an example and goes back to Abraham, who trusted God long before there was a law. He was old, he had no child with Sarah, and he believed the promise. Then Paul says what this trust gives us: peace, and hope that lasts through trouble.",
+  },
+  "ROM.8": {
+    scene:
+      "If God forgives so freely, does it matter how we live? Paul says yes. We've started a new life. But he's honest about it, too: he does what he doesn't want to do, and cries out for help. Chapter 8 is the answer. It begins with no condemnation, and ends with nothing that can separate us from God's love.",
+  },
+  "ROM.11": {
+    scene:
+      "Paul has a grief that won't go away. Many of his own people, Israel, haven't believed in Jesus. Has God broken His promises? Paul goes back through the Scriptures and works at it for three chapters. He speaks of a potter, and of an olive tree with new branches. He ends by praising a wisdom deeper than he can follow.",
+  },
+  "ROM.13": {
+    scene:
+      "“Therefore,” Paul writes, and turns from what God has done to how people live. What comes next is about ordinary days: using what you're good at, making guests feel at home, sharing joy and sorrow, not paying back evil, paying your taxes. He sums up all the commandments in one: love your neighbor as yourself.",
+  },
+  "ROM.16": {
+    scene:
+      "The Christians in Rome don't agree about food and holy days, and they judge one another over it. Paul asks them to make room for each other, the way Christ made room for them. Then he tells them his travel plans. The letter ends with a long list of names, women and men, whom he wants to greet.",
+  },
+  "GAL.2": {
+    scene:
+      "Paul had started churches in Galatia. Now other teachers have come after him, telling people who aren't Jews that they have to be circumcised to belong. Paul is so upset that he skips his usual thanks. He tells his own story, and about the day in Antioch when he told Peter to his face that he was wrong.",
+  },
+  "GAL.4": {
+    scene:
+      "Paul asks the Galatians to think back. Did God's Spirit come to them because they kept the law, or because they believed what they heard? He goes back to Abraham, as he likes to do. Then he remembers how kind they were when he first came to them, ill. He talks to them like a worried parent.",
+  },
+  "GAL.6": {
+    scene:
+      "If you're free, what are you free for? Paul says it's for love: “serve one another in love.” He describes two ways of living, and what grows from each. Then he gets practical, about people who fall, loads that are too heavy, and getting tired of doing good. He writes the last lines himself, in large letters.",
+  },
+  "HEB.4": {
+    scene:
+      "We don't know who wrote Hebrews. The readers know the Hebrew Scriptures well. They have believed for some time, and some of them are getting tired and beginning to drift. The writer doesn't start with a scolding, but with Jesus: greater than the angels, greater than Moses, and still a brother who knows what it's like to be tempted.",
+  },
+  "HEB.7": {
+    scene:
+      "In Israel, a high priest went to God for the people. The writer says that Jesus does this for us, and that He knows how weakness feels. But Jesus wasn't from the priests' family. So the writer goes far back, to Melchizedek, a king and priest who met Abraham on the road (Genesis 14), and shows that there's another kind of priest.",
+  },
+  "HEB.10": {
+    scene:
+      "The writer walks us through the old tent of worship: the lamp, the table, the curtain that only one man could go behind, once a year. All of it, he says, was a picture of something greater. Jesus has gone in, once for all. So come near, he tells his readers, and don't give up meeting together.",
+  },
+  "HEB.13": {
+    scene:
+      "The readers have been through a lot. They've been insulted, they've stood by friends in prison, and they've lost what they owned (10:32–34). To help them keep going, the writer calls up the people who trusted God before them, one after another. Then he pictures a race, with all of them watching, and Jesus at the end of it.",
+    story: {
+      kind: "A true story",
+      title: "The father who left the stands",
+      read: "At the 1992 Olympics in Barcelona, Derek Redmond of Great Britain was running the 400 meters. He'd run the fastest time in his heat. Partway around, a muscle in the back of his leg tore. The others ran on. He wouldn't stop, and hobbled toward the finish.",
+      more: "Then a man came running down from the stands, past the officials who tried to stop him. It was his father, Jim. “Whatever happened, he had to finish and I was going to help him finish,” he said later. Derek leaned on him, both of them in tears, and they crossed the line together while the whole crowd stood. Hebrews 12 has a crowd, a race, and people with weak knees. It says to look to Jesus, who has already run it.",
+      from: [
+        {
+          who: "Colin Ward-Henninger, CBS Sports, August 4, 2016",
+          url: "https://www.cbsnews.com/news/olympics-moment-derek-redmond-finishes-400m-dad-barcelona",
+        },
+        {
+          who: "NBC News, October 2022",
+          url: "https://www.nbcnews.com/news/sports/jim-redmond-helped-son-cross-finish-line-1992-olympics-dies-81-rcna50906",
+        },
+      ],
+      talk: "Who has come down out of the stands for you?",
+    },
   },
 };

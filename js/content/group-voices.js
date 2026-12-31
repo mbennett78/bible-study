@@ -754,6 +754,112 @@ export const GROUP_VOICES = {
       ],
       live: "Look up at the sky tonight and read Balaam's words in Numbers 24:17.",
     },
+    "DEU.30": {
+      outside: {
+        title: "How kings made promises",
+        read: "When a great king of the Hittites made a treaty with a smaller king, it often followed a pattern. First came the story of what the great king had done. Then came what he expected, a list of witnesses, and blessings and curses. Those treaties were written in what is now Turkey, more than three thousand years ago. Deuteronomy has many of the same parts.",
+        more: "What does that prove? Scholars don't agree. Some think that it points to an early date for Deuteronomy. More of them, says Yitzhaq Feder, see a closer match with treaties from Assyria, hundreds of years later. He points out a difference in tone. The Assyrian ones have no story and no blessings, and they work by fear. The Hittite ones start with what has already been given. So does Moses.",
+        by: "Yitzhaq Feder teaches at the University of Haifa.",
+        from: [
+          {
+            who: "Yitzhaq Feder, TheTorah.com, March 4, 2014",
+            url: "https://www.thetorah.com/article/significance-of-hittite-treaties-for-torah-judaism",
+          },
+        ],
+      },
+      asks: [
+        ["Compare", "Moses tells what God has done before he says what God asks. What would change if he did it the other way around?"],
+        ["Look closely", "A treaty called on gods as its witnesses. Whom does Moses call in 30:19? Why those two, do you think?"],
+      ],
+      live: "Before you ask somebody for something today, tell them one thing you're thankful to them for.",
+    },
+    "JOS.8": {
+      at: "JOS.6",
+      outside: {
+        title: "A pile of stones on Mount Ebal",
+        read: "Joshua built an altar on Mount Ebal, says 8:30. In 1980 an archaeologist named Adam Zertal was walking over that mountain, looking for old sites, and found a large stone structure. He dug there for years, and came to believe that it was Joshua's altar.",
+        more: "Another scholar thought it was a watchtower, and the argument grew loud. Where has it ended up? Aren Maeir, an archaeologist himself, says that most scholars don't accept that it's Joshua's altar. But most do agree that early Israelites came there to worship. The stones can't tell us who laid them. They do show people meeting God on that mountain, very early on.",
+        by: "Aren Maeir is an archaeologist at Bar-Ilan University in Israel.",
+        from: [
+          {
+            who: "Aren Maeir, Biblical Archaeology Society, August 1, 2013",
+            url: "https://www.biblicalarchaeology.org/reviews/the-iron-age-i-structure-on-mt-ebal/",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Weigh it",
+          "Zertal hoped to find one thing, and others were sure that he hadn't. How can what we hope for change what we see? How do you guard against it?",
+        ],
+        ["Look closely", "Who is there to hear the law in 8:33–35? Why might the writer name each group?"],
+      ],
+      live: "Read a few verses out loud today to somebody, or to yourself.",
+    },
+    "JOS.12": {
+      at: "JOS.9",
+      outside: {
+        title: "Who burned Hazor?",
+        read: "Joshua 11 says that Israel burned only one of the northern cities: Hazor, the biggest of them. Archaeologists have found that it did burn. Statues of gods and kings lay smashed in the ruins, some of them on purpose. Who did it? Amnon Ben-Tor, who led the digging, went through the suspects one at a time.",
+        more: "Egyptians? They'd hardly have broken statues of their own kings. People from the sea? None of their pottery is there. Another Canaanite city? None nearby seemed strong enough. That leaves Israel, which he didn't rule out. Yigael Yadin, who dug there before him, was sure of it. Others think that the story in Joshua was written much too late to go by. The ashes are real. The name of whoever lit the fire isn't on them.",
+        from: [
+          {
+            who: "Abraham Rabinovich and Neil Asher Silberman, Archaeology, May/June 1998",
+            url: "https://archive.archaeology.org/9805/abstracts/hazor.html",
+          },
+        ],
+      },
+      asks: [
+        ["Weigh it", "Two people can look at the same ashes and tell different stories. What would you need to see to be sure?"],
+        [
+          "Hard questions",
+          "These chapters are about war, and cities where nobody was left alive. What do you do with parts of the Bible that trouble you?",
+        ],
+      ],
+      live: "Pray today for people in a place where there is war. Look up its name first.",
+    },
+    "JDG.8": {
+      outside: {
+        title: "Five letters on a jug",
+        read: "Judges says that Gideon had a second name, Jerubbaal (7:1). In 2021, archaeologists showed three broken pieces of a small jug from Khirbet al-Ra'i, in the south of Israel. Five letters are written on it in ink, about 3,100 years old. They read them as “Jerubbaal.”",
+        more: "Was it Gideon's? The people who found it say, “We cannot tell whether he owned the vessel.” He lived a good way north of there. Christopher Rollston, who studies old writing, thinks that they've read the name correctly. Haggai Misgav isn't so sure, because the first letters are damaged. What it may show is that, in the time of the judges, there was somebody who had that name.",
+        by: "Amanda Borschel-Dan reported this for The Times of Israel.",
+        from: [
+          {
+            who: "Amanda Borschel-Dan, The Times of Israel, July 12, 2021",
+            url: "https://www.timesofisrael.com/five-letter-inscription-inked-3100-years-ago-may-be-name-of-biblical-judge/",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Then and now",
+          "What small thing of yours might someone find long from now? What would they guess about you, and what would they get wrong?",
+        ],
+        ["Look closely", "Look at how Gideon got the name in 6:25–32, and at what he makes in 8:24–27. What has happened to him in between?"],
+      ],
+      live: "Write your name, and one thing God has done for you, on something you'll keep.",
+    },
+    "JDG.12": {
+      at: "JDG.11",
+      outside: {
+        title: "Say this word",
+        read: "At the river, the men of Gilead test everyone who wants to cross. Say “Shibboleth.” People from Ephraim can't make the “sh” sound, and it costs them their lives. The word itself is harmless. It means an ear of wheat, or perhaps a strong current of water, which would fit the place.",
+        more: "During the Second World War, the Dutch did something like it. They asked people to say the name of a seaside town, Scheveningen, because Germans had trouble getting it right. In English, a “shibboleth” has come to mean a pet saying that people repeat. But in Judges it isn't used on a foreign enemy. Both sides belong to Israel, and a sound is the only way to tell them apart.",
+        by: "The Forward's language columnist wrote for many years under the pen name Philologos.",
+        from: [
+          {
+            who: "Philologos, The Forward, April 13, 2007",
+            url: "https://forward.com/news/10474/an-ancient-shibboleth/",
+          },
+        ],
+      },
+      asks: [
+        ["Then and now", "What small things do people use today to tell who is “one of us”: an accent, a word, a brand, a yard sign?"],
+        ["Compare", "Ephraim complains to Gideon in 8:1–3 and to Jephthah in 12:1–6. How does each of them answer? What comes of it?"],
+      ],
+      live: "Talk with somebody whose accent isn't like yours, and ask where home is.",
+    },
   },
   // Heart, Mind and Soul: the whole person, and finding joy in Christ.
   themes: {
@@ -1449,6 +1555,125 @@ export const GROUP_VOICES = {
         ["Look closely", "All twelve saw the same land. Compare 13:27–33 with 14:6–9. What do the two of them count on that the ten never mention?"],
       ],
       live: "When someone says a true thing that isn't popular this week, let them know that you agree.",
+    },
+    "DEU.16": {
+      at: "DEU.15",
+      outside: {
+        title: "Happier than with the crackers",
+        read: "Moses says to open your hand wide, and not to give with a grudging heart (15:8–10). Psychologists gave two-year-olds some goldfish crackers to keep. Then the children had a chance to give some to a puppet named Monkey. People who knew nothing about the study watched their faces, and saw more joy when they gave.",
+        more: "With grown-ups it was five dollars. Some were told to spend it on themselves by the end of the day, and others to spend it on somebody else. The second group ended the day in a better mood. The researchers later found much the same in Uganda and South Africa. Moses says that God will bless a generous person. He also gives a reason that looks back: you were slaves once, and God set you free (15:15).",
+        by: "Elizabeth Dunn is a professor of psychology at the University of British Columbia.",
+        from: [
+          {
+            who: "PBS NewsHour, January 7, 2016",
+            url: "https://www.pbs.org/newshour/bb/want-to-be-happy-giving-is-more-gratifying-than-receiving",
+          },
+        ],
+      },
+      asks: [
+        ["Heart", "When has giving something away made you happier than keeping it? When hasn't it?"],
+        ["Think it through", "Is it still generous if you do it because it feels good? How would Moses answer, going by 15:7–11?"],
+      ],
+      live: "Spend a few dollars, or an hour, on somebody else today, and notice how you feel tonight.",
+    },
+    "DEU.21": {
+      outside: {
+        title: "What a hand does for the mind",
+        read: "Why should a king write out God's law himself, when others could do it for him? In Norway, researchers put caps with 256 sensors on the heads of 36 students. Sometimes the students wrote a word by hand, and sometimes they typed it. When they wrote, far more parts of the brain were working together.",
+        more: "“When writing by hand, brain connectivity patterns are far more elaborate than when typewriting on a keyboard,” says Audrey van der Meer, one of the researchers. Links like these are thought to help us remember and learn. It was a small study, and it didn't test what anyone remembered. The king in Deuteronomy 17 isn't only supposed to know the words, either. They're meant to keep him humble.",
+        by: "Audrey van der Meer studies the brain at the Norwegian University of Science and Technology.",
+        from: [
+          {
+            who: "Deborah Pirchner, Frontiers, January 26, 2024",
+            url: "https://www.frontiersin.org/news/2024/01/26/writing-by-hand-increase-brain-connectivity-typing",
+          },
+        ],
+      },
+      asks: [
+        ["Mind", "What do you know so well that it comes to you when you need it? How did it get there?"],
+        [
+          "Look closely",
+          "Compare what the king may not pile up (17:16–17) with what he must keep near him (17:18–19). What does each one do to a heart?",
+        ],
+      ],
+      live: "Copy one verse by hand, slowly, and carry it with you today.",
+    },
+    "JOS.19": {
+      at: "JOS.14",
+      outside: {
+        title: "A reason to get up",
+        read: "At eighty-five, Caleb asks for the hard part: “Give me this hill country” (14:12). Judith Graham reports that dozens of studies have found something in older people who feel that their life has a purpose. They tend to stay healthier for longer. In one study, they kept a stronger grip and a faster walk.",
+        more: "That doesn't show that purpose alone does it. Healthy people may also find it easier to have one. And it doesn't have to be a mountain. Patricia Boyle, who studies aging, says it can come “from very simple things,” like a pet or a garden. Another researcher, Tara Gruenewald, says that older people don't stop wanting to give something. They're just asked less often. Caleb asked first.",
+        by: "Judith Graham writes about aging for KFF Health News.",
+        from: [
+          {
+            who: "Judith Graham, KFF Health News, August 31, 2017",
+            url: "https://kffhealthnews.org/news/soul-purpose-seniors-with-strong-reasons-to-live-often-live-stronger/",
+          },
+        ],
+      },
+      asks: [
+        ["Body and soul", "What gets you out of bed on a hard day?"],
+        ["Look closely", "Listen to Caleb in 14:6–12. What does he remember, and what does he count on? How much of it is about his own strength?"],
+      ],
+      live: "Ask someone older than you for their help or advice with something real.",
+    },
+    "ROM.5": {
+      outside: {
+        title: "What can grow afterward",
+        read: "Paul says that suffering can lead to perseverance, character and hope (5:3–4). In the 1990s, two psychologists, Richard Tedeschi and Lawrence Calhoun, gave a name to something they kept seeing. After a terrible time, many people said that they had also changed for the better. They called it post-traumatic growth.",
+        more: "People spoke of being closer to others, being stronger than they'd thought, enjoying life more, or a deeper faith. Tedeschi guesses that it's half to two-thirds of people. So it isn't everybody, and it doesn't mean that the pain is over. The psychologist H'Sien Hayward warns against rushing to talk about growth with somebody who is hurting. Paul says “we” here. He is speaking about his own troubles, too.",
+        by: "Lorna Collier wrote this for the magazine of the American Psychological Association.",
+        from: [
+          {
+            who: "Lorna Collier, Monitor on Psychology, November 2016",
+            url: "https://www.apa.org/monitor/2016/11/growth-trauma",
+          },
+        ],
+      },
+      asks: [
+        ["Heart", "What is the difference between finding something good in your own hard time, and being told by someone else to look for it?"],
+        ["Look closely", "In 5:5–8, what does Paul's hope rest on? What is different from hoping that things will turn out well?"],
+      ],
+      live: "Sit with someone who is having a hard time, and don't try to find the bright side for them.",
+    },
+    "ROM.13": {
+      outside: {
+        title: "Who gets to hear your good news?",
+        read: "“Rejoice with those who rejoice; weep with those who weep” (12:15). We hear a lot about the second half. Researchers asked almost 300 people, six times a day for ten days, about the good things that had happened, whom they'd told, and how it went. When people shared good news, they felt more thankful and closer to the person they'd told.",
+        more: "It made a difference how the other person answered. Those who often got a warm, excited answer were the most thankful of all. “It doesn't really matter who the social partner is,” says Alexandra Gray, one of the researchers. A stranger can do it. But people told someone their good news only about a quarter of the time. Paul puts being glad for others right next to not being proud. It may take some humility.",
+        by: "Jill Suttie is a psychologist who writes for Greater Good.",
+        from: [
+          {
+            who: "Jill Suttie, Greater Good Magazine, January 23, 2024",
+            url: "https://greatergood.berkeley.edu/article/item/why_we_should_share_our_good_news_not_just_our_struggles",
+          },
+        ],
+      },
+      asks: [
+        ["Heart", "Whom do you call first with good news? What do they do that makes you want to?"],
+        ["Connect it", "Read Luke 15:25–32. What keeps the older brother from being glad? Which line in Romans 12 might he need?"],
+      ],
+      live: "Ask somebody, “What's the best thing that happened to you this week?” Then ask for more.",
+    },
+    "HEB.4": {
+      outside: {
+        title: "They'll be gladder than you think",
+        read: "Hebrews 3:13 says to exhort one another daily: to cheer each other on. Why don't we? Amit Kumar and Nicholas Epley had people write a letter of thanks to someone who had touched their lives. First the writers guessed how it would go. Then the researchers asked those who got the letters.",
+        more: "The writers guessed wrong. They thought it would be more awkward than it was. They didn't expect the other person to be so surprised, or so happy. They worried about finding the right words, while the people who read them cared mostly about the warmth. If we wait until we can say it well, somebody goes without it. “Daily, as long as it is called today,” says Hebrews.",
+        by: "Sandra Jones reported this for the University of Chicago.",
+        from: [
+          {
+            who: "Sandra M. Jones, University of Chicago News, September 5, 2018",
+            url: "https://news.uchicago.edu/story/people-underestimate-value-sending-letters-appreciation",
+          },
+        ],
+      },
+      asks: [
+        ["Heart", "What stops you when you think of something kind to say and don't say it?"],
+        ["Look closely", "In 3:12–13, what is the danger if nobody encourages us? How would you tell encouraging someone from flattering them?"],
+      ],
+      live: "Write three lines of thanks to somebody, and send them before you can polish them.",
     },
   },
 };
