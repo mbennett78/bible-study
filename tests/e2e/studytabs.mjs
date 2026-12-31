@@ -11,7 +11,7 @@ try {
     ["general", "The Great Commandments"],
     ["chronological", "Walking Through Time"],
     ["themes", "Body, Heart, Mind and Soul"],
-    ["audience", "Through Their Eyes"],
+    ["audience", "Through Different Eyes"],
   ]) {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     await ctx.route(/js\/config\.js/, (r) =>
