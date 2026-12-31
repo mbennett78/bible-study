@@ -24,8 +24,12 @@ const HALF = new Set(["deborah", "hannah", "leah", "mary_magdalene", "miriam", "
 // Small movements that these always have, so no page is quite still: animals shift their feet and nod,
 // plants stir in the wind, hanging grapes swing. Any other movement a page asks for comes first.
 const ANIMALS = new Set(["camel", "camel_saddled", "cow", "donkey", "donkey_saddled", "donkey_foal", "fox", "goat", "horse", "lamb", "ox", "pig_adult", "piglet"]);
+// These also come in two parts, <name>_body and <name>_head, so they look around, sniff and look up. Where the
+// head turns on the neck, in percent from the left and the top; -1: the animal looks to the left.
+const NECKS = { lamb: [48, 52], cow: [62, 50], ox: [62, 48], donkey: [51, 55], donkey_saddled: [52, 66], goat: [59, 47], camel: [31, 39, -1], camel_saddled: [31, 44, -1], horse: [59, 52], donkey_foal: [59, 55] };
 const PLANTS = new Set(["fig_tree", "fig_tree_leaves", "fruit_tree", "grapevine_growing", "grass", "olive_tree", "palm_tree", "papyrus_reeds", "wheat_and_barley", "wildflowers"]);
 const movement = (name, loop) => {
+  if (NECKS[name] && loop === "breathe") return "";
   if (ANIMALS.has(name) && loop === "breathe") return "nod";
   if (loop) return loop;
   if (PLANTS.has(name)) return "stir";
@@ -91,7 +95,11 @@ function picture({ name, x, y, size, small, flip, still, asleep, shade = true, w
   const moves = movement(name, loop);
   const two = TWO_POSES.has(name) || name.endsWith("_sad");
   const poses = two || POSES.has(name) ? ` poses${two ? " two" : ""}${asleep ? " asleep" : still ? " held" : ""}` : "";
-  const art = `<span class="pb-look${flip ? " flip" : ""}${poses}"><img src="img/kids/${name}.webp" alt="" loading="lazy" decoding="async" style="--wait:${-wait}s">${cheeks(name, mood)}</span>`;
+  const drawn = (file) => `<img src="img/kids/${file}.webp" alt="" loading="lazy" decoding="async" style="--wait:${-wait}s">`;
+  const [across, down, way = 1] = (loop === "breathe" && NECKS[name]) || [];
+  const art = across
+    ? `<span class="pb-look whole${flip ? " flip" : ""}">${drawn(`${name}_body`)}<span class="pb-head poses two${asleep ? " asleep" : still ? " held" : ""}" style="transform-origin:${across}% ${down}%;--way:${way};animation-delay:${-wait * 2}s">${drawn(`${name}_head`)}</span></span>`
+    : `<span class="pb-look${flip ? " flip" : ""}${poses}">${drawn(name)}${cheeks(name, mood)}</span>`;
   return { box, art: `<span class="pb-move${moves ? ` do-${moves}` : ""}" style="animation-delay:${-wait}s${small ? `;transform:scale(${num(small)});transform-origin:50% 100%` : ""}">${art}</span>`, shade };
 }
 

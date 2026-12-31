@@ -4,7 +4,7 @@
 //   shakes: true, trembles                                bows: true, leans down and up again
 // start: the second it begins. When nothing moves, everyone stands where the picture puts them.
 import { together } from "./picture-book.js";
-import { fromTo, onFoot, paceOf, timeline, walking } from "./real-motion.js";
+import { animalWalks, fromTo, onFoot, paceOf, timeline, walking } from "./real-motion.js";
 
 const DOING = ["comes", "goes", "talks", "hops", "shakes", "bows"];
 const acts = (part) => DOING.some((what) => part[what]);
@@ -30,7 +30,8 @@ function act(part, seconds, far) {
     const step = pace ? pace * 1.9 : 0.56;
     const [first, last] = comes ? [away, x] : [x, away];
     const heads = last > first; // to the right
-    const parts = pace ? onFoot(seconds, name, first, y, size, [start, end], { flip: !heads, stands: { ...who, x: first, loop: "" } }) : [{ ...who, x: first, loop: "" }];
+    const animal = animalWalks(seconds, name, first, y, size, [start, end], { flip: !heads });
+    const parts = animal || (pace ? onFoot(seconds, name, first, y, size, [start, end], { flip: !heads, stands: { ...who, x: first, loop: "" } }) : [{ ...who, x: first, loop: "" }]);
     return walking(seconds, parts, [[start, first, y], [end, last, y]], { step, hop: pace ? 0.8 : 1.8, held: comes ? [last - first, 0] : [0, 0] });
   }
   const during = (look) => together([{ ...who, loop: hops ? "" : who.loop }], { ...feet, held: [0, 0], at: timeline(seconds)(fromTo(0, seconds, Math.round(seconds * (hops || shakes ? 10 : 5))), look) });
