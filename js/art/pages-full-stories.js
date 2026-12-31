@@ -6,11 +6,13 @@
 import {
   fourBeasts,
   greatTree,
+  letDown,
   letterCarried,
   pulledUp,
   rainAndFruit,
   riverDeepens,
   riverTrees,
+  ropesComeDown,
   sheepComeHome,
   threeBeasts,
   throneOfFire,
@@ -90,7 +92,7 @@ import {
   shine,
   tent,
   waves,
-  buddingStaff, prop } from "./scenery.js";
+  cloudOfGlory, prop } from "./scenery.js";
 import { pouredOut } from "./the-chronicles.js";
 import { birdsAndGoats, hailOnTheArmy } from "./sky-and-weather.js";
 import { gibeonSetsOff, WALK } from "./along-the-way.js";
@@ -1401,7 +1403,7 @@ const OLD_TESTAMENT = {
           ["moses_kneeling_prayer", 180, 112, { bows: true }],
           ["man_green", 268, 106, { ...LEFT, bows: true }],
         ],
-        { light: 180, behind: '<ellipse cx="180" cy="184" rx="172" ry="22" fill="#2f6fc4" opacity=".55"/><ellipse cx="180" cy="184" rx="130" ry="14" fill="#8cc4f5" opacity=".6"/>' },
+        { light: 180, behind: '<defs><radialGradient id="sapphire"><stop offset="0" stop-color="#cfe9ff" stop-opacity=".95"/><stop offset=".45" stop-color="#5a9be6" stop-opacity=".9"/><stop offset=".8" stop-color="#2459b8" stop-opacity=".75"/><stop offset="1" stop-color="#2459b8" stop-opacity="0"/></radialGradient></defs><ellipse cx="180" cy="184" rx="200" ry="34" fill="url(#sapphire)"/>' },
       ],
       [
         11,
@@ -1572,10 +1574,9 @@ const OLD_TESTAMENT = {
         "The LORD comes down in a cloud. He says that He is kind and forgiving, slow to get angry, and full of love that never ends.",
         "desert_road_dawn",
         [
-          ["white_cloud", 180, 110, { y: 84, loop: "", shade: false }],
           ["moses_kneeling_prayer", 180, 104],
         ],
-        { light: 180 },
+        { light: 180, behind: cloudOfGlory(180, 4, 190) },
       ],
       [
         8,
@@ -1717,8 +1718,8 @@ const OLD_TESTAMENT = {
         "wilderness_desert_road",
         [
           ["tabernacle_sanctuary", 214, 180, { y: 186, loop: "" }],
-          ["man_blue", 44, 106, { bows: true }],
-          ["woman_brings_thread", 104, 100, { y: 194, bows: true, start: 3 }],
+          ["woman_brings_thread", 44, 100, { y: 184, flip: true }],
+          ["worker_sews", 92, 122, { y: 200, loop: "" }],
         ],
       ],
     ],
@@ -1761,11 +1762,10 @@ const OLD_TESTAMENT = {
         "When the cloud lifts, the people travel. When it stays, they stay, for two days or a month or a year.",
         "wilderness_desert_road",
         [
-          ["white_cloud", 270, 90, { loop: "drift" }],
           ["moses_staff_solemn", 212, 116, { comes: -1 }],
           ["man_green", 138, 106, { comes: -1 }],
           ["camel", 60, 100, { comes: -1 }],
-        ], { many: "calm" },
+        ], { many: "calm", behind: cloudOfGlory(272, 4, 150) },
       ],
     ],
   ],
@@ -1788,11 +1788,10 @@ const OLD_TESTAMENT = {
         "One day the cloud lifts from God’s tent. The people leave Sinai, one tribe after another.",
         "desert_road_dawn",
         [
-          ["white_cloud", 270, 90, { loop: "drift" }],
           ["man_blue", 226, 108, { comes: -1 }],
           ["young_woman_standing_rust", 160, 106, { comes: -1 }],
           ["camel", 74, 102, { comes: -1 }],
-        ], { many: "calm" },
+        ], { many: "calm", behind: cloudOfGlory(272, 4, 150) },
       ],
       [
         29,
@@ -1808,12 +1807,11 @@ const OLD_TESTAMENT = {
         "The ark of the LORD goes ahead of them, to find a place to rest.",
         "desert_bend",
         [
-          ["white_cloud", 290, 84, { loop: "drift" }],
           ["priests_carry_ark", 236, 156, { y: 194, loop: "", comes: -1 }],
           ["moses_staff_solemn", 106, 116, { comes: -1 }],
           ["youth_rust", 40, 94, { comes: -1 }],
         ],
-        { many: "calm" },
+        { many: "calm", behind: cloudOfGlory(276, 2, 140) },
       ],
       [
         35,
@@ -2000,9 +1998,9 @@ const OLD_TESTAMENT = {
         "desert_bend",
         [
           ["moses_staff_solemn", 110, 116, { talks: true }],
-          ["aaron_priest", 292, 116, { ...LEFT, bows: true }],
+          ["aaron_priest_blooms", 236, 122, LEFT],
         ],
-        { behind: buddingStaff(204, 190) },
+        { light: 236 },
       ],
       [
         9,
@@ -2020,9 +2018,10 @@ const OLD_TESTAMENT = {
         "God says to keep it as a sign, so that the people will stop grumbling.",
         "desert_bend",
         [
-          ["moses_staff_solemn", 86, 114, { talks: true }],
-          ["man_green", 186, 108, LEFT],
-          ["young_woman_standing_gold", 250, 106, LEFT],
+          ["moses_staff_solemn", 60, 114, { talks: true }],
+          ["aaron_priest_blooms", 134, 116],
+          ["man_green", 214, 108, LEFT],
+          ["young_woman_standing_gold", 262, 106, LEFT],
           ["boy_standing", 306, 82, LEFT],
         ], { many: "calm" },
       ],
@@ -3707,7 +3706,7 @@ const OLD_TESTAMENT = {
         [
           ["samuel_old", 150, 118],
         ],
-        { dark: 0.3, wet: true },
+        { dark: 0.3, wet: true, behind: '<image href="img/kids/storm_bank.webp" x="-40" y="-44" width="440" height="122"/>' },
       ],
       [
         19,
@@ -4912,8 +4911,7 @@ const OLD_TESTAMENT = {
         "David keeps his promise. Solomon rides on the king’s own mule.",
         "ancient_city_street",
         [
-          ["donkey_foal", 182, 116, { y: 194, comes: -1 }],
-          ["solomon", 172, 84, { y: 146, shade: false, comes: -1 }],
+          ["solomon_riding", 184, 150, { y: 196, comes: -1 }],
           ["elder_red", 74, 112, { comes: -1 }],
           ["soldier_standing", 286, 112, LEFT],
         ],
@@ -8070,7 +8068,7 @@ const OLD_TESTAMENT = {
         "Jeremiah writes a letter to the people who were taken away to Babylon.",
         "home_room",
         [
-          ["joshua", 130, 118, { talks: true }],
+          ["jeremiah", 130, 118, { talks: true }],
           ["scroll_on_reading_stand", 192, 62, { y: 194, loop: "" }],
           ["youth_rust_scroll", 254, 98, LEFT],
         ],
@@ -8169,7 +8167,7 @@ const OLD_TESTAMENT = {
         "God tells Jeremiah to write down all His words. Jeremiah says them out loud, and Baruch writes them on a scroll.",
         "home_room",
         [
-          ["joshua", 118, 118, { talks: true }],
+          ["jeremiah", 118, 118, { talks: true }],
           ["young_man_standing_gold", 234, 106, LEFT],
           ["scroll_on_reading_stand", 180, 62, { y: 194, loop: "" }],
         ],
@@ -8202,7 +8200,7 @@ const OLD_TESTAMENT = {
         "But nobody can destroy God’s words. Jeremiah and Baruch write them all again, and add even more.",
         "home_night",
         [
-          ["joshua", 118, 118, { talks: true }],
+          ["jeremiah", 118, 118, { talks: true }],
           ["young_man_standing_gold", 234, 106, LEFT],
           ["scroll_on_reading_stand", 180, 62, { y: 194, loop: "" }],
           ["lamp_on_table", 306, 56, { y: 194, loop: "" }],
@@ -8217,13 +8215,7 @@ const OLD_TESTAMENT = {
       [
         1,
         "Some leaders do not like what Jeremiah says. They let him down into a deep well with no water in it, only mud.",
-        "ancient_city_street",
-        [
-          ["cistern", 176, 104, { loop: "" }],
-          ["joshua_sad", 176, 88, { y: 150, shade: false }],
-          ["reuben", 82, 108, { talks: true }],
-          ["levi", 278, 110, LEFT],
-        ],
+        letDown,
       ],
       [
         7,
@@ -8237,13 +8229,7 @@ const OLD_TESTAMENT = {
       [
         11,
         "He lets down ropes, with soft old rags to put under Jeremiah’s arms so that the ropes will not hurt him.",
-        "ancient_city_street",
-        [
-          ["cistern", 176, 104, { loop: "" }],
-          ["joshua_sad", 176, 88, { y: 150, shade: false }],
-          ["ethiopian_eunuch", 276, 114, { ...LEFT, comes: 1 }],
-          ["man_green", 86, 106, { comes: -1 }],
-        ],
+        ropesComeDown,
       ],
       [13, "They pull Jeremiah up, out of the well. He stays in the courtyard of the guard.", pulledUp],
     ],

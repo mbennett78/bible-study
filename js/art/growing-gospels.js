@@ -482,7 +482,7 @@ export const GROWING_GOSPELS = {
       [27, "Some prophets come to Antioch from Jerusalem. One of them, Agabus, stands up. The Holy Spirit has shown him that a time is coming when there will not be enough food.", "home_room", [
         ["silas", 96, 114, { talks: true }],
         ["man_blue", 192, 110, LEFT],
-        ["paul", 256, 114, LEFT],
+        ["paul_calm", 256, 114, LEFT],
         ["young_woman_worried_rust", 320, 106, LEFT],
       ]],
     ],
@@ -491,7 +491,7 @@ export const GROWING_GOSPELS = {
     pages: [
       [4, "In Jerusalem, the church welcomes them. Paul and Barnabas tell everyone what God has done.", "ancient_city_street", [
         ["man_blue", 72, 112, { comes: -1 }],
-        ["paul", 140, 116, { comes: -1, talks: true }],
+        ["paul_calm", 140, 116, { comes: -1, talks: true }],
         ["elder_red", 232, 112, LEFT],
         ["old_man_joyful", 302, 108, hopsLeft(3)],
       ], { many: "glad" }],
@@ -509,7 +509,7 @@ export const GROWING_GOSPELS = {
       ]],
       [3, "So they set out for Jerusalem to ask the apostles. On the way they tell how people of other nations are following God, and it makes the believers very happy.", "hills_road", [
         ["man_blue", 78, 112, { comes: -1 }],
-        ["paul", 144, 116, { comes: -1, talks: true }],
+        ["paul_calm", 144, 116, { comes: -1, talks: true }],
         ["young_woman_joyful_blue", 236, 106, hopsLeft(2)],
         ["old_man_joyful", 306, 106, LEFT],
       ]],
@@ -648,7 +648,7 @@ export const GROWING_GOSPELS = {
         ["man_blue_sad", 60, 106],
         ["young_woman_crying_plum", 122, 104, { mood: "cry" }],
         ["elder_red_sad", 188, 108],
-        ["paul", 276, 112, { goes: 1, start: 4 }],
+        ["paul_calm", 276, 112, { goes: 1, start: 4 }],
       ], { hush: true }],
     ],
   },

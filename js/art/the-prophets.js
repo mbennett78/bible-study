@@ -79,17 +79,26 @@ export const seedGrows = { seconds: GROWS, parts: [
   paint(rain, { loop: "rain" }),
 ] };
 
-// Jeremiah comes up out of the well on a rope, a pull at a time.
-const PULLS = 11;
+// Jeremiah in the well (Jeremiah 38:6-13): the leaders let him down, and Ebed-melech pulls him up again on ropes,
+// a pull at a time. `depth` says how far down he is, from 0 (out to the waist) to 1 (out of sight), `slack` how
+// much the ropes show.
+const AT_WELL = 11;
 const RIM = 124; // the front edge of the well: what is below it is still inside
-const comesUp = (t) => { const s = between(t, 1, 8.4); return Math.min(1, s + 0.035 * Math.sin(s * Math.PI * 10)); };
-export const pulledUp = { seconds: PULLS, parts: [
+const ROPES = "M112 126 Q 142 100 174 118 M246 122 Q 216 98 187 118";
+const atTheWell = (depth, slack, ...people) => ({ seconds: AT_WELL, parts: [
   backdrop("ancient_city_street"),
   put("cistern", 180, 176, 100, still),
-  together([put("joshua_sad", 180, 212, 88, { ...still, shade: false })], { pace: "linear", around: [180, 212], held: [0, -58, 1, 1, 0, 182], at: timeline(PULLS)(fromTo(0, PULLS, 60), (t) => { const up = 74 * comesUp(t); return [0, -up, 1, 1, 0, RIM + 4 + up]; }) }),
-  paint(`<path d="M100 118 L 172 104 M260 118 L 188 104" stroke="#8a6238" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M100 118 L 172 104 M260 118 L 188 104" stroke="#d8b178" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/>`, { pace: "linear", around: [180, 118], held: [0, 0, 0], at: timeline(PULLS)(fromTo(0, PULLS, 44), (t) => [0, 0.8 * Math.sin(t * 5), 1 - between(t, 8.4, 9)]) }),
-  someone("man_green", 74, { size: 108 }), someone("ethiopian_eunuch", 286, { ...LEFT, size: 114 }),
-] };
+  together([put("jeremiah_sad", 180, 212, 88, { ...still, shade: false })], { pace: "linear", around: [180, 212], held: [0, -58, 1, 1, 0, 182], at: timeline(AT_WELL)(fromTo(0, AT_WELL, 60), (t) => { const up = 80 * (1 - depth(t)) - 6; return [0, -up, 1, 1, 0, RIM + 4 + up]; }) }),
+  paint(`<g fill="none" stroke-linecap="round"><path d="${ROPES}" stroke="#6f4a28" stroke-width="4.4"/><path d="${ROPES}" stroke="#d8b178" stroke-width="2.8"/><path d="${ROPES}" stroke="#a67c4a" stroke-width="2.8" stroke-dasharray="1 3"/></g>`, { pace: "linear", around: [180, 118], held: [0, 0, 0], at: timeline(AT_WELL)(fromTo(0, AT_WELL, 44), (t) => [0, 0.8 * Math.sin(t * 5), slack(t)]) }),
+  ...people,
+] });
+const inPulls = (s) => Math.min(1, s + 0.035 * Math.sin(s * Math.PI * 10));
+export const letDown = atTheWell((t) => inPulls(between(t, 1, 8)), (t) => 1 - between(t, 8.2, 8.8),
+  someone("reuben", 84, { size: 108, shakes: true }), someone("man_green_angry", 278, { ...LEFT, size: 110 }));
+export const ropesComeDown = atTheWell((t) => 1 - 0.34 * between(t, 6.4, 8.4), (t) => between(t, 4.4, 5.4),
+  someone("man_green", 78, { size: 108, comes: -1 }), someone("ebed_melech_rope", 282, { ...LEFT, size: 114, comes: 1 }));
+export const pulledUp = atTheWell((t) => 1 - inPulls(between(t, 1, 8.4)), (t) => 1 - between(t, 8.6, 9.2),
+  someone("man_green", 78, { size: 108 }), someone("ebed_melech_rope", 282, { ...LEFT, size: 114 }));
 
 // The king dreams of a great tree, and it is cut down. Daniel is told of it on the same page.
 const FALLS = 12;
