@@ -1608,23 +1608,54 @@ export const GROUP_VOICES = {
       },
     },
     "DEU.30": {
-      outside: {
-        title: "How kings made promises",
-        read: "When a great king of the Hittites made a treaty with a smaller king, it often followed a pattern. First came the story of what the great king had done. Then came what he expected, a list of witnesses, and blessings and curses. Those treaties were written in what is now Turkey, more than three thousand years ago. Deuteronomy has many of the same parts.",
-        more: "What does that prove? Scholars don't agree. Some think that it points to an early date for Deuteronomy. More of them, says Yitzhaq Feder, see a closer match with treaties from Assyria, hundreds of years later. He points out a difference in tone. The Assyrian ones have no story and no blessings, and they work by fear. The Hittite ones start with what has already been given. So does Moses.",
-        by: "Yitzhaq Feder teaches at the University of Haifa.",
-        from: [
-          {
-            who: "Yitzhaq Feder, TheTorah.com, March 4, 2014",
-            url: "https://www.thetorah.com/article/significance-of-hittite-treaties-for-torah-judaism",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "DEU.30",
+        verses: "1-20",
+        title: "A promise with a way back",
+        quote: "Even if you have been banished to the farthest horizon, He will gather you and return you from there.",
+        read: "Israel is about to agree to the covenant again. A covenant is a solemn promise that ties two sides together. Moses tells them that when they've crossed the river, half of the tribes are to stand on one mountain and half on another, and they'll hear the blessings and the curses read out.\nThe blessings in chapter 28 are wonderful, and there are fourteen verses of them. The curses go on for more than fifty. They're terrible to read. God says that He'll send sickness, defeat and famine if His people leave Him for other gods. Enemies will surround their cities, and people will be so hungry that they'll eat their own children. In the end God will scatter them among the nations.\nThen, in chapter 30, comes something that you might not expect. Moses talks about afterward. Even from the farthest place on earth, they can come back, and God will gather them.\nThis study compares a king who only threatens with the God who also opens a way home. As you read, look for what God promises to do Himself.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 30:1–20. What will God do for His people if they come back to Him?"],
+          ["Then and now", "What do people today promise solemnly in front of witnesses, and what happens when they break it?"],
+          ["Think it through", "Moses says to love God, and not only to obey Him. How does love change the way a person obeys?"],
+          ["Compare", "What does Nehemiah admit in his prayer, and which words of Moses does he hold on to?"],
+          ["Your own life", "When have you thought that you'd gone too far to come back?"],
+          ["Pull it together", "What would choosing life look like in one decision that's in front of you now?"],
         ],
+        outside: {
+          before: 3,
+          title: "Swear to the king",
+          read: "In August 2009, a team from the University of Toronto found a large clay tablet in an old temple at Tell Tayinat, in Turkey. It had about 650 lines of writing. It was an oath that a king of Assyria named Esarhaddon had made people swear in 672 BC. They had to promise to be loyal to his son.",
+          more: "The people who swore it came from all over his empire. If they broke their word, there was a long list of frightening curses. Jonathan Taylor, who writes about these tablets, says that the oath set out in detail what the king's subjects had to do.\nThat was long after Moses. But it shows how a solemn promise could sound in that part of the world, with curses for anyone who broke it. It helps us to hear how serious Deuteronomy 28 is.\nBut listen for the difference. Esarhaddon wanted his son to be safe on the throne. Deuteronomy speaks of a God who had already carried these people out of slavery, and who wanted them to live. He asks for their love. And He tells them, before they've even failed, that He'll take them back if they turn around.",
+          from: [
+            {
+              who: "University of Toronto, April 8, 2010",
+              url: "https://www.eurekalert.org/news-releases/683219",
+            },
+            {
+              who: "Jonathan Taylor, The Nimrud Project, 2019",
+              url: "https://oracc.museum.upenn.edu/nimrud/livesofobjects/successiontreaties/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "NEH.1",
+          verses: "1-11",
+          title: "Remember what You said",
+          read: "Hundreds of years later, it has all happened. Jerusalem was destroyed, and the people were carried away. Some have gone back, but the wall is still broken down. Nehemiah is far away in Susa, where he serves the king of Persia. When he hears the news, he sits down and weeps.\nHe prays for days. He doesn't make excuses. “Both I and my father’s house have sinned.”\nThen he reminds God of this very promise. “Remember, I pray, the word that You commanded Your servant Moses.” If they were unfaithful, God would scatter them. If they came back, He'd gather them, even from “the farthest horizon.”\nSo he asks God for help, and he gets ready to talk to the king.",
+        },
+        side: {
+          before: 5,
+          title: "Too far gone, or on the way home",
+          read: "We can read the curses and think that God is only waiting to punish. Or we can read on, as Nehemiah did, and find the promise.\nHe took both parts seriously. He said that they'd sinned, and he asked God to do what He had said. That's the way to follow.\nWe aren't Israel, and we shouldn't look at someone's sickness or trouble and say that God is cursing them. Jesus told His friends not to think that way about a man who was born blind (John 9:3).\nFor us there's even better news. Paul says that Christ “redeemed us from the curse of the law by becoming a curse for us” (Galatians 3:13). He took the worst of it Himself. However far away you are, the way home is open.",
+        },
+        live: {
+          try: "Write down one promise of God that you need this week. Carry it with you.",
+          pray: "Pray the way that Nehemiah did. Tell God the truth about what went wrong, and then remind Him of what He has promised.",
+        },
       },
-      asks: [
-        ["Compare", "Moses tells what God has done before he says what God asks. What would change if he did it the other way around?"],
-        ["Look closely", "A treaty called on gods as its witnesses. Whom does Moses call in 30:19? Why those two, do you think?"],
-      ],
-      live: "Before you ask somebody for something today, tell them one thing you're thankful to them for.",
     },
     "JOS.8": {
       at: "JOS.6",
@@ -3261,6 +3292,53 @@ export const GROUP_VOICES = {
         live: {
           try: "Pay something that you owe today: a bill, a borrowed tool, a thank-you, an answer that someone is waiting for.",
           pray: "Pray for people who are working and still don't have enough. Ask God if there's someone whom you've kept waiting.",
+        },
+      },
+    },
+    "DEU.34": {
+      guide: {
+        heading: "Along the way",
+        at: "DEU.34",
+        verses: "1-12",
+        title: "Work that someone else will finish",
+        quote:
+          "This is the land that I swore to give Abraham, Isaac, and Jacob when I said, ‘I will give it to your descendants.’ I have let you see it with your own eyes, but you will not cross into it.",
+        read: "These are the last pages of Moses's life. He's a hundred and twenty years old. He tells the people to be strong, and he puts Joshua in charge in front of everyone. He writes down the law and gives it to the priests, to be read aloud every seven years.\nThen God tells him something painful. After he's gone, the people will turn to other gods. So Moses teaches them a song that will help them remember, and he blesses each tribe.\nGod tells him plainly why he can't go in. At Meribah, he and Aaron broke faith with Him and didn't honor Him as holy in front of the people.\nHe climbs Mount Nebo, and God shows him the whole land. He dies there, and God buries him. Nobody knows where. Some people think that Joshua or someone else wrote this last chapter. The Bible doesn't say.\nThis study compares needing to finish everything ourselves with doing our part and handing it on. As you read, notice what Moses leaves behind.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 34. What does God show Moses, and how do people remember him afterward?"],
+          ["Then and now", "What are you enjoying today that was started by people who never saw it finished?"],
+          ["Think it through", "Moses spends his last days teaching, writing and blessing. What does that tell you about what mattered to him?"],
+          ["Compare", "What does David give Solomon in 1 Chronicles 22, and how is his story like that of Moses?"],
+          ["Your own life", "What have you been working on that you may not get to finish?"],
+          ["Pull it together", "What could you teach, write down or hand over, so that somebody else can go on?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Six hundred and thirty-two years",
+          read: "In 1248 the archbishop of Cologne, in Germany, laid the first stone of a new cathedral. Nobody who was there that day lived to see it done. Neither did their children, or their grandchildren. It took 632 years.",
+          more: "Master Gerhard, who planned it, probably worked on it for only a few years. Others carried it on after him. In the 1500s the work stopped, and it was the 1800s before anyone started again.\nIt was finished in 1880, and its towers stood 157 meters high. That's over five hundred feet.\nThink about the person who cut a stone for the bottom row. It was hidden under everything else, and he knew that he'd never see the top. He had to trust that the work was worth doing, and that someone would come after him.\nMoses had spent forty years on a journey, and the end of it belonged to other people. Nobody would call his life a failure. God had given him a part, and he did it. Then he handed the work to Joshua, and God went on.",
+          from: [
+            {
+              who: "Cologne Tourism, history of Cologne Cathedral, read December 2026",
+              url: "https://cologne-tourism.com/see-experience/cologne-cathedral/history",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "1CH.22",
+          verses: "5-13",
+          title: "It was in my heart to build",
+          read: "King David has wanted for years to build a house for God. God has told him no. He has fought too many wars and shed too much blood. His son Solomon will build it.\nDavid could have been bitter. He gets busy instead. He gathers what Solomon is going to need, as much as he can. “So David made lavish preparations before his death.”\nThen he calls his son in and tells him the whole story, with the part about himself. And he gives him nearly the same words that Joshua heard. “Be strong and courageous. Do not be afraid or discouraged.”",
+        },
+        side: {
+          before: 5,
+          title: "I have to finish it, or God will",
+          read: "It hurts to leave something undone. Moses had begged God to let him cross over, and the answer was no.\nBut he didn't spend his last days on what he couldn't have. He got Joshua ready. David filled the storerooms for a building that he'd never walk into. That's the way to follow.\nIt takes some weight off us, too. We aren't asked to do everything. We're asked to be faithful with our part, and to help the next person.\nOnly Jesus could say of the greatest work of all, “It is finished” (John 19:30). Because He finished it, we can rest, even when our own list isn't done.\nAnd God wasn't done with Moses. In Matthew 17 he's standing in the land at last, on a mountain, talking with Jesus.",
+        },
+        live: {
+          try: "Teach someone a thing that you know how to do, or write it down for them.",
+          pray: "Give God something that you may not be able to finish. Pray by name for a person who will carry it on.",
         },
       },
     },
@@ -6252,6 +6330,98 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "PSA.12": {
+      guide: {
+        heading: "The whole person",
+        at: "PSA.11",
+        verses: "1-7",
+        title: "Fly away, or stay with God",
+        quote: "The LORD is in His holy temple; the LORD is on His heavenly throne. His eyes are watching closely; they examine the sons of men.",
+        read: "Psalms 9 to 12 come from a world that isn't fair. In Psalm 9, David thanks God for being a judge who doesn't forget people who suffer. In Psalm 10 the question turns around. “Why, O LORD, do You stand far off?” Cruel people hunt the weak, and they tell themselves that God isn't looking.\nThe prayers are strong. They ask God to break the arm of the wicked. They leave it with Him, and they don't do it themselves.\nIn Psalm 12 it seems as if nobody tells the truth any more. But God says that He'll get up and help.\nIn the middle is Psalm 11. People are frightened for David. Somebody is aiming arrows from the dark. “Flee like a bird to your mountain!” they say. He says that he already has a safe place, and it's God.\nThis study compares running from what scares us with taking refuge in God and facing it. As you read, notice where David looks when everyone else is looking at the arrows.",
+        asks: [
+          ["Look closely", "Read Psalm 11. What do people tell David to do, and what does he know about God?"],
+          ["Body", "What happens in your body when you want to run from something?"],
+          ["Think it through", "How is hiding in God different from hiding from the problem?"],
+          ["Compare", "In Nehemiah 6, how do his enemies try to scare him, and what does he say and pray?"],
+          ["Your own life", "What have you been putting off because it scares you?"],
+          ["Pull it together", "What's one small step toward it that you could take with God this week?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Why running makes it bigger",
+          read: "If something scares you, staying away from it brings relief. You skip the phone call, and you feel better at once. But a writer named Clinton Parks, who asked two fear experts about it, says that there's a catch. “Avoiding the object of fear actually increases fear of the object.”",
+          more: "When we stay away, we never find out that we could've managed. So the fear keeps growing. People who mostly cope by avoiding things are more likely to end up with an anxiety disorder, he says.\nWhat helps is going toward it, a little at a time, and often with somebody beside you. Each time, the brain learns something new.\nThis isn't about real danger. If someone is hurting you, getting away is the right thing to do. David himself ran from King Saul, and God took care of him. And when fear has taken over your life, a doctor or a counselor can help.\nBut much of what we run from is a hard talk, or a bill, or a doctor's visit. In Psalm 11 David has Somebody beside him, and he can look at the trouble because he has looked at God first.",
+          from: [
+            {
+              who: "Clinton Parks, BrainFacts, August 1, 2018",
+              url: "https://brainfacts.org/thinking-sensing-and-behaving/emotions-stress-and-anxiety/2018/does-facing-your-fears-help-you-get-over-them-080118",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "NEH.6",
+          verses: "1-16",
+          title: "Should a man like me run away?",
+          read: "The wall around Jerusalem is nearly done, and Nehemiah's enemies want to stop him. They invite him to a meeting, and they plan to hurt him. He says that he's too busy. They ask four times. Then they send a letter full of lies about him, for everyone to read.\nAt last a man tells him to hide in the temple, because killers are coming that night. “Should a man like me run away?” Nehemiah asks. He won't do it. He finds out later that the man had been paid to frighten him.\nAll the way through, he prays. “But now, my God, strengthen my hands.”\nThe wall is finished in fifty-two days.",
+        },
+        side: {
+          before: 5,
+          title: "Away from it, or toward God",
+          read: "There are times to run. Joseph ran from a trap, and his family took the baby Jesus to Egypt to save His life. Neither of them was wrong.\nBut Nehemiah could tell that the fear was meant to stop him from doing what was right. He didn't say that he wasn't afraid. He asked God for strong hands, and he went back to work. That's the way to follow.\nTaking refuge in God doesn't mean that we sit still. It means that we don't go by ourselves.\nJesus knew what was waiting for Him in Jerusalem, and He could have stayed away. He prayed, and He went, because He loved us. So when we have to walk toward something hard, we're walking with Someone who has done it before.",
+        },
+        live: {
+          try: "Take the first small step toward something that you've been avoiding. Make the call, or open the letter.",
+          pray: "Use Nehemiah's prayer. “But now, my God, strengthen my hands.” Tell Him what you need them for.",
+        },
+      },
+    },
+    "PSA.16": {
+      guide: {
+        heading: "The whole person",
+        at: "PSA.13",
+        verses: "1-6",
+        title: "How long?",
+        quote: "How long must I wrestle in my soul, with sorrow in my heart each day?",
+        read: "Have you ever been asked how you are, and said “fine,” when you weren't?\nDavid doesn't say that he's fine. In Psalm 13 he asks God the same question four times. How long? He feels forgotten, and he tells God so. He's sad every day. It's only six verses long, and by the end he's singing. But he doesn't skip the first part to get there.\nThe psalms around it are different. Psalm 14 says that only a fool tells himself that there's no God, and that nobody does what's right, “not even one.” Psalm 15 asks who can live close to God, and it describes a person who tells the truth from the heart. Psalm 16 is full of joy. God won't leave His Holy One in the grave, it says. In Acts 2, Peter tells us that this came true when Jesus rose.\nSorrow and joy are only a page apart, and both of them are prayers.\nThis study compares pretending to be fine with telling God the truth. As you read, listen for where the psalm turns.",
+        asks: [
+          ["Look closely", "Read Psalm 13. What does David ask God, and what does he decide to hold on to?"],
+          ["Heart", "Which feelings do you find hardest to say out loud, even to God?"],
+          ["Think it through", "David's trouble isn't over by verse 5. Why do you think he can sing?"],
+          ["Compare", "What two things does the father in Mark 9 say in the same breath, and how does Jesus answer him?"],
+          ["Your own life", "What would you ask God “how long” about?"],
+          ["Pull it together", "Who could you be honest with this week, and what would you tell them?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Feeling bad about feeling bad",
+          read: "What happens when we tell ourselves that we shouldn't feel the way we do? Brett Ford and Iris Mauss wanted to know. They studied more than 1,300 adults in three different ways. Some of the people gave a speech while they were being filmed. Some kept a diary for two weeks about the worst things in their day.",
+          more: "Those who pushed their dark feelings away, or scolded themselves for having them, tended to feel more stress. Those who could say, “I'm sad,” and let it be true, did better. It showed up even six months later.\nThe researchers could only guess at the reason. “Maybe if you have an accepting attitude toward negative emotions, you're not giving them as much attention,” says Mauss.\nLetting a feeling be true isn't the same as letting it run your life, and it isn't the same as giving up.\nDavid goes a step further than the study. He doesn't only admit how he feels. He says it to Somebody. God didn't leave this prayer out of the Bible, or clean it up. He gave it to us to use. So we can bring Him the feeling just as it is, and let Him meet us in it.",
+          from: [
+            {
+              who: "Yasmin Anwar, Greater Good, University of California, Berkeley, August 18, 2017",
+              url: "https://greatergood.berkeley.edu/article/item/feeling_bad_about_feeling_bad_can_make_you_feel_worse",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MRK.9",
+          verses: "14-29",
+          title: "Help my unbelief",
+          read: "A father has brought his son to Jesus's disciples. An evil spirit has hurt the boy since he was small. It has thrown him into fire and into water. The disciples can't help him.\nJesus asks how long it's been. Then the father says what he really thinks. “But if You can do anything, have compassion on us and help us.”\n“If You can?” says Jesus. All things are possible for the one who believes.\nThe father cries out, “I do believe; help my unbelief!”\nHe doesn't pretend that his faith is bigger than it is. Jesus heals the boy, and takes him by the hand, and helps him up.",
+        },
+        side: {
+          before: 5,
+          title: "I'm fine, or here's the truth",
+          read: "It can look like strong faith to say that everything is fine. But the father in Mark 9 got nowhere near “fine.” He told Jesus about his faith and his doubt together, and Jesus helped him.\nTelling God the truth is the way to follow. We don't have to sound holy. We don't have to get to verse 6 by tonight, either. Some people pray “How long?” for years.\nAnd we don't stop there for good. David holds on to what he knows. “But I have trusted in Your loving devotion.” He puts that beside the sorrow.\nJesus prayed this way, too. On the cross He asked God, “Why have You forsaken Me?” He knows what it's like.\nIf your sorrow is so heavy that you don't want to go on living, tell somebody now. Call or text 988 in the United States, at any hour.",
+        },
+        live: {
+          try: "When someone asks how you are today, give one honest sentence. Then ask them, and wait for the real answer.",
+          pray: "Write your own short psalm. Begin with “How long, O LORD?” and end with one thing that you still believe about Him.",
+        },
+      },
+    },
   },
   general: {
     "GEN.4": {
@@ -8516,6 +8686,110 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "DEU.30": {
+      guide: {
+        heading: "Look closely",
+        at: "DEU.30",
+        verses: "1-10",
+        title: "Even from there",
+        quote:
+          "The LORD your God will circumcise your hearts and the hearts of your descendants, and you will love Him with all your heart and with all your soul, so that you may live.",
+        read: "All through Deuteronomy, Moses has been saying the same thing. Love the LORD your God with all your heart. In these chapters he tells them what will happen if they do, and what will happen if they don't.\nChapter 28 is one of the hardest in the Bible. If they stay with God, everything around them will be blessed. If they leave Him, He'll send disease, war and hunger, and in the end He'll scatter them far from home. It tells about parents eating their children in a city under attack. Moses doesn't soften it. He wants them to know where that road goes.\nAnd then he says what God will do after all that. If they come back to Him, He'll have compassion on them and gather them from wherever they are.\nThere's more. God has been asking them for a whole heart, and they haven't got one. So He says that He'll do something to their hearts Himself, so that they can love Him.\nThis study compares “I've gone too far” with coming home to God. As you read, count what God says that He will do.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 30:1–10. What does God promise to do for people who come back to Him?"],
+          [
+            "What it means",
+            "God commands them to love Him, and then He promises to change their hearts so that they can. What does that show you about Him?",
+          ],
+          ["Think it through", "Why do people stay away from God when they've done wrong, even if they want to come back?"],
+          ["Compare", "What does Jesus ask Peter in John 21, and what does He give him to do?"],
+          ["Your own life", "What do you think of yourself when you've failed at something that matters?"],
+          ["Pull it together", "Whom do you know who feels too far away, and how could you let them know that they're wanted?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The man who wrote “Amazing Grace”",
+          read: "John Newton's mother taught him about God. As he grew up, he wanted to get away from all of it, and he went to sea and lived as he pleased. In March 1748, a storm nearly broke up his ship. He prayed, for the first time in years.",
+          more: "Later he called it the hour when he first believed. But he didn't change all at once. For years after that storm, he still made his living in the slave trade, buying and selling people. He wrote later that it hadn't troubled his conscience then. It was a terrible wrong, and it did terrible harm.\nIn time he saw it. He became a pastor, and he wrote “Amazing Grace.” In 1788, when Britain's leaders were looking into the slave trade, he told them what he had seen from the inside.\nWhen he was old and forgetting things, he said that he remembered two of them: “that I am a great sinner and Christ is a great Savior.”\nThat's Deuteronomy 30 in one man's life. He had gone about as far away as a person can go. God brought him home, and then He kept working on his heart.",
+          from: [
+            {
+              who: "Chris Armstrong, Christian History, issue 81, 2004",
+              url: "https://christianhistoryinstitute.org/magazine/article/amazingly-graced-john-newton",
+            },
+            {
+              who: "Alex DiPrima, Ligonier Ministries, September 14, 2026",
+              url: "https://learn.ligonier.org/articles/who-was-john-newton",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JHN.21",
+          verses: "15-19",
+          title: "Do you love Me?",
+          read: "On the night that Jesus was arrested, Peter said three times that he didn't know Him. Now Jesus is alive. He has made breakfast on the beach for His friends, and when they've eaten, He turns to Peter.\n“Simon son of John, do you love Me?” He asks it three times. Peter is hurt by the third one. “Lord, You know all things,” he says. “You know I love You.”\nJesus doesn't go over what Peter did. Each time, He gives him something to do. “Feed My lambs.” “Shepherd My sheep.” “Feed My sheep.”\nThen He says, “Follow Me.”",
+        },
+        side: {
+          before: 5,
+          title: "Too far, or come home",
+          read: "When we've failed badly, it can seem humble to keep our distance. We think that we should fix ourselves first. But God told Israel to come back from wherever they were, and He'd do the work on their hearts.\nPeter had jumped into the water to get to Jesus before he had any idea what Jesus would say to him. Coming back is the way to follow.\nJesus asked him about love, because that's what it had always been about. Then He trusted him with people.\nComing home to God doesn't undo the harm that we've done to others. Newton couldn't give anyone back their life. He told the truth about it, and he worked to stop it. We can do that, too: say that we were wrong, and make right what we can.",
+        },
+        live: {
+          try: "Get in touch with someone who may think that it's too late to come back, and let them know that you'd love to see them.",
+          pray: "Tell God where you've been keeping your distance. Ask Him to do what you can't do with your own heart.",
+        },
+      },
+    },
+    "DEU.34": {
+      guide: {
+        heading: "Look closely",
+        at: "DEU.31",
+        verses: "1-8",
+        title: "You won't go alone",
+        quote: "The LORD Himself goes before you; He will be with you. He will never leave you nor forsake you. Do not be afraid or discouraged.",
+        read: "How do you say goodbye to people whom you've looked after for forty years?\nMoses is a hundred and twenty. He tells them that he can't go with them, and that God is going ahead. He brings Joshua up in front of everybody and tells him to be strong. Joshua is about to lead them into a land full of enemies, without the man who has always been there.\nThen Moses does everything else that he can. He writes down the law, so that they'll have it. He teaches them a song, and the song is hard on them. It says that God is a Rock, and that they'll forget Him, and that He'll punish them for it. In chapter 33 he blesses the tribes one by one.\nLast, he climbs a mountain. God shows him the land, and he dies there. The people cry for thirty days.\nThis study compares telling someone to be brave with letting them know that they aren't alone. As you read, look for the reason that Moses gives Joshua not to be afraid.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 31:1–8. What does Moses tell the people and Joshua, and what reason does he give them?"],
+          ["What it means", "Moses says it “in the presence of all Israel.” What might it do for Joshua to have everyone hear it?"],
+          ["Think it through", "How is “I'm here with you” different from “you'll be fine”?"],
+          ["Compare", "What does Jesus give His disciples to do in Matthew 28, and what does He promise them?"],
+          ["Your own life", "Who stayed with you through something hard?"],
+          ["Pull it together", "Who is starting something frightening, and what would it take to go through part of it with them?"],
+        ],
+        outside: {
+          before: 3,
+          title: "One teacher, one student",
+          read: "In November 1960, Ruby Bridges was six years old. She was the first Black child to go to William Frantz Elementary, in New Orleans. Crowds shouted at her and threw things, and marshals had to walk her in. White parents took their children out. Only one teacher would teach her, a woman from Boston named Barbara Henry.",
+          more: "So they had a classroom to themselves. “I was her only student,” Ruby Bridges says. It went on nearly all year. She calls Mrs. Henry “my best friend.”\nMrs. Henry couldn't make the crowd go home. She couldn't make it fair. She came and taught the little girl who was there.\nShe did something else, too. A few other children were in the building, kept out of sight. Mrs. Henry went to the principal about it again and again, until Ruby was allowed to meet them.\nMoses couldn't go with Joshua. So he told him about the One who would. And God often keeps that promise through a person who shows up. When we stay with someone who's afraid, we help them to believe that God is near, too.",
+          from: [
+            {
+              who: "Linsey Davis, ABC News, February 18, 2025",
+              url: "https://www.goodmorningamerica.com/news/story/civil-rights-icon-ruby-bridges-recalls-teacher-changed-118921992",
+            },
+            {
+              who: "NPR, All Things Considered, September 7, 2022",
+              url: "https://www.npr.org/2022/09/07/1121133099/school-segregation-ruby-bridges",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MAT.28",
+          verses: "16-20",
+          title: "I am with you always",
+          read: "There are eleven of them now, on a mountain in Galilee. Jesus has risen from the dead, and they worship Him when they see Him. “But some doubted,” Matthew says. Nobody is sent away for that.\nJesus tells them that He has all the authority in heaven and on earth. Then He gives them something enormous to do. They're to go to every nation and make disciples. They're to baptize them and teach them to obey everything that He has said.\nThese men have run away from Him once already. He doesn't tell them that it will be easy.\n“And surely I am with you always, even to the end of the age.”",
+        },
+        side: {
+          before: 5,
+          title: "Be brave, or I'm with you",
+          read: "There's nothing wrong with telling someone to be brave. Moses did it. But look at what he put underneath it. Be strong, because God is going with you. He won't leave.\nJesus did the same for His friends. He gave them more than they could do, and then He gave them Himself.\nSo going along with people is the way to follow. We can sit in the waiting room, or drive them there, or call on the second week, when everybody else has stopped.\nWe can't be there every minute, and we aren't the Savior. But we can point to Him.\nIf you're the one who has lost your Moses, the person who was always there, God's promise is for you, too. Hebrews 13:5 gives it to every believer. “Never will I leave you, never will I forsake you.”",
+        },
+        live: {
+          try: "Ask someone who's facing a hard day what time it starts. Be there, or call them then.",
+          pray: "Pray for someone by name who's afraid. Ask Jesus to let them know that He's with them, and ask if He'd like to send you.",
+        },
+      },
+    },
   },
   audience: {
     "GEN.9": {
@@ -10748,6 +11022,102 @@ export const GROUP_VOICES = {
         live: {
           try: "Tell one person, in a sentence or two, about something good that God has done for you.",
           pray: "Tell God your story, the way the farmer did: where you were, what hurt, and what He has done. If you're still waiting, tell Him that.",
+        },
+      },
+    },
+    "DEU.30": {
+      guide: {
+        heading: "Inside the scene",
+        at: "DEU.30",
+        verses: "11-20",
+        title: "It's very near you",
+        quote: "But the word is very near you; it is in your mouth and in your heart, so that you may obey it.",
+        read: "You've been standing in the sun for a long time, listening. You've heard what will happen if Israel leaves God. Sickness, hunger, armies, and things so terrible that you covered your children's ears. God says that He'll send it, and that He'll scatter you to the ends of the earth.\nLook who's standing there with you. Moses points them out: leaders and officers, wives and children, and the foreigners who chop the wood and carry the water. All of them are part of this. He even speaks of people who aren't there yet.\nMaybe you're the one who carries the water. You can't read. You wonder if this is really for somebody like you, or for the priests.\nThen Moses says that it isn't too hard. It isn't up in the sky, so that someone has to go and bring it down. It isn't across the sea. It's close enough to say out loud.\nThis study compares thinking that God's word is out of reach with finding it close by. As you read, listen as the person who was sure that it wasn't for them.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 30:11–20. Where does Moses say that God's word is not, and where is it?"],
+          ["Step inside", "You came to carry water. What goes through your mind when Moses says that it's in your mouth and in your heart?"],
+          ["Think it through", "What makes people feel that the Bible is for somebody smarter, or better, than they are?"],
+          ["Compare", "What does the woman in John 4 think that she has to wait for, and what does Jesus tell her?"],
+          ["Your own life", "When has something in the Bible felt as if it was said to you?"],
+          ["Pull it together", "What's one thing that God has made clear to you, and what would it take to do it?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Speaking our language",
+          read: "In the town of Mansa, in Zambia, people gathered to celebrate. For the first time, they had the New Testament in Aushi, the language they'd learned from their mothers. Nobody had written anything in it before. “We've never had anything before,” says Bishop Henry Mumba.",
+          more: "People from the churches there had led the work themselves, with help from a group called Wycliffe Associates. When it was read out, there was dancing.\nThey weren't hearing about God for the first time. They were already going to church. But they'd had to listen in somebody else's language. Now it sounded like home. “It's like God is speaking our language,” the bishop says.\nIf you've always had a Bible that you could understand, it's easy to forget what that's like. You might even think of it as an old book for experts.\nMoses wanted the people who hauled the water to know that it was theirs. God doesn't put what He wants from us on a high shelf. He says it in words that we can carry home.",
+          from: [
+            {
+              who: "Efrem Graham, CBN News, September 6, 2022",
+              url: "https://cbn.com/news/news/its-god-speaking-our-language-zambian-christians-hear-bible-native-tongue-first-time",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JHN.4",
+          verses: "19-30",
+          title: "I who speak to you",
+          read: "Jesus is tired, and He's sitting by a well in Samaria. A woman has come for water, and He has started talking with her. She's surprised. Jews and Samaritans don't have much to do with each other.\nShe asks Him about a question that divides them. Is the right place to worship this mountain, or Jerusalem? Jesus says that a time is coming when it won't be either one. The Father is looking for people who will worship “in spirit and in truth.”\nSomeday, she says, the Messiah will come and explain it all.\n“I who speak to you am He.”\nShe leaves her water jar and runs to tell the town.",
+        },
+        side: {
+          before: 5,
+          title: "Out of reach, or right here",
+          read: "The woman at the well thought that the answers were far away, in another place or another time. They were sitting across from her.\nWe do that, too. We say that we'll get serious about God when we know more, or when life slows down. Coming near now, with what we have, is the way to follow.\nIt doesn't mean that everything in the Bible is easy. Moses himself said that “the secret things belong to the LORD” (Deuteronomy 29:29). We can leave those with Him. What He has made plain is enough for today.\nPaul uses these same verses in Romans 10. The word that's near, he says, is the good news about Jesus. Nobody has to climb up to heaven to bring Him down. He has already come.",
+        },
+        live: {
+          try: "Read one short passage aloud today as though it were written to you. Mark 10:46–52 would be good.",
+          pray: "Thank God for speaking so that you can understand. Ask Him to help you with one thing that you already know He wants.",
+        },
+      },
+    },
+    "DEU.34": {
+      guide: {
+        heading: "Inside the scene",
+        at: "DEU.34",
+        verses: "1-12",
+        title: "The view from the mountain",
+        quote: "Since that time, no prophet has risen in Israel like Moses, whom the LORD knew face to face",
+        read: "Climb the mountain with Moses. He's a hundred and twenty, and his eyes are still good. He can see it all from here: the river, the palm trees at Jericho, the hills where his people are going to live.\nHe has given everybody something. He told them not to be afraid. He put Joshua in charge. He taught them a song that says God is a Rock and a Father, and that they'll leave Him, and that it will cost them. He has blessed every tribe.\nHe's the only one who won't be going. God has told him why, too. He didn't honor God in front of the people at Meribah, and he knows it.\nWhat would you be thinking about up there? The Bible doesn't tell us what Moses said. It tells us who was with him. God showed him the land. When he died, God buried him.\nThis study compares measuring a life by what we didn't get with measuring it by who was with us. As you read, notice how the last verses sum him up.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 34. What does God do for Moses on his last day?"],
+          ["Step inside", "You're in the camp below, and he isn't coming back down. What do you want to remember about him?"],
+          ["Think it through", "Most of us would call it sad that he didn't get in. What does the Bible say about him instead?"],
+          ["Compare", "What did Abraham and Sarah see from far away, and what were they really longing for?"],
+          ["Your own life", "What have you hoped for that you've only seen from a distance?"],
+          ["Pull it together", "If someone summed up your life in one sentence, what would you want it to say about you and God?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The one who stayed up there",
+          read: "In July 1969, three men flew to the moon, and two of them walked on it. The third, Michael Collins, stayed in orbit by himself and looked after the ship that would bring them home. Each time he went around the far side, he was out of touch with everyone for more than forty-five minutes.",
+          more: "People have asked him about it ever since. Wasn't he lonely? “I was not lonely,” he said. “I had a happy little home in the command module.”\nFifty years later, a radio host asked if he wished that he'd walked on the moon. He was honest. “Absolutely, yes.” And was he unhappy with the part that he did play? “Absolutely not.”\nBoth of those things can be true of one person. You can wish that it had gone another way, and you can be glad of what you were given.\nWe know that Moses wanted to go in, because he had asked God to let him. He got the view, and he didn't get the walk. But look at what the Bible remembers. It says that the LORD knew him face to face. He'd had that for forty years.",
+          from: [
+            {
+              who: "Chelsea Gohd, Space.com, on the 50th anniversary in 2019",
+              url: "https://www.space.com/michael-collins-remembers-apollo-11-moon-landing.html",
+            },
+            {
+              who: "Scott Simon, NPR, July 2019",
+              url: "https://www.npr.org/transcripts/743709340",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "HEB.11",
+          verses: "8-16",
+          title: "Welcomed from afar",
+          read: "The writer of Hebrews is remembering people who trusted God. Abraham left home without knowing where he was going. When he got to the land that God had promised, he lived there in a tent, like a stranger. Sarah was told that she'd have a child when she was far too old, and she did.\n“All these people died in faith, without having received the things they were promised. However, they saw them and welcomed them from afar.”\nThey weren't pretending. They were looking for something better than the land, “a better country, a heavenly one.”\n“Therefore God is not ashamed to be called their God, for He has prepared a city for them.”",
+        },
+        side: {
+          before: 5,
+          title: "What I missed, or who was with me",
+          read: "Some hopes don't come true in this life. There's a child who wasn't born, or a marriage, or a healing. It's all right to be sad about it. Moses had pleaded with God.\nBut if we measure everything by the one thing that we didn't get, we may miss everything else. Abraham and Sarah looked past what they didn't have, to the One who had promised. That's the way to follow.\nThe best part of Moses's life wasn't on the other side of the river. He'd known God.\nWe can know Him, too. Paul calls knowing Christ “the surpassing excellence” that makes everything else look small (Philippians 3:8).\nAnd for anyone who belongs to Jesus, the view from the mountain isn't the end. There's a city, and we'll walk into it.",
+        },
+        live: {
+          try: "Write one sentence about a hope that didn't come true. Under it, write where God was.",
+          pray: "Tell God what you still wish for. Then thank Him for letting you know Him.",
         },
       },
     },
