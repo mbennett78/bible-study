@@ -61,6 +61,7 @@ import { COMES, ROUT, chariotsCome, theyRunAway } from "./deborah-and-barak.js";
 import { LIMPS, WRESTLES, limps, wrestles } from "./jacob-wrestles.js";
 import { FAR_OFF, farOff, smokeOnThePlain } from "./lot-is-led-out.js";
 import { GOES_UP, ON_THE_SEA, logsAtSea, templeGoesUp } from "./the-temple-goes-up.js";
+import { kingIsAnointed } from "./wise-king-solomon.js";
 import { NEW_TESTAMENT } from "./pages-full-stories-new.js";
 import { PSALMS_AND_LETTERS } from "./pages-psalms-and-letters.js";
 import {
@@ -4893,9 +4894,12 @@ const OLD_TESTAMENT = {
         "King David is very old. His son Adonijah says that he will be king, and he gives himself a party.",
         "hill_country_olive_fig_trees",
         [
-          ["young_man_standing_gold", 120, 116, { talks: true }],
-          ["man_blue", 220, 108, { ...LEFT, hops: true }],
-          ["levi", 288, 108, LEFT],
+          ...seated(
+            ["reuben", 84],
+            ["young_man_standing_gold", 180, { talks: true }],
+            ["man_blue", 276, LEFT],
+          ),
+          feast(),
         ],
       ],
       [
@@ -4920,13 +4924,7 @@ const OLD_TESTAMENT = {
       [
         39,
         "Zadok the priest pours oil on his head. A trumpet sounds, and the people shout for joy!",
-        "ancient_city_street",
-        [
-          ["elder_red", 98, 116, { talks: true }],
-          ["solomon", 190, 120, LEFT],
-          ["young_man_joyful_rust", 278, 108, { ...LEFT, hops: true }],
-          ["girl_joyful", 330, 84, { ...LEFT, hops: true }],
-        ], { many: "glad" },
+        { seconds: 13, parts: kingIsAnointed() },
       ],
       [
         50,
@@ -5020,7 +5018,7 @@ const OLD_TESTAMENT = {
         [
           ["solomon", 146, 122],
           ["scroll_on_reading_stand", 216, 62, { y: 194, loop: "" }],
-          ["harp", 276, 62, { y: 192, loop: "" }],
+          ["levite_harp", 288, 104, LEFT],
         ],
       ],
       [
@@ -5042,7 +5040,7 @@ const OLD_TESTAMENT = {
       [
         1,
         "Hiram, the king of Tyre, was always a friend of David. Now he sends men to greet Solomon.",
-        "palace_throne",
+        "stone_hall",
         [
           ["solomon", 266, 120, LEFT],
           ["man_blue", 60, 108, { comes: -1, bows: true, start: 3 }],
@@ -5052,7 +5050,7 @@ const OLD_TESTAMENT = {
       [
         5,
         "Solomon sends back a message. He is going to build a house for the LORD, and he needs tall, strong cedar trees.",
-        "palace_windows",
+        "stone_hall",
         [
           ["solomon", 96, 120, { talks: true }],
           ["youth_rust_scroll", 200, 98, { ...LEFT, bows: true, start: 5 }],
@@ -5147,7 +5145,7 @@ const OLD_TESTAMENT = {
       [
         6,
         "The queen can hardly believe how wise he is. She praises the LORD, who made Solomon king.",
-        "palace_throne",
+        "stone_hall",
         [
           ["solomon", 120, 122],
           ["queen_of_sheba_joyful", 240, 118, LEFT],
@@ -5400,7 +5398,7 @@ const OLD_TESTAMENT = {
         27,
         "Ahab is very sorry. God sees it, and holds back the trouble for a time.",
         "stone_hall",
-        [["king_red_sad", 180, 120, { ...cries, bows: true }]],
+        [["king_red_kneeling", 180, 120, { ...cries, bows: true }]],
       ],
     ],
   ],
@@ -7127,7 +7125,7 @@ const OLD_TESTAMENT = {
       [
         10,
         "The builders lay the first stones of the new temple. The priests blow trumpets, and everyone sings that God is good.",
-        "hills_dusk",
+        "green_pasture",
         [
           ["priest_trumpet", 100, 104, { y: 176, shade: false }],
           ["elder_red", 42, 110, { talks: true }],
@@ -7140,9 +7138,9 @@ const OLD_TESTAMENT = {
       [
         12,
         "Some old people remember the first temple, and they cry. Others shout for joy, and you cannot tell one sound from the other.",
-        "hills_dusk",
+        "green_pasture",
         [
-          ["old_man_worried", 72, 108, { mood: "cry" }],
+          ["old_woman_grieving", 72, 108, { mood: "cry" }],
           ["elder_red_sad", 136, 108, { ...cries, bows: true }],
           ["temple_foundation", 212, 150, { loop: "" }],
           ["young_man_joyful_rust", 288, 108, { ...LEFT, hops: true }],
@@ -7160,7 +7158,7 @@ const OLD_TESTAMENT = {
         "Enemies of God’s people hear about the new temple. They ask to help build it, but the leaders tell them no.",
         "hills_dusk",
         [
-          ["elder_red", 74, 114, { talks: true, start: 4 }],
+          ["elder_red_sad", 74, 114, { talks: true, start: 4 }],
           ["temple_foundation", 170, 150, { loop: "" }],
           ["man_blue", 246, 110, { ...LEFT, comes: 1 }],
           ["man_green", 308, 108, { ...LEFT, comes: 1 }],
@@ -7195,7 +7193,7 @@ const OLD_TESTAMENT = {
       [
         1,
         "Then God sends two prophets, Haggai and Zechariah. They tell the people to begin again, and they help them.",
-        "hills_dusk",
+        "green_pasture",
         [
           ["elder_red", 66, 114, { talks: true }],
           ["temple_foundation", 176, 150, { loop: "" }],
@@ -7207,7 +7205,7 @@ const OLD_TESTAMENT = {
       [
         3,
         "The governor asks who told them they could build. He writes to King Darius to find out.",
-        "hills_dusk",
+        "green_pasture",
         [
           ["man_blue", 62, 112, { talks: true }],
           ["temple_half_built", 180, 150, { loop: "" }],
@@ -7217,7 +7215,7 @@ const OLD_TESTAMENT = {
       [
         5,
         "God is watching over them. So they keep on building while they wait for the king’s answer.",
-        "hills_dusk",
+        "green_pasture",
         [
           ["carries_stone_rust", 78, 108, { comes: -1 }],
           ["temple_half_built", 180, 150, { loop: "" }],
@@ -7244,7 +7242,7 @@ const OLD_TESTAMENT = {
       [
         6,
         "So the king says to let them work. He even pays for it!",
-        "hills_dusk",
+        "green_pasture",
         [
           ["man_green", 92, 110, { bows: true }],
           ["temple_half_built", 172, 150, { loop: "" }],

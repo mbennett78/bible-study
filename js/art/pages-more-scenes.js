@@ -6324,7 +6324,7 @@ const MORE_SCENES = {
           ["servant_male_jug", 254, 110, { ...LEFT, y: 180 }],
           ["youth_rust", 318, 98, { ...LEFT, y: 182 }],
         ],
-        { front: prop("stone_jars", 126, 148, 138, 50) },
+        { front: prop("stone_jars", 146, 134, 120, 43) + prop("stone_jars", 126, 148, 138, 50) },
       ],
       [
         11,
