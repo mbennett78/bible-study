@@ -358,7 +358,7 @@ export function createBuddy({
   // Where he stands. Until someone moves him: the side the app suggests (away from the corner
   // friend), and how far down (0 = top of the free space, 1 = bottom). Once they've dragged him,
   // he floats exactly where they put him: { side: "free", x, y }, each 0 to 1 of the free space.
-  // On Home he has a seat of his own until then (placeOnCard).
+  // On Home and while reading he has places of his own until then (placeOnCard, placeOnRead).
   // On a toolbar it's { side: "bar", on, x, y }: which one, and where the finger let go, 0 to 1 of the screen.
   let saved = null;
   try {
@@ -438,6 +438,9 @@ export function createBuddy({
     el.classList.remove("in-rail", "at-edge");
     el.classList.add("on-bar");
     el.dataset.bar = spot.on;
+    // While reading, the bar may have slid out from under him: then he's over the page, in its colors.
+    const page = readingRoom();
+    el.classList.toggle("over-page", spot.on === "top" ? spot.y * innerHeight > page.top : page.away);
     const c = clear.getBoundingClientRect(),
       w = el.offsetWidth,
       h = el.offsetHeight;
@@ -487,11 +490,84 @@ export function createBuddy({
     placeSay();
     return true;
   }
+  // Where the page starts on the screen right now, and whether the toolbars have slid away.
+  function readingRoom() {
+    const away = document.body.classList.contains("bars-away") && !bounds().rail,
+      head = document.querySelector(".topbar"),
+      slide = away ? parseFloat(document.documentElement.style.getPropertyValue("--top-slide")) || 0 : 0;
+    return { away, top: (head ? atHome(head).bottom : 0) - slide };
+  }
+  // An empty place for him in the row of open passages, as far right as there is one: { left, top, height }.
+  function gapInRow() {
+    const strip = document.querySelector("#passBar .pass-tabs")?.getBoundingClientRect(),
+      head = document.querySelector(".topbar");
+    if (!strip?.width) return null;
+    const bar = atHome(head),
+      middle = (strip.top + strip.bottom) / 2 - bar.slid,
+      wide = 54;
+    const taken = [...head.querySelectorAll("button, a[href], input, select, .read-mode")]
+      .filter((t) => getComputedStyle(t).visibility === "visible")
+      .map((t) => {
+        const q = t.getBoundingClientRect(),
+          end = t.closest(".pass-tabs") ? Math.min(q.right, strip.right) : q.right;
+        return { left: q.left, right: end, top: q.top - bar.slid, bottom: q.bottom - bar.slid };
+      })
+      .filter((q) => q.right > q.left);
+    for (let left = bar.right - wide - 2; left > bar.left; left -= 4) {
+      const near = taken.filter((q) => q.right > left && q.left < left + wide);
+      if (near.some((q) => q.top < middle && q.bottom > middle)) continue;
+      const top = Math.max(bar.top, ...near.filter((q) => q.bottom <= middle).map((q) => q.bottom)),
+        bottom = Math.min(bar.bottom, ...near.filter((q) => q.top >= middle).map((q) => q.top)),
+        height = Math.min(64, bottom - top + 2);
+      if (height >= 54)
+        return {
+          left,
+          height,
+          top: clamp(middle - height / 2, top - 1, bottom + 1 - height),
+          far: bar.right - left > 170,
+        };
+    }
+    return null;
+  }
+  // His place while someone reads: the top of the right margin. With the toolbars showing that's the
+  // empty end of the open passages row; once they slide away he's in the same spot, over the page's
+  // edge. When the row is full he's in the margin under the side tabs. Says whether he found a place.
+  function placeOnRead() {
+    if (document.body.dataset.view !== "read" || document.body.classList.contains("split-on")) return false;
+    const head = document.querySelector(".topbar");
+    if (!head) return false;
+    const { away, top } = readingRoom(),
+      right = Math.min(atHome(head).right, innerWidth) - 2,
+      tabs = document.getElementById("pullTabs")?.getBoundingClientRect(),
+      tall = { small: 76, big: 108 }[document.documentElement.dataset.buddySize] || 90,
+      gap = gapInRow();
+    // In the margin, from one height down to another, as big as there's room for.
+    const margin = (from, to) => {
+      const height = Math.min(tall, to - from);
+      return height >= 60 && { top: from, height, left: right - height / 1.18 };
+    };
+    const above = away && margin(top + 2, tabs?.width ? tabs.top - 2 : innerHeight),
+      below = margin((tabs?.width ? tabs.bottom : top) + 6, bounds().bottom);
+    const at = (gap && !gap.far && (away ? above : gap)) || below || above || gap;
+    if (!at) return false;
+    el.classList.remove("in-rail", "at-edge", "over-page");
+    el.classList.add("on-read", "on-right");
+    el.classList.toggle("on-bar", at === gap);
+    delete el.dataset.bar;
+    el.style.setProperty("--tall", `${at.height}px`);
+    el.style.top = `${at.top}px`;
+    el.style.left = `${at.left}px`;
+    el.style.right = "";
+    placeSay();
+    return true;
+  }
   // Puts him in his place on the screen.
   function place() {
     el.classList.toggle("put", Boolean(saved)); // somewhere they chose
-    if (!saved && placeOnCard()) return;
+    if (!saved && placeOnCard()) return el.classList.remove("on-read");
     el.classList.remove("on-card");
+    if (!saved && placeOnRead()) return;
+    el.classList.remove("on-read", "over-page");
     if (spot.side === "bar") {
       const bar = toolbars()[spot.on];
       if (bar) return placeOnBar(bar);
@@ -543,6 +619,7 @@ export function createBuddy({
       below = above < 8,
       room = innerWidth - say.offsetWidth - 8;
     say.style.top = `${below ? r.bottom + 6 : above}px`;
+    say.style.top = `${clamp(parseFloat(say.style.top), 8, Math.max(8, innerHeight - say.offsetHeight - 8))}px`;
     const right = el.classList.contains("on-right");
     say.style.left = !right ? `${clamp(r.right - 6, 6, Math.max(6, room))}px` : "";
     say.style.right = right ? `${clamp(innerWidth - r.left - 6, 6, Math.max(6, room))}px` : "";
@@ -725,7 +802,7 @@ export function createBuddy({
       // He puts down whatever he was doing, so he lands right away and doesn't stroll back.
       stopScene();
       sitSoon();
-      el.classList.remove("on-bar", "on-card");
+      el.classList.remove("on-bar", "on-card", "on-read", "over-page");
       el.classList.add("dragging");
       if (small) {
         drag.left -= (el.offsetWidth - w) * clamp((drag.x - drag.left) / w, 0, 1);
@@ -805,7 +882,7 @@ export function createBuddy({
       if (!card || e.clientY < card.getBoundingClientRect().top + 4) return false;
       return pressSoon(() => card.click());
     }
-    if (!el.matches(".on-bar, .at-edge")) return false;
+    if (!el.matches(".on-bar, .at-edge, .on-read")) return false;
     const f = el.querySelector(".buddy-head").getBoundingClientRect(),
       near = 3;
     if (
@@ -1830,6 +1907,28 @@ export function createBuddy({
   new MutationObserver(() => {
     if (!drag && !saved) requestAnimationFrame(place);
   }).observe(document.body, { attributes: true, attributeFilter: ["data-view"] });
+  // The toolbars slid away or came back, or another passage was opened: his place while reading follows.
+  let barsWere = "";
+  const barsMoved = () => {
+    const bars = ["bars-away", "past-picture", "split-on", "margin-open", "ref-drawer-out"]
+      .filter((c) => document.body.classList.contains(c))
+      .join();
+    if (bars === barsWere) return;
+    barsWere = bars;
+    rowMoved();
+  };
+  let rowTimer = 0;
+  const rowMoved = () => {
+    if (document.body.dataset.view !== "read") return;
+    cancelAnimationFrame(rowTimer);
+    rowTimer = requestAnimationFrame(() => drag || place());
+  };
+  new MutationObserver(barsMoved).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  const passBar = document.getElementById("passBar");
+  if (passBar) {
+    new MutationObserver(rowMoved).observe(passBar, { childList: true, subtree: true });
+    new ResizeObserver(rowMoved).observe(passBar);
+  }
   // While someone scrolls through the reading he sits and fades a little, so he never
   // distracts from the words. He's still there to tap.
   const tuck = (on) => {

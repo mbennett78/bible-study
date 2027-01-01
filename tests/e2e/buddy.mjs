@@ -102,13 +102,13 @@ try {
       tag === "phone" ? b.r - b.l <= 100 && b.b - b.t >= 108 : b.r - b.l <= 90 && b.b - b.t >= 100,
       `${b.r - b.l}`,
     );
-    // While reading he shrinks into the corner, so the Bible text keeps the whole width.
+    // While reading he's small, at the right, so the Bible text keeps the whole width.
     await page.evaluate(() => document.querySelector(".tabbar [data-view=read]").click());
     await page.waitForTimeout(400);
     const small = await box();
     check(
       `${tag}: while reading he stays out of the text`,
-      tag === "phone" ? small.r - small.l <= 66 : small.r <= railR + 1,
+      small.r - small.l <= 78 && small.l > (await page.evaluate(() => innerWidth)) * 0.4,
       JSON.stringify(small),
     );
     await page.evaluate(() => document.querySelector(".tabbar [data-view=home]").click());
