@@ -18,10 +18,10 @@ export const PATHS = [
     blurb:
       "Read the story in the order it happened, with prophets and psalms placed beside the events they speak to.",
     welcome:
-      "Walking Through Time follows the story of the Bible in the order it happened, through all 66 books. In this study, we will walk beside God's people from the beginning, with the prophets and psalms next to the events they speak to. We will make connections between the Bible, the history of its world, and our own time.",
+      "Walking Through Time follows the story of the Bible in the order it happened, through all 66 books. In this study, we will walk beside God's people from the beginning, with the prophets and psalms next to the events they speak to. Scholars don't agree on every date, so the order follows one common reading of the timeline. We will make connections between the Bible, the history of its world, and our own time.",
     devotionals:
       "Many of them bring in history and discoveries from the ancient world, and ask what has changed since then and what hasn't.",
-    note: "Dates for some books (Job, Joel, Obadiah, parts of Isaiah) are debated. Placement follows widely used chronological reading plans.",
+    note: "Dates for some books and many psalms (Job, Joel, Obadiah and parts of Isaiah, for example) are debated. Placement follows widely used chronological reading plans.",
     stages: [
       {
         title: "Beginnings",
