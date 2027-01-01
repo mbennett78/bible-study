@@ -1364,29 +1364,22 @@ export const PARTS = {
       at: "HEB.10",
       verses: "19-25",
       title: "Come near, and come together",
-      quote: "let us encourage one another",
-      read: "In Leviticus, one man goes behind the curtain on one day a year. Now the writer of Hebrews tells a whole group of tired believers to come in. The invitation takes in all of them: a sincere heart, a clear conscience, a washed body. Then the writer turns to the people beside them, because some have stopped coming.",
+      quote:
+        "Let us not neglect meeting together, as some have made a habit, but let us encourage one another, and all the more as you see the Day approaching.",
+      read: "In these chapters the writer walks us through the old tent of worship. There was a curtain, and only the high priest could go behind it, once a year, with the blood of animals. It had to be done every year, because it was never finished.\nThen Christ came. He gave Himself, “once for all.” God has made the new covenant that He'd promised. He writes His laws on our hearts, and He says that He'll remember our sins no more.\nSo the writer says, come in. The way is open. Draw near to God, and hold on to hope. In the same breath he says to keep meeting together, because some of them had stopped.\nAfter that comes a hard warning. Someone who knows the truth, and goes on sinning on purpose, and turns away from Christ, has no other sacrifice to go to. Then he reminds them how brave they had been, and tells them not to give up now.\nThis study compares drifting off alone with coming close, to God and to His people. As you read, count how many times he says “let us.”",
       asks: [
-        ["A way in", "Who has encouraged you lately just by being there?"],
-        [
-          "Think it through",
-          "The health report and Hebrews both say people need each other. What reasons does each one give? What does Hebrews say that a health report can't?",
-        ],
-        [
-          "Connect it",
-          "Compare Leviticus 16:2 with Hebrews 10:19–22. What has changed about coming near to God, and what does the writer say made the difference?",
-        ],
-        [
-          "Pull it together",
-          "Three times the writer says “let us.” How do drawing near, holding on and encouraging each other depend on one another? Which one would you find hardest to do alone?",
-        ],
+        ["Look closely", "Read Hebrews 10:19–25. What has Jesus done, and what three things does the writer say “let us” do?"],
+        ["Heart", "What makes you want to stay away from people when life is hard?"],
+        ["Think it through", "Why would the writer put coming near to God and meeting together side by side?"],
+        ["Compare", "What does Thomas miss in John 20, and what happens when he's with the others again?"],
+        ["Your own life", "Who helps you to keep believing, and how do they do it?"],
+        ["Pull it together", "Whom could you “spur on,” and what would encourage that person most?"],
       ],
       outside: {
-        before: 2,
+        before: 3,
         title: "One in six",
-        read: "A World Health Organization commission reported that about 1 in 6 people in the world is affected by loneliness. It linked close ties with other people to better health in body and mind, at every age.",
-        more: "The report describes loneliness as the painful gap between the connections we have and the ones we want. It isn't only an older person's trouble: teenagers reported the most of it. The ideas for helping are small ones. Put the phone away during a conversation, greet a neighbor, join a group, volunteer, or reach out to a friend who needs someone.",
-        by: "The commission is led by Dr. Vivek Murthy, a former U.S. Surgeon General, and Chido Mpemba of the African Union.",
+        read: "In June 2025 the World Health Organization gave a report about loneliness. It found that about one person in six, all over the world, is affected by it. It isn't only an older person's trouble. Teenagers said that they felt it the most.",
+        more: "The report describes loneliness as a painful feeling. It comes when there's a gap between the friendships that we have and the ones that we want. So a person can feel it in a crowd.\nIt also found that being close to other people goes along with better health, in body and in mind. Being lonely for a long time goes along with worse.\nThe things that it suggests are small. Put the phone away when you're talking with someone. Say hello to a neighbor. Join something. Call a friend who needs it.\nThe writer of Hebrews didn't have that report. But he knew some tired people who had stopped coming, and he knew that it was dangerous for them. He gives a deeper reason than health. We need each other so that we'll keep loving, and doing good, and holding on to Jesus. A small thing, such as saving somebody a seat, can help a person to keep the faith.",
         from: [
           {
             who: "World Health Organization, June 30, 2025",
@@ -1394,10 +1387,28 @@ export const PARTS = {
           },
         ],
       },
-      live: {
-        try: "Think of someone you haven't seen in a while, at church or anywhere else. Let them know you'd be glad to see them.",
-        pray: "Come to God as you are today. Tell Him about your heart, your conscience and how your body feels.",
+      connect: {
+        before: 4,
+        at: "JHN.20",
+        verses: "19-29",
+        title: "Thomas wasn't there",
+        read: "It's the evening of the day that Jesus rose. His friends are together, with the doors locked. He comes and stands among them. “Peace be with you!”\nThomas isn't there. John doesn't tell us why. When the others say that they've seen the Lord, he can't believe it. He says that he'd have to touch the marks of the nails.\nThey don't send him away. Eight days later they're in the house again, and this time “Thomas was with them.” Jesus comes, and He knows what Thomas had said. “Put your finger here and look at My hands.”\nThomas answers, “My Lord and my God!”",
       },
+      side: {
+        before: 5,
+        title: "Off by myself, or with the others",
+        read: "It's natural to pull away when we're hurt, or tired, or full of doubt. Thomas had his doubts out loud, in the middle of his friends, and that's where Jesus met him.\nComing close is the way to follow. We come to God first, because Jesus has opened the way. And we come to His people, even when we don't have much to bring that day.\nSometimes it isn't simple. You may be sick, or far away, or taking care of someone. You may have been hurt by people in a church. God knows that, and He can be found where you are. But don't let it end there. Look for a few who are safe, and let them know you.\nAnd if you're the one with the full table, look around. Somebody is missing. A call may be all that it takes.",
+      },
+      live: {
+        try: "Think of someone who used to be there and isn't now. Call them, only to say that you miss them.",
+        pray: "Thank Jesus that the way to God is open. Come near, and bring somebody else's name with you.",
+      },
+      was: [
+        "Who has encouraged you lately just by being there?",
+        "The health report and Hebrews both say people need each other. What reasons does each one give? What does Hebrews say that a health report can't?",
+        "Compare Leviticus 16:2 with Hebrews 10:19–22. What has changed about coming near to God, and what does the writer say made the difference?",
+        "Three times the writer says “let us.” How do drawing near, holding on and encouraging each other depend on one another? Which one would you find hardest to do alone?",
+      ],
     },
     at: "HEB.4",
     think: [

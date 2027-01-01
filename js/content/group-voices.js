@@ -3061,6 +3061,104 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "DEU.11": {
+      guide: {
+        heading: "Along the way",
+        at: "DEU.8",
+        verses: "10-18",
+        title: "When you've eaten and are full",
+        quote:
+          "But remember that it is the LORD your God who gives you the power to gain wealth, in order to confirm His covenant that He swore to your fathers even to this day.",
+        read: "For forty years Israel has eaten what God gave them each morning. Soon they'll have fields, and houses, and barns. Moses has seen them hungry, and now he's thinking about what will happen when they're full.\nIt worries him. He says that they may look around at what they have and say, “The power and strength of my hands have made this wealth for me.”\nSo he tells them the truth about themselves. They aren't getting the land because they're good. God is driving out the nations there because of their wickedness, and because He made a promise to Abraham. Moses reminds them of the golden calf, and how he prayed for forty days that God wouldn't destroy them.\nThen he says what God wants. Fear Him, walk with Him, love Him, and love the foreigner. Egypt was watered from the river, by hard work. This land drinks rain from the sky, and they'll have to depend on God for it.\nThis study compares saying “I made this” with remembering who gave it. As you read, look for what being full can do to a person.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 8:10–18. What might the people forget when they're full, and what are they to remember?"],
+          ["Then and now", "What makes it easy for a whole country to think that it did everything by itself?"],
+          ["Think it through", "Moses doesn't say that hard work is wrong. What does he say is wrong with “my hands have made this”?"],
+          ["Compare", "In Hosea 13, what happened to Israel after they had plenty?"],
+          ["Your own life", "What do you have today that you couldn't have gotten without God, or without other people?"],
+          ["Pull it together", "How could a person be glad about good work and still give God the thanks for it?"],
+        ],
+        outside: {
+          before: 3,
+          title: "A president's proclamation",
+          read: "In the spring of 1863 the United States was in the middle of the Civil War. The Senate asked President Abraham Lincoln to set aside a day for the whole nation to fast and pray. He signed a proclamation on March 30, and the day was April 30. It doesn't boast. It sounds a good deal like Moses.",
+          more: "It says that the country had been given “the choicest bounties of Heaven.” It had had years of peace, and it had grown richer and stronger than any nation before it. And what had come of that? “We have forgotten God.”\nThe next line goes further. “We have forgotten the gracious hand which preserved us in peace.” It says that the people had become “too self-sufficient” and too proud to pray. So it asked them to humble themselves, to confess what they had done, and to ask God for forgiveness.\nThe United States isn't Israel, and God never made the covenant of Deuteronomy with it. But being full can do the same thing to anyone. Three thousand years after Moses, people were still looking at what they had and forgetting where it came from. Somebody still had to say it out loud.",
+          from: [
+            {
+              who: "Proclamation 97, March 30, 1863, The American Presidency Project",
+              url: "https://www.presidency.ucsb.edu/documents/proclamation-97-appointing-day-national-humiliation-fasting-and-prayer",
+            },
+            {
+              who: "Rare Newspapers, a page printed in 1863, read December 2026",
+              url: "https://www.rarenewspapers.com/newspaper/695303-lincoln-s-famous-we-have-forgotten-god-proclamation",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "HOS.13",
+          verses: "1-6",
+          title: "Then they forgot Me",
+          read: "Hundreds of years have gone by, and Hosea is speaking for God to Israel. They have the land. They have silver, too, and they've used it to make idols. They bow down and kiss statues of calves.\nGod reminds them of who He is. “Yet I am the LORD your God ever since the land of Egypt.” He says that He knew them in the wilderness, when there was no water.\nThen He tells the whole sad story in one line. “When they had pasture, they became satisfied; when they were satisfied, their hearts became proud, and as a result they forgot Me.”\nIt's just what Moses had been afraid of.",
+        },
+        side: {
+          before: 5,
+          title: "I made this, or God gave it",
+          read: "Nobody in Deuteronomy is told to be ashamed of a full barn. God wanted them to have it. He says to eat, and be satisfied, and thank Him.\nThe trouble starts in what we say to ourselves afterward. We can say, “I did this.” Or we can ask who gave us the strength, and the rain, and the people who taught us.\nThanking God is the way to follow. It keeps us from being proud when things go well, and it keeps us kind to people who have less. They may have worked as hard as we did.\nPaul asked it in one question. “What do you have that you did not receive?” (1 Corinthians 4:7). That's true of our bread. It's truest of all about being saved, which nobody has ever earned.",
+        },
+        live: {
+          try: "Before each meal today, stop and thank God for one person whose work helped to bring it to you.",
+          pray: "Thank God for something that you've been taking the credit for. Ask Him to help you remember Him when life is good.",
+        },
+      },
+    },
+    "DEU.16": {
+      at: "DEU.15",
+      guide: {
+        heading: "Along the way",
+        at: "DEU.15",
+        verses: "1-11",
+        title: "The year that debts were let go",
+        quote: "Give generously to him, and do not let your heart be grieved when you do so.",
+        read: "Now Moses comes to the laws for everyday life. There will be one place where everybody brings their gifts to God. They mustn't worship in the way that the nations did, some of whom burned their own children for their gods. Chapter 13 is severe. Anyone who tries to lead Israel to other gods is to be put to death, even if he's family.\nThere are lists of what they may eat, and a tenth of the harvest to set aside. Three times a year there's a feast.\nIn the middle of it is something surprising. Every seven years, an Israelite was to let go of what another Israelite owed him. If someone had sold himself as a servant, he went free in the seventh year, and not with empty hands.\nGod knows what people will be tempted to do. When that year is close, they might not want to lend. He tells them not to think like that.\nThis study compares holding tight to what we're owed with opening our hands. As you read, watch for the words “heart” and “hand.”",
+        asks: [
+          ["Look closely", "Read Deuteronomy 15:1–11. What does God tell people to do every seven years, and what might make them unwilling?"],
+          ["Then and now", "What happens to families today when a debt is more than they can ever pay?"],
+          ["Think it through", "Why would God care about how a person feels while giving, and not only about the gift?"],
+          ["Compare", "What had gone wrong among God's people in Nehemiah 5, and what did they do about it?"],
+          ["Your own life", "What is somebody keeping from you, or do they owe you, that you find hard to let go?"],
+          ["Pull it together", "How does remembering what God has set you free from change the way you hold on to things?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The king with a golden torch",
+          read: "Israel wasn't the first to let debts go. Eva von Dassow, who teaches ancient history, says that kings in Babylon did it hundreds of years before Moses. When a new king came to power, he might “raise a golden torch” and announce a fresh start. People who had borrowed in order to live didn't have to pay it back.",
+          more: "One early king's decree let people who were held for their debts go home. Later Hammurabi's son let debts go, too. It must have been wonderful news.\nBut nobody knew when it would come. Often it was when a king died. And people found ways around it. They wrote up a loan so that it looked like something else.\nIn Deuteronomy, nobody has to wait for a king. It comes every seventh year, and everyone can count the days. God tells them why, too. They'd been slaves in Egypt, and He had set them free.\nHe also puts His finger on the thing that no king's law could reach. People can get around a rule. So He speaks to the heart, and asks them to open their hands.",
+          from: [
+            {
+              who: "Eva von Dassow, University of Minnesota, on History News Network, July 26, 2022",
+              url: "https://historynewsnetwork.org/article/183594",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "NEH.5",
+          verses: "1-13",
+          title: "What you are doing is not right",
+          read: "Many years later, God's people are back in Jerusalem, building the wall. But there's a shout from inside the city. Food is scarce, and people have borrowed to eat and to pay the king's tax. They've lost their fields. Some have had to sell their children, and the ones buying them are their own people.\nNehemiah is very angry. He thinks it over, and then he calls everyone together. “What you are doing is not right,” he says. He tells them that he has been lending, too, and he asks them all to stop.\nNobody can think of an answer. “We will restore it,” they say, “and will require nothing more from them.” And they do it.",
+        },
+        side: {
+          before: 5,
+          title: "A closed hand, or an open one",
+          read: "It isn't wrong to lend, or to be paid back. These laws were for Israel, and Christians aren't told to cancel every debt each seventh year. But they show us what God loves.\nThe lender with the closed hand was counting what he might lose. God asked him to look at the neighbor instead.\nOpening our hands is the way to follow. We can give what we're able to give, and not be sorry afterward. We can be fair to people who owe us. And we can forgive, which is letting go of a debt, too.\nJesus put it into the prayer that He taught us. “Forgive us our debts, as we also have forgiven our debtors” (Matthew 6:12). We owed God more than we could pay, and Jesus paid it.",
+        },
+        live: {
+          try: "Let something go today that someone owes you, such as a favor or a small amount of money. Don't mention it again.",
+          pray: "Tell God what you're holding tightly. Thank Him for what He has let go for you, and ask Him to open your hand.",
+        },
+      },
+    },
   },
   // Heart, Mind and Soul: the whole person, and finding joy in Christ.
   themes: {
@@ -5903,6 +6001,56 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "HEB.13": {
+      guide: {
+        heading: "The whole person",
+        at: "HEB.12",
+        verses: "1-13",
+        title: "Eyes on the finish",
+        quote:
+          "Let us fix our eyes on Jesus, the author and perfecter of our faith, who for the joy set before Him endured the cross, scorning its shame, and sat down at the right hand of the throne of God.",
+        read: "The people who first heard this letter had been hurt for their faith. They'd been insulted, and some of them had lost what they owned. They were tired.\nSo in chapter 11 the writer calls up the people who had trusted God before them. Abel, Noah, Abraham, Sarah, Moses and Rahab are there, and many more. Some of them won great victories. Others were beaten and killed. All of them died still waiting for what God had promised.\nThen he pictures a race. Those people are all around us, like a crowd. We're to throw off whatever weighs us down, and run, and keep our eyes on Jesus.\nHe talks about discipline, too. God trains us as a father trains his children. It hurts now, he says, and it bears good fruit later. That doesn't mean that every pain is a punishment.\nIn chapter 13 he says how to live in the meantime. Welcome strangers. Remember prisoners. Be faithful in marriage. Be content.\nThis study compares looking at everything that's hard with looking at Jesus. As you read, notice what He was looking at.",
+        asks: [
+          ["Look closely", "Read Hebrews 12:1–3. What are we told to put off, and where are we told to look?"],
+          ["Body", "What does being worn out do to your thoughts and your faith?"],
+          [
+            "Think it through",
+            "The verse says that Jesus endured the cross for “the joy set before Him.” How can joy that's ahead help a person now?",
+          ],
+          ["Compare", "What is Peter looking at when he walks on the water, and what is he looking at when he sinks?"],
+          ["Your own life", "What takes your eyes off Jesus most often?"],
+          ["Pull it together", "What would help you to take the next step, even if you can't see the end yet?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The cone at the end of the gym",
+          read: "Can where you look change how hard it feels? Emily Balcetis and her team at New York University put weights on people's ankles and asked them to walk across a gym. At the other end was a traffic cone. Some were told to keep their eyes on the cone. The others could look around as they liked.",
+          more: "The ones who kept their eyes on the cone thought that it was closer. They judged it to be 28 percent nearer. They walked 23 percent faster, too, and they said afterward that it hadn't been as tiring.\nThe weights were just as heavy for both groups, and the gym was just as long. What changed was where they looked.\nIt was a short walk with 73 people, so it can't tell us everything about hard times. Grief and sickness aren't ankle weights, and nobody gets through them just by looking the right way.\nBut runners will tell you that it helps to look up, and that's the picture in Hebrews. The writer doesn't say that the road is short, or that nothing is heavy. He tells us to put down what we can, and to look at Jesus. And He's more than a mark at the end. He has run it already, and He helps us while we run.",
+          from: [
+            {
+              who: "New York University, October 1, 2014",
+              url: "https://www.eurekalert.org/news-releases/613543",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MAT.14",
+          verses: "22-33",
+          title: "When he saw the wind",
+          read: "It's the middle of the night, and the disciples are in a boat, fighting the wind. They see somebody walking on the water, and they scream. “Take courage! It is I,” Jesus says.\nPeter asks if he can come. “Come,” says Jesus, and Peter climbs out and walks on the water toward Him.\n“But when he saw the strength of the wind, he was afraid.” He starts to sink. The wind had been blowing the whole time. “Lord, save me!” he cries.\nJesus reaches out “immediately” and takes hold of him. He asks him why he doubted, and He walks him back to the boat.",
+        },
+        side: {
+          before: 5,
+          title: "The wind, or His face",
+          read: "Peter wasn't wrong about the wind. It was strong. The people in Hebrews weren't imagining their troubles, either. Nobody is asking us to pretend.\nBut we can look at a trouble until it's all that we can see. Or we can look at it, and then look up at Jesus.\nLooking to Him is the way to follow. We do it when we read about Him, and pray, and sing, and when we talk with people who love Him. We'll look away, as Peter did, and we can look back again.\nWhat if you're already sinking? Peter's prayer had three words in it. Jesus didn't wait for a better one.\nIf you're so tired that you can't go on, tell someone today. The chapter also speaks of “weak knees,” and it says to help each other.",
+        },
+        live: {
+          try: "Take a ten-minute walk, if you're able, or sit by a window. Pick something in the distance to look at, and talk to Jesus.",
+          pray: "Pray what Peter prayed, “Lord, save me!” Then tell Jesus what the wind is like where you are.",
+        },
+      },
+    },
   },
   general: {
     "GEN.4": {
@@ -7977,6 +8125,99 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "DEU.11": {
+      guide: {
+        heading: "Look closely",
+        at: "DEU.10",
+        verses: "12-22",
+        title: "You were strangers, too",
+        quote: "So you also must love the foreigner, since you yourselves were foreigners in the land of Egypt.",
+        read: "Moses is still talking beside the Jordan. In chapter 8 he warns the people about the good years. When they've eaten and are full, they may forget who fed them. In chapter 9 he tells them that they aren't getting the land because they're better than other people. They made a golden calf, and he had to beg God not to destroy them. God is judging the nations there for their wickedness.\nThen he asks a big question. “What does the LORD your God ask of you?” The answer begins with fearing God and loving Him with all your heart. It ends in a place that we might not expect, with a stranger who needs food and a coat.\nMoses says that God is over everything, the heavens and the earth. And this great God takes care of orphans and widows, and He loves the foreigner.\nIn chapter 11 he tells them to teach all this to their children.\nThis study compares keeping our kindness for people we know with loving the stranger, too. As you read, notice how a verse about the highest heavens leads to a verse about clothing.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 10:12–22. What does God ask of His people, and what does He do for people who have no one?"],
+          ["What it means", "Why would remembering Egypt help an Israelite to love a foreigner?"],
+          ["Think it through", "What makes us careful around someone we don't know, and when is that wise?"],
+          ["Compare", "What do the people of Malta do for Paul and the others before they know anything about them?"],
+          ["Your own life", "When were you the stranger, and what did somebody do that helped?"],
+          ["Pull it together", "Who is new or left out where you are, and how could loving God show in the way you treat them?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The plane people",
+          read: "On September 11, 2001, the skies over America were closed, and planes that were already in the air had to land somewhere. Thirty-eight of them came down in Gander, a small town in Newfoundland, Canada. There were nearly 7,000 people on board. No more than 10,000 lived in the town.",
+          more: "The people of Gander didn't know them. They called them the plane people. They filled the schools and the churches with cots. The bus drivers were on strike, and they put it aside and went back to work. The bakeries baked as fast as they could. Families opened their homes to strangers and offered them their own beds.\nIn Lewisporte, a town nearby, people cooked for them, and let them use their showers and borrow their cars. “None of the townspeople would accept money,” wrote a reporter named Petula Dvorak.\nOn the way home, some passengers passed a notebook around the plane and promised to send something back. It became a scholarship fund that has helped more than two hundred young people from Lewisporte.\nIt's Deuteronomy 10 in real life. The strangers needed food and clothing and a place to sleep, and people gave it to them because they were there. Moses adds the reason that never runs out. God loves the stranger, and He has been good to us.",
+          from: [
+            {
+              who: "Petula Dvorak, The Washington Post, in The Spokesman-Review, September 11, 2016",
+              url: "https://www.spokesman.com/stories/2016/sep/11/on-911-a-town-in-canada-offered-refuge-to-7000-str",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ACT.28",
+          verses: "1-10",
+          title: "A fire in the rain",
+          read: "Paul is a prisoner on his way to Rome, and his ship has broken up in a storm. All 276 people get to shore alive. They're cold and soaked, and they don't know where they are.\nIt's an island called Malta. The people who live there come down to the beach. “The islanders showed us extraordinary kindness,” Luke says. They light a fire and welcome everyone, the soldiers and the prisoners too.\nA leader named Publius takes some of them into his home for three days. His father is sick, and Paul prays for him, and he's healed. Then others come and are made well.\nWhen it's time to sail, the islanders give them everything that they need.",
+        },
+        side: {
+          before: 5,
+          title: "Our own, or the stranger too",
+          read: "It's good to take care of our own. God told Israel to do that, too. But He didn't let them stop there.\nThe people of Malta didn't ask who deserved a place by the fire. They saw that it was raining. That's a good way to follow.\nBeing kind to strangers doesn't mean being careless. We can be wise, and ask others to help. There's nearly always something that we can do.\nAnd there's a reason under the reason. Israel had once been strangers in Egypt, and God came for them. Paul says that we were strangers, too, a long way off from God, and that we “have been brought near through the blood of Christ” (Ephesians 2:13). When we make room for someone, we're doing for them what He did for us.",
+        },
+        live: {
+          try: "Learn the name of one person whom you usually pass by. Ask them one kind question.",
+          pray: "Thank God that He came for you when you were far away. Ask Him to show you who needs a place by the fire.",
+        },
+      },
+    },
+    "DEU.16": {
+      at: "DEU.15",
+      guide: {
+        heading: "Look closely",
+        at: "DEU.15",
+        verses: "7-11",
+        title: "Open wide your hand",
+        quote: "that is why I am commanding you to open wide your hand to your brother and to the poor and needy in your land.",
+        read: "These chapters are full of laws, and it helps to know what they're for. Israel is going to be a people who belong to God. So the laws tell them where to worship, what to eat, and how to keep His feasts. Anyone who leads them away to other gods is to be put to death. That's severe, and it shows how serious it was. Those gods were worshiped by burning children.\nAnd look at what comes in between. Again and again, somebody poor is at the table. Every third year, a tenth of the harvest goes to the Levite, the foreigner, the orphan and the widow. Every seventh year, debts between Israelites are dropped. A servant who goes free goes home with sheep and grain and wine.\nGod says that there should be no poor among them, if they obey. Then He says that there will always be some. So He tells them what to do with their hands.\nThis study compares giving with a tight hand with giving gladly. As you read, notice what God says about the hand, and about the heart.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 15:7–11. What does God say to do, and what does He warn against?"],
+          ["What it means", "“He will cry out to the LORD against you.” What does that tell you about whom God listens to?"],
+          ["Think it through", "How can a person tell whether a gift was given gladly?"],
+          ["Compare", "What did the first believers in Acts 4 do with what they owned, and what came of it?"],
+          ["Your own life", "When did someone help you without making you feel small?"],
+          ["Pull it together", "What could you do this week that would help a person and also protect their dignity?"],
+        ],
+        outside: {
+          before: 3,
+          title: "I think you dropped this",
+          read: "In 1971 a young man named Larry Stewart walked into the Dixie Diner in Houston, Mississippi. He had no money and no home, and he was starving. He ordered breakfast, and he planned to slip out before he had to pay. The owner, Ted Horn, had been watching him.",
+          more: "Horn came over and held out a twenty-dollar bill. “I think you may have dropped this,” he said.\nStewart hadn't dropped anything, and he understood later that Horn had known it. The man had fed him and hadn't made him ask.\nHe promised himself that he'd do the same if he ever had the chance. Years later he became rich. At Christmas he went out and gave money to people who needed it, and nobody knew who he was. They called him Secret Santa. When he became very sick in 2006, he let people know his name, and his friends have kept it going. By 2016 more than two million dollars had been given away.\nHorn's hand was open, and he was gentle about it. That's what Deuteronomy asks for. God doesn't only want poor people to be fed. He wants them treated like a brother.",
+          from: [
+            {
+              who: "Steve Hartman, CBS News, December 15, 2016",
+              url: "https://www.cbsnews.com/news/two-million-dollars-later-how-secret-santa-came-to-be",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ACT.4",
+          verses: "32-37",
+          title: "No needy ones among them",
+          read: "The church in Jerusalem is new, and there are thousands of believers. Luke says that they were “one in heart and soul.”\nNobody told them that they had to sell anything. But they stopped saying “mine.” When someone was in need, another person would sell a field or a house and bring the money, and it was shared out.\nThen comes a line that sounds like Deuteronomy. “There were no needy ones among them.” What God had wanted for Israel was happening here.\nLuke gives us one name. A man called Joseph sold a field and gave all the money. His friends called him Barnabas, “Son of Encouragement.”",
+        },
+        side: {
+          before: 5,
+          title: "If I have to, or gladly",
+          read: "God knew that a person could obey the law about lending and still be angry about it. So He talked about the look on our faces and the thoughts in our hearts, as well as the money.\nThe believers in Jerusalem gave freely, and people were cared for. That's the way to follow. Paul tells us not to give because we feel pushed, “for God loves a cheerful giver” (2 Corinthians 9:7).\nWe can't meet every need, and God doesn't ask us to give what we haven't got. A little, given kindly, is worth a lot. So is time.\nAnd remember where it started. Jesus was rich, “yet for your sake He became poor” (2 Corinthians 8:9). He saw us with nothing in our hands, and He didn't make us feel small.",
+        },
+        live: {
+          try: "Give something quietly this week. Do it in a way that lets the other person keep their head up.",
+          pray: "Thank Jesus for what He gave up for you. Ask Him for an open hand, and for a glad heart to go with it.",
+        },
+      },
+    },
   },
   audience: {
     "GEN.9": {
@@ -10018,6 +10259,105 @@ export const GROUP_VOICES = {
         live: {
           try: "Ask a child, or a friend, what they wonder about God. Listen to all of it before you answer.",
           pray: "Ask God one honest question of your own. Then thank Him that He doesn't get tired of being asked.",
+        },
+      },
+    },
+    "DEU.11": {
+      guide: {
+        heading: "Inside the scene",
+        at: "DEU.9",
+        verses: "1-7",
+        title: "Not because you're better",
+        quote:
+          "Understand, then, that it is not because of your righteousness that the LORD your God is giving you this good land to possess, for you are a stiff-necked people.",
+        read: "Imagine that you're young, and tomorrow you'll be part of the army that wins. The walls over there are high, and people say that nobody can stand up to the Anakim. But God is going ahead of you. You'll have a house that somebody else built.\nWhat will you tell yourself about it, a year from now?\nMoses has already thought of that. He says that they may think, “It's because I'm so good.” Three times in three verses, he tells them no. God is judging those nations for their wickedness, and He's keeping a promise. It isn't a prize.\nThen he tells them about the golden calf, and how he lay on his face for forty days, asking God not to destroy them. He reminds them of the manna, too. They'd had nothing, and God had fed them every day. In chapter 10 he tells them to love the foreigner, because they've been foreigners themselves.\nThis study compares thinking “I deserve this” with knowing that it's a gift. As you read, try to hear it as one of the people who are about to win.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 9:1–7. What reasons does Moses give for why they'll get the land, and what reason does he rule out?"],
+          ["Step inside", "You came here feeling proud and ready. How do you feel when Moses calls you stiff-necked?"],
+          ["Think it through", "How does believing that we earned it change the way we look at someone who has less?"],
+          ["Compare", "What does each of the two men in Luke 18 say about himself when he prays?"],
+          ["Your own life", "What advantage have you had that you didn't earn?"],
+          ["Pull it together", "If someone else told the story of how you got where you are, whom would they thank?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The game that wasn't fair",
+          read: "Paul Piff, a psychologist in California, invited strangers to come in and play Monopoly, two at a time. But first they flipped a coin. The winner of the coin toss began with twice as much money. That person rolled two dice instead of one, and got twice as much for passing Go. Everyone could see that it was unfair.",
+          more: "Of course, the player with all the money won. The interesting part was what happened along the way. As the game went on, the rich player got ruder, Piff says, and cared less about how the other person was doing.\nAt the end he asked them why they had won. “Not one person attributed it to luck,” the reporters wrote. They talked about how well they'd played. Nobody brought up the coin.\nPiff doesn't think that they were bad people. “When something good happens to you, we think about the things that we did that contributed to that success,” he says. We all do it.\nThat's just what Moses was heading off. Israel really would have to march and fight, and it would be easy to remember only that. So he told them about the coin toss, before the game had begun. God had chosen them, and they hadn't earned it.",
+          from: [
+            {
+              who: "David Brancaccio and Rose Conlon, Marketplace, January 19, 2021",
+              url: "https://www.marketplace.org/story/2021/01/19/why-rich-people-tend-think-they-deserve-their-money",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.18",
+          verses: "9-14",
+          title: "Two men at prayer",
+          read: "Jesus tells this story to people who were sure that they were good, and who looked down on everybody else.\nTwo men go to the temple. One is a Pharisee, who is careful about God's law. He prays about himself. “God, I thank You that I am not like other men,” he says, and he looks over at the second man.\nThe second man collects taxes for Rome, and people hate him for it. He stands a long way back. He won't even look up. “God, have mercy on me, a sinner!”\nJesus says that he's the one who went home right with God. “For everyone who exalts himself will be humbled, but the one who humbles himself will be exalted.”",
+        },
+        side: {
+          before: 5,
+          title: "I deserve it, or it was given",
+          read: "The Pharisee did thank God. But it was a thank-you for being better than the man behind him. He had looked at his own good life and lost sight of how much he needed mercy.\nThe tax collector had nothing to say for himself, and he asked. That's the way to come to God, for either of them, and for us.\nIt changes how we see people, too. If all that I have is a prize, then those who don't have it must have done something wrong. If it's a gift, I can be glad and share it.\nIt doesn't mean that your work doesn't matter, or that you should run yourself down. God loved Israel, and He told them so. But He wanted them to know that they'd been loved first, and hadn't won it.",
+        },
+        live: {
+          try: "Tell somebody the story of something that went well for you. This time, put in the parts that you didn't do.",
+          pray: "Pray the tax collector's prayer slowly. “God, have mercy on me, a sinner!” Then thank Him that He does.",
+        },
+      },
+    },
+    "DEU.16": {
+      at: "DEU.15",
+      guide: {
+        heading: "Inside the scene",
+        at: "DEU.16",
+        verses: "9-15",
+        title: "Who's at the table?",
+        quote:
+          "And you shall rejoice in your feast—you, your sons and daughters, your menservants and maidservants, and the Levite, as well as the foreigner, the fatherless, and the widows among you.",
+        read: "It's feast week, a few years from now. The harvest is in. Walk up to one of the tables and see who's there.\nThere's a farmer and his children. The woman who works for him isn't serving today. She's sitting down. Next to her is a Levite, who has no land. There's a man from another country, trying to follow the songs. There's a girl whose parents have died, and an old woman whose husband has. Moses gives the list, and then he gives it again.\nMost of what's around it is law. Worship in the one place that God will choose. Have nothing to do with gods whose people burn their children. Anyone who leads you to them must die, even someone you love. Those are hard words. In chapter 15 debts are let go every seventh year, and servants go free.\nWhy do they do it? “Remember that you were slaves in Egypt.” Everybody at that table comes from a family that was once not invited anywhere.\nThis study compares a celebration that's only for our own with one that makes room. As you read, look for each guest.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 16:9–15. Who's supposed to be at the feast, and what are they all to do?"],
+          ["Step inside", "Pick one guest: the servant, the foreigner, the orphan or the widow. What does it mean to you to be asked to come?"],
+          ["Think it through", "What's the difference between giving someone food and having them sit down with you?"],
+          ["Compare", "In Luke 14, whom does Jesus say to invite, and why?"],
+          ["Your own life", "When have you been on the edge of somebody else's celebration?"],
+          ["Pull it together", "Whose name could you add to the list, the next time you have something to celebrate?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Dinner with Scott",
+          read: "In 1985 Scott Macaulay's parents had just split up, and it looked as if he'd be by himself on Thanksgiving. “I absolutely hate to eat alone,” he says. He thought that other people must feel the same. So he put a notice in the paper in Melrose, Massachusetts, and offered to cook. Twelve people came.",
+          more: "He has done it every year since. He fixes vacuum cleaners for a living, and he buys the food himself.\nBy 2018 there were sixty to a hundred guests. Some had lost a husband or a wife. Some had no home, and some were students who couldn't get to theirs. He cooks four turkeys, and there are five kinds of pie. A church lends him its hall, and he brings in what he needs to make it look like a living room.\n“This isn't about the food, though,” he says. “It's about having a place to go.”\nHe says that he always hopes nobody will sign up, because that would mean that everybody had somewhere to be.\nMoses knew the same thing. He could have told the people to send the widow a basket. That would've been kind, and she'd have eaten it alone. He put her at the table, and he told her to rejoice with everybody else.",
+          from: [
+            {
+              who: "Cathy Free, The Washington Post, on Boston.com, November 22, 2018",
+              url: "https://www.boston.com/news/local-news/2018/11/22/scott-macaulay-melrose-free-thanksgiving",
+            },
+            {
+              who: "NPR and StoryCorps, 2010",
+              url: "https://www.npr.org/transcripts/131425207",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.14",
+          verses: "12-24",
+          title: "There is still room",
+          read: "Jesus is at a dinner, and He says something to His host that nobody expects. Next time, don't invite your friends and your rich neighbors, who can invite you back. “Invite the poor, the crippled, the lame, and the blind.”\nThen He tells a story. A man gives a big dinner. When it's ready, his guests send excuses. One has bought a field. One has bought oxen, and one has just gotten married.\nSo he sends his servant into the streets to bring in the people whom nobody asks. The servant comes back and says, “There is still room.” Then go out to the roads, he says, “so that my house will be full.”",
+        },
+        side: {
+          before: 5,
+          title: "Just us, or come and sit down",
+          read: "There's nothing wrong with a family dinner. Jesus went to plenty of meals with His friends. But if every table that we set is for people like us, somebody is always outside looking in.\nMaking room is the way to follow. It can be small. It might be one more chair, or a seat beside you at church, or “come with us” said on the way out the door.\nIf you're the one who's alone, you're on God's list, too. He named you before the feast was ever planned. It's all right to let someone know that you have no place to go.\nAnd Jesus's story is about Him as well as us. God is giving a feast, and we're the people from the roads. There's still room.",
+        },
+        live: {
+          try: "Invite one person to sit with you this week who wouldn't expect to be asked.",
+          pray: "Thank God for your place at His table. Ask Him whose chair is still empty.",
         },
       },
     },
