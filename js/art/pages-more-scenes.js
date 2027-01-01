@@ -6622,19 +6622,7 @@ function coal(x, y) {
 
 // Scales to weigh silver (Genesis 23:16)
 function scales(x, y) {
-  const pan = (at, drop) =>
-    `<path d="M${at} ${-52 + drop} L ${at - 14} ${-26 + drop} M${at} ${-52 + drop} L ${at + 14} ${-26 + drop}" stroke="#5b3a1e" stroke-width="1.3"/><path d="M${at - 16} ${-26 + drop} h32 q -4 11, -16 11 q -12 0, -16 -11 Z" fill="#c9993f" stroke="#5b3a1e" stroke-width="1.6" stroke-linejoin="round"/>`;
-  const silver = [
-    [-32, -27],
-    [-25, -28],
-    [-28, -32],
-  ]
-    .map(
-      ([a, b]) =>
-        `<ellipse cx="${a}" cy="${b + 3}" rx="4.4" ry="3" fill="#dfe3e8" stroke="#6f7681" stroke-width="1.1"/>`,
-    )
-    .join("");
-  return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="2" rx="26" ry="4" fill="#3a2414" opacity=".25"/>${silver}${pan(-28, 3)}${pan(28, 0)}<path d="M-28 -49 L 28 -52 M0 -54 V -2" stroke="#7a5230" stroke-width="3.6" stroke-linecap="round"/><path d="M-16 2 C -14 -6, 14 -6, 16 2 Z" fill="#7a5230" stroke="#5b3a1e" stroke-width="1.6"/><circle cx="0" cy="-56" r="4" fill="#c9993f" stroke="#5b3a1e" stroke-width="1.4"/></g>`;
+  return `<g transform="translate(${x} ${y})">${prop("scales", -48, -64, 96, 74)}</g>`;
 }
 
 // The branch from the stump of Jesse (Isaiah 11:1)

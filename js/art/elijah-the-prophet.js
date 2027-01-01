@@ -141,11 +141,11 @@ const runsAway = () => at("desert_bend",
 );
 const WAKES = 12;
 const angelWakesHim = () => at("wilderness_desert_road",
-  put("fig_tree_leaves", 78, 186, 168, { loop: "sway" }),
-  paint(shine(238, 110, 100, "#fff3c4", 0.95), seen(WAKES, 2)),
-  put("angel_standing", 262, 194, 124, { ...LEFT, loop: "breathe", ...seen(WAKES, 2) }),
-  ...changes("elijah_prayer", "elijah_awe", 126, 42, { size: 106 }),
-  put("water_pitcher", 212, 196, 38, still), put("stones", 174, 197, 50, still), paint(`<g transform="translate(174 176)">${LOAF}</g>`),
+  put("fig_tree_leaves", 64, 184, 168, { loop: "sway" }),
+  paint(shine(292, 110, 100, "#fff3c4", 0.95), seen(WAKES, 2)),
+  put("angel_standing", 306, 194, 124, { ...LEFT, loop: "breathe", ...seen(WAKES, 2) }),
+  put("elijah_asleep", 142, 205, 130, { ...still, ...seen(WAKES, 0, 5.2) }), someone("elijah_awe", 150, { size: 106, ...seen(WAKES, 5) }),
+  put("water_pitcher", 250, 196, 38, still), put("stones", 214, 197, 50, still), paint(`<g transform="translate(214 176)">${LOAF}</g>`),
 );
 const TREK = 12;
 const longWalk = () => at("desert_dusk",
