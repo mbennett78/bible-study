@@ -44,26 +44,41 @@ function welcomeHtml(id, next) {
     begun = store.pathReadCount(id) > 0,
     bookName = next && BOOK_BY_ID[next.book].name,
     group = next && groupAt(id, next.book, next.chapter);
+  // Each part is a heading and a few short sentences, one to a line, so it reads at a glance.
   const parts = [
+    ["📖", "What we'll do", p.welcome.match(/[^.]+\./g).map((line) => line.trim())],
     [
       "✅",
-      "Quick Checks",
-      "A Quick Check comes after every chapter and helps you see what you remember. One or two questions may look back at chapters you've already completed. When you finish, you can ask for more.",
+      "Quick Check: after every chapter",
+      [
+        "It helps you see what you remember.",
+        "One or two questions may look back at chapters you've already completed.",
+      ],
     ],
     [
       "💭",
-      "Devotionals",
-      `A Devotional usually comes after every ${usualGroup(id)} chapters, sometimes a little more or less, and takes about 10 to 30 minutes.${next ? ` Your ${begun ? "next" : "first"} one is after ${bookName} ${group.last}.` : ""} It helps you think more deeply and connect what you've read to other stories and ideas in the Bible. ${p.devotionals} Tap ＋ Write my answer under any question, and your answer is kept in this study's own journal, on the Journal page.`,
+      `Devotional: every ${usualGroup(id)} chapters`,
+      [
+        `Sometimes it's a little more or less.${next ? ` Your ${begun ? "next" : "first"} one is after ${bookName} ${group.last}.` : ""}`,
+        "Each one takes about 10 to 30 minutes.",
+        p.devotionals,
+        "When a question names another passage, tap it to read it, or use Split screen.",
+        "Tap ＋ Write my answer under any question. Your answers are kept in this study's own journal.",
+      ],
+    ],
+    [
+      "🗓️",
+      "Go at your own pace",
+      [
+        `This study takes ${howLong(id)}.`,
+        "Some days you may do several devotionals, and other days one or none.",
+        "If you do all four studies, you'll go through the whole Bible four times in about 3 to 5 years.",
+      ],
     ],
   ];
-  const tips = `This study takes ${howLong(id)}. Your pace is up to you: some days you may do several devotionals, and other days one or none. If you do all four studies, you'll go through the whole Bible four times in about 3 to 5 years. When a question names another passage, tap it to read it, or use Split screen to read two passages side by side.`;
   return `<div class="sw-top" data-study="${id}"><span class="pc-icon">${PATH_ICONS[id]}</span><small>Bible study · ${esc(p.kind)}</small>
       <h2 id="studyWelcomeTitle">${esc(p.title)}</h2><p>${esc(p.lens)}</p></div>
-    <p>${esc(p.welcome)}</p>
-    <h3>Two parts you'll see all through this study</h3>
-    <ul>${parts.map(([icon, name, words]) => `<li><span aria-hidden="true">${icon}</span><span><strong>${name}</strong> ${esc(words)}</span></li>`).join("")}</ul>
-    <h3>Reading at your own pace</h3>
-    <p>${esc(tips)}</p>
+    ${parts.map(([icon, name, lines]) => `<section class="sw-part" data-study="${id}"><h3><span aria-hidden="true">${icon}</span> ${esc(name)}</h3><ul>${lines.map((line) => `<li>${esc(line)}</li>`).join("")}</ul></section>`).join("")}
     <p class="sw-new">This study is updated regularly as we improve it. You can read this again any time: tap About on the Bible study page.</p>
     <div class="sw-go"><button type="button" class="continue-btn" data-study="${id}" data-go>${next ? `${begun ? "Continue" : "Start"}: ${esc(bookName)} ${next.chapter}` : "Close"}</button></div>`;
 }

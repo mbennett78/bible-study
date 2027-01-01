@@ -63,14 +63,11 @@ try {
       (await page.welcomed()) &&
         /The Great Commandments/.test(words) &&
         /Serving the Lord/.test(words) &&
-        /A Quick Check comes after every chapter/.test(words) &&
-        /usually comes after every 2 to 4 chapters, sometimes a little more or less, and takes about 10 to 30 minutes\. Your next one is after Genesis 4/.test(
-          words,
-        ) &&
+        /Quick Check: after every chapter/.test(words) &&
+        /Devotional: every 2 to 4 chapters/.test(words) &&
+        /Your next one is after Genesis 4\.Each one takes about 10 to 30 minutes/.test(words) &&
         /all four studies, you'll go through the whole Bible four times/.test(words) &&
-        /takes about 10 to 14 months, reading 3 or 4 chapters most days\. Your pace is up to you/.test(
-          words,
-        ) &&
+        /takes about 10 to 14 months, reading 3 or 4 chapters most days/.test(words) &&
         /kept in this study's own journal/.test(words) &&
         /updated regularly/.test(words),
       words,
