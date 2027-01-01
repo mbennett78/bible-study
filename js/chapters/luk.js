@@ -181,7 +181,7 @@ export default makeBook({ lang: "Greek", sources, use: ["bock", "green"] }, {
       ["Lamps and long robes", "People wore long, loose robes and tucked them into a belt when they had work to do. Servants waiting up for the master kept their belts on and lamps burning, however late it was (12:35). It's a picture of being ready. Then Jesus turns it around: this master sits the servants down and serves them.", "strong", ["cam_luk_12"]],
     ],
     w: [["μεριμνάω", "merimnaō", "G3309", "to worry, be anxious", "To be pulled in different directions by care. Jesus tells His followers not to worry about food and clothes, because the Father knows what they need (12:29-30; 1 Peter 5:7).", ["bdag", "marshall"]]],
-    refs: [["MAT.6", "Matthew 6:19-34", "Treasure and worry"], ["MAT.10", "Matthew 10:26-33", "Do not fear"], ["ECC.2", "Ecclesiastes 2:18-23", "Who will get it all?"], ["1TI.6", "1 Timothy 6:6-10", "Contentment"]],
+    refs: [["MAT.6", "Matthew 6:19-34", "Treasure and worry"], ["MAT.10", "Matthew 10:26-33", "Do not be afraid of them"], ["ECC.2", "Ecclesiastes 2:18-23", "Who will get it all?"], ["1TI.6", "1 Timothy 6:6-10", "Contentment"]],
   },
   13: {
     intro: "Jesus answers news of tragedies: those who died were not worse sinners, \"but unless you repent, you too will all perish.\" A fig tree without fruit gets one more year of care. On the Sabbath He heals a woman bent double for eighteen years, and she stands up straight and glorifies God. The kingdom is like a mustard seed and like yeast. Strive to enter by the narrow door. When warned that Herod wants to kill Him, He laments over Jerusalem like a hen longing to gather her chicks.",
@@ -235,7 +235,7 @@ export default makeBook({ lang: "Greek", sources, use: ["bock", "green"] }, {
       ["A manager and his books", "A rich landowner often left a manager in charge of his property, renting it out and keeping the accounts. Rent could be paid in olive oil or wheat. A hundred measures of oil was several hundred gallons, so these were large debts, and the manager's discounts were worth a lot to the people who owed them.", "good", ["cam_luk_16"]],
     ],
     w: [["μαμωνᾶς", "mamōnas", "G3126", "wealth, money", "An Aramaic word for wealth or possessions. Jesus speaks of it almost as a rival master: \"You cannot serve both God and money\" (16:13).", ["bdag", "green"]]],
-    refs: [["MAT.6", "Matthew 6:24", "Two masters"], ["AMO.6", "Amos 6:4-7", "Woe to those at ease"], ["1TI.6", "1 Timothy 6:17-19", "Rich in good works"]],
+    refs: [["MAT.6", "Matthew 6:24", "Two masters"], ["AMO.6", "Amos 6:4-7", "Rich and at ease"], ["1TI.6", "1 Timothy 6:17-19", "Rich in good works"]],
   },
   17: {
     intro: "Jesus warns against causing others to stumble and says to forgive a brother who repents, even seven times a day. The apostles ask, \"Increase our faith!\" Faith like a mustard seed is enough. On the way to Jerusalem ten lepers cry for mercy, and He sends them to the priests; as they go they are cleansed. Only one, a Samaritan, comes back praising God and falls at Jesus' feet giving thanks. \"Were not all ten cleansed?... Where then are the other nine?\" The kingdom of God is in your midst, and the Son of Man will come suddenly, as in the days of Noah and Lot.",

@@ -1,7 +1,7 @@
 // Romans: a note on every verse. What each part means is explained in ../content/verse-notes.js.
 export default {
   1: [
-    { v: [1, 1], head: "Who is writing", text: "Letters in Paul's day began with the writer's name. Paul calls himself a bond-servant, someone who belongs completely to his master, and an apostle, someone sent out with authority. Once he had fought against followers of Jesus (Acts 9). Now his whole life is set apart for the good news.",
+    { v: [1, 1], head: "Who is writing", text: "Letters in Paul's day began with the writer's name. Paul calls himself a servant of Christ, a word for someone who belongs completely to his master, and an apostle, someone sent out with authority. Once he had fought against followers of Jesus (Acts 9). Now his whole life is set apart for the good news.",
       agree: "Paul belonged to Jesus with his whole heart.",
       old: [
         ["mcgarvey", "The apostles loved the word \"servant\" because it showed \"their entire devotion to Christ and his people.\""],
@@ -50,7 +50,7 @@ export default {
     { v: [16, 17], head: "The theme of the letter", text: "Rome was proud of its power, and a crucified man looked like weakness. Paul says the news about Jesus is the real power, God's power to save everyone who believes. \"The righteous will live by faith\" comes from Habakkuk 2:4, written when Babylon was about to invade and trusting God was hard.",
       sides: {
         ask: "What does \"from faith to faith\" mean?",
-        share: "All of these writers agree on the main point. We are made right with God by trusting Him, and not by earning it. They differ only on how to explain a short phrase.",
+        share: "All of these writers agree on the main point. We are made right with God by trusting Him, and not by earning it. They differ only on how to explain a short phrase. Word for word it is \"from faith to faith,\" and the Berean Bible says \"by faith from start to finish.\"",
         differ: "One view says Paul means how one person is made right with God, by faith from start to finish. The other says he means faith spreading from person to person.",
         views: [
           { say: "It means faith from start to finish", why: "Faith is the only way in, and it is open to all who have faith. Paul goes on to say that God's righteousness comes \"through faith in Jesus Christ to all who believe\" (3:22).", old: [
@@ -273,7 +273,7 @@ export default {
       ],
       today: [{ who: "David Guzik", say: "The promise came through faith and not through the law, he says. The law shows us where we have failed.", url: "https://enduringword.com/bible-commentary/romans-4/" }],
     },
-    { v: [16, 17], head: "Sure for all the family", text: "Because it is by grace, the promise is certain. It depends on God, who \"gives life to the dead.\" Abraham's name itself held the promise. God changed it from Abram to Abraham, \"father of a multitude\" (Genesis 17:5), while he still had no child with Sarah.",
+    { v: [16, 17], head: "Sure for all the family", text: "Because it is by grace, the promise is certain. It depends on God, who \"gives life to the dead.\" Abraham's name itself held the promise. God changed it from Abram to Abraham, \"father of many nations\" (Genesis 17:5), while he still had no child with Sarah.",
       agree: "God's promise is for everyone who has faith.",
       old: [
         ["johnson", "\"All can secure it through faith.\""],
@@ -379,7 +379,7 @@ export default {
     },
   ],
   6: [
-    { v: [1, 2], head: "Does grace mean I can keep sinning?", text: "If grace is so big, why not go on sinning? Paul's answer is as strong as he can make it: \"May it never be!\" Someone who belongs to Christ has left that old life. Going back to it would make no sense.",
+    { v: [1, 2], head: "Does grace mean I can keep sinning?", text: "If grace is so big, why not go on sinning? Paul's answer is as strong as he can make it: \"Certainly not!\" Someone who belongs to Christ has left that old life. Going back to it would make no sense.",
       agree: "Grace doesn't mean that we can go on sinning.",
       old: [
         ["johnson", "\"Death is a separation.\" We have \"cut loose\" from sin, so how can we go on in it?"],
@@ -388,7 +388,7 @@ export default {
       ],
       today: [{ who: "Chuck Swindoll", say: "Christians have died and risen with Christ, he says. So sin isn't their master any more, and grace gives them power to live differently.", url: "https://insight.org/broadcasts/message/dying-to-live" }],
     },
-    { v: [3, 5], head: "Buried and raised with Christ", text: "Paul reminds them of the day they were baptized. It tells the whole story of Jesus: He died, He was buried, and He rose. Going into the water and coming up again shows that the old life is over and a new one has begun. In Rome that could cost someone friends or family.",
+    { v: [3, 5], head: "Buried and raised with Christ", text: "Paul reminds them of the day they were baptized. They were \"buried with Him through baptism into death,\" he says, so that they could \"walk in newness of life\" (6:4), just as Christ was raised. In Rome that could cost someone friends or family.",
       sides: {
         replaces: true,
         ask: "What does baptism do?",
@@ -888,7 +888,7 @@ export default {
     },
   ],
   11: [
-    { v: [1, 6], head: "God has not given up on Israel", text: "Has God turned His back on His people? \"May it never be!\" Paul himself was Jewish. He remembers Elijah, who thought he was the only one left, until God told him about seven thousand others (1 Kings 19). There are often more people who love God than we can see.",
+    { v: [1, 6], head: "God has not given up on Israel", text: "Has God turned His back on His people? \"Certainly not!\" Paul himself was Jewish. He remembers Elijah, who thought he was the only one left, until God told him about seven thousand others (1 Kings 19). There are often more people who love God than we can see.",
       old: [
         ["johnson", "\"There are faithful ones left now in Israel.\""],
         ["ironside", "Saved Jews and Gentiles are saved the same way, \"and that is by grace.\""],
@@ -1049,7 +1049,7 @@ export default {
       ],
       today: [{ who: "Mark Copeland", say: "People with strong opinions should not look down on others, and people with tender consciences should not judge. Peace and building each other up matter more than getting our own way.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/ro/ro_14.htm" }],
     },
-    { v: [19, 23], head: "Build each other up", text: "Look for what makes peace and helps others grow. And do not push anyone to go against their conscience, or go against your own. If you are not sure something is right, it is wise to wait.",
+    { v: [19, 23], head: "Build each other up", text: "Look for what makes peace and helps others grow. And do not push anyone to go against their conscience, or go against your own. Paul is talking about food and special days, and he says the food is clean in itself. But if someone believes that eating it is wrong and eats anyway, then for that person it is sin (14:14, 23). He isn't talking about things the Bible plainly calls sin.",
       old: [
         ["johnson", "\"Deny yourself rather than offend a brother.\""],
         ["ironside", "\"Every right-thinking person appreciates sincerity.\""],

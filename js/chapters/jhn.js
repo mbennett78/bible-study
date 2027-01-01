@@ -247,7 +247,7 @@ export default makeBook({ lang: "Greek", sources, use: ["carsonJ", "kostenberger
       ["Before the hard days", "Jesus says this on the last night, just hours before His arrest. His friends would soon be alone in a city whose leaders had turned against Him. In the years that followed, some believers did lose their place in the synagogue, and some lost their lives. He tells them ahead of time so they won't fall away (16:1).", "scripture", ["cam_jhn_16"]],
     ],
     w: [["παράκλητος", "paraklētos", "G3875", "Helper, Advocate, Comforter", "One called to stand beside someone, like a friend who speaks for you in court. Jesus calls the Holy Spirit \"another Advocate\" (14:16), and 1 John 2:1 uses the same word for Jesus Himself.", ["bdag", "carsonJ"]]],
-    refs: [["JHN.14", "John 14:16-26", "The Helper promised"], ["ACT.2", "Acts 2", "The Spirit comes"], ["ROM.8", "Romans 8:37", "More than conquerors"]],
+    refs: [["JHN.14", "John 14:16-26", "The Spirit promised"], ["ACT.2", "Acts 2", "The Spirit comes"], ["ROM.8", "Romans 8:37", "More than conquerors"]],
   },
   17: {
     intro: "Jesus lifts His eyes to heaven and prays. He asks the Father to glorify the Son: \"This is eternal life, that they may know You, the only true God, and Jesus Christ whom You have sent.\" He prays for His disciples: keep them, protect them from the evil one, \"sanctify them by the truth; Your word is truth.\" Then He prays for all who will believe through their word, including us: \"that all of them may be one... so that the world may believe that You sent Me.\"",

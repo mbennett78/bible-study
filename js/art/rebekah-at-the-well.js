@@ -64,7 +64,7 @@ const runsHome = () => at("village_road",
 );
 
 const rider = (x, y) => put("rebekah_hands_folded", x, y, 92, { ...air, ...still });
-const ridesAway = () => downTheRoad(ROAD, DESERT_ROAD, [["camel_saddled", 72, 126, 192, [], [rider(66, 142)]], ["young_woman_joyful_gold", 168, 100], [SERVANT, 262, 116]]);
+const ridesAway = () => downTheRoad(ROAD, DESERT_ROAD, [["camel_saddled", 72, 126, 192, [], [rider(62, 154)]], ["young_woman_joyful_gold", 168, 100], [SERVANT, 262, 116]]);
 
 // He looks up, and there are the camels, far off and coming closer (24:63).
 const SEES = 12;

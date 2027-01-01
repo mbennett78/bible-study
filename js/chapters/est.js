@@ -86,7 +86,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["jobes", "baldwin"] }, 
       ["\"For such a time as this\"", "When Haman's decree went out, Mordecai and the Jews put on sackcloth and ashes, signs of grief. Mordecai urged Esther to speak to the king: \"Who knows if perhaps you have come to the kingdom for such a time as this?\" (4:14). Esther asked the Jews to fast for three days before she went in.", "good", ["jobes", "bush"]],
       ["A gate no one in mourning could enter", "Mordecai couldn't come through the king's gate in sackcloth (4:2). The palace was kept free of any sign of sadness. Esther hadn't been called to the king for thirty days, so going in on her own was a real danger. She and Mordecai had to send messages through a servant named Hathach.", "strong", ["cam_est_4", "ell_est_4"]],
     ],
-    refs: [["GEN.50", "Genesis 50:20", "You meant evil, God meant it for good"], ["ROM.8", "Romans 8:28", "God works all things together for the good"], ["JON.3", "Jonah 3:9", "Who knows, God may turn"]],
+    refs: [["GEN.50", "Genesis 50:20", "What you intended against me for evil, God intended for good"], ["ROM.8", "Romans 8:28", "God works all things together for the good"], ["JON.3", "Jonah 3:9", "Who knows, God may turn"]],
   },
   5: {
     intro: "On the third day Esther puts on her royal robes and stands in the inner court. The king holds out his golden scepter and offers her up to half his kingdom. She invites the king and Haman to a banquet, and there invites them to a second one. Haman leaves happy, but seeing Mordecai still refusing to bow fills him with rage. His wife and friends suggest building gallows fifty cubits high for Mordecai.",

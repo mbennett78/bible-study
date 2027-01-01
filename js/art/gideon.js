@@ -26,15 +26,18 @@ const beatsWheat = () => at(OAK,
   paint(shine(290, 120, 90, "#fff3c4", 0.8), seen(BEATS, 4.5)),
 );
 const FIRE = 12;
-const ROCK = prop("rock_gideon", 145.2, 162.9, 85.7, 39.6);
-const FOOD = `<ellipse cx="176" cy="169" rx="13" ry="5.5" fill="#d9a35c" stroke="${INK}" stroke-width="1.5"/><ellipse cx="199" cy="168" rx="12" ry="5.5" fill="#a9623c" stroke="${INK}" stroke-width="1.5"/>`;
+const ROCK = prop("flat_rock", 143, 158, 90, 47);
+const FOOD = prop("elijah_loaf", 158, 147, 30, 20) + prop("loaf_gideon", 186, 146, 22, 22);
 const fireFromRock = () => at(OAK,
   someone("gideon_worried", 72, { size: 114 }), paint(ROCK),
   paint(FOOD, { held: [0, 0, 0], at: timeline(FIRE)([0, 4.4, 5.6, FIRE], (t) => [0, 0, t < 5 ? 1 : 0]) }),
   paint(shine(188, 130, 110, "#ffd27a", 0.9), seen(FIRE, 3.4, 9)),
   paint(flames(188, 172, 1.15), { loop: "flicker", ...seen(FIRE, 3.4, 9) }),
-  put("angel_standing", 286, 194, 126, { ...LEFT, loop: "breathe", held: [0, 0, 1], at: timeline(FIRE)([0, 8, 9.4, FIRE], (t) => [0, 0, t < 9 ? 1 : 0]) }),
-  paint(`<path d="M262 118 L 212 164" stroke="${INK}" stroke-width="5.4" stroke-linecap="round"/><path d="M262 118 L 212 164" stroke="#a87443" stroke-width="3.2" stroke-linecap="round"/>`, { around: [262, 118], held: [0, 0, 1], at: timeline(FIRE)([0, 1, 2.6, 4, 5.4, 8, 9.4, FIRE], (t) => [0, 0, t < 9 ? 1 : 0, 1, t > 2 && t < 5 ? 0 : 34]) }),
+  together([
+    // The staff is in his open hand, and its tip comes down on the rock.
+    paint(`<path d="M276 119 L 214 166" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><path d="M276 119 L 214 166" stroke="#a87443" stroke-width="3" stroke-linecap="round"/>`, { around: [269, 132], held: [0, 0, 1, 1, 0], at: timeline(FIRE)([0, 1, 2.6, 4, 5.4, FIRE], (t) => [0, 0, 1, 1, t > 2 && t < 5 ? 0 : 26]) }),
+    put("angel_standing", 286, 194, 126, { loop: "breathe" }),
+  ], { held: [0, 0, 1], at: timeline(FIRE)([0, 8, 9.4, FIRE], (t) => [0, 0, t < 9 ? 1 : 0]) }),
 );
 const FALLS = 12;
 const pullsDown = () => [together([
@@ -52,16 +55,17 @@ const pullsDown = () => [together([
 const WOOL = `<image href="img/kids/wool_fleece.webp" x="-38" y="-41" width="76" height="41.6"/>`;
 const wool = (x, y) => paint(`<g transform="translate(${x} ${y}) scale(1.25)">${WOOL}</g>`);
 const drop = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -5 C 3 -1, 4 1, 4 3 A 4 4 0 1 1 -4 3 C -4 1, -3 -1, 0 -5 Z" fill="#a5dcf2" stroke="#4a90ad" stroke-width="1"/>`;
-const wet = (list) => paint(list.map(([x, y]) => drop(x, y, 0.8)).join(""), { loop: "twinkle" });
+// Beads of dew on the ground, a few close together at each spot.
+const BEADS = [[0, 0, 1.5], [6, 2.4, 1.1], [-5, 3, 1.2], [2.5, 5, 0.9]];
+const wet = (list) => paint(list.flatMap(([x, y]) => BEADS.map(([dx, dy, r]) => `<circle cx="${x + dx}" cy="${y + dy}" r="${r}" fill="#dff3ff" stroke="#8fb9cf" stroke-width=".35"/>`)).join(""), { loop: "twinkle" });
 const SQUEEZE = 11;
 const wetWool = () => at("desert_road_dawn",
-  someone("gideon", 112, { size: 118 }),
-  paint(`<path d="M140 180 H 196 C 194 196, 182 200, 168 200 C 154 200, 142 196, 140 180 Z" fill="#b9753f" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><ellipse cx="168" cy="180" rx="28" ry="6" fill="#8ccbe0" stroke="${INK}" stroke-width="1.8"/>`),
-  paint(`<g transform="translate(168 164) scale(.84)">${WOOL}</g>`, { around: [164, 146], pace: "linear", held: [0, 0], at: timeline(SQUEEZE)(fromTo(0, SQUEEZE, 33), (t) => [0, 0, 1, 1, 4 * Math.sin(t * 3)]) }),
-  ...[[154, 0.6], [168, 1.3], [178, 2], [160, 3.1], [172, 3.9], [156, 4.8], [176, 5.6], [165, 6.5]].map(([x, start]) => paint(drop(x, 160), { pace: "linear", held: [0, 0, 0], at: timeline(SQUEEZE)([0, start - MOMENT, start, start + 0.4, start + 0.4 + MOMENT, SQUEEZE], (t) => [0, t <= start ? 0 : 20, t < start || t > start + 0.41 ? 0 : 1]) })),
+  put("gideon_wrings", 130, 194, 126),
+  paint(prop("water_bowl", 136, 178, 52, 25)),
+  ...[[161, 0.6], [164, 1.3], [160, 2], [163, 3.1], [161, 3.9], [164, 4.8], [160, 5.6], [162, 6.5]].map(([x, start]) => paint(drop(x, 170, 0.5), { pace: "linear", held: [0, 0, 0], at: timeline(SQUEEZE)([0, start - MOMENT, start, start + 0.4, start + 0.4 + MOMENT, SQUEEZE], (t) => [0, t <= start ? 0 : 14, t < start || t > start + 0.41 ? 0 : 1]) })),
 );
 const dryWool = () => at("desert_road_dawn",
-  wet([[30, 178], [60, 190], [152, 176], [172, 194], [262, 178], [286, 192], [316, 176], [340, 190], [136, 192], [238, 194], [14, 192], [330, 160], [250, 162], [160, 160]]),
+  wet([[30, 176], [60, 190], [152, 186], [172, 195], [262, 184], [286, 193], [316, 178], [340, 190], [136, 194], [238, 196], [14, 192], [330, 162], [252, 166], [146, 164], [290, 168], [22, 158]]),
   someone("gideon", 100, { size: 118 }), wool(208, 188),
 );
 

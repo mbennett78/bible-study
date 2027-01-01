@@ -358,6 +358,7 @@ export function createBuddy({
   // Where he stands. Until someone moves him: the side the app suggests (away from the corner
   // friend), and how far down (0 = top of the free space, 1 = bottom). Once they've dragged him,
   // he floats exactly where they put him: { side: "free", x, y }, each 0 to 1 of the free space.
+  // On Home and while reading he has places of his own until then (placeOnCard, placeOnRead).
   // On a toolbar it's { side: "bar", on, x, y }: which one, and where the finger let go, 0 to 1 of the screen.
   let saved = null;
   try {
@@ -437,6 +438,9 @@ export function createBuddy({
     el.classList.remove("in-rail", "at-edge");
     el.classList.add("on-bar");
     el.dataset.bar = spot.on;
+    // While reading, the bar may have slid out from under him: then he's over the page, in its colors.
+    const page = readingRoom();
+    el.classList.toggle("over-page", spot.on === "top" ? spot.y * innerHeight > page.top : page.away);
     const c = clear.getBoundingClientRect(),
       w = el.offsetWidth,
       h = el.offsetHeight;
@@ -451,9 +455,122 @@ export function createBuddy({
     el.classList.toggle("on-right", left + w / 2 > innerWidth / 2);
     placeSay();
   }
+  // His own seat on Home: the top edge of the Read the Bible card, at the right, with his feet over
+  // the side. He's part of the page there, so he scrolls with the card. Says whether the card is there.
+  const homeGrew = new ResizeObserver(() => {
+    if (!drag && !saved && document.body.dataset.view === "home") place();
+  });
+  function placeOnCard() {
+    const book = document.body.dataset.view === "home" && document.querySelector("#homeBooks"),
+      card = book && book.getBoundingClientRect();
+    if (!card?.width) return false;
+    for (let up = book.previousElementSibling; up; up = up.previousElementSibling) homeGrew.observe(up);
+    el.classList.remove("in-rail", "on-bar", "at-edge");
+    el.classList.add("on-card");
+    const w = el.offsetWidth,
+      h = el.offsetHeight;
+    // He sits 82% of the way down his drawing, with his back 64% of the way across it.
+    const top = card.top - h * 0.82;
+    let left = Math.min(card.right - 10 - w * 0.64, innerWidth - w);
+    // If he'd be in the way of a button or words there, he scoots over along the card until he isn't.
+    // With no room on the card at all, he goes to his usual corner.
+    const others = [
+      ...document.querySelectorAll(".view:not([hidden]) :is(button, a[href], input, h2, h3, p)"),
+    ]
+      .filter((t) => t !== book && !book.contains(t))
+      .map((t) => t.getBoundingClientRect())
+      .filter((t) => t.width && t.bottom > top && t.top < card.top);
+    while (left > card.left && others.some((t) => t.right > left && t.left < left + w)) left -= 10;
+    if (left <= card.left) return false;
+    el.classList.add("on-right");
+    delete el.dataset.bar;
+    el.style.top = `${top + scrollY}px`;
+    el.style.left = `${left + scrollX}px`;
+    el.style.right = "";
+    placeSay();
+    return true;
+  }
+  // Where the page starts on the screen right now, and whether the toolbars have slid away.
+  function readingRoom() {
+    const away = document.body.classList.contains("bars-away") && !bounds().rail,
+      head = document.querySelector(".topbar"),
+      slide = away ? parseFloat(document.documentElement.style.getPropertyValue("--top-slide")) || 0 : 0;
+    return { away, top: (head ? atHome(head).bottom : 0) - slide };
+  }
+  // An empty place for him in the row of open passages, as far right as there is one: { left, top, height }.
+  function gapInRow() {
+    const strip = document.querySelector("#passBar .pass-tabs")?.getBoundingClientRect(),
+      head = document.querySelector(".topbar");
+    if (!strip?.width) return null;
+    const bar = atHome(head),
+      middle = (strip.top + strip.bottom) / 2 - bar.slid,
+      wide = 54;
+    const taken = [...head.querySelectorAll("button, a[href], input, select, .read-mode")]
+      .filter((t) => getComputedStyle(t).visibility === "visible")
+      .map((t) => {
+        const q = t.getBoundingClientRect(),
+          end = t.closest(".pass-tabs") ? Math.min(q.right, strip.right) : q.right;
+        return { left: q.left, right: end, top: q.top - bar.slid, bottom: q.bottom - bar.slid };
+      })
+      .filter((q) => q.right > q.left);
+    for (let left = bar.right - wide - 2; left > bar.left; left -= 4) {
+      const near = taken.filter((q) => q.right > left && q.left < left + wide);
+      if (near.some((q) => q.top < middle && q.bottom > middle)) continue;
+      const top = Math.max(bar.top, ...near.filter((q) => q.bottom <= middle).map((q) => q.bottom)),
+        bottom = Math.min(bar.bottom, ...near.filter((q) => q.top >= middle).map((q) => q.top)),
+        height = Math.min(64, bottom - top + 2);
+      if (height >= 54)
+        return {
+          left,
+          height,
+          top: clamp(middle - height / 2, top - 1, bottom + 1 - height),
+          far: bar.right - left > 170,
+        };
+    }
+    return null;
+  }
+  // His place while someone reads: the top of the right margin. With the toolbars showing that's the
+  // empty end of the open passages row; once they slide away he's in the same spot, over the page's
+  // edge. When the row is full he's in the margin under the side tabs. Says whether he found a place.
+  // The Bible study page on a phone has the same row, so he's there too, off the studies' names.
+  function placeOnRead() {
+    const study = document.body.dataset.view === "path" && !bounds().rail;
+    if (!(study || document.body.dataset.view === "read") || document.body.classList.contains("split-on"))
+      return false;
+    const head = document.querySelector(".topbar");
+    if (!head) return false;
+    const { away, top } = readingRoom(),
+      right = Math.min(atHome(head).right, innerWidth) - 2,
+      tabs = document.getElementById("pullTabs")?.getBoundingClientRect(),
+      tall = study ? 76 : { small: 76, big: 108 }[document.documentElement.dataset.buddySize] || 90,
+      gap = gapInRow();
+    // In the margin, from one height down to another, as big as there's room for.
+    const margin = (from, to) => {
+      const height = Math.min(tall, to - from);
+      return height >= 60 && { top: from, height, left: right - height / 1.18 };
+    };
+    const above = away && margin(top + 2, tabs?.width ? tabs.top - 2 : innerHeight),
+      below = margin((tabs?.width ? tabs.bottom : top) + 6, bounds().bottom);
+    const at = (gap && !gap.far && (away ? above : gap)) || below || above || gap;
+    if (!at) return false;
+    el.classList.remove("in-rail", "at-edge", "over-page");
+    el.classList.add("on-read", "on-right");
+    el.classList.toggle("on-bar", at === gap);
+    delete el.dataset.bar;
+    el.style.setProperty("--tall", `${at.height}px`);
+    el.style.top = `${at.top}px`;
+    el.style.left = `${at.left}px`;
+    el.style.right = "";
+    placeSay();
+    return true;
+  }
   // Puts him in his place on the screen.
   function place() {
     el.classList.toggle("put", Boolean(saved)); // somewhere they chose
+    if (!saved && placeOnCard()) return el.classList.remove("on-read");
+    el.classList.remove("on-card");
+    if (!saved && placeOnRead()) return;
+    el.classList.remove("on-read", "over-page");
     if (spot.side === "bar") {
       const bar = toolbars()[spot.on];
       if (bar) return placeOnBar(bar);
@@ -461,7 +578,11 @@ export function createBuddy({
     el.classList.remove("on-bar");
     delete el.dataset.bar;
     // In a side margin he's smaller while someone reads, to keep off the words.
-    el.classList.toggle("at-edge", spot.side === "free" && (spot.x < 0.02 || spot.x > 0.98));
+    // On the Bible study page too, right against the edge, to keep off the studies' names.
+    const study = document.body.dataset.view === "path",
+      near = study ? 0.05 : 0.02,
+      edge = spot.side === "free" && (spot.x < near || spot.x > 1 - near);
+    el.classList.toggle("at-edge", edge);
     const b = bounds(),
       h = el.offsetHeight || 84;
     // Bigger, he doesn't fit in the iPad's side menu.
@@ -477,7 +598,7 @@ export function createBuddy({
       el.style.right = "";
     } else if (side === "free") {
       el.style.top = `${b.top + clamp(spot.y, 0, 1) * (b.bottom - b.top - h)}px`;
-      el.style.left = `${b.left + clamp(spot.x, 0, 1) * (innerWidth - b.left - el.offsetWidth)}px`;
+      el.style.left = `${b.left + (edge && study ? Math.round(spot.x) : clamp(spot.x, 0, 1)) * (innerWidth - b.left - el.offsetWidth)}px`;
       el.style.right = "";
     } else {
       el.style.top = `${b.top + clamp(spot.y, 0, 1) * (b.bottom - b.top - h)}px`;
@@ -505,6 +626,7 @@ export function createBuddy({
       below = above < 8,
       room = innerWidth - say.offsetWidth - 8;
     say.style.top = `${below ? r.bottom + 6 : above}px`;
+    say.style.top = `${clamp(parseFloat(say.style.top), 8, Math.max(8, innerHeight - say.offsetHeight - 8))}px`;
     const right = el.classList.contains("on-right");
     say.style.left = !right ? `${clamp(r.right - 6, 6, Math.max(6, room))}px` : "";
     say.style.right = right ? `${clamp(innerWidth - r.left - 6, 6, Math.max(6, room))}px` : "";
@@ -525,6 +647,7 @@ export function createBuddy({
       holdUntil = 0;
       goBack();
     }
+    if (el.matches(".on-card, .on-read")) return; // his own places are clear of every word
     if (saved || el.hidden || drag || !say.hidden || document.body.dataset.view === "read" || bounds().rail)
       return;
     const b = bounds(),
@@ -686,7 +809,7 @@ export function createBuddy({
       // He puts down whatever he was doing, so he lands right away and doesn't stroll back.
       stopScene();
       sitSoon();
-      el.classList.remove("on-bar");
+      el.classList.remove("on-bar", "on-card", "on-read", "over-page");
       el.classList.add("dragging");
       if (small) {
         drag.left -= (el.offsetWidth - w) * clamp((drag.x - drag.left) / w, 0, 1);
@@ -747,8 +870,26 @@ export function createBuddy({
   };
   // On a toolbar or over the tabs at the side, a tap on his face is for him. A tap on the rest of him
   // goes to the button he's sitting on, so every button still works. Says whether it did.
+  // The button is pressed once the tap is all over, so the end of the tap can't close what it opened.
+  let press = null;
+  const finishPress = () => {
+    const go = press;
+    press = null;
+    go?.();
+  };
+  const pressSoon = (go) => {
+    press = go;
+    setTimeout(finishPress, 400); // in case the browser never says the tap is over
+    return true;
+  };
   function pressUnder(e) {
-    if (!el.matches(".on-bar, .at-edge")) return false;
+    // On his seat on Home, a tap below the card's edge is for the card.
+    if (el.classList.contains("on-card")) {
+      const card = document.querySelector("#homeBooks");
+      if (!card || e.clientY < card.getBoundingClientRect().top + 4) return false;
+      return pressSoon(() => card.click());
+    }
+    if (!el.matches(".on-bar, .at-edge, .on-read")) return false;
     const f = el.querySelector(".buddy-head").getBoundingClientRect(),
       near = 3;
     if (
@@ -762,15 +903,15 @@ export function createBuddy({
     const under = document.elementFromPoint(e.clientX, e.clientY)?.closest("button, a, select, input");
     el.style.visibility = "";
     if (!under?.closest(".topbar, .tabbar, .pull-tabs") || under.disabled) return false;
-    if (under.matches("select, input")) {
+    return pressSoon(() => {
+      if (!under.matches("select, input")) return under.click();
       under.focus();
       try {
         under.showPicker?.();
       } catch {
         /* it has the focus, so it's one more tap */
       }
-    } else under.click();
-    return true;
+    });
   }
   el.addEventListener("pointerup", drop);
   el.addEventListener("pointercancel", drop);
@@ -778,7 +919,8 @@ export function createBuddy({
   el.addEventListener("contextmenu", (e) => e.preventDefault());
   // Keyboard and screen readers: Enter or Space opens the chat (the pointer handlers cover taps).
   el.addEventListener("click", (e) => {
-    if (e.detail === 0) tapped();
+    if (press) finishPress();
+    else if (e.detail === 0) tapped();
   });
   words.addEventListener("click", () => tapped());
   say.querySelector(".bs-x").addEventListener("click", () => {
@@ -1766,6 +1908,34 @@ export function createBuddy({
   };
   addEventListener("resize", turned);
   addEventListener("orientationchange", turned);
+  // The page above his seat on Home can grow or shrink (another look, a bigger text size): he moves with it.
+  homeGrew.observe(document.body);
+  // Going to or from Home he changes seats right away.
+  new MutationObserver(() => {
+    if (!drag && !saved) requestAnimationFrame(place);
+  }).observe(document.body, { attributes: true, attributeFilter: ["data-view"] });
+  // The toolbars slid away or came back, or another passage was opened: his place while reading follows.
+  let barsWere = "";
+  const barsMoved = () => {
+    const bars = ["bars-away", "past-picture", "split-on", "margin-open", "ref-drawer-out"]
+      .filter((c) => document.body.classList.contains(c))
+      .join();
+    if (bars === barsWere) return;
+    barsWere = bars;
+    rowMoved();
+  };
+  let rowTimer = 0;
+  const rowMoved = () => {
+    if (!["read", "path"].includes(document.body.dataset.view)) return;
+    cancelAnimationFrame(rowTimer);
+    rowTimer = requestAnimationFrame(() => drag || place());
+  };
+  new MutationObserver(barsMoved).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  const passBar = document.getElementById("passBar");
+  if (passBar) {
+    new MutationObserver(rowMoved).observe(passBar, { childList: true, subtree: true });
+    new ResizeObserver(rowMoved).observe(passBar);
+  }
   // While someone scrolls through the reading he sits and fades a little, so he never
   // distracts from the words. He's still there to tap.
   const tuck = (on) => {

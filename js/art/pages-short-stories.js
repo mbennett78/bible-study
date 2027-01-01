@@ -43,7 +43,7 @@ const SCENES = [
     "Abraham buys a field to bury Sarah",
     "Sarah lives to be 127 years old, and then she dies. Abraham is very sad, and he cries for her.",
     "hills_dusk",
-    [["abraham_sad", 180, 124, { mood: "cry", bows: true }]],
+    [["abraham_praying", 180, 124]],
   ],
   [
     "GEN.34",
@@ -565,7 +565,7 @@ const SCENES = [
     [
       ["young_woman_joyful_blue", 104, 110],
       ["young_man_joyful_rust", 178, 108],
-      ["harp", 238, 58, { y: 190, loop: "" }],
+      ["levite_harp", 238, 100, LEFT],
       ["girl_joyful", 298, 86, LEFT],
     ],
   ],

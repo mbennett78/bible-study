@@ -5,12 +5,12 @@ export default {
       text: "John is given a message from Jesus for seven churches. God promises to bless people who read it and take it to heart.",
       sides: { replaces: true, ask: "How should we read this book?",
         share: "Christians agree on the main thing. Jesus wins, evil doesn't last, and God will live with His people. Faithful Christians read the pictures in different ways, and many use more than one of these.",
-        differ: "The views put the book in different times: mostly the past, all through history, mostly the future, or every age.",
+        differ: "The views put the book in different times: mostly the past, all through history, mostly the future, or every age. They also differ on how much is literal and how much is a picture.",
         views: [
-          { say: "Most of it has already happened", why: "The pictures were about Rome and the troubles that John's first readers were living through. We learn from how God helped them.", old: [] },
+          { say: "Most of it has already happened", why: "The pictures were about Rome and the troubles that John's first readers were living through. We learn from how God helped them.", old: [], today: [{ who: "Daniel Abrahams", say: "He explains that readers who hold this view see most of the book as fulfilled in the first decades of the church.", url: "https://africa.thegospelcoalition.org/article/4-ways-to-read-the-book-of-revelation/" }] },
           { say: "It has been happening all through history", why: "The pictures follow the story of the church in order, from John's day until Jesus comes back.", old: [["johnson", "\"The series of events began to unfold in a few years after John wrote, and has rolled on through all the centuries.\""]] },
-          { say: "Most of it is still ahead", why: "From chapter 4 on, the book tells what will happen just before Jesus returns.", src: ["thomasR"], old: [] },
-          { say: "It is true in every age", why: "The pictures aren't a timeline. They show the fight between good and evil that every generation sees, and they show that God wins it.", src: ["beale"], old: [] },
+          { say: "Most of it is still ahead", why: "From chapter 4 on, the book tells what will happen just before Jesus returns. These readers take the words as literally as they can.", src: ["thomasR"], old: [] },
+          { say: "It is true in every age", why: "The pictures aren't a timeline. They show the fight between good and evil that every generation sees, and they show that God wins it.", src: ["beale"], old: [], today: [{ who: "Cornelis Venema", say: "He explains that readers who hold this view see the church's struggle through the whole time until Jesus returns, not single events.", url: "https://learn.ligonier.org/articles/interpreting-revelation" }] },
         ] },
       old: [
         ["johnson", "\"The numeral seven indicates fulness, perfection.\""],
@@ -134,7 +134,13 @@ export default {
     },
     { v: [9, 17], head: "More people than anyone could count",
       text: "They come from every country and language. The Lamb is their shepherd, and God wipes away every tear.",
-      agree: "God brought these people through terrible trouble, and now He takes care of them.",
+      sides: { ask: "When is \"the great tribulation\" (7:14)?",
+        share: "These people came through great trouble. The Lamb made their robes white, and He takes care of them now.",
+        differ: "One view keeps it for a time just before Jesus returns. The other sees the troubles of God's people in every age.",
+        views: [
+          { say: "A time of trouble still to come", why: "John is told about \"the great tribulation,\" as if it were one certain time. Many who hold this view expect it to last seven years.", src: ["thomasR"], old: [], today: [{ who: "David Guzik", say: "He takes it as a real period of judgment on the earth, and says many of these people may have died for their faith in it.", url: "https://enduringword.com/bible-commentary/revelation-7/" }] },
+          { say: "The troubles of God's people in every age", why: "John's first readers were already suffering for their faith, and believers have suffered ever since. The crowd is everyone God has brought through.", src: ["beale"], old: [["gill", "It \"is not to be restrained to any particular time of trouble, but includes all that has been, is, or shall be.\""]] },
+        ] },
       old: [
         ["moody", "\"Washed white, not whitewashed.\""],
         ["gill", "These people had been through terrible trouble, and \"they were brought through them, and out of them, by the grace and power of God.\""],
@@ -153,7 +159,7 @@ export default {
       today: [{ who: "David Guzik", say: "The prayers of God's people really matter in how the story ends.", url: "https://enduringword.com/bible-commentary/revelation-8/" }],
     },
     { v: [6, 13], head: "Trumpets",
-      text: "Trumpets were used as a warning. These pictures sound like the plagues in Egypt, when God was setting His people free.",
+      text: "Trumpets were used as a warning. Hail, fire and blood fall, the sea and rivers are struck, and the sky goes dark. It sounds like the plagues in Egypt, when God was setting His people free.",sides: { ask: "Are the trumpets literal or a picture?", share: "The trumpets are warnings from God. Only a third of each thing is struck, so there is still time to turn back.", differ: "One view expects real disasters in the future. The other reads them as a picture of how God warns people.", views: [{ say: "Real disasters still to come", why: "The plagues in Egypt really happened, so these can too. They belong to the time just before Jesus returns.", old: [], today: [{ who: "David Guzik", say: "He says these words should be taken in a straightforward way, even if the exact order is hard to pin down.", url: "https://enduringword.com/bible-commentary/revelation-8/" }] }, { say: "A picture of God's warnings", why: "Revelation speaks in signs, and these borrow from Exodus. They show God using trouble to call people back.", old: [], today: [{ who: "Mark Copeland", say: "He thinks they may stand for natural disasters that God used against those who hurt His people, to give them time to repent.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/rev/rev_08.htm" }] }] },
       old: [
         ["clarke", "\"Each took up his trumpet, and stood prepared to blow his blast.\""],
         ["mhenry", "\"God gives warning to men of his judgments before he sends them.\""],
@@ -229,7 +235,15 @@ export default {
   ],
   13: [
     { v: [1, 10], head: "A beast from the sea",
-      text: "The beast is a picture of power that wants to be worshiped in the place of God. God's people are asked to be patient and faithful.",
+      text: "John sees a beast rise out of the sea. People all over the earth worship it, and it is allowed to fight against God's people. They are called to keep going and stay faithful.",
+      sides: { ask: "Who or what is the beast from the sea?",
+        share: "The beast takes worship that belongs to God, and it doesn't win in the end. God's people are called to stay faithful.",
+        differ: "The views name different things: the Roman Empire long ago, one man still to come, or any power that sets itself against God.",
+        views: [
+          { say: "The Roman Empire of John's day", why: "Rome ruled John's world, and some of its emperors were worshiped and hurt Christians.", old: [], today: [{ who: "Mark Copeland", say: "He takes the beast as the Roman Empire, seen most clearly in the emperors who persecuted the church.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/rev/rev_13.htm" }] },
+          { say: "A ruler still to come", why: "The chapter describes the beast speaking and ruling the way a person does. These readers call him the Antichrist.", src: ["thomasR"], old: [], today: [{ who: "David Guzik", say: "He believes the chapter points to a man and not only a system, and he explains the other views too.", url: "https://enduringword.com/bible-commentary/revelation-13/" }] },
+          { say: "Any power that takes God's place", why: "The beast is a picture that fits more than one time. Governments in every age have asked for the loyalty that belongs to God.", src: ["beale"], old: [] },
+        ] },
       old: [
         ["johnson", "\"The assurance that God will, in the end, right all their wrongs gives them faith and patience.\""],
         ["gill", "\"The Lamb's book\" holds the names of those who have life with Him."],
@@ -252,7 +266,7 @@ export default {
       ],
     },
     { v: [6, 13], head: "Good news for everyone",
-      text: "An angel calls people from every nation to worship God. Those who die trusting Jesus get to rest.",
+      text: "An angel calls people from every nation to worship God. Another warns that those who worship the beast will face God's anger (14:9-11). Those who die trusting Jesus get to rest.",
       old: [
         ["johnson", "\"Not all the dead, but those dead who die in the Lord.\""],
       ],
@@ -295,7 +309,7 @@ export default {
   ],
   17: [
     { v: [1, 6], head: "A city called Babylon",
-      text: "John sees a woman in fancy clothes who stands for a proud and cruel city. His first readers would have thought of Rome in their own day.",
+      text: "John sees a woman dressed in purple and scarlet and drunk with the blood of God's people. The angel says she is \"the great city that rules over the kings of the earth\" (17:18).",sides: { ask: "Who is Babylon?", share: "She is rich and cruel, she hurts God's people, and she falls. The Lamb wins.", differ: "The views name different places: Rome in John's day, Jerusalem before AD 70, or false religion still to come.", views: [{ say: "Rome in John's day", why: "She sits on seven mountains (17:9), and Rome was known for its seven hills. It ruled the world John lived in.", old: [] }, { say: "Jerusalem before AD 70", why: "Jesus said that Jerusalem killed the prophets (Matthew 23:37). Rome held it up for a time and then destroyed it.", old: [], today: [{ who: "Mark Copeland", say: "He leans this way, but he calls it an open question and sees good reasons for Rome too.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/rev/rev_17.htm" }] }, { say: "False religion still to come", why: "The woman pulls the nations away from God in the last days, and then the beast turns on her.", old: [], today: [{ who: "David Guzik", say: "He sees false religion of every kind joined together, and he says it can't be limited to any one church.", url: "https://enduringword.com/bible-commentary/revelation-17/" }] }] },
       old: [
         ["johnson", "\"Her jewels and gold indicate enormous wealth.\""],
       ],
@@ -335,7 +349,7 @@ export default {
       today: [{ who: "David Guzik", say: "Even a mighty angel won't let John worship him, because worship is only for God.", url: "https://enduringword.com/bible-commentary/revelation-19/" }],
     },
     { v: [11, 21], head: "The King on a white horse",
-      text: "Jesus comes as King. His only weapon is the word He speaks, and the fight is over.",
+      text: "Jesus comes as King. His only weapon is the word He speaks. The beast and the false prophet are thrown into the lake of fire, and the fight is over.",
       agree: "Jesus is King over every other king.",
       old: [
         ["gill", "King of kings shows \"the perpetuity of Christ's name, power, and dominion.\""],
@@ -360,7 +374,7 @@ export default {
       today: [{ who: "Mark Copeland", say: "He reads the thousand years as a picture of a long time, with those who died for their faith reigning with Christ in heaven. Other teachers read it differently.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/rev/rev_20.htm" }],
     },
     { v: [11, 15], head: "The books are opened",
-      text: "Everyone stands in front of God, and He is fair to each person. Those who belong to Jesus have their names in the book of life.",
+      text: "Everyone stands in front of God, great and small, and books are opened. Then John writes, \"if anyone was found whose name was not written in the Book of Life, he was thrown into the lake of fire.\"",
       old: [
         ["mhenry", "\"There is a book of remembrance with him both for good and bad.\""],
         ["johnson", "\"The book of life in which the names of the saints are recorded.\""],
@@ -378,7 +392,7 @@ export default {
       today: [{ who: "David Jeremiah", say: "God will renew the earth until there is no sin or death in it. We will have real bodies and good things to do.", url: "https://www.davidjeremiah.org/age-of-signs/new-heaven-and-new-earth" }, { who: "Mark Copeland", say: "New heavens and a new earth are described in a way that gives hope. The best part is that God lives with His people and comforts them.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/rev/rev_21.htm" }],
     },
     { v: [9, 27], head: "A shining city",
-      text: "The city is huge and beautiful, and the gates are never shut. It has gates on every side.",
+      text: "The angel shows John \"the bride, the wife of the Lamb,\" and what he sees is a city. It is huge and beautiful, with gates on every side that are never shut.",sides: { ask: "Is the new Jerusalem a real city or a picture?", share: "Either way, God lives with His people there, and nothing evil gets in.", differ: "One view expects a city people can walk in. The other says the city is God's people.", views: [{ say: "A real city", why: "John gives its size, its walls and its gates. It is where God's people will live with Him.", old: [], today: [{ who: "David Guzik", say: "He takes it as a literal city, called a bride because God's people are gathered there.", url: "https://enduringword.com/bible-commentary/revelation-21/" }] }, { say: "A picture of God's people", why: "The angel promises to show John the bride, and then he shows him the city (21:9-10).", old: [["clarke", "The bride is \"the pure and holy Christian Church.\""]] }] },
       old: [
         ["moody", "He said that in every church some people \"make one gate for themselves and then demand that all the world shall go through it.\""],
         ["johnson", "\"The costliest materials known to mortals are named in order to give us some idea.\""],

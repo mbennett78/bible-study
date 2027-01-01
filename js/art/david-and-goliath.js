@@ -191,7 +191,7 @@ const picksStones = () => ({
       ...PEBBLES.map(([x, y], i) => paint(`<g transform="translate(${x} ${y})"><ellipse rx="5" ry="3.8" fill="#a9a298" stroke="#5b3a1e" stroke-width="1.1"/><ellipse cx="-1.4" cy="-1.2" rx="1.8" ry="1" fill="#d6d0c5"/></g>`, { held: [0, 0, 0], at: timeline(PICKS)([0, BENDS[i] + DOWN, BENDS[i] + DOWN + 0.15, PICKS], (t) => [0, 0, t > BENDS[i] + DOWN ? 0 : 1]) })),
       put("david_determined_sling", 240, 160, 84, { ...STILL, pace: "linear", at: timeline(PICKS)([0, ...BENDS.flatMap((b) => fromTo(b, b + 1.9, 14)), PICKS], (t) => [3 * bent(t), 5 * bent(t), 1, 1, 21 * bent(t)]) }),
     ]),
-    wash("#f0a050", 0.16, 0.3),
+    wash("#f0a050", 0.06, 0.2),
   ],
 });
 
@@ -242,7 +242,7 @@ export const davidPages = () => [
     from: 41,
     words: "Goliath comes closer with his spear and shield. David says he comes in the name of the LORD.",
     seconds: 10,
-    parts: [seenFrom([180, 100, 1], [186, 104, 1.1], [backdrop("david_faces_goliath")]), wash("#f0a050", 0.14, 0.26)],
+    parts: [seenFrom([180, 100, 1], [186, 104, 1.1], [backdrop("david_faces_goliath")]), wash("#f0a050", 0.05, 0.18)],
   },
   { from: 48, words: "David runs to meet him and slings a stone. It hits Goliath on the forehead!", seconds: THROW_SECONDS, parts: stoneHits() },
   { from: 49, words: "Down goes the giant! Goliath falls facedown on the ground.", seconds: FALL_SECONDS, parts: giantIsDown() },

@@ -403,7 +403,7 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
       ["How the hearing worked", "The high priest hired a trained speaker, Tertullus, to present the case. Speeches like his usually opened by flattering the judge, and Luke gives us a taste of it (24:2-4). Paul then answered for himself. Felix put off his decision, and Paul stayed in custody at Caesarea for two years, though friends could visit him.", "strong", ["cam_act_24"]],
     ],
     w: [["ἐγκράτεια", "enkrateia", "G1466", "self-control", "Mastery over one's own desires, also listed as a fruit of the Spirit (Galatians 5:23). Felix, who had taken another man's wife, grew afraid when Paul spoke of it.", ["bdag", "marshallA"]]],
-    refs: [["DAN.12", "Daniel 12:2", "Resurrection of both"], ["2CO.6", "2 Corinthians 6:2", "Now is the day of salvation"], ["JHN.5", "John 5:28-29", "All in the tombs will hear"]],
+    refs: [["DAN.12", "Daniel 12:2", "Resurrection of both"], ["2CO.6", "2 Corinthians 6:2", "Now is the day of salvation"], ["JHN.5", "John 5:28-29", "All who are in their graves will hear His voice"]],
   },
   25: {
     intro: "A new governor, Festus, arrives. The Jerusalem leaders again press charges, hoping to ambush Paul on the way. When Festus asks if Paul will be tried in Jerusalem, Paul answers, \"I appeal to Caesar.\" \"To Caesar you will go!\" King Agrippa II and Bernice visit, and Festus explains he has nothing definite to write to the emperor, only a dispute about \"a certain Jesus who had died, but whom Paul affirmed to be alive.\" With great pomp, Paul is brought before them.",
@@ -417,7 +417,7 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
       ["\"I appeal to Caesar\"", "A Roman citizen could ask to be tried before the emperor himself, at this time Nero. Paul's appeal took his case out of Jerusalem's hands and carried him to Rome, as Jesus had promised (23:11).", "strong", ["bruce", "keenerA"]],
       ["A new governor", "Festus took over from Felix about AD 60, in a land full of robbers and unrest. He needed the leaders in Jerusalem on his side, which is why he asked Paul to go there for trial (25:9). He seems to have been fairer than most governors, but Josephus tells us that he died in office after only a short time.", "strong", ["jos_20_8", "jos_20_9_1"]],
     ],
-    refs: [["ACT.23", "Acts 23:11", "You must witness at Rome"], ["ACT.9", "Acts 9:15", "Before kings"], ["MAT.10", "Matthew 10:18", "Before governors and kings"]],
+    refs: [["ACT.23", "Acts 23:11", "So also you must testify in Rome"], ["ACT.9", "Acts 9:15", "Before kings"], ["MAT.10", "Matthew 10:18", "Before governors and kings"]],
   },
   26: {
     intro: "Before King Agrippa, Paul tells his story one more time: his strict life as a Pharisee, his fury against believers, and the light brighter than the sun on the Damascus road. Jesus sent him \"to open their eyes, so that they may turn from darkness to light and from the power of Satan to God.\" \"I was not disobedient to the heavenly vision.\" Festus shouts, \"You are insane, Paul!\" Paul replies that these things were \"not done in a corner.\" Agrippa answers, \"Can you persuade me in such a short time to become a Christian?\" Paul wishes all who hear him would become as he is, \"except for these chains.\"",
@@ -469,6 +469,6 @@ export default makeBook({ lang: "Greek", sources, use: ["bockA", "bruce"] }, {
     differ: "One view says Acts stops because Paul's trial hadn't happened yet. The other says Luke knew how it ended and chose to stop here.",
     common: "Either way, the book's goal is reached: the good news has gone from Jerusalem to Rome, and the story continues with every believer.",
     bg: [["The road to Rome", "From the port of Puteoli, Paul walked north on the Appian Way, Rome's great paved road. Believers came out to meet him at the Market of Appius and Three Inns, about 40 and 30 miles from Rome (28:15). He then lived two years under guard in his own rented house, preaching freely.", "strong", ["hemer", "bruce"]], ["The leading man of the island", "Luke calls Publius \"the chief official of the island\" (28:7). A Greek inscription found on Malta gives another Roman, Prudens, the same kind of title: \"first of the Maltese.\" It seems to have been a real title there, and Luke got it right.", "strong", ["hemer", "bruce"]]],
-    refs: [["ACT.1", "Acts 1:8", "To the remotest part of the earth"], ["MRK.16", "Mark 16:18", "Serpents will not harm them"], ["PHP.1", "Philippians 1:12-14", "Paul's chains advanced the gospel"], ["2TI.4", "2 Timothy 4:6-8", "Paul's last letter"]],
+    refs: [["ACT.1", "Acts 1:8", "To the remotest part of the earth"], ["MRK.16", "Mark 16:18", "They will pick up snakes with their hands"], ["PHP.1", "Philippians 1:12-14", "Paul's chains advanced the gospel"], ["2TI.4", "2 Timothy 4:6-8", "Paul's last letter"]],
   },
 });

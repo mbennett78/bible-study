@@ -364,7 +364,7 @@ export const PSALMS_AND_LETTERS = {
         2,
         "“You know when I sit and when I rise; You understand my thoughts from afar.”",
         "green_pasture",
-        [["david", 206, 114, { ...LEFT, comes: 1 }], lamb(128, 194, 60)],
+        [["david_ready", 206, 114, { ...LEFT, comes: 1 }], lamb(128, 194, 60)],
       ],
       [
         4,
@@ -376,21 +376,21 @@ export const PSALMS_AND_LETTERS = {
         7,
         "“Where can I go to escape Your Spirit? Where can I flee from Your presence?”",
         "wilderness_desert_road",
-        [["david", 180, 114, { comes: -1 }]],
+        [["david_ready", 180, 114, { comes: -1 }]],
       ],
       [9, "“If I rise on the wings of the dawn, if I settle by the farthest sea,”", wingsOfTheDawn],
       [
         10,
         "“even there Your hand will guide me; Your right hand will hold me fast.”",
         "sea_of_galilee",
-        [["david", 180, 116, { comes: -1 }]],
+        [["david_ready", 180, 116, { comes: -1 }]],
         { light: 180 },
       ],
       [
         12,
         "“even the darkness is not dark to You, but the night shines like the day, for darkness is as light to You.”",
         "hills_night",
-        [STARS, ["david", 210, 114, LEFT], lamb(132, 194, 56)],
+        [STARS, ["david_ready", 210, 114, LEFT], lamb(132, 194, 56)],
         { light: 190 },
       ],
       [
@@ -410,7 +410,7 @@ export const PSALMS_AND_LETTERS = {
         [
           ["girl_joyful", 88, 90, { hops: true }],
           ["boy_standing", 150, 88, { hops: true, start: 2 }],
-          ["david", 220, 110, { ...LEFT, talks: true }],
+          ["david_glad", 220, 110, { ...LEFT, talks: true }],
           ["youth_rust", 284, 96, LEFT],
         ],
         { light: 180 },
@@ -419,13 +419,13 @@ export const PSALMS_AND_LETTERS = {
         17,
         "“How precious to me are Your thoughts, O God, how vast is their sum! If I were to count them, they would outnumber the grains of sand;”",
         "sea_of_galilee",
-        [["david", 176, 116, { comes: -1 }]],
+        [["david_ready", 176, 116, { comes: -1 }]],
       ],
       [
         23,
         "“Search me, O God, and know my heart; test me and know my concerns.”",
         "hills_dusk",
-        [["david", 180, 118, { bows: true }]],
+        [["david_ready", 180, 118, { bows: true }]],
         { light: 180 },
       ],
       [24, "“See if there is any offensive way in me; lead me in the way everlasting.”", everlastingWay],
@@ -472,7 +472,7 @@ export const PSALMS_AND_LETTERS = {
         "ancient_city_street",
         [
           ["young_man_joyful_rust", 82, 112, { hops: true }],
-          ["old_man_joyful", 156, 108, { hops: true, start: 1 }],
+          ["old_man_cymbals", 156, 108, { hops: true, start: 1 }],
           ["young_woman_joyful_plum", 224, 108, { ...LEFT, hops: true, start: 2 }],
           ["boy_standing", 286, 86, { ...LEFT, hops: true, start: 3 }],
         ],
@@ -649,7 +649,7 @@ export const PSALMS_AND_LETTERS = {
       [
         9,
         "“This is how God’s love was revealed among us: God sent His one and only Son into the world, so that we might live through Him.”",
-        "jesus_birth_manger",
+        "mary_holds_baby_jesus",
         [],
       ],
       [
@@ -665,8 +665,7 @@ export const PSALMS_AND_LETTERS = {
         "“No one has ever seen God; but if we love one another, God remains in us, and His love is perfected in us.”",
         "ancient_city_street",
         [
-          ["young_woman_standing_gold", 104, 108, { comes: -1 }],
-          ["bread_basket", 162, 52, BESIDE],
+          ["young_woman_gold_serves", 112, 108, { comes: -1 }],
           ["old_woman_standing", 224, 106, LEFT],
           ["boy_standing", 284, 84, LEFT],
         ],

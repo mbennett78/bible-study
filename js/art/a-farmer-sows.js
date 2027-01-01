@@ -15,15 +15,13 @@ const sways = (y, kind, high, wait = 0) => paint(wheat(y, kind, high), { loop: "
 // scorched, and they withered because they had no root." (13:5-6)
 export const DRIES = 13;
 const SPROUTS = [[84, 190, 1], [112, 196, 0.85], [142, 187, 0.95], [244, 192, 1], [272, 197, 0.9], [300, 188, 1], [180, 198, 0.8]];
-const sprout = (x, y, s, [stem, leaf, edge]) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 C 1 -10, -1 -18, 0 -26" fill="none" stroke="${edge}" stroke-width="4" stroke-linecap="round"/><path d="M0 0 C 1 -10, -1 -18, 0 -26" fill="none" stroke="${stem}" stroke-width="2.400" stroke-linecap="round"/>${[[-1, -12, 14], [1, -17, 15], [-1, -25, 11], [1, -26, 11]].map(([side, at, long]) => `<path d="M0 ${at} C ${side * long * 0.4} ${at - 9}, ${side * long} ${at - 9}, ${side * long * 1.15} ${at - 3} C ${side * long * 0.8} ${at + 2}, ${side * long * 0.3} ${at + 2}, 0 ${at} Z" fill="${leaf}" stroke="${edge}" stroke-width="1"/>`).join("")}</g>`;
-const FRESH = ["#6f9a3c", "#93bf55", "#44602c"];
-const DRY = ["#a8874c", "#cbab68", "#74572c"];
+const sprout = (x, y, s, name) => `<g transform="translate(${x} ${y}) scale(${s})">${prop(name, -20.1, -37.2, 41.35, 41.2)}</g>`;
 export const noRoots = () => {
   const [hot, dry] = [5.4, 9.6];
   const rises = (t) => ease((t - 3.6) / 3.6);
   return [
     backdrop("wilderness_desert_road"),
-    paint(sun(286, 34, 17, "#ffe08a"), { pace: "linear", around: [286, 34], held: [0, 0, 1, 1.35], at: timeline(DRIES)([0, ...fromTo(3.6, 7.2, 10), DRIES], (t) => [-60 * (1 - rises(t)), 44 * (1 - rises(t)), 1, 0.9 + 0.45 * rises(t)]) }),
+    paint(sun(286, 34, 17, "#ffe08a"), { pace: "linear", around: [286, 34], held: [0, 0, 1, 1.35], at: timeline(DRIES)([0, ...fromTo(3.6, 7.2, 10), DRIES], (t) => [-60 * (1 - rises(t)), 14 * (1 - rises(t)), 1, 0.9 + 0.45 * rises(t)]) }),
     paint(shine(286, 34, 190, "#ffd98a", 0.75), { held: [0, 0, 1], at: timeline(DRIES)([0, 3.6, 7.2, DRIES], (t) => [0, 0, t <= 3.6 ? 0 : 1]) }),
     ...[[60, 198, 74], [214, 199, 84], [326, 197, 70]].map(([x, y, size]) => put("rocky_ground", x, y, size, still)),
     ...SPROUTS.flatMap(([x, y, s], i) => {
@@ -34,7 +32,7 @@ export const noRoots = () => {
         const brown = Math.min(1, Math.max(0, (t - hot - 0.8) / 2.6));
         return [0, 0, t < up ? 0 : green ? 1 - Math.max(0, brown - 0.6) / 0.4 : Math.min(1, brown / 0.6), grown * (1 - 0.22 * droops), (i % 2 ? 1 : -1) * 66 * droops + (droops ? 0 : 1.6 * Math.sin(t * 2 + i))];
       };
-      return [FRESH, DRY].map((colors) => { const l = look(colors === FRESH); return paint(sprout(x, y, s, colors), { pace: "linear", around: [x, y], held: l(DRIES), at: timeline(DRIES)(fromTo(0, DRIES, 52), l) }); });
+      return ["sprout_green", "sprout_dry"].map((name) => { const l = look(name === "sprout_green"); return paint(sprout(x, y, s, name), { pace: "linear", around: [x, y], held: l(DRIES), at: timeline(DRIES)(fromTo(0, DRIES, 52), l) }); });
     }),
   ];
 };
@@ -75,7 +73,7 @@ export const growTogether = () => [
   backdrop("green_pasture"), sways(166, "wheat_row", 84),
   someone("old_man_joyful", 150, { size: 112, talks: true }), someone("youth_rust", 222, { size: 96, ...LEFT }),
   ...CLUMPS.map(([x, high], i) => paint(clump(x, 205, high), { loop: "sway", wait: i })),
-  ...WEEDS.map((x, i) => paint(sprout(x, 203, 0.95, ["#4f6b45", "#6d8a5c", "#2c3f2a"]), { loop: "sway", wait: i * 0.4 })),
+  ...WEEDS.map((x, i) => paint(sprout(x, 203, 0.95, "weed"), { loop: "sway", wait: i * 0.4 })),
 ];
 
 // The dough rises (13:33).

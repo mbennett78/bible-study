@@ -99,6 +99,6 @@ export const likeAFire = () => [
 ];
 export const intoTheCloud = () => [
   backdrop("desert_road_dawn"), high, paint(shine(262, 70, 80), { loop: "glow" }), ...cloudBehind,
-  walking(12, [put("moses_staff_solemn", 150, 188, 96, air)], [[0.6, 150, 188], [6, 236, 132, 0.5], [8, 250, 112, 0.42]], { step: 0.6, hop: 1.6, held: [100, -76, 0, 0.42] }),
+  walking(12, [put("moses_staff_solemn", 150, 188, 96, air)], [[0.6, 150, 188], [6, 236, 132, 0.5], [8, 252, 98, 0.4]], { step: 0.6, hop: 1.6, held: [102, -90, 0, 0.4] }),
   ...cloudInFront,
 ];

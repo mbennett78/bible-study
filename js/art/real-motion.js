@@ -57,21 +57,18 @@ export const springs = (pulls, t) =>
 // fly the same way are one moving piece, which spreads out as it goes: a phone can't keep up with a
 // piece for every drop.
 const HANGS = 1.15; // seconds in the air, for the highest
-const TOGETHER = 5; // drops in a piece, or about that
-const drop = (x, y, r) => `<path d="M${num(x)} ${num(y - r * 2)} C ${num(x + r * 0.7)} ${num(y - r)}, ${num(x + r)} ${num(y - r * 0.4)}, ${num(x + r)} ${num(y)} A ${num(r)} ${num(r)} 0 1 1 ${num(x - r)} ${num(y)} C ${num(x - r)} ${num(y - r * 0.4)}, ${num(x - r * 0.7)} ${num(y - r)}, ${num(x)} ${num(y - r * 2)} Z" fill="#f3f7ee" stroke="#4f9fb4" stroke-width=".7"/>`;
+const TOGETHER = 5; // `drops` for each moving piece, or about that
 export const splash = (seconds, [x, y], start, { high = 70, wide = 80, drops = 16 } = {}) => {
   const pieces = Math.max(1, Math.min(3, Math.round(drops / TOGETHER)));
   return Array.from({ length: pieces }, (_, p) => {
-    const mine = Array.from({ length: drops }, (_, i) => i).filter((i) => Math.min(pieces - 1, Math.floor((i / drops) * pieces)) === p);
     const side = ((p + 0.5) / pieces) * 2 - 1; // from the left to the right
     const up = high * (1 - 0.6 * side * side) * (p % 2 ? 0.96 : 0.8);
     const long = HANGS * Math.sqrt(up / high);
     const from = [start].flat().map((begins) => begins + 0.04 * ((p * 3) % 4));
-    // Where each drop is beside the middle of its piece, once the piece has spread out.
-    const art = mine.map((i) => {
-      const [along, r] = [(i / (drops - 1)) * 2 - 1 - side, 1.6 + ((i * 3) % 4) * 0.8];
-      return drop(x + along * wide * 0.8, y + (((i * 7) % 5) / 4 - 0.5) * up * 0.5, r);
-    }).join("");
+    // Painted drops (spray.webp), a different part of the throw for each piece.
+    const [w, h] = [Math.max(12, wide * (1.9 / pieces)), Math.max(10, up * 0.9)];
+    const at = `x="${num(x - w / 2)}" y="${num(y - h * 0.6)}" width="${num(w)}" height="${num(h)}"`;
+    const art = `<image href="img/kids/spray.webp" ${at} preserveAspectRatio="none"${p % 2 ? ` transform="translate(${num(2 * x)} 0) scale(-1 1)"` : ""}/>`;
     return paint(art, {
       pace: "linear",
       around: [x, y],
@@ -176,9 +173,9 @@ export const strides = (seconds, name, places, size, { step = 0.34, flip = false
   return walking(seconds, legs(seconds, name, x, y, size, [start, end], { step, flip }), places, { step: step * 2, hop, held, inside });
 };
 // Seconds a step takes, for the animals and people that have walking drawings.
-export const STEP = { horse: 0.4, camel: 0.46, camel_saddled: 0.46, goat: 0.3, cow: 0.4, sheep: 0.28, donkey: 0.36, lion: 0.4, fox: 0.26, wolf: 0.32, pig_adult: 0.3, ox: 0.42, donkey_saddled: 0.38, jesus: 0.42, joseph: 0.42, moses_staff: 0.44, moses_younger: 0.44, paul: 0.42, ruth: 0.36, mary: 0.36, rebekah: 0.3, rebekah_jar: 0.36, abrahams_servant: 0.44 };
+export const STEP = { horse: 0.4, solomon_riding: 0.38, mary_riding: 0.38, camel: 0.46, camel_saddled: 0.46, goat: 0.3, cow: 0.4, sheep: 0.28, donkey: 0.36, lion: 0.4, fox: 0.26, wolf: 0.32, pig_adult: 0.3, ox: 0.42, donkey_saddled: 0.38, jesus: 0.42, joseph: 0.42, moses_staff: 0.44, moses_younger: 0.44, paul: 0.42, ruth: 0.36, mary: 0.36, rebekah: 0.3, rebekah_jar: 0.36, abrahams_servant: 0.44 };
 // Those who stand in one drawing and walk in others: the name of the walking ones.
-const WALKS_AS = { lamb: "sheep", jesus: "jesus", joseph: "joseph", mary: "mary", paul: "paul", ruth: "ruth", moses_staff_solemn: "moses_staff", moses_staff_raised: "moses_staff", moses_younger_worried: "moses_younger" };
+const WALKS_AS = { lamb: "sheep", jesus: "jesus", joseph: "joseph", mary: "mary", paul: "paul", paul_calm: "paul", ruth: "ruth", moses_staff_solemn: "moses_staff", moses_staff_raised: "moses_staff", moses_younger_worried: "moses_younger" };
 // Animals that stand in one drawing and walk in others: [the walking ones, how much larger those are
 // drawn to be the same animal, and whether they stand facing left].
 const STANDS = { lamb: ["sheep", 1.1], camel: ["camel", 1.05, true], camel_saddled: ["camel_saddled", 1.26, true], cow: ["cow_brown", 1.12], ox: ["ox", 1.1], goat: ["goat", 1.1], donkey: ["donkey", 1.02], donkey_saddled: ["donkey_saddled", 0.86], pig_adult: ["pig_adult", 1] };

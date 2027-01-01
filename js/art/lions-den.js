@@ -21,7 +21,7 @@ function falling(t) {
   return [0, 0, 1, 1 - 0.09 * Math.exp(-s / 0.16) * Math.cos(s * 14)];
 }
 const gone = [0, 0, 0];
-const afraid = (at) => put("daniel_afraid", 180, 184, 114, { still: true, pace: "linear", held: gone, at });
+const afraid = (at) => put("daniel_troubled", 180, 184, 114, { still: true, pace: "linear", held: gone, at });
 // A lion lifts its head and shoulders with a start, `late` seconds after he lands.
 const startled = (late) => {
   const from = LANDS + late;

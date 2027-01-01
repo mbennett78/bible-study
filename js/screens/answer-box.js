@@ -2,11 +2,13 @@
 // finger or an Apple Pencil. It's always optional, and stays folded until they tap "Write my answer".
 //
 // An answer saves by itself, and shows in the journal of the study it belongs to (js/screens/study-journal.js).
-// With the journal locked, someone can still write something new. What was saved before stays hidden, and the
-// new words are added under it.
+// With the journal locked, the part they're on now still opens and changes as usual (js/core/study-sets.js). In an
+// earlier part someone can still write something new, but what was saved before stays hidden, and the new words
+// are added under it.
 import { esc } from "../core/dom.js";
 import { PATH_BY_ID } from "../core/paths.js";
 import { store } from "../core/store.js";
+import { beginSet, hasAnswers, setOf, staysOpen } from "../core/study-sets.js";
 import { undoLine } from "./delete-line.js";
 import { answerId, filedUnder, keepAnswers, marksOn, saveSoon, setMarks } from "./devotional.js";
 import { picHtml } from "./entry-editor.js";
@@ -27,6 +29,12 @@ const savedIn = (id) => {
 // Whether an answer has anything in it, typed or written by hand.
 export const hasAnswer = (e) => Boolean(e?.text?.trim() || e?.pics?.length);
 
+// Whether a question is in a part that's waiting for the passcode. One with nothing written in it never is.
+function partLocked(ref, id) {
+  const set = setOf(filedUnder(ref, id));
+  return journalLocked() && !staysOpen(set) && hasAnswers(set);
+}
+
 /* ----- What it looks like ----- */
 
 // "Saved ✓ in your study journal", with a way to open that journal.
@@ -40,7 +48,7 @@ const savedHtml = (id) => {
 // One question. The box to write in stays away until they ask for it, and a skipped question shrinks to one line.
 export function questionHtml(ref, { about, ask, blip }) {
   const id = answerId(ref, ask),
-    locked = journalLocked(),
+    locked = partLocked(ref, id),
     saved = savedIn(id),
     answered = hasAnswer(saved),
     open = answered && !locked;
@@ -84,7 +92,7 @@ export function hideJustWritten() {
 // page of questions again, and "changed" is told after something is saved.
 export function wireAnswer(ref, q, redraw, changed) {
   const id = q.dataset.answer,
-    locked = journalLocked(),
+    locked = partLocked(ref, id),
     find = (sel) => q.querySelector(sel);
   const skip = (on) => () => {
     keepAnswers();
@@ -136,8 +144,11 @@ export function wireAnswer(ref, q, redraw, changed) {
       pics: [...before.pics, ...pics],
     };
     const had = store.entry(id);
-    if (hasAnswer(now)) store.saveEntry(id, { ...filedUnder(ref, id), title: ask, ...now });
-    else if (had) store.deleteEntry(id);
+    if (hasAnswer(now)) {
+      const filed = filedUnder(ref, id);
+      beginSet(setOf(filed));
+      store.saveEntry(id, { ...filed, title: ask, ...now });
+    } else if (had) store.deleteEntry(id);
     if (locked) justWritten.add(fold);
     say.innerHTML = hasAnswer(now) ? savedHtml(id) : "Saves by itself";
     sure(false);

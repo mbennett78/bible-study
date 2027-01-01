@@ -37,6 +37,17 @@ const shows = (start, end) => ({ [`0-${start}`]: [0, 0, 0], [`${end}-100`]: [0, 
 const leaves = (start, end) => ({ [`0-${start}`]: [0, 0, 1], [`${end}-100`]: [0, 0, 0] });
 const air = { shade: false };
 const town = () => backdrop("ancient_city_street");
+// Soldiers in front of Him and behind Him; His mother, John and many people watch, very sad.
+const ledAway = () => [
+  town(),
+  paint(crowd(180, 150, 340, "worried")),
+  paint(shadow(0.4)),
+  someone("mary_grieving", 36, { mood: "cry", size: 92, y: 176 }),
+  someone("john_apostle_sorrow", 82, { size: 88, y: 172 }),
+  someone("roman_tomb_guard_b_alert", 122, { size: 104, y: 184 }),
+  someone("roman_tomb_guard_a_alert", 298, { size: 110, y: 190 }),
+  someone("jesus_carrying_cross_thorns", 206, { size: 128, y: 194 }),
+];
 
 // An angel speaks to Joseph in a dream (1:20-23). Jesus is born, and Joseph names Him (1:24-25).
 const josephsDream = (chapter) =>
@@ -107,10 +118,8 @@ const magi = (chapter) =>
           13,
           DESERT_ROAD,
           [
-            ["donkey", 62, 92, 190],
-            ["mary", 196, 102],
-            ["boy_standing", 144, 56, 198],
-            ["joseph_sad", 268, 110],
+            ["mary_riding", 132, 150, 200],
+            ["joseph", 260, 110],
           ],
           { night: starlight(24, 60) + moon(60, 30, 10), hop: 1.4 },
         ),
@@ -863,27 +872,13 @@ const cross = (chapter) =>
         from: { "MAT.27": 31, "MRK.15": 20 },
         words: "Then the soldiers lead Jesus away to be put on a cross.",
         seconds: 9,
-        parts: [
-          town(),
-          paint(shadow(0.4)),
-          someone("mary_grieving", 60, { mood: "cry", size: 98 }),
-          someone("john_apostle_sorrow", 322, { flip: true, size: 90 }),
-          someone("jesus_carrying_cross_thorns", 176, { size: 128 }),
-        ],
+        parts: ledAway(),
       },
       {
         from: { "LUK.23": 26, "JHN.19": 17 },
         words: "The crowd shouts for Jesus to be put on a cross, and Pilate gives in. Jesus is led away.",
         seconds: 9,
-        parts: [
-          town(),
-          paint(crowd(112, 146, 230, "worried") + crowd(262, 148, 230, "worried")),
-          paint(shadow(0.3)),
-          someone("mary_grieving", 60, { mood: "cry", size: 98 }),
-          someone("john_apostle_sorrow", 104, { size: 92, y: 180 }),
-          someone("soldier_standing", 292, { size: 108 }),
-          someone("jesus_carrying_cross_thorns", 176, { size: 128 }),
-        ],
+        parts: ledAway(),
       },
       {
         from: { "MAT.27": 33, "MRK.15": 22, "LUK.23": 33 },

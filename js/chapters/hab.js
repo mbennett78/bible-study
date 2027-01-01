@@ -44,7 +44,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["robertson", "baker2"] 
       ["Written so a runner can read it", "Public notices were cut or painted in large letters on tablets and put where people passed. God tells Habakkuk to write that clearly (2:2). A guard on a tower watched for messengers, and the prophet waits for God in the same way (2:1). Verse 4, \"the righteous will live by faith,\" is quoted three times in the New Testament.", "strong", ["cam_hab_2"]],
     ],
     w: [["אֱמוּנָה", "emunah", "H530", "faithfulness, faith", "Steady trust that holds on. The New Testament reads it as faith in God that saves (Romans 1:17).", ["halot", "robertson"]]],
-    refs: [["ROM.1", "Romans 1:17", "The righteous will live by faith"], ["GAL.3", "Galatians 3:11", "Not by the Law"], ["HEB.10", "Hebrews 10:37-38", "He who is coming will come"], ["ISA.11", "Isaiah 11:9", "As the waters cover the sea"]],
+    refs: [["ROM.1", "Romans 1:17", "The righteous will live by faith"], ["GAL.3", "Galatians 3:11", "No one is justified before God by the law"], ["HEB.10", "Hebrews 10:37-38", "He who is coming will come"], ["ISA.11", "Isaiah 11:9", "As the waters cover the sea"]],
   },
   3: {
     intro: "Habakkuk's prayer is a song. \"Revive them in these years; make them known in these years... in Your wrath, remember mercy!\" He pictures God marching out as at the Exodus and Sinai, with mountains shaking and the sun and moon standing still. He trembles but chooses to wait. Then comes one of the great statements of faith: though the fig tree does not blossom and there is no fruit, no flock and no herd, \"yet I will exult in the LORD, I will rejoice in the God of my salvation.\" God makes his feet like a deer's on the heights.",

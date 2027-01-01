@@ -52,7 +52,7 @@ export default makeBook({ lang: "Greek", sources, use: ["weima", "green"] }, {
       ["Rulers who claimed to be gods", "People who heard this letter knew of rulers who had acted like gods. In 167 BC Antiochus, king of Syria, set up a pagan altar in the temple. In AD 40, only about ten years before this letter, the emperor Caligula ordered his own statue put there, and died before it was done. Who the \"man of lawlessness\" is remains debated.", "good", ["cam_2th_2"]],
     ],
     w: [["ἀποστασία", "apostasia", "G646", "rebellion, falling away", "A turning away from loyalty, the word behind \"apostasy.\" Paul says this will come before the day of the Lord (2:3). Readers differ on the details of these events.", ["bdag", "green"]]],
-    refs: [["DAN.7", "Daniel 7:25", "He will speak out against the Most High"], ["DAN.11", "Daniel 11:36", "He will exalt himself"], ["MAT.24", "Matthew 24:4-24", "Do not be misled"], ["1JN.2", "1 John 2:18", "Many antichrists"]],
+    refs: [["DAN.7", "Daniel 7:25", "He will speak out against the Most High"], ["DAN.11", "Daniel 11:36", "He will exalt himself"], ["MAT.24", "Matthew 24:4-24", "See to it that no one deceives you"], ["1JN.2", "1 John 2:18", "Many antichrists"]],
   },
   3: {
     intro: "Paul asks them to pray that the word of the Lord will spread rapidly and that he will be rescued from evil people. \"The Lord is faithful, and He will strengthen you and guard you from the evil one.\" Some believers have quit working and become busybodies, perhaps thinking the Lord's return made work pointless. Paul reminds them that he worked night and day to set an example: \"if anyone is unwilling to work, he shall not eat.\" \"Do not grow weary in well-doing.\" He signs it with his own hand: \"The grace of our Lord Jesus Christ be with all of you.\"",
@@ -69,6 +69,6 @@ export default makeBook({ lang: "Greek", sources, use: ["weima", "green"] }, {
       ["A tentmaker's example", "Paul earned his own living with a trade, making tents or working leather, so that no one had to support him (3:8). Greeks who could afford it often left hard work to others. Paul honored it. The word he uses for \"undisciplined\" (3:6) was used of soldiers who broke ranks.", "good", ["ell_2th_3"]],
     ],
     w: [["ἀτάκτως", "ataktōs", "G814", "in an undisciplined way", "Used of a soldier out of step with the ranks. In everyday papers of the time it could describe a worker skipping work, which fits the idle believers here (3:6, 11).", ["bdag", "weima"]]],
-    refs: [["1TH.4", "1 Thessalonians 4:11-12", "Work with your hands"], ["GAL.6", "Galatians 6:9", "Do not lose heart"], ["PRO.6", "Proverbs 6:6-11", "Learn from the ant"]],
+    refs: [["1TH.4", "1 Thessalonians 4:11-12", "Work with your hands"], ["GAL.6", "Galatians 6:9", "Let us not grow weary in well-doing"], ["PRO.6", "Proverbs 6:6-11", "Learn from the ant"]],
   },
 });

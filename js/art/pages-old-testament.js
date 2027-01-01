@@ -529,7 +529,7 @@ const noah = (chapter) =>
         seconds: 14,
         parts: [
           backdrop("green_pasture"),
-          paint(sun(58, 34, 17), { at: leaves(48, 68) }),
+          paint(sun(178, 26, 16), { at: leaves(48, 68) }),
           // The grain comes up and grows ripe; then one evening comes, as the words say "day and night".
           ...[60, 308].map((x, i) =>
             together([put("wheat_and_barley", x, 194, 92, { loop: "sway", wait: i * 2 })], {
@@ -932,6 +932,9 @@ const jonah = (chapter) =>
     ],
   );
 
+// Close to the tree of the knowledge of good and evil, in the middle of the garden (Genesis 2:9, 2:17).
+const besideTheTree = () => seenFrom([200, 74, 1.7], [204, 74, 1.86], [backdrop("garden_eden_four_rivers")]);
+
 // The garden "in the cool of the day" (Genesis 3:8).
 const edenEvening = [backdrop("creation_meadow"), paint(`<rect width="360" height="200" fill="#6a3a5c" opacity=".26"/>`)];
 
@@ -951,9 +954,8 @@ const fall = (chapter) =>
           "The serpent is trickier than all the other animals. “Did God really say, ‘You must not eat from any tree in the garden?’” he asks the woman.",
         seconds: 11,
         parts: [
-          backdrop("garden_eden_four_rivers"),
-          put("fruit_tree", 262, 186, 166, { loop: "sway" }),
-          put("serpent", 246, 200, 66, { loop: "sway", wait: 1 }),
+          besideTheTree(),
+          put("serpent", 262, 190, 84, { flip: true, loop: "sway", wait: 1 }),
           someone("eve_bare", 118, { size: 114 }),
           put("eden_leaves", 118, 212, 112, air),
         ],
@@ -989,8 +991,7 @@ const fall = (chapter) =>
           "The fruit looks so good. Eve takes some and eats it. She gives some to Adam, and he eats it too.",
         seconds: 10,
         parts: [
-          backdrop("garden_eden_four_rivers"),
-          put("fruit_tree", 60, 184, 158, { loop: "sway" }),
+          besideTheTree(),
           someone("eve_with_fruit", 158, { size: 116 }),
           someone("adam_bare", 262, { size: 118, flip: true }),
           put("eden_leaves", 158, 225, 112, air),
@@ -1628,7 +1629,7 @@ const vegetables = (chapter) =>
         seconds: 10,
         parts: [
           backdrop("palace_windows"),
-          someone("daniel_joyful", 118, { size: 118, hops: true }),
+          someone("daniel_relief", 118, { size: 118, hops: true }),
           someone("shadrach_joyful", 206, { size: 100, flip: true }),
           someone("meshach_joyful", 264, { size: 100, flip: true, hops: true, start: 2 }),
           someone("abednego_joyful", 322, { size: 100, flip: true }),
@@ -1666,7 +1667,7 @@ const kingDavid = (chapter) =>
         parts: [
           backdrop("wilderness_desert_road"),
           someone("david_king_standing", 92, { size: 118, talks: true }),
-          put("ark_of_covenant_gold", 212, 190, 98),
+          put("ark_of_covenant_gold", 212, 178, 98),
           someone("man_green", 306, { size: 102, flip: true }),
         ],
       },
@@ -1677,10 +1678,9 @@ const kingDavid = (chapter) =>
         parts: [
           town(),
           paint(crowd(180, 150, 340, "glad")),
-          put("ark_of_covenant_gold", 270, 176, 82),
-          someone("david_king_joyful", 156, { size: 122 }),
-          someone("young_woman_joyful_plum", 48, { size: 92 }),
-          someone("youth_rust", 322, { size: 88, flip: true }),
+          put("priests_carry_ark", 106, 192, 172, { loop: "", comes: -1 }),
+          someone("david_king_joyful", 246, { size: 122 }),
+          someone("young_woman_joyful_plum", 326, { size: 92, flip: true }),
         ],
       },
     ],
@@ -1914,7 +1914,6 @@ const eden = (chapter) =>
         seconds: 10,
         parts: [
           backdrop("garden_eden_four_rivers"),
-          put("fruit_tree", 52, 174, 130, { loop: "sway" }),
           someone("adam_bare", 176, { size: 116 }),
           put("eden_leaves", 176, 212, 112, air),
           put("wildflowers", 246, 200, 56, { loop: "sway" }),
@@ -1926,11 +1925,10 @@ const eden = (chapter) =>
           "“You may eat freely from every tree of the garden,” God tells him. But there is one tree he must not eat from: the tree of the knowledge of good and evil.",
         seconds: 12,
         parts: [
-          backdrop("garden_eden_four_rivers"),
+          besideTheTree(),
           paint(beam(112, 130)),
           someone("adam_bare", 112, { size: 114 }),
           put("eden_leaves", 112, 212, 112, air),
-          put("fruit_tree", 268, 188, 156, { loop: "sway" }),
         ],
       },
       {
@@ -1939,8 +1937,7 @@ const eden = (chapter) =>
           "God brings the animals and the birds to Adam, to see what he will call them. Adam gives every one of them a name!",
         seconds: 11,
         parts: [
-          backdrop("garden_eden_four_rivers"),
-          put("fruit_tree", 40, 168, 120, { loop: "sway" }),
+          backdrop("creation_meadow"),
           someone("adam_bare", 132, { size: 108 }),
           put("eden_leaves", 132, 212, 108, air),
           put("camel", 226, 172, 84, { flip: true, loop: "breathe" }),
@@ -2061,7 +2058,7 @@ const cain = (chapter) =>
         words: "Cain does not listen. “Let us go out to the field,” he says to his brother Abel.",
         seconds: 10,
         parts: [
-          backdrop("wilderness_desert_road"),
+          backdrop("hill_country_olive_fig_trees"),
           put("grass", 58, 198, 76, { loop: "sway" }),
           someone("cain_angry", 136, { size: 116 }),
           someone("reuben", 220, { size: 114 }),
@@ -2106,7 +2103,7 @@ const cain = (chapter) =>
         parts: [
           backdrop("desert_dusk"),
           paint(beam(180, 170)),
-          someone("cain_worried", 180, { size: 118 }),
+          someone("cain_ashamed", 180, { size: 118, flip: true }),
         ],
       },
       {

@@ -68,7 +68,7 @@ const HELP = {
       "＋ Journal is for your day, prayers and thanks. ＋ Notes is for study.",
       "See my journal opens it like a book. Everything I've written lists it all by date.",
       "Each Bible study has a journal of its own, with your answers under the questions. Open one to read or print it.",
-      "You can lock your journal with a passcode in Settings, under Privacy.",
+      "You can lock your journal with a passcode in Settings, under Privacy. The part of a Bible study you're on now stays open.",
     ],
   ],
   sermons: [

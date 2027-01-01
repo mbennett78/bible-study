@@ -324,7 +324,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
       ["20:26", "I have set you apart", "You are to be holy to Me, because I the LORD am holy, and I have set you apart from the nations to be My own."],
     ],
     bg: [["Molech", "Molech was a god worshiped by offering children in fire (20:2-5). Solomon later built a shrine for Molech, \"the abomination of the Ammonites\" (1 Kings 11:7), and kings Ahaz and Manasseh made their sons pass through fire (2 Kings 16:3; 21:6). God treated it as one of the worst sins.", "good", ["hartley", "milgrom"]]],
-    refs: [["1SA.28", "1 Samuel 28", "Saul and the medium"], ["1TH.4", "1 Thessalonians 4:3-7", "This is the will of God, your sanctification"]],
+    refs: [["1SA.28", "1 Samuel 28", "Saul and the medium"], ["1TH.4", "1 Thessalonians 4:3-7", "It is God's will that you should be holy"]],
   },
   21: {
     intro: "Special rules of holiness for priests: about mourning, marriage and physical defects. The high priest must keep the strictest standards because \"the consecration of the anointing oil of his God is on him.\"",
@@ -344,7 +344,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["wenham", "ross"] }, {
       ["22:32", "I am the LORD who sanctifies you", "God's name is honored when His people treat Him as holy."],
     ],
     bg: [["Without blemish", "Only animals without defect could be offered, because the offering stood for giving God one's best. The New Testament calls Christ \"a lamb without blemish or spot\" (1 Peter 1:19), the perfect offering.", "good", ["wenham", "ross"]]],
-    refs: [["MAL.1", "Malachi 1:6-14", "Blemished offerings rebuked"], ["1PE.1", "1 Peter 1:19", "A lamb unblemished and spotless"]],
+    refs: [["MAL.1", "Malachi 1:6-14", "Blemished offerings rebuked"], ["1PE.1", "1 Peter 1:19", "A lamb without blemish or spot"]],
   },
   23: {
     intro: "The calendar of Israel's holy days: the weekly Sabbath, Passover and Unleavened Bread, Firstfruits, the Feast of Weeks (Pentecost), Trumpets, the Day of Atonement, and the Feast of Booths.",

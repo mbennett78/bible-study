@@ -295,6 +295,8 @@ async function run([label, viewport]) {
   // 10. With the journal locked, the questions show but not the answers, here or in the split screen
   await page.evaluate(() => {
     const s = JSON.parse(localStorage.getItem("bible-study:v1"));
+    // They've moved on since, because the part someone is on now stays open (studylock.mjs)
+    for (const [id, e] of Object.entries(s.entries)) if (id.startsWith("dv-now-")) e.at = "REV.22";
     localStorage.setItem(
       "bible-study:v1",
       JSON.stringify({ ...s, journalLock: "x", lockJournal: true, savedAt: "2999" }),

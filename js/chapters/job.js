@@ -84,7 +84,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
     ],
     differ: "One view says Job was a real man. The other says his story was written to explore why good people suffer.",
     common: "All agree that the book is inspired Scripture and that its main questions about suffering and trusting God are real ones.",
-    refs: [["EZK.14", "Ezekiel 14:14", "Noah, Daniel and Job"], ["JAS.5", "James 5:11", "The endurance of Job"], ["REV.12", "Revelation 12:10", "The accuser of our brothers"]],
+    refs: [["EZK.14", "Ezekiel 14:14", "Noah, Daniel and Job"], ["JAS.5", "James 5:11", "Job's perseverance"], ["REV.12", "Revelation 12:10", "The accuser of our brothers"]],
   },
   2: {
     intro: "The Accuser says Job will curse God if his own body is touched. God permits it but forbids taking his life. Job is struck with painful sores from head to foot and sits in the ashes scraping himself. His wife says, \"Curse God and die!\" Job answers, \"Should we accept from God only good and not adversity?\" Three friends, Eliphaz, Bildad and Zophar, come to comfort him and sit silently with him for seven days.",
@@ -157,7 +157,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
       ["Psalm 8 turned upside down", "\"What is man that You should exalt him, that You should set Your heart upon him\" (7:17)? Psalm 8:4 asks almost the same question in wonder. Job asks it in pain: why does God pay such close attention to a man He seems to be crushing?", "good", ["clines", "hartley"]],
       ["Working for the shade", "A hired worker was paid at the end of each day, and he watched for the evening shadow that meant he could stop (7:2). Job also says that his days are faster than a weaver's shuttle (7:6). That is the small tool that carries the thread back and forth on a loom. It moves so fast that you can hardly see it.", "good", ["cam_job_7", "pul_job_7"]],
     ],
-    refs: [["PSA.8", "Psalm 8:4", "What is man that You are mindful of him?"], ["PSA.39", "Psalm 39:4-5", "Let me know how transient I am"]],
+    refs: [["PSA.8", "Psalm 8:4", "What is man that You are mindful of him?"], ["PSA.39", "Psalm 39:4-5", "Let me know how fleeting my life is"]],
   },
   8: {
     intro: "Bildad speaks more bluntly: does God pervert justice? Job's children must have sinned and been punished. If Job seeks God and is pure, God will restore him. Ask the former generations: those who forget God are like papyrus without water or a spider's web.",
@@ -230,7 +230,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
       ["Sayings of ashes", "Job tells his friends that their wise sayings are \"proverbs of ashes\" and their defenses are \"defenses of clay\" (13:12). Ashes blow away and dry clay crumbles. Even wise-sounding words don't help a hurting person if they aren't true or kind.", "good", ["com_job_13_12"]],
     ],
     w: [["יָחַל", "yachal", "H3176", "to wait, to hope", "The word means to wait with expectation. In 13:15 the Hebrew text can be read \"I will hope in Him\" or \"I have no hope\"; most translations follow the Jewish scribes' reading, \"I will hope in Him.\"", ["halot", "hartley"]]],
-    refs: [["PSA.62", "Psalm 62:5", "My hope comes from Him"], ["HAB.3", "Habakkuk 3:17-18", "Though the fig tree should not blossom"]],
+    refs: [["PSA.62", "Psalm 62:5", "My hope comes from Him"], ["HAB.3", "Habakkuk 3:17-18", "Though the fig tree does not bud"]],
   },
   14: {
     intro: "Man, born of woman, is short-lived and full of trouble. A tree cut down may sprout again, but a man dies and lies still. \"When a man dies, will he live again?\" Job longs for God to hide him in the grave until His anger passes and then remember him.",
@@ -321,7 +321,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
       ["20:29", "This is the wicked man's portion from God", "Zophar's last word: this is the portion God gives the wicked. He never speaks again in the book."],
     ],
     bg: [["Zophar's last word", "This is Zophar's final speech; he does not speak in the third round. What he says is often true in general, as the Psalms and Proverbs agree, but he is wrong to apply it to Job. Job answers in chapter 21 that the wicked often do prosper.", "good", ["hartley", "andersen"]]],
-    refs: [["JOB.21", "Job 21:7", "Why do the wicked live on"], ["PSA.37", "Psalm 37:1-2", "Do not fret because of evildoers"]],
+    refs: [["JOB.21", "Job 21:7", "Why do the wicked live on"], ["PSA.37", "Psalm 37:1-2", "Do not fret over those who do evil"]],
   },
   21: {
     intro: "Job challenges the friends' main idea directly. Look around: the wicked often live long, grow rich, see their children prosper, and die in peace. One man dies healthy and another bitter, and both lie in the dust. \"How can you comfort me with empty words?\"",
@@ -331,7 +331,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
       ["21:34", "Your answers remain full of falsehood", "Job tells them their comfort is empty and their answers are false. Their theory does not match the facts."],
     ],
     bg: [["Why do the wicked prosper?", "Job challenges his friends with what everyone can see: many wicked people live long, grow rich and die in peace (21:7-13). Psalm 73 and Jeremiah 12:1 ask the same question. Scripture does not hide the problem.", "good", ["andersen", "clines"]]],
-    refs: [["PSA.73", "Psalm 73:3-17", "I saw the prosperity of the wicked"], ["JER.12", "Jeremiah 12:1", "Why does the way of the wicked prosper?"], ["ECC.9", "Ecclesiastes 9:2-3", "One fate for all"]],
+    refs: [["PSA.73", "Psalm 73:3-17", "I saw the prosperity of the wicked"], ["JER.12", "Jeremiah 12:1", "Why does the way of the wicked prosper?"], ["ECC.9", "Ecclesiastes 9:2-3", "There is a common fate"]],
   },
   22: {
     intro: "Eliphaz now accuses Job of specific sins he has no evidence for: taking pledges from the poor, stripping the naked, refusing water to the thirsty and bread to the hungry, and sending widows away empty. He urges Job to return to the Almighty, and then God will hear his prayers.",
@@ -451,7 +451,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
       ["Job's oath of innocence", "Job lists one sin after another and calls a curse on himself if he has done any of them: \"I have made a covenant with my eyes\" (31:1). This \"if I have... then let...\" form was a solemn ancient way to declare innocence in court. Then he rests his case: \"Thus conclude the words of Job\" (31:40).", "strong", ["hartley", "walton"]],
       ["Signed at the bottom", "\"Here is my signature\" (31:35) is literally \"here is my taw.\" Taw is the last letter of the Hebrew alphabet, and long ago it was written like an X or a cross. Nobody knows if signatures then looked like that. Job is putting his name on his case, as people did in court.", "strong", ["cam_job_31", "ell_job_31"]],
     ],
-    refs: [["MAT.5", "Matthew 5:28", "Everyone who looks at a woman with lust"], ["EPH.6", "Ephesians 6:9", "Masters, your Master is in heaven"], ["1TI.6", "1 Timothy 6:17", "Do not fix your hope on riches"]],
+    refs: [["MAT.5", "Matthew 5:28", "Everyone who looks at a woman with lust"], ["EPH.6", "Ephesians 6:9", "Masters, your Master is in heaven"], ["1TI.6", "1 Timothy 6:17", "Not to put their hope in the uncertainty of wealth"]],
   },
   32: {
     intro: "The three friends stop answering. A younger man, Elihu, who has waited because of his age, becomes angry at Job for justifying himself rather than God, and at the friends for condemning Job without an answer. He says the spirit in man gives understanding, not just age, and he is bursting to speak.",
@@ -492,7 +492,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hartley", "andersen"] 
       ["34:21", "His eyes are on the ways of a man", "God's eyes are on every step a person takes. Nothing is hidden from Him (Hebrews 4:13)."],
     ],
     bg: [["Far be it from God", "Elihu insists, \"Far be it from God to do wrong\" (34:10). He is right that God is just. His mistake, like the friends', is assuming Job must therefore be guilty (34:37).", "good", ["hartley", "alden"]]],
-    refs: [["GEN.18", "Genesis 18:25", "Shall not the Judge of all the earth deal justly?"], ["ROM.2", "Romans 2:11", "No partiality with God"]],
+    refs: [["GEN.18", "Genesis 18:25", "Shall not the Judge of all the earth deal justly?"], ["ROM.2", "Romans 2:11", "God does not show favoritism"]],
   },
   35: {
     intro: "Elihu asks what God gains if Job is good, or loses if he sins. God is so high above us, he says, that our behavior helps or hurts other people, not Him. When people cry out because they are treated cruelly, few of them ask, \"Where is God my Maker, who gives us songs in the night?\" Elihu thinks that Job is talking without understanding.",

@@ -28,8 +28,8 @@ export const hornAndHarp = () => [
   backdrop("green_pasture"),
   ...priest(92, 194, 112, { loop: "" }),
   ...sound(PRAISE, 134, 112, 1),
-  put("harp", 196, 194, 62, { loop: "" }),
-  someone("david", 268, { size: 112, ...LEFT }),
+  someone("david", 208, { size: 112, ...LEFT }),
+  someone("young_woman_joyful_blue", 292, { size: 112, talks: true, ...LEFT }),
 ];
 
 // The people in a line: soldiers first, then the priests with their horns, the ark, and the rest behind.
@@ -49,15 +49,6 @@ const march = (seconds, [from, to], y, size, { quiet, stop = 0.92 } = {}) =>
     const parts = who === "priest" ? (quiet ? [put("priest_marching", x, low, s)] : priest(x, low, s)) : [put(who === "ark" ? "priests_carry_ark" : who, x, low, s)];
     return walking(seconds, parts, [[0.3, x, low], [seconds * stop, x + to - from, low]], { step: quiet ? 0.7 : 0.48 + (i % 3) * 0.03, hop: quiet ? 1.6 : 2.6, held: [(to - from) * 0.9, 0] });
   });
-
-// One small picture for each day, or each time around.
-const count = (seconds, n, draw, start, gap) =>
-  Array.from({ length: n }, (_, i) => {
-    const [x, y, when] = [180 + (i - (n - 1) / 2) * 25, 18, start + i * gap];
-    return paint(draw(x, y), { around: [x, y], at: timeline(seconds)([0, when, when + 0.25, when + 0.5, seconds], (t) => (t <= when ? [0, 0, 0, 0.4] : [0, 0, 1, t < when + 0.4 ? 1.25 : 1])) });
-  });
-const day = (x, y) => `<g stroke="#b9781f" stroke-width="1.4" stroke-linecap="round"><path d="M${x} ${y - 11} v 22 M${x - 11} ${y} h 22 M${x - 7.8} ${y - 7.8} l 15.6 15.6 M${x + 7.8} ${y - 7.8} l -15.6 15.6"/><circle cx="${x}" cy="${y}" r="6.6" fill="#ffd45a"/></g>`;
-const round = (x, y) => `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="${x}" cy="${y}" r="9.6" fill="#fff3cf" stroke="#8a5f33" stroke-width="1.4"/><path d="M${x + 4.6} ${y - 2.6} A 5.4 5.4 0 1 0 ${x + 5} ${y + 2}" stroke="#a8432a" stroke-width="2"/><path d="M${x + 5.6} ${y - 6} v 4 h -4" stroke="#a8432a" stroke-width="1.8"/></g>`;
 
 // Seven priests, one after another.
 const SEVEN = 11;
@@ -160,8 +151,8 @@ export const wallsOfJericho = (chapter) =>
     { from: 8, words: "Off they go! The soldiers walk first. The priests blow their horns, and the ark of the LORD comes behind them.", seconds: 14, parts: jericho(...march(14, [30, 470], 192, 80)) },
     { from: 10, words: "But no one may say a word. Joshua tells them, “Do not let one word come out of your mouth until the day I tell you to shout.” Shhh!", seconds: 12, parts: jericho(paint(crowd(180, 152, 330)), put("joshua_armored_neutral", 62, 194, 114, { loop: "breathe" }), ...["man_green", "young_woman_standing_rust", "girl_standing", "man_blue"].map((name, i) => someone(name, 168 + i * 50, { size: name.startsWith("girl") ? 80 : 104, ...LEFT }))) },
     { from: 11, words: "They go around the city one time. Then they go back to their camp and sleep.", seconds: 10, parts: [backdrop("desert_night"), paint(starlight(28, 76), { loop: "glow" }), paint(tent(64, 134, 0.62, true)), paint(tent(300, 136, 0.66, true)), paint(tent(182, 130, 0.46, true)), paint(tent(112, 168, 0.98, true)), paint(tent(272, 172, 1.05, true)), paint(shine(188, 180, 60, "#ffb454", 0.5), { loop: "flicker" }), put("campfire", 188, 196, 46, air)] },
-    { from: 14, words: "The next day they do it again. One, two, three, four, five, six! They go around once each day for six days.", seconds: 13, parts: jericho(...march(13, [60, 350], 180, 62), ...count(13, 6, day, 0.8, 1.8)) },
-    { from: 15, words: "On the seventh day they get up at dawn. This time they go around the city seven times!", seconds: 14, parts: jericho(paint(`<rect width="360" height="200" fill="#e8743a" opacity=".3"/>`, { at: { "0-10": [0, 0, 1], "60-100": [0, 0, 0] } }), ...march(14, [60, 350], 180, 62), ...count(14, 7, round, 0.8, 1.6)) },
+    { from: 14, words: "The next day they do it again. One, two, three, four, five, six! They go around once each day for six days.", seconds: 13, parts: jericho(...march(13, [60, 350], 180, 62)) },
+    { from: 15, words: "On the seventh day they get up at dawn. This time they go around the city seven times!", seconds: 14, parts: jericho(paint(`<rect width="360" height="200" fill="#e8743a" opacity=".3"/>`, { at: { "0-10": [0, 0, 1], "60-100": [0, 0, 0] } }), ...march(14, [60, 350], 180, 62)) },
     { from: 16, words: "The priests blow a long blast on the horns. “Shout!” says Joshua. “For the LORD has given you the city!”", seconds: BLAST, parts: longBlast() },
     { from: 20, words: "All the people give a great shout. And the wall falls down!", seconds: FALL, parts: wallsFall() },
     { from: 20, words: "The big, strong wall is gone. Everyone goes straight into the city, just as the LORD said.", seconds: IN, parts: charge() },

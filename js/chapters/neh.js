@@ -54,7 +54,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "williamsonEN
       ["3:28", "Each of the priests made repairs in front of his own house", "The priests repaired the wall each in front of his own house. Everyone did the part nearest to them."],
     ],
     bg: [["Everyone on the wall", "Chapter 3 lists who rebuilt each section of Jerusalem's wall: priests, goldsmiths, perfumers, rulers and even daughters (3:12). Many worked on the part in front of their own homes. Archaeologists have uncovered the \"Broad Wall\" (3:8), a massive wall from Hezekiah's day.", "strong", ["williamsonEN", "kitchen"]]],
-    refs: [["1CO.12", "1 Corinthians 12:12-27", "Many members, one body"], ["EPH.4", "Ephesians 4:16", "Each part working properly"]],
+    refs: [["1CO.12", "1 Corinthians 12:12-27", "Many members, one body"], ["EPH.4", "Ephesians 4:16", "The work of each individual part"]],
   },
   4: {
     intro: "Sanballat and Tobiah mock: \"If even a fox were to climb up on what they are building, it would break down their wall of stones!\" The people keep building because \"the people had a mind to work.\" When enemies plot an attack, Nehemiah posts guards, prays, and reminds the people to remember the Lord. From then on half work and half stand guard; builders work with a tool in one hand and a weapon in the other.",

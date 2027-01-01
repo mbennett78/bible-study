@@ -63,9 +63,11 @@ try {
       (await page.welcomed()) &&
         /The Great Commandments/.test(words) &&
         /Serving the Lord/.test(words) &&
-        /A Quick Check comes after every chapter/.test(words) &&
-        /usually comes after every 2 to 5 chapters. Your next one is after Genesis 4/.test(words) &&
-        /About 3 or 4 chapters a day/.test(words) &&
+        /Quick Check: after every chapter/.test(words) &&
+        /Devotional: every 2 to 4 chapters/.test(words) &&
+        /Your next one is after Genesis 4\.Each one takes about 10 to 30 minutes/.test(words) &&
+        /all four studies, you'll go through the whole Bible four times/.test(words) &&
+        /takes about 10 to 14 months, reading 3 or 4 chapters most days/.test(words) &&
         /kept in this study's own journal/.test(words) &&
         /updated regularly/.test(words),
       words,
@@ -102,6 +104,25 @@ try {
       "the Read page says which section and chapter they're in",
       /The Great Commandments · Part 1: The Law/.test(line) && /Genesis 1–4: chapter 2 of 4/.test(line),
       line,
+    );
+    // The Bible study box at the end of the chapter.
+    const boxSays = () => page.textContent("#checkBox");
+    says(
+      "the box at the end says what it covers and how far they've come",
+      /Bible study: The Great CommandmentsCovers Genesis 1–4/.test(await boxSays()) &&
+        /Progress: 1 of 4 completed/.test(await boxSays()),
+      await boxSays(),
+    );
+    await page.click('#chapterChecks [data-chapter="2"]');
+    const checked = (await page.saved()).pathRead.general["GEN.2"];
+    says(
+      "a chapter is checked off in the box",
+      checked && /2 of 4 completed/.test(await boxSays()) && (await page.isVisible("#doneEnd")),
+    );
+    await page.click('#chapterChecks [data-chapter="2"]');
+    says(
+      "and unchecked again",
+      !(await page.saved()).pathRead.general["GEN.2"] && /1 of 4 completed/.test(await boxSays()),
     );
     await page.evaluate(() => document.querySelector("#seePathEnd").scrollIntoView({ block: "center" }));
     await page.waitForTimeout(500);
@@ -157,7 +178,7 @@ try {
     await page.waitForTimeout(300);
     says(
       "another study has its own welcome",
-      (await page.welcomed()) && /Heart, Mind and Soul/.test(await page.textContent("#studyWelcome")),
+      (await page.welcomed()) && /Body, Heart, Mind and Soul/.test(await page.textContent("#studyWelcome")),
     );
     await page.click("#studyWelcome .dlg-x");
     await page.click("[data-switch=general]");

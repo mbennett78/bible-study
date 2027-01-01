@@ -292,6 +292,9 @@ test("fuller notes cover every verse in order, stay short, and name the books th
             n.sides.views.every((w) => w.say && w.why),
           `${key}:${n.v[0]} sides`,
         );
+      // A book named behind a view has to be in the chapter's own list of sources, or the page can't open
+      for (const k of (n.sides?.views || []).flatMap((w) => w.src || []))
+        assert.ok(NOTES[key]?.sources[k], `${key}:${n.v[0]} source ${k}`);
       for (const [k, t] of [...(n.sides?.views || []).flatMap((w) => w.old), ...(n.old || [])])
         assert.ok(OLD_BOOKS[k] && t, `${key}:${n.v[0]} ${k}`);
       assert.ok(

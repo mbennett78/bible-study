@@ -21,8 +21,8 @@ import {
   studyGuide,
 } from "../content/devotionals.js";
 import { $, esc } from "../core/dom.js";
-import { PATH_BY_ID } from "../core/paths.js";
 import { store } from "../core/store.js";
+import { setOf } from "../core/study-sets.js";
 import { copyTo, hasAnswer, hideJustWritten, questionHtml, wireAnswer } from "./answer-box.js";
 import { undoLine } from "./delete-line.js";
 import {
@@ -34,8 +34,9 @@ import {
   lookHere,
   looksLine,
 } from "./group-devotional.js";
-import { journalLocked } from "./journal-lock.js";
+import { entryLocked } from "./journal-lock.js";
 import { unlockButton } from "./journal.js";
+import { drawLockPart } from "./lock-part.js";
 import { keyRef } from "./my-reading.js";
 import { goPassage } from "./open-passages.js";
 import { showBeside, showPassageBeside } from "./read-modes.js";
@@ -55,6 +56,10 @@ export const answersOn = (ref) =>
     .allEntries()
     .filter((e) => e.kind === "devotion" && !e.walk && (e.part || e.ref) === ref)
     .reverse();
+
+// The ones that may be shown right now, and whether any are waiting for the passcode.
+export const openAnswersOn = (ref) => answersOn(ref).filter((e) => !entryLocked(e));
+export const someLocked = (ref) => answersOn(ref).some(entryLocked);
 
 // What every saved answer says about where it belongs. An answer about a part of a study is also filed under
 // the chapter its verse is from, so the lists of notes can name a passage. "study" is the study they were on
@@ -244,6 +249,7 @@ const allAsks = (d) => [
 // showEnding hides what doesn't apply.
 const ENDING = `<p class="dv-done" role="status" hidden><b>✓ Finished</b><button type="button" data-dv-undone>↩ Undo</button></p>
     <button type="button" class="dv-finish" data-dv-done>✓ I've finished this one</button>
+    <div data-lock-line></div>
     <details class="dv-keep" hidden><summary>All my answers here: copy or delete</summary>
       <button type="button" data-dv-copy="day">✎ Add to my Journal</button><button type="button" data-dv-copy="note">📝 Add to my Notes</button><button type="button" class="dv-trash" data-dv-clear>🗑 Delete them all</button><button type="button" class="wr-gone" data-dv-clear-yes hidden>Yes, delete them all</button><p role="status" class="dv-copied"></p></details>`;
 
@@ -255,15 +261,22 @@ function showEnding(host, ref) {
   const done = statusOf(ref) === "done";
   end.querySelector(".dv-done").hidden = !done;
   end.querySelector(".dv-finish").hidden = done;
-  end.querySelector(".dv-keep").hidden = journalLocked() || !answersOn(ref).length;
+  end.querySelector(".dv-keep").hidden = someLocked(ref) || !answersOn(ref).length;
+  // A chapter inside a group isn't a whole part of the study, so the question waits for the end of the group.
+  const set = setOf(answersOn(ref)[0] || filedUnder(ref)),
+    whole = ref.startsWith("part:") || set.study === "other";
+  drawLockPart(end.querySelector("[data-lock-line]"), whole ? [set] : [], {
+    finished: done,
+    changed: renderDevotional,
+  });
 }
 
 // The whole devotional for one chapter. "close" adds a row on top with Quick check and an ✕, for the card
 // under the chapter; the split screen has its own.
-function devotionalHtml(ref, d, { close, locked }) {
+function devotionalHtml(ref, d, { close }) {
   const asks = allAsks(d).map((ask) => answerId(ref, ask));
   // A question that has been changed since they answered it: their answer still shows, with the old words.
-  const earlier = locked ? [] : answersOn(ref).filter((e) => !asks.includes(e.id));
+  const earlier = openAnswersOn(ref).filter((e) => !asks.includes(e.id));
   const show = (x) => questionHtml(ref, x);
   return `${
     close
@@ -273,7 +286,7 @@ function devotionalHtml(ref, d, { close, locked }) {
       : ""
   }
     <p class="muted dv-say">On your own or with others. Think it over, talk about it, or write. Skip any you like.</p>
-    ${locked && answersOn(ref).length ? `<div data-dv-lock></div>` : ""}
+    ${someLocked(ref) ? `<div data-dv-lock></div>` : ""}
     ${d.focus ? focusHtml(ref, d, show) : `${shortHtml(ref, d, show)}${studyHtml(ref, d, show, close)}`}
     ${earlier.length ? `<h3>Your earlier answers</h3>${earlier.map((e) => show({ ask: e.title })).join("")}` : ""}
     <details class="dv-extra"><summary>${d.extra ? "More questions, if you'd like them" : "Go further"}</summary>${(d.extra || []).map(show).join("")}
@@ -299,11 +312,10 @@ export function drawDevotional(host, ref, { close = false, onChange = () => {} }
     host.innerHTML = `<p class="muted dv-say">There isn't a devotional for ${esc(keyRef(ref).name)} yet. You can still write about it: pick My notes or My journal in the list above.</p>`;
     return;
   }
-  const locked = journalLocked();
   // Drawing it again (after a skip, say) leaves everything that was unfolded as it was.
   const folds = () => [...host.querySelectorAll("details")],
     wasOpen = folds().map((x) => x.open);
-  host.innerHTML = devotionalHtml(ref, d, { close, locked });
+  host.innerHTML = devotionalHtml(ref, d, { close });
   if (sameOne) folds().forEach((x, i) => (x.open = Boolean(wasOpen[i])));
   host.querySelector("[data-dv-lock]")?.replaceWith(unlockButton("journal"));
   host.querySelector('[data-dv="check"]')?.addEventListener("click", () => $("#triviaBtn").click());
@@ -441,7 +453,7 @@ function showHint() {
     d = devotionalFor(book, chapter);
   if (!d) return;
   const status = statusOf(ref),
-    n = journalLocked() ? 0 : answersOn(ref).length,
+    n = openAnswersOn(ref).length,
     saved = n ? ` · ${n} answer${n === 1 ? "" : "s"} saved` : "";
   $("#devotionBox").dataset.status = status;
   $("#devotionHint").textContent = {
@@ -458,12 +470,15 @@ function closeCard() {
   $("#devotionBox").scrollIntoView({ block: "center" });
 }
 
-// The quiet line for someone on a study path: which chapters go together, and when the questions come.
+// What a study's devotional is for.
+const CONNECTS = "It connects these chapters to the rest of the Bible and to your life.";
+
+// The quiet line for someone on a study path, until the group's last chapter: when the devotional comes.
 function showGroupLine(group, chapter) {
   const line = $("#groupLine");
   line.hidden = !group || chapter === group.last;
   if (!line.hidden)
-    line.innerHTML = `<span aria-hidden="true">💭</span> <span><strong>${esc(group.name)}</strong> go together. ${lookHere(group.book, chapter) ? "Their questions" : "Questions"} come after chapter ${group.last}.</span>`;
+    line.innerHTML = `<span class="tool-icon" aria-hidden="true">💭</span><span><strong>${lookHere(group.book, chapter) ? "Next devotional" : "Devotional"}</strong><small>Comes after chapter ${group.last}. ${CONNECTS}</small></span>`;
 }
 
 // The group whose questions come after this chapter, or null.
@@ -503,9 +518,8 @@ async function showGroup(inner, group) {
   const hint = () => {
     const status = groupStatus(group);
     box.dataset.status = status;
-    $("#devotionHint").textContent = `${PATH_BY_ID[group.path].title} · ${group.name}: ${
-      { done: "Finished ✓", started: "Started" }[status] || `${groupCount(group)} questions to think about`
-    }`;
+    $("#devotionHint").textContent =
+      { done: "Finished ✓", started: "Started" }[status] || `${groupCount(group)} questions. ${CONNECTS}`;
   };
   delete inner.dataset.devotional;
   drawGroup(inner, group, { onChange: hint, onCheck: () => $("#triviaBtn").click(), onClose: closeCard });
