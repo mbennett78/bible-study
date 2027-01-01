@@ -38,11 +38,12 @@ try {
           last: { book: "JHN", chapter: 3 },
         }),
       );
-      // A copy saved 40 days ago is past the 30-day limit.
+      // A copy saved 40 days ago is past the 30-day limit. It's a chapter that is never the verse for the day,
+      // since Home would save that one again (Genesis 1 on January 1).
       localStorage.setItem(
         "bible-study:recent",
         JSON.stringify([
-          { id: "NASB-nasb95:GEN.1", at: Date.now() - 40 * 864e5, html: "<p>old</p>", copyright: "" },
+          { id: "NASB-nasb95:1CH.1", at: Date.now() - 40 * 864e5, html: "<p>old</p>", copyright: "" },
         ]),
       );
     }
@@ -62,7 +63,7 @@ try {
     saved.includes("NASB-nasb95:JHN.4") && saved.includes("NASB-nasb95:JHN.5"),
     saved.join(", "),
   );
-  check("the copy past 30 days is dropped", !saved.includes("NASB-nasb95:GEN.1"), saved.join(", "));
+  check("the copy past 30 days is dropped", !saved.includes("NASB-nasb95:1CH.1"), saved.join(", "));
   // No signal: John 4 still opens.
   await ctx.setOffline(true);
   await page.evaluate(() => document.querySelector("#topNext").click());
