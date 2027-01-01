@@ -23,8 +23,8 @@ const allQuestions = () => [
 const share = (n) => (n <= 4 ? n : n <= 8 ? Math.ceil(n / 2) : 4);
 
 // Chooses a Quick check round. Nothing comes back without the reader asking for it:
-//   "new"    questions on this chapter they haven't had, plus one to look back on from a chapter
-//            they've read. Empty when every question here has been asked.
+//   "new"    questions on this chapter they haven't had, plus one or two to look back on from
+//            chapters they've read. Empty when every question here has been asked.
 //   "others" questions they haven't had from other chapters they've read, or from earlier in
 //            this book when no others are marked as read.
 //   "again"  this chapter's questions once more, longest ago first.
@@ -57,7 +57,7 @@ export function planRound({ current, isRead, asked = [], mode = "new" }) {
       .slice(0, 5);
   } else {
     picks = fresh.slice(0, share(fresh.length));
-    if (picks.length) picks.push(...read.slice(0, 1));
+    if (picks.length) picks.push(...read.slice(0, picks.length > 3 ? 1 : 2)); // five at most
   }
   const taken = new Set(picks.map((q) => q.id));
   return {

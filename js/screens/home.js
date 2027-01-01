@@ -17,6 +17,7 @@ import { openChapter, sanitize } from "./reader.js";
 import { seasonPrayerHtml } from "./seasonal-prayers.js";
 import { SETUP_STEPS, openSetup, setupSet, setupState } from "./setup.js";
 import { nextUnread, renderPath, updatePathBits } from "./study-paths.js";
+import { welcomeDue } from "./study-welcome.js";
 
 /* ---------- Home: the four study paths ---------- */
 export const PATH_ICONS = {
@@ -66,7 +67,7 @@ export function wirePathCards(root) {
       updatePathBits();
       renderMargin();
       const next = nextUnread(id);
-      if ((wasActive || b.dataset.readNow) && next) {
+      if ((wasActive || b.dataset.readNow) && next && !welcomeDue(id)) {
         if (!wasActive) {
           renderPath(); // so ‹ Bible study comes back to the study they started
           window.scrollTo(0, 0);

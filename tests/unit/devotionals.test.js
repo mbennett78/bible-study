@@ -14,6 +14,7 @@ import {
   loadParts,
   partKey,
 } from "../../js/content/devotionals.js";
+import { checkGuide } from "./guide.js";
 
 const words = (t) => t.split(/\s+/).length;
 
@@ -137,25 +138,28 @@ test("every part of every study has a devotional, and none is left over", async 
           here.has(f.at) && f.heading && f.title && f.quote && /^\d+-\d+$/.test(f.verses),
           `${at}: focus`,
         );
-        assert.ok(f.asks.length >= 3 && f.asks.length <= 4, `${at}: focus: three or four questions`);
-        assert.ok(words(f.read) <= 80, `${at}: focus: the reading is too long`);
-        assert.ok(f.live.try && f.live.pray, `${at}: focus: one thing to try, one to pray`);
-        if (f.outside) {
-          assert.ok(
-            f.outside.before <= f.asks.length && f.outside.title,
-            `${at}: focus: which question it is for`,
-          );
-          assert.ok(
-            words(f.outside.read) <= 70 && f.outside.from.length,
-            `${at}: focus: short, with its source`,
-          );
-          if (f.outside.more)
+        if (f.connect) checkGuide(f, at);
+        else {
+          assert.ok(f.asks.length >= 3 && f.asks.length <= 4, `${at}: focus: three or four questions`);
+          assert.ok(words(f.read) <= 80, `${at}: focus: the reading is too long`);
+          assert.ok(f.live.try && f.live.pray, `${at}: focus: one thing to try, one to pray`);
+          if (f.outside) {
             assert.ok(
-              words(f.outside.more) <= 85 && f.outside.by && words(f.outside.by) <= 25,
-              `${at}: focus: more from the source, and who they are`,
+              f.outside.before <= f.asks.length && f.outside.title,
+              `${at}: focus: which question it is for`,
             );
-          for (const x of f.outside.from)
-            assert.ok(x.who && x.url.startsWith("https://"), `${at}: focus: a source`);
+            assert.ok(
+              words(f.outside.read) <= 70 && f.outside.from.length,
+              `${at}: focus: short, with its source`,
+            );
+            if (f.outside.more)
+              assert.ok(
+                words(f.outside.more) <= 85 && f.outside.by && words(f.outside.by) <= 25,
+                `${at}: focus: more from the source, and who they are`,
+              );
+            for (const x of f.outside.from)
+              assert.ok(x.who && x.url.startsWith("https://"), `${at}: focus: a source`);
+          }
         }
       }
       if (d.parts) {

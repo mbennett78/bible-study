@@ -1,26 +1,30 @@
 // Rahab's house in the city wall (Joshua 2:15-21): the men go down a rope from her window at night, and
 // later a red cord hangs there.
 import { backdrop, paint, put, someone } from "./picture-book.js";
-import { fromTo, timeline, walking } from "./real-motion.js";
+import { fromTo, timeline } from "./real-motion.js";
 import { WALL_X, wallWindow } from "./paul-meets-jesus.js";
 
 const still = { loop: "" };
 const DOWN = 14;
 const [HIGH, LOW] = [150, 192];
-const HE = WALL_X - 27; // his open hand is on the rope
+const HE = WALL_X - 15; // both his hands are around the rope
 const rope = (color, wide) => `<path d="M${WALL_X} 62 C ${WALL_X - 3} 100, ${WALL_X + 3} 140, ${WALL_X} 184" fill="none" stroke="${color}" stroke-width="${wide}" stroke-linecap="round"/>`;
+
+// Hand under hand, with a short rest at each grip.
+const climbs = (name) => put(name, HE, HIGH, 92, { ...still, shade: false, pace: "linear", held: [0, LOW - HIGH], at: timeline(DOWN)([0, ...fromTo(0.8, 9, 30), DOWN], (t) => {
+  const s = Math.max(0, Math.min(1, (t - 0.8) / 8.2));
+  return [0, (LOW - HIGH) * (s - Math.sin(s * 5 * 2 * Math.PI) / (5 * 2 * Math.PI))];
+}) });
 
 export const downTheRope = () => ({
   seconds: DOWN,
   parts: [
     backdrop("city_wall_night"),
-    // The first man is down already and keeps watch; the second comes down hand over hand, and steps away.
+    // The first man is down already and keeps watch while the second comes down.
     someone("man_green", 262, { size: 104, flip: true }),
-    walking(DOWN, [put("spy_blue", HE, HIGH, 92, { ...still, shade: false, pace: "linear", held: [0, LOW - HIGH], at: timeline(DOWN)([0, ...fromTo(0.8, 7, 24), DOWN], (t) => {
-      const s = Math.max(0, Math.min(1, (t - 0.8) / 6.2));
-      return [0, (LOW - HIGH) * (s - Math.sin(s * 5 * 2 * Math.PI) / (5 * 2 * Math.PI))];
-    }) })], [[0, HE, LOW], [8, HE, LOW], [10.8, 184, LOW]], { step: 0.5, hop: 1.6, held: [184 - HE, 0] }),
+    climbs("spy_blue_climbs"),
     paint(rope("#5a3a1c", 4.4) + rope("#d3a566", 2.6)),
+    climbs("hands_gripping"),
     ...wallWindow(put("rahab_worried", WALL_X, 98, 84, { loop: "breathe", shade: false })),
   ],
 });

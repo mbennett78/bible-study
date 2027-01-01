@@ -1129,7 +1129,7 @@ const lazarus = (chapter) =>
           backdrop("flat_roof_home"),
           someone("jesus", 76, { size: 112 }),
           someone("lazarus_alive_joyful", 180, { size: 114, hops: true }),
-          put("martha_serving", 262, 188, 112, { flip: true, hops: true, start: 3 }),
+          put("martha_glad", 262, 188, 112, { flip: true, hops: true, start: 3 }),
           someone("mary_of_bethany_listening", 322, { size: 108, flip: true }),
         ],
       },

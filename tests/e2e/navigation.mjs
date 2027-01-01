@@ -34,6 +34,7 @@ try {
           apiBibleKey: "k",
           nasbBibleId: "x",
           setup: { done: true },
+          studyWelcomed: { general: "2099", chronological: "2099", themes: "2099", audience: "2099" },
           activePath: "general",
           pathRead: { general: { "GEN.1": "2026-11-20T00:00:00Z", "GEN.2": "2026-11-21T00:00:00Z" } },
           last: { book: "PSA", chapter: 23 },

@@ -474,3 +474,8 @@ export async function fakeRecordings(ctx) {
   });
   return site;
 }
+
+// For tests about something else: someone who has already seen the welcome to all four Bible studies.
+export const WELCOMED = Object.fromEntries(
+  ["general", "chronological", "themes", "audience"].map((id) => [id, "2099-01-01T00:00:00.000Z"]),
+);

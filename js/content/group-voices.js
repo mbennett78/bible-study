@@ -12,177 +12,364 @@ export const GROUP_VOICES = {
   // Walking Through Time: history and the world back then, and what has changed.
   chronological: {
     "GEN.4": {
-      outside: {
-        title: "Where the two rivers meet",
-        read: "Genesis 2 names the Tigris and the Euphrates among Eden's rivers. In southern Iraq, those two feed what was once the largest wetland in Eurasia. Late in the last century most of it was drained. An engineer named Azzam Alwash set out to help bring the water back.",
-        more: "When this article was first printed, in 2004, about 40 percent of the marshes had been flooded again, and tens of thousands of people had returned. It was far from finished. Dams upstream held back much of the water, and what there was could be too salty to drink. Alwash didn't expect to get everything back. He called his project Eden Again. The Bible doesn't tell us where the garden was, only that these rivers were part of its story.",
-        by: "Azzam Alwash worked as an engineer in Los Angeles. He and his wife, Suzie, started Eden Again in 2001.",
-        from: [{ who: "Pat McDonnell Iwair, AramcoWorld, first printed May 2004", url: "https://aramcoworld.com/articles/2023/reviving-eden" }],
+      guide: {
+        heading: "Along the way",
+        at: "GEN.2",
+        verses: "8-15",
+        title: "A garden between rivers",
+        quote: "Now a river flowed out of Eden to water the garden",
+        read: "The first four chapters of Genesis cover the beginning of the world, the first people, and the first family. This study goes through the Bible in the order that things happened, so our walk through time starts here.\nGenesis doesn't give a date for any of this, and Christians have understood the timing in different ways. It does give us some place names. It says that a river flowed out of Eden and divided into four. Two of those four have names that you can still find on a map, the Tigris and the Euphrates, which run through Iraq today. Nobody knows where the garden was.\nAs you look back over these chapters, notice how much of the story is about the land. God plants a garden and puts the man there to take care of it. After Adam and Eve disobey Him, the ground becomes hard to work, and they have to leave. Their son Cain is a farmer. After he kills his brother, God tells him that the ground will no longer grow crops for him.",
+        asks: [
+          ["Look closely", "Read Genesis 2:15 and then 3:17–19. How does Adam's work change?"],
+          ["Then and now", "What place have you lost, or watched change, that you wish you could have back?"],
+          ["Compare", "What did the garden in Genesis 2 have that you find again in Revelation 22?"],
+          ["Look again", "What do you see in Revelation 22 that the garden didn't have?"],
+          [
+            "Pull it together",
+            "From what you've read so far, what has gone wrong that the rest of the story will need to put right?",
+            "The Bible has a long way to go between these two chapters, and this study will take you through all of it.",
+          ],
+        ],
+        outside: {
+          before: 2,
+          title: "Bringing back the water",
+          read: "The Tigris and the Euphrates come together in southern Iraq. For thousands of years they fed a huge wetland there, and the people who lived in it built their houses out of reeds, traveled in slim boats, fished, and kept water buffalo. In the 1990s Saddam Hussein's government drained the marshes on purpose, because rebels could hide in the reeds. An estimated 250,000 people were killed or scattered.",
+          more: "Azzam Alwash had loved the marshes since his father took him there as a boy. By then he was an engineer in Los Angeles. In 2001 he and his wife, Suzie, started a project to bring the water back, and they called it Eden Again. By 2004, when this article was first printed, about 40 percent of the marshes had been flooded again. Thousands of families had come home, and the reeds were growing.\nIt wasn't simple. Dams upstream held back much of the water, and a lot of what did arrive was salty. “We can never expect to restore all the original wetlands,” Alwash said. The article isn't about the garden in the Bible. It does show what it is like for people to lose a place like that, and how hard some will work to get part of it back.",
+          by: "Azzam Alwash is an engineer who grew up in Iraq and moved to the United States.",
+          from: [
+            {
+              who: "Pat McDonnell Iwair, AramcoWorld, first printed May 2004",
+              url: "https://aramcoworld.com/articles/2023/reviving-eden",
+            },
+          ],
+        },
+        connect: {
+          before: 3,
+          at: "REV.22",
+          verses: "1-5",
+          title: "The river at the end of the Bible",
+          read: "The Bible starts with a garden, a river and a tree of life, and it comes back to them on its last page. In Revelation 22, John sees a river as clear as crystal, flowing from the throne of God through the middle of a city. The tree of life grows on both sides of it, and its leaves are “for the healing of the nations.”\nJohn says that there will no longer be any curse. In Genesis 3, Adam and Eve hid from God. Here, His people will see His face.",
+        },
+        live: {
+          try: "Take care of one small piece of ground this week: a pot, a yard, a stretch of sidewalk.",
+          pray: "Tell God about a place or a time that you miss. Thank Him for one good thing that you had there.",
+        },
+        side: {
+          before: 5,
+          title: "The first garden and the last",
+          read: "At the beginning there is a garden, and people are sent away from it. The ground is under a curse, and the way to the tree of life is guarded. At the end the tree is back, the curse is gone, and God's people see His face.\nThe two aren't exactly the same. The story starts with two people in a garden, and it ends with a city that is full of people from every nation. God doesn't only put things back the way they were. He brings them to something bigger. Everything between those two pages is the story of how He does it.",
+        },
       },
-      asks: [
-        [
-          "Then and now",
-          "In Genesis 2:15 the man is put in the garden “to cultivate and keep it.” In 3:23 he is sent out to work the ground. What has changed between those two verses, and what is still the same?",
-        ],
-        [
-          "Connect it",
-          "Alwash worked on something he knew he couldn't fully restore. What makes that kind of work worth doing? Where do you see hope for something broken in Genesis 3 and 4?",
-        ],
-      ],
-      live: "Take care of one small piece of ground this week: a pot, a yard, a stretch of sidewalk.",
     },
     "GEN.9": {
-      outside: {
-        title: "A flood story on a clay tablet",
-        read: "Irving Finkel of the British Museum translated a clay tablet from Mesopotamia that is about 4,000 years old. It tells of a great flood too. It gives building instructions for a boat, and it has animals going aboard two by two. That boat, though, is round.",
-        more: "Finkel wrote a book about it, “The Ark Before Noah,” and engineers planned to build the boat to see if it would float. People explain the likeness in different ways. Some think that one story borrowed from another. Others think that many peoples remembered the same event. The tablet itself doesn't settle it, but it does show how long, and how widely, people have been telling a story like this.",
-        by: "Irving Finkel was an assistant keeper at the British Museum, in charge of items from the Middle East.",
-        from: [
-          {
-            who: "Sam Lane, PBS NewsHour, January 24, 2014",
-            url: "https://www.pbs.org/newshour/world/new-evidence-suggests-noahs-ark-may-have-been-round",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "GEN.6",
+        verses: "5-22",
+        title: "A story told on clay",
+        quote: "But I will establish My covenant with you",
+        read: "Genesis 5 to 9 covers a long stretch of time in a few pages. Chapter 5 goes through ten generations, from Adam to Noah, with the age of each one. Then the story slows down, and it spends four chapters on one man and one flood.\nThese chapters give a lot of detail. We are told how long, wide and high the ark is, what it is coated with, and on which day of which month things happen. We aren't told a year that we could put on a calendar. The ark comes to rest “on the mountains of Ararat,” which is the name of a region, and not of a single peak. Its mountains are in what is now eastern Turkey and the lands beside it.\nIsrael wasn't the only people who told about a great flood. Other flood stories were written down in the land between the Tigris and the Euphrates, and some of those tablets still exist. As you read about them, notice what the stories share. Then look for what only Genesis says.",
+        asks: [
+          ["Look closely", "Read Genesis 6:5–13. What reasons does Genesis give for the flood?"],
+          ["Weigh it", "The two flood stories share some details and not others. Which difference stands out the most to you, and why?"],
+          ["Look again", "Who is included in the promise that God makes in Genesis 9:8–17?"],
+          ["Compare", "Why do you think Isaiah reminded his people of Noah, of all the stories he could have chosen?"],
+          [
+            "Then and now",
+            "What story does your own family keep telling?",
+            "Isaiah's readers had been handed the story of Noah by people who lived long before them.",
+          ],
         ],
+        outside: {
+          before: 2,
+          title: "The tablet that called for a round boat",
+          read: "In 1985 a man brought a clay tablet to the British Museum. Irving Finkel, who reads the ancient writing on such tablets, saw that it came from a flood story. It was more than twenty years before he was able to study it closely. It is almost 4,000 years old, and it gives directions for building a boat.",
+          more: "That boat is round. It's a giant version of the coracle, a kind of basket boat that people used on the rivers of Iraq for thousands of years. The animals go aboard “two by two,” the same as in Genesis. Other tablets tell of birds being sent out, and of a boat that comes to rest on a mountain.\nThe stories also differ. Shalom Holtz, a Bible professor, compares Genesis with a Babylonian story called Atrahasis. In that one, the gods send the flood because there are too many people and the noise keeps them awake. Afterward they make sure that fewer people are born. In Genesis the trouble is violence, and afterward God blesses the family and tells them to fill the earth. Scholars explain the likeness in different ways, and the tablets don't settle it.",
+          by: "Irving Finkel worked with ancient tablets at the British Museum. Shalom Holtz writes about the Bible and the world around it.",
+          from: [
+            {
+              who: "Jill Lawless, Associated Press, in The Times of Israel, January 24, 2014",
+              url: "https://www.timesofisrael.com/british-museum-prototype-for-noahs-ark-was-round/",
+            },
+            {
+              who: "Maclean's, April 25, 2014",
+              url: "https://www.macleans.ca/culture/books/an-ark-story-before-noah/",
+            },
+            {
+              who: "Shalom E. Holtz, TheTorah.com, October 19, 2014",
+              url: "https://www.thetorah.com/article/the-flood-story-in-its-ancient-near-eastern-context",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ISA.54",
+          verses: "4-10",
+          title: "“Like the days of Noah”",
+          read: "Many centuries after Noah, the people of Israel lost their city and their temple, and many were carried off to Babylon. This part of Isaiah speaks to people in that kind of sorrow. They wondered whether God was finished with them.\nGod answers by reaching back to the flood. “For to Me this is like the days of Noah,” He says, “when I swore that the waters of Noah would never again cover the earth.” Then He makes them another promise. Even if the mountains were removed and the hills were shaken, His loving devotion would not depart from them.",
+        },
+        live: {
+          try: "Ask an older relative for a story that was handed down to them, and write it down.",
+          pray: "Thank God for one promise in the Bible that people have been holding on to since long before you were born.",
+        },
+        side: {
+          before: 5,
+          title: "What the promise is for",
+          read: "In the Babylonian story, the people survive, but the gods still want fewer of them. In Genesis, God is the one who comes to people with a promise, and He makes it to every living creature.\nHundreds of years later, Isaiah could point to that promise as proof. The flood had never come back, and so his people could trust God with the trouble that they were in. That is one reason the Bible keeps telling its old stories. They aren't only about what happened. They show people in a new time what God is like.",
+        },
       },
-      asks: [
-        [
-          "Weigh it",
-          "Two old flood stories share some details and differ in others. What would you want to know before deciding how they are related?",
-        ],
-        [
-          "Look closely",
-          "Read Genesis 6:5–8 and 9:8–17 again. What does Genesis want you to know about why the flood came, and about what God promised afterward?",
-        ],
-      ],
-      live: "Ask someone in your family for a story that has been handed down. Notice which details everybody keeps.",
     },
     "GEN.11": {
-      outside: {
-        title: "Kings who signed their bricks",
-        read: "The builders in Genesis 11 bake bricks and want to make a name for themselves. Kings in that same part of the world really did have their names pressed into bricks. In 2023, researchers studied 32 of them from Mesopotamia, some from the time of Nebuchadnezzar.",
-        more: "They weren't after the names alone. Clay holds tiny grains of iron oxide, and when a brick is fired, they keep a record of the earth's magnetic field that day. The king's name tells roughly when that was. So bricks that were meant to make a king remembered now help scientists learn how the earth itself has changed, and help them date other things that were baked in a fire.",
-        by: "The study was led by Matthew Howland of Wichita State University, with researchers in London and California.",
-        from: [
-          {
-            who: "University College London, December 19, 2023",
-            url: "https://www.ucl.ac.uk/news/2023/dec/mesopotamian-bricks-unveil-strength-earths-ancient-magnetic-field",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "GEN.11",
+        verses: "1-9",
+        title: "Names pressed into clay",
+        quote: "Come, let us make bricks and bake them thoroughly.",
+        read: "Genesis 10 and 11 take us from Noah's family to Abram's. Chapter 10 lists the nations, and some of its names are places that archaeologists have dug up, such as Babylon, Erech and Nineveh. Chapter 11 begins on a plain in Shinar, which is an old name for the land around Babylon.\nThe story notices how people there built things. “So they used brick instead of stone, and tar instead of mortar,” it says. That fits the place. Southern Iraq has plenty of clay and very little stone, and its cities were built of brick. Many of them had a great stepped tower, called a ziggurat. Some readers think that the tower of Babel was one of those. Genesis doesn't say which tower it was, or when it was built.\nAt the end of the chapter, one family leaves the city of Ur and heads for Canaan. The rest of the Bible will follow that family. As you read, notice the difference between a name that people make for themselves and a name that they are given.",
+        asks: [
+          ["Look closely", "Read Genesis 11:1–9 again. How does the ending compare with what the people wanted?"],
+          ["Then and now", "Where do people put their names today, so that they will be remembered?"],
+          ["Compare", "What do Nebuchadnezzar and the builders of Babel have in common?"],
+          ["Look again", "What does Nebuchadnezzar understand at the end of Daniel 4 that he didn't understand on the roof?"],
+          [
+            "Pull it together",
+            "How is the name in Genesis 12:2 different from the name in 11:4?",
+            "A few verses after the tower, God speaks to Abram. “I will make your name great,” He says, “so that you will be a blessing” (12:2).",
+          ],
         ],
+        outside: {
+          before: 2,
+          title: "Kings who signed their bricks",
+          read: "Kings in that part of the world really did put their names on bricks. The name was pressed into the clay before the brick was baked. In 2023, a team led by Matthew Howland studied 32 of these bricks. Some of them carry the name of Nebuchadnezzar, the king of Babylon who destroyed Jerusalem.",
+          more: "The team wasn't interested only in the kings. Clay has tiny grains of iron oxide in it. When a brick is fired, those grains keep a record of what the earth's magnetic field was like at that moment. The name on the brick tells about when the king ruled, so each brick is like a page with a date on it.\nThe bricks showed that the magnetic field in that region was unusually strong between about 1050 and 550 BC, and nobody is sure why. What the team learned can also help to date other things that were baked in a fire. The kings wanted to be remembered for what they built. Their bricks ended up being useful in a way that they never could have imagined.",
+          by: "Matthew Howland is an archaeologist. He worked with researchers in London and California.",
+          from: [
+            {
+              who: "University College London, December 19, 2023",
+              url: "https://www.ucl.ac.uk/news/2023/dec/mesopotamian-bricks-unveil-strength-earths-ancient-magnetic-field",
+            },
+          ],
+        },
+        connect: {
+          before: 3,
+          at: "DAN.4",
+          verses: "28-37",
+          title: "A king on his roof",
+          read: "This is the same Nebuchadnezzar whose name is on the bricks. One day he was walking on the roof of his palace and looking out over the city. “Is this not Babylon the Great, which I myself have built,” he said, “by the might of my power and for the glory of my majesty?”\nBefore he had finished speaking, a voice from heaven told him that the kingdom had been taken from him. He lost his mind, and he lived outside and ate grass like an ox. In the end he looked up to heaven, and his mind came back to him. He got his throne back, too, but he had something different to say from it.",
+        },
+        live: {
+          try: "Do one good thing this week, and don't tell anyone that it was you.",
+          pray: "Thank God for the people who built things you use every day and whose names you will never know.",
+        },
+        side: {
+          before: 5,
+          title: "A name you make, or a name you're given",
+          read: "The builders and Nebuchadnezzar say nearly the same thing. They talk about what they have built, and they say that it's for their own name and glory. The builders end up scattered, and the king ends up in a field.\nNebuchadnezzar's story goes on, though. He looks up to heaven, and he praises God as the One whose kingdom really does last. He was right. His great city fell into ruins, and today we read his name on broken bricks.",
+        },
       },
-      asks: [
-        [
-          "Then and now",
-          "The kings got their wish, and we still know some of their names. Besides a name, what would you want people to remember about you?",
-        ],
-        [
-          "Connect it",
-          "Compare “make a name for ourselves” in Genesis 11:4 with God's words to Abram in 12:2. Who gives the name in each one, and what is it for?",
-        ],
-      ],
-      live: "Do one good thing this week and leave your name off it.",
     },
     "JOB.3": {
-      outside: {
-        title: "Another man who asked why",
-        read: "Job wasn't the only one in the ancient world to ask why good people suffer. A poem from Mesopotamia tells of a wealthy official who falls ill. He prays, and his gods don't answer. His heirs carry off his belongings while he is still alive.",
-        more: "In the end he is healed, and he praises the god Marduk. Joshua J. Mark points out what the two works share: a man who hasn't earned his trouble, and who won't curse his god. He also quotes the scholar Samuel Noah Kramer, who thought the older poem “in no way compares” with Job in breadth, but valued it as an early attempt to put human suffering into words.",
-        by: "Joshua J. Mark writes for World History Encyclopedia, a free history site.",
-        from: [
-          {
-            who: "Joshua J. Mark, World History Encyclopedia, January 20, 2023",
-            url: "https://www.worldhistory.org/article/226/the-ludlul-bel-nimeqi---not-merely-a-babylonian-jo/",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "JOB.1",
+        verses: "13-22",
+        title: "A man who asked why",
+        quote: "The LORD gave, and the LORD has taken away. Blessed be the name of the LORD.",
+        read: "After Genesis 11, this study turns to the book of Job. The book doesn't say when Job lived. Many readers place him around the time of Abraham, because his wealth is counted in animals and servants, he lives a very long time, and he offers sacrifices for his own family, without a priest. Scholars have suggested many different dates for when the book was written.\nChapters 1 to 3 tell what happens to him. Job is a good man, and the Bible says so three times. In one day he loses his animals, his servants, and all ten of his children. Then he loses his health. The reader hears a conversation in heaven about it. Job never does.\nAt first he grieves and worships. Three friends come, and they sit on the ground with him for seven days without a word. Then Job speaks, and it all pours out. He wishes that he had never been born. As you read, notice that the Bible doesn't hurry him, and that it keeps every word he says.",
+        asks: [
+          ["Look closely", "Read Job 1:20–22 and 2:11–13. What do Job and his friends do before anyone tries to explain anything?"],
+          ["Then and now", "People have asked why good people suffer for as long as there has been writing. Where do you hear that question today?"],
+          ["Think it through", "How does knowing what was said in heaven change the way you read Job's words in chapter 3?"],
+          ["Compare", "James remembers Job for his perseverance. After reading chapter 3, what do you think perseverance can look like?"],
+          [
+            "Your own life",
+            "What question would you ask God, if you knew that He wouldn't be angry with you for asking?",
+            "If you feel the way Job does in chapter 3, please don't carry it alone. Call or text someone you trust today. In the United States you can call or text 988 at any hour.",
+          ],
         ],
+        outside: {
+          before: 2,
+          title: "Another man who asked why",
+          read: "Job wasn't the only one in the ancient world to ask this question. A poem from Mesopotamia tells of an important official who falls ill, though he has been faithful to his gods. He prays, and they don't answer. The experts can't help him. His heirs carry off his belongings while he is still alive.",
+          more: "The poem was told and retold for a very long time. There is a short version in Sumerian and a much longer one in Babylonian, with about 480 lines. In the end the god Marduk sends someone to heal the man, and he gives praise.\nJoshua J. Mark, who writes about ancient history, points out what the poem shares with Job. Neither man has earned his trouble, and neither one will curse his god. The scholar Samuel Noah Kramer called the older version “man's first recorded attempt” to deal with human suffering. There are differences, too. Job isn't told at the end why it happened. And in Job there is one God, who made everything, and Job speaks straight to Him.",
+          by: "Joshua J. Mark writes for World History Encyclopedia, a free history site.",
+          from: [
+            {
+              who: "Joshua J. Mark, World History Encyclopedia, January 20, 2023",
+              url: "https://www.worldhistory.org/article/226/the-ludlul-bel-nimeqi---not-merely-a-babylonian-jo/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JAS.5",
+          verses: "7-11",
+          title: "How Job was remembered",
+          read: "Many centuries later, James writes to Christians who are having a hard time. He tells them to be patient, and he gives them the picture of a farmer, who has to wait for the rain and can't hurry the crop.\nThen he reminds them of someone they already know. “You have heard of Job's perseverance,” he says, “and have seen the outcome from the Lord. The Lord is full of compassion and mercy.” James knew the whole story, with the terrible day, the long silence, and the bitter words. The word he chose for Job was perseverance.",
+        },
+        side: {
+          before: 5,
+          title: "What it means to hold on",
+          read: "We might think that a person of strong faith would never talk the way that Job does in chapter 3. But James looks back at that same man and holds him up as an example.\nSo holding on to God doesn't mean staying calm, and it doesn't mean pretending. Job weeps, he complains, and he asks why again and again. What he doesn't do is walk away. He keeps on bringing it to God. That is the response to learn from him.\nHis friends show us something, too. For seven days they do the best thing that they will do in the whole book. They come, they sit down, and they don't try to explain it.",
+        },
+        live: {
+          try: "Go and sit with someone who is having a hard time, or call them. You don't need to have anything wise to say.",
+          pray: "Tell God one thing that you don't understand. You don't have to tidy it up first.",
+        },
       },
-      asks: [
-        [
-          "Think it through",
-          "We hear what is said in heaven in chapters 1 and 2, and Job never does. How does knowing that change the way you read chapter 3?",
-        ],
-        [
-          "Then and now",
-          "People have asked why the innocent suffer for thousands of years. Where do you hear that question today, and what kind of answer are people hoping for?",
-        ],
-      ],
-      live: "Write down one honest question for God. You don't have to answer it yet.",
     },
     "JOB.7": {
       at: "JOB.4",
-      outside: {
-        title: "A loom that waited 3,500 years",
-        read: "Job says that his days are “swifter than a weaver’s shuttle” (7:6). Archaeologists in Spain have now studied a loom from about 3,500 years ago. A fire brought the building down on top of it, and that is what saved it: pine frame, clay weights and all.",
-        more: "The weights are lighter than usual for that time and place, about 200 grams each. Researchers think that it may have been used for finer cloth, perhaps of wool. Looms are mostly wood and thread, so they hardly ever last. The textile scholar Karina Grömer called it “really remarkable” to find one just as it was standing. Job's words come from a world where everybody knew how fast that shuttle flew.",
-        from: [
-          {
-            who: "Ryley Graham, Smithsonian Magazine, March 24, 2026",
-            url: "https://www.smithsonianmag.com/smart-news/a-bronze-age-loom-sheds-new-light-on-mediterranean-textile-practices-180988426/",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "JOB.6",
+        verses: "14-30",
+        title: "The friend who explained",
+        quote: "A despairing man should have the kindness of his friend",
+        read: "In Job 4 to 7, the silence ends. Eliphaz is the first of the three friends to speak. In those days, wisdom was something that older people gathered by watching life and handed on in sayings, and that is what he does here.\nHe starts out kindly. He reminds Job of the many people that Job has helped. Then he explains. He says that, as far as he has seen, innocent people don't come to ruin, and those who plant trouble harvest it. He tells Job to turn to God, and then everything will be all right. Some of it sounds wise, and other parts of the Bible say similar things. But he is saying it to a man who has just lost ten children and hasn't done anything to deserve it.\nJob's answer is full of things from everyday life in his world, such as a weaver's loom, a caravan looking for water, and a hired man waiting for his pay. As you read, notice what he is asking his friend for.",
+        asks: [
+          ["Look closely", "Read Job 6:14–21. What does Job compare his friends to, and why?"],
+          ["Then and now", "What would you point to today to say how quickly life goes by?"],
+          ["Compare", "How is what Jesus does with Mary different from what Eliphaz does with Job?"],
+          ["Your own life", "When you were hurting, what did someone say or do that helped?"],
+          ["Take a step", "Who do you know that needs company more than answers?", "You may not be able to fix it, and that's all right."],
         ],
+        outside: {
+          before: 2,
+          title: "A loom that waited 3,500 years",
+          read: "Job says that his days are “swifter than a weaver’s shuttle” (7:6). The shuttle is the piece that carries the thread back and forth across a loom. Archaeologists in Spain have studied a loom that is about 3,500 years old. A fire brought the roof down on it, and that is what saved it.",
+          more: "Looms are mostly wood and thread, so they hardly ever last. This one still had pieces of its pine frame, its ropes, and the clay weights that pulled the threads tight. The textile scholar Karina Grömer called it “really remarkable” to find one like that.\nIt stood in a space that several homes shared, and the researchers think that families may have worked at it together. That helps us hear Job's words the way that his friends would have. Everybody knew the sound of a loom, and how fast the shuttle flew. They also knew what happened when the thread ran out. In that same verse Job says that his days “come to an end without hope.”",
+          from: [
+            {
+              who: "Ryley Graham, Smithsonian Magazine, March 24, 2026",
+              url: "https://www.smithsonianmag.com/smart-news/a-bronze-age-loom-sheds-new-light-on-mediterranean-textile-practices-180988426/",
+            },
+          ],
+        },
+        connect: {
+          before: 3,
+          at: "JHN.11",
+          verses: "17-37",
+          title: "“Jesus wept”",
+          read: "Lazarus has died, and Jesus comes to see his two sisters. Both of them say the same thing to Him: “Lord, if You had been here, my brother would not have died.”\nHe doesn't scold either one. Martha wants to talk, and He talks with her about the resurrection. When Mary comes, she falls down at His feet, crying. He doesn't explain anything to her. He is “deeply moved in spirit and troubled,” and He asks where they have laid Lazarus. Then John writes the shortest verse in many of our Bibles: “Jesus wept.” In a few minutes He is going to raise Lazarus from the dead. He already knows that, and He cries with them anyway.",
+        },
+        side: {
+          before: 4,
+          title: "Explaining, or staying close",
+          read: "Eliphaz had an answer, and he gave it to a man who needed a friend. He was so sure of how the world works that he couldn't hear that Job was different. At the end of the book, God tells him that he hasn't spoken rightly (42:7).\nJesus really did have the answer, and He still wept first. His is the better way to comfort someone. He paid attention to each sister and gave each of them what she needed.\nThis doesn't make Eliphaz a bad friend in every way. He left his home to come, and he sat on the ground for a week. But when we're with someone who is hurting, it helps to remember which part of his visit did Job some good.",
+        },
+        live: {
+          try: "Ask a friend who is having a hard time, “Do you want advice, or just company?” Then go by the answer.",
+          pray: "Pray for someone who is grieving, by name. Ask God to help you listen well.",
+        },
       },
-      asks: [
-        [
-          "Then and now",
-          "Job reaches for things he sees every day: a shuttle, a breath, streams that dry up (6:15). What would you point to today to say how fast life goes, or how it feels when a friend lets you down?",
-        ],
-        [
-          "Think it through",
-          "Eliphaz speaks in chapters 4 and 5, and Job answers in 6 and 7. What does Job seem to need from his friend? What does he get?",
-        ],
-      ],
-      live: "Ask a friend who is having a hard time, “Do you want advice, or just company?” Then go by the answer.",
     },
     "JOB.11": {
       at: "JOB.9",
-      outside: {
-        title: "The seven sisters have a big family",
-        read: "Job calls God the Maker of the Pleiades (9:9), a little cluster of stars you can still see without a telescope. In November 2025, astronomers reported that it is about 20 times bigger than anyone had thought. They found thousands of its stars scattered across the whole sky.",
-        more: "They worked it out from how fast the stars spin. Young stars turn quickly and older ones slow down, so the spin works like a clock and shows which ones were born together. Andrew Boyle, who led the study, talks about “long-lost siblings.” The report also mentions that these stars appear in the Old Testament. Job looked up at the same cluster and said that God does “great things beyond searching out.”",
-        by: "Andrew Boyle is a graduate student at the University of North Carolina at Chapel Hill.",
-        from: [
-          {
-            who: "University of North Carolina, ScienceDaily, November 16, 2025",
-            url: "https://www.sciencedaily.com/releases/2025/11/251116105945.htm",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "JOB.8",
+        verses: "1-7",
+        title: "“He must have done something”",
+        quote: "if you are pure and upright, even now He will rouse Himself on your behalf",
+        read: "In Job 8 to 11, two more friends take their turn. Bildad speaks in chapter 8, and Zophar speaks in chapter 11. Job answers in between.\nBoth friends are sure of one thing. God is fair, so people get what they deserve. It was a common way to think in the ancient world, and it's easy to see why. It makes life feel safe and orderly. But look at what it leads them to say. Job has lost all ten of his children, and Bildad tells him that they must have sinned. Zophar says that Job is getting off easier than he should.\nYou already know what they don't know. Chapter 1 told you that Job was a good man, and that he didn't bring this on himself. Job knows it, too, and he can't make sense of it. He wishes for a mediator, someone who could stand between him and God and “lay his hand upon us both” (9:33). As you read, notice how sure the friends sound, and what it does to Job.",
+        asks: [
+          ["Look closely", "Read Job 8:1–7 and 11:13–15. What do Bildad and Zophar think Job should do?"],
+          ["Then and now", "Where do you hear people today say that someone must have deserved what happened to them?"],
+          ["Think it through", "How does it protect us to believe that trouble only comes to people who earn it?"],
+          ["Compare", "How is Jesus' answer about the blind man different from Bildad's answer to Job?"],
+          ["Your own life", "What could you say to someone who is suffering, instead of looking for a reason?"],
+          [
+            "Pull it together",
+            "What would it be like to have someone stand between you and God, with a hand on each?",
+            "Job could only wish for a mediator. Many centuries later, 1 Timothy 2:5 says that there is one: “the man Christ Jesus.”",
+          ],
         ],
+        outside: {
+          before: 3,
+          title: "The wish for a fair world",
+          read: "Bildad's idea never went away. In the 1960s a psychologist named Melvin Lerner had people watch someone who seemed to be getting painful electric shocks. They couldn't do anything to stop it. After a while, many of them began to look down on the person who was suffering. The more unfair it seemed, the more they did it.",
+          more: "Lerner thought that this comes from a belief that the world is fair, and that what goes around comes around. The belief isn't all bad. The psychologist Juliana Breines writes that people who hold it tend to be happier. But it can also make us harder on people who are hurting, whether from an accident, an illness, or being poor.\nShe thinks that fear is a big part of it. If a good person can lose everything for no reason, then so could we. It feels safer to find something that they did wrong. She suggests that we notice when we're doing it, and remember that it could have been us. “What the world may lack in justice,” she writes, “we can at least try to make up for in compassion.”",
+          by: "Juliana Breines is a social and health psychologist who has studied self-compassion and stress.",
+          from: [
+            {
+              who: "Juliana Breines, Greater Good, April 8, 2014",
+              url: "https://greatergood.berkeley.edu/article/item/why_do_we_blame_victims",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JHN.9",
+          verses: "1-7",
+          title: "The same question, much later",
+          read: "Hundreds of years after Job was written, people were still thinking the way that Bildad did. Jesus and His disciples pass a man who has been blind since he was born. The disciples ask, “Rabbi, who sinned, this man or his parents, that he was born blind?”\nThey are talking about him as if he were a riddle to solve. Jesus says that neither the man nor his parents sinned to cause this. He says that God's works will be seen in him. Then He stops talking about the man and does something for him. He makes some mud, puts it on the man's eyes, and sends him to wash. The man comes back able to see.",
+        },
+        side: {
+          before: 5,
+          title: "Looking for blame, or helping",
+          read: "Bildad and the disciples start in the same place. They see someone suffering, and they want to know whose fault it is. Bildad decides that he knows, and he makes a grieving father's pain worse. Jesus turns the question down. Then He goes over to the man and helps him.\nJesus' way is the better one. Some trouble does come from what people have done, and the Bible says so in other places. But we usually can't see the reason, and Bildad couldn't, either. At the end of this book, God tells the friends that they were wrong.\nWhat a hurting person needs from us first is not an explanation. It's somebody who will come near and help.",
+        },
+        live: {
+          try: "If you catch yourself wondering what someone did to deserve their trouble, do something kind for them instead.",
+          pray: "Tell God about something that seems unfair to you. Job did, and God listened to every word.",
+        },
       },
-      asks: [
-        ["A way in", "When did you last look up at the stars for a while? What did it do to whatever was on your mind?"],
-        [
-          "Look closely",
-          "Bildad (chapter 8) and Zophar (chapter 11) say many true-sounding things about God. What do they get wrong about Job? How can someone say something true and still hurt a person with it?",
-        ],
-        [
-          "Connect it",
-          "In 9:8–10 God is the One who made the stars, and in 10:8–12 the One who shaped Job by hand. Read Psalm 8:3–4 too. How do those two pictures of God fit together for you?",
-        ],
-        [
-          "Pull it together",
-          "Job says, “Let me know why” (10:2). What is the difference between questioning God and walking away from Him? Which one do you hear in these chapters?",
-        ],
-      ],
-      live: "On a clear winter night, find the Pleiades near Orion. Tell God one thing that you don't understand.",
     },
     "JOB.14": {
-      outside: {
-        title: "A tree from an old seed",
-        read: "“There is hope for a tree,” Job says (14:7). Date seeds about 2,000 years old have been dug up at ancient sites. Two scientists in Israel, Sarah Sallon and Elaine Solowey, planted some to see what would happen. One of them grew. They called the tree Methuselah.",
-        more: "Then they tried seeds from Qumran, where the Dead Sea Scrolls were found, and six more trees came up. Two of those were female, and Methuselah is male. So Sallon hoped that one day they would give fruit, like the dates that people in the Bible ate. Job looks at a tree that sprouts “at the scent of water” and wonders if there is anything like that for him.",
-        by: "Elaine Solowey is a researcher at the Arava Institute of Environmental Studies in Israel.",
-        from: [
-          {
-            who: "NPR, February 6, 2020",
-            url: "https://www.npr.org/sections/thesalt/2020/02/06/803186316/dates-like-jesus-ate-scientists-revive-ancient-trees-from-2-000-year-old-seeds",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "JOB.14",
+        verses: "7-15",
+        title: "Hope for a tree",
+        quote: "For there is hope for a tree: If it is cut down, it will sprout again",
+        read: "Job 12 to 14 is one long answer. Job has listened to all three friends, and he has had enough. He tells them that the wisest thing they could do is to be quiet. He would rather talk to God.\nSo he does. He is angry, and he is worn out, but he doesn't let go. “Though He slay me, I will hope in Him,” he says (13:15). Then he looks around at the world and thinks about how short a life is. A flower comes up and is gone. A tree is different. You can cut it down to the stump, and at the smell of water it will start to grow again.\nJob wonders why it can't be that way for a person. “When a man dies, will he live again?” he asks (14:14). People long before Job had asked it, and we still do. As you read, watch his hope come up and then sink again.",
+        asks: [
+          ["Look closely", "Read Job 14:7–15. Which words sound the most hopeful to you?"],
+          ["Then and now", "What have you seen come back after you thought that it was gone for good?"],
+          ["Compare", "How do Job and Paul each use something that grows to talk about death?"],
+          ["Your own life", "What question do you still carry about someone who has died, or about dying?"],
+          [
+            "Pull it together",
+            "How can a person be honest about sadness and still hold on to hope?",
+            "Job does both in the same chapter, and he does it while he is talking to God.",
+          ],
         ],
+        outside: {
+          before: 2,
+          title: "The seeds that were only sleeping",
+          read: "In the 1960s, people digging at Masada, an old fortress near the Dead Sea, found some date seeds. Many years later, two scientists in Israel, Sarah Sallon and Elaine Solowey, got one of them to grow in 2005. The seed was around 2,000 years old. They named the tree Methuselah, after the oldest man in the Bible.",
+          more: "Methuselah was a male, and a date palm needs a mate to make fruit. So Sallon went looking for more old seeds from the desert, and six of them sprouted. One of those was a female that they called Hannah. In 2020 she was pollinated by Methuselah, and she grew a bunch of 111 dates.\nSallon tasted them. She said that they were drier than the ones we buy, “with a honey aftertaste.” About those old seeds, she said, “they were really just sleeping.”\nThis isn't the same as a person rising from the dead, and Job knew the difference. That is what hurts him. He can see that there's life hidden in a stump. He wants to know if God has hidden anything like that for us.",
+          by: "Sarah Sallon is a doctor and researcher in Jerusalem. Elaine Solowey studies desert plants in southern Israel.",
+          from: [
+            {
+              who: "JNS, September 9, 2020",
+              url: "https://www.jns.org/wire/scientists-pick-and-taste-ancient-dates-for-first-time-since-the-second-temple/",
+            },
+            {
+              who: "ISRAEL21c, by way of JNS, September 21, 2020",
+              url: "https://www.jns.org/feature/scientists-grow-fresh-dates-from-a-6th-bce-seed",
+            },
+          ],
+        },
+        connect: {
+          before: 3,
+          at: "1CO.15",
+          verses: "35-44",
+          title: "What is sown, and what is raised",
+          read: "Paul is writing to Christians in Corinth, and some of them have been saying that the dead don't rise. Earlier in the chapter he tells them why he is sure that they do. Christ died, He was buried, and He was raised, and many people saw Him alive.\nThen somebody asks what a raised body would be like. Paul talks about a seed. What you put in the ground isn't what comes up. A bare grain goes in, and God gives it a body. “What is sown is perishable; it is raised imperishable,” Paul says. “It is sown in weakness; it is raised in power.”",
+        },
+        side: {
+          before: 4,
+          title: "A question and an answer",
+          read: "Job and Paul are looking at the same kind of thing, a plant that comes up where nothing seemed to be alive. Job lived long before Jesus, and all he has is a question. Paul has an answer, because he had seen Jesus alive after He died.\nBut look at what Job does with his question. He doesn't bury it, and he doesn't walk away. He takes it to God, and for a moment he can picture it: “You will call, and I will answer” (14:15). That is the way to follow when we don't have an answer yet. We can keep talking to God.\nWhen we read the two together, Paul's hope is bigger because we know how long people had been asking.",
+        },
+        live: {
+          try: "Plant a seed, or water something that looks past saving. Let it remind you of Job's question.",
+          pray: "Tell God about someone you miss. Ask Him your question out loud.",
+        },
       },
-      asks: [
-        [
-          "Think it through",
-          "Job sees more hope for a tree than for a person, and yet he goes on asking (14:7–15). Which line sounds the most hopeless to you, and which the most hopeful?",
-        ],
-        ["Connect it", "Read John 12:24 and 1 Corinthians 15:42–44. What do seeds help Jesus and Paul to say? How might Job have heard it?"],
-      ],
-      live: "Plant one seed, or water something that looks past saving. Let it remind you to pray.",
     },
     "JOB.19": {
       outside: {
@@ -1070,93 +1257,424 @@ export const GROUP_VOICES = {
       ],
       live: "Set one more place at your table this week, and fill it.",
     },
+    "1CO.10": {
+      outside: {
+        title: "The meat market had a name on it",
+        read: "When Paul wrote “Eat anything sold in the meat market,” he used the ordinary word for a real place. Pieces of two Latin inscriptions found at Corinth tell us that the city had one, with a part for fish. A well-off family paid for the building, probably around the time that Jesus was born.",
+        more: "David Gill, who studied the inscriptions, says that we can't be sure where in the city it stood. It has long been thought that Christians could buy meat there that had first been offered to an idol. So this wasn't a question for scholars. It came up when someone went shopping, and again when a neighbor asked them to supper.",
+        from: [
+          {
+            who: "David W. J. Gill, Tyndale Bulletin, 1992",
+            url: "https://tyndalebulletin.org/article/31655-the-meat-market-at-corinth-1-corinthians-10-25.pdf",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Then and now",
+          "Theirs was a question about meat. Where do people of good conscience land in different places today, and still have to eat together?",
+        ],
+        ["Look closely", "Paul says go ahead in 10:25 and 10:27, then don't in 10:28. What changed between the two?"],
+      ],
+      live: "This week, let someone else's conscience decide something small, such as what's served or what's on, without making a point of it.",
+    },
+    "1CO.14": {
+      outside: {
+        title: "What they saw in a mirror",
+        read: "Mirrors in Bible times weren't glass. They were small disks of metal, such as brass or silver, polished until they shone. You could make out a face, but not nearly as sharply as in a mirror today. Jonathan Lipnick thinks that this is what Paul had in his hand, so to speak, when he wrote chapter 13.",
+        more: "“Now we see but a dim reflection as in a mirror; then we shall see face to face.” It's a humble thing to say to a church full of people who were sure of what they knew. Paul counts himself in: “Now I know in part.” What he's certain of is that he is known already, all the way through.",
+        by: "Jonathan Lipnick teaches at the Israel Institute of Biblical Studies.",
+        from: [
+          {
+            who: "Jonathan Lipnick, Israel Institute of Biblical Studies, December 31, 2016",
+            url: "https://israelbiblicalstudies.com/blog/category/holy-land-studies/glass-the-bibles-transparent-gold/",
+          },
+        ],
+      },
+      asks: [
+        ["Think it through", "How would an argument go differently if both people began with “I know in part”?"],
+        ["Connect it", "Put 13:12 next to 8:1–3. What does Paul say in both places about knowing, and about being known?"],
+      ],
+      live: "Once this week, say “I could be wrong about that,” and mean it.",
+    },
+    "1CO.16": {
+      outside: {
+        title: "I pray that you are well in the Lord",
+        read: "The oldest known letter by a Christian in his own hand, outside the Bible, is in Basel, Switzerland. It was written in Egypt in the 230s, from Arrianus to his brother Paulus. He passes on family news, and asks for some of the best fish sauce. Then he signs off, wishing his brother well “in the Lord.”",
+        more: "That ending, shortened in a way only Christians used, gives him away. So does the name. Hardly anyone was called Paulus then, so Sabine Huebner thinks that their parents named him for the apostle. Paul's own letter ends in much the same way: travel plans, names, friends who “greet you warmly in the Lord,” and a last line in his own hand (16:19–21).",
+        by: "Sabine Huebner is a professor of ancient history at the University of Basel.",
+        from: [
+          {
+            who: "University of Basel, July 11, 2019",
+            url: "https://www.eurekalert.org/news-releases/841581",
+          },
+        ],
+      },
+      asks: [
+        ["Then and now", "If someone found your messages from this week in 1,800 years, what could they tell about your faith?"],
+        [
+          "Weigh it",
+          "Chapter 15 is about death and life forever, and chapter 16 is about travel plans and friends. What does it say to you that Paul put both in one letter?",
+        ],
+      ],
+      live: "Write a real letter to a friend. Put in some ordinary news, and one line of prayer for them.",
+    },
+    "GAL.4": {
+      outside: {
+        title: "A new father, and the old debts gone",
+        read: "“Adoption” meant something particular to people who lived under Roman law. Craig Keener explains that it was a way to pass on a family's name and property. The person adopted left the old family behind. Old debts were canceled. By law, he now stood where a child by birth would stand, and he was the heir.",
+        more: "There was one more difference. A child came by birth, but an heir by adoption was picked. The ceremony even acted out a sale and a buying back, a little like the freeing of a slave. Paul's readers knew that world. He tells them, “you are no longer a slave, but a son; and since you are a son, you are also an heir through God” (4:7).",
+        by: "Craig Keener is a New Testament scholar who writes about the Bible's background.",
+        from: [
+          {
+            who: "Craig Keener, craigkeener.com, January 4, 2021",
+            url: "https://craigkeener.com/a-closer-look-adoption/",
+          },
+        ],
+      },
+      asks: [
+        ["Look closely", "Follow 4:1–7 in order. What does each person in it do: the Father, the Son, the Spirit, and the child?"],
+        [
+          "Think it through",
+          "The Galatians were being told that they had more to do before they really belonged. How does this picture answer that?",
+        ],
+      ],
+      live: "Read 4:6–7 out loud with your own name in it.",
+    },
+    "EPH.3": {
+      outside: {
+        title: "The temple down the road",
+        read: "In Ephesus, “temple” meant one thing first. The temple of Artemis was one of the seven wonders of the world. A Roman writer of Paul's century, Pliny the Elder, said that it was all marble, about 450 feet long, with columns 60 feet high. The spaces between the front columns were wide enough to show the huge statue inside.",
+        more: "A British team found what was left in 1869. Today there's a foundation, a wall and an altar. In Paul's day it was whole, and he wrote about another building: one made of people, with Jesus as the cornerstone, where strangers have become family. That one, he says, “grows into a holy temple in the Lord” (2:21).",
+        from: [
+          {
+            who: "Jarrett A. Lobell, Archaeology Magazine, November/December 2025",
+            url: "https://archaeology.org/issues/november-december-2025/collection/temple-of-artemis-at-ephesus/secrets-of-the-seven-wonders/",
+          },
+        ],
+      },
+      asks: [
+        ["Imagine it", "You walk past that temple every day, and your church meets in a house. How might 2:19–22 sound to you?"],
+        ["Then and now", "What do people build now to show what matters most to them? What will be left of it?"],
+      ],
+      live: "Think of one person who is a stone near you in that building. Tell them what they hold up.",
+    },
+    "EPH.6": {
+      outside: {
+        title: "One shield is left",
+        read: "Of all the big shields that Roman legions carried, only one is known to have survived. It was found in Syria, at Dura-Europos, a town with a Roman garrison that was abandoned around the year 256. Sand and mud covered it, and that saved it. It was in pieces, and they've been put back together at Yale.",
+        more: "It's made of wood and rawhide, and it's painted: an eagle, a lion, and winged figures of Victory. It's about two hundred years younger than this letter, so it only gives us an idea of what Paul's readers might have pictured. He wrote about a shield while he was “an ambassador in chains” (6:20), so he had likely seen a soldier up close.",
+        from: [
+          {
+            who: "Oscar Sweeting, Yale News, February 21, 2025",
+            url: "https://news.yale.edu/2025/02/21/painted-shield-once-wielded-roman-soldiers",
+          },
+        ],
+      },
+      asks: [
+        ["Look closely", "Paul names the enemy in 6:12, and says who it isn't. How would that change the way you see someone you're at odds with?"],
+        ["Weigh it", "That shield was painted with pictures of victory. What does each piece in 6:14–18 stand for instead? Which one surprises you?"],
+      ],
+      live: "Paul's list ends with praying for each other. Ask one person what you can pray about for them, and do it.",
+    },
+    "COL.4": {
+      outside: {
+        title: "The city nobody had dug",
+        read: "Archaeologists have worked at Ephesus and Corinth for well over a hundred years. Colossae was mostly a grassy hill. Its first full excavation began only in 2025, led by a team from Pamukkale University in Turkey. Just outside the old city they found sixty tombs cut into the rock, shaped a little like bathtubs.",
+        more: "The tombs seem to be about 2,200 years old, older than the church that Paul wrote to. Inside were clay jars, glass bottles, oil lamps, coins, and even sandals. Some of these may have been the ancestors of the people in this letter. Until now, much of what we knew of Colossae came from a letter by a man who may never have seen it.",
+        from: [
+          {
+            who: "Bryan Windle, Associates for Biblical Research, October 13, 2025",
+            url: "https://biblearchaeology.org/ancient-necropolis-unearthed-at-colossae/",
+          },
+        ],
+      },
+      asks: [
+        ["Then and now", "Lamps and sandals were left with the dead. What do the things people leave at a grave now say about what they hope?"],
+        ["Look closely", "Paul hadn't met most of these people (2:1). What does he know about them anyway, and how? Look at 1:3–8 and 4:7–13."],
+      ],
+      live: "Write a few lines of encouragement to someone you know about but have never met.",
+    },
+    "1TH.3": {
+      outside: {
+        title: "A word on a stone",
+        read: "When Paul's friends were dragged before the rulers of Thessalonica, Acts calls those men “politarchs” in Greek (17:6, 8). It was an unusual title. Then a stone was found with that very word on it, followed by the men's names. It had been built into one of the city's gates, and was taken out in 1877.",
+        more: "It's in the British Museum now, though Leon Mauldin writes that it isn't always on display. It doesn't tell us about Paul. It does show that the writer of Acts knew what the officials of that city were called. The believers who faced men like these are the ones Paul couldn't stop worrying about, until Timothy came back.",
+        by: "Leon Mauldin writes about Bible lands and photographed the stone in London.",
+        from: [
+          {
+            who: "Leon Mauldin, leonmauldin.blog, February 21, 2018",
+            url: "https://leonmauldin.blog/2018/02/21/",
+          },
+        ],
+      },
+      asks: [
+        ["Weigh it", "What can a small detail like a job title tell you about a writer? What can't it tell you?"],
+        ["Connect it", "Read Acts 17:5–10, then 1 Thessalonians 2:17 to 3:5. What do you hear in the letter that you'd miss without the story?"],
+      ],
+      live: "Find out how someone is doing whom you had to leave in the middle of something hard.",
+    },
+    "1PE.5": {
+      outside: {
+        title: "A governor writes about the Christians",
+        read: "Peter's letter went to Bithynia, among other places (1:1). About fifty years later, a Roman governor there named Pliny wrote to the emperor. What should he do with Christians? He'd asked some what they did. They met before dawn on a set day, they told him, and sang “a hymn to Christ as to a god.”",
+        more: "They promised not to steal, cheat or be unfaithful, and later they ate together, just ordinary food. Pliny wasn't gentle. He had two women who served the church tortured, and found nothing worse than what he called superstition. Trajan answered: don't hunt for them, but punish those who won't give it up. Peter had told them to live so that people “may see your good deeds” (2:12).",
+        by: "Pliny the Younger governed Pontus and Bithynia from 111 to 113.",
+        from: [
+          {
+            who: "Pliny the Younger, Letters 10.96–97, about 112, Georgetown University, read December 2026",
+            url: "https://faculty.georgetown.edu/jod/texts/pliny.html",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Weigh it",
+          "Pliny was no friend of theirs. What do you learn about these Christians from him that you might not trust as much from a friend?",
+        ],
+        ["Connect it", "Read 1 Peter 4:12–16 next to his letter. Which lines would have mattered most to those two women?"],
+      ],
+      live: "Pray for people who are in danger today because they follow Jesus.",
+    },
+    "REV.3": {
+      outside: {
+        title: "Laodicea, before and after",
+        read: "Laodicea was a rich city. It stood where trade roads met, and it was known for its cloth and its banks. Now look at what Jesus tells its church to get from Him: gold, white clothes, and salve for their eyes (3:18). “I am rich,” they were saying. “I have grown wealthy and need nothing.”",
+        more: "The story didn't stop there. Archaeologists have found about twenty early churches and chapels in Laodicea. The largest took up a whole city block, had marble floors, and was built in the early 300s. An earthquake ended the city about three hundred years after that. We don't know how the first readers took this letter, but there were Christians there for a long time.",
+        from: [
+          {
+            who: "Megan Sauter, Bible History Daily, first published March 6, 2017",
+            url: "https://www.biblicalarchaeology.org/daily/biblical-sites-places/biblical-archaeology-sites/church-of-laodicea-in-the-bible-and-archaeology/",
+          },
+        ],
+      },
+      asks: [
+        ["Look closely", "Each letter begins with “I know.” Choose two of the seven. What does Jesus see in each that a visitor might miss?"],
+        [
+          "Weigh it",
+          "Laodicea thought that it was doing well, and Smyrna (2:8–11) thought that it was poor. How could both be so wrong about themselves?",
+        ],
+      ],
+      live: "Ask someone who loves you, “What do you see in me that I don't?” Then only listen.",
+    },
   },
   // Heart, Mind and Soul: the whole person, and finding joy in Christ.
   themes: {
     "GEN.9": {
-      outside: {
-        title: "Fifteen minutes of wonder",
-        read: "For eight weeks, 52 older adults took a short walk once a week. Half of them were asked to look for something that filled them with awe. That half felt more compassion, gratitude and other good feelings day to day. The others walked even more often, but their feelings didn't change much.",
-        more: "They also took pictures of themselves along the way. As the weeks went by, the people looking for wonder took up less of the picture, left more room for what was around them, and smiled wider. Virginia Sturm, who led the study, called it a very simple thing to do. After the flood, God gives Noah something to look up at too: a bow in the clouds.",
-        by: "Virginia Sturm is a professor of neurology and psychiatry at the University of California, San Francisco.",
-        from: [
-          {
-            who: "Nicholas Weiler, UC San Francisco, September 21, 2020",
-            url: "https://www.ucsf.edu/news/2020/09/418551/awe-walks-boost-emotional-well-being",
-          },
+      guide: {
+        heading: "The whole person",
+        at: "GEN.9",
+        verses: "8-17",
+        title: "Looking up",
+        quote: "I have set My rainbow in the clouds",
+        read: "Genesis 5 to 9 covers the ten generations from Adam to Noah, and then the flood. The world has become violent, and Genesis says that God “was grieved in His heart.” Noah builds an ark. His family and the animals go in, and the rain comes.\nIt's easy to hurry to the end of this story, but Noah couldn't. He was in the ark for about a year. The rain stopped after forty days, and then came months of waiting for the water to go down. He opened a window. He sent out a raven, and then a dove, and he waited seven days to try again. The Bible doesn't tell us what he was thinking, but it does show us a person who had to keep going without knowing how long it would take.\nWhen Noah finally steps outside, he builds an altar and worships. Then God makes a promise to every living creature, and He puts the sign of it up in the sky, where a person has to look up to see it. As you go through this study, notice what helps people lift their eyes after something hard.",
+        asks: [
+          ["Look closely", "Read Genesis 8:6–12. How does Noah find out what is going on outside the ark?"],
+          ["Think it through", "What do you think it might have been like to step out in 8:18 and see the sky and the ground again?"],
+          [
+            "Body and mind",
+            "When has something outdoors made your worries feel smaller?",
+            "The people on the wonder walks weren't told to stop worrying. They were only asked to pay attention to something bigger than themselves.",
+          ],
+          ["Compare", "Noah and David both look up at the sky. What does each of them learn there about God?"],
+          [
+            "Pull it together",
+            "Can a person feel small and cared for at the same time, and why do you think so?",
+            "In Psalm 8 David feels very small, and he also says that God crowns people “with glory and honor.”",
+          ],
+          ["Your own life", "What has helped you look up again after a hard stretch?"],
         ],
+        outside: {
+          before: 3,
+          title: "What fifteen minutes of wonder can do",
+          read: "Researchers at the University of California, San Francisco asked 52 older adults to take a 15-minute walk every week for eight weeks. Half of them were given one more thing to do. They were asked to look for awe, which is what we feel when something is much bigger than we are and we can't quite take it in.",
+          more: "Both groups got their exercise, and the ones who weren't told about awe walked even more often. But it was the other group whose days began to change. They felt more compassion and more gratitude, and that was true on ordinary days as well as on the walks.\nEveryone also took pictures of themselves along the way. Over the eight weeks, the people looking for wonder took up less and less of their own pictures. They let more of the world in, and their smiles grew. Virginia Sturm, who led the study, says that awe gives us a “small self.” She means a healthy sense of where we fit, and not that we don't matter. The change was a modest one, but it grew with practice.",
+          by: "Virginia Sturm studies emotion and the brain at the University of California, San Francisco.",
+          from: [
+            {
+              who: "Nicholas Weiler, UC San Francisco, September 21, 2020",
+              url: "https://www.ucsf.edu/news/2020/09/418551/awe-walks-boost-emotional-well-being",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "PSA.8",
+          verses: "1-9",
+          title: "David under the night sky",
+          read: "David wrote this psalm while he was thinking about the night sky. He looks at the moon and the stars, which God has set in place, and a question comes to him: “what is man that You are mindful of him?”\nHe doesn't stay with how small he is. He goes on to say that God has crowned people with glory and honor, and has trusted them with the animals, the birds and the fish. That may sound familiar, because the animals and the birds were in Noah's care, too. The psalm ends with the same words that it began with, “how majestic is Your name in all the earth!”",
+        },
+        live: {
+          try: "Take a fifteen-minute walk, or sit by a window, and look for one thing that fills you with wonder.",
+          pray: "Tell God about something you've been waiting for. Then thank Him for one thing you can see from where you are.",
+        },
+        side: {
+          before: 5,
+          title: "Small, and cared for",
+          read: "Noah looked up after a disaster, and David looked up on an ordinary night. Noah saw a promise. David saw how great God is, and he was amazed that a God like that would think about people at all.\nWorry makes our world shrink until our own trouble is all that we can see. Wonder does the opposite. It makes us smaller and makes the world bigger, and that can be a relief. But the Bible goes one step further than the research does. We aren't only small. The God who made the sky knows that we are here, and He cares for us.",
+        },
       },
-      asks: [
-        ["Body and mind", "When has something outdoors made your worries feel smaller? What was it about that moment?"],
-        [
-          "Connect it",
-          "In Genesis 9:13–16, who is the rainbow meant to remind? What does it say about God that He gives a sign people can see, and not only words?",
-        ],
-      ],
-      live: "Take a 15-minute walk, or sit by a window. Look for one thing that makes you say “wow,” and thank God for it.",
     },
     "GEN.11": {
-      outside: {
-        title: "Impressive, or good?",
-        read: "Elizabeth Svoboda asked what happens when people chase status. She describes a study of college students. How eager they were to learn said far more about what they would earn later than the name of their school did. And when people are asked for their heroes, they tend to name family and people who cared for them.",
-        more: "Another study she describes, by Robb Willer at Stanford, watched people in groups decide how much to give. The ones who gave the most ended up being respected the most. So the thing the builders of Babel wanted, to be somebody, may come more easily to people who aren't reaching for it. She ends by asking what a big number of followers really tells us about respect.",
-        by: "Elizabeth Svoboda is the author of “What Makes a Hero?”, a book about the science of selflessness.",
-        from: [
-          {
-            who: "Elizabeth Svoboda, Greater Good Magazine, April 3, 2019",
-            url: "https://greatergood.berkeley.edu/article/item/What_Happens_When_We_Seek_Status_Instead_of_Goodness",
-          },
+      guide: {
+        heading: "The whole person",
+        at: "GEN.11",
+        verses: "1-9",
+        title: "Wanting to be somebody",
+        quote: "that we may make a name for ourselves",
+        read: "Genesis 10 and 11 tell how one family became many nations. Chapter 10 lists the families that came from Noah's three sons, with their lands and their languages. Chapter 11 goes back to tell how the languages came about.\nPeople settle on a plain, and they learn to make strong bricks. They decide to build a city with a tower that reaches to the heavens. They tell us why, too. They want to make a name for themselves, and they don't want to be scattered. One of those is a wish, and the other one is a fear. God comes down to see what they are building. He mixes up their language, and they stop building and spread out over the earth.\nMost of us have felt both of those things. We want to matter, and we're afraid of being left out or forgotten. Those feelings can drive a person to work very hard. As you go through this study, notice what people do when they want to be important, and what it does to them.",
+        asks: [
+          ["Look closely", "Read Genesis 11:3–4. How many times do the builders say “us” or “ourselves”?"],
+          ["Think it through", "Which do you hear more strongly in the builders' words, the wish to be known or the fear of being scattered?"],
+          ["Heart", "What do your own heroes have in common?", "Most people name someone close to them, and not someone famous."],
+          ["Compare", "How is what James and John want like what the builders of Babel want?"],
+          [
+            "Weigh it",
+            "Jesus doesn't tell them to stop wanting to be great. What does He change?",
+            "Look again at what Jesus says in Mark 10:43–45.",
+          ],
+          ["Pull it together", "From all of this, what would you say a person needs in order to feel that they matter?"],
         ],
+        outside: {
+          before: 3,
+          title: "Does it work to chase status?",
+          read: "Elizabeth Svoboda, who writes about science, wanted to know what happens to people who chase status. It isn't a silly thing to want, she says, because the way others see us does affect how we're treated. But people who measure themselves by what others think tend to be unhappy, whether or not they get what they were after.",
+          more: "Then she looks at who really earns respect. When the psychologist Scott Allison asked people to name their heroes, they mostly named family members or people who had taken care of them. They seldom named somebody famous.\nIn another study, Robb Willer, a sociologist at Stanford University, had people play a game in which they could give to their group or keep more for themselves. The ones who gave the most ended up with the most respect from the others. They hadn't asked for it. So one of the surest ways to be somebody, it seems, is to be busy caring about somebody else.",
+          by: "Elizabeth Svoboda is the author of What Makes a Hero?, a book about the science of selflessness.",
+          from: [
+            {
+              who: "Elizabeth Svoboda, Greater Good Magazine, April 3, 2019",
+              url: "https://greatergood.berkeley.edu/article/item/What_Happens_When_We_Seek_Status_Instead_of_Goodness",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MRK.10",
+          verses: "35-45",
+          title: "The best seats",
+          read: "James and John were brothers, and they were two of Jesus' closest followers. One day they asked Him for a favor. When He came into His glory, they wanted to sit on either side of Him, in the two best seats.\nJesus told them that they didn't know what they were asking. The other ten heard about it and were angry with the brothers. So Jesus called all of them together. He said that the rulers they knew liked to lord it over people. “But it shall not be this way among you,” He said. “Instead, whoever wants to become great among you must be your servant.” Then He told them that this was why He had come Himself.",
+        },
+        live: {
+          try: "Tell one of your heroes what they did for you. If they're gone, tell someone else about them.",
+          pray: "Tell God where you've been trying to prove yourself. Ask Him to show you one person you can serve instead.",
+        },
+        side: {
+          before: 5,
+          title: "Two ways to be great",
+          read: "The builders of Babel and the two brothers wanted the same thing. They wanted to be important, and they thought that they would get there by being higher up than other people.\nIt didn't work in either story. The builders were afraid of being scattered, and that is just what happened to them. James and John asked for the best seats, and they ended up in a quarrel with their friends.\nJesus shows them the better way. Greatness in His kingdom goes down, and not up. It belongs to the person who serves, and He was about to show them what that looked like by giving His own life.",
+        },
       },
-      asks: [
-        [
-          "Mind",
-          "Genesis 11:4 gives two reasons for the tower: a name, and not being scattered. What fears could be behind those reasons? Which one do you know best?",
-        ],
-        ["Heart", "Who are your own heroes? What do they have in common with each other, and with the builders?"],
-      ],
-      live: "Tell one of your heroes what they did for you. If they're gone, tell somebody about them.",
     },
     "GEN.14": {
-      outside: {
-        title: "Learning helps, but not right away",
-        read: "Abram is seventy-five when he sets out for a place he hasn't seen. Two studies published in 2025 followed older adults through the first years of the pandemic. Those who kept on learning new skills were less likely to say that they felt lonely or depressed.",
-        more: "It didn't feel good at once. While they were learning, they weren't always happier than anyone else. A year later, though, they were handling stress better than people who hadn't tried anything new. In one of the studies, people over 58 had taken up drawing, photography or a language before the hard years came. The effort they had already made seemed to help carry them through.",
-        by: "The studies come from the University of California, Riverside. Lilian Azer was the lead author, with the psychologist Rachel Wu.",
-        from: [
-          {
-            who: "Jules Bernstein, UC Riverside News, August 6, 2025",
-            url: "https://news.ucr.edu/articles/2025/08/06/seniors-mental-health-payoff-staying-curious",
-          },
+      guide: {
+        heading: "The whole person",
+        at: "GEN.13",
+        verses: "1-18",
+        title: "A closed fist and an open hand",
+        quote: "If you go to the left, I will go to the right; if you go to the right, I will go to the left.",
+        read: "In Genesis 12 to 14, God calls Abram to leave home, and Abram goes. These chapters show him at some of his worst moments, and also at some of his best.\nFirst there is a famine, and he goes to Egypt to stay alive. He is afraid that someone will kill him to take his wife, so he asks Sarai to say that she is his sister. It keeps him safe, and it puts her in danger. She is taken into Pharaoh's house, and it is God who gets her out.\nIn the next chapter he has another problem. He and his nephew Lot have so many animals that the land can't feed them all. Abram is older, and God has promised the land to him. He could have chosen first. Instead he lets Lot choose, and Lot takes the green valley. It's the same man, and he is facing the same kind of worry about having enough. As you go through this study, notice what fear does to him, and what trust does.",
+        asks: [
+          ["Look closely", "Read Genesis 12:11–13 and then 13:8–9. What is Abram trying to protect each time?"],
+          ["Mind", "Where do you see fear narrowing what Abram can think about in Egypt?"],
+          ["Compare", "What does the widow do in her famine that Abram didn't do in his?"],
+          ["Body and mind", "How can you tell, in your body or in your thoughts, when the fear of not having enough has taken hold of you?"],
+          [
+            "Your own life",
+            "What could you hold a little more loosely this week?",
+            "It doesn't have to be money. It can be time, or credit, or getting to choose first.",
+          ],
+          [
+            "Pull it together",
+            "What do you think helped Abram open his hand in chapter 13?",
+            "Before he spoke to Lot, he had gone back to the place where he built his altar, and he “called on the name of the LORD” (13:4).",
+          ],
         ],
+        outside: {
+          before: 2,
+          title: "What “not enough” does to the mind",
+          read: "Eldar Shafir is a psychologist who studies what happens when people don't have enough of something, whether it is money, time, or company. He and the economist Sendhil Mullainathan found that it takes up room in the mind. He calls it tunneling. The thing we are short of is all that we can see, and there is less left over for everything else.",
+          more: "In one study, they tested sugarcane farmers in India twice. Before the harvest, money was short, and after the harvest there was plenty. They were the same people, but they scored much lower before the harvest, by about as much as ten points on an IQ test.\nThis doesn't mean that people who are short of money aren't smart or don't care. It means that worry is heavy, and it leaves anyone with less to think with. It can push us into choices that help today and hurt tomorrow. Shafir's advice is to build in a little room, such as some savings, or a few quiet minutes in the day that he calls “having a meeting with yourself.”",
+          by: "Eldar Shafir teaches psychology at Princeton University and helped write the book Scarcity.",
+          from: [
+            {
+              who: "Amy Novotney, Monitor on Psychology, American Psychological Association, February 2014",
+              url: "https://www.apa.org/monitor/2014/02/scarcity",
+            },
+          ],
+        },
+        connect: {
+          before: 3,
+          at: "1KI.17",
+          verses: "7-16",
+          title: "The last of the flour",
+          read: "This is another famine, hundreds of years later. There has been no rain, and God sends the prophet Elijah to a widow in a town called Zarephath. When he finds her, she is picking up sticks to cook one last meal for herself and her son. All she has is a handful of flour and a little oil.\nElijah asks her to make him a small loaf first. He tells her not to be afraid, because God has said that the flour and the oil won't run out. She goes and does it. “So she went and did according to the word of Elijah,” the Bible says, “and there was food every day” for all of them.",
+        },
+        side: {
+          before: 4,
+          title: "What fear does, and what trust does",
+          read: "In Egypt, Abram was afraid, and fear closed his hand. He could think only about staying alive, and somebody else paid for it. The widow had more reason to be afraid than he did. But she trusted what God had said, and she opened her hand.\nHers is the better response, and by chapter 13 Abram shows it, too. He lets Lot have the best land, and it looks like he trusts God to take care of him.\nTrust doesn't mean pretending that there is plenty. The widow counted her flour, and she knew how little there was. It means that fear doesn't get to make the decision. And the time in Egypt was one bad moment, not the whole man. God stayed with Abram, and He kept teaching him.",
+        },
+        live: {
+          try: "Let someone else choose first this week, and don't mention that you did.",
+          pray: "Tell God what you're afraid of running out of. Ask Him for enough for today.",
+        },
       },
-      asks: [
-        ["Mind", "What is something new you did that was hard at first and good for you later? What kept you at it?"],
-        [
-          "Connect it",
-          "In chapter 12 Abram is afraid, and has Sarai say that she is his sister. In chapter 13 he lets Lot choose the land first. What do you think might have changed in him in between?",
-        ],
-      ],
-      live: "Spend ten minutes on something you're not good at yet.",
     },
     "GEN.18": {
-      outside: {
-        title: "The good a hello can do",
-        read: "Abraham runs out to meet three strangers in the heat of the day. The psychologist Gillian Sandstrom studies much smaller meetings. In one study, 60 people buying coffee either kept it quick or stopped to chat with the person at the counter. The ones who chatted left in a better mood and felt more like they belonged.",
-        more: "She became curious about this as a student, when a woman selling hot dogs smiled and waved back at her every day. In another study, people counted every talk they had for six days. On the whole, those who had more of them with people they barely knew were happier. Teachers have had students try it too. Introverts and extroverts alike said that they wanted to keep going.",
-        from: [{ who: "NPR, May 9, 2026", url: "https://www.npr.org/2026/05/09/g-s1-119761/hello-greeting-strangers-benefit-social-ties" }],
+      guide: {
+        heading: "The whole person",
+        at: "GEN.16",
+        verses: "1-6",
+        title: "When waiting gets too hard",
+        quote: "Please go to my maidservant; perhaps I can build a family by her.",
+        read: "In Genesis 15 to 18, Abram and Sarai are waiting. God has promised them a child, and nothing has happened. In chapter 15, God takes Abram outside to look at the stars, and Abram believes Him. In chapter 16 they have been in Canaan for ten years, and there is still no baby.\nSarai has carried this for a long time, and she comes up with a plan. Abram can have a child with Hagar, her servant. People in that world did this, so it may have seemed sensible. But the chapter doesn't say that anybody asked God about it. The plan works, and it brings contempt, blame and cruelty into their home. Hagar ends up running away into the desert.\nGod doesn't leave any of them there. By chapter 18 He comes to their tent and promises the baby again. Sarah laughs to herself, because by now it sounds impossible. As you go through this study, notice what long waiting does to a person's thoughts, and to the way they treat others.",
+        asks: [
+          ["Look closely", "Read Genesis 16:1–6. What does Sarai say that shows how tired of waiting she is?"],
+          ["Mind", "Why is it so hard to do nothing when something matters to you?"],
+          ["Compare", "What does Hannah do with her sadness that Sarai doesn't do in chapter 16?"],
+          ["Heart and body", "How does waiting show up in you, in your sleep, your temper, or your thoughts?"],
+          ["Your own life", "What are you tempted to fix right now that you haven't prayed about yet?"],
+          [
+            "Pull it together",
+            "What do you hear in God's question to Abraham about Sarah's laugh?",
+            "“Is anything too difficult for the LORD?” He asks (18:14). Then He gives the promise one more time.",
+          ],
+        ],
+        outside: {
+          before: 2,
+          title: "The goalkeeper who can't stand still",
+          read: "In soccer, a goalkeeper facing a penalty kick has almost no time to choose. Researchers in Israel studied 286 of these kicks from top matches. The keepers dove left or right nearly 94 times out of 100. But when they stayed in the middle, they stopped a third of the shots. That was more than twice as often as when they dove.",
+          more: "So why jump? The researchers think that it has to do with regret. If you dive and the ball goes in, at least you tried. If you stand still and it goes in, you feel as if you did nothing. They called it an action bias, which means that we lean toward doing something even when waiting would be wiser.\nThey asked 32 professional goalkeepers about it. Of the ones who said that it mattered where they were standing when a goal went in, most said that they would feel worse if they had stayed in the center.\nMost of us know that feeling. Doing something, anything, can calm us down for a while. It doesn't always help the situation, and it can cost somebody else a great deal.",
+          by: "Michael Bar-Eli did the study with Ofer Azar and three other researchers.",
+          from: [
+            {
+              who: "Christian Jarrett, British Psychological Society, November 28, 2007",
+              url: "https://www.bps.org.uk/research-digest/dont-jump-advice-goalkeepers-economic-psychology",
+            },
+            {
+              who: "Bar-Eli and others, Journal of Economic Psychology, 2007",
+              url: "https://mpra.ub.uni-muenchen.de/4477/",
+            },
+          ],
+        },
+        connect: {
+          before: 3,
+          at: "1SA.1",
+          verses: "9-18",
+          title: "Hannah pours it out",
+          read: "Hundreds of years later, another woman longs for a child. Year after year, her husband's other wife taunts her until she cries and can't eat.\nOne day Hannah goes to the house of the LORD and prays through her tears. Her lips move, but no sound comes out, and the priest thinks that she is drunk. She tells him that she has “poured out my soul before the LORD.” He sends her off in peace. Then the Bible says that “she began to eat, and her face was no longer downcast.” She doesn't have a baby yet, and nobody has told her when she will. But something in her has already changed.",
+        },
+        side: {
+          before: 4,
+          title: "Taking over, or pouring it out",
+          read: "Sarai and Hannah carry the same sorrow, and there's nothing wrong with the sorrow. The difference is where they take it. In chapter 16, Sarai takes hold of the problem herself, and other people pay for it. Hannah takes her pain to God and tells Him all of it.\nHannah's is the better response. It didn't make the waiting shorter. It did mean that she wasn't alone in it, and her pain didn't turn into harm for somebody else.\nSarah's story doesn't end in chapter 16, either. God kept His promise to her, and Hebrews 11 remembers her for her faith. A bad moment in a long wait isn't the end of anybody's story.",
+        },
+        live: {
+          try: "Before you act on something that's worrying you, wait one day and pray about it first.",
+          pray: "Pour out the whole thing to God, as Hannah did. You don't have to make it sound nice.",
+        },
       },
-      asks: [
-        [
-          "Heart",
-          "Count the things Abraham and Sarah do for their guests in 18:1–8. Then read Hebrews 13:2. What does it take to welcome someone when you don't know who they are?",
-        ],
-        [
-          "Soul",
-          "Sarah laughs to herself at the promise, and God asks, “Is anything too difficult for the LORD?” (18:14). What different kinds of laughter are there? Which one do you hear, and what makes you think so?",
-        ],
-      ],
-      live: "Learn the name of one person you see often but have never really met.",
     },
     "GEN.22": {
       outside: {
@@ -1868,7 +2386,7 @@ export const GROUP_VOICES = {
     "HEB.4": {
       outside: {
         title: "They'll be gladder than you think",
-        read: "Hebrews 3:13 says to exhort one another daily: to cheer each other on. Why don't we? Amit Kumar and Nicholas Epley had people write a letter of thanks to someone who had touched their lives. First the writers guessed how it would go. Then the researchers asked those who got the letters.",
+        read: "Hebrews 3:13 says to exhort one another daily: to urge and encourage each other. Why don't we? Amit Kumar and Nicholas Epley had people write a letter of thanks to someone who had touched their lives. First the writers guessed how it would go. Then the researchers asked those who got the letters.",
         more: "The writers guessed wrong. They thought it would be more awkward than it was. They didn't expect the other person to be so surprised, or so happy. They worried about finding the right words, while the people who read them cared mostly about the warmth. If we wait until we can say it well, somebody goes without it. “Daily, as long as it is called today,” says Hebrews.",
         by: "Sandra Jones reported this for the University of Chicago.",
         from: [
@@ -2043,6 +2561,604 @@ export const GROUP_VOICES = {
         ],
       ],
       live: "Go to bed half an hour earlier tonight, and let that be your prayer.",
+    },
+    "2CO.13": {
+      outside: {
+        title: "It looks different from the outside",
+        read: "Think of telling your boss about a big mistake. Anna Bruk and her colleagues asked people to imagine doing that. Others pictured someone else doing it. People thought that their own confession looked weak. When it was someone else, they were more likely to see courage. The researchers call it the “beautiful mess effect.”",
+        more: "People who were kinder to themselves saw less of a difference. Bruk doesn't say to tell everyone everything; it can be a real risk, and more so for some people. Paul took that risk with a church that already thought he was weak. He'd asked God three times to take the thorn away. Then he told them the answer: “My power is perfected in weakness” (12:9).",
+        by: "Anna Bruk is a social psychologist at the University of Mannheim, Germany.",
+        from: [
+          {
+            who: "Anna Bruk, Scientific American, about 2022",
+            url: "https://www.scientificamerican.com/article/other-people-dont-think-youre-a-mess/",
+          },
+        ],
+      },
+      asks: [
+        ["About you", "When has someone's honesty about a hard thing made you think more of them, not less?"],
+        [
+          "Think it through",
+          "The study is about how we look to other people. Paul is talking about whose power it is. How are those two ideas alike, and where do they part?",
+        ],
+      ],
+      live: "Tell one person you trust about something you usually cover up. Keep it small if you like.",
+    },
+    "GAL.6": {
+      outside: {
+        title: "They'd rather you asked",
+        read: "Why is it so hard to ask for help? Xuan Zhao has studied it. In her experiments, people who needed a hand kept guessing wrong. They thought that others would be less willing than they were. They thought that it would be more of a bother than it was. And they didn't expect the helper to feel good afterward.",
+        more: "This was about everyday things, where the other person could easily help and only needed to be asked. Zhao's advice is to be clear about what you need and why. Paul puts two lines close together: “Carry one another's burdens” (6:2), and “each one should carry his own load” (6:5). The first can't happen if nobody ever says that theirs is heavy.",
+        by: "Xuan Zhao is a social psychologist at Stanford University.",
+        from: [
+          {
+            who: "M. De Witte, Stanford News, September 8, 2022",
+            url: "https://news.stanford.edu/stories/2022/09/asking-help-hard-people-want-help-realize",
+          },
+        ],
+      },
+      asks: [
+        ["About you", "Which is easier for you, helping or being helped? What do you think is behind that?"],
+        ["Connect it", "How might the fruit in 5:22–23 grow in someone who lets another person help?"],
+      ],
+      live: "Ask for help with one thing this week that you'd normally do alone. Say exactly what would help.",
+    },
+    "EPH.6": {
+      outside: {
+        title: "Settled by bedtime",
+        read: "More than two thousand people were called every day for eight days, and asked how the day had gone. Had there been an argument, or one they'd walked away from? Those who felt that it had been settled were only about half as upset that day. By the next day, the bad feeling hadn't hung on.",
+        more: "It didn't matter how old they were. But people of 68 and up were more than 40 percent likelier than those 45 and under to say that things were settled. The researchers can only guess why. “Do not let the sun set upon your anger” (4:26) is far older than the study. Paul doesn't say never to be angry. He gives it an end.",
+        by: "Robert Stawski and Dakota Witzel led the study at Oregon State University.",
+        from: [
+          {
+            who: "Molly Rosbach, Oregon State University, March 2021",
+            url: "https://synergies.oregonstate.edu/?p=29399",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Think it through",
+          "Not everything can be fixed by bedtime. What could settling your own part look like, when the other person isn't ready or isn't safe to talk to?",
+        ],
+        [
+          "Look closely",
+          "Read 4:25–32 as a list of trades, one thing put down and another picked up. Which trade would change the most at your house?",
+        ],
+      ],
+      live: "If something is still open between you and someone tonight, say one kind sentence about it before you sleep.",
+    },
+    "COL.4": {
+      outside: {
+        title: "Three honest days",
+        read: "What would happen if you were completely honest with everyone for three days? Emma Levine and Taya Cohen asked people to try it. They expected it to be unpleasant, and to push people away. It turned out better than they'd thought. They enjoyed those talks more, and the people listening took it better than expected.",
+        more: "In another part, people told someone close to them something hard, and it went the same way. The researchers think that avoiding honesty may be a mistake. Paul would add how to do it. “Do not lie to one another” (3:9) comes with kindness, humility and patience (3:12), and then with words that are “gracious, seasoned with salt” (4:6).",
+        by: "Emma Levine teaches at Chicago Booth, and Taya Cohen at Carnegie Mellon.",
+        from: [
+          {
+            who: "Sandra M. Jones, University of Chicago News, September 21, 2018",
+            url: "https://news.uchicago.edu/story/people-can-afford-be-more-honest-they-think",
+          },
+        ],
+      },
+      asks: [
+        ["About you", "What small untruth do you tell most often, such as “I'm fine”? What does it protect?"],
+        ["Think it through", "Is there a kind of honesty that isn't loving, or a kindness that isn't honest? How would you use chapter 3 to tell?"],
+      ],
+      live: "Say one true and kind thing that you've been putting off.",
+    },
+    "TIT.3": {
+      outside: {
+        title: "Not only downhill",
+        read: "We talk about getting old as if it only goes one way. Becca Levy and Martin Slade followed more than 11,000 older Americans for up to twelve years. Nearly half of them, 45 percent, got better at something: their thinking, their walking speed, or both. “Improvement in later life is not rare; it's common,” Levy says.",
+        more: "People who had started out with a better opinion of growing old were more likely to be among them. That's a link, not a promise, and it doesn't mean that anyone who struggles did something wrong. Paul had plans for the oldest people in Crete. The women were to be “teachers of good” (2:3), and the younger ones needed them.",
+        by: "Becca Levy studies how people think about aging, at the Yale School of Public Health.",
+        from: [
+          {
+            who: "Colin Poitras, Yale School of Public Health, March 5, 2026",
+            url: "https://ysph.yale.edu/news-article/yale-study-challenges-notion-that-aging-means-decline-finds-many-older-adults-improve-over-time/",
+          },
+        ],
+      },
+      asks: [
+        ["About you", "What did you grow up believing about old age? Who changed your mind, or proved it right?"],
+        [
+          "Think it through",
+          "In 2:1–8 each age has something to give and something to learn. What would be lost if they only spent time with people their own age?",
+        ],
+      ],
+      live: "Spend half an hour with someone at least thirty years older or younger than you. Ask them to show you something.",
+    },
+    "JAS.2": {
+      outside: {
+        title: "What good listening does",
+        read: "Guy Itzchakov studies what happens to a person who is really listened to. In five studies, people talked about a time they'd been left out. With a very good listener, they felt less lonely afterward. In other work, people who disagreed came away less extreme, even though the listener hadn't tried to change their minds.",
+        more: "Most of us think that we're already good at it. In one study, more than nine out of ten people rated themselves above the middle. His advice: say back what you heard, ask if you got it right, hold the advice, and don't be too quick with “I know what you mean.” James said it in a line: “quick to listen, slow to speak” (1:19).",
+        by: "Guy Itzchakov is a professor at the University of Haifa who runs a lab on listening.",
+        from: [
+          {
+            who: "Kim I. Mills, Speaking of Psychology, American Psychological Association, June 2026",
+            url: "https://www.apa.org/news/podcasts/speaking-of-psychology/deep-listening",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Connect it",
+          "James goes on to warn about hearing the word and not doing it (1:22–25). What does real listening have in common with doing?",
+        ],
+        ["Think it through", "Who gets listened to in the scene in 2:1–4, and who doesn't? Where have you seen that happen?"],
+      ],
+      live: "In one conversation today, don't give any advice. Say back what you heard, and ask, “Did I get that right?”",
+    },
+    "1PE.5": {
+      outside: {
+        title: "What became of the worries",
+        read: "Twenty-nine people who live with a worry disorder did something brave. For ten days, whenever they were prompted, they wrote down what they were worried about. Later they went back and checked. About 91 percent of the things they'd feared hadn't happened. Most people whose fears didn't come true tended to worry less afterward.",
+        more: "It was a small study, and it doesn't mean that nothing bad ever comes. Peter's readers had real trouble, and more was on the way. He doesn't tell them that it won't happen. He tells them where to put it: “Cast all your anxiety on Him, because He cares for you” (5:7). When worry takes over your days, a doctor or counselor can help too.",
+        by: "Lucas LaFreniere and Michelle Newman did the study at Penn State.",
+        from: [
+          {
+            who: "Sarah Sloat, Inverse, August 4, 2019",
+            url: "https://www.inverse.com/article/58272-excessive-worrying-gad-why-most-negative-expectations-don-t-come-true",
+          },
+        ],
+      },
+      asks: [
+        [
+          "Think it through",
+          "The study says that most worries don't come true. Peter says that someone cares for you either way. Which one helps you more on a bad night?",
+        ],
+        ["Look closely", "Read 5:6–11. What comes just before verse 7 and just after it? What does that add?"],
+      ],
+      live: "Write down three worries and today's date, and pray over the list. Look at it again in a month.",
+    },
+  },
+  general: {
+    "GEN.4": {
+      guide: {
+        heading: "Look closely",
+        at: "GEN.4",
+        verses: "1-16",
+        title: "My brother's keeper",
+        quote: "Am I my brother’s keeper?",
+        read: "The first four chapters of Genesis tell about the beginning of the world and its first family. This study is called The Great Commandments. When someone asked Jesus which commandment was the greatest, He named two: love God with all your heart, soul and mind, and love your neighbor as yourself. He said that all the Law and the Prophets depend on them (Matthew 22:36–40). We'll look for both as we read, beginning here.\nIn the garden, Adam and Eve have what they need, and one command to keep. They break it, and then they hide from God. In the next chapter the trouble spreads to the family. Cain and Abel each bring God an offering, and God accepts Abel's and not Cain's. Cain is angry. God talks with him and warns him, but Cain kills his brother. When God asks him where Abel is, Cain answers with a question of his own.\nAs you read, notice what happens between people and God, and then what happens between one person and another.",
+        asks: [
+          ["Look closely", "Read Genesis 4:3–9 again. What does God say to Cain before Cain hurts anyone?"],
+          [
+            "What it means",
+            "How would you answer Cain's question?",
+            "God had put Adam in the garden “to cultivate and keep it” (2:15). “Keep” there and “keeper” here come from the same Hebrew word, which is about watching over something.",
+          ],
+          ["Your own life", "Who do you know that might need somebody to check on them?"],
+          ["Compare", "John puts Cain and Jesus side by side. What is the biggest difference that you see between them?"],
+          [
+            "Pull it together",
+            "How do you see loving God and loving other people connected in these four chapters?",
+            "Adam and Eve turned away from God in chapter 3, and one of their sons turned on his brother in chapter 4.",
+          ],
+        ],
+        outside: {
+          before: 3,
+          title: "Who would have knocked on the door?",
+          read: "In July 1995 a week of terrible heat hit Chicago. By one count, 739 more people died than in a usual week. Eric Klinenberg, a sociologist, wanted to know why some people lived through it and others didn't. The heat was only part of the answer. Hundreds of those who died were alone.",
+          more: "He found that it mattered a great deal whether other people were close by. A neighborhood with a busy street life had a much lower death rate than one that stores, employers and many of the neighbors had left. The people in the most danger lived by themselves, didn't go out every day, or had nobody near them to call on. Older women did better than older men, and he thinks that one reason is that they had kept up their friendships.\nHe also says that fear made things worse, because many people in the city didn't trust their neighbors. His study is about a city in a heat wave, and Genesis 4 is about two brothers in a field. Both of them leave us with the same question about who is looking out for whom.",
+          by: "Eric Klinenberg is a sociologist who wrote the book Heat Wave.",
+          from: [
+            {
+              who: "An interview with Eric Klinenberg, University of Chicago Press, 2002",
+              url: "https://www.press.uchicago.edu/Misc/Chicago/443213in.html",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "1JN.3",
+          verses: "11-18",
+          title: "John remembers Cain",
+          read: "Near the end of the Bible, John writes to some Christians about loving one another, and he brings up Cain. He tells them not to be like him. Then he tells them what love looks like instead: “Jesus laid down His life for us, and we ought to lay down our lives for our brothers” (3:16).\nJohn doesn't leave it there. He gives an everyday example. If we have what we need, and we see someone who doesn't, love does something about it.",
+        },
+        live: {
+          try: "Check on one person this week who lives alone or has been quiet lately. A call or a knock is enough.",
+          pray: "Ask God to show you one person He would like you to look out for.",
+        },
+        side: {
+          before: 5,
+          title: "To take a life, or to give one",
+          read: "Cain and Jesus stand at opposite ends. Cain was angry at his brother and took his life. Jesus loved people who had done wrong, and He gave His own life for them. Cain asked if he had to look after his brother. Jesus answered that question by how He lived.\nJohn says that most of us will be tested in a smaller way. We will see somebody in need, and we'll either do something about it or walk on by. That is why the answer to Cain's question is yes. Loving God and looking after each other go together, and the rest of this study will show people learning to do both.",
+        },
+      },
+    },
+    "GEN.9": {
+      guide: {
+        heading: "Look closely",
+        at: "GEN.6",
+        verses: "9-22",
+        title: "The man who did what he was asked",
+        quote: "So Noah did everything precisely as God had commanded him.",
+        read: "Genesis 5 to 9 takes us from Adam's family to Noah's, and then through the flood. By Noah's time the earth is “full of violence.” It hurts God to see it. The Bible says that He “was grieved in His heart.”\nIn the middle of all that is one man who lives differently. Genesis says that Noah “walked with God.” God tells him what is coming and gives him work to do. It's a huge job, and it isn't only for himself. It's for his wife, his sons, their wives, and every kind of animal.\nHere is something you might miss. In all the time that he is building, Genesis doesn't record one word that Noah says. It tells us what he did. This study looks for the two great commandments, to love God and to love your neighbor, in the lives of the people we meet. As you read, notice how much you can learn about a person from what they do.",
+        asks: [
+          ["Look closely", "Read Genesis 6:9–22. How is Noah different from the world around him?"],
+          [
+            "What it means",
+            "What do you think it means to walk with God?",
+            "Chapter 5 says the same thing about Enoch, Noah's great-grandfather (5:22).",
+          ],
+          ["Think it through", "Why do you think the people of Le Chambon didn't see themselves as heroes?"],
+          ["Compare", "What do the villagers have in common with the people the King thanks?"],
+          [
+            "Pull it together",
+            "Can a person love God without it showing in how they treat others, and why do you think so?",
+            "You've now seen three stories in which people did more than they said.",
+          ],
+          ["Your own life", "What is one good thing you could simply do, without waiting until you feel ready?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The village that opened its doors",
+          read: "During the Second World War, the villagers of Le Chambon, in the hills of southern France, took in thousands of people who were running from the Nazis. Most of them were Jews, and many were children. The villagers fed them, made false papers for them, and helped some of them reach Switzerland. When the police came, they hid them in barns and fields.",
+          more: "Their pastor, André Trocmé, liked to end his sermons by telling people to love their neighbors and then to go and practice it. His wife, Magda, was asked later how they had decided to do something so dangerous. She said that there wasn't a decision to make. They did what they thought had to be done.\nIt was a secret that a whole village kept. Joseph Atlas, who was a refugee there, said that nobody in all that time ever asked him if he was a Jew. After the war, the villagers hardly talked about it. Many of them told their stories only in the 1980s, when people from outside came and asked. “It was normal for us to help,” says a man who works in the town today.",
+          from: [
+            {
+              who: "The Christian Science Monitor, May 15, 2008",
+              url: "https://www.csmonitor.com/World/Europe/2008/0515/p01s01-woeu.html",
+            },
+            {
+              who: "Facing History & Ourselves, updated August 2016",
+              url: "https://www.facinghistory.org/resource-library/le-chambon-village-takes-stand",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MAT.25",
+          verses: "31-40",
+          title: "“When did we see You?”",
+          read: "Near the end of His life, Jesus tells His friends about a day when all the nations will stand before a King. The King thanks some of them for what they did for Him. He was hungry, and they fed Him. He was sick, and they looked after Him. “I was a stranger,” He says, “and you took Me in.”\nThey are surprised. They don't remember doing any of that for Him, and they ask, “Lord, when did we see You?” The King tells them, “whatever you did for one of the least of these brothers of Mine, you did for Me.” They had only been helping the person in front of them.",
+        },
+        live: {
+          try: "Do one kind thing that you've been meaning to do, and do it before you talk about it.",
+          pray: "Ask God what He would like you to do next, even if it's a small thing. Then sit quietly for a minute.",
+        },
+        side: {
+          before: 5,
+          title: "Love that does something",
+          read: "The people in Jesus' story didn't know that they had done anything special. They saw somebody hungry or sick, and they helped. They weren't keeping count, and they weren't doing it to be thanked.\nNoah had a huge job to do, and it kept his family and the animals alive. The people of Le Chambon opened their doors, again and again. None of them made a speech about it.\nThis is where the two great commandments meet. Noah loved God, and we can see it because he did what God asked. The people whom the King thanks loved their neighbors, and He tells them that they were loving Him, too. Love, in the Bible, is something that you can watch a person do.",
+        },
+      },
+    },
+    "GEN.11": {
+      guide: {
+        heading: "Look closely",
+        at: "GEN.11",
+        verses: "1-9",
+        title: "What are we building?",
+        quote: "let us build for ourselves a city with a tower that reaches to the heavens",
+        read: "Genesis 10 and 11 cover the years between Noah and Abram. Chapter 10 is a list of families that grew into nations. Then chapter 11 tells about a city and a tower that never got finished.\nThere is nothing wrong with bricks, or with working together. The people of Babel are good at both. So it helps to listen closely to what they say. “Let us build for ourselves a city,” they tell each other, and they want to “make a name” for themselves. God had told Noah's family to fill the earth. These people want to stay in one place.\nNow think about the two great commandments, to love God and to love your neighbor. Look for either one in what the builders say. We build things, too. We build houses, careers, families and savings, and they take up most of our days. As you go through this study, ask who each thing is being built for.",
+        asks: [
+          ["Look closely", "Read Genesis 11:1–9. Who do the builders leave out when they talk about their plans?"],
+          [
+            "What it means",
+            "Why do you think God stops this work, when He could have let them finish?",
+            "The Bible gives one reason in verse 6, and readers have understood it in different ways.",
+          ],
+          ["Compare", "How is the way Gaudí thought about his tower different from the way the builders of Babel thought about theirs?"],
+          ["Connect it", "What does the farmer have in common with the builders of Babel?"],
+          ["Pull it together", "How could you tell, from the outside, who a person is building for?", "You've now seen two towers and a barn."],
+          ["Your own life", "Who are you building for right now?"],
+        ],
+        outside: {
+          before: 3,
+          title: "A tower that stops short on purpose",
+          read: "In 2026 the tallest tower was finished on a church in Barcelona, Spain, called the Sagrada Família. It is 172.5 meters high, which makes this the tallest church in the world. It could have been higher. The architect, Antoni Gaudí, planned for it to stay a little lower than Montjuïc, a hill in the city, because he didn't want what people make to rise above what God made.",
+          more: "Gaudí took over the work in 1883, and he gave the rest of his life to it. He knew that it was going slowly. “My client is not in a hurry,” he is remembered for saying, and he meant God. In his last years he slept in a small room in his workshop there. In 1926, on his way to church, he was hit by a streetcar. People thought that he was a homeless man, and he didn't get help right away. He died a few days later.\nHe never saw the tower. It was finished about a hundred years after his death, by people who weren't born when he started, and the church still isn't done. It may take ten more years. Not everyone is happy about that, because finishing the front would mean tearing down homes across the street.",
+          by: "Antoni Gaudí (1852–1926) was a Catholic architect from Catalonia, in Spain.",
+          from: [
+            {
+              who: "Alexandra F. Coego, The Art Newspaper, June 4, 2026",
+              url: "https://www.theartnewspaper.com/2026/06/04/gaudis-sagrada-familia-finally-shakes-off-its-incompletable-tag-as-pope-prepares-to-inaugurate-tallest-and-final-tower",
+            },
+            {
+              who: "Angela Serratore, National Geographic, March 12, 2026",
+              url: "https://www.nationalgeographic.com/culture/article/sagrada-familia-barcelona-tower-complete",
+            },
+            {
+              who: "Joan Faus, Reuters, in The Star, June 8, 2026",
+              url: "https://www.thestar.com.my/news/world/2026/06/08/gaud039s-legacy-celebrated-by-papal-visit-a-century-after-his-humble-death",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.12",
+          verses: "13-21",
+          title: "Bigger barns",
+          read: "A man in the crowd wanted Jesus to settle a family argument over money. Jesus answered with a story about a farmer whose land gave him more than he knew what to do with.\nThe farmer talks it over, but only with himself. “I will tear down my barns and will build bigger ones,” he says. He plans to store it all, and then to rest, eat, drink and be merry for many years. That very night God tells him that his life is over, and asks, “Then who will own what you have accumulated?” Jesus says that this is how it goes for a person who stores up treasure for himself but isn't rich toward God.",
+        },
+        live: {
+          try: "Pick one thing that you spend a lot of time on, and find a way for it to help somebody else this week.",
+          pray: "Tell God about something you're working hard on. Ask Him what He would like it to be for.",
+        },
+        side: {
+          before: 5,
+          title: "For ourselves, or for God",
+          read: "The builders say “us” and “ourselves.” The farmer says “my barns” and “my grain.” They have good things, and they work hard. But God isn't in their plans, and neither is anybody else.\nThat is the trouble with what they build. It isn't the bricks or the barns. The two great commandments ask us to love God and to love our neighbor, and there is no room for either one when everything is for ourselves.\nGaudí built a tower, too. But he worked for God, he kept it lower than the hill, and he was willing to leave it for others to finish. It's better to build something for God that you may never see finished than to build something for yourself that you can't keep.",
+        },
+      },
+    },
+    "GEN.14": {
+      guide: {
+        heading: "Look closely",
+        at: "GEN.14",
+        verses: "11-24",
+        title: "Not even a sandal strap",
+        quote: "I will not accept even a thread, or a strap of a sandal, or anything that belongs to you",
+        read: "Genesis 12 to 14 begins with a promise. God tells Abram that he will be blessed, and that he will be a blessing to others. So this is a good place to ask whether he is.\nIn chapter 14, four kings go to war against five. The city of Sodom loses, and the winners carry off everything in it, along with Lot, Abram's nephew. This is the same Lot who took the best land for himself. Abram could have said that Lot had made his own choice. He takes 318 men and goes after him, and he brings everyone home.\nTwo kings come out to meet him. Melchizedek, a priest of God Most High, blesses him and says that it was God who gave him the victory. Abram gives him a tenth of everything. The king of Sodom offers to let him keep the goods. Abram won't take so much as a thread. As you read, look for the two great commandments, to love God and to love your neighbor, in what Abram does and in what he turns down.",
+        asks: [
+          ["Look closely", "Read Genesis 14:14–16. Who does Abram bring back besides Lot?"],
+          ["What it means", "What reason does Abram give the king of Sodom for refusing the goods?", "Read what he says in 14:22–24."],
+          ["Think it through", "What do you think is gained when a person does something good and doesn't cash in on it?"],
+          ["Compare", "Elisha and Gehazi are looking at the same silver. What does each one see?"],
+          [
+            "Your own life",
+            "When do you find it hardest to do good without getting something for it?",
+            "It might be money. More often it's thanks, or credit, or a favor that we expect back.",
+          ],
+          ["Pull it together", "How does Abram's love for God show in the way he treats Lot and the people of Sodom?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Sold for a dollar",
+          read: "A hundred years ago, a child with type 1 diabetes didn't have long to live. In January 1922, a boy in Toronto named Leonard Thompson was given a new medicine called insulin. He was 14, and he had been sick for three years. “The boy became brighter, more active, looked better and said he felt stronger,” says one account. In time he went home.",
+          more: "Insulin had been found by Frederick Banting and Charles Best, with James Collip and John Macleod. It could have made them very rich. Instead, Banting, Best and Collip sold their patent to the University of Toronto, and each of them was paid one dollar. The paper that they signed still exists.\nThe next year Banting and Macleod won the Nobel Prize. They thought that the other two should have been included, so they shared the prize money with them. The story didn't end perfectly. Companies went on to earn a great deal from insulin, and it can still be hard for some people to afford. But on that day, the men who had found it chose not to be the ones who got rich.",
+          from: [
+            {
+              who: "The Nobel Prize, November 13, 2024",
+              url: "https://nobelprize.org/the-miracle-discovery-that-reversed-the-diabetes-death-sentence",
+            },
+            {
+              who: "Caroline Wazer, Snopes, June 17, 2024",
+              url: "https://ca.news.yahoo.com/fact-check-claim-scientist-sold-130000852.html",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "2KI.5",
+          verses: "14-27",
+          title: "The servant who ran after the silver",
+          read: "Naaman was a commander from Syria who had a skin disease. The prophet Elisha told him to wash in the Jordan River, and he was healed. He came back full of thanks, and he wanted to give Elisha a gift. Elisha wouldn't take it. God had healed Naaman, and it hadn't cost anything.\nElisha's servant, Gehazi, thought that was a waste. He ran after Naaman and made up a story about two visitors who needed help. Naaman was happy to give him silver and clothing. Gehazi hid it in the house. When Elisha asked where he had been, he said that he hadn't gone anywhere. But Elisha knew.",
+        },
+        side: {
+          before: 5,
+          title: "A gift, or a price",
+          read: "Abram and Elisha both had a chance to be paid for something that God had done. They both said no. They wanted it to be clear who deserved the thanks. Gehazi saw the same chance, and all he could see was what he might get out of it. He used Naaman's gratitude, and then he lied about it.\nAbram's and Elisha's is the better way. It isn't wrong to be paid for your work, and Abram makes sure that his friends get their share. But some good things lose their meaning when we put a price on them. Abram loved God, so he gave Him the credit. He loved Lot, so he went after him, and he never sent a bill.",
+        },
+        live: {
+          try: "Help someone this week, and when they offer you something for it, say, “I was glad to.”",
+          pray: "Thank God for something good that you had no part in earning.",
+        },
+      },
+    },
+  },
+  audience: {
+    "GEN.9": {
+      guide: {
+        heading: "Inside the scene",
+        at: "GEN.9",
+        verses: "18-27",
+        title: "The tent door",
+        quote: "Their faces were turned away so that they did not see their father’s nakedness.",
+        read: "Genesis 5 to 9 tells about Noah and the flood. By the end of it Noah has done something that nobody else in the story did. He trusted God when the world around him had turned to violence, and his family is alive because of it.\nThen comes a scene that is often left out of the children's books. Noah plants a vineyard. He drinks too much of the wine, and he ends up uncovered inside his tent. His son Ham sees him and goes outside to tell his brothers. Shem and Japheth take a garment, lay it across their shoulders and walk in backward. They cover their father without looking at him.\nWhat Noah says when he wakes up is hard to read, and people have long wondered about it. For this study, stay at the door of the tent. Three sons came upon the same man on the worst day we know of in his life. The Bible doesn't tell us why he drank. He had lived through the end of the world he knew, and he may have been carrying more than anyone could see.",
+        asks: [
+          ["Look closely", "Read Genesis 9:20–23. What does each son do when he learns about his father?"],
+          ["Change places", "If you were Noah, what might it mean to you later to know how Shem and Japheth came in?"],
+          [
+            "Think it through",
+            "What else was true about Noah besides what happened in the tent?",
+            "Stevenson says that we need to understand the other things a person is.",
+          ],
+          ["Compare", "What does Simon see when he looks at the woman, and what does Jesus see?"],
+          [
+            "Weigh it",
+            "How can you tell the difference between protecting someone's dignity and hiding something that needs to be told?",
+            "Shem and Japheth didn't pretend that nothing had happened. They covered their father, and they didn't pass the story on.",
+          ],
+          ["Your own life", "Who do you know mostly by their worst day?"],
+        ],
+        outside: {
+          before: 3,
+          title: "More than the worst thing",
+          read: "Bryan Stevenson is a lawyer who has spent about thirty years with people who are in prison, some of them on death row, and some of them children. In a television interview, he told what he has learned from them. “We are all more than the worst thing we have ever done,” he said.",
+          more: "He explained what he meant. Someone who tells a lie isn't just a liar. Someone who takes something isn't just a thief. He said it is even true of a person who has killed someone. He wasn't saying that those things don't matter. “We can't do justice until we understand the other things you are,” he said.\nHe began to learn this as a law student, when he was sent to visit a man on death row in Georgia. He felt that he had very little to offer. But he found that just showing up made a difference to the man, and it changed Stevenson, too. He came away believing that we have to get close to people before we can see them clearly.",
+          by: "Bryan Stevenson founded the Equal Justice Initiative and wrote the book Just Mercy.",
+          from: [
+            {
+              who: "Bryan Stevenson on PBS NewsHour, December 9, 2020",
+              url: "https://www.pbs.org/newshour/show/changing-the-criminal-justice-system-on-behalf-of-children",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.7",
+          verses: "36-50",
+          title: "“Do you see this woman?”",
+          read: "A Pharisee named Simon invited Jesus to dinner. While they were at the table, a woman came in. The whole town knew her as a sinner. She stood behind Jesus and wept, and her tears fell on His feet. She wiped them with her hair and poured perfume on them.\nSimon didn't say anything out loud. He thought that if Jesus were really a prophet, He would know what kind of woman this was. Jesus did know. He turned toward her and asked Simon, “Do you see this woman?” Then He went through everything she had done for Him since she came in, one thing after another. He told her that her sins were forgiven.",
+        },
+        live: {
+          try: "When someone's bad day comes up in conversation, tell something good that you know about them.",
+          pray: "Think of someone you know mostly by one thing they did. Ask God to show you the rest of who they are.",
+        },
+        side: {
+          before: 5,
+          title: "Two ways to look at a person",
+          read: "Ham and Simon both see something true. Noah really was drunk, and the woman really had sinned. But that is all they see, and neither of them does anything to help.\nShem, Japheth and Jesus know the same facts, and they respond with care. The two brothers cover their father. Jesus lets the woman come close, He speaks up for her, and He forgives her.\nTheirs is the better way to look at a person. It doesn't mean pretending that nothing is wrong. Jesus says openly that her sins are many. It means that we don't use what we saw to shame someone, and that we remember there is more to them than this.",
+        },
+      },
+    },
+    "GEN.11": {
+      guide: {
+        heading: "Inside the scene",
+        at: "GEN.11",
+        verses: "1-9",
+        title: "The day the words changed",
+        quote: "so that they will not understand one another’s speech",
+        read: "Genesis 10 and 11 tell how one family spread out and became many nations. Chapter 10 names them, clan by clan and language by language. Chapter 11 tells about the day when everybody stopped understanding each other.\nPicture the building site. Some people are shaping bricks, some are baking them, and some are carrying tar. All of them speak the same language. Then God mixes up their speech. The Bible gives us no names here, and it doesn't describe what it was like. It only says that they stopped building and were scattered.\nSo we have to wonder about the people. Somebody may have asked for a brick and gotten a blank look. Somebody may have thought that a friend was making fun of them. Some may have been frightened, and some may have been angry. As you read, think about how it feels when you can't make yourself understood, and about the people near you who feel that way every day.",
+        asks: [
+          ["Look closely", "Read Genesis 11:5–9. What changes for the builders in these verses?"],
+          ["Change places", "Imagine that you're one of the builders. What would you do first when nobody understood you?"],
+          ["Think it through", "What did the travelers and the people they met do that helped them understand each other?"],
+          ["Compare", "At Babel people hear each other and can't understand. What is different for the crowd in Acts 2?"],
+          [
+            "Think it through",
+            "Why might it have mattered to them to hear it in their own language?",
+            "Many people in that crowd probably knew some Greek and could have gotten by. They heard about God in the words they grew up with.",
+          ],
+          [
+            "Your own life",
+            "Who near you might be tired of not being understood?",
+            "It isn't always a matter of language. A person can be hard of hearing, or grieving, or new.",
+          ],
+        ],
+        outside: {
+          before: 3,
+          title: "“We communicated”",
+          read: "Two travelers spent ten days in China, and neither of them could speak Mandarin. On the flight over, they tried to greet the man beside them. He seemed unfriendly at first. Then he began to correct the way they said their numbers. He kept it up for the rest of the flight, and they ended up laughing together.",
+          more: "It went on like that. In one town, people kept pressing them to come and eat in their restaurants. Then the travelers took out their phrase book and asked for help with it, and everyone wanted to teach them. One woman poured them tea and taught them silly sentences.\nIn a village, some children were afraid of them at first. One of the travelers started a game of tag, and it went on for a long time. Afterward a girl took the phrase book, looked something up, and read it to them: “Funny. Funny. Funny.” They had made plenty of mistakes with their words. What people answered to was the open book, the shared food, and the willingness to look a little foolish.",
+          from: [
+            {
+              who: "“Our actions and outlook spoke for us,” The Christian Science Monitor, May 2, 2002",
+              url: "https://www.csmonitor.com/2002/0502/p18s02-hfes.html",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ACT.2",
+          verses: "1-12",
+          title: "Each in their own language",
+          read: "This happens in Jerusalem, about seven weeks after Jesus rose from the dead. His followers are together in one place, and the city is full of visitors who have come for a feast. They are from Rome, Egypt, Arabia, and Mesopotamia, which is the part of the world where Babel was.\nThe Holy Spirit comes, and the followers begin to speak in other languages. A crowd gathers, and they can hardly believe it. “How is it then that each of us hears them in his own native language?” they ask. God didn't give everybody one language again. He spoke to each of them in the one they had.",
+        },
+        live: {
+          try: "Learn how to say hello in the language of someone you see often, and use it.",
+          pray: "Pray for someone who has just moved to a new place, and ask God how you could make it easier for them.",
+        },
+        side: {
+          before: 5,
+          title: "Scattered, and gathered",
+          read: "At Babel, people who had been close suddenly became strangers. In Jerusalem, strangers suddenly understood the same good news. Many readers have seen the second story as an answer to the first.\nLook at how God does it. He doesn't make the visitors learn the disciples' language. He has the disciples speak in theirs. God goes to where the people are.\nThat is something we can do, too. The travelers in China didn't wait for others to learn English. They opened the book, and they were willing to get it wrong. When we want to understand someone, the better question isn't why they don't talk like us. It's what we could do to come closer.",
+        },
+      },
+    },
+    "GEN.14": {
+      guide: {
+        heading: "Inside the scene",
+        at: "GEN.12",
+        verses: "10-20",
+        title: "The one nobody asked",
+        quote: "Please say you are my sister",
+        read: "Genesis 12 to 14 is usually told as Abram's story. God calls him, and he goes. But he isn't alone. His wife, Sarai, leaves home, too. She sleeps in the same tents, walks the same roads, and goes hungry in the same famine.\nWhen they get near Egypt, Abram is afraid that someone will kill him to have her. He asks her to say that she is his sister. Soon Pharaoh's men notice how beautiful she is, and she is taken into the palace. Abram is given sheep, cattle, donkeys, servants and camels.\nRead it again and listen for Sarai. She doesn't say one word in this chapter. The Bible doesn't tell us if she agreed to the plan, or what those days were like for her. She may have been frightened, or angry, or she may have thought that she was saving her husband's life. As you read, stand next to her in that palace, and notice who is thinking of her.",
+        asks: [
+          ["Look closely", "Read Genesis 12:10–20. Who makes the decisions about Sarai in this story?"],
+          ["Change places", "If you could have a few minutes with Sarai in the palace, what would you ask her?"],
+          ["Think it through", "Why do you think it helps a person just to be asked?"],
+          ["Compare", "Sarai and Esther are both taken into a king's palace. What does Esther have that Sarai doesn't?"],
+          [
+            "Your own life",
+            "Who in your life is always there, and hardly ever gets asked?",
+            "In Genesis 12:17 God acts, and the Bible says that it was “because of Abram's wife Sarai.”",
+          ],
+        ],
+        outside: {
+          before: 3,
+          title: "“The gift of listening”",
+          read: "In 2003 Dave Isay started StoryCorps. Two people who know each other sit down in a small booth, and one of them asks the other about their life. The conversation is recorded, and a copy can be kept at the Library of Congress. Isay says that people cry in almost every one, because we are so seldom listened to that closely.",
+          more: "The question that opens people up the most, he says, is some form of this one: Is there anything you've wanted to tell me that you haven't told me before? One grandmother used it to tell something painful from her childhood that she had never told anybody. Later she had the recording played at her ninetieth birthday party.\nA man named George Caywood was interviewed by his daughter. In that booth he talked about his father's death by suicide. According to Isay, nobody had ever asked him about it before. The people who loved him may have thought that it was kinder not to. “The greatest gift you can give,” Isay says, “is this gift of listening.”",
+          by: "Dave Isay is a radio producer and the founder of StoryCorps.",
+          from: [
+            {
+              who: "Andrea Sachs, TIME, December 11, 2007",
+              url: "https://time.com/archive/6908630/dave-isay-tell-me-a-story/",
+            },
+            {
+              who: "Democracy Now!, December 3, 2007",
+              url: "https://www.democracynow.org/2007/12/3/listening_is_an_act_of_love",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "EST.4",
+          verses: "8-17",
+          title: "Another woman in a palace",
+          read: "Esther lives more than a thousand years later. She is a young Jewish woman who has been taken into the house of the king of Persia, and now she is the queen. A law has been made to destroy her people.\nHer cousin Mordecai sends her a message. He tells her everything, and he urges her to speak to the king. She answers that she could be put to death for going in without being called. They send messages back and forth. At last it is Esther who decides what will be done. She asks all the Jews in the city to fast for her, and she says, “If I perish, I perish!”",
+        },
+        side: {
+          before: 5,
+          title: "Talked about, or talked with",
+          read: "Both women are in danger in a king's house. Around Sarai, the men talk about her. Abram decides, the officials praise her, Pharaoh takes her in, and nobody asks. Mordecai talks with Esther. He tells her the truth, he listens to what she is afraid of, and he leaves the choice with her.\nMordecai's is the better way to treat a person. Abram was afraid, and in that moment he saw what Sarai could do for him and not what it might do to her.\nNobody in Egypt was looking out for Sarai, but God was. He saw her, and He acted for her sake. When we learn to notice the person who hasn't been asked, we're learning to see people the way He does.",
+        },
+        live: {
+          try: "Ask someone you know well, “Is there anything you've wanted to tell me that you haven't?” Then just listen.",
+          pray: "Ask God to bring to mind someone who has been overlooked, and to show you how to notice them.",
+        },
+      },
+    },
+    "GEN.18": {
+      guide: {
+        heading: "Inside the scene",
+        at: "GEN.16",
+        verses: "7-14",
+        title: "Somebody asked her",
+        quote: "where have you come from, and where are you going?",
+        read: "Genesis 15 to 18 follows Abram and Sarai as they wait for a child. In the middle of their story there is somebody else, and it's easy to read right past her. Her name is Hagar. She is an Egyptian, and she is Sarai's servant.\nListen to how people talk about her in chapter 16. Sarai says “my maidservant.” Abram says “your servant.” They decide that she will have Abram's child, and the Bible doesn't say that anyone asked her. When she becomes pregnant, she looks down on Sarai, and Sarai treats her so harshly that she runs away.\nNow she is by a spring in the desert, pregnant and alone. She may be wondering if anybody will come after her. Sit down near that spring for a few minutes. The angel of the LORD finds her there, and the first thing he says is her name. Then he asks her two questions.",
+        asks: [
+          ["Look closely", "Read Genesis 16:1–8. What does the angel do for Hagar that Sarai and Abram don't?"],
+          ["Change places", "What do you think it was like for Hagar to be asked where she had come from?"],
+          ["Think it through", "Why might one small question change the way we see a person?"],
+          ["Compare", "What do Hagar and the woman in the crowd have in common?"],
+          ["Your own life", "Whose name could you learn, or use, this week?"],
+          [
+            "Pull it together",
+            "What does it mean to you that God sees people whom others look past?",
+            "Hagar gives God a name: “You are the God who sees me” (16:13).",
+          ],
+        ],
+        outside: {
+          before: 3,
+          title: "Would they like carrots?",
+          read: "Susan Fiske studies how we see one another. She and Lasana Harris showed people photographs while a scanner watched their brains. One part of the brain usually becomes active when we think about another person's mind. When people looked at someone who was homeless, that part stayed unusually quiet. It was as if they were not quite seeing a person.",
+          more: "In some early research, they added one small question. They asked if the person in the picture would like a certain vegetable. That was all. To answer it, you have to imagine what it's like to be that person, sitting down to a meal, with likes and dislikes of their own. And the quiet part of the brain became active again.\nA question about vegetables doesn't fix anybody's troubles, and Fiske is careful about that. It didn't make people think more highly of someone's abilities. But it did help them to see that somebody was there. The angel's questions to Hagar are bigger than that, of course. They are about her past and her future, and he waits for her to answer.",
+          by: "Susan Fiske is a psychologist at Princeton University who has studied prejudice for many years.",
+          from: [
+            {
+              who: "Michael Price, Monitor on Psychology, October 2010",
+              url: "https://www.apa.org/monitor/2010/10/compassion",
+            },
+            {
+              who: "Susan Fiske, Annals of the New York Academy of Sciences, June 2009",
+              url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3777639",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.8",
+          verses: "43-48",
+          title: "“Someone touched Me”",
+          read: "A crowd is pressing in on Jesus. He is on His way to the house of an important man whose daughter is dying. Behind Him is a woman who has been bleeding for twelve years. She has spent everything she had on doctors. She touches the edge of His cloak, and she is healed.\nShe could have slipped away. But Jesus stops and asks, “Who touched Me?” Peter points out that everybody is touching Him. Jesus keeps asking. She comes forward, trembling, and in front of all those people she tells Him why she touched Him. Then He calls her “Daughter,” and He tells her to go in peace.",
+        },
+        side: {
+          before: 5,
+          title: "Used, or seen",
+          read: "In Sarai and Abram's tent, Hagar was a way to solve a problem. That is how a hurting person can come to treat somebody else, and in that moment they both did. At the spring she had a name, a past, and a future. In the crowd, Jesus could have kept walking, because the woman was already well. He stopped, and He called her “Daughter.”\nStopping to see the person is the better way, and God does it first. He finds Hagar when no one else is looking for her.\nIt's a hard story. The angel tells her to go back, and the Bible doesn't explain everything that we would like to know about that. But she doesn't go back unseen. She goes with a promise, and with a name for the God who found her.",
+        },
+        live: {
+          try: "Learn the name of someone who serves you this week. Ask them one real question.",
+          pray: "Thank God that He sees you. Then ask Him who else He would like you to see.",
+        },
+      },
     },
   },
 };

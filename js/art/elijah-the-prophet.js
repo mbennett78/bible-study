@@ -3,13 +3,12 @@
 import { backdrop, changes, paint, put, someone, storybook, together } from "./picture-book.js";
 import { flying, foam, fromTo, MOMENT, onFoot, puff, shaking, splash, timeline, walking } from "./real-motion.js";
 import { seenFrom } from "./camera.js";
-import { altar, beam, crowd, rain, shaded, shadow, shine, prop } from "./scenery.js";
+import { altar, beam, crowd, rain, shadow, shine, prop } from "./scenery.js";
 
 const LEFT = { flip: true };
 const air = { shade: false };
 const still = { loop: "" };
 const at = (place, ...parts) => [backdrop(place), ...parts];
-const INK = "#4a2c18";
 // Comes into view at `from` (and goes again at `to`).
 const seen = (seconds, from, to = seconds + 1) => ({
   held: [0, 0, to > seconds ? 1 : 0],
@@ -81,7 +80,7 @@ const waterPoured = () => at(CARMEL,
   people("calm"),
   someone("elijah_staff_serious", 62, { size: 118 }),
   // A helper stands on a rock behind the altar and tips his jar over it, three times.
-  paint(shaded(["#d8cbb6", "#b3a48c", "#87775f"], (rock) => `<path d="M262 184 C 256 156, 264 141, 284 141 C 308 137, 322 150, 322 184 Z" fill="${rock}" stroke="${INK}" stroke-width="1.8"/>`)),
+  put("stones_bare", 300, 196, 104, { ...air, ...still }),
   put("servant_male_jug", 290, 145, 92, { ...air, ...LEFT, ...still, around: [286, 145], held: [0, 0, 1, 1, -24], at: timeline(POURS)([0, ...pours.flatMap((t) => [t, t + 0.7, t + 2.4, t + 3]), POURS], (t) => {
     const n = pours.findLast((w) => t >= w) ?? -9;
     return [0, 0, 1, 1, t - n > 0.5 && t - n < 2.6 ? -24 : 0];
@@ -90,7 +89,7 @@ const waterPoured = () => at(CARMEL,
   paint(TRENCH(WET), { held: [0, 0, 1], at: timeline(POURS)([0, 2, 11.5, POURS], (t) => [0, 0, t > 2 ? 1 : 0]) }),
   rowOfAltar("altar_with_wood"),
   ...pours.flatMap((when) => [
-    paint(`<path d="M269 108 C 256 106, 245 114, 240 128 C 232 142, 224 160, 216 186 H 262 C 260 164, 256 144, 256 130 C 257 121, 263 117, 270 117 Z" fill="#a9d8ea" opacity=".85" stroke="#5a9fba" stroke-width="1.2"/>`, { held: [0, 0, 0], at: timeline(POURS)([0, when + 0.6, when + 0.9, when + 2.3, when + 2.7, POURS], (t) => [0, 0, t > when + 0.7 && t < when + 2.5 ? 1 : 0]) }),
+    paint(`<g fill="none" stroke-linecap="round"><path d="M268 111 C 256 107, 249 115, 246 128" stroke="#7fbdd6" stroke-width="10"/><path d="M268 110 C 257 106, 250 115, 247 128" stroke="#cfeaf4" stroke-width="5"/><g stroke="#8cc6dc" stroke-width="7" opacity=".8"><path d="M222 131 C 214 142, 222 154, 214 168 C 211 175, 214 180, 212 186"/><path d="M246 130 C 252 142, 241 154, 246 166 C 248 174, 244 180, 245 188"/><path d="M270 131 C 266 144, 276 154, 270 168 C 268 176, 272 180, 270 186"/></g><g stroke="#e2f3f9" stroke-width="2.4"><path d="M221 133 C 214 143, 221 154, 213 168"/><path d="M247 132 C 252 143, 242 154, 246 168"/><path d="M269 133 C 266 144, 275 154, 269 168"/></g></g>`, { held: [0, 0, 0], at: timeline(POURS)([0, when + 0.6, when + 0.9, when + 2.3, when + 2.7, POURS], (t) => [0, 0, t > when + 0.7 && t < when + 2.5 ? 1 : 0]) }),
     ...splash(POURS, [AX + 14, AY - 52], when + 1, { high: 26, wide: 50, drops: 9 }),
   ]),
   someone("man_green", 334, { size: 104, ...LEFT }),
@@ -115,8 +114,9 @@ const theyBow = () => [
   backdrop("hills_dusk"),
   paint(`<ellipse cx="180" cy="150" rx="60" ry="9" fill="#4b3a2c" opacity=".8"/>`),
   paint(beam(180, 220, "#ffe2a4"), { loop: "glow" }),
+  paint(crowd(210, 140, 310)),
   someone("elijah", 48, { size: 114 }),
-  ...[["young_man_kneeling_green", 116, 160, 54], ["young_man_kneeling_plum", 164, 157, 52], ["young_man_kneeling_rust", 214, 161, 55], ["young_man_kneeling_blue", 262, 158, 52], ["young_man_kneeling_green", 308, 161, 54], ["young_man_kneeling_plum", 346, 158, 52], ["young_man_kneeling_rust", 142, 194, 84], ["young_man_kneeling_blue", 222, 187, 80], ["young_man_kneeling_plum", 304, 196, 86]].map(([name, x, y, size], i) =>
+  ...[["bearded_man_kneeling", 122, 160, 54], ["mother_kneels_rust", 168, 157, 50], ["young_man_kneeling_green", 214, 160, 52], ["man_blue_kneeling", 262, 158, 54], ["other_mary_kneeling", 306, 161, 50], ["young_man_kneeling_plum", 346, 158, 52], ["man_blue_kneeling", 142, 194, 84], ["young_man_kneeling_rust", 226, 187, 78], ["bearded_man_kneeling", 308, 196, 86]].map(([name, x, y, size], i) =>
     put(name, x, y, size, { ...LEFT, ...still, around: [x, y], held: [0, 0, 1, 1, -12], at: timeline(BOWS)([0, 0.8 + (i % 4) * 0.4, 2.2 + (i % 4) * 0.4, 9 + (i % 4) * 0.2, 10.8 + (i % 4) * 0.2, BOWS], (t) => [0, 0, 1, 1, t >= 2 && t <= 9.8 ? -15 : 0]) })),
 ];
 const CLOUD = 12;
@@ -128,8 +128,8 @@ const littleCloud = () => at("sea_of_galilee",
 const RUNS = 12;
 const rainComes = () => at(CARMEL,
   paint(shadow(0.42)),
-  walking(RUNS, [put("king_red", -154, 172, 92, { ...air, ...still }), put("chariot", -152, 192, 108, still), ...onFoot(RUNS, "horse", -70, 194, 116, [0.6, 9.4], { step: 0.24 })], [[0.6, -154, 172], [9.4, 74, 172]], { step: 0.34, hop: 1.5, held: [214, 0] }),
-  walking(RUNS, [put("elijah_staff_serious", 20, 194, 112, still)], [[0.4, 20, 194], [9, 288, 194]], { step: 0.26, hop: 5, held: [262, 0] }),
+  walking(RUNS, onFoot(RUNS, "chariot_king", -124, 194, 280, [0.6, 9.4], { step: 0.24 }), [[0.6, -124, 194], [9.4, 108, 194]], { step: 0.34, hop: 0.9, held: [220, 0] }),
+  walking(RUNS, [put("elijah_staff_serious", 20, 194, 112, still)], [[0.4, 20, 194], [9, 316, 194]], { step: 0.26, hop: 5, held: [290, 0] }),
   paint(rain, { loop: "rain" }), paint(rain, { loop: "rain", wait: 0.4 }),
 );
 
