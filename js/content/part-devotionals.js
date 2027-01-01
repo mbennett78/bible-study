@@ -1225,7 +1225,7 @@ export const PARTS = {
       },
       live: {
         try: "Think of one small thing you've been avoiding telling someone. Say it this week, in one plain sentence.",
-        pray: "Imagine God asking you, “Where are you?” Answer Him as honestly as you can.",
+        pray: "Imagine God asking you, “Where are you?” Answer Him as honestly as you can. Then hold on to this: “If we confess our sins, He is faithful and just to forgive us our sins and to cleanse us from all unrighteousness” (1 John 1:9).",
       },
       side: {
         before: 4,
