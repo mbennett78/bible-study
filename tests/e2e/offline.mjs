@@ -62,7 +62,9 @@ try {
     saved.includes("NASB-nasb95:JHN.4") && saved.includes("NASB-nasb95:JHN.5"),
     saved.join(", "),
   );
-  check("the copy past 30 days is dropped", !saved.includes("NASB-nasb95:GEN.1"), saved.join(", "));
+  // Going by its words, since the app may fetch Genesis 1 afresh (it's the verse of the day on January 1).
+  const old = await page.evaluate(() => localStorage.getItem("bible-study:recent").includes("<p>old</p>"));
+  check("the copy past 30 days is dropped", !old, saved.join(", "));
   // No signal: John 4 still opens.
   await ctx.setOffline(true);
   await page.evaluate(() => document.querySelector("#topNext").click());
