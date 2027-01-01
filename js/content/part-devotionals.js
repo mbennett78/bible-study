@@ -1366,9 +1366,9 @@ export const PARTS = {
       title: "Come near, and come together",
       quote:
         "Let us not neglect meeting together, as some have made a habit, but let us encourage one another, and all the more as you see the Day approaching.",
-      read: "In these chapters the writer walks us through the old tent of worship. There was a curtain, and only the high priest could go behind it, once a year, with the blood of animals. It had to be done every year, because it was never finished.\nThen Christ came. He gave Himself, “once for all.” God has made the new covenant that He'd promised. He writes His laws on our hearts, and He says that He'll remember our sins no more.\nSo the writer says, come in. The way is open. Draw near to God, and hold on to hope. In the same breath he says to keep meeting together, because some of them had stopped.\nAfter that comes a hard warning. Someone who knows the truth, and goes on sinning on purpose, and turns away from Christ, has no other sacrifice to go to. Then he reminds them how brave they had been, and tells them not to give up now.\nThis study compares drifting off alone with coming close, to God and to His people. As you read, count how many times he says “let us.”",
+      read: "In these chapters the writer walks us through the old tent of worship. There was a curtain, and only the high priest could go behind it, once a year, with the blood of animals. It had to be done every year, because it was never finished.\nThen Christ came. He gave Himself, “once for all.” God has made the new covenant that He'd promised. He writes His laws on our hearts, and He says that He'll remember our sins no more.\nSo the writer says, come in. The way is open. Draw near to God, and hold on to hope. In the same breath he says to keep meeting together, because some of them had stopped.\nAfter that comes a hard warning. Someone who knows the truth, and goes on sinning on purpose, and turns away from Christ, has no other sacrifice to go to, “only a fearful expectation of judgment.” Christians read this warning in the same different ways as the one in chapter 6. Then he reminds them how brave they had been, and tells them not to give up now.\nThis study compares drifting off alone with coming close, to God and to His people. As you read, listen for the words “let us.”",
       asks: [
-        ["Look closely", "Read Hebrews 10:19–25. What has Jesus done, and what three things does the writer say “let us” do?"],
+        ["Look closely", "Read Hebrews 10:19–25. What has Jesus done, and what does the writer say “let us” do?"],
         ["Heart", "What makes you want to stay away from people when life is hard?"],
         ["Think it through", "Why would the writer put coming near to God and meeting together side by side?"],
         ["Compare", "What does Thomas miss in John 20, and what happens when he's with the others again?"],
@@ -1385,6 +1385,10 @@ export const PARTS = {
             who: "World Health Organization, June 30, 2025",
             url: "https://www.who.int/news/item/30-06-2025-social-connection-linked-to-improved-heath-and-reduced-risk-of-early-death",
           },
+          {
+            who: "On the warnings in Hebrews: Four Views on the Warning Passages in Hebrews, edited by Herbert Bateman (2007), a review from Dallas Theological Seminary",
+            url: "https://voice.dts.edu/review/herbert-w-bateman-iv-four-views-on-the-warning-passages-in-hebrews/",
+          },
         ],
       },
       connect: {
@@ -1392,7 +1396,7 @@ export const PARTS = {
         at: "JHN.20",
         verses: "19-29",
         title: "Thomas wasn't there",
-        read: "It's the evening of the day that Jesus rose. His friends are together, with the doors locked. He comes and stands among them. “Peace be with you!”\nThomas isn't there. John doesn't tell us why. When the others say that they've seen the Lord, he can't believe it. He says that he'd have to touch the marks of the nails.\nThey don't send him away. Eight days later they're in the house again, and this time “Thomas was with them.” Jesus comes, and He knows what Thomas had said. “Put your finger here and look at My hands.”\nThomas answers, “My Lord and my God!”",
+        read: "It's the evening of the day that Jesus rose. His friends are together, with the doors locked. He comes and stands among them. “Peace be with you!”\nThomas isn't there. John doesn't tell us why. The others say that they've seen the Lord. “I will never believe,” he says, unless he sees the marks of the nails and touches them.\nThey don't send him away. Eight days later they're in the house again, and this time “Thomas was with them.” Jesus comes, and He knows what Thomas had said. “Put your finger here and look at My hands.”\nThomas answers, “My Lord and my God!”",
       },
       side: {
         before: 5,
