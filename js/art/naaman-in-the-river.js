@@ -1,5 +1,5 @@
 // Naaman, the commander from Aram, washes in the Jordan seven times and is healed (2 Kings 5).
-import { backdrop, inTurn, paint, put, someone, storybook, together } from "./picture-book.js";
+import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { MOMENT, fromTo, onFoot, timeline, walking } from "./real-motion.js";
 import { downTheRoad, GREEN_ROAD } from "./on-the-road.js";
 
@@ -55,7 +55,8 @@ const bather = (name, shows, held) =>
     pace: "linear", held: [0, 0, held, 1, 0, under(0)],
     at: timeline(WASHES)([...fromTo(0, HEALED - 0.02, 96), ...fromTo(HEALED + 0.02, WASHES, 24)], (t) => [0, depth(t), shows(t) ? 1 : 0, 1, 0, under(depth(t))]),
   });
-const count = (n) => `<circle cx="310" cy="42" r="24" fill="#fffaf0" stroke="#7a2f5c" stroke-width="3"/><text x="310" y="53" text-anchor="middle" font-size="31" font-weight="700" fill="#7a2f5c" font-family="Georgia, 'Times New Roman', serif">${n}</text>`;
+// Rings on the water, as wide as `w`, with him in the middle.
+const rings = (name, w) => `<image href="img/kids/${name}.webp" x="${X - w / 2}" y="${LINE + 3 - w * 0.155}" width="${w}" height="${w * 0.31}"/>`;
 const drops = (x) => `<g fill="#e8f8ff" stroke="#8fc9e4" stroke-width=".8">${[[-34, 6, 3], [-22, -8, 2.4], [-8, -14, 2], [9, -13, 2.4], [23, -7, 2], [35, 5, 3]].map(([dx, dy, r]) => `<path d="M${x + dx} ${LINE + dy - r * 2} q ${r * 1.4} ${r * 2.2} 0 ${r * 3} q ${-r * 1.4} ${-r * 0.8} 0 ${-r * 3} Z"/>`).join("")}</g>`;
 const DIPS = Array.from({ length: 7 }, (_, i) => FIRST + DIP * i);
 const UP = DIP * 0.62; // from going down to coming up
@@ -64,11 +65,10 @@ const sinceDip = (t, after) => t - after - (DIPS.filter((goes) => goes + after <
 const dipsSevenTimes = () => at("river_bank",
   someone("servant_empty_hands", 58, { size: 104 }),
   bather("naaman_ill", (t) => t < HEALED, 0), bather("naaman", (t) => t > HEALED, 1),
-  paint(`<path d="M${X - 48} ${LINE} q 12 -4 24 0 t 24 0 t 24 0 t 24 0" fill="none" stroke="#eefaff" stroke-width="2.400" stroke-linecap="round"/><path d="M${X - 34} ${LINE + 8} q 11 -3 22 0 t 22 0 t 22 0" fill="none" stroke="#dcf2fb" stroke-width="1.600" stroke-linecap="round"/>`, { loop: "drift" }),
-  // Rings spread on the water as he goes down, drops fall as he comes up, and the count goes on.
-  paint(`<ellipse cx="${X}" cy="${LINE + 2}" rx="34" ry="8" fill="none" stroke="#f4fcff" stroke-width="2.200"/>`, { around: [X, LINE + 2], held: [0, 0, 0], at: timeline(WASHES)([0, ...DIPS.flatMap((goes) => [goes + 0.5, goes + 0.6, goes + 1.4, goes + 2.2]).filter((t) => t < WASHES), WASHES], (t) => { const s = sinceDip(t, 0.5); return [0, 0, s > 0.05 && s < 1 ? 0.9 : 0, s < 0.15 || s > 1.75 ? 0.8 : s < 1 ? 1.5 : 2]; }) }),
+  paint(rings("water_around", 112), { loop: "drift" }),
+  // Rings spread on the water as he goes down, drops fall as he comes up.
+  paint(rings("water_ring", 96), { around: [X, LINE + 2], held: [0, 0, 0], at: timeline(WASHES)([0, ...DIPS.flatMap((goes) => [goes + 0.5, goes + 0.6, goes + 1.4, goes + 2.2]).filter((t) => t < WASHES), WASHES], (t) => { const s = sinceDip(t, 0.5); return [0, 0, s > 0.05 && s < 1 ? 0.9 : 0, s < 0.15 || s > 1.75 ? 0.8 : s < 1 ? 1.5 : 2]; }) }),
   paint(drops(X), { around: [X, LINE], held: [0, 0, 0], at: timeline(WASHES)([0, ...DIPS.flatMap((goes) => [0, MOMENT, 0.45, 0.8].map((more) => goes + UP + more)), WASHES], (t) => { const s = sinceDip(t, UP); return [0, s < 0.2 ? 4 : s < 0.6 ? -14 : 6, s > 0 && s < 0.6 ? 1 : 0, s < 0.2 ? 0.7 : 1.1]; }) }),
-  together([inTurn(WASHES, DIPS.map((_, i) => paint(count(i + 1))), { turns: [[0, 0], ...DIPS.map((goes, i) => [goes + UP, i])], held: 6 })], { around: [310, 42], held: [0, 0, 1], at: timeline(WASHES)([0, ...DIPS.flatMap((goes) => [goes + UP, goes + UP + MOMENT, goes + UP + 0.3]), WASHES], (t) => { const s = sinceDip(t, UP); return [0, 0, s > 0 ? 1 : 0, s > 0 && s < 0.2 ? 1.25 : 1]; }) }),
 );
 
 /* ---------- Home again, and Gehazi ---------- */

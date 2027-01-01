@@ -6,7 +6,7 @@ export const FACES = {
   adam: [42, 39, 59, 36],
   boy_scared: [49, 34, 63, 31],
   daniel: [47, 39, 65, 37],
-  daniel_afraid: [43, 37, 57, 34],
+  daniel_troubled: [46, 43, 64, 41],
   david: [47, 41, 65, 38],
   david_king_kneeling_sorry: [56, 48, 66, 48],
   deborah: [49, 39, 67, 35],

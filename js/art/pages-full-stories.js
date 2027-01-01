@@ -408,7 +408,7 @@ const OLD_TESTAMENT = {
           ["young_man_standing_gold", 60, 112, { comes: -1 }],
           ["simeon_worried", 122, 110, { comes: -1 }],
           ["young_woman_standing_rust", 184, 108, { comes: -1 }],
-          ["girl_standing", 236, 88, { comes: -1 }],
+          ["young_woman_worried_gold", 236, 100, { comes: -1 }],
           ["girl_scared", 278, 88, { comes: -1 }],
           ["young_man_standing_blue", 328, 110, { comes: -1 }],
         ],
@@ -418,9 +418,10 @@ const OLD_TESTAMENT = {
         "The angels tell them to run for their lives. They must not look back, and they must not stop!",
         "desert_road_dawn",
         [
-          ["simeon", 230, 112, { comes: -1 }],
-          ["girl_scared", 164, 88, { comes: -1 }],
-          ["girl_standing", 112, 88, { comes: -1 }],
+          ["simeon_worried", 262, 112, { comes: -1 }],
+          ["girl_scared", 200, 88, { comes: -1 }],
+          ["young_woman_worried_gold", 142, 100, { comes: -1 }],
+          ["young_woman_worried_rust", 82, 108, { comes: -1 }],
         ],
       ],
       [
@@ -429,7 +430,8 @@ const OLD_TESTAMENT = {
         "desert_hills",
         [
           ["simeon_worried", 128, 112, { talks: true }],
-          ["girl_scared", 68, 86],
+          ["girl_scared", 72, 86],
+          ["young_woman_worried_gold", 30, 100],
           ["young_man_standing_gold", 232, 114, { ...LEFT, talks: true, start: 5 }],
         ],
       ],
@@ -439,8 +441,8 @@ const OLD_TESTAMENT = {
         "village_road",
         [
           ["simeon", 150, 112, { comes: -1 }],
-          ["girl_standing", 96, 88, { comes: -1 }],
-          ["girl_scared", 52, 86, { comes: -1 }],
+          ["young_woman_standing_gold", 92, 100, { comes: -1 }],
+          ["girl_standing", 42, 86, { comes: -1 }],
         ],
         { light: 200 },
       ],
@@ -5603,9 +5605,13 @@ const OLD_TESTAMENT = {
       [
         13,
         "Then a strong army from Assyria comes against his cities.",
-        "ancient_battle_armies_distance",
-        [],
-        { hush: true },
+        "desert_dusk",
+        [
+          ["soldier_standing", 96, 118],
+          ["soldier_standing", 204, 110],
+          ["soldier_standing", 292, 118, LEFT],
+        ],
+        { many: "enemy", hush: true },
       ],
       [
         28,
@@ -7594,10 +7600,11 @@ const OLD_TESTAMENT = {
         "The king is looking for a new queen. Young women come to the palace from all over his kingdom.",
         "persian_palace_room",
         [
-          ["young_woman_standing_blue", 70, 108],
-          ["young_woman_standing_gold", 140, 108],
-          ["young_woman_standing_plum", 210, 108],
-          ["king_red", 306, 116, LEFT],
+          ["rahab_standing", 62, 108],
+          ["young_woman_standing_gold", 126, 106],
+          ["girl_standing", 184, 98],
+          ["young_woman_standing_plum", 240, 108],
+          ["king_red", 314, 116, LEFT],
         ],
       ],
       [
