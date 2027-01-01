@@ -485,8 +485,10 @@ export function createBuddy({
     el.classList.add("on-right");
     delete el.dataset.bar;
     el.style.top = `${top + scrollY}px`;
-    el.style.left = `${left + scrollX}px`;
-    el.style.right = "";
+    // Measured from the right edge, so a phone folded or turned smaller never leaves him hanging past the
+    // screen, which would widen the whole page and push the toolbars out of place.
+    el.style.left = "auto";
+    el.style.right = `${document.documentElement.clientWidth - left - w}px`;
     placeSay();
     return true;
   }

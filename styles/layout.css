@@ -69,6 +69,8 @@ main { container-type: inline-size; }
 
 /* ---------- The page always fits the screen: no sideways sliding, no stuck zoom ---------- */
 html, body { overflow-x: clip; max-width: 100%; }
+/* Anything placed on the page itself (Buddy on Home) is cut at the page's edge and can never widen it. */
+@media screen { body { position: relative; } }
 html { touch-action: pan-y; }
 /* iPad and iPhone zoom in on any box with text smaller than 16px, and stay zoomed. */
 .version-switch select { font-size: 16px; }
