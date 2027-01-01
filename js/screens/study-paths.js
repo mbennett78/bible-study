@@ -18,6 +18,7 @@ import { chapterButtons } from "./passage-picker.js";
 import { startTrivia } from "./quick-check.js";
 import { openChapter } from "./reader.js";
 import { showRefList } from "./resources.js";
+import { updateStudyBox } from "./study-box.js";
 import { myAnswersHtml, partDevotionsHtml, startOver, wireStudyDevotionals } from "./study-devotionals.js";
 import { audienceNoteHtml } from "./study-sheet.js";
 import { aboutStudy, welcomeToStudy } from "./study-welcome.js";
@@ -76,7 +77,7 @@ export function updatePathBits() {
   const { book, chapter } = store.get("last");
   const banner = $("#pathBanner"),
     btn = $("#nextInPath");
-  $("#seePathEnd").hidden = !pathId;
+  updateStudyBox();
   if (!pathId) {
     banner.hidden = true;
     btn.hidden = true;

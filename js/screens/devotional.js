@@ -21,7 +21,6 @@ import {
   studyGuide,
 } from "../content/devotionals.js";
 import { $, esc } from "../core/dom.js";
-import { PATH_BY_ID } from "../core/paths.js";
 import { store } from "../core/store.js";
 import { copyTo, hasAnswer, hideJustWritten, questionHtml, wireAnswer } from "./answer-box.js";
 import { undoLine } from "./delete-line.js";
@@ -450,12 +449,15 @@ function closeCard() {
   $("#devotionBox").scrollIntoView({ block: "center" });
 }
 
-// The quiet line for someone on a study path: which chapters go together, and when the questions come.
+// What a study's devotional is for.
+const CONNECTS = "It connects these chapters to the rest of the Bible and to your life.";
+
+// The quiet line for someone on a study path, until the group's last chapter: when the devotional comes.
 function showGroupLine(group, chapter) {
   const line = $("#groupLine");
   line.hidden = !group || chapter === group.last;
   if (!line.hidden)
-    line.innerHTML = `<span aria-hidden="true">💭</span> <span><strong>${esc(group.name)}</strong> go together. Questions come after chapter ${group.last}.</span>`;
+    line.innerHTML = `<span class="tool-icon" aria-hidden="true">💭</span><span><strong>Devotional</strong><small>Comes after chapter ${group.last}. ${CONNECTS}</small></span>`;
 }
 
 // The group whose questions come after this chapter, or null.
@@ -488,9 +490,8 @@ async function showGroup(inner, group) {
   const hint = () => {
     const status = groupStatus(group);
     box.dataset.status = status;
-    $("#devotionHint").textContent = `${PATH_BY_ID[group.path].title} · ${group.name}: ${
-      { done: "Finished ✓", started: "Started" }[status] || `${groupCount(group)} questions to think about`
-    }`;
+    $("#devotionHint").textContent =
+      { done: "Finished ✓", started: "Started" }[status] || `${groupCount(group)} questions. ${CONNECTS}`;
   };
   delete inner.dataset.devotional;
   drawGroup(inner, group, { onChange: hint, onCheck: () => $("#triviaBtn").click(), onClose: closeCard });

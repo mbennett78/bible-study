@@ -105,6 +105,25 @@ try {
       /The Great Commandments · Part 1: The Law/.test(line) && /Genesis 1–4: chapter 2 of 4/.test(line),
       line,
     );
+    // The Bible study box at the end of the chapter.
+    const boxSays = () => page.textContent("#checkBox");
+    says(
+      "the box at the end says what it covers and how far they've come",
+      /Bible study: The Great CommandmentsCovers Genesis 1–4/.test(await boxSays()) &&
+        /Progress: 1 of 4 completed/.test(await boxSays()),
+      await boxSays(),
+    );
+    await page.click('#chapterChecks [data-chapter="2"]');
+    const checked = (await page.saved()).pathRead.general["GEN.2"];
+    says(
+      "a chapter is checked off in the box",
+      checked && /2 of 4 completed/.test(await boxSays()) && (await page.isVisible("#doneEnd")),
+    );
+    await page.click('#chapterChecks [data-chapter="2"]');
+    says(
+      "and unchecked again",
+      !(await page.saved()).pathRead.general["GEN.2"] && /1 of 4 completed/.test(await boxSays()),
+    );
     await page.evaluate(() => document.querySelector("#seePathEnd").scrollIntoView({ block: "center" }));
     await page.waitForTimeout(500);
     const spot = () => page.evaluate(() => document.querySelector("#seePathEnd").getBoundingClientRect().top);
