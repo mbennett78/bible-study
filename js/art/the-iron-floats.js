@@ -4,7 +4,7 @@ import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { MOMENT, foam, fromTo, splash, timeline } from "./real-motion.js";
 
 const LEFT = { flip: true };
-const IRON = prop("iron_axe", -16, -15, 33.8, 32);
+const IRON = prop("iron_axe", -10.5, -10, 22.5, 21.3);
 const WATER = [184, 104]; // where it falls in
 const arc = (from, to, high, start, end) => (t) => {
   const s = Math.min(1, Math.max(0, (t - start) / (end - start)));
@@ -24,7 +24,7 @@ export const ironSinks = () => {
     ...splash(SINKS, WATER, lands, { high: 34, wide: 44, drops: 9 }), foam(SINKS, WATER, lands + 0.1, 30, [0, 2]),
     thrown(SINKS, IRON, [138, 108], WATER, 26, flies, lands, 420),
     together([someone("youth_rust_axe_sad", 104, { size: 100, loop: "" }), paint(`<g transform="translate(129 112)">${IRON}</g>`, { held: [0, 0, 0], at: timeline(SINKS)([0, flies, flies + MOMENT, SINKS], (t) => [0, 0, t <= flies ? 1 : 0]) })], { pace: "linear", around: [104, 194], held: [0, 0], at: timeline(SINKS)(fromTo(0, SINKS, 40), (t) => [0, 0, 1, 1, swing(t) * 0.5]) }),
-    someone("elisha", 262, { size: 114, ...LEFT }), someone("young_man_standing", 326, { size: 108, ...LEFT }),
+    someone("elisha", 262, { size: 114, ...LEFT }), someone("young_man_standing_blue", 326, { size: 108, ...LEFT }),
   ];
 };
 
@@ -36,11 +36,11 @@ export const ironFloats = () => {
   return [backdrop("river_bank"),
     ...splash(FLOATS, WATER, lands, { high: 26, wide: 36, drops: 7 }), foam(FLOATS, WATER, lands + 0.1, 26, [0, 2]),
     // Up it comes, and it drifts to the bank.
-    together([paint(`<g transform="translate(${WATER.join(" ")})"><g transform="rotate(-8)">${IRON}</g><path d="M-22 6 q 6 -4 11 0 t 11 0 t 11 0 t 11 0" fill="none" stroke="#e8f6fb" stroke-width="2.4" stroke-linecap="round" opacity=".9"/><path d="M-17 11 q 6 -3 10 0 t 10 0 t 10 0" fill="none" stroke="#bfe3f0" stroke-width="1.8" stroke-linecap="round" opacity=".8"/></g>`)], { pace: "linear", around: WATER, held: bob(FLOATS), at: timeline(FLOATS)([0, rises - 0.3, ...fromTo(rises, FLOATS, 44)], bob) }),
+    together([paint(`<g transform="translate(${WATER.join(" ")})"><g transform="rotate(-8)">${IRON}</g><image href="img/kids/water_around.webp" x="-28" y="-3" width="56" height="17"/></g>`)], { pace: "linear", around: WATER, held: bob(FLOATS), at: timeline(FLOATS)([0, rises - 0.3, ...fromTo(rises, FLOATS, 44)], bob) }),
     foam(FLOATS, WATER, rises, 26, [0, 2]),
     thrown(FLOATS, `<path d="M-14 0 H 14" stroke="#4a2c18" stroke-width="5.4" stroke-linecap="round"/><path d="M-14 0 H 14 M2 0 l 6 -6" stroke="#96653a" stroke-width="3" stroke-linecap="round"/>`, [232, 122], WATER, 30, throws, lands, -300),
     someone("elisha", 262, { size: 114, ...LEFT, talks: true, start: 1 }),
     someone("youth_rust", 104, { size: 98, bows: true, start: 9 }),
-    put("young_man_joyful_rust", 326, 194, 104, { ...LEFT, hops: true, start: 5.4 }),
+    put("young_man_joyful_blue", 326, 194, 104, { ...LEFT, hops: true, start: 5.4 }),
   ];
 };

@@ -5605,9 +5605,13 @@ const OLD_TESTAMENT = {
       [
         13,
         "Then a strong army from Assyria comes against his cities.",
-        "ancient_battle_armies_distance",
-        [],
-        { hush: true },
+        "desert_dusk",
+        [
+          ["soldier_standing", 96, 118],
+          ["soldier_standing", 204, 110],
+          ["soldier_standing", 292, 118, LEFT],
+        ],
+        { many: "enemy", hush: true },
       ],
       [
         28,
@@ -7596,10 +7600,11 @@ const OLD_TESTAMENT = {
         "The king is looking for a new queen. Young women come to the palace from all over his kingdom.",
         "persian_palace_room",
         [
-          ["young_woman_standing_blue", 70, 108],
-          ["young_woman_standing_gold", 140, 108],
-          ["young_woman_standing_plum", 210, 108],
-          ["king_red", 306, 116, LEFT],
+          ["rahab_standing", 62, 108],
+          ["young_woman_standing_gold", 126, 106],
+          ["girl_standing", 184, 98],
+          ["young_woman_standing_plum", 240, 108],
+          ["king_red", 314, 116, LEFT],
         ],
       ],
       [
