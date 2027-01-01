@@ -3566,7 +3566,7 @@ const MORE_SCENES = {
         [
           ["youth_rust_sad", 74, 100, { goes: -1, start: 1.4 }],
           ["man_green_sad", 142, 108, { goes: -1, start: 0.6 }],
-          ["daniel_afraid", 270, 114],
+          ["daniel_troubled", 270, 114],
         ],
         { light: 320 },
       ],

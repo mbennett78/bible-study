@@ -1629,7 +1629,7 @@ const vegetables = (chapter) =>
         seconds: 10,
         parts: [
           backdrop("palace_windows"),
-          someone("daniel_joyful", 118, { size: 118, hops: true }),
+          someone("daniel_relief", 118, { size: 118, hops: true }),
           someone("shadrach_joyful", 206, { size: 100, flip: true }),
           someone("meshach_joyful", 264, { size: 100, flip: true, hops: true, start: 2 }),
           someone("abednego_joyful", 322, { size: 100, flip: true }),
