@@ -12,8 +12,8 @@ import { esc } from "../core/dom.js";
 import { PATH_BY_ID, pathChapters } from "../core/paths.js";
 import { store } from "../core/store.js";
 import { answerHtml, hasAnswer } from "./answer-box.js";
-import { answersOn, drawDevotional, keepAnswers, renderDevotional, statusOf } from "./devotional.js";
-import { journalLocked } from "./journal-lock.js";
+import { drawDevotional, keepAnswers, openAnswersOn, renderDevotional, statusOf } from "./devotional.js";
+import { entryLocked, journalLocked } from "./journal-lock.js";
 import { keyRef } from "./my-reading.js";
 import { goPassage } from "./open-passages.js";
 
@@ -102,18 +102,19 @@ function answeredIn(pathId, answers = answersNow()) {
     .filter((x) => written.has(x.key));
 }
 
-// Brings "My answers in this study" up to date. It stays away until there is one, and while they're locked.
+// Brings "My answers in this study" up to date. It stays away until there is one that may be shown.
 function showAnswers(view) {
   const box = view?.querySelector("#myAnswers");
   if (!box) return;
-  const list = journalLocked() ? [] : answeredIn(box.dataset.path),
-    count = list.reduce((n, x) => n + answersOn(x.key).length, 0);
+  const open = answersNow().filter((e) => !entryLocked(e)),
+    list = answeredIn(box.dataset.path, open),
+    count = list.reduce((n, x) => n + openAnswersOn(x.key).length, 0);
   box.hidden = !count;
   box.querySelector(".count").textContent = count;
   box.querySelector(".ma-list").innerHTML = list
     .map(
       ({ key, stage, name }) => `<section><h3>${esc(name)}</h3>
-      ${answersOn(key).map(answerHtml).join("")}
+      ${openAnswersOn(key).map(answerHtml).join("")}
       <button type="button" class="small" data-answer-go="${esc(key)}" data-stage="${stage}">Open or change</button></section>`,
     )
     .join("");

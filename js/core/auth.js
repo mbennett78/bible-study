@@ -371,6 +371,7 @@ export async function signOut() {
   }
   try {
     localStorage.removeItem(AUTH_KEY);
+    localStorage.removeItem("bible-study:buddy-spot2"); // Buddy goes back to his usual places
   } catch {
     /* ignore */
   }

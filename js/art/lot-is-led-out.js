@@ -11,7 +11,7 @@ const smoke = (x, size) =>
   put("far_smoke", x, CITY[1], size, { ...still, shade: false, pace: "linear", around: [x, CITY[1]], held: [0, 0, 0.85, 1],
     at: timeline(FAR_OFF)([0, 4.5, 9, FAR_OFF], (t) => [0, 0, 0.85, 0.62 + 0.38 * Math.min(1, t / 9)]) });
 export const farOff = () => {
-  const walkers = [["simeon_worried", 190, 108], ["girl_scared", 146, 86], ["girl_scared", 110, 82]];
+  const walkers = [["simeon_worried", 190, 108], ["girl_scared", 146, 86], ["young_woman_worried_gold", 104, 98]];
   const far = 90;
   return [
     backdrop("desert_dusk"),
@@ -25,7 +25,7 @@ export const farOff = () => {
 // The next morning Abraham looks down from far away and sees the smoke go up (Genesis 19:27-28).
 export const smokeOnThePlain = () => [
   backdrop("mountain_top"),
-  ...[[238, 62], [262, 50]].map(([x, size]) => put("far_smoke", x, 112, size, { ...still, shade: false, pace: "linear", around: [x, 112], held: [0, 0, 0.9, 1],
+  ...[[238, 84], [276, 60]].map(([x, size]) => put("far_smoke", x, 112, size, { ...still, shade: false, pace: "linear", around: [x, 112], held: [0, 0, 0.9, 1],
     at: timeline(FAR_OFF)([0, 6, FAR_OFF], (t) => [0, 0, 0.9, 0.78 + (0.22 * t) / FAR_OFF]) })),
   put("abraham", 110, 194, 122),
 ];

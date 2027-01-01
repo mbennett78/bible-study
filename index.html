@@ -227,11 +227,10 @@
         <a class="quiet-link" id="gatewayLink" target="_blank" rel="noopener">Open on Bible Gateway</a>
       </div>
       <button class="next-in-path" id="nextInPath" hidden></button>
-      <button type="button" class="see-path" id="seePathEnd" hidden><span aria-hidden="true">🗺️</span> See what I've completed</button>
 
       <section class="study-tools" aria-labelledby="toolsTitle">
         <h2 class="tools-title" id="toolsTitle">Study helps</h2>
-        <div class="tool-group is-check" data-tone="4" role="group" aria-labelledby="checkTitle">
+        <div class="tool-group is-check" id="checkBox" data-tone="4" role="group" aria-labelledby="checkTitle">
         <h3 class="ref-group" id="checkTitle">Check your understanding <small>Questions to answer and think about</small></h3>
         <button class="tool-card" id="triviaBtn">
           <span class="tool-icon" aria-hidden="true">?</span>
@@ -243,6 +242,10 @@
           <p class="dv-outside" id="outsideNote" hidden></p>
           <div id="devotionInner"></div>
         </details>
+        <div class="sb-progress" id="studyProgress" hidden>
+          <div id="chapterChecks"></div>
+          <button type="button" class="see-path" id="seePathEnd"><span aria-hidden="true">🗺️</span> See everything I've completed ›</button>
+        </div>
         </div>
         <div class="tool-group" data-tone="3" role="group" aria-labelledby="resourcesTitle">
         <h3 class="ref-group" id="resourcesTitle">Resources <small>Watch, read and look things up</small></h3>

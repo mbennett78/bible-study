@@ -18,10 +18,10 @@ export const PATHS = [
     blurb:
       "Read the story in the order it happened, with prophets and psalms placed beside the events they speak to.",
     welcome:
-      "Walking Through Time follows the story of the Bible in the order it happened, through all 66 books. In this study, we will walk beside God's people from the beginning, with the prophets and psalms next to the events they speak to. We will make connections between the Bible, the history of its world, and our own time.",
+      "Walking Through Time follows the story of the Bible in the order it happened, through all 66 books. In this study, we will walk beside God's people from the beginning, with the prophets and psalms next to the events they speak to. Scholars don't agree on every date, so the order follows one common reading of the timeline. We will make connections between the Bible, the history of its world, and our own time.",
     devotionals:
-      "In this study, many of them bring in history and discoveries from the ancient world, and ask what has changed since then and what hasn't.",
-    note: "Dates for some books (Job, Joel, Obadiah, parts of Isaiah) are debated. Placement follows widely used chronological reading plans.",
+      "Many of them bring in history and discoveries from the ancient world, and ask what has changed since then and what hasn't.",
+    note: "Dates for some books and many psalms (Job, Joel, Obadiah and parts of Isaiah, for example) are debated. Placement follows widely used chronological reading plans.",
     stages: [
       {
         title: "Beginnings",
@@ -130,7 +130,7 @@ export const PATHS = [
     welcome:
       "Through Different Eyes takes us through all 66 books of the Bible, grouped by the people they were first written to. In this study, we will try to hear each book the way its first readers may have heard it, and look at a story from more than one side, including our own. We will make connections between the people in the Bible, the people around us now, and the way we see things ourselves.",
     devotionals:
-      "In this study, many of them step inside a moment in the story, ask what each person may have seen or felt, and invite us to look again at the people around us and at our own point of view.",
+      "Many of them step inside a moment in the story and ask what each person may have seen or felt. They invite us to look again at the people around us, and at our own point of view.",
     note: 'Some audiences are debated (Hebrews, James and 1 Peter) and one is unknown (Job). Tap "Who it was written to" beside those books to read why, with sources.',
     stages: [
       {
@@ -215,9 +215,9 @@ export const PATHS = [
     blurb:
       "Follow the big themes of the Bible, pairing Old and New Testament books that speak to each other.",
     welcome:
-      "Body, Heart, Mind and Soul follows the big themes of the Bible, such as rescue, faithful love, wisdom and hope, through all 66 books. In this study, we will read Old and New Testament books that speak to the same theme. We will make connections between what people in the Bible lived through and what we think, feel and believe.",
+      "Body, Heart, Mind and Soul follows the big themes of the Bible, such as rescue, faithful love, wisdom and hope, through all 66 books. This study is about growing in body, heart, mind and soul by living a life that reflects God. We will read Old and New Testament books that speak to the same theme. We will make connections between what people in the Bible lived through and what we think, feel and believe.",
     devotionals:
-      "In this study, many of them are about caring for your whole self: body, heart, mind and soul. Some bring in what research says about health, wellness and psychology.",
+      "The devotionals look at the example God gives us, and at how acts of love change us and the people around us. Some bring in what research says about health, wellness and psychology.",
     note: "Every book belongs to many themes. Each one is placed where its theme is strongest, so the whole Bible is still covered once.",
     stages: [
       {
@@ -304,7 +304,7 @@ export const PATHS = [
     welcome:
       "The Great Commandments reads straight through all 66 books of the Bible, from Genesis to Revelation. In this study, we will follow two commands that run all through it: love God, and love your neighbor. We will make connections between the people we meet along the way and how we can serve God and others today.",
     devotionals:
-      "In this study, many of them look closely at what a passage says and what it means, and then ask how to live it by loving God and serving others.",
+      "Many of them look closely at what a passage says and what it means. Then they ask how to live it by loving God and serving others.",
     note: "This is the order of the 66 books in Protestant Bibles. Catholic and Orthodox Bibles include a few more books, which aren't part of this plan.",
     stages: [
       {

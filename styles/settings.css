@@ -532,6 +532,11 @@ html[data-page-width="narrow"] { --reader-max: 30em; }
 .looks-count .bar { height: 10px; border-radius: 6px; background: var(--line); overflow: hidden; }
 .looks-count .bar span { display: block; height: 100%; background: var(--accent); }
 
+/* Is the app being used?: each part of the app, and how many people use it. */
+.used-count { list-style: none; padding: 0; margin: 8px 0; }
+.used-count li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.used-count strong { white-space: nowrap; }
+
 /* The list of settings: buttons in twos under a heading. One opened fills the page by itself. */
 .set-find { display: block; }
 .set-find input {

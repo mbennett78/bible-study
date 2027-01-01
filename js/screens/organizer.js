@@ -65,6 +65,8 @@ export async function organizerGate(org) {
       <details class="set-part" id="familyCode"><summary><h2>Family code</h2><small>Invite someone new</small></summary>
         <p class="muted small-print">Give this code to anyone you want in the family. They tap "New here? Start with the family code" on the sign-in screen, then use their own email and password. They never see your Bible key.</p>
         <div id="familyCodeBody"><p class="muted small-print">Loading…</p></div></details>
+      <details class="set-part" id="familyUsed"><summary><h2>Is the app being used?</h2><small>Family totals, no names</small></summary>
+        <div id="familyUsedOut"></div></details>
       <details class="set-part" id="familyLooks"><summary><h2>Looks in use</h2><small>How many use each one</small></summary>
         <p class="muted small-print">Counts only: it never shows who uses which look.</p>
         <button class="small" id="familyLooksGo">Count the looks</button><div id="familyLooksOut"></div></details>`;
@@ -90,6 +92,9 @@ export async function organizerGate(org) {
   });
   if (!$("#view-settings").hidden) loadPlanVersionsOnce();
   $("#familyLooksGo").addEventListener("click", renderFamilyLooks);
+  $("#familyUsed").addEventListener("toggle", (e) => {
+    if (e.target.open) renderFamilyUsed();
+  });
   $("#shareFamilyKey").addEventListener("click", async () => {
     const out = $("#familyKeyMsg");
     if (!store.get("apiBibleKey")) {
@@ -118,6 +123,35 @@ function showAdminTools(org) {
 }
 
 /* ---------- Looks in use ---------- */
+
+// The parts of the app that are counted, in the order they're shown.
+const USED = [
+  ["week", "Opened it in the past week"],
+  ["read", "Read the Bible"],
+  ["studies", "Checked off a study chapter"],
+  ["check", "Tried a Quick check"],
+  ["games", "Played a game"],
+  ["buddy", "Asked Buddy a question"],
+  ["kids", "Use the For kids look"],
+];
+
+// How many people use each part, as family totals. Supabase does the counting and sends only the
+// totals, with one or two people as "few", so nobody is singled out.
+async function renderFamilyUsed() {
+  const out = $("#familyUsedOut");
+  out.innerHTML = `<p class="muted small-print">Counting…</p>`;
+  const r = await familyAdmin("used");
+  if (!r?.used) {
+    // A family-admin from before this was added answers "who".
+    out.innerHTML = `<p class="small-print">${esc(adminSays(r?.error === "who" ? { error: "action" } : r))}</p>`;
+    return;
+  }
+  const words = (n) => (n === 0 ? "Nobody yet" : n === "few" ? "1 or 2 people" : `${n} people`);
+  out.innerHTML = `<ul class="used-count">${USED.filter(([k]) => r.used[k] != null)
+    .map(([k, label]) => `<li><span>${label}</span><strong>${esc(words(r.used[k]))}</strong></li>`)
+    .join("")}</ul>
+    <p class="muted small-print">Your organizer account isn't counted. This never shows who, and it leaves out journals, notes and prayers.</p>`;
+}
 
 // Family-level look counts: one bar per look, most used first. Counts come from everyone's
 // own backup (the look they chose), added up inside Supabase; no names come back.

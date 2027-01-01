@@ -37,17 +37,13 @@ export const music = (seconds, spots) =>
       }),
     }),
   );
-const flute = (x, y, turn) => shaded(["#e9c58c", "#c08a4c", "#7f5427"], (wood) => `<g transform="translate(${x} ${y}) rotate(${turn})"><rect x="-26" y="-3" width="52" height="6" rx="3" fill="${wood}" stroke="#4f3216" stroke-width="1.3"/><path d="M-10 0 h.1 M-2 0 h.1 M6 0 h.1 M14 0 h.1" stroke="#3a2410" stroke-width="2.4" stroke-linecap="round"/></g>`);
-const horn = (x, y) => shaded(["#f3e2ba", "#d9b780", "#a97a45"], (bone) => `<path d="M${x} ${y} C ${x + 9} ${y + 12}, ${x + 30} ${y + 14}, ${x + 42} ${y - 18} L ${x + 60} ${y - 12} C ${x + 50} ${y + 26}, ${x + 14} ${y + 30}, ${x - 2} ${y + 6} Z" fill="${bone}" stroke="#5b3a1e" stroke-width="2" stroke-linejoin="round"/><ellipse cx="${x + 51}" cy="${y - 15}" rx="9.4" ry="3.6" transform="rotate(18 ${x + 51} ${y - 15})" fill="#5b3a1e"/>`);
 const tellsThem = () => plain(
   paint(crowd(180, 146, 340, "calm")),
   statue(52, 180, 158),
   someone("man_green", 134, { size: 114 }),
-  put("harp", 214, 190, 62, { ...air, loop: "breathe" }),
-  // The horn and the flute lie on a stand.
-  paint(`<path d="M250 168 V 194 M340 168 V 194" stroke="#7a4c28" stroke-width="7"/><path d="M240 158 H 350 V 169 H 240 Z" fill="#b97f49" stroke="#4f3216" stroke-width="1.8"/>`),
-  paint(horn(244, 134)),
-  paint(flute(322, 155, 0)),
+  put("babylon_harp", 204, 190, 96, air),
+  put("old_man_cymbals", 262, 196, 106, { ...air, loop: "sway" }),
+  put("babylon_trumpet", 318, 190, 108, { ...air, flip: true, loop: "breathe" }),
   ...music(11, [[214, 122, 0.8], [292, 132, 1.8], [316, 104, 2.8], [232, 116, 4.4], [284, 126, 5.4], [330, 100, 6.4]]),
 );
 

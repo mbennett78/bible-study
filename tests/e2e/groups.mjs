@@ -77,15 +77,13 @@ try {
       "in the middle of a group: Quick check, and a line saying when the questions come",
       (await page.isVisible("#triviaBtn")) &&
         !(await page.isVisible("#devotionBox")) &&
-        /Genesis 1–4 go together\. Questions come after chapter 4\./.test(
-          await page.textContent("#groupLine"),
-        ),
+        /Comes after chapter 4\./.test(await page.textContent("#groupLine")),
     );
     await page.go("GEN", 4);
     says(
       "after its last chapter the card has the group's questions",
       !(await page.isVisible("#groupLine")) &&
-        /Genesis 1–4: 6 questions/.test(await page.textContent("#devotionHint")),
+        /^6 questions\. It connects/.test(await page.textContent("#devotionHint")),
     );
     await page.click('[data-readmode="plain"]');
     await page.waitForTimeout(500);
@@ -123,7 +121,7 @@ try {
     await page.go("ISA", 5);
     says(
       "a group without a study asks about its chapters",
-      /Isaiah 1–5: \d questions/.test(await page.textContent("#devotionHint")) &&
+      /^\d questions/.test(await page.textContent("#devotionHint")) &&
         !(await page.evaluate(() => document.querySelector("#devotionBox").open)),
     );
     await page.click("#devotionBox > summary");
@@ -187,11 +185,11 @@ try {
       blue = await color();
     const card = await page.evaluate(() => ({
       study: document.querySelector("#devotionBox").dataset.study,
-      hint: document.querySelector("#devotionHint").textContent,
+      box: document.querySelector("#checkTitle").textContent,
     }));
     check(
       "the devotional wears its study's color and name",
-      card.study === "themes" && card.hint.startsWith("Body, Heart, Mind and Soul · Genesis"),
+      card.study === "themes" && /^Bible study: Body, Heart, Mind and SoulCovers Genesis/.test(card.box),
       JSON.stringify(card),
     );
     await page.click("#devotionBox > summary");
@@ -286,10 +284,10 @@ try {
     await page.context().close();
   }
 
-  // A group without a study of its own ends with an outside voice. Judges 12 has no devotional of its own, and it's
-  // the first thing opened here, so the group has to wait for the book's questions to load.
+  // A group without a study of its own ends with an outside voice. It's the first thing opened here, so the group has
+  // to wait for the book's questions to load.
   {
-    const page = await open({ width: 390, height: 844 }, on("chronological", ["JDG", 12]));
+    const page = await open({ width: 390, height: 844 }, on("chronological", ["1SA", 31]));
     await page.view("read");
     await page.waitForSelector("#devotionInner .dv-voice", { state: "attached" });
     await page.click("#devotionBox > summary");
@@ -300,7 +298,7 @@ try {
     );
     check(
       "it starts with where we are in the story",
-      (await page.textContent("#devotionInner .dg-scene")).includes("Gideon"),
+      (await page.textContent("#devotionInner .dg-scene")).includes("Saul"),
     );
     const total = Number(/(\d+) questions/.exec(await page.textContent("#devotionHint"))?.[1]);
     check("the card counts every question", total === (await page.locator("#devotionInner .dv-q").count()));
@@ -308,8 +306,8 @@ try {
     await q.locator("[data-dv-write]").click();
     await q.locator("textarea").fill("like a text left unanswered");
     await page.waitForTimeout(800);
-    await page.go("JDG", 16);
-    await page.go("JDG", 12);
+    await page.go("1SA", 28);
+    await page.go("1SA", 31);
     check(
       "an answer to an outside voice's question is still there",
       (await page.locator(".dg-asks textarea").first().inputValue()) === "like a text left unanswered",

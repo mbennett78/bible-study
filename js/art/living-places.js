@@ -166,4 +166,5 @@ const LIVING_PLACES = {
   desert_dusk: () => [...passing(146, 0.13)(), ...desertTrees()],
   hills_dusk: () => [...passing(144, 0.13)(), ...twoOlives()],
   sea_of_galilee: () => [...passing(156)(), leaves(-22, -22, 128, 82, 10, 60), leaves(296, -18, 90, 70, 366, 18), glints("#ffffffb0", [60, 80], [96, 92, 8], [128, 78, 7], [150, 100], [184, 86, 8], [206, 104, 7], [226, 78])],
+  carmel_sea: () => [...passing(156)(), leaves(296, -18, 90, 70, 366, 18), glints("#ffffffb0", [60, 80], [96, 92, 8], [128, 78, 7], [150, 100], [184, 86, 8], [226, 78], [300, 96, 8])],
 };

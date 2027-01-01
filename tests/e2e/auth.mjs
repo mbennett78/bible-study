@@ -127,6 +127,17 @@ try {
         (await page.$$("#familyLooks .looks-count li")).length === 3,
       looks,
     );
+    await page.click("#familyUsed > summary");
+    await page.waitForTimeout(500);
+    const used = await text(page, "#familyUsed");
+    check(
+      "the organizer sees whether the app is used, as totals with no names",
+      /Opened it in the past week\s*9 people/.test(used) &&
+        /Quick check\s*1 or 2 people/.test(used) &&
+        /For kids look\s*Nobody yet/.test(used) &&
+        !/@/.test(used),
+      used,
+    );
     check(
       "the organizer can't remove their own account",
       (await page.$$("#familyPanel [data-fam-rm]")).length === 1,

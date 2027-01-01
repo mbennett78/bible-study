@@ -1,6 +1,6 @@
 // Elijah (1 Kings 17 to 19 and 2 Kings 2): the ravens, the widow's flour, fire on Mount Carmel, the still, small voice,
 // and the chariot of fire.
-import { backdrop, changes, paint, put, someone, storybook, together } from "./picture-book.js";
+import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { flying, foam, fromTo, MOMENT, onFoot, puff, shaking, splash, timeline, walking } from "./real-motion.js";
 import { seenFrom } from "./camera.js";
 import { altar, beam, crowd, rain, shadow, shine, prop } from "./scenery.js";
@@ -62,9 +62,10 @@ const BUILDS = 13;
 const [AX, AY] = [232, 184];
 const HIGH = 124;
 const rowOfAltar = (name, opts = {}) => put(name, AX, AY + 4, HIGH, { ...air, ...still, ...opts });
-const TRENCH = (fill) => `<path d="M${AX - 74} ${AY + 4} C ${AX - 70} ${AY - 10}, ${AX + 72} ${AY - 10}, ${AX + 76} ${AY + 4} C ${AX + 72} ${AY + 18}, ${AX - 70} ${AY + 18}, ${AX - 74} ${AY + 4} Z M${AX - 56} ${AY + 3} C ${AX - 50} ${AY + 10}, ${AX + 52} ${AY + 10}, ${AX + 58} ${AY + 3} C ${AX + 52} ${AY - 5}, ${AX - 50} ${AY - 5}, ${AX - 56} ${AY + 3} Z" fill-rule="evenodd" fill="${fill}" stroke="#5e4428" stroke-width="1.6"/>`;
-const DRY = "#8f6c42";
-const WET = "#7fbcd2";
+// The ditch he digs around the altar, dry at first and then full of water.
+const ditch = (name) => paint(prop(name, AX - 80, AY - 16, 160, 31));
+const DRY = "ditch_dry";
+const WET = "ditch_wet";
 const buildsAltar = () => at(CARMEL,
   people("calm"),
   someone("elijah", 96, { size: 116 }),
@@ -73,7 +74,7 @@ const buildsAltar = () => at(CARMEL,
     return rowOfAltar(name, { held: [0, 0, 1], at: timeline(BUILDS)([0, when, when + 0.5, when + 1.3, BUILDS], (t) => (t <= when ? [0, -26, 0] : t < when + 1 ? [0, -20, 1] : [0, 0, 1])) });
   }),
 );
-const builtAltar = (water) => together([paint(TRENCH(water)), rowOfAltar("altar_with_wood")]);
+const builtAltar = (water) => together([ditch(water), rowOfAltar("altar_with_wood")]);
 const POURS = 13;
 const pours = [1.2, 5, 8.8];
 const waterPoured = () => at(CARMEL,
@@ -86,10 +87,10 @@ const waterPoured = () => at(CARMEL,
     return [0, 0, 1, 1, t - n > 0.5 && t - n < 2.6 ? -24 : 0];
   }) }),
   builtAltar(DRY),
-  paint(TRENCH(WET), { held: [0, 0, 1], at: timeline(POURS)([0, 2, 11.5, POURS], (t) => [0, 0, t > 2 ? 1 : 0]) }),
+  together([ditch(WET)], { held: [0, 0, 1], at: timeline(POURS)([0, 2, 11.5, POURS], (t) => [0, 0, t > 2 ? 1 : 0]) }),
   rowOfAltar("altar_with_wood"),
   ...pours.flatMap((when) => [
-    paint(`<g fill="none" stroke-linecap="round"><path d="M268 111 C 256 107, 249 115, 246 128" stroke="#7fbdd6" stroke-width="10"/><path d="M268 110 C 257 106, 250 115, 247 128" stroke="#cfeaf4" stroke-width="5"/><g stroke="#8cc6dc" stroke-width="7" opacity=".8"><path d="M222 131 C 214 142, 222 154, 214 168 C 211 175, 214 180, 212 186"/><path d="M246 130 C 252 142, 241 154, 246 166 C 248 174, 244 180, 245 188"/><path d="M270 131 C 266 144, 276 154, 270 168 C 268 176, 272 180, 270 186"/></g><g stroke="#e2f3f9" stroke-width="2.4"><path d="M221 133 C 214 143, 221 154, 213 168"/><path d="M247 132 C 252 143, 242 154, 246 168"/><path d="M269 133 C 266 144, 275 154, 269 168"/></g></g>`, { held: [0, 0, 0], at: timeline(POURS)([0, when + 0.6, when + 0.9, when + 2.3, when + 2.7, POURS], (t) => [0, 0, t > when + 0.7 && t < when + 2.5 ? 1 : 0]) }),
+    paint(`<g fill="none" stroke-linecap="round"><path d="M268 111 C 256 107, 249 115, 246 128" stroke="#7fbdd6" stroke-width="10"/><path d="M268 110 C 257 106, 250 115, 247 128" stroke="#cfeaf4" stroke-width="5"/><image href="img/kids/water_on_stones.webp" x="206" y="124" width="76" height="66"/></g>`, { held: [0, 0, 0], at: timeline(POURS)([0, when + 0.6, when + 0.9, when + 2.3, when + 2.7, POURS], (t) => [0, 0, t > when + 0.7 && t < when + 2.5 ? 1 : 0]) }),
     ...splash(POURS, [AX + 14, AY - 52], when + 1, { high: 26, wide: 50, drops: 9 }),
   ]),
   someone("man_green", 334, { size: 104, ...LEFT }),
@@ -101,7 +102,7 @@ const burns = (t) => (t < FALLS + 0.2 ? 0 : t < 7.5 ? 1 : t < 9.6 ? 0.55 : 0);
 const fireFalls = () => [
   backdrop("hills_dusk"),
   people("worried"),
-  paint(`<ellipse cx="${AX}" cy="${AY + 4}" rx="78" ry="13" fill="#4b3a2c" opacity=".85"/>`),
+  paint(`<ellipse cx="${AX}" cy="${AY + 4}" rx="78" ry="13" fill="#4b3a2c" opacity=".85"/>`, { held: [0, 0, 0], at: timeline(FIRE)([0, FALLS, FALLS + 0.6, FIRE], (t) => [0, 0, t > FALLS ? 1 : 0]) }),
   together([builtAltar(WET)], { held: [0, 0, 1], at: timeline(FIRE)([0, 4.6, 7, FIRE], (t) => [0, 0, t < 5 ? 1 : 0]) }),
   paint(shine(AX, AY - 60, 170, "#ffd27a", 1), { held: [0, 0, 1], at: timeline(FIRE)([0, FALLS - 0.2, FALLS + 0.3, 7.5, 10.4, FIRE], (t) => [0, 0, t > FALLS && t < 8 ? 1 : 0]) }),
   put("pillar_of_fire_tall", AX, AY + 6, 250, { ...air, ...still, pace: "linear", held: [0, 0, 1], at: timeline(FIRE)([0, FALLS - 0.5, FALLS, FALLS + 1.6, FALLS + 2.4, FIRE], (t) => [0, t < FALLS ? -230 : 0, t < FALLS - 0.6 ? 0 : t < FALLS + 2 ? 1 : 0]) }),
@@ -120,8 +121,8 @@ const theyBow = () => [
     put(name, x, y, size, { ...LEFT, ...still, around: [x, y], held: [0, 0, 1, 1, -12], at: timeline(BOWS)([0, 0.8 + (i % 4) * 0.4, 2.2 + (i % 4) * 0.4, 9 + (i % 4) * 0.2, 10.8 + (i % 4) * 0.2, BOWS], (t) => [0, 0, 1, 1, t >= 2 && t <= 9.8 ? -15 : 0]) })),
 ];
 const CLOUD = 12;
-const littleCloud = () => at("sea_of_galilee",
-  put("white_cloud", 214, 86, 60, { ...air, ...still, around: [214, 78], held: [0, 0, 1, 0.6], at: timeline(CLOUD)([0, 3.6, 5, 11, CLOUD], (t) => [0, t < 4 ? 12 : t < 6 ? 6 : -14, t < 4 ? 0 : 1, t < 6 ? 0.35 : 0.8]) }),
+const littleCloud = () => at("carmel_sea",
+  put("little_cloud", 214, 92, 62, { ...air, ...still, around: [214, 78], held: [0, 0, 1, 0.6], at: timeline(CLOUD)([0, 3.6, 5, 11, CLOUD], (t) => [0, t < 4 ? 12 : t < 6 ? 6 : -14, t < 4 ? 0 : 1, t < 6 ? 0.35 : 0.8]) }),
   someone("elijah_prayer", 90, { size: 104 }),
   walking(CLOUD, [put("young_man_standing_gold", 188, 194, 92, still)], [[0.4, 188, 194], [2, 262, 188], [3.2, 262, 188], [4.6, 188, 194], [5.6, 188, 194], [7, 262, 188]], { step: 0.36, hop: 2.6, held: [74, -6] }),
 );
@@ -140,11 +141,11 @@ const runsAway = () => at("desert_bend",
 );
 const WAKES = 12;
 const angelWakesHim = () => at("wilderness_desert_road",
-  put("fig_tree_leaves", 78, 186, 168, { loop: "sway" }),
-  paint(shine(238, 110, 100, "#fff3c4", 0.95), seen(WAKES, 2)),
-  put("angel_standing", 262, 194, 124, { ...LEFT, loop: "breathe", ...seen(WAKES, 2) }),
-  ...changes("elijah_prayer", "elijah_awe", 126, 42, { size: 106 }),
-  put("water_pitcher", 212, 196, 38, still), put("stones", 174, 197, 50, still), paint(`<g transform="translate(174 176)">${LOAF}</g>`),
+  put("fig_tree_leaves", 64, 184, 168, { loop: "sway" }),
+  paint(shine(292, 110, 100, "#fff3c4", 0.95), seen(WAKES, 2)),
+  put("angel_standing", 306, 194, 124, { ...LEFT, loop: "breathe", ...seen(WAKES, 2) }),
+  put("elijah_asleep", 142, 205, 130, { ...still, ...seen(WAKES, 0, 5.2) }), someone("elijah_awe", 150, { size: 106, ...seen(WAKES, 5) }),
+  put("water_pitcher", 250, 196, 38, still), put("stones", 214, 197, 50, still), paint(`<g transform="translate(214 176)">${LOAF}</g>`),
 );
 const TREK = 12;
 const longWalk = () => at("desert_dusk",
@@ -189,12 +190,12 @@ const elijahStrikes = () => river(
   walking(PARTS, [put("elijah", 118, 192, 112, still), strikes(144, 126)], [[5, 118, 192], [6.8, 170, 164, 0.8], [10.4, 172, 92, 0.42]], { step: 0.5, hop: 1.6, held: [0, 0] }),
 );
 const UP = 14;
-const whirl = (n) => `<g fill="none" stroke="#fff3d6" stroke-linecap="round" opacity=".8">${[0, 1, 2, 3, 4].map((i) => `<path d="M${150 - i * 9 + (n ? 10 : 0)} ${176 - i * 34} C ${160 - i * 6} ${190 - i * 34}, ${216 + i * 8} ${188 - i * 34}, ${214 + i * 10 - (n ? 8 : 0)} ${172 - i * 34}" stroke-width="${3 + i * 0.7}"/>`).join("")}</g>`;
+const whirl = (n, loop, from, to) => together([put(`whirlwind_${n}`, 184, 200, 206, { ...air, loop })], seen(UP, from, to));
 const goesUp = () => [
   backdrop("desert_dusk"),
   paint(shine(214, 90, 170, "#ffcf7a", 0.9), seen(UP, 1)),
+  whirl(1, "sway", 4.4, 12.6), whirl(2, "flicker", 4.6, 12.4),
   put("fiery_chariot_and_horses", 250, 132, 150, { ...air, loop: "", held: [0, 0, 1], at: timeline(UP)([0, 0.8, 3, 7, 12.4, UP], (t) => (t < 1 ? [190, 30, 0] : t < 8 ? [0, 0, 1] : [-26, -40, 1])) }),
-  paint(whirl(0), { loop: "sway", ...seen(UP, 4.4, 12.6) }), paint(whirl(1), { loop: "flicker", ...seen(UP, 4.6, 12.4) }),
   put("elijah_awe", 182, 194, 108, { ...air, ...still, pace: "linear", around: [182, 140], held: [0, -70, 1, 0.8], at: timeline(UP)([0, 5, ...fromTo(5.4, 12, 22), UP], (t) => { const s = Math.min(1, Math.max(0, (t - 5) / 7)); return [14 * Math.sin(s * 14) * s, -250 * s ** 1.5, 1, 1 - 0.35 * s, 8 * Math.sin(s * 14)]; }) }),
   cloak(196, 146, 50, { pace: "linear", held: [0, 0, 0], at: timeline(UP)([0, 9.9, 10, ...fromTo(10.4, 12.8, 8), UP], (t) => { const s = Math.min(1, Math.max(0, (t - 10) / 2.8)); return [18 * Math.sin(s * 9) * (1 - s), -200 * (1 - s), t < 10 ? 0 : 1, 1, 24 * Math.sin(s * 9) * (1 - s)]; }) }),
   someone("elisha_startled", 74, { size: 112 }),

@@ -59,6 +59,8 @@
 | `js/content/bible-studies.js`, `js/screens/bible-studies.js` | The short Bible studies: their words, and their pages on the Bible study page |
 | `js/content/part-devotionals.js`, `js/screens/study-devotionals.js` | One devotional for each part of the four studies, answered on the Bible study page, and "My answers in this study" |
 | `js/screens/answer-box.js` | The box for one answer under a question: typed or by hand, also while the journal is locked |
+| `js/screens/lock-part.js` | After finishing a part of a study: lock it with the journal passcode, or leave it open |
+| `js/screens/study-box.js` | The Bible study box under a chapter: what it covers, its two parts, and progress to check off |
 | `js/screens/study-journal.js` | A journal for each Bible study, gathered from those answers, to read, change or print |
 | `js/screens/split-writing.js` | Writing notes and journal entries in the split screen |
 | `js/content/verse-notes.js`, `js/verses/` | Verse-by-verse notes and views, one file per book, loaded on demand |
@@ -87,6 +89,7 @@
 | `js/screens/settings-layout.js` | Settings as a short list of buttons, each opening its own page, and the Find box |
 | `js/screens/resolution.js` | An optional New Year's resolution, shown only around the new year |
 | `img/` | Pictures, one folder per kind; [img/README.md](../img/README.md) says what is where |
+| `js/core/study-sets.js` | Which part of a study each answer belongs to, and which parts stay open when the journal has a passcode |
 | `js/core/paths.js` | The four study paths; `checkPaths()` proves each covers all 1,189 chapters once |
 | `js/content/intros.js`, `js/content/notes.js`, `js/content/glossary.js`, `js/content/daily.js` | Study content |
 | `js/art/art.js` | Inline SVG illustrations, recoloured per look through CSS classes |

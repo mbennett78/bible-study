@@ -344,7 +344,11 @@ export function renderDiaryToday() {
   const el = $("#diaryToday");
   if (!el) return;
   el.innerHTML = "";
-  if (journalLocked()) return;
+  if (journalLocked()) {
+    el.innerHTML = `<div id="studyJournals" hidden></div>`;
+    drawStudyJournals();
+    return;
+  }
   const name = (store.get("name") || "").trim();
   const card = Object.assign(document.createElement("div"), { className: "diary-card journey" });
   card.innerHTML = `<p class="diary-date">${esc(dayLabel(todayKey()))}</p>

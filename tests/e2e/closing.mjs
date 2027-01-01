@@ -554,6 +554,38 @@ try {
       await ctx.close();
     }
   }
+  // With a clock at the top of the screen, no window reaches up under it, however long its words are.
+  if (!ONLY)
+    for (const [label, viewport, clock] of [
+      ["phone", { width: 390, height: 844 }, 59],
+      ["Duo, open", { width: 669, height: 951 }, 82],
+      ["iPad sideways", { width: 1000, height: 700 }, 52],
+    ]) {
+      const page = await browser.newPage({ viewport });
+      await page.addInitScript((s) => localStorage.setItem("bible-study:v1", JSON.stringify(s)), base);
+      await page.goto(site.url);
+      await page.waitForTimeout(1200);
+      await page.addStyleTag({
+        content: `:root { --top-clear: ${clock}px !important; } * { animation: none !important; transition: none !important; }`,
+      });
+      const under = await page.evaluate((line) => {
+        const full = ".quest, .teach-sheet, .story-book"; // these fill the screen and clear it themselves
+        return [...document.querySelectorAll("dialog:not([open])")]
+          .filter((d) => d.isConnected && !d.matches(full))
+          .map((d) => {
+            const long = d.appendChild(document.createElement("div"));
+            long.style.cssText = "height: 3000px; flex: none";
+            d.showModal();
+            const { top, bottom } = d.getBoundingClientRect();
+            d.close();
+            long.remove();
+            return top < line || bottom > innerHeight + 1 ? d.id || d.className : "";
+          })
+          .filter(Boolean);
+      }, clock);
+      check(`${label}: every window stays below the clock`, !under.length, under.join());
+      await page.close();
+    }
 } catch (e) {
   stopped = e;
 } finally {
