@@ -3641,13 +3641,13 @@ export const GROUP_VOICES = {
           read: "David wrote this psalm while he was thinking about the night sky. He looks at the moon and the stars, which God has set in place, and a question comes to him: “what is man that You are mindful of him?”\nHe doesn't stay with how small he is. He goes on to say that God has crowned people with glory and honor, and has trusted them with the animals, the birds and the fish. That may sound familiar, because the animals and the birds were in Noah's care, too. The psalm ends with the same words that it began with, “how majestic is Your name in all the earth!”",
         },
         live: {
-          try: "Take a fifteen-minute walk, or sit by a window, and look for one thing that fills you with wonder.",
+          try: "Take a short walk, or sit by a window, and look for one thing that fills you with wonder. Then show it to somebody who could use a lift.",
           pray: "Tell God about something you've been waiting for. Then thank Him for one thing you can see from where you are.",
         },
         side: {
           before: 5,
           title: "Small, and cared for",
-          read: "Noah looked up after a disaster, and David looked up on an ordinary night. Noah saw a promise. David saw how great God is, and he was amazed that a God like that would think about people at all.\nWorry makes our world shrink until our own trouble is all that we can see. Wonder does the opposite. It makes us smaller and makes the world bigger, and that can be a relief. But the Bible goes one step further than the research does. We aren't only small. The God who made the sky knows that we are here, and He cares for us.",
+          read: "Noah looked up after a disaster, and David looked up on an ordinary night. Noah saw a promise. David saw how great God is, and he was amazed that a God like that would think about people at all.\nWorry makes our world shrink until our own trouble is all that we can see. Wonder does the opposite. It makes us smaller and makes the world bigger, and that can be a relief. But the Bible goes one step further than the research does. We aren't only small. The God who made the sky knows that we are here, and He cares for us. Looking up also helps us to see the people around us, because He cares for every one of them, too.",
         },
       },
     },
@@ -3917,7 +3917,7 @@ export const GROUP_VOICES = {
           read: "Esau looks at the stew, and everything else gets small. His birthright is far off, and the bowl is right there. Genesis says that he “despised his birthright,” and Hebrews 12:16 remembers him as the man who sold it “for a single meal.”\nJesus is hungry, too, and He doesn't pretend that He isn't. But His hunger doesn't get to decide. He remembers who His Father is and what His Father has said, and He waits.\nJesus' answer is the one to follow. The body's needs are real, and God made us with them. They just aren't good at giving orders. And Esau isn't the only one to learn from here. Jacob saw that his own brother was hungry, and he used it. A person who loves his brother feeds him first.",
         },
         live: {
-          try: "Before your next big decision, ask yourself if you've eaten, slept, and prayed. If you haven't, wait.",
+          try: "Before your next big decision, eat, sleep and pray. And if you see that someone near you is hungry or worn out, feed them, and don't ask for anything back.",
           pray: "Tell God what you want right now. Then ask Him to help you want what lasts.",
         },
       },
@@ -3972,7 +3972,7 @@ export const GROUP_VOICES = {
           read: "Esau was right that he had been wronged. The Bible never says that Jacob's lie was all right. But Esau feeds his anger until it becomes a plan. It's the thing that comforts him, and it could have cost him his brother and his own life as well.\nPaul knows about anger, too, but he puts a time limit on it. He says to feel it, not to sin because of it, and to let it go before it moves in.\nForgiving is the better way. It doesn't change what happened. It keeps what happened from deciding who you'll become. And this moment isn't the end for Esau. Twenty years later, in chapter 33, he sees Jacob coming, and he runs to meet him.",
         },
         live: {
-          try: "Write down one hurt that you keep going over. Under it, write one thing that God has forgiven you for.",
+          try: "Write down one hurt that you keep going over. Under it, write one thing that God has forgiven you for. Then pray for the person who hurt you.",
           pray: "Tell God honestly who hurt you. Ask Him to help you want something good for them, even if it's small.",
         },
       },
@@ -4023,7 +4023,7 @@ export const GROUP_VOICES = {
           read: "Laban sees what Jacob can do for him. He is glad to have him there, because his flocks are growing. When Jacob does well, Laban changes the terms.\nJesus sees the people themselves. His friends have done good work, and He is the one who notices that they haven't eaten. He doesn't tell them that the work doesn't matter. He tells them to stop for a while, and to do it with Him.\nHis is the voice to listen to. Rest isn't a prize for finishing everything, because the crowds never did stop coming. It's something that God offers to people He loves. And if other people work for you, or live with you, you can be the one who notices.",
         },
         live: {
-          try: "Choose one hour this week for real rest. Put it on the calendar, and tell somebody so that you'll keep it.",
+          try: "Put one hour of real rest on your calendar this week. Then give somebody else an hour, by taking on some of what they carry.",
           pray: "Tell God what is tiring you out. Ask Him to show you one thing that you can put down.",
         },
       },
@@ -4130,7 +4130,7 @@ export const GROUP_VOICES = {
           read: "Joseph and David were both men who loved God, and both of them faced something that they knew was wrong. The difference is in the small steps. David took one step closer each time. He looked, he asked, he sent, and each step made the next one easier.\nJoseph took steps in the other direction. He said no out loud. He stayed away from her. And when that wasn't enough, he ran, and it cost him his cloak, his job and his freedom.\nJoseph's is the better response. It didn't look brave, and it didn't go well for him at first. But “the LORD was with him,” even in prison. If you have been David in this story, his isn't over either. When he was faced with what he had done, he told God the truth, and God forgave him.",
         },
         live: {
-          try: "Pick one thing that pulls at you, and put some distance between you and it before you need to.",
+          try: "Put some distance between you and one thing that pulls at you. Think of who will be kept from hurt because you did.",
           pray: "Tell God about it plainly. Ask Him to show you the way out sooner next time.",
         },
       },
@@ -4177,7 +4177,7 @@ export const GROUP_VOICES = {
           read: "When Jacob talks to Pharaoh, he adds up the years, and they don't come to much. He isn't lying. They were hard. When he talks to his grandsons, he doesn't pretend that they weren't. He says that God has redeemed him “from all harm,” and you don't need that unless there has been some.\nThe psalm does the same thing. It says that God has shown him “many troubles and misfortunes,” and in the same breath it says that God will revive him.\nThe second way of telling it is the better one, because it's fuller. It leaves the pain in, and it puts the Shepherd in, too. Some of us aren't there yet. It took Jacob most of his life. But when he could see it, he used it to bless two boys.",
         },
         live: {
-          try: "Write down one hard time and one good time from your life. Under each, write where help came from.",
+          try: "Write down one hard time and one good time, and where help came from in each. Then tell one of them to somebody younger, as Jacob did.",
           pray: "Walk back through your life with God, one part at a time. Thank Him for one thing in each.",
         },
       },
@@ -4232,7 +4232,7 @@ export const GROUP_VOICES = {
           read: "A fresh start says, “I will.” I will do better, and this time I'll keep it up. In Ezekiel it is God who says, “I will.” I will wash you. I will give you a heart that can feel. I will be with you from the inside.\nThat's what Jesus is telling Nicodemus. Here is a good man, who knows a great deal and has tried hard, and what he needs is a gift. So does the woman at the well, and so do we. The better response is to stop trying to make ourselves new, and to come to God for it.\nIt doesn't mean that we do nothing. In Ezekiel, the people do walk in God's ways, but the new heart comes first. And we see Nicodemus again. In John 19, he comes to help bury Jesus, and he brings a costly gift with him.",
         },
         live: {
-          try: "If you make a New Year's resolution, write a prayer under it. Say what you're asking God to do.",
+          try: "If you make a New Year's resolution, write a prayer under it. Ask God to change how you love one person this year.",
           pray: "Read John 3:16 slowly, and put your own name in it. Thank Him for loving you first.",
         },
       },
@@ -4424,7 +4424,7 @@ export const GROUP_VOICES = {
           read: "Joseph had good reasons to hide at first. He didn't know yet if his brothers were safe. Not everyone needs to see our tears, and it isn't wrong to choose the time and the place.\nBut the private room couldn't heal anything between them. He washed his face, and he was alone again. When he finally weeps in front of them, the truth comes out with the tears. “I am Joseph!” He holds Benjamin, and he kisses every one of them. “And afterward his brothers talked with him.”\nAt the harbor, no one hides at all. These are grown men and church leaders, and they cry together and pray together. That's the better way when we have people we can trust. Tears that are shared don't take away the sorrow, but we aren't carrying it by ourselves.",
         },
         live: {
-          try: "When someone asks how you are this week, tell one safe person the true answer.",
+          try: "Tell one safe person how you really are this week. Then ask how they are, and stay for the true answer.",
           pray: "Tell God about something you've been holding in. You don't have to find good words for it.",
         },
       },
@@ -4518,7 +4518,7 @@ export const GROUP_VOICES = {
           read: "The man at the pool tells Jesus about the problem. Everything he says is probably true. He has been let down for a long time, and he may not have dared to hope any more. Bartimaeus has reasons to give up, too, and a crowd is telling him to be quiet. But when Jesus asks, he says what he wants.\nHis is the answer to follow. He doesn't explain, and he doesn't make it smaller to be safe. He asks.\nBut look at how kind Jesus is to the other man. He didn't answer the question, and he didn't even know who was talking to him. Jesus healed him anyway. So if “I want to” is more than you can say today, you can start with “I have no one to help me.” He will hear that, too.",
         },
         live: {
-          try: "Write one sentence that starts with “Jesus, I want …” Don't add a reason why it won't work.",
+          try: "Write one sentence that starts with “Jesus, I want …” Don't add a reason why it won't work. Then ask someone else what they need, and help if you can.",
           pray: "If you aren't sure that you want to change, tell Him that. Ask Him to help you want it.",
         },
       },
@@ -4897,10 +4897,10 @@ export const GROUP_VOICES = {
         side: {
           before: 5,
           title: "Carrying tomorrow, or receiving today",
-          read: "The people who kept the bread weren't greedy, as far as we're told. They may just have been afraid. But the bread wasn't made to be carried into tomorrow, and it went bad in their hands.\nJesus shows us the other way. We can plan, and work, and still leave tomorrow with the Father. He's already there.\nThat's the way to follow, and it's one that we learn slowly. God didn't give Israel one big pile of bread and tell them to stop worrying. He gave them a small, plain reason to trust Him, and then He did it again the next day. Trust can grow like that. If today is all that you can manage, that's all right. Today is what He gave you bread for.",
+          read: "The people who kept the bread weren't greedy, as far as we're told. They may just have been afraid. But the bread wasn't made to be carried into tomorrow, and it went bad in their hands.\nJesus shows us the other way. We can plan, and work, and still leave tomorrow with the Father. He's already there.\nThat's the way to follow, and it's one that we learn slowly. God didn't give Israel one big pile of bread and tell them to stop worrying. He gave them a small, plain reason to trust Him, and then He did it again the next day. Trust can grow like that. And when we aren't holding on to tomorrow so tightly, our hands are free to share what we have today.",
         },
         live: {
-          try: "Write down one worry with today's date on it. Look at it again in a month.",
+          try: "Write down one worry with today's date on it, and leave it with God. Then give someone what they need for today, such as a meal or a ride.",
           pray: "Open your hands. Name tomorrow's trouble, and give it to God. Then thank Him for three things from today.",
         },
       },
@@ -4947,7 +4947,7 @@ export const GROUP_VOICES = {
           read: "A prize goes to the one who has finished. If rest is a prize, most of us will never get it, because there's always something left to do.\nA gift comes from someone who loves you. God didn't say, “When you've built enough, you may stop.” He put the day there first, and He gave it to the servant just the same as to the master.\nA gift is the way that Jesus sees it, too, and it's the way to follow. Christians don't all agree about which day to keep, or how. Paul tells us not to judge each other over it (Colossians 2:16). But all of us have bodies that God made to need rest, and a Lord who says, “Come to Me.” When we stop, we're telling the truth about who holds the world up. It isn't us.",
         },
         live: {
-          try: "Pick two hours this week with nothing to finish. Decide now what you'll leave alone.",
+          try: "Pick two hours this week with nothing to finish. Then help someone else to have some rest, too, as God did for the servants.",
           pray: "Tell God what you're afraid will fall apart if you stop. Ask Him to hold it for you.",
         },
       },
@@ -5273,7 +5273,7 @@ export const GROUP_VOICES = {
           read: "We like to tell each other, “It'll be fine.” We mean it kindly. But sometimes it isn't fine, and then that kind of hope has nothing left to stand on.\nThe man in Lamentations couldn't say that it would be fine. He said that God was faithful. Paul says the same thing. We don't have to guess whether God loves us by how our week is going. He showed it already, when Christ died for us, when we had done nothing to deserve it.\nThat's the hope to follow. It can sit in a hospital room. It can cry. It doesn't have to be cheerful, and it doesn't have to be strong every day.\nIf you can't find any hope of your own this morning, borrow these words. Somebody wrote them among the ruins, and they held.",
         },
         live: {
-          try: "Put Lamentations 3:22–23 beside your bed, and read it before you look at anything else tomorrow morning.",
+          try: "Read Lamentations 3:22–23 first thing tomorrow. Then send it to someone who's having a hard time hoping.",
           pray: "Tell God where you've lost hope. Then say one thing that you know is true about Him.",
         },
       },
@@ -5366,7 +5366,7 @@ export const GROUP_VOICES = {
           read: "We might think that God wants to see us only when we've pulled ourselves together. But Hebrews has just said that He sees everything already. There's nothing left to hide, so we may as well come.\nJesus came to His Father with His face on the ground. He told Him what He wanted, and then He trusted Him. That's the way to follow.\nComing with confidence doesn't mean that we feel brave. It means that we know who's there. The word that He gives us is “mercy.” He was tempted and didn't sin, so He can help us when we're tempted, and He died for the times when we did.\nHe gives us each other, too. If you're carrying something heavy, let a person sit with you. If you can't cope, tell a doctor or a counselor.",
         },
         live: {
-          try: "Set aside ten minutes. Say out loud to Jesus the thing that you usually leave out of your prayers.",
+          try: "Say out loud to Jesus the thing that you usually leave out of your prayers. Then listen to someone as gently as He listens to you.",
           pray: "Come as you are. Tell Him where you're weak, and ask Him for mercy, and for help today.",
         },
       },
@@ -5594,7 +5594,7 @@ export const GROUP_VOICES = {
           read: "We'd like to be patient by Friday. When it doesn't happen, we either pretend, or we quit.\nThe tree does neither one. It stays by the water. It can't make a pear by trying harder, but it can keep its roots where the water is.\nThat's the way to follow. Paul doesn't say “produce the fruit of the Spirit.” He says to walk by the Spirit, and to keep sowing. God does the growing. Our part is to stay close to Him, today and again tomorrow, and to help somebody else carry what is heavy for them. “In due time we will reap a harvest,” he says, “if we do not give up.” If you can't see much yet, it may only be winter.",
         },
         live: {
-          try: "Pick one small thing to do with God each day this month, at the same time of day. If you miss a day, just begin again the next one.",
+          try: "Pick one small thing to do with God each day this month, and one small kindness to go with it. If you miss a day, begin again the next one.",
           pray: "Read the nine words in Galatians 5:22–23 slowly. Ask the Spirit to grow one of them in you.",
         },
       },
@@ -5905,7 +5905,7 @@ export const GROUP_VOICES = {
           read: "Most of us don't decide to leave God out. The day fills up, and we mean to get to Him later. By the time that later comes, we're worn out.\nThe woman in Shunem didn't leave it to chance. She made a room, and she put a lamp in it. Israel put God's tent in the middle of the camp.\nThat's the way to follow. It doesn't have to be a big room or a long time. A chair, ten minutes and a phone in the kitchen will do.\nAnd if you have small children, or you're looking after someone day and night, please don't hear this as one more thing that you've failed at. God is the one who wanted to be near. He told Israel, “I will meet with you there.” Making room isn't how we earn it. It's how we say, “Come in.”",
         },
         live: {
-          try: "Choose one chair or corner. Put your Bible there tonight, and leave your phone in another room for ten minutes.",
+          try: "Spend ten minutes with God in one chair, with your phone in another room. Then make room for a person: ask somebody in this week.",
           pray: "Sit there and say, “Lord, there's room for You here.” Then tell Him what is on your mind.",
         },
       },
@@ -6193,7 +6193,7 @@ export const GROUP_VOICES = {
           read: "Nadab and Abihu treated something holy as if it were ordinary. We aren't told that their minds were clouded, or what they were thinking. Daniel had thought about it ahead of time, and he knew what he would say when the plate came.\nHis way is the one to follow. We aren't earning anything from God by being awake. He hears tired people, and He hears people in tears. But He's worth more than the last two minutes of the day.\nSo take care of the mind that He gave you. Rest, if you can. If wine, or anything else, has a hold on you, you don't have to fight it alone. Tell a doctor or someone you trust today. It isn't shameful to ask.\nGod doesn't only want us to be careful. He wants us there. “Draw near to God, and He will draw near to you” (James 4:8).",
         },
         live: {
-          try: "Choose the time of day when your mind is clearest, and give God ten minutes of it tomorrow. Go to bed a little earlier tonight, if you can.",
+          try: "Give God ten minutes tomorrow, when your mind is clearest. Then give one person your whole attention, with nothing else in your hands.",
           pray: "Ask God to show you what clouds your mind. Thank Him that He listens, even when you're tired.",
         },
       },
@@ -6286,7 +6286,7 @@ export const GROUP_VOICES = {
           read: "Some of us have been forgiven, and we still go out to the wilderness to look for the goat. It feels like the humble thing to do. But the goat was meant to be gone.\nIsrael did this every year, because it was never quite finished. Then Jesus came, and He did it once. The Bible says that He came “to do away with sin by the sacrifice of Himself” (Hebrews 9:26).\nSo believe Him. That's the way to follow. We say what we did, and we make it right if we can. Then we leave it where He put it.\nIf the thought comes back, that doesn't mean that you aren't forgiven. Tell it where the goat went. And if a weight won't lift for a long time, tell someone who can help you, such as a pastor or a counselor.",
         },
         live: {
-          try: "Write down one thing that God has forgiven. Read Micah 7:19 over it, and then tear it up and throw it away. The paper doesn't take it away. Jesus already has.",
+          try: "Write down one thing that God has forgiven, read Micah 7:19 over it, and throw the paper away. Then let go of one thing that you've held against somebody.",
           pray: "Put your hand on your heart and name what you did. Then thank Jesus that He has carried it away.",
         },
       },
@@ -6430,7 +6430,7 @@ export const GROUP_VOICES = {
           read: "Milk isn't bad. Everyone starts there, and a new believer should have plenty of it. The trouble comes when we decide that it's enough.\nThink about it. God's own Son sat and listened and asked questions, and Luke says that He grew. If He did, we don't need to be ashamed of being learners.\nGoing on is the way to follow. We read a little more than we did before. We ask what we don't understand. We practice telling right from wrong in small things, so that we're ready for bigger ones.\nAnd we aren't holding ourselves up while we do it. The anchor is in Jesus, who “always lives to intercede” for us (Hebrews 7:25). A child who's learning to walk falls down a lot, and nobody sends him away.",
         },
         live: {
-          try: "Pick one part of the Bible that has always puzzled you. Spend fifteen minutes on it, and ask someone about it.",
+          try: "Pick one part of the Bible that has always puzzled you. Spend fifteen minutes on it, and then share what you find with someone else who's learning.",
           pray: "Ask God to show you your next step. Thank Him that Jesus is praying for you while you learn.",
         },
       },
@@ -6480,7 +6480,7 @@ export const GROUP_VOICES = {
           read: "Peter wasn't wrong about the wind. It was strong. The people in Hebrews weren't imagining their troubles, either. Nobody is asking us to pretend.\nBut we can look at a trouble until it's all that we can see. Or we can look at it, and then look up at Jesus.\nLooking to Him is the way to follow. We do it when we read about Him, and pray, and sing, and when we talk with people who love Him. We'll look away, as Peter did, and we can look back again.\nWhat if you're already sinking? Peter's prayer had three words in it. Jesus didn't wait for a better one.\nIf you're so tired that you can't go on, tell someone today. The chapter also speaks of “weak knees,” and it says to help each other.",
         },
         live: {
-          try: "Take a ten-minute walk, if you're able, or sit by a window. Pick something in the distance to look at, and talk to Jesus.",
+          try: "Take a ten-minute walk, if you're able, and talk to Jesus. Ask someone who's worn out to come with you, or pray for them by name.",
           pray: "Pray what Peter prayed, “Lord, save me!” Then tell Jesus what the wind is like where you are.",
         },
       },
@@ -6530,7 +6530,7 @@ export const GROUP_VOICES = {
           read: "Lying awake doesn't make you a bad Christian. The disciples were in real danger, and David was, too. There are psalms about nights full of tears. One of them comes in the next reading.\nBut going around and around by ourselves wears us out, and nothing gets lighter. Handing it to God is the way to follow. The disciples were scared, and their prayer wasn't very polite. They still went to the right Person.\nIt may not work like a switch. You may have to hand over the same thing again at two in the morning. That's all right. He isn't tired of you.\nPeter was in that boat. Years later he wrote, “Cast all your anxiety on Him, because He cares for you” (1 Peter 5:7).",
         },
         live: {
-          try: "Before bed tonight, take five minutes and write down what's on your mind. Write “Yours” at the bottom, and leave it on the table.",
+          try: "Before bed tonight, write down what's on your mind, with “Yours” at the bottom. Then pray for somebody else who may be lying awake.",
           pray: "Lie down and say Psalm 4:8 slowly. If you wake up in the night, say it again.",
         },
       },
@@ -6622,7 +6622,7 @@ export const GROUP_VOICES = {
           read: "There are times to run. Joseph ran from a trap, and his family took the baby Jesus to Egypt to save His life. Neither of them was wrong.\nBut Nehemiah could tell that the fear was meant to stop him from doing what was right. He didn't say that he wasn't afraid. He asked God for strong hands, and he went back to work. That's the way to follow.\nTaking refuge in God doesn't mean that we sit still. It means that we don't go by ourselves.\nJesus knew what was waiting for Him in Jerusalem, and He could have stayed away. He prayed, and He went, because He loved us. So when we have to walk toward something hard, we're walking with Someone who has done it before.",
         },
         live: {
-          try: "Take the first small step toward something that you've been avoiding. Make the call, or open the letter.",
+          try: "Take the first small step toward something hard that would help another person. Make the call, or go and see them.",
           pray: "Use Nehemiah's prayer. “But now, my God, strengthen my hands.” Tell Him what you need them for.",
         },
       },
