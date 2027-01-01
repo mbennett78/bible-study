@@ -329,40 +329,54 @@ export const PARTS = {
       at: "JOS.4",
       verses: "1-24",
       title: "Twelve stones by the river",
-      quote: "What is the meaning of these stones?",
-      read: "The Jordan is at its fullest, and Israel has just walked across on dry ground. Before anything else, twelve men carry stones out of the riverbed. Joshua stacks them at Gilgal for people who aren't born yet. He expects children to be curious, and he tells the parents what to say when they ask.",
+      quote: "In the future, when your children ask, ‘What do these stones mean to you?’",
+      read: "The Jordan is in flood when Israel comes to it. The priests step in first, carrying the ark of the covenant, and God stops the water. The whole nation walks across on dry ground.\nBefore they do anything else, God has them go back for stones. Twelve men each carry one out of the riverbed, and Joshua sets them up at a place called Gilgal. He's thinking about children who aren't born yet. They'll ask what the stones are for, and someone will have to know the answer.\nIn chapter 5, they stop to remember again. The men who were born in the wilderness are circumcised, which was the sign of God's covenant with Abraham. They eat the Passover. The next day they eat grain from the new land, and the day after that, the manna stops. God had fed them with it for forty years.\nThis study compares being sure that we'll never forget with leaving something behind that helps us remember. As you read, notice what the parents are supposed to say.",
       asks: [
-        ["A way in", "What object, photo or place makes the children in your family ask for a story?"],
-        [
-          "Then and now",
-          "Israel used stones and a story told aloud. We have photos, videos and messages. What do our ways of remembering keep well, and what can they lose?",
-        ],
-        [
-          "Connect it",
-          "Read Judges 2:7–12. The stones were still standing, and a generation “did not know the LORD.” What might have gone missing between Joshua 4 and Judges 2?",
-        ],
-        [
-          "Pull it together",
-          "Joshua gives two reasons for the stones (verse 24). In your own words, what is remembering for in this chapter? What would you add from your own life?",
-        ],
+        ["Look closely", "Read Joshua 4. What are parents to tell their children about the stones, and why did God do this?"],
+        ["Then and now", "What does your town, your church or your family keep so that people will remember something?"],
+        ["Think it through", "Why might people who had walked through a river on dry ground still need a reminder?"],
+        ["Compare", "What does Jesus give His friends to remember Him by, and how is it like the stones?"],
+        ["Your own life", "What has God brought you through that the people after you don't know about?"],
+        ["Pull it together", "What could you put where someone would see it and ask?"],
       ],
       outside: {
-        before: 2,
-        title: "The stories families tell",
-        read: "Researchers Robyn Fivush and Marshall Duke studied families with children aged 10 to 12, starting just before September 11, 2001. Where families talked openly and clearly about hard events they had been through, the children coped better over the next two years.",
-        more: "Those children also had better friendships, felt better about themselves and worried less. The stories didn't need a happy ending. While something hard is still going on, Fivush suggests saying that we don't know yet how this story will end. Parents can tell about a time they struggled too. It can happen in small moments, such as while cooking together.",
-        by: "Robyn Fivush and Marshall Duke are psychologists at Emory University who study the stories families tell.",
+        before: 3,
+        title: "Places shaped like a foot",
+        read: "Between 1990 and 2008, a team led by the archaeologist Adam Zertal found five large stone enclosures in the Jordan Valley and the hills beside it. They date from the 1200s and 1100s BC. Every one of them is shaped like a giant human foot. The largest is longer than two football fields.",
+        more: "At most of them, very little pottery was found, and no houses, so people probably didn't live there. At least two had a paved path around them, and Zertal thought that crowds walked along it on special days.\nHe believed that Israel built them soon after coming into the land, and that they might be the kind of place that the Bible calls a “gilgal.” Nobody can prove it. Megan Sauter, who wrote about the sites, says that “we cannot say one way or the other.”\nThey aren't Joshua's twelve stones, and nobody knows where those are. But they show that people in this valley, long ago, built with stone so that others would come together there.\nA pile of stones can't talk, though. After a while nobody knows what it was for, unless somebody tells them. That's why Joshua gave the parents the words as well as the stones.",
         from: [
           {
-            who: "Carol Clark, Emory University, April 2020",
-            url: "https://news.emory.edu/stories/2020/04/how-family-stories-help-children-weather-hard-times",
+            who: "University of Haifa, April 6, 2009",
+            url: "https://www.eurekalert.org/news-releases/845400",
+          },
+          {
+            who: "Megan Sauter, Biblical Archaeology Society, March 16, 2023",
+            url: "https://www.biblicalarchaeology.org/daily/ancient-cultures/ancient-israel/biblical-altar-mt-ebal-israelite-footprints/",
           },
         ],
       },
-      live: {
-        try: "Tell someone younger one true story about a hard time and what helped you through it.",
-        pray: "Thank God for one thing He brought you or your family through. Name it out loud if you can.",
+      connect: {
+        before: 4,
+        at: "LUK.22",
+        verses: "14-20",
+        title: "In remembrance of Me",
+        read: "It's Passover again, more than a thousand years later. Jesus is at the table with His apostles. He tells them how much He has wanted to eat this meal with them before He suffers.\nEvery year, this meal has helped Israel to remember how God brought them out of Egypt. Now Jesus takes the bread and breaks it. “This is My body, given for you; do this in remembrance of Me.”\nHe takes the cup, too. It's the new covenant in His blood, He says, “which is poured out for you.”\nBy the next evening He'll be dead. He gives them something that they can hold and taste, and the words that go with it.",
       },
+      side: {
+        before: 5,
+        title: "I won't forget, or help me remember",
+        read: "When something big happens, we think that we'll always remember it. But life fills up again, and the story gets thin. By the second chapter of Judges there are people who don't know what the LORD has done.\nGod knows that about us, and He's kind about it. He gave Israel stones and a meal. Jesus gave us bread and a cup. Using what helps us to remember is the way to follow.\nIt's for other people, too. Joshua says that the stones are there so that everyone on earth will know how strong God is, and “so that you may always fear the LORD your God.”\nWhen you take the Lord's Supper, you're doing what He asked that night. You're remembering that He gave Himself for you, and you're telling it to whoever is watching.",
+      },
+      live: {
+        try: "Put out one thing that reminds you of something God did for you. Tell its story to the first person who asks.",
+        pray: "Thank God for one time that He brought you through. Ask Him who needs to hear about it.",
+      },
+      was: [
+        "What object, photo or place makes the children in your family ask for a story?",
+        "Israel used stones and a story told aloud. We have photos, videos and messages. What do our ways of remembering keep well, and what can they lose?",
+        "Read Judges 2:7–12. The stones were still standing, and a generation “did not know the LORD.” What might have gone missing between Joshua 4 and Judges 2?",
+        "Joshua gives two reasons for the stones (verse 24). In your own words, what is remembering for in this chapter? What would you add from your own life?",
+      ],
     },
     at: "JOS.4",
     think: [
@@ -1336,7 +1350,7 @@ export const PARTS = {
         read: "There's a voice that says, “Look at you. You'll never change.” It sounds as if it's taking sin seriously. But it only leaves us standing there in dirty clothes.\nGod takes sin more seriously than that. He sent His Son to deal with it. So He can say “no condemnation” and mean it, and in the same chapter we read, “If you live according to the flesh, you will die.” By the Spirit we're to put sin to death.\nThat's the way to follow. Tell God the truth about what you did. If you've hurt someone, make it right as well as you can. Then get up.\nGod's children don't have to stay on the floor to show Him that they're sorry. Paul says that the Spirit we've been given doesn't make us slaves to fear again. He teaches us to say, “Abba! Father!”",
       },
       live: {
-        try: "The next time you fail, say Romans 8:1 out loud before you say anything else to yourself. Then do the next right thing.",
+        try: "The next time you fail, say Romans 8:1 out loud before you say anything else to yourself. Then say it to someone else who's hard on themselves.",
         pray: "Bring God the thing you keep going back to. Thank Him that Jesus is speaking up for you, and ask His Spirit to help you today.",
       },
       was: [
@@ -1364,40 +1378,55 @@ export const PARTS = {
       at: "HEB.10",
       verses: "19-25",
       title: "Come near, and come together",
-      quote: "let us encourage one another",
-      read: "In Leviticus, one man goes behind the curtain on one day a year. Now the writer of Hebrews tells a whole group of tired believers to come in. The invitation takes in all of them: a sincere heart, a clear conscience, a washed body. Then the writer turns to the people beside them, because some have stopped coming.",
+      quote:
+        "Let us not neglect meeting together, as some have made a habit, but let us encourage one another, and all the more as you see the Day approaching.",
+      read: "In these chapters the writer walks us through the old tent of worship. There was a curtain, and only the high priest could go behind it, once a year, with the blood of animals. It had to be done every year, because it was never finished.\nThen Christ came. He gave Himself, “once for all.” God has made the new covenant that He'd promised. He writes His laws on our hearts, and He says that He'll remember our sins no more.\nSo the writer says, come in. The way is open. Draw near to God, and hold on to hope. In the same breath he says to keep meeting together, because some of them had stopped.\nAfter that comes a hard warning. Someone who knows the truth, and goes on sinning on purpose, and turns away from Christ, has no other sacrifice to go to, “only a fearful expectation of judgment.” Christians read this warning in the same different ways as the one in chapter 6. Then he reminds them how brave they had been, and tells them not to give up now.\nThis study compares drifting off alone with coming close, to God and to His people. As you read, listen for the words “let us.”",
       asks: [
-        ["A way in", "Who has encouraged you lately just by being there?"],
-        [
-          "Think it through",
-          "The health report and Hebrews both say people need each other. What reasons does each one give? What does Hebrews say that a health report can't?",
-        ],
-        [
-          "Connect it",
-          "Compare Leviticus 16:2 with Hebrews 10:19–22. What has changed about coming near to God, and what does the writer say made the difference?",
-        ],
-        [
-          "Pull it together",
-          "Three times the writer says “let us.” How do drawing near, holding on and encouraging each other depend on one another? Which one would you find hardest to do alone?",
-        ],
+        ["Look closely", "Read Hebrews 10:19–25. What has Jesus done, and what does the writer say “let us” do?"],
+        ["Heart", "What makes you want to stay away from people when life is hard?"],
+        ["Think it through", "Why would the writer put coming near to God and meeting together side by side?"],
+        ["Compare", "What does Thomas miss in John 20, and what happens when he's with the others again?"],
+        ["Your own life", "Who helps you to keep believing, and how do they do it?"],
+        ["Pull it together", "Whom could you “spur on,” and what would encourage that person most?"],
       ],
       outside: {
-        before: 2,
+        before: 3,
         title: "One in six",
-        read: "A World Health Organization commission reported that about 1 in 6 people in the world is affected by loneliness. It linked close ties with other people to better health in body and mind, at every age.",
-        more: "The report describes loneliness as the painful gap between the connections we have and the ones we want. It isn't only an older person's trouble: teenagers reported the most of it. The ideas for helping are small ones. Put the phone away during a conversation, greet a neighbor, join a group, volunteer, or reach out to a friend who needs someone.",
-        by: "The commission is led by Dr. Vivek Murthy, a former U.S. Surgeon General, and Chido Mpemba of the African Union.",
+        read: "In June 2025 the World Health Organization gave a report about loneliness. It found that about one person in six, all over the world, is affected by it. It isn't only an older person's trouble. Teenagers said that they felt it the most.",
+        more: "The report describes loneliness as a painful feeling. It comes when there's a gap between the friendships that we have and the ones that we want. So a person can feel it in a crowd.\nIt also found that being close to other people goes along with better health, in body and in mind. Being lonely for a long time goes along with worse.\nThe things that it suggests are small. Put the phone away when you're talking with someone. Say hello to a neighbor. Join something. Call a friend who needs it.\nThe writer of Hebrews didn't have that report. But he knew some tired people who had stopped coming, and he knew that it was dangerous for them. He gives a deeper reason than health. We need each other so that we'll keep loving, and doing good, and holding on to Jesus. A small thing, such as saving somebody a seat, can help a person to keep the faith.",
         from: [
           {
             who: "World Health Organization, June 30, 2025",
             url: "https://www.who.int/news/item/30-06-2025-social-connection-linked-to-improved-heath-and-reduced-risk-of-early-death",
           },
+          {
+            who: "On the warnings in Hebrews: Four Views on the Warning Passages in Hebrews, edited by Herbert Bateman (2007), a review from Dallas Theological Seminary",
+            url: "https://voice.dts.edu/review/herbert-w-bateman-iv-four-views-on-the-warning-passages-in-hebrews/",
+          },
         ],
       },
-      live: {
-        try: "Think of someone you haven't seen in a while, at church or anywhere else. Let them know you'd be glad to see them.",
-        pray: "Come to God as you are today. Tell Him about your heart, your conscience and how your body feels.",
+      connect: {
+        before: 4,
+        at: "JHN.20",
+        verses: "19-29",
+        title: "Thomas wasn't there",
+        read: "It's the evening of the day that Jesus rose. His friends are together, with the doors locked. He comes and stands among them. “Peace be with you!”\nThomas isn't there. John doesn't tell us why. The others say that they've seen the Lord. “I will never believe,” he says, unless he sees the marks of the nails and touches them.\nThey don't send him away. Eight days later they're in the house again, and this time “Thomas was with them.” Jesus comes, and He knows what Thomas had said. “Put your finger here and look at My hands.”\nThomas answers, “My Lord and my God!”",
       },
+      side: {
+        before: 5,
+        title: "Off by myself, or with the others",
+        read: "It's natural to pull away when we're hurt, or tired, or full of doubt. Thomas had his doubts out loud, in the middle of his friends, and that's where Jesus met him.\nComing close is the way to follow. We come to God first, because Jesus has opened the way. And we come to His people, even when we don't have much to bring that day.\nSometimes it isn't simple. You may be sick, or far away, or taking care of someone. You may have been hurt by people in a church. God knows that, and He can be found where you are. But don't let it end there. Look for a few who are safe, and let them know you.\nAnd if you're the one with the full table, look around. Somebody is missing. A call may be all that it takes.",
+      },
+      live: {
+        try: "Think of someone who used to be there and isn't now. Call them, only to say that you miss them.",
+        pray: "Thank Jesus that the way to God is open. Come near, and bring somebody else's name with you.",
+      },
+      was: [
+        "Who has encouraged you lately just by being there?",
+        "The health report and Hebrews both say people need each other. What reasons does each one give? What does Hebrews say that a health report can't?",
+        "Compare Leviticus 16:2 with Hebrews 10:19–22. What has changed about coming near to God, and what does the writer say made the difference?",
+        "Three times the writer says “let us.” How do drawing near, holding on and encouraging each other depend on one another? Which one would you find hardest to do alone?",
+      ],
     },
     at: "HEB.4",
     think: [

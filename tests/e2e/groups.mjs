@@ -284,10 +284,10 @@ try {
     await page.context().close();
   }
 
-  // A group without a study of its own ends with an outside voice. Judges 12 has no devotional of its own, and it's
-  // the first thing opened here, so the group has to wait for the book's questions to load.
+  // A group without a study of its own ends with an outside voice. It's the first thing opened here, so the group has
+  // to wait for the book's questions to load.
   {
-    const page = await open({ width: 390, height: 844 }, on("chronological", ["JDG", 12]));
+    const page = await open({ width: 390, height: 844 }, on("chronological", ["1SA", 31]));
     await page.view("read");
     await page.waitForSelector("#devotionInner .dv-voice", { state: "attached" });
     await page.click("#devotionBox > summary");
@@ -298,7 +298,7 @@ try {
     );
     check(
       "it starts with where we are in the story",
-      (await page.textContent("#devotionInner .dg-scene")).includes("Gideon"),
+      (await page.textContent("#devotionInner .dg-scene")).includes("Saul"),
     );
     const total = Number(/(\d+) questions/.exec(await page.textContent("#devotionHint"))?.[1]);
     check("the card counts every question", total === (await page.locator("#devotionInner .dv-q").count()));
@@ -306,8 +306,8 @@ try {
     await q.locator("[data-dv-write]").click();
     await q.locator("textarea").fill("like a text left unanswered");
     await page.waitForTimeout(800);
-    await page.go("JDG", 16);
-    await page.go("JDG", 12);
+    await page.go("1SA", 28);
+    await page.go("1SA", 31);
     check(
       "an answer to an outside voice's question is still there",
       (await page.locator(".dg-asks textarea").first().inputValue()) === "like a text left unanswered",

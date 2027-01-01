@@ -1608,128 +1608,301 @@ export const GROUP_VOICES = {
       },
     },
     "DEU.30": {
-      outside: {
-        title: "How kings made promises",
-        read: "When a great king of the Hittites made a treaty with a smaller king, it often followed a pattern. First came the story of what the great king had done. Then came what he expected, a list of witnesses, and blessings and curses. Those treaties were written in what is now Turkey, more than three thousand years ago. Deuteronomy has many of the same parts.",
-        more: "What does that prove? Scholars don't agree. Some think that it points to an early date for Deuteronomy. More of them, says Yitzhaq Feder, see a closer match with treaties from Assyria, hundreds of years later. He points out a difference in tone. The Assyrian ones have no story and no blessings, and they work by fear. The Hittite ones start with what has already been given. So does Moses.",
-        by: "Yitzhaq Feder teaches at the University of Haifa.",
-        from: [
-          {
-            who: "Yitzhaq Feder, TheTorah.com, March 4, 2014",
-            url: "https://www.thetorah.com/article/significance-of-hittite-treaties-for-torah-judaism",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "DEU.30",
+        verses: "1-20",
+        title: "A promise with a way back",
+        quote: "Even if you have been banished to the farthest horizon, He will gather you and return you from there.",
+        read: "Israel is about to agree to the covenant again. A covenant is a solemn promise that ties two sides together. Moses tells them that when they've crossed the river, half of the tribes are to stand on one mountain and half on another, and they'll hear the blessings and the curses read out.\nThe blessings in chapter 28 fill fourteen verses. The curses go on for more than fifty, and they're terrible to read. God says that He'll send sickness, defeat and famine if His people leave Him for other gods. Enemies will surround their cities, and people will be so hungry that they'll eat their own children. In the end God will scatter them among the nations.\nChapter 29 warns anyone who hears all this and still says, “I will have peace,” while he goes his own way. The LORD won't be willing to forgive him.\nThen, in chapter 30, Moses talks about afterward. Even from the farthest place on earth, they can come back, and God will gather them.\nThis study compares a king who only threatens with the God who also opens a way home. As you read, look for what God promises to do Himself.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 30:1–20. What will God do for His people if they come back to Him?"],
+          ["Then and now", "What do people today promise solemnly in front of witnesses, and what happens when they break it?"],
+          ["Think it through", "Moses says to love God, and not only to obey Him. How does love change the way a person obeys?"],
+          ["Compare", "What does Nehemiah admit in his prayer, and which words of Moses does he hold on to?"],
+          ["Your own life", "When have you thought that you'd gone too far to come back?"],
+          ["Pull it together", "What would choosing life look like in one decision that's in front of you now?"],
         ],
+        outside: {
+          before: 3,
+          title: "Swear to the king",
+          read: "In August 2009, a team from the University of Toronto found a large clay tablet in an old temple at Tell Tayinat, in Turkey. It had about 650 lines of writing. It was an oath that a king of Assyria named Esarhaddon had made people swear in 672 BC. They had to promise to be loyal to his son.",
+          more: "The people who swore it came from all over his empire. If they broke their word, there was a long list of frightening curses. Jonathan Taylor, who writes about these tablets, says that the oath set out in detail what the king's subjects had to do.\nThat was long after Moses. But it shows how a solemn promise could sound in that part of the world, with curses for anyone who broke it. It helps us to hear how serious Deuteronomy 28 is.\nBut listen for the difference. Esarhaddon wanted his son to be safe on the throne. Deuteronomy speaks of a God who had already carried these people out of slavery, and who wanted them to live. He asks for their love. And He tells them, before they've even failed, that He'll take them back if they turn around.",
+          from: [
+            {
+              who: "University of Toronto, April 8, 2010",
+              url: "https://www.eurekalert.org/news-releases/683219",
+            },
+            {
+              who: "Jonathan Taylor, The Nimrud Project, 2019",
+              url: "https://oracc.museum.upenn.edu/nimrud/livesofobjects/successiontreaties/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "NEH.1",
+          verses: "1-11",
+          title: "Remember what You said",
+          read: "Hundreds of years later, it has all happened. Jerusalem was destroyed, and the people were carried away. Some have gone back, but the wall is still broken down. Nehemiah is far away in Susa, where he serves the king of Persia. When he hears the news, he sits down and weeps.\nHe prays for days. He doesn't make excuses. “Both I and my father’s house have sinned.”\nThen he reminds God of this very promise. “Remember, I pray, the word that You commanded Your servant Moses.” If they were unfaithful, God would scatter them. If they came back, He'd gather them, even from “the farthest horizon.”\nSo he asks God for help, and he gets ready to talk to the king.",
+        },
+        side: {
+          before: 5,
+          title: "Too far gone, or on the way home",
+          read: "We can read the curses and think that God is only waiting to punish. Or we can read on, as Nehemiah did, and find the promise.\nHe took both parts seriously. He said that they'd sinned, and he asked God to do what He had said. That's the way to follow.\nWe aren't Israel, and we shouldn't look at someone's sickness or trouble and say that God is cursing them. Jesus told His friends not to think that way about a man who was born blind (John 9:3).\nFor us there's even better news. Paul says that Christ “redeemed us from the curse of the law by becoming a curse for us” (Galatians 3:13). He took the worst of it Himself. However far away you are, you can turn around and come home.",
+        },
+        live: {
+          try: "Write down one promise of God that you need this week. Carry it with you.",
+          pray: "Pray the way that Nehemiah did. Tell God the truth about what went wrong, and then remind Him of what He has promised.",
+        },
       },
-      asks: [
-        ["Compare", "Moses tells what God has done before he says what God asks. What would change if he did it the other way around?"],
-        ["Look closely", "A treaty called on gods as its witnesses. Whom does Moses call in 30:19? Why those two, do you think?"],
-      ],
-      live: "Before you ask somebody for something today, tell them one thing you're thankful to them for.",
     },
     "JOS.8": {
       at: "JOS.6",
-      outside: {
-        title: "A pile of stones on Mount Ebal",
-        read: "Joshua built an altar on Mount Ebal, says 8:30. In 1980 an archaeologist named Adam Zertal was walking over that mountain, looking for old sites, and found a large stone structure. He dug there for years, and came to believe that it was Joshua's altar.",
-        more: "Another scholar thought it was a watchtower, and the argument grew loud. Where has it ended up? Aren Maeir, an archaeologist himself, says that most scholars don't accept that it's Joshua's altar. But most do agree that early Israelites came there to worship. The stones can't tell us who laid them. They do show people meeting God on that mountain, very early on.",
-        by: "Aren Maeir is an archaeologist at Bar-Ilan University in Israel.",
-        from: [
-          {
-            who: "Aren Maeir, Biblical Archaeology Society, August 1, 2013",
-            url: "https://www.biblicalarchaeology.org/reviews/the-iron-age-i-structure-on-mt-ebal/",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "JOS.6",
+        verses: "1-21",
+        title: "Seven days around a wall",
+        quote: "Behold, I have delivered Jericho into your hand, along with its king and its mighty men of valor.",
+        read: "God gives Joshua a strange plan. The army is to walk around Jericho once a day, for six days, without saying a word. On the seventh day they'll go around seven times and shout.\nThey do it, and the wall falls. Then comes the part that's very hard to read. At God's command they kill everyone in the city, men and women, young and old. Only Rahab and her family are spared. Long before, God had told Abraham that He was waiting, because the sin of the people there was “not yet complete” (Genesis 15:16). The Bible calls it God's judgment. It was for that time and place, and it's never given to us to copy.\nIsrael isn't excused, either. In chapter 7, Achan steals from what belonged to God. Thirty-six men die, and then he and his family are put to death, as God had commanded. Chapter 8 tells of the fall of Ai, where twelve thousand people die. It ends with the whole law being read aloud to everyone.\nThis study compares waiting until we can see how it will work with doing what God has said. As you read, picture the sixth day.",
+        asks: [
+          ["Look closely", "Read Joshua 6:1–21. What does God say that He has already done, and what are the people told to do?"],
+          ["Then and now", "When do people today want proof before they'll do what they know is right?"],
+          ["Think it through", "For six days nothing seemed to happen. What might that have been like for the people who were walking?"],
+          ["Compare", "What reasons does Simon have to say no in Luke 5, and why does he do it anyway?"],
+          ["Your own life", "What has God made plain to you that you haven't started because you can't see how it will end?"],
+          ["Pull it together", "What would going around one more time look like for you this week?"],
         ],
+        outside: {
+          before: 3,
+          title: "What the diggers found",
+          read: "Jericho is one of the oldest towns in the world. People have been digging there for more than a hundred years, and they don't agree about what they've found. In the 1930s, John Garstang thought that he'd found the walls from Joshua's time. In the 1950s, Kathleen Kenyon showed that those walls were more than a thousand years too old.",
+          more: "Kenyon said that the city had burned around 1550 BC, before Israel came, and that Joshua would have found no walls there. Radiocarbon tests in the 1990s confirmed her date.\nOthers don't. Bryant Wood, who has spent years on her reports, thinks that she got the date wrong, and that the city fell around 1400 BC. He points to bricks that had tumbled down outside the wall. He points to jars that were still full of grain, as if the city had been taken quickly, just after the harvest. That's how Joshua tells it.\nIt's good to know what each side says, and to be honest that the question is still open. Digging can tell us a lot, and it changes as people learn more.\nIsrael didn't have every answer on the sixth day, either. They had walked and walked, and the wall was still up. What they did have was God's word, and they went around again.",
+          from: [
+            {
+              who: "Parissa Djangi, National Geographic, December 26, 2025",
+              url: "https://www.nationalgeographic.com/history/article/fall-of-jericho-oldest-city-bible-archeology",
+            },
+            {
+              who: "Bryant G. Wood, Associates for Biblical Research, June 9, 2008",
+              url: "https://biblearchaeology.org/?p=70451",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.5",
+          verses: "1-11",
+          title: "Because You say so",
+          read: "Simon has been fishing all night, and he has caught nothing. He's washing his nets when Jesus gets into his boat and teaches the crowd from it.\nThen Jesus tells him to go out into deep water and let the nets down again. Simon knows this lake. He's tired, and he says so. “But because You say so, I will let down the nets.”\nThey catch so many fish that the nets begin to tear. Simon falls down in front of Jesus. “Go away from me, Lord,” he says, “for I am a sinful man.”\nJesus doesn't go. He tells him not to be afraid, and gives him new work. Simon and his partners leave everything and follow Him.",
+        },
+        side: {
+          before: 5,
+          title: "Show me first, or You said so",
+          read: "There's nothing wrong with asking questions. Simon said what was on his mind, and Jesus didn't scold him for it.\nBut if we wait until nothing is left to wonder about, we may never get into the boat. Simon and Israel both did the next thing that God had told them, before they could see why. That's the way to follow.\nWe need to be careful about one thing. God had really spoken to them. We shouldn't call our own idea His word, and we should never use this story to hurt anyone.\nWhat He has plainly told us is a good place to start: forgive, tell the truth, love your neighbor, come to Jesus. We can do those today, and leave the wall to Him.",
+        },
+        live: {
+          try: "Do one thing today that you already know God asks of you, even if you can't see what good it will do.",
+          pray: "Use Simon's words. Tell Jesus that you're tired, if you are, and then say, “But because You say so, I will.”",
+        },
       },
-      asks: [
-        [
-          "Weigh it",
-          "Zertal hoped to find one thing, and others were sure that he hadn't. How can what we hope for change what we see? How do you guard against it?",
-        ],
-        ["Look closely", "Who is there to hear the law in 8:33–35? Why might the writer name each group?"],
-      ],
-      live: "Read a few verses out loud today to somebody, or to yourself.",
     },
     "JOS.12": {
       at: "JOS.9",
-      outside: {
-        title: "Who burned Hazor?",
-        read: "Joshua 11 says that Israel burned only one of the northern cities: Hazor, the biggest of them. Archaeologists have found that it did burn. Statues of gods and kings lay smashed in the ruins, some of them on purpose. Who did it? Amnon Ben-Tor, who led the digging, went through the suspects one at a time.",
-        more: "Egyptians? They'd hardly have broken statues of their own kings. People from the sea? None of their pottery is there. Another Canaanite city? None nearby seemed strong enough. That leaves Israel, which he didn't rule out. Yigael Yadin, who dug there before him, was sure of it. Others think that the story in Joshua was written much too late to go by. The ashes are real. The name of whoever lit the fire isn't on them.",
-        from: [
-          {
-            who: "Abraham Rabinovich and Neil Asher Silberman, Archaeology, May/June 1998",
-            url: "https://archive.archaeology.org/9805/abstracts/hazor.html",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "JOS.9",
+        verses: "3-21",
+        title: "The bread looked old enough",
+        quote: "Then the men of Israel sampled their provisions but did not seek the counsel of the LORD.",
+        read: "After Jericho and Ai, the kings of Canaan join together to fight. But the people of Gibeon try something else. They put on worn-out sandals, pack dry, moldy bread, and say that they've come from far away. Israel's leaders look at the bread, and it looks right. They make a promise of peace in the LORD's name. Three days later they find out that these people live next door.\nThey could have asked God. They didn't. But once they've given their word, they keep it. They let Gibeon live, and they make its people cut wood and carry water.\nThe rest is war. Five kings attack Gibeon, and Joshua marches all night to save it. God sends great hailstones, and the sun stands still. Town after town falls in the south and then in the north, and everyone in them is put to death, as God had commanded. It's hard to read. The Bible tells it as His judgment on that land at that time, and never as an order to us.\nThis study compares trusting how a thing looks with asking God. As you read, notice how good the evidence seemed.",
+        asks: [
+          ["Look closely", "Read Joshua 9:3–21. What do the Gibeonites do to be believed, and what do Israel's leaders leave out?"],
+          ["Then and now", "What makes something look trustworthy to us today?"],
+          ["Think it through", "The leaders had been tricked. Why do you think they kept their promise anyway?"],
+          ["Compare", "What does Samuel see when he looks at Jesse's sons, and what does God tell him?"],
+          ["Your own life", "When were you sure about a person or a plan, and wrong?"],
+          ["Pull it together", "What are you deciding now that you haven't asked God about?"],
         ],
+        outside: {
+          before: 3,
+          title: "The masterpiece that wasn't",
+          read: "In 1937, a painting of Jesus at supper in Emmaus turned up. Abraham Bredius, who was in his eighties, was the great expert on old Dutch art. He called it “the masterpiece of Johannes Vermeer of Delft,” who had lived in the 1600s. A museum in Rotterdam bought it. It was a fake, and the man who had painted it was still alive.",
+          more: "His name was Han van Meegeren. He had scraped down a real old canvas and kept its cracks. He mixed his colors with a kind of plastic and baked the picture, so that the paint would be as hard as if it were centuries old.\nIt wasn't only a clever trick. Bredius already believed that Vermeer must have painted something like this. So he was glad to find it, and he wrote that it was untouched.\nThe truth came out in 1945. Van Meegeren had been arrested for selling a “Vermeer” to one of the top Nazis. To get out of it, he confessed that he'd painted it himself.\nGibeon's bread did what that hard paint did. It gave careful people a good reason to stop asking. They checked what was in front of them, and it passed. What they needed to know was something that bread couldn't tell them, and they didn't ask the One who knew.",
+          from: [
+            {
+              who: "Essential Vermeer, on Han van Meegeren, read December 2026",
+              url: "https://www.essentialvermeer.com/misc/van_meegeren.html",
+            },
+            {
+              who: "Museum Boijmans Van Beuningen, read December 2026",
+              url: "https://www.boijmans.nl/en/collection/artworks/101464/the-men-at-emmaus",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "1SA.16",
+          verses: "1-13",
+          title: "The LORD sees the heart",
+          read: "Samuel has come to Bethlehem to anoint the next king. He knows that it will be one of Jesse's sons, and he doesn't know which. The oldest walks in, and he's tall. Samuel is sure. This must be the one.\n“Do not consider his appearance or height,” God tells him. “For man sees the outward appearance, but the LORD sees the heart.”\nSeven sons go by, and it isn't any of them. Samuel doesn't pick the best of the seven. He asks if there's anyone else.\nThere's the youngest, out with the sheep. Nobody had thought to call him in. “Rise and anoint him,” says God, “for he is the one.”",
+        },
+        side: {
+          before: 5,
+          title: "It looks right, or ask Him",
+          read: "Samuel was impressed by a tall young man, just as the leaders were by old bread. The difference is that Samuel was listening. God could turn him around before he poured the oil.\nAsking Him is the way to follow. We can pray, read what He has already said, and talk with wise people who'll tell us the truth. And we can wait a day.\nWe'll still make mistakes. Then the leaders show us something else. They didn't make a second wrong out of the first one. They'd promised in God's name, and they kept it, even when people grumbled.\nAnd God wasn't finished with Gibeon. He fought for the very people who had lied their way in.",
+        },
+        live: {
+          try: "Before you say yes to something this week, wait a day, and ask God about it first.",
+          pray: "Tell God about a decision you're facing, and what it looks like to you. Ask Him to show you what you can't see.",
+        },
       },
-      asks: [
-        ["Weigh it", "Two people can look at the same ashes and tell different stories. What would you need to see to be sure?"],
-        [
-          "Hard questions",
-          "These chapters are about war, and cities where nobody was left alive. What do you do with parts of the Bible that trouble you?",
-        ],
-      ],
-      live: "Pray today for people in a place where there is war. Look up its name first.",
     },
     "JDG.8": {
-      outside: {
-        title: "Five letters on a jug",
-        read: "Judges says that Gideon had a second name, Jerubbaal (7:1). In 2021, archaeologists showed three broken pieces of a small jug from Khirbet al-Ra'i, in the south of Israel. Five letters are written on it in ink, about 3,100 years old. They read them as “Jerubbaal.”",
-        more: "Was it Gideon's? The people who found it say, “We cannot tell whether he owned the vessel.” He lived a good way north of there. Christopher Rollston, who studies old writing, thinks that they've read the name correctly. Haggai Misgav isn't so sure. Part of the writing is missing, he says, and the first letter could be read another way. What it may show is that, in the time of the judges, there was somebody who had that name.",
-        by: "Amanda Borschel-Dan reported this for The Times of Israel.",
-        from: [
-          {
-            who: "Amanda Borschel-Dan, The Times of Israel, July 12, 2021",
-            url: "https://www.timesofisrael.com/five-letter-inscription-inked-3100-years-ago-may-be-name-of-biblical-judge/",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "JDG.7",
+        verses: "2-22",
+        title: "Too many men",
+        quote:
+          "You have too many men for Me to deliver Midian into their hands, lest Israel glorify themselves over Me, saying, ‘My own hand has saved me.’",
+        read: "Israel has done evil again, and the LORD has handed them over to Midian. Every harvest, raiders come like locusts and eat everything. Gideon is threshing his wheat in a winepress, to hide it. And God's messenger calls him a “mighty man of valor.”\nHe asks for signs, and God is patient. One night he tears down his father's altar to Baal, and people begin to call him Jerubbaal.\nThen comes the strangest army in the Bible. Gideon has thirty-two thousand men, and God says that it's too many. He sends most of them home. Three hundred are left, with horns and jars and torches. They shout, and God turns the enemy against each other.\nThe end isn't so good. Two towns refuse him bread. He punishes the elders of one with thorns, and he kills the men of the other. He won't be king, but he makes an ephod out of gold. The people worship it, and it becomes a snare to him and his family.\nThis study compares saying “I did it” with knowing who did. As you read, watch the numbers go down.",
+        asks: [
+          ["Look closely", "Read Judges 7:2–22. How does the army get so small, and what reason does God give?"],
+          ["Then and now", "When something goes well, who gets the credit, and who gets left out?"],
+          ["Think it through", "What does it do to a person to believe that they did it all by themselves?"],
+          ["Compare", "Whom does God choose in 1 Corinthians 1, and why does He do it that way?"],
+          ["Your own life", "What good thing in your life could you never have done on your own?"],
+          ["Pull it together", "How could you let people see that it was God, and not only you?"],
         ],
+        outside: {
+          before: 3,
+          title: "A name on a broken jug",
+          read: "In 2019, archaeologists in southern Israel found some pieces of a small jug. There were five letters on it, written in ink about 3,100 years ago. They seem to spell a name, Jerubbaal. It was the first time that the name had ever been found outside the Bible.",
+          more: "Was it Gideon's jug? Nobody knows. He lived a long way from there, and the people who found it say that it may have belonged to a different Jerubbaal. Part of the writing is missing, too, and some experts read the letters in another way.\nBut it does tell us something. Very little writing has been found from those years. And here's a name from the book of Judges, from about the right time, on an ordinary jug that probably held oil or perfume.\nIt's small, and it's broken. You could say the same about Gideon's army, with its clay jars.\nLong afterward, Paul wrote that we have “this treasure in jars of clay,” to show that the power is God's and not ours (2 Corinthians 4:7). He could have been writing about that night.",
+          from: [
+            {
+              who: "Livia Gershon, Smithsonian Magazine, July 13, 2021",
+              url: "https://www.smithsonianmag.com/smart-news/3000-year-old-jug-holds-name-biblical-judge-180978159/",
+            },
+            {
+              who: "Amanda Borschel-Dan, The Times of Israel, July 12, 2021",
+              url: "https://www.timesofisrael.com/five-letter-inscription-inked-3100-years-ago-may-be-name-of-biblical-judge/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "1CO.1",
+          verses: "26-31",
+          title: "Not many of you",
+          read: "Paul is writing to the church in Corinth, and they've been boasting about their favorite teachers. He asks them to think back. What were you when God called you? “Not many of you were wise by human standards; not many were powerful; not many were of noble birth.”\nHe isn't being rude. He's reminding them of something wonderful. “God chose the weak things of the world to shame the strong.”\nWhy? “So that no one may boast in His presence.” Everything that they have came to them in Christ: “our righteousness, holiness, and redemption.”\nSo if they want to boast, he tells them how. “Let him who boasts boast in the Lord.”",
+        },
+        side: {
+          before: 5,
+          title: "My own hand, or His",
+          read: "There's nothing wrong with being glad when you've done good work. Gideon's three hundred had to stand there in the dark and hold up their torches.\nBut pride tells the story with God left out. Before long we look down on the people who had less, or we wear ourselves out trying to keep it up.\nTelling it truly is the way to follow. He did it, and He let me hold a torch.\nGideon knew that on the night of the battle. Later he did great harm. So we have to keep remembering.\nIt's good news for anyone who feels small. God isn't waiting for you to have more. He saved the world through a Man who died on a cross, and it looked like the weakest thing of all.",
+        },
+        live: {
+          try: "When someone thanks you or praises you this week, name another person who helped, and thank God out loud.",
+          pray: "Thank God for one thing that He did and that you usually call yours.",
+        },
       },
-      asks: [
-        [
-          "Then and now",
-          "What small thing of yours might someone find long from now? What would they guess about you, and what would they get wrong?",
-        ],
-        ["Look closely", "Look at how Gideon got the name in 6:25–32, and at what he makes in 8:24–27. What has happened to him in between?"],
-      ],
-      live: "Write your name, and one thing God has done for you, on something you'll keep.",
     },
     "JDG.12": {
       at: "JDG.11",
-      outside: {
-        title: "Say this word",
-        read: "At the river, the men of Gilead test everyone who wants to cross. Say “Shibboleth.” People from Ephraim can't make the “sh” sound, and it costs them their lives. The word itself is harmless. It means an ear of wheat, or perhaps a strong current of water, which would fit the place.",
-        more: "During the Second World War, the Dutch did something like it. They asked people to say the name of a seaside town, Scheveningen, because Germans had trouble getting it right. In English, a “shibboleth” has come to mean a pet saying that people repeat. But in Judges it isn't used on a foreign enemy. Both sides belong to Israel, and a sound is the only way to tell them apart.",
-        by: "The Forward's language columnist wrote for many years under the pen name Philologos.",
-        from: [
-          {
-            who: "Philologos, The Forward, April 13, 2007",
-            url: "https://forward.com/news/10474/an-ancient-shibboleth/",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "JDG.12",
+        verses: "1-7",
+        title: "Say the word",
+        quote: "they told him, “Please say Shibboleth.”",
+        read: "These four chapters show a country coming apart. Gideon's son Abimelech hires a gang and murders his own brothers, seventy of them, to become king. God brings his wickedness back on him.\nThen the people turn to idols again, and the Ammonites crush them for eighteen years. They tell God that they've sinned, and they put their idols away. And He “could no longer bear the misery of Israel.”\nThe man who leads them is Jephthah. His brothers had thrown him out. He makes a terrible vow that God never asked for, and it costs him his only child.\nThen, after the enemy is beaten, Israel turns on itself. Ephraim is offended and threatens to burn Jephthah's house down. There's a war between brothers. At the river crossings, anyone who wants to pass has to say one word. It's “Shibboleth.” If it comes out as “Sibboleth,” he's from the wrong side, and they kill him.\nThey all had one God. In the end a single sound was enough to divide them.\nThis study compares listening for who doesn't belong with speaking so that people can come in. As you read, notice what each insult leads to.",
+        asks: [
+          ["Look closely", "Read Judges 12:1–7. How does the quarrel start, and how does it end?"],
+          ["Then and now", "What do people listen or look for today to decide that someone isn't one of us?"],
+          ["Think it through", "What has to happen inside people before they can treat a brother like an enemy?"],
+          ["Compare", "What does God do with languages in Acts 2, and who gets to understand?"],
+          ["Your own life", "When have you felt that the way you talk, or where you're from, shut you out?"],
+          ["Pull it together", "Who might feel like an outsider near you, and how could you let them know that they're welcome?"],
         ],
+        outside: {
+          before: 3,
+          title: "A sprig of parsley",
+          read: "In October 1937, soldiers in the Dominican Republic stopped people and held up a sprig of parsley. “What is this?” they asked. The Spanish word is perejil, and the “r” is trilled. People from Haiti, who spoke Creole, often couldn't say it that way. Those who couldn't were likely to be killed.",
+          more: "They were the soldiers of the dictator, Rafael Trujillo. As many as 20,000 people may have died. For a long time most of the world didn't know, and many Dominicans were never told.\nIt's very much like Judges 12. There was a border and a word, and a person's life hung on how it sounded.\nSeventy-five years later, people from around the world planned to come together there to remember. The writer Julia Alvarez, who lived in the Dominican Republic as a child, was one of those who spoke about it. Nothing can change, she said, unless we admit what happened.\nThe Bible does that, too. It doesn't hide the 42,000. It tells us the word, so that we'll hear how small it was.",
+          from: [
+            {
+              who: "NPR, Tell Me More, October 1, 2012",
+              url: "https://www.npr.org/sections/thetwo-way/2012/10/01/162092252/remembering-to-never-forget-dominican-republics-parsley-massacre",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ACT.2",
+          verses: "1-12",
+          title: "In our own language",
+          read: "It's the day of Pentecost, and Jerusalem is full of people from everywhere. Jesus' followers are together in one place. There's a sound like a great wind, and the Holy Spirit fills them, and they begin to speak in other languages.\nA crowd comes running. They can tell that the speakers are from Galilee. But “each one heard them speaking his own language.”\nParthians are there, and Egyptians, and visitors from Rome. “We hear them declaring the wonders of God in our own tongues!”\nNobody has to pass a test. God doesn't ask them to learn to say it right before they can come near. He says it their way.",
+        },
+        side: {
+          before: 5,
+          title: "A password, or a welcome",
+          read: "We don't have swords at the river. But we do have our little tests. We notice an accent, or the wrong clothes, or a person who doesn't know when to stand up in church.\nAt Pentecost, God's Spirit went the other way. He made sure that the strangers could understand. That's the way to follow.\nIt doesn't mean that what we believe makes no difference. Peter told that same crowd the truth, and he called them to turn back to God. But he told it in words they could hear.\nNotice how the trouble started in Judges, too. Somebody felt left out, and somebody else called names. It's easier to stop it there than at the river.\nJesus knows what it is to be looked down on for where He came from. He opened the way for us.",
+        },
+        live: {
+          try: "Speak to one person who seems to be on the outside. Ask how they say their name, and learn to say it.",
+          pray: "Ask God to forgive any test that you've made people pass. Thank Him that He spoke so that you could understand.",
+        },
       },
-      asks: [
-        ["Then and now", "What small things do people use today to tell who is “one of us”: an accent, a word, a brand, a yard sign?"],
-        ["Compare", "Ephraim complains to Gideon in 8:1–3 and to Jephthah in 12:1–6. How does each of them answer? What comes of it?"],
-      ],
-      live: "Talk with somebody whose accent isn't like yours, and ask where home is.",
     },
     "RUT.4": {
-      outside: {
-        title: "A farmer's year on a stone",
-        read: "In 1908 a small slab of limestone was found at Gezer, west of Jerusalem. You could hold it in one hand. Someone had scratched the farmer's year on it, about three thousand years ago: two months of olives, two of planting, a month for barley, then a month of “harvest and festivity.” A name is in the corner: Abiyah.",
-        more: "What was it for? Marek Dospěl gives three guesses: a farmer's almanac, a writing exercise, or a blessing for the crops. Nobody knows. But it shows what people counted time by. Ruth and Naomi came home “at the beginning of the barley harvest,” and everything in the book happens in the few weeks after that.",
-        from: [
-          {
-            who: "Marek Dospěl, Bible History Daily, August 12, 2026",
-            url: "https://www.biblicalarchaeology.org/daily/biblical-artifacts/inscriptions/the-gezer-calendar/",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "RUT.2",
+        verses: "1-20",
+        title: "The woman from Moab",
+        quote:
+          "May the LORD repay your work, and may you receive a rich reward from the LORD, the God of Israel, under whose wings you have taken refuge.",
+        read: "This happened “in the days when the judges ruled.” After all that we've just read, it's like stepping into a quiet room.\nNaomi's family leaves Bethlehem because there's no food. They go to Moab, across the Dead Sea. Her husband dies there, and so do both of her sons. She sets out for home with nothing. One of her sons' wives won't leave her. “Your people will be my people, and your God will be my God.”\nRuth is a Moabite, and the book keeps reminding us. Moab was an old enemy. It had hired Balaam to curse Israel, and the law kept Moabites out of the LORD's assembly (Deuteronomy 23:3–6). People in Bethlehem would have known that.\nThen she goes out to pick up leftover grain, and a man named Boaz notices her. He has heard what she's done. He sees someone who has come to God for shelter.\nThis study compares judging a person by where she's from with seeing where she has come to. As you read, notice what people call her.",
+        asks: [
+          ["Look closely", "Read Ruth 2:1–20. What do people know about Ruth, and how does Boaz treat her?"],
+          ["Then and now", "What does it cost a person today to start again in a new country?"],
+          ["Think it through", "Boaz could have let her glean and said nothing. Why does it matter that he spoke to her?"],
+          ["Compare", "What does God promise in Isaiah 56 to foreigners who come to Him?"],
+          ["Your own life", "Who made room for you when you were new, and what did they do?"],
+          ["Pull it together", "Who is new where you are, and what could you leave in the field for them?"],
         ],
+        outside: {
+          before: 3,
+          title: "What Moab's king wrote",
+          read: "In 1868 a missionary saw a black stone with writing on it at Dhiban, in the land that used to be Moab. It was made by a king called Mesha, about 2,800 years ago. It was smashed in the quarrels over it, but most of it was put back together, and it's in the Louvre, in Paris.",
+          more: "Mesha is boasting. He says that Israel ruled over Moab for many years, because his god Chemosh was angry with his land. Then he tells how he won. He took Israel's towns. He carried off things that belonged to the LORD, and he set them before Chemosh.\nThe stone was made long after Ruth's time. But it lets us hear how deep the trouble between those two countries went. Each one had its own god and its own list of wrongs.\nThat's the country that Ruth came from. She had grown up with its gods. And on the road she said, “Your God will be my God.”\nMesha wanted to be remembered, so he wrote his name on a stone. Ruth picked up barley, and her name is in the family line of Jesus (Matthew 1:5).",
+          from: [
+            {
+              who: "William Brown, World History Encyclopedia, February 11, 2019",
+              url: "https://www.worldhistory.org/Moabite_Stone_%5BMesha_Stele%5D/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ISA.56",
+          verses: "3-8",
+          title: "Let no foreigner say",
+          read: "Hundreds of years after Ruth, God speaks through Isaiah to people who think that there's no place for them.\n“Let no foreigner who has joined himself to the LORD say, ‘The LORD will utterly exclude me from His people.’” That's what some of them were afraid of. And God tells them not even to say it.\nHe talks about people who love His name and hold on to His covenant. “I will bring them to My holy mountain and make them joyful in My house of prayer.”\nHe isn't only letting them in at the back. He wants them to be happy there. “My house will be called a house of prayer for all the nations.”",
+        },
+        side: {
+          before: 5,
+          title: "Where she's from, or where she's come to",
+          read: "The foreman said, “She is the Moabitess.” It was true. Boaz said that she had come to shelter under God's wings. That was true as well, and it was the thing that mattered most.\nSeeing a person that way is the way to follow. And then he did something about it. He gave her water and lunch, and he told his men to leave her alone and drop some extra grain.\nThe book of Ruth doesn't stop to explain how this fits with the law about Moab. It simply shows us one woman who came to the LORD, and how she was welcomed.\nWe were outsiders once, too. Paul says that in Christ we “are no longer strangers and foreigners,” but members of God's household (Ephesians 2:19). Somebody made room.",
+        },
+        live: {
+          try: "Do one practical thing for someone who's new. Share a meal, or show them where things are.",
+          pray: "Thank God that you can shelter under His wings. Ask Him whom He's bringing your way.",
+        },
       },
-      asks: [
-        ["Then and now", "Their year was told by crops. By what do you tell yours: school, paydays, holidays, seasons?"],
-        ["Look closely", "Follow the harvest through the book (1:22, 2:23, 3:2). What changes for Naomi while the grain comes in?"],
-      ],
-      live: "Write your own year in seven short lines, the way Abiyah did.",
     },
     "1SA.3": {
       outside: {
@@ -2863,6 +3036,933 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "NUM.30": {
+      at: "NUM.27",
+      guide: {
+        heading: "Along the way",
+        at: "NUM.27",
+        verses: "1-11",
+        title: "Five sisters and a question",
+        quote: "The daughters of Zelophehad speak correctly.",
+        read: "Israel is camped across from Jericho, and it's time to count the people again. There are 601,730 men who can fight. Of the men who were counted at Sinai, only Caleb and Joshua are left. The land will be divided among the families on this new list.\nThat's when five sisters come forward. Mahlah, Noah, Hoglah, Milcah and Tirzah have lost their father, and he had no sons. As things stand, his name will be lost, and they'll have no land. They bring their question to Moses in front of everyone, and Moses brings it to God. God says that they're right, and He makes it a law for all Israel.\nThen God shows Moses that he'll see the land but not enter it, and Joshua is chosen to lead. Chapters 28 and 29 list the offerings for each day and each feast. Chapter 30 is about keeping promises made to God. A father could cancel a young daughter's vow, and a husband his wife's, on the day that he heard of it.\nThis study compares saying “that's how it is” with bringing an honest question to God. As you read, notice what the sisters ask for, and who answers.",
+        asks: [
+          ["Look closely", "Read Numbers 27:1–11. What reasons do the sisters give, and what does God say about them?"],
+          ["Then and now", "What does owning land or a home give a family, in their day and in ours?"],
+          ["Think it through", "Why might God have let this law come through a question that somebody asked?"],
+          ["Compare", "In Joshua 17, what do the sisters do when the time comes to share out the land?"],
+          ["Your own life", "What question have you been carrying that you haven't yet brought to God?"],
+          ["Pull it together", "What does this story show you about how God listens?"],
+        ],
+        outside: {
+          before: 3,
+          title: "A law that took years",
+          read: "In New York in the 1830s, what a woman owned came under her husband's control when she married. In 1837 a bill was written to change that, and it failed. Ernestine Rose, a rabbi's daughter from Poland, took petitions from person to person. She spoke about it in public, too.",
+          more: "Hard times helped people to see the problem. Businesses failed in those years. If a husband went into debt, what his wife had brought from her parents could be taken to pay for it.\nNew York's turn came in April 1848. The new law said that what a wife owned “shall not be subject to the disposal of her husband.” It didn't cover everything. The wages that she earned still weren't hers.\nNot everyone agreed. Some people feared that it would divide husbands and wives.\nNumbers 27 is a long way from New York, and the two laws aren't the same. The sisters could inherit because they had no brothers. But both stories begin with a woman who saw something missing in the law and said so. One had to wait for lawmakers to change their minds. The sisters' question went to God, and He said that they were right.",
+          from: [
+            {
+              who: "The American Promise, sixth edition, on Ernestine Rose and the law of 1848, read December 2026",
+              url: "https://digfir-published.macmillanusa.com/tap6e/tap6e_ch14_18.html",
+            },
+            {
+              who: "National Women's History Museum, the text of the law of April 7, 1848",
+              url: "https://www.womenshistory.org/resources/primary-source/act-effectual-protection-property-married-women",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JOS.17",
+          verses: "3-6",
+          title: "They ask again",
+          read: "Years have gone by. Moses is dead, and Joshua is leading the people. Israel has crossed the river, and the land is being shared out by families.\nThe same five sisters come forward, and the Bible gives all their names again. This time they stand in front of Joshua and Eleazar the priest.\nThey don't have to argue. “The LORD commanded Moses to give us an inheritance among our brothers,” they say.\nAnd Joshua gives it to them, “in keeping with the command of the LORD.” What God had said beside the Jordan was still true when they came to collect it.",
+        },
+        side: {
+          before: 5,
+          title: "That's how it is, or let's ask",
+          read: "The sisters could have said that nothing could be done. They might also have grumbled, as so many people do in Numbers. They did neither. They came to the place where God was worshiped, they told the truth about their father, and they asked.\nMoses did something wise, too. He didn't have an answer, so he didn't make one up. He asked God.\nThat's the way to follow. God isn't bothered by an honest question. He may say yes, as He did here. He may say no, as He did to Moses about the land. Either way, we've brought it to the right place.\nAnd what He promises, He keeps. Peter writes that those who belong to Jesus have an inheritance that is “imperishable, undefiled, and unfading, reserved in heaven for you” (1 Peter 1:4).",
+        },
+        live: {
+          try: "Write down one honest question for God. Pray about it every day this week, and look for what the Bible says about it.",
+          pray: "Bring God the question that you've been carrying. Thank Him that He listens, and ask Him to help you trust His answer.",
+        },
+      },
+    },
+    "NUM.36": {
+      guide: {
+        heading: "Along the way",
+        at: "NUM.35",
+        verses: "9-15",
+        title: "A safe place to run",
+        quote:
+          "You are to have these cities as a refuge from the avenger, so that the manslayer will not die until he stands trial before the assembly.",
+        read: "Israel is about to cross the Jordan, and these chapters settle what has to be settled first.\nChapter 31 is hard to read. God tells Israel to go to war with Midian, because of what happened at Peor. The men are killed, and Balaam with them. Moses orders the boys killed too, and every woman who has been with a man. The girls are kept alive as captives. The Bible doesn't soften it.\nTwo tribes ask to live on this side of the river, and they promise to help the others first. Moses writes down every camp since Egypt. God tells Israel to drive out the people of the land and destroy their idols, or they'll be trouble for them later. The five sisters marry inside their own tribe, so that its land stays with it.\nIn chapter 35 God sets apart six cities of refuge. When someone was killed, a relative, called the avenger, could go after the killer. If the death was an accident, that person could run to one of these cities and be safe until a trial. A murderer couldn't hide there.\nThis study compares settling things in anger with making room for the truth. As you read, notice who may use these cities.",
+        asks: [
+          ["Look closely", "Read Numbers 35:9–15. Who may run to these cities, and what has to happen before anyone is punished?"],
+          ["Then and now", "What do we have today that keeps angry people from settling things on the spot?"],
+          [
+            "Think it through",
+            "God cared about the person who was killed, and about the one who hadn't meant to do it. How do you see both in this chapter?",
+          ],
+          ["Compare", "In Hebrews 6, who has run for safety, and what are they holding on to?"],
+          ["Your own life", "When have you judged somebody before you'd heard the whole story?"],
+          ["Pull it together", "What does it tell you about God that He planned a safe place before anyone needed it?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The ring on the door",
+          read: "On the north door of Durham Cathedral, in England, there's a big bronze ring in the mouth of a lion. The one there now is a copy, and the first was made in the 1100s. For hundreds of years, a person who was running for his life could take hold of that ring and be safe.",
+          more: "A monk watched from a room above the door. When somebody grabbed the ring, he rang a bell. The person was given a black gown with a yellow cross on it, and a place to sleep under one of the towers.\nIt lasted for 37 days. After that he had to stand trial or leave the country. In 1624 England ended this kind of safety, called sanctuary. By then many people thought that it was helping criminals.\nThere's one big difference. At Durham, a murderer could take hold of the ring. In Numbers 35 he couldn't stay. God said that a killer who meant to do it had to answer for it, and that no amount of money could change that. It took more than one witness to prove it, too.\nBut the two are alike in this. For a while, anger had to stop at the door. That gave time for the truth to come out. God had put that into Israel's law long before anyone built a cathedral.",
+          from: [
+            {
+              who: "Durham Cathedral, on the Sanctuary Ring, read December 2026",
+              url: "https://durhamcathedral.co.uk/explore/treasures-collections/our-most-famous-items/the-sanctuary-ring",
+            },
+            {
+              who: "Eric Grundhauser, Atlas Obscura, July 24, 2015",
+              url: "https://www.atlasobscura.com/articles/what-it-was-like-to-seek-asylum-in-medieval-england",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "HEB.6",
+          verses: "13-20",
+          title: "We who have fled",
+          read: "The people who first read Hebrews had suffered for their faith, and some were getting tired. The writer wants them to know that they can count on God.\nHe reminds them of Abraham. God made him a promise, and then He swore by Himself that He'd keep it. “It is impossible for God to lie.”\nThen he uses a picture. “We who have fled to take hold of the hope set before us” can be strongly encouraged. He's speaking of people who ran for safety and got there.\nThat hope is “an anchor for the soul, firm and secure.” It goes all the way in to where God is, because Jesus has gone in ahead of us. He is our high priest forever.",
+        },
+        side: {
+          before: 5,
+          title: "Strike now, or stop and hear",
+          read: "When somebody has been hurt, it can feel right to strike back at once. God didn't tell the family that their loss was small. He said that blood matters so much that it stains the land. But He made everyone stop until the truth was known.\nThat's the way to follow. Before we decide what somebody deserves, we can find out what happened.\nThere's something here about Jesus, too. A person who had killed by accident stayed in the city until the high priest died, and then he could go home. Many Christians see a picture of Jesus in that. Numbers doesn't say so itself.\nHebrews does say that He's our high priest, and that we can run to Him. Those cities were only for people who hadn't meant to do it. Jesus takes in the guilty who come to Him, because He died for them.",
+        },
+        live: {
+          try: "The next time you hear something bad about a person, wait. Find out one more fact before you say anything about it.",
+          pray: "Tell Jesus what you're running from. Thank Him that you can come to Him, and ask Him to help you be fair to others.",
+        },
+      },
+    },
+    "DEU.4": {
+      guide: {
+        heading: "Along the way",
+        at: "DEU.4",
+        verses: "5-14",
+        title: "Don't let it slip away",
+        quote:
+          "Only be on your guard and diligently watch yourselves, so that you do not forget the things your eyes have seen, and so that they do not slip from your heart as long as you live.",
+        read: "Deuteronomy is mostly Moses talking. Israel is camped beside the Jordan, and he knows that he won't be crossing it. So he tells the people their own story.\nHe reminds them that they were once this close before. Their parents were afraid and wouldn't go in, and it cost them forty years. God told them to leave Edom, Moab and Ammon alone. Moses offered peace to King Sihon, and Sihon came out to fight. The LORD handed him over to Israel, and then King Og. They killed everyone in those cities, women and children too. That's hard to read, and Moses doesn't hide it.\nIn chapter 4 he comes to what worries him. The day will come when nobody is left who stood at Mount Sinai. So he tells them to remember what they saw and heard, and to teach it to their children and grandchildren. He warns them that if they forget and turn to idols, they'll lose the land. Even then, he says, they can look for God and find Him.\nThis study compares letting the past slip away with handing it on. As you read, notice who is supposed to be told.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 4:5–14. What did the people see and hear at the mountain, and what are they to do with it?"],
+          ["Then and now", "How do countries and families today keep people from forgetting something important?"],
+          ["Think it through", "How can a person know a story about God and still let it slip from the heart?"],
+          ["Compare", "In Judges 2, what did the next generation not know, and what did they do?"],
+          ["Your own life", "What has God done for you that the people after you should hear about?"],
+          ["Pull it together", "What would help you to remember it, and to tell it well?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Names in the sidewalk",
+          read: "In more than twenty countries in Europe, you might look down and see a small brass square in the sidewalk. There's a name on it. It's in front of the house where that person last lived, before the Nazis took them away or they had to run for their lives. A German sculptor named Gunter Demnig began the project in 1996.",
+          more: "Each stone gives a name and a date of birth, and what happened to that person, if anyone knows. In May 2023 the 100,000th was put down, in Nuremberg. People call them stumbling stones.\nHigh school students often look up the person's life. Sometimes the family comes from far away to see the stone laid.\nAmy Gutmann had eight of them laid for her relatives in the town that her father had left in 1934. She spoke of a “wall of silence” around people who had survived. In the past year she'd learned more than her family had ever told her.\nTerrible things can be lost if nobody talks about them, and so can wonderful ones. Moses knew it. The people who had stood at the mountain wouldn't live forever. He told them to do just what those stones do, and keep putting the story where the next person would come across it.",
+          from: [
+            {
+              who: "Pauline Curtet and Deborah Cole, AFP, in The Times of Israel, June 1, 2023",
+              url: "https://www.timesofisrael.com/holocaust-memorial-project-marks-milestone-with-100000-stumbling-blocks/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JDG.2",
+          verses: "7-12",
+          title: "Another generation",
+          read: "Joshua led Israel into the land, and he's buried there. The leaders who had worked with him lived on for a while. They “had seen all the great works that the LORD had done,” and as long as they were alive, the people served Him.\nThen that whole generation was gone. Another one grew up, “who did not know the LORD or the works that He had done for Israel.”\nJudges doesn't tell us how it happened. It doesn't say who stopped telling, or who stopped listening. But it does say what came next. They left the LORD, who had brought their families out of Egypt, and they bowed down to the gods of the people around them.",
+        },
+        side: {
+          before: 5,
+          title: "Letting it slip, or handing it on",
+          read: "Nobody decides to forget. It slips, as Moses says, a little at a time. In Judges we see where that can lead.\nHanding it on is the way to follow. It doesn't take a teacher. Moses is speaking to everyone who has seen something, and he says to tell the children and the grandchildren. We can tell what God has done in the Bible, and we can tell what He has done for us.\nWe can't make anybody believe. Each person still has to answer God for himself. But we can make sure that they've heard.\nChristians have this to hand on, too. On the night before He died, Jesus gave His friends bread and a cup. “Do this in remembrance of Me,” He said (Luke 22:19). He knew that we'd need help to remember.",
+        },
+        live: {
+          try: "Tell someone younger than you one thing that God has done in your life. If nobody's near, write it down for them.",
+          pray: "Thank God for whoever first told you about Him. Ask Him whom you should tell.",
+        },
+      },
+    },
+    "DEU.7": {
+      guide: {
+        heading: "Along the way",
+        at: "DEU.6",
+        verses: "4-9",
+        title: "On the heart and on the doorpost",
+        quote: "These words I am commanding you today are to be upon your hearts.",
+        read: "Moses is getting a new generation ready for a new home. Many of them were children when God spoke at Mount Sinai, and many weren't born yet. So he says the Ten Commandments again.\nThen, in chapter 6, he says the words that Jewish families still pray today. “Hear, O Israel: The LORD our God, the LORD is One.” They're called the Shema, from the Hebrew word for “hear.” The people are to love God with everything they are. They're to talk about His words at home and on the road, and write them on the doorposts.\nChapter 7 has some of the hardest commands in the Bible. God tells Israel to destroy the nations in the land, with their altars and idols, so that Israel won't be drawn into worshiping their gods. He also says why He chose Israel. It wasn't for their size, because they were the fewest. It was because He loved them, and had made a promise.\nThis study compares keeping God's words where we can see them with keeping them in our hearts. As you read, count the places where the words are supposed to go.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 6:4–9. Where are these words to be kept, and when are people to talk about them?"],
+          ["Then and now", "Where do you see Bible words written today, and how much do people notice them?"],
+          ["Think it through", "Why does Moses put “upon your hearts” before the hands and the doorposts?"],
+          ["Compare", "What does Jesus add when He's asked for the most important commandment, and what does He tell the scribe?"],
+          ["Your own life", "Which of God's words do you know well but find hard to live by?"],
+          ["Pull it together", "What would loving God with your strength, and not only your thoughts, look like on a normal day?"],
+        ],
+        outside: {
+          before: 3,
+          title: "A scrap from Egypt",
+          read: "In 1902 a man named Walter Nash bought some small pieces of old papyrus from a dealer in Egypt. The next year they went to the library at Cambridge University in England. Somebody had copied two things on them, one after the other. First came the Ten Commandments. Then came “Hear, O Israel.”",
+          more: "Those two passages stand close together in Deuteronomy 5 and 6.\nThe library dates it to the second century BC. Until the Dead Sea Scrolls were found, it was the oldest known copy of any words from the Hebrew Bible.\nWhat was it for? Nobody is sure. It may have been used in worship. It may also have been rolled up inside a tefillin, a small leather box that Jewish people tie on for prayer, because of what Moses said about hands and foreheads.\nEither way, somebody in Egypt, far from Jerusalem, wanted these words close by. That's what Moses had asked for. The papyrus shows us how much people treasured the words. It can't tell us what was in that person's heart. Only God sees that, and it's the first place where Moses said to put them.",
+          from: [
+            {
+              who: "Cambridge University Library, on the Nash Papyrus, read December 2026",
+              url: "https://cudl.lib.cam.ac.uk/view/MS-OR-00233/3",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MRK.12",
+          verses: "28-34",
+          title: "Not far from the kingdom",
+          read: "It's the last week before the cross, and people have been trying to trap Jesus with hard questions. A scribe who has been listening asks Him a good one. “Which commandment is the most important of all?”\nJesus answers with the words from Deuteronomy. “Hear, O Israel, the Lord our God, the Lord is One.” Love Him with all that you are. Then He puts another beside it, from Leviticus. “Love your neighbor as yourself.”\nThe scribe agrees with Him. He says that this matters more than all the burnt offerings.\nJesus sees that he has answered wisely. “You are not far from the kingdom of God,” He tells him. Mark doesn't say what the man did next.",
+        },
+        side: {
+          before: 5,
+          title: "On the wall, or in the heart",
+          read: "There's nothing wrong with words on a wall. God told them to write His words on their doorposts, because people need reminding. But a person can walk through a door a thousand times and not read what's over it.\nThe scribe knew the right answer, and he said it well. Jesus told him that he wasn't far. There was still a step to take.\nSo let the words come in. That's the way to follow. We say them, we think about them while we're washing dishes, and then we do what they say.\nWe won't do it perfectly. God knew that about Israel, and He said, “If only they had such a heart” (Deuteronomy 5:29). Later He promised to give what they didn't have. “I will put My law in their minds and inscribe it on their hearts” (Jeremiah 31:33).",
+        },
+        live: {
+          try: "Write Deuteronomy 6:5 on a piece of paper and put it by a door that you use. Say it each time you go through, all week.",
+          pray: "Tell God that you love Him, in your own words. Ask Him to write His words on your heart.",
+        },
+      },
+    },
+    "DEU.11": {
+      guide: {
+        heading: "Along the way",
+        at: "DEU.8",
+        verses: "10-18",
+        title: "When you've eaten and are full",
+        quote:
+          "But remember that it is the LORD your God who gives you the power to gain wealth, in order to confirm His covenant that He swore to your fathers even to this day.",
+        read: "For forty years Israel has eaten what God gave them each morning. Soon they'll have fields, and houses, and barns. Moses has seen them hungry, and now he's thinking about what will happen when they're full.\nIt worries him. He says that they may look around at what they have and say, “The power and strength of my hands have made this wealth for me.”\nSo he tells them the truth about themselves. They aren't getting the land because they're good. God is driving out the nations there because of their wickedness, and because He made a promise to Abraham. Moses reminds them of the golden calf, and how he prayed for forty days that God wouldn't destroy them.\nThen he says what God wants. Fear Him, walk with Him, love Him, and love the foreigner. Egypt was watered from the river, by hard work. This land drinks rain from the sky, and they'll have to depend on God for it.\nThis study compares saying “I made this” with remembering who gave it. As you read, look for what being full can do to a person.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 8:10–18. What might the people forget when they're full, and what are they to remember?"],
+          ["Then and now", "What makes it easy for a whole country to think that it did everything by itself?"],
+          [
+            "Think it through",
+            "Moses doesn't say that hard work is wrong. What's wrong with saying, “The power and strength of my hands have made this wealth for me”?",
+          ],
+          ["Compare", "In Hosea 13, what happened to Israel after they had plenty?"],
+          ["Your own life", "What do you have today that you couldn't have gotten without God, or without other people?"],
+          ["Pull it together", "How could a person be glad about good work and still give God the thanks for it?"],
+        ],
+        outside: {
+          before: 3,
+          title: "A president's proclamation",
+          read: "In the spring of 1863 the United States was in the middle of the Civil War. The Senate asked President Abraham Lincoln to set aside a day for the whole nation to fast and pray. He signed a proclamation on March 30, and the day was April 30. It doesn't boast. It sounds a good deal like Moses.",
+          more: "It says that the country had been given “the choicest bounties of Heaven.” It had had years of peace, and it had grown richer and stronger than any nation before it. And what had come of that? “We have forgotten God.”\nThe next line goes further. “We have forgotten the gracious hand which preserved us in peace.” It says that the people had become “too self-sufficient” and too proud to pray. So it asked them to humble themselves, to confess what they had done, and to ask God for forgiveness.\nThe United States isn't Israel, and God never made the covenant of Deuteronomy with it. But being full can do the same thing to anyone. Three thousand years after Moses, people were still looking at what they had and forgetting where it came from. Somebody still had to say it out loud.",
+          from: [
+            {
+              who: "Proclamation 97, March 30, 1863, The American Presidency Project",
+              url: "https://www.presidency.ucsb.edu/documents/proclamation-97-appointing-day-national-humiliation-fasting-and-prayer",
+            },
+            {
+              who: "Rare Newspapers, a page printed in 1863, read December 2026",
+              url: "https://www.rarenewspapers.com/newspaper/695303-lincoln-s-famous-we-have-forgotten-god-proclamation",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "HOS.13",
+          verses: "1-6",
+          title: "Then they forgot Me",
+          read: "Hundreds of years have gone by, and Hosea is speaking for God to Israel. They have the land. They have silver, too, and they've used it to make idols. They bow down and kiss statues of calves.\nGod reminds them of who He is. “Yet I am the LORD your God ever since the land of Egypt.” He says that He knew them in the wilderness, when there was no water.\nThen He tells the whole sad story in one line. “When they had pasture, they became satisfied; when they were satisfied, their hearts became proud, and as a result they forgot Me.”\nIt's just what Moses had been afraid of.",
+        },
+        side: {
+          before: 5,
+          title: "I made this, or God gave it",
+          read: "Nobody in Deuteronomy is told to be ashamed of a full barn. God wanted them to have it. He says to eat, and be satisfied, and thank Him.\nThe trouble starts in what we say to ourselves afterward. We can say, “I did this.” Or we can ask who gave us the strength, and the rain, and the people who taught us.\nThanking God is the way to follow. It keeps us from being proud when things go well, and it keeps us kind to people who have less. They may have worked as hard as we did.\nPaul asked it in one question. “What do you have that you did not receive?” (1 Corinthians 4:7). That's true of our bread. It's truest of all about being saved, which nobody has ever earned.",
+        },
+        live: {
+          try: "Before each meal today, stop and thank God for one person whose work helped to bring it to you.",
+          pray: "Thank God for something that you've been taking the credit for. Ask Him to help you remember Him when life is good.",
+        },
+      },
+    },
+    "DEU.16": {
+      at: "DEU.15",
+      guide: {
+        heading: "Along the way",
+        at: "DEU.15",
+        verses: "1-11",
+        title: "The year that debts were let go",
+        quote: "Give generously to him, and do not let your heart be grieved when you do so.",
+        read: "Now Moses comes to the laws for everyday life. There will be one place where everybody brings their gifts to God. They mustn't worship in the way that the nations did, some of whom burned their own children for their gods. Chapter 13 is severe. Anyone who tries to lead Israel to other gods is to be put to death, even if he's family.\nThere are lists of what they may eat, and a tenth of the harvest to set aside. Three times a year there's a feast.\nIn the middle of it is something surprising. Every seven years, an Israelite was to let go of what another Israelite owed him. A man or woman who had been sold as a servant went free in the seventh year, and not with empty hands.\nGod knows what people will be tempted to do. When that year is close, they might not want to lend. He tells them not to think like that.\nThis study compares holding tight to what we're owed with opening our hands. As you read, watch for the words “heart” and “hand.”",
+        asks: [
+          ["Look closely", "Read Deuteronomy 15:1–11. What does God tell people to do every seven years, and what might make them unwilling?"],
+          ["Then and now", "What happens to families today when a debt is more than they can ever pay?"],
+          ["Think it through", "Why would God care about how a person feels while giving, and not only about the gift?"],
+          ["Compare", "What had gone wrong among God's people in Nehemiah 5, and what did they do about it?"],
+          ["Your own life", "What does somebody owe you, or what has somebody kept from you, that you find hard to let go?"],
+          ["Pull it together", "How does remembering what God has set you free from change the way you hold on to things?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The king with a golden torch",
+          read: "Israel wasn't the first to let debts go. Eva von Dassow, who teaches ancient history, says that kings in Babylon did it hundreds of years before Moses. When a new king came to power, he might “raise a golden torch” and announce a fresh start. People who had borrowed in order to live didn't have to pay it back.",
+          more: "One early king's decree let people who were held for their debts go home. Later Hammurabi's son let debts go, too. It must have been wonderful news.\nBut nobody knew when it would come. Often it was when a king died. And people found ways around it. They wrote up a loan so that it looked like something else.\nIn Deuteronomy, nobody has to wait for a king. It comes every seventh year, and everyone can count the days. God tells them why, too. They'd been slaves in Egypt, and He had set them free.\nHe also puts His finger on the thing that no king's law could reach. People can get around a rule. So He speaks to the heart, and asks them to open their hands.",
+          from: [
+            {
+              who: "Eva von Dassow, University of Minnesota, on History News Network, July 26, 2022",
+              url: "https://historynewsnetwork.org/article/183594",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "NEH.5",
+          verses: "1-13",
+          title: "What you are doing is not right",
+          read: "Many years later, God's people are back in Jerusalem, building the wall. But there's a shout from inside the city. Food is scarce, and people have borrowed to eat and to pay the king's tax. They've lost their fields. Some have had to sell their children, and the ones buying them are their own people.\nNehemiah is very angry. He thinks it over, and then he calls everyone together. “What you are doing is not right,” he says. They've been charging their own people interest. He asks them to stop it, and to give back the fields and the houses.\nNobody can think of an answer. “We will restore it,” they say, “and will require nothing more from them.” And they do it.",
+        },
+        side: {
+          before: 5,
+          title: "A closed hand, or an open one",
+          read: "It isn't wrong to lend, or to be paid back. These laws were for Israel, and Christians aren't told to cancel every debt each seventh year. But they show us what God loves.\nThe lender with the closed hand was counting what he might lose. God asked him to look at the neighbor instead.\nOpening our hands is the way to follow. We can give what we're able to give, and not be sorry afterward. We can be fair to people who owe us. And we can forgive, which is letting go of a debt, too.\nJesus put it into the prayer that He taught us. “Forgive us our debts, as we also have forgiven our debtors” (Matthew 6:12). We owed God more than we could pay, and Jesus paid it.",
+        },
+        live: {
+          try: "Let something go today that someone owes you, such as a favor or a small amount of money. Don't mention it again.",
+          pray: "Tell God what you're holding tightly. Thank Him for what He has let go for you, and ask Him to open your hand.",
+        },
+      },
+    },
+    "DEU.21": {
+      guide: {
+        heading: "Along the way",
+        at: "DEU.17",
+        verses: "14-20",
+        title: "A king under the law",
+        quote:
+          "It is to remain with him, and he is to read from it all the days of his life, so that he may learn to fear the LORD his God by carefully observing all the words of this instruction and these statutes.",
+        read: "Israel doesn't have a king yet. Moses knows that one day they'll ask for one, so that they can be like the nations around them. So he tells them how they should be led.\nThe king's rules are a surprise. He mustn't pile up horses, or wives, or silver and gold. He has one job with a pen. He's to copy out God's law by hand, and read it every day of his life.\nThese chapters hold hard laws, too. Anyone who worships other gods is to be stoned, but only if two or three witnesses agree. In war, Israel must offer peace to cities that are far away. In the land itself, God commands them to leave no one alive, so that they won't learn to worship as those nations did. A woman captured in war could be taken as a wife, but she was given a month to mourn, and she could never be sold as a slave. A son who will never obey can be put to death.\nThis study compares a ruler who stands above the law with one who kneels under it. As you read, notice what the king is told not to gather, and why.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 17:14–20. What must the king not do, and what must he do every day?"],
+          ["Then and now", "What do people expect powerful leaders to have, and how is this king different?"],
+          ["Think it through", "How could reading God's words each day keep a king from thinking that he's better than his people?"],
+          ["Compare", "What does Samuel say that a king will take, and why do the people want one anyway?"],
+          ["Your own life", "Where do you have some power over other people, even a little?"],
+          ["Pull it together", "What helps you to remember that you're under God when you're the one in charge?"],
+        ],
+        outside: {
+          before: 3,
+          title: "A Bible for the new king",
+          read: "When a king or queen is crowned in Britain, they're given a crown, a scepter and an orb. They're also given a Bible. It has happened at every coronation since William and Mary's in 1689. It happened again when Charles III was crowned in 2023.",
+          more: "The words that go with it, as the church at Rochester gives them, tell the ruler what it's for. “To keep your Majesty ever mindful of the law and the gospel of God,” they begin. They call the Bible “the most valuable thing that this world affords.” That's a remarkable thing to say in a room full of gold.\nThe ceremony comes from a Christian country's history, and Israel's law was for Israel. But the thought is the same in both. The person whom everyone bows to is handed a book, and told that there is Someone higher.\nBeing handed a book isn't the same as living by it, of course. Britain has had good rulers and bad ones since 1689, and so did Israel. That may be why Moses asked for more than a ceremony. The king was to write the words out himself, keep them beside him, and read them “all the days of his life.”",
+          from: [
+            {
+              who: "Cabinet Office, The Coronation Roll, on the Coronation Bible, 2023",
+              url: "https://www.coronationroll.gov.uk/further_info/coronation-bible/",
+            },
+            {
+              who: "Gordon Giles, Rochester Cathedral, for BRF, April 30, 2023",
+              url: "https://www.brf.org.uk/the-coronation-rooted-and-grounded-in-faith/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "1SA.8",
+          verses: "4-22",
+          title: "Like all the other nations",
+          read: "Many years later it happens, just as Moses said. Samuel is old, and his sons aren't honest judges. The elders come and ask for a king, “like all the other nations.”\nSamuel is hurt, and he prays. God says that it isn't Samuel whom they've turned away. “They have rejected Me as their king.”\nSo Samuel tells them what a king will do. He'll take their sons for his army and their daughters for his kitchens. He'll take the best of their fields and a tenth of their flocks. The word “take” comes again and again.\nThey won't listen. “We must have a king over us.” And God lets them have one.",
+        },
+        side: {
+          before: 5,
+          title: "Above the law, or under it",
+          read: "The king in Samuel's warning takes. The king whom Moses describes reads, and obeys, and doesn't think that he's better than anyone else.\nThe second is the way to follow, and it isn't only for kings. Most of us are in charge of something: children, a class, a crew, a checkbook. It's easy to think that the rules are for other people.\nIsrael's kings mostly failed at this. Solomon gathered the horses, the wives and the gold, all three.\nBut God did send a King who came “to serve, and to give His life as a ransom for many” (Mark 10:45). Jesus had all the power there is, and He obeyed His Father. We're safe with a King like that, and He shows us how to lead.",
+        },
+        live: {
+          try: "Copy out Deuteronomy 17:20 by hand. Put it where you do your work.",
+          pray: "Tell God where you're in charge. Ask Him to keep your heart from being lifted up above anyone there.",
+        },
+      },
+    },
+    "DEU.26": {
+      guide: {
+        heading: "Along the way",
+        at: "DEU.24",
+        verses: "10-15",
+        title: "Before the sun goes down",
+        quote:
+          "You are to pay his wages each day before sunset, because he is poor and depends on them. Otherwise he may cry out to the LORD against you, and you will be guilty of sin.",
+        read: "These five chapters have dozens of laws, and they cover nearly all of life: a lost ox, a railing on a roof, honest weights, a harvest. Look for what holds them together. God cares how His people treat each other, and most of all how they treat someone who can't fight back.\nSome of them are very hard to read. There's a death penalty for adultery, and for other sexual sin. A man who rapes an engaged woman in the country is put to death, and she has done nothing wrong. If a man seizes a woman who isn't engaged, he must pay her father and marry her, and he can never divorce her, “because he has violated her.”\nThen there are verses so gentle that you can nearly see the people in them. If a poor man gives you his cloak as a pledge for a loan, take it back to him by sunset. He needs it to sleep in. If someone works for you, pay him today.\nThis study compares making a poor person wait with doing right by them today. As you read, notice how often the sun is mentioned.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 24:10–15. What is a lender to do about the cloak, and what is an employer to do about wages?"],
+          ["Then and now", "Who has to live from one payday to the next now, and what happens when the money comes late?"],
+          ["Think it through", "The lender has to stand outside the door and wait. What does that protect?"],
+          ["Compare", "What does the owner of the vineyard do when evening comes, and who is surprised by it?"],
+          ["Your own life", "What do you owe someone that you could take care of sooner?"],
+          ["Pull it together", "How would you treat people differently if you remembered that God hears them when they cry out?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Please give back my cloak",
+          read: "In 1960, people digging at a small fort near the coast of Israel found a letter. It was written in ink on pieces of a broken pot, which was the scrap paper of that time. It comes from the seventh century BC, in the days of King Josiah. A man who worked in the harvest was asking for help.",
+          more: "His cloak had been taken. He'd finished his work and stored the grain, he says, and then a man named Hoshayahu came and took it. The man over him may have said that he hadn't brought in enough. His fellow workers will say that he did. “May my lord, the governor, hear the word of his servant,” he begins. He wants his cloak back.\nWe don't know his name, or whether he got it. The bottom of the letter is broken off.\nCorinna Nichols, who studies the ancient Near East, points to the Bible's laws about a cloak that's taken and not given back. Deuteronomy 24 is one of them. This man may have known that law, or he may not. He doesn't quote it.\nBut here is a real person, in Israel, with no cloak. That's the man Moses was talking about. The governor might not have answered him. Deuteronomy says that God hears a man like that when he cries out.",
+          from: [
+            {
+              who: "Corinna Nichols, University of Washington, February 13, 2024",
+              url: "https://jewishstudies.washington.edu/israel-hebrew/what-is-ostracon-biblical-archeology-ancient-justice/",
+            },
+            {
+              who: "Center for Online Judaic Studies, read December 2026",
+              url: "https://cojs.org/mezad_hashavyahu_ostracon-_c-_630_bce/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MAT.20",
+          verses: "1-16",
+          title: "When evening came",
+          read: "Jesus tells a story about a man with a vineyard. He goes out early to hire workers and promises them a denarius, a day's pay. He goes back all through the day, and even an hour before quitting time. Some are still standing there. “Because no one has hired us,” they say.\n“When evening came,” he has them all paid, just as the law said. But he starts with the last ones, and he gives them a whole day's pay.\nThe ones who had worked since morning are angry. He tells them that he has been fair, and that they got what they agreed to. “Or are you envious because I am generous?”\nJesus says that the kingdom of heaven is like this.",
+        },
+        side: {
+          before: 5,
+          title: "It can wait, or today",
+          read: "The man who keeps the cloak overnight might not think of himself as cruel. He just forgets that somebody is cold.\nThe owner in Jesus's story remembers. He pays on time, and then he gives more than he has to. That's the way to follow. We pay what we owe, and we don't make people beg for it. When we can, we go further.\nIf you're the one who's waiting for what you were promised, these verses are for you, too. God doesn't think that it's a small thing. It's right to ask for what you've earned, and to get help if you need it.\nAnd the story is about more than wages. None of us can earn our place with God. He gives it, to the early and the late, because He's good.",
+        },
+        live: {
+          try: "Pay something that you owe today: a bill, a borrowed tool, a thank-you, an answer that someone is waiting for.",
+          pray: "Pray for people who are working and still don't have enough. Ask God if there's someone whom you've kept waiting.",
+        },
+      },
+    },
+    "DEU.34": {
+      guide: {
+        heading: "Along the way",
+        at: "DEU.34",
+        verses: "1-12",
+        title: "Work that someone else will finish",
+        quote:
+          "This is the land that I swore to give Abraham, Isaac, and Jacob when I said, ‘I will give it to your descendants.’ I have let you see it with your own eyes, but you will not cross into it.",
+        read: "These are the last pages of Moses's life. He's a hundred and twenty years old. He tells the people to be strong, and he puts Joshua in charge in front of everyone. He writes down the law and gives it to the priests, to be read aloud every seven years.\nThen God tells him something painful. After he's gone, the people will turn to other gods. So Moses teaches them a song that will help them remember, and he blesses each tribe.\nGod tells him plainly why he can't go in. At Meribah, he and Aaron broke faith with Him and didn't honor Him as holy in front of the people.\nHe climbs Mount Nebo, and God shows him the whole land. He dies there, and God buries him. Nobody knows where. The Bible doesn't say who wrote this last chapter.\nThis study compares needing to finish everything ourselves with doing our part and handing it on. As you read, notice what Moses leaves behind.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 34. What does God show Moses, and how do people remember him afterward?"],
+          ["Then and now", "What are you enjoying today that was started by people who never saw it finished?"],
+          ["Think it through", "Moses spends his last days teaching, writing and blessing. What does that tell you about what mattered to him?"],
+          ["Compare", "What does David give Solomon in 1 Chronicles 22, and how is his story like that of Moses?"],
+          ["Your own life", "What have you been working on that you may not get to finish?"],
+          ["Pull it together", "What could you teach, write down or hand over, so that somebody else can go on?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Six hundred and thirty-two years",
+          read: "In 1248 the archbishop of Cologne, in Germany, laid the first stone of a new cathedral. Nobody who was there that day lived to see it done. Neither did their children, or their grandchildren. It took 632 years.",
+          more: "Master Gerhard, who planned it, probably worked on it for only a few years. Others carried it on after him. In the 1500s the work stopped, and it was the 1800s before anyone started again.\nIt was finished in 1880, and its towers stood 157 meters high. That's over five hundred feet.\nThink about the person who cut a stone for the bottom row. It was hidden under everything else, and he knew that he'd never see the top. He had to trust that the work was worth doing, and that someone would come after him.\nMoses had spent forty years on a journey, and the end of it belonged to other people. Nobody would call his life a failure. God had given him a part, and he did it. Then he handed the work to Joshua, and God went on.",
+          from: [
+            {
+              who: "Cologne Tourism, history of Cologne Cathedral, read December 2026",
+              url: "https://cologne-tourism.com/see-experience/cologne-cathedral/history",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "1CH.22",
+          verses: "5-13",
+          title: "It was in my heart to build",
+          read: "King David has wanted for years to build a house for God. God has told him no. He has fought too many wars and shed too much blood. His son Solomon will build it.\nDavid could have been bitter. He gets busy instead. He gathers what Solomon is going to need, as much as he can. “So David made lavish preparations before his death.”\nThen he calls his son in and tells him the whole story, with the part about himself. And he gives him nearly the same words that Joshua heard. “Be strong and courageous. Do not be afraid or discouraged.”",
+        },
+        side: {
+          before: 5,
+          title: "I have to finish it, or God will",
+          read: "It hurts to leave something undone. Moses had begged God to let him cross over, and the answer was no.\nBut he didn't spend his last days on what he couldn't have. He got Joshua ready. David filled the storerooms for a building that he'd never walk into. That's the way to follow.\nIt takes some weight off us, too. We aren't asked to do everything. We're asked to be faithful with our part, and to help the next person.\nOnly Jesus could say of the greatest work of all, “It is finished” (John 19:30). Because He finished it, we can rest, even when our own list isn't done.\nAnd God wasn't done with Moses. In Matthew 17 he's on a mountain again, talking with Jesus.",
+        },
+        live: {
+          try: "Teach someone a thing that you know how to do, or write it down for them.",
+          pray: "Give God something that you may not be able to finish. Pray by name for a person who will carry it on.",
+        },
+      },
+    },
+    "PSA.90": {
+      guide: {
+        heading: "Along the way",
+        at: "PSA.90",
+        verses: "1-17",
+        title: "Still at home in God",
+        quote: "So teach us to number our days, that we may present a heart of wisdom.",
+        read: "This psalm is called a prayer of Moses, and that's why it comes here, just after he dies.\nThink of what he had seen. Everyone who had been grown up when they left Egypt, except for two men, had died in the wilderness. He had watched a whole generation go.\nSo he tells the truth about how short life is. We're like grass that's green in the morning and dry by evening. He says something harder, too. God sees our sins, even the secret ones, and He's angry about them. Moses doesn't try to explain it away.\nBut look at how he begins. “Lord, You have been our dwelling place through all generations.” Moses never got to live in the promised land. He says that God Himself was his home.\nThis study compares leaning on what passes away with making our home in God, who doesn't. As you read, notice what Moses asks for once he has told the truth.",
+        asks: [
+          ["Look closely", "Read Psalm 90. What does Moses say about God, and what does he say about us?"],
+          ["Then and now", "When something changes at the top, in a country, a job or a family, what do people lean on?"],
+          ["Compare", "What does Isaiah see in the year that his king dies, and what does it do to him?"],
+          ["Your own life", "What have you been leaning on that won't always be there?"],
+          ["Pull it together", "If your days are numbered, what do you want to do with this one?"],
+        ],
+        outside: {
+          before: 2,
+          title: "A song for an uncertain year",
+          read: "In 1714 Queen Anne of England was dying, and it wasn't settled who would rule after her. Many Protestants were frightened that the next ruler would begin to persecute them again. It's usually thought that Isaac Watts, a minister in London, wrote a hymn that year. He made it from Psalm 90.",
+          more: "He called it “Man Frail and God Eternal.” It's the one that begins by calling God “our help in ages past.” It came out in his book of psalms in 1719. John Wesley changed its first word, from “Our” to “O,” and that's how most of us know it.\nPeople still sing it when they feel how quickly time goes: at New Year, and on days when a country remembers the people who died in its wars.\nWatts could have written about kings and queens. He went back to the prayer of an old man in the desert instead. Queens die, and so do Moseses. The same God was there before them, and He'll be there afterward.\nThat's why a prayer that was already thousands of years old could help people who were afraid of what was coming. It can help us, too.",
+          from: [
+            {
+              who: "Hymnary.org, notes on the hymn, read December 2026",
+              url: "https://www.hymnary.org/text/our_god_our_help_in_ages_past_watts",
+            },
+            {
+              who: "Hymnology Archive, read December 2026",
+              url: "https://www.hymnologyarchive.com/our-god-our-help-in-ages-past",
+            },
+          ],
+        },
+        connect: {
+          before: 3,
+          at: "ISA.6",
+          verses: "1-8",
+          title: "The year that the king died",
+          read: "King Uzziah has died, and Isaiah goes on to tell us what he saw that year. He saw “the Lord seated on a throne, high and exalted.” One throne was empty. That one wasn't.\nAngels are calling out that God is holy, and the doorposts shake. Isaiah is terrified, because he knows what he's like. “Woe is me, for I am ruined.”\nThen one of them touches his mouth with a burning coal from the altar. His sin is taken away.\nGod asks whom He can send. And the man who thought that he was finished says, “Here am I. Send me!”",
+        },
+        side: {
+          before: 4,
+          title: "What passes, or Who stays",
+          read: "Most of what we lean on is good: a parent, a job, a strong body, a leader we trust. But none of it was made to hold us up forever.\nMoses and Isaiah both looked past it, to God. And when they did, they both saw their own sin. That might have sent them running. But Moses asked for mercy, and Isaiah was given it before he asked. Coming to God for mercy is the way to follow.\nMoses ends by asking God to make his work last. “Establish for us the work of our hands.”\nWe can pray that, knowing something that he didn't get to see. Jesus died for the sins that God sees so clearly, and He rose. So a short life with Him isn't a wasted one.",
+        },
+        live: {
+          try: "Write today's date at the top of a page. Under it, write one thing that's worth doing with a day.",
+          pray: "Read Psalm 90:14 aloud to God. Ask Him to satisfy you with His love this morning, or tomorrow morning.",
+        },
+      },
+    },
+    "JOS.2": {
+      guide: {
+        heading: "Along the way",
+        at: "JOS.2",
+        verses: "1-21",
+        title: "The red cord in the window",
+        quote:
+          "When we heard this, our hearts melted and everyone’s courage failed because of you, for the LORD your God is God in the heavens above and on the earth below.",
+        read: "Moses is gone, and God speaks to Joshua. Three times He tells him to be strong and courageous, “for the LORD your God is with you wherever you go.” He's to keep the Book of the Law close, and think about it day and night.\nThen Joshua sends two men to look at Jericho. They stay at the house of Rahab, who is a prostitute. The king finds out. She hides them under the flax that's drying on her roof, and she lies to the king's men. The Bible tells us what she said, and it doesn't stop to say whether it was right.\nWhat she says to the spies is surprising. Everyone in the city has heard about the Red Sea, and they're all terrified. “I know that the LORD has given you this land,” she says. Rahab has heard the same news as her neighbors. She's the one who asks for mercy.\nThe spies promise it. She's to tie a red cord in her window and bring her whole family inside.\nThis study compares hearing about God and shutting the gate with hearing about Him and asking Him for mercy. As you read, notice whom Rahab wants to save.",
+        asks: [
+          ["Look closely", "Read Joshua 2:1–21. What has Rahab heard, what does she believe, and what does she ask for?"],
+          ["Then and now", "How did news about God travel to Jericho, and how does it reach people where you live?"],
+          ["Think it through", "The whole city heard the same news. Why might people who are afraid of God stay away from Him?"],
+          ["Compare", "Who else is named with Rahab in Matthew 1, and what does her place in the list tell you?"],
+          ["Your own life", "What part of your past makes you wonder if God would want you?"],
+          ["Pull it together", "Whom would you want inside the house with you, and how could you ask them in?"],
+        ],
+        outside: {
+          before: 3,
+          title: "A red that came from far away",
+          read: "In 2016, archaeologists were digging in a cave near Masada, in Israel, and found a scrap of cloth less than an inch wide. It was about 3,800 years old, and part of it was still red. Tests showed where the color came from. It was made from a tiny insect that lives on oak trees.",
+          more: "It's probably the same dye that the Bible calls scarlet. People had only a short time each summer to collect the insects, after the females had laid their eggs and before the eggs hatched.\nAnd this kind of insect doesn't live in Israel. So the color had come a long way. Na'ama Sukenik, who studied the cloth, says it shows that there was already trade between distant countries.\nThe cloth is older than Rahab, and the Bible doesn't say how her cord was dyed. But it helps us to picture the world that she lived in. Goods and news both traveled along the roads.\nThe news about Israel's God had come to Jericho that way, from far off. Most people heard it and locked the gate. Rahab heard it, and she hung a red cord out of her window and trusted a promise.",
+          from: [
+            {
+              who: "The Times of Israel, July 18, 2024",
+              url: "https://www.timesofisrael.com/tiny-3800-year-old-textile-found-in-israel-was-dyed-with-biblical-scarlet-worm/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MAT.1",
+          verses: "1-6",
+          title: "A name in the list",
+          read: "Matthew begins his book with a list of names, from Abraham down to Jesus. Most of them are fathers and sons, and it would be easy to skip.\nBut four women are in these verses. Tamar had been wronged by her husband's family. Ruth was a foreigner from Moab. Uriah's wife is Bathsheba, whom King David took.\nAnd there's Rahab. “Salmon was the father of Boaz by Rahab.” The woman from the wall of Jericho married into Israel. Boaz, who was so kind to Ruth, came from her. So did King David, and in the end, so did Jesus.\nMatthew could have left her out. He put her name on the first page.",
+        },
+        side: {
+          before: 5,
+          title: "Shut the gate, or ask for mercy",
+          read: "Jericho was right to be afraid. Judgment was coming, and it was real. But fear only made them lock the door.\nRahab was just as afraid, and she asked. She didn't wait until her life was in better order. That's the way to follow.\nHebrews 11 remembers her for her faith. James 2 points out that she did something about it: she opened her door.\nAnd God did more than spare her. He gave her people to belong to.\nNobody's past surprises Him. Jesus came from a family with Rahab in it, and He spent His life with people whom others wouldn't eat with. If you've heard about Him, you can ask Him today.",
+        },
+        live: {
+          try: "Tell one person in your family, or a friend, something that you believe about God and why.",
+          pray: "Ask God for mercy in your own words. Then name the people you want Him to save, one by one, as Rahab did.",
+        },
+      },
+    },
+    "JOS.15": {
+      at: "JOS.14",
+      guide: {
+        heading: "Along the way",
+        at: "JOS.14",
+        verses: "6-15",
+        title: "Forty-five years later",
+        quote: "Now therefore give me this hill country that the LORD promised me on that day",
+        read: "From here to chapter 21, much of Joshua is like the papers for a house. It lists borders and towns, tribe by tribe. You don't have to remember them all. What they show is that God's promise to Abraham had turned into real places, with names.\nIn the middle of the list, an old man stands up. Caleb was one of the twelve spies whom Moses had sent. Ten of them said that the land couldn't be taken. Caleb and Joshua said that it could, because God was with them. The people didn't listen, and so they all wandered for forty years, and Caleb wandered with them.\nNow he's eighty-five. He could ask for somewhere quiet. He asks for the hills where the giants live, the ones that had frightened everyone else.\nAnd he gives the credit to God. “He has kept me alive these forty-five years.”\nThis study compares thinking that it's too late with still following God. As you read, notice what Caleb has held on to for all that time.",
+        asks: [
+          ["Look closely", "Read Joshua 14:6–15. What does Caleb remember, what does he ask for, and why does he think that it can happen?"],
+          ["Then and now", "What do people around you expect from someone who's eighty-five?"],
+          ["Think it through", "Caleb lost forty years because of other people's fear. What might have kept him from becoming bitter?"],
+          ["Compare", "Why does Saul think that David can't fight, and what does David remember that Saul doesn't?"],
+          ["Your own life", "What have you decided that you're too old, or too young, to do?"],
+          ["Pull it together", "What would following God wholly look like for you at the age you are now?"],
+        ],
+        outside: {
+          before: 3,
+          title: "A little old lady in tennis shoes",
+          read: "Opal Lee was born in Texas in 1926. When she was twelve, on June 19, 1939, a mob surrounded her family's house and burned it down. That date is Juneteenth, the day when people remember how the last enslaved people in Texas heard that they were free.",
+          more: "She grew up and became a teacher. And when she was eighty-nine, she decided to walk from Fort Worth toward Washington, to ask for Juneteenth to become a national holiday. She thought that “a little old lady, 89 years old, in tennis shoes” might get people's attention.\nShe walked two and a half miles at a time. That was for the two and a half years that it took the news of freedom to reach Texas. She covered three hundred miles of it on foot. Later she brought Congress about a million and a half signatures.\nIn June 2021 it was signed into law, and she was in the room. She was ninety-four.\nShe and Caleb had both carried something since they were much younger. Neither of them was paid back for the years. But they didn't decide that it was over. They got up and asked for the hill.",
+          from: [
+            {
+              who: "Corina Gonzalez, National Women's History Museum, 2024",
+              url: "https://www.womenshistory.org/education-resources/biographies/opal-lee",
+            },
+            {
+              who: "Nikole Killion, CBS News, June 15, 2022",
+              url: "https://www.cbsnews.com/news/juneteenth-opal-lee-grandmother-fort-worth-washington-dc",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "1SA.17",
+          verses: "31-37",
+          title: "You are just a boy",
+          read: "This time it's the other way around. Goliath has been shouting at Israel's army, and nobody will go out to him. David says that he will.\nKing Saul looks at him and sees somebody who's too young. “You are just a boy, and he has been a warrior from his youth.”\nDavid doesn't argue about his age. He tells what God has already done. He's been looking after his father's sheep, and when a lion or a bear came, God saved him from it. “The LORD, who delivered me from the claws of the lion and the bear, will deliver me from the hand of this Philistine.”\nSo Saul lets him go.",
+        },
+        side: {
+          before: 5,
+          title: "Too late, or still following",
+          read: "One of them was too old, and the other was too young. At least, that's how it looked. Neither of them counted on his own strength first. They both remembered what God had done, and they trusted Him with what was next. That's the way to follow.\nIt doesn't mean that we'll all be strong at eighty-five. Many people aren't, and God doesn't love them any less. “Even to your old age, I will be the same,” He says, “and I will bear you up when you turn gray” (Isaiah 46:4).\nFollowing Him wholly may mean climbing a hill. It may mean praying for your grandchildren from a chair.\nWhat made Caleb different wasn't his muscles. He believed what God had said, and he went on believing it for forty-five years.",
+        },
+        live: {
+          try: "Start one small thing that you've been telling yourself it's too late for, or too early.",
+          pray: "Thank God for keeping you alive until today. Ask Him which hill is yours now.",
+        },
+      },
+    },
+    "JOS.19": {
+      at: "JOS.17",
+      guide: {
+        heading: "Along the way",
+        at: "JOS.18",
+        verses: "1-10",
+        title: "Write it down and come back",
+        quote: "Go and survey the land, map it out, and return to me. Then I will cast lots for you here in Shiloh in the presence of the LORD.",
+        read: "The land is being shared out, and some of this is slow going. There are names of towns and streams that nobody lives by any more. But people's lives are in these lists. Five sisters come forward, and they get the land that God had promised them through Moses. Two big tribes complain that they don't have enough.\nThen everything stalls. They've set up the Tent of Meeting at Shiloh, and seven tribes still have no land. “How long will you put off entering?” Joshua asks.\nSo they do something practical. Three men from each tribe walk through the country and write down what they see, city by city. Then Joshua casts lots before God, so that He's the one who decides.\nLast of all, when everyone has a place, Joshua is given his own town.\nIt isn't finished, though. Canaanites still live in some of the cities, and that will lead to trouble later.\nThis study compares keeping God's promise as a nice idea with living in it. As you read, notice what the people have to do with their own feet.",
+        asks: [
+          ["Look closely", "Read Joshua 18:1–10. What's holding things up, and what does Joshua have them do about it?"],
+          ["Then and now", "What papers or markers show that a place belongs to you, and how would it feel to lose them?"],
+          ["Think it through", "God had already given them the land. Why might they have put off going in?"],
+          ["Compare", "Why is it strange that Jeremiah buys a field, and what is God saying by it?"],
+          ["Your own life", "Which promise of God do you believe, but haven't started to live by?"],
+          ["Pull it together", "What's the first step that you could take with your own feet?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The edge of Gezer",
+          read: "One of the towns in these chapters is Gezer. It was given to the tribe of Ephraim, and the Bible says that they never drove the Canaanites out of it. Today you can visit the ruins. And in the fields around them, people have found old stones with words cut into them, marking where the town's land ended.",
+          more: "The thirteenth one was found in 2012. It was carved long after Joshua, around the time of the Maccabees. Many of the stones have writing in two languages. In Hebrew they say “Region of Gezer.” In Greek they say that the land belonged to a man named Alkos.\nSo a name from the middle of a long list in Joshua is still there, cut in stone, in the right place.\nThat's a good thing to remember when the lists get long. The Bible isn't telling about a land in a story. People could walk from one marker to the next. God's promise had edges that you could touch.\nAnd somebody had to go out and walk it. The stones at Gezer only show that the land was marked out. It still took people who would get up and live there.",
+          from: [
+            {
+              who: "Biblical Archaeology Society, May 30, 2012",
+              url: "https://www.biblicalarchaeology.org/daily/news/bilingual-boundary-stone-discovered-at-tel-gezer/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JER.32",
+          verses: "6-15",
+          title: "He bought the field",
+          read: "Hundreds of years later, Jerusalem is surrounded by the army of Babylon. Jeremiah is being held in the courtyard of the guard. He has been telling everybody that the city will fall.\nThen his cousin comes and asks him to buy a field. God had told Jeremiah that it would happen. It's a terrible time to buy land. The enemy is about to take all of it.\nJeremiah weighs out the silver. He signs the deed in front of witnesses, and he has it sealed up in a clay jar, so that it will last.\n“Houses, fields, and vineyards will again be bought in this land,” says God.",
+        },
+        side: {
+          before: 5,
+          title: "A nice idea, or my address",
+          read: "Seven tribes had been promised the land, and they stayed in the camp. Jeremiah had every reason to keep his money, and he bought the field.\nHe acted as if what God had said was true. That's the way to follow.\nIt doesn't mean spending money that you don't have, or treating a wish of yours as a promise of His. Israel and Jeremiah both had God's own word.\nWe have His word about other things. He says that He forgives us when we confess, that He'll never leave us, and that He hears us. Jesus said that He was going “to prepare a place” for us (John 14:2).\nWe can know all of that and still live as if it weren't so. Or we can get up today and walk into it.",
+        },
+        live: {
+          try: "Write down one promise of God. Under it, write one thing that you'd do today if you were sure of it, and do it.",
+          pray: "Ask God to help you live in what He has already given. Tell Him what has kept you in the camp.",
+        },
+      },
+    },
+    "JOS.22": {
+      guide: {
+        heading: "Along the way",
+        at: "JOS.22",
+        verses: "10-34",
+        title: "The altar that nearly started a war",
+        quote: "It is a witness between us that the LORD is God.",
+        read: "The land has been shared out. Now Israel sets up six cities of refuge, where someone who has killed by accident can be safe until there's a fair trial. The Levites get their towns. “Not one of all the LORD’s good promises to the house of Israel had failed.”\nThen the tribes from the east side of the Jordan go home. They've kept their word and fought beside the others for years. On the way, they build a huge altar next to the river.\nThe news gets back, and the rest of Israel is ready to go to war. They aren't being foolish. God had said that there was to be one altar, and they remember what happened when Achan disobeyed.\nBut before anybody marches, they send people to ask. And the answer isn't at all what they'd thought. Nobody means to burn an offering on this altar. It's there so that their children will always be counted as God's people, too.\nThis study compares acting on what we think we saw with asking first. As you read, notice how much each side is afraid of.",
+        asks: [
+          ["Look closely", "Read Joshua 22:10–34. What does Israel think the altar is for, and what is it really for?"],
+          ["Then and now", "How does news that's half true spread today, and what does it do to people?"],
+          ["Think it through", "Both sides wanted to be faithful to God. How did they come so close to a war?"],
+          ["Compare", "What is Peter accused of in Acts 11, and what happens once he has told the whole story?"],
+          ["Your own life", "When has someone got you wrong, and what did you wish that they'd asked?"],
+          ["Pull it together", "Whom could you go to and ask, before you decide what they meant?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The rocket that wasn't a missile",
+          read: "On January 25, 1995, scientists in Norway sent up a rocket to study the northern lights. Russian radar crews saw it, and it looked to them like an American missile. Russia's forces went on high alert. Somebody handed President Boris Yeltsin the case that is used to order a nuclear attack.",
+          more: "Nobody had tried to hide anything. Norway had announced the launch weeks ahead of time. But the message never reached the people who were watching the radar. They knew what they saw, and they didn't know what it was for.\nFor a few moments the whole world was in danger, and almost nobody knew it. Then they watched the rocket come down in the sea. It hadn't been meant for them at all.\nThe altar by the Jordan was like that. It was big, and it could be seen from a long way off, and it looked like a threat. The eastern tribes could have sent word before they built it, and they didn't.\nWhat saved everyone was that somebody went and asked. Ten leaders and a priest crossed the river and said what they were afraid of. Then they listened to the whole answer.",
+          from: [
+            {
+              who: "Anna Schumann, Center for Arms Control and Non-Proliferation, October 14, 2022",
+              url: "https://armscontrolcenter.org/the-norwegian-rocket-incident-the-black-brant-scare/",
+            },
+            {
+              who: "Geoffrey Forden, NOVA, PBS, November 6, 2001",
+              url: "https://www.pbs.org/wgbh/nova/article/nuclear-false-alarms",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ACT.11",
+          verses: "1-18",
+          title: "The whole sequence of events",
+          read: "Peter has been to the house of a Roman named Cornelius. The news gets to Jerusalem before he does. “You visited uncircumcised men and ate with them,” they say. It's true, and it sounds bad.\nPeter doesn't get angry. He tells them everything, from the beginning. He'd been praying, and God had shown him something. Then men came to the door, and the Spirit told him to go with them. While he was still speaking, the Holy Spirit came on those people, just as He had come on the believers at the start.\nThey listen to the end. Then “they had no further objections, and they glorified God.”",
+        },
+        side: {
+          before: 5,
+          title: "I know what I saw, or tell me",
+          read: "Caring about what's right is good. Israel did, and so did the believers in Jerusalem. But we can be right about what matters and still be wrong about a person.\nBoth times, somebody came and spoke face to face, and somebody listened until the story was finished. That's the way to follow.\nAsking doesn't mean that there's never a real wrong. If the altar had been what they feared, they would have had to face it. And if somebody is in danger, get help first.\nGod doesn't have to ask, because He sees the heart. We can't. So we need to go and find out.\nBoth stories end in the same place, too. People who had been ready to fight are praising God together.",
+        },
+        live: {
+          try: "Before you pass on something upsetting today, find out if it's true. If it's about a person, ask them.",
+          pray: "Ask God to show you where you've decided without asking. Ask Him for the right words to begin.",
+        },
+      },
+    },
+    "JOS.24": {
+      guide: {
+        heading: "Along the way",
+        at: "JOS.24",
+        verses: "1-28",
+        title: "A stone that heard it all",
+        quote: "As for me and my house, we will serve the LORD!",
+        read: "Joshua is very old, and he calls everyone together. They've seen it for themselves, he says. “Not one promise has failed.” But he warns them, too. If they turn to other gods, they'll lose the land.\nThen he gathers them at Shechem. This is where God first promised the land to Abraham. Jacob had buried his family's idols under a tree here.\nGod tells them their own story, and almost every sentence begins with what He did. I took your father Abraham. I brought you out. I gave you a land that you didn't work for.\nAfter that, Joshua asks them to choose. They say yes at once, and he doesn't let it be easy. “You are not able to serve the LORD,” he says. God is holy and jealous, and if they leave Him, He'll bring disaster on them. They say yes again. So he writes it down, and he sets up a great stone as a witness.\nThen he dies. And the bones of Joseph, carried all the way from Egypt, are finally buried.\nThis study compares saying yes with the crowd with choosing God for ourselves. As you read, notice what comes before the choice.",
+        asks: [
+          ["Look closely", "Read Joshua 24:1–28. What does God say that He has done, and what does Joshua ask the people to do about it?"],
+          ["Then and now", "When do people today make a serious promise, and what do they use to show that they mean it?"],
+          ["Think it through", "Why might God tell them their story before He asks them for anything?"],
+          ["Compare", "What is wrong with the people on Mount Carmel, and what does God do to turn them back?"],
+          ["Your own life", "Which gods do people around you serve without calling them that, and which one pulls at you?"],
+          ["Pull it together", "How would you finish the sentence “As for me” today?"],
+        ],
+        outside: {
+          before: 3,
+          title: "How a great king made a promise",
+          read: "In Joshua's world, a great king would sometimes make a treaty with a smaller nation. These often follow a pattern. The king says who he is. He tells what he has already done for them. Then he says what he expects, the words are written down, and witnesses are named. He also says what will happen to those who keep the treaty or break it.",
+          more: "Joshua 24 has the same parts, in almost the same order. God says who He is and what He has done. Then come the choice, the warning, the writing and the witnesses. The people would have known what sort of moment it was. Their King was making a covenant with them.\nThere's something to see at Shechem today, too. Archaeologists found a white standing stone there, as tall as some people and broken, in front of an ancient temple. Bryant Wood thinks that “it is possible” that it's the one that Joshua set up. Nobody can prove it.\nA stone can't hear, of course. Joshua meant that it would still be standing there when people were tempted to say, “We never promised that.”\nBut look at how this King begins. He doesn't start with His demands. He starts with everything that He has given them.",
+          from: [
+            {
+              who: "ESV Global Study Bible, chart on Joshua 24, read December 2026",
+              url: "https://www.esv.org/resources/esv-global-study-bible/chart-06-05",
+            },
+            {
+              who: "Ferrell Jenkins, quoting Bryant Wood and Robert Bull, March 11, 2010",
+              url: "https://ferrelljenkins.blog/2010/03/11/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "1KI.18",
+          verses: "20-39",
+          title: "How long will you waver?",
+          read: "Hundreds of years have gone by. The people still know the LORD's name, but now they worship Baal as well. Elijah calls them to Mount Carmel. “How long will you waver between two opinions?” he asks. Nobody says a word.\nThe prophets of Baal shout to their god from morning until evening. “There was no response; no one answered, no one paid attention.”\nThen Elijah builds an altar with twelve stones, one for each tribe. He pours water all over it and prays. He asks God to show them that He has “turned their hearts back again.”\nFire comes down. And the people fall on their faces. “The LORD, He is God!”",
+        },
+        side: {
+          before: 5,
+          title: "Everyone's yes, or my own",
+          read: "It's easy to say yes in a crowd. On Carmel, people had found out how to say yes to two gods at once, and it had left them with nothing to say.\nJoshua didn't wait to see what everyone else would do. He had seen what God was like, and he chose. That's the way to follow.\nHe was right that they weren't able to do it on their own. Once Joshua and the elders were gone, Israel broke this promise, and we've broken ours.\nSo it's good news that God made the first move. He came for Abraham when Abraham's family was worshiping other gods. He sent the fire when the people had no answer. And He sent Jesus, who kept the covenant that we couldn't keep.\nOur choice matters. But it's always an answer to someone who chose to love us first.",
+        },
+        live: {
+          try: "Write four sentences about what God has done for you, each one starting with “He.” Read them to someone at home.",
+          pray: "Tell God your own yes, in your own words. Ask Him to help you keep it tomorrow, too.",
+        },
+      },
+    },
+    "JDG.3": {
+      at: "JDG.2",
+      guide: {
+        heading: "Along the way",
+        at: "JDG.2",
+        verses: "6-19",
+        title: "They did not know",
+        quote: "another generation rose up who did not know the LORD or the works that He had done for Israel.",
+        read: "Judges begins where Joshua ended, and it's a sad book. The tribes don't finish what God gave them to do. They live beside people who worship Baal, and before long they're worshiping him, too.\nChapter 2 shows us how the whole book will go. The people who had seen God's works die. Their children turn to other gods, and God is angry. He hands them over to their enemies. They groan, and He's “moved to pity.” He sends someone to save them, called a judge. Then the judge dies, and it all begins again, and each time it's worse.\nChapter 3 has the first three judges. They're Othniel, Ehud and Shamgar. Ehud's story is violent, and the Bible tells it without covering anything up.\nHow did they get here so fast? Their grandparents had walked through the Jordan on dry ground. Joshua had set up stones at Gilgal so that the children would ask.\nThis study compares living on what somebody else knew about God with knowing Him for ourselves. As you read, notice what the people do when the judge is gone.",
+        asks: [
+          ["Look closely", "Read Judges 2:6–19. What does each generation know about God, and what does God do each time they turn away?"],
+          ["Then and now", "What did your grandparents know how to do that hardly anyone knows now?"],
+          ["Think it through", "Whose job was it to make sure that the children knew, and what might have got in the way?"],
+          ["Compare", "What kind of king is Joash while Jehoiada is alive, and what happens afterward?"],
+          ["Your own life", "What part of your faith is really yours, and what part have you borrowed from someone else?"],
+          ["Pull it together", "What is one thing that you want to find out about God for yourself?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The secret in the walls",
+          read: "The Romans made concrete that has lasted for two thousand years. The great dome of the Pantheon is still standing. For a long time, researchers have wondered how they did it. The old walls are full of little white lumps, and people thought that those came from careless mixing.",
+          more: "In 2023, Admir Masic and his team at MIT showed that the lumps were part of the secret. The builders seem to have mixed the concrete hot, with a strong kind of lime. When a crack opens and water gets in, the lumps dissolve and fill it up again. The team made some the same way and cracked it. Within two weeks, the cracks had closed.\nSo the answer had been there in the walls all along. People could see what the Romans had built. But nobody could ask the builders what they knew.\nIsrael was like that after Joshua. The houses and the vineyards were still there. What was missing was people who knew the God who had given it all.\nA wall can last a long time after the knowledge has gone. Faith can't. Each of us has to know Him.",
+          from: [
+            {
+              who: "David L. Chandler, MIT News, January 6, 2023",
+              url: "https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "2CH.24",
+          verses: "15-22",
+          title: "While the old priest lived",
+          read: "Joash became king when he was seven. An old priest named Jehoiada had saved his life and brought him up. “Joash did what was right in the eyes of the LORD all the days of Jehoiada the priest.”\nThen Jehoiada dies. Some important men come and flatter the king, and he listens to them. They leave God's house and serve idols. God sends prophets to bring them back, and they won't hear it.\nAt last Jehoiada's own son stands up and tells the truth. The king has him killed. He “failed to remember the kindness” that the young man's father had shown him.\nJoash had leaned on somebody else's faith for years. When that person was gone, there was nothing under him.",
+        },
+        side: {
+          before: 5,
+          title: "Borrowed, or my own",
+          read: "All of us start by borrowing. Somebody prayed with us, or took us to church, and that's a gift. But it can't stay borrowed.\nJoash had the best of teachers, and he never seems to have made it his own. Coming to know God for ourselves is the way to follow. We read what He has said, we talk to Him, and we do what He asks.\nIf you have children who have walked away, please don't hear this as blame. Jehoiada taught Joash well. Each person has to answer for himself.\nAnd look at God in this chapter. He's angry, and He has reason to be. But when they groan, He's moved, and He sends help. He did it again and again. In the end He sent Jesus, a Savior who died and rose again, and who never leaves us.",
+        },
+        live: {
+          try: "Read one chapter of a Gospel on your own today. Write down one thing that you learned about Jesus from it.",
+          pray: "Tell God that you want to know Him yourself. Thank Him for the person who first told you.",
+        },
+      },
+    },
+    "JDG.5": {
+      guide: {
+        heading: "Along the way",
+        at: "JDG.4",
+        verses: "4-16",
+        title: "Nine hundred iron chariots",
+        quote: "Arise, for this is the day that the LORD has delivered Sisera into your hand. Has not the LORD gone before you?",
+        read: "For twenty years, a Canaanite king named Jabin has treated Israel cruelly. His general is Sisera, and Sisera has nine hundred chariots of iron. Israel has hardly any weapons. “Not a shield or spear was found among forty thousand,” says the song in chapter 5.\nGod has a prophet, though. Deborah sits under a palm tree, and people bring her their troubles to settle. She sends for a man called Barak, and she gives him God's command. He'll go if she goes with him. She will, she says, but the honor won't be his.\nIn chapter 4 we hear what happened. In chapter 5 we hear it sung. The song tells us more about the chariots. God sent rain, and the river Kishon “swept them away.”\nSisera runs to a tent where he thinks he'll be safe. A woman named Jael kills him while he's asleep. It's a terrible end to a cruel man, and the song praises her for it.\nThis study compares counting the chariots with trusting the God who goes ahead. As you read, notice who is moving first.",
+        asks: [
+          ["Look closely", "Read Judges 4:4–16. What does Sisera have, what does Barak have, and what does the LORD do?"],
+          ["Then and now", "What counts as a “chariot of iron” today, the thing that nobody thinks can be beaten?"],
+          ["Think it through", "Why might Barak have wanted Deborah to come with him?"],
+          ["Compare", "How many men does Jonathan have in 1 Samuel 14, and what does he believe about God?"],
+          ["Your own life", "What have you been counting lately that makes you want to stay home?"],
+          ["Pull it together", "What would it look like to follow God into that, one step behind Him?"],
+        ],
+        outside: {
+          before: 3,
+          title: "A pin from a chariot",
+          read: "In 1997 a small piece of bronze was dug up at a place called El-Ahwat, in Israel. It's about as wide as a penny, and there's a woman's face on it. For years nobody knew what it was. Then Oren Cohen, of the University of Haifa, worked it out. It came from a chariot.",
+          more: "It's the end of a linchpin, the pin that keeps a wheel from coming off. Cohen had been studying Egyptian pictures of battles, and he saw that the finest chariots had pins with faces on them, just like this one. It's about 3,200 years old, so it's from around the time of the judges.\nAdam Zertal, who led the dig, thinks that the place may have been Sisera's own town, Harosheth-hagoyim. He also says that it hasn't been proved.\nEither way, somebody very important drove there. Think of how that chariot must have looked to a farmer with no shield.\nAnd now this is what's left of it, a bit of bronze that fits in the palm of your hand.\nThe song of Deborah is still being read.",
+          from: [
+            {
+              who: "University of Haifa, July 1, 2010",
+              url: "https://www.eurekalert.org/news-releases/762185",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "1SA.14",
+          verses: "6-15",
+          title: "By many or by few",
+          read: "Years later Israel is in trouble again, this time with the Philistines. King Saul's son Jonathan looks across at an enemy camp on a cliff. There's only one other person with him, the young man who carries his armor.\n“Come, let us cross over,” says Jonathan. “Perhaps the LORD will work on our behalf. Nothing can hinder the LORD from saving, whether by many or by few.”\nHe doesn't claim to know what God will do. He says “perhaps.” But he's sure of what God can do.\n“Go ahead,” says his friend. “I am with you heart and soul.”\nThey climb up on their hands and feet. And panic spreads through the whole camp. It's “panic spread from God.”",
+        },
+        side: {
+          before: 5,
+          title: "Count them, or follow Him",
+          read: "It isn't wrong to count. The chariots were real, and so was the cliff. Barak knew just what he was facing, and he asked for somebody to go with him. The New Testament remembers him for his faith (Hebrews 11:32).\nBut counting can only tell us how big the trouble is. Deborah asked a better question. “Has not the LORD gone before you?” Going where He leads is the way to follow.\nWe need to be careful with this. God had told Barak to go. We can't call any fight that we like His, and these battles aren't ours to copy. Jesus told Peter to put his sword away.\nHe went ahead of us Himself, though, against sin and death. They looked as if nobody could ever beat them. And He didn't bring chariots. He came alone, and He won.",
+        },
+        live: {
+          try: "Name one thing that you've been putting off because it looks too big. Ask someone to go with you, as Barak did.",
+          pray: "Tell God what you've been counting. Then thank Him that He has gone ahead of you.",
+        },
+      },
+    },
+    "JDG.16": {
+      guide: {
+        heading: "Along the way",
+        at: "JDG.16",
+        verses: "15-30",
+        title: "He did not know",
+        quote: "But he did not know that the LORD had departed from him.",
+        read: "An angel tells a woman that she'll have a son. He'll belong to God from the start, and he'll begin to save Israel from the Philistines. As a sign of it, his hair must never be cut.\nSamson grows up, and the Spirit of the LORD comes on him in power. But he goes after whatever he sees and wants. He wants a Philistine wife, and the Bible says that this “was from the LORD,” who was looking for a reason to move against the Philistines. It doesn't explain that further. Samson lies, and he pays people back, and many are killed.\nDelilah is paid to find out his secret. Three times he makes up a story. Then he tells her. She has his head shaved while he's asleep.\nHe wakes up and thinks that he'll shake himself free, as he did before. The Philistines put out his eyes, and they make him grind grain in prison.\nHair didn't make him strong. God did. Samson had carried the gift for so long that he thought it was his own.\nThis study compares counting on my own strength with depending on the One who gave it. As you read, notice where the strength comes from each time.",
+        asks: [
+          ["Look closely", "Read Judges 16:15–30. What does Samson think when he wakes up, and what has really happened?"],
+          ["Then and now", "What do people lean on today that could be gone by tomorrow?"],
+          ["Think it through", "How could Samson lose something so important and not notice it?"],
+          ["Compare", "What is David afraid of losing in Psalm 51, and what does he ask God for?"],
+          ["Your own life", "What gift have you started to think of as simply yours?"],
+          ["Pull it together", "How could you thank God for it, and use it for Him, this week?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Two pillars at Gath",
+          read: "In 2010, Aren Maeir and his team were digging at Gath, the Philistine city where Goliath came from. They found a temple, and in the middle of it were the places of two great pillars. “Perhaps,” said Maeir, “this indicates that the story of Samson reflects a type of temple that was in use in Philistia at the time.”",
+          more: "It isn't Samson's temple. His was in Gaza, and this one may have been built later. Nobody has found the one in Judges 16. But it shows that the Philistines did build temples in the way that the Bible describes, with two pillars in the center holding up the roof.\nThe diggers also found that walls at Gath had once fallen “like a deck of cards,” probably in a great earthquake.\nThink of the people on the roof in Judges 16. Everything looks solid to them. Their god has won, they say, and their enemy is blind. And the whole place is resting on two posts, with a praying man between them.\nSamson had been just as sure of himself. What we lean on matters more than how strong we feel.",
+          from: [
+            {
+              who: "Bar-Ilan University, by way of Israel's Ministry of Foreign Affairs, July 28, 2010",
+              url: "https://embassies.gov.il/MFA/IsraelExperience/history/Pages/Bar-Ilan_archaeologists_Philistine_temple_Biblical_Gath_28-Jul-2010.aspx",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "PSA.51",
+          verses: "1-17",
+          title: "Take not Your Holy Spirit from me",
+          read: "This is David's prayer after he took Bathsheba and had her husband killed. He doesn't make excuses. “I know my transgressions, and my sin is always before me.”\nDavid is king. He has an army and a palace, and he doesn't ask to keep any of it. What he's afraid of is losing God. “Cast me not away from Your presence; take not Your Holy Spirit from me.”\nHe knows that he can't fix his own heart, so he asks God to make him a clean one. He has nothing to bring except that he's sorry. And he believes that it's enough. “A broken and a contrite heart, O God, You will not despise.”",
+        },
+        side: {
+          before: 5,
+          title: "My strength, or His",
+          read: "Samson lost God's help, and he didn't know it. David was terrified of losing it, and he cried out. Knowing how much we need God is the way to follow.\nWe can go on for quite a while without noticing. We do the work, and we say the words, and nobody can tell. That's why it's good to ask Him often.\nAt the end, Samson did ask. “O Lord GOD, please remember me.” Even then his prayer was mixed up with getting even, and God heard him. The Bible counts him among those who had faith (Hebrews 11:32).\nIf you've come to the end of your strength, that isn't the end. God's promise to those who are in Christ is, “Never will I leave you, never will I forsake you” (Hebrews 13:5).",
+        },
+        live: {
+          try: "Before you do the thing that you're best at, stop and ask God to help you with it.",
+          pray: "Pray Psalm 51:10–12 slowly, as your own words.",
+        },
+      },
+    },
+    "JDG.21": {
+      guide: {
+        heading: "Along the way",
+        at: "JDG.18",
+        verses: "14-31",
+        title: "The gods I made",
+        quote: "You took the gods I had made, and my priest, and went away. What else do I have?",
+        read: "The end of Judges is the hardest part, and chapter 19 is one of the worst in the Bible. A woman is raped and killed. Skip it if you need to.\nThere are two stories. In the first, a man named Micah has his own idols and hires his own priest. “Now I know that the LORD will be good to me,” he says. Then the tribe of Dan comes by and steals the lot. They go north, burn a quiet town, and set up the idols there.\nIn the second, a Levite gives his concubine to a violent crowd to save himself. She dies. All Israel rises up, and by the end a tribe is nearly wiped out. Then Israel kills the people of Jabesh-gilead, even women and children, and keeps four hundred girls to be wives. More are carried off from Shiloh.\nIsrael had asked God about the war. The book never shows anyone asking Him about that plan. It says why such things happened. “Everyone did what was right in his own eyes.”\nThis study compares a god I've made to suit me with the God who made me. As you read, notice who asks God, and who only wants Him on their side.",
+        asks: [
+          ["Look closely", "Read Judges 18:14–31. What does Micah lose, and what do the Danites do with it?"],
+          ["Then and now", "What do people build their lives on today that somebody else could carry away?"],
+          ["Think it through", "What goes wrong in a country when everyone does what's right in his own eyes?"],
+          ["Compare", "What happens to Dagon in 1 Samuel 5, and who has to pick him up?"],
+          ["Your own life", "What would leave you asking, “What else do I have?”"],
+          ["Pull it together", "Where have you been deciding what's right by yourself, and what does God say about it?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The town they renamed",
+          read: "The town of Dan is real, and you can visit it. Archaeologists led by Avraham Biran dug there year after year, starting in 1966. Before the tribe came, it was a Canaanite city with huge earth banks around it and a fine arched gate. The Bible calls it Laish.",
+          more: "On the north side, above the spring, they found a place of worship, with a large platform and wide steps. The Bible says that King Jeroboam put a golden calf in Dan, hundreds of years after Micah's idols had come there (1 Kings 12:28–30).\nLater on, somebody left a stone there with writing in Greek and Aramaic. A man called Zoilos had made a promise to “the god who is in Dan.” It helped to prove that this was the right town.\nSo for a very long time, people kept coming to that hill to worship something. It had begun with stolen silver, and then a stolen idol.\nThe platform is still there. The gods have gone. What we make can't last any longer than we do.",
+          from: [
+            {
+              who: "Israel's Ministry of Foreign Affairs, on Dan, the biblical city, read December 2026",
+              url: "https://embassies.gov.il/MFA/IsraelExperience/history/Pages/Archaeological%20Sites%20in%20Israel%20-%20Dan-%20The%20Biblical.aspx",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "1SA.5",
+          verses: "1-5",
+          title: "They had to stand him up again",
+          read: "The Philistines have captured the ark of God. They put it in the temple of their god Dagon, next to his statue, as if the LORD were something that they'd won.\nIn the morning, Dagon is lying on his face in front of the ark. So they pick him up and put him back.\nThe next morning he's down again. This time his head and his hands have broken off.\nThere's something funny about it, and something very sad. Their god can't even get up by himself. Nobody in the temple had to defend the LORD. He didn't need carrying.",
+        },
+        side: {
+          before: 5,
+          title: "A god I carry, or the God who carries me",
+          read: "Micah's god suited him. It lived in his house, and it never told him that he was wrong. When it was stolen, he had nothing left.\nMost of us don't have a silver idol. But we can make a god in our heads who always agrees with us. Listening to the real one, even when He says no, is the way to follow.\nIt matters for other people, too. When everyone did what seemed right, women who had no say suffered for it, and so did a quiet town.\nIf someone has hurt you as that woman was hurt, it wasn't your fault, and God doesn't call it right. Please tell someone safe. In the United States you can call RAINN at 800-656-4673.\nIsrael needed a king. God sent one at last, and He didn't hand anyone over to save Himself. He gave Himself up for us.",
+        },
+        live: {
+          try: "Take one decision that you're about to make, and look for what the Bible says about it before you choose.",
+          pray: "Tell God what you'd be most afraid to lose. Ask Him to be enough for you.",
+        },
+      },
+    },
   },
   // Body, Heart, Mind and Soul: the whole person, and finding joy in Christ.
   themes: {
@@ -2911,13 +4011,13 @@ export const GROUP_VOICES = {
           read: "David wrote this psalm while he was thinking about the night sky. He looks at the moon and the stars, which God has set in place, and a question comes to him: “what is man that You are mindful of him?”\nHe doesn't stay with how small he is. He goes on to say that God has crowned people with glory and honor, and has trusted them with the animals, the birds and the fish. That may sound familiar, because the animals and the birds were in Noah's care, too. The psalm ends with the same words that it began with, “how majestic is Your name in all the earth!”",
         },
         live: {
-          try: "Take a fifteen-minute walk, or sit by a window, and look for one thing that fills you with wonder.",
+          try: "Take a short walk, or sit by a window, and look for one thing that fills you with wonder. Then show it to somebody who could use a lift.",
           pray: "Tell God about something you've been waiting for. Then thank Him for one thing you can see from where you are.",
         },
         side: {
           before: 5,
           title: "Small, and cared for",
-          read: "Noah looked up after a disaster, and David looked up on an ordinary night. Noah saw a promise. David saw how great God is, and he was amazed that a God like that would think about people at all.\nWorry makes our world shrink until our own trouble is all that we can see. Wonder does the opposite. It makes us smaller and makes the world bigger, and that can be a relief. But the Bible goes one step further than the research does. We aren't only small. The God who made the sky knows that we are here, and He cares for us.",
+          read: "Noah looked up after a disaster, and David looked up on an ordinary night. Noah saw a promise. David saw how great God is, and he was amazed that a God like that would think about people at all.\nWorry makes our world shrink until our own trouble is all that we can see. Wonder does the opposite. It makes us smaller and makes the world bigger, and that can be a relief. But the Bible goes one step further than the research does. We aren't only small. The God who made the sky knows that we are here, and He cares for us. Looking up also helps us to see the people around us, because He cares for every one of them, too.",
         },
       },
     },
@@ -3077,7 +4177,7 @@ export const GROUP_VOICES = {
           read: "Sarai and Hannah carry the same sorrow, and there's nothing wrong with the sorrow. The difference is where they take it. In chapter 16, Sarai takes hold of the problem herself, and other people pay for it. Hannah takes her pain to God and tells Him all of it.\nHannah's is the better response. It didn't make the waiting shorter. It did mean that she wasn't alone in it, and her pain didn't turn into harm for somebody else.\nSarah's story doesn't end in chapter 16, either. God kept His promise to her, and Hebrews 11 remembers her for her faith. A bad moment in a long wait isn't the end of anybody's story.",
         },
         live: {
-          try: "Before you act on something that's worrying you, wait one day and pray about it first.",
+          try: "Before you act on something that's worrying you, wait one day and pray. Ask who else it would touch, and how it would be for them.",
           pray: "Pour out the whole thing to God, as Hannah did. You don't have to make it sound nice.",
         },
       },
@@ -3187,7 +4287,7 @@ export const GROUP_VOICES = {
           read: "Esau looks at the stew, and everything else gets small. His birthright is far off, and the bowl is right there. Genesis says that he “despised his birthright,” and Hebrews 12:16 remembers him as the man who sold it “for a single meal.”\nJesus is hungry, too, and He doesn't pretend that He isn't. But His hunger doesn't get to decide. He remembers who His Father is and what His Father has said, and He waits.\nJesus' answer is the one to follow. The body's needs are real, and God made us with them. They just aren't good at giving orders. And Esau isn't the only one to learn from here. Jacob saw that his own brother was hungry, and he used it. A person who loves his brother feeds him first.",
         },
         live: {
-          try: "Before your next big decision, ask yourself if you've eaten, slept, and prayed. If you haven't, wait.",
+          try: "Before your next big decision, eat, sleep and pray. And if you see that someone near you is hungry or worn out, feed them, and don't ask for anything back.",
           pray: "Tell God what you want right now. Then ask Him to help you want what lasts.",
         },
       },
@@ -3242,7 +4342,7 @@ export const GROUP_VOICES = {
           read: "Esau was right that he had been wronged. The Bible never says that Jacob's lie was all right. But Esau feeds his anger until it becomes a plan. It's the thing that comforts him, and it could have cost him his brother and his own life as well.\nPaul knows about anger, too, but he puts a time limit on it. He says to feel it, not to sin because of it, and to let it go before it moves in.\nForgiving is the better way. It doesn't change what happened. It keeps what happened from deciding who you'll become. And this moment isn't the end for Esau. Twenty years later, in chapter 33, he sees Jacob coming, and he runs to meet him.",
         },
         live: {
-          try: "Write down one hurt that you keep going over. Under it, write one thing that God has forgiven you for.",
+          try: "Write down one hurt that you keep going over. Under it, write one thing that God has forgiven you for. When you're ready, pray for the person who hurt you.",
           pray: "Tell God honestly who hurt you. Ask Him to help you want something good for them, even if it's small.",
         },
       },
@@ -3293,7 +4393,7 @@ export const GROUP_VOICES = {
           read: "Laban sees what Jacob can do for him. He is glad to have him there, because his flocks are growing. When Jacob does well, Laban changes the terms.\nJesus sees the people themselves. His friends have done good work, and He is the one who notices that they haven't eaten. He doesn't tell them that the work doesn't matter. He tells them to stop for a while, and to do it with Him.\nHis is the voice to listen to. Rest isn't a prize for finishing everything, because the crowds never did stop coming. It's something that God offers to people He loves. And if other people work for you, or live with you, you can be the one who notices.",
         },
         live: {
-          try: "Choose one hour this week for real rest. Put it on the calendar, and tell somebody so that you'll keep it.",
+          try: "Put one hour of real rest on your calendar this week. Then give somebody else an hour, by taking on some of what they carry.",
           pray: "Tell God what is tiring you out. Ask Him to show you one thing that you can put down.",
         },
       },
@@ -3400,7 +4500,7 @@ export const GROUP_VOICES = {
           read: "Joseph and David were both men who loved God, and both of them faced something that they knew was wrong. The difference is in the small steps. David took one step closer each time. He looked, he asked, he sent, and each step made the next one easier.\nJoseph took steps in the other direction. He said no out loud. He stayed away from her. And when that wasn't enough, he ran, and it cost him his cloak, his job and his freedom.\nJoseph's is the better response. It didn't look brave, and it didn't go well for him at first. But “the LORD was with him,” even in prison. If you have been David in this story, his isn't over either. When he was faced with what he had done, he told God the truth, and God forgave him.",
         },
         live: {
-          try: "Pick one thing that pulls at you, and put some distance between you and it before you need to.",
+          try: "Put some distance between you and one thing that pulls at you. Think of who will be kept from hurt because you did.",
           pray: "Tell God about it plainly. Ask Him to show you the way out sooner next time.",
         },
       },
@@ -3447,7 +4547,7 @@ export const GROUP_VOICES = {
           read: "When Jacob talks to Pharaoh, he adds up the years, and they don't come to much. He isn't lying. They were hard. When he talks to his grandsons, he doesn't pretend that they weren't. He says that God has redeemed him “from all harm,” and you don't need that unless there has been some.\nThe psalm does the same thing. It says that God has shown him “many troubles and misfortunes,” and in the same breath it says that God will revive him.\nThe second way of telling it is the better one, because it's fuller. It leaves the pain in, and it puts the Shepherd in, too. Some of us aren't there yet. It took Jacob most of his life. But when he could see it, he used it to bless two boys.",
         },
         live: {
-          try: "Write down one hard time and one good time from your life. Under each, write where help came from.",
+          try: "Write down one hard time and one good time, and where help came from in each. Then tell one of them to somebody younger, as Jacob did.",
           pray: "Walk back through your life with God, one part at a time. Thank Him for one thing in each.",
         },
       },
@@ -3502,7 +4602,7 @@ export const GROUP_VOICES = {
           read: "A fresh start says, “I will.” I will do better, and this time I'll keep it up. In Ezekiel it is God who says, “I will.” I will wash you. I will give you a heart that can feel. I will be with you from the inside.\nThat's what Jesus is telling Nicodemus. Here is a good man, who knows a great deal and has tried hard, and what he needs is a gift. So does the woman at the well, and so do we. The better response is to stop trying to make ourselves new, and to come to God for it.\nIt doesn't mean that we do nothing. In Ezekiel, the people do walk in God's ways, but the new heart comes first. And we see Nicodemus again. In John 19, he comes to help bury Jesus, and he brings a costly gift with him.",
         },
         live: {
-          try: "If you make a New Year's resolution, write a prayer under it. Say what you're asking God to do.",
+          try: "If you make a New Year's resolution, write a prayer under it. Ask God to change how you love one person this year.",
           pray: "Read John 3:16 slowly, and put your own name in it. Thank Him for loving you first.",
         },
       },
@@ -3694,7 +4794,7 @@ export const GROUP_VOICES = {
           read: "Joseph had good reasons to hide at first. He didn't know yet if his brothers were safe. Not everyone needs to see our tears, and it isn't wrong to choose the time and the place.\nBut the private room couldn't heal anything between them. He washed his face, and he was alone again. When he finally weeps in front of them, the truth comes out with the tears. “I am Joseph!” He holds Benjamin, and he kisses every one of them. “And afterward his brothers talked with him.”\nAt the harbor, no one hides at all. These are grown men and church leaders, and they cry together and pray together. That's the better way when we have people we can trust. Tears that are shared don't take away the sorrow, but we aren't carrying it by ourselves.",
         },
         live: {
-          try: "When someone asks how you are this week, tell one safe person the true answer.",
+          try: "Tell one safe person how you really are this week. Then ask how they are, and stay for the true answer.",
           pray: "Tell God about something you've been holding in. You don't have to find good words for it.",
         },
       },
@@ -3788,7 +4888,7 @@ export const GROUP_VOICES = {
           read: "The man at the pool tells Jesus about the problem. Everything he says is probably true. He has been let down for a long time, and he may not have dared to hope any more. Bartimaeus has reasons to give up, too, and a crowd is telling him to be quiet. But when Jesus asks, he says what he wants.\nHis is the answer to follow. He doesn't explain, and he doesn't make it smaller to be safe. He asks.\nBut look at how kind Jesus is to the other man. He didn't answer the question, and he didn't even know who was talking to him. Jesus healed him anyway. So if “I want to” is more than you can say today, you can start with “I have no one to help me.” He will hear that, too.",
         },
         live: {
-          try: "Write one sentence that starts with “Jesus, I want …” Don't add a reason why it won't work.",
+          try: "Write one sentence that starts with “Jesus, I want …” Don't add a reason why it won't work. Then ask someone else what they need, and help if you can.",
           pray: "If you aren't sure that you want to change, tell Him that. Ask Him to help you want it.",
         },
       },
@@ -4167,10 +5267,10 @@ export const GROUP_VOICES = {
         side: {
           before: 5,
           title: "Carrying tomorrow, or receiving today",
-          read: "The people who kept the bread weren't greedy, as far as we're told. They may just have been afraid. But the bread wasn't made to be carried into tomorrow, and it went bad in their hands.\nJesus shows us the other way. We can plan, and work, and still leave tomorrow with the Father. He's already there.\nThat's the way to follow, and it's one that we learn slowly. God didn't give Israel one big pile of bread and tell them to stop worrying. He gave them a small, plain reason to trust Him, and then He did it again the next day. Trust can grow like that. If today is all that you can manage, that's all right. Today is what He gave you bread for.",
+          read: "The people who kept the bread weren't greedy, as far as we're told. They may just have been afraid. But the bread wasn't made to be carried into tomorrow, and it went bad in their hands.\nJesus shows us the other way. We can plan, and work, and still leave tomorrow with the Father. He's already there.\nThat's the way to follow, and it's one that we learn slowly. God didn't give Israel one big pile of bread and tell them to stop worrying. He gave them a small, plain reason to trust Him, and then He did it again the next day. Trust can grow like that. And when we aren't holding on to tomorrow so tightly, our hands are free to share what we have today.",
         },
         live: {
-          try: "Write down one worry with today's date on it. Look at it again in a month.",
+          try: "Write down one worry with today's date on it, and leave it with God. Then give someone what they need for today, such as a meal or a ride.",
           pray: "Open your hands. Name tomorrow's trouble, and give it to God. Then thank Him for three things from today.",
         },
       },
@@ -4217,7 +5317,7 @@ export const GROUP_VOICES = {
           read: "A prize goes to the one who has finished. If rest is a prize, most of us will never get it, because there's always something left to do.\nA gift comes from someone who loves you. God didn't say, “When you've built enough, you may stop.” He put the day there first, and He gave it to the servant just the same as to the master.\nA gift is the way that Jesus sees it, too, and it's the way to follow. Christians don't all agree about which day to keep, or how. Paul tells us not to judge each other over it (Colossians 2:16). But all of us have bodies that God made to need rest, and a Lord who says, “Come to Me.” When we stop, we're telling the truth about who holds the world up. It isn't us.",
         },
         live: {
-          try: "Pick two hours this week with nothing to finish. Decide now what you'll leave alone.",
+          try: "Pick two hours this week with nothing to finish. Then help someone else to have some rest, too, as God did for the servants.",
           pray: "Tell God what you're afraid will fall apart if you stop. Ask Him to hold it for you.",
         },
       },
@@ -4263,7 +5363,7 @@ export const GROUP_VOICES = {
           read: "Jonah had a reason to be angry. Nineveh had done real evil. But he sat down with his anger and kept it company, until he was “angry enough to die” over a plant. It didn't hurt Nineveh at all. It was hurting him.\nGod had more reason to be angry than Jonah did. He had seen everything that Nineveh did, and everything that Israel did with that calf. He doesn't call it nothing. He says that the guilty won't go unpunished. And still He is slow. He asks questions. He gives people time to turn around.\nHis is the way to follow. Being slow to anger doesn't mean that you have to pretend that you weren't hurt, or go back to someone who isn't safe. It means that anger doesn't get to drive.",
         },
         live: {
-          try: "The next time you feel it rising, step away and breathe out slowly ten times before you answer.",
+          try: "The next time you feel it rising, breathe out slowly ten times. Then ask the other person one question before you answer.",
           pray: "Tell God whom you're angry with, and why. Then thank Him that He has been slow to anger with you.",
         },
       },
@@ -4419,23 +5519,50 @@ export const GROUP_VOICES = {
       },
     },
     "NUM.14": {
-      outside: {
-        title: "It only took one other",
-        read: "Ten men say that it can't be done, and two say that it can. In a well-known experiment, Solomon Asch showed students some lines and asked which two matched. It was easy. But everyone else in the room was in on it, and gave a wrong answer on purpose. About three out of four students went along with them at least once.",
-        more: "Many said later that they'd known better and hadn't wanted to look foolish. Then Asch had one other person in the room tell the truth. Going along fell from about a third of the time to about one in twenty. Caleb speaks up alone at first (13:30). In 14:6, Joshua is standing next to him. The crowd still doesn't listen. But neither of the two has to say it by himself.",
-        by: "Saul McLeod is a psychologist who writes for students.",
-        from: [
-          {
-            who: "Saul McLeod, Simply Psychology, updated September 21, 2026",
-            url: "https://www.simplypsychology.org/asch-conformity.html",
-          },
+      guide: {
+        heading: "The whole person",
+        at: "NUM.13",
+        verses: "25-33",
+        title: "Grasshoppers",
+        quote: "We seemed like grasshoppers in our own sight, and we must have seemed the same to them!",
+        read: "The camp finally moves, and almost at once people begin to complain. First it's about how hard life is. Then it's about the food. “Who will feed us meat?” And it spreads from tent to tent, until Moses tells God that he can't carry them any more.\nThen his own sister and brother start talking about him.\nIn chapter 13, twelve men go to look at the land. They all see the same grapes and the same walls. Two of them say that God can do it. Ten of them say that it's hopeless. By night the whole camp is crying, and they want to go back to Egypt.\nFear did that. It went from ten people to hundreds of thousands in a day. God forgives them when Moses prays. But they'd refused to trust Him, after all that He had done, and those grown-ups won't go in.\nCaleb stood there and said something else.\nThis study compares passing on fear with passing on faith. As you read, notice how feelings travel.",
+        asks: [
+          ["Look closely", "Read Numbers 13:25–33. What do all the men agree on, and where do Caleb and the others part?"],
+          ["Mind", "The ten men felt like grasshoppers. How does the way we see ourselves change what we think we can do?"],
+          ["Think it through", "Why does one worried person often worry a whole room?"],
+          ["Compare", "What does Paul say in Philippians 2 that people will see in those who don't complain or argue?"],
+          ["Your own life", "What do people usually catch from you when things get hard?"],
+          ["Pull it together", "Who will be near you tomorrow, and what would you like them to catch?"],
         ],
+        outside: {
+          before: 3,
+          title: "The actor in the meeting",
+          read: "Sigal Barsade wanted to find out if feelings can be caught, like a cold. She asked groups of students to decide how to share out some bonus money. In each group there was a drama student named Rick. He asked for the same things each time, but he acted in a different mood.",
+          more: "When Rick was gloomy or cross, the others became like him, and they didn't work together so well. When he was calm and warm, so were they, and they cooperated.\nAfterward she asked them what had made the difference. They gave all kinds of reasons. Nobody mentioned anyone's mood. They'd caught it, and they didn't know.\nIt was a small study, with only four groups on the video that the magazine describes. But most of us have felt it at the dinner table.\nAnd look at the good news in it. The kind mood spread just as well as the bad one.\nCaleb didn't say that the giants weren't real. He let people see someone who trusted God. They didn't catch it that day. They talked of stoning him. But God said that Caleb had “a different spirit” (Numbers 14:24). We bring something into every room that we walk into, and it can be a way to love the people there.",
+          from: [
+            {
+              who: "Marina Krakovsky, Wharton Magazine, Spring 2006",
+              url: "https://magazine.wharton.upenn.edu/issues/spring-2006/when-feelings-go-to-work/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "PHP.2",
+          verses: "12-18",
+          title: "Lights in the world",
+          read: "Paul is writing from prison, and he doesn't know if he'll live. He has plenty to complain about.\n“Do everything without complaining or arguing,” he tells his friends. He's thinking of more than good manners. If they live like that, they'll “shine as lights in the world.”\nHe tells them where it comes from, too. “It is God who works in you.” They aren't being asked to fake it.\nThen he says how he is. He may be about to lose his life. “I am glad and rejoice with all of you. So you too should be glad and rejoice with me.”\nYou can almost feel it spreading.",
+        },
+        side: {
+          before: 5,
+          title: "Passing on fear, or passing on faith",
+          read: "Ten men told the truth about the walls, and they left God out. Caleb saw the walls, too, and he put God back in. That's the way to follow.\nIt doesn't mean putting on a happy face. Moses told God, “It is too burdensome for me,” and God didn't scold him. He gave him seventy people to help. So tell God how you really are, and tell a friend who can carry it with you.\nIf you live with anxiety, you haven't let God down, and you aren't a danger to other people. Getting help for it is a brave thing to do.\nBut most of us could be a little more careful about what we hand on. Jesus said to frightened friends, “Peace I leave with you; My peace I give to you” (John 14:27). He gives us something worth catching.",
+        },
+        live: {
+          try: "Before you go into a room today, stop at the door and ask God for peace. Then bring it in with you.",
+          pray: "Tell God your worry first. Ask Him to help you to bring hope to one worried person.",
+        },
       },
-      asks: [
-        ["Mind", "When have you gone along with something you didn't believe? What would have helped you to say so?"],
-        ["Look closely", "All twelve saw the same land. Compare 13:27–33 with 14:6–9. What do the two of them count on that the ten never mention?"],
-      ],
-      live: "When someone says a true thing that isn't popular this week, let them know that you agree.",
     },
     "DEU.16": {
       at: "DEU.15",
@@ -4543,7 +5670,7 @@ export const GROUP_VOICES = {
           read: "We like to tell each other, “It'll be fine.” We mean it kindly. But sometimes it isn't fine, and then that kind of hope has nothing left to stand on.\nThe man in Lamentations couldn't say that it would be fine. He said that God was faithful. Paul says the same thing. We don't have to guess whether God loves us by how our week is going. He showed it already, when Christ died for us, when we had done nothing to deserve it.\nThat's the hope to follow. It can sit in a hospital room. It can cry. It doesn't have to be cheerful, and it doesn't have to be strong every day.\nIf you can't find any hope of your own this morning, borrow these words. Somebody wrote them among the ruins, and they held.",
         },
         live: {
-          try: "Put Lamentations 3:22–23 beside your bed, and read it before you look at anything else tomorrow morning.",
+          try: "Read Lamentations 3:22–23 first thing tomorrow. Then send it to someone who's having a hard time hoping.",
           pray: "Tell God where you've lost hope. Then say one thing that you know is true about Him.",
         },
       },
@@ -4595,23 +5722,51 @@ export const GROUP_VOICES = {
       },
     },
     "HEB.4": {
-      outside: {
-        title: "They'll be gladder than you think",
-        read: "Hebrews 3:13 says to exhort one another daily: to urge and encourage each other. Why don't we? Amit Kumar and Nicholas Epley had people write a letter of thanks to someone who had touched their lives. First the writers guessed how it would go. Then the researchers asked those who got the letters.",
-        more: "The writers guessed wrong. They thought it would be more awkward than it was. They didn't expect the other person to be so surprised, or so happy. They worried about finding the right words, while the people who read them cared mostly about the warmth. If we wait until we can say it well, somebody goes without it. “Daily, as long as it is called today,” says Hebrews.",
-        by: "Sandra Jones reported this for the University of Chicago.",
-        from: [
-          {
-            who: "Sandra M. Jones, University of Chicago News, September 5, 2018",
-            url: "https://news.uchicago.edu/story/people-underestimate-value-sending-letters-appreciation",
-          },
+      guide: {
+        heading: "The whole person",
+        at: "HEB.4",
+        verses: "14-16",
+        title: "He knows what it's like",
+        quote:
+          "Let us then approach the throne of grace with confidence, so that we may receive mercy and find grace to help us in our time of need.",
+        read: "Nobody knows who wrote Hebrews. It was written to believers who were getting tired, and they were in danger of drifting.\nThe writer wants them to look at Jesus. In chapter 1 He made the universe, and He holds it all together. In chapter 2 He became a human being like us, with flesh and blood. He suffered and died, to set us free from the fear of death. In chapter 3 He's greater than Moses. The writer warns us not to harden our hearts, as Israel did in the wilderness, and in chapter 4 he says that God still has a rest for His people. God's word sees all the way into us. Nothing is hidden.\nYou might expect the next line to say, “So be afraid.” It says to come closer. Our high priest has been tempted in every way that we are, and He never sinned.\nThis study compares hiding our weakness from God with bringing it to Someone who understands. As you read, notice what we're told that we'll find there.",
+        asks: [
+          ["Look closely", "Read Hebrews 4:14–16. What does it say about Jesus, and what does it tell us to do because of it?"],
+          ["Body and mind", "Where in your body do you notice it when you're trying to hold everything together by yourself?"],
+          ["Think it through", "Why is it easier to talk to someone who's been through the same thing?"],
+          ["Compare", "What does Jesus say to His friends in the garden, and what does He ask His Father?"],
+          ["Your own life", "What have you been keeping away from God because you thought that you should be stronger by now?"],
+          ["Pull it together", "How would you pray about it if you were sure that Jesus understood?"],
         ],
+        outside: {
+          before: 3,
+          title: "Two people waiting to give a speech",
+          read: "Few things scare people as much as giving a speech. So researchers used one to study stress. They had 52 young women get ready to speak in front of a camera. First, each one sat with a partner, and the two of them talked about how they felt. The researchers measured cortisol, which goes up in our bodies when we're under stress.",
+          more: "Some of the pairs felt much the same way about what was coming, and some didn't. When a woman's partner felt the way she did, her body showed less stress.\nSarah Townsend and her team found that being with someone “in a similar emotional state” can protect us from some of the strain.\nIt was one small study of college women, so we shouldn't make too much of it. But most of us have felt it. A friend who says “I know” helps in a way that good advice can't.\nHebrews says something like that about Jesus, and a great deal more. He doesn't only feel sorry for us from far away. He's been hungry and tired and tempted, and deeply distressed. And unlike a partner in a study, He isn't as helpless as we are. He understands, and He's also on the throne, where the help is.",
+          from: [
+            {
+              who: "USC Marshall School of Business, January 29, 2014",
+              url: "https://www.eurekalert.org/news-releases/538752",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MAT.26",
+          verses: "36-46",
+          title: "Keep watch with Me",
+          read: "It's late, and Jesus knows what's coming. He takes three of His friends into a garden, and He doesn't hide how He is. “My soul is consumed with sorrow to the point of death. Stay here and keep watch with Me.”\nHe goes a little farther and falls on His face. “My Father, if it is possible, let this cup pass from Me. Yet not as I will, but as You will.”\nHe comes back, and they're asleep. It happens three times.\nHis friends couldn't stay awake with Him. He prayed, and He prayed again. Then He got up and went to meet the people who were coming for Him.",
+        },
+        side: {
+          before: 5,
+          title: "Keep it hidden, or come closer",
+          read: "We might think that God wants to see us only when we've pulled ourselves together. But Hebrews has just said that He sees everything already. There's nothing left to hide, so we may as well come.\nJesus came to His Father with His face on the ground. He told Him what He wanted, and then He trusted Him. That's the way to follow.\nComing with confidence doesn't mean that we feel brave. It means that we know who's there. The word that He gives us is “mercy.” He was tempted and didn't sin, so He can help us when we're tempted, and He died for the times when we did.\nHe gives us each other, too. If you're carrying something heavy, let a person sit with you. If you can't cope, tell a doctor or a counselor.",
+        },
+        live: {
+          try: "Say out loud to Jesus the thing that you usually leave out of your prayers. Then listen to someone as gently as He listens to you.",
+          pray: "Come as you are. Tell Him where you're weak, and ask Him for mercy, and for help today.",
+        },
       },
-      asks: [
-        ["Heart", "What stops you when you think of something kind to say and don't say it?"],
-        ["Look closely", "In 3:12–13, what is the danger if nobody encourages us? How would you tell encouraging someone from flattering them?"],
-      ],
-      live: "Write three lines of thanks to somebody, and send them before you can polish them.",
     },
     "1SA.20": {
       outside: {
@@ -4836,7 +5991,7 @@ export const GROUP_VOICES = {
           read: "We'd like to be patient by Friday. When it doesn't happen, we either pretend, or we quit.\nThe tree does neither one. It stays by the water. It can't make a pear by trying harder, but it can keep its roots where the water is.\nThat's the way to follow. Paul doesn't say “produce the fruit of the Spirit.” He says to walk by the Spirit, and to keep sowing. God does the growing. Our part is to stay close to Him, today and again tomorrow, and to help somebody else carry what is heavy for them. “In due time we will reap a harvest,” he says, “if we do not give up.” If you can't see much yet, it may only be winter.",
         },
         live: {
-          try: "Pick one small thing to do with God each day this month, at the same time of day. If you miss a day, just begin again the next one.",
+          try: "Pick one small thing to do with God each day this month, and one small kindness to go with it. If you miss a day, begin again the next one.",
           pray: "Read the nine words in Galatians 5:22–23 slowly. Ask the Spirit to grow one of them in you.",
         },
       },
@@ -5147,7 +6302,7 @@ export const GROUP_VOICES = {
           read: "Most of us don't decide to leave God out. The day fills up, and we mean to get to Him later. By the time that later comes, we're worn out.\nThe woman in Shunem didn't leave it to chance. She made a room, and she put a lamp in it. Israel put God's tent in the middle of the camp.\nThat's the way to follow. It doesn't have to be a big room or a long time. A chair, ten minutes and a phone in the kitchen will do.\nAnd if you have small children, or you're looking after someone day and night, please don't hear this as one more thing that you've failed at. God is the one who wanted to be near. He told Israel, “I will meet with you there.” Making room isn't how we earn it. It's how we say, “Come in.”",
         },
         live: {
-          try: "Choose one chair or corner. Put your Bible there tonight, and leave your phone in another room for ten minutes.",
+          try: "Spend ten minutes with God in one chair, with your phone in another room. Then make room for a person: ask somebody in this week.",
           pray: "Sit there and say, “Lord, there's room for You here.” Then tell Him what is on your mind.",
         },
       },
@@ -5386,7 +6541,7 @@ export const GROUP_VOICES = {
           read: "We can know every fact about Leviticus and never come near to God. We can sing on Sunday and be planning lunch. James says that hearing is only the beginning.\nThe person at the altar couldn't stay far off. God was asking for all of him.\nThat's the way to follow, though we don't bring animals now. John the Baptist looked at Jesus and said, “Look, the Lamb of God, who takes away the sin of the world!” (John 1:29). He gave His body for us, once. We can't add to that.\nBut we can answer Him with all that we are. We can kneel, or sing out loud, or carry a meal to somebody. If your body is sick or tired, He knows that, too, and a whispered prayer is enough. Jesus said to love God with all your heart, soul, mind and strength (Mark 12:30).",
         },
         live: {
-          try: "Write out one Bible verse by hand today, slowly. Then do one thing that it says.",
+          try: "Write out one Bible verse by hand today, slowly. Then do one thing that it says for somebody else.",
           pray: "Pray with your body as well as your words. Kneel, or open your hands, and offer God this whole day.",
         },
       },
@@ -5435,7 +6590,7 @@ export const GROUP_VOICES = {
           read: "Nadab and Abihu treated something holy as if it were ordinary. We aren't told that their minds were clouded, or what they were thinking. Daniel had thought about it ahead of time, and he knew what he would say when the plate came.\nHis way is the one to follow. We aren't earning anything from God by being awake. He hears tired people, and He hears people in tears. But He's worth more than the last two minutes of the day.\nSo take care of the mind that He gave you. Rest, if you can. If wine, or anything else, has a hold on you, you don't have to fight it alone. Tell a doctor or someone you trust today. It isn't shameful to ask.\nGod doesn't only want us to be careful. He wants us there. “Draw near to God, and He will draw near to you” (James 4:8).",
         },
         live: {
-          try: "Choose the time of day when your mind is clearest, and give God ten minutes of it tomorrow. Go to bed a little earlier tonight, if you can.",
+          try: "Give God ten minutes tomorrow, when your mind is clearest. Then give one person your whole attention, with nothing else in your hands.",
           pray: "Ask God to show you what clouds your mind. Thank Him that He listens, even when you're tired.",
         },
       },
@@ -5528,8 +6683,821 @@ export const GROUP_VOICES = {
           read: "Some of us have been forgiven, and we still go out to the wilderness to look for the goat. It feels like the humble thing to do. But the goat was meant to be gone.\nIsrael did this every year, because it was never quite finished. Then Jesus came, and He did it once. The Bible says that He came “to do away with sin by the sacrifice of Himself” (Hebrews 9:26).\nSo believe Him. That's the way to follow. We say what we did, and we make it right if we can. Then we leave it where He put it.\nIf the thought comes back, that doesn't mean that you aren't forgiven. Tell it where the goat went. And if a weight won't lift for a long time, tell someone who can help you, such as a pastor or a counselor.",
         },
         live: {
-          try: "Write down one thing that God has forgiven. Read Micah 7:19 over it, and then tear it up and throw it away. The paper doesn't take it away. Jesus already has.",
+          try: "Write down one thing that God has forgiven, read Micah 7:19 over it, and throw the paper away. Jesus has already taken the sin. Then let go of something small that you've held against somebody.",
           pray: "Put your hand on your heart and name what you did. Then thank Jesus that He has carried it away.",
+        },
+      },
+    },
+    "LEV.25": {
+      guide: {
+        heading: "The whole person",
+        at: "LEV.23",
+        verses: "33-44",
+        title: "Told to rejoice",
+        quote: "And you are to rejoice before the LORD your God for seven days.",
+        read: "These chapters begin with rules for the priests. Some are hard to hear. A priest with a physical defect couldn't serve at the altar, though he could still eat the holy food with the others. In chapter 24 a man curses God's name, and he's put to death by stoning. God says to give the same justice to everyone, whether born in Israel or not.\nBut in the middle, God hands Israel a calendar. Every seventh day, they rest. Through the year there are feasts. On one day they humble themselves, and atonement is made for their sins. Another feast lasts a week, when the harvest is in, and God tells them to build huts out of branches and be glad.\nIn chapter 25 even the land rests every seventh year. In the fiftieth year, the Jubilee, land goes back to its family, and Israelites who sold themselves go free. The law still let them buy slaves from other nations and keep them for life, which is hard for us to read.\nThis study compares hurrying past God's gifts with stopping to celebrate them. As you read, notice what the people do with their hands, and what they're to remember.",
+        asks: [
+          ["Look closely", "Read Leviticus 23:33–44. What do the people do for that week, and what is it meant to help them remember?"],
+          ["Body", "How do food, rest and being outdoors change the way that you feel about a day?"],
+          ["Think it through", "Why might people need to be told to rejoice?"],
+          ["Compare", "In Nehemiah 8, how does the day change from weeping to joy, and who gets a share of the food?"],
+          ["Your own life", "What good thing from God have you hurried past lately?"],
+          ["Pull it together", "How could you make room for joy in a week that has hard things in it, too?"],
+        ],
+        outside: {
+          before: 3,
+          title: "What makes a celebration",
+          read: "Is a party good for you? Some researchers in business schools spent several years on that question, with thousands of people. They found that a celebration did the most good when it had three things. People were together. They had something to eat or drink. And they stopped on purpose to mark something good that had happened.",
+          more: "When all three were there, people felt more sure that others would be there for them if they needed help. Researchers call that social support. Other studies have linked it with less worry and sadness, and with longer life.\nMany parties have the first two. Kelley Wight, one of the researchers, says that the third is the key. Somebody has to say out loud what we're glad about.\nThey noticed something else. People who had felt that support were more willing to give their time or money to others.\nNow look at Israel's feast. They were together. They had the harvest to eat. And they sat in huts made of branches, so that their children would know how God had brought them out of Egypt.\nGod didn't need a study to know what people are like. But the biggest part of the feast isn't in the study at all. They were to rejoice “before the LORD.” He was the reason for it, and He was there.",
+          from: [
+            {
+              who: "Indiana University, December 21, 2022",
+              url: "https://news.iu.edu/live/news/28107-more-than-fun-and-games-celebrations-can-benefit",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "NEH.8",
+          verses: "8-17",
+          title: "Go and eat what is rich",
+          read: "God's people have come home from Babylon, and the wall around Jerusalem is built again. Ezra reads God's Law out loud, and others help the people to understand it. They begin to cry.\nBut Nehemiah and the others tell them that today isn't a day for tears. “Go and eat what is rich, drink what is sweet, and send out portions to those who have nothing prepared.” Then comes a line that many people love. “The joy of the LORD is your strength.”\nThe next day they find the part about the huts. So they go out to the hills and bring back branches. They build them on their roofs and in their yards, “and there was great rejoicing.”",
+        },
+        side: {
+          before: 5,
+          title: "Hurry past, or stop and be glad",
+          read: "It's easy to treat joy as something for later, when the work is done and nothing is wrong. Israel's feast came every year, whether the year had been easy or not.\nGod wasn't telling them to pretend. There was a day for repentance, too. In Nehemiah's time, people cried first, and nobody said that it was wrong to care about their sins. But there was a time to dry their eyes.\nStopping to be glad is the way to follow. We eat something good, share it with someone who has none, and say who gave it. It's a kind of trust, too. We can put our work down, because God doesn't put His down.\nAnd if you can't feel glad right now, you can still come and sit with those who can. Paul said to “rejoice in the Lord always” (Philippians 4:4). He wrote it as a prisoner.",
+        },
+        live: {
+          try: "Eat a meal with somebody this week, and mark one good thing that God has done. Say it out loud before you eat.",
+          pray: "Tell God one thing that you're glad about, and one that you're sad about. Thank Him that He's there for both.",
+        },
+      },
+    },
+    "LEV.27": {
+      at: "LEV.26",
+      guide: {
+        heading: "The whole person",
+        at: "LEV.26",
+        verses: "40-45",
+        title: "The road back",
+        quote:
+          "Yet in spite of this, when they are in the land of their enemies, I will not reject or despise them so as to destroy them and break My covenant with them; for I am the LORD their God.",
+        read: "Leviticus is nearly over, and God lays two roads in front of Israel. If they listen to Him, there will be rain and bread and peace. “I will walk among you and be your God,” He says.\nIf they won't listen, God says that He Himself will act against them, and more each time they refuse to turn back. He'll send sickness and fear, and their enemies will win. There will be hunger so terrible that people eat their own children. In the end they'll lose the land. These words were for Israel, in the covenant that God made with them. They aren't a way to work out why somebody we know is sick or poor.\nThen, when it seems that there's nothing left, the chapter turns. Even there, far from home, they can confess what they've done. God will remember His promise.\nChapter 27 is about gifts and people that were promised to God, and how much silver was to be paid for each.\nThis study compares giving up after we've failed with turning around and going back to God. As you read, look for what the people do, and what God does.",
+        asks: [
+          ["Look closely", "Read Leviticus 26:40–45. What do the people need to do, and what does God say that He will and won't do?"],
+          ["Mind", "When you've done something wrong, what do you tell yourself about it?"],
+          ["Think it through", "Why might someone who has slipped once decide to keep going the wrong way?"],
+          ["Compare", "In Hosea 14, what words does God give the people to say, and what does He promise?"],
+          ["Your own life", "Where have you been thinking that it's too late to turn around?"],
+          ["Pull it together", "What is God like, if this is what He says to people who have broken everything?"],
+        ],
+        outside: {
+          before: 3,
+          title: "After the doughnut",
+          read: "Researchers who studied dieting noticed something. Somebody would eat one thing that they'd meant not to eat. Then they'd decide that they had ruined it, and eat a lot more. The first slip did very little. It was what they told themselves afterward that did the harm.",
+          more: "So some researchers tried an experiment. They asked a group of women to eat a doughnut. Then they told some of them not to be too hard on themselves about it. They said nothing like that to the others. After that, everyone was given bowls of candy, and could have as much as they wanted.\nYou might think that the ones who'd been treated kindly would eat more. They ate less than half as much as the others.\nIt isn't only about food. Paula Davis, who writes about the study, quotes the psychologist Kelly McGonigal. After any slip, she says, guilt and shame can make us feel hopeless, and then we do more of the very thing that we were sorry for.\nA doughnut isn't a sin, and being kind to ourselves can't forgive one. What Israel did was serious, and God said so. But He knows what hopelessness does to people. So before they ever failed, He told them that there was a way back. Hope is what gets a person to turn around.",
+          from: [
+            {
+              who: "Paula Davis, Psychology Today, January 31, 2017",
+              url: "https://www.psychologytoday.com/us/blog/pressure-proof/201701/how-the-what-the-hell-effect-impacts-your-willpower",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "HOS.14",
+          verses: "1-7",
+          title: "Words to bring with you",
+          read: "Hundreds of years later, Israel has done just what Leviticus warned about. They've gone after idols and trusted in other nations. Most of Hosea's book is about how much it has hurt God, and what's coming because of it.\nBut the last chapter opens with an invitation. “Return, O Israel, to the LORD your God, for you have stumbled by your iniquity.”\nGod even tells them what to say. “Take away all our iniquity and receive us graciously.” They don't have to find the right words by themselves.\nAnd He tells them what He'll say. “I will heal their apostasy; I will freely love them.” He'll be like the dew, and they'll bloom like a lily.",
+        },
+        side: {
+          before: 5,
+          title: "It's ruined, or I can turn around",
+          read: "“I've already ruined it” feels true when we've failed. It can even feel honest. But it keeps us going the wrong way.\nGod's way is different, and it's the one to follow. He doesn't say that it was nothing. He asks His people to say what they did, and to make it right. Then He says, “I will remember My covenant.” The hope was in His promise, not in how well they'd done.\nIn Jesus, God has made that promise even plainer. “If we confess our sins, He is faithful and just to forgive us our sins and to cleanse us from all unrighteousness” (1 John 1:9).\nSo the best time to turn around is as soon as you notice. If something has a hold on you, such as drinking or drugs, you don't have to fight it alone. Tell someone you trust, and let a doctor or counselor help.",
+        },
+        live: {
+          try: "If you slip this week, say so to God right away. Then do the next right thing for somebody else, however small it is.",
+          pray: "Use Hosea's words. “Take away all our iniquity and receive us graciously.” Then thank God that He hasn't given up on you.",
+        },
+      },
+    },
+    "HEB.7": {
+      guide: {
+        heading: "The whole person",
+        at: "HEB.5",
+        verses: "11-14",
+        title: "Time for solid food",
+        quote: "But solid food is for the mature, who by constant use have trained their senses to distinguish good from evil.",
+        read: "In these chapters the writer says that Jesus is our high priest forever. He reaches back to Genesis for a man named Melchizedek, who was both a king and a priest. Jesus is a priest like that, not from Aaron's family, and He'll never die or need to be replaced.\nThen he stops in the middle. He has more to say, and his readers aren't ready. They've believed for a long time. By now they should be teaching others, and they still need to be fed like babies.\nChapter 6 gives a serious warning. If people who have tasted God's goodness and shared in the Holy Spirit fall away, it's “impossible” for them “to be restored to repentance.” Christians have long read it in different ways. Some believe that it's about people who truly belonged to Christ and left Him. Others believe that such people had never really known Him. Others think that it's about believers who are disciplined, but not lost.\nBut he doesn't end there. “We are convinced of better things in your case.” God's promise is an anchor for the soul.\nThis study compares staying where we started with going on to grow. As you read, notice how he says that people grow up.",
+        asks: [
+          ["Look closely", "Read Hebrews 5:11–14. What's the trouble with these readers, and how do people become mature?"],
+          ["Mind", "What's the last new thing that you worked hard to learn, and what was the beginning like?"],
+          ["Think it through", "How could a person be a Christian for many years and stop growing?"],
+          ["Compare", "What does the boy Jesus do in the temple, and what does Luke say about Him in the last verse?"],
+          ["Your own life", "Which part of following Jesus have you been leaving to other people?"],
+          ["Pull it together", "What would going on, one step past where you are, look like for you?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Three new things at once",
+          read: "Are some people too old to learn? Rachel Wu, a psychologist in California, wanted to find out. Her team invited people between the ages of 58 and 86 to take classes, and not only one. They took three or more at the same time, for about fifteen hours a week. They could learn Spanish, or drawing, or music, or how to use an iPad.",
+          more: "Babies and children learn many things at once, she says. What if older people lived that way for a while?\nAfter about six weeks, they did much better on tests of memory and attention. Their scores were like those of people thirty years younger. Another group that took no classes didn't change.\nIt was only one study, and scores on a test aren't everything. Fifteen hours a week is a lot, too. But these people had put themselves back at the beginning, where you make mistakes, and they'd kept at it.\nThat's how Hebrews says we grow. It doesn't say that time does it. It says “by constant use.” Somebody can sit in church for forty years and still be on milk. And somebody who's eighty can start today to use what God has given.",
+          from: [
+            {
+              who: "John Warren, University of California, Riverside, July 17, 2019",
+              url: "https://news.ucr.edu/articles/2019/07/17/older-adults-daunted-learning-new-task-learn-three",
+            },
+            {
+              who: "On Hebrews 6: Four Views on the Warning Passages in Hebrews, edited by Herbert Bateman (2007), a review from Dallas Theological Seminary",
+              url: "https://voice.dts.edu/review/herbert-w-bateman-iv-four-views-on-the-warning-passages-in-hebrews/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.2",
+          verses: "41-52",
+          title: "Listening and asking",
+          read: "Jesus is twelve. His family has been to Jerusalem for Passover, and they've started for home. After a day they find that He isn't with them. It takes three days to find Him.\nHe's in the temple, “sitting among the teachers, listening to them and asking them questions.” Everybody is amazed at how well He understands.\nHis mother tells Him how worried they've been. “Did you not know that I had to be in My Father's house?” He says. Then He goes home with them, and He obeys them.\nLuke finishes with this. “And Jesus grew in wisdom and stature, and in favor with God and man.”",
+        },
+        side: {
+          before: 5,
+          title: "Stay on milk, or go on",
+          read: "Milk isn't bad. Everyone starts there, and a new believer should have plenty of it. The trouble comes when we decide that it's enough.\nThink about it. God's own Son sat and listened and asked questions, and Luke says that He grew. If He did, we don't need to be ashamed of being learners.\nGoing on is the way to follow. We read a little more than we did before. We ask what we don't understand. We practice telling right from wrong in small things, so that we're ready for bigger ones.\nAnd we aren't holding ourselves up while we do it. The anchor is in Jesus, who “always lives to intercede” for us (Hebrews 7:25). A child who's learning to walk falls down a lot, and nobody sends him away.",
+        },
+        live: {
+          try: "Pick one part of the Bible that has always puzzled you. Spend fifteen minutes on it, and then share what you find with someone else who's learning.",
+          pray: "Ask God to show you your next step. Thank Him that Jesus is praying for you while you learn.",
+        },
+      },
+    },
+    "HEB.13": {
+      guide: {
+        heading: "The whole person",
+        at: "HEB.12",
+        verses: "1-13",
+        title: "Eyes on the finish",
+        quote:
+          "Let us fix our eyes on Jesus, the author and perfecter of our faith, who for the joy set before Him endured the cross, scorning its shame, and sat down at the right hand of the throne of God.",
+        read: "The people who first heard this letter had been hurt for their faith. They'd been insulted, and some of them had lost what they owned. They were tired.\nSo in chapter 11 the writer calls up the people who had trusted God before them. Abel, Noah, Abraham, Sarah, Moses and Rahab are there, and many more. Some of them won great victories. Others were beaten and killed. None of them received in this life all that God had promised.\nThen he pictures a race. Those people are all around us, like a crowd. We're to throw off whatever weighs us down, and “the sin that so easily entangles,” and run with our eyes on Jesus.\nHe talks about discipline, too. God trains us as a father trains his children. It hurts now, he says, and it bears good fruit later. That doesn't mean that every pain is a punishment. He also warns them not to refuse the One who is speaking.\nIn chapter 13 he says how to live in the meantime. Welcome strangers. Remember prisoners. Be faithful in marriage. Be content.\nThis study compares looking at everything that's hard with looking at Jesus. As you read, notice what He was looking at.",
+        asks: [
+          ["Look closely", "Read Hebrews 12:1–3. What are we told to put off, and where are we told to look?"],
+          ["Body", "What does being worn out do to your thoughts and your faith?"],
+          [
+            "Think it through",
+            "The verse says that Jesus endured the cross for “the joy set before Him.” How can joy that's ahead help a person now?",
+          ],
+          ["Compare", "What is Peter looking at when he walks on the water, and what is he looking at when he sinks?"],
+          ["Your own life", "What takes your eyes off Jesus most often?"],
+          ["Pull it together", "What would help you to take the next step, even if you can't see the end yet?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The cone at the end of the gym",
+          read: "Can where you look change how hard it feels? Emily Balcetis and her team at New York University put weights on people's ankles and asked them to walk across a gym. At the other end was a traffic cone. Some were told to keep their eyes on the cone. The others were told to glance at it and look around them, too.",
+          more: "The ones who kept their eyes on the cone thought that it was closer. They judged it to be 28 percent nearer. They walked 23 percent faster, too, and they said afterward that it hadn't been as tiring.\nThe weights were just as heavy for both groups, and the gym was just as long. What changed was where they looked.\nIt was a short walk with 73 people, so it can't tell us everything about hard times. Grief and sickness aren't ankle weights, and nobody gets through them just by looking the right way.\nBut runners will tell you that it helps to look up, and that's the picture in Hebrews. The writer doesn't say that the road is short, or that nothing is heavy. He tells us to put down what we can, and to look at Jesus. And He's more than a mark at the end. He has run it already, and He helps us while we run.",
+          from: [
+            {
+              who: "New York University, October 1, 2014",
+              url: "https://www.eurekalert.org/news-releases/613543",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MAT.14",
+          verses: "22-33",
+          title: "When he saw the wind",
+          read: "It's the middle of the night, and the disciples are in a boat, fighting the wind. They see somebody walking on the water, and they scream. “Take courage! It is I,” Jesus says.\nPeter asks if he can come. “Come,” says Jesus, and Peter climbs out and walks on the water toward Him.\n“But when he saw the strength of the wind, he was afraid.” He starts to sink. The wind had been blowing the whole time. “Lord, save me!” he cries.\nJesus reaches out “immediately” and takes hold of him. He asks him why he doubted. They climb into the boat, and the wind dies down.",
+        },
+        side: {
+          before: 5,
+          title: "The wind, or His face",
+          read: "Peter wasn't wrong about the wind. It was strong. The people in Hebrews weren't imagining their troubles, either. Nobody is asking us to pretend.\nBut we can look at a trouble until it's all that we can see. Or we can look at it, and then look up at Jesus.\nLooking to Him is the way to follow. We do it when we read about Him, and pray, and sing, and when we talk with people who love Him. We'll look away, as Peter did, and we can look back again.\nWhat if you're already sinking? Peter's prayer had three words in it. Jesus didn't wait for a better one.\nIf you're so tired that you can't go on, tell someone today. The chapter also speaks of “weak knees,” and it says to help each other.",
+        },
+        live: {
+          try: "Take a ten-minute walk, if you're able, and talk to Jesus. Ask someone who's worn out to come with you, or pray for them by name.",
+          pray: "Pray what Peter prayed, “Lord, save me!” Then tell Jesus what the wind is like where you are.",
+        },
+      },
+    },
+    "PSA.4": {
+      guide: {
+        heading: "The whole person",
+        at: "PSA.4",
+        verses: "1-8",
+        title: "When you can't sleep",
+        quote: "I will lie down and sleep in peace, for You alone, O LORD, make me dwell in safety.",
+        read: "The Psalms are songs and prayers, and most of them talk straight to God. The first one sets out two paths. One person loves God's words and grows like a tree beside the water. The other is blown away like dry straw.\nPsalm 2 is about kings who plot against God and the King He has chosen. Christians see Jesus there, and the New Testament does, too.\nThen come two prayers that talk about sleep. The heading of Psalm 3 says that David is running from his own son Absalom. So many people are against him that he can't count them. “I lie down and sleep,” he says. In Psalm 4 people are telling lies about him. He tells God all about it, and then he goes to sleep.\nHe doesn't say that the trouble is over.\nThis study compares turning our troubles over and over in the dark with handing them over to God. As you read, notice what David does before he closes his eyes.",
+        asks: [
+          ["Look closely", "Read Psalm 4. What is troubling David, and what does he tell himself and others to do?"],
+          ["Mind", "What goes around in your head when you can't sleep?"],
+          ["Think it through", "David's trouble hasn't gone away, and yet he sleeps. What has changed?"],
+          ["Compare", "What do Jesus and the disciples each do in the storm in Mark 4?"],
+          ["Your own life", "What have you been carrying to bed with you?"],
+          ["Pull it together", "What would it look like to hand one of those things to God tonight?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Five minutes with a pen",
+          read: "Michael Scullin studies sleep at Baylor University in Texas. “Most people just cycle through their to-do lists in their heads,” he says. So he asked 57 students to spend five minutes writing before the lights went out. Half of them wrote down what they had done. The other half wrote what they still needed to do.",
+          more: "You might think that the second list would keep them awake. It did the opposite. Those who wrote down what was still to do fell asleep about nine minutes sooner. The more exactly they wrote it, the faster they slept.\nIt may be that the mind stops holding on to a thing once it's been put down somewhere safe.\nIt was a small study of healthy young people. It can't tell us about long trouble with sleep, which is worth talking over with a doctor.\nBut David knew something about putting things down. In Psalm 4 he tells God who is lying about him, and what he needs. He's as plain as somebody writing a list. And he has more than paper to hand it to. Paper can only hold it until morning. God is awake, and He can do something about it.",
+          from: [
+            {
+              who: "Baylor University, January 11, 2018",
+              url: "https://news.web.baylor.edu/news/story/2018/can-writing-your-dos-help-you-doze-baylor-study-suggests-jotting-down-tasks-can",
+            },
+            {
+              who: "Live Science, on the 2018 study",
+              url: "https://www.livescience.com/61422-journal-writing-sleep-better.html",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MRK.4",
+          verses: "35-41",
+          title: "Asleep in the storm",
+          read: "It's evening, and Jesus says that they should cross the lake. While they're sailing, a fierce wind comes up, and the waves start to fill the boat.\n“But Jesus was in the stern, sleeping on the cushion.” The disciples wake Him. “Teacher, don’t You care that we are perishing?”\nHe gets up and speaks to the wind and the sea. “Silence!” He says. “Be still!” And it's calm. Then He asks them, “Why are you so afraid?” and “Do you still have no faith?”\nThey're more frightened now than they were before. “Who is this, that even the wind and the sea obey Him?”",
+        },
+        side: {
+          before: 5,
+          title: "Over and over, or over to God",
+          read: "Lying awake doesn't make you a bad Christian. The disciples were in real danger, and David was, too. There are psalms about nights full of tears. One of them comes in the next reading.\nBut going around and around by ourselves wears us out, and nothing gets lighter. Handing it to God is the way to follow. The disciples were scared, and their prayer wasn't very polite. They still went to the right Person.\nIt may not work like a switch. You may have to hand over the same thing again at two in the morning. That's all right. He isn't tired of you.\nPeter was in that boat. Years later he wrote, “Cast all your anxiety on Him, because He cares for you” (1 Peter 5:7).",
+        },
+        live: {
+          try: "Before bed tonight, write down what's on your mind, with “Yours” at the bottom. Then pray for somebody else who may be lying awake.",
+          pray: "Lie down and say Psalm 4:8 slowly. If you wake up in the night, say it again.",
+        },
+      },
+    },
+    "PSA.8": {
+      guide: {
+        heading: "The whole person",
+        at: "PSA.8",
+        verses: "1-9",
+        title: "Small, and cared for",
+        quote: "what is man that You are mindful of him, or the son of man that You care for him?",
+        read: "These four psalms go from a bad night to a sky full of stars.\nIn Psalm 5, David prays in the morning and waits for God to answer. In Psalm 6 he's worn out. He says that he has soaked his bed with tears, and then he says that the LORD has heard his weeping. In Psalm 7 someone is accusing him, and he asks God to be the judge. He says hard things about what will come to people who do evil and won't turn from it.\nThen he looks up. In Psalm 8 he sees the moon and the stars, and he feels very small. He asks God a question that people have been asking ever since. Why would You even think of us?\nThe answer surprises him. God does think of us. He has crowned people with honor, and He has put them in charge of what He made.\nThis study compares feeling too small to matter with being small and loved. As you read, notice who gives people their honor.",
+        asks: [
+          ["Look closely", "Read Psalm 8. What makes David feel small, and what does he say that God has done for people?"],
+          ["Heart", "When do you feel as if nobody would notice whether you were there or not?"],
+          ["Think it through", "What's the difference between being small and not being important?"],
+          ["Compare", "What does Jesus say about sparrows, and why does He tell it to people who are afraid?"],
+          ["Your own life", "Who has made you feel that you mattered, and how did they do it?"],
+          ["Pull it together", "Who needs to hear from you that God is mindful of them?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Would anyone notice?",
+          read: "Psychologists have a name for the feeling that we count with somebody. They call it mattering. Gordon Flett, who studies it in Canada, says that we feel it “when someone takes an interest in us and they see us and hear us in ways that show us they care.”",
+          more: "He says that it goes along with being less lonely and more satisfied with life. People who know that they matter seem better able to get through hard times, too.\nMost of what gives people that feeling is small. Somebody listens to you. They tell you that they missed you.\nThere's a problem, though. If mattering depends only on other people, what about a day when nobody calls? What about somebody who has been overlooked for years?\nPsalm 8 goes deeper than that. David looked up at the sky and felt small. What he held on to was that God was mindful of him. He had it from the One who hung the stars, and nobody could take it away.\nAnd it's often through us that God lets other people know it. Learning somebody's name is a small thing to do, and it may be the best part of their day.",
+          from: [
+            {
+              who: "Gordon Flett, York University, page dated December 1, 2022",
+              url: "https://www.yorku.ca/health/the-power-of-mattering/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MAT.10",
+          verses: "24-31",
+          title: "Two sparrows for a penny",
+          read: "Jesus is sending out His twelve disciples, and He's honest with them. People will call them names, as they've done to Him. Some of them may be killed. Three times He tells them not to be afraid. There's only One to fear, He says, the One “who can destroy both soul and body in hell.”\nThen He talks about sparrows. They were so cheap that you could buy two for a penny. “Yet not one of them will fall to the ground apart from the will of your Father.”\nHe goes on. “And even the very hairs of your head are all numbered.” Nobody counts a thing like that unless they care.\n“So do not be afraid; you are worth more than many sparrows.”",
+        },
+        side: {
+          before: 5,
+          title: "Too small, or small and loved",
+          read: "David was right that we're small. Looking at the sky will tell you that, and it's good for us. The mistake is the next step, when we think that small means forgotten.\nJesus doesn't tell His friends that they're big. He tells them that they're known. That's the better thing to hold on to, on a good day or a bad one.\nIt doesn't depend on what you can do. A baby has it, and so does someone who can't get out of bed. So does a person whom you find hard to like.\nAnd God did more than think of us from far away. Hebrews 2 reads this psalm and sees Jesus in it. He became small, for a little while lower than the angels, and He died for us. That's how mindful He is.\nIf you feel that nobody would miss you, please tell someone today. They would.",
+        },
+        live: {
+          try: "Go outside tonight and look up, or look out a window. Then send a message to somebody who may be feeling forgotten.",
+          pray: "Use David's words. “O LORD, our Lord, how majestic is Your name in all the earth!” Then thank Him that He thinks of you.",
+        },
+      },
+    },
+    "PSA.12": {
+      guide: {
+        heading: "The whole person",
+        at: "PSA.11",
+        verses: "1-7",
+        title: "Fly away, or stay with God",
+        quote: "The LORD is in His holy temple; the LORD is on His heavenly throne. His eyes are watching closely; they examine the sons of men.",
+        read: "Psalms 9 to 12 come from a world that isn't fair. In Psalm 9, David thanks God for being a judge who doesn't forget people who suffer. In Psalm 10 the question turns around. “Why, O LORD, do You stand far off?” Cruel people hunt the weak, and they tell themselves that God isn't looking.\nThe prayers are strong. They ask God to break the arm of the wicked. They leave it with Him, and they don't do it themselves.\nIn Psalm 12 it seems as if nobody tells the truth any more. But God says that He'll get up and help.\nIn the middle is Psalm 11. People are frightened for David. Somebody is aiming arrows from the dark. “Flee like a bird to your mountain!” they say. He says that he already has a safe place, and it's God. He says plainly, too, that God hates the lover of violence, and will rain down fire on the wicked.\nThis study compares running from what scares us with taking refuge in God and facing it. As you read, notice where David looks when everyone else is looking at the arrows.",
+        asks: [
+          ["Look closely", "Read Psalm 11. What do people tell David to do, and what does he know about God?"],
+          ["Body", "What happens in your body when you want to run from something?"],
+          ["Think it through", "How is hiding in God different from hiding from the problem?"],
+          ["Compare", "In Nehemiah 6, how do his enemies try to scare him, and what does he say and pray?"],
+          ["Your own life", "What have you been putting off because it scares you?"],
+          ["Pull it together", "What's one small step toward it that you could take with God this week?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Why running makes it bigger",
+          read: "If something scares you, staying away from it brings relief. You skip the phone call, and you feel better at once. But there's a catch, says Michael Telch, a psychologist at the University of Texas. “Avoiding the object of fear actually increases fear of the object.”",
+          more: "When we stay away, we never find out that we could've managed. So the fear keeps growing. People who mostly cope by avoiding things are more likely to end up with an anxiety disorder, he says.\nWhat helps is facing it, with somebody beside you. Someone who's afraid of heights might ride a glass elevator with a therapist, and the brain learns something new.\nThis isn't about real danger. If someone is hurting you, getting away is the right thing to do. David himself ran from King Saul, and God took care of him. And when fear has taken over your life, a doctor or a counselor can help.\nBut much of what we run from is a hard talk, or a bill, or a doctor's visit. In Psalm 11 David has Somebody beside him, and he can look at the trouble because he has looked at God first.",
+          from: [
+            {
+              who: "Clinton Parks, BrainFacts, August 1, 2018",
+              url: "https://brainfacts.org/thinking-sensing-and-behaving/emotions-stress-and-anxiety/2018/does-facing-your-fears-help-you-get-over-them-080118",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "NEH.6",
+          verses: "1-16",
+          title: "Should a man like me run away?",
+          read: "The wall around Jerusalem is nearly done, and Nehemiah's enemies want to stop him. They invite him to a meeting, and they plan to hurt him. He says that he's too busy. They ask four times. Then they send a letter full of lies about him, for everyone to read.\nAt last a man tells him to hide in the temple, because killers are coming that night. “Should a man like me run away?” Nehemiah asks. He won't do it. He finds out later that the man had been paid to frighten him.\nAll the way through, he prays. “But now, my God, strengthen my hands.”\nThe wall is finished in fifty-two days.",
+        },
+        side: {
+          before: 5,
+          title: "Away from it, or toward God",
+          read: "There are times to run. Joseph ran from a trap, and his family took the baby Jesus to Egypt to save His life. Neither of them was wrong.\nBut Nehemiah could tell that the fear was meant to stop him from doing what was right. He didn't say that he wasn't afraid. He asked God for strong hands, and he went back to work. That's the way to follow.\nTaking refuge in God doesn't mean that we sit still. It means that we don't go by ourselves.\nJesus knew what was waiting for Him in Jerusalem, and He could have stayed away. He prayed, and He went, because He loved us. So when we have to walk toward something hard, we're walking with Someone who has done it before.",
+        },
+        live: {
+          try: "Take the first small step toward something hard that would help another person. Make the call, or go and see them.",
+          pray: "Use Nehemiah's prayer. “But now, my God, strengthen my hands.” Tell Him what you need them for.",
+        },
+      },
+    },
+    "PSA.16": {
+      guide: {
+        heading: "The whole person",
+        at: "PSA.13",
+        verses: "1-6",
+        title: "How long?",
+        quote: "How long must I wrestle in my soul, with sorrow in my heart each day?",
+        read: "Have you ever been asked how you are, and said “fine,” when you weren't?\nDavid doesn't say that he's fine. In Psalm 13 he asks God the same question four times. How long? He feels forgotten, and he tells God so. He's sad every day. It's only six verses long, and by the end he's singing. But he doesn't skip the first part to get there.\nThe psalms around it are different. Psalm 14 says that only a fool tells himself that there's no God, and that nobody does what's right, “not even one.” Psalm 15 asks who can live close to God, and it describes a person who tells the truth from the heart. Psalm 16 is full of joy. God won't leave His Holy One in the grave, it says. In Acts 2, Peter tells us that this came true when Jesus rose.\nSorrow and joy are only a page apart, and both of them are prayers.\nThis study compares pretending to be fine with telling God the truth. As you read, listen for where the psalm turns.",
+        asks: [
+          ["Look closely", "Read Psalm 13. What does David ask God, and what does he decide to hold on to?"],
+          ["Heart", "Which feelings do you find hardest to say out loud, even to God?"],
+          ["Think it through", "Nothing in the psalm says that David's trouble is over. Why do you think he can sing?"],
+          ["Compare", "What two things does the father in Mark 9 say in the same breath, and how does Jesus answer him?"],
+          ["Your own life", "What would you ask God “how long” about?"],
+          ["Pull it together", "Who could you be honest with this week, and what would you tell them?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Feeling bad about feeling bad",
+          read: "What happens when we tell ourselves that we shouldn't feel the way we do? Brett Ford and Iris Mauss wanted to know. They studied more than 1,300 adults in three different ways. Some of the people gave a speech while they were being filmed. Some kept a diary for two weeks about the worst things in their day.",
+          more: "Those who pushed their dark feelings away, or scolded themselves for having them, tended to feel more stress. Those who could say, “I'm sad,” and let it be true, did better. It showed up even six months later.\nThe researchers could only guess at the reason. “Maybe if you have an accepting attitude toward negative emotions, you're not giving them as much attention,” says Mauss.\nLetting a feeling be true isn't the same as letting it run your life, and it isn't the same as giving up.\nDavid goes a step further than the study. He doesn't only admit how he feels. He says it to Somebody. God didn't leave this prayer out of the Bible, or clean it up. He gave it to us to use. So we can bring Him the feeling just as it is, and let Him meet us in it.",
+          from: [
+            {
+              who: "Yasmin Anwar, Greater Good, University of California, Berkeley, August 18, 2017",
+              url: "https://greatergood.berkeley.edu/article/item/feeling_bad_about_feeling_bad_can_make_you_feel_worse",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MRK.9",
+          verses: "14-29",
+          title: "Help my unbelief",
+          read: "A father has brought his son to Jesus's disciples. An evil spirit has hurt the boy since he was small. It has thrown him into fire and into water. The disciples can't help him.\nJesus asks how long it's been. Then the father says what he really thinks. “But if You can do anything, have compassion on us and help us.”\n“If You can?” says Jesus. All things are possible for the one who believes.\nThe father cries out, “I do believe; help my unbelief!”\nHe doesn't pretend that his faith is bigger than it is. Jesus heals the boy, and takes him by the hand, and helps him up.",
+        },
+        side: {
+          before: 5,
+          title: "I'm fine, or here's the truth",
+          read: "It can look like strong faith to say that everything is fine. But the father in Mark 9 got nowhere near “fine.” He told Jesus about his faith and his doubt together, and Jesus helped him.\nTelling God the truth is the way to follow. We don't have to sound holy. We don't have to get to verse 6 by tonight, either. Some people pray “How long?” for years.\nAnd we don't stop there for good. David holds on to what he knows. “But I have trusted in Your loving devotion.” He puts that beside the sorrow.\nJesus prayed this way, too. On the cross He asked God, “Why have You forsaken Me?” He knows what it's like.\nIf your sorrow is so heavy that you don't want to go on living, tell somebody now. Call or text 988 in the United States, at any hour.",
+        },
+        live: {
+          try: "When someone asks how you are today, give one honest sentence. Then ask them, and wait for the real answer.",
+          pray: "Write your own short psalm. Begin with “How long, O LORD?” and end with one thing that you still believe about Him.",
+        },
+      },
+    },
+    "PSA.19": {
+      guide: {
+        heading: "The whole person",
+        at: "PSA.19",
+        verses: "1-14",
+        title: "Go outside and look up",
+        quote: "The heavens declare the glory of God; the skies proclaim the work of His hands.",
+        read: "David is in trouble for much of Psalms 17 and 18. In the first, people are hunting him like lions, and he asks God to hide him in the shadow of His wings. In the second, God has come down like a thunderstorm and pulled him out of deep water. It's a song of thanks, and it's a fierce one. He sings about crushing his enemies, too.\nThen the page goes quiet. In Psalm 19, David looks up. The sky has been telling everyone about God, day and night, without using a word.\nAfter that he turns to another way that God speaks. God's word gives life back to the soul, and joy to the heart, and light to the eyes.\nOnly then does he look inside himself. And he finds that he can't see all of it. “Who can discern his own errors?” He asks God to clean what he doesn't even know is there, and to keep him from “willful sins.”\nThis study compares going around and around inside our own heads with looking up at God. As you read, notice the order: first the sky, then the word, and then the heart.",
+        asks: [
+          ["Look closely", "Read Psalm 19. What do the skies do, and what does God's word do for a person?"],
+          ["Mind", "What thoughts do you tend to go over again and again?"],
+          ["Think it through", "David looks up before he looks in. What difference could that order make?"],
+          ["Compare", "What is Abram worried about in Genesis 15, and what does God have him do?"],
+          ["Your own life", "Where are you when it's easiest for you to remember how big God is?"],
+          ["Pull it together", "Which verse of this psalm would you like to have in your mind when the circling starts?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Ninety minutes among the oaks",
+          read: "Do you ever go over the same worry or regret so many times that it wears a path in your mind? Gregory Bratman and his team at Stanford wanted to know if a walk would help. Thirty-eight people went for ninety minutes. Half of them walked through grass and oak trees. The others walked beside a busy road.",
+          more: "Before and after, they answered questions about how much they were brooding. They also had brain scans.\nThose who'd walked among the trees brooded a little less than before. A part of the brain that's busy when we go over dark thoughts had quieted down. For those who walked by the road, nothing much had changed.\nIt was a small study of healthy people, and it can't prove the cause. And a walk isn't a cure for depression. If dark thoughts won't let go of you, please talk to a doctor.\nBut it fits what David did. He got out of his own head and looked at something that he hadn't made. He saw more there than trees and sky, too. He saw the work of Someone's hands, and that gave him Somebody to talk to.",
+          from: [
+            {
+              who: "Rob Jordan, Stanford University, June 30, 2015",
+              url: "https://news.stanford.edu/stories/2015/06/hiking-mental-health-063015",
+            },
+            {
+              who: "Gregory Bratman and others, PNAS, 2015",
+              url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4507237",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "GEN.15",
+          verses: "1-6",
+          title: "He took him outside",
+          read: "God tells Abram not to be afraid. But Abram has one worry that won't leave him alone. He and Sarai have no children. He says it twice. “You have given me no offspring.” He has already worked out how it will end. A servant will get everything.\nGod answers him, and then He does something. “And the LORD took him outside.” He tells him to look up. “Count the stars, if you are able.”\nAbram can't count them, of course. “So shall your offspring be.”\nNothing has changed yet. There's no baby. But Abram believes God, and God counts it to him as righteousness.",
+        },
+        side: {
+          before: 5,
+          title: "Around again, or look up",
+          read: "There's a time for thinking hard, and even for searching our own hearts. David does it here.\nBut we can get lost in there. The same thought comes around, and each time it seems more certain. Abram had the whole sad ending planned out.\nGod took him outside. Looking up, and letting God speak, is the way to follow.\nIt doesn't make the worry foolish. Abram's was real, and he told God about it. He just wasn't alone with it any more.\nWhen you do look inside, do it the way that David did, and ask God to make you clean.\nAnd looking up helps us to look around. When our own worry isn't filling the whole window, we can see who else is standing there and needs some kindness.",
+        },
+        live: {
+          try: "Look at the sky for five minutes today, without your phone. Then do one kind thing for the first person who comes to mind.",
+          pray: "Use the last verse of the psalm. “May the words of my mouth and the meditation of my heart be pleasing in Your sight.”",
+        },
+      },
+    },
+    "PSA.24": {
+      guide: {
+        heading: "The whole person",
+        at: "PSA.23",
+        verses: "1-6",
+        title: "He lets me lie down",
+        quote: "He makes me lie down in green pastures; He leads me beside quiet waters. He restores my soul",
+        read: "Psalm 23 is one that many people know by heart. But have you noticed what's beside it?\nPsalm 20 is a prayer before a battle, and Psalm 21 is a song for a king whom God has helped. It says plainly that God will destroy His enemies. “Some trust in chariots and others in horses, but we trust in the name of the LORD our God.” Then comes Psalm 22. “My God, my God, why have You forsaken me?” It's the cry of someone who's worn out and made fun of, with people gambling for his clothes. Jesus prayed those words on the cross.\nAnd right after that, David says that the LORD is his shepherd. The two belong together. The same person can know the dark and the green grass.\nLook at what the Shepherd does first. He has the sheep lie down. The valley comes later, and when it does, David stops talking about God and starts talking to Him. “You are with me.”\nPsalm 24 ends with the gates thrown open for the King of Glory.\nThis study compares pushing on until we drop with letting the Shepherd lead us to rest. As you read, count what He does.",
+        asks: [
+          ["Look closely", "Read Psalm 23. What does the Shepherd do, and what does the sheep do?"],
+          ["Body", "How does your body tell you that it's had enough?"],
+          ["Think it through", "Why might someone have to be made to lie down?"],
+          ["Compare", "What is Martha doing in Luke 10, and what does Jesus say that she's missing?"],
+          ["Your own life", "What are you afraid would happen if you stopped for a while?"],
+          ["Pull it together", "Where could you let the Shepherd lead you to rest this week?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Ten minutes or less",
+          read: "What good is a very short rest? Patricia Albulescu and her team in Romania gathered twenty-two studies about it. People stopped what they were doing for ten minutes or less. Some of them stretched or walked. Some of them just relaxed.",
+          more: "The little breaks helped people to feel more energy and less tired. They didn't always help them to do better at the task itself. For hard thinking, ten minutes may not be enough, and a longer rest might be needed.\nSo a pause isn't a trick for getting more out of ourselves. It's how we're made. We run down, and we need to be filled again.\nSome people can't stop easily. You may be caring for someone day and night, or working two jobs. If so, nobody should make you feel guilty about it. Even a few minutes counts, and it's all right to ask for help.\nDavid knew something about being tired. And he says more than a study can. It isn't only that rest is good for the sheep. Somebody is watching over the field, and so the sheep can close its eyes.",
+          from: [
+            {
+              who: "PLOS, on a study by Patricia Albulescu and others, August 31, 2022",
+              url: "https://www.eurekalert.org/news-releases/962663",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.10",
+          verses: "38-42",
+          title: "Worried about many things",
+          read: "Martha has opened her home to Jesus. That's a loving thing to do. There's a lot to get ready, and she's the one who's doing it. Her sister Mary is sitting on the floor at Jesus's feet, listening.\nAt last Martha has had enough. “Lord, do You not care that my sister has left me to serve alone?”\nJesus says her name twice. “Martha, Martha,” He says, “you are worried and upset about many things. But only one thing is necessary.”\nHe doesn't say that her work is bad. He sees what it's doing to her. Mary has chosen to be with Him, and He won't take that away.",
+        },
+        side: {
+          before: 5,
+          title: "Keep going, or lie down",
+          read: "Hard work can be a way to love people. But sometimes we keep going because we're sure that it will all fall apart without us. Martha felt that nobody cared.\nJesus cared. He wanted her, and not only her dinner. Letting Him lead us to rest is the way to follow.\nSheep don't lead themselves there, and they don't have to earn it. That's the Shepherd's work.\nHe called Himself “the good shepherd,” who lays down His life for the sheep. He went through the darkest valley Himself, and there He prayed Psalm 22.\nSo you can sit down while the list is still long, because He's with you. And when He has filled us up, we have something to give. We can love the next person gladly, and not with what's left over.",
+        },
+        live: {
+          try: "Stop for ten minutes today and read Psalm 23 slowly. Then give somebody else ten minutes of rest, by taking over what they're doing.",
+          pray: "Pray the psalm with “You” all the way through. “You are my shepherd. You let me lie down.” Tell Him what you're tired of carrying.",
+        },
+      },
+    },
+    "PSA.28": {
+      guide: {
+        heading: "The whole person",
+        at: "PSA.27",
+        verses: "1-14",
+        title: "Waiting for the light",
+        quote: "The LORD is my light and my salvation— whom shall I fear?",
+        read: "These four psalms are the prayers of somebody who's waiting. In Psalm 25, David is lonely and in trouble, and he asks God to forgive what he did when he was young. In Psalm 26 he asks God to look him over and see if he has been honest. He says, too, that he won't sit down with people who do evil. In Psalm 28 he asks God to pay such people back for what they've done, and he leaves it with Him.\nPsalm 27 starts out bold. The LORD is my light, so why should I be afraid? An army could come, and he'd still trust.\nThen, halfway through, his voice changes. “Hide not Your face from me.” He knows what it's like to be left, and people are telling lies about him. So the brave man and the frightened man are the same man. He says both things to God.\nHe doesn't get an answer on the page. But he's “certain to see the goodness of the LORD in the land of the living,” and so he can wait. “Be strong and courageous.”\nThis study compares staring into the dark with waiting for the light. As you read, notice what David asks to look at.",
+        asks: [
+          ["Look closely", "Read Psalm 27. What is David sure of, and what is he afraid of?"],
+          ["Body", "How are your days and your nights different when you're worried?"],
+          ["Think it through", "David is brave in verse 3 and pleading in verse 9. What does that tell you about faith?"],
+          ["Compare", "What has everyone on the ship lost in Acts 27, and what does Paul do for them while it's still dark?"],
+          ["Your own life", "What are you waiting for right now?"],
+          ["Pull it together", "How could you turn toward God's light this week, and help somebody else to see it?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Get some daylight",
+          read: "When did you last spend an hour outdoors? Angus Burns and Sean Cain, of Monash University in Australia, looked at information from more than 400,000 people in Britain. They wanted to know how much time people spent outside in the daylight, and how they were sleeping and feeling.",
+          more: "Those who got more daylight tended to have better moods and fewer signs of depression. They slept better, and they found it easier to wake up. The researchers think that it may be because light sets the clock inside our bodies, and because it reaches the parts of the brain that have to do with mood.\nA study like this can't prove that the light was the cause. People who feel well may go out more. And daylight doesn't take the place of a doctor. But it's a good and simple thing to try, and most of us stay indoors a great deal.\nDavid knew what light does for somebody who's afraid. He used it to say what God is like. God doesn't always take the night away at once. But He's the light that we turn toward, and even a little of it helps us to see the next step.",
+          from: [
+            {
+              who: "Monash University, October 11, 2021",
+              url: "https://www.monash.edu/news/articles/natural-light-may-be-key-to-improving-mood-and-reducing-insomnia2",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ACT.27",
+          verses: "20-36",
+          title: "They prayed for daybreak",
+          read: "Paul is a prisoner on a ship, and it's been caught in a storm for two weeks. Nobody has seen the sun or the stars. They've given up hope, and they've stopped eating.\nPaul gets up and tells them to take heart. An angel has told him that everyone will live, though the ship will be lost. “So take courage, men, for I believe God that it will happen just as He told me.”\nAt midnight they feel that land is near. They let down four anchors, and they pray for daybreak.\nJust before dawn, Paul gets them to eat. He takes bread and thanks God in front of them all. Nothing has changed yet. But they're all encouraged, and they eat, too.",
+        },
+        side: {
+          before: 5,
+          title: "Stare at the dark, or wait for the light",
+          read: "When we're afraid, it's hard to look at anything else. We lie awake and go over it, and we stop eating, like the men on that ship.\nPaul couldn't make the sun come up. He did what he could do in the dark. He held on to what God had said, and he got everyone else to eat, too. That's the way to follow.\nWaiting for God isn't doing nothing. We can rest, and take a walk in the light. And we can do what Paul did, and look after the frightened person next to us. His trust in God helped 275 others to take heart.\nSome nights are very long. If yours has gone on for weeks, please talk to a doctor or a counselor, as well as to God.\nJesus said, “I am the light of the world” (John 8:12). Whoever follows Him won't walk in the dark.",
+        },
+        live: {
+          try: "Take a walk in the daylight this week, and ask somebody who's having a hard time to come with you.",
+          pray: "Say Psalm 27:1 aloud. Then tell God what you're afraid of, and ask Him to help you wait.",
+        },
+      },
+    },
+    "PSA.32": {
+      guide: {
+        heading: "The whole person",
+        at: "PSA.30",
+        verses: "1-12",
+        title: "Crying at night, dancing in the morning",
+        quote: "You turned my mourning into dancing; You peeled off my sackcloth and clothed me with joy",
+        read: "Four very different prayers stand side by side here. Psalm 29 is a thunderstorm, and God's voice is in it. In Psalm 31 David is worn out, and his friends cross the street when they see him. “Into Your hands I commit my spirit,” he says, and Jesus said it, too, as He died. In Psalm 32, God's hand was heavy on him while he hid his sin. He confessed it, and God forgave him.\nPsalm 30 is for the morning after. David thought that he was going to die. He remembers that when life was easy he'd said, “I will never be shaken.” Then God hid His face, and he fell apart. He begged for mercy, and God healed him. “For His anger is fleeting, but His favor lasts a lifetime.”\nLook at what joy does to him. It isn't only a thought. He takes off the rough clothes that people wore for mourning, and he dances.\nHe doesn't say that he never cried. He says that the crying had a morning after it.\nThis study compares thinking that the sadness will last forever with trusting that joy can come. As you read, look at everything that God turns around.",
+        asks: [
+          ["Look closely", "Read Psalm 30. What has David been through, and what has God done about it?"],
+          ["Body", "How does sadness show in your body, and how does joy?"],
+          ["Think it through", "David doesn't hide the night, and he doesn't stay there. Why do we need to hear about both?"],
+          ["Compare", "What does Jesus see at the gate of Nain, and what does He feel before He does anything?"],
+          ["Your own life", "Think of a hard night that had a morning after it. What did God do?"],
+          ["Pull it together", "Who's in the night right now, and how could you be with them?"],
+        ],
+        outside: {
+          before: 3,
+          title: "What dancing does",
+          read: "Can moving to music lift a person's mood? In 2024, researchers put together 218 studies of exercise for people with depression, with more than fourteen thousand people in them. Dancing came out on top. People who danced tended to get more relief than people who walked, did yoga or lifted weights.",
+          more: "There's a caution. Only fifteen of the studies were about dancing. Michael Noetel, who led the work, was surprised to find even a few. So we need to learn more, and nobody should stop taking medicine because of it. If you're depressed, talk to your doctor.\nStill, it makes sense. When we dance, we move, and there's music, and often there are other people. Julia Christensen, who studies the brain, calls dance “a language of the body.”\nDavid speaks it, too. He had worn his sadness, and so he wears his joy. God made us with bodies, and our bodies can pray.\nBut look at who did the turning. David didn't dance his way out. God lifted him up, and then he danced. Sometimes we move because we're glad. Sometimes we move a little, and ask God for the gladness.",
+          from: [
+            {
+              who: "Christabel Lobo, National Geographic, September 26, 2025",
+              url: "https://www.nationalgeographic.com/health/article/how-dance-boosts-brain-and-mood",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.7",
+          verses: "11-17",
+          title: "Do not weep",
+          read: "Two crowds meet at the gate of a little town. One is following Jesus. The other is following a dead man to his grave. She's a widow, and he was her only son.\nNobody asks Jesus for anything. “When the Lord saw her, He had compassion on her and said, ‘Do not weep.’”\nHe goes up and puts His hand on the coffin, and everyone stands still. “Young man,” He says, “I tell you, get up!”\nThe dead man sits up and starts to talk. And Jesus gives him back to his mother.\n“God has visited His people!” they say.",
+        },
+        side: {
+          before: 5,
+          title: "It will never end, or there's a morning",
+          read: "When we're in the middle of it, sadness feels as if it will last forever. It's all right to cry. Jesus didn't scold that mother. He cried Himself, at a friend's grave.\nTrusting God in the dark, and letting Him bring the morning when it's time, is the way to follow.\nIt may not come tomorrow. Many mothers have stood where she stood, and their sons weren't given back that day. Some grief stays with us for as long as we live. Please don't tell a grieving person to cheer up because “joy comes in the morning.” Sit with them in the night.\nBut that day at Nain shows us what Jesus is going to do. He rose early one morning Himself. For everyone who belongs to Him, the last thing won't be a funeral.",
+        },
+        live: {
+          try: "Visit or call someone who's sad. Don't try to fix it. Listen, and tell them that you'll be back.",
+          pray: "Tell God where you are, in the night or in the morning. Thank Him for one time that He turned things around.",
+        },
+      },
+    },
+    "PSA.37": {
+      guide: {
+        heading: "The whole person",
+        at: "PSA.37",
+        verses: "1-11",
+        title: "Don't fret, do good",
+        quote: "Trust in the LORD and do good; dwell in the land and cultivate faithfulness.",
+        read: "There's a lot of trouble in these five psalms, and there's a lot of God's goodness. Psalm 33 looks at how He made everything by speaking. In Psalm 34, David has been saved from something that terrified him, and he calls to us. “Taste and see that the LORD is good.” In Psalm 35, people whom he'd prayed for when they were sick are laughing at him now, and he asks God to fight for him and bring them down. Psalm 36 puts two things side by side, how low people can sink and how high God's love reaches.\nThen comes Psalm 37. David is old now, and he's seen a great deal. He knows how it eats at you when people who do wrong seem to win.\nHe tells us three times not to fret. “It can only bring harm.” He tells us why we can let it go, too. “The evildoers will be cut off,” he says. It's only “a little while.” God will see to it. And there's something to do instead. Trust God, and do good.\nThis study compares letting other people's wrongs fill up our hearts with trusting God and doing good. As you read, notice all the things that David says to do.",
+        asks: [
+          ["Look closely", "Read Psalm 37:1–11. What does David tell us not to do, and what does he tell us to do?"],
+          ["Heart", "What does it do to you, inside, when someone who did wrong seems to get away with it?"],
+          ["Think it through", "Why might doing good for somebody help a heart that's full of worry or anger?"],
+          ["Compare", "Where are the people in Jeremiah 29, and what surprising thing does God ask them to do there?"],
+          ["Your own life", "What have you been fretting about that you can't change?"],
+          ["Pull it together", "What good could you do this week, right where God has put you?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Kindness when you're low",
+          read: "What helps a person who feels anxious or depressed? David Cregg and Jennifer Cheavens, of Ohio State University, tried three things with 122 people. Some planned time with others. Some wrote down their gloomy thoughts and worked on changing them. And some did three kind things a day, two days a week.",
+          more: "All three groups felt better after five weeks. But only the kindness group felt more connected to other people. “There's something specific about performing acts of kindness that makes people feel connected to others,” says Cheavens.\nThe researchers think that it may help partly because it takes our minds off ourselves for a while.\nKindness doesn't take the place of a doctor or a counselor. If you're depressed, please talk to one. And God doesn't ask us to do good so that we'll feel better. We do it because He's good, and because somebody needs it.\nBut it fits what David had learned over a long life. When you fret, your whole world is the person who wronged you. When you do good, you look up, and there's somebody else in the room. You may find that God has been at work in you, too.",
+          from: [
+            {
+              who: "Jeff Grabmeier, Ohio State University, January 10, 2023",
+              url: "https://news.osu.edu/feeling-depressed-performing-acts-of-kindness-may-help/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JER.29",
+          verses: "4-14",
+          title: "Plant gardens there",
+          read: "The army of Babylon has dragged people away from Jerusalem. They live among the ones who did it to them. If anyone had a reason to be bitter, they did. Some prophets are telling them that it will all be over soon.\nGod sends a letter through Jeremiah, and it says something else. It will be seventy years. So build houses, and plant gardens. And then He says, “Seek the prosperity of the city to which I have sent you as exiles. Pray to the LORD on its behalf.”\nThey're to pray for Babylon.\nHe hasn't forgotten them. “For I know the plans I have for you, declares the LORD.” He'll bring them home. But there's good to be done while they wait.",
+        },
+        side: {
+          before: 5,
+          title: "Fret, or trust and do good",
+          read: "Nobody here is told that the wrong didn't matter. It did, and God says that He'll deal with it. That's why we can put it down.\nTrusting Him and doing good is the way to follow. The exiles couldn't change Babylon's army. They could plant gardens, and pray for the people next door.\nIt doesn't mean that you keep quiet about a crime, or stay where you're being hurt. Telling someone who can help is doing good, too.\nPsalm 37 says that “the meek will inherit the land.” Jesus said it again on a hillside. Then He lived it. He did good to people who didn't thank Him, and He prayed for the ones who were killing Him.\nWhen we do good where we've been hurt, we begin to look like Him.",
+        },
+        live: {
+          try: "Do three kind things in one day for three different people. One of them can be somebody who's hard to like.",
+          pray: "Name the person or the wrong that you keep going over. Hand it to God, and then ask Him whom you can help today.",
+        },
+      },
+    },
+    "PSA.41": {
+      guide: {
+        heading: "The whole person",
+        at: "PSA.40",
+        verses: "1-10",
+        title: "Waiting with a song",
+        quote: "He put a new song in my mouth, a hymn of praise to our God. Many will see and fear and put their trust in the LORD.",
+        read: "The first two of these psalms are heavy. In Psalm 38, David is in pain all over, and his friends keep away. He knows that he has sinned, and he feels God's hand pressing on him. The Bible doesn't teach that every sickness comes from a sin. Jesus told His disciples so about a man who was born blind. But David is honest about his own.\nIn Psalm 39 he keeps silent until he can't any longer. Life is only a breath, he says. “And now, O Lord, for what do I wait? My hope is in You.”\nIn Psalm 41 a close friend has turned on him. But look at how that psalm starts. “Blessed is the one who cares for the poor.”\nPsalm 40 stands between them. God pulled him out of the mud. It took time, and David says that he waited patiently. Then he couldn't keep it to himself.\nHe needs help again before the psalm is over. He's still waiting.\nThis study compares closing up while we wait with waiting in a way that helps someone else. As you read, notice who hears his song.",
+        asks: [
+          ["Look closely", "Read Psalm 40:1–10. What did God do for David, and what did David do about it?"],
+          ["Mind", "What goes on in your mind when you have to wait for something that matters?"],
+          ["Think it through", "How can being patient change the way that we treat the people around us?"],
+          ["Compare", "What are Simeon and Anna waiting for, and what do they do when it comes?"],
+          ["Your own life", "Who has been patient with you, and what did it do for you?"],
+          ["Pull it together", "Who might be helped by hearing what God did for you while you waited?"],
+        ],
+        outside: {
+          before: 3,
+          title: "What patience is",
+          read: "Sarah Schnitker studies patience. She teaches psychology at Baylor University. She says that it's being able to wait calmly when we're frustrated, or going through something hard, or suffering. The old Latin word behind it, she points out, “actually means to suffer.”",
+          more: "She has found that there are different kinds. There's patience with small things, like a slow line. There's patience with a long hardship, such as an illness. And there's patience with people.\nIt isn't the same as giving up, or pretending that we aren't upset. Patient people can keep going after what matters, because they aren't using up their strength on being angry about the wait. She doesn't think that it means letting others walk over us, either. Sometimes the right thing is to speak up.\nAnd it can be learned. She suggests that we practice on the small waits, and that we try to see things from the other person's side.\nThat's good news for the people who live with us. When we learn to wait on God, we get better at waiting for them. The one who's slow, or sick, or asks the same question again gets someone who isn't in a hurry.",
+          from: [
+            {
+              who: "Sarah Schnitker, American Psychological Association podcast, read December 2026",
+              url: "https://www.apa.org/news/podcasts/speaking-of-psychology/patience",
+            },
+            {
+              who: "Yale Center for Faith and Culture, August 21, 2021",
+              url: "https://faith.yale.edu/media/the-psychology-of-patience",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.2",
+          verses: "25-38",
+          title: "The two who waited",
+          read: "Simeon has been waiting for the One whom God promised. The Holy Spirit has told him that he'll see Him before he dies. Anna has been a widow for most of her life, and she's in the temple night and day, fasting and praying.\nOne day a young couple comes in with a baby. Simeon takes Him in his arms and praises God. “My eyes have seen Your salvation.” Then he turns to Mary, and he tells her about a sorrow to come. “A sword will pierce your soul as well.”\nAnna comes up at that very moment. She thanks God, and she doesn't stop there. She tells everyone who's waiting as she was.",
+        },
+        side: {
+          before: 5,
+          title: "Shut the door, or open it",
+          read: "Waiting can make us small. We stop calling people, and all that we can talk about is what hasn't come.\nSimeon and Anna waited with God, and when the time came, they had something to give. So did David. Letting our waiting turn into care for somebody else is the way to follow.\nIt doesn't mean that we have to smile all the time. These psalms are full of tears. And if you're ill or worn out, it's your turn to be cared for. Let someone do it.\nGod has been very patient with us. In Jesus He came to people who were stuck in the mud, and He didn't stand on the edge and call down advice. He climbed in.\nSo when we sit with somebody who's still waiting, we're showing them what He's like.",
+        },
+        live: {
+          try: "Visit or call someone who's been sick or waiting for a long time. Ask how they are, and don't hurry.",
+          pray: "Tell God what you're waiting for. Then ask Him for patience with one person, by name.",
+        },
+      },
+    },
+    "NUM.4": {
+      guide: {
+        heading: "The whole person",
+        at: "NUM.1",
+        verses: "1-19",
+        title: "Name by name",
+        quote: "Take a census of the whole congregation of Israel by their clans and families, listing every man by name, one by one.",
+        read: "The book of Numbers starts with counting, and it can feel like reading a phone book. So look at how they count. God tells Moses to write down each man's name, one by one.\nChapter 1 lists the men of twenty and older who can serve in the army. There are 603,550. Women and children aren't on this list, though they're all part of the camp. Chapter 2 tells each tribe where to camp, and the tents make a great square with God's tent in the middle. In chapters 3 and 4, the Levites are counted separately, and the boys are counted from a month old. Each family has its own things to carry when the camp moves. “Each one was assigned his work and burden.”\nThere's a warning, too. God is holy, and they can't walk up to His holy things however they like. They could die. The Levites camp close by to keep the people safe.\nSo each man on the list has a name, a place and something to do for the others.\nThis study compares being a number in a crowd with being known by name. As you read, notice how many names God takes the time to say.",
+        asks: [
+          ["Look closely", "Read Numbers 1:1–19. How are the people counted, and who helps Moses to do it?"],
+          ["Heart", "How does it feel when someone remembers your name, or forgets it?"],
+          ["Think it through", "Why might God give each person a place and a job, and not only a name?"],
+          ["Compare", "What does the shepherd in Luke 15 know about his sheep, and what does he do about it?"],
+          ["Your own life", "Where do you feel that you'd be missed if you weren't there?"],
+          ["Pull it together", "Who might feel like a number in a place where you belong, and how could you change that?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The sound of your name",
+          read: "In one study, people played a video game and were told to ignore the sounds around them. Some of the sounds were names. Their brains still picked out their own. Earlier studies had found that it happens even when we're asleep.",
+          more: "And it matters to us when other people use it. At Brigham Young University, students answered questions at the start and the end of a term. When the teachers used their names, the students felt more that they belonged there. Chelsea Romney, who teaches psychology, helped to lead the study.\nSome of the teachers had to work at it. They made little cards with names on them to put on the desks.\nIt's a small thing, and it takes some trouble. It tells a person, “You aren't just one of the crowd. I'd know if you were gone.”\nThat's what God is saying in this long list. He could have asked for a total. He had them write down the names. And when we learn someone's name, we're treating them a little in the way that He does.",
+          from: [
+            {
+              who: "T. Tateuchi and others, BMC Research Notes, 2015",
+              url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4429924",
+            },
+            {
+              who: "Abigail Haven, BYU News, August 28, 2025",
+              url: "https://news.byu.edu/intellect/learning-students-names-boosts-belonging-at-byu-study-finds",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.15",
+          verses: "1-10",
+          title: "Ninety-nine isn't enough",
+          read: "Some religious men are grumbling. “This man welcomes sinners and eats with them.” So Jesus tells them about a shepherd who counts.\nHe has a hundred sheep. One evening there are ninety-nine. Most people would say that it's close enough. He goes out after the one, and he keeps looking “until he finds it.” Then he carries it home on his shoulders, and he calls his friends over, because he's so glad.\nA woman does the same for one lost coin. She lights a lamp and sweeps the whole house.\n“In the same way,” says Jesus, “there is joy in the presence of God’s angels over one sinner who repents.”",
+        },
+        side: {
+          before: 5,
+          title: "One of the crowd, or known by name",
+          read: "It's easy to feel that nobody would notice if we weren't there. It's just as easy to walk past people and never notice them.\nThe shepherd noticed. He didn't count so that he'd have a good number. He counted because he cared about each one. Learning a name, and going to look for the one who's missing, is the way to follow.\nThe Levites were counted so that they could look after something together. No one carried the whole tent. But if one family hadn't come, there would have been a hole in it.\nYou may not feel known where you are. Jesus said that the good shepherd “calls his own sheep by name” (John 10:3). He knows yours.\nAnd because He does, you can be the one who says somebody else's.",
+        },
+        live: {
+          try: "Learn the name of one person you see often, and use it. Then get in touch with someone who hasn't been around lately.",
+          pray: "Thank God that He knows your name. Say the names of three people to Him, slowly, one by one.",
+        },
+      },
+    },
+    "NUM.9": {
+      guide: {
+        heading: "The whole person",
+        at: "NUM.6",
+        verses: "22-27",
+        title: "His face toward you",
+        quote: "may the LORD cause His face to shine upon you and be gracious to you;",
+        read: "Some of this reading is hard. People with certain sicknesses have to stay outside the camp, because God lives in the middle of it. Chapter 5 has a test for a wife whose husband suspects her, and it's hard for us to understand. She swears before God and drinks water with dust from His tent in it. If she's guilty, God will make her suffer. If she isn't, nothing will happen. It leaves the matter with God, and not with an angry man.\nBut in chapter 5 there's also a rule that we can use today. If you've wronged someone, say so, and pay back more than you took.\nAnd then, in chapter 6, God tells the priests to bless the people, and He gives them the words. They ask Him to keep His people safe, to let His face shine on them, and to give them peace.\nAfter that the tribes bring gifts, and a cloud shows everyone when to move.\nThis study compares a face that's turned away with a face that shines on us. As you read, notice what God's face does.",
+        asks: [
+          ["Look closely", "Read Numbers 6:22–27. What does God want His people to hear, and who is the one who blesses them?"],
+          ["Heart", "Whose face lights up when you come in, and what does that do to you?"],
+          ["Think it through", "Why might God want these words to be said aloud to people, and not only written down?"],
+          ["Compare", "Who sees the bent-over woman in Luke 13, and what changes for her?"],
+          ["Your own life", "When have you felt as if God's face was turned away, and what helped you to look up?"],
+          ["Pull it together", "Who needs to see a kind face this week, and how could yours be the one?"],
+        ],
+        outside: {
+          before: 3,
+          title: "When a face goes blank",
+          read: "In the 1970s, Edward Tronick did an experiment with mothers and babies. First a mother played with her baby, and they smiled at each other. Then she turned away. When she turned back, she kept her face still, and she didn't smile or answer.",
+          more: "The baby noticed right away. He tried to get her to play again. He tried over and over. When it didn't work, he became upset and turned away.\nThen the mother's face came back to life. Babies need a little time to trust it again. But what was broken could be mended. This has been tested many times since then, and it turns out much the same.\nWe never quite grow out of it. We still look at faces to find out if we're welcome.\nEvery parent looks away sometimes, and is tired, or busy with a phone. So this isn't meant to make anyone feel guilty. We can turn back.\nThe blessing in Numbers says the best thing that could be said about God. He isn't blank. His face is turned toward His people, and it shines. And we can turn that kind of face to somebody else.",
+          from: [
+            {
+              who: "Ellie Wilde, The Gottman Institute, updated April 28, 2026",
+              url: "https://www.gottman.com/blog/research-still-face-experiment/",
+            },
+            {
+              who: "Peg Streep, Psychology Today, July 10, 2023",
+              url: "https://www.psychologytoday.com/ca/blog/tech-support/202307/why-the-still-face-experiment-was-a-game-changer",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.13",
+          verses: "10-17",
+          title: "He saw her",
+          read: "There's a woman in the synagogue who has been bent over for eighteen years. She can't stand up straight. Think of what she sees all day. It's mostly the ground, and other people's feet.\nShe doesn't ask Jesus for anything. He sees her, and He calls her over. “Woman, you are set free from your disability.” He puts His hands on her, and she stands up, and she praises God.\nNow she can look into a face again. And the first ones she sees aren't all kind. The leader of the synagogue is angry, because it's the Sabbath.\nJesus stands up for her. He calls her “this daughter of Abraham.”",
+        },
+        side: {
+          before: 5,
+          title: "Turned away, or turned toward",
+          read: "The leader saw a rule being broken. Jesus saw a daughter. He stopped what He was doing, and He turned to her.\nTurning toward people like that is the way to follow. It may only take a few seconds. You put down what's in your hand, and you look up when they come in.\nSome people can't look others in the eye, and that's all right. And nobody has to smile all day, or smile at a person who frightens them.\nWhen we've done wrong, we may be afraid to look at God. Israel knew that He could hide His face. But Paul says that we see the light of God's glory “in the face of Jesus Christ” (2 Corinthians 4:6). In Jesus we see how God looks at people who are bent over. So we can look at each other.",
+        },
+        live: {
+          try: "Look up and smile when people come in today. Say a blessing for one of them, aloud or quietly.",
+          pray: "Pray Numbers 6:24–26 for someone you love. Then pray it for someone you find hard to love.",
+        },
+      },
+    },
+    "NUM.19": {
+      at: "NUM.17",
+      guide: {
+        heading: "The whole person",
+        at: "NUM.16",
+        verses: "41-50",
+        title: "He ran into the middle",
+        quote: "He stood between the living and the dead, and the plague was halted.",
+        read: "After the spies, a Levite called Korah leads 250 important men against Moses and Aaron. Why should those two be in charge? It sounds fair. But God had chosen them, and Korah already had a place of honor in God's tent. He wanted more. The ground opens, and fire comes. The rebels die, and households go down with them. It's frightening to read.\nThe next day the people blame Moses and Aaron. “Wrath has come out from the LORD,” says Moses, and a plague begins. He tells Aaron to take fire from the altar and go quickly.\nAaron is old, and these people have just turned on him. And he runs. He goes straight in where they're dying, and he stands there, and it stops. By then 14,700 have died.\nAfterward his dead stick grows blossoms, so that everyone knows whom God has chosen. Then come rules about how the priests will serve, and about how to be made clean after touching the dead.\nThis study compares standing back with stepping in. As you read, notice what Aaron does for people who were against him.",
+        asks: [
+          ["Look closely", "Read Numbers 16:41–50. What have the people said about Aaron, and what does he do for them?"],
+          ["Body", "What does your body do when you see someone in trouble, and what do you usually do next?"],
+          ["Think it through", "What holds people back from helping, even when they want to?"],
+          ["Compare", "What does Judah offer in Genesis 44, and whom is he thinking about?"],
+          ["Your own life", "Who has stepped in for you, and what did it cost them?"],
+          ["Pull it together", "Where could you step in this week, in a safe and simple way?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Nine times out of ten",
+          read: "You may have heard that when there's a crowd, nobody helps. Richard Philpot and his team looked at 219 real arguments and fights, caught on street cameras in three cities. They were in Holland, England and South Africa. In nine out of ten, at least one person in the street stepped in.",
+          more: "Usually it was several people. They held up their hands to calm someone down. They got in the way, or pulled the angry person back, or went to comfort the one who'd been hurt. And the more people there were, the more likely it was that somebody would help.\nIt was the same in all three cities, even the one that people think of as dangerous.\nSo maybe we've been telling the wrong story about ourselves. God made us able to care about a stranger. Something in us wants to go.\nIt doesn't always mean getting between two people. That can be dangerous, and it's wise to call for help. But you can do what some of them did, and go to the one who's hurt.\nAaron went to people who didn't deserve it. That's love, and it's what God is like.",
+          from: [
+            {
+              who: "Lancaster University, June 26, 2019",
+              url: "https://lancaster.ac.uk/news/bystanders-will-intervene-to-help-victims-of-aggressive-public-disputes",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "GEN.44",
+          verses: "18-34",
+          title: "Keep me instead",
+          read: "Years ago, Judah helped to sell his brother Joseph. Now he's in Egypt, in front of a powerful ruler, and he doesn't know that it's Joseph. Benjamin, the youngest, is going to be kept as a slave.\nThe old Judah would have let it happen. This one steps forward. He talks about his father, and about how losing this boy would kill him.\n“Now please let your servant stay here as my lord’s slave in place of the boy. Let him return with his brothers.”\nHe offers his own life for his brother's. In the next chapter, Joseph can't hold back his tears any longer.",
+        },
+        side: {
+          before: 5,
+          title: "Stand back, or step in",
+          read: "Aaron could have said that they'd brought it on themselves. Judah could have gone home. Each of them stepped in for someone else. That's the way to follow.\nYou don't need to be strong or young. Mostly it's sitting down beside someone, or making a call, or saying, “Are you all right?”\nIt isn't wrong to keep yourself safe. If you froze once, when something terrible was happening, please be gentle with yourself. Bodies do that, and it isn't the same as not caring.\nAaron stood in the middle with fire from the altar, and he made atonement for the people. It points us to someone greater. Jesus came down to where we were dying, and He stood in our place. “He always lives to intercede” for us (Hebrews 7:25).\nThat's why we can go to somebody else.",
+        },
+        live: {
+          try: "When you see someone having a hard time today, go over and ask, “Are you all right?”",
+          pray: "Thank Jesus for standing in your place. Ask Him for quick feet when somebody needs you.",
         },
       },
     },
@@ -7411,6 +9379,1237 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "NUM.30": {
+      at: "NUM.27",
+      guide: {
+        heading: "Look closely",
+        at: "NUM.27",
+        verses: "12-23",
+        title: "Who will take care of them?",
+        quote: "so that the congregation of the LORD will not be like sheep without a shepherd.",
+        read: "Forty years have almost passed. Israel is counted again, and nearly everyone on the list is new. Of the men who were counted at Sinai, only Caleb and Joshua are alive. Five sisters ask for their father's share of the land, and God says that they're right.\nThen God tells Moses to climb a mountain and look at the land. He'll see it, and then he'll die, as his brother did. God reminds him why. He and Aaron went against God's command at the water.\nLook at what Moses says next. He asks God to give the people a leader. God names Joshua. Moses lays his hands on him in front of everybody, and gives him some of his own authority.\nAfter that come two chapters about offerings, for every day and every feast, and one about keeping promises made to God.\nThis study compares holding on to our place with caring about the people who will need someone after us. As you read, listen for what Moses asks for, and for whom.",
+        asks: [
+          ["Look closely", "Read Numbers 27:12–23. What does God tell Moses, and what does Moses ask Him for?"],
+          ["What it means", "Moses calls them “the congregation of the LORD.” What difference does it make whose people they are?"],
+          ["Think it through", "What can make it hard to help someone else do the thing that we used to do?"],
+          ["Compare", "What does Jesus see in the crowd in Mark 6, and what does He do about it?"],
+          ["Your own life", "Who will need what you know, and how could you begin to give it to them?"],
+          ["Pull it together", "How can stepping back be a way to love people?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The pastor who came back part time",
+          read: "Mark Biel had been the pastor of Rock of Grace, a church in northeastern Ohio, since 1992. On the last day of December 2017, he stood with his church while his son Jordan was given the work that had been his. It was “incredibly gratifying,” he said, to see him there.",
+          more: "It hadn't happened overnight. The church's leaders had begun teaching younger leaders about five years before. Then they took a whole year to make the change. They told the staff, and then the board, and then everyone.\nAfter that Mark, who was 68, did something thoughtful. He went away for six weeks, so that the church could get used to following Jordan.\nThen he came back to help. He worked part time. He taught on Wednesday nights, and he met with couples who were getting married. He kept in touch with families during the week.\nMoses did it in front of everyone, too. He laid his hands on Joshua, where all the people could see, so that they'd know whom to follow. Neither man was saying that the work didn't matter to him. Each was making sure that the people would still have a shepherd.",
+          from: [
+            {
+              who: "Kenneth C. Walker, AG News, May 8, 2018",
+              url: "https://news.ag.org/news/passing-the-torch-internally",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MRK.6",
+          verses: "30-44",
+          title: "Sheep without a shepherd",
+          read: "The disciples have been working so hard that they haven't had time to eat. Jesus takes them away in a boat to rest. But the people see where they're going, and run ahead on foot. When He steps out, there's a big crowd on the shore.\nMark tells us what He feels. “He had compassion on them, because they were like sheep without a shepherd.” They're the words that Moses had used.\nSo He teaches them. When it gets late, the disciples want to send them off to buy food. “You give them something to eat,” He says.\nHe has them sit down on the green grass, and He feeds over five thousand people with five loaves and two fish.",
+        },
+        side: {
+          before: 5,
+          title: "My place, or their good",
+          read: "God had just told Moses that he wouldn't go into the land. The Bible doesn't tell us here how he felt. It tells us what he prayed. He asked for somebody to lead them out and bring them in.\nIn Deuteronomy we learn that he did ask God to let him cross over, and God said no (Deuteronomy 3:23–27). So it mattered to him. He still helped Joshua.\nThat's the way to follow. When something is passing out of our hands, we can ask who will need care, and then help the one who's coming next.\nJoshua was a good leader, but he died, too. Moses' prayer was answered best in Jesus. “I am the good shepherd,” He said. “The good shepherd lays down His life for the sheep” (John 10:11). Nobody ever has to take His place.",
+        },
+        live: {
+          try: "Teach one person something that you know how to do. Let them do it their own way.",
+          pray: "Name the people you care for. Ask the good shepherd to look after them, and to show you whom you can help to lead.",
+        },
+      },
+    },
+    "NUM.36": {
+      guide: {
+        heading: "Look closely",
+        at: "NUM.32",
+        verses: "1-23",
+        title: "While you sit here",
+        quote: "Shall your brothers go to war while you sit here?",
+        read: "These are the last chapters of Numbers, and there's one river left to cross.\nChapter 31 is hard to read. God tells Israel to go to war with Midian, whose women had drawn them into sin at Peor. The men are killed. Moses orders the boys killed too, and every woman who has been with a man. The girls are kept alive as captives. The Bible tells it plainly.\nThen two tribes, Reuben and Gad, look around. The grass is good here, and they have a lot of cattle. They'd like to stop. Moses speaks sharply to them. He reminds them of the spies who frightened everybody forty years ago. Are these tribes going to do the same?\nThey come back with a promise. Their families can live here, but the men will cross over and stay with the others until everyone has a home.\nThe rest is a list of old camps, the borders of the land, safe cities for people who have killed by accident, and a rule about marriage for the five sisters.\nThis study compares being content once we're settled with helping until others are, too. As you read, notice what changes between the first request and the second.",
+        asks: [
+          ["Look closely", "Read Numbers 32:1–23. What do Reuben and Gad ask for at first, and what do they promise in the end?"],
+          [
+            "What it means",
+            "Moses says that not helping would be a sin against the LORD. Why would it be against Him, and not only against the other tribes?",
+          ],
+          ["Think it through", "How does being comfortable change what we notice about other people?"],
+          ["Compare", "What does Philippians 2 ask us to do, and how did Jesus do it first?"],
+          ["Your own life", "Who is still struggling with something that you've already come through?"],
+          ["Pull it together", "What would it look like for you to stay with someone until they're home, too?"],
+        ],
+        outside: {
+          before: 3,
+          title: "He could have gone home",
+          read: "Tibor Rubin was a Jewish boy from Hungary who lived through a Nazi concentration camp. American soldiers freed him in May 1945. He promised himself that he'd go to America and join the Army, to thank them. He did, and he was sent to Korea, where he was captured.",
+          more: "He was a prisoner for more than two and a half years. Many men around him were dying of hunger and sickness.\nThe Chinese officials who held him offered to send him back to Hungary. He could have left. He said no, and he stayed with the other Americans.\nHe knew from the first camp how to keep people alive. He risked his life to steal food, and he shared it. He made soup out of grass. He picked the lice off men who were too weak to do it. The soldiers said later that he had saved more than forty of them. “He saved my life when I could have laid in a ditch and died,” said Leo Cormier, a sergeant.\nIn 2005 he was given the Medal of Honor. “The real heroes are those who never came home,” he said.\nReuben and Gad had found what they wanted, and Rubin had a way out. In both stories, the good thing was to stay until the others could go home.",
+          from: [
+            {
+              who: "Patty Nieberg, Task & Purpose, January 26, 2024",
+              url: "https://taskandpurpose.com/history/holocaust-survivor-medal-of-honor/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "PHP.2",
+          verses: "1-8",
+          title: "The interests of others",
+          read: "Paul is a prisoner, and he's writing to friends whom he loves. He asks them for one thing that would make him very happy. He wants them to love each other and be of one mind.\nThen he tells them how. “In humility consider others more important than yourselves.” Each of them should look “not only to your own interests, but also to the interests of others.”\nHe doesn't say that their own needs don't count. He says not only.\nAnd he shows them where to look. Jesus existed “in the form of God,” and He didn't hold on to that. He became a servant, and He was obedient “to death— even death on a cross.” He was already home, and He came to get us.",
+        },
+        side: {
+          before: 5,
+          title: "I'm settled, or we're home",
+          read: "There was nothing wrong with wanting good grass. Moses gave them the land in the end. What worried him was the thought that they would sit down while their brothers still had to fight.\nReuben and Gad changed their plan, and years later we hear how it went. “You have not deserted your brothers,” Joshua told them, and he blessed them and sent them home (Joshua 22:3–6).\nThat's the way to follow. God often gives us something good, and then lets us help somebody else to get there.\nWe can't fight every battle, and even strong people need rest. But we can keep the promises that we've made. Moses said it to these tribes in a sentence that people still use. “Be assured that your sin will find you out.” He was talking about a promise to help.",
+        },
+        live: {
+          try: "Think of a hard thing that's behind you now. Call someone who's in the middle of it, and offer one kind of help.",
+          pray: "Thank Jesus that He didn't stay where He was comfortable. Ask Him who still needs you to stand beside them.",
+        },
+      },
+    },
+    "DEU.4": {
+      guide: {
+        heading: "Look closely",
+        at: "DEU.1",
+        verses: "26-33",
+        title: "As a man carries his son",
+        quote: "where the LORD your God carried you, as a man carries his son, all the way by which you traveled until you reached this place.",
+        read: "Moses is old, and he's talking to the people for the last time. He begins with a story that hurts. Forty years ago, their parents came to the edge of the land. Spies went in and brought back good fruit. But they'd seen tall people and high walls, too, and everyone was frightened.\nListen to what they said in their tents. “Because the LORD hates us, He has brought us out of the land of Egypt.” They thought that He meant to hand them over to be killed. Moses answers them with a picture that nobody would expect. God had carried them, he says, as a father carries his son.\nThey didn't believe it, and they spent forty years in the wilderness. Then the LORD handed over two kings, Sihon and Og, and Israel destroyed their cities, men, women and children. That's hard to read. In chapter 4 Moses begs the people to remember God, because no other god is like Him or has ever been so near.\nThis study compares thinking that God is against us with seeing how He has carried us. As you read, notice what the people say about God, and what He'd really been doing.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 1:26–33. What did the people say that God felt about them, and what does Moses say that God had done?"],
+          ["What it means", "What does a father do for a son whom he's carrying that the son may not notice?"],
+          ["Think it through", "Why does fear make it easy to believe that God doesn't love us?"],
+          ["Compare", "In Isaiah 46, what's the difference between the idols and the LORD?"],
+          ["Your own life", "When have you been carried, and how did you find out?"],
+          ["Pull it together", "Who around you is tired, and how could you carry something for them?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The father who ran",
+          read: "Rick Hoyt had cerebral palsy. He used a wheelchair, and a computer to say what he wanted to say. One day he heard about a five-mile race to help a young man who'd been paralyzed. He wanted to be in it. His father, Dick, only ran a couple of miles a week, but he said that he would push him.",
+          more: "They came in “next to last, but not last,” Dick remembered.\nAfterward Rick wrote something on his computer. “Dad, when I'm running, it feels like my disability disappears.”\nAfter that, his father kept running. They were in more than 1,000 races together, and they finished 32 Boston Marathons. Today there's a statue of the two of them near the starting line.\nDick Hoyt died in 2021. All those miles, Rick had been out in front, with the wind in his face. The strength came from behind him, where he couldn't see it.\nIt's a picture of what Moses was telling Israel. They'd come a long way across the desert, and they were sure that God hated them. He had been carrying them all the time. A father like that isn't trying to get rid of his son.",
+          from: [
+            {
+              who: "Audie Cornish and Ailsa Chang, NPR, March 2021",
+              url: "https://www.npr.org/transcripts/979340006",
+            },
+            {
+              who: "CBS Boston, on Rick and Dick Hoyt, 2021",
+              url: "https://www.cbsnews.com/amp/boston/news/rick-hoyt-remembers-father-dick-hoyt-boston-marathon-legacy",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ISA.46",
+          verses: "1-4",
+          title: "Carried since birth",
+          read: "Isaiah describes the gods of Babylon being moved. They're called Bel and Nebo, and they're statues. Somebody has loaded them onto animals, and the animals are worn out. These gods can't even save themselves. They have to be carried.\nThen the LORD speaks to His people. They're the ones who “have been sustained from the womb, carried along since birth.”\nHe isn't going to put them down now. “Even to your old age, I will be the same, and I will bear you up when you turn gray.”\nHe says why, too. “I have made you, and I will carry you; I will sustain you and deliver you.”",
+        },
+        side: {
+          before: 5,
+          title: "He hates us, or He's carrying us",
+          read: "The people had real trouble in front of them. The walls were high. But they looked at the trouble and decided what God must feel about them, and they were wrong.\nMoses told them to look back instead. There had been fire at night and cloud by day, to show them the way and to find them a place to camp.\nThat's the way to follow. When we're afraid, we can go over what God has already done, and trust Him with what's next.\nFor us, there's one more place to look. “God proves His love for us in this: While we were still sinners, Christ died for us” (Romans 5:8). A hard week can't change that. And when we've been carried, we know how to do it for someone else.",
+        },
+        live: {
+          try: "Carry something for someone this week. It could be groceries, or a chore, or an hour of sitting with them.",
+          pray: "Tell your Father what you're afraid of. Thank Him for one part of the road where He carried you.",
+        },
+      },
+    },
+    "DEU.7": {
+      guide: {
+        heading: "Look closely",
+        at: "DEU.6",
+        verses: "4-9",
+        title: "When you sit, when you walk",
+        quote: "And you shall love the LORD your God with all your heart and with all your soul and with all your strength.",
+        read: "When someone asked Jesus which commandment was the greatest, He went to these chapters. This is where it's written.\nMoses starts with the Ten Commandments, because some of the people weren't born when God first gave them. Then he sums it all up. Love God with all your heart and soul and strength. He tells them how to begin, and it's very simple. Talk about it. Do it when you sit at home and when you're walking, when you lie down and when you get up.\nIn chapter 7 God commands Israel to destroy the nations in the land, and their idols with them. It's one of the hardest parts of the Bible. The reason given is that they would turn Israel's children to other gods. In the same chapter, God tells Israel that He loved them first, though they were the fewest of all peoples.\nThis study compares loving God at special times with loving Him all through the day. As you read, look for all the ordinary moments that Moses names.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 6:4–9. Which parts of an ordinary day does Moses name?"],
+          ["What it means", "God loved Israel before He asked for their love. How does that change the way you hear this command?"],
+          ["Think it through", "What do children learn about God from the way that grown-ups talk at home?"],
+          ["Compare", "Which second commandment does Jesus put beside this one, and why do you think the two belong together?"],
+          ["Your own life", "Which part of your day has the least of God in it now?"],
+          ["Pull it together", "How could you show love to God in that part of the day, and to the person who's there with you?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Thursday belonged to Jacky",
+          read: "Susanna Wesley ran a crowded house in England three hundred years ago. She raised ten children, and nine more had died very young. Every morning and afternoon she taught them their lessons. But she wanted time with each of them alone, too, so she made a plan and wrote it down in 1711.",
+          more: "“Molly on Monday; Hetty on Tuesday; Nancy on Wednesday; Jacky, Thursday; Patty, Friday; Charles, Saturday.” Two more shared Sunday.\nSome of her rules would seem very strict to us now. But every child in that full house knew which day was theirs.\nJacky was a little boy then. He grew up to be John Wesley, the preacher who began the Methodist movement. Charles, who had Saturday, wrote hymns that people still sing. When their mother had died, John called her, in her own way, “a preacher of righteousness.”\nShe hadn't needed a pulpit for that. She had a table and an hour.\nIt's what Moses was asking for. He didn't tell the people to build a school. He told them to love God, and to talk about Him with their children in the middle of the day that they already had.",
+          from: [
+            {
+              who: "Charles Wallace Jr., Christian History, issue 69, 2001",
+              url: "https://christianhistoryinstitute.org/magazine/article/like-mother-like-son",
+            },
+            {
+              who: "Joe Iovino, United Methodist Communications, April 30, 2018",
+              url: "https://www.umc.org/content/mother-knows-best-parenting-tips-from-susanna-wesley",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MAT.22",
+          verses: "34-40",
+          title: "The second is like it",
+          read: "The leaders have been testing Jesus all day. Now an expert in the law tries. “Teacher, which commandment is the greatest in the Law?”\nJesus doesn't have to think it over. He gives him the words that every Jewish child knew. Love the Lord your God with all your heart, and soul, and mind. “This is the first and greatest commandment.”\nHe's been asked for one, but He gives two. “And the second is like it: ‘Love your neighbor as yourself.’”\nThen He says that everything else in the Law and the Prophets hangs on these two. If you took them away, the rest would fall to the floor.",
+        },
+        side: {
+          before: 5,
+          title: "Once a week, or all day long",
+          read: "It's good to have special times for God. Israel had feasts, and Christians gather for worship. But Moses didn't stop there. Most of our lives happen in between, in kitchens and cars and hallways.\nLoving God all through the day is the way to follow. It doesn't mean talking about Him every minute. It means that He's welcome in every minute, and that the people beside us can tell.\nWe love because He first loved us (1 John 4:19). That was true for Israel, and it's true for us in Jesus. So it isn't a chore to get through. It's an answer.\nAnd if you're by yourself, or your children are grown, or your house isn't peaceful, you can still do this. He's there when you lie down, and there when you get up.",
+        },
+        live: {
+          try: "Give one person their own time this week, with nothing else going on. Ask what they've been thinking about.",
+          pray: "Before you get up tomorrow, tell God that you love Him. Say it again when you lie down.",
+        },
+      },
+    },
+    "DEU.11": {
+      guide: {
+        heading: "Look closely",
+        at: "DEU.10",
+        verses: "12-22",
+        title: "You were strangers, too",
+        quote: "So you also must love the foreigner, since you yourselves were foreigners in the land of Egypt.",
+        read: "Moses is still talking beside the Jordan. In chapter 8 he warns the people about the good years. When they've eaten and are full, they may forget who fed them. In chapter 9 he tells them that they aren't getting the land because they're better than other people. They made a golden calf, and he had to beg God not to destroy them. God is judging the nations there for their wickedness.\nThen he asks a big question. “What does the LORD your God ask of you?” The answer begins with fearing God and loving Him with all your heart. It ends in a place that we might not expect, with a stranger who needs food and a coat.\nMoses says that God is over everything, the heavens and the earth. And this great God takes care of orphans and widows, and He loves the foreigner.\nIn chapter 11 he tells them to teach all this to their children.\nThis study compares keeping our kindness for people we know with loving the stranger, too. As you read, notice how a verse about the highest heavens leads to a verse about clothing.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 10:12–22. What does God ask of His people, and what does He do for people who have no one?"],
+          ["What it means", "Why would remembering Egypt help an Israelite to love a foreigner?"],
+          ["Think it through", "What makes us careful around someone we don't know, and when is that wise?"],
+          ["Compare", "What do the people of Malta do for Paul and the others before they know anything about them?"],
+          ["Your own life", "When were you the stranger, and what did somebody do that helped?"],
+          ["Pull it together", "Who is new or left out where you are, and how could loving God show in the way you treat them?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The plane people",
+          read: "On September 11, 2001, the skies over America were closed, and planes that were already in the air had to land somewhere. Thirty-eight of them came down in Gander, a small town in Newfoundland, Canada. There were nearly 7,000 people on board. No more than 10,000 lived in the town.",
+          more: "The people of Gander didn't know them. They called them the plane people. They filled the schools and the churches with cots. The bus drivers were on strike, and they put it aside and went back to work. The bakeries baked as fast as they could. Families opened their homes to strangers and offered them their own beds.\nIn Lewisporte, a town nearby, people cooked for them, and let them use their showers and borrow their cars. “None of the townspeople would accept money,” wrote a reporter named Petula Dvorak.\nOn the way home, some passengers passed a notebook around the plane and promised to send something back. It became a scholarship fund that has helped more than two hundred young people from Lewisporte.\nIt's Deuteronomy 10 in real life. The strangers needed food and a place to sleep, and people gave it to them because they were there. Moses adds the reason that never runs out. God loves the stranger, and He has been good to us.",
+          from: [
+            {
+              who: "Petula Dvorak, The Washington Post, in The Spokesman-Review, September 11, 2016",
+              url: "https://www.spokesman.com/stories/2016/sep/11/on-911-a-town-in-canada-offered-refuge-to-7000-str",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ACT.28",
+          verses: "1-10",
+          title: "A fire in the rain",
+          read: "Paul is a prisoner on his way to Rome, and his ship has broken up in a storm. All 276 people get to shore alive. They're cold and soaked, and they don't know where they are.\nIt's an island called Malta. “The islanders showed us extraordinary kindness,” Luke says. They light a fire and welcome everyone, the soldiers and the prisoners too.\nA leader named Publius takes some of them into his home for three days. His father is sick, and Paul prays for him, and he's healed. Then others come and are made well.\nWhen it's time to sail, the islanders give them everything that they need.",
+        },
+        side: {
+          before: 5,
+          title: "Our own, or the stranger too",
+          read: "It's good to take care of our own. God told Israel to do that, too. But He didn't let them stop there.\nThe people of Malta didn't ask who deserved a place by the fire. They saw that it was raining. That's a good way to follow.\nBeing kind to strangers doesn't mean being careless. We can be wise, and ask others to help. There's nearly always something that we can do.\nAnd there's a reason under the reason. Israel had once been strangers in Egypt, and God came for them. Paul says that we were strangers, too, a long way off from God, and that we “have been brought near through the blood of Christ” (Ephesians 2:13). When we make room for someone, we're doing for them what He did for us.",
+        },
+        live: {
+          try: "Learn the name of one person whom you usually pass by. Ask them one kind question.",
+          pray: "Thank God that He came for you when you were far away. Ask Him to show you who needs a place by the fire.",
+        },
+      },
+    },
+    "DEU.16": {
+      at: "DEU.15",
+      guide: {
+        heading: "Look closely",
+        at: "DEU.15",
+        verses: "7-11",
+        title: "Open wide your hand",
+        quote: "that is why I am commanding you to open wide your hand to your brother and to the poor and needy in your land.",
+        read: "These chapters are full of laws, and it helps to know what they're for. Israel is going to be a people who belong to God. So the laws tell them where to worship, what to eat, and how to keep His feasts. Anyone who leads them away to other gods is to be put to death. That's severe, and it shows how serious it was. Those gods were worshiped by burning children.\nAnd look at what comes in between. Again and again, somebody poor is at the table. Every third year, a tenth of the harvest goes to the Levite, the foreigner, the orphan and the widow. Every seventh year, debts between Israelites are dropped. A servant who goes free goes home with sheep and grain and wine.\nGod says that there should be no poor among them, if they obey. Then He says that there will always be some. So He tells them what to do with their hands.\nThis study compares giving with a tight hand with giving gladly. As you read, notice what God says about the hand, and about the heart.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 15:7–11. What does God say to do, and what does He warn against?"],
+          ["What it means", "“He will cry out to the LORD against you.” What does that tell you about whom God listens to?"],
+          ["Think it through", "How can a person tell whether a gift was given gladly?"],
+          ["Compare", "What did the first believers in Acts 4 do with what they owned, and what came of it?"],
+          ["Your own life", "When did someone help you without making you feel small?"],
+          ["Pull it together", "What could you do this week that would help a person and also protect their dignity?"],
+        ],
+        outside: {
+          before: 3,
+          title: "I think you dropped this",
+          read: "In 1971 a young man named Larry Stewart walked into the Dixie Diner in Houston, Mississippi. He had no money and no home, and he was starving. He ordered breakfast, and he planned to slip out before he had to pay. The owner, Ted Horn, could tell what was about to happen.",
+          more: "Horn came over and held out a twenty-dollar bill. “I think you may have dropped this,” he said.\nStewart hadn't dropped anything. The man had given it to him without making him ask.\nHe promised himself that he'd do the same if he ever had the chance. Years later he became rich. He gave money to people who needed it, and nobody knew who he was. They called him Secret Santa. When he became very sick in 2006, people learned his name, and a good friend took over for him. By 2016 more than two million dollars had been given away.\nHorn's hand was open, and he was gentle about it. That's what Deuteronomy asks for. God doesn't only want poor people to be fed. He wants them treated like a brother.",
+          from: [
+            {
+              who: "Steve Hartman, CBS News, December 15, 2016",
+              url: "https://www.cbsnews.com/news/two-million-dollars-later-how-secret-santa-came-to-be",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ACT.4",
+          verses: "32-37",
+          title: "No needy ones among them",
+          read: "The church in Jerusalem is new, and there are thousands of believers. Luke says that they were “one in heart and soul.”\nNobody told them that they had to sell anything. But they stopped saying “mine.” When someone was in need, another person would sell a field or a house and bring the money, and it was shared out.\nThen comes a line that sounds like Deuteronomy. “There were no needy ones among them.” What God had wanted for Israel was happening here.\nLuke gives us one name. A man called Joseph sold a field and gave all the money. The apostles called him Barnabas, “Son of Encouragement.”",
+        },
+        side: {
+          before: 5,
+          title: "If I have to, or gladly",
+          read: "God knew that a person could obey the law about lending and still be angry about it. So He talked about the look on our faces and the thoughts in our hearts, as well as the money.\nThe believers in Jerusalem gave freely, and people were cared for. That's the way to follow. Paul tells us not to give because we feel pushed, “for God loves a cheerful giver” (2 Corinthians 9:7).\nWe can't meet every need, and God doesn't ask us to give what we haven't got. A little, given kindly, is worth a lot. So is time.\nAnd remember where it started. Jesus was rich, “yet for your sake He became poor” (2 Corinthians 8:9). He saw us with nothing in our hands, and He didn't make us feel small.",
+        },
+        live: {
+          try: "Give something quietly this week. Do it in a way that lets the other person keep their head up.",
+          pray: "Thank Jesus for what He gave up for you. Ask Him for an open hand, and for a glad heart to go with it.",
+        },
+      },
+    },
+    "DEU.21": {
+      guide: {
+        heading: "Look closely",
+        at: "DEU.19",
+        verses: "15-21",
+        title: "One voice isn't enough",
+        quote:
+          "A lone witness is not sufficient to establish any wrongdoing or sin against a man, regardless of what offense he may have committed. A matter must be established by the testimony of two or three witnesses.",
+        read: "In these chapters Moses tells Israel how to be fair. There will be judges, and a king who has to read God's law. There will be cities to run to, for someone who has killed a person by accident.\nSome of the penalties are severe. Worshiping other gods, murder, and a son's constant rebellion can all end in death. In war, God orders them to leave no one alive in the cities of Canaan, so that they won't learn to worship as those people did. Those are hard to read.\nWhen so much is at stake, the truth matters. So again and again Moses slows things down. Look into it thoroughly. Don't take one person's word. If a witness lies about somebody, he gets the punishment that he wanted for them.\nEven when a body is found in a field, and nobody knows who did it, the elders can't shrug. They come and say before God that they didn't do it, and they ask Him to forgive His people.\nThis study compares being quick to blame with taking care to find the truth. As you read, look for everything that a judge has to do before he decides.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 19:15–21. What has to happen before someone is found guilty, and what happens to a witness who lies?"],
+          ["What it means", "How is being careful with the truth a way of loving your neighbor?"],
+          ["Think it through", "Why are we so ready to believe something bad about a person after hearing it once?"],
+          ["Compare", "In 1 Kings 21, how do Ahab and Jezebel use the law about two witnesses to do wrong?"],
+          ["Your own life", "When has somebody believed something about you that wasn't true?"],
+          ["Pull it together", "What could you do, the next time you hear a story about someone, before you believe it or pass it on?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The wrong man",
+          read: "A man raped Jennifer Thompson. She picked Ronald Cotton out as the one who had done it, and he went to prison. Eleven years later a DNA test proved that he was innocent. She had picked the wrong man.",
+          more: "She hadn't lied. She had made a terrible mistake. That's one reason why Moses asks for more than one voice, and for judges who look into things thoroughly. Even an honest person can be wrong.\n“I asked Ron if he could ever forgive me,” she says. He told her that he had forgiven her a long time ago.\n“Jennifer and I are friends,” he says. The two of them now speak to people about making the courts more just.\nWhat happened to her was a crime, and it wasn't her fault. What happened to him was wrong, too. Deuteronomy cares about both of them: the one who was hurt, and the one who was blamed. Loving our neighbor means wanting the truth for everyone.",
+          from: [
+            {
+              who: "NPR, This I Believe, March 5, 2009",
+              url: "https://www.npr.org/2009/03/05/101469307/finding-freedom-in-forgiveness",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "1KI.21",
+          verses: "1-16",
+          title: "Two scoundrels",
+          read: "King Ahab wants a vineyard that belongs to his neighbor Naboth. Naboth won't sell it. It came to him from his family, and he says that the LORD forbids it. The king goes home, lies down on his bed, and won't eat.\nHis wife Jezebel says that she'll get it for him. She writes letters with his seal on them. Hold a fast, she says, and seat two scoundrels across from Naboth. Have them say that he cursed God and the king.\nIt looks legal. There are two witnesses, as Moses had said. Nobody asks a question. They take Naboth outside the city and stone him to death.\nThen Ahab gets up and goes down to take the vineyard.",
+        },
+        side: {
+          before: 5,
+          title: "Quick to blame, or slow to judge",
+          read: "The elders in Naboth's city kept the rule about two witnesses, and they broke the heart of it. They didn't look into anything. An innocent man died, and God sent Elijah to tell Ahab that He had seen it all.\nTaking care with the truth is the way to follow. We can listen to both sides. We can say, “I don't know that.” We can refuse to pass it along.\nIt doesn't mean brushing off someone who says that they've been hurt. In chapter 22, a woman who was attacked where nobody could hear her isn't blamed, though she has no witness. Listen, and if someone is in danger, get help right away.\nJesus knows what it is to have people lie about Him in court. He never lies about us. He knows all the truth, and He still gave Himself for us.",
+        },
+        live: {
+          try: "When you hear something bad about someone today, don't repeat it. If it matters, find out more.",
+          pray: "Ask God to forgive you for a time when you judged too fast. Pray for someone who has been blamed for what they didn't do.",
+        },
+      },
+    },
+    "DEU.26": {
+      guide: {
+        heading: "Look closely",
+        at: "DEU.22",
+        verses: "1-8",
+        title: "You must not ignore it",
+        quote: "If you see your brother’s ox or sheep straying, you must not ignore it; be sure to return it to your brother.",
+        read: "What does loving your neighbor look like on a Tuesday? These chapters answer with one small thing after another. Bring back his lost ox. Put a railing on your roof. Leave some grain in the field for a widow. Use honest weights.\nOther laws are severe. Some sexual sins are punished with death. A woman who is raped in the country, where nobody could hear her, has done nothing wrong. If a man seizes a woman who isn't engaged, he must pay her father and marry her, and he can never divorce her, “because he has violated her.” That's hard to read. Amalek is to be wiped out, because they attacked people who were tired and had fallen behind. At the end, everyone brings God a basket of the first fruit.\nPeople used their flat roofs. Rahab dried flax on hers, and Peter went up on one to pray. So whoever built a house had to put up a railing. If someone fell because there wasn't one, the house would carry the guilt.\nThis study compares “that isn't my problem” with doing something about it. As you read, count how many times Moses says not to ignore it.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 22:1–8. What kinds of things are they told to do for other people?"],
+          ["What it means", "What does the railing tell you about what God thinks of someone you may never meet?"],
+          ["Think it through", "What makes it easy to walk past something that we could help with?"],
+          ["Compare", "In Mark 2, what do the four men do when they can't get their friend to Jesus?"],
+          ["Your own life", "What have you noticed lately that you hoped somebody else would take care of?"],
+          ["Pull it together", "What “railing” could you put up, so that somebody is safer or finds things easier because of you?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The belt that Volvo gave away",
+          read: "Nils Bohlin was an engineer in Sweden who had worked on ejection seats for pilots. Volvo hired him in 1958 to make its cars safer. Seat belts back then often went only across the stomach, and they could hurt people badly in a crash. He joined a strap across the chest to one across the hips, and they met near the driver's hip.",
+          more: "It worked. Volvo had invented something that every carmaker in the world would want, and it owned the design. It could've kept it, or charged everyone who used it.\nIt gave it away. Other companies could use it without paying. Volvo says that the belt has been credited with saving at least a million lives.\nMany of them may have driven some other kind of car. They never knew Bohlin's name, and he never knew theirs.\nThat's a lot like the railing on the roof. The one who builds it does it ahead of time, for someone who hasn't fallen yet. He may never find out whom he saved. God put that into the law of Israel. He wants us to care about people before they're hurt, and not only afterward.",
+          from: [
+            {
+              who: "Volvo Group, on the three-point safety belt, page dated 2025",
+              url: "https://www.volvogroup.com/en/about-us/heritage/three-point-safety-belt.html?pubDate=20250305",
+            },
+            {
+              who: "Lemelson-MIT, on Nils Bohlin, read December 2026",
+              url: "https://lemelson.mit.edu/resources/nils-bohlin",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MRK.2",
+          verses: "1-12",
+          title: "Through the roof",
+          read: "Jesus is in a house in Capernaum, and so many people have come that nobody can get near the door. Four men arrive. They're carrying a friend who can't walk.\nThey could have gone home. They go up on the roof instead. They take it apart, and they let their friend down on his mat, right in front of Jesus.\n“When Jesus saw their faith,” Mark says. He looks at the man and tells him, “Son, your sins are forgiven.” Some of the scribes are upset, because only God can forgive sins. So Jesus shows them who He is. He tells the man to get up.\nHe picks up his mat and walks out, and everyone praises God.",
+        },
+        side: {
+          before: 5,
+          title: "Not my problem, or I'll help",
+          read: "Moses doesn't tell them to go looking for every lost ox in Israel. He says, “if you see.” We can't help everyone. But when God puts something in front of us, we aren't to turn our heads.\nThe four men saw a friend who couldn't get there by himself, and they picked up a corner. That's the way to follow.\nMost of it is small. You return the cart, or you call the person who wasn't there on Sunday. You tell someone that the step is icy.\nAnd when it's too heavy for one person, get three more.\nJesus did this for us. He saw that we couldn't get to God by ourselves, and He didn't walk past. He came and carried us.",
+        },
+        live: {
+          try: "Fix one small thing today before it hurts or bothers somebody.",
+          pray: "Ask God to open your eyes to what you've been walking past. Thank Jesus that He didn't walk past you.",
+        },
+      },
+    },
+    "DEU.30": {
+      guide: {
+        heading: "Look closely",
+        at: "DEU.30",
+        verses: "1-10",
+        title: "Even from there",
+        quote:
+          "The LORD your God will circumcise your hearts and the hearts of your descendants, and you will love Him with all your heart and with all your soul, so that you may live.",
+        read: "All through Deuteronomy, Moses has been saying the same thing. Love the LORD your God with all your heart. In these chapters he tells them what will happen if they do, and what will happen if they don't.\nChapter 28 is one of the hardest in the Bible. If they stay with God, everything around them will be blessed. If they leave Him, He'll send disease, war and hunger, and in the end He'll scatter them far from home. It tells about parents eating their children in a city under attack. Moses doesn't soften it. He wants them to know where that road goes.\nAnd then he says what God will do after all that. If they come back to Him, He'll have compassion on them and gather them from wherever they are.\nThere's more. God has been asking them for a whole heart, and they haven't got one. So He says that He'll do something to their hearts Himself, so that they can love Him.\nThis study compares “I've gone too far” with coming home to God. As you read, count what God says that He will do.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 30:1–10. What does God promise to do for people who come back to Him?"],
+          [
+            "What it means",
+            "God commands them to love Him, and then He promises to change their hearts so that they can. What does that show you about Him?",
+          ],
+          ["Think it through", "Why do people stay away from God when they've done wrong, even if they want to come back?"],
+          ["Compare", "What does Jesus ask Peter in John 21, and what does He give him to do?"],
+          ["Your own life", "What do you think of yourself when you've failed at something that matters?"],
+          ["Pull it together", "Whom do you know who feels too far away, and how could you let them know that they're wanted?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The man who wrote “Amazing Grace”",
+          read: "John Newton's mother taught him about God. As he grew up, he wanted to get away from all of it, and he went to sea and lived as he pleased. In March 1748, a storm nearly broke up his ship. He prayed, for the first time in years.",
+          more: "Later he called it the hour when he first believed. But he didn't change all at once. After that storm he was captain on three slave voyages, buying and selling people. Even when he wrote the story of his life, years later, the cruelty of it still didn't seem to trouble his conscience, says Bruce Hindmarsh, who has written about him. It was a terrible wrong, and it did terrible harm.\nIn time he saw it. He became a pastor, and he wrote “Amazing Grace.” In 1788, when Britain's leaders were looking into the slave trade, he told them what he had seen from the inside.\nWhen he was old and forgetting things, he said that he remembered two of them: “that I am a great sinner and Christ is a great Savior.”\nThat's Deuteronomy 30 in one man's life. He had gone about as far away as a person can go. God brought him home, and then He kept working on his heart.",
+          from: [
+            {
+              who: "Chris Armstrong, Christian History, issue 81, 2004",
+              url: "https://christianhistoryinstitute.org/magazine/article/amazingly-graced-john-newton",
+            },
+            {
+              who: "Alex DiPrima, Ligonier Ministries, September 14, 2026",
+              url: "https://learn.ligonier.org/articles/who-was-john-newton",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JHN.21",
+          verses: "15-19",
+          title: "Do you love Me?",
+          read: "On the night that Jesus was arrested, Peter said three times that he didn't know Him. Now Jesus is alive. He has made breakfast on the beach for His friends, and when they've eaten, He turns to Peter.\n“Simon son of John, do you love Me?” He asks it three times. Peter is hurt by the third one. “Lord, You know all things,” he says. “You know I love You.”\nJesus doesn't go over what Peter did. Each time, He gives him something to do. “Feed My lambs.” “Shepherd My sheep.” “Feed My sheep.”\nThen He tells Peter that one day he'll die for Him, and that his death will bring God glory. And He says, “Follow Me.”",
+        },
+        side: {
+          before: 5,
+          title: "Too far, or come home",
+          read: "When we've failed badly, it can seem humble to keep our distance. We think that we should fix ourselves first. But God told Israel to come back from wherever they were, and He'd do the work on their hearts.\nPeter had jumped into the water to get to Jesus before he had any idea what Jesus would say to him. Coming back is the way to follow.\nJesus asked him about love, because that's what it had always been about. Then He trusted him with people.\nComing home to God doesn't undo the harm that we've done to others. Newton couldn't give anyone back their life. He told the truth about it, and he worked to stop it. We can do that, too: say that we were wrong, and make right what we can.",
+        },
+        live: {
+          try: "Get in touch with someone who may think that it's too late to come back, and let them know that you'd love to see them.",
+          pray: "Tell God where you've been keeping your distance. Ask Him to do what you can't do with your own heart.",
+        },
+      },
+    },
+    "DEU.34": {
+      guide: {
+        heading: "Look closely",
+        at: "DEU.31",
+        verses: "1-8",
+        title: "You won't go alone",
+        quote: "The LORD Himself goes before you; He will be with you. He will never leave you nor forsake you. Do not be afraid or discouraged.",
+        read: "How do you say goodbye to people whom you've looked after for forty years?\nMoses is a hundred and twenty. He tells them that he can't go with them, and that God is going ahead. He brings Joshua up in front of everybody and tells him to be strong. Joshua is about to lead them into a land full of enemies, without the man who has always been there.\nThen Moses does everything else that he can. He writes down the law, so that they'll have it. He teaches them a song, and the song is hard on them. It says that God is a Rock, and that they'll forget Him, and that He'll punish them for it. In chapter 33 he blesses the tribes one by one.\nLast, he climbs a mountain. God shows him the land, and he dies there. The people cry for thirty days.\nThis study compares telling someone to be brave with letting them know that they aren't alone. As you read, look for the reason that Moses gives Joshua not to be afraid.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 31:1–8. What does Moses tell the people and Joshua, and what reason does he give them?"],
+          ["What it means", "Moses says it “in the presence of all Israel.” What might it do for Joshua to have everyone hear it?"],
+          ["Think it through", "How is “I'm here with you” different from “you'll be fine”?"],
+          ["Compare", "What does Jesus give His disciples to do in Matthew 28, and what does He promise them?"],
+          ["Your own life", "Who stayed with you through something hard?"],
+          ["Pull it together", "Who is starting something frightening, and what would it take to go through part of it with them?"],
+        ],
+        outside: {
+          before: 3,
+          title: "One teacher, one student",
+          read: "In November 1960, Ruby Bridges was six years old. She was the first Black child to go to William Frantz Elementary, in New Orleans. Crowds shouted at her and threw things, and marshals had to walk her in. White parents took their children out. Only one teacher would teach her, a woman from Boston named Barbara Henry.",
+          more: "So they had a classroom to themselves. “I was her only student,” Ruby Bridges says. It went on nearly all year. She calls Mrs. Henry “my best friend.”\nMrs. Henry couldn't make the crowd go home. She couldn't make it fair. She came and taught the little girl who was there.\nShe did something else, too. A few other children were in the building, kept out of sight. Mrs. Henry went to the principal about it again and again, until Ruby was allowed to meet them.\nMoses couldn't go with Joshua. So he told him about the One who would. God can also use a person who shows up. When we stay with someone who's afraid, we help them to believe that God is near, too.",
+          from: [
+            {
+              who: "Linsey Davis, ABC News, February 18, 2025",
+              url: "https://www.goodmorningamerica.com/news/story/civil-rights-icon-ruby-bridges-recalls-teacher-changed-118921992",
+            },
+            {
+              who: "NPR, All Things Considered, September 7, 2022",
+              url: "https://www.npr.org/2022/09/07/1121133099/school-segregation-ruby-bridges",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MAT.28",
+          verses: "16-20",
+          title: "I am with you always",
+          read: "There are eleven of them now, on a mountain in Galilee. Jesus has risen from the dead, and they worship Him when they see Him. “But some doubted,” Matthew says. Nobody is sent away for that.\nJesus tells them that He has all the authority in heaven and on earth. Then He gives them something enormous to do. They're to go to every nation and make disciples. They're to baptize them and teach them to obey everything that He has said.\nThese men have run away from Him once already. He doesn't tell them that it will be easy.\n“And surely I am with you always, even to the end of the age.”",
+        },
+        side: {
+          before: 5,
+          title: "Be brave, or I'm with you",
+          read: "There's nothing wrong with telling someone to be brave. Moses did it. But look at what he put underneath it. Be strong, because God is going with you. He won't leave.\nJesus did the same for His friends. He gave them more than they could do, and then He gave them Himself.\nSo going along with people is the way to follow. We can sit in the waiting room, or drive them there, or call on the second week, when everybody else has stopped.\nWe can't be there every minute, and we aren't the Savior. But we can point to Him.\nIf you're the one who has lost your Moses, the person who was always there, God's promise is for you, too. Hebrews 13:5 gives it to every believer. “Never will I leave you, never will I forsake you.”",
+        },
+        live: {
+          try: "Ask someone who's facing a hard day what time it starts. Be there, or call them then.",
+          pray: "Pray for someone by name who's afraid. Ask Jesus to let them know that He's with them, and ask if He'd like to send you.",
+        },
+      },
+    },
+    "JOS.2": {
+      guide: {
+        heading: "Look closely",
+        at: "JOS.2",
+        verses: "1-14",
+        title: "The woman who opened her door",
+        quote: "Now therefore, please swear to me by the LORD that you will indeed show kindness to my family, because I showed kindness to you.",
+        read: "Joshua has to lead Israel without Moses. God tells him again and again to be strong and courageous, because He'll be with him. The tribes who already have their land promise to cross the river and fight beside the others until everybody has a home.\nThen the story moves to a house in the wall of Jericho. Rahab is a prostitute. Two strangers have come to her, and the king wants them. If she hands them over, she's safe. If she hides them, and she's caught, she could lose everything.\nShe hides them. She lies to the king's men, and the Bible reports it without telling us to copy it. What it praises, in Hebrews 11 and James 2, is that she took the men in.\nShe has come to believe that their God is the God of heaven and earth. And her next thought is for other people: her father and mother, her brothers and sisters, and everyone who belongs to them.\nThis study compares keeping ourselves safe with protecting somebody else. As you read, notice what Rahab risks and what she asks for.",
+        asks: [
+          ["Look closely", "Read Joshua 2:1–14. What does Rahab do for the spies, and what does she say about God?"],
+          ["What it means", "How does what she believes about God show in what she does for people?"],
+          ["Think it through", "What makes it hard to help someone when it could cost you something?"],
+          ["Compare", "What danger is Obadiah in, and what has he been doing in secret?"],
+          ["Your own life", "Who once took a risk for you?"],
+          ["Pull it together", "Who near you needs someone on their side, and what would it cost you to be that person?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Somebody knocked",
+          read: "In 1942, Bob Frost was nineteen and flying home from a bombing raid when his plane was hit over Belgium. He jumped, and came down alone in a country that the Nazis held. He found a farmhouse and knocked. A young man shut the door on him at first. Then he let him in.",
+          more: "The family hid him, and they got word to people who could help. He was passed from one house to the next. Somebody gave him a suit and shoes and false papers. A group called the Comet Line led him all the way to the mountains between France and Spain, and a guide took him over them at night. He was home in about six weeks.\nThe people who hid him weren't soldiers. They knew what could happen. About six months later, Andrée de Jongh, who had started the Comet Line, was arrested. She spent nearly three years in prisons and camps. Many of the others didn't live.\nMost of us will never have to hide someone. But everybody who opened a door that year had to decide the same thing that Rahab did. Whose safety matters, besides mine?",
+          from: [
+            {
+              who: "Royal Air Force, Sergeant Bob Frost's story, October 25, 2021",
+              url: "https://www.raf.mod.uk/news/articles/sergeant-bob-frosts-story/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "1KI.18",
+          verses: "1-16",
+          title: "A hundred men in two caves",
+          read: "Obadiah runs the palace for King Ahab. It's a good job, and a dangerous one, because he loves the LORD. Queen Jezebel has been killing the LORD's prophets.\nSo Obadiah hid a hundred of them, fifty in one cave and fifty in another. He kept them alive with food and water, and he did it in the middle of a famine.\nHe isn't fearless. When Elijah tells him to take a message to Ahab, he says three times that the king will kill him.\nElijah promises that he really will show himself to the king that day. So Obadiah goes.",
+        },
+        side: {
+          before: 5,
+          title: "Stay safe, or open the door",
+          read: "It makes sense to look after ourselves. Obadiah was frightened, and he said so. Rahab was frightened, too.\nBut they both used what they had for somebody else. Rahab had a roof with some flax on it. Obadiah had a job at the palace, and he could get food. Love like that is the way to follow.\nIt doesn't mean that we should put our children in danger, or go without help. Rahab asked for protection, and so can we.\nJesus did more than risk His life. He said that the good shepherd “lays down His life for the sheep,” and then He did it. When we open a door for someone, we're passing on what He has done for us.",
+        },
+        live: {
+          try: "Use one thing that you already have, such as a car, a spare chair or an hour, for someone who can't pay you back.",
+          pray: "Thank God for a person who took you in. Ask Him to make you brave enough to do it for somebody else.",
+        },
+      },
+    },
+    "JOS.5": {
+      guide: {
+        heading: "Look closely",
+        at: "JOS.5",
+        verses: "13-15",
+        title: "Whose side are You on?",
+        quote: "“Neither,” He replied. “I have now come as Commander of the LORD’s army.”",
+        read: "So much happens in these three chapters. God stops the Jordan, and the people walk across. They set up twelve stones to remember it. The men are circumcised, as God had told Abraham long ago, and everyone keeps the Passover. They eat grain from the new land, and the manna stops.\nEverything is ready. Jericho is right there. And Joshua looks up and sees a man with a sword in His hand.\nHe asks what any soldier would ask. “Are You for us or for our enemies?”\nThe answer isn't what we'd expect. God has promised to be with Israel, and He will be. But His Commander doesn't say, “I'm on your side.” He tells Joshua who He is. Joshua falls on his face and asks what his Lord wants to say to him. And he takes off his sandals, because the ground is holy.\nThe passage doesn't say more about who He is.\nThis study compares wanting God to take our side with asking how we can be on His. As you read, notice how Joshua's question changes.",
+        asks: [
+          ["Look closely", "Read Joshua 5:13–15. What does Joshua ask first, and what does he ask after he knows who it is?"],
+          ["What it means", "What does it tell you about God that His Commander answers “Neither”?"],
+          ["Think it through", "How does it change the way we treat people when we're sure that God is on our side and not on theirs?"],
+          ["Compare", "What are the disciples arguing about in Mark 9, and what does Jesus say about the man who isn't in their group?"],
+          ["Your own life", "Who is hard for you to be fair to, because you disagree?"],
+          ["Pull it together", "What would you ask God about that person if you began with Joshua's second question?"],
+        ],
+        outside: {
+          before: 3,
+          title: "They prayed to the same God",
+          read: "On March 4, 1865, Abraham Lincoln stood on the steps of the Capitol to begin his second term. The Civil War was nearly over, and many people in the North expected him to talk about punishing the South. He spoke about God instead.",
+          more: "Each side had asked God to help it win. “Both read the same Bible and pray to the same God,” Lincoln said, “and each invokes His aid against the other.”\nHe didn't pretend that right and wrong were the same. He said that it seemed strange for anyone to ask for a just God's help in keeping slaves. But he went on, “let us judge not that we be not judged.” Neither side had got everything that it prayed for. “The Almighty has His own purposes.”\nThen he asked the country to go on “with malice toward none with charity for all,” and to care for the widows and the orphans.\nGod does care about what's right. But He doesn't belong to our side. When we remember that, we can stand up for the truth and still love the person across from us.",
+          from: [
+            {
+              who: "Lincoln's second inaugural address, March 4, 1865, National Park Service",
+              url: "https://www.nps.gov/linc/learn/historyculture/lincoln-second-inaugural.htm",
+            },
+            {
+              who: "National Park Service, on the speech, read December 2026",
+              url: "https://www.nps.gov/articles/000/-with-malice-toward-none-lincoln-s-second-inaugural.htm",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MRK.9",
+          verses: "33-41",
+          title: "Not one of us",
+          read: "The disciples have been arguing on the road about which of them is the greatest. When Jesus asks about it, nobody answers. He sits down and tells them that whoever wants to be first has to serve everyone. He takes a little child in His arms. Welcome one like this, He says, and you welcome Me.\nThen John brings up something else. They saw a man driving out demons in Jesus's name, and they tried to stop him, “because he does not accompany us.”\n“Do not stop him,” Jesus says. “For whoever is not against us is for us.”\nEven a cup of water that's given because someone belongs to Christ will be remembered.",
+        },
+        side: {
+          before: 5,
+          title: "Is He with us, or are we with Him",
+          read: "It's easy to think that God feels the way we do about the people we can't stand. The disciples had drawn a circle, and it was smaller than the one that Jesus had drawn.\nJoshua let go of his question. He bowed down, and he asked for his orders. That's the way to follow.\nIt doesn't mean that nothing matters, or that every side is right. God told Joshua plainly what to do. It means that we come to Him to be corrected, and not only to be backed up.\nAnd there's good news in it. Paul says that God loved us and that Christ died for us “while we were still sinners” (Romans 5:8). He came for us before we were ever on His side.",
+        },
+        live: {
+          try: "Say one true and kind thing today about someone you disagree with.",
+          pray: "Ask what Joshua asked. “What does my Lord have to say to His servant?” Then be quiet for a minute.",
+        },
+      },
+    },
+    "JOS.8": {
+      at: "JOS.6",
+      guide: {
+        heading: "Look closely",
+        at: "JOS.8",
+        verses: "30-35",
+        title: "Every word, for everyone",
+        quote:
+          "There was not a word of all that Moses had commanded that Joshua failed to read before the whole assembly of Israel, including the women, the little ones, and the foreigners who lived among them.",
+        read: "These are hard chapters. The walls of Jericho fall, and Israel kills everyone in the city, as God had commanded, except for Rahab's family. At Ai, twelve thousand men and women die. The Bible tells it as God's judgment on those cities, and never as something for us to do.\nIn between, a man named Achan takes silver, gold and a beautiful robe that God had said not to take, and hides them under his tent. Because of him, thirty-six men die in battle. When he's found out, he's put to death, and so are his sons and daughters. God had commanded that, too.\nThen, after all the fighting, Joshua stops. He builds an altar, and he writes the law on stones. He gathers everybody between two mountains and reads it aloud. He doesn't skip the curses. And nobody is told that it isn't for them.\nLook at who's named: women, little ones, and foreigners. Rahab had just come to live with them. She may have been there.\nThis study compares deciding whom God's word is for with making sure that everyone can hear it. As you read, look for who's in the crowd.",
+        asks: [
+          ["Look closely", "Read Joshua 8:30–35. What does Joshua do, what does he read, and who is there?"],
+          ["What it means", "Why would it matter to God that the children and the foreigners heard it, too?"],
+          ["Think it through", "Who can be left out at church without anybody meaning to do it?"],
+          ["Compare", "Why might the disciples have sent the children away, and what does Jesus do?"],
+          ["Your own life", "Who made sure that you heard about God, in a way that you could take in?"],
+          ["Pull it together", "What's one thing that you could change so that somebody else can hear, see or follow along?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Thirty-eight years",
+          read: "For many Deaf people in the United States, English isn't their first language. American Sign Language is. So reading the Bible in English can be like reading it in somebody else's language. In September 2020, a group called Deaf Missions finished the whole Bible in American Sign Language. It had taken thirty-eight years.",
+          more: "Duane King, a minister who could hear, had founded Deaf Missions in 1970. But the translating was done mostly by Deaf people, for Deaf people. Fifty-three of them worked on it over the years. It's a Bible on video, so that you can see it.\n“When I see the Bible in sign language, I finally feel that God does get me,” says Renca Dunn.\nThe last verse that they finished was the very end of Leviticus. It isn't a part that most people ask for. But they wanted all of it, just as Joshua read all of it.\nThat's love for a neighbor. Somebody noticed who couldn't get to God's word, and then a lot of people kept working until they could. It may take us only ten minutes to do something like it. We can read to someone, or print it larger, or explain a word.",
+          from: [
+            {
+              who: "Jim Nieman, Christian Standard, September 23, 2020",
+              url: "https://christianstandard.com/2020/09/deaf-missions-completes-asl-version-of-bible/",
+            },
+            {
+              who: "Daniel Silliman, Christianity Today, September 2020",
+              url: "https://www.christianitytoday.com/2020/09/deaf-bible-american-sign-language-version-translation/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MRK.10",
+          verses: "13-16",
+          title: "Let them come",
+          read: "People are bringing their little children to Jesus, so that He can put His hands on them. The disciples tell them off. Mark doesn't say why. They may have thought that He was too busy, or too important.\nJesus is indignant. “Let the little children come to Me, and do not hinder them!” The kingdom of God belongs to people like these, He says. Anyone who won't receive it like a little child will never go in.\nThen He does more than they had asked for. He takes the children in His arms, puts His hands on them, and blesses them.",
+        },
+        side: {
+          before: 5,
+          title: "Not for them, or come closer",
+          read: "The disciples weren't cruel men. They'd just decided, without asking Jesus, who ought to have His time.\nWe can do that, too. We think that the children are too young, or that the man at the back wouldn't be interested, or that her English isn't good enough.\nJoshua read every word to every person. Jesus held out His arms. Bringing people closer is the way to follow.\nLoving God's word and loving our neighbor belong together here. If it has been good for us, we'll want other people to have it.\nAnd if you've been the one who was left out, listen to what Jesus said about you. “Do not hinder them.”",
+        },
+        live: {
+          try: "Read a few verses aloud to a child, or to someone who can't easily read them alone.",
+          pray: "Ask Jesus to show you who's at the edge of the crowd. Pray for that person by name, if you know it.",
+        },
+      },
+    },
+    "JOS.12": {
+      at: "JOS.9",
+      guide: {
+        heading: "Look closely",
+        at: "JOS.10",
+        verses: "1-14",
+        title: "They had given their word",
+        quote: "Do not abandon your servants. Come quickly and save us!",
+        read: "The people of Gibeon are afraid of dying, so they lie. They dress up as travelers from a faraway country, and Israel's leaders promise them peace without asking God. When the trick comes out, everyone is angry. But the leaders have sworn by the LORD, and they keep their oath. The Gibeonites live, and they'll cut wood and carry water.\nThen five kings attack Gibeon, because it made peace with Israel. It sends for help.\nThink about what Joshua could have said. These people had cheated him. He could have let the kings take care of it. Instead he marches all night with his whole army. God tells him not to be afraid, and God fights for them, with hail, and with a day when the sun stood still.\nThe war goes on, and it's hard to read. In city after city, no one is left alive. God had commanded it as His judgment on those nations, and it isn't ours to copy.\nThis study compares doing only what we have to with being true to our word. As you read, notice whom God fights for.",
+        asks: [
+          ["Look closely", "Read Joshua 10:1–14. What does Gibeon ask for, what does Joshua do, and what does God do?"],
+          ["What it means", "What does it show you about God that He defends people who had lied to get in?"],
+          ["Think it through", "When is it hardest to keep a promise?"],
+          ["Compare", "Why does David go looking for someone in Saul's family, and what does he give him?"],
+          ["Your own life", "Who kept a promise to you when it would have been easier not to?"],
+          ["Pull it together", "What have you promised that someone is still waiting for?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Two weeks before Christmas",
+          read: "In December 1995, fire destroyed most of Aaron Feuerstein's textile mill in Lawrence, Massachusetts. He was about seventy, and his grandfather had started the business. Thousands of jobs depended on that mill.",
+          more: "“I'm not throwing 3,000 people out of work two weeks before Christmas,” he said. He decided to build the mill again, and he went on paying fourteen hundred people for months while there was no work for them to do. It opened again in 1997.\nIt didn't turn into a fairy tale. The company ran into trouble, and years later it went bankrupt and was sold. When people asked him why he'd done it, he said that he was proud of the family business and wanted it to survive. He also felt responsible for all the people who worked for him. “I try to do the right thing.”\nNo contract made him do it. He looked at the people who were counting on him, and he didn't ask how little he could get away with.\nJoshua might have said that guarding woodcutters wasn't part of the deal. He got up in the night and went. Love asks what the other person needs, and then it keeps its word.",
+          from: [
+            {
+              who: "ClickOrlando, November 5, 2021",
+              url: "https://www.clickorlando.com/business/2021/11/05/aaron-feuerstein-famously-generous-mill-owner-dies-at-95/",
+            },
+            {
+              who: "CBS News Boston, November 5, 2021",
+              url: "https://www.cbsnews.com/boston/news/aaron-feuerstein-dead-obit-malden-mills-lawrence-massachusetts-polartec/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "2SA.9",
+          verses: "1-13",
+          title: "For Jonathan's sake",
+          read: "David is king now. Saul, who was king before him, had tried to kill him again and again. But Saul's son Jonathan was David's closest friend, and David had promised to be kind to his family always.\nJonathan is dead. Nobody is reminding David of what he said. He asks about it himself. “Is there anyone left from the house of Saul to whom I can show kindness for the sake of Jonathan?”\nThere's one son, Mephibosheth, who can't walk. He comes in and falls on his face, and David tells him not to be afraid. He gets back all of his grandfather's land. And he eats at the king's table for the rest of his life, “like one of the king's own sons.”",
+        },
+        side: {
+          before: 5,
+          title: "What I have to, or what I said",
+          read: "We can keep a promise with our teeth clenched, doing as little as we can. Or we can keep it like David, who went looking for a way.\nBeing true to our word, and then going further, is the way to follow. It's how God treats us. He didn't have to come when Gibeon called. He came.\nSome promises shouldn't be kept, such as a promise to hide a crime, or to stay quiet while somebody is being hurt. And no promise means that you must stay where you aren't safe.\nBut most of ours are ordinary ones. I'll call. I'll be there. I'll pray for you.\nWe broke our word to God, and He kept His to us. Paul says that in Christ, every promise of God is “Yes” (2 Corinthians 1:20).",
+        },
+        live: {
+          try: "Keep one promise today that you've let slide, even a small one.",
+          pray: "Thank God for a promise that He has kept to you. Ask Him to remind you of one that you've made.",
+        },
+      },
+    },
+    "JOS.15": {
+      at: "JOS.14",
+      guide: {
+        heading: "Look closely",
+        at: "JOS.13",
+        verses: "8-33",
+        title: "The tribe with no land",
+        quote:
+          "To the tribe of Levi, however, Moses had given no inheritance. The LORD, the God of Israel, is their inheritance, just as He had promised them.",
+        read: "These chapters share out the land, and the towns go by in long lists. If you find them slow, look for the people.\nThere's Joshua, who's old, and God tells him plainly that there's still a lot to do. There's Caleb, who's eighty-five and asks for the hardest hill. There's his daughter Acsah. She asks her father for springs of water to go with her dry land, and he gives her two.\nAnd there's a tribe that gets no land at all. It's said again and again, so that nobody will miss it. The Levites look after God's house and teach His law. Others will give them towns to live in, and food from the offerings. But when everybody else is handed a field, they're told that the LORD is their inheritance.\nYou could feel sorry for them. Or you could wonder if they got the best of it.\nThis study compares counting what we've been given with having God Himself. As you read, notice how often the Levites come up.",
+        asks: [
+          ["Look closely", "Read Joshua 13:8–33. Who gets land, and what is said twice about the Levites?"],
+          ["What it means", "What could it mean for a person to have God as their inheritance?"],
+          ["Think it through", "How does it change the way we treat people when we're always comparing what we got?"],
+          ["Compare", "What does Peter not have in Acts 3, and what does he give?"],
+          ["Your own life", "When have you had very little, and found that God was enough, or wondered if He was?"],
+          ["Pull it together", "What do you have from God that you could give to someone, even if you have no money?"],
+        ],
+        outside: {
+          before: 3,
+          title: "What she kept",
+          read: "In 1946, a teacher in Calcutta, India, was riding on a train when she felt that God was calling her. “The message was clear,” she said later. “I was to leave the convent and help the poor, while living among them.” Her name was Mother Teresa. She was a Catholic nun.",
+          more: "She took a course in nursing, and then she went to work in the slums, handing out food. Some of the girls whom she'd taught came to help her. In 1950 they became an order of nuns. They made a special promise “to give wholehearted, free service to the very poorest.” They opened homes where people who were dying alone could be cared for.\nBy 1979, when she was given the Nobel Peace Prize, there were more than a thousand of them. She was still living in strict poverty. The man who gave the speech that day said, “Giving – giving something of oneself – is what confers real joy.”\nMost of us aren't called to own nothing. The other tribes had farms, and that was God's gift, too.\nBut the Levites were a picture for everyone to see. A person who has God has something to give, whatever else is missing.",
+          from: [
+            {
+              who: "The Nobel Prize, on Mother Teresa, 1979",
+              url: "https://www.nobelprize.org/prizes/peace/1979/teresa/speedread/",
+            },
+            {
+              who: "The Nobel Prize, award ceremony speech, 1979",
+              url: "https://nobelprize.org/prizes/peace/1979/ceremony-speech",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ACT.3",
+          verses: "1-10",
+          title: "What I have I give you",
+          read: "Peter and John are on their way to pray at the temple. A man sits at the gate, where he's put every day to beg. He has never been able to walk. He asks them for money.\nPeter looks straight at him. “Look at us!” The man does, and he expects a coin.\n“Silver or gold I do not have,” says Peter, “but what I have I give you: In the name of Jesus Christ of Nazareth, get up and walk!”\nHe takes him by the right hand and helps him up. And the man goes into the temple with them, walking and jumping and praising God.",
+        },
+        side: {
+          before: 5,
+          title: "What did I get, or who do I have",
+          read: "It's easy to look across the fence and count. Somebody else got the better house, or the easier life.\nPeter's pockets were empty, and he knew what he had. He had Jesus. So he could look the man in the face and hold out his hand. That's the way to follow.\nThis doesn't mean that money doesn't matter to people who have none. God told Israel to feed the Levites, and James says that it's no use wishing someone well if we don't give them what they need.\nIt means that what we own isn't the main thing we are.\nOne of David's psalms says it this way. “The LORD is my chosen portion and my cup” (Psalm 16:5). Nobody can take that away, and there's enough of Him to share.",
+        },
+        live: {
+          try: "Give someone your full attention today. Look at them, as Peter did, before you do anything else.",
+          pray: "Thank God for three things that you have. Then thank Him for Himself.",
+        },
+      },
+    },
+    "JOS.19": {
+      at: "JOS.17",
+      guide: {
+        heading: "Look closely",
+        at: "JOS.19",
+        verses: "49-51",
+        title: "The leader went last",
+        quote: "When they had finished distributing the land into its territories, the Israelites gave Joshua son of Nun an inheritance among them",
+        read: "The rest of the land is handed out in these chapters. Five sisters, whose father had no sons, remind everyone of what God had promised, and they get their share. Two strong tribes want more, and Joshua tells them to go and clear the forest. Seven tribes have put it off, and he gets them moving.\nThe lists go on. Benjamin, Simeon, Zebulun, Issachar, Asher, Naphtali, Dan. Town after town.\nIt's easy to miss what comes at the very end, because it's only three verses long. When everybody else has a place, they give one to Joshua.\nHe had spied out this land more than forty years before. He had led the whole nation into it. His own share comes after everyone else's. The people give him the town that he asked for, “as the LORD had commanded.” It's in the hills, and he has to rebuild it before he can live there.\nThis study compares using our place to get more with using it to look after others. As you read, think about who in your life goes last.",
+        asks: [
+          ["Look closely", "Read Joshua 19:49–51. When does Joshua get his land, who gives it to him, and what does he have to do with it?"],
+          ["What it means", "What does it show you that Joshua's share came last?"],
+          ["Think it through", "What happens in a family, a church or a job when the people in charge take the best for themselves?"],
+          ["Compare", "What does Jesus know about Himself in John 13, and what does He do next?"],
+          ["Your own life", "Who has gone last so that you could go first?"],
+          ["Pull it together", "Where do you have some say, and how could you use it for somebody else?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The back of the line",
+          read: "Simon Sinek writes books about what makes people want to follow someone. He was talking with a general in the Marines about it, and the general gave him a short answer. “Officers eat last.” Sinek went to see for himself.",
+          more: "He watched the Marines line up for a meal. The youngest, with the lowest rank, went first. The ones with the highest rank stood at the back.\nSinek says that great leaders will give up their own comfort for the good of the people in their care. He called his book about it “Leaders Eat Last.”\nYou don't need to be a general. A mother does it at the stove. An older brother does it when there's one piece left.\nJoshua's name comes at the end of a whole country's list. Going last is love in a form that people can see. It says, “You matter to me,” without a speech. And when people are loved like that, they begin to do it for each other.",
+          from: [
+            {
+              who: "Penguin Random House, on “Leaders Eat Last” by Simon Sinek, 2014",
+              url: "https://www.penguinrandomhouse.com/books/311389/leaders-eat-last-by-simon-sinek/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JHN.13",
+          verses: "1-17",
+          title: "He took the towel",
+          read: "It's the night before Jesus dies. John tells us what He knows. The Father has put everything into His hands. He has come from God, and He's going back to God.\nSo He gets up from the table, ties a towel around Himself, and washes the disciples' feet. That was a servant's job. Peter can hardly stand it. Judas is there, too, and Jesus knows what he's about to do.\nThen He sits down again and explains. They call Him Lord and Teacher, and they're right. “So if I, your Lord and Teacher, have washed your feet, you also should wash one another’s feet.”\n“If you know these things, you will be blessed if you do them.”",
+        },
+        side: {
+          before: 5,
+          title: "First pick, or last in line",
+          read: "Jesus didn't wash their feet because He'd forgotten who He was. He knew exactly who He was. That's why He could do it.\nJoshua led the whole nation, and his share came at the end of the list, as a gift. Using our place to look after others is the way to follow.\nGoing last can be done with a sigh, so that everybody notices. That isn't it. And some people are always made to go last by others, and that isn't love. You're allowed to need something, and to say so. Joshua asked for the town he wanted.\nBut there's a joy in this that's hard to explain until you've tried it. Jesus said that we'd be blessed if we do it. He didn't say that we'd be blessed just for knowing it.",
+        },
+        live: {
+          try: "Let someone else go first today: in line, at the table, or with the last of something good.",
+          pray: "Thank Jesus for going so low for you. Ask Him whose feet He'd like you to wash.",
+        },
+      },
+    },
+    "JOS.22": {
+      guide: {
+        heading: "Look closely",
+        at: "JOS.22",
+        verses: "10-34",
+        title: "Go and ask them",
+        quote: "Today we know that the LORD is among us, because you have not committed this breach of faith against Him.",
+        read: "Joshua 20 is about a person who has killed somebody by accident. God gives him a city to run to, so that the dead man's family can't take revenge before anyone has heard the case. It's for the foreigner as well as the Israelite. God cares that people are heard.\nIn chapter 22 a whole nation has to learn it. Two and a half tribes live on the far side of the river. They've kept every promise, and Joshua blesses them and sends them home. Then they build an enormous altar.\nIt looks like they're leaving God. Everybody else gathers to go to war.\nWhat they do next saves many lives. They send a priest and ten leaders to talk. They say plainly what's wrong, and they even offer to share their own land if that will help. Then the others explain. They were afraid that one day their children would be told, “You have no share in the LORD!”\nIsrael was afraid that God would be angry with them all. The eastern tribes were afraid for their children. Neither had known what the other feared.\nThis study compares getting ready to fight with going to find out. As you read, look for the kindest thing that anyone says.",
+        asks: [
+          ["Look closely", "Read Joshua 22:10–34. What do the leaders say, what do they offer, and how do the eastern tribes answer?"],
+          ["What it means", "What does this story show about loving God and loving each other at the same time?"],
+          ["Think it through", "Why is it often easier to talk about someone than to talk with them?"],
+          ["Compare", "What are the disciples afraid of in Acts 9, and what does Barnabas do about it?"],
+          ["Your own life", "Who once gave you a chance to explain?"],
+          ["Pull it together", "Who needs you to cross the river and ask, and how could you begin gently?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The war over a pig",
+          read: "In 1859 both the United States and Britain said that San Juan Island, near Seattle, belonged to them. One day in June an American settler shot a pig that was digging up his garden. It belonged to a British company. Soon there were warships and cannons and hundreds of soldiers.",
+          more: "The governor wanted the Americans removed. But the British captain who was there held off until his admiral came. The admiral, Lambert Baynes, said that he would not “involve two great nations in a war over a squabble about a pig.”\nSo they talked. Most of the soldiers went home, and each country kept a small camp on the island. They lived there side by side for twelve years, until the question was settled. In all that time, the only one who was killed was the pig.\nBoth sides had been sure that they were right. They still found a way to talk before anyone was killed.\nIt takes strength to wait when everyone is ready to fight. Love is willing to look slow. It would rather ask one more time than hurt somebody over a thing that could have been talked about.",
+          from: [
+            {
+              who: "National Park Service, San Juan Island, read December 2026",
+              url: "https://www.nps.gov/sajh/learn/historyculture/the-pig-war.htm",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ACT.9",
+          verses: "26-31",
+          title: "He brought him in",
+          read: "Saul used to drag Christians off to prison. Now he has met Jesus on the road, and he wants to join the disciples in Jerusalem. “They were all afraid of him, not believing that he was a disciple.” You can't blame them.\nBarnabas takes the trouble to know more. He brings Saul to the apostles, and he tells them the story. Saul has seen the Lord. Saul has spoken boldly for Jesus.\nSo they let him in, and he moves about freely among them.\nThat was Paul, who later wrote so many of the letters in the New Testament. First, somebody had to stand beside him and tell what had happened to him.",
+        },
+        side: {
+          before: 5,
+          title: "Get ready to fight, or go and ask",
+          read: "The tribes had a good reason to worry, and so did the disciples. What they'd heard was frightening. What they needed was somebody who'd go close enough to find out.\nPhinehas crossed the river, and Barnabas crossed the room. That's the way to follow.\nIt doesn't mean that we trust everyone with everything. If a person has hurt you, you don't have to go to them alone, or at all. Others can help.\nBut most of the walls between people are made of smaller things: a text that sounded cold, or a name left off a list.\nGod didn't stay far off and guess about us. In Jesus He came near, and He lived with us. When we go to someone and listen, we love them a little in the way that He has loved us.",
+        },
+        live: {
+          try: "Ask one person, “Can you help me understand?” Then let them finish.",
+          pray: "Pray for someone you've been avoiding. Ask God what they might be afraid of.",
+        },
+      },
+    },
+    "JOS.24": {
+      guide: {
+        heading: "Look closely",
+        at: "JOS.24",
+        verses: "14-28",
+        title: "As for me and my house",
+        quote: "Now, therefore, fear the LORD and serve Him in sincerity and truth",
+        read: "Joshua is a hundred and ten when he dies, and these two chapters are his goodbye. He could have talked about his battles. He talks about God. “It was the LORD your God who fought for you.”\nIn chapter 23 he tells them to hold on tight. “Therefore watch yourselves carefully, that you love the LORD your God.” He's honest about what will happen if they let go.\nIn chapter 24 he tells the whole story from Abraham on, and everything in it is a gift. They live in houses that they didn't build. They eat grapes that they didn't plant.\nThen he asks for an answer. He doesn't push them into it. He even says that it's harder than they think. But before they've said anything, he tells them what he'll do. His choice is for his whole house, and he'll have to live it there, where everyone can see what kind of man he really is.\nThis study compares saying that we love God with serving Him where we live. As you read, notice what Joshua tells them to get rid of.",
+        asks: [
+          ["Look closely", "Read Joshua 24:14–28. What choice does Joshua give the people, and what does he tell them to do once they've chosen?"],
+          ["What it means", "How is serving God different from agreeing that He is real?"],
+          ["Think it through", "Why might home be the hardest place to serve God?"],
+          ["Compare", "What does the jailer in Acts 16 ask, and what changes in his house that same night?"],
+          ["Your own life", "Whose love for God did you see up close, in the way they lived?"],
+          ["Pull it together", "What is one thing that the people you live or work with would notice if you served God there today?"],
+        ],
+        outside: {
+          before: 3,
+          title: "After the race",
+          read: "Eric Liddell was a fast runner from Scotland. At the 1924 Olympics he wouldn't run on a Sunday, because he believed that the day belonged to God. He won a gold medal in a different race. The next year he left it all behind and went to China as a missionary.",
+          more: "In 1943, during the war, he was shut up in a prison camp with many others. He'd sent his wife and their daughters to safety in Canada. In the camp he taught the children, and he looked after people who were old or sick. Early each morning, by the light of a little lamp, he and a roommate read the Bible and prayed.\nHe had said no to Sunday races. But the story is told that the children were fighting over their games on Sundays when he wasn't there. So he became their referee, on Sundays, too. He had given up the crowd's cheers for God's sake, and now he gave up his quiet day for the children.\nOne of those children, Mary Taylor Previte, called him “Jesus in running shoes.” He died there in February 1945. He never saw his family again.\nHe had chosen whom he would serve a long time before. In that camp, people could see it every day.",
+          from: [
+            {
+              who: "Randy Alcorn, Eternal Perspective Ministries, February 12, 2018",
+              url: "https://www.epm.org/blog/2018/Feb/12/olympian-eric-liddell",
+            },
+            {
+              who: "Sonia Liang, AP, Presbyterian Church of Australia, July 24, 2024",
+              url: "https://ap.org.au/2024/07/24/eric-liddell-the-olympic-champion-who-ran-gods-race-in-the-internment-camp/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ACT.16",
+          verses: "25-34",
+          title: "He and all his household",
+          read: "Paul and Silas have been beaten, and they're in prison. It's midnight, and they're singing. Then an earthquake shakes every door open.\nThe jailer thinks that his prisoners have run, and he's about to kill himself. “Do not harm yourself!” Paul shouts. “We are all here!”\nHe comes in shaking. “Sirs, what must I do to be saved?”\n“Believe in the Lord Jesus and you will be saved, you and your household.” They tell everyone in his house about the Lord.\nRight then, in the middle of the night, he washes their wounds. He and his whole household are baptized. He sets a meal in front of them, and the house is full of joy.",
+        },
+        side: {
+          before: 5,
+          title: "Saying it, or living it at home",
+          read: "The people told Joshua three times that they'd serve God. He told them to go and get rid of their idols. He wanted them to begin with what was in their homes.\nThe jailer began that way. He believed, and that same night he washed their wounds, he was baptized, and he put a meal in front of them. That's the way to follow.\nYou can't choose for the other people in your house. Joshua could only say what he would do, and lead them in it. If you're the only one at home who loves God, He sees you.\nWe'll fail at this, often in front of the people who know us best. Then we can say that we're sorry, and that's serving Him, too.\nJesus came “to serve, and to give His life” for us (Mark 10:45). We're only doing for our house what He did for His.",
+        },
+        live: {
+          try: "Do one job at home, or at work, that nobody likes to do. Do it for God, and don't mention it.",
+          pray: "Pray for each person in your home by name. If you live alone, pray for the people next door.",
+        },
+      },
+    },
+    "JDG.3": {
+      at: "JDG.2",
+      guide: {
+        heading: "Look closely",
+        at: "JDG.2",
+        verses: "10-19",
+        title: "Moved to pity",
+        quote: "for the LORD was moved to pity by their groaning under those who oppressed them and afflicted them.",
+        read: "After Joshua, things fall apart. Most of the tribes don't drive out the people whom God had told them to, and some put them to forced labor. Then the children grow up without knowing the LORD. They bow down to Baal.\nJudges doesn't make this sound small. “They forsook the LORD,” it says, and He was angry. He handed them over to enemies who robbed them. He had warned them that He would.\nBut read on. Under those enemies, the people groan. They've brought it on themselves, and God is the one they've hurt. And He's moved to pity. He sends Othniel, and then Ehud, and then Shamgar. Each time, He stays with the judge and saves them.\nThen the judge dies, and they go back to their idols, and He does it again.\nIt would have been easy to say, “They had it coming.” And they had been warned. But God shows us something else.\nThis study compares “They brought it on themselves” with being moved to help. As you read, look for what God feels.",
+        asks: [
+          ["Look closely", "Read Judges 2:10–19. What have the people done, what does God do, and what moves Him to help?"],
+          ["What it means", "What does it show you about God that He can be angry with people and pity them at the same time?"],
+          ["Think it through", "Why is it harder to care about someone whose trouble is their own fault?"],
+          ["Compare", "What does Jesus see when He looks at the crowds in Matthew 9, and what does He ask for?"],
+          ["Your own life", "When did someone help you out of a mess that you'd made?"],
+          ["Pull it together", "Whom have you stopped feeling sorry for, and what would it take to look again?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The children in the street",
+          read: "In 1780, Robert Raikes owned a newspaper in Gloucester, England. He went to a poor part of town and was shocked by the children. They were ragged, and they ran wild in the street. Sunday was worse, a woman told him, because that was the day when they didn't have to work.",
+          more: "Plenty of people complained about those children. Raikes had been thinking about what could be done, and one word kept coming into his mind. “Try.”\nHe hired four women to teach on Sundays, and he asked the parents. Twenty children went to each teacher. They learned from the Bible, and many of them learned to read.\nHe wasn't the very first to think of it. But he wrote about it in his paper, and others took it up. By 1787 there were about 250,000 children in Sunday schools.\nThose children had grown up without knowing the LORD, like the ones in Judges 2. Somebody could have said that it was their parents' fault. Raikes looked at them, and he was moved, and he tried.\nLove often begins like that. It stops asking whose fault it is, and it starts asking what would help.",
+          from: [
+            {
+              who: "Kelvin D. Crow, Christian History Magazine, 1997",
+              url: "https://christianhistoryinstitute.org/magazine/article/education-classrooms-in-hell",
+            },
+            {
+              who: "Christian History Institute, It Happened on April 5, read December 2026",
+              url: "https://christianhistoryinstitute.org/dailystory/permalink/robert-raikes-made-a-time-and-a-place-for-kids-to-learn",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MAT.9",
+          verses: "35-38",
+          title: "Like sheep without a shepherd",
+          read: "Jesus is going from town to town. He teaches, and He heals the sick. Everywhere He goes there are crowds.\nIt would be easy to get tired of them. They push, and they want things, and some of them won't be there when it gets hard. “When He saw the crowds, He was moved with compassion for them, because they were harassed and helpless, like sheep without a shepherd.”\nA lost sheep has usually wandered off by itself. He doesn't bring that up.\nHe turns to His disciples. There's a great harvest, and there aren't enough workers. He tells them to ask God to send some. In the next chapter, He sends them.",
+        },
+        side: {
+          before: 5,
+          title: "Their own fault, or moved to help",
+          read: "Sometimes trouble really is a person's own fault, and it isn't kind to pretend that it isn't. God told Israel the truth about what they'd done.\nBut He didn't stop there. He was moved, and then He did something. That's the way to follow.\nHelping may not mean giving someone whatever they ask for. If a person keeps hurting you, or is caught in an addiction, you may need to keep a safe distance and let others help. You can still pity them, and pray.\nAnd if you're the one who's groaning because of what you did, don't stay quiet. He heard them, and He'll hear you.\nWe had turned away from Him, and He didn't wait until we deserved help. He sent Jesus.",
+        },
+        live: {
+          try: "Do one helpful thing for someone whose trouble is partly their own doing. Leave out the lecture.",
+          pray: "Thank God for pitying you. Name someone you've given up on, and ask Him to let you see them as He does.",
+        },
+      },
+    },
+    "JDG.5": {
+      guide: {
+        heading: "Look closely",
+        at: "JDG.5",
+        verses: "1-18",
+        title: "Who came, and who stayed home",
+        quote: "When the princes take the lead in Israel, when the people volunteer, bless the LORD.",
+        read: "For twenty years Israel has been crushed by a king with nine hundred iron chariots. People are afraid to use the roads. Then God speaks through Deborah, a prophetess, and Barak calls for men to go up the mountain. Ten thousand come. God sends the enemy running, and the land is free.\nIt isn't a gentle story. Sisera, the general, is killed in his sleep by a woman he trusted. The song in chapter 5 is glad that a cruel man is gone.\nBut before it gets to that, the song calls the roll. Ephraim came. So did Benjamin. Zebulun and Naphtali “risked their lives.”\nThen it names the ones who didn't. The people of Reuben thought about it very hard, and they stayed with their sheep. Dan stayed by the ships. Asher sat on the coast. There's nothing wrong with sheep or ships. But their brothers needed them that day.\nThis study compares meaning to help with getting up and going. As you read, listen for the name of each tribe.",
+        asks: [
+          ["Look closely", "Read Judges 5:1–18. Which tribes came, which ones stayed away, and what were they doing?"],
+          ["What it means", "Deborah blesses the LORD because people volunteered. How is their coming a gift from Him, too?"],
+          ["Think it through", "Reuben had “great indecision.” What keeps good people from getting up to help?"],
+          ["Compare", "What does Nehemiah do before he asks anyone for help, and how do the people answer him?"],
+          ["Your own life", "Who came when you needed them, and what did it cost them?"],
+          ["Pull it together", "Whose trouble have you been thinking about, and what would going look like?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The little ships",
+          read: "At the end of May 1940, a huge army was trapped on the beach at Dunkirk, in France. The Germans were closing in. The water was too shallow there for the big navy ships to get close. So hundreds of small boats set out from England. There were fishing boats, lifeboats and sailing barges.",
+          more: "Most of the people who sailed them were volunteers. They went into the smoke and the bombs, and they took men off the sand.\nIt's sometimes told as if the little boats did it all. They didn't. The navy's large ships carried most of the soldiers, and many of those ships were sunk. But nearly a hundred thousand men were picked up from the beaches. In all, 338,226 were saved in ten days.\nA cockle boat is made for gathering shellfish. It's hard to think of anything less like a warship. Somebody untied one anyway, and went.\nDeborah sang about people like that. Dan had ships, too. “Dan, why did you linger by the ships?” she asked.\nLove can have good feelings for a very long time without leaving the harbor. The men on the beach needed a boat.",
+          from: [
+            {
+              who: "English Heritage, on Operation Dynamo, read December 2026",
+              url: "https://www.english-heritage.org.uk/visit/places/dover-castle/history-and-stories/operation-dynamo-things-you-need-to-know/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "NEH.2",
+          verses: "11-18",
+          title: "Let us start rebuilding",
+          read: "Nehemiah has a good job far away, working for the king of Persia. But he has heard that the walls of Jerusalem are broken down, and he has left it all and come.\nHe doesn't make a speech right away. He goes out at night, with a few men and one animal, and rides along the ruins. He wants to see it for himself. In one place there's so much rubble that he can't get through.\nThen he talks to the people. “You see the trouble we are in,” he says. He says “we.” He tells them how God's gracious hand has been on him.\n“Let us start rebuilding,” they say. And they do.",
+        },
+        side: {
+          before: 5,
+          title: "I've been meaning to, or here I am",
+          read: "Reuben's people weren't cruel. They had feelings about it. But the song asks them, “Why did you sit among the sheepfolds?” and there isn't a good answer.\nNehemiah went to look, and then he said “we.” Going, even with something small, is the way to follow.\nWe can't go to everything. There are more needs than any of us can carry, and some days the sheep really do have to come first. If you're ill, or caring for somebody already, you may be the one on the beach. Let people come.\nBut most of us know of one thing that we've been meaning to do.\nJesus didn't only feel sorry for us from heaven. He came. “The Word became flesh and made His dwelling among us” (John 1:14).",
+        },
+        live: {
+          try: "Do the thing that you've been meaning to do for someone. If you can't go today, call and set the day.",
+          pray: "Ask God whose trouble He wants you to go to. Then say, “Here I am,” and mean it about one person.",
+        },
+      },
+    },
+    "JDG.8": {
+      guide: {
+        heading: "Look closely",
+        at: "JDG.6",
+        verses: "11-24",
+        title: "The strength you have",
+        quote: "Go in the strength you have and save Israel from the hand of Midian. Am I not sending you?",
+        read: "Israel is starving, because raiders from Midian take every harvest. God sends a prophet first, to tell them why. They've been serving other gods. Then He sends His angel to a man who's hiding in a winepress with a little wheat.\nGideon doesn't feel like a hero. If God is with us, he asks, why has all this happened? My family is the weakest, and I'm the youngest. God doesn't argue about any of that. “Surely I will be with you,” He says.\nSo Gideon goes, frightened, and he keeps asking for signs. He goes with three hundred men and some clay jars, and God saves a whole country.\nIt doesn't make Gideon perfect. When two towns won't feed his tired men, he comes back, punishes the elders of one with thorns, and kills the men of the other. And he makes a gold ephod that people worship. It becomes a snare to him and his family.\nThis study compares waiting until we're strong enough with going in the strength we have. As you read, notice what God gives him instead of reasons.",
+        asks: [
+          ["Look closely", "Read Judges 6:11–24. What does Gideon say about himself, and what does God say to him?"],
+          ["What it means", "What does God mean by “the strength you have,” if Gideon is the weakest?"],
+          ["Think it through", "How might knowing that we're weak help us to care for other people?"],
+          ["Compare", "What does Paul ask God to take away, and what does God give him in its place?"],
+          ["Your own life", "What have you told God that you can't do, and why?"],
+          ["Pull it together", "Who could you help this week with the strength that you've got today?"],
+        ],
+        outside: {
+          before: 3,
+          title: "“Lord, please help me get one more”",
+          read: "Desmond Doss believed that God didn't want him to kill. So when he went into the Army in World War II, he went as a medic, and he wouldn't carry a gun. The other men made fun of him. Some of them threw shoes at him. Some of the leaders wanted him out.",
+          more: "In May 1945 his unit climbed a steep cliff on the island of Okinawa. They were driven back, and many wounded men were left at the top. Doss stayed up there with them. He carried them to the edge, one at a time, and let them down on a rope.\nHe told people later what he'd been saying. “I was praying the whole time. I just kept praying, Lord, please help me get one more.”\nHe's credited with saving seventy-five men. He was given the Medal of Honor.\nHe didn't have the strength for seventy-five. He asked for enough to get one more.\nThat's how love mostly works. We don't have what it takes for everybody, or for the whole year. We have what we've got today, and God, and the next person.",
+          from: [
+            {
+              who: "Kali Martin, The National WWII Museum, October 12, 2020",
+              url: "https://www.nationalww2museum.org/war/articles/private-first-class-desmond-thomas-doss-medal-of-honor",
+            },
+            {
+              who: "NPR, November 4, 2016",
+              url: "https://www.npr.org/transcripts/500548745",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "2CO.12",
+          verses: "7-10",
+          title: "My grace is enough",
+          read: "Paul has something painful that won't go away. He calls it “a thorn in my flesh.” He doesn't tell us what it was, and people have guessed many things.\nHe asked the Lord three times to take it away. It was a good thing to ask. The answer wasn't the one that he wanted. “My grace is sufficient for you, for My power is perfected in weakness.”\nSo Paul stops hiding it. He says that he'll boast about his weaknesses, so that Christ's power will rest on him. “For when I am weak, then I am strong.”\nHe goes on with his work. He still has the thorn, and he has the Lord's grace.",
+        },
+        side: {
+          before: 5,
+          title: "When I'm stronger, or as I am",
+          read: "“When I'm stronger” sounds sensible. When I've healed, or when I know more, I'll help. But for many of us that day never comes.\nGideon went while he was still shaking. Paul kept on with a thorn in him. Going as we are, with God, is the way to follow.\nThat isn't the same as never resting. Gideon's men were worn out, and they needed bread. If you have nothing left today, letting someone help you may be the next right thing.\nBut don't think that God is waiting for a better version of you. People who've been weak often know how to sit with others who are.\nJesus took on our weakness Himself. He was “crucified in weakness, yet He lives by God’s power” (2 Corinthians 13:4).",
+        },
+        live: {
+          try: "Help one person today with something small that you can really do. Pray, “Lord, help me get one more.”",
+          pray: "Tell God exactly how much strength you have today. Ask Him to go with you in it.",
+        },
+      },
+    },
+    "JDG.12": {
+      at: "JDG.11",
+      guide: {
+        heading: "Look closely",
+        at: "JDG.9",
+        verses: "1-21",
+        title: "The thornbush king",
+        quote: "Should I stop giving my oil that honors both God and man, to hold sway over the trees?",
+        read: "Gideon is dead. He had said that the LORD should be king. His son Abimelech wants the job for himself. He takes money from an idol's temple, hires some thugs, and murders his own brothers on one stone.\nOnly the youngest gets away. His name is Jotham, and he climbs a mountain and shouts out a story. The trees want a king. The olive tree won't leave its oil, and the fig tree won't leave its fruit, and the vine won't leave its wine. They're too busy giving. So the trees ask the thornbush. And the thornbush says yes.\nAfter three years, God brings Abimelech's wickedness back on him. It ends in fire, just as Jotham said.\nAfterward the people go back to idols. Then they tell God that they've sinned, and they put the idols away. He can't bear to see them so miserable, and He saves them through a man named Jephthah. But there's more harm to come. Jephthah makes a rash vow, and his daughter pays for it. Tribe fights tribe.\nThis study compares wanting to be over people with wanting to be good for them. As you read, listen to what each tree says it has to give.",
+        asks: [
+          ["Look closely", "Read Judges 9:1–21. What do the good trees say, and what does the thornbush offer?"],
+          ["What it means", "What does it show you about God that He sees what Abimelech did, and doesn't let it go?"],
+          ["Think it through", "Why might people choose a thornbush?"],
+          ["Compare", "What do James and John ask for in Mark 10, and how does Jesus answer them?"],
+          ["Your own life", "Who has used the say they had over you to do you good?"],
+          ["Pull it together", "Where do you have some say over other people, and what would be good for them?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The general who went home",
+          read: "In 1783, George Washington had just won a war, and he had an army behind him. Others in his place have made themselves king. On December 23 he went to Congress instead, and he gave his power back. People in the room were crying.",
+          more: "“Having now finished the work assigned me,” he said, “I retire from the great theatre of action.” Then he rode home to his farm for Christmas.\nThere's a story that King George, the enemy he'd beaten, had been told about the plan. “If he does that,” said the king, “he will be the greatest man in the world.” It was passed on by an artist named Benjamin West.\nWashington wasn't the olive tree in every way. He kept hundreds of people in slavery on that farm, and they had no say over their own lives. It's a hard reminder that we can give up power in one place and hold on to it in another.\nBut that day he did a right thing. He'd been given power for a job, and when the job was done, he put it down.",
+          from: [
+            {
+              who: "Center for the Study of the American Constitution, from John P. Kaminski, May 13, 2025",
+              url: "https://csac.history.wisc.edu/2025/05/13/george-washington-surrenders-his-commission-to-congress-23-december-1783/",
+            },
+            {
+              who: "Joseph Hillman, George Washington's Mount Vernon, read December 2026",
+              url: "https://edit.mountvernon.org/digital-encyclopedia/article/resignation-of-military-commission",
+            },
+            {
+              who: "George Washington's Mount Vernon, on slavery there, read December 2026",
+              url: "https://www.mountvernon.org/slavery/10facts",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MRK.10",
+          verses: "35-45",
+          title: "Not so among you",
+          read: "James and John come to Jesus with a request. When He's king, they'd like the seats on either side of Him. The other ten hear about it, and they're angry.\nSo Jesus calls them all together. He tells them that they know how rulers act, and how they make people feel it. “But it shall not be this way among you. Instead, whoever wants to become great among you must be your servant.”\nThen He points to Himself. “Even the Son of Man did not come to be served, but to serve, and to give His life as a ransom for many.”\nHe's on the way to Jerusalem, and He knows what's waiting there.",
+        },
+        side: {
+          before: 5,
+          title: "Over them, or for them",
+          read: "There's nothing wrong with leading. Somebody has to. What matters is what we do with it.\nAbimelech used people to get himself up higher. Jesus went down lower to lift people up. Serving is the way to follow.\nMost of us have a little power somewhere. It could be over a child, or the people on our shift, or an old parent who can't argue any more. We can use it to get our own way. Or we can ask the olive tree's question. What have I been given that would do them good?\nIf someone over you has been a thornbush, God saw it. He saw what happened on that stone when nobody else spoke up. He isn't like that. He's the King who washed feet.",
+        },
+        live: {
+          try: "Give up something that you have the right to decide today. Ask the other person what would help them.",
+          pray: "Thank Jesus for coming to serve. Ask Him to make you good for the people in your care.",
+        },
+      },
+    },
+    "JDG.16": {
+      guide: {
+        heading: "Look closely",
+        at: "JDG.16",
+        verses: "20-31",
+        title: "His hair began to grow",
+        quote: "However, the hair of his head began to grow back after it had been shaved.",
+        read: "Samson is given to God before he's born. He's meant to begin saving his people. He's strong, and he's brave, and God's Spirit comes on him.\nBut look at how he lives. He demands a Philistine wife because she pleases him. The Bible says that even this “was from the LORD,” who meant to move against the Philistines, and it doesn't explain it further. He loses a bet and kills thirty men to pay it. When he's wronged, he takes revenge, and they take theirs, and it goes on. Most of what we're told about him is about what he wants.\nIt ends with Delilah, who sells him for silver. They blind him and chain him up. He goes round and round, grinding grain in the dark.\nYou'd think that it was over. Then there's one small sentence. His hair began to grow.\nThey bring him out to laugh at him. He prays, and God hears him. The building comes down, and he dies with his enemies. God begins to save Israel through him, as He'd said He would.\nThis study compares being written off with being given something good to do. As you read, notice who is finished with Samson, and who isn't.",
+        asks: [
+          ["Look closely", "Read Judges 16:20–31. What has Samson lost, and what does he ask God for?"],
+          ["What it means", "Samson had broken faith with God for years. What does it show you about God that He heard him?"],
+          ["Think it through", "What happens to someone when everybody decides that they're finished?"],
+          ["Compare", "What does Paul say about Onesimus, and what does he offer to do for him?"],
+          ["Your own life", "Who gave you something worthwhile to do when you'd let people down?"],
+          ["Pull it together", "Whom have you written off, and what good could you still see them doing?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The hospice at Angola",
+          read: "Steven Garner was eighteen when he and his brother shot and killed a man in a bar in New Orleans. He was sent to prison for life, at Angola, in Louisiana. Sick men there used to die alone. In 1998 the prison started a hospice, and it asked for prisoners to help. He was one of the first.",
+          more: "The volunteers helped the men with whatever they couldn't do for themselves. They had one main rule. Nobody was to die alone. When the end was near, they took turns sitting by the bed, day and night.\n“You become their hands, you become their eyes, you become their feet,” said Garner. He did it for about twenty-five years. “Even in darkness, I could be a light.”\nHe was home by early 2022, and he helps other prisons to start hospices.\nNone of it brings back the man who was killed. His family lost him for good, and it would be wrong to forget that. But somebody looked at men whom the world had finished with, and gave them a way to love.\nGod saw more in Samson than a blind prisoner. And He can see more in the person we've given up on.",
+          from: [
+            {
+              who: "Markian Hawryluk, KFF Health News, February 2024",
+              url: "https://kffhealthnews.org/news/article/prison-hospice-redemption-life-death-angola-louisiana/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "PHM.1",
+          verses: "8-21",
+          title: "Useful again",
+          read: "Paul is in prison, and he's writing to his friend Philemon about a slave named Onesimus. Onesimus had left his master, and he may have owed him something. He met Paul, and he came to believe in Jesus.\n“Formerly he was useless to you,” writes Paul, “but now he has become useful both to you and to me.”\nHe's sending him home. And he asks for something that would have startled people then. Take him back “no longer as a slave, but better than a slave, as a beloved brother.”\nAnd what about the debt? “If he has wronged you in any way or owes you anything, charge it to my account.”",
+        },
+        side: {
+          before: 5,
+          title: "Written off, or welcomed back",
+          read: "Paul didn't pretend that nothing had happened. He talked about the debt, and he offered to pay it. And he called the man “my very heart.” Making a way back for someone is the way to follow.\nThat way can be slow. Trust has to grow again, a little at a time, like hair. If a person has hurt you badly, you don't have to be the one who takes them back in. Somebody else can sit with them, and you can be safe.\nBut no one is finished while God is still working. Maybe you think that you are. You've wasted years, or you did something that you can't undo.\nWhat Paul offered to do for Onesimus, Jesus has done for us. He put it on His own account. And then He gives us something to do.",
+        },
+        live: {
+          try: "Ask someone who has let you down in a small way to help you with something that matters.",
+          pray: "Pray for someone in prison, or someone whom everybody has given up on. Ask God what He sees in them.",
+        },
+      },
+    },
+    "JDG.21": {
+      guide: {
+        heading: "Look closely",
+        at: "JDG.19",
+        verses: "14-30",
+        title: "Speak up",
+        quote: "Think it over, take counsel, and speak up!",
+        read: "Please go gently with this one. In chapter 19, a woman is raped all night and dies. Afterward her body is cut up. If that's too close to something that has happened to you, leave it out.\nThe book of Judges ends with everyone doing what's right in his own eyes. First, a man sets up idols in his house, and a tribe steals them and destroys a peaceful town. Then a Levite stops in Gibeah for the night. Wicked men surround the house. An old man has taken the travelers in, and he offers the crowd two women. Then the Levite, her own husband, sends her out to save himself.\nIn the morning she's lying at the door. Her hands are on the threshold. “Get up,” he tells her. “Let us go.”\nIsrael is horrified, and it goes to war. But it does more wrong trying to put things right, and more women are taken and hurt.\nThe Bible never calls this good. It wants us to see what people do when they won't love God or their neighbor.\nThis study compares protecting ourselves with protecting someone who can't protect herself. As you read, notice who could have helped.",
+        asks: [
+          [
+            "Look closely",
+            "Read Judges 19:14–21 and 20:4–5, or all of 19:14–30 if you're able. Who could have protected this woman, and what did they do?",
+          ],
+          ["What it means", "Why do you think that God wanted this story told, and not hidden?"],
+          ["Think it through", "What makes people look after themselves when someone else is in danger?"],
+          ["Compare", "What did Job do for people who had no one to help them?"],
+          ["Your own life", "Who has stood up for you, or whom do you wish had done it?"],
+          ["Pull it together", "Whose voice isn't being heard near you, and who could you tell?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The woman who spoke",
+          read: "In the 1860s, England passed laws that let the police hold any woman near certain army camps if they suspected her of selling herself. She could be examined by force and locked up for months, and she couldn't appeal. Ladies weren't supposed to mention it.",
+          more: "Josephine Butler mentioned it. She was a Christian, and she had lost her little girl, Eva, in a fall at home. In Liverpool she went to women whom nobody else would have in the house, and she brought them into hers. When it was full, she found them other rooms.\nThen she spoke against the laws in public, to crowds of men. People attacked her. Once they set fire to the building where she was speaking. She prayed, and she kept on. In 1886 the laws were done away with.\n“Courage, my darlings,” she used to tell the women.\nIn Gibeah, one man opened his door, and then the woman was sent out of it. Josephine Butler opened hers to let women in. That's what loving our neighbor looks like when our neighbor is in danger.",
+          from: [
+            {
+              who: "Jane Robinson, Christian History Magazine, 2021",
+              url: "https://christianhistoryinstitute.org/magazine/article/representative-of-the-outcast-ch-141",
+            },
+            {
+              who: "Lisa Thompson, Christian History Magazine, 2006",
+              url: "https://christianhistoryinstitute.org/magazine/article/fighting-the-other-slave-trade",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JOB.29",
+          verses: "11-17",
+          title: "Eyes to the blind",
+          read: "Job has lost everything, and he's remembering what his life used to be like. He doesn't talk about his camels. He talks about people.\n“I rescued the poor who cried out and the fatherless who had no helper.” He made a widow's heart sing. “I served as eyes to the blind and as feet to the lame.”\nHe stood up for strangers, too. And when somebody was being cruel, he didn't look away. “I shattered the fangs of the unjust and snatched the prey from his teeth.”\nHe had power, and people listened to him. This is what he did with it.",
+        },
+        side: {
+          before: 5,
+          title: "Save myself, or stand with her",
+          read: "It's natural to be afraid. We don't know what we'd do with a crowd outside. But the men in that house had a choice, and they made someone else pay for their safety.\nJob went toward the one who was crying. Standing with the person in danger is the way to follow.\nOften it means telling someone who can act. If a child or a grown-up is being hurt, call the police or a child protection line. You don't have to be sure, and you don't have to do it alone.\nIf it happened to you, it wasn't your fault. You didn't deserve it, and God was not on their side. In the United States, RAINN's helpline is 800-656-4673.\nJesus was handed over to a crowd, too. He let it happen to Him so that He could save us. He'll never push you out the door.",
+        },
+        live: {
+          try: "Save the number of a helpline in your phone, for yourself or for someone who may need it one day.",
+          pray: "Pray for someone who's being hurt and has no one to speak for them. Ask God for the courage to speak.",
+        },
+      },
+    },
+    "RUT.4": {
+      guide: {
+        heading: "Look closely",
+        at: "RUT.1",
+        verses: "8-22",
+        title: "Wherever you go",
+        quote: "For wherever you go, I will go, and wherever you live, I will live; your people will be my people, and your God will be my God.",
+        read: "After Judges, we need this story. Nobody in it is famous. They're ordinary people who are kind to each other, and God is at work in it all.\nNaomi has lost her husband and both of her sons. She tells her sons' wives to go home to their mothers. She isn't being cold. She wants them to have a life. Orpah cries and kisses her and goes. Ruth holds on.\nRuth doesn't have to do it. There's no law that says so, and Naomi has nothing to give her. She goes out to work in the fields to feed them both.\nThen Boaz is kinder than he has to be. He leaves her extra grain. Later he takes on the family's land, and marries Ruth, and gives Naomi's family a future. At the end there's a baby on Naomi's lap.\nThere's a Hebrew word for this, hesed. Our Bible often calls it “loving devotion.”\nThis study compares doing what we have to with love that stays. As you read, count the times when someone does more.",
+        asks: [
+          ["Look closely", "Read Ruth 1:8–22. What does Naomi want for the two young women, and what does Ruth promise her?"],
+          ["What it means", "Naomi prays that God will show them His “loving devotion.” How does God answer her through people?"],
+          ["Think it through", "What's the difference between helping someone and staying with them?"],
+          ["Compare", "What does Jesus do for His mother in John 19, and what does John do?"],
+          ["Your own life", "Who has stayed with you when it would have been easier to go?"],
+          ["Pull it together", "Who needs you to keep coming, and what small thing could you do again and again?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Twenty-five combines",
+          read: "Paul Baker farmed corn near Creston, Iowa. In 2022 he died before he could bring in his crop. On October 27, close to a hundred people turned up at the family's fields. They had brought twenty-five combines, thirty-eight trucks and about forty tractors. They'd come from five counties around, and even farther.",
+          more: "They had crops of their own to worry about. In about four hours, they cut 600 acres. People brought coffee and doughnuts, and someone took care of lunch.\n“Paul would've been the first person to be here to do this for someone else,” said Chad Rieck, who helped to plan it. Paul's brother John said, “The people here will do anything for each other.”\nIt didn't bring Paul back. But his family could see, row after row, that they weren't alone.\nRuth is a story about a harvest, too. Two widows had come home with nothing. God didn't send grain down from the sky. He sent a young woman who would work, and a farmer who told his men to drop some on purpose.",
+          from: [
+            {
+              who: "Jennifer Carrico, Farm Progress, November 2, 2022",
+              url: "https://www.farmprogress.com/harvest/iowa-community-provides-helpful-harvest-after-losing-one-of-their-own",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JHN.19",
+          verses: "25-27",
+          title: "Here is your mother",
+          read: "Jesus is on the cross. Most of His friends have gone. But a few people have stayed, and His mother is one of them.\nHe's in terrible pain, and He's carrying the sin of the world. And He looks down, and He sees her. Who will take care of her now?\n“Woman, here is your son,” He says. He means the disciple whom He loved, who is usually thought to be John. And to him He says, “Here is your mother.”\nHe doesn't say any more than that. The disciple understands. “From that hour, this disciple took her into his home.”",
+        },
+        side: {
+          before: 5,
+          title: "What I have to do, or staying",
+          read: "Orpah didn't do anything wrong. The Bible doesn't blame her, and Naomi had told her to go. But Ruth did more, and so did John. Love that stays is the way to follow.\nIt's mostly made of small things. Ruth picked up barley until evening, and then she carried it home. She did the same through the whole harvest.\nPlease don't take this as a reason to stay where someone is hurting you. Naomi was sad, and she was hard to cheer up, but she was good to Ruth. And if you're caring for somebody and you're worn out, you need a Boaz. Let people help.\nThis is how God loves. Ruth's great-grandson was King David, and Jesus came from his family. He's the one who said, “I am with you always” (Matthew 28:20).",
+        },
+        live: {
+          try: "Choose one person who's going through a long, hard time. Put a day in your calendar every week to call them.",
+          pray: "Thank God for someone who stayed with you. Ask Him to help you to stay.",
+        },
+      },
+    },
   },
   audience: {
     "GEN.9": {
@@ -9258,6 +12457,1201 @@ export const GROUP_VOICES = {
         live: {
           try: "The next time someone gets in your way, ask one question before you say anything else. “What do you see?”",
           pray: "Tell God that you don't see everything. Ask Him to open your eyes, and to help you listen to whomever He sends.",
+        },
+      },
+    },
+    "NUM.30": {
+      at: "NUM.27",
+      guide: {
+        heading: "Inside the scene",
+        at: "NUM.27",
+        verses: "1-11",
+        title: "In front of everyone",
+        quote: "So Moses brought their case before the LORD,",
+        read: "Try standing in two places in this story.\nFirst, stand with five sisters named Mahlah, Noah, Hoglah, Milcah and Tirzah. The people have just been counted, 601,730 men, and the land will be shared out by that list. Their father is dead, and he had no sons. So they walk up to God's tent. Moses is there, and the priest, and the leaders, and all the people. They say what they've come to say.\nNow stand with Moses. Many people have come to him with complaints. This is a question, and no law answers it yet. He could tell them that it isn't the time. He takes their question to God.\nGod says that the sisters are right. In the same chapter, Moses learns that he'll only see the land from a mountain, and Joshua is chosen to lead. The next chapters are about offerings and vows. In chapter 30 a father may cancel a young daughter's vow, and a husband his wife's, on the day that he hears of it. That can sound strange to us now.\nThis study compares brushing a person's question aside with stopping to hear it. As you read, watch what Moses does before he answers.",
+        asks: [
+          ["Look closely", "Read Numbers 27:1–11. Who is standing there when the sisters speak, and what does Moses do with what they say?"],
+          ["Step inside", "You're one of the sisters, and Moses has gone to ask God. What is going through your mind while you wait?"],
+          ["Think it through", "What tells you that it's safe to ask somebody a hard question?"],
+          ["Compare", "How does the judge in Luke 18 treat the widow, and how is God different from him?"],
+          ["Your own life", "Who might be waiting for you to ask what they think?"],
+          ["Pull it together", "How could you make it easier for the people around you to tell you the truth?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The teams that told",
+          read: "When Amy Edmondson was a student at Harvard, she studied teams of people who worked together in hospitals. She wanted to know if the better teams made fewer mistakes. When she looked at the numbers, they were upside down. The better teams had reported more mistakes than the others.",
+          more: "She thought about it for a while. Maybe they weren't making more of them. Maybe they were just more willing to talk about them.\nThat's what her later work showed. On the best teams, everybody felt free to speak up, even the newest person with the smallest job. On other teams, people saw things and kept quiet.\nShe also tells about an engineer at NASA who knew that something was wrong before the space shuttle Challenger was lost. He couldn't get his worry through to the people at the top.\nSo she tells leaders to ask good questions, and to say that they might miss something themselves. When someone does speak, they should do something about it.\nIt's a good picture of Moses in Numbers 27. The sisters were brave to speak. But it also mattered that the man in charge would listen. He didn't act as if he knew the answer. He took it to God, and because of that, the law was changed for every family like theirs.",
+          from: [
+            {
+              who: "Gabrielle Redford, Association of American Medical Colleges, November 12, 2019",
+              url: "https://www.aamc.org/news/amy-edmondson-psychological-safety-critically-important-medicine",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.18",
+          verses: "1-8",
+          title: "She kept coming",
+          read: "Jesus tells His disciples a story, because He wants them to keep praying and not lose heart.\nThere's a judge who doesn't care about God or people. There's also a widow, and somebody has wronged her. She has no one to speak for her, so she goes to the judge herself. “Give me justice against my adversary.” He won't. She comes back, again and again.\nAt last he gives in. He hasn't become a kinder man. He only wants her to stop.\nJesus isn't saying that God is like that. He's saying that if even a judge like that will listen in the end, how much more will God, who loves His people, hear them when they “cry out to Him day and night”?",
+        },
+        side: {
+          before: 5,
+          title: "Not now, or tell me",
+          read: "The widow had to wear the judge down. The sisters asked one time, and Moses went straight to God for them. We can see which of those men we'd want to bring a question to.\nThat's the way to treat people. We don't have to agree with everyone who comes to us, and we don't have to know what to say. We can stop, and hear all of it, and then find out what's right.\nAnd look at who else heard them. God could have given this law without them. But the Bible keeps what they said, and it writes down all five of their names more than once.\nWhen we pray, we aren't coming to the judge in the story. We're coming to the God who said, “The daughters of Zelophehad speak correctly.”",
+        },
+        live: {
+          try: "Ask someone younger or quieter than you what they think about something. Don't interrupt until they've finished.",
+          pray: "Tell God what you've been afraid to say out loud. Then ask Him to make you a person others can talk to.",
+        },
+      },
+    },
+    "NUM.36": {
+      guide: {
+        heading: "Inside the scene",
+        at: "NUM.33",
+        verses: "1-9",
+        title: "Every place they slept",
+        quote: "At the LORD’s command, Moses recorded the stages of their journey.",
+        read: "From this camp you can see the land across the river. A lot happens here first.\nThere's a war with Midian, and it's terrible to read. God commands it, because of what was done at Peor. The men are killed, and then, by Moses' order, the boys and every woman who has been with a man. Only the girls are kept alive, as captives. Two tribes ask to settle on this side, and they promise to help the others first.\nThen Moses writes a list, because God has told him to. It has more than forty places on it, starting with the day they left Egypt, while the Egyptians buried the firstborn whom the LORD had struck down. It's easy to skip. But picture a woman who was a small child back then, hearing it read. The sea is on it, and the twelve springs at Elim. So are the camp with no water, and the mountain where Aaron died.\nAfter that God tells them about borders, about safe cities, and about the land that five sisters will keep.\nThis study compares only wanting to get past a hard road with looking back to see who brought us down it. As you read, find the places that you remember.",
+        asks: [
+          ["Look closely", "Read Numbers 33:1–9. Who told Moses to write this down, and which of these places do you remember?"],
+          ["Step inside", "You've lived in a tent all your life. Which stop on the list would you want your children to ask about?"],
+          ["Think it through", "Why would God want the hard places written down along with the good ones?"],
+          ["Compare", "When does Samuel set up his stone, and what does he say about it?"],
+          ["Your own life", "If you wrote a list like this for your own life, which two or three places would be on it?"],
+          ["Pull it together", "How could remembering where God has helped you change the way you see what's ahead?"],
+        ],
+        outside: {
+          before: 3,
+          title: "What looking back can do",
+          read: "In the late 1600s, a doctor in Switzerland saw soldiers who were far from home. They couldn't sleep, and they felt sick and anxious. He decided that it was a disease of the brain, and he called it nostalgia. For hundreds of years, people thought that looking back was bad for you.",
+          more: "Then researchers began to test it, and they found something else. When people think about times that mattered to them, it can lift their mood and make them feel closer to others. Even writing about a sad or a hard memory often helped people to feel more hopeful, and to see meaning in it.\nClay Routledge, who studies this, says that when we're anxious about what's coming, the past can steady us. We can say, “I've had a good life.” He also says that it's like exercise, and too much can do harm. Nobody can live back there.\nIsrael had tried the harmful kind. They kept wishing for the fish and the melons of Egypt, and forgot that they'd been slaves.\nThe list in Numbers 33 is a truer way to look back. It tells where they really were, thirsty nights and all. And it's read by people who are facing forward, with a river to cross. If God had been with them at every one of those stops, they could trust Him for the next one.",
+          from: [
+            {
+              who: "Brittany Edelmann, Discover Magazine, December 3, 2022",
+              url: "https://www.discovermagazine.com/nostalgia-and-thinking-about-the-future-can-be-good-for-you-44353",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "1SA.7",
+          verses: "7-12",
+          title: "Thus far",
+          read: "Samuel has called all Israel together to turn back to God. While they're praying, the Philistine army comes up the road. The people are frightened. “Do not stop crying out to the LORD our God for us,” they beg Samuel.\nHe prays, and God answers with thunder. The Philistines run, and Israel is saved.\nThen Samuel finds a stone and stands it up where people will pass by. He gives it a name, Ebenezer, which means “stone of help.” “Thus far the LORD has helped us,” he says.\nHe doesn't say that there won't be any more trouble. He says who has brought them this far.",
+        },
+        side: {
+          before: 5,
+          title: "Glad it's over, or see who was there",
+          read: "When a hard time ends, most of us want to shut the door on it. That's easy to understand. Some memories hurt, and nobody has to open them all at once, or alone.\nBut God didn't let Israel's road disappear. He had it written down, one camp after another. Next to it we could write what Moses told them later. “Your clothing did not wear out and your feet did not swell during these forty years” (Deuteronomy 8:4).\nThat's the better way to look back. We don't pretend that it was easy. We look for the One who was there.\nThen, like Samuel, we can put up a stone and keep going. Jesus promised His friends, “I am with you always, even to the end of the age” (Matthew 28:20). That covers the next stop, too.",
+        },
+        live: {
+          try: "Draw a line for your life and mark five stops on it. Beside each one, write how God helped you there, if you can see it.",
+          pray: "Thank God for one place where He helped you. Then tell Him about the river that's in front of you now.",
+        },
+      },
+    },
+    "DEU.4": {
+      guide: {
+        heading: "Inside the scene",
+        at: "DEU.1",
+        verses: "34-40",
+        title: "The little ones",
+        quote:
+          "And the little ones you said would become captives—your children who on that day did not know good from evil—will enter the land that I will give them, and they will possess it.",
+        read: "Look around the crowd before you listen to Moses. Nearly everyone here is under sixty. Their parents and grandparents are buried in the wilderness.\nHe starts with the worst day in the family. Forty years ago, the grown-ups reached the edge of this land and wouldn't go in. They said that their children would be captured. God said that those children were the ones who would get there. Then the grown-ups changed their minds and went up without Him, and they were beaten.\nThe people hearing this were the children. Now they're about to go in.\nMoses tells them about the later years, too, and how the LORD handed over two kings, Sihon and Og, and Israel killed everyone in their cities. It's hard to read. He says that he won't be going in himself. In chapter 4 he asks them not to forget any of it, and to teach their own children.\nThis study compares hiding our failures with telling the truth so that others can learn. As you read, notice what Moses says about the parents, about the children, and about himself.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 1:34–40. Who won't see the land, and who will?"],
+          ["Step inside", "You were a small child on that day, and you're hearing about it now. What do you think as you look at the river?"],
+          ["Think it through", "What's the difference between telling about a failure to shame someone and telling about it to help someone?"],
+          ["Compare", "What does Psalm 78 say to tell the children, and what does it hope will happen?"],
+          ["Your own life", "What mistake taught you something that you could pass on?"],
+          [
+            "Pull it together",
+            "How does it change the way you see your own family's story, to know that God kept His promise to children like these?",
+          ],
+        ],
+        outside: {
+          before: 3,
+          title: "The list of things that didn't work",
+          read: "In 2016 a professor at Princeton named Johannes Haushofer put an unusual list on the internet. When people look for a job, they write down everything that they've done well. He wrote down what had gone wrong. There were the schools that hadn't let him in, and the jobs and the awards that he didn't get.",
+          more: "“Most of what I try fails, but these failures are often invisible, while the successes are visible,” he wrote. He thought that it could mislead people. When things went wrong for them, they might think that they were the only ones.\nHe'd gotten the idea from another scientist, Melanie Stefan.\nThe list went around the world. He joked that it had gotten more attention than all of his real work. About two hundred people wrote to him, and he said that it seemed to help students most of all.\nMoses was doing something braver. The people he spoke to weren't looking at missed jobs. Their parents had refused to trust God, and he himself had been told that he wouldn't cross the river. He could have told only about the Red Sea. He told them all of it, so that when their turn came, they'd know what fear had done, and who had been faithful.",
+          from: [
+            {
+              who: "Princeton Alumni Weekly, June 1, 2016",
+              url: "https://paw.princeton.edu/article/cv-failures-goes-viral",
+            },
+            {
+              who: "Michael Hotchkiss, Princeton University, July 14, 2016",
+              url: "https://www.princeton.edu/news/2016/07/14/failures-aside-haushofer-reaches-across-disciplines-tackle-poverty",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "PSA.78",
+          verses: "1-8",
+          title: "We will not hide them",
+          read: "This is a long song about Israel's history, and it's for the children. The singer has heard these things from his own parents, and he won't keep them to himself. “We will not hide them from their children.”\nFirst he wants to tell about God, “His might and the wonders He has performed.” He's thinking of children who aren't even born yet, and of their children after them.\nBut he won't leave out the rest. He wants them to trust God so that “they will not be like their fathers, a stubborn and rebellious generation.”\nHe isn't telling it to make anyone look bad. He wants the children to do better.",
+        },
+        side: {
+          before: 5,
+          title: "Hide it, or tell it to help",
+          read: "Most families have something that nobody mentions. Sometimes there's a good reason, and we shouldn't tell what belongs to somebody else. If you were hurt, you get to choose whom you tell.\nBut when we act as if we never fell, others think that they're the only ones who do.\nMoses shows us the better way. He told the truth about what went wrong, and that he wouldn't be going in, either. He says here that it was on their account. Numbers 20 tells his own part. And he didn't stop at the failure. He went on to what God did next.\nPaul told his own story like that. He called himself the worst of sinners, and said that he was shown mercy so that others could see how patient Jesus is (1 Timothy 1:15–16). A failure can become a signpost. It can point the next person to Him.",
+        },
+        live: {
+          try: "Tell someone younger about a mistake that you made, and what you learned from it. Leave other people's secrets out of it.",
+          pray: "Tell God about a failure that you usually hide. Ask Him if there's someone whom it could help.",
+        },
+      },
+    },
+    "DEU.7": {
+      guide: {
+        heading: "Inside the scene",
+        at: "DEU.6",
+        verses: "20-25",
+        title: "What does it mean?",
+        quote:
+          "In the future, when your son asks, ‘What is the meaning of the decrees and statutes and ordinances that the LORD our God has commanded you?’",
+        read: "Imagine a kitchen in Israel, years after this. The family is settled now, and there's food on the table that somebody else planted. A child looks up and asks why they do all these things. Why do they rest on this day? Why are there words on the door?\nMoses thinks of that child before the child is born. He's teaching a whole nation the Ten Commandments and the call to love God. Still, he stops to tell parents what to say.\nHe doesn't tell them to answer, “Because I said so.” He tells them to begin with a story. “We were slaves of Pharaoh in Egypt, but the LORD brought us out.” Then he says that the commands are for their good, to keep them alive and well.\nChapter 7 is hard to hear. God commands Israel to destroy the nations in the land, with their altars, so that their children won't be led to other gods. He also says that He chose Israel because He loved them.\nThis study compares brushing off a question with answering it with the story. As you read, listen for how the parent's answer begins.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 6:20–25. What does the child want to know, and what does the parent tell about first?"],
+          ["Step inside", "You're the child at that table. How does hearing about Egypt change the way you see the rules?"],
+          ["Think it through", "What do we do, without meaning to, that makes people stop asking us about God?"],
+          ["Compare", "What does the man in the chariot ask in Acts 8, and how does Philip answer him?"],
+          ["Your own life", "What question about God did somebody take the time to answer for you, or what do you wish they had?"],
+          ["Pull it together", "If a child asked why you believe, where would your story begin?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Why do they keep asking why?",
+          read: "If you've spent a day with a three-year-old, you've heard the word “why.” Some people think that children only do it to keep us talking. Researchers at the University of Michigan listened closely. They studied what six children said at home between the ages of two and four, and then they talked with 42 more.",
+          more: "They watched what the children did after the grown-up answered.\nWhen they got a real explanation, they were satisfied. They agreed, or they asked something new. When they got an answer that didn't explain anything, they asked the same thing again, or made up a reason of their own.\n“They're trying to get to the bottom of things,” the researchers said.\nIt was a small study, and it can't speak for every child. But many of us have met one who fits.\nMoses seems to know that child. He expects the question, and he isn't bothered by it. He doesn't hand the parents a longer list of rules. He gives them the reason, and the reason is what God did for them. That's a real explanation. A child who has been told about Egypt can see that these commands came from Someone who had already rescued them.",
+          from: [
+            {
+              who: "Society for Research in Child Development, on a study by Frazier, Gelman and Wellman, November 13, 2009",
+              url: "https://www.eurekalert.org/news-releases/545228",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ACT.8",
+          verses: "26-39",
+          title: "Unless someone guides me",
+          read: "An important man from Ethiopia has been to Jerusalem to worship. He's on the long road home, sitting in his chariot and reading aloud from Isaiah. God sends Philip to walk beside him.\n“Do you understand what you are reading?” Philip asks.\n“How can I,” he says, “unless someone guides me?” He makes room for him on the seat. Then he asks who the prophet is talking about.\nPhilip starts right there, where the man is reading, and tells him the good news about Jesus. When they come to some water, the man asks to be baptized. They both go down into it, and Philip baptizes him. He goes on his way rejoicing.",
+        },
+        side: {
+          before: 5,
+          title: "Because I said so, or let me tell you",
+          read: "Sometimes a tired parent says “because I said so,” and everyone lives. But if that's all a child ever hears about God, the rules are left standing there without Him.\nPhilip didn't laugh at the question or hurry past it. He climbed up, sat down, and began where the man was. That's the way to follow, with a child or with anybody.\nWe don't need to know everything. “I don't know, but let's find out” is an honest answer. Peter tells us to be ready to give the reason for our hope, and to do it “with gentleness and respect” (1 Peter 3:15).\nAnd like Israel's parents, we can begin with what God has done. For us, that story leads to Jesus. We were slaves to sin, and He brought us out.",
+        },
+        live: {
+          try: "Ask a child, or a friend, what they wonder about God. Listen to all of it before you answer.",
+          pray: "Ask God one honest question of your own. Then thank Him that He doesn't get tired of being asked.",
+        },
+      },
+    },
+    "DEU.11": {
+      guide: {
+        heading: "Inside the scene",
+        at: "DEU.9",
+        verses: "1-7",
+        title: "Not because you're better",
+        quote:
+          "Understand, then, that it is not because of your righteousness that the LORD your God is giving you this good land to possess, for you are a stiff-necked people.",
+        read: "Imagine that you're young, and tomorrow you'll be part of the army that wins. The walls over there are high, and people say that nobody can stand up to the Anakim. But God is going ahead of you. You'll have a house that somebody else built.\nWhat will you tell yourself about it, a year from now?\nMoses has already thought of that. He says that they may think, “Because of my righteousness.” That means, “We're so good that we earned it.” Three times in three verses, he tells them no. God is judging those nations for their wickedness, and He's keeping a promise. It isn't a prize.\nThen he tells them about the golden calf, and how he lay on his face for forty days, asking God not to destroy them. He reminds them of the manna, too. They'd had nothing, and God had fed them every day. In chapter 10 he tells them to love the foreigner, because they've been foreigners themselves.\nThis study compares thinking “I deserve this” with knowing that it's a gift. As you read, try to hear it as one of the people who are about to win.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 9:1–7. What reasons does Moses give for why they'll get the land, and what reason does he rule out?"],
+          ["Step inside", "You came here feeling proud and ready. How do you feel when Moses calls you stiff-necked?"],
+          ["Think it through", "How does believing that we earned it change the way we look at someone who has less?"],
+          ["Compare", "What does each of the two men in Luke 18 say about himself when he prays?"],
+          ["Your own life", "What advantage have you had that you didn't earn?"],
+          ["Pull it together", "If someone else told the story of how you got where you are, whom would they thank?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The game that wasn't fair",
+          read: "Paul Piff, a psychologist in California, invited strangers to come in and play Monopoly, two at a time. But first they flipped a coin. The winner of the coin toss began with twice as much money. That person rolled two dice instead of one, and got twice as much for passing Go. Everyone could see that it was unfair.",
+          more: "Of course, the player with all the money won. The interesting part was what happened along the way. As the game went on, the rich player got ruder, Piff says, and cared less about how the other person was doing.\nAt the end he asked them why they had won. “Not one person attributed it to luck,” the reporters wrote. They talked about how well they'd played. Nobody brought up the coin.\nThe article calls it “a basic human bias that's true of all of us.” Piff puts it this way. “When something good happens to you, we think about the things that we did that contributed to that success.”\nThat's just what Moses was heading off. Israel really would have to march and fight, and it would be easy to remember only that. So he told them about the coin toss, before the game had begun. God had chosen them, and they hadn't earned it.",
+          from: [
+            {
+              who: "David Brancaccio and Rose Conlon, Marketplace, January 19, 2021",
+              url: "https://www.marketplace.org/story/2021/01/19/why-rich-people-tend-think-they-deserve-their-money",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.18",
+          verses: "9-14",
+          title: "Two men at prayer",
+          read: "Jesus tells this story to people who were sure that they were good, and who looked down on everybody else.\nTwo men go to the temple. One is a Pharisee, who is careful about God's law. He prays about himself. “God, I thank You that I am not like other men,” he says, and he looks over at the second man.\nThe second man collects taxes for Rome, and people hate him for it. He stands a long way back. He won't even look up. “God, have mercy on me, a sinner!”\nJesus says that he's the one who went home right with God. “For everyone who exalts himself will be humbled, but the one who humbles himself will be exalted.”",
+        },
+        side: {
+          before: 5,
+          title: "I deserve it, or it was given",
+          read: "The Pharisee did thank God. But it was a thank-you for being better than the man behind him. He had looked at his own good life and lost sight of how much he needed mercy.\nThe tax collector had nothing to say for himself, and he asked. That's the way to come to God, for either of them, and for us.\nIt changes how we see people, too. If all that I have is a prize, then those who don't have it must have done something wrong. If it's a gift, I can be glad and share it.\nIt doesn't mean that your work doesn't matter, or that you should run yourself down. God loved Israel, and He told them so. But He wanted them to know that they'd been loved first, and hadn't won it.",
+        },
+        live: {
+          try: "Tell somebody the story of something that went well for you. This time, put in the parts that you didn't do.",
+          pray: "Pray the tax collector's prayer slowly. “God, have mercy on me, a sinner!” Then thank Him that He does.",
+        },
+      },
+    },
+    "DEU.16": {
+      at: "DEU.15",
+      guide: {
+        heading: "Inside the scene",
+        at: "DEU.16",
+        verses: "9-15",
+        title: "Who's at the table?",
+        quote:
+          "And you shall rejoice in your feast—you, your sons and daughters, your menservants and maidservants, and the Levite, as well as the foreigner, the fatherless, and the widows among you.",
+        read: "It's feast week, a few years from now. The harvest is in, and everyone has traveled to the place that God chose. Walk up to one of the tables and see who's there.\nThere's a farmer and his children. The woman who works for him isn't serving today. She's sitting down. Next to her is a Levite, who has no land. There's a man from another country, trying to follow the songs. There's a girl whose parents have died, and an old woman whose husband has. Moses gives the list, and then he gives it again.\nMost of what's around it is law. Worship in the one place that God will choose. Have nothing to do with gods whose people burn their children. Anyone who leads you to them must die, even someone you love. Those are hard words. In chapter 15 debts are let go every seventh year, and servants go free.\nWhy do they do it? “Remember that you were slaves in Egypt.” Every Israelite at that table comes from a family that was once not invited anywhere.\nThis study compares a celebration that's only for our own with one that makes room. As you read, look for each guest.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 16:9–15. Who's supposed to be at the feast, and what are they all to do?"],
+          ["Step inside", "Pick one guest: the servant, the foreigner, the orphan or the widow. What does it mean to you to be asked to come?"],
+          ["Think it through", "What's the difference between giving someone food and having them sit down with you?"],
+          ["Compare", "In Luke 14, whom does Jesus say to invite, and why?"],
+          ["Your own life", "When have you been on the edge of somebody else's celebration?"],
+          ["Pull it together", "Whose name could you add to the list, the next time you have something to celebrate?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Dinner with Scott",
+          read: "In 1985 Scott Macaulay's parents had just split up, and it looked as if he'd be by himself on Thanksgiving. “I absolutely hate to eat alone,” he says. He thought that other people must feel the same. So he put a notice in the paper in Melrose, Massachusetts, and offered to cook. Twelve people came.",
+          more: "He has done it every year since. He fixes vacuum cleaners for a living, and he buys the food himself.\nBy 2018 there were sixty to a hundred guests. Some had lost a husband or a wife. Some had no home, and some were students who couldn't get to theirs. He cooks four turkeys, and there are five kinds of pie. A church lends him its hall, and he brings in what he needs to make it look like a living room.\n“This isn't about the food, though,” he says. “It's about having a place to go.”\nHe says that he always hopes nobody will sign up, because that would mean that everybody had somewhere to be.\nMoses knew the same thing. He could have told the people to send the widow a basket. That would've been kind, and she'd have eaten it alone. He put her at the table, and he told her to rejoice with everybody else.",
+          from: [
+            {
+              who: "Cathy Free, The Washington Post, on Boston.com, November 22, 2018",
+              url: "https://www.boston.com/news/local-news/2018/11/22/scott-macaulay-melrose-free-thanksgiving",
+            },
+            {
+              who: "NPR and StoryCorps, 2010",
+              url: "https://www.npr.org/transcripts/131425207",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.14",
+          verses: "12-24",
+          title: "There is still room",
+          read: "Jesus is at a dinner, and He says something to His host that nobody expects. Next time, don't invite your friends and your rich neighbors, who can invite you back. “Invite the poor, the crippled, the lame, and the blind.”\nThen He tells a story. A man gives a big dinner. When it's ready, his guests send excuses. One has bought a field. One has bought oxen, and one has just gotten married.\nSo he sends his servant into the streets to bring in the people whom nobody asks. The servant comes back and says, “There is still room.” Then go out to the roads, he says, “so that my house will be full.” But none of those who made excuses will taste it.",
+        },
+        side: {
+          before: 5,
+          title: "Just us, or come and sit down",
+          read: "There's nothing wrong with a family dinner. Jesus went to plenty of meals with His friends. But if every table that we set is for people like us, somebody is always outside looking in.\nMaking room is the way to follow. It can be small. It might be one more chair, or a seat beside you at church, or “come with us” said on the way out the door.\nIf you're the one who's alone, you're on God's list, too. He named you before the feast was ever planned. It's all right to let someone know that you have no place to go.\nAnd Jesus's story is about Him as well as us. God is giving a feast, and we're the people from the roads. There's still room.",
+        },
+        live: {
+          try: "Invite one person to sit with you this week who wouldn't expect to be asked.",
+          pray: "Thank God for your place at His table. Ask Him whose chair is still empty.",
+        },
+      },
+    },
+    "DEU.21": {
+      guide: {
+        heading: "Inside the scene",
+        at: "DEU.18",
+        verses: "9-19",
+        title: "Whose voice?",
+        quote: "The LORD your God will raise up for you a prophet like me from among your brothers. You must listen to him.",
+        read: "You've had Moses all your life. When people wanted to know what God was saying, they asked him. Now he's telling you that he's about to die. So whom will you listen to?\nThere'll be plenty of voices across the river. The people there look for signs, cast spells, and try to talk with the dead. Some of them burn their own children for their gods. Moses says to have nothing to do with it.\nThen he makes a promise. At Mount Sinai, the sound of God's voice had frightened everyone, and they'd asked not to hear it again. God said that they were right. He'd send a prophet, one of their own, and put His words in that man's mouth. Whoever won't listen will answer to God for it.\nAround this promise are laws about kings, judges, witnesses and war. Some are severe. People who turn to other gods are to be put to death, and no one is to be left alive in the cities of Canaan.\nThis study compares chasing every voice with listening to the one whom God sends. As you read, listen as someone who's afraid of being left without an answer.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 18:9–19. What are the people not to listen to, and what does God promise them?"],
+          ["Step inside", "Moses is going to die soon. What would you want to ask him while you still could?"],
+          ["Think it through", "Why are people drawn to anyone who says that they can see the future?"],
+          ["Compare", "On the mountain in Matthew 17, who is there, and what does the voice from the cloud say?"],
+          ["Your own life", "Which voices do you hear most in a day, and what do they tell you?"],
+          ["Pull it together", "How do you learn to tell the voice of Jesus from all the others?"],
+        ],
+        outside: {
+          before: 3,
+          title: "They already knew her voice",
+          read: "Can a baby tell one voice from another before it's born? Dr. Barbara Kisilevsky of Queen's University in Canada, working with doctors in China, tested sixty babies who were nearly ready to be born. Half of them heard a recording of their own mother reading a poem. The other half heard a stranger reading the same poem.",
+          more: "The babies couldn't see anyone, and the words were the same. But when it was their mother's voice, their hearts beat faster. When it was the stranger's, their hearts slowed down. They knew the difference.\nNobody had given them a lesson. They'd been hearing her all along. “The fetuses learn about their mother's voice in the womb,” says Dr. Kisilevsky, “and then prefer it after birth.”\nIt's a picture of what Moses was asking for. Moses gave them a test for prophets. If what a man says in God's name doesn't come true, God didn't say it. But the surest help is to know the true voice very well.\nWe learn it in the same way, by being near and hearing it often. The more time we spend with what God has said, the stranger the other voices begin to sound.",
+          from: [
+            {
+              who: "Queen's University, Kingston, Ontario, May 12, 2003",
+              url: "https://www.eurekalert.org/news-releases/568937",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MAT.17",
+          verses: "1-9",
+          title: "Listen to Him!",
+          read: "Jesus takes Peter, James and John up a high mountain. While they watch, His face begins to shine like the sun. Moses is there, and so is Elijah, talking with Him.\nPeter starts to talk, too. He wants to build three shelters, one for each of them.\nHe's still speaking when a bright cloud covers them, and a voice comes out of it. “This is My beloved Son, in whom I am well pleased. Listen to Him!” The disciples fall on their faces. They're as frightened as Israel had been at Sinai.\nJesus comes over and touches them. “Do not be afraid.” When they look up, they see “no one except Jesus.”",
+        },
+        side: {
+          before: 5,
+          title: "Every voice, or His",
+          read: "When we're frightened about the future, we'll listen to nearly anyone who sounds sure. That's what Moses was worried about. God gave them something better than a guess about tomorrow. He gave them His word, and a promise.\nPeter tells us who the promise was about. In Acts 3 he reads out these words of Moses and says that they've come true in Jesus.\nSo listening to Jesus is the way to follow. Moses and Elijah were there on the mountain, and the voice said to listen to Him.\nWe can still learn from other people. But we hold what they say up beside what He said. If you've gone to a horoscope or a psychic because you were scared, you can stop, and bring the same question to Him. He won't always tell you what's next. He'll be with you in it.",
+        },
+        live: {
+          try: "Read some of Jesus's own words out loud today. Matthew 11:28–30 is a good place to begin.",
+          pray: "Tell God what you wish you knew about the future. Then sit quietly for a minute with the words, “Do not be afraid.”",
+        },
+      },
+    },
+    "DEU.26": {
+      guide: {
+        heading: "Inside the scene",
+        at: "DEU.26",
+        verses: "1-11",
+        title: "A basket and a story",
+        quote: "Then the LORD brought us out of Egypt with a mighty hand and an outstretched arm, with great terror, signs, and wonders.",
+        read: "It's your first harvest in the land. You pick the first ripe things and put them in a basket, and you walk to the place where God is worshiped. The priest takes the basket. Now everyone is waiting for you to speak.\nYou don't say, “Here's what I grew.” You tell a story. “My father was a wandering Aramean.” He had no land. His family went to Egypt, and they were made slaves. Then listen to how the words change: “the Egyptians mistreated us.” You weren't there, perhaps. You say “us” anyway.\nThe chapters before this are full of laws: lost animals, loans, wages, marriage, divorce. Some are severe, with death for adultery. Some are tender. And the reason comes up more than once. “Remember that you were slaves in Egypt.”\nSo the story at the end explains the laws. People who remember what it was like will treat others differently.\nThis study compares telling a story about ourselves with telling what God has done. As you read, say the words out loud, as if it were your turn.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 26:1–11. What happens to the family in this story, and what does God do?"],
+          ["Step inside", "You're holding the basket and saying “us.” How does it feel to put yourself into the story?"],
+          ["Think it through", "Why might God want them to tell about the hard years on a happy day?"],
+          ["Compare", "What had Jesus done for the man in Mark 5, and what does He send him home to do?"],
+          ["Your own life", "Which hard part of your life would you want to leave out if you told your story?"],
+          ["Pull it together", "If you told your story with God as the One who acts, how would one sentence of it go?"],
+        ],
+        outside: {
+          before: 3,
+          title: "How people tell their lives",
+          read: "Dan McAdams, a psychologist, listens to people tell the story of their lives. He and his team sat down with 157 people between 55 and 57 years old, for two or three hours each. They wanted to know what kind of story is told by people who care a great deal about those who come after them.",
+          more: "Those people had had trouble, like everyone else. But they tended to tell it in a certain way. Something bad happened, and something good came out of it. And because of that, they wanted to help somebody else. McAdams calls it a story of redemption.\nThe study can't say whether the story made them care, or whether caring shaped the story. And some pain has no good ending that we can see yet. Nobody should be rushed into finding one.\nBut look at the words that Moses gave to the farmer. We were few, and we were hurt. We cried out, and God heard us. He brought us here. And right afterward, the farmer shares what he has with the Levite and the foreigner.\nIt's the same shape, with one great difference. In Israel's story, the One who turns it around is God.",
+          from: [
+            {
+              who: "Association for Psychological Science, March 9, 2015",
+              url: "https://www.psychologicalscience.org/news/releases/societally-engaged-adults-see-their-lives-as-redemption-stories.html",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MRK.5",
+          verses: "1-20",
+          title: "Go home and tell them",
+          read: "A man has been living among the tombs. An evil spirit torments him, and no one can hold him, even with chains. He screams at night, and he cuts himself with stones.\nJesus comes to him and sends the spirits out. When the people of the town arrive, he's “sitting there, clothed and in his right mind.” They're so afraid that they ask Jesus to leave.\nThe man begs to go along. Jesus says no, and He gives him something to do. “Go home to your own people,” He says, “and tell them how much the Lord has done for you, and what mercy He has shown you.”\nSo he goes, through ten towns, and tells them.",
+        },
+        side: {
+          before: 5,
+          title: "My story, or what God did",
+          read: "We can tell our lives as a list of things that we've done. We can tell them as a list of what was done to us. The farmer with the basket had another way. He told the truth about the hard part, and he told what God did.\nThat's the way to follow. It keeps us humble, and it gives hope to whoever is listening.\nJesus didn't ask the man to hide where he had been. He didn't ask him to have all the answers, either. He only asked him to tell what had happened to him.\nYou don't owe everyone your story. Some of it may be just for God, or for one safe person. And if you're still in the middle, where nothing has turned out well, you can say that, too. Israel's story has that line in it. “We called out to the LORD.”",
+        },
+        live: {
+          try: "Tell one person, in a sentence or two, about something good that God has done for you.",
+          pray: "Tell God your story, the way the farmer did: where you were, what hurt, and what He has done. If you're still waiting, tell Him that.",
+        },
+      },
+    },
+    "DEU.30": {
+      guide: {
+        heading: "Inside the scene",
+        at: "DEU.30",
+        verses: "11-20",
+        title: "It's very near you",
+        quote: "But the word is very near you; it is in your mouth and in your heart, so that you may obey it.",
+        read: "You've been standing in the sun for a long time, listening. You've heard what will happen if Israel leaves God. Sickness, hunger, armies, and things so terrible that you covered your children's ears. God says that He'll send it, and that He'll scatter you to the ends of the earth.\nLook who's standing there with you. Moses points them out: leaders and officers, wives and children, and the foreigners who chop the wood and carry the water. All of them are part of this. He even speaks of people who aren't there yet.\nMaybe you're the one who carries the water. You can't read. You wonder if this is really for somebody like you, or for the priests.\nThen Moses says that it isn't too hard. It isn't up in the sky, so that someone has to go and bring it down. It isn't across the sea. It's close enough to say out loud. “Therefore choose life,” he says. And he warns you again that if you turn away to other gods, you'll surely perish.\nThis study compares thinking that God's word is out of reach with finding it close by. As you read, listen as the person who was sure that it wasn't for them.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 30:11–20. Where does Moses say that God's word is not, and where is it?"],
+          ["Step inside", "You came to carry water. What goes through your mind when Moses says that it's in your mouth and in your heart?"],
+          ["Think it through", "What makes people feel that the Bible is for somebody smarter, or better, than they are?"],
+          ["Compare", "What does the woman in John 4 think that she has to wait for, and what does Jesus tell her?"],
+          ["Your own life", "When has something in the Bible felt as if it was said to you?"],
+          ["Pull it together", "What's one thing that God has made clear to you, and what would it take to do it?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Speaking our language",
+          read: "In the town of Mansa, in Zambia, people gathered to celebrate. For the first time, they had the New Testament in Aushi, the language they'd learned from their mothers. Nobody had written anything in it before. “We've never had anything before,” says Bishop Henry Mumba.",
+          more: "People from the churches there had led the work themselves, with help from a group called Wycliffe Associates. When it was read out, there was dancing.\nThey weren't hearing about God for the first time. They were already going to church. But they'd had to listen in somebody else's language. Now it sounded like home. “It's like God is speaking our language,” the bishop says.\nIf you've always had a Bible that you could understand, it's easy to forget what that's like. You might even think of it as an old book for experts.\nMoses wanted the people who hauled the water to know that it was theirs. God doesn't put what He wants from us on a high shelf. He says it in words that we can carry home.",
+          from: [
+            {
+              who: "Efrem Graham, CBN News, September 6, 2022",
+              url: "https://cbn.com/news/news/its-god-speaking-our-language-zambian-christians-hear-bible-native-tongue-first-time",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JHN.4",
+          verses: "19-30",
+          title: "I who speak to you",
+          read: "Jesus is tired, and He's sitting by a well in Samaria. A woman has come for water, and He has started talking with her. She's surprised. Jews and Samaritans don't have much to do with each other.\nShe asks Him about a question that divides them. Is the right place to worship this mountain, or Jerusalem? Jesus says that a time is coming when it won't be either one. The Father is looking for people who will worship “in spirit and in truth.”\nSomeday, she says, the Messiah will come and explain it all.\n“I who speak to you am He.”\nShe leaves her water jar and runs to tell the town.",
+        },
+        side: {
+          before: 5,
+          title: "Out of reach, or right here",
+          read: "The woman at the well thought that the answers were far away, in another place or another time. They were sitting across from her.\nWe do that, too. We say that we'll get serious about God when we know more, or when life slows down. Coming near now, with what we have, is the way to follow.\nIt doesn't mean that everything in the Bible is easy. Moses himself said that “the secret things belong to the LORD” (Deuteronomy 29:29). We can leave those with Him. What He has made plain is enough for today.\nPaul uses these same verses in Romans 10. The word that's near, he says, is the good news about Jesus. Nobody has to climb up to heaven to bring Him down. He has already come.",
+        },
+        live: {
+          try: "Read one short passage aloud today as though it were written to you. Mark 10:46–52 would be good.",
+          pray: "Thank God for speaking so that you can understand. Ask Him to help you with one thing that you already know He wants.",
+        },
+      },
+    },
+    "DEU.34": {
+      guide: {
+        heading: "Inside the scene",
+        at: "DEU.34",
+        verses: "1-12",
+        title: "The view from the mountain",
+        quote: "Since that time, no prophet has risen in Israel like Moses, whom the LORD knew face to face",
+        read: "Climb the mountain with Moses. He's a hundred and twenty, and his eyes are still good. He can see it all from here: the river, the palm trees at Jericho, the hills where his people are going to live.\nHe has given everybody something. He told them not to be afraid. He put Joshua in charge. He taught them a song that says God is a Rock and a Father, and that they'll leave Him, and that it will cost them. He has blessed every tribe.\nHe's the only one who won't be going. God has told him why, too. He didn't honor God in front of the people at Meribah, and he knows it.\nWhat would you be thinking about up there? The Bible doesn't tell us what Moses said. It tells us who was with him. God showed him the land. When he died, God buried him.\nThis study compares measuring a life by what we didn't get with measuring it by who was with us. As you read, notice how the last verses sum him up.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 34. What does God do for Moses on his last day?"],
+          ["Step inside", "You're in the camp below, and he isn't coming back down. What do you want to remember about him?"],
+          ["Think it through", "Most of us would call it sad that he didn't get in. What does the Bible say about him instead?"],
+          ["Compare", "What did Abraham and Sarah see from far away, and what were they really longing for?"],
+          ["Your own life", "What have you hoped for that you've only seen from a distance?"],
+          ["Pull it together", "If someone summed up your life in one sentence, what would you want it to say about you and God?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The one who stayed up there",
+          read: "In July 1969, three men flew to the moon, and two of them walked on it. The third, Michael Collins, stayed in orbit by himself and looked after the ship that would bring them home. Each time he went around the far side, he was out of touch with everyone for more than forty-five minutes.",
+          more: "People have asked him about it ever since. Wasn't he lonely? “I was not lonely,” he said. “I had a happy little home in the command module.”\nFifty years later, a radio host asked if he wished that he'd walked on the moon. He was honest. “Absolutely, yes.” Then he asked himself another question. “Am I dissatisfied with the part that I played? Absolutely not.”\nBoth of those things can be true of one person. You can wish that it had gone another way, and you can be glad of what you were given.\nWe know that Moses wanted to go in, because he had asked God to let him. He got the view, and he didn't get the walk. But look at what the Bible remembers. It says that the LORD knew him face to face. He'd had that for forty years.",
+          from: [
+            {
+              who: "Chelsea Gohd, Space.com, on the 50th anniversary in 2019",
+              url: "https://www.space.com/michael-collins-remembers-apollo-11-moon-landing.html",
+            },
+            {
+              who: "Scott Simon, NPR, July 2019",
+              url: "https://www.npr.org/transcripts/743709340",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "HEB.11",
+          verses: "8-16",
+          title: "Welcomed from afar",
+          read: "The writer of Hebrews is remembering people who trusted God. Abraham left home without knowing where he was going. When he got to the land that God had promised, he lived there in a tent, like a stranger. Sarah was told that she'd have a child when she was far too old, and she did.\n“All these people died in faith, without having received the things they were promised. However, they saw them and welcomed them from afar.”\nThey weren't pretending. They were looking for something better than the land, “a better country, a heavenly one.”\n“Therefore God is not ashamed to be called their God, for He has prepared a city for them.”",
+        },
+        side: {
+          before: 5,
+          title: "What I missed, or who was with me",
+          read: "Some hopes don't come true in this life. There's a child who wasn't born, or a marriage, or a healing. It's all right to be sad about it. Moses had pleaded with God.\nBut if we measure everything by the one thing that we didn't get, we may miss everything else. Abraham and Sarah looked past what they didn't have, to the One who had promised. That's the way to follow.\nThe best part of Moses's life wasn't on the other side of the river. He'd known God.\nWe can know Him, too. Paul calls knowing Christ “the surpassing excellence” that makes everything else look small (Philippians 3:8).\nAnd for anyone who belongs to Jesus, the view from the mountain isn't the end. There's a city, and we'll walk into it.",
+        },
+        live: {
+          try: "Write one sentence about a hope that didn't come true. Under it, write where God was.",
+          pray: "Tell God what you still wish for. Then thank Him for letting you know Him.",
+        },
+      },
+    },
+    "JOS.2": {
+      guide: {
+        heading: "Inside the scene",
+        at: "JOS.1",
+        verses: "1-9",
+        title: "In another man's shoes",
+        quote: "As I was with Moses, so will I be with you; I will never leave you nor forsake you.",
+        read: "Stand where Joshua is standing. For forty years you've been Moses's helper. You went up the mountain with him. You led the fight against Amalek, and you were one of the twelve spies. Now the tent is quiet. “Moses My servant is dead,” God says. “Now therefore arise.”\nBehind you is a whole nation, and they're used to Moses. In front of you there's a river, and on the other side there are cities with walls.\nGod tells you to be strong and courageous. Then He says it again, and then again. The Bible doesn't tell us how Joshua felt. What might it mean that he hears it three times?\nIn chapter 2 we meet somebody else who has every reason to be afraid. Rahab is a prostitute who lives in the city wall. She hides two spies and trusts their God to save her family.\nNeither of them looks ready. God doesn't tell Joshua that he's as good as Moses. He tells him who's going with him.\nThis study compares asking “Am I enough?” with asking “Who is with me?” As you read, count the promises.",
+        asks: [
+          ["Look closely", "Read Joshua 1:1–9. What does God tell Joshua to do, and what does He promise?"],
+          ["Step inside", "You're one of the people, looking at Joshua on his first day. What do you wonder, and what would you say to him?"],
+          ["Think it through", "What's the difference between being told “you can do it” and being told “I'll be with you”?"],
+          ["Compare", "What does Solomon say about himself in 1 Kings 3, and what does he ask God for?"],
+          ["Your own life", "Where do you feel like someone who's only pretending to know what they're doing?"],
+          ["Pull it together", "How would you walk into that place differently if you believed Joshua 1:9?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The feeling that you don't belong here",
+          read: "Have you ever thought, “They think I'm better at this than I am”? Basima Tewfik, who teaches at MIT, studies people who feel that way at work. She asked workers at an investment company about it. She studied doctors in training, too, and watched videos of them with their patients.",
+          more: "She found something that people don't expect. The ones who doubted themselves weren't worse at their work. And others said that they were better with people. Patients found those young doctors more caring, and better at listening. They looked at the patient more, and nodded.\nTewfik thinks that the doubt turned their attention to other people. She doesn't say that it's a good feeling, or one to hold on to. It can make people think less of themselves.\nSo there's more than one way to see it. From inside, you feel like a fraud. From the other chair, somebody sees a person who's really listening.\nAnd God sees more than either one. He knew just what Joshua could and couldn't do, and He chose him. He didn't ask him to feel big enough. He asked him to go, and He went along.",
+          from: [
+            {
+              who: "Peter Dizikes, MIT News, April 15, 2022",
+              url: "https://news.mit.edu/2022/imposter-syndrome-upside-0415",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "1KI.3",
+          verses: "4-14",
+          title: "I am only a little child",
+          read: "Solomon has just become king after his father, David. He's another person with enormous shoes to fill. One night God comes to him in a dream. “Ask, and I will give it to you!”\nHe could ask for anything. He starts by telling the truth. “I am only a little child, not knowing how to go out or come in.” He isn't really a child, but that's how it feels. The people are too many to count, and he has to lead them.\nSo he asks for “an understanding heart,” so that he can judge them well and tell good from evil.\nGod is pleased. He gives him wisdom, and He gives him what he didn't ask for, besides.",
+        },
+        side: {
+          before: 5,
+          title: "Am I enough, or who is with me",
+          read: "“Am I enough?” is a question that keeps us looking in the mirror. On a good day we get proud, and on a bad day we want to hide.\nSolomon told God that the job was too big for him, and then he asked for help. Joshua heard God's promise and got up early and went. That's the way to follow.\nIt doesn't mean that we don't need to learn or prepare. God told Joshua to think about His word day and night.\nAnd our feelings may not change right away. God didn't wait for that.\nJesus sent out ordinary people, and He made them the same promise. “I am with you always.” You may look at yourself and see a beginner. He sees someone whom He's going with.",
+        },
+        live: {
+          try: "Tell someone who's new at something one thing that you've seen them do well.",
+          pray: "Tell God exactly where you feel too small. Then read Joshua 1:9 back to Him, with your own name in it.",
+        },
+      },
+    },
+    "JOS.5": {
+      guide: {
+        heading: "Inside the scene",
+        at: "JOS.4",
+        verses: "1-24",
+        title: "What a child sees",
+        quote:
+          "In the future, when your children ask their fathers, ‘What is the meaning of these stones?’ you are to tell them, ‘Israel crossed the Jordan on dry ground.’",
+        read: "You're eight years old, and you've never lived anywhere but the wilderness. You've eaten manna every day of your life. Today you walked across the bottom of a river, and it was dry.\nYou saw the priests standing out in the middle with the ark, perfectly still, while everybody hurried past. You saw men with big stones on their shoulders. When the last person was out, the water came back.\nIn the next few days there's more. All the men and boys who were born on the way are circumcised. There's a Passover. Then there's bread made from real grain, and one morning you go out to look for the manna and there isn't any.\nA grown-up would have a lot to think about. God has kept His promise. But you have one question. What are the stones for?\nJoshua was counting on that. He wanted children to ask, and he wanted someone to be ready.\nThis study compares thinking that children are too young for it with giving them the story. As you read, look at it from down where they are.",
+        asks: [
+          ["Look closely", "Read Joshua 4. Who is supposed to ask about the stones, and what are they to be told?"],
+          ["Step inside", "You're that child. What do you remember most about this day when you're old?"],
+          ["Think it through", "What do grown-ups forget about how the world looks to a child?"],
+          ["Compare", "Who came before Timothy, and what did they pass on to him?"],
+          ["Your own life", "What story did someone tell you that helped you to know who you are?"],
+          ["Pull it together", "What story of yours has God in it, and which younger person could you tell?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The stories families tell",
+          read: "Robyn Fivush and Marshall Duke, of Emory University, studied families with children who were ten to twelve years old. They began just before September 11, 2001, and followed them for two years. They wanted to know what helps children when something hard happens.",
+          more: "In some families, people talked openly about hard times, and the story hung together so that a child could follow it. Those children coped better over the two years. They thought better of themselves, got on better with friends, and worried less.\nThe researchers don't say that stories fix everything. But they have some good advice. With little children, ask open questions and let them tell it. With older ones, tell about something that you struggled with, and how you came through. It can be while you're cooking.\nWhat looks like an old story to you may be something that a child badly needs. It tells them that they belong to people who have been through floods before.\nJoshua's story does that, and it goes one step further. It doesn't say, “We were strong.” It says that God held back the river.",
+          from: [
+            {
+              who: "Carol Clark, Emory University, April 29, 2020",
+              url: "https://news.emory.edu/stories/2020/04/how-family-stories-help-children-weather-hard-times",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "2TI.1",
+          verses: "1-7",
+          title: "Your grandmother and your mother",
+          read: "Paul is in prison, and he's writing to a younger man whom he loves like a son. He remembers that Timothy cried when they parted.\nThen he thinks of Timothy's family. “I am reminded of your sincere faith, which first dwelt in your grandmother Lois and your mother Eunice.” He's sure that it's in Timothy, too.\nWe know almost nothing else about Lois. But her grandson knew the God that she trusted.\nPaul tells him to fan the gift that God has given him into a flame. God hasn't given us a spirit of fear, he says, “but of power, love, and self-control.”",
+        },
+        side: {
+          before: 5,
+          title: "Too young, or tell them",
+          read: "We may think that we'll explain it when they're older. Or we think that they aren't listening. But children notice stones. They ask, often when we're in the middle of something.\nJoshua told the parents to answer. Lois and Eunice did it, one day after another, at home. Giving children the story is the way to follow.\nYou don't need children of your own for this. Paul had none that we know of, and he calls Timothy his beloved child.\nMaybe nobody told you the story when you were small. Then you can be the first one in your family who does. You don't have to know it all. You can say what Israel said. We were on that side, and now we're here, and it was God who brought us over.",
+        },
+        live: {
+          try: "Sit down where a child is today. Ask what they've been wondering about, and listen to the whole answer.",
+          pray: "Thank God for whoever first told you about Him. Ask Him to give you the words when somebody asks.",
+        },
+      },
+    },
+    "JOS.8": {
+      at: "JOS.6",
+      guide: {
+        heading: "Inside the scene",
+        at: "JOS.7",
+        verses: "10-26",
+        title: "Under the tent floor",
+        quote: "They are hidden in the ground inside my tent, with the silver underneath.",
+        read: "Everyone is cheering. Jericho has fallen. God ordered that everyone in it be put to death, apart from Rahab and her family, and it has been done. He ordered that nothing be kept, too.\nBut you're Achan, and there's a fresh patch of dirt under your tent. You saw a beautiful robe, and silver, and gold. Nobody noticed.\nThen Israel attacks a small town called Ai, and they lose. Thirty-six men don't come home. Think about how it looks from their tents. Joshua is face down on the ground, asking God why.\nYou know why. You don't say anything. In the morning they call the tribes forward, and then the clans, and then the families. It gets closer and closer, and there's still time to speak up. You don't, until Joshua is looking at you.\nThe end is terrible. Achan is stoned, and so are his sons and daughters, as God had said. The Bible doesn't tell us if they knew. Afterward Ai is taken, and twelve thousand people die there.\nThis study compares keeping a wrong hidden with bringing it out into the open. As you read, look at it from more than one tent.",
+        asks: [
+          ["Look closely", "Read Joshua 7:10–26. What does God say has happened, and when does Achan finally tell the truth?"],
+          ["Step inside", "You live in the tent next door, and your brother died at Ai. What do you want to say to Achan?"],
+          ["Think it through", "Why do we tell ourselves that a hidden wrong isn't hurting anyone?"],
+          ["Compare", "What does Zacchaeus do about his wrongs, and when does he do it?"],
+          ["Your own life", "When did telling the whole truth turn out to be a relief?"],
+          ["Pull it together", "What have you told only part of, and who should hear the rest?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Only telling part of it",
+          read: "Eyal Pe'er and two other researchers ran five experiments with more than four thousand people. In some of them, people guessed how coins would land, and they were paid for each one that they said they got right. Some of them cheated. Afterward they had a chance to own up.",
+          more: "Some told the whole truth. Others told only a part. They admitted that they'd cheated a little, when it had been a lot.\nYou might think that telling some of it would help some. It didn't. The people who told part of it felt worse than the ones who told everything. They had more guilt, shame and fear. “True guilt relief may require people to fully come clean,” Pe'er says.\nFrom inside, half a confession feels safer. But you still have something to hide, and now you're hiding it from a person who thinks that they've heard it all.\nAchan told everything in the end: the robe, the silver, the gold, and where they were. But he told it only when there was nowhere left to stand. By then, thirty-six men had died because of what he'd done.",
+          from: [
+            {
+              who: "American Psychological Association, January 23, 2014",
+              url: "https://www.apa.org/news/press/releases/2014/01/truth-guilt",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.19",
+          verses: "1-10",
+          title: "Jericho, again",
+          read: "It's Jericho, hundreds of years later, and there's another rich man. Zacchaeus is a chief tax collector, and people call him a sinner. He climbs a tree to see Jesus.\nJesus stops and calls him by name. “Hurry down, for I must stay at your house today.” The crowd grumbles.\nNobody has accused Zacchaeus to his face. He stands up by himself. He'll give half of what he owns to the poor, he says, and pay back anyone he has cheated four times over.\n“Today salvation has come to this house,” says Jesus. He came “to seek and to save the lost.”",
+        },
+        side: {
+          before: 5,
+          title: "Hide it, or bring it out",
+          read: "Achan saw what he could lose. Zacchaeus saw who had come to his house. One hid what he had taken. The other offered to pay back anyone he had cheated. One dug a hole, and the other opened his door.\nBringing it out, all of it, and putting right what we can, is the way to follow.\nIt can be costly, and some things need care. If telling it could put someone in danger, talk first with a wise person whom you trust.\nWe don't have to be afraid of what God will find, because He already knows. He told Joshua what had happened before anybody confessed.\nAnd Achan's story isn't what's waiting for us when we come to Jesus. First John 1:9 promises that if we confess our sins, God will forgive us and make us clean.",
+        },
+        live: {
+          try: "Tell the rest of something that you've told only part of. If it isn't safe to do that, start by telling God.",
+          pray: "Say the whole thing to God, without making it smaller. Then ask Jesus to come to your house.",
+        },
+      },
+    },
+    "JOS.12": {
+      at: "JOS.9",
+      guide: {
+        heading: "Inside the scene",
+        at: "JOS.9",
+        verses: "3-27",
+        title: "Why they wore old shoes",
+        quote: "So we greatly feared for our lives because of you, and that is why we have done this.",
+        read: "Start inside Gibeon this time. News has come about Jericho and Ai. You've heard what this people's God did to Egypt, and you've been told that He has given them your whole country. You have children.\nSome of the kings are getting an army together. Your town decides on something else. Find the oldest sandals you can, and the worst bread. Look as though you've walked for weeks. You lie, and you beg for your life.\nIt works, and then it's found out. The Israelites are furious. Joshua asks you why you did it, and you tell him the truth at last. We were afraid.\nHe puts a curse on you, and you'll carry water for the rest of your life. But you'll live. And you'll be carrying it for the house of God.\nIn the next chapters, no other town makes peace. City after city is destroyed, as God had commanded, and it's terrible to read. You would have been one of them.\nThis study compares asking “What did they do to us?” with asking “What were they afraid of?” As you read, hold on to both questions.",
+        asks: [
+          ["Look closely", "Read Joshua 9:3–27. What do the Gibeonites say about God, and what reason do they give for the lie?"],
+          ["Step inside", "You're an Israelite who has just found out. What do you feel, and what changes when you hear why they did it?"],
+          ["Think it through", "How can we understand why someone did wrong without saying that it was right?"],
+          ["Compare", "Who else comes from Canaan asking for mercy, and how does she ask?"],
+          ["Your own life", "Who has let you down or lied to you, and what might they have been afraid of?"],
+          ["Pull it together", "What could you ask that person, or ask yourself about them, that you haven't asked yet?"],
+        ],
+        outside: {
+          before: 3,
+          title: "What they carried",
+          read: "If you had to leave home tonight and you might not come back, what would you take? Brian Sokol asked refugees from the war in Syria that question. Then he took a picture of each person with the one thing that had mattered most.",
+          more: "Omar had brought a buzuq, which is something like a guitar with a long neck. He left Damascus the night that his neighbors were killed. Playing it, he said, “gives me some relief from my sorrows.” Tamara, who was twenty, had her diploma, so that she could go on studying. Salma was at least ninety. She had a ring that her mother gave her when she was ten. “It's all that I have left,” she said.\nIt's hard to look at a ring like that and see only “a refugee.” You see a girl with her mother.\nThe Gibeonites' bags had moldy bread in them, and that was part of a lie. But the fear was real. If you only look at the trick, you'll miss the people.\nGod didn't miss them. He let their town stand, and when it was attacked, He fought for it.",
+          from: [
+            {
+              who: "Brian Sokol, UNHCR, March 13, 2013",
+              url: "https://www.unhcr.org/spotlight/2013/03/most-important-thing-syria/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MAT.15",
+          verses: "21-28",
+          title: "Even the crumbs",
+          read: "Jesus has gone out of Israel, toward Tyre and Sidon. A Canaanite woman comes after Him, crying for help for her daughter. The disciples want Him to send her away.\nAt first He doesn't answer her. Then He says that He was sent to Israel, and that it isn't right to throw the children's bread to the dogs. It's hard to hear, and people have long wondered about the way He put it.\nShe doesn't leave, and she doesn't pretend to be anyone else. “Yes, Lord,” she says, “even the dogs eat the crumbs that fall from their master’s table.”\n“O woman,” Jesus answers, “your faith is great!” And her daughter is healed that very hour.",
+        },
+        side: {
+          before: 5,
+          title: "What they did, or what they feared",
+          read: "Gibeon came in a costume. The woman came as herself, and Jesus praised her. We can come to Him like that. There's no need to dress up, or to act as if we've come from somewhere better.\nJoshua asked a good question, too. “Why did you deceive us?” He was angry, and he still listened to the answer. That's the way to follow.\nKnowing why doesn't make a lie all right. The Gibeonites had to live with what they'd done. And if someone is dangerous, you can understand them from a safe distance.\nBut many of the people who let us down are scared of something: of losing us, or of being found out. Jesus sees what's under the costume, in them and in us. And He has more than crumbs to give.",
+        },
+        live: {
+          try: "Think of someone who's been difficult. Ask them one real question, and listen without answering back.",
+          pray: "Come to God without a costume. Tell Him what you're afraid of, and ask Him for mercy.",
+        },
+      },
+    },
+    "JOS.15": {
+      at: "JOS.14",
+      guide: {
+        heading: "Inside the scene",
+        at: "JOS.14",
+        verses: "6-15",
+        title: "Look at him again",
+        quote: "So here I am today, eighty-five years old, still as strong today as I was the day Moses sent me out.",
+        read: "Much of this part of Joshua is a list of borders and towns. Imagine that you're standing in the crowd while it's read out, waiting to hear your own.\nThen an old man comes forward. You were born in the wilderness, and nearly everybody you know is younger than sixty-five, except for Joshua and this one. You've always seen him as part of the past.\nHe starts to talk. He was forty when Moses sent him to spy out this land. Nearly everyone else was afraid, and he wasn't. He has waited forty-five years because of what other people did, and he was there through all of it.\nYou expect him to ask for a place to rest. He asks for the hill country, where the giants are, with their great walls. “Perhaps with the LORD’s help I will drive them out.”\nYou look at him again. You've been wrong about him.\nThis study compares what we expect when we look at someone with what God sees there. As you read, notice how Caleb tells his own story.",
+        asks: [
+          ["Look closely", "Read Joshua 14:6–15. How does Caleb describe himself, and how does he describe God?"],
+          ["Step inside", "You thought that he was finished. What do you want to ask him after today?"],
+          ["Think it through", "Where do our ideas about old people, or young people, come from?"],
+          ["Compare", "What might people think when they look at Timothy, and what does Paul tell him to do about it?"],
+          ["Your own life", "What does the face in the mirror make you expect of yourself?"],
+          ["Pull it together", "Whom do you need to look at again, and what could you ask them?"],
+        ],
+        outside: {
+          before: 3,
+          title: "What we think about getting old",
+          read: "In 1975, people in a small town in Ohio were asked what they thought about growing old. They were fifty and older, and there were 660 of them. Did they agree, for example, that “as you get older, you are less useful”? Then, many years later, Becca Levy of Yale University looked up how long they had lived.",
+          more: "The ones who saw aging in a better light had lived about seven and a half years longer. That was true even when she took into account how healthy they'd been to begin with, and how lonely, and how much money they had.\nA study like this can't tell us exactly why. And nobody should be told that they're sick because they didn't think the right thoughts. But it does show that how we look at age matters more than most of us would guess.\nThe people of Israel could look at Caleb and see a man who was out of time. He looked at himself and saw a man whom God had kept alive for a reason.\nWe learn our ideas about age from each other. So the way that you look at an older person today may be part of how they see themselves tomorrow, and how you'll see yourself.",
+          from: [
+            {
+              who: "Yale News, July 29, 2002",
+              url: "https://news.yale.edu/2002/07/29/thinking-positively-about-aging-extends-life-more-exercise-and-not-smoking",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "1TI.4",
+          verses: "6-16",
+          title: "Let no one despise your youth",
+          read: "This time the man whom people might overlook is young. Paul has left Timothy in charge of teaching a church, and some of the people there are surely older than he is.\n“Let no one despise your youth,” Paul writes. He doesn't tell Timothy to argue about it. He tells him to be an example in the way he talks, lives, loves and trusts God.\nTimothy has a gift from God, and he isn't to neglect it. He's to keep at it, so that everyone can see him growing.\nA few lines later, Paul turns it around. Timothy mustn't look down on the old, either. He's to speak to an older man “as to a father,” and to treat older women as mothers.",
+        },
+        side: {
+          before: 5,
+          title: "What I expect, or what God sees",
+          read: "We decide a lot about people before they've said a word. He's too old. She's too young. Often we do it to ourselves.\nCaleb and Timothy had opposite ages and the same answer. Caleb says that he's still strong, but he counts on the LORD's help and promise. Timothy was to use what God had given him.\nLooking again, and asking what God may be doing in a person, is the way to follow.\nCaleb was still strong at eighty-five, and many people aren't. That doesn't make them worth less. They're loved as they are, and they know things that the rest of us need to hear.\nJesus welcomed children whom others sent away. He isn't finished with anybody because of a birthday.",
+        },
+        live: {
+          try: "Ask someone much older or much younger than you what they're hoping for. Listen to the whole answer.",
+          pray: "Thank God for the age that you are. Ask Him to show you someone you've been looking past.",
+        },
+      },
+    },
+    "JOS.19": {
+      at: "JOS.17",
+      guide: {
+        heading: "Inside the scene",
+        at: "JOS.17",
+        verses: "14-18",
+        title: "All I can see is trees",
+        quote: "It is a forest; clear it, and its farthest limits will be yours.",
+        read: "You belong to one of the biggest tribes, and you're disappointed. You've been given hills covered with forest. The good flat land in the valley has Canaanites in it, and they've got chariots made with iron. You and your neighbors go to Joshua to complain. “The hill country is not enough for us.”\nJoshua comes from your own tribe, so you might expect a favor. He doesn't argue about how many of you there are. He says it back to you. You have many people and great strength. Go up there and start cutting. And as for the chariots, “you can drive them out.”\nYou were looking at a forest, and all you saw was trees. He looked at the same one and saw fields.\nIt isn't only your tribe. In chapter 18, seven tribes haven't even gone to look at what God has given them. “How long will you put off entering?” he asks. Joshua himself gets his land last of all.\nThis study compares seeing only what's in the way with seeing what could grow there. As you read, listen to how each side describes the same hills.",
+        asks: [
+          ["Look closely", "Read Joshua 17:14–18. What do the people see when they look at their land, and what does Joshua see?"],
+          ["Step inside", "You came to ask for more, and you've been handed an axe. What do you say on the way home?"],
+          ["Think it through", "Why is it easier to ask for a different hill than to start on the one that we have?"],
+          ["Compare", "What do Philip and Andrew see in John 6, and what does Jesus do with it?"],
+          ["Your own life", "What have you been calling impossible that may only be unfinished?"],
+          ["Pull it together", "Which tree could you start on this week, and who could hold the other end of the saw?"],
+        ],
+        outside: {
+          before: 3,
+          title: "More than trying hard",
+          read: "Carol Dweck has spent years studying how students think about being smart. Some believe that you're born with a certain amount, and that's that. Others believe that it can grow. She calls the second way a growth mindset. She found that those students did better, and that students could learn to think that way.",
+          more: "But in 2015 she wrote that many people had got it wrong. They thought it just meant trying hard. Effort matters, she said, but “it's not the only thing.” If what you're doing isn't working, you need to try another way, and you need help from other people. Telling a child “Great effort!” when they haven't learned it yet doesn't help them.\nIt's a fair picture of this scene. Joshua doesn't just cheer. He tells them what to do next, and he tells them that it can be done. “Clear it.”\nStill, the hill wasn't theirs because they believed in themselves. God had given it to them. When He's the one who gives the work, we can look at it again with Him, and see something besides trees.",
+          from: [
+            {
+              who: "Carol Dweck, Education Week, September 22, 2015",
+              url: "https://www.edweek.org/ew/articles/2015/09/23/carol-dweck-revisits-the-growth-mindset.html",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JHN.6",
+          verses: "1-13",
+          title: "What difference will these make?",
+          read: "A great crowd is coming up the hill to Jesus. He asks Philip where they can buy bread for them all. John says that He already knew what He was going to do.\nPhilip does the sum. Even two hundred denarii wouldn't be enough for everyone to have a little.\nAndrew has found a boy with five small loaves and two fish. “But what difference will these make among so many?”\nJesus doesn't say that it's a lot. He tells the people to sit down. He takes the bread, thanks God for it, and hands it out, and everyone has as much as they want.\nThere are twelve baskets left over.",
+        },
+        side: {
+          before: 5,
+          title: "What's in the way, or what could grow",
+          read: "Philip and Andrew weren't wrong about the numbers. The tribes weren't wrong about the trees, or the chariots. Seeing what's hard is honest.\nBut they stopped looking there. Joshua kept looking, and so did Jesus. Bringing Him what we have, and then starting, is the way to follow.\nSometimes the forest really is too big. You may be ill, or worn out, or all by yourself with it. Then starting may mean asking someone for help. The tribes had each other.\nAnd not every hill gets cleared. These two tribes never did drive out everyone they were supposed to.\nBut nobody finds out what's under the trees by standing at the edge. Cut one down, and look again. Jesus can do a great deal with a little.",
+        },
+        live: {
+          try: "Work for fifteen minutes on something that you've been calling too big.",
+          pray: "Show Jesus what's in your hands, even if it's five loaves. Ask Him what He sees.",
+        },
+      },
+    },
+    "JOS.22": {
+      guide: {
+        heading: "Inside the scene",
+        at: "JOS.22",
+        verses: "10-34",
+        title: "They thought you knew",
+        quote:
+          "But in fact we have done this for fear that in the future your descendants might say to ours, ‘What have you to do with the LORD, the God of Israel?",
+        read: "You're from the tribe of Gad. You've been away at war for years, helping the others to get their land. At last you're going home. But when you look back across the Jordan, you think about your children. That river is wide. What if, one day, the people over there forget that you belong?\nSo you build an altar that nobody could miss. It's a copy. It says, “We're with you.” Everyone will understand that.\nNow stand on the other side. You've just heard that they've built an altar of their own. You remember Achan. You remember the plague at Peor. You think that they're turning away from God, and that everybody will suffer for it. You pick up your sword.\nIt's the same pile of stones. The ones who built it know just what it means. They haven't told anyone.\nBefore this, in chapter 20, there are cities where a person could run and be heard before he was judged. Now two halves of a family need the same thing.\nThis study compares being sure that they know what we mean with saying it out loud. As you read, count the things that hadn't been said.",
+        asks: [
+          ["Look closely", "Read Joshua 22:10–34. What does each side believe about the altar before they talk?"],
+          ["Step inside", "You built it, and now a priest and ten leaders are in front of you. What do you feel first, and what do you say?"],
+          ["Think it through", "Why do we so often think that other people already know what we mean?"],
+          ["Compare", "What does Eli think he sees when he watches Hannah, and how does she help him to see it differently?"],
+          ["Your own life", "When did you find out that someone had never known what you felt or meant?"],
+          ["Pull it together", "What do you need to say in plain words, and who has been guessing?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The song in your head",
+          read: "Try this with a friend. Think of a song that everyone knows, and tap its rhythm on the table. Can they guess it? Elizabeth Newton tried it with students at Stanford. The tappers thought that the listeners would get about half of them right. Out of 120 songs, they got three.",
+          more: "Chip and Dan Heath tell about it in their book “Made to Stick.” When you're tapping, you can hear the whole song in your head. You can't imagine what it's like not to hear it. Your friend only hears knocking. The Heaths call this the curse of knowledge.\nWe do it all the time. “I've been quiet all week. He must know that I'm upset.” “I worked late every night. She must know that it was for her.” We hear the music. They hear knocking.\nThe eastern tribes had a song in their heads, and it was a good one. They wanted the altar to be “a witness between us and you.” On the other side of the river, it sounded like a war drum.\nIt was only when they said the words that anyone could hear the tune.",
+          from: [
+            {
+              who: "Stanford Magazine, on “Made to Stick” by Chip Heath and Dan Heath, July 2007",
+              url: "https://stanfordmag.org/contents/getting-attention",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "1SA.1",
+          verses: "9-18",
+          title: "Her lips were moving",
+          read: "Hannah has no children, and it's breaking her heart. She goes to pray, and she cries. Her lips move, but there isn't any sound.\nEli the priest is sitting by the door, and he's watching her mouth. He thinks that she's drunk, and he tells her to put away her wine.\nIt must have hurt. But Hannah doesn't storm out, and she doesn't keep quiet about it, either. “No, my lord,” she says. “I am a woman troubled in spirit.” She tells him what he couldn't see from his chair. “I have poured out my soul before the LORD.”\nEli changes his mind on the spot. “Go in peace,” he says, and he blesses her.",
+        },
+        side: {
+          before: 5,
+          title: "They must know, or I'll tell them",
+          read: "Eli guessed, and he guessed wrong. So did the tribes. From where they sat, it made sense.\nWhat changed things was that somebody spoke up, calmly and honestly, and that somebody else was willing to be wrong. Phinehas was satisfied. Eli gave a blessing. Saying it plainly is the way to follow, and so is taking it back when we've misjudged.\nIt shouldn't have been Hannah's job to explain her tears. If someone has treated you like that, it wasn't fair. And some people won't listen, however well you say it. You can still tell God.\nHe never has to guess. He heard Hannah when nobody could hear a sound. In Jesus, He also put into words what He wanted us to know about Him, and He came across the river to say it.",
+        },
+        live: {
+          try: "Tell someone in plain words something that you thought they already knew, such as “I'm proud of you,” or “I miss you.”",
+          pray: "Pour out to God what nobody around you has noticed. He already hears it.",
+        },
+      },
+    },
+    "JOS.24": {
+      guide: {
+        heading: "Inside the scene",
+        at: "JOS.24",
+        verses: "14-28",
+        title: "Choose for yourselves this day",
+        quote: "choose for yourselves this day whom you will serve",
+        read: "You've walked to Shechem with your whole family. There are people as far as you can see. And there's Joshua, a hundred years old and more. You've never known a time without him.\nHe tells the old story, and you know how it goes. Abraham, Egypt, the sea. But he keeps saying “you.” You crossed the Jordan. You live in cities that you didn't build.\nThen he asks you to choose. Imagine that there's a little figure at home, wrapped up at the bottom of a basket. It was your grandmother's. You don't really pray to it. You just haven't thrown it out.\nEveryone is shouting, “We will serve the LORD!” You shout, too. “You are not able,” says Joshua. God is holy and jealous. He won't share you with other gods, and it will go badly if you leave Him. Then Joshua tells you plainly what to do. “Get rid of the foreign gods among you.”\nSo he knew about the basket.\nThis study compares keeping every door open with choosing one thing. As you read, look for what Joshua won't let them keep.",
+        asks: [
+          ["Look closely", "Read Joshua 24:14–28. What choices does Joshua lay out, and how do the people answer him each time?"],
+          ["Step inside", "You're in that crowd, and you've thought of something at home. What goes through your mind on the walk back?"],
+          ["Think it through", "Why do we like to keep a second choice in the basket?"],
+          ["Compare", "What does Paul let go of in Philippians 3, and what is the one thing that he does?"],
+          ["Your own life", "If someone watched how you spend a week, what would they say that you've chosen?"],
+          ["Pull it together", "What could you put down, so that you can hold on to Jesus with both hands?"],
+        ],
+        outside: {
+          before: 3,
+          title: "What's the one thing?",
+          read: "Gary Keller and Jay Papasan wrote a book called “The ONE Thing.” They say that long lists wear us out, because everything on them looks just as important. So they ask a question. “What's the ONE thing I can do, such that by doing it everything else will be easier or unnecessary?”",
+          more: "They compare it to dominoes. If you find the first one and push it, it can knock down the rest. You don't have to push them all.\nIt's a book about work, and it's mostly about getting good results. Joshua is asking about something deeper. He doesn't ask, “What should you do first?” He asks, “Whom will you serve?”\nBut the two do meet in one place. When nothing has been chosen, everything pulls at us. We say yes to God on Sunday, and by Tuesday nine other things have said that they're urgent.\nChoosing doesn't make life empty. Joshua's people still had fields to plant and children to raise. But now they knew whose they were while they did it. That changes how you see all the rest.",
+          from: [
+            {
+              who: "Mind Tools, on “The ONE Thing” by Gary Keller with Jay Papasan, May 17, 2024",
+              url: "https://www.mindtools.com/ax4hvm2/the-one-thing/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "PHP.3",
+          verses: "7-14",
+          title: "But one thing I do",
+          read: "Paul has a past that other people would envy. He had the right family and the right schooling, and he kept all the rules. Now he looks at it from another side. “I count all things as loss compared to the surpassing excellence of knowing Christ Jesus my Lord.”\nHe doesn't say that he has arrived. “Not that I have already obtained all this.” He's still on the way.\n“But one thing I do: Forgetting what is behind and straining toward what is ahead, I press on toward the goal.”\nAnd notice why he runs. He wants to take hold of Christ, because Christ has already taken hold of him.",
+        },
+        side: {
+          before: 5,
+          title: "Keep them all, or choose",
+          read: "Keeping every door open feels safe. But a person who's holding on to everything can't take hold of anything.\nJoshua and Paul had both found Someone who was worth more than the rest. Choosing Him is the way to follow.\nIt isn't done once and then finished. Joshua says “this day.” Paul was still pressing on, years later, in prison. You may have to choose again tomorrow morning.\nIt doesn't mean that you can't love other people or enjoy your work. They go in their right place when He's in His. In fact, we love people better when we aren't asking them to be our god.\nAnd if you've been carrying something in the basket for a long time, you don't have to hide it. He already knows, and He's still asking you to come.",
+        },
+        live: {
+          try: "Choose one thing that has been crowding God out. Put it away for a day, and give some of that time to another person.",
+          pray: "Tell Jesus what's in the basket. Ask Him to help you let go of it, and to hold on to you.",
+        },
+      },
+    },
+    "JDG.3": {
+      at: "JDG.2",
+      guide: {
+        heading: "Inside the scene",
+        at: "JDG.2",
+        verses: "6-19",
+        title: "It's always been like this",
+        quote: "They quickly turned from the way of their fathers, who had walked in obedience to the LORD’s commandments",
+        read: "Be one of the grandchildren. You were born in the land. You've always had a house and a field. The neighbors have a little altar on the hill, and they say that Baal sends the rain. Everybody goes.\nYour grandfather used to talk about a river that stopped, and bread on the ground in the morning. He's dead now. There's a pile of stones somewhere. You've never asked.\nYou don't know that there's anything to miss. This is how it's always been.\nBut it hasn't. And the Bible doesn't call it an accident. They “forsook the LORD.” God is angry, because He made a promise with these people and they've broken it. He lets their enemies win. And when they cry out, He's sorry for them, and He sends help, such as Othniel, and Ehud, whom nobody thought to watch because he used his left hand.\nThis study compares thinking that the way things are is normal with finding out what was lost. As you read, notice what each generation gets used to.",
+        asks: [
+          ["Look closely", "Read Judges 2:6–19. What had the older people seen, and what does the next generation not know?"],
+          ["Step inside", "You're a grandchild, and an old woman tells you what it used to be like. What would surprise you?"],
+          ["Think it through", "Why is it so hard to notice something that has changed a little at a time?"],
+          ["Compare", "What does King Josiah find out in 2 Kings 22, and how does he see his own country after that?"],
+          ["Your own life", "What have you got used to that once would have bothered you?"],
+          ["Pull it together", "Whom could you ask, or what could you read, to see it with fresh eyes?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The biggest fish on the dock",
+          read: "For more than fifty years, people who went fishing off Key West, Florida, had their picture taken with their catch. Loren McClenachan put the old photographs next to new ones, and she measured the fish. In 1956 the prize fish weighed about forty-four pounds on average. By 2007 it was five.",
+          more: "In the 1950s, the prize fish were more than six feet long on average. The fish in the new pictures were mostly snappers about a foot long. But the trips cost about the same, when you allow for rising prices. People still paid, and they still posed with the best fish of the day.\nScientists have a name for this. They call it “shifting baselines.” Each of us thinks that whatever we saw first is how it ought to be. Nobody feels the loss, because nobody was there before.\nYou can only see it if somebody kept the pictures.\nIsrael had pictures, in a way. They had the stones and the songs, and the words of Moses. But they'd stopped taking them out and looking. So a small fish looked big to them, and a dead idol looked like God.",
+          from: [
+            {
+              who: "Mario Aguilera, Scripps Institution of Oceanography, February 17, 2009",
+              url: "https://scripps.ucsd.edu/news/historical-photographs-expose-decline-floridas-reef-fish-new-scripps-study-finds",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "2KI.22",
+          verses: "8-20",
+          title: "I have found the book",
+          read: "Hundreds of years have passed. Young King Josiah is having God's house repaired, and the high priest comes across something. “I have found the Book of the Law in the house of the LORD!” It had been lost in the temple itself.\nSomebody reads it to the king. And he sees his whole country in a different way. What had seemed ordinary was a disaster. He tears his clothes.\nHe sends to ask the LORD about it, and a prophetess named Huldah answers. Judgment is coming, and it's deserved. But God has seen Josiah's tears. “Because your heart was tender and you humbled yourself before the LORD,” He has heard him.",
+        },
+        side: {
+          before: 5,
+          title: "This is normal, or what was lost",
+          read: "We can't feel sorry about something that we don't know is missing. That's why it matters to keep the old words where we can read them.\nJosiah could have said, “That was a long time ago.” He let the book tell him the truth, and it broke his heart, and then he did something about it. That's the way to follow.\nIt doesn't mean that everything was better in the old days. Every generation has had its own sins that it didn't notice. Ours does, too.\nGod's word doesn't shift. When we hold our lives up next to it, we can see what we've got used to.\nIt can be a shock. But look at how God speaks to Josiah. He doesn't scorn a tender heart. And what we've lost isn't lost to Him. Jesus came to seek it.",
+        },
+        live: {
+          try: "Ask someone a good deal older than you what people used to do that they wish we still did.",
+          pray: "Ask God to show you one thing that you've got used to. Ask Him for a tender heart when you see it.",
+        },
+      },
+    },
+    "JDG.5": {
+      guide: {
+        heading: "Inside the scene",
+        at: "JDG.5",
+        verses: "19-31",
+        title: "The mother at the window",
+        quote: "Why is his chariot so long in coming? What has delayed the clatter of his chariots?",
+        read: "There are many pairs of eyes in this story. Look through Deborah's first. She has watched her people suffer for twenty years. She calls herself “a mother in Israel.” She tells Barak what God has said, and she goes with him.\nLook through Barak's, when the storm breaks and the chariots stop. Look through Jael's. There's a dangerous man asleep on her floor. She kills him, and the song calls her blessed.\nThen, at the very end, the song does something surprising. It goes to another house, and another mother is standing at the window. Her son is late. She listens for his wheels.\nIt doesn't make her innocent. Her ladies say that he must be dividing up the captured girls, and it seems to comfort her. That's what this army did to people, and God has put a stop to it.\nBut she's a mother, and he isn't coming home. The song could have left her out. It doesn't tell us how to feel about her.\nThis study compares seeing only an enemy with seeing a person, too. As you read, notice whose voice you're hearing.",
+        asks: [
+          ["Look closely", "Read Judges 5:19–31. What does the song say about Jael, and what does it say about Sisera's mother?"],
+          ["Step inside", "You're standing beside Sisera's mother when the news comes. What do you see in her, now that you know what her son did?"],
+          ["Think it through", "How can we be glad that something evil has been stopped, and still remember that the people in it are people?"],
+          ["Compare", "What reason does Jesus give in Matthew 5 for loving our enemies?"],
+          ["Your own life", "Whom is it hard for you to picture as somebody's child?"],
+          ["Pull it together", "What could you ask God for, for that person, that would be both true and good?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Two men at a bridge",
+          read: "Eric Lomax was a British prisoner in World War II. He was made to work on the railway to Burma, and he was beaten until his bones broke. The voice and the face of the interpreter haunted his nightmares. When the war ended, he said later, “I would have been happy to murder him.”",
+          more: "Then he learned that the interpreter was alive. His name was Takashi Nagase. He had written about how sorry he was, and he had paid for a temple of peace near the bridge.\nLomax's wife, Patti, wrote to him, and he answered. In 1993 the two old men met by the River Kwai. Nagase told him how deeply sorry he was. Later, Lomax gave him a letter that said that he was forgiven.\nIt didn't come quickly, and nobody had a right to ask it of him. He never said that the torture hadn't mattered. But for all those years the man had been a voice in his nightmares. By the river, he was a person who was sorry.\nLomax ended his book with this. “Some time the hating has to stop.”",
+          from: [
+            {
+              who: "NPR, October 17, 2012",
+              url: "https://www.npr.org/2012/10/17/163109383/world-war-ii-vet-lomax-was-soldier-who-forgave",
+            },
+            {
+              who: "Christopher Andreae, The Christian Science Monitor, August 9, 1995",
+              url: "https://proof.csmonitor.com/1995/0809/09131.html",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MAT.5",
+          verses: "43-48",
+          title: "His sun rises on them, too",
+          read: "Jesus is talking to people who have real enemies. Roman soldiers are living in their land.\nThey've heard it said that they should love their neighbor and hate their enemy. “But I tell you,” He says, “love your enemies and pray for those who persecute you.”\nHe gives a reason that has to do with God. “He causes His sun to rise on the evil and the good, and sends rain on the righteous and the unrighteous.” If you love only the people who love you, anyone can do that.\nHe doesn't say that they aren't enemies. He doesn't say that what they do is all right. He says that this is how God's children look like their Father.",
+        },
+        side: {
+          before: 5,
+          title: "Only an enemy, or a person, too",
+          read: "Deborah's song ends with a prayer that God's enemies will perish, and that those who love Him will shine like the sun. God does judge evil. It was right that Israel should be free, and right to sing.\nJesus tells us what to do with the enemies we have. We pray for them. Seeing a person there, and asking God for their good, is the way to follow.\nIt isn't the same as trusting them, or going back to where you were hurt. You can pray from a safe place. And if you can't do it yet, tell God that. It took Eric Lomax almost fifty years.\nWe were on the wrong side once, ourselves. “When we were enemies of God, we were reconciled to Him through the death of His Son” (Romans 5:10). He saw us at the window, and He came.",
+        },
+        live: {
+          try: "Start with someone who annoys you, not someone who harmed you. Say one good thing about them that's true.",
+          pray: "Pray for one person who has been against you. If all you can say is their name, say that.",
+        },
+      },
+    },
+    "JDG.8": {
+      guide: {
+        heading: "Inside the scene",
+        at: "JDG.6",
+        verses: "11-24",
+        title: "What did You call me?",
+        quote: "The LORD is with you, O mighty man of valor.",
+        read: "You're standing in a hole in the ground with a stick, beating a little bit of wheat. You should be up on the hill, where the wind can blow the chaff away. But somebody might see you, and then you'd lose it all.\nA stranger sits down under the oak tree. He looks at you, in your hole, and calls you a mighty man of valor.\nIs he joking? You know what you are. Your clan is the weakest, and you're the youngest at home. “How can I save Israel?” you ask.\nHe sees what you don't. He isn't flattering you. He tells you why it's true. “I will be with you.”\nYou won't feel mighty for a long time. You'll ask for one sign, and then another. You'll do your first brave thing at night, because you're afraid. God doesn't take back the name.\nLater you'll win, and you'll do harm with it. You'll punish one town with thorns, kill the men of another, and make a gold ephod that becomes a snare to your own family. Even then you'll still need Him.\nThis study compares what we call ourselves with what God calls us. As you read, notice which name comes first.",
+        asks: [
+          ["Look closely", "Read Judges 6:11–24. What does God call Gideon, and what does Gideon call himself?"],
+          ["Step inside", "You're in the winepress, and you've just heard that name. What do you want to say back?"],
+          ["Think it through", "How can someone else's trust in you change what you try to do?"],
+          ["Compare", "What does Jesus see in Simon and in Nathanael, before they've done anything for Him?"],
+          ["Your own life", "What name have you been calling yourself, and where did you get it?"],
+          ["Pull it together", "Who around you is still in the winepress, and what good thing do you see in them that you could tell them?"],
+        ],
+        outside: {
+          before: 3,
+          title: "One sentence on a paper",
+          read: "Some seventh graders wrote essays about their heroes, and their teachers marked them up. Then researchers added a note to each one. Some of the notes said only that the comments were feedback. The others said, “I'm giving you these comments because I have very high expectations and I know that you can reach them.”",
+          more: "The students could fix their essays and turn them in again, if they wanted to. It made the most difference to Black students who had come to distrust their school. Of those who got the plain note, none rewrote the essay. Of those who got the other one, eighty-two out of a hundred did.\nThe corrections were the same. What was different was how the teacher seemed to see them.\nIt was only one study, and a sentence can't fix everything that's unfair. It has to be true, too. But think about what it says. It doesn't say, “This is perfect.” It says, “There's work to do here, and I believe you can do it.”\nGod speaks to Gideon a little like that. He doesn't pretend that Gideon isn't hiding. And He goes further than any teacher can. He says, “I will be with you.”",
+          from: [
+            {
+              who: "Stanford SPARQ, on a study by David Yeager and others, 2014",
+              url: "https://sparq.stanford.edu/solutions/wise-critiques-help-students-succeed",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JHN.1",
+          verses: "40-50",
+          title: "I saw you",
+          read: "Andrew brings his brother to meet Jesus. Jesus looks at him. “You are Simon son of John. You will be called Cephas.” It's the word for a rock. Simon hasn't done one thing yet. We know how he'll wobble later on. Jesus gives him the name anyway.\nThe next day Philip goes to get Nathanael, who isn't impressed. “Can anything good come from Nazareth?”\nBut Jesus sees him coming and says, “Here is a true Israelite, in whom there is no deceit.”\n“How do You know me?” Nathanael asks.\n“Before Philip called you, I saw you under the fig tree.” And He tells him that he'll see much greater things than that.",
+        },
+        side: {
+          before: 5,
+          title: "What I call myself, or what He calls me",
+          read: "The names that we give ourselves often come from our worst day, or from someone who was unkind to us. We say them so often that they sound like facts.\nGideon and Simon each had a name from God before they had anything to show for it. Believing what He says, and then getting up, is the way to follow.\nIt isn't the same as telling ourselves that we're wonderful. Gideon wasn't mighty by himself. Take away “I will be with you,” and he's a frightened man with a stick.\nAnd not every strong name fits everybody. You may never lead an army. But the Bible says that those who belong to Jesus are called “children of God,” and that's what we are (1 John 3:1).\nThen you can look at others in their winepresses, and tell them what you see.",
+        },
+        live: {
+          try: "Tell one person about something good that you see in them and that they may not see. Make sure that it's true.",
+          pray: "Tell God the name that you've been calling yourself. Then be still, and read 1 John 3:1.",
+        },
+      },
+    },
+    "JDG.12": {
+      at: "JDG.11",
+      guide: {
+        heading: "Inside the scene",
+        at: "JDG.11",
+        verses: "29-40",
+        title: "Who comes out the door",
+        quote: "And when Jephthah returned home to Mizpah, there was his daughter coming out to meet him with tambourines and dancing!",
+        read: "Stand with Jephthah first. His brothers threw him out, and now the same people need him.\nSo he makes a promise to God. If I win, whatever comes out of my door to meet me will be a burnt offering. God hasn't asked for that. His law calls burning a child something that He hates (Deuteronomy 12:31). And His Spirit has already come on Jephthah.\nNow stand inside the house. You're his only child. You hear that he has won, and you grab your tambourine. You're the first one out.\nHe tears his clothes, and he tells her that she has brought him great misery. But she hasn't done anything.\n“You have given your word to the LORD,” she tells her father. “Do to me as you have said.” She asks only for two months in the mountains with her friends, to weep.\nThe Bible says that “he did to her as he had vowed.” It doesn't say any more, and it doesn't praise him for it.\nIt's a story about what one person's words can do to somebody who wasn't even in the room.\nThis study compares speaking before we think with thinking about who'll be standing there. As you read, notice who's asked and who isn't.",
+        asks: [
+          ["Look closely", "Read Judges 11:29–40. What does Jephthah promise, and what does he say when he sees his daughter?"],
+          ["Step inside", "You're one of the friends who went to the mountains with her. What do you wish that somebody would say to her father?"],
+          ["Think it through", "Why do people make big promises when they're afraid?"],
+          ["Compare", "In 1 Samuel 14, who is caught by Saul's oath, and what do the people do about it?"],
+          ["Your own life", "When have you had to live with something that was decided without you?"],
+          ["Pull it together", "What are you about to say or decide, and who will be coming out of the door?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Imagine that it's gone wrong",
+          read: "Psychologist Gary Klein came up with a simple thing to do before a big decision. You imagine that a year has gone by, and that the plan has failed badly. Then everyone in the room writes down what went wrong. He called it a “premortem.”",
+          more: "One good thing about it is that it gives people permission to speak. Once a leader is excited about a plan, nobody wants to be the one who says, “But what about…?” This way, you've asked them to.\nA good question to use is, “If this project fails, what will we wish we had thought about today?”\nNobody can think of everything, and being careful doesn't always save us. But Jephthah could have stopped for one minute, and pictured his own front door. Who usually came out to meet him?\nGood leaders try to see a decision through the eyes of the people it will land on. So do good parents and friends. It doesn't take long. It takes stopping.",
+          from: [
+            {
+              who: "Keith Grinsted, The Open University Business School, April 2026",
+              url: "https://business-school.open.ac.uk/alumni/professional-knowledge-bank/pre-mortem-mindset",
+            },
+            {
+              who: "Mike Peña, Stanford University, March 24, 2014",
+              url: "https://stvp.stanford.edu/articles/time-travel-toward-better-decisions",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "1SA.14",
+          verses: "24-45",
+          title: "Not a hair of his head",
+          read: "King Saul is chasing the Philistines. He makes his soldiers swear an oath. Anyone who eats before evening is cursed. They're faint with hunger, and there's honey on the ground, and no one dares to touch it.\nHis son Jonathan hasn't heard about it. He tastes a little honey, and his eyes brighten.\nWhen Saul finds out, he says that Jonathan has to die. He means it. He has given his word.\nThis time the people speak up. “Must Jonathan die?” they ask. “Never! As surely as the LORD lives, not a hair of his head will fall to the ground.” And they rescue him.",
+        },
+        side: {
+          before: 5,
+          title: "Keep my word, or admit that I was wrong",
+          read: "Keeping promises is good, and God cares about it. But a promise to do wrong can't make the wrong thing right. Saul's men understood that. They stood between a proud oath and a young man's life. Stopping to think, and being willing to say “I was wrong,” is the way to follow.\nWe aren't told that anyone stood up for Jephthah's daughter. Her friends went and cried with her. They did that much, and every year the young women remembered her.\nIf you've been hurt by something that a grown-up decided, it wasn't your fault, whatever you were told.\nAnd if you said something in a hurry that's hurting somebody now, you may be able to go back on it today.\nGod never needed to be bargained with. He had already given Jephthah His Spirit. And He gave us His Son before we'd promised Him anything.",
+        },
+        live: {
+          try: "Before your next big decision, ask one person who'll be affected what worries them about it.",
+          pray: "Tell God about something that you said too fast. Ask Him to help you to put it right.",
+        },
+      },
+    },
+    "JDG.16": {
+      guide: {
+        heading: "Inside the scene",
+        at: "JDG.16",
+        verses: "4-21",
+        title: "What his eyes couldn't see",
+        quote: "Then the Philistines seized him, gouged out his eyes, and brought him down to Gaza",
+        read: "Look at the world through Samson's eyes. That's how he lives. He sees a woman, and he tells his father, “Get her for me, for she is pleasing to my eyes.” He sees what he likes, and he sees who has wronged him.\nNow look through the eyes of other people. His parents beg him to think. His bride is so frightened that she cries for days, and later her own people burn her. The men of Judah tie him up, because his fights are going to get them killed.\nHe never seems to see any of it. “I have done to them what they did to me,” he says.\nAnd look at Delilah. She asks for his secret, and each time there are men hiding in the room. Anyone watching would want to shout at him. He goes back to sleep on her lap.\nHe was blind before they took his eyes.\nThis study compares seeing what's wrong with everybody else with letting God show us ourselves. As you read, notice what Samson misses.",
+        asks: [
+          ["Look closely", "Read Judges 16:4–21. How many warnings does Samson get, and what does he do with them?"],
+          ["Step inside", "You're Samson's friend, and you've watched all this. What would you say to him, and how do you think he'd take it?"],
+          ["Think it through", "Why can we see other people's mistakes so much faster than our own?"],
+          ["Compare", "What does Jesus say in Luke 6 that we should do first, and what are we able to do after that?"],
+          ["Your own life", "Who is allowed to tell you when you're wrong?"],
+          ["Pull it together", "What might somebody who loves you be trying to show you now?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The blind spot",
+          read: "Emily Pronin, a psychologist at Princeton, studies what she calls the “bias blind spot.” We can tell when other people are being unfair or fooling themselves. But we think that we're seeing things just as they are. Even when people are told about this, most still believe that they're the exception.",
+          more: "She has an idea about why. When I judge you, I look at what you do. When I judge myself, I look at what I meant. And since I can't find any bad reason when I look inside, I decide that there isn't one.\nIt makes quarrels worse. “If someone disagrees with you,” she says, “you think it's because of their biases.” So you stop listening, and so do they.\nThat's Samson. In his own mind he was always paying somebody back. He could list what they'd done. He couldn't see what it was like to live near him.\nNone of us can see our own blind spot by looking harder. We need somebody else's eyes. God can give us His word, and He often gives us a friend as well.",
+          from: [
+            {
+              who: "Emily Aronson and Ushma Patel, Princeton University, June 7, 2009",
+              url: "https://www.princeton.edu/news/2009/06/07/taking-deeper-look-how-people-relate-each-other",
+            },
+            {
+              who: "Eveline Chao, Princeton Alumni Weekly, December 4, 2013",
+              url: "https://paw.princeton.edu/article/psychology-you-be-judge",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.6",
+          verses: "39-45",
+          title: "The beam and the speck",
+          read: "Jesus can be very funny. Picture a man with a great wooden beam sticking out of his eye. He's leaning over his brother and saying, “Let me take the speck out of your eye.”\n“You hypocrite!” says Jesus. “First take the beam out of your own eye, and then you will see clearly to remove the speck from your brother’s eye.”\nHe doesn't say that specks don't matter. A speck hurts, and it's kind to help. But we have to start with ourselves. A blind man can't lead a blind man. They'll “both fall into a pit.”\nThen He talks about trees. You can tell what's inside by what comes out.",
+        },
+        side: {
+          before: 5,
+          title: "Their faults, or mine first",
+          read: "When something goes wrong, our eyes go straight to the other person. Sometimes we're right about them. Samson's enemies really were cruel.\nBut Jesus says to begin at home. Asking “What am I not seeing?” is the way to follow.\nThis isn't for blaming yourself when someone is mistreating you. If you're being hurt, the beam is in their eye, and you need help and safety.\nFor the rest of us, it means asking, and then not arguing with the answer. That's hard. It helps to ask somebody who loves us.\nAnd we don't have to be afraid of what God will show us. He knows it all already. When Samson could no longer see, he prayed at last, and God heard him. Jesus came to give sight to the blind. He's gentle with sore eyes.",
+        },
+        live: {
+          try: "Ask someone you trust, “What's it like to be around me when I'm upset?” Listen, and say thank you.",
+          pray: "Ask God to show you one thing about yourself that you haven't been able to see.",
+        },
+      },
+    },
+    "JDG.21": {
+      guide: {
+        heading: "Inside the scene",
+        at: "JDG.19",
+        verses: "22-30",
+        title: "Her hands on the threshold",
+        quote: "there was his concubine, collapsed in the doorway of the house, with her hands on the threshold.",
+        read: "This is the darkest part of Judges. A woman is raped and killed in chapter 19. The chapter ends with her body being cut up. You don't have to read it. Judges 20:4–5 tells what happened in two verses.\nMany people speak in these chapters. Micah talks about his idols. The men of Dan make threats. The Levite tells his story to all Israel, and he says, “They intended to kill me.” He leaves out that he was the one who sent her outside.\nShe never speaks. We don't know what she wanted. We aren't told her name. Everybody in the house decides about her, and nobody asks.\nThen thousands go to war because of her. It doesn't help her at all. And at the end, the young women of Shiloh go out to dance, and men jump out and carry them off. Nobody asks them, either.\nBut the Bible stops at the door, and it makes us look at her hands.\nThis study compares talking about someone with seeing her. As you read, notice whose side of the story is missing.",
+        asks: [
+          ["Look closely", "Read Judges 20:4–5, and 19:22–30 if you're able. What does the Levite tell the people, and what does he leave out?"],
+          ["Step inside", "You live next door, and you find her before he does. What do you want the whole town to know about her?"],
+          ["Think it through", "Why does it matter whose side of a story gets told?"],
+          ["Compare", "Mary is crying and doesn't know who's speaking to her in John 20. What makes her turn?"],
+          ["Your own life", "When have people talked about you without asking you?"],
+          ["Pull it together", "Whose side of a story haven't you heard yet, and how could you ask?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Giving back a name",
+          read: "In 1981 a young woman was found dead beside a road in Ohio. Someone had killed her. Nobody knew who she was, so people called her “Buckskin Girl.” For almost thirty-seven years, that was all that anyone could call her.",
+          more: "In 2018, volunteers at the DNA Doe Project looked for her family, using a blood sample that had been kept. They had an answer in about four hours. Her name was Marcia King. She was twenty-one, and she came from Arkansas.\nThe project has given names back to many people since then, and the volunteers don't charge for it. “The ultimate injustice in death,” says Margaret Press, who helped to start it, “is to die without your name.”\nIt can't undo what was done to her. But she isn't a nickname any more. She's Marcia.\nWe can't find out the name of the woman in Judges 19. God knows it. He had her story written down, to her hands on the threshold, when everyone around her had talked about something else.",
+          from: [
+            {
+              who: "DNA Doe Project, on Marcia King, 2018",
+              url: "https://dnadoeproject.org/case/buckskin-girl/",
+            },
+            {
+              who: "DNA Doe Project, for National DNA Day, 2023",
+              url: "https://dnadoeproject.org/?p=4142",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JHN.20",
+          verses: "11-18",
+          title: "“Mary”",
+          read: "Mary Magdalene is crying outside the tomb. She thinks that someone has taken Jesus' body. She sees a man, and she takes him for the gardener.\nHe asks her two questions. “Woman, why are you weeping?” “Whom are you seeking?” He lets her tell it.\nThen He says one word. “Mary.” And she knows who He is.\nHe could have shown Himself first to a governor or a priest. He came to a woman in tears, and He gave her the news to carry. “Go and tell My brothers.”\nSo she went, and she told them in her own words. “I have seen the Lord!”",
+        },
+        side: {
+          before: 5,
+          title: "Talked about, or seen",
+          read: "In Gibeah, the men used her, and then they used her story. In the garden, Jesus asked a woman why she was crying, and He waited for her answer. He called her by name. Seeing people like that is the way to follow.\nWe can do it in small ways. We can ask, “What happened?” and then be quiet. We can stop a story about somebody who isn't there.\nIf you've been hurt as she was, please hear this. It wasn't your fault, and it's yours to tell, when you want to and to whom you choose. In the United States, RAINN's helpline is 800-656-4673, at any hour.\nNobody came to that door in time. We can't say why, and the Bible doesn't tell us. But it does tell us that Jesus went down into death Himself, and that He's the one who calls people by name and raises them.",
+        },
+        live: {
+          try: "When you hear a story about someone today, ask, “I wonder how they'd tell it?”",
+          pray: "Pray for someone whose name you don't know, and whose story was in the news. God knows their name.",
+        },
+      },
+    },
+    "RUT.4": {
+      guide: {
+        heading: "Inside the scene",
+        at: "RUT.1",
+        verses: "16-22",
+        title: "Empty",
+        quote: "I went away full, but the LORD has brought me back empty.",
+        read: "Be Naomi, coming up the road to Bethlehem. You left ten years ago with a husband and two boys. The women come running. “Can this be Naomi?”\n“Do not call me Naomi,” you say. The name means pleasant. “Call me Mara.” That means bitter. “I went away full, but the LORD has brought me back empty.”\nYou aren't wrong. You've buried three people. God lets you say it, and nobody in the story scolds you.\nBut now be Ruth. You're standing right beside her. You've left your home and your gods, and you've promised to die where she dies. And she's just told the whole town that she has come back with nothing.\nRuth doesn't say a word about it. She goes out to look for food.\nIt takes a while. Then grain comes home, and a name, and a kinsman, and a child. The women say that Ruth is better to her “than seven sons.”\nThis study compares seeing only what's gone with seeing who's still here. As you read, notice when Naomi begins to look up.",
+        asks: [
+          ["Look closely", "Read Ruth 1:16–22. What does Naomi say that she has lost, and who's beside her while she says it?"],
+          ["Step inside", "You're Ruth, and you've just heard her say “empty.” What do you feel, and what makes you stay?"],
+          ["Think it through", "Why is it so hard to see what's good when we're grieving?"],
+          ["Compare", "What can't Hagar see in Genesis 21, and what happens when God opens her eyes?"],
+          ["Your own life", "Who has been standing beside you lately without being noticed?"],
+          ["Pull it together", "What could you say to them this week, even if you're still sad?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Why bad things look bigger",
+          read: "Roy Baumeister is a psychologist, and John Tierney is a writer. Together they wrote a book called The Power of Bad. Our minds, they say, give bad things more weight than good ones. One hard word can stay with us all day, when ten kind ones have been forgotten.",
+          more: "They think that bad things hit us two to four times as hard as good ones. So it can take several good things just to feel even again.\nThat doesn't make the bad things unreal. And this was mostly about everyday things, and not about losing your family. Naomi's grief was as big as her loss, and no one should tell a grieving person to count their blessings.\nBut it may help us to understand her. Pain can fill up everything that we can see. Someone can be standing right next to us.\nIt may help us if we're Ruth, too. If a person who's hurting doesn't notice what you do, it doesn't mean that it isn't helping. Keep bringing the barley.",
+          from: [
+            {
+              who: "Jill Suttie, Greater Good Magazine, January 13, 2020",
+              url: "https://greatergood.berkeley.edu/article/item/how_to_overcome_your_brains_fixation_on_bad_things",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "GEN.21",
+          verses: "14-19",
+          title: "God opened her eyes",
+          read: "Hagar has been sent away into the desert with her son. The water has run out. She puts the boy down under a bush, and she goes a little way off, because she can't bear to watch him die. She sits there and cries.\nGod hears the boy. “What is wrong, Hagar?” says the angel. “Do not be afraid.”\n“Then God opened her eyes, and she saw a well of water.”\nWe aren't told how long the well had been there. She hadn't seen it. She'd been looking at what she was about to lose, as anyone would. She gets up, and she fills the skin, and the boy drinks.",
+        },
+        side: {
+          before: 5,
+          title: "What's gone, or who's still here",
+          read: "God didn't tell Hagar to stop crying. He opened her eyes. And nobody tells Naomi to cheer up. She's allowed to be Mara for as long as she needs to.\nBut God was doing something for her all that time, and it had a face. Letting ourselves look up, when we're able to, is the way to follow.\nWe don't have to choose between being sad and being thankful. Naomi never got her sons back. She held a baby on her lap, and she may have cried over him.\nPerhaps you can't see anything good now. You don't have to pretend. You could only ask God to open your eyes.\nIn the last verses, we find out what neither of them could see. The baby was King David's grandfather. And a long time later, in that same town, Jesus was born.",
+        },
+        live: {
+          try: "Write down the name of one person who has stayed near you. Tell them one thing that they did that helped.",
+          pray: "Tell God what you've lost. Then ask Him to open your eyes to who's beside you.",
         },
       },
     },
