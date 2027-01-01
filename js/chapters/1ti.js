@@ -87,7 +87,7 @@ export default makeBook({ lang: "Greek", sources, use: ["towner", "knight"] }, {
       ["A young leader", "Older men were expected to lead in that world, and a man was called young until about forty. Timothy had been with Paul some fifteen years, so he may have been in his thirties. Paul tells him not to let anyone look down on him, and to keep reading the Scriptures aloud to the church, since most people had no copy.", "good", ["ell_1ti_4", "pul_1ti_4"]],
     ],
     w: [["γυμνάζω", "gymnazō", "G1128", "to train, exercise", "The word behind \"gymnasium.\" Paul says bodily training is of some value, but training in godliness is of value for this life and the next (4:7-8).", ["bdag", "mounce"]]],
-    refs: [["GEN.1", "Genesis 1:31", "Everything was very good"], ["1CO.9", "1 Corinthians 9:25-27", "Training like an athlete"], ["2TI.1", "2 Timothy 1:6", "Kindle the gift"]],
+    refs: [["GEN.1", "Genesis 1:31", "It was very good"], ["1CO.9", "1 Corinthians 9:25-27", "Training like an athlete"], ["2TI.1", "2 Timothy 1:6", "Fan into flame the gift of God"]],
   },
   5: {
     intro: "Treat an older man as a father, younger men as brothers, older women as mothers, and younger women as sisters, in all purity. Honor widows who are truly in need; their families should care for them first, for \"if anyone does not provide for his own, and especially his own household, he has denied the faith.\" Elders who lead well, especially in preaching and teaching, deserve double honor: \"Do not muzzle an ox while it is treading out the grain.\" Accusations against an elder need two or three witnesses. Paul also tells Timothy to use a little wine for his frequent stomach troubles.",
@@ -104,7 +104,7 @@ export default makeBook({ lang: "Greek", sources, use: ["towner", "knight"] }, {
       ["Honoring older people", "Respect for parents and older people was a duty in both Jewish and Roman life, and the fifth commandment asks for it (Exodus 20:12). Paul's advice to Timothy to \"use a little wine\" for his stomach (5:23) was ordinary advice then. Wine was mixed with water, and doctors often recommended it.", "good", ["cam_1ti_5"]],
     ],
     w: [["τιμή", "timē", "G5092", "honor, price", "The word means both honor and payment. \"Honor the widows\" (5:3) and \"double honor\" for elders (5:17) include practical support.", ["bdag", "knight"]]],
-    refs: [["EXO.20", "Exodus 20:12", "Honor your parents"], ["DEU.25", "Deuteronomy 25:4", "Do not muzzle an ox"], ["LUK.10", "Luke 10:7", "The laborer deserves his wages"], ["JAS.1", "James 1:27", "Visit widows and orphans"]],
+    refs: [["EXO.20", "Exodus 20:12", "Honor your parents"], ["DEU.25", "Deuteronomy 25:4", "Do not muzzle an ox"], ["LUK.10", "Luke 10:7", "The worker is worthy of his wages"], ["JAS.1", "James 1:27", "Visit widows and orphans"]],
   },
   6: {
     intro: "Servants should honor their masters so God's name is not spoken against. \"Godliness with contentment is great gain. For we brought nothing into the world, so we cannot carry anything out of it.\" \"For the love of money is the root of all kinds of evil.\" \"Flee from these things and pursue righteousness, godliness, faith, love, perseverance, and gentleness. Fight the good fight of the faith. Take hold of the eternal life.\" Tell the rich not to be proud or trust in riches, but to be rich in good works, generous and ready to share. \"O Timothy, guard what has been entrusted to you.\"",

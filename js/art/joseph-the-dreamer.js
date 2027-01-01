@@ -194,20 +194,18 @@ const grainDream = () => at("wilderness_desert_road",
 
 // Seven good years, then seven hungry ones, counted out in baskets.
 const YEARS = 13;
-const sevenAndSeven = () => at("egypt_hall",
-  someone("joseph_egypt", 180, { size: 110 }),
-  ...Array.from({ length: 7 }, (_, i) => {
-    const [x, y] = [22 + (i % 4) * 36 + (i > 3 ? 16 : 0), i > 3 ? 196 : 164];
-    return put("grain_basket", x, y, 42, { ...still, held: [0, 0, 1], at: timeline(YEARS)([0, 0.8 + i * 0.5, 1.2 + i * 0.5, YEARS], (t) => [0, t < 1 + i * 0.5 ? -10 : 0, t < 1 + i * 0.5 ? 0 : 1]) });
-  }),
-  ...Array.from({ length: 7 }, (_, i) => {
-    const [x, y] = [232 + (i % 4) * 34 + (i > 3 ? 16 : 0), i > 3 ? 196 : 166];
-    return paint(`<path d="M${x - 15} ${y - 14} C ${x - 14} ${y - 3}, ${x - 10} ${y}, ${x} ${y} C ${x + 10} ${y}, ${x + 14} ${y - 3}, ${x + 15} ${y - 14} Z" fill="#b98a52" stroke="#5f4020" stroke-width="1.6"/><ellipse cx="${x}" cy="${y - 14}" rx="15" ry="4.6" fill="#6b4a2a" stroke="#5f4020" stroke-width="1.6"/><path d="M${x - 13} ${y - 8} H ${x + 13}" stroke="#8d6434" stroke-width="1.4"/>`, {
-      held: [0, 0, 1],
-      at: timeline(YEARS)([0, 6 + i * 0.5, 6.4 + i * 0.5, YEARS], (t) => [0, t < 6.2 + i * 0.5 ? -10 : 0, t < 6.2 + i * 0.5 ? 0 : 1]),
+const sevenAndSeven = () => {
+  const years = (name, left, first) => Array.from({ length: 7 }, (_, i) => {
+    const front = i > 3, start = first + i * 0.5;
+    return put(name, left + (i % 4) * 32 + (front ? 16 : 0), front ? 198 : 182, 38, {
+      ...still, held: [0, 0, 1], at: timeline(YEARS)([0, start, start + 0.6, YEARS], (t) => [0, 0, t < start + 0.3 ? 0 : 1]),
     });
-  }),
-);
+  });
+  return at("egypt_hall",
+    someone("joseph_tunic", 154, { size: 104, y: 178 }), someone("pharaoh_troubled", 208, { size: 110, y: 178, ...LEFT }),
+    ...years("grain_basket", 22, 0.8), ...years("empty_basket", 242, 6),
+  );
+};
 
 const RIDE = 11;
 const rides = () => {

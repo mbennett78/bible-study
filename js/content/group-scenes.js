@@ -143,21 +143,33 @@ export const GROUP_SCENES = {
     scene:
       "The people are still at Sinai. After the Ten Commandments come laws for ordinary life: servants, accidents, stolen animals, loans, foreigners, festivals. Moses writes it all down and reads it aloud, and the people promise to obey. Then he goes up the mountain into the cloud, and stays there forty days and forty nights.",
   },
+  "EXO.27": {
+    scene:
+      "Moses is alone with God on Mount Sinai, covered in cloud, for forty days and forty nights. God wants to live among His people, and He tells Moses how to make a place for it: a chest covered with gold, a table, a lampstand, curtains, an altar and a courtyard. First He asks for gifts from everyone who wants to give.",
+  },
   "EXO.31": {
     scene:
-      "Moses is alone with God on Mount Sinai, covered in cloud, for forty days and forty nights. God tells him how to build a tent where He will live among the people, down to the lampstand and the priests' clothes. Down below, everyone is waiting. In chapter 32 we find out how that goes.",
+      "Moses is still on the mountain. Now God talks about the people who will serve in His tent, starting with Aaron and his sons, their clothes, and the week that sets them apart. He names the craftsmen who will do the work, and He reminds everyone to rest. Down below, people are waiting. In chapter 32 we find out how that goes.",
   },
   "EXO.34": {
     scene:
       "Moses has been up on the mountain for forty days. The people think he isn't coming back, and Aaron makes them a golden calf. Moses comes down with the stone tablets and breaks them. Then he pleads with God for the people. God stays with them, tells Moses who He is, and writes the words again on new stone.",
   },
+  "EXO.37": {
+    scene:
+      "After the golden calf, God has forgiven His people, and they get a new start. Now they build. They bring gold, cloth, wood and yarn until Moses has to tell them to stop. Bezalel, Oholiab and many others make the tent, the ark, the table and the lamp, just as God had said.",
+  },
   "EXO.40": {
     scene:
-      "Now they build. The people bring gold, cloth, wood and yarn until Moses has to tell them to stop. Bezalel, Oholiab and many others make the tent, the ark, the lamp and the priests' clothes, just as God had said. It goes up on the first day of the second year. A cloud covers it, and God's glory fills it.",
+      "The work is nearly done. The courtyard and the priests' clothes are finished, and Moses looks everything over and blesses the people. The tent goes up on the first day of the second year. A cloud covers it, and God's glory fills it.",
+  },
+  "LEV.3": {
+    scene:
+      "The tent is finished, and God's glory has filled it. Israel is still camped at Mount Sinai. Now God speaks to Moses from the tent and tells him how people may come near. These first offerings are gifts: an animal, some grain and oil, or a meal of peace to be shared.",
   },
   "LEV.7": {
     scene:
-      "The tent is finished, and God's glory has filled it. Israel is still camped at Mount Sinai. Now God speaks to Moses from the tent and tells him how people may come near: with animals, grain, oil and bread, to say sorry, to say thank you, or to give themselves to Him.",
+      "Israel is still at Mount Sinai, and God is still telling Moses about offerings. The first ones were gifts. These are for when something has gone wrong, even by accident, or when somebody has cheated a neighbor. Then come instructions for the priests, and for a meal to say thank you.",
   },
   "LEV.10": {
     scene:
@@ -215,9 +227,13 @@ export const GROUP_SCENES = {
     scene:
       "The people who came out of Egypt as adults have died in the wilderness, all but a few. Israel is counted again, and these are their children. Five sisters ask for their father's land. God tells Moses that he will see the country from a mountain, but not enter it. Moses lays his hands on Joshua, who will lead after him.",
   },
+  "NUM.33": {
+    scene:
+      "Israel is still on the plains of Moab, with only the river left to cross. They fight Midian, in a chapter that is hard to read. Two tribes ask to settle on this side. Then Moses writes down every place they have camped since they left Egypt, one after another.",
+  },
   "NUM.36": {
     scene:
-      "Israel is still on the plains of Moab, with only the river left to cross. They fight Midian, in a chapter that is hard to read. Two tribes ask to settle on this side. Moses lists every place they've camped since Egypt, and God marks out the borders, the Levites' towns and the cities of refuge.",
+      "Israel is camped across from Jericho, and the long walk is over. God marks out the borders of the land and names the people who will divide it. The Levites get towns to live in, and there are cities where someone who has killed by accident can be safe. Five sisters have one more question.",
   },
   "DEU.4": {
     scene:
@@ -281,9 +297,13 @@ export const GROUP_SCENES = {
     scene:
       "The kings of Canaan band together against Israel. The people of Gibeon try something else: they put on worn-out sandals, carry moldy bread, and trick Joshua into a treaty. He keeps his word to them. Battles follow in the south and in the north, and the book lists thirty-one kings who lost.",
   },
+  "JOS.15": {
+    scene:
+      "Joshua is old now, and there's a lot of land still to share out. These chapters are mostly borders and towns, like the papers for a house. But there are people in them. Caleb was one of the spies forty-five years ago, and he asks for a hill country at eighty-five.",
+  },
   "JOS.19": {
     scene:
-      "Joshua is old now, and there's a lot of land still to share out. These chapters are mostly borders and towns, like the papers for a house. But there are people in them. Caleb asks for a hill country at eighty-five. Five sisters ask for what they were promised. Seven tribes have to be told to get moving.",
+      "The land is still being shared out, tribe by tribe. Five sisters ask for what they were promised. Two big tribes say that they need more room. The tent of meeting goes up at Shiloh, and seven tribes have to be told to get moving. Joshua gets his own town last of all.",
   },
   "JOS.22": {
     scene:
@@ -529,9 +549,13 @@ export const GROUP_SCENES = {
     scene:
       "This is Job's last long speech. First he remembers how it used to be, when children were around him and people stood up when he came in. Then he tells how it is now: he is mocked, he is in pain, and God doesn't answer. At the end he goes over his whole life, says where he stands, and signs his name.",
   },
+  "JOB.34": {
+    scene:
+      "The three friends have given up. A younger man, Elihu, has been listening the whole time, and he is angry with all four of them. He has waited because they are older. Now he can't hold it in any longer. God does speak, he says, through dreams and through pain.",
+  },
   "JOB.37": {
     scene:
-      "The three friends have given up. A younger man, Elihu, has been listening the whole time, and he is angry with all of them. He talks for six chapters. God does speak, he says, through dreams, through pain, and in the storm. As he goes on, he seems to be watching a real one come up. Nobody answers him.",
+      "Elihu is still talking, and nobody answers him. He says that God is greater than anything people do, good or bad. He points to the clouds, the thunder and the snow. As he goes on, he seems to be watching a real storm come up. In the next chapter, God speaks out of one.",
   },
   "JOB.42": {
     scene:

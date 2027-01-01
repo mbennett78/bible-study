@@ -162,6 +162,6 @@ export default makeBook({ lang: "Hebrew", sources, use: ["kidner", "fensham"] },
     differ: "One view says ending these marriages was right at that time, because Israel's faith was in danger. The other says the Bible tells us what they did without telling us it was right.",
     common: "All agree the deeper lesson is wholehearted loyalty to God and taking sin seriously, while the New Testament guides believers today on marriage.",
     bg: [["Trembling in the rain", "The people gathered in the temple square in the ninth month, our December, the heart of the rainy season, \"trembling regarding this matter and because of the heavy rain\" (10:9). They confessed their unfaithfulness in marrying those who worshiped other gods.", "good", ["kidner", "williamsonEN"]]],
-    refs: [["NEH.13", "Nehemiah 13:23-27", "The problem returns"], ["1CO.7", "1 Corinthians 7:12-14", "Do not send an unbelieving spouse away"], ["2CO.6", "2 Corinthians 6:14", "Do not be bound together with unbelievers"]],
+    refs: [["NEH.13", "Nehemiah 13:23-27", "The problem returns"], ["1CO.7", "1 Corinthians 7:12-14", "Do not send an unbelieving spouse away"], ["2CO.6", "2 Corinthians 6:14", "Do not be unequally yoked with unbelievers"]],
   },
 });

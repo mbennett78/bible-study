@@ -109,6 +109,18 @@ export default {
     reflect: "What hill would you still like to climb?",
     extra: [{ about: "Work and rest", ask: "Caleb asked for something hard. When has something hard been good for you?" }],
   },
+  17: {
+    think: [
+      { about: "Speaking up", ask: "When did you have to remind someone of a promise?" },
+      { about: "Work", ask: "What is your forest: the job in front of you that nobody has cleared yet?" },
+    ],
+    title: "Five sisters ask",
+    verse: "4",
+    quote: "The LORD commanded Moses to give us an inheritance among our brothers.",
+    read: "Five sisters come to the leaders of Israel. Their father had no sons, and years ago God told Moses that they should have a share of the land. Now it's time, and they ask for it. Joshua gives it to them. Later in the chapter, two big tribes ask for more land. Joshua points to the forest and tells them to clear it.",
+    reflect: "What do you need to ask for, and what do you need to get to work on?",
+    extra: [{ about: "A closer look", ask: "Read Numbers 27:1–7. How did the sisters make their case the first time?" }],
+  },
   20: {
     think: [
       { about: "Everyday life", ask: "Where is your safe place, or who is?" },

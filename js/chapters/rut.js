@@ -52,7 +52,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["hubbard", "block"] }, 
       ["At the threshing floor", "Threshing floors were flat, open places where the wind could blow away the chaff. The evening breeze was best, so men worked into the night and slept beside the grain to guard it. Naomi's plan was bold, but Ruth and Boaz both acted with honor. Boaz calls her \"a woman of noble character\" (3:11).", "strong", ["cam_rut_3"]],
     ],
     w: [["גֹּאֵל", "go'el", "H1350", "kinsman-redeemer", "A close relative with the duty to buy back family land, rescue a relative from slavery, or carry on a dead man's name. Boaz chose to be Ruth's redeemer, a picture of Christ redeeming His people.", ["halot", "younger"]]],
-    refs: [["EZK.16", "Ezekiel 16:8", "I spread My skirt over you"], ["PRO.31", "Proverbs 31:10", "An excellent wife"]],
+    refs: [["EZK.16", "Ezekiel 16:8", "I spread My skirt over you"], ["PRO.31", "Proverbs 31:10", "A wife of noble character"]],
   },
   4: {
     intro: "At the town gate, the closer relative declines to redeem, and Boaz buys Naomi's land and marries Ruth before witnesses. Ruth bears a son, Obed. The women bless Naomi, who holds the child. Obed is the grandfather of King David.",

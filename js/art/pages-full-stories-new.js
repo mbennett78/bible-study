@@ -4,7 +4,7 @@ import { backdrop, paint, put, someone, together } from "./picture-book.js";
 import { WALK, dogsCome, sheepFollow, wolfComes } from "./along-the-way.js";
 import { abrahamGoes } from "./the-letters.js";
 import { feast, seated } from "./pages-short-stories.js";
-import { boat, sail, waves, pit, prop } from "./scenery.js";
+import { boat, sail, waves, prop } from "./scenery.js";
 import { jesusAndTheTwelve } from "./the-twelve.js";
 
 const LEFT = { flip: true };
@@ -213,8 +213,8 @@ export const NEW_TESTAMENT = {
           seconds: 11,
           parts: [
             backdrop("green_pasture"),
-            paint(pit(246, 182, 92)),
-            together([put("lamb", 246, 200, 60, { loop: "breathe", shade: false })], { within: [[200, 100], [292, 100], [292, 184], [276, 189], [246, 192], [216, 189], [200, 184]] }),
+            paint(prop("dug_hole", 180, 152, 150, 60)),
+            together([put("lamb", 240, 198, 56, { loop: "breathe", shade: false })], { within: [[200, 100], [292, 100], [284, 178], [268, 186], [246, 189], [222, 187], [204, 178]] }),
             someone("jesus_adult_solemn", 126, { size: 122, talks: true }),
           ],
         },
@@ -512,7 +512,7 @@ export const NEW_TESTAMENT = {
           ["old_man_joyful", 92, 114],
           ["youth_rust", 166, 96, { ...LEFT, hops: true }],
           ["man_blue_angry", 250, 110, { ...angryLeft, shakes: true }],
-          ["levi", 318, 108, LEFT],
+          ["reuben_angry", 318, 108, LEFT],
         ],
       ],
       [
@@ -1314,7 +1314,7 @@ export const NEW_TESTAMENT = {
       [
         14,
         "The Word became a person and lived with us. John tells us that this is Jesus Christ.",
-        "jesus_birth_manger",
+        "mary_holds_baby_jesus",
         [],
       ],
       [
@@ -1915,9 +1915,10 @@ export const NEW_TESTAMENT = {
           ["sick_man_standing_worried", 48, 118],
           ["philip_evangelist", 104, 104],
           ["man_blue", 158, 104],
-          ["levi", 212, 104],
-          ["man_green", 266, 104, { ...LEFT, hops: true, start: 2 }],
-          ["young_man_joyful_rust", 322, 102, { ...LEFT, hops: true }],
+          ["benjamin", 204, 100, { y: 178 }],
+          ["reuben", 236, 104],
+          ["man_green", 284, 104, { ...LEFT, hops: true, start: 2 }],
+          ["young_man_joyful_rust", 330, 102, { ...LEFT, hops: true }],
         ],
       ],
       [
@@ -1925,8 +1926,9 @@ export const NEW_TESTAMENT = {
         "The apostles pray and lay their hands on them. Now everyone is cared for, and more people believe.",
         "home_room",
         [
-          ["peter_open", 104, 114],
-          ["sick_man_standing_joyful", 180, 124, { ...LEFT, bows: true }],
+          ["peter_reaching", 112, 116, { y: 188 }],
+          ["john_apostle", 62, 108, { y: 180 }],
+          ["bearded_man_kneeling", 172, 100, { ...LEFT, y: 190 }],
           ["old_woman_standing", 256, 108, LEFT],
           ["bread_on_table", 308, 58, { y: 194, loop: "" }],
         ],
@@ -2023,7 +2025,7 @@ export const NEW_TESTAMENT = {
         58,
         "They take Stephen out of the city to kill him. A young man named Saul watches their coats.",
         "desert_dusk",
-        [["paul", 150, 116]],
+        [["paul_calm", 150, 116]],
         { hush: true, front: pileOfCoats(236, 192) },
       ],
       [
@@ -2121,7 +2123,7 @@ export const NEW_TESTAMENT = {
         "So everyone gives what they can to help the believers in Judea.",
         "home_room",
         [
-          ["paul", 90, 114],
+          ["paul_calm", 90, 114],
           ["man_blue", 156, 110],
           ["vegetable_basket", 212, 60, { y: 194, loop: "" }],
           ["young_woman_standing_rust", 276, 108, { ...LEFT, comes: 1 }],
@@ -2133,7 +2135,7 @@ export const NEW_TESTAMENT = {
         "hills_road",
         [
           ["man_blue_jar", 128, 114, { comes: -1 }],
-          ["paul", 214, 116, { comes: -1 }],
+          ["paul_calm", 214, 116, { comes: -1 }],
         ],
       ],
     ],
@@ -2157,7 +2159,7 @@ export const NEW_TESTAMENT = {
         "They sail to the island of Cyprus to tell people about Jesus. A helper named John comes too.",
         "sea_of_galilee",
         [
-          ["paul", 122, 118],
+          ["paul_calm", 122, 118],
           ["man_blue", 192, 112],
           ["youth_rust", 256, 98, LEFT],
         ],
@@ -2177,7 +2179,7 @@ export const NEW_TESTAMENT = {
         "The governor sees what has happened, and he believes. He is amazed at the teaching about the Lord.",
         "stone_hall",
         [
-          ["paul", 124, 118],
+          ["paul_calm", 124, 118],
           ["man_blue", 60, 110],
           ["roman_governor_glad", 234, 116, { ...LEFT, hops: true }],
         ],
@@ -2226,7 +2228,7 @@ export const NEW_TESTAMENT = {
         "Paul tells him to stand up, and he jumps to his feet and walks!",
         "village_road",
         [
-          ["paul", 118, 118],
+          ["paul_calm", 118, 118],
           ["sick_man_standing_joyful", 218, 114, { ...LEFT, hops: true }],
         ],
         { light: 218 },
@@ -2238,8 +2240,9 @@ export const NEW_TESTAMENT = {
         [
           ["paul_sad", 82, 116, { shakes: true }],
           ["man_blue_sad", 144, 110, { shakes: true }],
-          ["ox", 244, 92, { y: 190, flip: true, comes: 1 }],
-          ["old_man_joyful", 318, 108, LEFT],
+          ["ox_flowers", 214, 84, { y: 182, flip: true }],
+          ["ox_flowers", 272, 94, { y: 194, flip: true, hops: false }],
+          ["old_man_joyful", 330, 106, LEFT],
         ], { many: "calm" },
       ],
       [
@@ -2247,7 +2250,7 @@ export const NEW_TESTAMENT = {
         "Paul and Barnabas run into the crowd. They say that they are only people too, and to turn to the living God, who made everything.",
         "village_road",
         [
-          ["paul", 104, 118, { comes: -1, talks: true }],
+          ["paul_calm", 104, 118, { comes: -1, talks: true }],
           ["man_blue", 170, 112, { comes: -1 }],
           ["man_green", 254, 108, LEFT],
           ["young_woman_standing_gold", 318, 106, LEFT],
@@ -2258,7 +2261,8 @@ export const NEW_TESTAMENT = {
         "Some angry men throw stones at Paul and leave him, thinking he is dead. But his friends come around him, and he gets up.",
         "desert_dusk",
         [
-          ["paul_sad", 176, 114, { mood: "pale" }],
+          ["paul_hurt", 180, 112, { y: 192, loop: "", at: { "0-52": [0, 0, 1], "58-100": [0, 0, 0] } }],
+          ["paul_sad", 176, 114, { mood: "pale", at: { "0-52": [0, 0, 0], "58-100": [0, 0, 1] } }],
           ["man_blue_sad", 100, 110, { comes: -1 }],
           ["youth_rust_sad", 246, 96, { ...LEFT, comes: 1 }],
         ],
@@ -2287,7 +2291,7 @@ export const NEW_TESTAMENT = {
         [
           ["zechariah_priest_neutral", 86, 114],
           ["levi", 152, 110, { talks: true }],
-          ["paul", 242, 116, { ...LEFT, shakes: true }],
+          ["paul_calm", 242, 116, { ...LEFT, shakes: true }],
           ["man_blue", 310, 110, LEFT],
         ],
       ],
@@ -2321,7 +2325,7 @@ export const NEW_TESTAMENT = {
           ["reuben", 100, 114, { talks: true }],
           ["scroll_on_reading_stand", 164, 62, { y: 194, loop: "" }],
           ["silas", 226, 112, LEFT],
-          ["paul", 298, 114, LEFT],
+          ["paul_calm", 298, 114, LEFT],
         ],
       ],
       [
@@ -2390,7 +2394,7 @@ export const NEW_TESTAMENT = {
         "God does amazing things through Paul, and sick people get well.",
         "ancient_city_street",
         [
-          ["paul", 112, 118],
+          ["paul_calm", 112, 118],
           ["sick_man_standing_joyful", 210, 112, { ...LEFT, hops: true }],
           ["young_woman_joyful_plum", 286, 108, { ...LEFT, hops: true, start: 2 }],
         ],
@@ -2400,7 +2404,7 @@ export const NEW_TESTAMENT = {
         "Many people come and tell about the wrong things they have done.",
         "home_night",
         [
-          ["paul", 104, 116],
+          ["paul_calm", 104, 116],
           ["young_man_kneeling_rust", 214, 98, { ...LEFT, bows: true }],
           ["man_blue_sad", 286, 108, { ...LEFT, bows: true }],
         ],
@@ -2411,12 +2415,13 @@ export const NEW_TESTAMENT = {
         "People who did magic bring their scrolls and burn them in front of everyone.",
         "ancient_city_street",
         [
-          ["campfire", 186, 86, { y: 194, loop: "flicker" }],
-          ["scroll_open", 186, 32, { y: 180, loop: "", shade: false }],
-          ["paul", 74, 116],
-          ["scroll", 122, 26, { y: 197, loop: "" }],
-          ["man_green", 262, 108, { ...LEFT, comes: 1 }],
-          ["young_woman_standing_gold", 320, 106, LEFT],
+          ["scroll", 170, 30, { y: 186, loop: "" }],
+          ["scroll_open", 194, 34, { y: 184, loop: "" }],
+          ["campfire", 182, 90, { y: 194, loop: "flicker" }],
+          ["paul_calm", 48, 114],
+          ["philip_evangelist_scroll", 112, 106, { y: 186, comes: -1 }],
+          ["youth_rust_scroll", 246, 94, { ...LEFT, comes: 1 }],
+          ["levi", 304, 108, { ...LEFT, comes: 1, start: 2 }],
         ],
         { many: "calm" },
       ],
@@ -2450,13 +2455,12 @@ export const NEW_TESTAMENT = {
       [
         34,
         "A big crowd shouts for two hours! At last the city clerk quiets them, and everyone goes home.",
-        "ancient_city_street",
+        "ephesus_theater",
         [
-          ["elder_red", 116, 116, { talks: true }],
-          ["man_blue_sad", 214, 110, LEFT],
-          ["youth_rust", 274, 98, LEFT],
-          ["man_green", 326, 106, LEFT],
-        ], { many: "calm" },
+          ["elder_red", 180, 118, { y: 186, talks: true }],
+          ["silas_worried", 92, 108, { y: 192 }],
+          ["man_green_sad", 268, 108, { ...LEFT, y: 192 }],
+        ],
       ],
     ],
   ],
@@ -2480,7 +2484,7 @@ export const NEW_TESTAMENT = {
         "home_room_2",
         [
           ["elder_red_sad", 124, 116, { shakes: true, talks: true }],
-          ["paul", 236, 116, LEFT],
+          ["paul_calm", 236, 116, LEFT],
         ],
       ],
       [
@@ -2573,7 +2577,7 @@ export const NEW_TESTAMENT = {
         "home_room",
         [
           ["reuben", 122, 114, { comes: -1, talks: true }],
-          ["paul", 228, 114, LEFT],
+          ["paul_calm", 228, 114, LEFT],
         ],
         { light: 228 },
       ],
@@ -2588,7 +2592,7 @@ export const NEW_TESTAMENT = {
         21,
         "The Lord said He would send Paul far away, to people who were not Jewish.",
         "calm_sea",
-        [["paul", 180, 104, { y: 166, shade: false }]],
+        [["paul_calm", 180, 104, { y: 166, shade: false }]],
         { behind: sail(180, 140, 1.05), front: boat(180, 140, 1.05) + waves("calm_waves", 164) },
       ],
       [
@@ -2616,7 +2620,7 @@ export const NEW_TESTAMENT = {
         "stone_hall",
         [
           ["soldier_standing", 74, 114, { comes: -1 }],
-          ["paul", 152, 114, { comes: -1 }],
+          ["paul_calm", 152, 114, { comes: -1 }],
           ["leader_gray", 252, 110, LEFT],
           ["leader_stern", 316, 110, LEFT],
         ],
@@ -2631,7 +2635,7 @@ export const NEW_TESTAMENT = {
         "Paul stands in front of the leaders. They start to argue with each other, and it gets so loud that the soldiers take Paul away.",
         "stone_hall",
         [
-          ["paul", 64, 114],
+          ["paul_calm", 64, 114],
           ["soldier_standing", 132, 112],
           ["leader_gray", 232, 114, { ...LEFT, talks: true }],
           ["levi", 300, 110, { shakes: true }],
@@ -2641,7 +2645,7 @@ export const NEW_TESTAMENT = {
         11,
         "That night the Lord stands near Paul and tells him to be brave. Paul will tell about Him in Rome too.",
         "prison_cell",
-        [["paul", 180, 118, { bows: true }]],
+        [["paul_calm", 180, 118, { bows: true }]],
         { light: 180 },
       ],
       [
@@ -2677,7 +2681,7 @@ export const NEW_TESTAMENT = {
         "But Paul’s nephew hears about the plan! He hurries to Paul and tells him.",
         "roman_prison",
         [
-          ["paul", 116, 114],
+          ["paul_calm", 116, 114],
           ["youth_rust", 210, 98, { ...LEFT, comes: 1 }],
           ["soldier_standing", 314, 114, LEFT],
         ],
@@ -2737,7 +2741,7 @@ export const NEW_TESTAMENT = {
         "stone_hall",
         [
           ["roman_governor_glad", 112, 118],
-          ["paul", 214, 114, { ...LEFT, comes: 1 }],
+          ["paul_calm", 214, 114, { ...LEFT, comes: 1 }],
           ["soldier_standing", 292, 112, { ...LEFT, comes: 1 }],
         ],
       ],
@@ -2754,7 +2758,7 @@ export const NEW_TESTAMENT = {
           ["pontius_pilate_stern_questioning", 78, 118],
           ["leader_gray", 184, 114, { ...LEFT, talks: true }],
           ["levi", 246, 110, { ...LEFT, shakes: true }],
-          ["paul", 318, 112, LEFT],
+          ["paul_calm", 318, 112, LEFT],
         ],
       ],
       [
@@ -2782,7 +2786,7 @@ export const NEW_TESTAMENT = {
         "Felix leaves Paul under guard for two years. Paul’s friends are allowed to take care of him.",
         "stone_hall",
         [
-          ["paul", 122, 116],
+          ["paul_calm", 122, 116],
           ["timothy", 198, 104, { ...LEFT, comes: 1 }],
           ["bread_on_table", 160, 58, { y: 194, loop: "" }],
           ["soldier_standing", 298, 114, LEFT],
@@ -2842,7 +2846,7 @@ export const NEW_TESTAMENT = {
         "King Agrippa tells Paul that he may speak. Paul is glad to tell his story.",
         "palace_throne",
         [
-          ["paul", 116, 120, { bows: true, start: 4 }],
+          ["paul_calm", 116, 120, { bows: true, start: 4 }],
           ["king_red", 234, 120, { ...LEFT, talks: true }],
           ["young_woman_standing_gold", 306, 110, LEFT],
         ],
@@ -2866,7 +2870,7 @@ export const NEW_TESTAMENT = {
         "palace_throne",
         [
           ["pontius_pilate_stern_questioning", 112, 118, { talks: true, shakes: true }],
-          ["paul", 236, 118, LEFT],
+          ["paul_calm", 236, 118, LEFT],
         ],
       ],
       [
@@ -2912,7 +2916,7 @@ export const NEW_TESTAMENT = {
         "hills_night",
         [
           ["silas", 142, 112, { comes: -1 }],
-          ["paul", 218, 114, { comes: -1 }],
+          ["paul_calm", 218, 114, { comes: -1 }],
         ],
       ],
       [
@@ -2979,9 +2983,12 @@ export const NEW_TESTAMENT = {
         "After the shipwreck, everyone is safe on an island called Malta. It is cold and raining, and the people there are very kind. They make a fire.",
         "lake_dawn",
         [
-          ["campfire", 180, 76, { y: 194 }],
-          ["paul", 98, 112],
-          ["old_man_joyful", 258, 110, LEFT],
+          ["young_woman_joyful_gold", 304, 92, { ...LEFT, y: 176 }],
+          ["sailor_rope", 52, 92, { y: 176 }],
+          ["soldier_standing", 136, 90, { y: 172 }],
+          ["campfire", 184, 76, { y: 196 }],
+          ["paul_calm", 104, 112, { y: 198 }],
+          ["old_man_joyful", 258, 110, { ...LEFT, y: 196 }],
         ],
         { wet: true },
       ],
@@ -2996,8 +3003,9 @@ export const NEW_TESTAMENT = {
         "Publius, the leader of the island, welcomes them. His father is sick in bed. Paul prays, puts his hands on him, and he is well.",
         "home_room",
         [
-          ["sick_man_ill", 236, 150, { flip: true, y: 200, loop: "" }],
-          ["paul", 100, 114],
+          ["father_red_sad", 312, 106, { ...LEFT, y: 184 }],
+          ["sick_man_ill", 208, 150, { y: 200, loop: "" }],
+          ["paul_praying", 92, 112, { y: 200 }],
         ],
         { light: 180 },
       ],
@@ -3006,7 +3014,7 @@ export const NEW_TESTAMENT = {
         "Then the other sick people on the island come, and they are made well too.",
         "flat_roof_home",
         [
-          ["paul", 92, 114],
+          ["paul_calm", 92, 114],
           ["sick_man_standing_joyful", 186, 108, LEFT],
           ["young_woman_joyful_gold", 250, 106, LEFT],
           ["boy_standing", 304, 84, LEFT],
@@ -3017,9 +3025,10 @@ export const NEW_TESTAMENT = {
         "Three months later they sail on. At last they come to Rome! Believers walk out to meet Paul, and he thanks God.",
         "hills_road",
         [
-          ["paul", 104, 116],
-          ["man_green", 204, 110, LEFT],
-          ["young_woman_joyful_blue", 268, 106, LEFT],
+          ["paul_calm", 104, 116],
+          ["man_green", 210, 110, LEFT],
+          ["young_man_joyful_rust", 252, 92, { ...LEFT, y: 180 }],
+          ["young_woman_joyful_blue", 300, 106, LEFT],
         ],
       ],
       [
@@ -3027,7 +3036,7 @@ export const NEW_TESTAMENT = {
         "In Rome, Paul may live in a house by himself, with a soldier to guard him.",
         "home_room",
         [
-          ["paul", 134, 116],
+          ["paul_calm", 134, 116],
           ["soldier_standing", 238, 116, LEFT],
         ],
       ],
@@ -3036,7 +3045,7 @@ export const NEW_TESTAMENT = {
         "Many people come to see him. From morning until evening he tells them about Jesus. Some believe, and some do not.",
         "home_room_2",
         [
-          ["paul", 84, 114],
+          ["paul_calm", 84, 114],
           ["elder_red", 180, 110, LEFT],
           ["man_blue", 244, 108, LEFT],
           ["young_woman_standing_rust", 304, 106, LEFT],
@@ -3047,7 +3056,7 @@ export const NEW_TESTAMENT = {
         "Paul stays there for two years. He welcomes everyone who comes, and he teaches about the Lord Jesus Christ without being afraid.",
         "home_night",
         [
-          ["paul", 104, 116],
+          ["paul_calm", 104, 116],
           ["young_man_joyful_rust", 206, 108, LEFT],
           ["girl_joyful", 268, 86, LEFT],
         ],

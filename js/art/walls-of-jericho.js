@@ -28,8 +28,8 @@ export const hornAndHarp = () => [
   backdrop("green_pasture"),
   ...priest(92, 194, 112, { loop: "" }),
   ...sound(PRAISE, 134, 112, 1),
-  put("harp", 196, 194, 62, { loop: "" }),
-  someone("david", 268, { size: 112, ...LEFT }),
+  someone("david", 208, { size: 112, ...LEFT }),
+  someone("young_woman_joyful_blue", 292, { size: 112, talks: true, ...LEFT }),
 ];
 
 // The people in a line: soldiers first, then the priests with their horns, the ark, and the rest behind.

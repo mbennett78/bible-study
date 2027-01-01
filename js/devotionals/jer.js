@@ -19,10 +19,13 @@ export default {
     ],
     title: "Ask for the good way",
     verse: "16",
-    quote: "Stand at the crossroads and look. Ask for the ancient paths: ‘Where is the good way?’ Then walk in it, and you will find rest for your souls.",
+    quote:
+      "Stand at the crossroads and look. Ask for the ancient paths: ‘Where is the good way?’ Then walk in it, and you will find rest for your souls.",
     read: "An army is coming from the north, and most people in Jerusalem don't want to hear about it. Their leaders cover the wound and say, “Peace, peace.” In the middle of the warnings God offers something simple. Stop where the roads meet. Look. Ask which way is good, and take it. They answer that they won't.",
     reflect: "Why might someone turn down rest when it's offered?",
-    extra: [{ about: "Connect it", ask: "Jesus also speaks about rest for your souls, in Matthew 11:28–30. What does each passage ask a person to do?" }],
+    extra: [
+      { about: "Connect it", ask: "Jesus also speaks about rest for your souls, in Matthew 11:28–30. What does each passage ask a person to do?" },
+    ],
   },
   9: {
     think: [
@@ -31,7 +34,8 @@ export default {
     ],
     title: "Something worth boasting about",
     verse: "24",
-    quote: "But let him who boasts boast in this, that he understands and knows Me, that I am the LORD, who exercises loving devotion, justice and righteousness on the earth",
+    quote:
+      "But let him who boasts boast in this, that he understands and knows Me, that I am the LORD, who exercises loving devotion, justice and righteousness on the earth",
     read: "Jeremiah cries through much of this chapter. He sees what is coming to his city, and the women who lead the mourning are sent for. Then the talk turns to boasting. Being wise, strong or rich won't hold up in a time like this. One thing will: knowing God, who loves what is kind, just and right.",
     reflect: "What is the difference between knowing about God and knowing Him?",
     extra: [{ about: "A closer look", ask: "Verse 24 names three things that God delights in. Where have you seen one of them lately?" }],
@@ -176,6 +180,18 @@ export default {
       { about: "A closer look", ask: "God sends Ebed-melech a promise in Jeremiah 39:15-18. What does it say about how God sees quiet courage?" },
     ],
   },
+  42: {
+    think: [
+      { about: "Advice", ask: "When did you ask for advice after you'd already made up your mind?" },
+      { about: "Fear", ask: "What have you run from that turned out to be waiting where you were going?" },
+    ],
+    title: "Asking, with bags already packed",
+    verse: "6",
+    quote: "Whether it is pleasant or unpleasant, we will obey the voice of the LORD our God",
+    read: "Jerusalem has fallen, and only a few people are left. They ask Jeremiah to pray, and they promise to do whatever God says. The answer takes ten days. Stay here, God tells them, and don't be afraid. It isn't what they wanted to hear. In the next chapter they call Jeremiah a liar and go to Egypt.",
+    reflect: "Is there anything that you're asking God about when you already know what you're going to do?",
+    extra: [{ about: "A closer look", ask: "Look at verses 10 to 12. What does God promise them if they stay?" }],
+  },
   45: {
     think: [
       { about: "Work", ask: "Who does the writing, typing or carrying behind someone you admire?" },
@@ -186,7 +202,12 @@ export default {
     quote: "But as for you, do you seek great things for yourself? Stop seeking!",
     read: "This is one of the shortest chapters in the book, and it's for one tired man. Baruch wrote down Jeremiah's words, and it wore him out. God has heard what he said about it, and repeats it back to him. He doesn't promise Baruch an easy life or a big name. He promises him his life, wherever he goes.",
     reflect: "How might these words have sounded to Baruch: hard, kind, or both?",
-    extra: [{ about: "Connect it", ask: "Jeremiah 36 begins in that same year. Read what happened to the scroll that Baruch wrote. What might he have been hoping for?" }],
+    extra: [
+      {
+        about: "Connect it",
+        ask: "Jeremiah 36 begins in that same year. Read what happened to the scroll that Baruch wrote. What might he have been hoping for?",
+      },
+    ],
   },
   48: {
     think: [
@@ -195,7 +216,8 @@ export default {
     ],
     title: "Weeping for the neighbors",
     verse: "36",
-    quote: "Therefore My heart laments like a flute for Moab; it laments like a flute for the men of Kir-heres, because the wealth they acquired has perished.",
+    quote:
+      "Therefore My heart laments like a flute for Moab; it laments like a flute for the men of Kir-heres, because the wealth they acquired has perished.",
     read: "These chapters turn to the nations around Judah, one by one. Moab lived just across the Dead Sea, and the two had a long, sore history. The chapter calls Moab proud and says that it will fall. But listen to the voice that says so. It wails and weeps, and it sounds like a flute at a funeral.",
     reflect: "What does it tell you that judgment and tears are in the same chapter?",
     extra: [{ about: "A closer look", ask: "How does the chapter end, in verse 47? What does that add to everything before it?" }],
@@ -210,6 +232,11 @@ export default {
     quote: "When you finish reading this scroll, tie a stone to it and cast it into the Euphrates.",
     read: "Babylon is at the height of its power, and Judah's king is traveling there. A man named Seraiah goes along with a scroll from Jeremiah. He is to read it out loud in Babylon, tie a stone to it, and drop it in the river. So will Babylon sink, he must say. The city was still standing all around him.",
     reflect: "What would it be like to say those words while Babylon was still strong?",
-    extra: [{ about: "Connect it", ask: "Seraiah's father was Neriah (51:59). Who else is a son of Neriah, in 45:1? If they were brothers, what might they have talked about?" }],
+    extra: [
+      {
+        about: "Connect it",
+        ask: "Seraiah's father was Neriah (51:59). Who else is a son of Neriah, in 45:1? If they were brothers, what might they have talked about?",
+      },
+    ],
   },
 };

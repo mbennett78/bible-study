@@ -115,7 +115,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "webb"] }, {
       ["Raiders on camels", "The Midianites came at harvest time, riding camels, and took everything (6:3-5). Camels can cover long distances without water, so the raiders could strike and vanish into the desert. Israel hid in caves and hid its grain.", "good", ["cam_jdg_6"]],
       ["A recent find: a name on a jug", "Gideon was also called Jerubbaal (6:32). In 2021 archaeologists published a small broken jug from about 1100 BC with a name in ink that they read as Jerubbaal. Other experts say the letters could spell a different name. Even those who found it say they can't tell if it belonged to Gideon.", "debated", ["web_jerubbaal"]],
     ],
-    refs: [["1CO.1", "1 Corinthians 1:26-29", "Not many mighty"], ["HEB.11", "Hebrews 11:32", "Gideon"]],
+    refs: [["1CO.1", "1 Corinthians 1:26-29", "Not many were powerful"], ["HEB.11", "Hebrews 11:32", "Gideon"]],
   },
   7: {
     intro: "Gideon gathers 32,000 men, but God says it is too many, \"lest Israel glorify themselves over Me.\" After sending home the afraid and testing how men drink, only 300 remain. Encouraged by a Midianite's dream, Gideon's men surround the camp at night with trumpets and torches in jars, shout \"A sword for the LORD and for Gideon!\" and the enemy panics and flees.",
@@ -128,7 +128,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "webb"] }, {
       ["Three hundred men", "God cut Gideon's army from 32,000 to 300 so Israel could not boast (7:2). At night they surrounded the Midianite camp, broke clay jars to reveal torches, blew trumpets, and shouted, \"A sword for the LORD and for Gideon!\" (7:20).", "good", ["block", "younger"]],
       ["Torches, jars and trumpets", "Night was divided into three watches, and Gideon struck just as the middle guards took their places (7:19), when the new guards were barely in place. Every one of his men had a trumpet and a torch, so three hundred must have looked and sounded like a huge force. The Midianites fought each other in the confusion.", "good", ["cam_jdg_7"]],
     ],
-    refs: [["2CO.4", "2 Corinthians 4:7", "Treasure in earthen vessels"], ["ZEC.4", "Zechariah 4:6", "Not by might nor by power"], ["ISA.9", "Isaiah 9:4", "As at the battle of Midian"]],
+    refs: [["2CO.4", "2 Corinthians 4:7", "This treasure in jars of clay"], ["ZEC.4", "Zechariah 4:6", "Not by might nor by power"], ["ISA.9", "Isaiah 9:4", "As at the battle of Midian"]],
   },
   8: {
     intro: "Gideon calms jealous Ephraim, punishes towns that refused to help, and captures the Midianite kings. Israel asks him to rule; he says, \"The LORD shall rule over you.\" But he makes a golden ephod from the plunder, and it becomes a snare. After his death, Israel turns to Baal again.",
@@ -228,7 +228,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "webb"] }, {
       ["A week-long wedding", "Weddings lasted seven days, with food, music and guessing games (14:12). The groom usually held the feast at his own home, so having it in the bride's Philistine town was unusual. The prize was thirty linen wraps and thirty sets of good clothes, which were costly in a time when every thread was made by hand.", "strong", ["cam_jdg_14"]],
     ],
     w: [["חִידָה", "chidah", "H2420", "riddle", "A puzzling saying. The queen of Sheba came to test Solomon with riddles (1 Kings 10:1).", ["halot", "younger"]]],
-    refs: [["JDG.21", "Judges 21:25", "Everyone did what was right in his own eyes"], ["NUM.6", "Numbers 6:6", "Not go near a dead person"]],
+    refs: [["JDG.21", "Judges 21:25", "Everyone did what was right in his own eyes"], ["NUM.6", "Numbers 6:6", "He must not go near a dead body"]],
   },
   15: {
     intro: "Samson's bride is given to another man. In revenge he ties torches to the tails of 300 foxes and burns the Philistines' grain. Men of Judah hand him over tied up, but the Spirit comes on him, the ropes melt, and he kills a thousand men with a donkey's jawbone. Thirsty, he cries out to God, who opens a spring.",
@@ -268,7 +268,7 @@ export default makeBook({ lang: "Hebrew", sources, use: ["block", "webb"] }, {
       ["\"Everyone did what was right in his own eyes\"", "Micah set up his own shrine with an idol and hired a Levite as his priest. The writer explains: \"In those days there was no king in Israel; everyone did what was right in his own eyes\" (17:6; 21:25). The last chapters of Judges show how dark things became.", "strong", ["block", "webb"]],
       ["A house full of idols", "Eleven hundred pieces of silver was a fortune, since ten pieces a year plus food and clothes was enough to hire a priest (17:10). Micah's shrine shows how mixed up faith had become. He used the LORD's name, broke the command against images, and felt sure that God would now bless him (17:13).", "strong", ["cam_jdg_17"]],
     ],
-    refs: [["DEU.12", "Deuteronomy 12:8", "Every man doing whatever is right in his own eyes"], ["EXO.20", "Exodus 20:4", "No graven image"]],
+    refs: [["DEU.12", "Deuteronomy 12:8", "Every man doing whatever is right in his own eyes"], ["EXO.20", "Exodus 20:4", "You shall not make for yourself an idol"]],
   },
   18: {
     intro: "The tribe of Dan, looking for land, sends spies who pass Micah's house. Later 600 Danites steal Micah's idol and priest and attack the peaceful town of Laish, renaming it Dan. They set up the idol, served by a grandson of Moses.",

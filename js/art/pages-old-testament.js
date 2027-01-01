@@ -529,7 +529,7 @@ const noah = (chapter) =>
         seconds: 14,
         parts: [
           backdrop("green_pasture"),
-          paint(sun(58, 34, 17), { at: leaves(48, 68) }),
+          paint(sun(178, 26, 16), { at: leaves(48, 68) }),
           // The grain comes up and grows ripe; then one evening comes, as the words say "day and night".
           ...[60, 308].map((x, i) =>
             together([put("wheat_and_barley", x, 194, 92, { loop: "sway", wait: i * 2 })], {
@@ -1666,7 +1666,7 @@ const kingDavid = (chapter) =>
         parts: [
           backdrop("wilderness_desert_road"),
           someone("david_king_standing", 92, { size: 118, talks: true }),
-          put("ark_of_covenant_gold", 212, 190, 98),
+          put("ark_of_covenant_gold", 212, 178, 98),
           someone("man_green", 306, { size: 102, flip: true }),
         ],
       },
@@ -1677,10 +1677,9 @@ const kingDavid = (chapter) =>
         parts: [
           town(),
           paint(crowd(180, 150, 340, "glad")),
-          put("ark_of_covenant_gold", 270, 176, 82),
-          someone("david_king_joyful", 156, { size: 122 }),
-          someone("young_woman_joyful_plum", 48, { size: 92 }),
-          someone("youth_rust", 322, { size: 88, flip: true }),
+          put("priests_carry_ark", 106, 192, 172, { loop: "", comes: -1 }),
+          someone("david_king_joyful", 246, { size: 122 }),
+          someone("young_woman_joyful_plum", 326, { size: 92, flip: true }),
         ],
       },
     ],

@@ -56,7 +56,7 @@ export const NOTES = {
       ["LEV.12", "Leviticus 12:1-8", "The offering after a birth: a lamb, or two birds for the poor"],
       ["ISA.49", "Isaiah 49:6", "A light to the nations, as Simeon sings"],
       ["ISA.40", "Isaiah 40:1", "\"Comfort, comfort My people\": the consolation of Israel"],
-      ["GAL.4", "Galatians 4:4-5", "When the fullness of the time came, God sent forth His Son"],
+      ["GAL.4", "Galatians 4:4-5", "When the time had fully come, God sent His Son"],
       ["EXO.13", "Exodus 13:2, 12", "Every firstborn son is set apart to the LORD"],
     ],
     intro: "Luke sets the birth of Jesus in real history, in the days of Caesar Augustus. Shepherds hear the angels' good news, Simeon and Anna welcome the baby at the temple, and at twelve Jesus is found in His Father's house.",
@@ -283,11 +283,11 @@ export const NOTES = {
   "GEN.1": {
     crossRefs: [
       ["JHN.1", "John 1:1-3", "In the beginning was the Word; all things came into being through Him"],
-      ["HEB.11", "Hebrews 11:3", "The world was made by the word of God"],
+      ["HEB.11", "Hebrews 11:3", "The universe was formed at God's command"],
       ["COL.1", "Colossians 1:16", "All things were created through Him and for Him"],
       ["PSA.33", "Psalm 33:6-9", "By the word of the Lord the heavens were made"],
       ["PSA.104", "Psalm 104", "A song about creation"],
-      ["ISA.45", "Isaiah 45:18", "He did not create it a waste place"],
+      ["ISA.45", "Isaiah 45:18", "He did not create it to be empty"],
       ["EXO.20", "Exodus 20:11", "In six days the Lord made the heavens and the earth"],
       ["GEN.9", "Genesis 9:6", "Made in the image of God"],
       ["REV.21", "Revelation 21:1", "A new heaven and a new earth"],
@@ -695,7 +695,7 @@ export const NOTES = {
       ["1PE.2", "1 Peter 2:22-25", "By His wounds you were healed"],
       ["MAT.8", "Matthew 8:16-17", "He took up our infirmities"],
       ["LUK.22", "Luke 22:37", "He was numbered with the transgressors"],
-      ["MRK.15", "Mark 15:27-28", "Crucified between two robbers"],
+      ["MRK.15", "Mark 15:27", "Crucified between two robbers"],
     ],
     intro: "The fourth and best-known Servant Song (52:13-53:12). A servant of the LORD is despised, wounded and silent like a lamb, and dies for the sins of others. Then, astonishingly, he sees light and is raised high. The New Testament quotes or echoes this chapter more than any other passage in Isaiah.",
     sections: [
@@ -992,7 +992,7 @@ export const NOTES = {
   "JHN.14": {
     crossRefs: [
       ["JHN.13", "John 13:33-38", "Where I am going, you cannot follow Me now"],
-      ["JHN.16", "John 16:7-15", "It is to your advantage that I go away: the Helper will come"],
+      ["JHN.16", "John 16:7-15", "It is for your benefit that I am going away"],
       ["ACT.4", "Acts 4:12", "Salvation exists in no one else"],
       ["1TH.4", "1 Thessalonians 4:16-17", "So we will always be with the Lord"],
       ["1JN.2", "1 John 2:1", "We have an advocate before the Father"],

@@ -77,14 +77,37 @@ export const jonahTells = () => storm([aboard(CLOSE, "sailor_worried", 440, 100)
 
 // "The men rowed hard to get back to dry land, but they could not."
 const LOCKS = [315, 407, 503, 599, 703, 807, 915, 1027];
+// The sailors who row: the drawing, whose oar it is, and where their fist is in the drawing.
+const ROWERS = [["sailor_rope_rows", 407, 0.596, 0.755], ["ship_captain_rows", 599, 0.354, 0.596], ["sailor_rows", 1027, 0.55, 0.714]];
+const HULL = 124.6; // the top of the ship's side; those who sit on the benches are hidden below it
+const pull = (t) => 15 * Math.sin(t * 2.6); // how far the oars are turned
 export const rowing = () => {
+  const stroke = (at) => timeline(STORM_SECONDS)(fromTo(0, STORM_SECONDS, 96), at);
   const oar = (across) => {
     const [x, y] = WHOLE.spot(across, 462);
     return paint(`<path d="M${x} ${y} l-27 37" stroke="#4a2a12" stroke-width="4.4" stroke-linecap="round"/><path d="M${x - 22} ${y + 28} l-14 14 l-3 9 l8 1 l12 -17 Z" fill="#d58a3c" stroke="#4a2a12" stroke-width="1.2" stroke-linejoin="round"/><path d="M${x} ${y} l-27 37" stroke="#d99449" stroke-width="2.4" stroke-linecap="round"/>`, {
-      pace: "linear", held: [0, 0], around: [x, y], at: timeline(STORM_SECONDS)(fromTo(0, STORM_SECONDS, 96), (t) => [0, 0, 1, 1, 15 * Math.sin(t * 2.6)]),
+      pace: "linear", held: [0, 0], around: [x, y], at: stroke((t) => [0, 0, 1, 1, pull(t)]),
     });
   };
-  return storm([aboard(WHOLE, "sailor_rope_worried", 420, 66), aboard(WHOLE, "ship_captain", 600, 66), aboard(WHOLE, "jonah_worried", 840, 68), aboard(WHOLE, "sailor_worried", 1030, 66, LEFT), ...LOCKS.map(oar)]);
+  // They sit facing the back of the ship, and lean with the end of the oar.
+  const rower = ([name, across, fistX, fistY]) => {
+    const [size, feet] = [68, 137];
+    const [x, y] = WHOLE.spot(across, 462);
+    const up = y - (feet - size * (1 - fistY));
+    const aside = (up * 27) / 37;
+    return put(name, x + aside - (fistX - 0.5) * size, feet, size, {
+      ...air, ...LEFT, pace: "linear", held: [0, 0],
+      at: stroke((t) => {
+        const turn = radians(pull(t));
+        return [aside * Math.cos(turn) + up * Math.sin(turn) - aside, aside * Math.sin(turn) - up * Math.cos(turn) + up];
+      }),
+    });
+  };
+  return storm([
+    aboard(WHOLE, "jonah_worried", 850, 68),
+    together(ROWERS.map(rower), { within: [[40, 20], [330, 20], [330, HULL], [40, HULL]] }),
+    ...LOCKS.map(oar),
+  ]);
 };
 
 // How far the ship has moved someone who stands on it at (x, y).

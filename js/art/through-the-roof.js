@@ -109,9 +109,8 @@ const getsUp = () => inside(
   }),
 );
 
-// The mat, rolled up under his arm.
-const rolled = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${prop("rolled_mat", -29.8, -16.4, 59.7, 32.7)}</g>`;
-const withMat = (x, y, size, options) => [put("sick_man_standing_joyful", x, y, size, { loop: "", ...options }), paint(rolled(x, y - size * 0.34, size / 114))];
+// The mat, rolled up, on both his hands.
+const withMat = (x, y, size, options) => [put("healed_man_carries_mat", x, y, size, { loop: "", ...options })];
 const OUT = 12;
 const walksOut = () => outside(
   paint(farPeople(200, 152, 320, "glad")),

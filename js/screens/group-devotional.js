@@ -5,7 +5,7 @@
 // Every answer is kept with the chapter or the study its question came from, just as it always was. So answers
 // written before there were groups are still here, and starting a study over finds them all.
 import { devotionalAt, devotionalFor, sceneFor, studyGuide, voiceFor } from "../content/devotionals.js";
-import { groupAt } from "../content/reading-groups.js";
+import { CUT_FROM, CUT_ON, groupAt } from "../content/reading-groups.js";
 import { esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 import {
@@ -61,6 +61,16 @@ const setDone = (group, done) =>
     done,
   });
 
+// Whether they've tapped "I've finished" (true), or took that back (false). Half of a group that was cut in two
+// goes by the mark for the whole, if that was made before the cut.
+function markedDone(group) {
+  const { done } = store.entry(markId(group)) || {};
+  const whole = CUT_FROM[`${group.book}.${group.last}`];
+  if (done !== undefined || !whole) return done;
+  const mark = store.entry(markId({ ...group, last: whole }));
+  return mark?.updated < CUT_ON ? mark.done : undefined;
+}
+
 // Where the answers to a group's outside voice are kept: with its last chapter, or the one the voice names.
 const voiceRef = (group, voice) => voice.at || `${group.book}.${group.last}`;
 
@@ -77,7 +87,7 @@ const asksOf = (voice) => voice?.guide?.asks || voice?.asks;
 // "done", "started" or "" for a group. A chapter finished on its own counts as handled here too.
 export function groupStatus(group) {
   if (group.study) return statusOf(group.study);
-  const { done } = store.entry(markId(group)) || {},
+  const done = markedDone(group),
     voice = voiceFor(group);
   if (done) return "done";
   if (done !== false && voice?.guide?.asks.every(([, ask]) => isHandled(voiceRef(group, voice), ask)))
@@ -162,8 +172,9 @@ const sceneHtml = (group) => {
 };
 
 // A true story, or a scene from a film, that fits these chapters. Folded, for whoever wants more to read.
+// A guide about something else in the same chapters leaves it out (`story: false`).
 const storyHtml = (group) => {
-  const story = sceneFor(group)?.story;
+  const story = guideFor(group)?.story !== false && sceneFor(group)?.story;
   return story
     ? `<details class="dv-extra dg-story"><summary>A story to go with it: ${esc(story.title)}</summary>${outsideHtml(story)}
       <p class="dg-try"><b>Talk about it:</b> ${esc(story.talk)}</p></details>`

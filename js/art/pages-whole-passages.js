@@ -1,6 +1,7 @@
 // Passages the kids' storybooks give in full, a line or two to a page, in the words of the Berean
 // Standard Bible: nothing left out and nothing put another way. Words in quotation marks are the
 // Bible's own. How an entry is written: pages-full-stories.js.
+import { jesusAnswers, nicodemusAsks, windInTheNight } from "./sky-and-weather.js";
 import { inStep } from "./the-letters.js";
 import { SINAI_SHAKES, mosesGoesUp } from "./at-mount-sinai.js";
 import { SHEPHERD } from "./the-lord-is-my-shepherd.js";
@@ -108,8 +109,7 @@ const commandments = {
   steal: [
     "ancient_city_street",
     [
-      ["young_woman_standing_gold", 92, 108],
-      ["bread_basket", 156, 52, { y: 194, loop: "" }],
+      ["young_woman_gold_serves", 100, 108],
       ["boy_standing", 236, 88, { ...LEFT, comes: 1 }],
     ],
   ],
@@ -697,8 +697,7 @@ export const WHOLE_PASSAGES = {
         "ancient_city_street",
         [
           ["sick_man_sitting_begging", 128, 86],
-          ["bread_basket", 184, 44, { y: 195, loop: "" }],
-          ["young_woman_joyful_gold", 246, 108, { ...LEFT, comes: 1 }],
+          ["young_woman_gold_serves", 216, 108, LEFT],
         ],
       ],
       [
@@ -994,38 +993,23 @@ export const WHOLE_PASSAGES = {
       [
         3,
         "“Truly, truly, I tell you, no one can see the kingdom of God unless he is born again,” Jesus says.",
-        "home_night",
-        [
-          ["jesus", 126, 122, { talks: true }],
-          ["nicodemus", 238, 114, LEFT],
-        ],
-        { light: 126 },
+        "nicodemus_listens_to_jesus",
+        [],
       ],
       [
         4,
         "“How can a man be born when he is old?” Nicodemus asks.",
-        "home_night",
-        [
-          ["jesus", 116, 120],
-          ["nicodemus", 236, 118, { ...LEFT, talks: true }],
-        ],
+        nicodemusAsks,
       ],
       [
         5,
         "“Truly, truly, I tell you, no one can enter the kingdom of God unless he is born of water and the Spirit,” Jesus says.",
-        "home_night",
-        [["jesus", 180, 124, { talks: true }]],
-        { light: 180 },
+        jesusAnswers,
       ],
       [
         8,
         "“The wind blows where it wishes. You hear its sound, but you do not know where it comes from or where it is going,” Jesus says. “So it is with everyone born of the Spirit.”",
-        "hills_night",
-        [
-          ["jesus", 126, 122, { talks: true }],
-          ["nicodemus", 236, 114, LEFT],
-          ["white_cloud", 270, 70, { y: 62, shade: false }],
-        ],
+        windInTheNight,
       ],
       [
         14,
@@ -1127,8 +1111,7 @@ export const WHOLE_PASSAGES = {
         "ancient_city_street",
         [
           ["sick_man_sitting_begging", 120, 86],
-          ["bread_basket", 180, 48, { y: 195, loop: "" }],
-          ["young_man_standing_gold", 246, 114, { ...LEFT, comes: 1 }],
+          ["young_woman_gold_serves", 214, 108, { ...LEFT, comes: 1 }],
         ],
       ],
       [
@@ -1247,8 +1230,7 @@ export const WHOLE_PASSAGES = {
         "ancient_city_street",
         [
           ["sick_man_sitting_begging", 122, 86],
-          ["water_pitcher", 178, 48, { y: 195, loop: "" }],
-          ["young_woman_joyful_gold", 240, 108, { ...LEFT, comes: 1 }],
+          ["young_woman_gold_serves", 216, 108, { ...LEFT, comes: 1 }],
         ],
       ],
       [

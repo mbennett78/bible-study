@@ -97,13 +97,8 @@ export const rain = Array.from({ length: 2 }, (_, half) =>
   Array.from({ length: 34 }, (_, i) => `<path d="M${(i * 67) % 372} ${((i * 41) % 200) - half * 200} l-3 ${11 + (i % 4) * 2}"/>`).join(""),
 ).join("").replace(/^/, '<g stroke="#dcebf7" stroke-width="1.3" stroke-linecap="round" opacity=".6">') + "</g>";
 
-// Aaron's staff in the morning, with leaves, pink and white blossoms and ripe almonds (Numbers 17:8).
-export const buddingStaff = (x, y) => {
-  const leaf = (at, side) => `<path transform="translate(0 ${at}) scale(${side} 1)" d="M2 0 C 8 -10, 18 -11, 23 -6 C 17 1, 9 3, 2 0 Z" fill="#7fa650" stroke="#44602c" stroke-width="1"/>`;
-  const bloom = (dx, at) => `<g transform="translate(${dx} ${at})">${[0, 72, 144, 216, 288].map((turn) => `<ellipse transform="rotate(${turn})" cy="-4.6" rx="3.4" ry="4.4" fill="#fdeef0" stroke="#d58fa0" stroke-width=".8"/>`).join("")}<circle r="2.3" fill="#e9b64a"/></g>`;
-  const almond = (dx, at, turn) => `<ellipse transform="translate(${dx} ${at}) rotate(${turn})" rx="3.6" ry="6" fill="#c98f52" stroke="#6b4020" stroke-width="1"/>`;
-  return shine(x, y - 66, 74, "#fff3c4", 0.8) + place(x, y, 1.1, `<ellipse cx="0" cy="0" rx="22" ry="4" fill="#3a2414" opacity=".25"/><path d="M0 0 C 2 -30, -3 -60, 1 -96 C 3 -116, 22 -116, 20 -100" fill="none" stroke="#5a371f" stroke-width="8" stroke-linecap="round"/><path d="M0 0 C 2 -30, -3 -60, 1 -96 C 3 -116, 22 -116, 20 -100" fill="none" stroke="#a9713f" stroke-width="5" stroke-linecap="round"/>${leaf(-34, 1)}${leaf(-46, -1)}${leaf(-62, 1)}${leaf(-76, -1)}${leaf(-92, 1)}${leaf(-100, -1)}${almond(-9, -34, 20)}${almond(11, -50, -24)}${almond(-11, -64, 24)}${bloom(7, -40)}${bloom(-9, -52)}${bloom(9, -72)}${bloom(-8, -86)}${bloom(4, -108)}<path d="M-20 1 q 6 -9 13 -6 q 7 -6 13 0 q 8 -2 12 6 Z" fill="#a9977f" stroke="#5b3a1e" stroke-width="1.2"/>`);
-};
+// The bright painted cloud that means the Lord is there; (x, y) is the middle of its top edge.
+export const cloudOfGlory = (x, y, wide) => `<image href="img/kids/cloud_bank.webp" x="${x - wide / 2}" y="${y}" width="${wide}" height="${wide * 0.49}"/>`;
 
 // A painted tent, open at the front; `night` dims it for a dark scene.
 export const tent = (x, y, s = 1, night = false) => place(x, y, s, `<ellipse cx="0" cy="-3" rx="78" ry="6" fill="#3a2414" opacity=".2"/><image href="img/kids/tent.webp" x="-80" y="-114" width="160" height="119"${night ? ' style="filter:brightness(.62) saturate(.85)"' : ""}/>`);
@@ -137,12 +132,12 @@ export const shadow = (opacity = 0.5) => `<rect width="360" height="200" fill="#
 
 // Herds far off on a pasture, in small groups: [kind, x, y, size]. herds(2) shows twice as many.
 const FAR_HERDS = [
-  ["camel", 134, 112, 30], ["camel", 158, 116, 32], ["camel", 118, 120, 32], ["ox", 236, 114, 27], ["ox", 262, 118, 28], ["donkey", 318, 116, 24], ["donkey", 338, 120, 25],
-  ["sheep", 182, 126, 15], ["sheep", 196, 122, 14], ["sheep", 208, 128, 15], ["sheep", 220, 124, 14], ["sheep", 190, 134, 16], ["sheep", 286, 128, 15], ["sheep", 300, 132, 16],
+  ["camel", 130, 87, 21], ["camel", 152, 88, 21], ["camel", 112, 89, 22], ["ox", 236, 100, 22], ["ox", 262, 104, 22], ["donkey", 318, 102, 19], ["donkey", 338, 106, 20],
+  ["sheep", 182, 112, 12], ["sheep", 196, 108, 11], ["sheep", 208, 114, 12], ["sheep", 220, 110, 11], ["sheep", 190, 120, 13], ["sheep", 286, 114, 12], ["sheep", 300, 118, 13],
 ];
 const MORE_HERDS = [
-  ["camel", 84, 116, 31], ["camel", 176, 111, 29], ["ox", 214, 111, 26], ["ox", 286, 113, 27], ["donkey", 300, 111, 23], ["donkey", 270, 128, 26],
-  ["sheep", 150, 131, 16], ["sheep", 164, 136, 17], ["sheep", 224, 135, 17], ["sheep", 240, 131, 16], ["sheep", 320, 133, 16], ["sheep", 334, 138, 17], ["sheep", 206, 139, 17],
+  ["camel", 84, 102, 25], ["camel", 176, 97, 23], ["ox", 214, 97, 21], ["ox", 286, 99, 22], ["donkey", 300, 97, 18], ["donkey", 270, 114, 21],
+  ["sheep", 150, 117, 13], ["sheep", 164, 122, 14], ["sheep", 224, 121, 14], ["sheep", 240, 117, 13], ["sheep", 320, 119, 13], ["sheep", 334, 124, 14], ["sheep", 206, 125, 14],
 ];
 export const herds = (n = 1) =>
   [...(n > 1 ? MORE_HERDS : []), ...FAR_HERDS].map(([name, x, y, size], i) => `<image href="img/kids/${name}_walk_a.webp" x="${-size / 2}" y="${-size}" width="${size}" height="${size}" transform="translate(${x} ${y})${i % 3 === 1 ? " scale(-1 1)" : ""}"/>`).join("");
@@ -180,16 +175,6 @@ export const army = (x, y, wide, side = "israel") => farOff(`army_${side}`, x, y
 
 // A stroke of lightning; x: its middle, y: where it leaves the cloud.
 export const lightning = (x, y, wide, high) => `<image href="img/kids/lightning_stroke.webp" x="${x - wide / 2}" y="${y}" width="${wide}" height="${high}"/>`;
-
-// A hole in the ground, with loose earth and small stones around its edge.
-export const pit = (x, y, wide) => {
-  const tall = wide * 0.24;
-  const rim = Array.from({ length: 15 }, (_, i) => {
-    const a = (i / 15) * 2 * Math.PI;
-    return `<ellipse cx="${(x + wide * 0.52 * Math.cos(a)).toFixed(1)}" cy="${(y + tall * 0.6 * Math.sin(a)).toFixed(1)}" rx="${4.5 + (i % 3)}" ry="${3 + (i % 2)}" fill="${["#9a6e42", "#b18250", "#86603a"][i % 3]}" stroke="#5a3d22" stroke-width="1"/>`;
-  });
-  return `<ellipse cx="${x}" cy="${y}" rx="${wide / 2}" ry="${tall / 2 + 3}" fill="#6b4726"/><ellipse cx="${x}" cy="${y + 3}" rx="${wide * 0.45}" ry="${tall / 2 - 1}" fill="#2e1c0e"/>${rim.join("")}`;
-};
 
 // A small painted thing (img/kids/prop_<name>.webp) in the box it is meant to fill.
 export const prop = (name, x, y, width, height) => `<image href="img/kids/prop_${name}.webp" x="${x}" y="${y}" width="${width}" height="${height}"/>`;

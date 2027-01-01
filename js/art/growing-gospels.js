@@ -132,20 +132,26 @@ export const GROWING_GOSPELS = {
     pages: [
       [4, "The workers work hard, all through the long, hot day.", "hill_country_olive_fig_trees", [
         ["grapevine_growing", 322, 88, { y: 150, loop: "" }],
-        ["man_blue", 96, 110, { bows: true }],
-        ["young_man_standing", 214, 108, { ...LEFT, bows: true, start: 3 }],
-        ["levi", 288, 108, { ...LEFT, bows: true, start: 5 }],
+        ["grapevine_growing", 150, 84, { y: 166, loop: "" }],
+        ["grapevine_growing", 232, 84, { y: 166, loop: "" }],
+        ["man_blue", 84, 110, { bows: true }],
+        ["young_man_standing", 192, 104, { ...LEFT, y: 190, bows: true, start: 3 }],
+        ["reuben", 298, 108, { ...LEFT, bows: true, start: 5 }],
+        ["grape_basket", 138, 50, { y: 197, loop: "" }],
+        ["grape_basket", 246, 50, { y: 197, loop: "" }],
       ]],
       [8, "When evening comes, the workers line up for their pay. The last ones go first, and they get a whole day’s pay!", "hills_dusk", [
-        ["old_man_joyful", 84, 116, { talks: true }],
+        ["old_man_joyful", 84, 116],
+        ["silver_coin", 116, 11, { y: 135, shade: false, loop: "" }],
         ["youth_rust", 162, 98, hopsLeft(2)],
         ["man_green", 226, 108, LEFT],
         ["man_blue", 296, 110, comesLeft],
       ]],
       [10, "The first workers think that they will get more. But they get a day’s pay too, just as they agreed.", "hills_dusk", [
-        ["old_man_joyful", 96, 116, { talks: true }],
+        ["old_man_joyful", 96, 116],
+        ["silver_coin", 128, 11, { y: 135, shade: false, loop: "" }],
         ["man_blue", 210, 110, comesLeft],
-        ["levi", 284, 108, comesLeft],
+        ["reuben_angry", 284, 108, comesLeft],
       ]],
       [6, "It is almost evening, and some people are still standing there. “No one has hired us,” they say. The farmer sends them to his vineyard too.", "ancient_city_street", [
         ["old_man_joyful", 108, 116, { comes: -1, talks: true }],
@@ -308,8 +314,8 @@ export const GROWING_GOSPELS = {
       [36, "A leader named Simon asks Jesus to come and eat at his house.", "home_room", [
         ...seated(["levi", 60], ["man_blue", 300]),
         ["elder_red", 124, 112, { y: 178, talks: true }],
+        ["jesus", 226, 118, { ...comesLeft, y: 178, shade: false }],
         feast("feast_table_2"),
-        ["jesus", 232, 122, { ...comesLeft, y: 178 }],
       ]],
       [39, "Simon is not pleased. He thinks that Jesus must not know about all the wrong things she has done.", "home_room", [
         ...seated(["elder_red", 134, { shakes: true }], ["levi", 216, LEFT], ["man_blue", 290, LEFT]),
@@ -378,7 +384,7 @@ export const GROWING_GOSPELS = {
   "JHN.5": {
     pages: [
       [11, "“The man who made me well told me, ‘Pick up your mat and walk,’” he says. But he does not know who it was. Jesus has slipped away.", "bethesda_pools", [
-        ["sick_man_standing_joyful", 108, 112, { talks: true }],
+        ["healed_man_carries_mat", 108, 112, { talks: true }],
         ["leader_gray", 226, 114],
         ["leader_stern", 298, 118],
       ]],
@@ -402,12 +408,12 @@ export const GROWING_GOSPELS = {
         ["john_apostle", 312, 102, LEFT],
       ], { front: basin(186, 192), light: 160 }],
       [6, "“Lord, are You going to wash my feet?” Peter asks. “Never shall You wash my feet!”", "home_night", [
-        ["jesus", 112, 122],
+        ["jesus_writes", 132, 112, { y: 184, loop: "breathe" }],
         ["peter_open_sad", 254, 114, { ...LEFT, talks: true, shakes: true }],
         ["john_apostle", 322, 102, LEFT],
-      ], { front: basin(180, 190) }],
+      ], { front: basin(180, 192) }],
       [9, "“Unless I wash you, you have no part with Me,” Jesus says. “Then, Lord,” Peter answers, “not only my feet, but my hands and my head as well!”", "home_night", [
-        ["jesus", 112, 122, { talks: true }],
+        ["jesus_sitting_talking", 112, 122, { talks: true }],
         ["peter_reaching", 254, 114, { ...LEFT, talks: true, start: 5 }],
         ["john_apostle", 322, 102, LEFT],
       ], { front: basin(180, 190), light: 112 }],
@@ -476,7 +482,7 @@ export const GROWING_GOSPELS = {
       [27, "Some prophets come to Antioch from Jerusalem. One of them, Agabus, stands up. The Holy Spirit has shown him that a time is coming when there will not be enough food.", "home_room", [
         ["silas", 96, 114, { talks: true }],
         ["man_blue", 192, 110, LEFT],
-        ["paul", 256, 114, LEFT],
+        ["paul_calm", 256, 114, LEFT],
         ["young_woman_worried_rust", 320, 106, LEFT],
       ]],
     ],
@@ -485,7 +491,7 @@ export const GROWING_GOSPELS = {
     pages: [
       [4, "In Jerusalem, the church welcomes them. Paul and Barnabas tell everyone what God has done.", "ancient_city_street", [
         ["man_blue", 72, 112, { comes: -1 }],
-        ["paul", 140, 116, { comes: -1, talks: true }],
+        ["paul_calm", 140, 116, { comes: -1, talks: true }],
         ["elder_red", 232, 112, LEFT],
         ["old_man_joyful", 302, 108, hopsLeft(3)],
       ], { many: "glad" }],
@@ -503,7 +509,7 @@ export const GROWING_GOSPELS = {
       ]],
       [3, "So they set out for Jerusalem to ask the apostles. On the way they tell how people of other nations are following God, and it makes the believers very happy.", "hills_road", [
         ["man_blue", 78, 112, { comes: -1 }],
-        ["paul", 144, 116, { comes: -1, talks: true }],
+        ["paul_calm", 144, 116, { comes: -1, talks: true }],
         ["young_woman_joyful_blue", 236, 106, hopsLeft(2)],
         ["old_man_joyful", 306, 106, LEFT],
       ]],
@@ -642,7 +648,7 @@ export const GROWING_GOSPELS = {
         ["man_blue_sad", 60, 106],
         ["young_woman_crying_plum", 122, 104, { mood: "cry" }],
         ["elder_red_sad", 188, 108],
-        ["paul", 276, 112, { goes: 1, start: 4 }],
+        ["paul_calm", 276, 112, { goes: 1, start: 4 }],
       ], { hush: true }],
     ],
   },

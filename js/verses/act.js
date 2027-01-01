@@ -666,10 +666,16 @@ export default {
       ],
     },
     { v: [7, 12], head: "The boy who fell asleep in church",
-      text: "It is Sunday, the room is warm and Paul talks until midnight. Eutychus drops off to sleep and falls from the third floor. Paul runs down to him, and he is alive.",
+      text: "After the Feast of Unleavened Bread, Paul spends a week in Troas. \"On the first day of the week we came together to break bread,\" Luke writes. The room is warm and Paul talks until midnight. Eutychus drops off to sleep and falls from the third floor. Paul runs down to him, and he is alive.",
+      sides: { ask: "How often should a church share the Lord's Supper?",
+        share: "The Supper remembers Jesus' death until He comes. Acts 20:7 tells what the believers in Troas did. It doesn't give a rule about how often, here or in 1 Corinthians 11.",
+        differ: "One side follows the pattern of the first churches every Sunday. The other side sees no set schedule in the Bible, so each church chooses.",
+        views: [
+          { say: "Every Sunday, following the first churches", why: "The believers in Troas met on the first day of the week to break bread. Paul also mentions that day in 1 Corinthians 16:2. These churches treat that as a pattern worth keeping.", old: [["johnson", "\"It was the custom to meet on the first day of the week.\""]], today: [{ who: "Mark Copeland", say: "He sees a weekly pattern in the New Testament, and he notes that Christian writers soon afterward describe it too.", url: "https://www.ccel.org/contrib/copeland/exec_outlines/why2/why2_08.htm" }] },
+          { say: "Often, but on no set schedule", why: "Acts 20 tells about one gathering, and Paul only says \"as often as you eat this bread\" (1 Corinthians 11:26). Many of these churches share it once a month or a few times a year.", old: [], today: [{ who: "Betty Dunn", say: "The New Testament doesn't settle how often, she says, so churches are free to decide. She still encourages people not to neglect it.", url: "https://www.biblestudytools.com/bible-study/topical-studies/how-often-should-the-lords-supper-communion-be-observed.html" }] },
+        ] },
       old: [
         ["gill", "The room was \"suffocating, through the number of people.\""],
-        ["johnson", "\"It was the custom to meet on the first day of the week.\""],
       ],
     },
     { v: [13, 24], head: "Finish the course",

@@ -28,6 +28,12 @@ test("every chapter of every path is in a group with its neighbors, in one part"
       assert.equal(g.stage, stage);
       assert.ok(g.chapters.includes(chapter));
       assert.equal(g.last - g.chapters[0] + 1, g.chapters.length, `${id} ${g.name}`);
+      assert.ok(g.chapters.length <= 5, `${id} ${g.name} is a long way to read before the questions`);
+      if (g.chapters.length > 2)
+        assert.ok(
+          g.study || g.chapters.some((c) => DEVOTIONAL_CHAPTERS[book]?.includes(c)),
+          `${id} ${g.name} has no questions`,
+        );
     }
 });
 

@@ -1,5 +1,17 @@
 // 1 Chronicles: devotionals, chapter by chapter. The shape is explained in ../content/devotionals.js.
 export default {
+  4: {
+    think: [
+      { about: "Names", ask: "What did people call you when you were young? Did it fit you?" },
+      { about: "Prayer", ask: "What would you put in a prayer that was only one sentence long?" },
+    ],
+    title: "A prayer in a list of names",
+    verse: "10",
+    quote: "And God granted the request of Jabez.",
+    read: "These chapters are mostly names, one family after another. Then the list stops for a man named Jabez. His name sounds like the Hebrew word for pain, because his birth was so hard. He asks God to bless him, to be with him and to keep him from harm. God says yes. Then the list goes on.",
+    reflect: "If someone stopped at your name in a long list, what would you like them to say?",
+    extra: [{ about: "A closer look", ask: "Some people have used this prayer to ask for money or success. What does Jabez really ask for?" }],
+  },
   9: {
     think: [
       { about: "At work", ask: "Who opens up in the morning where you work, live or worship? Have you ever thanked them?" },
@@ -7,10 +19,16 @@ export default {
     ],
     title: "The people who opened the doors",
     verse: "27",
-    quote: "They would spend the night stationed around the house of God, because they were responsible for guarding it and opening it every morning.",
+    quote:
+      "They would spend the night stationed around the house of God, because they were responsible for guarding it and opening it every morning.",
     read: "These chapters are mostly names, written down for people who had come home from exile and needed to know where they belonged. Then the list slows down for the gatekeepers. Someone unlocks the doors every morning. Someone counts the dishes. A man named Mattithiah bakes the bread. The writer thinks that you should know that.",
     reflect: "Which small job of yours would you like God to have written down?",
-    extra: [{ about: "A closer look", ask: "In the middle of all the names, 4:9–10 stops for a man called Jabez. What does he ask for? Why might the writer have stopped there?" }],
+    extra: [
+      {
+        about: "A closer look",
+        ask: "In the middle of all the names, 4:9–10 stops for a man called Jabez. What does he ask for? Why might the writer have stopped there?",
+      },
+    ],
   },
   12: {
     think: [
@@ -22,7 +40,12 @@ export default {
     quote: "Indeed, there was joy in Israel.",
     read: "David has been a hunted man. Little by little people come over to him, even from Saul's own family. When some of them arrive, he goes out to meet them, not sure whether they're friends. By the end, soldiers from every tribe have come to make him king, and the neighbors bring fig cakes, raisins, wine and oil for three days.",
     reflect: "What brings people together who used to be on different sides?",
-    extra: [{ about: "A closer look", ask: "Verse 32 says that the men of Issachar “understood the times and knew what Israel should do.” Who is like that in your life?" }],
+    extra: [
+      {
+        about: "A closer look",
+        ask: "Verse 32 says that the men of Issachar “understood the times and knew what Israel should do.” Who is like that in your life?",
+      },
+    ],
   },
   16: {
     think: [
@@ -59,6 +82,18 @@ export default {
     read: "David won't get to build the temple. He could have walked away. Instead he gathers stone, iron, bronze and cedar, more than can be counted, so that his son will have what he needs. He tells Solomon what God said, and he asks the leaders to help him.",
     reflect: "David was told no, and he still gave. What does that stir up in you?",
     extra: [{ about: "With others", ask: "David called Solomon “young and inexperienced”. How can you help a beginner without taking over?" }],
+  },
+  25: {
+    think: [
+      { about: "Music", ask: "Which song has stayed with you the longest? Where did you learn it?" },
+      { about: "Learning", ask: "Who taught you to do something well? Who could you teach?" },
+    ],
+    title: "Teachers and beginners together",
+    verse: "8",
+    quote: "They cast lots for their duties, young and old alike, teacher as well as pupil.",
+    read: "David is getting things ready for a temple that he will never see. He sets apart whole families to make music with lyres, harps and cymbals. There are 288 of them, all trained. When it's time to decide who serves when, nobody gets to go first because of age or skill. They cast lots, the teachers and the students alike.",
+    reflect: "What are you helping to get ready that someone else will enjoy?",
+    extra: [{ about: "A closer look", ask: "Psalms 73 to 83 carry the name of Asaph. Read a few lines of Psalm 73. What did he sing about?" }],
   },
   28: {
     think: [

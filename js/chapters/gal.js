@@ -66,7 +66,7 @@ export default makeBook({ lang: "Greek", sources, use: ["mooG", "bruceG"] }, {
       ["A family's guide", "Wealthy Greek and Roman families had a trusted slave who watched over a boy, walked him to school, and saw that he behaved. Paul says that the Law was like that guardian (3:24). The job ended when the boy grew up.", "strong", ["cam_gal_3"]],
     ],
     w: [["tutor", "paidagōgos", "G3807", "guardian, child-minder", "A trusted household slave who walked a child to school, watched over him and kept him in line until he grew up. Not the teacher, but the guardian until the child came of age.", ["bdag", "bruceG"]]],
-    refs: [["GEN.15", "Genesis 15:6", "Abraham believed"], ["DEU.21", "Deuteronomy 21:23", "Cursed is everyone who hangs on a tree"], ["GEN.12", "Genesis 12:3", "All nations blessed"], ["ROM.6", "Romans 6:3-4", "Baptized into His death"]],
+    refs: [["GEN.15", "Genesis 15:6", "Abraham believed"], ["DEU.21", "Deuteronomy 21:23", "Anyone who is hung on a tree is under God's curse"], ["GEN.12", "Genesis 12:3", "All nations blessed"], ["ROM.6", "Romans 6:3-4", "Baptized into His death"]],
   },
   4: {
     intro: "An heir who is a child is no different from a slave until the time set by his father. \"God sent His Son, born of a woman, born under the law, to redeem those under the law, that we might receive our adoption as sons.\" Because we are sons, God sent the Spirit of His Son into our hearts, crying, \"Abba! Father!\" Why go back to weak and worthless rules? Paul remembers how they welcomed him when he was sick, and he is in labor again until Christ is formed in them. He uses Hagar and Sarah as a picture: believers are children of promise and freedom.",

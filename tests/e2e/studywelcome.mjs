@@ -64,8 +64,13 @@ try {
         /The Great Commandments/.test(words) &&
         /Serving the Lord/.test(words) &&
         /A Quick Check comes after every chapter/.test(words) &&
-        /usually comes after every 2 to 5 chapters. Your next one is after Genesis 4/.test(words) &&
-        /About 3 or 4 chapters a day/.test(words) &&
+        /usually comes after every 2 to 4 chapters, sometimes a little more or less, and takes about 10 to 30 minutes\. Your next one is after Genesis 4/.test(
+          words,
+        ) &&
+        /all four studies, you'll go through the whole Bible four times/.test(words) &&
+        /takes about 10 to 14 months, reading 3 or 4 chapters most days\. Your pace is up to you/.test(
+          words,
+        ) &&
         /kept in this study's own journal/.test(words) &&
         /updated regularly/.test(words),
       words,
@@ -157,7 +162,7 @@ try {
     await page.waitForTimeout(300);
     says(
       "another study has its own welcome",
-      (await page.welcomed()) && /Heart, Mind and Soul/.test(await page.textContent("#studyWelcome")),
+      (await page.welcomed()) && /Body, Heart, Mind and Soul/.test(await page.textContent("#studyWelcome")),
     );
     await page.click("#studyWelcome .dlg-x");
     await page.click("[data-switch=general]");

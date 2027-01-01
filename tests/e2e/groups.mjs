@@ -191,7 +191,7 @@ try {
     }));
     check(
       "the devotional wears its study's color and name",
-      card.study === "themes" && card.hint.startsWith("Heart, Mind and Soul · Genesis"),
+      card.study === "themes" && card.hint.startsWith("Body, Heart, Mind and Soul · Genesis"),
       JSON.stringify(card),
     );
     await page.click("#devotionBox > summary");
@@ -221,6 +221,28 @@ try {
       (await page.locator("#devotionInner textarea").first().inputValue()) === "from the first study" &&
         (await page.getAttribute("#devotionBox", "data-status")) === "done",
     );
+    await page.context().close();
+  }
+
+  // Someone who finished a long group before it was cut in two.
+  {
+    const mark = { kind: "devotion", created: DAY, updated: DAY, title: "", text: "", study: "themes" };
+    const page = await open(
+      { width: 390, height: 844 },
+      on("themes", ["EXO", 27], {
+        entries: { "dv-group-themes-EXO.31-marks": { ...mark, ref: "EXO.31", done: true } },
+      }),
+    );
+    await page.view("read");
+    const status = () => page.getAttribute("#devotionBox", "data-status");
+    const first = await status();
+    await page.go("EXO", 31);
+    check(
+      "both halves of a group finished before the cut are finished",
+      first === "done" && (await status()) === "done",
+    );
+    await page.go("EXO", 37);
+    check("a half that nobody finished is not", (await status()) !== "done");
     await page.context().close();
   }
 
