@@ -1,5 +1,12 @@
 /* How the pieces fit together on each screen size. Loads last, because it adjusts parts from the files above. */
 
+/* Every window stays below the clock, so its ✕ can always be seen and tapped. Pages that fill the screen clear it themselves. */
+dialog[open]:not(.quest, .teach-sheet, .story-book) { top: var(--top-clear); }
+:is(#studyWelcome, #setup, .game, .film-sheet, .journal-viewer, .written-sheet, .study-sheet)[open] {
+  max-height: min(var(--tallest, 100dvh - 24px), 100dvh - var(--top-clear) - env(safe-area-inset-bottom) - 12px);
+}
+:is(#setup, .journal-viewer, .written-sheet, .study-sheet) { --tallest: 92dvh; }
+
 /* Opened from the Home Screen, iPads blur a band that reaches below the status bar. The top bar and side panels keep their buttons clear of it. */
 :root { --top-clear: env(safe-area-inset-top, 0px); }
 @media (min-width: 700px) and (min-height: 500px) {
@@ -298,7 +305,7 @@ html[data-contrast] .sc-group > summary .count {
   }
 }
 .buddy.on-right { margin-right: env(safe-area-inset-right); }
-dialog:modal:not(.quest, .side, .ink-sheet, .story-book) {
+dialog[open]:not(.quest, .side, .ink-sheet, .story-book) {
   left: env(safe-area-inset-left);
   right: env(safe-area-inset-right);
 }

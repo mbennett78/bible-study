@@ -215,9 +215,9 @@ export const PATHS = [
     blurb:
       "Follow the big themes of the Bible, pairing Old and New Testament books that speak to each other.",
     welcome:
-      "Body, Heart, Mind and Soul follows the big themes of the Bible, such as rescue, faithful love, wisdom and hope, through all 66 books. In this study, we will read Old and New Testament books that speak to the same theme. We will make connections between what people in the Bible lived through and what we think, feel and believe.",
+      "Body, Heart, Mind and Soul follows the big themes of the Bible, such as rescue, faithful love, wisdom and hope, through all 66 books. This study is about growing in body, heart, mind and soul by living a life that reflects God. We will read Old and New Testament books that speak to the same theme. We will make connections between what people in the Bible lived through and what we think, feel and believe.",
     devotionals:
-      "Many of them are about caring for your whole self: body, heart, mind and soul. Some bring in what research says about health, wellness and psychology.",
+      "The devotionals look at the example God gives us, and at how acts of love change us and the people around us. Some bring in what research says about health, wellness and psychology.",
     note: "Every book belongs to many themes. Each one is placed where its theme is strongest, so the whole Bible is still covered once.",
     stages: [
       {
