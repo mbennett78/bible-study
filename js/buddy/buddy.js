@@ -532,14 +532,17 @@ export function createBuddy({
   // His place while someone reads: the top of the right margin. With the toolbars showing that's the
   // empty end of the open passages row; once they slide away he's in the same spot, over the page's
   // edge. When the row is full he's in the margin under the side tabs. Says whether he found a place.
+  // The Bible study page on a phone has the same row, so he's there too, off the studies' names.
   function placeOnRead() {
-    if (document.body.dataset.view !== "read" || document.body.classList.contains("split-on")) return false;
+    const study = document.body.dataset.view === "path" && !bounds().rail;
+    if (!(study || document.body.dataset.view === "read") || document.body.classList.contains("split-on"))
+      return false;
     const head = document.querySelector(".topbar");
     if (!head) return false;
     const { away, top } = readingRoom(),
       right = Math.min(atHome(head).right, innerWidth) - 2,
       tabs = document.getElementById("pullTabs")?.getBoundingClientRect(),
-      tall = { small: 76, big: 108 }[document.documentElement.dataset.buddySize] || 90,
+      tall = study ? 76 : { small: 76, big: 108 }[document.documentElement.dataset.buddySize] || 90,
       gap = gapInRow();
     // In the margin, from one height down to another, as big as there's room for.
     const margin = (from, to) => {
@@ -575,7 +578,11 @@ export function createBuddy({
     el.classList.remove("on-bar");
     delete el.dataset.bar;
     // In a side margin he's smaller while someone reads, to keep off the words.
-    el.classList.toggle("at-edge", spot.side === "free" && (spot.x < 0.02 || spot.x > 0.98));
+    // On the Bible study page too, right against the edge, to keep off the studies' names.
+    const study = document.body.dataset.view === "path",
+      near = study ? 0.05 : 0.02,
+      edge = spot.side === "free" && (spot.x < near || spot.x > 1 - near);
+    el.classList.toggle("at-edge", edge);
     const b = bounds(),
       h = el.offsetHeight || 84;
     // Bigger, he doesn't fit in the iPad's side menu.
@@ -591,7 +598,7 @@ export function createBuddy({
       el.style.right = "";
     } else if (side === "free") {
       el.style.top = `${b.top + clamp(spot.y, 0, 1) * (b.bottom - b.top - h)}px`;
-      el.style.left = `${b.left + clamp(spot.x, 0, 1) * (innerWidth - b.left - el.offsetWidth)}px`;
+      el.style.left = `${b.left + (edge && study ? Math.round(spot.x) : clamp(spot.x, 0, 1)) * (innerWidth - b.left - el.offsetWidth)}px`;
       el.style.right = "";
     } else {
       el.style.top = `${b.top + clamp(spot.y, 0, 1) * (b.bottom - b.top - h)}px`;
@@ -640,7 +647,7 @@ export function createBuddy({
       holdUntil = 0;
       goBack();
     }
-    if (el.classList.contains("on-card")) return; // his seat on Home is clear of every word
+    if (el.matches(".on-card, .on-read")) return; // his own places are clear of every word
     if (saved || el.hidden || drag || !say.hidden || document.body.dataset.view === "read" || bounds().rail)
       return;
     const b = bounds(),
@@ -1919,7 +1926,7 @@ export function createBuddy({
   };
   let rowTimer = 0;
   const rowMoved = () => {
-    if (document.body.dataset.view !== "read") return;
+    if (!["read", "path"].includes(document.body.dataset.view)) return;
     cancelAnimationFrame(rowTimer);
     rowTimer = requestAnimationFrame(() => drag || place());
   };

@@ -106,10 +106,10 @@ html .buddy.on-bar.on-bar:not(.buddy-inline):not(.dragging) { width: 50px; heigh
 /* On a computer the book list is part of the page, so put there he stands in front of it. */
 @media (min-width: 1000px) { body.margin-open:not(.ref-drawer-out) :is(.buddy.put, .buddy.put ~ .buddy-say) { z-index: 16; } }
 html .buddy.on-bar.over-page[data-bar="top"]:not(.buddy-inline):not(.dragging) { width: 64px; height: 76px; }
-.buddy:is(.on-bar, .on-read) .buddy-bubble, body[data-view="read"] .buddy.at-edge.put .buddy-bubble { display: none; }
+.buddy:is(.on-bar, .on-read) .buddy-bubble, body:is([data-view="read"], [data-view="path"]) .buddy.at-edge.put .buddy-bubble { display: none; }
 .buddy.on-bar .buddy-pop { font-size: .8rem; }
-/* Put in a side margin while reading, he's small there too, to keep off the words. */
-body[data-view="read"] .buddy.at-edge.put:not(.buddy-inline):not(.dragging) { width: 58px; height: 68px; }
+/* Put in a side margin while reading, or on the Bible study page, he's small there too, to keep off the words. */
+body:is([data-view="read"], [data-view="path"]) .buddy.at-edge.put:not(.buddy-inline):not(.dragging) { width: 58px; height: 68px; }
 /* In front of the border there, never faded into it: solid, with a clean light outline all around like a
    sticker, so he shows on every look's picture. Picked up, he floats above everything on the page. */
 html body .buddy.at-edge.put:not(.buddy-inline):not(.dragging), html body .buddy.dragging { opacity: 1; }

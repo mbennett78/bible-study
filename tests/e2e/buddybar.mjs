@@ -492,7 +492,63 @@ const readingPlace = async () => {
   }
 };
 
-await Promise.all([seat(), readingPlace(), phone(), reading(), margins(), tablet(), computer()]);
+// On the Bible study page he's off the studies' names and the About button, in his usual place and
+// when he was put at the edge on another page.
+const studyPage = async () => {
+  for (const [tag, width, height] of [
+    ["small phone", 320, 568],
+    ["phone", 390, 844],
+    ["foldable open", 669, 951],
+    ["foldable sideways", 867, 669],
+    ["iPad", 774, 1080],
+  ]) {
+    const { ctx, page, errors, drag } = await open(width, height);
+    // The words and small buttons under his drawing.
+    const covered = () =>
+      page.evaluate(() => {
+        const him = [...document.querySelectorAll(".buddy .buddy-head, .buddy .buddy-bubble")]
+          .filter((e) => getComputedStyle(e).display !== "none")
+          .map((e) => e.getBoundingClientRect())
+          .filter((r) => r.width);
+        const under = [];
+        const walk = document.createTreeWalker(document.querySelector("#view-path"), NodeFilter.SHOW_TEXT),
+          range = document.createRange();
+        while (walk.nextNode()) {
+          if (!walk.currentNode.data.trim()) continue;
+          range.selectNodeContents(walk.currentNode);
+          for (const q of range.getClientRects())
+            if (
+              him.some(
+                (h) => q.left < h.right && q.right > h.left && q.top < h.bottom - 2 && q.bottom > h.top + 2,
+              )
+            )
+              under.push(walk.currentNode.data.trim().slice(0, 30));
+        }
+        return under;
+      });
+    await page.click(".tabbar [data-view=path]");
+    await page.waitForTimeout(1200);
+    let words = await covered();
+    check(`Bible study, ${tag}: his usual place is off the words`, !words.length, words.join(" | "));
+    await page.evaluate(() => scrollTo(0, 130));
+    await page.waitForTimeout(1300);
+    words = await covered();
+    check(`Bible study, ${tag}: and after a little scrolling`, !words.length, words.join(" | "));
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.evaluate(() => document.querySelector(".tabbar [data-view=home]").click());
+    await page.waitForTimeout(900);
+    await drag(width - 3, height * 0.34);
+    await page.evaluate(() => document.querySelector(".tabbar [data-view=path]").click());
+    await page.waitForTimeout(1200);
+    words = await covered();
+    check(`Bible study, ${tag}: put at the edge, he's off the words`, !words.length, words.join(" | "));
+    check(`Bible study, ${tag}: no page errors`, !errors.length, errors.join(" | "));
+    if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/study-${width}.png` });
+    await ctx.close();
+  }
+};
+
+await Promise.all([seat(), readingPlace(), studyPage(), phone(), reading(), margins(), tablet(), computer()]);
 await browser.close();
 site.close();
 finish(null);

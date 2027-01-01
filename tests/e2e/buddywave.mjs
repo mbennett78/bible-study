@@ -75,6 +75,8 @@ const watch = async (extra, view, minutes) => {
   await page.clock.install({ time: new Date("2026-12-25T15:00:00") });
   await page.goto(site.url);
   if (view !== "home") await page.click(`.tabbar [data-view=${view}]`);
+  await page.clock.runFor(100);
+  await page.waitForTimeout(600); // he has settled into his place there
   let said = "";
   const did = new Set(),
     sizes = new Set(),
