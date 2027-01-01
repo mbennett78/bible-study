@@ -1,7 +1,7 @@
 // More pages for the stories of Jesus and His apostles, so that each one has a beginning, a high point
 // and an ending of its own. Written like the pages in growing-books.js, which passes them on.
 import { prop } from "./scenery.js";
-import { touches } from "./he-touches-them.js";
+import { getsUpAndServes, touches } from "./he-touches-them.js";
 import { feast, seated } from "./pages-short-stories.js";
 import { STORM, theyWakeHim, whoIsThis } from "./the-storm-is-still.js";
 import { jesusAndTheTwelve } from "./the-twelve.js";
@@ -25,10 +25,8 @@ export const GROWING_GOSPELS = {
         ["peter_open_sad", 326, 106, LEFT],
       ]],
       [15, "Jesus touches her hand, and the fever is gone. She gets up and begins to serve Him.", "home_room", [
-        ["jesus", 92, 122],
-        ["bread_basket", 160, 50, { y: 194, loop: "" }],
-        ["old_woman_standing", 224, 112, { ...LEFT, comes: 1 }],
-        ["peter_open", 306, 108, LEFT],
+        ...getsUpAndServes(),
+        ["peter_open", 322, 108, LEFT],
       ], { light: 92 }],
       [16, "That evening, many more people are brought to Jesus. He heals everyone who is sick.", "hills_dusk", [
         ...touches(98, "sick_man_sitting_ill", 112, { by: 48, becomes: "sick_man_sitting_begging" }),

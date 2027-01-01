@@ -5,7 +5,7 @@
 // `starts` says where the first page of the older story starts now, when new pages come before it.
 import { backdrop } from "./picture-book.js";
 import { seenFrom } from "./camera.js";
-import { touches } from "./he-touches-them.js";
+import { getsUpAndServes, touches } from "./he-touches-them.js";
 import { elijahSeesRain, farmerWaits, homeAgain, seedGrows } from "./the-prophets.js";
 import { GROWING } from "./growing-books.js";
 import { WALK, asksTheReader, runsUp, sitsWithHim, takeAwayTheStone, tellsTheGoodNews, toEmmaus, toJerusalem } from "./along-the-way.js";
@@ -365,10 +365,12 @@ const MORE_SCENES = {
       [
         40,
         "Martha has so much to get ready! She hurries here and there with the food.",
-        "home_room_2",
+        "home_room",
         [
-          ["bread_on_table", 262, 62, { y: 196, loop: "" }],
-          ["martha_serving", 162, 112, { comes: -1 }],
+          ["mary_of_bethany_listening", 54, 74, { y: 166 }],
+          ["jesus_sitting_talking", 118, 88, { y: 168 }],
+          ["bread_on_table", 312, 62, { y: 196, loop: "" }],
+          ["martha_serving", 218, 116, { ...LEFT, y: 198, comes: 1 }],
         ],
       ],
       [
@@ -386,8 +388,9 @@ const MORE_SCENES = {
         "“Martha, Martha,” Jesus says, “you are worried and upset about many things. But only one thing is necessary.”",
         "home_room",
         [
-          ["jesus", 124, 120, { talks: true }],
-          ["martha_concerned", 238, 112, LEFT],
+          ["mary_of_bethany_listening", 58, 92],
+          ["jesus_sitting_talking", 144, 114, { talks: true }],
+          ["martha_concerned", 254, 112, LEFT],
         ],
         { light: 124 },
       ],
@@ -4101,15 +4104,14 @@ const MORE_SCENES = {
         "Jesus takes her hand and helps her up. The fever is gone! She gets up and starts to serve them.",
         "home_room",
         [
-          ["jesus", 106, 120],
-          ["old_woman_standing", 206, 106, { ...LEFT, hops: true }],
-          ["peter_open", 292, 110, LEFT],
+          ...getsUpAndServes(),
+          ["peter_open", 322, 110, LEFT],
         ],
       ],
       [
         33,
         "That evening the whole town comes to the door, and Jesus heals many sick people.",
-        "flat_roof_home",
+        "home_dusk",
         [
           ...touches(92, "sick_man_sitting_ill", 112, { by: 48, becomes: "sick_man_sitting_begging" }),
           ["young_woman_standing_gold", 252, 104, { ...LEFT, comes: 1 }],
@@ -5637,7 +5639,7 @@ const MORE_SCENES = {
       [
         16,
         "This man is from Samaria. People from Jesus’ land and people from Samaria did not usually get along, but he is the one who comes back to say thank You.",
-        "lake_dawn",
+        "hill_country_olive_fig_trees",
         [
           ["jesus", 120, 120],
           ["thankful_man_kneeling", 236, 100],
@@ -5647,7 +5649,7 @@ const MORE_SCENES = {
       [
         18,
         "“Was no one found except this foreigner to return and give glory to God?” Jesus asks.",
-        "lake_dawn",
+        "hill_country_olive_fig_trees",
         [
           ["peter_open", 52, 106],
           ["john_apostle", 110, 104],
@@ -5695,7 +5697,7 @@ const MORE_SCENES = {
         "ancient_city_street",
         [
           ["jesus", 120, 120, { talks: true, start: 4 }],
-          ["young_woman_worried_plum", 236, 108, { ...LEFT, bows: true }],
+          ["mother_kneels_plum", 232, 100, LEFT],
         ],
         { light: 120 },
       ],
