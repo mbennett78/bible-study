@@ -137,7 +137,7 @@ const margins = async () => {
     const y = height * 0.5;
     let b = await drag(width - 4, y);
     check(`${tag}: he sits in the right margin while reading`, b.r >= width - 1, JSON.stringify(b));
-    check(`${tag}: small there, off the words`, b.r - b.l <= 52, `${b.r - b.l}`);
+    check(`${tag}: small there, off the words`, b.r - b.l <= 60, `${b.r - b.l}`);
     // Put to rest while someone scrolls, he still doesn't fade into the border's picture.
     const front = await page.evaluate(
       ([x, y]) => {
@@ -235,7 +235,320 @@ const computer = async () => {
   await ctx.close();
 };
 
-await Promise.all([phone(), reading(), margins(), tablet(), computer()]);
+// Until someone moves him, his seat on Home is the top right edge of the Read the Bible card, off its
+// words and arrow. He scrolls with the card, and a place someone chose always wins.
+const seat = async () => {
+  for (const [tag, width, height, extra] of [
+    ["small phone", 320, 568, {}],
+    ["phone", 390, 844, {}],
+    ["phone, bigger Buddy", 390, 844, { buddySize: "big" }],
+    ["foldable open", 669, 951, {}],
+    ["foldable sideways", 867, 669, {}],
+    ["iPad", 774, 1080, {}],
+    ["computer", 1440, 900, {}],
+  ]) {
+    const { ctx, page, errors, box, drag } = await open(width, height, extra);
+    const sits = async () => {
+      const b = await box(),
+        legs = await box(".buddy .buddy-legs-sit"),
+        card = await box("#homeBooks");
+      return {
+        ok: Math.abs(legs.b - card.t) < 9 && legs.r < card.r && legs.l > card.l && b.r <= width && b.l >= 0,
+        legs,
+        card,
+      };
+    };
+    await page.evaluate(() => document.querySelector(".buddy").classList.add("sitting"));
+    let now = await sits();
+    check(`seat, ${tag}: on the edge of the Read the Bible card`, now.ok, JSON.stringify(now));
+    for (const q of ["#homeBooks strong", "#homeBooks small", "#homeBooks svg path"]) {
+      const t = await box(q);
+      check(`seat, ${tag}: off ${q}`, now.legs.b <= t.t || now.legs.l >= t.r, JSON.stringify(t));
+    }
+    await page.evaluate(() => {
+      document.body.style.paddingBottom = "900px";
+      scrollTo(0, 150);
+    });
+    await page.waitForTimeout(1300);
+    check(`seat, ${tag}: he scrolls with the card`, (await sits()).ok);
+    await page.evaluate(() => scrollTo(0, 0));
+    // Something above the card grows: he moves with it.
+    await page.evaluate(() => (document.querySelector("#homeView").firstElementChild.style.height = "480px"));
+    await page.waitForTimeout(700);
+    check(`seat, ${tag}: and moves when the card does`, (await sits()).ok);
+    await page.click(".tabbar [data-view=notes]");
+    await page.waitForTimeout(700);
+    const away = await box();
+    check(`seat, ${tag}: on other pages he's at his usual side`, away.b <= height && away.y > height * 0.4);
+    await page.click(".tabbar [data-view=home]");
+    await page.waitForTimeout(700);
+    check(`seat, ${tag}: back on Home, back in his seat`, (await sits()).ok);
+    // A button turns up right where he sits: he scoots over along the card, off it.
+    await page.evaluate(() => {
+      const c = document.querySelector("#homeBooks").getBoundingClientRect();
+      document
+        .querySelector("#homeView")
+        .insertAdjacentHTML(
+          "beforeend",
+          `<button id="inTheWay" style="position:fixed;width:60px;height:30px;padding:0;left:${c.right - 60}px;top:${c.top - 50}px">Hi</button>`,
+        );
+      dispatchEvent(new Event("resize"));
+    });
+    await page.waitForTimeout(1500);
+    const way = await box("#inTheWay"),
+      moved = await box();
+    now = await sits();
+    check(
+      `seat, ${tag}: in the way of something, he scoots over`,
+      now.ok && moved.r <= way.l,
+      JSON.stringify(moved),
+    );
+    await page.evaluate(() => {
+      document.querySelector("#inTheWay").remove();
+      dispatchEvent(new Event("resize"));
+    });
+    await page.waitForTimeout(1500);
+    const card = await box("#homeBooks"),
+      him = await box();
+    await page.touchscreen.tap(him.x, card.t + 12);
+    await page.waitForTimeout(500);
+    const opened = await page.evaluate(() => document.querySelector("dialog[open]")?.id || "");
+    check(
+      `seat, ${tag}: a tap on the card beside his feet opens the card`,
+      opened === "picker",
+      JSON.stringify({
+        opened,
+        him,
+        card,
+        hit: await page.evaluate(
+          ([x, y]) => document.elementFromPoint(x, y)?.outerHTML.slice(0, 90),
+          [him.x, card.t + 12],
+        ),
+      }),
+    );
+    await page.evaluate(() => document.querySelector("dialog[open]")?.close());
+    await page.waitForTimeout(300);
+    const put = await drag(width * 0.45, height * 0.6);
+    await page.reload();
+    await page.waitForTimeout(900);
+    const again = await box();
+    check(
+      `seat, ${tag}: moved, he stays where he's put next time`,
+      Math.abs(again.x - put.x) < 4 && Math.abs(again.y - put.y) < 4,
+      `${JSON.stringify(put)} ${JSON.stringify(again)}`,
+    );
+    check(`seat, ${tag}: no page errors`, !errors.length, errors.join(" | "));
+    await ctx.close();
+  }
+};
+
+// Until someone moves him, his place while reading is the top of the right margin: the empty end of the
+// open passages row, then the same spot over the page's edge once the toolbars slide away.
+const readingPlace = async () => {
+  for (const [tag, width, height, extra] of [
+    ["small phone", 320, 568, {}],
+    ["phone", 390, 844, {}],
+    ["phone, dark", 390, 844, { theme: "dark" }],
+    ["foldable closed", 430, 626, {}],
+    ["foldable open", 669, 951, { style: "woodland" }],
+    ["foldable sideways", 867, 669, {}],
+    ["phone sideways", 844, 390, {}],
+    ["iPad", 774, 1080, {}],
+    ["computer", 1440, 900, {}],
+  ]) {
+    const { ctx, page, errors, box, drag } = await open(width, height, extra);
+    await page.click(".tabbar [data-view=read]");
+    await page.waitForTimeout(1200);
+    // What he'd be covering: buttons in the header, and the tabs at the side. And is he solid, and whole?
+    const state = () =>
+      page.evaluate(() => {
+        const el = document.querySelector(".buddy"),
+          b = el.getBoundingClientRect(),
+          strip = document.querySelector("#passBar .pass-tabs").getBoundingClientRect();
+        const over = [...document.querySelectorAll(".topbar :is(button, a, select, input), .pull-tabs > *")]
+          .filter((t) => getComputedStyle(t).visibility === "visible" && getComputedStyle(t).opacity !== "0")
+          .filter((t) => {
+            const r = t.getBoundingClientRect(),
+              right = t.closest(".pass-tabs") ? Math.min(r.right, strip.right) : r.right;
+            return (
+              r.width &&
+              r.left < b.right - 3 &&
+              right > b.left + 3 &&
+              r.top < b.bottom - 3 &&
+              r.bottom > b.top + 3
+            );
+          })
+          .map((t) => t.textContent.trim() || t.ariaLabel);
+        const whole = b.left >= 0 && b.top >= 0 && b.right <= innerWidth && b.bottom <= innerHeight;
+        return {
+          ok: whole && !over.length && getComputedStyle(el).opacity === "1" && el.matches(".on-read"),
+          over,
+          cls: el.className,
+          x: b.x + b.width / 2,
+          y: b.y + b.height / 2,
+          w: b.width,
+        };
+      });
+    const scroll = async (by) => {
+      for (let i = 0; i < 12; i++) {
+        await page.evaluate((n) => scrollBy(0, n), by);
+        await page.waitForTimeout(30);
+      }
+      await page.waitForTimeout(700);
+    };
+    const first = await state();
+    check(`reading place, ${tag}: whole, solid and off every button`, first.ok, JSON.stringify(first));
+    if (width < 700) check(`reading place, ${tag}: at the top right`, first.x > width - 40 && first.y < 180);
+    await scroll(60);
+    const later = await state();
+    check(`reading place, ${tag}: so he is after scrolling down`, later.ok, JSON.stringify(later));
+    if (width < 700)
+      check(
+        `reading place, ${tag}: the same spot, a touch bigger`,
+        Math.abs(later.x - first.x) < 20 && Math.abs(later.y - first.y) < 25 && later.w >= 64,
+        JSON.stringify([first, later]),
+      );
+    await scroll(-20);
+    const back = await state();
+    check(`reading place, ${tag}: and when the toolbars come back`, back.ok, JSON.stringify(back));
+    // Several passages open: he leaves the row to them.
+    await page.evaluate(() => {
+      const row = document.querySelector("#passBar .pass-tabs"),
+        one = row.querySelector(".pt");
+      for (let i = 0; i < 9; i++) row.append(one.cloneNode(true));
+    });
+    await page.waitForTimeout(700);
+    const full = await state();
+    check(
+      `reading place, ${tag}: a full row is left to its passages`,
+      !full.over.length,
+      JSON.stringify(full),
+    );
+    await page.reload();
+    await page.waitForTimeout(900);
+    await page.click(".tabbar [data-view=read]");
+    await page.waitForTimeout(900);
+    // A tap on his face opens the chat, in words big enough to read.
+    const face = await box(".buddy .buddy-head");
+    await page.touchscreen.tap(face.x, face.y);
+    await page.waitForTimeout(900);
+    const chat = await box(".chat-sheet[open]").catch(() => null),
+      words = await page
+        .$eval(".chat-sheet[open] .chat-bubble", (e) => parseFloat(getComputedStyle(e).fontSize))
+        .catch(() => 0);
+    check(
+      `reading place, ${tag}: a tap on his face opens the chat, easy to read`,
+      chat && chat.l >= -1 && chat.r <= width + 1 && chat.t >= -1 && chat.b <= height + 1 && words >= 19,
+      JSON.stringify([chat, words]),
+    );
+    await page.reload();
+    await page.waitForTimeout(900);
+    // On other pages his bubble is big enough to read, and whole on the screen.
+    await page.evaluate(async () => {
+      const { buddy } = await import("/js/screens/buddy-visits.js");
+      buddy.ask(
+        "Have you gotten outside today? A short walk can be a good time to think about what you read.",
+        { label: "Yes, I have", line: "Good!" },
+        { label: "Not yet", line: "Okie!" },
+      );
+    });
+    await page.waitForTimeout(1500);
+    const say = await box(".buddy-say"),
+      size = await page.$eval(".buddy-say", (e) => parseFloat(getComputedStyle(e).fontSize));
+    check(
+      `reading place, ${tag}: his bubble is whole and easy to read`,
+      say.l >= 0 && say.t >= 0 && say.r <= width && say.b <= height && say.r > say.l && size >= 19,
+      JSON.stringify([say, size]),
+    );
+    await page.reload();
+    await page.waitForTimeout(900);
+    await page.click(".tabbar [data-view=read]");
+    await page.waitForTimeout(900);
+    // Moved, he stays there, closed and opened again too. Signing out sends him back to his usual place.
+    const put = await drag(width * 0.4, height * 0.62);
+    await page.reload();
+    await page.waitForTimeout(900);
+    await page.click(".tabbar [data-view=read]");
+    await page.waitForTimeout(900);
+    const again = await box();
+    check(
+      `reading place, ${tag}: moved, he stays where he's put`,
+      Math.abs(again.x - put.x) < 4 && Math.abs(again.y - put.y) < 4,
+      JSON.stringify([put, again]),
+    );
+    await page.evaluate(async () => (await import("/js/core/auth.js")).signOut());
+    await page.reload();
+    await page.waitForTimeout(900);
+    await page.click(".tabbar [data-view=read]");
+    await page.waitForTimeout(900);
+    const home = await state();
+    check(
+      `reading place, ${tag}: signed out and in, he's back in his usual place`,
+      home.ok,
+      JSON.stringify(home),
+    );
+    check(`reading place, ${tag}: no page errors`, !errors.length, errors.join(" | "));
+    await ctx.close();
+  }
+};
+
+// On the Bible study page he's off the studies' names and the About button, in his usual place and
+// when he was put at the edge on another page.
+const studyPage = async () => {
+  for (const [tag, width, height] of [
+    ["small phone", 320, 568],
+    ["phone", 390, 844],
+    ["foldable open", 669, 951],
+    ["foldable sideways", 867, 669],
+    ["iPad", 774, 1080],
+  ]) {
+    const { ctx, page, errors, drag } = await open(width, height);
+    // The words and small buttons under his drawing.
+    const covered = () =>
+      page.evaluate(() => {
+        const him = [...document.querySelectorAll(".buddy .buddy-head, .buddy .buddy-bubble")]
+          .filter((e) => getComputedStyle(e).display !== "none")
+          .map((e) => e.getBoundingClientRect())
+          .filter((r) => r.width);
+        const under = [];
+        const walk = document.createTreeWalker(document.querySelector("#view-path"), NodeFilter.SHOW_TEXT),
+          range = document.createRange();
+        while (walk.nextNode()) {
+          if (!walk.currentNode.data.trim()) continue;
+          range.selectNodeContents(walk.currentNode);
+          for (const q of range.getClientRects())
+            if (
+              him.some(
+                (h) => q.left < h.right && q.right > h.left && q.top < h.bottom - 2 && q.bottom > h.top + 2,
+              )
+            )
+              under.push(walk.currentNode.data.trim().slice(0, 30));
+        }
+        return under;
+      });
+    await page.click(".tabbar [data-view=path]");
+    await page.waitForTimeout(1200);
+    let words = await covered();
+    check(`Bible study, ${tag}: his usual place is off the words`, !words.length, words.join(" | "));
+    await page.evaluate(() => scrollTo(0, 130));
+    await page.waitForTimeout(1300);
+    words = await covered();
+    check(`Bible study, ${tag}: and after a little scrolling`, !words.length, words.join(" | "));
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.evaluate(() => document.querySelector(".tabbar [data-view=home]").click());
+    await page.waitForTimeout(900);
+    await drag(width - 3, height * 0.34);
+    await page.evaluate(() => document.querySelector(".tabbar [data-view=path]").click());
+    await page.waitForTimeout(1200);
+    words = await covered();
+    check(`Bible study, ${tag}: put at the edge, he's off the words`, !words.length, words.join(" | "));
+    check(`Bible study, ${tag}: no page errors`, !errors.length, errors.join(" | "));
+    if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/study-${width}.png` });
+    await ctx.close();
+  }
+};
+
+await Promise.all([seat(), readingPlace(), studyPage(), phone(), reading(), margins(), tablet(), computer()]);
 await browser.close();
 site.close();
 finish(null);

@@ -94,29 +94,34 @@ html { touch-action: pan-y; }
 /* iPad: Buddy rests in the side menu, below the buttons. Above the menu, so he can be picked up. */
 .buddy { z-index: 9; }
 .buddy-say { z-index: 10; }
-.buddy:is(.in-rail, .on-bar) {
+.buddy:is(.in-rail, .on-bar:not(.over-page)) {
   --surface: var(--page);
   --accent: var(--on-page);
   --accent-soft: color-mix(in srgb, var(--on-page) 18%, transparent);
 }
 .buddy.in-rail.visiting { transform: translateX(6px); }
 /* Put on a toolbar, he's small enough to leave the buttons in reach. He stays there while someone
-   reads, too, a little see-through once the bar has slid away. */
+   reads, too: a touch bigger and in the page's colors once the bar has slid out from under him. */
 html .buddy.on-bar.on-bar:not(.buddy-inline):not(.dragging) { width: 50px; height: 58px; opacity: 1; }
 /* On a computer the book list is part of the page, so put there he stands in front of it. */
 @media (min-width: 1000px) { body.margin-open:not(.ref-drawer-out) :is(.buddy.put, .buddy.put ~ .buddy-say) { z-index: 16; } }
-.buddy.on-bar .buddy-bubble, body[data-view="read"] .buddy.at-edge.put .buddy-bubble { display: none; }
+html .buddy.on-bar.over-page[data-bar="top"]:not(.buddy-inline):not(.dragging) { width: 64px; height: 76px; }
+.buddy:is(.on-bar, .on-read) .buddy-bubble, body:is([data-view="read"], [data-view="path"]) .buddy.at-edge.put .buddy-bubble { display: none; }
 .buddy.on-bar .buddy-pop { font-size: .8rem; }
-html body.bars-away .buddy.on-bar.on-bar:not(.dragging) { opacity: .75; }
-/* Put in a side margin while reading, he's small there too, to keep off the words. */
-body[data-view="read"] .buddy.at-edge.put:not(.buddy-inline):not(.dragging) { width: 50px; height: 58px; }
+/* Put in a side margin while reading, or on the Bible study page, he's small there too, to keep off the words. */
+body:is([data-view="read"], [data-view="path"]) .buddy.at-edge.put:not(.buddy-inline):not(.dragging) { width: 58px; height: 68px; }
 /* In front of the border there, never faded into it: solid, with a clean light outline all around like a
    sticker, so he shows on every look's picture. Picked up, he floats above everything on the page. */
 html body .buddy.at-edge.put:not(.buddy-inline):not(.dragging), html body .buddy.dragging { opacity: 1; }
-.buddy.at-edge.put, .buddy.dragging {
+.buddy.at-edge.put, .buddy.dragging, .buddy.on-read, .buddy.over-page {
   filter: drop-shadow(1.5px 0 0 var(--surface)) drop-shadow(-1.5px 0 0 var(--surface)) drop-shadow(0 1.5px 0 var(--surface)) drop-shadow(0 -1.5px 0 var(--surface)) drop-shadow(0 2px 3px rgb(0 0 0 / .45));
 }
 .buddy.dragging.dragging { z-index: 17; }
+/* His place while someone reads: the top of the right margin, solid and easy to find (placeOnRead). */
+html body .buddy.on-read.on-read:not(.buddy-inline):not(.dragging) { width: calc(var(--tall) / 1.18); height: var(--tall); opacity: 1; }
+.buddy.on-read:not(.dragging) { transition: top .25s ease, left .25s ease, width .25s ease, height .25s ease; }
+/* His own seat on Home, on the Read the Bible card: he scrolls with the page, under the toolbars. */
+.buddy.on-card { position: absolute; z-index: 4; margin-right: 0; }
 @media (pointer: coarse) { html.typing .buddy.on-bar[data-bar="bottom"] { visibility: hidden; } }
 .buddy-clear {
   position: fixed;
