@@ -10,9 +10,9 @@ import { BOOK_BY_ID } from "../core/books.js";
 import { esc } from "../core/dom.js";
 import { picTag, plainText } from "../core/richtext.js";
 import { store } from "../core/store.js";
-import { answersOn, keepAnswers } from "./devotional.js";
+import { keepAnswers, openAnswersOn } from "./devotional.js";
 import { loosePics } from "./entry-editor.js";
-import { journalLocked, notesLocked, openEntries, openLessons, unlockForm } from "./journal-lock.js";
+import { notesLocked, openEntries, openLessons, unlockForm } from "./journal-lock.js";
 import { KIND, NOTE_KINDS } from "./journal.js";
 import { fromKey, lessonParts, lessonText, nameOf, typedKey } from "./lesson-parts.js";
 import { defaultHeading } from "./my-notes.js";
@@ -57,7 +57,7 @@ function fromNote(id, pics) {
 // A devotional: its questions and reading, with whatever they wrote under each question.
 function fromDevotional(ref) {
   const d = devotionalAt(ref),
-    mine = journalLocked() ? [] : answersOn(ref);
+    mine = openAnswersOn(ref);
   const question = ({ about, ask }) => {
     const answer = mine.find((e) => e.title === ask)?.text;
     return words([about, `**${ask}**`, answer].filter(Boolean).join("\n"));

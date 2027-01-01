@@ -2,6 +2,7 @@
 import { authEnabled, checkPassword } from "../core/auth.js";
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
+import { answerStaysOpen } from "../core/study-sets.js";
 import { signedInUser } from "./account.js";
 import { NOTE_KINDS, renderDiaryToday, renderJournal, renderJournalList, setEditing } from "./journal.js";
 import { renderNotesList } from "./my-notes.js";
@@ -47,9 +48,13 @@ export const notesLocked = () => !unlocked && whatLocks().includes("notes");
 export const kindLocked = (kind) =>
   NOTE_KINDS.includes(kind) || kind === "lesson" ? notesLocked() : journalLocked();
 
+// Is this one entry waiting for the passcode? The part of a Bible study they're on now isn't, and neither is one
+// they chose to leave open.
+export const entryLocked = (e) => kindLocked(e.kind) && !(e.kind === "devotion" && answerStaysOpen(e));
+
 // Every entry that may be shown right now. Anything that lists, counts, searches or prints
 // entries uses this, so locked ones never slip out.
-export const openEntries = () => store.allEntries().filter((e) => e.kind !== "lesson" && !kindLocked(e.kind));
+export const openEntries = () => store.allEntries().filter((e) => e.kind !== "lesson" && !entryLocked(e));
 
 // Lessons for teaching are kept apart, so they never show among someone's own notes and journal entries.
 // The switch that locks notes locks them too.

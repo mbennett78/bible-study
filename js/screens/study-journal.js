@@ -4,14 +4,15 @@
 import { crossesScene, oliveSprig } from "../art/art.js";
 import { STUDY_BY_ID } from "../content/bible-studies.js";
 import { devotionalAt, loadParts, loadVoices, partKey, sceneFor } from "../content/devotionals.js";
-import { GROUP_STUDIES, groupAt } from "../content/reading-groups.js";
 import { $, esc } from "../core/dom.js";
 import { PATHS, PATH_BY_ID, PATH_ORDER, pathChapters } from "../core/paths.js";
 import { store } from "../core/store.js";
+import { findFirstSet, groupOf, setOf } from "../core/study-sets.js";
 import { answerHtml, hasAnswer } from "./answer-box.js";
 import { answerId, drawQuestions, keepAnswers, renderDevotional } from "./devotional.js";
 import { guideFor } from "./group-devotional.js";
-import { journalLocked, openEntries, unlockForm } from "./journal-lock.js";
+import { entryLocked, journalLocked, openEntries, unlockForm } from "./journal-lock.js";
+import { drawLockPart } from "./lock-part.js";
 import { fmtDate, keyRef } from "./my-reading.js";
 import { printPages } from "./printing.js";
 
@@ -23,8 +24,12 @@ const titleOf = (id) => PATH_BY_ID[id]?.title || TITLES[id];
 
 /* ----- Which journal an answer goes in, and where in it ----- */
 
-// Every answer that may be shown right now. None while the journal is locked.
+// Every answer that may be shown right now. While the journal is locked, that's the part of each study they're on
+// and any they chose to leave open.
 const answers = () => openEntries().filter((e) => e.kind === "devotion" && hasAnswer(e));
+
+// The ones waiting for the passcode.
+const lockedAnswers = () => store.allEntries().filter((e) => e.kind === "devotion" && entryLocked(e));
 
 // The journal an answer belongs in. Answers from before Dec 30, 2026 don't say which study they were for, so
 // those go by the part they answer, or by the study that chapter is checked off in. The one they're on comes first.
@@ -55,9 +60,7 @@ function pageOf(id, e) {
   }
   const at = keyRef(e.ref);
   if (id === OTHER) return { key: e.ref, order: 0, name: at.name, about: devotionalAt(e.ref)?.title || "" };
-  const end = Object.keys(GROUP_STUDIES[id]).find((x) => GROUP_STUDIES[id][x] === e.part);
-  const { book, chapter } = end ? keyRef(end) : at;
-  const group = groupAt(id, book, chapter),
+  const group = groupOf(id, e),
     guide = guideFor(group);
   return {
     key: `${group.book}.${group.last}`,
@@ -116,7 +119,7 @@ const pageHtml = (id, page, paper) => `<section class="sj-page">
         (e) =>
           `<li data-sj="${esc(e.id)}">${answerHtml(e)}<div class="sj-foot">${whenHtml(e, page)}${!paper && canChange(e) ? `<button type="button" class="quiet-link" data-sj-change aria-label="Change my answer: ${esc(e.title)}">✎ Change</button>` : ""}</div></li>`,
       )
-      .join("")}</ol></section>`;
+      .join("")}</ol>${paper ? "" : "<div data-sj-lock></div>"}</section>`;
 
 const roundsHtml = (id, rounds, paper) =>
   rounds
@@ -133,15 +136,40 @@ let showing = ""; // the journal that's open
 
 function draw() {
   const id = showing,
-    locked = journalLocked(),
-    rounds = locked ? [] : roundsOf(id);
+    rounds = roundsOf(id),
+    locked = lockedAnswers().some((e) => journalOf(e) === id);
   sheet.innerHTML = `<div class="ws-head"><h2>📓 ${esc(titleOf(id))}</h2><button type="button" class="ws-close" aria-label="Close">✕</button></div>
     ${rounds.length ? `<p class="muted">Your answers, in the order of the study.</p><button type="button" class="wr-print" data-sj-print>🖨 Print this journal</button>` : ""}
     <div class="sj-pages"${PATH_BY_ID[id] ? ` data-study="${id}"` : ""}>${roundsHtml(id, rounds)}</div>`;
-  if (locked) sheet.append(unlockForm("journal", draw));
+  sheet.querySelectorAll(".sj-page").forEach(drawLockLine);
+  if (locked && rounds.length) sheet.querySelector(".sj-pages").after(earlierLocked());
+  else if (locked) sheet.append(unlockForm("journal", draw));
   else if (!rounds.length)
     sheet.querySelector(".sj-pages").innerHTML =
       `<p class="empty">Nothing here yet. In this study, tap ＋ Write my answer under any question, and it's kept here for you.</p>`;
+}
+
+// Under each page: whether it locks or stays open, and the button to change that. A saved round has none.
+function drawLockLine(page) {
+  const list = [...page.querySelectorAll("[data-sj]")].map((li) => store.entry(li.dataset.sj));
+  if (list.some((e) => e.walk)) return;
+  const sets = [...new Map(list.map(setOf).map((set) => [`${set.study} ${set.at}`, set])).values()];
+  drawLockPart(page.querySelector("[data-sj-lock]"), sets, { finished: true, changed: draw });
+}
+
+// The button that stands in for the parts waiting for the passcode. Typing it once opens them all.
+function earlierLocked() {
+  const b = Object.assign(document.createElement("button"), {
+    type: "button",
+    className: "wr-locked",
+    textContent: "🔒 Your other answers in this study are locked. Tap to unlock them all.",
+  });
+  b.addEventListener("click", () => {
+    const pad = unlockForm("journal", draw);
+    b.replaceWith(pad);
+    pad.scrollIntoView({ block: "center" });
+  });
+  return b;
 }
 
 async function open(id) {
@@ -177,14 +205,17 @@ function print() {
 
 /* ----- On the Journal page ----- */
 
-// The row of study journals, each in its study's color, with how much is in it.
+// The row of study journals, each in its study's color, with how much is in it. While the journal is locked, only
+// the ones with something open to read are there.
 export async function drawStudyJournals() {
   await loadParts();
   const host = $("#studyJournals");
-  if (!host || journalLocked()) return;
+  if (!host) return;
   const count = {};
   for (const e of answers()) count[journalOf(e)] = (count[journalOf(e)] || 0) + 1;
-  const ids = [...PATH_ORDER, ...[SHORT, OTHER].filter((id) => count[id])];
+  const shut = journalLocked(),
+    ids = [...PATH_ORDER, SHORT, OTHER].filter((id) => count[id] || (!shut && PATH_BY_ID[id]));
+  host.hidden = !ids.length;
   const how = (n) => (n ? `${n} answer${n === 1 ? "" : "s"}` : "Nothing yet");
   host.innerHTML = `<h2>My Bible study journals</h2>
     <div class="sj-list">${ids
@@ -197,6 +228,7 @@ export async function drawStudyJournals() {
 
 // Adds the window to the page, and connects every button that opens a study's journal. Runs once, at the start.
 export function initStudyJournals() {
+  findFirstSet();
   sheet.className = "word-sheet written-sheet study-journal";
   sheet.setAttribute("aria-label", "Bible study journal");
   document.body.append(sheet);

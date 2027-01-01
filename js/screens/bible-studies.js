@@ -9,8 +9,15 @@ import { esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 import { shownLook } from "./appearance.js";
 import { answerHtml } from "./answer-box.js";
-import { answersOn, drawQuestions, isFinished, keepAnswers, setFinished } from "./devotional.js";
-import { journalLocked, unlockForm } from "./journal-lock.js";
+import {
+  drawQuestions,
+  isFinished,
+  keepAnswers,
+  openAnswersOn,
+  setFinished,
+  someLocked,
+} from "./devotional.js";
+import { entryLocked, unlockForm } from "./journal-lock.js";
 import { fmtDate } from "./my-reading.js";
 import { goPassage } from "./open-passages.js";
 import { renderPath } from "./study-paths.js";
@@ -143,14 +150,13 @@ const savedRounds = (id) =>
 // Everything written in this round, or in a saved one ("walk"), each under its question. The journal passcode
 // covers it.
 function answersHtml(s, title, walk) {
-  if (journalLocked()) return "";
-  const kept = walk ? store.allEntries().filter((e) => e.walk === walk) : [];
+  const kept = walk ? store.allEntries().filter((e) => e.walk === walk && !entryLocked(e)) : [];
   const written = s.sessions
     .map((x, i) => {
       const ref = refOf(s.id, i + 1);
       return {
         name: `Session ${i + 1}: ${x.title}`,
-        answers: walk ? kept.filter((e) => e.part === ref).reverse() : answersOn(ref),
+        answers: walk ? kept.filter((e) => e.part === ref).reverse() : openAnswersOn(ref),
       };
     })
     .filter((x) => x.answers.length);
@@ -186,7 +192,7 @@ function drawSession(view, id, n) {
   view
     .querySelectorAll("[data-bs-deeper]")
     .forEach((host) => drawQuestions(host, ref, [x.deeper[host.dataset.bsDeeper]]));
-  if (journalLocked() && answersOn(ref).length)
+  if (someLocked(ref))
     view.querySelector("[data-bs-ask]").prepend(unlockForm("journal", () => drawSession(view, id, n)));
   // Reading a passage, and coming back to this session.
   const goRead = ({ at, verses }) => {
