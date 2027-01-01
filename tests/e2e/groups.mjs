@@ -77,15 +77,13 @@ try {
       "in the middle of a group: Quick check, and a line saying when the questions come",
       (await page.isVisible("#triviaBtn")) &&
         !(await page.isVisible("#devotionBox")) &&
-        /Genesis 1–4 go together\. Questions come after chapter 4\./.test(
-          await page.textContent("#groupLine"),
-        ),
+        /Comes after chapter 4\./.test(await page.textContent("#groupLine")),
     );
     await page.go("GEN", 4);
     says(
       "after its last chapter the card has the group's questions",
       !(await page.isVisible("#groupLine")) &&
-        /Genesis 1–4: 6 questions/.test(await page.textContent("#devotionHint")),
+        /^6 questions\. It connects/.test(await page.textContent("#devotionHint")),
     );
     await page.click('[data-readmode="plain"]');
     await page.waitForTimeout(500);
@@ -123,7 +121,7 @@ try {
     await page.go("ISA", 5);
     says(
       "a group without a study asks about its chapters",
-      /Isaiah 1–5: \d questions/.test(await page.textContent("#devotionHint")) &&
+      /^\d questions/.test(await page.textContent("#devotionHint")) &&
         !(await page.evaluate(() => document.querySelector("#devotionBox").open)),
     );
     await page.click("#devotionBox > summary");
@@ -187,11 +185,11 @@ try {
       blue = await color();
     const card = await page.evaluate(() => ({
       study: document.querySelector("#devotionBox").dataset.study,
-      hint: document.querySelector("#devotionHint").textContent,
+      box: document.querySelector("#checkTitle").textContent,
     }));
     check(
       "the devotional wears its study's color and name",
-      card.study === "themes" && card.hint.startsWith("Body, Heart, Mind and Soul · Genesis"),
+      card.study === "themes" && /^Bible study: Body, Heart, Mind and SoulCovers Genesis/.test(card.box),
       JSON.stringify(card),
     );
     await page.click("#devotionBox > summary");

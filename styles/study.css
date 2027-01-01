@@ -9,7 +9,7 @@
 @supports (overflow: clip) { .tool-group { min-width: 0; overflow: clip; } }
 .tool-group > .tool-card { border: 0; border-radius: 0; }
 .tool-group > .tool-card ~ .tool-card { border-top: 1px solid var(--line); }
-body.hide-trivia.hide-devotional .tool-group.is-check { display: none; }
+body.hide-trivia.hide-devotional .tool-group.is-check:not([data-study]) { display: none; }
 /* Small buttons to pick from; an odd one out fills its row */
 .picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px; }
 .picks > :last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -1329,10 +1329,24 @@ body.split-side[data-view="read"] main { max-width: none; margin-right: var(--sp
 #devotionBox[hidden] { display: none; }
 #devotionBox[data-study] { border-left: 6px solid var(--st) !important; }
 #devotionBox[data-study] .tool-icon { background: var(--st); }
-/* On a study path: which chapters go together, and when their questions come. */
-.group-line { display: flex; gap: 10px; margin: 0; padding: 4px 6px; color: var(--muted); font-size: .95rem; line-height: 1.45; }
-.group-line[hidden] { display: none; }
-.group-line strong { color: var(--text); }
+/* On a study, the box under a chapter takes the study's color and says what it covers. */
+#checkBox[data-study] { --tone: var(--st); }
+#checkBox[data-study] > .ref-group { background: var(--st); color: #fff; }
+#checkBox[data-study] > .ref-group small { display: block; }
+/* Before the group's last chapter: when the devotional comes, and what it's for. */
+.group-line { display: flex; align-items: center; gap: 10px; margin: 0; padding: 11px 16px; border-top: 1px solid var(--line); line-height: 1.4; }
+.group-line[hidden], .sb-progress[hidden] { display: none; }
+.group-line strong, .group-line small { display: block; }
+.group-line small { color: var(--muted); font-size: .82rem; }
+.group-line .tool-icon { opacity: .6; }
+.sb-progress { padding: 12px 16px 6px; border-top: 1px solid var(--line); }
+.sb-progress p { margin: 0 0 8px; }
+.sb-progress small { display: block; color: var(--muted); font-size: .9rem; }
+.sb-chapters { display: flex; flex-wrap: wrap; gap: 8px; }
+.sb-chapters button { display: flex; align-items: center; gap: 8px; min-width: 64px; min-height: 48px; padding: 6px 12px; border: 2px solid var(--st); border-radius: 12px; background: none; color: var(--text); font: 700 1.05rem var(--sans); cursor: pointer; }
+.sb-chapters span { width: 20px; height: 20px; border: 2px solid currentColor; border-radius: 5px; font-size: .85rem; line-height: 16px; text-align: center; }
+.sb-chapters [aria-pressed="true"] { background: var(--st); color: #fff; }
+.sb-chapters .is-open { outline: 2px solid var(--st); outline-offset: 2px; }
 .dg-chapter { margin: 18px 0 2px; font-family: var(--serif); font-size: 1.15em; }
 /* Soft yellow once started, soft green when finished, and no color before that. !important because the
    dark looks give every card a paper of its own (looks.css). */

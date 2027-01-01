@@ -245,6 +245,7 @@ const FILES = [
   "js/screens/story-picture.js",
   "js/screens/story-voice.js",
   "js/screens/strongs.js",
+  "js/screens/study-box.js",
   "js/screens/study-devotionals.js",
   "js/screens/study-journal.js",
   "js/screens/study-paths.js",

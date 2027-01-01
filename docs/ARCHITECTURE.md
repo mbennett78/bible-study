@@ -60,6 +60,7 @@
 | `js/content/part-devotionals.js`, `js/screens/study-devotionals.js` | One devotional for each part of the four studies, answered on the Bible study page, and "My answers in this study" |
 | `js/screens/answer-box.js` | The box for one answer under a question: typed or by hand, also while the journal is locked |
 | `js/screens/lock-part.js` | After finishing a part of a study: lock it with the journal passcode, or leave it open |
+| `js/screens/study-box.js` | The Bible study box under a chapter: what it covers, its two parts, and progress to check off |
 | `js/screens/study-journal.js` | A journal for each Bible study, gathered from those answers, to read, change or print |
 | `js/screens/split-writing.js` | Writing notes and journal entries in the split screen |
 | `js/content/verse-notes.js`, `js/verses/` | Verse-by-verse notes and views, one file per book, loaded on demand |

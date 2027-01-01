@@ -32,7 +32,9 @@ export function updateTriviaHint() {
   const { book, chapter } = store.get("last");
   $("#triviaBtn").classList.remove("glow");
   const ready = CHECK_BOOKS.has(book) || planRound({ isRead: isReadKey, current: { book, chapter } }).total;
-  $("#triviaHint").textContent = "A few questions on what you just read";
+  $("#triviaHint").textContent = store.get("activePath")
+    ? "Checks what you remember, after every chapter"
+    : "A few questions on what you just read";
   // No questions on this chapter yet: leave the card out rather than promise it.
   $("#triviaBtn").classList.toggle("no-check", !ready);
 }
