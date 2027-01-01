@@ -2,15 +2,15 @@
 // questions on all of them, instead of questions after every chapter.
 //
 // ENDS lists the last chapter of each group, book by book. The breaks follow the story, so groups aren't all the
-// same size: usually three or four chapters, and never more than five (tests/unit/groups.test.js checks). A new part of a path always starts a new group too.
+// same size: usually three or four chapters, and never more than five (tests/unit/groups.test.js checks), except Numbers 31 to 36, which are mostly lists. The laws in Leviticus, Numbers and Deuteronomy go in bigger groups than the stories do. A new part of a path always starts a new group too.
 import { BOOK_BY_ID } from "../core/books.js";
 import { pathChapters } from "../core/paths.js";
 
 const ENDS = {
   GEN: [4, 9, 11, 14, 18, 22, 25, 28, 31, 36, 41, 45, 50],
   EXO: [4, 7, 11, 15, 18, 20, 24, 27, 31, 34, 37, 40],
-  LEV: [3, 7, 10, 15, 17, 20, 25, 27],
-  NUM: [4, 9, 12, 14, 17, 21, 25, 30, 33, 36],
+  LEV: [3, 7, 10, 15, 20, 25, 27],
+  NUM: [4, 9, 14, 19, 21, 25, 30, 36],
   DEU: [4, 7, 11, 16, 21, 26, 30, 34],
   JOS: [2, 5, 8, 12, 15, 19, 22, 24],
   JDG: [3, 5, 8, 12, 16, 21],
@@ -81,7 +81,6 @@ export const CUT_FROM = {
   "EXO.27": 31,
   "EXO.37": 40,
   "LEV.3": 7,
-  "NUM.33": 36,
   "JOS.15": 19,
   "1CH.5": 9,
   "1CH.24": 27,
@@ -137,6 +136,10 @@ export const GROUP_STUDIES = {
     "LUK.21": "part:jesus",
   },
 };
+
+// The chapters with a devotional on just one passage, on each path: js/content/closer-looks.js.
+const CLOSER_LOOKS = { themes: ["MAT.5"] };
+export const hasCloserLook = (pathId, ref) => Boolean(CLOSER_LOOKS[pathId]?.includes(ref));
 
 const made = {}; // each path's groups, once worked out: "GEN.2" -> its group
 

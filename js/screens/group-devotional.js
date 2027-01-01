@@ -1,11 +1,18 @@
 // The questions after a group of chapters. Someone on a study path reads, say, Genesis 1 to 4, and the
-// Devotional card waits until chapter 4. Then it holds four to eight questions on what they've just read: the
+// Devotional card waits until chapter 4. Then it holds three to eight questions on what they've just read: the
 // study written for that group, if it has one, and a question or two from each chapter's own devotional.
 //
 // Every answer is kept with the chapter or the study its question came from, just as it always was. So answers
 // written before there were groups are still here, and starting a study over finds them all.
-import { devotionalAt, devotionalFor, sceneFor, studyGuide, voiceFor } from "../content/devotionals.js";
-import { CUT_FROM, CUT_ON, groupAt } from "../content/reading-groups.js";
+import {
+  closerLooks,
+  devotionalAt,
+  devotionalFor,
+  sceneFor,
+  studyGuide,
+  voiceFor,
+} from "../content/devotionals.js";
+import { CUT_FROM, CUT_ON, groupAt, hasCloserLook } from "../content/reading-groups.js";
 import { esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 import {
@@ -145,6 +152,9 @@ function drawEarlier(box, group, onChange) {
     now = new Set([
       ...pick(group).flatMap((p) => p.questions.map((q) => q.ask)),
       ...asksOf(voice).map(([, ask]) => ask),
+      ...group.chapters.flatMap((c) =>
+        closerLooks(group.path, `${group.book}.${c}`).flatMap((look) => look.asks.map(([, ask]) => ask)),
+      ),
     ]);
   for (const chapter of group.chapters) {
     const ref = `${group.book}.${chapter}`,
@@ -159,6 +169,85 @@ function drawEarlier(box, group, onChange) {
       onChange,
     );
     box.append(part);
+  }
+}
+
+/* ----- Short devotionals on one passage, under the chapter it's in ----- */
+
+// The path someone is on, if this chapter has any there.
+export function lookHere(book, chapter) {
+  const path = store.get("activePath");
+  return path && hasCloserLook(path, `${book}.${chapter}`) ? path : null;
+}
+
+// Each has its own mark, so it never finishes another one, the chapter's devotional or the group's.
+const lookMark = (path, ref, look) => `dv-look-${path}-${ref}-${look.id}-marks`;
+
+function lookStatus(path, ref, look) {
+  const { done } = store.entry(lookMark(path, ref, look)) || {},
+    handled = look.asks.map(([, ask]) => isHandled(ref, ask));
+  if (done || (done !== false && handled.every(Boolean))) return "done";
+  return handled.some(Boolean) ? "started" : "";
+}
+
+// All of a chapter's together: its status, and a line that says what is there.
+export function looksLine(path, ref) {
+  const looks = closerLooks(path, ref),
+    states = looks.map((look) => lookStatus(path, ref, look)),
+    done = states.filter((x) => x === "done").length,
+    names = looks.map((look) => look.name).join(", ");
+  if (looks.length && done === looks.length) return { status: "done", line: `${names} · Finished ✓` };
+  const status = states.some(Boolean) ? "started" : "";
+  if (looks.length > 1)
+    return { status, line: `${looks.length} short ones: ${names}${done ? ` · ${done} finished` : ""}` };
+  return {
+    status,
+    line: `${names} · ${status ? "Started" : `${looks[0]?.asks.length} questions to think about`}`,
+  };
+}
+
+// Draws one, with a button to finish. Its answers are kept with the chapter.
+function drawLook(host, path, ref, look, onChange) {
+  host.innerHTML = `<div class="dv-study dv-focus"></div><div class="dv-end"></div>`;
+  const end = host.lastElementChild;
+  const showEnd = () => {
+    const done = lookStatus(path, ref, look) === "done";
+    end.innerHTML = done
+      ? `<p class="dv-done" role="status"><b>✓ Finished</b><button type="button">↩ Undo</button></p>`
+      : `<button type="button" class="dv-finish">✓ I've finished this one</button>`;
+    end.querySelector("button").addEventListener("click", () => {
+      keepAnswers();
+      store.saveEntry(lookMark(path, ref, look), { kind: "devotion", ref, study: path, done: !done });
+      changed();
+    });
+  };
+  const changed = () => {
+    showEnd();
+    onChange();
+  };
+  drawGuide(host.firstElementChild, ref, look, changed);
+  showEnd();
+}
+
+// Draws a chapter's short devotionals. One alone lies open. Several are folded to a line each, with a ✓ when finished.
+export function drawLooks(host, path, ref, { onChange = () => {}, fold = false } = {}) {
+  const looks = closerLooks(path, ref);
+  host.innerHTML = "";
+  for (const look of looks) {
+    if (looks.length === 1 && !fold) return drawLook(host, path, ref, look, onChange);
+    const row = document.createElement("details");
+    row.className = "dv-extra";
+    row.innerHTML = "<summary></summary><div></div>";
+    const name = () => {
+      const done = lookStatus(path, ref, look) === "done";
+      row.firstElementChild.textContent = `Devotional: ${look.name}${done ? " ✓" : ""}`;
+    };
+    drawLook(row.lastElementChild, path, ref, look, () => {
+      name();
+      onChange();
+    });
+    name();
+    host.append(row);
   }
 }
 
@@ -204,6 +293,7 @@ export function drawGroup(host, group, { card = true, onChange, onCheck, onClose
   }
     ${sceneHtml(group)}
     ${bodyHtml(group)}
+    <div class="dg-look"></div>
     ${group.study ? "" : `<div class="dg-end"></div>`}`;
   host.querySelector("[data-dg=check]")?.addEventListener("click", onCheck);
   host.querySelector("[data-dg=close]")?.addEventListener("click", onClose);
@@ -229,5 +319,7 @@ export function drawGroup(host, group, { card = true, onChange, onCheck, onClose
   else drawVoice(host.querySelector(".dg-voice"), group, changed);
   drawPicked(host.querySelector(".dg-picked"), group, changed);
   drawEarlier(host.querySelector(".dg-earlier"), group, changed);
+  // Passages in the last chapter with a devotional of their own wait folded, below the group's.
+  drawLooks(host.querySelector(".dg-look"), group.path, `${group.book}.${group.last}`, { fold: true });
   showEnd();
 }
