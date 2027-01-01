@@ -91,7 +91,8 @@ export function updatePathBits() {
   btn.dataset.study = pathId;
   banner.innerHTML = `<small>Bible study: ${esc(p.title)} · Part ${list[i].stage + 1}: ${esc(p.stages[list[i].stage].title)}</small>${sectionHtml(groupAt(pathId, book, chapter), chapter)}<span class="pb-go">My path ›</span>`;
   const next = list[i + 1];
-  btn.hidden = !next;
+  // Only when the study jumps somewhere else: within a book, "Next chapter" above already goes there.
+  btn.hidden = !next || (next.book === book && next.chapter === chapter + 1);
   if (next) {
     btn.textContent = `Next in your Bible study: ${BOOK_BY_ID[next.book].name} ${next.chapter} ›`;
     btn.onclick = () => openChapter(next.book, next.chapter);
@@ -273,12 +274,6 @@ export function renderPath(justDone = null) {
     store.set("pathStarted", { ...(store.get("pathStarted") || {}), [active]: new Date().toISOString() }); // brought in without a start date
   const plan = store.get("yearPace") ? todayPlan(active) : null;
   const started = store.get("pathStarted")[active];
-  const days = Math.floor((Date.now() - new Date(started)) / 86400000); // whole days since starting
-  const yearPace = Math.floor((days / 365) * list.length);
-  const paceText =
-    done >= yearPace
-      ? "You're on pace to finish within a year."
-      : `${yearPace - done} chapters behind a one-year pace. No pressure: go at your own pace.`;
   // The chapter they checked off last, to remind them where they were.
   const [lastKey] =
     Object.entries(store.get("pathRead")[active] || {}).sort((a, b) => (a[1] < b[1] ? 1 : -1))[0] || [];
@@ -352,7 +347,7 @@ export function renderPath(justDone = null) {
       .join("")}</div>
     ${myBibleCardHtml()}
     ${next ? `<button class="sn-helps" id="pathHelps"><span aria-hidden="true">📚</span> Reference &amp; Resources for ${esc(BOOK_BY_ID[next.book].name)} ${next.chapter}</button>` : ""}
-    <p class="path-note">${plan ? esc(plan.note) : paceText} Started ${fmtDate(started)}.</p>
+    <p class="path-note">${plan ? esc(plan.note) : "Go at your own pace. There's no deadline."} Started ${fmtDate(started)}.</p>
     <p class="path-note">${esc(p.note)}</p>
     <div class="walk-again"><button class="small" id="walkAgain">Save this study and start over</button></div>
     <div id="walkConfirm"></div>
@@ -448,8 +443,9 @@ const DAY = 86400000;
 // Did this happen today?
 const isToday = (iso) => iso && new Date(iso).toDateString() === new Date().toDateString();
 
-// Spreads the chapters still unread over the days left in the year. If you fall
-// behind, the daily amount grows a little; if you read ahead, it shrinks.
+// Spreads the chapters still unread over the days left in the year, but never asks for more than
+// MOST_A_DAY. After a break the finish date moves instead, so nobody comes back to a pile of reading.
+const MOST_A_DAY = 4;
 export function todayPlan(pathId) {
   const list = pathChapters(pathId);
   const reads = store.get("pathRead")[pathId] || {};
@@ -459,19 +455,16 @@ export function todayPlan(pathId) {
     started = Date.now();
     store.set("pathStarted", { ...(store.get("pathStarted") || {}), [pathId]: new Date().toISOString() });
   }
-  const end = started + 365 * DAY;
-  const daysLeft = Math.max(1, Math.ceil((end - Date.now()) / DAY));
+  const daysLeft = Math.max(1, Math.ceil((started + 365 * DAY - Date.now()) / DAY));
   const readToday = Object.values(reads).filter(isToday).length;
   const unread = list.filter((c) => !reads[`${c.book}.${c.chapter}`]);
   const remainingAtStart = unread.length + readToday;
-  const perDay = Math.max(1, Math.ceil(remainingAtStart / daysLeft));
+  const perDay = Math.min(MOST_A_DAY, Math.max(1, Math.ceil(remainingAtStart / daysLeft)));
+  const end = Date.now() + Math.max(daysLeft, Math.ceil(remainingAtStart / perDay)) * DAY;
   const left = Math.max(0, perDay - readToday);
   const chunk = unread.slice(0, left);
   const label = chunk.length ? describeRun(chunk) : "";
-  const note =
-    Date.now() > end
-      ? ` Your year is up, and that's fine: ${unread.length} chapters to go.`
-      : ` About ${perDay} chapter${perDay === 1 ? "" : "s"} a day finishes this study by ${fmtDate(new Date(end).toISOString())}.`;
+  const note = ` About ${perDay} chapter${perDay === 1 ? "" : "s"} a day finishes this study by ${fmtDate(new Date(end).toISOString())}. Slower is fine, too.`;
   return { left, label, note, perDay };
 }
 

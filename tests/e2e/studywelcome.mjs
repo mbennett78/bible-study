@@ -47,8 +47,26 @@ try {
     ["iPad", { width: 774, height: 1000 }],
   ]) {
     const says = (what, ok, detail) => check(`${label}: ${what}`, ok, detail);
-    // Someone already on a study.
+    // Someone back after a long break: no pile of reading, and no word about being behind.
     let page = await open(viewport, {
+      activePath: "general",
+      studyWelcomed: { general: "2099" },
+      pathStarted: { general: new Date(Date.now() - 300 * 86400000).toISOString() },
+      pathRead: { general: { "GEN.1": DAY } },
+      read: { "GEN.1": DAY },
+    });
+    await page.view("path");
+    const back = await page.textContent("#view-path");
+    says(
+      "after a long break they pick up where they were, at the same gentle pace",
+      /Today's reading: Genesis 2–5/.test(back) &&
+        /About 4 chapters a day finishes/.test(back) &&
+        !/behind|year is up/i.test(back),
+      back.slice(0, 900),
+    );
+    await page.context().close();
+    // Someone already on a study.
+    page = await open(viewport, {
       activePath: "general",
       pathStarted: { general: DAY },
       pathRead: { general: { "GEN.1": DAY } },
@@ -98,6 +116,11 @@ try {
 
     // Reading: where they are, and one tap to the path.
     await page.click("#continuePath");
+    await page.waitForTimeout(500);
+    says(
+      "one Next button, not two that go to the same chapter",
+      (await page.isVisible("#nextCh2")) && !(await page.isVisible("#nextInPath")),
+    );
     await page.waitForTimeout(700);
     const line = await page.textContent("#pathBanner");
     says(
