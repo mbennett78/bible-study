@@ -5398,7 +5398,7 @@ const OLD_TESTAMENT = {
         27,
         "Ahab is very sorry. God sees it, and holds back the trouble for a time.",
         "stone_hall",
-        [["king_red_sad", 180, 120, { ...cries, bows: true }]],
+        [["king_red_kneeling", 180, 120, { ...cries, bows: true }]],
       ],
     ],
   ],
@@ -7125,7 +7125,7 @@ const OLD_TESTAMENT = {
       [
         10,
         "The builders lay the first stones of the new temple. The priests blow trumpets, and everyone sings that God is good.",
-        "hills_dusk",
+        "green_pasture",
         [
           ["priest_trumpet", 100, 104, { y: 176, shade: false }],
           ["elder_red", 42, 110, { talks: true }],
@@ -7138,9 +7138,9 @@ const OLD_TESTAMENT = {
       [
         12,
         "Some old people remember the first temple, and they cry. Others shout for joy, and you cannot tell one sound from the other.",
-        "hills_dusk",
+        "green_pasture",
         [
-          ["old_man_worried", 72, 108, { mood: "cry" }],
+          ["old_woman_grieving", 72, 108, { mood: "cry" }],
           ["elder_red_sad", 136, 108, { ...cries, bows: true }],
           ["temple_foundation", 212, 150, { loop: "" }],
           ["young_man_joyful_rust", 288, 108, { ...LEFT, hops: true }],
@@ -7158,7 +7158,7 @@ const OLD_TESTAMENT = {
         "Enemies of God’s people hear about the new temple. They ask to help build it, but the leaders tell them no.",
         "hills_dusk",
         [
-          ["elder_red", 74, 114, { talks: true, start: 4 }],
+          ["elder_red_sad", 74, 114, { talks: true, start: 4 }],
           ["temple_foundation", 170, 150, { loop: "" }],
           ["man_blue", 246, 110, { ...LEFT, comes: 1 }],
           ["man_green", 308, 108, { ...LEFT, comes: 1 }],
@@ -7193,7 +7193,7 @@ const OLD_TESTAMENT = {
       [
         1,
         "Then God sends two prophets, Haggai and Zechariah. They tell the people to begin again, and they help them.",
-        "hills_dusk",
+        "green_pasture",
         [
           ["elder_red", 66, 114, { talks: true }],
           ["temple_foundation", 176, 150, { loop: "" }],
@@ -7205,7 +7205,7 @@ const OLD_TESTAMENT = {
       [
         3,
         "The governor asks who told them they could build. He writes to King Darius to find out.",
-        "hills_dusk",
+        "green_pasture",
         [
           ["man_blue", 62, 112, { talks: true }],
           ["temple_half_built", 180, 150, { loop: "" }],
@@ -7215,7 +7215,7 @@ const OLD_TESTAMENT = {
       [
         5,
         "God is watching over them. So they keep on building while they wait for the king’s answer.",
-        "hills_dusk",
+        "green_pasture",
         [
           ["carries_stone_rust", 78, 108, { comes: -1 }],
           ["temple_half_built", 180, 150, { loop: "" }],
@@ -7242,7 +7242,7 @@ const OLD_TESTAMENT = {
       [
         6,
         "So the king says to let them work. He even pays for it!",
-        "hills_dusk",
+        "green_pasture",
         [
           ["man_green", 92, 110, { bows: true }],
           ["temple_half_built", 172, 150, { loop: "" }],
