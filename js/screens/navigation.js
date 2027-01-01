@@ -465,6 +465,20 @@ export function initNavigation() {
   ["gesturestart", "gesturechange"].forEach((t) =>
     document.addEventListener(t, (e) => e.preventDefault(), { passive: false }),
   );
+  // A computer's trackpad pinch arrives as a wheel with ctrlKey while no Ctrl key is down. Ctrl and the wheel
+  // still change the browser's own text size, and a page already zoomed in can be pinched back out.
+  let ctrlDown = false;
+  ["keydown", "keyup"].forEach((t) => addEventListener(t, (e) => (ctrlDown = e.ctrlKey), true));
+  addEventListener("blur", () => (ctrlDown = false));
+  addEventListener(
+    "wheel",
+    (e) => {
+      const pinch = e.ctrlKey && !ctrlDown && Math.abs(e.deltaY) < 50, // a mouse wheel's steps are bigger
+        zoomedIn = window.visualViewport?.scale > 1;
+      if (pinch && !(zoomedIn && e.deltaY > 0)) e.preventDefault();
+    },
+    { passive: false },
+  );
   // If the page was ever left zoomed or slid sideways, put it back.
   addEventListener("orientationchange", () =>
     setTimeout(() => {

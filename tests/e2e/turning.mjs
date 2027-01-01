@@ -135,6 +135,49 @@ try {
       turn(device, shapes, "classic", 100),
       turn(device, shapes, "classic", 125),
     ]);
+  // Home on a folding phone: nothing on the page may hang past the screen, or the phone widens the page and the
+  // toolbars slide out of place. It has to hold at once, before anything is measured again.
+  const phone = await browser.newContext({
+    viewport: { width: 669, height: 951 },
+    isMobile: true,
+    hasTouch: true,
+    serviceWorkers: "block",
+  });
+  await phone.route(/js\/config\.js/, (r) =>
+    r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }),
+  );
+  await phone.addInitScript(
+    (s) => localStorage.setItem("bible-study:v1", s),
+    JSON.stringify({
+      setup: { done: true, look: true },
+      tourSeen: true,
+      buddyMet: true,
+      lookPicked: true,
+      welcomedBack: true,
+      style: "woodland",
+    }),
+  );
+  const home = await phone.newPage();
+  await home.goto(site.url);
+  await home.waitForSelector(".buddy.on-card");
+  for (const [width, height] of [
+    [466, 669],
+    [867, 669],
+    [466, 669],
+  ]) {
+    await home.setViewportSize({ width, height });
+    const now = await home.evaluate(() => ({
+      wide: innerWidth,
+      bar: Math.round(document.querySelector(".tabbar").getBoundingClientRect().bottom),
+    }));
+    check(
+      `Home folded to ${width} x ${height}: the page and its toolbar fit the screen`,
+      now.wide === width && now.bar === height,
+      JSON.stringify(now),
+    );
+    await home.waitForTimeout(700);
+  }
+  await phone.close();
 } catch (e) {
   stopped = e;
 }
