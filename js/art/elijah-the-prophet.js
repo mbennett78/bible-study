@@ -1,6 +1,6 @@
 // Elijah (1 Kings 17 to 19 and 2 Kings 2): the ravens, the widow's flour, fire on Mount Carmel, the still, small voice,
 // and the chariot of fire.
-import { backdrop, changes, paint, put, someone, storybook, together } from "./picture-book.js";
+import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { flying, foam, fromTo, MOMENT, onFoot, puff, shaking, splash, timeline, walking } from "./real-motion.js";
 import { seenFrom } from "./camera.js";
 import { altar, beam, crowd, rain, shadow, shine, prop } from "./scenery.js";
