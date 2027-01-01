@@ -75,6 +75,9 @@ try {
         };
       });
     const tabTop = await page.$eval(".tabbar", (t) => t.getBoundingClientRect().top);
+    // On Home he has a seat on the Read the Bible card (buddybar.mjs checks it). This is his usual corner.
+    await page.evaluate(() => document.querySelector(".tabbar [data-view=notes]").click());
+    await page.waitForTimeout(700);
     let b = await box();
     check(`${tag}: buddy is showing`, b.shown);
     // Phones: above the bottom bar. iPad: the menu is a rail on the left, so he has the full height.
@@ -169,11 +172,12 @@ try {
     await page.mouse.move(s.l + 20, s.t + 30);
     await page.mouse.down();
     const railRight = tag === "phone" ? 0 : railR;
-    await page.mouse.move(railRight + 140, s.t - 170, { steps: 8 });
+    const dy = s.t > 400 ? -170 : 230; // up from his corner, or down from his seat on Home
+    await page.mouse.move(railRight + 140, s.t + dy, { steps: 8 });
     await page.mouse.up();
     await page.waitForTimeout(400);
     b = await box();
-    const put = { l: railRight + 120, t: s.t - 200 };
+    const put = { l: railRight + 120, t: s.t + dy - 30 };
     check(
       `${tag}: he floats exactly where he's put, even mid-page`,
       Math.abs(b.l - put.l) < 4 && Math.abs(b.t - put.t) < 4,
@@ -369,7 +373,7 @@ try {
     );
     const clear = () =>
       page.evaluate(() => {
-        const b = document.querySelector(".buddy").getBoundingClientRect();
+        const b = document.querySelector(".buddy .buddy-body").getBoundingClientRect();
         return [
           ...document.querySelectorAll(
             "#homeBooks strong, #homeBooks small, #homeBooks svg, #resumeBtn strong, #resumeBtn small, .dy-text",

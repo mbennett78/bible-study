@@ -358,6 +358,7 @@ export function createBuddy({
   // Where he stands. Until someone moves him: the side the app suggests (away from the corner
   // friend), and how far down (0 = top of the free space, 1 = bottom). Once they've dragged him,
   // he floats exactly where they put him: { side: "free", x, y }, each 0 to 1 of the free space.
+  // On Home he has a seat of his own until then (placeOnCard).
   // On a toolbar it's { side: "bar", on, x, y }: which one, and where the finger let go, 0 to 1 of the screen.
   let saved = null;
   try {
@@ -451,9 +452,46 @@ export function createBuddy({
     el.classList.toggle("on-right", left + w / 2 > innerWidth / 2);
     placeSay();
   }
+  // His own seat on Home: the top edge of the Read the Bible card, at the right, with his feet over
+  // the side. He's part of the page there, so he scrolls with the card. Says whether the card is there.
+  const homeGrew = new ResizeObserver(() => {
+    if (!drag && !saved && document.body.dataset.view === "home") place();
+  });
+  function placeOnCard() {
+    const book = document.body.dataset.view === "home" && document.querySelector("#homeBooks"),
+      card = book && book.getBoundingClientRect();
+    if (!card?.width) return false;
+    for (let up = book.previousElementSibling; up; up = up.previousElementSibling) homeGrew.observe(up);
+    el.classList.remove("in-rail", "on-bar", "at-edge");
+    el.classList.add("on-card");
+    const w = el.offsetWidth,
+      h = el.offsetHeight;
+    // He sits 82% of the way down his drawing, with his back 64% of the way across it.
+    const top = card.top - h * 0.82;
+    let left = Math.min(card.right - 10 - w * 0.64, innerWidth - w);
+    // If he'd be in the way of a button or words there, he scoots over along the card until he isn't.
+    // With no room on the card at all, he goes to his usual corner.
+    const others = [
+      ...document.querySelectorAll(".view:not([hidden]) :is(button, a[href], input, h2, h3, p)"),
+    ]
+      .filter((t) => t !== book && !book.contains(t))
+      .map((t) => t.getBoundingClientRect())
+      .filter((t) => t.width && t.bottom > top && t.top < card.top);
+    while (left > card.left && others.some((t) => t.right > left && t.left < left + w)) left -= 10;
+    if (left <= card.left) return false;
+    el.classList.add("on-right");
+    delete el.dataset.bar;
+    el.style.top = `${top + scrollY}px`;
+    el.style.left = `${left + scrollX}px`;
+    el.style.right = "";
+    placeSay();
+    return true;
+  }
   // Puts him in his place on the screen.
   function place() {
     el.classList.toggle("put", Boolean(saved)); // somewhere they chose
+    if (!saved && placeOnCard()) return;
+    el.classList.remove("on-card");
     if (spot.side === "bar") {
       const bar = toolbars()[spot.on];
       if (bar) return placeOnBar(bar);
@@ -525,6 +563,7 @@ export function createBuddy({
       holdUntil = 0;
       goBack();
     }
+    if (el.classList.contains("on-card")) return; // his seat on Home is clear of every word
     if (saved || el.hidden || drag || !say.hidden || document.body.dataset.view === "read" || bounds().rail)
       return;
     const b = bounds(),
@@ -686,7 +725,7 @@ export function createBuddy({
       // He puts down whatever he was doing, so he lands right away and doesn't stroll back.
       stopScene();
       sitSoon();
-      el.classList.remove("on-bar");
+      el.classList.remove("on-bar", "on-card");
       el.classList.add("dragging");
       if (small) {
         drag.left -= (el.offsetWidth - w) * clamp((drag.x - drag.left) / w, 0, 1);
@@ -747,7 +786,25 @@ export function createBuddy({
   };
   // On a toolbar or over the tabs at the side, a tap on his face is for him. A tap on the rest of him
   // goes to the button he's sitting on, so every button still works. Says whether it did.
+  // The button is pressed once the tap is all over, so the end of the tap can't close what it opened.
+  let press = null;
+  const finishPress = () => {
+    const go = press;
+    press = null;
+    go?.();
+  };
+  const pressSoon = (go) => {
+    press = go;
+    setTimeout(finishPress, 400); // in case the browser never says the tap is over
+    return true;
+  };
   function pressUnder(e) {
+    // On his seat on Home, a tap below the card's edge is for the card.
+    if (el.classList.contains("on-card")) {
+      const card = document.querySelector("#homeBooks");
+      if (!card || e.clientY < card.getBoundingClientRect().top + 4) return false;
+      return pressSoon(() => card.click());
+    }
     if (!el.matches(".on-bar, .at-edge")) return false;
     const f = el.querySelector(".buddy-head").getBoundingClientRect(),
       near = 3;
@@ -762,15 +819,15 @@ export function createBuddy({
     const under = document.elementFromPoint(e.clientX, e.clientY)?.closest("button, a, select, input");
     el.style.visibility = "";
     if (!under?.closest(".topbar, .tabbar, .pull-tabs") || under.disabled) return false;
-    if (under.matches("select, input")) {
+    return pressSoon(() => {
+      if (!under.matches("select, input")) return under.click();
       under.focus();
       try {
         under.showPicker?.();
       } catch {
         /* it has the focus, so it's one more tap */
       }
-    } else under.click();
-    return true;
+    });
   }
   el.addEventListener("pointerup", drop);
   el.addEventListener("pointercancel", drop);
@@ -778,7 +835,8 @@ export function createBuddy({
   el.addEventListener("contextmenu", (e) => e.preventDefault());
   // Keyboard and screen readers: Enter or Space opens the chat (the pointer handlers cover taps).
   el.addEventListener("click", (e) => {
-    if (e.detail === 0) tapped();
+    if (press) finishPress();
+    else if (e.detail === 0) tapped();
   });
   words.addEventListener("click", () => tapped());
   say.querySelector(".bs-x").addEventListener("click", () => {
@@ -1766,6 +1824,12 @@ export function createBuddy({
   };
   addEventListener("resize", turned);
   addEventListener("orientationchange", turned);
+  // The page above his seat on Home can grow or shrink (another look, a bigger text size): he moves with it.
+  homeGrew.observe(document.body);
+  // Going to or from Home he changes seats right away.
+  new MutationObserver(() => {
+    if (!drag && !saved) requestAnimationFrame(place);
+  }).observe(document.body, { attributes: true, attributeFilter: ["data-view"] });
   // While someone scrolls through the reading he sits and fades a little, so he never
   // distracts from the words. He's still there to tap.
   const tuck = (on) => {

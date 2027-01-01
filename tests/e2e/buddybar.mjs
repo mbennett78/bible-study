@@ -235,7 +235,114 @@ const computer = async () => {
   await ctx.close();
 };
 
-await Promise.all([phone(), reading(), margins(), tablet(), computer()]);
+// Until someone moves him, his seat on Home is the top right edge of the Read the Bible card, off its
+// words and arrow. He scrolls with the card, and a place someone chose always wins.
+const seat = async () => {
+  for (const [tag, width, height, extra] of [
+    ["small phone", 320, 568, {}],
+    ["phone", 390, 844, {}],
+    ["phone, bigger Buddy", 390, 844, { buddySize: "big" }],
+    ["foldable open", 669, 951, {}],
+    ["foldable sideways", 867, 669, {}],
+    ["iPad", 774, 1080, {}],
+    ["computer", 1440, 900, {}],
+  ]) {
+    const { ctx, page, errors, box, drag } = await open(width, height, extra);
+    const sits = async () => {
+      const b = await box(),
+        legs = await box(".buddy .buddy-legs-sit"),
+        card = await box("#homeBooks");
+      return {
+        ok: Math.abs(legs.b - card.t) < 9 && legs.r < card.r && legs.l > card.l && b.r <= width && b.l >= 0,
+        legs,
+        card,
+      };
+    };
+    await page.evaluate(() => document.querySelector(".buddy").classList.add("sitting"));
+    let now = await sits();
+    check(`seat, ${tag}: on the edge of the Read the Bible card`, now.ok, JSON.stringify(now));
+    for (const q of ["#homeBooks strong", "#homeBooks small", "#homeBooks svg path"]) {
+      const t = await box(q);
+      check(`seat, ${tag}: off ${q}`, now.legs.b <= t.t || now.legs.l >= t.r, JSON.stringify(t));
+    }
+    await page.evaluate(() => {
+      document.body.style.paddingBottom = "900px";
+      scrollTo(0, 150);
+    });
+    await page.waitForTimeout(1300);
+    check(`seat, ${tag}: he scrolls with the card`, (await sits()).ok);
+    await page.evaluate(() => scrollTo(0, 0));
+    // Something above the card grows: he moves with it.
+    await page.evaluate(() => (document.querySelector("#homeView").firstElementChild.style.height = "480px"));
+    await page.waitForTimeout(700);
+    check(`seat, ${tag}: and moves when the card does`, (await sits()).ok);
+    await page.click(".tabbar [data-view=notes]");
+    await page.waitForTimeout(700);
+    const away = await box();
+    check(`seat, ${tag}: on other pages he's at his usual side`, away.b <= height && away.y > height * 0.4);
+    await page.click(".tabbar [data-view=home]");
+    await page.waitForTimeout(700);
+    check(`seat, ${tag}: back on Home, back in his seat`, (await sits()).ok);
+    // A button turns up right where he sits: he scoots over along the card, off it.
+    await page.evaluate(() => {
+      const c = document.querySelector("#homeBooks").getBoundingClientRect();
+      document
+        .querySelector("#homeView")
+        .insertAdjacentHTML(
+          "beforeend",
+          `<button id="inTheWay" style="position:fixed;width:60px;height:30px;padding:0;left:${c.right - 60}px;top:${c.top - 50}px">Hi</button>`,
+        );
+      dispatchEvent(new Event("resize"));
+    });
+    await page.waitForTimeout(1500);
+    const way = await box("#inTheWay"),
+      moved = await box();
+    now = await sits();
+    check(
+      `seat, ${tag}: in the way of something, he scoots over`,
+      now.ok && moved.r <= way.l,
+      JSON.stringify(moved),
+    );
+    await page.evaluate(() => {
+      document.querySelector("#inTheWay").remove();
+      dispatchEvent(new Event("resize"));
+    });
+    await page.waitForTimeout(1500);
+    const card = await box("#homeBooks"),
+      him = await box();
+    await page.touchscreen.tap(him.x, card.t + 12);
+    await page.waitForTimeout(500);
+    const opened = await page.evaluate(() => document.querySelector("dialog[open]")?.id || "");
+    check(
+      `seat, ${tag}: a tap on the card beside his feet opens the card`,
+      opened === "picker",
+      JSON.stringify({
+        opened,
+        him,
+        card,
+        hit: await page.evaluate(
+          ([x, y]) => document.elementFromPoint(x, y)?.outerHTML.slice(0, 90),
+          [him.x, card.t + 12],
+        ),
+      }),
+    );
+    await page.evaluate(() => document.querySelector("dialog[open]")?.close());
+    await page.waitForTimeout(300);
+    const put = await drag(width * 0.45, height * 0.6);
+    await page.reload();
+    await page.waitForTimeout(900);
+    const again = await box();
+    check(
+      `seat, ${tag}: moved, he stays where he's put next time`,
+      Math.abs(again.x - put.x) < 4 && Math.abs(again.y - put.y) < 4,
+      `${JSON.stringify(put)} ${JSON.stringify(again)}`,
+    );
+    check(`seat, ${tag}: no page errors`, !errors.length, errors.join(" | "));
+    await ctx.close();
+  }
+};
+
+await Promise.all([seat(), phone(), reading(), margins(), tablet(), computer()]);
 await browser.close();
 site.close();
 finish(null);

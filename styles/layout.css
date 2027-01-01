@@ -117,6 +117,8 @@ html body .buddy.at-edge.put:not(.buddy-inline):not(.dragging), html body .buddy
   filter: drop-shadow(1.5px 0 0 var(--surface)) drop-shadow(-1.5px 0 0 var(--surface)) drop-shadow(0 1.5px 0 var(--surface)) drop-shadow(0 -1.5px 0 var(--surface)) drop-shadow(0 2px 3px rgb(0 0 0 / .45));
 }
 .buddy.dragging.dragging { z-index: 17; }
+/* His own seat on Home, on the Read the Bible card: he scrolls with the page, under the toolbars. */
+.buddy.on-card { position: absolute; z-index: 4; margin-right: 0; }
 @media (pointer: coarse) { html.typing .buddy.on-bar[data-bar="bottom"] { visibility: hidden; } }
 .buddy-clear {
   position: fixed;
