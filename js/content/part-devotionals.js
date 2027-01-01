@@ -1350,7 +1350,7 @@ export const PARTS = {
         read: "There's a voice that says, “Look at you. You'll never change.” It sounds as if it's taking sin seriously. But it only leaves us standing there in dirty clothes.\nGod takes sin more seriously than that. He sent His Son to deal with it. So He can say “no condemnation” and mean it, and in the same chapter we read, “If you live according to the flesh, you will die.” By the Spirit we're to put sin to death.\nThat's the way to follow. Tell God the truth about what you did. If you've hurt someone, make it right as well as you can. Then get up.\nGod's children don't have to stay on the floor to show Him that they're sorry. Paul says that the Spirit we've been given doesn't make us slaves to fear again. He teaches us to say, “Abba! Father!”",
       },
       live: {
-        try: "The next time you fail, say Romans 8:1 out loud before you say anything else to yourself. Then do the next right thing.",
+        try: "The next time you fail, say Romans 8:1 out loud before you say anything else to yourself. Then say it to someone else who's hard on themselves.",
         pray: "Bring God the thing you keep going back to. Thank Him that Jesus is speaking up for you, and ask His Spirit to help you today.",
       },
       was: [

@@ -1751,7 +1751,7 @@ export const GROUP_VOICES = {
         side: {
           before: 5,
           title: "It looks right, or ask Him",
-          read: "Samuel was fooled by a tall young man, just as the leaders were fooled by old bread. The difference is that Samuel was listening. God could turn him around before he poured the oil.\nAsking Him is the way to follow. We can pray, read what He has already said, and talk with wise people who'll tell us the truth. And we can wait a day.\nWe'll still make mistakes. Then the leaders show us something else. They didn't make a second wrong out of the first one. They'd promised in God's name, and they kept it, even when people grumbled.\nAnd God wasn't finished with Gibeon. He fought for the very people who had lied their way in.",
+          read: "Samuel was impressed by a tall young man, just as the leaders were by old bread. The difference is that Samuel was listening. God could turn him around before he poured the oil.\nAsking Him is the way to follow. We can pray, read what He has already said, and talk with wise people who'll tell us the truth. And we can wait a day.\nWe'll still make mistakes. Then the leaders show us something else. They didn't make a second wrong out of the first one. They'd promised in God's name, and they kept it, even when people grumbled.\nAnd God wasn't finished with Gibeon. He fought for the very people who had lied their way in.",
         },
         live: {
           try: "Before you say yes to something this week, wait a day, and ask God about it first.",
@@ -3515,8 +3515,8 @@ export const GROUP_VOICES = {
         outside: {
           before: 3,
           title: "A little old lady in tennis shoes",
-          read: "Opal Lee was born in Texas in 1926. When she was twelve, on June 19, 1939, a mob surrounded her family's house and burned it down. The family got away. That date is Juneteenth, the day when people remember how the last enslaved people in Texas heard that they were free.",
-          more: "She grew up and became a teacher. And when she was eighty-nine, she decided to walk from Fort Worth toward Washington, to ask for Juneteenth to become a national holiday. She thought that “a little old lady, 89 years old, in tennis shoes” might get people's attention.\nShe walked two and a half miles at a time. That was for the two and a half years that it took the news of freedom to reach Texas. She covered three hundred miles of it on foot, and she took more than a million signatures with her.\nIn June 2021 it was signed into law, and she was in the room. She was ninety-four.\nShe and Caleb had both carried something since they were much younger. Neither of them was paid back for the years. But they didn't decide that it was over. They got up and asked for the hill.",
+          read: "Opal Lee was born in Texas in 1926. When she was twelve, on June 19, 1939, a mob surrounded her family's house and burned it down. That date is Juneteenth, the day when people remember how the last enslaved people in Texas heard that they were free.",
+          more: "She grew up and became a teacher. And when she was eighty-nine, she decided to walk from Fort Worth toward Washington, to ask for Juneteenth to become a national holiday. She thought that “a little old lady, 89 years old, in tennis shoes” might get people's attention.\nShe walked two and a half miles at a time. That was for the two and a half years that it took the news of freedom to reach Texas. She covered three hundred miles of it on foot. Later she brought Congress about a million and a half signatures.\nIn June 2021 it was signed into law, and she was in the room. She was ninety-four.\nShe and Caleb had both carried something since they were much younger. Neither of them was paid back for the years. But they didn't decide that it was over. They got up and asked for the hill.",
           from: [
             {
               who: "Corina Gonzalez, National Women's History Museum, 2024",
@@ -3566,8 +3566,8 @@ export const GROUP_VOICES = {
         outside: {
           before: 3,
           title: "The edge of Gezer",
-          read: "One of the towns in these chapters is Gezer. It was given to the tribe of Ephraim, and the Bible says that they never drove the Canaanites out of it. Today you can visit the ruins. And in the fields around them, people have found thirteen old stones with words cut into them, marking where the town's land ended.",
-          more: "Most of them were carved long after Joshua, around the time of the Maccabees. Many have writing in two languages. In Hebrew they say “Region of Gezer.” In Greek they say that the land belonged to a man named Alkos. In 2012, archaeologists found one more.\nSo a name from the middle of a long list in Joshua is still there, cut in stone, in the right place.\nThat's a good thing to remember when the lists get long. The Bible isn't telling about a land in a story. People could walk from one marker to the next. God's promise had edges that you could touch.\nAnd somebody had to go out and walk it. The stones at Gezer only show that the land was marked out. It still took people who would get up and live there.",
+          read: "One of the towns in these chapters is Gezer. It was given to the tribe of Ephraim, and the Bible says that they never drove the Canaanites out of it. Today you can visit the ruins. And in the fields around them, people have found old stones with words cut into them, marking where the town's land ended.",
+          more: "The thirteenth one was found in 2012. It was carved long after Joshua, around the time of the Maccabees. Many of the stones have writing in two languages. In Hebrew they say “Region of Gezer.” In Greek they say that the land belonged to a man named Alkos.\nSo a name from the middle of a long list in Joshua is still there, cut in stone, in the right place.\nThat's a good thing to remember when the lists get long. The Bible isn't telling about a land in a story. People could walk from one marker to the next. God's promise had edges that you could touch.\nAnd somebody had to go out and walk it. The stones at Gezer only show that the land was marked out. It still took people who would get up and live there.",
           from: [
             {
               who: "Biblical Archaeology Society, May 30, 2012",
@@ -3585,7 +3585,7 @@ export const GROUP_VOICES = {
         side: {
           before: 5,
           title: "A nice idea, or my address",
-          read: "Seven tribes believed that the land was theirs, and they stayed in the camp. Jeremiah had every reason to keep his money, and he bought the field.\nHe acted as if what God had said was true. That's the way to follow.\nIt doesn't mean spending money that you don't have, or treating a wish of yours as a promise of His. Israel and Jeremiah both had God's own word.\nWe have His word about other things. He says that He forgives us when we confess, that He'll never leave us, and that He hears us. Jesus said that He was going “to prepare a place” for us (John 14:2).\nWe can know all of that and still live as if it weren't so. Or we can get up today and walk into it.",
+          read: "Seven tribes had been promised the land, and they stayed in the camp. Jeremiah had every reason to keep his money, and he bought the field.\nHe acted as if what God had said was true. That's the way to follow.\nIt doesn't mean spending money that you don't have, or treating a wish of yours as a promise of His. Israel and Jeremiah both had God's own word.\nWe have His word about other things. He says that He forgives us when we confess, that He'll never leave us, and that He hears us. Jesus said that He was going “to prepare a place” for us (John 14:2).\nWe can know all of that and still live as if it weren't so. Or we can get up today and walk into it.",
         },
         live: {
           try: "Write down one promise of God. Under it, write one thing that you'd do today if you were sure of it, and do it.",
@@ -3807,7 +3807,7 @@ export const GROUP_VOICES = {
           read: "Sarai and Hannah carry the same sorrow, and there's nothing wrong with the sorrow. The difference is where they take it. In chapter 16, Sarai takes hold of the problem herself, and other people pay for it. Hannah takes her pain to God and tells Him all of it.\nHannah's is the better response. It didn't make the waiting shorter. It did mean that she wasn't alone in it, and her pain didn't turn into harm for somebody else.\nSarah's story doesn't end in chapter 16, either. God kept His promise to her, and Hebrews 11 remembers her for her faith. A bad moment in a long wait isn't the end of anybody's story.",
         },
         live: {
-          try: "Before you act on something that's worrying you, wait one day and pray about it first.",
+          try: "Before you act on something that's worrying you, wait one day and pray. Ask who else it would touch, and how it would be for them.",
           pray: "Pour out the whole thing to God, as Hannah did. You don't have to make it sound nice.",
         },
       },
@@ -3972,7 +3972,7 @@ export const GROUP_VOICES = {
           read: "Esau was right that he had been wronged. The Bible never says that Jacob's lie was all right. But Esau feeds his anger until it becomes a plan. It's the thing that comforts him, and it could have cost him his brother and his own life as well.\nPaul knows about anger, too, but he puts a time limit on it. He says to feel it, not to sin because of it, and to let it go before it moves in.\nForgiving is the better way. It doesn't change what happened. It keeps what happened from deciding who you'll become. And this moment isn't the end for Esau. Twenty years later, in chapter 33, he sees Jacob coming, and he runs to meet him.",
         },
         live: {
-          try: "Write down one hurt that you keep going over. Under it, write one thing that God has forgiven you for. Then pray for the person who hurt you.",
+          try: "Write down one hurt that you keep going over. Under it, write one thing that God has forgiven you for. When you're ready, pray for the person who hurt you.",
           pray: "Tell God honestly who hurt you. Ask Him to help you want something good for them, even if it's small.",
         },
       },
@@ -4993,7 +4993,7 @@ export const GROUP_VOICES = {
           read: "Jonah had a reason to be angry. Nineveh had done real evil. But he sat down with his anger and kept it company, until he was “angry enough to die” over a plant. It didn't hurt Nineveh at all. It was hurting him.\nGod had more reason to be angry than Jonah did. He had seen everything that Nineveh did, and everything that Israel did with that calf. He doesn't call it nothing. He says that the guilty won't go unpunished. And still He is slow. He asks questions. He gives people time to turn around.\nHis is the way to follow. Being slow to anger doesn't mean that you have to pretend that you weren't hurt, or go back to someone who isn't safe. It means that anger doesn't get to drive.",
         },
         live: {
-          try: "The next time you feel it rising, step away and breathe out slowly ten times before you answer.",
+          try: "The next time you feel it rising, breathe out slowly ten times. Then ask the other person one question before you answer.",
           pray: "Tell God whom you're angry with, and why. Then thank Him that He has been slow to anger with you.",
         },
       },
@@ -6144,7 +6144,7 @@ export const GROUP_VOICES = {
           read: "We can know every fact about Leviticus and never come near to God. We can sing on Sunday and be planning lunch. James says that hearing is only the beginning.\nThe person at the altar couldn't stay far off. God was asking for all of him.\nThat's the way to follow, though we don't bring animals now. John the Baptist looked at Jesus and said, “Look, the Lamb of God, who takes away the sin of the world!” (John 1:29). He gave His body for us, once. We can't add to that.\nBut we can answer Him with all that we are. We can kneel, or sing out loud, or carry a meal to somebody. If your body is sick or tired, He knows that, too, and a whispered prayer is enough. Jesus said to love God with all your heart, soul, mind and strength (Mark 12:30).",
         },
         live: {
-          try: "Write out one Bible verse by hand today, slowly. Then do one thing that it says.",
+          try: "Write out one Bible verse by hand today, slowly. Then do one thing that it says for somebody else.",
           pray: "Pray with your body as well as your words. Kneel, or open your hands, and offer God this whole day.",
         },
       },
@@ -6286,7 +6286,7 @@ export const GROUP_VOICES = {
           read: "Some of us have been forgiven, and we still go out to the wilderness to look for the goat. It feels like the humble thing to do. But the goat was meant to be gone.\nIsrael did this every year, because it was never quite finished. Then Jesus came, and He did it once. The Bible says that He came “to do away with sin by the sacrifice of Himself” (Hebrews 9:26).\nSo believe Him. That's the way to follow. We say what we did, and we make it right if we can. Then we leave it where He put it.\nIf the thought comes back, that doesn't mean that you aren't forgiven. Tell it where the goat went. And if a weight won't lift for a long time, tell someone who can help you, such as a pastor or a counselor.",
         },
         live: {
-          try: "Write down one thing that God has forgiven, read Micah 7:19 over it, and throw the paper away. Then let go of one thing that you've held against somebody.",
+          try: "Write down one thing that God has forgiven, read Micah 7:19 over it, and throw the paper away. Jesus has already taken the sin. Then let go of something small that you've held against somebody.",
           pray: "Put your hand on your heart and name what you did. Then thank Jesus that He has carried it away.",
         },
       },
@@ -6380,7 +6380,7 @@ export const GROUP_VOICES = {
           read: "“I've already ruined it” feels true when we've failed. It can even feel honest. But it keeps us going the wrong way.\nGod's way is different, and it's the one to follow. He doesn't say that it was nothing. He asks His people to say what they did, and to make it right. Then He says, “I will remember My covenant.” The hope was in His promise, not in how well they'd done.\nIn Jesus, God has made that promise even plainer. “If we confess our sins, He is faithful and just to forgive us our sins and to cleanse us from all unrighteousness” (1 John 1:9).\nSo the best time to turn around is as soon as you notice. If something has a hold on you, such as drinking or drugs, you don't have to fight it alone. Tell someone you trust, and let a doctor or counselor help.",
         },
         live: {
-          try: "If you slip this week, say so to God right away. Then do the next right thing, however small it is.",
+          try: "If you slip this week, say so to God right away. Then do the next right thing for somebody else, however small it is.",
           pray: "Use Hosea's words. “Take away all our iniquity and receive us graciously.” Then thank God that He hasn't given up on you.",
         },
       },
@@ -6776,7 +6776,7 @@ export const GROUP_VOICES = {
         verses: "1-14",
         title: "Waiting for the light",
         quote: "The LORD is my light and my salvation— whom shall I fear?",
-        read: "These four psalms are the prayers of somebody who's waiting. In Psalm 25, David is lonely and in trouble, and he asks God to forgive what he did when he was young. In Psalm 26 he asks God to look him over and see if he has been honest. He says, too, that he won't sit down with people who do evil. In Psalm 28 he asks God to pay such people back for what they've done, and he leaves it with Him.\nPsalm 27 starts out bold. The LORD is my light, so why should I be afraid? An army could come, and he'd still trust.\nThen, halfway through, his voice changes. “Hide not Your face from me.” He knows what it's like to be left, and people are telling lies about him. So the brave man and the frightened man are the same man. He says both things to God.\nHe doesn't get an answer on the page. He ends by telling himself to wait. “Be strong and courageous.”\nThis study compares staring into the dark with waiting for the light. As you read, notice what David asks to look at.",
+        read: "These four psalms are the prayers of somebody who's waiting. In Psalm 25, David is lonely and in trouble, and he asks God to forgive what he did when he was young. In Psalm 26 he asks God to look him over and see if he has been honest. He says, too, that he won't sit down with people who do evil. In Psalm 28 he asks God to pay such people back for what they've done, and he leaves it with Him.\nPsalm 27 starts out bold. The LORD is my light, so why should I be afraid? An army could come, and he'd still trust.\nThen, halfway through, his voice changes. “Hide not Your face from me.” He knows what it's like to be left, and people are telling lies about him. So the brave man and the frightened man are the same man. He says both things to God.\nHe doesn't get an answer on the page. But he's “certain to see the goodness of the LORD in the land of the living,” and so he can wait. “Be strong and courageous.”\nThis study compares staring into the dark with waiting for the light. As you read, notice what David asks to look at.",
         asks: [
           ["Look closely", "Read Psalm 27. What is David sure of, and what is he afraid of?"],
           ["Body", "How are your days and your nights different when you're worried?"],
@@ -6822,7 +6822,7 @@ export const GROUP_VOICES = {
         verses: "1-12",
         title: "Crying at night, dancing in the morning",
         quote: "You turned my mourning into dancing; You peeled off my sackcloth and clothed me with joy",
-        read: "Four very different prayers stand side by side here. Psalm 29 is a thunderstorm, and God's voice is in it. In Psalm 31 David is worn out, and his friends cross the street when they see him. “Into Your hands I commit my spirit,” he says, and Jesus said it, too, as He died. In Psalm 32 he has stopped hiding what he did wrong, and the weight is gone.\nPsalm 30 is for the morning after. David thought that he was going to die. He remembers that when life was easy he'd said, “I will never be shaken.” Then God hid His face, and he fell apart. He begged for mercy, and God healed him.\nLook at what joy does to him. It isn't only a thought. He takes off the rough clothes that people wore for mourning, and he dances.\nHe doesn't say that he never cried. He says that the crying had a morning after it.\nThis study compares thinking that the sadness will last forever with trusting that joy can come. As you read, look at everything that God turns around.",
+        read: "Four very different prayers stand side by side here. Psalm 29 is a thunderstorm, and God's voice is in it. In Psalm 31 David is worn out, and his friends cross the street when they see him. “Into Your hands I commit my spirit,” he says, and Jesus said it, too, as He died. In Psalm 32, God's hand was heavy on him while he hid his sin. He confessed it, and God forgave him.\nPsalm 30 is for the morning after. David thought that he was going to die. He remembers that when life was easy he'd said, “I will never be shaken.” Then God hid His face, and he fell apart. He begged for mercy, and God healed him. “For His anger is fleeting, but His favor lasts a lifetime.”\nLook at what joy does to him. It isn't only a thought. He takes off the rough clothes that people wore for mourning, and he dances.\nHe doesn't say that he never cried. He says that the crying had a morning after it.\nThis study compares thinking that the sadness will last forever with trusting that joy can come. As you read, look at everything that God turns around.",
         asks: [
           ["Look closely", "Read Psalm 30. What has David been through, and what has God done about it?"],
           ["Body", "How does sadness show in your body, and how does joy?"],
@@ -6835,7 +6835,7 @@ export const GROUP_VOICES = {
           before: 3,
           title: "What dancing does",
           read: "Can moving to music lift a person's mood? In 2024, researchers put together 218 studies of exercise for people with depression, with more than fourteen thousand people in them. Dancing came out on top. People who danced tended to get more relief than people who walked, did yoga or lifted weights.",
-          more: "There's a caution. Only fifteen of the studies were about dancing. Michael Noetel, who led the work, was surprised that there were even that many. So we need to learn more, and nobody should stop taking medicine because of it. If you're depressed, talk to your doctor.\nStill, it makes sense. When we dance, we move, and there's music, and often there are other people. Julia Christensen, who studies the brain, calls dance “a language of the body.”\nDavid speaks it, too. He had worn his sadness, and so he wears his joy. God made us with bodies, and our bodies can pray.\nBut look at who did the turning. David didn't dance his way out. God lifted him up, and then he danced. Sometimes we move because we're glad. Sometimes we move a little, and ask God for the gladness.",
+          more: "There's a caution. Only fifteen of the studies were about dancing. Michael Noetel, who led the work, was surprised to find even a few. So we need to learn more, and nobody should stop taking medicine because of it. If you're depressed, talk to your doctor.\nStill, it makes sense. When we dance, we move, and there's music, and often there are other people. Julia Christensen, who studies the brain, calls dance “a language of the body.”\nDavid speaks it, too. He had worn his sadness, and so he wears his joy. God made us with bodies, and our bodies can pray.\nBut look at who did the turning. David didn't dance his way out. God lifted him up, and then he danced. Sometimes we move because we're glad. Sometimes we move a little, and ask God for the gladness.",
           from: [
             {
               who: "Christabel Lobo, National Geographic, September 26, 2025",
@@ -6848,7 +6848,7 @@ export const GROUP_VOICES = {
           at: "LUK.7",
           verses: "11-17",
           title: "Do not weep",
-          read: "Two crowds meet at the gate of a little town. One is following Jesus. The other is following a dead man to his grave. He was his mother's only son, and she's a widow. She has nobody now.\nNobody asks Jesus for anything. “When the Lord saw her, He had compassion on her and said, ‘Do not weep.’”\nHe goes up and puts His hand on the coffin, and everyone stands still. “Young man,” He says, “I tell you, get up!”\nThe dead man sits up and starts to talk. And Jesus gives him back to his mother.\n“God has visited His people!” they say.",
+          read: "Two crowds meet at the gate of a little town. One is following Jesus. The other is following a dead man to his grave. She's a widow, and he was her only son.\nNobody asks Jesus for anything. “When the Lord saw her, He had compassion on her and said, ‘Do not weep.’”\nHe goes up and puts His hand on the coffin, and everyone stands still. “Young man,” He says, “I tell you, get up!”\nThe dead man sits up and starts to talk. And Jesus gives him back to his mother.\n“God has visited His people!” they say.",
         },
         side: {
           before: 5,
@@ -9385,7 +9385,7 @@ export const GROUP_VOICES = {
         verses: "1-14",
         title: "They had given their word",
         quote: "Do not abandon your servants. Come quickly and save us!",
-        read: "The people of Gibeon are afraid of dying, so they lie. They dress up as travelers from a faraway country, and Israel's leaders promise them peace without asking God. When the trick comes out, everyone is angry. But the leaders have sworn by the LORD, and they keep their oath. The Gibeonites live, and they'll cut wood and carry water.\nThen five kings attack Gibeon, because it made peace with Israel. It sends for help.\nThink about what Joshua could have said. These people had cheated him. He could have let the kings take care of it. Instead he marches all night with his whole army. God tells him not to be afraid, and God fights for them, with hail and with a day that doesn't end.\nThe war goes on, and it's hard to read. In city after city, no one is left alive. God had commanded it as His judgment on those nations, and it isn't ours to copy.\nThis study compares doing only what we have to with being true to our word. As you read, notice whom God fights for.",
+        read: "The people of Gibeon are afraid of dying, so they lie. They dress up as travelers from a faraway country, and Israel's leaders promise them peace without asking God. When the trick comes out, everyone is angry. But the leaders have sworn by the LORD, and they keep their oath. The Gibeonites live, and they'll cut wood and carry water.\nThen five kings attack Gibeon, because it made peace with Israel. It sends for help.\nThink about what Joshua could have said. These people had cheated him. He could have let the kings take care of it. Instead he marches all night with his whole army. God tells him not to be afraid, and God fights for them, with hail, and with a day when the sun stood still.\nThe war goes on, and it's hard to read. In city after city, no one is left alive. God had commanded it as His judgment on those nations, and it isn't ours to copy.\nThis study compares doing only what we have to with being true to our word. As you read, notice whom God fights for.",
         asks: [
           ["Look closely", "Read Joshua 10:1–14. What does Gibeon ask for, what does Joshua do, and what does God do?"],
           ["What it means", "What does it show you about God that He defends people who had lied to get in?"],
@@ -9397,8 +9397,8 @@ export const GROUP_VOICES = {
         outside: {
           before: 3,
           title: "Two weeks before Christmas",
-          read: "In December 1995, fire destroyed most of Aaron Feuerstein's textile mill in Lawrence, Massachusetts. He was about seventy, and his grandfather had started the business. Many people expected that it was the end of it. Thousands of jobs depended on that mill.",
-          more: "“I'm not throwing 3,000 people out of work two weeks before Christmas,” he said. He decided to build the mill again, and he went on paying fourteen hundred people for months while there was no work for them to do. It opened again in 1997.\nIt didn't turn into a fairy tale. The company ran into trouble, and years later it went bankrupt and was sold. When people asked him why he'd done it, he said that he had felt responsible for all the people who worked for him. “I try to do the right thing.”\nNo contract made him do it. He looked at the people who were counting on him, and he didn't ask how little he could get away with.\nJoshua might have said that guarding woodcutters wasn't part of the deal. He got up in the night and went. Love asks what the other person needs, and then it keeps its word.",
+          read: "In December 1995, fire destroyed most of Aaron Feuerstein's textile mill in Lawrence, Massachusetts. He was about seventy, and his grandfather had started the business. Thousands of jobs depended on that mill.",
+          more: "“I'm not throwing 3,000 people out of work two weeks before Christmas,” he said. He decided to build the mill again, and he went on paying fourteen hundred people for months while there was no work for them to do. It opened again in 1997.\nIt didn't turn into a fairy tale. The company ran into trouble, and years later it went bankrupt and was sold. When people asked him why he'd done it, he said that he was proud of the family business and wanted it to survive. He also felt responsible for all the people who worked for him. “I try to do the right thing.”\nNo contract made him do it. He looked at the people who were counting on him, and he didn't ask how little he could get away with.\nJoshua might have said that guarding woodcutters wasn't part of the deal. He got up in the night and went. Love asks what the other person needs, and then it keeps its word.",
           from: [
             {
               who: "ClickOrlando, November 5, 2021",
@@ -9449,8 +9449,8 @@ export const GROUP_VOICES = {
         outside: {
           before: 3,
           title: "What she kept",
-          read: "In 1946, a teacher in Calcutta, India, was riding on a train when she felt that God was calling her. “The message was clear,” she said later. “I was to leave the convent and help the poor, while living among them.” Her name was Mother Teresa. She was a Catholic nun, and many Christians of other kinds have learned from her.",
-          more: "She trained as a nurse, and then she went to work in the slums, handing out food. Some of the girls whom she'd taught came to help her. In 1950 they became an order of nuns. They made a special promise “to give wholehearted, free service to the very poorest.” They opened homes where people who were dying alone could be cared for.\nBy 1979, when she was given the Nobel Peace Prize, there were more than a thousand of them. She was still living in strict poverty. The man who gave the speech that day said, “Giving – giving something of oneself – is what confers real joy.”\nMost of us aren't called to own nothing. The other tribes had farms, and that was God's gift, too.\nBut the Levites were a picture for everyone to see. A person who has God has something to give, whatever else is missing.",
+          read: "In 1946, a teacher in Calcutta, India, was riding on a train when she felt that God was calling her. “The message was clear,” she said later. “I was to leave the convent and help the poor, while living among them.” Her name was Mother Teresa. She was a Catholic nun.",
+          more: "She took a course in nursing, and then she went to work in the slums, handing out food. Some of the girls whom she'd taught came to help her. In 1950 they became an order of nuns. They made a special promise “to give wholehearted, free service to the very poorest.” They opened homes where people who were dying alone could be cared for.\nBy 1979, when she was given the Nobel Peace Prize, there were more than a thousand of them. She was still living in strict poverty. The man who gave the speech that day said, “Giving – giving something of oneself – is what confers real joy.”\nMost of us aren't called to own nothing. The other tribes had farms, and that was God's gift, too.\nBut the Levites were a picture for everyone to see. A person who has God has something to give, whatever else is missing.",
           from: [
             {
               who: "The Nobel Prize, on Mother Teresa, 1979",
@@ -9488,10 +9488,10 @@ export const GROUP_VOICES = {
         verses: "49-51",
         title: "The leader went last",
         quote: "When they had finished distributing the land into its territories, the Israelites gave Joshua son of Nun an inheritance among them",
-        read: "The rest of the land is handed out in these chapters. Five sisters, whose father had no sons, remind everyone of what God had promised, and they get their share. Two strong tribes want more, and Joshua tells them to go and clear the forest. Seven tribes have put it off, and he gets them moving.\nThe lists go on. Benjamin, Simeon, Zebulun, Issachar, Asher, Naphtali, Dan. Town after town.\nIt's easy to miss what comes at the very end, because it's only three verses long. When everybody else has a place, they give one to Joshua.\nHe had spied out this land more than forty years before. He had led the whole nation into it. He could have picked first, and nobody would have argued. He waited until the last family had a home. Then he asked for a town in the hills, and he had to rebuild it before he could live there.\nThis study compares using our place to get more with using it to look after others. As you read, think about who in your life goes last.",
+        read: "The rest of the land is handed out in these chapters. Five sisters, whose father had no sons, remind everyone of what God had promised, and they get their share. Two strong tribes want more, and Joshua tells them to go and clear the forest. Seven tribes have put it off, and he gets them moving.\nThe lists go on. Benjamin, Simeon, Zebulun, Issachar, Asher, Naphtali, Dan. Town after town.\nIt's easy to miss what comes at the very end, because it's only three verses long. When everybody else has a place, they give one to Joshua.\nHe had spied out this land more than forty years before. He had led the whole nation into it. His own share comes after everyone else's. The people give him the town that he asked for, “as the LORD had commanded.” It's in the hills, and he has to rebuild it before he can live there.\nThis study compares using our place to get more with using it to look after others. As you read, think about who in your life goes last.",
         asks: [
           ["Look closely", "Read Joshua 19:49–51. When does Joshua get his land, who gives it to him, and what does he have to do with it?"],
-          ["What it means", "What does it say about Joshua that he waited until everyone else was settled?"],
+          ["What it means", "What does it show you that Joshua's share came last?"],
           ["Think it through", "What happens in a family, a church or a job when the people in charge take the best for themselves?"],
           ["Compare", "What does Jesus know about Himself in John 13, and what does He do next?"],
           ["Your own life", "Who has gone last so that you could go first?"],
@@ -9501,7 +9501,7 @@ export const GROUP_VOICES = {
           before: 3,
           title: "The back of the line",
           read: "Simon Sinek writes books about what makes people want to follow someone. He was talking with a general in the Marines about it, and the general gave him a short answer. “Officers eat last.” Sinek went to see for himself.",
-          more: "He watched the Marines line up for a meal. The youngest, with the lowest rank, went first. The ones with the highest rank stood at the back.\nNobody had to explain it to those young Marines. If these are the people who'll lead us into danger, they want us to be fed. Sinek says that great leaders will give up their own comfort for the good of the people in their care. He called his book about it “Leaders Eat Last.”\nYou don't need to be a general. A mother does it at the stove. An older brother does it when there's one piece left.\nJoshua did it with a whole country. It's love in a form that people can see. It says, “You matter to me,” without a speech. And when people are loved like that, they begin to do it for each other.",
+          more: "He watched the Marines line up for a meal. The youngest, with the lowest rank, went first. The ones with the highest rank stood at the back.\nSinek says that great leaders will give up their own comfort for the good of the people in their care. He called his book about it “Leaders Eat Last.”\nYou don't need to be a general. A mother does it at the stove. An older brother does it when there's one piece left.\nJoshua's name comes at the end of a whole country's list. Going last is love in a form that people can see. It says, “You matter to me,” without a speech. And when people are loved like that, they begin to do it for each other.",
           from: [
             {
               who: "Penguin Random House, on “Leaders Eat Last” by Simon Sinek, 2014",
@@ -9519,7 +9519,7 @@ export const GROUP_VOICES = {
         side: {
           before: 5,
           title: "First pick, or last in line",
-          read: "Jesus didn't wash their feet because He'd forgotten who He was. He knew exactly who He was. That's why He could do it.\nJoshua didn't have to grab, either. God had promised that He'd be with him, and he trusted that there would be enough. Using our place to look after others is the way to follow.\nGoing last can be done with a sigh, so that everybody notices. That isn't it. And some people are always made to go last by others, and that isn't love. You're allowed to need something, and to say so. Joshua asked for the town he wanted.\nBut there's a joy in this that's hard to explain until you've tried it. Jesus said that we'd be blessed if we do it. He didn't say that we'd be blessed just for knowing it.",
+          read: "Jesus didn't wash their feet because He'd forgotten who He was. He knew exactly who He was. That's why He could do it.\nJoshua led the whole nation, and his share came at the end of the list, as a gift. Using our place to look after others is the way to follow.\nGoing last can be done with a sigh, so that everybody notices. That isn't it. And some people are always made to go last by others, and that isn't love. You're allowed to need something, and to say so. Joshua asked for the town he wanted.\nBut there's a joy in this that's hard to explain until you've tried it. Jesus said that we'd be blessed if we do it. He didn't say that we'd be blessed just for knowing it.",
         },
         live: {
           try: "Let someone else go first today: in line, at the table, or with the last of something good.",
@@ -11865,7 +11865,7 @@ export const GROUP_VOICES = {
         verses: "1-9",
         title: "In another man's shoes",
         quote: "As I was with Moses, so will I be with you; I will never leave you nor forsake you.",
-        read: "Stand where Joshua is standing. For forty years you've been the helper. You went up the mountain with him. You led the fight against Amalek, and you were one of the twelve spies. Now the tent is quiet. “Moses My servant is dead,” God says. “Now therefore arise.”\nBehind you is a whole nation, and they're used to Moses. In front of you there's a river, and on the other side there are cities with walls.\nGod tells you to be strong and courageous. Then He says it again, and then again. The Bible doesn't tell us how Joshua felt. What might it mean that he hears it three times?\nIn chapter 2 we meet somebody else who has every reason to be afraid. Rahab is a prostitute who lives in the city wall. She hides two spies and trusts their God to save her family.\nNeither of them looks ready. God doesn't tell Joshua that he's as good as Moses. He tells him who's going with him.\nThis study compares asking “Am I enough?” with asking “Who is with me?” As you read, count the promises.",
+        read: "Stand where Joshua is standing. For forty years you've been Moses's helper. You went up the mountain with him. You led the fight against Amalek, and you were one of the twelve spies. Now the tent is quiet. “Moses My servant is dead,” God says. “Now therefore arise.”\nBehind you is a whole nation, and they're used to Moses. In front of you there's a river, and on the other side there are cities with walls.\nGod tells you to be strong and courageous. Then He says it again, and then again. The Bible doesn't tell us how Joshua felt. What might it mean that he hears it three times?\nIn chapter 2 we meet somebody else who has every reason to be afraid. Rahab is a prostitute who lives in the city wall. She hides two spies and trusts their God to save her family.\nNeither of them looks ready. God doesn't tell Joshua that he's as good as Moses. He tells him who's going with him.\nThis study compares asking “Am I enough?” with asking “Who is with me?” As you read, count the promises.",
         asks: [
           ["Look closely", "Read Joshua 1:1–9. What does God tell Joshua to do, and what does He promise?"],
           ["Step inside", "You're one of the people, looking at Joshua on his first day. What do you wonder, and what would you say to him?"],
@@ -12012,7 +12012,7 @@ export const GROUP_VOICES = {
           ["Step inside", "You're an Israelite who has just found out. What do you feel, and what changes when you hear why they did it?"],
           ["Think it through", "How can we understand why someone did wrong without saying that it was right?"],
           ["Compare", "Who else comes from Canaan asking for mercy, and how does she ask?"],
-          ["Your own life", "Who has hurt you or lied to you, and what might they have been afraid of?"],
+          ["Your own life", "Who has let you down or lied to you, and what might they have been afraid of?"],
           ["Pull it together", "What could you ask that person, or ask yourself about them, that you haven't asked yet?"],
         ],
         outside: {
@@ -12037,7 +12037,7 @@ export const GROUP_VOICES = {
         side: {
           before: 5,
           title: "What they did, or what they feared",
-          read: "Gibeon came in a costume. The woman came as herself, and Jesus praised her. We can come to Him like that. There's no need to dress up, or to act as if we've come from somewhere better.\nJoshua asked a good question, too. “Why did you deceive us?” He was angry, and he still listened to the answer. That's the way to follow.\nKnowing why doesn't make a lie all right. The Gibeonites had to live with what they'd done. And if someone is dangerous, you can understand them from a safe distance.\nBut most of the people who let us down are scared of something: of losing us, or of being found out. Jesus sees what's under the costume, in them and in us. And He has more than crumbs to give.",
+          read: "Gibeon came in a costume. The woman came as herself, and Jesus praised her. We can come to Him like that. There's no need to dress up, or to act as if we've come from somewhere better.\nJoshua asked a good question, too. “Why did you deceive us?” He was angry, and he still listened to the answer. That's the way to follow.\nKnowing why doesn't make a lie all right. The Gibeonites had to live with what they'd done. And if someone is dangerous, you can understand them from a safe distance.\nBut many of the people who let us down are scared of something: of losing us, or of being found out. Jesus sees what's under the costume, in them and in us. And He has more than crumbs to give.",
         },
         live: {
           try: "Think of someone who's been difficult. Ask them one real question, and listen without answering back.",
@@ -12053,7 +12053,7 @@ export const GROUP_VOICES = {
         verses: "6-15",
         title: "Look at him again",
         quote: "So here I am today, eighty-five years old, still as strong today as I was the day Moses sent me out.",
-        read: "Much of this part of Joshua is a list of borders and towns. Imagine that you're standing in the crowd while it's read out, waiting to hear your own.\nThen an old man comes forward. You were born in the wilderness, and nearly everybody you know is younger than sixty-five, except for Joshua and this one. You've always seen him as part of the past.\nHe starts to talk. He was forty when Moses sent him to spy out this land. Everyone else was afraid, and he wasn't. He has waited forty-five years because of what other people did, and he was there through all of it.\nYou expect him to ask for a place to rest. He asks for the hill country, where the giants are, with their great walls. “Perhaps with the LORD’s help I will drive them out.”\nYou look at him again. You've been wrong about him.\nThis study compares what we expect when we look at someone with what God sees there. As you read, notice how Caleb tells his own story.",
+        read: "Much of this part of Joshua is a list of borders and towns. Imagine that you're standing in the crowd while it's read out, waiting to hear your own.\nThen an old man comes forward. You were born in the wilderness, and nearly everybody you know is younger than sixty-five, except for Joshua and this one. You've always seen him as part of the past.\nHe starts to talk. He was forty when Moses sent him to spy out this land. Nearly everyone else was afraid, and he wasn't. He has waited forty-five years because of what other people did, and he was there through all of it.\nYou expect him to ask for a place to rest. He asks for the hill country, where the giants are, with their great walls. “Perhaps with the LORD’s help I will drive them out.”\nYou look at him again. You've been wrong about him.\nThis study compares what we expect when we look at someone with what God sees there. As you read, notice how Caleb tells his own story.",
         asks: [
           ["Look closely", "Read Joshua 14:6–15. How does Caleb describe himself, and how does he describe God?"],
           ["Step inside", "You thought that he was finished. What do you want to ask him after today?"],
@@ -12084,7 +12084,7 @@ export const GROUP_VOICES = {
         side: {
           before: 5,
           title: "What I expect, or what God sees",
-          read: "We decide a lot about people before they've said a word. He's too old. She's too young. Often we do it to ourselves.\nCaleb and Timothy had opposite ages and the same answer. Neither was told to prove how strong he was. Caleb pointed to what God had promised, and Timothy was to use what God had given him.\nLooking again, and asking what God may be doing in a person, is the way to follow.\nCaleb was still strong at eighty-five, and many people aren't. That doesn't make them worth less. They're loved as they are, and they know things that the rest of us need to hear.\nJesus welcomed children whom others sent away. He isn't finished with anybody because of a birthday.",
+          read: "We decide a lot about people before they've said a word. He's too old. She's too young. Often we do it to ourselves.\nCaleb and Timothy had opposite ages and the same answer. Caleb says that he's still strong, but he counts on the LORD's help and promise. Timothy was to use what God had given him.\nLooking again, and asking what God may be doing in a person, is the way to follow.\nCaleb was still strong at eighty-five, and many people aren't. That doesn't make them worth less. They're loved as they are, and they know things that the rest of us need to hear.\nJesus welcomed children whom others sent away. He isn't finished with anybody because of a birthday.",
         },
         live: {
           try: "Ask someone much older or much younger than you what they're hoping for. Listen to the whole answer.",
@@ -12100,7 +12100,7 @@ export const GROUP_VOICES = {
         verses: "14-18",
         title: "All I can see is trees",
         quote: "It is a forest; clear it, and its farthest limits will be yours.",
-        read: "You belong to one of the biggest tribes, and you're disappointed. You've been given hills covered with forest. The good flat land in the valley has Canaanites in it, and they've got chariots made with iron. You and your neighbors go to Joshua to complain. “The hill country is not enough for us.”\nJoshua comes from your own tribe, so you might expect a favor. He doesn't argue about how many of you there are. He says it back to you. You have many people and great strength. So go up there and start cutting.\nYou were looking at a forest, and all you saw was trees. He looked at the same one and saw fields.\nIt isn't only your tribe. In chapter 18, seven tribes haven't even gone to look at what God has given them. “How long will you put off entering?” he asks. Joshua himself gets his land last of all.\nThis study compares seeing only what's in the way with seeing what could grow there. As you read, listen to how each side describes the same hills.",
+        read: "You belong to one of the biggest tribes, and you're disappointed. You've been given hills covered with forest. The good flat land in the valley has Canaanites in it, and they've got chariots made with iron. You and your neighbors go to Joshua to complain. “The hill country is not enough for us.”\nJoshua comes from your own tribe, so you might expect a favor. He doesn't argue about how many of you there are. He says it back to you. You have many people and great strength. Go up there and start cutting. And as for the chariots, “you can drive them out.”\nYou were looking at a forest, and all you saw was trees. He looked at the same one and saw fields.\nIt isn't only your tribe. In chapter 18, seven tribes haven't even gone to look at what God has given them. “How long will you put off entering?” he asks. Joshua himself gets his land last of all.\nThis study compares seeing only what's in the way with seeing what could grow there. As you read, listen to how each side describes the same hills.",
         asks: [
           ["Look closely", "Read Joshua 17:14–18. What do the people see when they look at their land, and what does Joshua see?"],
           ["Step inside", "You came to ask for more, and you've been handed an axe. What do you say on the way home?"],
