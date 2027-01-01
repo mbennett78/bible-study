@@ -4116,6 +4116,105 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "1SA.17": {
+      guide: {
+        heading: "Along the way",
+        at: "1SA.17",
+        verses: "32-47",
+        title: "The sword and the armor",
+        quote: "it is not by sword or spear that the LORD saves",
+        read: "These two chapters bring David into the story. God sends Samuel to Bethlehem to anoint a new king, and He passes over seven older brothers to choose the one who is out with the sheep, because “the LORD sees the heart.” From that day the Spirit of the LORD is with David, and He leaves Saul.\nThen a Philistine named Goliath comes out to challenge Israel. The writer stops to describe his bronze helmet, his coat of mail and the heavy iron point of his spear. Everything about him is meant to frighten, and it works. For forty days nobody will fight him, not even Saul.\nWhen David offers to go, Saul tries to make him look like a soldier too. He dresses David in his own armor. David takes it off, because he isn't used to it, and he goes with a sling, five stones and his shepherd's staff. He says plainly why he isn't afraid. God has rescued him before, and God will do it again.\nDavid kills Goliath, and the Philistines run.\nThis study compares trusting in what looks strong with trusting in the LORD. As you read, notice what each person in the valley is counting on.",
+        asks: [
+          ["Look closely", "Read 1 Samuel 17:32–47. What does Saul point to, and what does David point to?"],
+          ["Then and now", "Israel's army looked at bronze and iron. What makes a person or a country look safe today?"],
+          ["Think it through", "Why might David have wanted everyone there to know that the victory was God's?"],
+          ["Compare", "What does Hezekiah tell his people to remember when the Assyrians come?"],
+          ["Your own life", "What do you tend to count on first when something frightens you?"],
+          ["Pull it together", "What has God already brought you through that could help you trust Him now?"],
+        ],
+        outside: {
+          before: 3,
+          title: "An ordinary weapon",
+          read: "We may picture a sling as a child's toy, but armies used them. Carvings from the Assyrian king's palace at Nineveh show rows of slingers attacking the Judean city of Lachish in 701 BC. The Biblical Archaeology Society says that Israelite sling stones were usually two or three inches across, and that a practiced slinger could be deadly at about 70 yards.",
+          more: "Sling stones were dug up at the gate of Lachish, and some are in the British Museum today.\nThis history helps us in two ways. First, David wasn't foolish. He took a real weapon, one that he knew how to use.\nSecond, slings weren't rare. The Book of Judges tells of 700 men from one tribe of Israel who could “sling a stone at a hair without missing” (Judges 20:16). We aren't told who had a sling in Saul's camp that day. But it was a weapon that Israel knew well, and for forty days nobody had stepped forward with one.\nSo David's sling isn't the whole answer. What set him apart was what he believed about God. He called Him “the living God,” and he expected Him to act. David used what was in his hand, and he gave God the credit before the stone ever flew.",
+          from: [
+            {
+              who: "Bible History Daily, Biblical Archaeology Society, November 9, 2022",
+              url: "https://www.biblicalarchaeology.org/daily/people-cultures-in-the-bible/people-in-the-bible/bringing-a-slingshot-to-a-swordfight/",
+            },
+            {
+              who: "Osama Shukir Muhammed Amin, World History Encyclopedia, July 19, 2014",
+              url: "https://www.worldhistory.org/image/2804/sling-stones-from-lachish/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "2CH.32",
+          verses: "1-8",
+          title: "The arm of flesh",
+          read: "About three hundred years after David, the Assyrians come. This is the same attack that the palace carvings show. Their king, Sennacherib, is taking the walled cities of Judah one by one, and Jerusalem is next.\nKing Hezekiah gets to work. He blocks the springs, mends the wall and has weapons made. Then he gathers the people and tells them where their hope is. “With him is only the arm of flesh, but with us is the LORD our God to help us and to fight our battles.”\nLike David, Hezekiah uses what he has, and he doesn't put his trust in it. Later in the chapter, God saves the city.",
+        },
+        side: {
+          before: 5,
+          title: "What we use, and whom we trust",
+          read: "Saul trusted armor. Goliath trusted his size and his spear. David and Hezekiah got ready as well as they could, and then they leaned on God. That's the way to follow.\nGetting ready isn't a lack of faith. David chose his stones with care, and Hezekiah built a wall.\nThese stories don't promise that we'll win every fight. Lachish fell to the Assyrians, and people who love God still lose jobs, and health, and people they love. What the stories show is who God is. He is living, He sees the heart, and He doesn't need the strongest person in the valley to do what He has planned.",
+        },
+        live: {
+          try: "Write down one thing that worries you. Under it, write one time when God helped you before, as David did with the lion and the bear.",
+          pray: "Lord, I look at what seems big, and You look at the heart. Help me to do my part and to trust You with the rest. Amen.",
+        },
+      },
+    },
+    "1SA.20": {
+      guide: {
+        heading: "Along the way",
+        at: "1SA.18",
+        verses: "5-16",
+        title: "What Saul heard in a song",
+        quote: "What more can he have but the kingdom?",
+        read: "David has killed Goliath, and these three chapters tell what happens next. Saul's son Jonathan becomes David's closest friend. David wins battle after battle, and the whole country loves him.\nIt begins to go wrong on the way home. Women come out to meet King Saul with singing and dancing. “Saul has slain his thousands, and David his tens of thousands.” Saul hears the second half, and he's furious. “And from that day forward Saul kept a jealous eye on David.”\nGod has already rejected Saul as king because he wouldn't obey, and the Bible says that a spirit of distress from God troubles him. But Saul makes choices, too. He's afraid of David, “because the LORD was with David but had departed from Saul.” He throws a spear at him. He offers his daughters in marriage, hoping that the Philistines will kill the bridegroom. In the end he throws a spear at his own son.\nDavid has done nothing to him. Saul once “loved him very much,” and now he can't bear to hear him praised.\nThis study compares keeping score with being glad for what God gives someone else. As you read, notice how one line of a song grows into something deadly.",
+        asks: [
+          ["Look closely", "Read 1 Samuel 18:5–16. What does Saul hear, and what does he do and feel after that?"],
+          ["Then and now", "Where do people hear or see scores like this one today?"],
+          ["Think it through", "Saul could have taken the song another way. What might have kept him from it?"],
+          ["Compare", "What do John's followers want him to notice, and how does he answer?"],
+          ["Your own life", "Whose good news is hard for you to be glad about?"],
+          [
+            "Pull it together",
+            "John says that we receive only what is given from heaven. How could that change the way you hear praise for someone else?",
+          ],
+        ],
+        outside: {
+          before: 3,
+          title: "How Hebrew songs work",
+          read: "Hebrew songs often say a thing, and then say it again in a bigger or a different way. Enter the Bible, a website from Luther Seminary, says that the women's song works like this. Its point, the writer says, is that Saul and David both killed many Philistines. It isn't a count.",
+          more: "The word for ten thousand can also just mean a very large number. Other songs in the Bible put the two together in the same way. “Though a thousand may fall at your side, and ten thousand at your right hand, no harm will come near you” (Psalm 91:7).\nThe website adds that a less jealous king could have heard the line without being hurt by it.\nWe can't be certain what the women meant, because the Bible doesn't tell us. It does say that they came out “to meet King Saul,” with joyful songs. It may be that they were praising them both.\nKnowing how these songs work helps us see Saul more clearly. He listened to a song of thanks for a victory that God had given, and all that he heard was a score, and he was losing.",
+          from: [
+            {
+              who: "Enter the Bible, Luther Seminary, “1 Samuel 18:7–8: Hebrew Poetry,” page updated November 3, 2023",
+              url: "https://enterthebible.org/passage/1-samuel-187-8-hebrew-poetry/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JHN.3",
+          verses: "22-30",
+          title: "“That joy is mine”",
+          read: "A thousand years later, John the Baptist is preaching and baptizing, and crowds have been coming to him. Then Jesus begins His work. John's followers are worried, and they bring him the numbers. “He is baptizing, and everyone is going to Him.”\nIt's the same kind of news that Saul heard. Someone else is drawing the crowd.\nJohn isn't shaken. “A man can receive only what is given him from heaven.” He says that he's like the friend at a wedding who is overjoyed when he hears the bridegroom's voice. The day was never about him.\nThen he says, “He must increase; I must decrease.”",
+        },
+        side: {
+          before: 5,
+          title: "The score, or the joy",
+          read: "Saul and John both heard that someone else was getting more. Saul held on tighter, and it made him afraid and cruel. John was glad, because he knew who had given him his work and who the work was for. John's answer is the way to follow.\nJesus is more than another preacher, of course, and John knew it. Still, what he says about receiving is true for all of us. What we have is a gift, and so is what our neighbor has.\nMost of us know the small sting of hearing someone else praised. Feeling it isn't the end of the story. Saul fed it, day after day. We can bring it to God while it's still small.",
+        },
+        live: {
+          try: "Tell one person, by voice or in a note, that you're glad about something good that has come to them.",
+          pray: "Father, everything I have came from You. When I start to keep score, turn me back to You, and teach me to be glad for others. Amen.",
+        },
+      },
+    },
   },
   // Body, Heart, Mind and Soul: the whole person, and finding joy in Christ.
   themes: {
@@ -7841,6 +7940,98 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "DEU.4": {
+      guide: {
+        heading: "The whole person",
+        at: "DEU.4",
+        verses: "1-14",
+        title: "So that they don't slip away",
+        quote: "do not forget the things your eyes have seen",
+        read: "Israel is camped beside the Jordan River, and Moses is about to die. In these chapters he looks back over forty years in the wilderness.\nHe tells them about the day when their parents were too afraid to go in, and said that God must hate them. Moses says that God had carried them “as a man carries his son.” They wouldn't trust Him, and of that generation, only Caleb and Joshua would enter the land.\nHe also retells the battles on the way. The Bible says plainly that women and children were killed. That's hard to read, and it's all right to bring it to God.\nThen, in chapter 4, Moses pleads with them. They've seen God judge those who worshiped Baal of Peor, and they've heard His voice out of the fire. They could still forget. He tells them to watch themselves closely, so that these things “do not slip from your heart as long as you live.” And he tells them how to keep them. “Teach them to your children and grandchildren.”\nThis study compares letting what God has done slip away with keeping it on purpose and handing it on. As you read, notice what Moses wants them to remember.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 4:1–14. What have the people seen and heard, and what does Moses ask them to do with it?"],
+          ["Mind", "How can something that once meant a great deal to us slip from the heart?"],
+          ["Think it through", "Why might teaching someone else help us to hold on to it ourselves?"],
+          ["Compare", "What is the writer of Psalm 77 asking about God, and what does he decide to do?"],
+          ["Your own life", "What has God done that you don't want to forget?"],
+          ["Pull it together", "Who could you hand that memory on to, and how might it help them?"],
+        ],
+        outside: {
+          before: 3,
+          title: "What fades, and what stays",
+          read: "Three psychologists, Richard Walker, John Skowronski and Charles Thompson, reviewed years of research on how people remember their own lives. They found that the feelings tied to bad events usually fade faster than the feelings tied to good ones. People still remember what happened. It just hurts less.",
+          more: "The pleasant feelings last longer, but the research says that they fade, too. The psychologists believe that the way hard feelings ease is a healthy kind of coping, and not a trick that we play on ourselves.\nIt doesn't work the same for everyone. For people with even mild depression, the good and bad feelings faded at the same rate. If your hard memories haven't faded, that isn't a failure, and it isn't weak faith. It's a good thing to talk about with a doctor, a counselor or someone you trust.\nThis helps us to understand why Moses pleads. The people in front of him had seen great things, and even a great day grows dim. He doesn't scold them for that. He gives them something to do about it, which is to keep the words, and to tell the children.\nThe study is about feelings and not about faith. But it agrees with Moses on one thing. What we felt once won't stay strong all by itself.",
+          from: [
+            {
+              who: "American Psychological Association, June 8, 2003",
+              url: "https://www.apa.org/news/press/releases/2003/06/happy-memory",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "PSA.77",
+          verses: "7-14",
+          title: "“I will remember”",
+          read: "The person who wrote this psalm is in real pain. He can't sleep, and he's too troubled to speak. He asks God some of the hardest questions in the Bible. “Has God forgotten to be gracious?”\nHe doesn't pretend to feel better. But then he makes a choice. “I will remember the works of the LORD.” He goes back in his mind to what God did for Israel long before he was born, when He led them through the sea.\nHe wasn't there, so the story had to reach him through other people. That's what Moses had asked for. And it was there for him on his worst night.",
+        },
+        side: {
+          before: 5,
+          title: "Slipping away, or handed on",
+          read: "We don't usually decide to forget what God has done. It slips, a little at a time, while we're busy or hurting. Moses and the psalm writer show us how to keep it. They bring it to mind on purpose, and they tell it to someone else. That's the way to follow.\nWhat we keep isn't only for us. Somewhere a child, a neighbor or a friend will have a hard night, and what you told them may be what they reach for.\nRemembering didn't answer every question in Psalm 77, and it may not answer yours. It gave him Someone to hold on to. We have even more to remember than he did, because Jesus said of the bread and the cup, “Do this in remembrance of Me” (Luke 22:19).\nThere's joy in that, even on the days when we can't feel it.",
+        },
+        live: {
+          try: "Put one thing that God has done for you into a few words, written or spoken, and share it with one person.",
+          pray: "Lord, don't let me lose what You have shown me. Bring it back to my mind when I need it, and give me someone to tell. Amen.",
+        },
+      },
+    },
+    "DEU.7": {
+      guide: {
+        heading: "The whole person",
+        at: "DEU.6",
+        verses: "1-12",
+        title: "When you walk along the road",
+        quote: "you shall love the LORD your God with all your heart and with all your soul and with all your strength",
+        read: "Moses goes over the Ten Commandments again for people who were children, or not yet born, when God first spoke them. Then he gives the words that Jesus will one day call the greatest commandment. Love God with everything that you are.\nHow do you help a whole nation to do that? Moses' answer is very ordinary. Talk about it. Talk at home and along the road, when you lie down and when you get up. Put the words on your doorposts. When your child asks what it all means, have an answer ready. “We were slaves of Pharaoh in Egypt, but the LORD brought us out.”\nChapter 7 is harder. God tells Israel to destroy the nations in the land and to show them no mercy. The reason He gives is that they would turn Israel's children to other gods. That command was for Israel at that time. It isn't given to us.\nAnd He tells them why He chose them. It wasn't because they were great. It was “because the LORD loved you.”\nThis study compares keeping our faith to ourselves with sharing it in everyday talk. As you read, notice where the talking happens.",
+        asks: [
+          ["Look closely", "Read Deuteronomy 6:1–12. Where and when are God's words supposed to come up?"],
+          ["Heart", "Why do you think that Moses puts loving God and talking about Him so close together?"],
+          ["Think it through", "What keeps people from talking about the things that matter most to them?"],
+          ["Compare", "What happens to the two travelers in Luke 24 as they walk and talk?"],
+          ["Your own life", "Who is beside you in the ordinary parts of your day, and what do you usually talk about?"],
+          ["Pull it together", "What is one true thing about God that you could say naturally, in your own words?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Less awkward than we think",
+          read: "Michael Kardas, Amit Kumar and Nicholas Epley ran twelve experiments with more than 1,800 people. Most were strangers, asked to talk in pairs about light things or about deep ones. People expected the deep talks to be awkward. Afterward, they said that they'd been less awkward and more enjoyable than they had thought.",
+          more: "One reason is that people guessed wrong about each other. They didn't expect the other person to be as interested as they really were.\nThese talks weren't about faith, so the study doesn't tell us how every talk about God will go. Some people won't want one, and it's kind to respect that.\nBut it does speak to something that holds many of us back. We care about a thing, and we stay quiet, because we're sure that nobody wants to hear it. Often we're wrong.\nMoses doesn't describe a speech. He describes people who are already together, sitting at home and walking down the road. Love for God comes up there because it's in the heart, and because there's somebody next to us to share it with.",
+          from: [
+            {
+              who: "American Psychological Association, September 30, 2021",
+              url: "https://www.apa.org/news/press/releases/2021/09/deep-conversations-strangers",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.24",
+          verses: "13-32",
+          title: "The road to Emmaus",
+          read: "Jesus has died, and two of His followers are walking to a village about seven miles away. They're talking about everything that has happened, and they're sad.\nA stranger joins them and asks what they're discussing. It's Jesus, risen from the dead, but they don't know Him yet. He listens first. Then He explains the Scriptures to them as they go.\nWhen evening comes, they plead with Him to stay. When He breaks the bread, they see who He is. “Were not our hearts burning within us as He spoke with us on the road?”\nThat same hour they go back to tell the others.",
+        },
+        side: {
+          before: 5,
+          title: "Kept inside, or shared along the way",
+          read: "It's possible to love God and hardly ever mention Him. Moses and the travelers on the road show us something better. They talked, and it did good to the one who spoke and the one who listened. That's the way to follow.\nIt doesn't take a quick tongue. Some of us speak with our hands, or in a letter, or by reading a verse aloud to a child. Jesus began with a question, and then He listened.\nIt isn't about winning an argument, either. God set His love on people who were the fewest of all. When we know that we're loved like that, we have good news, and someone near us may be walking along sad.\nJoy grows when it's shared. Those two went all the way back to Jerusalem that evening to share theirs.",
+        },
+        live: {
+          try: "Tell one person today about something good that God has done for you, in a sentence or two.",
+          pray: "Lord, I want to love You with all my heart, soul and strength. Let it show in my ordinary words, and give me ears for the person beside me. Amen.",
+        },
+      },
+    },
   },
   general: {
     "GEN.4": {
@@ -11145,6 +11336,109 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "1SA.20": {
+      guide: {
+        heading: "Look closely",
+        at: "1SA.20",
+        verses: "12-17",
+        title: "The prince who stepped aside",
+        quote: "Jonathan loved David as he loved himself",
+        read: "Jonathan is King Saul's son. Most people would expect the next throne to be his. Then David comes home from killing Goliath, and Jonathan “loved him as himself.” He takes off his robe and gives it to David, and his sword, his bow and his belt as well.\nHis father sees David very differently. Saul is jealous, and through these chapters he keeps trying to kill him. He tells Jonathan what this friendship will cost. “For as long as the son of Jesse lives on this earth, neither you nor your kingdom shall be established.”\nJonathan already seems to know. In the field, he prays that the LORD will be with David, “just as He has been with my father.” He asks only that David will be kind to him and his family. Then he goes home, defends David at the table, and has a spear thrown at him.\nLong before this, God had told Israel, “Love your neighbor as yourself” (Leviticus 19:18). Here is a man doing it, and it costs him a crown.\nThis study compares holding on to my own place with giving it up out of love. As you read, notice what Jonathan gives away, and what he asks for.",
+        asks: [
+          ["Look closely", "Read 1 Samuel 20:12–17. What does Jonathan promise David, and what does he ask of him?"],
+          [
+            "What it means",
+            "Jonathan speaks of “the LORD's loving devotion.” How does God's love show up in the way these friends treat each other?",
+          ],
+          ["Think it through", "What does it cost a person to help someone who may end up ahead of them?"],
+          ["Compare", "What does Barnabas do in Antioch when the work is going well?"],
+          ["Your own life", "Where could you make room for someone else, even if it means that you're noticed less?"],
+          ["Pull it together", "What does Jonathan's friendship help you to see about the way that Jesus loves us?"],
+        ],
+        outside: {
+          before: 3,
+          title: "“We have to finish this”",
+          read: "At the 2016 Olympics in Rio, two runners fell in the women's 5,000 meters. They were Abbey D'Agostino of the United States and Nikki Hamblin of New Zealand. D'Agostino went to Hamblin and helped her up. “Get up, get up, we have to finish this,” she said.",
+          more: "Then it turned out that D'Agostino was the one who was badly hurt. She had torn a ligament in her knee. Hamblin helped her as she struggled on, and both of them finished the race. “That girl is the Olympic spirit right there,” Hamblin said.\nD'Agostino is a Christian. She told the ministry Cru that she hadn't planned it. She believes that “God prepared my heart to respond that way.”\nA race isn't a kingdom, and nobody was trying to kill these runners. Jonathan gave up far more, and he did it with his own father against him. But the two stories share something. Each of them had a place that only a few people ever get. When someone else was on the ground, or in danger, the person mattered more than the place.",
+          from: [
+            {
+              who: "CBS News, August 18, 2016",
+              url: "https://www.cbsnews.com/news/runners-who-helped-each-other-after-dramatic-fall-hailed-as-symbols-of-olympic-spirit",
+            },
+            {
+              who: "Stacie Fletcher, Cru, read January 2027",
+              url: "https://www.cru.org/us/en/communities/athletes/when-glorifying-god-means-coming-in-last-place.html",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ACT.11",
+          verses: "19-26",
+          title: "Barnabas goes to find Saul",
+          read: "This is a different Saul, the one that we know as Paul. He once hunted down Christians, and now he follows Jesus.\nIn Antioch, many people are coming to the Lord. The church in Jerusalem sends Barnabas to see. He's glad, and he encourages them all. The Bible calls him “a good man, full of the Holy Spirit and faith.”\nHe could have led that church by himself. Instead he travels to Tarsus to look for Saul, and brings him back to share the work. They teach together for a whole year.\nBefore long, the Book of Acts begins to name Paul first (Acts 13:43). Barnabas had opened the door for him.",
+        },
+        side: {
+          before: 5,
+          title: "My place, or my neighbor",
+          read: "King Saul held on to his place with a spear. Jonathan and Barnabas opened their hands, and someone else went ahead of them. That's the way to follow.\nIt doesn't mean that your gifts don't matter, or that you should let people use you. Jonathan was brave and strong, and he used all of it for someone he loved.\nWe can do this because of what we've been given. We don't earn God's love by stepping aside. Jesus had the highest place of all, and He “emptied Himself” and came to serve us (Philippians 2:7). Love like Jonathan's is a small picture of His.",
+        },
+        live: {
+          try: "Give someone else the credit, the turn or the good seat once today, and don't mention it.",
+          pray: "Lord Jesus, You gave up Your place for me. Loosen my grip on mine, and show me who needs room. Amen.",
+        },
+      },
+    },
+    "1SA.24": {
+      guide: {
+        heading: "Look closely",
+        at: "1SA.24",
+        verses: "1-12",
+        title: "A corner of the robe",
+        quote: "my hand will never be against you",
+        read: "David is running for his life. He comes to the priests at Nob, and he lies to them about why he's alone. They give him bread and a sword. When Saul finds out, he has eighty-five priests killed, and then the whole town, even the children and babies. David tells the one son who got away, “I myself am responsible.” He doesn't hide from his part in it.\nHe goes on hiding in the wilderness with about six hundred men. Then Saul walks into the very cave where they are, alone. David's men tell him that this is the day God promised him.\nDavid creeps up and cuts off a corner of Saul's robe. Even that troubles his conscience. “The LORD forbid that I should do such a thing,” he says. He won't kill the king whom God anointed, and he won't let his men do it.\nOutside, he calls to Saul and tells him plainly that what he's doing is wrong. “May the LORD take vengeance on you, but my hand will never be against you.” Saul weeps.\nThis study compares paying someone back with loving an enemy. As you read, notice what David leaves in God's hands.",
+        asks: [
+          ["Look closely", "Read 1 Samuel 24:1–12. What could David have done, and what does he do instead?"],
+          ["What it means", "David speaks openly about Saul's wrong and still spares him. How do truth and mercy work together here?"],
+          ["Think it through", "What can wanting to get even do to a person over the years?"],
+          ["Compare", "What reason does Jesus give for loving our enemies?"],
+          ["Your own life", "What wrong do you need to leave with God? You can keep this answer between you and Him."],
+          ["Pull it together", "What is one thing that loving an enemy means, and one thing that it doesn't mean?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Louis Zamperini and the guards",
+          read: "Louis Zamperini ran in the 1936 Olympics. In the Second World War his plane went down. He drifted for 47 days on a raft, and then spent two years in Japanese prison camps, where he was tortured. One guard, called the Bird, was the worst. After the war, Zamperini drank, had nightmares, and planned to go back and kill him.",
+          more: "In 1949 he went to hear Billy Graham preach in Los Angeles, and he gave his life to Jesus Christ. He said later, “I knew that I forgave all my guards including The Bird.”\nThe next year he went to Japan and spoke to 850 men who were in prison for war crimes. Some of his own guards were there. He put his arms around them.\nZamperini wrote to the Bird, too. “Love replaced the hate I had for you.”\nHe said that his nightmares stopped the night he believed. It doesn't happen that way for everyone. For many people healing is slow, and it's good to have help with it.\nZamperini's war was over when he forgave, and David's enemy was still hunting him. But Zamperini had wanted revenge and David was offered it, and both of them gave it up to God.",
+          from: [
+            {
+              who: "Andrew Branch, WORLD, read January 2027",
+              url: "https://wng.org/sift/louis-zamperini-gains-his-final-freedom-1617251668",
+            },
+            {
+              who: "Greg Laurie, Harvest Ministries, April 14, 2026",
+              url: "https://harvest.org/resources/gregs-blog/post/the-amazing-story-of-louis-zamperini-part-2/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.6",
+          verses: "27-36",
+          title: "“Just as your Father is merciful”",
+          read: "Jesus is teaching a large crowd. He says something that nobody would say on their own. “Love your enemies, do good to those who hate you, bless those who curse you, pray for those who mistreat you.”\nAnyone can love people who love them back, He tells them. This is different, and He gives the reason. God “is kind to the ungrateful and wicked.” When we love like this, we look like our Father.\nNotice that Jesus talks about what we do. We do good, we bless and we pray. He doesn't say that we have to feel warm about it first. On the cross, He prays for the men who put Him there (Luke 23:34).",
+        },
+        side: {
+          before: 5,
+          title: "Getting even, or letting God judge",
+          read: "David's men saw a chance to get even. David saw a man whom God would judge, and he put the knife away. Loving an enemy is the way to follow.\nMercy didn't mean pretending. David said out loud what Saul had done. And when Saul wept and praised him, David still didn't go home with him. He “went up to the stronghold.” You can forgive someone and keep a safe distance. You can forgive and still tell the police or a court the truth.\nIf forgiving feels far away, you aren't failing God. Start where you can, perhaps with one honest prayer. He was merciful to us before we ever asked.",
+        },
+        live: {
+          try: "If you're ready, pray one sentence for someone who has wronged you. If you aren't, tell God so, and ask Him to help you to want it.",
+          pray: "Father, You have been kind to me when I didn't deserve it. I put this wrong into Your hands. Be the judge, and make me more like You. Amen.",
+        },
+      },
+    },
   },
   audience: {
     "GEN.9": {
@@ -14325,6 +14619,99 @@ export const GROUP_VOICES = {
         live: {
           try: "The next time you say sorry, leave out the word “but.”",
           pray: "Read Psalm 32:5 aloud. Then tell God what you did, and stop there, and let Him forgive you.",
+        },
+      },
+    },
+    "1SA.17": {
+      guide: {
+        heading: "Inside the scene",
+        at: "1SA.17",
+        verses: "20-31",
+        title: "What Eliab thought he saw",
+        quote: "I know your pride and wickedness of heart",
+        read: "Most of us know David and Goliath from David's side. This time, stand next to his oldest brother.\nIn chapter 16, the prophet Samuel comes to Bethlehem to choose a king. Eliab is the firstborn, and Samuel is sure that he's the one. God says no, because “man sees the outward appearance, but the LORD sees the heart.” Then Eliab is there when his youngest brother is anointed instead.\nIn chapter 17, Eliab is a soldier in Saul's army. Goliath has been shouting at them for forty days, and everyone is afraid. David turns up from home and starts asking questions. Eliab burns with anger. He says that he knows David's heart, and that David has only come to watch the battle.\nBut we've been told why David came. His father sent him with bread and cheese, to see if his brothers were all right.\nBy the time this book was written, David's name was famous. The first people who heard it knew what Eliab didn't.\nThis study compares deciding that we know someone's heart with leaving the heart to God and asking. As you read, notice what Eliab says he knows.",
+        asks: [
+          ["Look closely", "Read 1 Samuel 17:20–31. What had David really come to do, and what does Eliab say about him?"],
+          ["Step inside", "The Bible doesn't say why Eliab was so angry. What might these weeks have been like for him?"],
+          ["Think it through", "Why is it easier to guess at a person's reasons than to ask about them?"],
+          ["Compare", "What do Jesus' brothers think that He wants, and what does His answer show?"],
+          ["Your own life", "Whose reasons have you been sure of without ever asking?"],
+          ["Pull it together", "If only God sees the heart, how should that change the way we speak to people close to us?"],
+        ],
+        outside: {
+          before: 3,
+          title: "We love, they hate",
+          read: "Adam Waytz, Liane Young and Jeremy Ginges asked almost 3,000 people about groups in conflict. They included Israelis and Palestinians, and Republicans and Democrats. People tended to say that their own side acted mostly out of love. Asked about the other side, they said that it was mostly hate.",
+          more: "Each side gave itself the kinder reason. The report says that we rarely see the love on the other side, because we only see those people when the conflict is hot.\nIn one part of the work, people were offered a bonus if they could get the other side's reasons right. Then they did better. They were able to see more fairly once they had a reason to try.\nThis research was about large groups, not about brothers, and it can't tell us what was in Eliab's mind. But what it describes is close to what happened in that camp. Eliab had David in front of him for a moment, on a terrible day, and he was certain. He could have asked, “Is everyone all right at home?” He would have heard about the bread and the cheese.",
+          from: [
+            {
+              who: "Boston College, in ScienceDaily, November 5, 2014",
+              url: "https://www.sciencedaily.com/releases/2014/11/141104083946.htm",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JHN.7",
+          verses: "1-9",
+          title: "Another set of brothers",
+          read: "Jesus has brothers, too. A feast is coming, and they tell Him to go to Judea and let people see what He can do. “For no one who wants to be known publicly acts in secret.”\nThey think that He's after attention. John tells us that “even His own brothers did not believe in Him.” They grew up in the same family, and they had misread Him.\nJesus isn't after fame. He's waiting for the right time. There are people in Judea who want to kill Him, and He knows it.\nThis isn't where their story ends. After Jesus rises from the dead, His brothers are among the people praying together in Jerusalem (Acts 1:14).",
+        },
+        side: {
+          before: 5,
+          title: "“I know,” or “tell me”",
+          read: "Eliab and Jesus' brothers were close to the person in front of them, and they were still wrong. Asking, and being willing to be surprised, is the way to follow.\nEliab's view matters as well. He'd been passed over, he was at war, and he was frightened. If we knew more about the sharp people in our lives, we might answer them more gently. David didn't strike back. He said, “Was it not just a question?” and turned away.\nThis doesn't mean pretending that someone is safe when they've shown you that they aren't. We can judge what a person does. What's in the heart belongs to God. He sees ours, too, and He still wants us.",
+        },
+        live: {
+          try: "Think of someone whose reasons you've been guessing at. Ask one honest question, or if it isn't safe or possible to ask, tell God that you don't know the whole story.",
+          pray: "Lord, You see the heart, and I don't. Forgive me for the times I was sure and wrong. Help me to ask, and to listen. Amen.",
+        },
+      },
+    },
+    "1SA.20": {
+      guide: {
+        heading: "Inside the scene",
+        at: "1SA.19",
+        verses: "1-7",
+        title: "Between a father and a friend",
+        quote: "The king should not sin against his servant David",
+        read: "Saul wants David dead. We usually read these chapters from David's side, but look at the two people caught in the middle. Jonathan is Saul's son and David's best friend. Michal is Saul's daughter and David's wife.\nSaul tells his son to kill David. Jonathan warns David, and then he goes to his father and speaks up. “Why would you sin against innocent blood by killing David for no reason?” Saul listens that time, and swears that David will live.\nIt doesn't last. Soon Michal has to let David down from a window at night, and she lies to her father about it. Jonathan gives his father the excuse that David asked him to give. The Bible tells us so, and doesn't comment. Then he asks what David has done, and Saul throws a spear at him.\nThe people who first heard this knew the command to honor father and mother (Exodus 20:12). Jonathan's father was also his king. Jonathan is grieved and angry, and he weeps with David in a field. Then “Jonathan went back into the city.”\nThis study compares loyalty that goes along with a wrong and loyalty that tells the truth about it. As you read, notice what Jonathan says to each of them.",
+        asks: [
+          ["Look closely", "Read 1 Samuel 19:1–7. What reasons does Jonathan give his father?"],
+          ["Step inside", "The Bible says that Jonathan was grieved. What might it have been like to go home after that day in the field?"],
+          ["Think it through", "What makes it hard to tell the truth to someone that we're supposed to stand by?"],
+          ["Compare", "How is what Paul does in Antioch like what Jonathan does, and how is it different?"],
+          ["Your own life", "When has someone who loved you told you something that you didn't want to hear?"],
+          ["Pull it together", "What would it take to be both loving and honest with the people you belong to?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The ones who care enough to say it",
+          read: "We often think that the loyal person is the one who keeps quiet. Dominic Packer and Jay Van Bavel, who study how people act in groups, say that their research points the other way. The members who feel closest to a group are often the ones most likely to speak up when it's going wrong, because they want it to do better.",
+          more: "Newer people, and people who don't feel that they belong, are less likely to say anything. They may not expect to be heard, or they may not care as much.\nPacker and Van Bavel also say that leaders matter here. How a leader takes the first hard word helps to decide whether anyone will offer a second.\nJonathan's story fits both parts. He spoke up as Saul's son, and he didn't stop being one. He told his father that this would be a sin, and he wanted to keep him from it. The first time, Saul listened. The second time, he reached for a spear.\nJonathan couldn't make his father change. None of us can do that for another person. But Saul had heard the truth from his own son.",
+          by: "Dominic Packer teaches psychology at Lehigh University. He and Jay Van Bavel wrote The Power of Us.",
+          from: [
+            {
+              who: "Amy White, Lehigh University News, August 24, 2021",
+              url: "https://news.lehigh.edu/exploring-the-role-of-identity-in-the-power-of-us",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "GAL.2",
+          verses: "11-16",
+          title: "To his face",
+          read: "The church in Antioch has Jews and Gentiles eating together. Peter, whom Paul calls Cephas, joins them. Then some men come from Jerusalem, and Peter pulls away from the Gentiles' table, “for fear” of what they'll think. Others follow him, and even Barnabas is carried along.\nImagine being one of the Gentile believers, watching the seats empty.\nPaul doesn't complain behind Peter's back. He tells him in front of everyone, because everyone has been hurt by it. What's at stake is the good news itself. We're put right with God by faith in Jesus Christ, and that's true at every table.",
+        },
+        side: {
+          before: 5,
+          title: "Quiet, or honest",
+          read: "Going along would have been easier for Jonathan and for Paul. They cared about the person, and about the people being hurt, and so they spoke. That's the way to follow.\nLook at how Jonathan does it. He goes in private, he speaks well of David, and he reminds his father of a day when he was glad.\nSpeaking up isn't always safe. Jonathan nearly died for it, and David had to run. If someone in your home is violent, you don't owe them another talk. Getting away, as David did, and telling someone who can help is right.\nGod knows what it is to love both sides of a broken family. In Jesus He told us the truth, and He stayed near us.",
+        },
+        live: {
+          try: "Is there something true and kind that someone needs to hear from you? Write the first sentence. You can decide later if and when to say it.",
+          pray: "Lord, make me loyal in the way that You are. Give me true words, a gentle voice and the courage to use them. Amen.",
         },
       },
     },
