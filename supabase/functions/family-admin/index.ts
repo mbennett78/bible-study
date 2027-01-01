@@ -9,6 +9,7 @@
 //   - remove someone from the family
 //   - see or change the family code
 //   - make someone an admin, or stop it
+//   - see how many people use each part of the app, as family totals with no names
 //
 // An admin ({ "role": "admin" } in app_metadata) can do a smaller part of that: see the family and the
 // family code, add someone, and give an ordinary member a new temporary password or email.
@@ -42,7 +43,7 @@
 // How this file is laid out:
 //   1. Settings and small helpers
 //   2. Actions for people who aren't the organizer: join, bible, delete_me, gone
-//   3. Actions for running the family: code, list, add, password, email, looks, remove, role
+//   3. Actions for running the family: code, list, add, password, email, looks, used, remove, role
 //   4. The front door, which checks who is asking and then picks the action
 // It stays in one file so it can be pasted into the Supabase dashboard as it is.
 
@@ -86,7 +87,7 @@ const says = (e: unknown) => {
 };
 
 // Raised with each change to this file, so it's easy to check which one Supabase is running.
-const VERSION = 2;
+const VERSION = 3;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const USER_ID = /^[0-9a-f-]{36}$/i;
@@ -420,6 +421,56 @@ async function countLooks(admin: Admin) {
   return reply(200, { looks, counted: (data || []).length, simple });
 }
 
+type Saved = {
+  user_id: string;
+  updated_at: string | null;
+  style: string | null;
+  visits: Body | null;
+  read: Body | null;
+  studies: Record<string, Body> | null;
+  games: string | null;
+  spins: string | null;
+  asked: unknown[] | null;
+};
+
+const WEEK = 7 * 24 * 60 * 60 * 1000;
+const size = (o: object | null | undefined) => Object.keys(o || {}).length;
+
+// Whether the parts of the app are being used, as family totals only.
+//   1. Get what's needed from each backup, leaving out the organizer's own. The journal, notes and
+//      prayers are never asked for.
+//   2. Count the people for each part. The app opens a first chapter by itself, so reading means a
+//      second chapter, or one marked as read.
+//   3. Send back only the counts. One or two people come back as "few", so in a small family a
+//      number doesn't point to someone.
+async function countUsed(admin: Admin, me: string) {
+  const { data, error } = await admin
+    .from("user_backups")
+    .select(
+      "user_id, updated_at, style:data->>style, visits:data->visits, read:data->read, " +
+        "studies:data->pathRead, games:data->game->mine->>games, spins:data->quest->>played, " +
+        "asked:data->trivia->recent",
+    );
+  if (error) throw error;
+  const saved = ((data || []) as unknown as Saved[]).filter((s) => s.user_id !== me);
+  const { usage } = await usageSince(admin, new Date(0).toISOString());
+  const talked = new Set((usage || []).map((u) => u.user_id).filter((id) => id !== me));
+
+  const total = (n: number) => (n === 1 || n === 2 ? "few" : n);
+  const count = (used: (s: Saved) => boolean) => total(saved.filter(used).length);
+  return reply(200, {
+    used: {
+      week: count((s) => Date.now() - Date.parse(s.updated_at || "") < WEEK),
+      read: count((s) => size(s.visits) > 1 || size(s.read) > 0),
+      studies: count((s) => Object.values(s.studies || {}).some((chapters) => size(chapters) > 0)),
+      check: count((s) => size(s.asked) > 0),
+      games: count((s) => Number(s.games) > 0 || Number(s.spins) > 0),
+      buddy: usage ? total(talked.size) : null,
+      kids: count((s) => s.style === "animated"),
+    },
+  });
+}
+
 // Removes someone and everything saved to their account. The organizer can't remove themselves.
 async function removePerson(admin: Admin, id: string, me: string) {
   if (id === me) return reply(400, { error: "self" });
@@ -450,6 +501,7 @@ async function familyAction(admin: Admin, action: string, body: Body, me: string
   if (action === "list") return await listFamily(admin, isOrganizer);
   if (action === "add") return await addPerson(admin, body);
   if (action === "looks") return await countLooks(admin);
+  if (action === "used") return await countUsed(admin, me);
 
   const id = String(body.id || "");
   if (!USER_ID.test(id)) return reply(400, { error: "who" });
