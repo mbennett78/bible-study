@@ -118,10 +118,8 @@ const magi = (chapter) =>
           13,
           DESERT_ROAD,
           [
-            ["donkey", 62, 92, 190],
-            ["mary", 196, 102],
-            ["boy_standing", 144, 56, 198],
-            ["joseph_sad", 268, 110],
+            ["mary_riding", 132, 150, 200],
+            ["joseph", 260, 110],
           ],
           { night: starlight(24, 60) + moon(60, 30, 10), hop: 1.4 },
         ),

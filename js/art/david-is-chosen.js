@@ -44,22 +44,25 @@ const heIsTheOne = () => at(HILLS,
   walking(ARRIVES, [put("david_ready", 400, 196, 90, { ...LEFT, ...still })], [[0.3, 400, 196], [5, 196, 196]], { step: 0.4, hop: 3, held: [-204, 0] }),
 );
 const POURS = 13;
-const pours = () => {
-  const [size, x, y] = [130, 118, 180];
+// The horn in the open hand of someone drawn with put(name, x, y, size) and facing right. It tips, and the
+// oil runs down in a thin golden stream onto the head just below it.
+export const pouringHorn = (x, y, size) => {
   const [px, py] = palm(x, y, size, true);
   const [ox, oy] = [px + 24, py - 1]; // where the oil leaves the horn
-  return at(HILLS,
-    paint(beam(ox, 150), { held: [0, 0, 1], at: timeline(POURS)([0, 5, 8, POURS], (t) => [0, 0, t < 6 ? 0 : 1]) }),
-    ...[["man_blue", 24, 88], ["simeon", 250, 84], ["young_man_standing", 288, 84], ["silas", 326, 86]].map(([name, sx, big]) => someone(name, sx, { y: 166, size: big, flip: sx > 200 })),
-    someone(JESSE, 338, { size: 104, ...LEFT }),
-    someone("david_ready", ox + 6, { y: 198, size: 74, ...LEFT }),
-    put(SAMUEL, x, y, size, { ...LEFT, ...still }),
-    // The oil runs down in a thin golden stream onto his hair.
+  return [
     paint(`<path d="M${ox} ${oy} C ${ox + 5} ${oy + 3}, ${ox + 5} ${oy + 9}, ${ox + 5} ${oy + 17} M${ox + 5} ${oy + 17} C ${ox - 1} ${oy + 19}, ${ox - 4} ${oy + 23}, ${ox - 6} ${oy + 29} M${ox + 5} ${oy + 17} C ${ox + 11} ${oy + 19}, ${ox + 14} ${oy + 23}, ${ox + 15} ${oy + 28}" fill="none" stroke="#b8791f" stroke-width="4.600" stroke-linecap="round"/><path d="M${ox} ${oy} C ${ox + 5} ${oy + 3}, ${ox + 5} ${oy + 9}, ${ox + 5} ${oy + 17} M${ox + 5} ${oy + 17} C ${ox - 1} ${oy + 19}, ${ox - 4} ${oy + 23}, ${ox - 6} ${oy + 29} M${ox + 5} ${oy + 17} C ${ox + 11} ${oy + 19}, ${ox + 14} ${oy + 23}, ${ox + 15} ${oy + 28}" fill="none" stroke="#f6c945" stroke-width="3" stroke-linecap="round"/>`,
       { held: [0, 0, 1], at: timeline(POURS)([0, 2.8, 2.8 + MOMENT, 8.4, 9, POURS], (t) => [0, 0, t > 2.8 && t < 8.6 ? 1 : 0]) }),
     paint(`<g transform="translate(${px} ${py})">${HORN}</g>`, { around: [px, py], held: [0, 0, 1, 1, 38], at: timeline(POURS)([0, 1.6, 2.8, 8.4, 9.6, POURS], (t) => [0, 0, 1, 1, t > 2 && t < 9 ? 38 : 0]) }),
-  );
+  ];
 };
+const pours = () => at(HILLS,
+  paint(beam(189, 150), { held: [0, 0, 1], at: timeline(POURS)([0, 5, 8, POURS], (t) => [0, 0, t < 6 ? 0 : 1]) }),
+  ...[["man_blue", 24, 88], ["simeon", 250, 84], ["young_man_standing", 288, 84], ["silas", 326, 86]].map(([name, sx, big]) => someone(name, sx, { y: 166, size: big, flip: sx > 200 })),
+  someone(JESSE, 338, { size: 104, ...LEFT }),
+  someone("david_ready", 195, { y: 198, size: 74, ...LEFT }),
+  put(SAMUEL, 118, 180, 130, { ...LEFT, ...still }),
+  ...pouringHorn(118, 180, 130),
+);
 
 /* ---------- The king's harp player ---------- */
 const TRIP = 13;

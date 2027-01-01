@@ -134,19 +134,25 @@ const bobs = (seconds, x, y, parts, from = 0) =>
 const reeds = (...places) => places.map(([x, y, size], i) => put("papyrus_reeds", x, y, size, { ...AIR, loop: "sway", wait: i * 1.7 }));
 
 const LAYS = 13;
+const LIFTS = 3.9; // the basket is shut, and she picks it up
+const KNEELS = 7.4; // she kneels and sets it down in the water
+// Seen only from one moment to another. The next pose is there just before the last one goes.
+const between = (from, to) => ({
+  held: [0, 0, to ? 0 : 1],
+  at: timeline(LAYS)([0, from, from + 0.2, to + 0.15, to + 0.35, LAYS].filter((t) => t >= 0), (t) => [0, 0, t > from && !(t > to + 0.2) ? 1 : 0]),
+});
 const amongTheReeds = () => ({
   seconds: LAYS,
   parts: [
     seenFrom([170, 120, 1.12], [184, 112, 1.3], [
       backdrop("river_bank"),
-      ...reeds([228, 126, 62]),
-      together([
-        put("young_woman_worried_plum", 108, 178, 104, { loop: "breathe", at: { "0-66": [0, 0, 1], "70-100": [0, 0, 0] } }),
-        put("young_woman_crying_plum", 108, 178, 104, { ...AIR, loop: "breathe", held: [0, 0, 1], at: { "0-64": [0, 0, 0], "67-100": [0, 0, 1] } }),
-      ], { pace: "linear", around: [108, 178], held: [16, -10], at: timeline(LAYS)(fromTo(0, LAYS, LAYS * 8), (t) => { const s = ease((t - 4.4) / 2); return [16 * s, -10 * s]; }) }),
-      // She shuts the cover, and then sets the basket down in the water among the reeds.
-      together(basket(LAYS, 138, 176, 58, (t) => 1 - ease((t - 1.8) / 1.8)), { pace: "linear", around: [138, 176], held: [44, -36, 1, 0.92], at: timeline(LAYS)(fromTo(0, LAYS, LAYS * 8), (t) => { const s = ease((t - 4.4) / 3.2); return [44 * s, -36 * s + 1.1 * ease((t - 7.6) / 1.5) * Math.sin(t * 1.7), 1, 1 - 0.08 * s, 1.8 * ease((t - 7.6) / 1.5) * Math.sin(t * 1.3 + 1)]; }) }),
-      ...reeds([152, 146, 46], [214, 150, 58]),
+      // The reeds on the near side stand clear of her and of the baby's basket.
+      ...reeds([228, 126, 62], [176, 128, 48]),
+      together([put("young_woman_worried_plum", 86, 180, 104, { loop: "breathe" }), ...basket(LAYS, 124, 180, 58, (t) => 1 - ease((t - 1.4) / 1.8))], between(-1, LIFTS)),
+      walking(LAYS, [together([put("moses_mother_carries", 98, 182, 108, STILL)], between(LIFTS, KNEELS))], [[LIFTS + 0.5, 98, 182], [KNEELS - 0.5, 140, 170]], { step: 0.62, hop: 1.2, held: [42, -12] }),
+      bobs(LAYS, 196, 144, [together([put("moses_basket_covered", 196, 144, 46, { ...AIR, ...STILL })], between(KNEELS))], KNEELS + 0.6),
+      together([put("mother_kneels_plum", 142, 172, 88, { loop: "breathe" })], between(KNEELS)),
+      ...reeds([236, 156, 54]),
     ]),
     paint(mood("#27406b", 0.03, 0.3)),
   ],
@@ -162,7 +168,7 @@ const sisterWatches = () => ({
       bobs(RIVER, 160, 128, [put("moses_basket_covered", 160, 128, 42, { ...AIR, ...STILL })]),
       ...reeds([186, 134, 44]),
       put("girl_scared", 262, 196, 96, { ...LEFT, loop: "breathe" }),
-      ...reeds([226, 208, 86], [300, 212, 104]),
+      ...reeds([220, 212, 76], [306, 212, 96]),
     ]),
   ],
 });

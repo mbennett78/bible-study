@@ -1,9 +1,10 @@
 // Wise King Solomon (1 Kings 3): God gives him a wise heart, and then he finds out who a baby's real
 // mother is. The king's order (3:25) is told as the words that brought the truth out, and nobody
 // comes near the baby with the sword.
+import { pouringHorn } from "./david-is-chosen.js";
 import { backdrop, paint, put, someone, storybook, together } from "./picture-book.js";
 import { MOMENT, timeline, traveling, walking } from "./real-motion.js";
-import { altar, beam, dreamCloud, flames, shine, tent } from "./scenery.js";
+import { altar, beam, crowd, dreamCloud, flames, shine, tent } from "./scenery.js";
 
 const LEFT = { flip: true };
 const still = { loop: "" };
@@ -76,3 +77,15 @@ const PAGES = [
 
 export const wiseKingSolomon = (chapter) =>
   storybook(chapter, "solomon", "Young King Solomon asks God for a wise heart, and God is pleased. Then two women both say that a baby is theirs, and Solomon finds the real mother, who loves him most.", PAGES);
+
+// Zadok the priest pours the oil, the trumpet sounds, and everyone is glad (1 Kings 1:39).
+export const kingIsAnointed = () => [
+  backdrop("ancient_city_street"),
+  paint(crowd(180, 150, 340, "glad")),
+  put("priest_trumpet", 42, 178, 96, { loop: "breathe" }),
+  someone("young_man_joyful_rust", 276, { size: 104, flip: true }),
+  someone("girl_joyful", 330, { size: 82, flip: true }),
+  put("solomon_kneeling_prince", 190, 198, 98, { loop: "" }),
+  put("elder_red", 118, 176, 140, { flip: true, loop: "" }),
+  ...pouringHorn(118, 176, 140),
+];

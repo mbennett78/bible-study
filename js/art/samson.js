@@ -17,7 +17,7 @@ const RISES = 4;
 const offering = () => {
   const [x, y] = [262, 148];
   const move = timeline(OFFERING);
-  const rock = prop("rock_gideon", x - 50, 144, 100, 46);
+  const rock = prop("flat_rock", x - 50, 142, 100, 52);
   return [
     backdrop("hill_country_olive_fig_trees"),
     paint(shine(x, 90, 120, "#fff0b8", 0.7), { at: move([0, RISES, RISES + 2.5, OFFERING], (t) => [0, 0, t <= RISES ? 0.15 : 1]) }),
@@ -198,7 +198,7 @@ const grinding = () => {
 const PUSH = 10;
 const pushes = () => {
   const gives = 3.2;
-  const chip = (x, size, start) => paint(`<path d="M${x} -20 l ${size} ${-size * 0.5} l ${size * 0.8} ${size * 0.7} l ${-size * 0.5} ${size} l ${-size} ${-size * 0.2} Z" fill="#d9b483" stroke="${INK}" stroke-width="1.6"/>`, { ...air, pace: "linear", around: [x + size * 0.5, -20], held: [0, 0, 0], at: timeline(PUSH)([0, ...fromTo(start, start + 1.1, 12), PUSH], (t) => { const s = clamp((t - start) / 1.1); return [0, 208 * s * s, t < start ? 0 : 1, 1, 170 * s]; }) });
+  const chip = (x, size, start) => paint(`<image href="img/kids/loose_stone.webp" x="${x - size * 0.4}" y="${-20 - size}" width="${size * 1.8}" height="${size * 1.8}"/>`, { ...air, pace: "linear", around: [x + size * 0.5, -20], held: [0, 0, 0], at: timeline(PUSH)([0, ...fromTo(start, start + 1.1, 12), PUSH], (t) => { const s = clamp((t - start) / 1.1); return [0, 208 * s * s, t < start ? 0 : 1, 1, 170 * s]; }) });
   return [
     together([backdrop("samson_pillars")], shaking(PUSH, gives, 4)),
     ...[[42, 15, 0.2], [300, 17, 0.5], [92, 10, 0.9], [262, 12, 1.3], [20, 20, 1.7], [326, 13, 2.1], [70, 14, 2.6]].flatMap(([x, size, more]) => [

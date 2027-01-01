@@ -140,7 +140,7 @@ const hurries = () => [
   paint(shadow(0.45), { at: leaves(5, 70) }),
 ];
 
-const answers = () => [backdrop("lions_den"), ...calm(BACK), put("daniel_joyful", 180, 184, 120, { loop: "breathe" }), ...calm(FRONT)];
+const answers = () => [backdrop("lions_den"), ...calm(BACK), put("daniel_relief", 180, 184, 120, { loop: "breathe" }), ...calm(FRONT)];
 
 // Up he goes on a rope, a pull at a time, until he can reach the light.
 const LIFT = 12;
@@ -184,10 +184,10 @@ const DAN_6 = [
   { from: 20, words: "He calls out sadly, “O Daniel, servant of the living God, has your God, whom you serve continually, been able to deliver you from the lions?”", seconds: 11, parts: [seenFrom([200, 104, 1.1], [222, 118, 1.4], [backdrop("desert_road_dawn"), ...stone(292, 170, 118), someone("darius_worried", 196, { size: 144, talks: true })])] },
   { from: 21, words: "Then a voice comes from the den! “O king, may you live forever! My God sent His angel and shut the mouths of the lions.”", seconds: 11, parts: answers() },
   { from: 23, words: "The king is overjoyed! He tells his men to lift Daniel out of the den.", seconds: LIFT, parts: liftedOut() },
-  { from: 23, words: "There is not a scratch on him, because Daniel trusted in his God.", seconds: 10, parts: [seenFrom([180, 100, 1.02], [168, 108, 1.22], [backdrop("desert_road_dawn"), ...opening(290, 180), put("soldier_standing", 256, 160, 92, { ...LEFT, loop: "breathe" }), someone("darius_joyful", 112, { size: 144 }), someone("daniel_joyful", 204, { size: 120, ...LEFT })])] },
+  { from: 23, words: "There is not a scratch on him, because Daniel trusted in his God.", seconds: 10, parts: [seenFrom([180, 100, 1.02], [168, 108, 1.22], [backdrop("desert_road_dawn"), ...opening(290, 180), put("soldier_standing", 256, 160, 92, { ...LEFT, loop: "breathe" }), someone("darius_joyful", 112, { size: 144 }), someone("daniel_relief", 204, { size: 120, ...LEFT })])] },
   { from: 25, words: "King Darius writes to people in every land. He tells them to honor the God of Daniel. “For He is the living God, and He endures forever.”", seconds: 11, parts: [seenFrom([176, 100, 1.02], [166, 114, 1.34], [backdrop("palace_windows"), someone("darius_talking", 98, { size: 140, talks: true }), put("scroll_on_reading_stand", 172, 194, 78), someone("daniel_standing", 246, { size: 122, ...LEFT })])] },
   { from: 27, words: "“He delivers and rescues; He performs signs and wonders in the heavens and on the earth,” the king writes.", seconds: 11, parts: [seenFrom([180, 120, 1.24], [180, 84, 1.06], [backdrop("desert_night"), paint(starlight(30, 80), { loop: "glow" }), someone("darius_talking", 120, { size: 138 }), someone("daniel_standing", 208, { size: 118 })])] },
-  { from: 28, words: "And Daniel does well all through the time that Darius is king.", seconds: 10, parts: [seenFrom([180, 110, 1.3], [180, 100, 1.02], [backdrop("palace_throne"), ...leaders(LEADERS.slice(0, 10)), someone("darius_talking", 88, { size: 134 }), someone("reuben", 312, { size: 108, y: 194, ...LEFT }), someone("benjamin", 262, { size: 104, y: 186, ...LEFT }), someone("daniel_joyful", 182, { size: 130 })])] },
+  { from: 28, words: "And Daniel does well all through the time that Darius is king.", seconds: 10, parts: [seenFrom([180, 110, 1.3], [180, 100, 1.02], [backdrop("palace_throne"), ...leaders(LEADERS.slice(0, 10)), someone("darius_talking", 88, { size: 134 }), someone("reuben", 312, { size: 108, y: 194, ...LEFT }), someone("benjamin", 262, { size: 104, y: 186, ...LEFT }), someone("daniel_relief", 182, { size: 130 })])] },
 ];
 
 export const danielAndTheLions = (chapter) =>
