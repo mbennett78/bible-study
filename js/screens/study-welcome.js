@@ -46,7 +46,7 @@ function welcomeHtml(id, next) {
     group = next && groupAt(id, next.book, next.chapter);
   // Each part is a heading and a few short sentences, one to a line, so it reads at a glance.
   const parts = [
-    ["📖", "What we'll do", p.welcome.split(/(?<=\.) (?=[A-Z])/)],
+    ["📖", "What we'll do", p.welcome.match(/[^.]+\./g).map((line) => line.trim())],
     [
       "✅",
       "Quick Check: after every chapter",
