@@ -1812,41 +1812,97 @@ export const GROUP_VOICES = {
     },
     "JDG.12": {
       at: "JDG.11",
-      outside: {
-        title: "Say this word",
-        read: "At the river, the men of Gilead test everyone who wants to cross. Say “Shibboleth.” People from Ephraim can't make the “sh” sound, and it costs them their lives. The word itself is harmless. It means an ear of wheat, or perhaps a strong current of water, which would fit the place.",
-        more: "During the Second World War, the Dutch did something like it. They asked people to say the name of a seaside town, Scheveningen, because Germans had trouble getting it right. In English, a “shibboleth” has come to mean a pet saying that people repeat. But in Judges it isn't used on a foreign enemy. Both sides belong to Israel, and a sound is the only way to tell them apart.",
-        by: "The Forward's language columnist wrote for many years under the pen name Philologos.",
-        from: [
-          {
-            who: "Philologos, The Forward, April 13, 2007",
-            url: "https://forward.com/news/10474/an-ancient-shibboleth/",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "JDG.12",
+        verses: "1-7",
+        title: "Say the word",
+        quote: "they told him, “Please say Shibboleth.”",
+        read: "These four chapters show a country coming apart. Gideon's son Abimelech hires a gang and murders his own brothers, seventy of them, to become king. God brings his wickedness back on him.\nThen the people turn to idols again, and the Ammonites crush them for eighteen years. They cry out, and God “could no longer bear the misery of Israel.”\nThe man who leads them is Jephthah. His brothers had thrown him out. He makes a terrible vow that God never asked for, and it costs him his only child.\nThen, after the enemy is beaten, Israel turns on itself. Ephraim is offended and threatens to burn Jephthah's house down. There's a war between brothers. At the river crossings, anyone who wants to pass has to say one word. It's “Shibboleth.” If it comes out as “Sibboleth,” he's from the wrong side, and they kill him.\nThey all had one God. In the end a single sound was enough to divide them.\nThis study compares listening for who doesn't belong with speaking so that people can come in. As you read, notice what each insult leads to.",
+        asks: [
+          ["Look closely", "Read Judges 12:1–7. How does the quarrel start, and how does it end?"],
+          ["Then and now", "What do people listen or look for today to decide that someone isn't one of us?"],
+          ["Think it through", "What has to happen inside people before they can treat a brother like an enemy?"],
+          ["Compare", "What does God do with languages in Acts 2, and who gets to understand?"],
+          ["Your own life", "When have you felt that the way you talk, or where you're from, shut you out?"],
+          ["Pull it together", "Who might feel like an outsider near you, and how could you let them know that they're welcome?"],
         ],
+        outside: {
+          before: 3,
+          title: "A sprig of parsley",
+          read: "In October 1937, soldiers in the Dominican Republic stopped people and held up a sprig of parsley. “What is this?” they asked. The Spanish word is perejil, and the “r” is trilled. People from Haiti, who spoke Creole, often couldn't say it that way. Those who couldn't were likely to be killed.",
+          more: "They were the soldiers of the dictator, Rafael Trujillo. As many as 20,000 people may have died. For a long time most of the world didn't know, and many Dominicans were never told.\nIt's very much like Judges 12. There was a border and a word, and a person's life hung on how it sounded.\nSeventy-five years later, people from around the world planned to come together there to remember. The writer Julia Alvarez, who lived in the Dominican Republic as a child, was one of those who spoke about it. Nothing can change, she said, unless we admit what happened.\nThe Bible does that, too. It doesn't hide the 42,000. It tells us the word, so that we'll hear how small it was.",
+          from: [
+            {
+              who: "NPR, Tell Me More, October 1, 2012",
+              url: "https://www.npr.org/sections/thetwo-way/2012/10/01/162092252/remembering-to-never-forget-dominican-republics-parsley-massacre",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ACT.2",
+          verses: "1-12",
+          title: "In our own language",
+          read: "It's the day of Pentecost, and Jerusalem is full of people from everywhere. Jesus' followers are together in one place. There's a sound like a great wind, and the Holy Spirit fills them, and they begin to speak in other languages.\nA crowd comes running. They can tell that the speakers are from Galilee. But “each one heard them speaking his own language.”\nParthians are there, and Egyptians, and visitors from Rome. “We hear them declaring the wonders of God in our own tongues!”\nNobody has to pass a test. God doesn't ask them to learn to say it right before they can come near. He says it their way.",
+        },
+        side: {
+          before: 5,
+          title: "A password, or a welcome",
+          read: "We don't have swords at the river. But we do have our little tests. We notice an accent, or the wrong clothes, or a person who doesn't know when to stand up in church.\nAt Pentecost, God's Spirit went the other way. He made sure that the strangers could understand. That's the way to follow.\nIt doesn't mean that what we believe makes no difference. Peter told that same crowd the truth, and he called them to turn back to God. But he told it in words they could hear.\nNotice how the trouble started in Judges, too. Somebody felt left out, and somebody else called names. It's easier to stop it there than at the river.\nJesus knows what it is to be looked down on for where He came from. He opened the way for us.",
+        },
+        live: {
+          try: "Speak to one person who seems to be on the outside. Ask how they say their name, and learn to say it.",
+          pray: "Ask God to forgive any test that you've made people pass. Thank Him that He spoke so that you could understand.",
+        },
       },
-      asks: [
-        ["Then and now", "What small things do people use today to tell who is “one of us”: an accent, a word, a brand, a yard sign?"],
-        ["Compare", "Ephraim complains to Gideon in 8:1–3 and to Jephthah in 12:1–6. How does each of them answer? What comes of it?"],
-      ],
-      live: "Talk with somebody whose accent isn't like yours, and ask where home is.",
     },
     "RUT.4": {
-      outside: {
-        title: "A farmer's year on a stone",
-        read: "In 1908 a small slab of limestone was found at Gezer, west of Jerusalem. You could hold it in one hand. Someone had scratched the farmer's year on it, about three thousand years ago: two months of olives, two of planting, a month for barley, then a month of “harvest and festivity.” A name is in the corner: Abiyah.",
-        more: "What was it for? Marek Dospěl gives three guesses: a farmer's almanac, a writing exercise, or a blessing for the crops. Nobody knows. But it shows what people counted time by. Ruth and Naomi came home “at the beginning of the barley harvest,” and everything in the book happens in the few weeks after that.",
-        from: [
-          {
-            who: "Marek Dospěl, Bible History Daily, August 12, 2026",
-            url: "https://www.biblicalarchaeology.org/daily/biblical-artifacts/inscriptions/the-gezer-calendar/",
-          },
+      guide: {
+        heading: "Along the way",
+        at: "RUT.2",
+        verses: "1-20",
+        title: "The woman from Moab",
+        quote:
+          "May the LORD repay your work, and may you receive a rich reward from the LORD, the God of Israel, under whose wings you have taken refuge.",
+        read: "This happened “in the days when the judges ruled.” After all that we've just read, it's like stepping into a quiet room.\nNaomi's family leaves Bethlehem because there's no food. They go to Moab, across the Dead Sea. Her husband dies there, and so do both of her sons. She sets out for home with nothing. One of her sons' wives won't leave her. “Your people will be my people, and your God will be my God.”\nRuth is a Moabite, and the book keeps reminding us. Moab was an old enemy. It had hired Balaam to curse Israel, and the law kept Moabites out of the LORD's assembly (Deuteronomy 23:3–6). People in Bethlehem would have known that.\nThen she goes out to pick up leftover grain, and a man named Boaz notices her. He has heard what she's done. He sees someone who has come to God for shelter.\nThis study compares judging a person by where she's from with seeing where she has come to. As you read, notice what people call her.",
+        asks: [
+          ["Look closely", "Read Ruth 2:1–20. What do people know about Ruth, and how does Boaz treat her?"],
+          ["Then and now", "What does it cost a person today to start again in a new country?"],
+          ["Think it through", "Boaz could have let her glean and said nothing. Why does it matter that he spoke to her?"],
+          ["Compare", "What does God promise in Isaiah 56 to foreigners who come to Him?"],
+          ["Your own life", "Who made room for you when you were new, and what did they do?"],
+          ["Pull it together", "Who is new where you are, and what could you leave in the field for them?"],
         ],
+        outside: {
+          before: 3,
+          title: "What Moab's king wrote",
+          read: "In 1868 a missionary saw a black stone with writing on it at Dhiban, in the land that used to be Moab. It was made by a king called Mesha, about 2,800 years ago. It was smashed in the quarrels over it, but most of it was put back together, and it's in the Louvre, in Paris.",
+          more: "Mesha is boasting. He says that Israel ruled over Moab for many years, because his god Chemosh was angry with his land. Then he tells how he won. He took Israel's towns. He carried off things that belonged to the LORD, and he set them before Chemosh.\nThe stone was made long after Ruth's time. But it lets us hear how deep the trouble between those two countries went. Each one had its own god and its own list of wrongs.\nThat's the country that Ruth came from. She had grown up with its gods. And on the road she said, “Your God will be my God.”\nMesha wanted to be remembered, so he wrote his name on a stone. Ruth picked up barley, and her name is in the family line of Jesus (Matthew 1:5).",
+          from: [
+            {
+              who: "William Brown, World History Encyclopedia, February 11, 2019",
+              url: "https://www.worldhistory.org/Moabite_Stone_%5BMesha_Stele%5D/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "ISA.56",
+          verses: "3-8",
+          title: "Let no foreigner say",
+          read: "Hundreds of years after Ruth, God speaks through Isaiah to people who think that there's no place for them.\n“Let no foreigner who has joined himself to the LORD say, ‘The LORD will utterly exclude me from His people.’” That's what some of them were afraid of. And God tells them not even to say it.\nHe talks about people who love His name and hold on to His covenant. “I will bring them to My holy mountain and make them joyful in My house of prayer.”\nHe isn't only letting them in at the back. He wants them to be happy there. “My house will be called a house of prayer for all the nations.”",
+        },
+        side: {
+          before: 5,
+          title: "Where she's from, or where she's come to",
+          read: "The foreman said, “She is the Moabitess.” It was true. Boaz said that she had come to shelter under God's wings. That was true as well, and it was the thing that mattered most.\nSeeing a person that way is the way to follow. And then he did something about it. He gave her water and lunch, and he told his men to leave her alone and drop some extra grain.\nThe book of Ruth doesn't stop to explain how this fits with the law about Moab. It simply shows us one woman who came to the LORD, and how she was welcomed.\nWe were outsiders once, too. Paul says that in Christ we “are no longer strangers and foreigners,” but members of God's household (Ephesians 2:19). Somebody made room.",
+        },
+        live: {
+          try: "Do one practical thing for someone who's new. Share a meal, or show them where things are.",
+          pray: "Thank God that you can shelter under His wings. Ask Him whom He's bringing your way.",
+        },
       },
-      asks: [
-        ["Then and now", "Their year was told by crops. By what do you tell yours: school, paydays, holidays, seasons?"],
-        ["Look closely", "Follow the harvest through the book (1:22, 2:23, 3:2). What changes for Naomi while the grain comes in?"],
-      ],
-      live: "Write your own year in seven short lines, the way Abiyah did.",
     },
     "1SA.3": {
       outside: {
@@ -3815,6 +3871,98 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "JDG.16": {
+      guide: {
+        heading: "Along the way",
+        at: "JDG.16",
+        verses: "15-30",
+        title: "He did not know",
+        quote: "But he did not know that the LORD had departed from him.",
+        read: "An angel tells a woman who can't have children that she'll have a son. He'll belong to God from the start, and he'll begin to save Israel from the Philistines. As a sign of it, his hair must never be cut.\nSamson grows up, and the Spirit of the LORD comes on him in power. He tears a lion apart. He breaks new ropes like burnt thread. But he goes after whatever he sees and wants. He lies, and he pays people back, and many are killed.\nDelilah is paid to find out his secret. Three times he makes up a story. Then he tells her. She has his head shaved while he's asleep.\nHe wakes up and thinks that he'll shake himself free, as he did before. The Philistines put out his eyes, and they make him grind grain in prison.\nHair didn't make him strong. God did. Samson had carried the gift for so long that he thought it was his own.\nThis study compares counting on my own strength with depending on the One who gave it. As you read, notice where the strength comes from each time.",
+        asks: [
+          ["Look closely", "Read Judges 16:15–30. What does Samson think when he wakes up, and what has really happened?"],
+          ["Then and now", "What do people lean on today that could be gone by tomorrow?"],
+          ["Think it through", "How could Samson lose something so important and not notice it?"],
+          ["Compare", "What is David afraid of losing in Psalm 51, and what does he ask God for?"],
+          ["Your own life", "What gift have you started to think of as simply yours?"],
+          ["Pull it together", "How could you thank God for it, and use it for Him, this week?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Two pillars at Gath",
+          read: "In 2010, Aren Maeir and his team were digging at Gath, the Philistine city where Goliath came from. They found a temple, and in the middle of it were the places of two great pillars. “Perhaps,” said Maeir, “this indicates that the story of Samson reflects a type of temple that was in use in Philistia at the time.”",
+          more: "It isn't Samson's temple. His was in Gaza, and this one may have been built later. Nobody has found the one in Judges 16. But it shows that the Philistines did build temples in the way that the Bible describes, with two pillars in the center holding up the roof.\nThe diggers also found that walls at Gath had once fallen “like a deck of cards,” probably in a great earthquake.\nThink of the people on the roof in Judges 16. Everything looks solid to them. Their god has won, they say, and their enemy is blind. And the whole place is resting on two posts, with a praying man between them.\nSamson had been just as sure of himself. What we lean on matters more than how strong we feel.",
+          from: [
+            {
+              who: "Bar-Ilan University, by way of Israel's Ministry of Foreign Affairs, July 28, 2010",
+              url: "https://embassies.gov.il/MFA/IsraelExperience/history/Pages/Bar-Ilan_archaeologists_Philistine_temple_Biblical_Gath_28-Jul-2010.aspx",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "PSA.51",
+          verses: "1-17",
+          title: "Take not Your Holy Spirit from me",
+          read: "This is David's prayer after his sin with Bathsheba. He doesn't make excuses. “I know my transgressions, and my sin is always before me.”\nDavid is king. He has an army and a palace, and he doesn't ask to keep any of it. What he's afraid of is losing God. “Cast me not away from Your presence; take not Your Holy Spirit from me.”\nHe knows that he can't fix his own heart, so he asks God to make him a clean one. He has nothing to bring except that he's sorry. And he believes that it's enough. “A broken and a contrite heart, O God, You will not despise.”",
+        },
+        side: {
+          before: 5,
+          title: "My strength, or His",
+          read: "Samson lost God's help, and he didn't know it. David was terrified of losing it, and he cried out. Knowing how much we need God is the way to follow.\nWe can go on for quite a while without noticing. We do the work, and we say the words, and nobody can tell. That's why it's good to ask Him often.\nAt the end, Samson did ask. “O Lord GOD, please remember me.” Even then his prayer was mixed up with getting even, and God heard him. The Bible counts him among those who had faith (Hebrews 11:32).\nIf you've come to the end of your strength, that isn't the end. God's promise to those who are in Christ is, “Never will I leave you, never will I forsake you” (Hebrews 13:5).",
+        },
+        live: {
+          try: "Before you do the thing that you're best at, stop and ask God to help you with it.",
+          pray: "Pray Psalm 51:10–12 slowly, as your own words.",
+        },
+      },
+    },
+    "JDG.21": {
+      guide: {
+        heading: "Along the way",
+        at: "JDG.18",
+        verses: "14-31",
+        title: "The gods I made",
+        quote: "You took the gods I had made, and my priest, and went away. What else do I have?",
+        read: "The end of Judges is the hardest part, and chapter 19 is one of the worst in the Bible. A woman is raped and killed. Skip it if you need to.\nThere are two stories. In the first, a man named Micah has his own idols and hires his own priest. “Now I know that the LORD will be good to me,” he says. Then the tribe of Dan comes by and steals the lot. They go north, burn a quiet town, and set up the idols there.\nIn the second, a Levite gives his concubine to a violent crowd to save himself. She dies. All Israel rises up, and by the end a tribe is nearly wiped out. Hundreds of young women are taken by force to be wives.\nGod didn't tell them to do that. The book doesn't pretend that it was right. It says why it happened. “Everyone did what was right in his own eyes.”\nThis study compares a god I've made to suit me with the God who made me. As you read, notice how often anyone really asks Him.",
+        asks: [
+          ["Look closely", "Read Judges 18:14–31. What does Micah lose, and what do the Danites do with it?"],
+          ["Then and now", "What do people build their lives on today that somebody else could carry away?"],
+          ["Think it through", "What goes wrong in a country when everyone does what's right in his own eyes?"],
+          ["Compare", "What happens to Dagon in 1 Samuel 5, and who has to pick him up?"],
+          ["Your own life", "What would leave you asking, “What else do I have?”"],
+          ["Pull it together", "Where have you been deciding what's right by yourself, and what does God say about it?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The town they renamed",
+          read: "The town of Dan is real, and you can visit it. Archaeologists led by Avraham Biran dug there year after year, starting in 1966. Before the tribe came, it was a Canaanite city with huge earth banks around it and a fine arched gate. The Bible calls it Laish.",
+          more: "On the north side, above the spring, they found a place of worship, with a large platform and wide steps. The Bible says that King Jeroboam put a golden calf in Dan, hundreds of years after Micah's idols had come there (1 Kings 12:28–30).\nLater on, somebody left a stone there with writing in Greek and Aramaic. A man called Zoilos had made a promise to “the god who is in Dan.” It helped to prove that this was the right town.\nSo for a very long time, people kept coming to that hill to worship something. It had begun with stolen silver, and then a stolen idol.\nThe platform is still there. The gods have gone. Nobody knows what became of the calf. What we make can't last any longer than we do.",
+          from: [
+            {
+              who: "Israel's Ministry of Foreign Affairs, on Dan, the biblical city, read December 2026",
+              url: "https://embassies.gov.il/MFA/IsraelExperience/history/Pages/Archaeological%20Sites%20in%20Israel%20-%20Dan-%20The%20Biblical.aspx",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "1SA.5",
+          verses: "1-5",
+          title: "They had to stand him up again",
+          read: "The Philistines have captured the ark of God. They put it in the temple of their god Dagon, next to his statue, as if the LORD were something that they'd won.\nIn the morning, Dagon is lying on his face in front of the ark. So they pick him up and put him back.\nThe next morning he's down again. This time his head and his hands have broken off.\nThere's something funny about it, and something very sad. Their god can't even get up by himself. Nobody in the temple had to defend the LORD. He didn't need carrying.",
+        },
+        side: {
+          before: 5,
+          title: "A god I carry, or the God who carries me",
+          read: "Micah's god suited him. It lived in his house, and it never told him that he was wrong. When it was stolen, he had nothing left.\nMost of us don't have a silver idol. But we can make a god in our heads who always agrees with us. Listening to the real one, even when He says no, is the way to follow.\nIt matters for other people, too. When nobody asked God, the ones who suffered most were the women, and a quiet town that had done them no harm.\nIf someone has hurt you as that woman was hurt, it wasn't your fault, and God doesn't call it right. Please tell someone safe. In the United States you can call RAINN at 800-656-4673.\nIsrael needed a king. God sent one at last, and He didn't hand anyone over to save Himself. He gave Himself up for us.",
+        },
+        live: {
+          try: "Take one decision that you're about to make, and look for what the Bible says about it before you choose.",
+          pray: "Tell God what you'd be most afraid to lose. Ask Him to be enough for you.",
+        },
+      },
+    },
   },
   // Heart, Mind and Soul: the whole person, and finding joy in Christ.
   themes: {
@@ -5371,23 +5519,50 @@ export const GROUP_VOICES = {
       },
     },
     "NUM.14": {
-      outside: {
-        title: "It only took one other",
-        read: "Ten men say that it can't be done, and two say that it can. In a well-known experiment, Solomon Asch showed students some lines and asked which two matched. It was easy. But everyone else in the room was in on it, and gave a wrong answer on purpose. About three out of four students went along with them at least once.",
-        more: "Many said later that they'd known better and hadn't wanted to look foolish. Then Asch had one other person in the room tell the truth. Going along fell from about a third of the time to about one in twenty. Caleb speaks up alone at first (13:30). In 14:6, Joshua is standing next to him. The crowd still doesn't listen. But neither of the two has to say it by himself.",
-        by: "Saul McLeod is a psychologist who writes for students.",
-        from: [
-          {
-            who: "Saul McLeod, Simply Psychology, updated September 21, 2026",
-            url: "https://www.simplypsychology.org/asch-conformity.html",
-          },
+      guide: {
+        heading: "The whole person",
+        at: "NUM.13",
+        verses: "25-33",
+        title: "Grasshoppers",
+        quote: "We seemed like grasshoppers in our own sight, and we must have seemed the same to them!",
+        read: "The camp finally moves, and almost at once people begin to complain. First it's about how hard life is. Then it's about the food. “Who will feed us meat?” And it spreads from tent to tent, until Moses tells God that he can't carry them any more.\nThen his own sister and brother start talking about him.\nIn chapter 13, twelve men go to look at the land. They all see the same grapes and the same walls. Two of them say that God can do it. Ten of them say that it's hopeless. By night the whole camp is crying, and they want to go back to Egypt.\nFear did that. It went from ten people to hundreds of thousands in a day. God forgives them when Moses prays. But they'd refused to trust Him, after all that He had done, and those grown-ups won't go in.\nCaleb stood there and said something else.\nThis study compares passing on fear with passing on faith. As you read, notice how feelings travel.",
+        asks: [
+          ["Look closely", "Read Numbers 13:25–33. What do all the men agree on, and where do Caleb and the others part?"],
+          ["Mind", "The ten men felt like grasshoppers. How does the way we see ourselves change what we think we can do?"],
+          ["Think it through", "Why does one worried person often worry a whole room?"],
+          ["Compare", "What does Paul say in Philippians 2 that people will see in those who don't complain or argue?"],
+          ["Your own life", "What do people usually catch from you when things get hard?"],
+          ["Pull it together", "Who will be near you tomorrow, and what would you like them to catch?"],
         ],
+        outside: {
+          before: 3,
+          title: "The actor in the meeting",
+          read: "Sigal Barsade wanted to find out if feelings can be caught, like a cold. She asked groups of students to decide how to share out some bonus money. In each group there was a drama student named Rick. He asked for the same things each time, but he acted in a different mood.",
+          more: "When Rick was gloomy or cross, the others became like him, and they didn't work together so well. When he was calm and warm, so were they, and they cooperated.\nAfterward she asked them what had made the difference. They gave all kinds of reasons. Nobody mentioned anyone's mood. They'd caught it, and they didn't know.\nIt was a small study, with only four groups on the video that the magazine describes. But most of us have felt it at the dinner table.\nAnd look at the good news in it. The kind mood spread just as well as the bad one.\nThat's what Caleb was doing. He didn't say that the giants weren't real. He let people see someone who trusted God. We bring something into every room that we walk into, and it can be a way to love the people there.",
+          from: [
+            {
+              who: "Marina Krakovsky, Wharton Magazine, Spring 2006",
+              url: "https://magazine.wharton.upenn.edu/issues/spring-2006/when-feelings-go-to-work/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "PHP.2",
+          verses: "12-18",
+          title: "Lights in the world",
+          read: "Paul is writing from prison, and he doesn't know if he'll live. He has plenty to complain about.\n“Do everything without complaining or arguing,” he tells his friends. He's thinking of more than good manners. If they live like that, they'll “shine as lights in the world.”\nHe tells them where it comes from, too. “It is God who works in you.” They aren't being asked to fake it.\nThen he says how he is. He may be about to lose his life. “I am glad and rejoice with all of you. So you too should be glad and rejoice with me.”\nYou can almost feel it spreading.",
+        },
+        side: {
+          before: 5,
+          title: "Passing on fear, or passing on faith",
+          read: "Ten men told the truth about the walls, and they left God out. Caleb saw the walls, too, and he put God back in. That's the way to follow.\nIt doesn't mean putting on a happy face. Moses told God, “It is too burdensome for me,” and God didn't scold him. He gave him seventy people to help. So tell God how you really are, and tell a friend who can carry it with you.\nIf you live with anxiety, you haven't let God down, and you aren't a danger to other people. Getting help for it is a brave thing to do.\nBut most of us could be a little more careful about what we hand on. Jesus said to frightened friends, “Peace I leave with you; My peace I give to you” (John 14:27). He gives us something worth catching.",
+        },
+        live: {
+          try: "Before you go into a room today, stop at the door and ask God for peace. Then bring it in with you.",
+          pray: "Tell God your worry first. Ask Him to help you to bring hope to one worried person.",
+        },
       },
-      asks: [
-        ["Mind", "When have you gone along with something you didn't believe? What would have helped you to say so?"],
-        ["Look closely", "All twelve saw the same land. Compare 13:27–33 with 14:6–9. What do the two of them count on that the ten never mention?"],
-      ],
-      live: "When someone says a true thing that isn't popular this week, let them know that you agree.",
     },
     "DEU.16": {
       at: "DEU.15",
@@ -7276,6 +7451,53 @@ export const GROUP_VOICES = {
         live: {
           try: "Look up and smile when people come in today. Say a blessing for one of them, aloud or quietly.",
           pray: "Pray Numbers 6:24–26 for someone you love. Then pray it for someone you find hard to love.",
+        },
+      },
+    },
+    "NUM.19": {
+      at: "NUM.17",
+      guide: {
+        heading: "The whole person",
+        at: "NUM.16",
+        verses: "41-50",
+        title: "He ran into the middle",
+        quote: "He stood between the living and the dead, and the plague was halted.",
+        read: "After the spies, a Levite called Korah leads 250 important men against Moses and Aaron. Why should those two be in charge? It sounds fair. But God had chosen them, and Korah already had a place of honor in God's tent. He wanted more. The ground opens, and fire comes, and the rebels die.\nIt's frightening to read. God is holy, and He had warned them.\nThe next day the people are angry again, and they blame Moses and Aaron. A plague begins. And Moses tells Aaron to take fire from the altar and go quickly.\nAaron is old by now. These people have just turned on him. And he runs. He goes straight in where they're dying, and he stands there, and it stops.\nAfterward his dead stick grows blossoms, so that everyone knows whom God has chosen. Then come rules about how the priests will serve, and about how to be made clean after touching the dead.\nThis study compares standing back with stepping in. As you read, notice what Aaron does for people who were against him.",
+        asks: [
+          ["Look closely", "Read Numbers 16:41–50. What have the people said about Aaron, and what does he do for them?"],
+          ["Body", "What does your body do when you see someone in trouble, and what do you usually do next?"],
+          ["Think it through", "What holds people back from helping, even when they want to?"],
+          ["Compare", "What does Judah offer in Genesis 44, and whom is he thinking about?"],
+          ["Your own life", "Who has stepped in for you, and what did it cost them?"],
+          ["Pull it together", "Where could you step in this week, in a safe and simple way?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Nine times out of ten",
+          read: "You may have heard that when there's a crowd, nobody helps. Richard Philpot and his team looked at 219 real arguments and fights, caught on street cameras in three cities. They were in Holland, England and South Africa. In nine out of ten, at least one person in the street stepped in.",
+          more: "Usually it was several people. They held up their hands to calm someone down. They got in the way, or pulled the angry person back, or went to comfort the one who'd been hurt. And the more people there were, the more likely it was that somebody would help.\nIt was the same in all three cities, even the one that people think of as dangerous.\nSo maybe we've been telling the wrong story about ourselves. God made us able to care about a stranger. Something in us wants to go.\nIt doesn't always mean getting between two people. That can be dangerous, and it's wise to call for help. But you can do what some of them did, and go to the one who's hurt.\nAaron went to people who didn't deserve it. That's love, and it's what God is like.",
+          from: [
+            {
+              who: "Lancaster University, June 26, 2019",
+              url: "https://lancaster.ac.uk/news/bystanders-will-intervene-to-help-victims-of-aggressive-public-disputes",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "GEN.44",
+          verses: "18-34",
+          title: "Keep me instead",
+          read: "Years ago, Judah helped to sell his brother Joseph. Now he's in Egypt, in front of a powerful ruler, and he doesn't know that it's Joseph. Benjamin, the youngest, is going to be kept as a slave.\nThe old Judah would have let it happen. This one steps forward. He talks about his father, and about how losing this boy would kill him.\n“Now please let your servant stay here as my lord’s slave in place of the boy. Let him return with his brothers.”\nHe offers his own life for his brother's. In the next chapter, Joseph can't hold back his tears any longer.",
+        },
+        side: {
+          before: 5,
+          title: "Stand back, or step in",
+          read: "Aaron could have said that they'd brought it on themselves. Judah could have gone home. Each of them stepped in for someone else. That's the way to follow.\nYou don't need to be strong or young. Mostly it's sitting down beside someone, or making a call, or saying, “Are you all right?”\nIt isn't wrong to keep yourself safe. If you froze once, when something terrible was happening, please be gentle with yourself. Bodies do that, and it isn't the same as not caring.\nAaron stood in the middle with fire from the altar, and he made atonement for the people. It points us to someone greater. Jesus came down to where we were dying, and He stood in our place. “He always lives to intercede” for us (Hebrews 7:25).\nThat's why we can go to somebody else.",
+        },
+        live: {
+          try: "When you see someone having a hard time today, go over and ask, “Are you all right?”",
+          pray: "Thank Jesus for standing in your place. Ask Him for quick feet when somebody needs you.",
         },
       },
     },
@@ -10188,6 +10410,203 @@ export const GROUP_VOICES = {
         },
       },
     },
+    "JDG.12": {
+      at: "JDG.11",
+      guide: {
+        heading: "Look closely",
+        at: "JDG.9",
+        verses: "1-21",
+        title: "The thornbush king",
+        quote: "Should I stop giving my oil that honors both God and man, to hold sway over the trees?",
+        read: "Gideon is dead. He had said that the LORD should be king. His son Abimelech wants the job for himself. He takes money from an idol's temple, hires some thugs, and murders his own brothers on one stone.\nOnly the youngest gets away. His name is Jotham, and he climbs a mountain and shouts out a story. The trees want a king. The olive tree won't leave its oil, and the fig tree won't leave its fruit, and the vine won't leave its wine. They're too busy giving. So the trees ask the thornbush. And the thornbush says yes.\nIt ends in fire, just as Jotham said.\nAfterward the people go back to idols, and then back to God. He can't bear to see them so miserable, and He saves them through a man named Jephthah. But there's more harm to come. Jephthah makes a rash vow, and his daughter pays for it. Tribe fights tribe.\nThis study compares wanting to be over people with wanting to be good for them. As you read, listen to what each tree says it has to give.",
+        asks: [
+          ["Look closely", "Read Judges 9:1–21. What do the good trees say, and what does the thornbush offer?"],
+          ["What it means", "What does it show you about God that He sees what Abimelech did, and doesn't let it go?"],
+          ["Think it through", "Why might people choose a thornbush?"],
+          ["Compare", "What do James and John ask for in Mark 10, and how does Jesus answer them?"],
+          ["Your own life", "Who has used the say they had over you to do you good?"],
+          ["Pull it together", "Where do you have some say over other people, and what would be good for them?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The general who went home",
+          read: "In 1783, George Washington had just won a war, and he had an army behind him. Others in his place have made themselves king. On December 23 he went to Congress instead, and he gave his power back. People in the room were crying.",
+          more: "“Having now finished the work assigned me,” he said, “I retire from the great theatre of action.” Then he rode home to his farm for Christmas.\nThere's a story that King George, the enemy he'd beaten, had been told about the plan. “If he does that,” said the king, “he will be the greatest man in the world.” It was passed on by an artist named Benjamin West.\nWashington wasn't the olive tree in every way. He kept hundreds of people in slavery on that farm, and they had no say over their own lives. It's a hard reminder that we can give up power in one place and hold on to it in another.\nBut that day he did a right thing. He'd been given power for a job, and when the job was done, he put it down.",
+          from: [
+            {
+              who: "Center for the Study of the American Constitution, from John P. Kaminski, May 13, 2025",
+              url: "https://csac.history.wisc.edu/2025/05/13/george-washington-surrenders-his-commission-to-congress-23-december-1783/",
+            },
+            {
+              who: "Joseph Hillman, George Washington's Mount Vernon, read December 2026",
+              url: "https://edit.mountvernon.org/digital-encyclopedia/article/resignation-of-military-commission",
+            },
+            {
+              who: "George Washington's Mount Vernon, on slavery there, read December 2026",
+              url: "https://www.mountvernon.org/slavery/10facts",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "MRK.10",
+          verses: "35-45",
+          title: "Not so among you",
+          read: "James and John come to Jesus with a request. When He's king, they'd like the seats on either side of Him. The other ten hear about it, and they're angry.\nSo Jesus calls them all together. He tells them that they know how rulers act, and how they make people feel it. “But it shall not be this way among you. Instead, whoever wants to become great among you must be your servant.”\nThen He points to Himself. “Even the Son of Man did not come to be served, but to serve, and to give His life as a ransom for many.”\nHe's on the way to Jerusalem, and He knows what's waiting there.",
+        },
+        side: {
+          before: 5,
+          title: "Over them, or for them",
+          read: "There's nothing wrong with leading. Somebody has to. What matters is what we do with it.\nAbimelech used people to get himself up higher. Jesus went down lower to lift people up. Serving is the way to follow.\nMost of us have a little power somewhere. It could be over a child, or the people on our shift, or an old parent who can't argue any more. We can use it to get our own way. Or we can ask the olive tree's question. What have I been given that would do them good?\nIf someone over you has been a thornbush, God saw it. He saw what happened on that stone when nobody else spoke up. He isn't like that. He's the King who washed feet.",
+        },
+        live: {
+          try: "Give up something that you have the right to decide today. Ask the other person what would help them.",
+          pray: "Thank Jesus for coming to serve. Ask Him to make you good for the people in your care.",
+        },
+      },
+    },
+    "JDG.16": {
+      guide: {
+        heading: "Look closely",
+        at: "JDG.16",
+        verses: "20-31",
+        title: "His hair began to grow",
+        quote: "However, the hair of his head began to grow back after it had been shaved.",
+        read: "Samson is given to God before he's born. He's meant to begin saving his people. He's strong, and he's brave, and God's Spirit comes on him.\nBut look at how he lives. He demands a wife because she pleases him. He loses a bet and kills thirty men to pay it. When he's wronged, he takes revenge, and they take theirs, and it goes on. He almost never does anything for somebody else.\nIt ends with Delilah, who sells him for silver. They blind him and chain him up. He goes round and round, grinding grain in the dark.\nYou'd think that it was over. Then there's one small sentence. His hair began to grow.\nThey bring him out to laugh at him. He prays, and God hears him. The building comes down, and he dies with his enemies. God begins to save Israel through him, as He'd said He would.\nThis study compares being written off with being given something good to do. As you read, notice who stops believing in Samson, and who doesn't.",
+        asks: [
+          ["Look closely", "Read Judges 16:20–31. What has Samson lost, and what does he ask God for?"],
+          ["What it means", "Samson had broken faith with God for years. What does it show you about God that He heard him?"],
+          ["Think it through", "What happens to someone when everybody decides that they're finished?"],
+          ["Compare", "What does Paul say about Onesimus, and what does he offer to do for him?"],
+          ["Your own life", "Who gave you something worthwhile to do when you'd let people down?"],
+          ["Pull it together", "Whom have you written off, and what good could you still see them doing?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The hospice at Angola",
+          read: "Steven Garner was eighteen when he and his brother shot and killed a man in a bar in New Orleans. He was sent to prison for life, at Angola, in Louisiana. Sick men there used to die alone. In 1998 the prison started a hospice, and it asked for prisoners to help. He was one of the first.",
+          more: "The volunteers helped the men with whatever they couldn't do for themselves. They had one main rule. Nobody was to die alone. When the end was near, they took turns sitting by the bed, day and night.\n“You become their hands, you become their eyes, you become their feet,” said Garner. He did it for about twenty-five years. “Even in darkness, I could be a light.”\nHe was let out in 2022, and he helps other prisons to start hospices.\nNone of it brings back the man who was killed. His family lost him for good, and it would be wrong to forget that. But somebody looked at men whom the world had finished with, and gave them a way to love.\nGod saw more in Samson than a blind prisoner. And He can see more in the person we've given up on.",
+          from: [
+            {
+              who: "Markian Hawryluk, KFF Health News, February 2024",
+              url: "https://kffhealthnews.org/news/article/prison-hospice-redemption-life-death-angola-louisiana/",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "PHM.1",
+          verses: "8-21",
+          title: "Useful again",
+          read: "Paul is in prison, and he's writing to his friend Philemon about a slave named Onesimus. Onesimus had left his master, and he may have owed him something. He met Paul, and he came to believe in Jesus.\n“Formerly he was useless to you,” writes Paul, “but now he has become useful both to you and to me.”\nHe's sending him home. And he asks for something that would have startled people then. Take him back “no longer as a slave, but better than a slave, as a beloved brother.”\nAnd what about the debt? “If he has wronged you in any way or owes you anything, charge it to my account.”",
+        },
+        side: {
+          before: 5,
+          title: "Written off, or welcomed back",
+          read: "Paul didn't pretend that nothing had happened. He talked about the debt, and he offered to pay it. And he called the man “my very heart.” Making a way back for someone is the way to follow.\nThat way can be slow. Trust has to grow again, a little at a time, like hair. If a person has hurt you badly, you don't have to be the one who takes them back in. Somebody else can sit with them, and you can be safe.\nBut no one is finished while God is still working. Maybe you think that you are. You've wasted years, or you did something that you can't undo.\nWhat Paul offered to do for Onesimus, Jesus has done for us. He put it on His own account. And then He gives us something to do.",
+        },
+        live: {
+          try: "Ask someone who has let you down in a small way to help you with something that matters.",
+          pray: "Pray for someone in prison, or someone whom everybody has given up on. Ask God what He sees in them.",
+        },
+      },
+    },
+    "JDG.21": {
+      guide: {
+        heading: "Look closely",
+        at: "JDG.19",
+        verses: "14-30",
+        title: "Speak up",
+        quote: "Think it over, take counsel, and speak up!",
+        read: "Please go gently with this one. In chapter 19, a woman is raped all night and dies. If that's too close to something that has happened to you, leave it out.\nThe book of Judges ends with everyone doing what's right in his own eyes. First, a man sets up idols in his house, and a tribe steals them and destroys a peaceful town. Then a Levite stops in Gibeah for the night. Wicked men surround the house. The men inside push out the woman to save themselves.\nIn the morning she's lying at the door. Her hands are on the threshold. “Get up,” he tells her. “Let us go.”\nIsrael is horrified, and it goes to war. But it does more wrong trying to put things right, and more women are taken and hurt.\nThe Bible never calls this good. It wants us to see what people do when they won't love God or their neighbor.\nThis study compares protecting ourselves with protecting someone who can't protect herself. As you read, notice who could have helped.",
+        asks: [
+          ["Look closely", "Read Judges 19:14–30, or only verses 27 to 30. Who could have protected this woman, and what did they do?"],
+          ["What it means", "Why do you think that God wanted this story told, and not hidden?"],
+          ["Think it through", "What makes people look after themselves when someone else is in danger?"],
+          ["Compare", "What did Job do for people who had no one to help them?"],
+          ["Your own life", "Who has stood up for you, or whom do you wish had done it?"],
+          ["Pull it together", "Whose voice isn't being heard near you, and who could you tell?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The woman who spoke",
+          read: "In the 1860s, England passed laws that let the police hold any woman near certain army camps if they suspected her of selling herself. She could be examined by force and locked up for months, and she couldn't appeal. Ladies weren't supposed to mention it.",
+          more: "Josephine Butler mentioned it. She was a Christian, and she had lost her little girl, Eva, in a fall at home. In Liverpool she went to women whom nobody else would have in the house, and she brought them into hers. When it was full, she found them other rooms.\nThen she spoke against the laws in public, to crowds of men. People attacked her. Once they set fire to the building where she was speaking. She prayed, and she kept on. In 1886 the laws were done away with.\n“Courage, my darlings,” she used to tell the women.\nIn Gibeah, nobody would open a door, and then the door was opened for the wrong reason. Josephine Butler opened hers to let women in. That's what loving our neighbor looks like when our neighbor is in danger.",
+          from: [
+            {
+              who: "Jane Robinson, Christian History Magazine, 2021",
+              url: "https://christianhistoryinstitute.org/magazine/article/representative-of-the-outcast-ch-141",
+            },
+            {
+              who: "Lisa Thompson, Christian History Magazine, 2006",
+              url: "https://christianhistoryinstitute.org/magazine/article/fighting-the-other-slave-trade",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JOB.29",
+          verses: "11-17",
+          title: "Eyes to the blind",
+          read: "Job has lost everything, and he's remembering what his life used to be like. He doesn't talk about his camels. He talks about people.\n“I rescued the poor who cried out and the fatherless who had no helper.” He made a widow's heart sing. “I served as eyes to the blind and as feet to the lame.”\nHe stood up for strangers, too. And when somebody was being cruel, he didn't look away. “I shattered the fangs of the unjust and snatched the prey from his teeth.”\nHe had power, and people listened to him. This is what he did with it.",
+        },
+        side: {
+          before: 5,
+          title: "Save myself, or stand with her",
+          read: "It's natural to be afraid. We don't know what we'd do with a crowd outside. But the men in that house had a choice, and they made someone else pay for their safety.\nJob went toward the one who was crying. Standing with the person in danger is the way to follow.\nOften it means telling someone who can act. If a child or a grown-up is being hurt, call the police or a child protection line. You don't have to be sure, and you don't have to do it alone.\nIf it happened to you, it wasn't your fault. You didn't deserve it, and God was not on their side. In the United States, RAINN's helpline is 800-656-4673.\nJesus was handed over to a crowd, too. He let it happen to Him so that He could save us. He'll never push you out the door.",
+        },
+        live: {
+          try: "Save the number of a helpline in your phone, for yourself or for someone who may need it one day.",
+          pray: "Pray for someone who's being hurt and has no one to speak for them. Ask God for the courage to speak.",
+        },
+      },
+    },
+    "RUT.4": {
+      guide: {
+        heading: "Look closely",
+        at: "RUT.1",
+        verses: "8-22",
+        title: "Wherever you go",
+        quote: "For wherever you go, I will go, and wherever you live, I will live; your people will be my people, and your God will be my God.",
+        read: "After Judges, we need this story. Nobody in it is famous. They're ordinary people who are kind to each other, and God is at work in it all.\nNaomi has lost her husband and both of her sons. She tells her sons' wives to go home to their mothers. She isn't being cold. She wants them to have a life. Orpah cries and kisses her and goes. Ruth holds on.\nRuth doesn't have to do it. There's no law that says so, and Naomi has nothing to give her. She goes out to work in the fields to feed them both.\nThen Boaz is kinder than he has to be. He leaves her extra grain. Later he takes on the family's land, and marries Ruth, and gives Naomi's family a future. At the end there's a baby on Naomi's lap.\nThere's a Hebrew word for this, hesed. Our Bible often calls it “loving devotion.”\nThis study compares doing what we have to with love that stays. As you read, count the times when someone does more.",
+        asks: [
+          ["Look closely", "Read Ruth 1:8–22. What does Naomi want for the two young women, and what does Ruth promise her?"],
+          ["What it means", "Naomi prays that God will show them His “loving devotion.” How does God answer her through people?"],
+          ["Think it through", "What's the difference between helping someone and staying with them?"],
+          ["Compare", "What does Jesus do for His mother in John 19, and what does John do?"],
+          ["Your own life", "Who has stayed with you when it would have been easier to go?"],
+          ["Pull it together", "Who needs you to keep coming, and what small thing could you do again and again?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Twenty-five combines",
+          read: "Paul Baker farmed corn near Creston, Iowa. In 2022 he died before he could bring in his crop. On October 27, close to a hundred people turned up at the family's fields. They had brought twenty-five combines, thirty-eight trucks and about forty tractors. They'd come from five counties around, and even farther.",
+          more: "They had crops of their own to worry about. In about four hours, they cut 600 acres. People brought coffee and doughnuts, and someone took care of lunch.\n“Paul would've been the first person to be here to do this for someone else,” said Chad Rieck, who helped to plan it. Paul's brother John said, “The people here will do anything for each other.”\nIt didn't bring Paul back. But his family could see, row after row, that they weren't alone.\nRuth is a story about a harvest, too. Two widows had come home with nothing. God didn't send grain down from the sky. He sent a young woman who would work, and a farmer who told his men to drop some on purpose.",
+          from: [
+            {
+              who: "Jennifer Carrico, Farm Progress, November 2, 2022",
+              url: "https://www.farmprogress.com/harvest/iowa-community-provides-helpful-harvest-after-losing-one-of-their-own",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JHN.19",
+          verses: "25-27",
+          title: "Here is your mother",
+          read: "Jesus is on the cross. Most of His friends have gone. But a few people have stayed, and His mother is one of them.\nHe's in terrible pain, and He's carrying the sin of the world. And He looks down, and He sees her. Who will take care of her now?\n“Woman, here is your son,” He says. He means John, who is standing beside her. And to John He says, “Here is your mother.”\nHe doesn't say any more than that. John understands. “From that hour, this disciple took her into his home.”",
+        },
+        side: {
+          before: 5,
+          title: "What I have to do, or staying",
+          read: "Orpah didn't do anything wrong. The Bible doesn't blame her, and Naomi had told her to go. But Ruth did more, and so did John. Love that stays is the way to follow.\nIt's mostly made of small things. Ruth picked up barley until evening, and then she carried it home. She did the same through the whole harvest.\nPlease don't take this as a reason to stay where someone is hurting you. Naomi was sad, and she was hard to cheer up, but she was good to Ruth. And if you're caring for somebody and you're worn out, you need a Boaz. Let people help.\nThis is how God loves. Ruth's great-grandson was King David, and Jesus came from his family. He's the one who said, “I am with you always” (Matthew 28:20).",
+        },
+        live: {
+          try: "Choose one person who's going through a long, hard time. Put a day in your calendar every week to call them.",
+          pray: "Thank God for someone who stayed with you. Ask Him to help you to stay.",
+        },
+      },
+    },
   },
   audience: {
     "GEN.9": {
@@ -13033,6 +13452,203 @@ export const GROUP_VOICES = {
         live: {
           try: "Tell one person about something good that you see in them and that they may not see. Make sure that it's true.",
           pray: "Tell God the name that you've been calling yourself. Then be still, and read 1 John 3:1.",
+        },
+      },
+    },
+    "JDG.12": {
+      at: "JDG.11",
+      guide: {
+        heading: "Inside the scene",
+        at: "JDG.11",
+        verses: "29-40",
+        title: "Who comes out the door",
+        quote: "And when Jephthah returned home to Mizpah, there was his daughter coming out to meet him with tambourines and dancing!",
+        read: "Stand with Jephthah first. His brothers threw him out because of who his mother was. Now the same people need him. Everything depends on this battle.\nSo he makes a promise to God. If I win, whatever comes out of my door to meet me will be a burnt offering. God hasn't asked for that. His Spirit has already come on Jephthah.\nNow stand inside the house. You're his only child. You hear that he has won, and you grab your tambourine. You're the first one out.\nHe tears his clothes, and he tells her that she has brought him great misery. But she hasn't done anything.\nThe Bible says that “he did to her as he had vowed.” It doesn't say any more, and it doesn't praise him. God's law calls burning a child something that He hates (Deuteronomy 12:31).\nIt's a story about what one person's words can do to somebody who wasn't even in the room.\nThis study compares speaking before we think with thinking about who'll be standing there. As you read, notice who's asked and who isn't.",
+        asks: [
+          ["Look closely", "Read Judges 11:29–40. What does Jephthah promise, and what does he say when he sees his daughter?"],
+          ["Step inside", "You're one of the friends who went to the mountains with her. What do you wish that somebody would say to her father?"],
+          ["Think it through", "Why do people make big promises when they're afraid?"],
+          ["Compare", "In 1 Samuel 14, who is caught by Saul's oath, and what do the people do about it?"],
+          ["Your own life", "When have you had to live with something that was decided without you?"],
+          ["Pull it together", "What are you about to say or decide, and who will be coming out of the door?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Imagine that it's gone wrong",
+          read: "Psychologist Gary Klein came up with a simple thing to do before a big decision. You imagine that a year has gone by, and that the plan has failed badly. Then everyone in the room writes down what went wrong. He called it a “premortem.”",
+          more: "One good thing about it is that it gives people permission to speak. Once a leader is excited about a plan, nobody wants to be the one who says, “But what about…?” This way, you've asked them to.\nA good question to use is, “If this project fails, what will we wish we had thought about today?”\nNobody can think of everything, and being careful doesn't always save us. But Jephthah could have stopped for one minute, and pictured his own front door. Who usually came out to meet him?\nGood leaders try to see a decision through the eyes of the people it will land on. So do good parents and friends. It doesn't take long. It takes stopping.",
+          from: [
+            {
+              who: "Keith Grinsted, The Open University Business School, April 2026",
+              url: "https://business-school.open.ac.uk/alumni/professional-knowledge-bank/pre-mortem-mindset",
+            },
+            {
+              who: "Mike Peña, Stanford University, March 24, 2014",
+              url: "https://stvp.stanford.edu/articles/time-travel-toward-better-decisions",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "1SA.14",
+          verses: "24-45",
+          title: "Not a hair of his head",
+          read: "King Saul is chasing the Philistines. He makes his soldiers swear an oath. Anyone who eats before evening is cursed. They're faint with hunger, and there's honey on the ground, and no one dares to touch it.\nHis son Jonathan hasn't heard about it. He tastes a little honey, and his eyes brighten.\nWhen Saul finds out, he says that Jonathan has to die. He means it. He has given his word.\nThis time the people speak up. “Must Jonathan die?” they ask. “Never! As surely as the LORD lives, not a hair of his head will fall to the ground.” And they rescue him.",
+        },
+        side: {
+          before: 5,
+          title: "Keep my word, or admit that I was wrong",
+          read: "Keeping promises is good, and God cares about it. But a promise to do wrong can't make the wrong thing right. Saul's men understood that. They stood between a proud oath and a young man's life. Stopping to think, and being willing to say “I was wrong,” is the way to follow.\nWe aren't told that anyone stood up for Jephthah's daughter. Her friends went and cried with her. They did that much, and every year the young women remembered her.\nIf you've been hurt by something that a grown-up decided, it wasn't your fault, whatever you were told.\nAnd if you said something in a hurry that's hurting somebody now, you may be able to go back on it today.\nGod never needed to be bargained with. He had already given Jephthah His Spirit. And He gave us His Son before we'd promised Him anything.",
+        },
+        live: {
+          try: "Before your next big decision, ask one person who'll be affected what worries them about it.",
+          pray: "Tell God about something that you said too fast. Ask Him to help you to put it right.",
+        },
+      },
+    },
+    "JDG.16": {
+      guide: {
+        heading: "Inside the scene",
+        at: "JDG.16",
+        verses: "4-21",
+        title: "What his eyes couldn't see",
+        quote: "Then the Philistines seized him, gouged out his eyes, and brought him down to Gaza",
+        read: "Look at the world through Samson's eyes. That's how he lives. He sees a woman, and he tells his father, “Get her for me, for she is pleasing to my eyes.” He sees what he likes, and he sees who has wronged him.\nNow look through the eyes of other people. His parents beg him to think. His bride is so frightened that she cries for days, and later her own people burn her. The men of Judah tie him up, because his fights are going to get them killed.\nHe never seems to see any of it. “I have done to them what they did to me,” he says.\nAnd look at Delilah. She asks for his secret, and each time there are men hiding in the room. Anyone watching would want to shout at him. He goes back to sleep on her lap.\nHe was blind before they took his eyes.\nThis study compares seeing what's wrong with everybody else with letting God show us ourselves. As you read, notice what Samson misses.",
+        asks: [
+          ["Look closely", "Read Judges 16:4–21. How many warnings does Samson get, and what does he do with them?"],
+          ["Step inside", "You're Samson's friend, and you've watched all this. What would you say to him, and how do you think he'd take it?"],
+          ["Think it through", "Why can we see other people's mistakes so much faster than our own?"],
+          ["Compare", "What does Jesus say in Luke 6 that we should do first, and what are we able to do after that?"],
+          ["Your own life", "Who is allowed to tell you when you're wrong?"],
+          ["Pull it together", "What might somebody who loves you be trying to show you now?"],
+        ],
+        outside: {
+          before: 3,
+          title: "The blind spot",
+          read: "Emily Pronin, a psychologist at Princeton, studies what she calls the “bias blind spot.” We can tell when other people are being unfair or fooling themselves. But we think that we're seeing things just as they are. Even when people are told about this, most still believe that they're the exception.",
+          more: "She has an idea about why. When I judge you, I look at what you do. When I judge myself, I look at what I meant. And since I can't find any bad reason when I look inside, I decide that there isn't one.\nIt makes quarrels worse. “If someone disagrees with you,” she says, “you think it's because of their biases.” So you stop listening, and so do they.\nThat's Samson. In his own mind he was always paying somebody back. He could list what they'd done. He couldn't see what it was like to live near him.\nNone of us can see our own blind spot by looking harder. We need somebody else's eyes. God can give us His word, and He often gives us a friend as well.",
+          from: [
+            {
+              who: "Emily Aronson and Ushma Patel, Princeton University, June 7, 2009",
+              url: "https://www.princeton.edu/news/2009/06/07/taking-deeper-look-how-people-relate-each-other",
+            },
+            {
+              who: "Eveline Chao, Princeton Alumni Weekly, December 4, 2013",
+              url: "https://paw.princeton.edu/article/psychology-you-be-judge",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "LUK.6",
+          verses: "39-45",
+          title: "The beam and the speck",
+          read: "Jesus can be very funny. Picture a man with a great wooden beam sticking out of his eye. He's leaning over his brother and saying, “Let me take the speck out of your eye.”\n“You hypocrite!” says Jesus. “First take the beam out of your own eye, and then you will see clearly to remove the speck from your brother’s eye.”\nHe doesn't say that specks don't matter. A speck hurts, and it's kind to help. But we have to start with ourselves. A blind man can't lead a blind man. They'll “both fall into a pit.”\nThen He talks about trees. You can tell what's inside by what comes out.",
+        },
+        side: {
+          before: 5,
+          title: "Their faults, or mine first",
+          read: "When something goes wrong, our eyes go straight to the other person. Sometimes we're right about them. Samson's enemies really were cruel.\nBut Jesus says to begin at home. Asking “What am I not seeing?” is the way to follow.\nThis isn't for blaming yourself when someone is mistreating you. If you're being hurt, the beam is in their eye, and you need help and safety.\nFor the rest of us, it means asking, and then not arguing with the answer. That's hard. It helps to ask somebody who loves us.\nAnd we don't have to be afraid of what God will show us. He knows it all already. When Samson could no longer see, he prayed at last, and God heard him. Jesus came to give sight to the blind. He's gentle with sore eyes.",
+        },
+        live: {
+          try: "Ask someone you trust, “What's it like to be around me when I'm upset?” Listen, and say thank you.",
+          pray: "Ask God to show you one thing about yourself that you haven't been able to see.",
+        },
+      },
+    },
+    "JDG.21": {
+      guide: {
+        heading: "Inside the scene",
+        at: "JDG.19",
+        verses: "22-30",
+        title: "Her hands on the threshold",
+        quote: "there was his concubine, collapsed in the doorway of the house, with her hands on the threshold.",
+        read: "This is the darkest part of Judges. A woman is raped and killed in chapter 19. You don't have to read it. You can begin with verse 27.\nMany people speak in these chapters. Micah talks about his idols. The men of Dan make threats. The Levite tells his story to all Israel, and he says, “They intended to kill me.” He leaves out that he was the one who sent her outside.\nShe never speaks. We don't know what she wanted. We aren't told her name. Everybody in the house decides about her, and nobody asks.\nThen thousands go to war because of her. It doesn't help her at all. And at the end, the young women of Shiloh go out to dance, and men jump out and carry them off. Nobody asks them, either.\nBut the Bible stops at the door, and it makes us look at her hands.\nThis study compares talking about someone with seeing her. As you read, notice whose side of the story is missing.",
+        asks: [
+          ["Look closely", "Read Judges 19:27–30 and 20:4–6. What does the Levite tell the people, and what does he leave out?"],
+          ["Step inside", "You live next door, and you find her before he does. What do you want the whole town to know about her?"],
+          ["Think it through", "Why does it matter whose side of a story gets told?"],
+          ["Compare", "Mary is crying and doesn't know who's speaking to her in John 20. What makes her turn?"],
+          ["Your own life", "When have people talked about you without asking you?"],
+          ["Pull it together", "Whose side of a story haven't you heard yet, and how could you ask?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Giving back a name",
+          read: "In 1981 a young woman was found dead beside a road in Ohio. Someone had killed her. Nobody knew who she was, so people called her “Buckskin Girl.” For almost thirty-seven years, that was all that anyone could call her.",
+          more: "In 2018, volunteers at the DNA Doe Project looked for her family, using a blood sample that had been kept. They had an answer in about four hours. Her name was Marcia King. She was twenty-one, and she came from Arkansas.\nThe project has given names back to many people since then, and the volunteers don't charge for it. “The ultimate injustice in death,” says Margaret Press, who helped to start it, “is to die without your name.”\nIt can't undo what was done to her. But she isn't a nickname any more. She's Marcia.\nWe can't find out the name of the woman in Judges 19. God knows it. He had her story written down, hands and all, when everyone around her had talked about something else.",
+          from: [
+            {
+              who: "DNA Doe Project, on Marcia King, 2018",
+              url: "https://dnadoeproject.org/case/buckskin-girl/",
+            },
+            {
+              who: "DNA Doe Project, for National DNA Day, 2023",
+              url: "https://dnadoeproject.org/?p=4142",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "JHN.20",
+          verses: "11-18",
+          title: "“Mary”",
+          read: "Mary Magdalene is crying outside the tomb. She thinks that someone has taken Jesus' body. She sees a man, and she takes him for the gardener.\nHe asks her two questions. “Woman, why are you weeping?” “Whom are you seeking?” He lets her tell it.\nThen He says one word. “Mary.” And she knows who He is.\nHe could have shown Himself first to a governor or a priest. He came to a woman in tears, and He gave her the news to carry. “Go and tell My brothers.”\nSo she went, and she told them in her own words. “I have seen the Lord!”",
+        },
+        side: {
+          before: 5,
+          title: "Talked about, or seen",
+          read: "In Gibeah, the men used her, and then they used her story. In the garden, Jesus asked a woman why she was crying, and He waited for her answer. He called her by name. Seeing people like that is the way to follow.\nWe can do it in small ways. We can ask, “What happened?” and then be quiet. We can stop a story about somebody who isn't there.\nIf you've been hurt as she was, please hear this. It wasn't your fault, and it's yours to tell, when you want to and to whom you choose. In the United States, RAINN's helpline is 800-656-4673, at any hour.\nNobody came to that door in time. I can't tell you why, and the Bible doesn't say. But it does tell us that Jesus went down into death Himself, and that He's the one who calls people by name and raises them.",
+        },
+        live: {
+          try: "When you hear a story about someone today, ask, “I wonder how they'd tell it?”",
+          pray: "Pray for someone whose name you don't know, and whose story was in the news. God knows their name.",
+        },
+      },
+    },
+    "RUT.4": {
+      guide: {
+        heading: "Inside the scene",
+        at: "RUT.1",
+        verses: "16-22",
+        title: "Empty",
+        quote: "I went away full, but the LORD has brought me back empty.",
+        read: "Be Naomi, coming up the road to Bethlehem. You left ten years ago with a husband and two boys. The women come running. “Can this be Naomi?”\n“Do not call me Naomi,” you say. The name means pleasant. “Call me Mara.” That means bitter. “I went away full, but the LORD has brought me back empty.”\nYou aren't wrong. You've buried three people. God lets you say it, and nobody in the story scolds you.\nBut now be Ruth. You're standing right beside her. You've left your home and your gods, and you've promised to die where she dies. And she's just told the whole town that she has come back with nothing.\nRuth doesn't say a word about it. She goes out to look for food.\nIt takes a while. Then grain comes home, and a name, and a kinsman, and a child. The women say that Ruth is better to her “than seven sons.”\nThis study compares seeing only what's gone with seeing who's still here. As you read, notice when Naomi begins to look up.",
+        asks: [
+          ["Look closely", "Read Ruth 1:16–22. What does Naomi say that she has lost, and who's beside her while she says it?"],
+          ["Step inside", "You're Ruth, and you've just heard her say “empty.” What do you feel, and what makes you stay?"],
+          ["Think it through", "Why is it so hard to see what's good when we're grieving?"],
+          ["Compare", "What can't Hagar see in Genesis 21, and what happens when God opens her eyes?"],
+          ["Your own life", "Who has been standing beside you lately without being noticed?"],
+          ["Pull it together", "What could you say to them this week, even if you're still sad?"],
+        ],
+        outside: {
+          before: 3,
+          title: "Why bad things look bigger",
+          read: "Roy Baumeister is a psychologist, and John Tierney is a writer. Together they wrote a book called The Power of Bad. Our minds, they say, give bad things more weight than good ones. One hard word can stay with us all day, when ten kind ones have been forgotten.",
+          more: "They think that bad things hit us two to four times as hard as good ones. So it can take several good things just to feel even again.\nThat doesn't make the bad things unreal. And this was mostly about everyday things, and not about losing your family. Naomi's grief was as big as her loss, and no one should tell a grieving person to count their blessings.\nBut it may help us to understand her. Pain can fill up everything that we can see. Someone can be standing right next to us.\nIt may help us if we're Ruth, too. If a person who's hurting doesn't notice what you do, it doesn't mean that it isn't helping. Keep bringing the barley.",
+          from: [
+            {
+              who: "Jill Suttie, Greater Good Magazine, January 13, 2020",
+              url: "https://greatergood.berkeley.edu/article/item/how_to_overcome_your_brains_fixation_on_bad_things",
+            },
+          ],
+        },
+        connect: {
+          before: 4,
+          at: "GEN.21",
+          verses: "14-19",
+          title: "God opened her eyes",
+          read: "Hagar has been sent away into the desert with her son. The water has run out. She puts the boy down under a bush, and she goes a little way off, because she can't bear to watch him die. She sits there and cries.\nGod hears the boy. “What is wrong, Hagar?” says the angel. “Do not be afraid.”\n“Then God opened her eyes, and she saw a well of water.”\nWe aren't told how long the well had been there. She hadn't seen it. She'd been looking at what she was about to lose, as anyone would. She gets up, and she fills the skin, and the boy drinks.",
+        },
+        side: {
+          before: 5,
+          title: "What's gone, or who's still here",
+          read: "God didn't tell Hagar to stop crying. He opened her eyes. And nobody tells Naomi to cheer up. She's allowed to be Mara for as long as she needs to.\nBut God was doing something for her all that time, and it had a face. Letting ourselves look up, when we're able to, is the way to follow.\nWe don't have to choose between being sad and being thankful. Naomi never got her sons back. She held a baby on her lap, and she may have cried over him.\nPerhaps you can't see anything good now. You don't have to pretend. You could only ask God to open your eyes.\nIn the last verses, we find out what neither of them could see. The baby was King David's grandfather. And a long time later, in that same town, Jesus was born.",
+        },
+        live: {
+          try: "Write down the name of one person who has stayed near you. Tell them one thing that they did that helped.",
+          pray: "Tell God what you've lost. Then ask Him to open your eyes to who's beside you.",
         },
       },
     },
