@@ -1182,11 +1182,12 @@ body.plain-bar .plain-btn .arrows-in { display: inline; }
       width: calc(100% + 58px);
     }
   }
-  /* On Home the picture is as tall as it can be with Read the Bible still in sight below it. */
+  /* On Home the picture leaves room below it for Read the Bible and the verse of the day (about 430px with the top bar). */
   @media (min-height: 500px) {
     #homeView > .scene-band,
-    :root[data-style="golden"] #homeView > .landscape-scene.landscape-scene {
-      max-height: max(300px, min(68vh, 100vh - 220px));
+    :root[data-style="golden"] #homeView > .landscape-scene.landscape-scene,
+    #homeView > .nat-scene.nat-scene:not(.look-preview .scene):not(.print-book .scene) {
+      max-height: max(200px, min(68vh, 100vh - 430px));
     }
   }
   .view .scene-band > .scene:not(.look-preview .scene):not(.print-book .scene) {
