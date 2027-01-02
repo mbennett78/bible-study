@@ -299,17 +299,49 @@ export const typingField = () => {
   );
 };
 
+// Opened from its icon the app has the whole screen, with none of Safari's bars. Yet on a closed iPhone Duo the
+// phone can think part of the screen is covered. Scrolling then slides everything pinned in place (the top bar,
+// the menu, windows) up by that much, off the top and away from the bottom. How far it has slid, or 0.
+const fromIcon = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const slidBy = (vv) => (fromIcon ? Math.max(0, Math.round(vv.offsetTop)) : 0);
+
+// Moves everything pinned back down by that much (styles/layout.css, "slid").
+let slid = 0;
+function undoSlide(by) {
+  if (by === slid) return;
+  if (by && !slid) measureAgain();
+  slid = by;
+  document.documentElement.classList.toggle("slid", by > 0);
+  document.documentElement.style.setProperty("--slid", `${by}px`);
+}
+
+// Asks the phone to measure the screen again, by changing the page's size rule and putting it back.
+const sizeRule = document.querySelector('meta[name="viewport"]');
+const SIZE_RULE = sizeRule.content;
+function measureAgain() {
+  sizeRule.content = `${SIZE_RULE}, minimum-scale=1`;
+  requestAnimationFrame(() => (sizeRule.content = SIZE_RULE));
+}
+
 // Keeps the bottom menu at the bottom of what's visible, even when Safari moves things around.
 function pinTabbar() {
   const typing = typingField();
   document.documentElement.classList.toggle("typing", typing);
   const vv = window.visualViewport;
-  if (!vv || typing || vv.scale > 1.05 || railMode()) {
+  if (!vv || typing || vv.scale > 1.05) {
+    undoSlide(0);
     tabbarEl.style.transform = "";
     return;
-  } // zoomed in, or the side rail: leave it be
+  } // zoomed in: leave it be
+  undoSlide(slidBy(vv));
+  if (railMode()) {
+    tabbarEl.style.transform = "";
+    return;
+  }
   // Where "bottom: 0" lands, and where the visible screen really ends (same coordinates).
-  const shift = Math.round(vv.offsetTop + vv.height - barProbe.getBoundingClientRect().top);
+  const anchored = barProbe.getBoundingClientRect().top;
+  const tall = fromIcon ? Math.max(vv.height, anchored) : vv.height;
+  const shift = Math.round(vv.offsetTop + tall - anchored);
   tabbarEl.style.transform = shift && Math.abs(shift) < 800 ? `translateY(${shift}px)` : "";
 }
 
