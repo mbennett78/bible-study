@@ -1,7 +1,7 @@
 // The questions that come after a group of chapters on a study path: nothing but Quick check in between, the
 // group's study at its end, and everything someone had already read, answered or finished still in its place.
 // Run: node tests/e2e/groups.mjs
-import { WELCOMED, chromium, serve, check, finish } from "./harness.mjs";
+import { WELCOMED, chromium, clickClear, serve, check, finish } from "./harness.mjs";
 
 const site = await serve();
 const browser = await chromium.launch();
@@ -51,7 +51,7 @@ async function open(viewport, more) {
   page.entries = () => page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")).entries || {});
   page.write = async (n, words) => {
     const q = page.locator("#devotionInner .dv-q").nth(n);
-    await q.locator("[data-dv-write]").click();
+    await clickClear(q.locator("[data-dv-write]"));
     await q.locator("textarea").fill(words);
     await page.waitForTimeout(700);
   };
@@ -131,18 +131,18 @@ try {
         (e) => e.text === "an answer on chapter 1" && e.ref === "ISA.1" && e.study === "themes",
       ),
     );
-    await page.click("#devotionInner .dv-finish");
+    await clickClear(page.locator("#devotionInner .dv-finish"));
     says(
       "checking it off turns it green",
       (await page.getAttribute("#devotionBox", "data-status")) === "done" &&
         /Completed ✓/.test(await page.textContent("#devotionHint")),
     );
-    await page.click("#devotionInner .dv-finish");
+    await clickClear(page.locator("#devotionInner .dv-finish"));
     says(
       "and tapping again takes that back",
       (await page.getAttribute("#devotionBox", "data-status")) === "started",
     );
-    await page.click("#devotionInner .dv-finish");
+    await clickClear(page.locator("#devotionInner .dv-finish"));
     await page.go("ISA", 1);
     says("a chapter with an answer keeps its own card", await page.isVisible("#devotionBox"));
     says(
@@ -196,7 +196,7 @@ try {
     );
     await page.click("#devotionBox > summary");
     await page.write(0, "from the first study");
-    await page.click("#devotionInner .dv-finish");
+    await clickClear(page.locator("#devotionInner .dv-finish"));
     const jump = async (id) => {
       await page.view("path");
       await page.click(`#pathView [data-switch=${id}]`);
@@ -305,7 +305,7 @@ try {
     const total = Number(/(\d+) questions/.exec(await page.textContent("#devotionHint"))?.[1]);
     check("the card counts every question", total === (await page.locator("#devotionInner .dv-q").count()));
     const q = page.locator(".dg-asks .dv-q").first();
-    await q.locator("[data-dv-write]").click();
+    await clickClear(q.locator("[data-dv-write]"));
     await q.locator("textarea").fill("like a text left unanswered");
     await page.waitForTimeout(800);
     await page.go("1SA", 28);
@@ -360,7 +360,7 @@ try {
     await page.evaluate(async () => (await import("/js/screens/read-modes.js")).showBeside("devotional"));
     await page.waitForSelector(".split-pane .dv-focus");
     const q = page.locator(".split-pane .dv-q").first();
-    await q.locator("[data-dv-write]").click();
+    await clickClear(q.locator("[data-dv-write]"));
     await q.locator("textarea").fill("beside the Bible");
     await page.waitForTimeout(800);
     check(
@@ -417,7 +417,7 @@ try {
       "rewritten: every old answer shows under its own question",
       was.every((ask) => old.some(([q, a]) => q === ask && a === `My words on: ${ask}`)),
     );
-    await page.click("#devotionInner [data-passages]");
+    await clickClear(page.locator("#devotionInner [data-passages]"));
     await page.waitForTimeout(500);
     check(
       "the two passages to compare show in one window",

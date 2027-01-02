@@ -1345,6 +1345,8 @@ body.split-side[data-view="read"] main { max-width: none; margin-right: var(--sp
   #devotionBox[open] > summary { position: sticky; top: var(--top-h, 62px); z-index: 2; border-radius: 15px 15px 0 0; }
   body.bars-away #devotionBox[open] > summary { top: calc(var(--top-clear) + var(--top-h, 62px) - var(--top-slide, 0px)); }
 }
+/* Moving through with a keyboard, nothing stops underneath the heading. */
+#devotionInner :is(button, a, textarea, summary) { scroll-margin-top: calc(var(--top-h, 62px) + 76px); }
 /* What's next has a soft glow until it's done. */
 #checkBox > .tool-card:not([open], [data-status="done"]) { border-color: var(--gold); box-shadow: 0 0 10px 3px color-mix(in srgb, #ffcf4d 75%, transparent); }
 #checkBox > .in-view:not([open], [data-status="done"]) { animation: next-glow 2.4s ease-in-out 3; }

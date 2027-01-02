@@ -1,7 +1,7 @@
 // The devotional: the card under Quick check, answers that save by themselves, Delete with Undo, copies
 // in the Journal and Notes, the passcode, and writing all of it in the split screen.
 // Run: node tests/e2e/devotional.mjs
-import { chromium, serve, check, finish } from "./harness.mjs";
+import { chromium, clickClear, serve, check, finish } from "./harness.mjs";
 
 const VERSES = Array.from(
   { length: 23 },
@@ -65,7 +65,7 @@ async function run([label, viewport]) {
   const q = (n, where = "#devotionInner") => page.locator(`${where} .dv-q`).nth(n);
   const write = async (n, text, where) => {
     const open = q(n, where).locator("[data-dv-write]:visible, [data-dv-show]:visible");
-    if (await open.count()) await open.click();
+    if (await open.count()) await clickClear(open);
     await q(n, where).locator("textarea").fill(text);
   };
   const status = () => page.getAttribute("#devotionBox", "data-status");
@@ -84,25 +84,25 @@ async function run([label, viewport]) {
   // The fuller study: folded lines, each with a reading and questions, that finishing never waits for
   const part = page.locator("#devotionInner .dv-part");
   says("the chapter part by part, each folded to a line", (await part.count()) === 5);
-  await part.nth(0).locator("summary").click();
+  await clickClear(part.nth(0).locator("summary"));
   says(
     "a part opens to a reading and two questions",
     (await part.nth(0).locator(".dv-q:visible").count()) === 2,
   );
-  await part.nth(0).locator("[data-dv-skip]").first().click();
+  await clickClear(part.nth(0).locator("[data-dv-skip]").first());
   says("it stays open after a skip", await part.nth(0).evaluate((x) => x.open));
-  await part.nth(0).locator("[data-dv-back]").click();
-  await part.nth(0).locator("summary").click();
+  await clickClear(part.nth(0).locator("[data-dv-back]"));
+  await clickClear(part.nth(0).locator("summary"));
   says(
     "and folds away again",
     !(await status()) && (await page.locator("#devotionInner .dv-q:visible").count()) === 3,
   );
 
   // 2. Skipping, answering, and the color
-  await q(0).locator("[data-dv-skip]").click();
+  await clickClear(q(0).locator("[data-dv-skip]"));
   says("a skipped question turns the card yellow", (await status()) === "started");
   says("and shrinks to one line", (await q(0).boundingBox()).height < 60);
-  await q(0).locator("[data-dv-back]").click();
+  await clickClear(q(0).locator("[data-dv-back]"));
   says("Bring back undoes it", !(await status()) && (await q(0).locator("[data-dv-write]").isVisible()));
   await write(0, "Extra tomatoes, and an hour on Saturday.");
   await write(1, "The day I met my best friend.");
@@ -123,14 +123,14 @@ async function run([label, viewport]) {
     return differs;
   });
   says("the color shows in a dark look too", colored);
-  await q(2).locator("[data-dv-skip]").click();
+  await clickClear(q(2).locator("[data-dv-skip]"));
   says(
     "the last one skipped: finished, in green, with a box left to check off",
     (await status()) === "done" &&
       (await page.isVisible("#devotionInner .dv-through")) &&
       (await page.getAttribute("#devotionInner .dv-finish", "aria-checked")) === "false",
   );
-  await q(2).locator("[data-dv-back]").click();
+  await clickClear(q(2).locator("[data-dv-back]"));
   says("brought back: started again", (await status()) === "started");
   const glows = () =>
     page.$eval("#devotionBox", (d) => {
@@ -141,24 +141,24 @@ async function run([label, viewport]) {
       return on;
     });
   says("what isn't done yet has a glow", await glows());
-  await page.click("#devotionInner .dv-finish");
+  await clickClear(page.locator("#devotionInner .dv-finish"));
   says(
     "checking it off finishes it and says so",
     (await status()) === "done" && /Completed ✓/.test(await page.textContent("#devotionHint")),
   );
   says("and the glow is gone", !(await glows()));
-  await page.click("#devotionInner .dv-finish");
+  await clickClear(page.locator("#devotionInner .dv-finish"));
   says("tapping again takes the check away", (await status()) === "started");
 
   // An answer folds down to a small mark, by itself when they come back
   const mark = q(0).locator("[data-dv-show]");
   await write(0, "Extra tomatoes, and an hour on Saturday.");
-  await q(0).locator("[data-dv-hide]").click();
+  await clickClear(q(0).locator("[data-dv-hide]"));
   says(
     "a hidden answer leaves only a mark",
     (await mark.isVisible()) && !(await q(0).locator("textarea").isVisible()),
   );
-  await mark.click();
+  await clickClear(mark);
   says(
     "which brings it back to read and change",
     /tomatoes/.test(await q(0).locator("textarea").inputValue()),
@@ -173,45 +173,45 @@ async function run([label, viewport]) {
   );
 
   // A passage opens inside the devotional, and a linked one in a small window
-  await part.nth(0).locator("summary").click();
-  await part.nth(0).locator("[data-passage]").click();
+  await clickClear(part.nth(0).locator("summary"));
+  await clickClear(part.nth(0).locator("[data-passage]"));
   await page.waitForTimeout(400);
   says(
     "a passage opens in place",
     /Verse words/.test(await part.nth(0).locator(".dv-passage").textContent()),
   );
-  await part.nth(0).locator("[data-shut]").click();
+  await clickClear(part.nth(0).locator("[data-shut]"));
   says("and closes again", !(await part.nth(0).locator(".dv-passage").count()));
-  await part.nth(0).locator("summary").click();
-  await page.locator("#devotionInner .dv-read [data-peek]").first().click();
+  await clickClear(part.nth(0).locator("summary"));
+  await clickClear(page.locator("#devotionInner .dv-read [data-peek]").first());
   await page.waitForSelector(".peek-sheet[open] .peek-words");
   says("a linked verse opens in a window", await page.isVisible(".peek-sheet[open]"));
   await page.click(".peek-sheet .ws-close");
   says("they aren't counted as notes on the chapter", !(await page.isVisible("#myNotesHere")));
 
   // 3. Delete, and Undo
-  await q(1).locator("[data-dv-show]").click();
-  await q(1).locator(".dv-trash").click();
+  await clickClear(q(1).locator("[data-dv-show]"));
+  await clickClear(q(1).locator(".dv-trash"));
   says("🗑 asks with a red Delete first", (await answers()).length === 2);
-  await q(1).locator(".wr-gone").click();
+  await clickClear(q(1).locator(".wr-gone"));
   says("Delete takes it away", (await answers()).length === 1);
-  await q(1).locator("[data-undo]").click();
+  await clickClear(q(1).locator("[data-undo]"));
   says(
     "Undo brings it back",
     (await answers()).length === 2 && (await q(1).locator("textarea").inputValue()).startsWith("The day"),
   );
-  await page.click("#devotionInner .dv-keep summary");
-  await page.click("#devotionInner [data-dv-clear]");
-  await page.click("#devotionInner [data-dv-clear-yes]");
+  await clickClear(page.locator("#devotionInner .dv-keep summary"));
+  await clickClear(page.locator("#devotionInner [data-dv-clear]"));
+  await clickClear(page.locator("#devotionInner [data-dv-clear-yes]"));
   says("Delete them all clears the answers and the color", !(await answers()).length && !(await status()));
-  await page.click("#devotionInner .dv-end [data-undo]");
+  await clickClear(page.locator("#devotionInner .dv-end [data-undo]"));
   says("and Undo brings them all back", (await answers()).length === 2 && (await status()) === "started");
 
   // 4. Copies in the Journal and Notes, once each
   await page.evaluate(() => (document.querySelector("#devotionInner .dv-keep").open = true));
-  await page.click('#devotionInner [data-dv-copy="day"]');
-  await page.click('#devotionInner [data-dv-copy="day"]');
-  await page.click('#devotionInner [data-dv-copy="note"]');
+  await clickClear(page.locator('#devotionInner [data-dv-copy="day"]'));
+  await clickClear(page.locator('#devotionInner [data-dv-copy="day"]'));
+  await clickClear(page.locator('#devotionInner [data-dv-copy="note"]'));
   const copies = (await saved()).filter((e) => e.title === "Ruth 2 devotional");
   says(
     "one copy each in Journal and Notes",
@@ -222,7 +222,7 @@ async function run([label, viewport]) {
   );
   says("with the questions and the answers", /\*\*.+\?\*\*\nExtra tomatoes/.test(copies[0].text));
   await write(1, "Good morning goes a long way.");
-  await page.click('#devotionInner [data-dv-copy="day"]');
+  await clickClear(page.locator('#devotionInner [data-dv-copy="day"]'));
   const day = (await saved()).filter((e) => e.kind === "day");
   says(
     "adding again updates the same copy",
@@ -251,7 +251,7 @@ async function run([label, viewport]) {
   // 6. The next chapter has its own card, without these answers. A chapter without one has no card.
   //    Coming back, the answers are there. A half-typed one is kept.
   await page.click("#devotionBox summary");
-  await q(2).locator("[data-dv-write]").click();
+  await clickClear(q(2).locator("[data-dv-write]"));
   await q(2).locator("textarea").pressSequentially("Kind");
   await go("#nextCh");
   says(
@@ -285,7 +285,7 @@ async function run([label, viewport]) {
   );
 
   // The fuller study's way into the split screen, at the first verse
-  await page.click('#devotionInner [data-dv="beside"]');
+  await clickClear(page.locator('#devotionInner [data-dv="beside"]'));
   await page.waitForTimeout(500);
   says(
     "Keep it beside the Bible opens the split screen on it",

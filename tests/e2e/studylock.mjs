@@ -2,7 +2,7 @@
 // once whether to lock it, and an earlier part opens with the passcode, typed once.
 // Run: node tests/e2e/studylock.mjs
 import { createHash } from "node:crypto";
-import { WELCOMED, chromium, serve, check, finish } from "./harness.mjs";
+import { WELCOMED, chromium, clickClear, serve, check, finish } from "./harness.mjs";
 
 const site = await serve();
 const browser = await chromium.launch();
@@ -90,7 +90,7 @@ async function open(saved, viewport) {
   const q = (n) => page.locator("#devotionInner .dv-q").nth(n);
   const type = async (n, text) => {
     const open = q(n).locator("[data-dv-write]:visible, [data-dv-show]:visible");
-    if (await open.count()) await open.click();
+    if (await open.count()) await clickClear(open);
     await q(n).locator("textarea").fill(text);
     await page.waitForTimeout(600);
   };
@@ -200,7 +200,7 @@ async function fresh() {
     "and it can be changed",
     (await texts()).includes("my changed answer") && !(await texts()).includes("my first answer"),
   );
-  await page.click("#devotionInner .dv-finish");
+  await clickClear(page.locator("#devotionInner .dv-finish"));
   await page.waitForTimeout(300);
   says(
     "finishing asks whether to lock it",
@@ -217,7 +217,7 @@ async function fresh() {
       /opens with your passcode/.test(await line.textContent()),
   );
   says("only the passcode can open it again", !(await line.locator("button").count()));
-  await page.click("#devotionInner .dv-finish");
+  await clickClear(page.locator("#devotionInner .dv-finish"));
   await page.waitForTimeout(300);
   says("undoing the check doesn't open it", !/my changed answer/.test(await a.words("#devotionInner")));
 

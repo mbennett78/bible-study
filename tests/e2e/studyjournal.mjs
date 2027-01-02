@@ -2,7 +2,7 @@
 // each Bible study that gathers the answers. Nothing written before is ever lost or shown while it's locked.
 // Run: node tests/e2e/studyjournal.mjs
 import { createHash } from "node:crypto";
-import { WELCOMED, chromium, serve, check, finish } from "./harness.mjs";
+import { WELCOMED, chromium, clickClear, serve, check, finish } from "./harness.mjs";
 
 const site = await serve();
 const browser = await chromium.launch();
@@ -85,7 +85,7 @@ async function run([label, viewport]) {
   const q = (n) => page.locator("#devotionInner .dv-q").nth(n);
   const saved = async (n) => (await entries())[await q(n).getAttribute("data-answer")];
   const type = async (n, words) => {
-    await q(n).locator("[data-dv-write]").click();
+    await clickClear(q(n).locator("[data-dv-write]"));
     await q(n).locator("textarea").fill(words);
     await page.waitForTimeout(600);
   };
@@ -139,8 +139,8 @@ async function run([label, viewport]) {
     (await saved(0)).text === "first thought\n\nsecond thought",
     (await saved(0)).text,
   );
-  await q(0).locator(".dv-trash").click();
-  await q(0).locator(".wr-gone").click();
+  await clickClear(q(0).locator(".dv-trash"));
+  await clickClear(q(0).locator(".wr-gone"));
   says("locked: Delete takes out only what was just written", (await saved(0)).text === "first thought");
   await drawIn(q(1).locator(".dv-acts [data-dv-hand]"));
   says("by hand: a drawing alone is an answer", (await saved(1)).pics.length === 1 && !(await saved(1)).text);
@@ -226,20 +226,20 @@ async function run([label, viewport]) {
         ),
       ),
   );
-  await q(1).locator("[data-dv-show]").click();
-  await q(1).locator("[data-dv-add]").click();
-  await q(1).locator('[data-dv-one="note"]').click();
+  await clickClear(q(1).locator("[data-dv-show]"));
+  await clickClear(q(1).locator("[data-dv-add]"));
+  await clickClear(q(1).locator('[data-dv-one="note"]'));
   says(
     "one answer can be added to the notes, drawing and all",
     Object.values(await entries()).some((e) => e.kind === "note" && e.pics?.length === 1) &&
       /Added to your Notes/.test(await q(1).locator(".dv-status").textContent()),
   );
-  await q(1).locator(".dv-trash").click();
-  await q(1).locator(".wr-gone").click();
-  await q(1).locator("[data-undo]").click();
+  await clickClear(q(1).locator(".dv-trash"));
+  await clickClear(q(1).locator(".wr-gone"));
+  await clickClear(q(1).locator("[data-undo]"));
   says("deleting a drawing can be undone", (await saved(1)).pics.length === 1);
-  await q(0).locator("[data-dv-show]").click();
-  await q(0).locator("[data-study-journal]").click();
+  await clickClear(q(0).locator("[data-dv-show]"));
+  await clickClear(q(0).locator("[data-study-journal]"));
   await page.waitForTimeout(300);
   says("Saved leads to the study's journal", await page.isVisible(".study-journal"));
   await page.click(".study-journal .ws-close");

@@ -66,6 +66,12 @@ export function serve() {
   );
 }
 
+// Clicks something in the middle of the screen, clear of the headings that stay at the top while the page scrolls.
+export async function clickClear(locator) {
+  await locator.evaluate((el) => el.scrollIntoView({ block: "center" }));
+  await locator.click();
+}
+
 let failures = 0,
   checks = 0;
 export function check(name, ok, detail = "") {
