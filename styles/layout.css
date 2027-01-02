@@ -72,6 +72,10 @@ html, body { overflow-x: clip; max-width: 100%; }
 /* Anything placed on the page itself (Buddy on Home) is cut at the page's edge and can never widen it. */
 @media screen { body { position: relative; } }
 html { touch-action: pan-y; }
+/* Everything pinned has slid up with the page (undoSlide in js/screens/navigation.js): back down it goes. */
+.slid .topbar { transform: translateY(var(--slid)); }
+@media (min-width: 700px) and (min-height: 500px) { .slid .tabbar { transform: translateY(var(--slid)) !important; } }
+.slid :is(dialog:modal, .vine, .ref-drawer, .margin, .pull-tabs, .pull-tab, .split-pane, .buddy:not(.on-card), .buddy-say) { translate: 0 var(--slid); }
 /* iPad and iPhone zoom in on any box with text smaller than 16px, and stay zoomed. */
 .version-switch select { font-size: 16px; }
 
