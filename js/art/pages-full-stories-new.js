@@ -830,8 +830,8 @@ export const NEW_TESTAMENT = {
         "home_room",
         [
           ["jesus", 104, 120],
-          ["old_woman_standing", 206, 112, { ...LEFT, hops: true }],
           ["bread_on_table", 262, 70, { y: 196, loop: "" }],
+          ["old_woman_serves", 206, 112, LEFT],
           ["peter_open", 322, 110, LEFT],
         ],
       ],
@@ -842,7 +842,7 @@ export const NEW_TESTAMENT = {
         [
           ["young_woman_joyful_blue", 78, 106],
           ...touches(158, "sick_man_sitting_ill", 114, { by: 48, becomes: "sick_man_sitting_begging" }),
-          ["old_woman_ill", 304, 128, { y: 200, loop: "" }],
+          ["sick_man_lying_ill", 296, 112, { y: 199, loop: "" }],
         ],
         { many: "calm", light: 176 },
       ],
@@ -1013,7 +1013,7 @@ export const NEW_TESTAMENT = {
         "stone_hall",
         [
           ["jesus", 124, 122],
-          ["old_woman_grieving", 226, 104, { ...LEFT, comes: 1 }],
+          ["bent_woman", 240, 130, { ...LEFT, comes: 1 }],
         ],
         { many: "calm" },
       ],
@@ -1022,7 +1022,7 @@ export const NEW_TESTAMENT = {
         "“Woman, you are set free from your disability,” Jesus says, and He puts His hands on her. Right away she stands up straight and praises God!",
         "stone_hall",
         [
-          ...touches(144, "old_woman_grieving", 104, { by: 52, becomes: "old_woman_standing" }),
+          ...touches(128, "bent_woman", 130, { by: 84, flip: true, becomes: "old_woman_standing", wellSize: 106 }),
         ],
         { light: 200, many: "calm" },
       ],

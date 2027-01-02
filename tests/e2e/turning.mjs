@@ -19,6 +19,10 @@ const DEVICES = {
     [669, 951, { top: 84, bottom: 34 }],
     [867, 669, { bottom: 20 }],
   ],
+  "Duo, closed with the clock at the side, then opened": [
+    [382, 678, { bottom: 25 }],
+    [867, 669, { bottom: 20 }],
+  ],
   "Duo, closed then opened": [
     [466, 669, { top: 50, bottom: 20 }],
     [669, 466, { right: 50, bottom: 20 }],
@@ -178,6 +182,85 @@ try {
     await home.waitForTimeout(700);
   }
   await phone.close();
+
+  // A closed Duo can think part of its screen is covered, and then scrolling slides everything pinned up off
+  // the top. Opened from its icon, the app moves it all back down by the same amount, and only for as long.
+  for (const [width, height] of [
+    [382, 678],
+    [867, 669],
+  ]) {
+    const ctx = await browser.newContext({
+      viewport: { width: 669, height: 951 },
+      hasTouch: true,
+      reducedMotion: "reduce",
+      serviceWorkers: "block",
+    });
+    await ctx.route(/js\/config\.js/, (r) =>
+      r.fulfill({ contentType: "text/javascript", body: "window.BIBLE_CONFIG={};" }),
+    );
+    await ctx.addInitScript(() => {
+      localStorage.setItem(
+        "bible-study:v1",
+        JSON.stringify({
+          setup: { done: true, look: true },
+          tourSeen: true,
+          buddyMet: true,
+          lookPicked: true,
+          welcomedBack: true,
+        }),
+      );
+      window.covered = 0;
+      const seen = Object.getOwnPropertyDescriptor(VisualViewport.prototype, "height").get;
+      Object.defineProperties(VisualViewport.prototype, {
+        height: {
+          get() {
+            return seen.call(this) - window.covered;
+          },
+        },
+        offsetTop: { get: () => window.covered },
+      });
+      Object.defineProperty(navigator, "standalone", { get: () => true });
+    });
+    const page = await ctx.newPage();
+    await page.goto(site.url);
+    await page.waitForSelector(".daily-card");
+    await page.evaluate(() => scrollTo(0, 300));
+    await page.setViewportSize({ width, height });
+    const settle = (by) =>
+      page.evaluate((n) => {
+        window.covered = n;
+        visualViewport.dispatchEvent(new Event("scroll"));
+        return new Promise((done) => setTimeout(done, 400));
+      }, by);
+    const places = () =>
+      page.evaluate(() => {
+        const at = (q, side) => Math.round(document.querySelector(q).getBoundingClientRect()[side]);
+        return { top: at(".topbar", "top"), menu: at(".tabbar", "bottom") };
+      });
+    await settle(0);
+    const before = await places();
+    await settle(132);
+    const during = await places();
+    await settle(0);
+    const after = await places();
+    const size = `${width} x ${height}`;
+    check(
+      `${size}, in place: the header is at the top and the menu at the bottom`,
+      before.top === 0 && before.menu === height,
+      JSON.stringify(before),
+    );
+    check(
+      `${size}, slid up by 132: both are moved down by 132`,
+      during.top === 132 && during.menu === height + 132,
+      JSON.stringify(during),
+    );
+    check(
+      `${size}, settled: both are back where they were`,
+      JSON.stringify(after) === JSON.stringify(before),
+      JSON.stringify(after),
+    );
+    await ctx.close();
+  }
 } catch (e) {
   stopped = e;
 }

@@ -1409,7 +1409,7 @@ const lepers = (chapter) =>
         words: "“Were not all ten cleansed?” Jesus asks. “Where then are the other nine?”",
         seconds: 9,
         parts: drawScene([
-          "lake_dawn",
+          "hill_country_olive_fig_trees",
           [
             ["jesus", 126, 120, { talks: true }],
             ["thankful_man_kneeling", 244, 98],
@@ -1421,7 +1421,7 @@ const lepers = (chapter) =>
         words: "Then Jesus says to him, “Rise and go; your faith has made you well!”",
         seconds: 9,
         parts: drawScene([
-          "lake_dawn",
+          "hill_country_olive_fig_trees",
           [
             ["jesus", 116, 120, { talks: true }],
             ["thankful_man_standing", 240, 110, { flip: true, hops: true, start: 5 }],
