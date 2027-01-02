@@ -878,9 +878,13 @@ export const WHOLE_PASSAGES = {
       [
         11,
         "“…how much more will your Father in heaven give good things to those who ask Him!”",
-        "desert_road_dawn",
-        [["girl_joyful", 180, 94, { hops: true }]],
-        { light: 180 },
+        "green_pasture",
+        [
+          ["jesus", 120, 120, { talks: true }],
+          ["boy_standing", 210, 86, LEFT],
+          ["girl_joyful", 274, 92, { ...LEFT, hops: true }],
+        ],
+        { light: 120 },
       ],
       [12, "“In everything, then, do to others as you would have them do to you.”", ...LOVE_NEIGHBOR],
       [

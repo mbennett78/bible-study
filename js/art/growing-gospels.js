@@ -132,7 +132,7 @@ export const GROWING_GOSPELS = {
         ["grapevine_growing", 322, 88, { y: 150, loop: "" }],
         ["grapevine_growing", 150, 84, { y: 166, loop: "" }],
         ["grapevine_growing", 232, 84, { y: 166, loop: "" }],
-        ["man_blue", 84, 110, { bows: true }],
+        ["man_blue_grapes", 70, 116, { comes: -1 }],
         ["young_man_standing", 192, 104, { ...LEFT, y: 190, bows: true, start: 3 }],
         ["reuben", 298, 108, { ...LEFT, bows: true, start: 5 }],
         ["grape_basket", 138, 50, { y: 197, loop: "" }],
@@ -151,7 +151,7 @@ export const GROWING_GOSPELS = {
         ["man_blue", 210, 110, comesLeft],
         ["reuben_angry", 284, 108, comesLeft],
       ]],
-      [6, "It is almost evening, and some people are still standing there. “No one has hired us,” they say. The farmer sends them to his vineyard too.", "ancient_city_street", [
+      [6, "It is almost evening, and some people are still standing there. “No one has hired us,” they say. The farmer sends them to his vineyard too.", "city_street_dusk", [
         ["old_man_joyful", 108, 116, { comes: -1, talks: true }],
         ["youth_rust_sad", 212, 98, LEFT],
         ["man_green_sad", 284, 108, LEFT],

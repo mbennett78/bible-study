@@ -4225,18 +4225,20 @@ const MORE_SCENES = {
       [
         5,
         "The bridegroom takes a long time to come. All of them get sleepy, and they fall asleep.",
-        "city_wall_night",
+        "home_outside_night",
         [
-          ["girl_asleep", 92, 128, { y: 178, loop: "" }],
-          ["girl_asleep", 262, 134, { y: 196, flip: true, loop: "" }],
-          ["oil_lamp", 176, 34, { y: 176, loop: "" }],
-          ["oil_lamp", 128, 34, { y: 196, loop: "" }],
+          ["girl_asleep_green", 78, 98, { y: 164, loop: "" }],
+          ["girl_asleep_blue", 270, 100, { y: 168, flip: true, loop: "" }],
+          ["girl_asleep", 122, 126, { y: 196, loop: "" }],
+          ["girl_asleep_green", 284, 124, { y: 200, flip: true, loop: "" }],
+          ["oil_lamp", 200, 28, { y: 170, loop: "" }],
+          ["oil_lamp", 34, 32, { y: 194, loop: "" }],
         ],
       ],
       [
         6,
         "At midnight someone shouts, “Here is the bridegroom! Come out to meet him!” But five of the lamps are going out.",
-        "city_wall_night",
+        "home_outside_night",
         [
           ["young_woman_joyful_gold", 78, 106, { hops: true }],
           ["oil_lamp", 104, 26, { y: 152, loop: "", shade: false }],
@@ -4250,10 +4252,13 @@ const MORE_SCENES = {
         "While those five are away buying oil, the bridegroom comes. The five who are ready go in to the wedding feast, and the door is shut. “Therefore keep watch,” Jesus says.",
         "home_night",
         [
-          ["young_man_joyful_rust", 82, 112, { comes: -1 }],
-          ["young_woman_joyful_gold", 158, 106, { comes: -1 }],
-          ["bread_on_table", 220, 54, { y: 196, loop: "" }],
-          ["young_woman_joyful_blue", 288, 106, { ...LEFT, hops: true }],
+          ...seated(
+            ["young_woman_joyful_gold", 78],
+            ["young_man_joyful_rust", 146, { talks: true }],
+            ["young_woman_joyful_blue", 214, LEFT],
+            ["young_woman_joyful_plum", 280, LEFT],
+          ),
+          feast("feast_table_2"),
         ],
       ],
       [
@@ -4262,7 +4267,9 @@ const MORE_SCENES = {
         "ancient_city_street",
         [
           ["man_blue", 108, 112, { talks: true }],
-          ["grain_basket", 176, 48, { y: 196, loop: "" }],
+          ["wood_table", 180, 84, { y: 199, loop: "" }],
+          ["silver_coins", 166, 30, { y: 168, loop: "", shade: false }],
+          ["silver_coins", 194, 30, { y: 168, loop: "", shade: false }],
           ["man_green", 252, 112, { ...LEFT, comes: 1 }],
         ],
       ],
@@ -5935,7 +5942,8 @@ const MORE_SCENES = {
         "hill_country_olive_fig_trees",
         [
           ["man_green", 66, 110, { shakes: true }],
-          ["ox", 158, 96],
+          ["ox", 142, 88, { y: 180 }],
+          ["ox", 176, 98, { y: 196 }],
           ["reuben", 246, 108, { talks: true }],
           ["young_woman_joyful_gold", 306, 104, LEFT],
         ],

@@ -251,7 +251,7 @@ const ready = (chapter) =>
           someone("elder_red", 64, { size: 112, talks: true }),
           someone("man_blue", 160, { size: 104, flip: true }),
           someone("man_green", 232, { size: 106, flip: true }),
-          someone("youth_rust_sad", 314, { size: 92, flip: true, shakes: true }),
+          someone("servant_purse", 314, { size: 96, flip: true }),
         ],
       },
     ],

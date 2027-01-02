@@ -79,7 +79,7 @@ export const growTogether = () => [
 // The dough rises (13:33).
 export const RISES = 11;
 export const yeast = () => [
-  backdrop("home_room"), someone("young_woman_joyful_gold", 116, { size: 114 }), paint(bareTable(228, 186, 130)),
+  backdrop("home_room"), someone("young_woman_standing_gold", 168, { size: 118, y: 184 }), paint(bareTable(228, 186, 130)),
   paint(`<ellipse cx="228" cy="150" rx="33" ry="17" fill="#ecd3a2" stroke="#a8814e" stroke-width="1.500"/><path d="M206 145 q 10 -8 24 -5 M232 143 q 12 1 18 8 M214 154 q 8 -5 16 -3" fill="none" stroke="#fbeccb" stroke-width="2" stroke-linecap="round"/>`, { pace: "linear", around: [228, 168], held: [0, 0, 1, 1.28], at: timeline(RISES)([0, ...fromTo(1.5, 8, 16), RISES], (t) => [0, 0, 1, 0.62 + 0.66 * ease((t - 1.5) / 6.5)]) }),
   paint(`<path d="M190 146 C 192 172, 208 169, 228 169 C 248 169, 264 172, 266 146 C 250 154, 206 154, 190 146 Z" fill="#b8693f" stroke="#5f3018" stroke-width="1.800" stroke-linejoin="round"/><path d="M194 153 C 212 160, 244 160, 262 153" fill="none" stroke="#e3a878" stroke-width="2.200"/>`),
 ];
