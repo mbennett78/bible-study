@@ -61,6 +61,10 @@ main { container-type: inline-size; }
     overflow-y: auto;
     margin-top: 0;
   }
+  /* Bible only puts the study notes away, so the Bible text takes their room too,
+     stopping where a line would get too long to follow (Page width, Wide, goes all the way). */
+  body.plain-reading #view-read#view-read:not([hidden]) { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
+  html:not([data-page-width="narrow"], [data-page-width="wide"]) body.plain-reading #view-read .reader { --reader-max: 52em; }
   /* Wide pages give the Bible text more room and the study notes a little less. */
   html[data-page-width="wide"] #view-read:not([hidden]) {
     grid-template-columns: minmax(0, 1fr) minmax(300px, 28%);

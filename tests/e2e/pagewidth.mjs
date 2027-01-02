@@ -67,6 +67,23 @@ try {
     (await page.evaluate(() => document.documentElement.dataset.pageWidth)) === "wide" &&
       (await page.$eval("#pageWidth", (s) => s.value)) === "wide",
   );
+  // A big computer screen: with the study notes put away, no empty space is left where they were.
+  await page.setViewportSize({ width: 1920, height: 1000 });
+  await page.evaluate(() => document.querySelector("[data-readmode=plain]").click());
+  for (const size of ["medium", "wide"]) {
+    await width(size);
+    const gaps = await page.evaluate(() => {
+      const r = document.querySelector("#view-read .reader").getBoundingClientRect(),
+        v = document.querySelector("#view-read").getBoundingClientRect();
+      return [Math.round(r.left - v.left), Math.round(v.right - r.right)];
+    });
+    check(
+      `Bible only on a big screen, ${size}: the text sits in the middle`,
+      Math.abs(gaps[0] - gaps[1]) <= 24 && gaps[0] < 260,
+      gaps.join(" "),
+    );
+  }
+  await page.evaluate(() => document.querySelector(".tabbar [data-view=home]").click());
   // iPhone Duo: opened flat (wide but short), opened upright, and closed and turned sideways.
   await page.evaluate(() => {
     document.querySelector("#pageWidth").value = "medium";
