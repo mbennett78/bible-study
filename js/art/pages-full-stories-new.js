@@ -491,7 +491,7 @@ export const NEW_TESTAMENT = {
           ["grapevine_growing", 322, 88, { y: 150, loop: "" }],
           ["old_man_joyful", 118, 116, { talks: true }],
           ["man_blue", 216, 110, { ...LEFT, comes: 1 }],
-          ["young_man_standing", 282, 108, { ...LEFT, comes: 1 }],
+          ["reuben", 282, 108, { ...LEFT, comes: 1 }],
         ],
       ],
       [
@@ -500,8 +500,8 @@ export const NEW_TESTAMENT = {
         "ancient_city_street",
         [
           ["old_man_joyful", 112, 116, { comes: -1, talks: true }],
-          ["youth_rust", 214, 98, LEFT],
-          ["man_green", 284, 108, LEFT],
+          ["young_man_standing", 214, 106, LEFT],
+          ["friend_red", 284, 108],
         ],
       ],
       [
@@ -1101,6 +1101,7 @@ export const NEW_TESTAMENT = {
           ),
           feast("feast_table_2"),
         ],
+        { many: "glad" },
       ],
     ],
   ],
@@ -1110,7 +1111,7 @@ export const NEW_TESTAMENT = {
       [
         19,
         "Jesus tells about a rich man who wears fine clothes and has a feast every day.",
-        "palace_windows",
+        "stone_hall",
         [
           ["rich_young_man", 150, 116, { y: 178, shade: false }],
           ["man_blue", 236, 110, { ...LEFT, y: 178, shade: false, talks: true }],
