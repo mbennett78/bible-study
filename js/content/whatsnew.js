@@ -5,6 +5,7 @@ export const NEWS = [
     id: "2026-12-26",
     title: "What's new this week",
     items: [
+      "💭 Devotionals are easier to follow: read a passage right inside one, or two side by side. Quick check and Devotional each have their own box under the chapter, with a soft glow on what's next. Your answers fold down to a small Answered mark, and a box at the end checks the devotional off.",
       "📓 A journal for each Bible study: tap ＋ Write my answer under any question, or ✏️ By hand, and it's kept in that study's own journal on the Journal page, ready to print. The first devotionals are rewritten too, with more to guide you from one question to the next.",
       "🗺️ Your study path is easier to find: while you read in a Bible study, tap the colored line at the top, or See what I've completed at the end. It opens your path at that chapter. Choose Check it off there to check chapters off, or take a check away. Each study also has a short welcome.",
       "🧒 Kids' Bible in one tap: while you're reading, tap Adult at the top, beside the book's name, and pick Kids' Bible. Pick Adult Bible there to go right back to your own look and place.",

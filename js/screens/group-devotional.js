@@ -19,6 +19,7 @@ import {
   drawDevotional,
   drawGuide,
   drawQuestions,
+  isFinished,
   isHandled,
   keepAnswers,
   openAnswersOn,
@@ -26,7 +27,9 @@ import {
   statusOf,
 } from "./devotional.js";
 import { hasAnswer } from "./answer-box.js";
+import { CHECK_OFF, isChecked, showCheckOff } from "./check-off.js";
 import { drawLockPart } from "./lock-part.js";
+import { linkRefs } from "./scripture-links.js";
 
 // The group being read, or null when they aren't on a path, or the group is one chapter with no study of its own.
 export function groupHere(book, chapter) {
@@ -57,7 +60,7 @@ function pick({ path, book, chapters }) {
   });
 }
 
-// "I've finished" on a group is kept as an entry with no words in it, like the ones for a chapter.
+// The check on a group is kept as an entry with no words in it, like the ones for a chapter.
 // Each study has its own.
 const markId = ({ path, book, last }) => `dv-group-${path}-${book}.${last}-marks`;
 const setDone = (group, done) =>
@@ -68,7 +71,7 @@ const setDone = (group, done) =>
     done,
   });
 
-// Whether they've tapped "I've finished" (true), or took that back (false). Half of a group that was cut in two
+// Whether they've checked it off (true), or took that back (false). Half of a group that was cut in two
 // goes by the mark for the whole, if that was made before the cut.
 function markedDone(group) {
   const { done } = store.entry(markId(group)) || {};
@@ -77,6 +80,9 @@ function markedDone(group) {
   const mark = store.entry(markId({ ...group, last: whole }));
   return mark?.updated < CUT_ON ? mark.done : undefined;
 }
+
+// Is the group checked off?
+export const groupChecked = (group) => (group.study ? isFinished(group.study) : markedDone(group)) === true;
 
 // Where the answers to a group's outside voice are kept: with its last chapter, or the one the voice names.
 const voiceRef = (group, voice) => voice.at || `${group.book}.${group.last}`;
@@ -208,19 +214,19 @@ export function looksLine(path, ref) {
 
 // Draws one, with a button to finish. Its answers are kept with the chapter.
 function drawLook(host, path, ref, look, onChange) {
-  host.innerHTML = `<div class="dv-study dv-focus"></div><div class="dv-end"></div>`;
+  host.innerHTML = `<div class="dv-study dv-focus"></div><div class="dv-end">${CHECK_OFF}</div>`;
   const end = host.lastElementChild;
-  const showEnd = () => {
-    const done = lookStatus(path, ref, look) === "done";
-    end.innerHTML = done
-      ? `<p class="dv-done" role="status"><b>✓ Finished</b><button type="button">↩ Undo</button></p>`
-      : `<button type="button" class="dv-finish">✓ I've finished this one</button>`;
-    end.querySelector("button").addEventListener("click", () => {
-      keepAnswers();
-      store.saveEntry(lookMark(path, ref, look), { kind: "devotion", ref, study: path, done: !done });
-      changed();
+  const showEnd = () =>
+    showCheckOff(end, {
+      through: lookStatus(path, ref, look) === "done",
+      checked: store.entry(lookMark(path, ref, look))?.done === true,
     });
-  };
+  end.querySelector(".dv-finish").addEventListener("click", () => {
+    const done = !isChecked(end);
+    keepAnswers();
+    store.saveEntry(lookMark(path, ref, look), { kind: "devotion", ref, study: path, done });
+    changed();
+  });
   const changed = () => {
     showEnd();
     onChange();
@@ -256,7 +262,7 @@ export function drawLooks(host, path, ref, { onChange = () => {}, fold = false }
 const sceneHtml = (group) => {
   const scene = !guideFor(group) && sceneFor(group)?.scene;
   return scene
-    ? `<section class="dg-scene"><p class="dv-about">Where we are</p><p>${esc(scene)}</p></section>`
+    ? `<section class="dg-scene"><p class="dv-about">Where we are</p><p>${linkRefs(esc(scene))}</p></section>`
     : "";
 };
 
@@ -280,47 +286,43 @@ function bodyHtml(group) {
     <div class="dg-picked"></div><div class="dg-voice"></div>${storyHtml(group)}`;
 }
 
-// Puts a group's questions in the card, or in the split screen ("card" false), which has a list and an ✕ of its
-// own. "onChange" is told when something is answered, skipped or finished.
-export function drawGroup(host, group, { card = true, onChange, onCheck, onClose }) {
+// Puts a group's questions in the card, or in the split screen. "onChange" is told when something is answered,
+// skipped or finished.
+export function drawGroup(host, group, { onChange }) {
   host.classList.add("devotional");
-  host.innerHTML = `${
-    card
-      ? `<div class="dv-top"><div class="dv-pick" role="group" aria-label="What to do now">
-      <button type="button" aria-pressed="true">Devotional</button><button type="button" aria-pressed="false" data-dg="check">Quick check</button></div>
-      <button type="button" class="ws-close" data-dg="close" aria-label="Close the devotional">✕</button></div>`
-      : ""
-  }
-    ${sceneHtml(group)}
+  const guide = studyGuide(group.book);
+  host.innerHTML = `${sceneHtml(group)}
     ${bodyHtml(group)}
     <div class="dg-look"></div>
-    ${group.study ? "" : `<div class="dg-end"></div><div data-dg="lock"></div>`}`;
-  host.querySelector("[data-dg=check]")?.addEventListener("click", onCheck);
-  host.querySelector("[data-dg=close]")?.addEventListener("click", onClose);
+    ${
+      group.study
+        ? ""
+        : `<div class="dg-end">${CHECK_OFF}
+      <p class="dv-more"><b>Go further:</b> <a href="${esc(guide.url)}" target="_blank" rel="noopener">${esc(guide.who)}: ${esc(guide.what)} ↗</a></p></div><div data-dg="lock"></div>`
+    }`;
   const changed = () => {
     showEnd();
     onChange();
   };
-  // The end of a group without its own study: finishing, and a guide to go further with.
+  // The end of a group without its own study: checking it off, and a guide to go further with.
+  const end = host.querySelector(".dg-end");
+  end?.querySelector(".dv-finish").addEventListener("click", () => {
+    const done = !isChecked(end);
+    keepAnswers();
+    setDone(group, done);
+    changed();
+  });
   const showEnd = () => {
-    const end = host.querySelector(".dg-end");
     if (!end) return;
-    const done = groupStatus(group) === "done",
-      guide = studyGuide(group.book);
-    end.innerHTML = `${done ? `<p class="dv-done" role="status"><b>✓ Finished</b><button type="button">↩ Undo</button></p>` : `<button type="button" class="dv-finish">✓ I've finished these</button>`}
-      <p class="dv-more"><b>Go further:</b> <a href="${esc(guide.url)}" target="_blank" rel="noopener">${esc(guide.who)}: ${esc(guide.what)} ↗</a></p>`;
-    end.querySelector("button").addEventListener("click", () => {
-      keepAnswers();
-      setDone(group, !done);
-      changed();
-    });
+    const done = groupStatus(group) === "done";
+    showCheckOff(end, { through: done, checked: groupChecked(group) });
     drawLockPart(
       host.querySelector("[data-dg=lock]"),
       [{ study: group.path, at: `${group.book}.${group.last}` }],
       {
         finished: done,
         changed: () => {
-          drawGroup(host, group, { card, onChange, onCheck, onClose });
+          drawGroup(host, group, { onChange });
           onChange();
         },
       },

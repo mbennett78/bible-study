@@ -110,7 +110,7 @@
 .trivia-score { text-align: center; padding: 8px 0; }
 .trivia-score .big { font-family: var(--serif); font-size: 3rem; margin: 0; }
 .trivia-score p { margin: 4px 0; }
-#triviaBtn.no-check { display: none; }
+#triviaBox.no-check { display: none; }
 .trivia-empty { color: var(--muted); }
 .trivia-again { margin-top: 12px; width: 100%; }
 

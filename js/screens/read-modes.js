@@ -123,7 +123,7 @@ function splitChoices() {
     splitShows === "devotional"
       ? [["devotional", "Devotional"]]
       : []),
-    ...($("#triviaBtn").classList.contains("no-check") ? [] : [["check", "Quick check"]]),
+    ...($("#triviaBox").classList.contains("no-check") ? [] : [["check", "Quick check"]]),
     ["notes", "My notes"],
     ["journal", "My journal"],
     ...t.list.filter((x) => !samePlace(x, last)).map((x) => [`${x.book}.${x.chapter}`, refName(x)]),

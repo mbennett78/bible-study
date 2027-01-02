@@ -1,10 +1,14 @@
 // The place to answer one question of a devotional or a Bible study: type in it, or write by hand with a
 // finger or an Apple Pencil. It's always optional, and stays folded until they tap "Write my answer".
 //
+// An answer can be folded away again, and then only a small "Answered" shows. That's also how it looks whenever the
+// page is opened, so nobody who picks up the device sees what was written. Nothing about the saved answer changes.
+//
 // An answer saves by itself, and shows in the journal of the study it belongs to (js/screens/study-journal.js).
 // With the journal locked, the part they're on now still opens and changes as usual (js/core/study-sets.js). In an
 // earlier part someone can still write something new, but what was saved before stays hidden, and the new words
 // are added under it.
+import { chapterOf } from "../content/devotionals.js";
 import { esc } from "../core/dom.js";
 import { PATH_BY_ID } from "../core/paths.js";
 import { store } from "../core/store.js";
@@ -51,19 +55,20 @@ export function questionHtml(ref, { about, ask, blip }) {
     locked = partLocked(ref, id),
     saved = savedIn(id),
     answered = hasAnswer(saved),
-    open = answered && !locked;
+    readable = answered && !locked;
   if (!answered && marksOn(ref).skipped.includes(id))
     return `<section class="dv-q is-skipped" data-answer="${id}"><p class="dv-ask">${esc(ask)}</p><button type="button" data-dv-back>Bring back</button></section>`;
   return `<section class="dv-q" data-answer="${id}">
     ${about ? `<p class="dv-about">${esc(about)}</p>` : ""}
     ${blip ? `<p class="dv-blip">${esc(blip.text)} <a href="${esc(blip.url)}" target="_blank" rel="noopener">${esc(blip.from)} ↗</a> <small>${esc(blip.date)}</small></p>` : ""}
-    <p class="dv-ask">${linkRefs(esc(ask))}</p>
+    <p class="dv-ask">${linkRefs(esc(ask), chapterOf(ref).split(".")[0])}</p>
     <p class="dv-kept"${answered && locked ? "" : " hidden"}>🔒 Your answer is saved. <button type="button" class="quiet-link" data-dv-unlock>Unlock to read it</button></p>
-    <div class="dv-acts"${open ? " hidden" : ""}><button type="button" data-dv-write>＋ Write my answer</button><button type="button" data-dv-hand>✏️ By hand</button><button type="button" data-dv-skip aria-label="Skip this question"${answered ? " hidden" : ""}>✕ Skip</button></div>
-    <div class="dv-write"${open ? "" : " hidden"}><textarea rows="3" aria-label="My answer: ${esc(ask)}" placeholder="Type here. A word or two is plenty…">${open ? esc(saved.text) : ""}</textarea>
+    <button type="button" class="dv-answered" data-dv-show${readable ? "" : " hidden"}><span class="dv-tick" aria-hidden="true">✓</span>Answered <span class="dv-show">Show</span></button>
+    <div class="dv-acts"${readable ? " hidden" : ""}><button type="button" data-dv-write>＋ Write my answer</button><button type="button" data-dv-hand>✏️ By hand</button><button type="button" data-dv-skip aria-label="Skip this question"${answered ? " hidden" : ""}>✕ Skip</button></div>
+    <div class="dv-write" hidden><textarea rows="3" aria-label="My answer: ${esc(ask)}" placeholder="Type here. A word or two is plenty…">${readable ? esc(saved.text) : ""}</textarea>
     <div class="dv-hand"></div>
-    <p class="dv-status" role="status">${open ? savedHtml(id) : "Saves by itself"}</p>
-    <div class="dv-row"><button type="button" class="dv-tool" data-dv-hand>✏️ By hand</button>${locked ? "" : `<button type="button" class="dv-tool" data-dv-add aria-expanded="false">＋ Add to…</button>`}<button type="button" class="dv-trash" aria-expanded="false">🗑 Delete</button><button type="button" class="wr-gone" hidden>Yes, delete it</button></div>
+    <p class="dv-status" role="status">${readable ? savedHtml(id) : "Saves by itself"}</p>
+    <div class="dv-row"><button type="button" class="dv-tool dv-hide" data-dv-hide>▴ Hide my answer</button><button type="button" class="dv-tool" data-dv-hand>✏️ By hand</button>${locked ? "" : `<button type="button" class="dv-tool" data-dv-add aria-expanded="false">＋ Add to…</button>`}<button type="button" class="dv-trash" aria-expanded="false">🗑 Delete</button><button type="button" class="wr-gone" hidden>Yes, delete it</button></div>
     <div class="dv-copies" hidden><button type="button" class="dv-tool" data-dv-one="day">✎ My daily journal</button><button type="button" class="dv-tool" data-dv-one="note">📝 My notes</button></div></div>
   </section>`;
 }
@@ -72,18 +77,27 @@ export function questionHtml(ref, { about, ask, blip }) {
 export const answerHtml = (e) =>
   `<p class="ma-ask">${esc(e.title)}</p>${e.text ? `<p class="ma-text">${esc(e.text)}</p>` : ""}${(e.pics || []).map((p, i) => picHtml(p, i, false)).join("")}`;
 
-/* ----- Writing while the journal is locked ----- */
+/* ----- Folding answers away ----- */
 
-// How to fold away each answer that was just written while the journal was locked.
-const justWritten = new Set();
+// How to fold away each answer that is open now.
+const openNow = new Set();
 
-// Folds them away, so the next person to pick up the device can't read them. Called when they go to another
-// page, or put the app away.
-export function hideJustWritten() {
-  if (!justWritten.size) return;
+// Folds them all, so the next person to pick up the device can't read them. Called when they go to another page,
+// close the devotional, or put the app away.
+export function hideAnswers() {
   keepAnswers();
-  justWritten.forEach((fold) => fold());
-  justWritten.clear();
+  openNow.forEach((fold) => fold());
+  openNow.clear();
+}
+
+// Drawing a page of questions again (after a skip, say) leaves the answers that were open as they were. Call it
+// before, and what it returns after.
+export function keepingOpen(host) {
+  const ids = [...host.querySelectorAll(".dv-q")]
+    .filter((q) => q.querySelector(".dv-write:not([hidden])"))
+    .map((q) => q.dataset.answer);
+  return () =>
+    ids.forEach((id) => host.querySelector(`[data-answer="${id}"] [data-dv-show]:not([hidden])`)?.click());
 }
 
 /* ----- Making it work ----- */
@@ -123,12 +137,18 @@ export function wireAnswer(ref, q, redraw, changed) {
     gone.hidden = !on;
     trash.setAttribute("aria-expanded", String(on));
   };
-  // Opens the box to write in, or puts it away.
+  // Opens the box to write in, or puts it away. An answer that may be read leaves its "Answered" behind.
   const writing = (on) => {
-    find(".dv-acts").hidden = on;
+    const answered = !locked && hasAnswer(savedIn(id));
+    find(".dv-acts").hidden = on || answered;
+    find(".dv-answered").hidden = on || !answered;
     find(".dv-write").hidden = !on;
+    if (on) openNow.add(fold);
+    else openNow.delete(fold);
   };
+  // Folds the answer away. In a locked part, the words leave the page too.
   const fold = () => {
+    if (!locked) return writing(false);
     before = savedIn(id);
     box.value = "";
     pics = [];
@@ -149,7 +169,6 @@ export function wireAnswer(ref, q, redraw, changed) {
       beginSet(setOf(filed));
       store.saveEntry(id, { ...filed, title: ask, ...now });
     } else if (had) store.deleteEntry(id);
-    if (locked) justWritten.add(fold);
     say.innerHTML = hasAnswer(now) ? savedHtml(id) : "Saves by itself";
     sure(false);
     changed();
@@ -189,9 +208,23 @@ export function wireAnswer(ref, q, redraw, changed) {
     writing(true);
     box.focus();
   });
+  find("[data-dv-show]").addEventListener("click", () => writing(true));
+  find("[data-dv-hide]").addEventListener("click", () => {
+    keepAnswers();
+    fold();
+    q.querySelector(
+      "button:is(.dv-answered, [data-dv-unlock], [data-dv-write]):not([hidden], [hidden] *)",
+    )?.focus();
+  });
+  // The passcode was typed to read this answer, so it opens.
   find("[data-dv-unlock]").addEventListener("click", () => {
     keepAnswers();
-    find(".dv-kept").replaceWith(unlockForm("journal", redraw));
+    const page = q.parentElement;
+    const show = () => {
+      redraw();
+      page.querySelector(`[data-answer="${id}"] [data-dv-show]`)?.click();
+    };
+    find(".dv-kept").replaceWith(unlockForm("journal", show));
   });
   q.querySelectorAll("[data-dv-hand]").forEach((b) => b.addEventListener("click", () => draw()));
   box.addEventListener("input", () => {

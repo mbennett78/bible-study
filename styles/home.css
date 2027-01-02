@@ -31,10 +31,6 @@
 .path-note { font-size: .8rem; color: var(--muted); margin-top: 18px; }
 
 /* Greeting and today's reading */
-.tool-card.glow {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 30%, transparent);
-}
 .st.part {
   background: linear-gradient(90deg, var(--accent) 50%, var(--accent-soft) 50%);
   color: transparent;
@@ -357,11 +353,9 @@
 .parts-row { display: flex; align-items: center; gap: 10px; }
 .parts-row .parts-bar { flex: 1; }
 .sn-pct { flex: none; font-size: .88rem; font-weight: 700; }
-.see-path { display: block; width: 100%; min-height: 44px; padding: 8px 4px; border: 0; background: none; color: var(--text); font: inherit; font-size: .95rem; text-align: left; cursor: pointer; }
-.see-path span { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-#seePathEnd { text-align: center; font-weight: 700; }
+.see-path { display: block; width: fit-content; max-width: 100%; min-height: 52px; margin: 14px auto; padding: 8px clamp(14px, 5vw, 28px); border: 2px solid var(--st, var(--accent)); border-radius: 999px; background: color-mix(in srgb, var(--st, var(--accent)) 12%, var(--surface)); color: var(--text); font: inherit; font-weight: 700; text-align: center; cursor: pointer; }
+.see-path small { display: block; font-size: .9rem; font-weight: 500; }
 .see-path[hidden] { display: none; }
-#seePathEnd span { text-decoration: none; }
 .tap-to { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 6px 0 10px; font-size: .9rem; }
 .tap-to > span { flex: 1 0 100%; }
 .tap-to button { min-height: 44px; padding: 6px 14px; border: 2px solid var(--st); border-radius: 999px; background: none; color: var(--text); font: inherit; font-weight: 700; cursor: pointer; }

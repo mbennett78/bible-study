@@ -9,6 +9,7 @@ import { chapterDescribedBy, clearUpLine, isMainIdea, passageOf, wordsToShow } f
 import { knowledgeRating, planRound } from "../games/trivia.js";
 import { quietCheck } from "./celebrations.js";
 import { lively, lookColors } from "./games.js";
+import { isKidsLook } from "./looks.js";
 import { makeMovable } from "./movable-window.js";
 import { fmtDate, keyRef } from "./my-reading.js";
 import { findRefs, jumpTo } from "./passage-picker.js";
@@ -27,16 +28,43 @@ const askedBefore = () => {
   return [...new Set([...t.recent, ...Object.keys(t.seen || {})])];
 };
 
-// Shows the Quick check card only when this chapter has questions.
+// The last round someone finished on a chapter, if they keep a record of their scores.
+const lastRound = (book, chapter) =>
+  store.get("trivia").sessions.find((s) => s.label === `${BOOK_BY_ID[book].name} ${chapter}`);
+
+// Has the Quick check on this chapter been done? Without a record of scores, it goes by the questions asked: a
+// round has four from the chapter itself.
+function checkDone(book, chapter) {
+  const asked = Object.keys(store.get("trivia").seen || {}).filter((id) =>
+    id.startsWith(`${book}.${chapter}-`),
+  );
+  return Boolean(lastRound(book, chapter)) || asked.length >= 4;
+}
+
+// Brings the Quick check box up to date. It shows only when this chapter has questions.
 export function updateTriviaHint() {
-  const { book, chapter } = store.get("last");
-  $("#triviaBtn").classList.remove("glow");
+  const { book, chapter } = store.get("last"),
+    box = $("#triviaBox"),
+    done = checkDone(book, chapter),
+    last = lastRound(book, chapter);
+  box.dataset.status = done ? "done" : "";
+  // Folded on a new chapter. For kids it's always open: one tap less.
+  const here = `${book}.${chapter}`;
+  if (box.dataset.chapter !== here) box.open = false;
+  box.dataset.chapter = here;
+  if (isKidsLook()) box.open = true;
+  $("#triviaAbout").textContent = last
+    ? `Last time you got ${last.score} of ${last.total}, on ${fmtDate(last.at)}.`
+    : `A few questions on ${BOOK_BY_ID[book].name} ${chapter}. If you miss one, it shows you the verse.`;
+  $("#triviaBtn").textContent = done ? "Do another Quick check" : "Start the Quick check";
   const ready = CHECK_BOOKS.has(book) || planRound({ isRead: isReadKey, current: { book, chapter } }).total;
-  $("#triviaHint").textContent = store.get("activePath")
-    ? "Checks what you remember, after every chapter"
-    : "A few questions on what you just read";
+  $("#triviaHint").textContent = done
+    ? "Completed ✓"
+    : store.get("activePath")
+      ? "Checks what you remember, after every chapter"
+      : "A few questions on what you just read";
   // No questions on this chapter yet: leave the card out rather than promise it.
-  $("#triviaBtn").classList.toggle("no-check", !ready);
+  box.classList.toggle("no-check", !ready);
 }
 
 // Has this chapter ("JHN.3") been read?
@@ -340,6 +368,7 @@ export function renderKnowledge() {
 export function initQuickCheck() {
   $("#triviaBtn").addEventListener("click", () => startTrivia());
   $("#triviaClose").addEventListener("click", () => triviaDlg.close());
+  triviaDlg.addEventListener("close", updateTriviaHint);
   holdPage = makeMovable(triviaDlg, {
     handle: $("#triviaLift"),
     grips: [triviaDlg.querySelector(".picker-head"), triviaDlg.querySelector(".trivia-art")],

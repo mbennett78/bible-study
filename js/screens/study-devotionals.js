@@ -135,6 +135,10 @@ async function goToAnswer(view, key, stage) {
   }
   const more = row.closest(".sd-more");
   if (more) more.open = true;
+  // They asked for what they wrote, so those answers are unfolded once the row is drawn.
+  const unfold = () => row.querySelectorAll("[data-dv-show]:not([hidden])").forEach((mark) => mark.click());
+  if (row.open) unfold();
+  else row.addEventListener("toggle", unfold, { once: true });
   row.open = true;
   row.scrollIntoView({ block: "start" });
 }

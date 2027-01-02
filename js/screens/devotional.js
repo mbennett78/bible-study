@@ -4,7 +4,7 @@
 // one for each part of a study. "ref" below is a chapter ("RUT.2") or one of those parts ("part:land").
 //
 // The card turns soft yellow once it's started and soft green when it's finished: every question
-// answered or skipped, or "I've finished" tapped.
+// answered or skipped, or checked off at the end.
 //
 // Answers save by themselves as journal-style entries of their own kind ("devotion"), one for each
 // question, so they back up and sync like everything else. The journal passcode covers them. They show in the
@@ -23,11 +23,13 @@ import {
 import { $, esc } from "../core/dom.js";
 import { store } from "../core/store.js";
 import { setOf } from "../core/study-sets.js";
-import { copyTo, hasAnswer, hideJustWritten, questionHtml, wireAnswer } from "./answer-box.js";
+import { copyTo, hasAnswer, hideAnswers, keepingOpen, questionHtml, wireAnswer } from "./answer-box.js";
+import { CHECK_OFF, isChecked, showCheckOff, statusLine } from "./check-off.js";
 import { undoLine } from "./delete-line.js";
 import {
   drawGroup,
   drawLooks,
+  groupChecked,
   groupCount,
   groupHere,
   groupStatus,
@@ -38,8 +40,9 @@ import { entryLocked } from "./journal-lock.js";
 import { unlockButton } from "./journal.js";
 import { drawLockPart } from "./lock-part.js";
 import { keyRef } from "./my-reading.js";
-import { goPassage } from "./open-passages.js";
+import { pairButton, readButton, wirePassages } from "./passages-here.js";
 import { showBeside, showPassageBeside } from "./read-modes.js";
+import { linkRefs } from "./scripture-links.js";
 
 // The entry that holds the answer to one question. It's the same on every device, so two devices
 // never end up with two answers to one question: "dv-RUT.2-1x9k3f".
@@ -73,7 +76,7 @@ export const filedUnder = (ref, id) => ({
 
 /* ----- Skipped, started, finished ----- */
 
-// Which questions were skipped, and whether they tapped "I've finished" (true), or took that back (false).
+// Which questions were skipped, and whether they checked it off (true), or took that back (false).
 // It's an entry with no words in it, so it syncs but never shows in a list.
 const markId = (ref) => `dv-${ref}-marks`;
 export const marksOn = (ref) => ({ skipped: [], done: null, ...store.entry(markId(ref)) });
@@ -124,31 +127,35 @@ export function saveSoon(save) {
 
 /* ----- What it looks like ----- */
 
+// A text with a line break between its paragraphs. Every passage it names opens in a small window.
+const paragraphs = (text) =>
+  text
+    .split("\n")
+    .map((p) => `<p>${linkRefs(esc(p))}</p>`)
+    .join("");
+
 // A Bible quote in quotation marks. Someone speaking inside it gets single ones, as in print.
 const quoted = (text) => `“${esc(text.replaceAll("“", "‘").replaceAll("”", "’"))}”`;
 
-// One step of a fuller study, folded to a line: a little to read, then its questions. "open" is where
-// to offer to take them, such as "GEN.12.1".
-function studyRow({ name, title, open, quote, read, blip, from = [], asks = [] }, show) {
+// One step of a fuller study, folded to a line: a little to read, then its questions. "passage"
+// is the button that opens its verses.
+function studyRow({ name, title, passage = "", quote, read, blip, from = [], asks = [] }, show) {
   const link = (url, words) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(words)} ↗</a>`;
   return `<details class="dv-part"><summary><span><small>${esc(name)}</small>${esc(title)}</span></summary>
-    ${open ? `<button type="button" class="small" data-dv-open="${esc(open)}">📖 Open ${esc(keyRef(open).name)}</button>` : ""}
+    ${passage}
     ${quote ? `<blockquote>${quoted(quote)}</blockquote>` : ""}
-    ${read
-      .split("\n")
-      .map((p) => `<p>${esc(p)}</p>`)
-      .join("")}
+    ${paragraphs(read)}
     ${blip ? `<p class="dv-blip">${esc(blip.text)} ${link(blip.url, blip.from)} <small>${esc(blip.date)}</small></p>` : ""}
     ${from.length ? `<p class="dv-from">From: ${from.map((f) => link(f.url, f.who)).join(" · ")}</p>` : ""}
     ${asks.map((ask) => show({ ask })).join("")}</details>`;
 }
 
 // The rows of a fuller study: what to read, then the world back then and life today. A study path's passages
-// each name their own chapter, and offer to open it.
+// each name their own chapter.
 const rangeOf = (ref, p) => `${keyRef(p.at || ref).name}:${p.verses.replace("-", "–")}`;
 const passageRows = (ref, d, show) => {
   const path = ref.startsWith("part:");
-  return `${(d.parts || []).map((p) => studyRow({ ...p, name: `${path ? "Read " : ""}${rangeOf(ref, p)}`, open: p.at && `${p.at}.${parseInt(p.verses)}` }, show)).join("")}
+  return `${(d.parts || []).map((p) => studyRow({ ...p, name: `${path ? "Read " : ""}${rangeOf(ref, p)}`, passage: readButton(p.at || ref, p.verses) }, show)).join("")}
     ${d.then ? studyRow({ ...d.then, name: "Back then" }, show) : ""}
     ${d.today ? studyRow({ ...d.today, name: "Then and now", asks: [d.today.ask] }, show) : ""}`;
 };
@@ -180,16 +187,9 @@ function studyHtml(ref, d, show, card) {
 // The top of a devotional: two thought questions, a short reading and one to reflect on.
 const shortHtml = (ref, d, show) => `${d.think.map(show).join("")}
     <div class="dv-read"><h3>${esc(d.title)}</h3>
-      <blockquote>${quoted(d.quote)} <cite>${esc(keyRef(chapterOf(ref)).name)}:${esc(d.verse)}, BSB</cite></blockquote>
-      <p>${esc(d.read)}</p></div>
+      <blockquote>${quoted(d.quote)} <cite>${linkRefs(esc(`${keyRef(chapterOf(ref)).name}:${d.verse}`))}, BSB</cite></blockquote>
+      ${paragraphs(d.read)}</div>
     ${show({ about: "To reflect on", ask: d.reflect })}`;
-
-// A text with a line break between its paragraphs.
-const paragraphs = (text) =>
-  text
-    .split("\n")
-    .map((p) => `<p>${esc(p)}</p>`)
-    .join("");
 
 // The outside piece of a study: who said it, what it says in our own short words, and where to read it.
 export const outsideHtml = ({
@@ -202,12 +202,12 @@ export const outsideHtml = ({
 }) => `<aside class="dv-voice"><p class="dv-about">${esc(kind)}</p><h4>${esc(title)}</h4>
     ${paragraphs(read)}${more ? paragraphs(more) : ""}${by ? `<p class="dv-by">${esc(by)}</p>` : ""}<p class="dv-from">From: ${from.map(({ who, url }) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(who)} ↗</a>`).join(" · ")}</p></aside>`;
 
-// Another passage to put next to this one: a short summary for whoever doesn't read it all, and a button that
-// opens it beside the page.
-const connectHtml = ({ at, verses, title, read }) => `<aside class="dv-connect">
+// Another passage to put next to this one ("here"): a short summary for whoever doesn't read it all, and buttons
+// that open it in place, or the two together.
+const connectHtml = ({ at, verses, title, read }, here) => `<aside class="dv-connect">
     <p class="dv-about">Making connections</p><h4>${esc(title)}</h4>
-    <p>Read ${esc(rangeOf(at, { verses }))}. Here is what happens there.</p>${paragraphs(read)}
-    <button type="button" class="small" data-dv-beside="${esc(`${at}.${parseInt(verses)}`)}">◫ Open ${esc(keyRef(at).name)} in split screen</button></aside>`;
+    ${readButton(at, verses)}${pairButton(here, { at, verses })}
+    <p>Here is what happens there.</p>${paragraphs(read)}</aside>`;
 
 // What the two passages show when they're put side by side, said plainly once the reader has compared them.
 const sideHtml = ({ title, read }) => `<aside class="dv-connect dv-side">
@@ -220,13 +220,13 @@ const sideHtml = ({ title, read }) => `<aside class="dv-connect dv-side">
 export function guideHtml(f, show) {
   const comesFirst = (x, i) => x?.before === i + 1;
   const question = ([about, ask, lead], i) =>
-    `${comesFirst(f.outside, i) ? outsideHtml(f.outside) : ""}${comesFirst(f.connect, i) ? connectHtml(f.connect) : ""}${comesFirst(f.side, i) ? sideHtml(f.side) : ""}
-    ${lead ? `<p class="dv-lead">${esc(lead)}</p>` : ""}${show({ about, ask })}`;
-  const quote = `<blockquote>${quoted(f.quote)} <cite>${esc(rangeOf(f.at, f))}, BSB</cite></blockquote>`,
+    `${comesFirst(f.outside, i) ? outsideHtml(f.outside) : ""}${comesFirst(f.connect, i) ? connectHtml(f.connect, f) : ""}${comesFirst(f.side, i) ? sideHtml(f.side) : ""}
+    ${lead ? `<p class="dv-lead">${linkRefs(esc(lead), f.at.split(".")[0])}</p>` : ""}${show({ about, ask })}`;
+  const quote = `<blockquote>${quoted(f.quote)} <cite>${linkRefs(esc(rangeOf(f.at, f)))}, BSB</cite></blockquote>`,
     read = paragraphs(f.read);
   return `<p class="dv-about">${esc(f.heading)}</p>
     <div class="dv-read"><h3>${esc(f.title)}</h3>${f.connect ? read + quote : quote + read}</div>
-    <button type="button" class="small" data-dv-open="${esc(`${f.at}.${parseInt(f.verses)}`)}">📖 Open ${esc(keyRef(f.at).name)}</button>
+    ${readButton(f.at, f.verses)}
     ${f.asks.map(question).join("")}
     ${weekRow(f, show)}`;
 }
@@ -245,10 +245,9 @@ const allAsks = (d) => [
   ...(d.extra || []).map((x) => x.ask),
 ];
 
-// The end of the page: finishing, and what can be done with the answers. Everything is always there, and
+// The end of the page: checking it off, and what can be done with the answers. Everything is always there, and
 // showEnding hides what doesn't apply.
-const ENDING = `<p class="dv-done" role="status" hidden><b>✓ Finished</b><button type="button" data-dv-undone>↩ Undo</button></p>
-    <button type="button" class="dv-finish" data-dv-done>✓ I've finished this one</button>
+const ENDING = `${CHECK_OFF}
     <div data-lock-line></div>
     <details class="dv-keep" hidden><summary>All my answers here: copy or delete</summary>
       <button type="button" data-dv-copy="day">✎ Add to my Journal</button><button type="button" data-dv-copy="note">📝 Add to my Notes</button><button type="button" class="dv-trash" data-dv-clear>🗑 Delete them all</button><button type="button" class="wr-gone" data-dv-clear-yes hidden>Yes, delete them all</button><p role="status" class="dv-copied"></p></details>`;
@@ -259,8 +258,7 @@ function showEnding(host, ref) {
   const end = host.querySelector(".dv-end");
   if (!end) return; // a session of a short Bible study has its own ending
   const done = statusOf(ref) === "done";
-  end.querySelector(".dv-done").hidden = !done;
-  end.querySelector(".dv-finish").hidden = done;
+  showCheckOff(end, { through: done, checked: isFinished(ref) });
   end.querySelector(".dv-keep").hidden = someLocked(ref) || !answersOn(ref).length;
   // A chapter inside a group isn't a whole part of the study, so the question waits for the end of the group.
   const set = setOf(answersOn(ref)[0] || filedUnder(ref)),
@@ -271,23 +269,15 @@ function showEnding(host, ref) {
   });
 }
 
-// The whole devotional for one chapter. "close" adds a row on top with Quick check and an ✕, for the card
-// under the chapter; the split screen has its own.
-function devotionalHtml(ref, d, { close }) {
+// The whole devotional for one chapter. "card" is true in the box under the chapter.
+function devotionalHtml(ref, d, { card }) {
   const asks = allAsks(d).map((ask) => answerId(ref, ask));
   // A question that has been changed since they answered it: their answer still shows, with the old words.
   const earlier = openAnswersOn(ref).filter((e) => !asks.includes(e.id));
   const show = (x) => questionHtml(ref, x);
-  return `${
-    close
-      ? `<div class="dv-top"><div class="dv-pick" role="group" aria-label="What to do with this chapter">
-      <button type="button" aria-pressed="true">Devotional</button><button type="button" aria-pressed="false" data-dv="check">Quick check</button></div>
-      <button type="button" class="ws-close" data-dv="close" aria-label="Close the devotional">✕</button></div>`
-      : ""
-  }
-    <p class="muted dv-say">On your own or with others. Think it over, talk about it, or write. Skip any you like.</p>
+  return `<p class="muted dv-say">On your own or with others. Think it over, talk about it, or write. Skip any you like.</p>
     ${someLocked(ref) ? `<div data-dv-lock></div>` : ""}
-    ${d.focus ? focusHtml(ref, d, show) : `${shortHtml(ref, d, show)}${studyHtml(ref, d, show, close)}`}
+    ${d.focus ? focusHtml(ref, d, show) : `${shortHtml(ref, d, show)}${studyHtml(ref, d, show, card)}`}
     ${earlier.length ? `<h3>Your earlier answers</h3>${earlier.map((e) => show({ ask: e.title })).join("")}` : ""}
     <details class="dv-extra"><summary>${d.extra ? "More questions, if you'd like them" : "Go further"}</summary>${(d.extra || []).map(show).join("")}
       <p class="dv-more">${d.extra ? "<b>Go further:</b> " : ""}${[...(d.more || []), studyGuide(keyRef(chapterOf(ref)).book)].map((m) => `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.who)}: ${esc(m.what)} ↗</a>`).join(" · ")}</p>
@@ -302,9 +292,9 @@ const drawnWith = new WeakMap(); // each place one is showing -> how it was aske
 
 // Puts a devotional ("RUT.2" or "part:land") inside an element, and connects it. "onChange" is told when
 // something is answered, skipped, finished or deleted.
-export function drawDevotional(host, ref, { close = false, onChange = () => {} } = {}) {
+export function drawDevotional(host, ref, { card = false, onChange = () => {} } = {}) {
   const d = devotionalAt(ref);
-  drawnWith.set(host, { close, onChange });
+  drawnWith.set(host, { card, onChange });
   host.classList.add("devotional");
   const sameOne = host.dataset.devotional === ref;
   host.dataset.devotional = ref;
@@ -315,19 +305,18 @@ export function drawDevotional(host, ref, { close = false, onChange = () => {} }
   // Drawing it again (after a skip, say) leaves everything that was unfolded as it was.
   const folds = () => [...host.querySelectorAll("details")],
     wasOpen = folds().map((x) => x.open);
-  host.innerHTML = devotionalHtml(ref, d, { close });
+  const stillOpen = keepingOpen(host);
+  host.innerHTML = devotionalHtml(ref, d, { card });
   if (sameOne) folds().forEach((x, i) => (x.open = Boolean(wasOpen[i])));
   host.querySelector("[data-dv-lock]")?.replaceWith(unlockButton("journal"));
-  host.querySelector('[data-dv="check"]')?.addEventListener("click", () => $("#triviaBtn").click());
-  host.querySelector('[data-dv="close"]')?.addEventListener("click", closeCard);
   host.querySelector('[data-dv="beside"]')?.addEventListener("click", () => {
     keepAnswers();
     showBeside("devotional");
   });
-  wirePassages(host);
+  connectPassages(host);
   // "redraw" shows a skip, a finish or a delete everywhere the devotional is showing.
   const redraw = () => {
-    drawDevotional(host, ref, { close, onChange });
+    drawDevotional(host, ref, { card, onChange });
     changed();
   };
   const changed = () => {
@@ -339,31 +328,20 @@ export function drawDevotional(host, ref, { close = false, onChange = () => {} }
     changed();
   };
   host.querySelectorAll(".dv-q").forEach((q) => wireAnswer(ref, q, redraw, saved));
+  stillOpen();
   wireEnding(host, ref, redraw);
   showEnding(host, ref);
 }
 
-// Connects the buttons that open a passage: in its own place, or beside what they're doing.
-function wirePassages(host) {
-  const on = (attr, go) =>
-    host.querySelectorAll(`[${attr}]`).forEach((b) =>
-      b.addEventListener("click", () => {
-        keepAnswers();
-        const [book, chapter, verse] = b.getAttribute(attr).split(".");
-        go(book, Number(chapter), Number(verse), b);
-      }),
-    );
-  on("data-dv-open", (book, chapter, verse) => goPassage(book, chapter, verse));
-  // Under the chapter being read, the passage opens in the split screen, next to that chapter.
-  // Anywhere else there is no room beside them, so it opens as usual.
-  on("data-dv-beside", (book, chapter, verse, b) => {
-    if (!b.closest("#devotionInner")) return goPassage(book, chapter, verse);
-    // Closing the split screen brings them back to this spot.
+// Connects the buttons that open a passage. Under the chapter being read there is room for the split screen too,
+// and closing it brings them back to this spot.
+function connectPassages(host) {
+  const split = ({ book, chapter, verse }) =>
     showPassageBeside(book, chapter, verse, () => {
       $("#devotionBox").open = true;
-      $(`#devotionInner [data-dv-beside="${book}.${chapter}.${verse}"]`)?.scrollIntoView({ block: "center" });
+      $("#devotionInner [data-passages]")?.scrollIntoView({ block: "center" });
     });
-  });
+  wirePassages(host, { leave: keepAnswers, split: host.closest("#devotionInner") && split });
 }
 
 // One study to follow from top to bottom, for a group of chapters that isn't the main one of its part.
@@ -377,11 +355,13 @@ export const drawQuestions = (host, ref, questions, onChange) =>
 // Draws questions and connects them. "html" is given what turns one question into its card.
 function drawAsks(host, ref, html, onChange = () => {}) {
   const draw = () => {
-    const wasOpen = [...host.querySelectorAll("details")].map((x) => x.open);
+    const wasOpen = [...host.querySelectorAll("details")].map((x) => x.open),
+      stillOpen = keepingOpen(host);
     host.innerHTML = html((q) => questionHtml(ref, q));
     host.querySelectorAll("details").forEach((x, i) => (x.open = Boolean(wasOpen[i])));
-    wirePassages(host);
+    connectPassages(host);
     host.querySelectorAll(".dv-q").forEach((q) => wireAnswer(ref, q, redraw, onChange));
+    stillOpen();
   };
   const redraw = () => {
     draw();
@@ -390,7 +370,7 @@ function drawAsks(host, ref, html, onChange = () => {}) {
   draw();
 }
 
-// Whether they've tapped Done on something, and changing that.
+// Whether they've checked something off, and changing that.
 export const isFinished = (ref) => marksOn(ref).done === true;
 export const setFinished = (ref, done) => setMarks(ref, { done });
 
@@ -398,13 +378,13 @@ export const setFinished = (ref, done) => setMarks(ref, { done });
 function wireEnding(host, ref, redraw) {
   const end = host.querySelector(".dv-end"),
     on = (sel, act) => end.querySelector(sel)?.addEventListener("click", act);
-  const finish = (done) => () => {
+  on(".dv-finish", () => {
+    const done = !isChecked(end);
     keepAnswers();
-    setMarks(ref, { done });
+    setFinished(ref, done);
     redraw();
-  };
-  on("[data-dv-done]", finish(true));
-  on("[data-dv-undone]", finish(false));
+    host.querySelector(".dv-finish").focus({ preventScroll: true });
+  });
   end
     .querySelectorAll("[data-dv-copy]")
     .forEach((b) => b.addEventListener("click", () => copyAnswers(host, ref, b.dataset.dvCopy)));
@@ -456,18 +436,9 @@ function showHint() {
     n = openAnswersOn(ref).length,
     saved = n ? ` · ${n} answer${n === 1 ? "" : "s"} saved` : "";
   $("#devotionBox").dataset.status = status;
-  $("#devotionHint").textContent = {
-    done: `Finished ✓${saved}`,
-    started: `Started${saved}`,
-    "": "A few questions to think about, alone or together",
-  }[status];
-}
-
-// ✕ folds the card away and leaves it in view.
-function closeCard() {
-  keepAnswers();
-  $("#devotionBox").open = false;
-  $("#devotionBox").scrollIntoView({ block: "center" });
+  $("#devotionHint").textContent = status
+    ? `${statusLine(status, isFinished(ref))}${saved}`
+    : "A few questions to think about, alone or together";
 }
 
 // What a study's devotional is for.
@@ -504,7 +475,7 @@ export async function drawBeside(el, book, chapter) {
     return;
   }
   await Promise.all([loadVoices(), group.study && loadParts()]);
-  drawGroup(el, group, { card: false, onChange: () => renderDevotional({ except: el }) });
+  drawGroup(el, group, { onChange: () => renderDevotional({ except: el }) });
 }
 
 // The card at the end of a group of chapters.
@@ -519,10 +490,10 @@ async function showGroup(inner, group) {
     const status = groupStatus(group);
     box.dataset.status = status;
     $("#devotionHint").textContent =
-      { done: "Finished ✓", started: "Started" }[status] || `${groupCount(group)} questions. ${CONNECTS}`;
+      statusLine(status, groupChecked(group)) || `${groupCount(group)} questions. ${CONNECTS}`;
   };
   delete inner.dataset.devotional;
-  drawGroup(inner, group, { onChange: hint, onCheck: () => $("#triviaBtn").click(), onClose: closeCard });
+  drawGroup(inner, group, { onChange: hint });
   hint();
 }
 
@@ -541,12 +512,7 @@ async function showLooks(inner, path, ref) {
   };
   delete inner.dataset.devotional;
   inner.classList.add("devotional");
-  inner.innerHTML = `<div class="dv-top"><div class="dv-pick" role="group" aria-label="What to do now">
-      <button type="button" aria-pressed="true">Devotional</button><button type="button" aria-pressed="false" data-dv="check">Quick check</button></div>
-      <button type="button" class="ws-close" aria-label="Close the devotional">✕</button></div><div></div>`;
-  inner.querySelector("[data-dv=check]").addEventListener("click", () => $("#triviaBtn").click());
-  inner.querySelector(".ws-close").addEventListener("click", closeCard);
-  drawLooks(inner.lastElementChild, path, ref, { onChange: hint });
+  drawLooks(inner, path, ref, { onChange: hint });
   hint();
 }
 
@@ -570,7 +536,7 @@ export function renderDevotional({ except } = {}) {
     // In the middle of a group a chapter's own card stays away, unless they've already begun it.
     $("#devotionBox").hidden = !ready || Boolean(group && !statusOf(ref));
     delete $("#devotionBox").dataset.study;
-    if (ready) drawDevotional(inner, ref, { close: true });
+    if (ready) drawDevotional(inner, ref, { card: true });
     showHint();
   }
   document.querySelectorAll(":is(.split-pane, #pathView) [data-devotional]").forEach((host) => {
@@ -605,11 +571,15 @@ export function initDevotional() {
   note.textContent = OUTSIDE_NOTE.textContent;
   box.addEventListener("toggle", () => {
     note.hidden = !(box.open && outsideNoteDue());
+    if (!box.open) hideAnswers();
+  });
+  // Its heading stays in view while they read, and closes it from anywhere. Then the box is still in view.
+  box.querySelector("summary").addEventListener("click", () => {
+    if (box.open) setTimeout(() => box.scrollIntoView({ block: "center" }));
   });
   window.addEventListener("pagehide", keepAnswers);
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState !== "hidden") return;
-    keepAnswers();
-    hideJustWritten();
+    hideAnswers();
   });
 }

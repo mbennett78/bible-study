@@ -58,14 +58,14 @@ async function run([label, viewport]) {
 
   // 1. The card, right below Quick check
   says(
-    "the Devotional card is right below Quick check",
-    await page.evaluate(() => document.querySelector("#triviaBtn ~ :not([hidden])").id === "devotionBox"),
+    "the Devotional has its own box right below Quick check",
+    await page.evaluate(() => document.querySelector("#triviaBox ~ :not([hidden])").id === "devotionBox"),
   );
   await page.click("#devotionBox summary");
   const q = (n, where = "#devotionInner") => page.locator(`${where} .dv-q`).nth(n);
   const write = async (n, text, where) => {
-    const open = q(n, where).locator("[data-dv-write]");
-    if (await open.isVisible()) await open.click();
+    const open = q(n, where).locator("[data-dv-write]:visible, [data-dv-show]:visible");
+    if (await open.count()) await open.click();
     await q(n, where).locator("textarea").fill(text);
   };
   const status = () => page.getAttribute("#devotionBox", "data-status");
@@ -77,7 +77,8 @@ async function run([label, viewport]) {
   );
   says(
     "and doesn't say Finished yet",
-    !(await page.isVisible("#devotionInner .dv-done")) && !(await page.isVisible("#devotionInner .dv-keep")),
+    !(await page.isVisible("#devotionInner .dv-through")) &&
+      !(await page.isVisible("#devotionInner .dv-keep")),
   );
 
   // The fuller study: folded lines, each with a reading and questions, that finishing never waits for
@@ -116,23 +117,80 @@ async function run([label, viewport]) {
       was = { style: root.dataset.style, theme: root.dataset.theme },
       paper = (x) => getComputedStyle(document.querySelector(x)).backgroundColor;
     Object.assign(root.dataset, { style: "masculine", theme: "dark" });
-    const differs = paper("#devotionBox") !== paper("#triviaBtn");
+    const differs = paper("#devotionBox") !== paper("#triviaBox");
     for (const [k, v] of Object.entries(was))
       v === undefined ? delete root.dataset[k] : (root.dataset[k] = v);
     return differs;
   });
   says("the color shows in a dark look too", colored);
   await q(2).locator("[data-dv-skip]").click();
-  says("the last one skipped: finished, in green", (await status()) === "done");
+  says(
+    "the last one skipped: finished, in green, with a box left to check off",
+    (await status()) === "done" &&
+      (await page.isVisible("#devotionInner .dv-through")) &&
+      (await page.getAttribute("#devotionInner .dv-finish", "aria-checked")) === "false",
+  );
   await q(2).locator("[data-dv-back]").click();
   says("brought back: started again", (await status()) === "started");
-  await page.click("#devotionInner [data-dv-done]");
-  says("I've finished works too", (await status()) === "done");
-  await page.click("#devotionInner [data-dv-undone]");
-  says("and has an Undo", (await status()) === "started");
+  const glows = () =>
+    page.$eval("#devotionBox", (d) => {
+      const was = d.open;
+      d.open = false;
+      const on = getComputedStyle(d).boxShadow !== "none";
+      d.open = was;
+      return on;
+    });
+  says("what isn't done yet has a glow", await glows());
+  await page.click("#devotionInner .dv-finish");
+  says(
+    "checking it off finishes it and says so",
+    (await status()) === "done" && /Completed ✓/.test(await page.textContent("#devotionHint")),
+  );
+  says("and the glow is gone", !(await glows()));
+  await page.click("#devotionInner .dv-finish");
+  says("tapping again takes the check away", (await status()) === "started");
+
+  // An answer folds down to a small mark, by itself when they come back
+  const mark = q(0).locator("[data-dv-show]");
+  await write(0, "Extra tomatoes, and an hour on Saturday.");
+  await q(0).locator("[data-dv-hide]").click();
+  says(
+    "a hidden answer leaves only a mark",
+    (await mark.isVisible()) && !(await q(0).locator("textarea").isVisible()),
+  );
+  await mark.click();
+  says(
+    "which brings it back to read and change",
+    /tomatoes/.test(await q(0).locator("textarea").inputValue()),
+  );
+  await view("home");
+  await view("read");
+  says(
+    "leaving the page folds it, and keeps it",
+    (await mark.isVisible()) &&
+      !(await q(0).locator("textarea").isVisible()) &&
+      (await answers()).some((t) => /tomatoes/.test(t)),
+  );
+
+  // A passage opens inside the devotional, and a linked one in a small window
+  await part.nth(0).locator("summary").click();
+  await part.nth(0).locator("[data-passage]").click();
+  await page.waitForTimeout(400);
+  says(
+    "a passage opens in place",
+    /Verse words/.test(await part.nth(0).locator(".dv-passage").textContent()),
+  );
+  await part.nth(0).locator("[data-shut]").click();
+  says("and closes again", !(await part.nth(0).locator(".dv-passage").count()));
+  await part.nth(0).locator("summary").click();
+  await page.locator("#devotionInner .dv-read [data-peek]").first().click();
+  await page.waitForSelector(".peek-sheet[open] .peek-words");
+  says("a linked verse opens in a window", await page.isVisible(".peek-sheet[open]"));
+  await page.click(".peek-sheet .ws-close");
   says("they aren't counted as notes on the chapter", !(await page.isVisible("#myNotesHere")));
 
   // 3. Delete, and Undo
+  await q(1).locator("[data-dv-show]").click();
   await q(1).locator(".dv-trash").click();
   says("🗑 asks with a red Delete first", (await answers()).length === 2);
   await q(1).locator(".wr-gone").click();
@@ -172,14 +230,23 @@ async function run([label, viewport]) {
     JSON.stringify(day),
   );
 
-  // 5. Quick check is one tap away, and ✕ closes the card
-  await page.click('#devotionInner [data-dv="check"]');
-  await page.waitForTimeout(400);
-  says("Quick check opens from there", await page.isVisible("#trivia[open]"));
-  await page.click("#triviaClose");
+  // 5. Quick check opens from its own box, and the heading closes the Devotional from anywhere in it
   await page.evaluate(() => document.querySelector("#devotionInner .dv-end").scrollIntoView());
-  await page.click('#devotionInner [data-dv="close"]');
-  says("✕ closes it", !(await page.$eval("#devotionBox", (d) => d.open)));
+  await page.click("#devotionBox > summary");
+  await page.waitForTimeout(300);
+  says("its heading closes it", !(await page.$eval("#devotionBox", (d) => d.open)));
+  says(
+    "and it's still in view",
+    await page.$eval("#devotionBox", (d) => {
+      const { top, bottom } = d.getBoundingClientRect();
+      return top >= 0 && bottom <= innerHeight;
+    }),
+  );
+  await page.click("#triviaBox > summary");
+  await page.click("#triviaBtn");
+  await page.waitForTimeout(400);
+  says("Quick check opens from its box", await page.isVisible("#trivia[open]"));
+  await page.click("#triviaClose");
 
   // 6. The next chapter has its own card, without these answers. A chapter without one has no card.
   //    Coming back, the answers are there. A half-typed one is kept.

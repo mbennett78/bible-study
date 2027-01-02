@@ -2,7 +2,7 @@
 import { briefName } from "../core/books.js";
 import { $ } from "../core/dom.js";
 import { store } from "../core/store.js";
-import { hideJustWritten } from "./answer-box.js";
+import { hideAnswers } from "./answer-box.js";
 import { initBackButton } from "./back-button.js";
 import { loadPlanVersionsOnce } from "./bible-versions.js";
 import { buddy, showPassageMood } from "./buddy-visits.js";
@@ -30,7 +30,7 @@ import { keepLesson, renderTeaching } from "./teaching-page.js";
 // `fresh` is for the Read button: it goes to the Bible text itself, not on from the page being left.
 // `fromChapter` is for looking up a chapter in My study path: the way back then names that chapter.
 export function showView(name, { fresh = false, fromChapter = false } = {}) {
-  hideJustWritten();
+  hideAnswers();
   rememberPage(name, fresh);
   if (fromChapter && trail.at(-1)?.name === "read") trail.at(-1).lookedUp = true;
   drawView(name);

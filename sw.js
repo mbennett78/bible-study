@@ -20,10 +20,10 @@ const SHELL = [
     "alerts", "auth", "away", "books", "dom", "icons", "loudness", "paths", "recordings", "richtext", "speech", "store", "study-sets", "swipe", "text", "voices",
   ]),
   ...inFolder("js/screens", [
-    "account", "account-changes", "add-to-lesson", "answer-box", "app-places", "appearance", "ask-first", "back-button", "bible-studies", "bible-keys", "bible-versions", "buddy-chat", "buddy-visits", "celebrations", "completed",
+    "account", "account-changes", "add-to-lesson", "answer-box", "app-places", "appearance", "ask-first", "back-button", "bible-studies", "bible-keys", "bible-versions", "buddy-chat", "buddy-visits", "celebrations", "check-off", "completed",
     "delete-line", "devotional", "group-devotional", "drawers", "entry-editor", "everything-written", "find-verse", "follow-along", "games", "heart", "help", "home",
     "ink", "install", "invite", "journal", "journal-book", "journal-lock", "lock-part", "kids-look", "kids-visit", "lesson-parts", "lively", "looks", "maps", "microphone", "movable-window", "my-notes",
-    "my-reading", "navigation", "note-paper", "note-passages", "open-passages", "page-spot", "organizer", "passage-picker", "place", "places",
+    "my-reading", "navigation", "note-paper", "note-passages", "open-passages", "page-spot", "organizer", "passage-picker", "passages-here", "place", "places",
     "popups", "print-chooser", "printing", "quick-check", "quick-menu", "read-aloud", "read-modes", "reader", "resolution", "resources",
     "scripture-links", "seasonal-prayers", "settings", "settings-layout", "setup", "sign-in", "split", "split-writing", "strongs",
     "sermon-player", "songs", "story-book", "story-list", "story-pages", "story-picture", "story-voice", "study-box", "study-devotionals", "study-journal", "study-paths", "study-sheet", "study-welcome", "sunday-sermons", "teaching-page", "teaching-view", "toolbar", "tour", "tour-offer", "updates", "verse-tools", "video-tours", "word-study",

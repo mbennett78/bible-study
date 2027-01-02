@@ -226,6 +226,7 @@ async function run([label, viewport]) {
         ),
       ),
   );
+  await q(1).locator("[data-dv-show]").click();
   await q(1).locator("[data-dv-add]").click();
   await q(1).locator('[data-dv-one="note"]').click();
   says(
@@ -237,6 +238,7 @@ async function run([label, viewport]) {
   await q(1).locator(".wr-gone").click();
   await q(1).locator("[data-undo]").click();
   says("deleting a drawing can be undone", (await saved(1)).pics.length === 1);
+  await q(0).locator("[data-dv-show]").click();
   await q(0).locator("[data-study-journal]").click();
   await page.waitForTimeout(300);
   says("Saved leads to the study's journal", await page.isVisible(".study-journal"));

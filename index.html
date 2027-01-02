@@ -232,10 +232,11 @@
         <h2 class="tools-title" id="toolsTitle">Study helps</h2>
         <div class="tool-group is-check" id="checkBox" data-tone="4" role="group" aria-labelledby="checkTitle">
         <h3 class="ref-group" id="checkTitle">Check your understanding <small>Questions to answer and think about</small></h3>
-        <button class="tool-card" id="triviaBtn">
-          <span class="tool-icon" aria-hidden="true">?</span>
-          <span><strong>Quick check</strong><small id="triviaHint">A few questions on what you just read</small></span>
-        </button>
+        <details class="tool-card" id="triviaBox">
+          <summary><span class="tool-icon" aria-hidden="true">?</span><span><strong>Quick check</strong><small id="triviaHint">A few questions on what you just read</small></span></summary>
+          <p id="triviaAbout"></p>
+          <button type="button" class="check-start" id="triviaBtn">Start the Quick check</button>
+        </details>
         <p class="group-line" id="groupLine" hidden></p>
         <details class="tool-card" id="devotionBox" hidden>
           <summary><span class="tool-icon" aria-hidden="true">💭</span><span><strong>Devotional</strong><small id="devotionHint">A few questions to think about, alone or together</small></span></summary>

@@ -302,7 +302,7 @@ export function renderPath(justDone = null) {
       ${next ? `<button class="continue-btn" id="continuePath" data-study="${active}">${done ? "Continue" : "Start reading"}: ${esc(BOOK_BY_ID[next.book].name)} ${next.chapter}<small>Part ${next.stage + 1} of ${p.stages.length}: ${esc(p.stages[next.stage].title)}</small></button>` : `<p class="sn-done">You've finished the whole Bible in this study. 🎉</p>`}
       ${justDone ? `<div class="done-line">${doneLineHtml(justDone.book, justDone.chapter)}</div>` : ""}
       ${next ? `<button class="mark-read" id="pathDone"><span class="mr-box" aria-hidden="true"></span><span class="mr-words">Mark ${esc(BOOK_BY_ID[next.book].name)} ${next.chapter} completed</span></button>` : ""}
-      <button type="button" class="see-path" id="seePath"><strong>${chapters(done)} of ${chapters(list.length)}</strong> chapters completed <span>See my path ›</span></button>
+      <button type="button" class="see-path" id="seePath"><strong><span aria-hidden="true">🗺️</span> See my path ›</strong><small>${chapters(done)} of ${chapters(list.length)} chapters completed</small></button>
       ${next ? groupLineHtml(groupAt(active, next.book, next.chapter)) : ""}
       ${lastRead ? `<p class="sn-today"><span>You last finished ${esc(lastRead)}.</span></p>` : ""}
       ${plan ? `<p class="sn-today"><strong>${plan.left ? `Today's reading: ${esc(plan.label)}` : "Today's reading is done ✓"}</strong></p>` : ""}

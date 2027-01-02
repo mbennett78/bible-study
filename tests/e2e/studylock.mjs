@@ -89,7 +89,8 @@ async function open(saved, viewport) {
   };
   const q = (n) => page.locator("#devotionInner .dv-q").nth(n);
   const type = async (n, text) => {
-    if (await q(n).locator("[data-dv-write]").isVisible()) await q(n).locator("[data-dv-write]").click();
+    const open = q(n).locator("[data-dv-write]:visible, [data-dv-show]:visible");
+    if (await open.count()) await open.click();
     await q(n).locator("textarea").fill(text);
     await page.waitForTimeout(600);
   };
@@ -216,9 +217,9 @@ async function fresh() {
       /opens with your passcode/.test(await line.textContent()),
   );
   says("only the passcode can open it again", !(await line.locator("button").count()));
-  await page.click("#devotionInner .dv-done button");
+  await page.click("#devotionInner .dv-finish");
   await page.waitForTimeout(300);
-  says("undoing the finish doesn't open it", !/my changed answer/.test(await a.words("#devotionInner")));
+  says("undoing the check doesn't open it", !/my changed answer/.test(await a.words("#devotionInner")));
 
   // The next part becomes the one they're on. The one after it leaves that one locked, without being asked.
   await a.reopenAt("GEN", 9);

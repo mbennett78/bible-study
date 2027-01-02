@@ -2,7 +2,7 @@
 import { BOOKS, BOOK_BY_ID } from "../core/books.js";
 import { esc } from "../core/dom.js";
 import { store } from "../core/store.js";
-import { getChapter } from "../core/text.js";
+import { getChapter, reportFums } from "../core/text.js";
 import { versionList } from "./bible-versions.js";
 import { verseFromHtml } from "./home.js";
 import { openPassageTab } from "./open-passages.js";
@@ -82,7 +82,9 @@ const REF_ABBR = {
 
 // In "Read 1 Kings 8" the 1 belongs to Kings, so "Read 1" is passed over.
 const REF_RE =
-  /\b([123](?:st|nd|rd)?\s?)?([A-Z][a-z]+(?:\sof\s[A-Z][a-z]+)?)\.?\s(?![123]\s(?:Samuel|Kings|Chronicles|Corinthians|Thessalonians|Timothy|Peter|John)\s\d)(\d{1,3})(?:\s?:\s?(\d{1,3})(?:\s?[-–]\s?(\d{1,3}))?)?/g;
+  /\b([123](?:st|nd|rd)?\s?)?([A-Z][a-z]+(?:\sof\s[A-Z][a-z]+)?)\.?\s(?![123]\s(?:Samuel|Kings|Chronicles|Corinthians|Thessalonians|Timothy|Peter|John)\s\d)(\d{1,3})(?:\s?:\s?(\d{1,3})(?:\s?[-–]\s?(\d{1,3})(?![\d:]))?)?/g;
+// "3:17–19" with no book in front of it.
+const BARE = /\b(\d{1,3}):(\d{1,3})(?:\s?[-–]\s?(\d{1,3})(?![\d:]))?/;
 
 // Finds the book from how someone typed it, such as "1 cor" or "Jn".
 function refBook(num, word) {
@@ -144,15 +146,22 @@ export function scriptureFromPaste(text) {
 export const refButton = (r, text = `📖 ${r.name}`, back = "") =>
   `<button type="button" class="ref-link" data-peek="${r.book}.${r.chapter}.${r.verse}.${r.end}"${back ? ` data-back="${esc(back)}"` : ""}>${esc(text)}</button>`;
 
-// Turns references in already-escaped text into buttons.
-export function linkRefs(html) {
-  return html.replace(REF_RE, (whole, num, word, ch, v, end) => {
-    const b = refBook(num, word);
-    if (!b || Number(ch) < 1 || Number(ch) > b.chapters) return whole;
-    return refButton(
-      { book: b.id, chapter: Number(ch), verse: Number(v || 0), end: Number(end || 0) },
-      whole,
-    );
+// Turns references in already-escaped text into buttons. With "home", a book's id, a reference without a book
+// counts too ("Read Genesis 2:15 and then 3:17–19"): it's in the last book named, or else in that one.
+export function linkRefs(html, home = "") {
+  let book = BOOK_BY_ID[home];
+  const button = (b, words, ch, v, end) =>
+    b && Number(ch) >= 1 && Number(ch) <= b.chapters
+      ? refButton({ book: b.id, chapter: Number(ch), verse: Number(v || 0), end: Number(end || 0) }, words)
+      : words;
+  const bare = (words) => words.replace(BARE, (whole, ch, v, end) => button(book, whole, ch, v, end));
+  const finder = home ? new RegExp(`${REF_RE.source}|${BARE.source}`, "g") : REF_RE;
+  return html.replace(finder, (whole, num, word, ch, v, end) => {
+    if (home && !word) return bare(whole);
+    const named = refBook(num, word);
+    if (!named) return home ? bare(whole) : whole; // "In 8:18"
+    if (home) book = named;
+    return button(named, whole, ch, v, end);
   });
 }
 
@@ -163,6 +172,26 @@ export const linkedParagraphs = (text) =>
     .map((p) => `<p>${p.replace(/\n/g, "<br>")}</p>`)
     .join("");
 
+// The words of a passage in the reader's own version, with its name and its publisher's line. No verse means the
+// whole chapter. Throws when the chapter can't load.
+export async function passageHtml({ book, chapter, verse, end }) {
+  const res = await getChapter(store.get("version"), book, chapter),
+    version = (versionList().find(([x]) => x === store.get("version")) || ["", "NASB"])[1],
+    numbers = [...res.html.matchAll(/(?:data-number="|class="verse-num[^>]*>)(\d+)/g)].map((m) =>
+      Number(m[1]),
+    ),
+    from = verse || 1,
+    to = verse ? Math.max(end, verse) : Math.max(...numbers, 1);
+  const words = [];
+  for (let n = from; n <= to; n += 1) {
+    const text = verseFromHtml(res.html, n);
+    if (text) words.push(`<sup>${n}</sup>${esc(text)}`);
+  }
+  if (!words.length) return `<p class="muted small-print">Those verses weren't found in this version.</p>`;
+  if (!res.offline) reportFums(res.fums);
+  return `<p class="peek-words">${words.join(" ")}</p><p class="muted small-print">${esc(version)}${res.copyright ? `. ${esc(res.copyright)}` : ""}</p>`;
+}
+
 // A small window with the passage, so a note (or a class) can stay open underneath.
 const peekSheet = document.createElement("dialog");
 
@@ -170,10 +199,8 @@ const peekSheet = document.createElement("dialog");
 async function refPeek(key, back) {
   const [book, c, v, end] = key.split(".");
   const chapter = Number(c),
-    verse = Number(v),
-    last = Number(end) || verse;
+    verse = Number(v);
   const name = `${BOOK_BY_ID[book].name} ${chapter}${verse ? `:${verse}${Number(end) ? `-${end}` : ""}` : ""}`;
-  const ver = (versionList().find(([x]) => x === store.get("version")) || ["", "NASB"])[1];
   peekSheet.innerHTML = `<div class="ws-head"><h2>${esc(name)}</h2><button type="button" class="ws-close" aria-label="Close">✕</button></div>
     <div class="peek-text"><p class="muted small-print">Loading…</p></div>
     <div class="ee-acts">${back ? "" : `<button type="button" class="small" data-peek-go>Open in the Bible</button>`}<button type="button" class="small" data-peek-close>${esc(back || "Close")}</button></div>`;
@@ -188,17 +215,7 @@ async function refPeek(key, back) {
   if (!peekSheet.open) peekSheet.showModal();
   const box = peekSheet.querySelector(".peek-text");
   try {
-    const res = await getChapter(store.get("version"), book, chapter);
-    const from = verse || 1,
-      to = verse ? Math.min(last, from + 11) : 3;
-    const parts = [];
-    for (let n = from; n <= to; n += 1) {
-      const t = verseFromHtml(res.html, n);
-      if (t) parts.push(`<sup>${n}</sup>${esc(t)}`);
-    }
-    box.innerHTML = parts.length
-      ? `<p class="peek-words">${parts.join(" ")}${!verse || last > to ? " …" : ""}</p><p class="muted small-print">${esc(ver)}</p>`
-      : `<p class="muted small-print">That verse wasn't found in ${esc(name.split(":")[0])}.</p>`;
+    box.innerHTML = await passageHtml({ book, chapter, verse, end: Number(end) });
   } catch {
     box.innerHTML = `<p class="muted small-print">The passage couldn't load just now. Check your connection, ${back ? "then try again" : "or tap Open in the Bible"}.</p>`;
   }

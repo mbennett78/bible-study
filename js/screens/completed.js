@@ -56,7 +56,6 @@ export function setDone(book, chapter, on) {
     whole = store.readCount(book) === chapters;
   if (whole) {
     $("#triviaHint").textContent = `You finished ${name}! Take a quick check on ${name}`;
-    $("#triviaBtn").classList.add("glow");
     buddy.celebrate(`You finished ${name}! I'm SO proud of you! 🎉`);
   }
   celebrate(whole ? "big" : "small");

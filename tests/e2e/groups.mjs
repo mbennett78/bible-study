@@ -75,7 +75,7 @@ try {
     await page.view("read");
     says(
       "in the middle of a group: Quick check, and a line saying when the questions come",
-      (await page.isVisible("#triviaBtn")) &&
+      (await page.isVisible("#triviaBox")) &&
         !(await page.isVisible("#devotionBox")) &&
         /Comes after chapter 4\./.test(await page.textContent("#groupLine")),
     );
@@ -89,7 +89,7 @@ try {
     await page.waitForTimeout(500);
     says(
       "Bible only keeps the study's questions, and puts the other study helps away",
-      (await page.isVisible("#triviaBtn")) &&
+      (await page.isVisible("#triviaBox")) &&
         (await page.isVisible("#devotionBox")) &&
         !(await page.isVisible("#journalBox")),
     );
@@ -97,12 +97,11 @@ try {
     await page.waitForTimeout(500);
     await page.click("#devotionBox > summary");
     says(
-      "the row of buttons on top doesn't cover the first line",
+      "its heading stays on top and doesn't cover the first line",
       await page.evaluate(() => {
-        const edge = (sel, side) =>
-          document.querySelector(`#devotionInner ${sel}`).getBoundingClientRect()[side];
-        window.scrollBy(0, edge(".dv-top + *", "top") - innerHeight / 2);
-        return edge(".dv-top", "bottom") <= edge(".dv-top + *", "top") + 1;
+        const head = document.querySelector("#devotionBox > summary"),
+          first = document.querySelector("#devotionInner > *");
+        return head.getBoundingClientRect().bottom <= first.getBoundingClientRect().top + 1;
       }),
     );
     says(
@@ -134,12 +133,15 @@ try {
     );
     await page.click("#devotionInner .dv-finish");
     says(
-      "I've finished turns it green",
+      "checking it off turns it green",
       (await page.getAttribute("#devotionBox", "data-status")) === "done" &&
-        /Finished/.test(await page.textContent("#devotionHint")),
+        /Completed ✓/.test(await page.textContent("#devotionHint")),
     );
-    await page.click("#devotionInner .dv-done button");
-    says("and Undo takes that back", (await page.getAttribute("#devotionBox", "data-status")) === "started");
+    await page.click("#devotionInner .dv-finish");
+    says(
+      "and tapping again takes that back",
+      (await page.getAttribute("#devotionBox", "data-status")) === "started",
+    );
     await page.click("#devotionInner .dv-finish");
     await page.go("ISA", 1);
     says("a chapter with an answer keeps its own card", await page.isVisible("#devotionBox"));
@@ -415,17 +417,24 @@ try {
       "rewritten: every old answer shows under its own question",
       was.every((ask) => old.some(([q, a]) => q === ask && a === `My words on: ${ask}`)),
     );
-    await page.click("#devotionInner [data-dv-beside]");
+    await page.click("#devotionInner [data-passages]");
+    await page.waitForTimeout(500);
+    check(
+      "the two passages to compare show in one window",
+      (await page.locator(".pair-sheet .pair section:visible").count()) === 2 &&
+        /John 21/.test(await page.textContent(".pair-sheet")),
+    );
+    await page.click(".pair-sheet [data-split]");
     await page.waitForTimeout(900);
     check(
-      "the passage to compare opens in the split screen, beside the same chapter",
+      "and from there the whole chapter opens in the split screen, beside the same chapter",
       /John 21/.test(await page.textContent(".split-pane")) &&
         (await page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")).last.book)) === "GEN",
     );
     await page.click(".split-pane .ws-close");
     await page.waitForTimeout(900);
     const top = await page.evaluate(
-      () => document.querySelector("#devotionInner [data-dv-beside]").getBoundingClientRect().top,
+      () => document.querySelector("#devotionInner [data-passages]").getBoundingClientRect().top,
     );
     check("closing it leads back to the question", top > 100 && top < 800, String(top));
     await page.context().close();

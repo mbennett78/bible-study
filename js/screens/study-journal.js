@@ -188,6 +188,7 @@ function change(line) {
   const host = Object.assign(document.createElement("div"), { className: "devotional" });
   line.replaceChildren(host);
   drawQuestions(host, e.part || e.ref, [{ ask: e.title }]);
+  host.querySelector("[data-dv-show]:not([hidden])")?.click();
   host.querySelector("textarea")?.focus();
 }
 

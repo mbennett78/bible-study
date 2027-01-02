@@ -113,10 +113,12 @@ async function run([label, viewport, uiScale]) {
   // A step of the fuller study: an answer saves, and its passage opens and leads back here
   await steps.first().locator("[data-dv-write]").nth(1).click();
   await steps.first().locator("textarea").nth(1).fill("The storm in May.");
-  await steps.first().locator("[data-dv-open]").click();
+  await steps.first().locator("[data-passage]").first().click();
+  says("a passage opens right there", await steps.first().locator(".dv-passage").first().isVisible());
+  await steps.first().locator(".dv-passage [data-go]").first().click();
   await page.waitForTimeout(700);
   const at = await page.evaluate(() => JSON.parse(localStorage.getItem("bible-study:v1")).last);
-  says("a step opens its passage", at.book === "GEN" && at.chapter === 12, JSON.stringify(at));
+  says("and from there in the Bible", at.book === "GEN" && at.chapter === 12, JSON.stringify(at));
   says(
     "what was typed just before is saved",
     (await saved()).some((e) => e.part === "part:beginnings" && e.text === "The storm in May."),

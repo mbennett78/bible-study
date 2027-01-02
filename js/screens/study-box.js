@@ -1,7 +1,10 @@
 // The box under a chapter for someone on a Bible study. It says which study this is and which chapters go
 // together, what the Quick Check and the Devotional are for, and how far they've come in these chapters.
 // Tapping a chapter's number checks it off, or takes the check away. Without a study, it's the plain box
-// with the same two cards in it.
+// with the same two boxes in it.
+//
+// Quick check and the Devotional each open and close on their own. At the end of the reading, whichever isn't done
+// yet has a soft glow (styles/study.css goes by its data-status), so it's clear what comes next.
 import { groupAt } from "../content/reading-groups.js";
 import { BOOK_BY_ID } from "../core/books.js";
 import { $, esc } from "../core/dom.js";
@@ -47,6 +50,11 @@ export function updateStudyBox() {
 
 // Connects the chapter buttons. Runs once, when the app starts.
 export function initStudyBox() {
+  // The glow swells a few times when a box comes into view, then rests.
+  const seen = new IntersectionObserver((all) =>
+    all.forEach((x) => x.target.classList.toggle("in-view", x.isIntersecting)),
+  );
+  ["#triviaBox", "#devotionBox"].forEach((box) => seen.observe($(box)));
   $("#chapterChecks").addEventListener("click", (e) => {
     const button = e.target.closest("[data-chapter]");
     if (!button) return;

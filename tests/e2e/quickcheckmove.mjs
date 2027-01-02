@@ -97,7 +97,10 @@ async function tryScreen([label, width, height]) {
   await wait(800);
   await page.evaluate(() => document.querySelector(".tabbar [data-view=read]").click());
   await wait(500);
-  await page.evaluate(() => document.querySelector("#triviaBtn").scrollIntoView({ block: "center" }));
+  await page.evaluate(() => {
+    document.querySelector("#triviaBox").open = true;
+    document.querySelector("#triviaBtn").scrollIntoView({ block: "center" });
+  });
   await wait(200);
   const open = async () => {
     await page.evaluate(() => document.querySelector("#triviaBtn").click());

@@ -1327,8 +1327,30 @@ body.split-side[data-view="read"] main { max-width: none; margin-right: var(--sp
    used in the card under a chapter and in the split screen. */
 #devotionBox { min-width: 0; }
 #devotionBox[hidden] { display: none; }
-#devotionBox[data-study] { border-left: 6px solid var(--st) !important; }
-#devotionBox[data-study] .tool-icon { background: var(--st); }
+/* Quick check and the Devotional: each in a box of its own, with a heading that opens it and closes it. */
+#checkBox > .tool-card { width: auto; margin: 12px; padding: 0; border: 1.5px solid var(--tone); border-radius: 16px; overflow: clip; }
+#checkBox > .tool-card > summary { min-height: 64px; padding: 10px 14px; border-radius: 15px; background: color-mix(in srgb, var(--tone) 14%, var(--dv-paper, var(--surface))); }
+#checkBox > .tool-card > summary > span:nth-child(2) { flex: 1; min-width: 0; }
+#checkBox > .tool-card > summary strong { font-size: 1.15rem; }
+#checkBox > .tool-card > summary::after { content: "▾"; flex: none; color: var(--text); font-size: 1.5rem; line-height: 1; }
+#checkBox > .tool-card[open] > summary::after { content: "Close ✕"; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font: 700 .95rem var(--sans); }
+#triviaAbout { margin: 14px 14px 10px; }
+.check-start { display: block; width: calc(100% - 28px); min-height: 48px; margin: 0 14px 14px; border: 0; border-radius: 999px; background: var(--accent); color: var(--surface); font: 700 1.05rem var(--sans); cursor: pointer; }
+#devotionInner { padding: 12px 14px 16px; }
+#devotionBox > .dv-outside { margin: 12px 14px 0; }
+#checkBox[data-study] .tool-icon { background: var(--st); color: #fff; }
+/* The heading stays in view while someone reads on, so Close is always in reach. With the header slid away it
+   follows it up. Phones too old for "clip" keep it in its place at the top. */
+@supports (overflow: clip) {
+  #devotionBox[open] > summary { position: sticky; top: var(--top-h, 62px); z-index: 2; border-radius: 15px 15px 0 0; }
+  body.bars-away #devotionBox[open] > summary { top: calc(var(--top-clear) + var(--top-h, 62px) - var(--top-slide, 0px)); }
+}
+/* What's next has a soft glow until it's done. */
+#checkBox > .tool-card:not([open], [data-status="done"]) { border-color: var(--gold); box-shadow: 0 0 10px 3px color-mix(in srgb, #ffcf4d 75%, transparent); }
+#checkBox > .in-view:not([open], [data-status="done"]) { animation: next-glow 2.4s ease-in-out 3; }
+@keyframes next-glow { 50% { box-shadow: 0 0 16px 7px color-mix(in srgb, #ffcf4d 90%, transparent); } }
+:root:is([data-graphics="simple"], [data-graphics="none"]) #checkBox > .in-view { animation: none; }
+@media (prefers-reduced-motion: reduce) { #checkBox > .in-view.in-view.in-view { animation: none; } }
 /* On a study, the box under a chapter takes the study's color and says what it covers. */
 #checkBox[data-study] { --tone: var(--st); }
 #checkBox[data-study] > .ref-group { background: var(--st); color: #fff; }
@@ -1355,23 +1377,8 @@ body.split-side[data-view="read"] main { max-width: none; margin-right: var(--sp
 .devotional { font-size: max(1rem, calc(var(--reading-size) * .88)); line-height: 1.55; }
 .devotional > h3, .dv-read h3 { margin: 14px 0 4px; font-family: var(--serif); font-size: 1.3em; line-height: 1.3; }
 .devotional p { margin: 0 0 8px; }
-.dv-top {
-  position: sticky;
-  top: var(--top-h, 62px);
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 0;
-  background: var(--dv-paper, var(--surface));
-}
 .devotional .dv-end [hidden] { display: none; }
-.dv-pick { display: flex; flex: 1; gap: 8px; min-width: 0; }
-/* with the header slid away, the row follows it up. Phones too old for "clip" keep it in its place at the top */
-body.bars-away .dv-top { top: calc(var(--top-clear) + var(--top-h, 62px) - var(--top-slide, 0px)); }
-@supports not (overflow: clip) { .dv-top { position: static; } }
-.dv-top .ws-close { flex: none; }
-.dv-pick button, .dv-keep button:not(.dv-trash, .wr-gone), .dv-finish, .dv-acts button, .is-skipped button {
+.dv-keep button:not(.dv-trash, .wr-gone), .dv-finish, .dv-acts button, .is-skipped button {
   min-height: 44px;
   padding: 6px 16px;
   border: 1.5px solid var(--box, var(--accent));
@@ -1383,7 +1390,6 @@ body.bars-away .dv-top { top: calc(var(--top-clear) + var(--top-h, 62px) - var(-
   font-weight: 700;
   cursor: pointer;
 }
-.dv-pick button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
 .dv-q { margin: 14px 0 0; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); }
 .devotional .dv-about { margin: 0 0 4px; color: var(--accent); font-size: .92rem; font-weight: 700; }
 .dv-blip { color: var(--muted); }
@@ -1391,12 +1397,11 @@ body.bars-away .dv-top { top: calc(var(--top-clear) + var(--top-h, 62px) - var(-
 .dv-blip a, .dv-more a, .dv-bible a { color: var(--accent); font-weight: 700; }
 .devotional .dv-ask { margin-bottom: 10px; font-weight: 600; }
 @media (max-width: 440px) {
-  .dv-top { gap: 6px; }
-  .dv-pick { gap: 6px; }
-  .dv-pick button { padding: 4px 10px; border-radius: 16px; font-size: .9rem; line-height: 1.2; }
+  #checkBox > .tool-card { margin: 10px 8px; }
+  #checkBox > .tool-card > summary { padding: 10px; }
+  #devotionInner { padding: 10px 8px 12px; }
   .dv-q { padding: 12px 10px; }
 }
-@media (max-width: 360px) { .dv-pick button { padding: 4px 7px; font-size: .8rem; } }
 /* 16px or larger, or an iPhone zooms in on the box. */
 .dv-q textarea, #spText {
   display: block;
@@ -1428,9 +1433,31 @@ body.bars-away .dv-top { top: calc(var(--top-clear) + var(--top-h, 62px) - var(-
 .dv-q.is-skipped { display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 14px; background: none; border-style: dashed; }
 .devotional .is-skipped .dv-ask { flex: 1; min-width: 0; margin: 0; overflow: hidden; color: var(--muted); font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
 .is-skipped button { flex: none; padding: 4px 10px; font-size: .92rem; font-weight: 700; text-decoration: underline; }
-.dv-finish { display: block; width: 100%; margin: 18px 0 0; }
-.devotional .dv-done { display: flex; align-items: center; justify-content: space-between; margin: 18px 0 0; padding: 4px 6px 4px 16px; border-radius: 14px; background: color-mix(in srgb, #4c9a5f 24%, var(--surface)); }
-.dv-done button { min-height: 44px; padding: 4px 12px; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; }
+/* A passage opened in place, and two of them next to each other. */
+.dv-open { min-height: 44px; margin: 8px 8px 8px 0; border: 1.5px solid var(--accent); border-radius: 999px; background: var(--surface); color: var(--accent); font-weight: 700; }
+.devotional .ref-link { display: inline; min-height: 0; margin: 0; padding: 4px 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.dv-words .peek-words { margin-top: 0; }
+.dv-passage { margin: 2px 0 14px; padding: 12px 14px; border: 1.5px solid var(--accent); border-radius: 14px; background: var(--surface); }
+.dv-words { max-height: min(50vh, 460px); overflow-y: auto; }
+.dv-passage .dv-acts { margin-top: 8px; }
+.pair-sheet { width: min(980px, 100vw); }
+.pair { display: grid; gap: 12px; }
+.pair h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 1.2rem; }
+.pair section { min-width: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); }
+.pair .dv-words { max-height: 27vh; }
+@media (min-width: 600px) { .pair { grid-template-columns: 1fr 1fr; } .pair .dv-words { max-height: 56vh; } }
+/* An answer folded away: only that there is one. */
+.dv-answered { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; max-width: 100%; min-height: 44px; padding: 6px 14px 6px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; }
+.dv-answered[hidden] { display: none; }
+.dv-tick { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #3f7d50; color: #fff; font-size: .9rem; }
+.dv-show { color: var(--accent); text-decoration: underline; }
+/* Checking a devotional off as completed. */
+.devotional .dv-through { margin: 18px 0 0; font-weight: 700; }
+.dv-finish { display: flex; align-items: center; gap: 12px; width: 100%; margin: 10px 0 0; text-align: left; }
+.dv-finish.dv-finish { min-height: 56px; border-radius: 14px; }
+.dv-box { display: grid; flex: none; place-items: center; width: 28px; height: 28px; border: 2px solid currentColor; border-radius: 7px; line-height: 1; }
+.dv-finish[aria-checked="true"] { background: color-mix(in srgb, #4c9a5f 24%, var(--surface)); color: var(--text); }
+.dv-finish[aria-checked="true"] .dv-box { border-color: #3f7d50; background: #3f7d50; color: #fff; }
 .lock-part { margin: 14px 0 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
 .lock-part[hidden] { display: none; }
 .lock-part p { margin: 0; }
